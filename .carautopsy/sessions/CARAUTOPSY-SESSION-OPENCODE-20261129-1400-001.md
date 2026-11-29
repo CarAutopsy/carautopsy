@@ -9,7 +9,7 @@ time_utc: "14:00"
 repository: CarAutopsy/carautopsy
 branch: feat/final-acceptance-51-54
 base_commit_sha: fbf81834b34e527da953272ac34f7c75dfe2d2e7
-handover_commit_sha: null
+handover_commit_sha: 00b125e
 open_prs: []
 active_task: final-acceptance-51-54
 task_state: complete
