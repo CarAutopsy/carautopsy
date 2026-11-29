@@ -2,7 +2,7 @@
 
 **Last reconciled:** 2026-11-22  
 **Default branch:** `main`  
-**Operating model:** one-person, zero-budget project; owner-led human review with cross-review from five AI services.
+**Operating model:** one-person, zero-budget project; owner-led human review with cross-review from the designated independent review services.
 
 This is the operational roadmap for the Hive workstream. GitHub issues remain the source of truth for discussion and acceptance; this document provides dependency order and project-level status.
 
@@ -36,8 +36,8 @@ This is the operational roadmap for the Hive workstream. GitHub issues remain th
 
 | Order | Workstream | GitHub issue | Status | Depends on |
 |---:|---|---|---|---|
-| 1 | Owner audit of prompt/schema contract | [#47](https://github.com/CarAutopsy/carautopsy/issues/47) | Open; owner human review and five-service AI cross-review evidence to record | Merged PR #43 |
-| 2 | Retrieval/provenance security and zero-bypass acceptance | [#37](https://github.com/CarAutopsy/carautopsy/issues/37) | Open; owner security review, five-service AI cross-review, evidence reconciliation and source/activation gates | #49, #50, #52, #57–#72 |
+| 1 | Owner audit of prompt/schema contract | [#47](https://github.com/CarAutopsy/carautopsy/issues/47) | Open; owner human review and designated independent cross-review evidence to record | Merged PR #43 |
+| 2 | Retrieval/provenance security and zero-bypass acceptance | [#37](https://github.com/CarAutopsy/carautopsy/issues/37) | Open; owner security review, designated independent cross-review, evidence reconciliation and source/activation gates | #49, #50, #52, #57–#72 |
 | 3 | Owner review of exact source approvals | [#37](https://github.com/CarAutopsy/carautopsy/issues/37) | Pending any proposed source; exact host/URL and automated-access terms must be reviewed before manifest change | #37 |
 
 Issue #44 (prompt builders and deterministic candidate gates) and #45 (no-retrieval safety stop) are closed. Their guarantees remain mandatory regression requirements.
@@ -47,7 +47,7 @@ Issue #44 (prompt builders and deterministic candidate gates) and #45 (no-retrie
 - [ ] Pin exact merged PR #43 target SHA.
 - [ ] Owner reads the specified documentation and schema-contract tests and records PASS / PASS WITH CONDITIONS / FAIL.
 - [ ] Record findings, severity, rationale and required changes.
-- [ ] Record the five AI cross-review services, actual model/version, exact-SHA confirmation, prompts/scope, findings, disagreements and residual risks.
+- [ ] Record the designated independent cross-review services, actual model/version, exact-SHA confirmation, prompts/scope, findings, disagreements and residual risks.
 - [ ] Confirm no live provider calls, source retrieval or factual vehicle-data verification occurred.
 - [ ] Record scope limitations and PR #43 disposition.
 
@@ -55,7 +55,7 @@ Issue #44 (prompt builders and deterministic candidate gates) and #45 (no-retrie
 
 - [ ] Pin exact integrated source SHA and identify files/call paths under review.
 - [ ] Owner performs and records a human security review covering SSRF/DNS pinning, TLS, URL parsing, robots/terms policy, extraction/parser safety, prompt injection, evidence semantics, candidate validation, auditor ordering, and retry/restart/state invariants.
-- [ ] Cross-review with all five AI services already used by the project; record each service's exact SHA status, scope, findings, disagreements, unavailable/rate-limited reviews, unresolved risks and residual limitations.
+- [ ] Cross-review with all designated independent cross-review services already used by the project; record each service's exact SHA status, scope, findings, disagreements, unavailable/rate-limited reviews, unresolved risks and residual limitations.
 - [ ] Run full Python tests, catalog validation, compilation, Repository Audit and exact-head workflows; record run URLs and SHA.
 - [ ] Resolve findings and repeat affected checks against the new exact SHA.
 - [ ] Keep technical acceptance gates: fail-closed source policy; DNS-pinned HTTPS; bounded extraction; traceable claim evidence; deterministic candidate gate before research auditors; two independent vendor PASS verdicts; no retry/restart bypass.
@@ -93,7 +93,7 @@ Issue #44 (prompt builders and deterministic candidate gates) and #45 (no-retrie
 3. HTTPS transport remains DNS-pinned, redirect-rejecting, bounded and exact-host constrained.
 4. Raw source bodies, secrets and untrusted page instructions are not persisted in retry/state records.
 5. No candidate reaches either research auditor before deterministic validation succeeds.
-6. Two independent research-vendor PASS verdicts remain mandatory for candidate acceptance; the five-service AI cross-review is a separate security-review activity.
+6. Two independent research-vendor PASS verdicts remain mandatory for candidate acceptance; the designated independent cross-review is a separate security-review activity.
 7. No live retrieval, paid provider calls or research activation without explicit owner authorization.
 8. The owner records the final human verdict; AI cross-review remains advisory and fully traceable.
 
