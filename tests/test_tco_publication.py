@@ -15,6 +15,7 @@ from tco_publication import (  # noqa: E402
     assert_attestation,
     assert_only_publication_paths_changed,
     assert_publication_gate,
+    assert_publication_target_safe,
     build_attestation,
     build_run_url,
     canonical_bytes,
@@ -368,3 +369,108 @@ class TcoPublicationSecurityRegressionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TcoPublicationHardeningTests(unittest.TestCase):
+    """Adversarial regressions for CA168-01/02/03 exact-head findings."""
+
+    def test_type_change_and_unknown_status_codes_are_rejected(self):
+        for status in (
+            f" T {PUBLICATION_PATH}\n",
+            f"T  {PUBLICATION_PATH}\n",
+            f" X {PUBLICATION_PATH}\n",
+            f"RC {PUBLICATION_PATH}\n",
+        ):
+            with self.subTest(status=status):
+                with self.assertRaises(PublicationBlocked):
+                    assert_only_publication_paths_changed(status)
+
+    def test_unsafe_status_paths_are_rejected(self):
+        for status in (
+            "?? ../outside.json\n",
+            "?? /absolute.json\n",
+            "?? dir\\file.json\n",
+            f"?? {PUBLICATION_PATH} -> elsewhere.json\n",
+            "?? weird\x00name.json\n",
+        ):
+            with self.subTest(status=status):
+                with self.assertRaises(PublicationBlocked):
+                    assert_only_publication_paths_changed(status)
+
+    def test_symlink_publication_target_is_rejected(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            outside = root.parent / "outside-target.json"
+            outside.write_text("{}", encoding="utf-8")
+            target = root / PUBLICATION_PATH
+            target.parent.mkdir(parents=True)
+            try:
+                target.symlink_to(outside)
+            except OSError as exc:
+                self.skipTest(f"symlink creation unavailable on this platform: {exc}")
+            with self.assertRaisesRegex(PublicationBlocked, "symlink"):
+                assert_publication_target_safe(target, root=root)
+            target.unlink()
+
+            link_parent = root / "apps" / "web" / "public" / "data"
+            link_parent.rmdir()
+            real_parent = root / "real-data"
+            real_parent.mkdir()
+            try:
+                link_parent.symlink_to(real_parent, target_is_directory=True)
+            except OSError as exc:
+                self.skipTest(f"directory symlink creation unavailable on this platform: {exc}")
+            with self.assertRaisesRegex(PublicationBlocked, "symlink"):
+                assert_publication_target_safe(real_parent / "autopsies.json", root=root)
+
+    def test_post_write_gate_recomputes_payload_digest(self):
+        valid = {**PAYLOAD, "envelope": {"generated_utc": "2026-11-29T00:00:00Z"}}
+        with self.assertRaises(PublicationBlocked):
+            assert_publication_gate(
+                audit_failures=0, status_output=f"M  {PUBLICATION_PATH}\n",
+                attestation=ATTESTATION, expected_attestation=ATTESTATION,
+                artifact_body={"attestation": ATTESTATION, **valid},
+            )
+        # Valid body passes the digest recomputation.
+        attested = build_attestation(
+            payload=valid, base_sha=SHA, catalog_sha256=DIGEST,
+            country_pack="AT@2026.1", country_pack_sha256="d" * 64,
+            engine_version="1.0.0", run_url="https://github.com/CarAutopsy/carautopsy/actions/runs/1",
+        )
+        self.assertEqual(
+            assert_publication_gate(
+                audit_failures=0, status_output=f"M  {PUBLICATION_PATH}\n",
+                attestation=attested, expected_attestation=attested,
+                artifact_body={"attestation": attested, **valid},
+            ),
+            [PUBLICATION_PATH],
+        )
+
+    def test_run_url_rejects_forged_host_and_identity(self):
+        self.assertEqual(
+            build_run_url("https://github.com", "CarAutopsy/carautopsy", "123"),
+            "https://github.com/CarAutopsy/carautopsy/actions/runs/123",
+        )
+        for args in (
+            ("https://evil.example", "CarAutopsy/carautopsy", "123"),
+            ("http://github.com", "CarAutopsy/carautopsy", "123"),
+            ("https://user@github.com", "CarAutopsy/carautopsy", "123"),
+            ("https://github.com:8443", "CarAutopsy/carautopsy", "123"),
+            ("https://github.com/elsewhere", "CarAutopsy/carautopsy", "123"),
+            ("https://github.com?x=1", "CarAutopsy/carautopsy", "123"),
+            ("https://github.com", "Other/repo", "123"),
+            ("https://github.com", "CarAutopsy/../carautopsy", "123"),
+            ("https://github.com", "CarAutopsy/carautopsy/extra", "123"),
+            ("https://github.com", "CarAutopsy/carautopsy", "12a"),
+            ("https://github.com", "CarAutopsy/carautopsy", "1" * 21),
+        ):
+            with self.subTest(args=args):
+                self.assertIsNone(build_run_url(*args))
+
+    def test_pipeline_uses_new_guards(self):
+        source = (ROOT / "scripts" / "autonomous_pipeline.py").read_text(encoding="utf-8")
+        self.assertIn("assert_publication_target_safe", source)
+        self.assertIn("artifact_body=written", source)
+        self.assertIn("expected_repository=EXPECTED_REPOSITORY", source)
