@@ -11,6 +11,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import re
+from collections.abc import Mapping
 from typing import Any
 
 from engineering_task import FAILURE_CODES, TaskContractError, validate_task_contract
@@ -27,6 +28,12 @@ MAX_ENGINEERING_ATTEMPTS = 3
 MAX_SEEN_ATTEMPT_IDS = 10
 MAX_LEDGER_ENTRIES = 500
 COUNTER_NAMES = ("attempts", "provider_attempts", "format_attempts", "verification_attempts")
+# Revision allowance is tracked by ``attempts`` (code revisions) and
+# ``verification_attempts`` (provenance/quality revisions). Provider transport and
+# response-format faults are bounded by their own counters; they never increment
+# ``attempts`` but reaching their separate cap still exhausts retries.
+REVISION_COUNTERS = ("attempts", "verification_attempts")
+SEPARATE_BOUND_COUNTERS = ("provider_attempts", "format_attempts")
 ALLOWED_CODES = frozenset(FAILURE_CODES) | {AUDIT_SUCCESS, MANUAL_REVIEW_REQUIRED}
 
 _NAMESPACE_KEY = re.compile(r"engineering:eng-[a-z0-9][a-z0-9-]{1,63}\Z")
@@ -149,8 +156,25 @@ def _outcome_digest(bundle_or_artifact: Any) -> str:
     raise EngineeringLedgerError("a 64-hex digest is required")
 
 
+def revision_allowance_remaining(entry: Mapping[str, Any]) -> int:
+    """Return remaining code-revision allowance, ignoring separate fault bounds."""
+    counters = entry.get("counters") if isinstance(entry, Mapping) else None
+    if not isinstance(counters, Mapping):
+        raise EngineeringLedgerError("entry counters are malformed")
+    return max(
+        0,
+        max(MAX_ENGINEERING_ATTEMPTS - int(counters.get(name, 0)) for name in REVISION_COUNTERS),
+    )
+
+
 def is_exhausted(entry: Any) -> bool:
-    """Whether an entry has no retry budget left."""
+    """Whether an entry has no retry budget left.
+
+    Revision counters and separately bounded provider/format faults both stop
+    retries at their cap; only the revision counters consume the code-revision
+    allowance. This resolves the design-note contradiction without changing the
+    tested bounded-retry behaviour.
+    """
     if not isinstance(entry, dict) or entry.get("code") not in ALLOWED_CODES:
         raise EngineeringLedgerError("entry is not a valid engineering outcome")
     code = entry["code"]
@@ -220,8 +244,8 @@ def record_engineering_outcome(
     field = _CODE_COUNTER.get(code)
     if field is not None:
         counters[field] = min(counters[field] + 1, MAX_ENGINEERING_ATTEMPTS)
-        # Provider transport/format faults are bounded separately and do NOT
-        # consume the code-revision allowance (design proposal sections 7/9).
+        # Provider transport/format faults are bounded by their own counters;
+        # they do NOT consume the code-revision allowance (sections 7/9).
         if code not in _NON_REVISION_CODES:
             counters["attempts"] = min(counters["attempts"] + 1, MAX_ENGINEERING_ATTEMPTS)
 
@@ -242,8 +266,8 @@ def record_engineering_outcome(
     if code in {AUDIT_SUCCESS, MANUAL_REVIEW_REQUIRED}:
         entry["retryable"] = False
     else:
-        # Decide from counters only; ``is_exhausted`` also inspects the final
-        # retryable flag, which is not meaningful until after this assignment.
+        # Decide from all bounded counters; ``is_exhausted`` also inspects the
+        # final retryable flag, which is not meaningful until after assignment.
         entry["retryable"] = not any(
             counters[name] >= MAX_ENGINEERING_ATTEMPTS for name in COUNTER_NAMES
         )

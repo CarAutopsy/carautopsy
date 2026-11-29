@@ -25,6 +25,7 @@ class PublisherError(ValueError):
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 _BRANCH = re.compile(r"eng/eng-[a-z0-9][a-z0-9-]{1,63}\Z")
 _DIGEST_MARKER = re.compile(r"proposal_digest:\s*([0-9a-f]{64})")
+_DIGEST_MARKER_LINE = re.compile(r"(?m)^proposal_digest:\s*[0-9a-f]{64}\s*$")
 MAX_TITLE_CHARS = 200
 MAX_BODY_CHARS = 4_000
 MAX_EXCERPT_CHARS = 2_000
@@ -40,12 +41,26 @@ def _canonical(value: Any) -> bytes:
         raise PublisherError("proposal is not safely serializable JSON") from exc
 
 
+def _digest_payload(proposal: dict[str, Any]) -> dict[str, Any]:
+    """Canonical proposal body with the embedded digest marker ignored."""
+    payload = {key: value for key, value in proposal.items() if key != "proposal_digest"}
+    if isinstance(payload.get("body"), str):
+        payload["body"] = _DIGEST_MARKER_LINE.sub("", payload["body"]).rstrip()
+    return payload
+
+
 def proposal_digest(proposal: dict[str, Any]) -> str:
-    """SHA-256 over the canonical proposal with any prior digest removed."""
+    """SHA-256 over the canonical proposal with any prior digest marker removed."""
     if not isinstance(proposal, dict):
         raise PublisherError("proposal must be an object")
-    payload = {key: value for key, value in proposal.items() if key != "proposal_digest"}
-    return hashlib.sha256(_canonical(payload)).hexdigest()
+    return hashlib.sha256(_canonical(_digest_payload(proposal))).hexdigest()
+
+
+def _body_field(value: Any, limit: int) -> str:
+    """Neutralise newlines and spoofed digest markers in untrusted text."""
+    text = redact_output(str(value)).replace("\r", " ").replace("\n", " ")
+    text = re.sub(r"proposal_digest\s*:", "proposal_digest-value", text, flags=re.I)
+    return text[:limit]
 
 
 def verify_proposal_digest(proposal: Any) -> None:
@@ -113,7 +128,7 @@ def build_draft_pr_proposal(
     if _BRANCH.fullmatch(branch) is None:
         raise PublisherError("deterministic branch name is not safe")
 
-    title = redact_output(str(normalized["goal"]).strip())[:MAX_TITLE_CHARS]
+    title = _body_field(normalized["goal"], MAX_TITLE_CHARS).strip()
     if not title:
         raise PublisherError("draft PR title must not be empty")
     body_lines = [
@@ -122,7 +137,7 @@ def build_draft_pr_proposal(
         f"snapshot_digest: {verification_artifact['snapshot_digest']}",
         "acceptance_criteria:",
     ]
-    body_lines.extend(f"- {redact_output(str(item))[:200]}" for item in normalized["acceptance_criteria"])
+    body_lines.extend(f"- {_body_field(item, 200)}" for item in normalized["acceptance_criteria"])
     body_lines.append(f"evidence_digest: {verification_artifact['evidence_digest']}")
     body = "\n".join(body_lines)[:MAX_BODY_CHARS]
 
@@ -151,6 +166,8 @@ def build_draft_pr_proposal(
         "mode": "proposal-only",
     }
     proposal["proposal_digest"] = proposal_digest(proposal)
+    marker = f"\nproposal_digest: {proposal['proposal_digest']}\n"
+    proposal["body"] = (body[:MAX_BODY_CHARS - len(marker)] + marker)[:MAX_BODY_CHARS]
     verify_proposal_digest(proposal)
     return proposal
 
@@ -169,8 +186,12 @@ def _pr_digest(pr: dict[str, Any]) -> str | None:
     if isinstance(declared, str) and _SHA256.fullmatch(declared):
         return declared
     body = pr.get("body")
-    match = _DIGEST_MARKER.search(body) if isinstance(body, str) else None
-    return match.group(1) if match else None
+    if not isinstance(body, str):
+        return None
+    matches = _DIGEST_MARKER.findall(body)
+    if len(matches) > 1:
+        raise PublisherError("ambiguous proposal digest markers in PR body")
+    return matches[0] if matches else None
 
 
 def reconcile_draft_pr(proposal: dict[str, Any], open_prs: Any) -> dict[str, Any]:

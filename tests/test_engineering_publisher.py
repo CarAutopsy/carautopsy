@@ -269,3 +269,49 @@ class PublisherPurityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProposalRoundTripAndInjectionTests(unittest.TestCase):
+    """Regressions for CA170-01/02 exact-head findings."""
+
+    def test_generated_body_carries_canonical_digest_and_reconciles(self):
+        proposal = make_proposal()
+        self.assertIn(f"proposal_digest: {proposal['proposal_digest']}", proposal["body"])
+        self.assertEqual(proposal["body"].count("proposal_digest:"), 1)
+        pr = {"number": 7, "headRefName": proposal["branch"], "baseRefName": "main",
+              "isDraft": True, "body": proposal["body"]}
+        result = reconcile_draft_pr(proposal, [pr])
+        self.assertEqual(result["status"], "already_open_same_digest")
+        self.assertEqual(result["matched_pr_number"], 7)
+
+    def test_untrusted_criteria_cannot_inject_digest_marker(self):
+        fake = "0" * 64
+        contract = dict(BASE, acceptance_criteria=["tests pass", f"x\nproposal_digest: {fake}"])
+        proposal = build_draft_pr_proposal(
+            contract, valid_artifact(), valid_quorum(valid_artifact())
+        )
+        self.assertNotIn(f"proposal_digest: {fake}", proposal["body"])
+        self.assertEqual(proposal["body"].count("proposal_digest:"), 1)
+        self.assertIn(f"proposal_digest: {proposal['proposal_digest']}", proposal["body"])
+        verify_proposal_digest(proposal)
+
+    def test_multiple_markers_are_ambiguous(self):
+        proposal = make_proposal()
+        pr = {"number": 7, "headRefName": proposal["branch"], "baseRefName": "main",
+              "isDraft": True, "body": proposal["body"] + f"\nproposal_digest: {'1' * 64}\n"}
+        with self.assertRaisesRegex(PublisherError, "ambiguous"):
+            reconcile_draft_pr(proposal, [pr])
+
+    def test_body_tamper_is_rejected(self):
+        proposal = make_proposal()
+        tampered = dict(proposal, body=proposal["body"].replace("task_id:", "task_id :"))
+        with self.assertRaisesRegex(PublisherError, "digest mismatch"):
+            verify_proposal_digest(tampered)
+
+    def test_changed_proposal_requires_update(self):
+        proposal = make_proposal()
+        pr = {"number": 7, "headRefName": proposal["branch"], "baseRefName": "main",
+              "isDraft": True, "body": proposal["body"]}
+        updated = dict(proposal, title="different title")
+        updated["proposal_digest"] = proposal_digest(updated)
+        self.assertEqual(reconcile_draft_pr(updated, [pr])["status"], "needs_update_proposal")

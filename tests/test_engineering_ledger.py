@@ -368,3 +368,47 @@ class LedgerPurityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RevisionBudgetSemanticsTests(unittest.TestCase):
+    """CA170-03: separate fault bounds must not consume revision allowance."""
+
+    def setUp(self):
+        self.contract = {
+            "task_id": "eng-revision-001", "repository": "CarAutopsy/carautopsy",
+            "base_sha": "a" * 40, "allowed_paths": ["tests/fixtures/example.json"],
+            "goal": "g", "acceptance_criteria": ["ok"], "max_patch_bytes": 1000,
+            "max_files_touched": 2, "timeout_seconds": 60, "max_provider_calls": 2,
+            "max_spend_units": 0, "requires_owner_approval": True,
+        }
+        self.reservation = {
+            "reservation_id": "R1", "task_id": self.contract["task_id"],
+            "base_sha": self.contract["base_sha"],
+        }
+
+    def _record(self, ledger, digest, code):
+        return record_engineering_outcome(
+            ledger, self.contract, self.reservation, {"bundle_sha256": digest}, code
+        )
+
+    def test_provider_faults_do_not_consume_revision_allowance(self):
+        from engineering_ledger import revision_allowance_remaining
+
+        ledger = empty_ledger()
+        for index in range(3):
+            ledger, entry, retryable = self._record(ledger, format(index, "064x"),
+                                                     "provider_transport_failure")
+        self.assertEqual(entry["counters"]["attempts"], 0)
+        self.assertEqual(entry["counters"]["provider_attempts"], 3)
+        self.assertEqual(revision_allowance_remaining(entry), 3)
+        self.assertTrue(is_exhausted(entry))  # separate bound stops retries
+        self.assertFalse(retryable)
+
+    def test_verification_fault_consumes_revision_allowance(self):
+        from engineering_ledger import revision_allowance_remaining
+
+        ledger = empty_ledger()
+        ledger, entry, _ = self._record(ledger, "a" * 64, "provenance_rejection")
+        self.assertEqual(entry["counters"]["attempts"], 1)
+        self.assertEqual(entry["counters"]["verification_attempts"], 1)
+        self.assertEqual(revision_allowance_remaining(entry), 2)
