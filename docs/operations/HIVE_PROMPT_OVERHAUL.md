@@ -27,7 +27,7 @@ The schema validates the shape and size of evidence-binding objects; it does not
 
 Source policy, DNS-pinned retrieval, bounded extraction, evidence construction, candidate validation and orchestration are implemented and wired into the research-only path. Production execution remains deliberately disabled: `VERIFIED_RETRIEVAL_AVAILABLE = False`, `data-connectors/approved-source-hosts.json` remains empty, and the Hive research pause is active. When readiness is false, the pipeline stops before researcher/auditor provider calls and before durable queue/ledger/branch/PR mutations.
 
-This is a deliberate operational pause, not a provider failure. Do not populate the source manifest, enable paid research, or activate retrieval until the owner-led security review, five-service AI cross-review, owner review of exact source URLs and automated-access terms, exact-head CI/security validation, and explicit owner authorization are complete. Keep smoke-test and full-TCO routing unchanged.
+This is a deliberate operational pause, not a provider failure. Do not populate the source manifest, enable paid research, or activate retrieval until the owner-led security review, designated independent cross-review, owner review of exact source URLs and automated-access terms, exact-head CI/security validation, and explicit owner authorization are complete. Keep smoke-test and full-TCO routing unchanged.
 
 ## Implemented offline components
 - Researcher and auditor prompt builders in `scripts/hive_prompts.py`.
@@ -36,7 +36,7 @@ This is a deliberate operational pause, not a provider failure. Do not populate 
 - Exact auditor verdict parsing and associated regression coverage.
 
 ## Remaining follow-ups
-- Complete the owner-led security review and five-service AI cross-review of the integrated retrieval and orchestration path (Issue #37).
+- Complete the owner-led security review and designated independent cross-review of the integrated retrieval and orchestration path (Issue #37).
 - Review and approve each exact source URL, source relevance, robots.txt behavior and automated-access terms before adding any source manifest entry.
 - Reconcile any remaining integration, retry/restart, provider/format classification, state-race and legacy-entry-point findings under their respective issues.
 - Preserve two independent vendor PASS verdicts and owner human review; deterministic validation does not replace either.

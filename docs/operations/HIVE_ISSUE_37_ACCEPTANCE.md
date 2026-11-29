@@ -3,6 +3,7 @@
 **Issue:** [#37 — Harden Hive candidate provenance validation before independent audits](https://github.com/CarAutopsy/carautopsy/issues/37)  
 **Status:** Acceptance evidence record — not activation approval  
 **Prepared:** 2026-11-14  
+**Revised:** 2026-11-29 (provider roster and Copilot retirement)  
 **Operating model:** one-person, zero-budget hobby project
 
 ## Purpose
@@ -77,3 +78,21 @@ Do not enable live retrieval, populate the approved-host list, enable paid resea
 
 ## Owner decision: Copilot retired (2026-11-25)
 No new Copilot assignments, review requests, coding agent sessions or paid usage are authorized. Historical review evidence is retained. Replacement review must be independent and owner-authorized; unavailable reviews are not passes. Administrative policies and billing require separate owner action. No live retrieval or other activation is authorized.
+
+## Provider roster policy (revised 2026-11-29)
+
+The owner-approved cross-review group recorded on issue #47 was CodeRabbit,
+Qodo, ChatGPT, GitHub Copilot and Perplexity. With Copilot retired, the active
+roster is **CodeRabbit, Qodo, ChatGPT and Perplexity**. The obsolete
+"five-service" requirement is removed repo-wide; review completeness is no
+longer expressed as a fixed count of five services.
+
+- Unavailable, rate-limited or refused reviews are recorded as limitations, never
+  as passes or replaced by assumed evidence.
+- The two-vendor PASS quorum for candidate acceptance remains separate from this
+  supplementary cross-review and is unchanged.
+- **OPEN_OWNER_DECISION_PROVIDER_ROSTER:** no fifth replacement provider has been
+  approved. The owner must record any replacement identity, independence basis,
+  access method and spend boundary before it is used. This decision is flagged,
+  not invented.
+
