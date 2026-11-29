@@ -1,6 +1,8 @@
 import json
 import copy
+import hashlib
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -8,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from issue_roadmap_apply import (
+    apply_owner_approved_plan,
     RoadmapApplyError,
     build_owner_approved_apply_plan,
     proposal_digest,
@@ -361,3 +364,50 @@ class OwnerApprovedRoadmapApplyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GatedRoadmapApplyWriterTests(unittest.TestCase):
+    def _approval_for_file(self, path, payload=None):
+        approval = approval_for(payload)
+        encoded = path.read_text(encoding="utf-8").encode("utf-8")
+        approval["expected_roadmap_sha"] = hashlib.sha1(
+            f"blob {len(encoded)}\0".encode("ascii") + encoded
+        ).hexdigest()
+        return approval
+
+    def test_applies_once_and_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ROADMAP.md"
+            path.write_text("# Roadmap\n", encoding="utf-8")
+            result = apply_owner_approved_plan(
+                path, report(), self._approval_for_file(path),
+                repository=REPOSITORY, expected_owner_login=OWNER,
+            )
+            self.assertEqual(result["status"], "applied")
+            self.assertEqual(result["changed_task_keys"], ["issue-10"])
+            self.assertIn("issue-10", path.read_text(encoding="utf-8"))
+            second = apply_owner_approved_plan(
+                path, report(), self._approval_for_file(path),
+                repository=REPOSITORY, expected_owner_login=OWNER,
+            )
+            self.assertEqual(second["status"], "no-op-already-applied")
+            self.assertEqual(second["changed_task_keys"], [])
+            self.assertEqual(list(Path(directory).glob(".roadmap-apply-*")), [])
+
+    def test_rejects_wrong_owner_and_stale_sha(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ROADMAP.md"
+            path.write_text("# Roadmap\n", encoding="utf-8")
+            with self.assertRaisesRegex(RoadmapApplyError, "configured repository owner"):
+                apply_owner_approved_plan(
+                    path, report(), self._approval_for_file(path),
+                    repository=REPOSITORY, expected_owner_login="someone-else",
+                )
+            approval = self._approval_for_file(path)
+            path.write_text("# Roadmap changed\n", encoding="utf-8")
+            with self.assertRaisesRegex(RoadmapApplyError, "roadmap changed"):
+                apply_owner_approved_plan(
+                    path, report(), approval,
+                    repository=REPOSITORY, expected_owner_login=OWNER,
+                )
+            self.assertEqual(path.read_text(encoding="utf-8"), "# Roadmap changed\n")
