@@ -131,13 +131,13 @@ def validate_observation(record: Any) -> list[str]:
     if not _valid_date(provenance.get("retrieval_date")):
         errors.append("provenance.retrieval_date must be ISO YYYY-MM-DD")
     source_type = provenance.get("source_type")
-    if source_type not in SOURCE_TYPES:
+    if source_type is not None and source_type not in SOURCE_TYPES:
         errors.append(f"provenance.source_type has unsupported value {source_type!r}")
     confidence = provenance.get("confidence")
-    if confidence not in CONFIDENCES:
+    if confidence is not None and confidence not in CONFIDENCES:
         errors.append("provenance.confidence must be low, medium or high")
     license_status = provenance.get("license_attribution_status")
-    if license_status not in LICENSE_STATUSES:
+    if license_status is not None and license_status not in LICENSE_STATUSES:
         errors.append("provenance.license_attribution_status has unsupported value")
     return errors
 
