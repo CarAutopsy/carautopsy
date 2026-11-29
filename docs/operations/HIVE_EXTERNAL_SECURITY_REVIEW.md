@@ -9,9 +9,9 @@
 
 The project owner is the sole human maintainer and performs the required human security review. No paid external auditor is required or budgeted.
 
-The owner uses the five AI services already in the project as supplementary cross-reviewers. AI findings are not represented as independent human certification. The owner remains responsible for reading the implementation, evaluating each finding, documenting disagreements, and issuing the final human verdict.
+The owner uses the designated independent cross-review services already in the project as supplementary cross-reviewers. AI findings are not represented as independent human certification. The owner remains responsible for reading the implementation, evaluating each finding, documenting disagreements, and issuing the final human verdict.
 
-Record the five service names and exact model/version identifiers actually used at review time; do not infer or invent a list of completed reviews. For each service, preserve the prompt/scope, reviewed SHA (or state that it could not verify the SHA), findings, disagreements, and unresolved limitations. An unavailable service or uncompleted review must be marked pending, not passed.
+Record the designated service names and exact model/version identifiers actually used at review time; do not infer or invent a list of completed reviews. For each service, preserve the prompt/scope, reviewed SHA (or state that it could not verify the SHA), findings, disagreements, and unresolved limitations. An unavailable service or uncompleted review must be marked pending, not passed.
 
 ## 2. Exact review target
 
@@ -103,11 +103,17 @@ Complete one subsection per AI service actually used. Repeat rows as needed.
 
 | Service | Model/version | Exact SHA verified? | Scope/prompt reference | Findings | Disagreements / unresolved risks |
 |---|---|---|---|---|---|
-| Service 1 | REQUIRED | Yes/No | REQUIRED | REQUIRED | REQUIRED |
-| Service 2 | REQUIRED | Yes/No | REQUIRED | REQUIRED | REQUIRED |
-| Service 3 | REQUIRED | Yes/No | REQUIRED | REQUIRED | REQUIRED |
-| Service 4 | REQUIRED | Yes/No | REQUIRED | REQUIRED | REQUIRED |
-| Service 5 | REQUIRED | Yes/No | REQUIRED | REQUIRED | REQUIRED |
+| CodeRabbit | REQUIRED | Yes/No | REQUIRED | REQUIRED | REQUIRED |
+| Qodo | REQUIRED | Yes/No | REQUIRED | REQUIRED | REQUIRED |
+| ChatGPT | REQUIRED | Yes/No | REQUIRED | REQUIRED | REQUIRED |
+| Perplexity | REQUIRED | Yes/No | REQUIRED | REQUIRED | REQUIRED |
+
+The former five-service group was CodeRabbit, Qodo, ChatGPT, GitHub Copilot and
+Perplexity (owner decision recorded on issue #47). GitHub Copilot is retired by
+owner decision of 2026-11-25; no fifth replacement service has been approved.
+The roster above contains only the four owner-approved remaining services.
+Adding a replacement is **OPEN_OWNER_DECISION_PROVIDER_ROSTER** and must be
+recorded by the owner before any new review request or spend.
 
 Do not fill a row with an assumed result. Record service outage, rate limit, refusal, incomplete output, or an inability to confirm the reviewed SHA as a limitation.
 
@@ -136,7 +142,7 @@ For each finding record unique ID, severity (Critical/High/Medium/Low/Informatio
 - Verdict: **PASS / PASS WITH CONDITIONS / FAIL**
 - Findings disposition:
 - Outstanding conditions:
-- Five AI cross-reviews completed:
+- Designated independent cross-reviews completed:
 - Unresolved disagreements/risks:
 - Residual limitations:
 - CI/test evidence:
@@ -148,7 +154,7 @@ A PASS must not be issued while a Critical or High finding remains unresolved. A
 
 ## 9. Acceptance and activation boundary
 
-Issue #37 may be considered review-complete only after the owner has recorded the exact-SHA human review, the five-service cross-review results/disagreements/limitations, finding dispositions, and exact-head automated validation.
+Issue #37 may be considered review-complete only after the owner has recorded the exact-SHA human review, the designated independent cross-review results/disagreements/limitations, finding dispositions, and exact-head automated validation.
 
 Even then, review completion is **not** activation permission. The source manifest remains empty, `VERIFIED_RETRIEVAL_AVAILABLE = False`, and `HIVE_RESEARCH_PAUSED` remains active until the owner separately reviews proposed sources and explicitly authorizes activation.
 
