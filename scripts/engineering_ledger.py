@@ -157,13 +157,16 @@ def _outcome_digest(bundle_or_artifact: Any) -> str:
 
 
 def revision_allowance_remaining(entry: Mapping[str, Any]) -> int:
-    """Return remaining code-revision allowance, ignoring separate fault bounds."""
+    """Return the code-revision allowance left on the most-consumed revision counter.
+
+    Separately bounded provider/format fault counters are ignored here.
+    """
     counters = entry.get("counters") if isinstance(entry, Mapping) else None
     if not isinstance(counters, Mapping):
         raise EngineeringLedgerError("entry counters are malformed")
     return max(
         0,
-        max(MAX_ENGINEERING_ATTEMPTS - int(counters.get(name, 0)) for name in REVISION_COUNTERS),
+        min(MAX_ENGINEERING_ATTEMPTS - int(counters.get(name, 0)) for name in REVISION_COUNTERS),
     )
 
 
