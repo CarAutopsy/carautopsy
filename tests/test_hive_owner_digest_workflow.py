@@ -65,7 +65,7 @@ class HiveOwnerDigestWorkflowTests(unittest.TestCase):
         steps = workflow["jobs"]["digest"]["steps"]
         self.assertTrue(any(step.get("name") == "Prepare and verify Hive snapshot" for step in steps))
         upload = next(step for step in steps if step.get("name") == "Upload sanitized digest artifact")
-        self.assertEqual(upload["uses"], "actions/upload-artifact@v6")
+        self.assertEqual(upload["uses"], "actions/upload-artifact@v7")
         self.assertEqual(upload["with"]["name"], "hive-owner-digest")
 
 
