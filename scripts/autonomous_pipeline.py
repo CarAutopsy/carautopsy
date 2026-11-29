@@ -17,6 +17,7 @@ from tco_publication import (
     assert_only_publication_paths_changed,
     assert_publication_gate,
     assert_publication_target_safe,
+    atomic_write_publication,
     build_attestation,
     build_run_url,
     catalog_digest,
@@ -729,7 +730,10 @@ if out.exists():
 
 if changed:
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(published, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    atomic_write_publication(
+        out, root=ROOT,
+        content=json.dumps(published, indent=2, ensure_ascii=False) + "\n",
+    )
     print(f"Wrote {len(results)} autopsies with input attestation")
 post_write_status = subprocess.run(
     ["git", "status", "--porcelain"], capture_output=True, text=True, check=True

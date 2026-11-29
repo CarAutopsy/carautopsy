@@ -16,6 +16,7 @@ from tco_publication import (  # noqa: E402
     assert_only_publication_paths_changed,
     assert_publication_gate,
     assert_publication_target_safe,
+    atomic_write_publication,
     build_attestation,
     build_run_url,
     canonical_bytes,
@@ -474,3 +475,69 @@ class TcoPublicationHardeningTests(unittest.TestCase):
         self.assertIn("assert_publication_target_safe", source)
         self.assertIn("artifact_body=written", source)
         self.assertIn("expected_repository=EXPECTED_REPOSITORY", source)
+
+
+class TcoPublicationConfinementTests(unittest.TestCase):
+    """Regressions for the GPT follow-up findings on head 8148e3d."""
+
+    def test_hard_linked_publication_target_is_rejected(self):
+        import os
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sentinel = root / "sentinel.json"
+            sentinel.write_text("{}", encoding="utf-8")
+            target = root / PUBLICATION_PATH
+            target.parent.mkdir(parents=True)
+            try:
+                os.link(sentinel, target)
+            except OSError as exc:
+                self.skipTest(f"hard links unavailable on this filesystem: {exc}")
+            with self.assertRaisesRegex(PublicationBlocked, "hard-linked"):
+                assert_publication_target_safe(target, root=root)
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "{}")
+            target.unlink()
+
+    def test_atomic_write_does_not_truncate_existing_inode(self):
+        import os
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sentinel = root / "sentinel.json"
+            sentinel.write_text("original", encoding="utf-8")
+            target = root / PUBLICATION_PATH
+            target.parent.mkdir(parents=True)
+            try:
+                os.link(sentinel, target)
+            except OSError as exc:
+                self.skipTest(f"hard links unavailable on this filesystem: {exc}")
+            with self.assertRaises(PublicationBlocked):
+                atomic_write_publication(target, root=root, content="replacement\n")
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "original")
+            target.unlink()
+
+    def test_atomic_write_replaces_regular_file_and_source_uses_replace(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / PUBLICATION_PATH
+            target.parent.mkdir(parents=True)
+            target.write_text("old", encoding="utf-8")
+            atomic_write_publication(target, root=root, content="new\n")
+            self.assertEqual(target.read_text(encoding="utf-8"), "new\n")
+        source = (ROOT / "scripts" / "tco_publication.py").read_text(encoding="utf-8")
+        self.assertIn("os.replace(", source)
+
+    def test_run_url_malformed_authority_and_non_ascii_digits(self):
+        for args in (
+            ("https://[::1", "CarAutopsy/carautopsy", "123"),
+            ("https://github.com:bad", "CarAutopsy/carautopsy", "123"),
+            ("https://github.com:", "CarAutopsy/carautopsy", "123"),
+            ("https://github.com", "CarAutopsy/carautopsy", "\u0661\u0662\u0663"),
+            ("https://github.com", "CarAutopsy/carautopsy", "1\u00b2"),
+        ):
+            with self.subTest(args=args):
+                self.assertIsNone(build_run_url(*args))

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import tempfile
 from collections.abc import Mapping
 import re
 from pathlib import Path
@@ -108,12 +110,18 @@ def build_run_url(
     """Build exact run evidence from trusted GitHub Actions values (pure)."""
     if not isinstance(server, str):
         return None
-    parsed = urlsplit(server)
+    try:
+        parsed = urlsplit(server)
+        port = parsed.port
+    except ValueError:
+        return None
     if parsed.scheme != "https" or parsed.hostname not in TRUSTED_RUN_HOSTS:
+        return None
+    if parsed.netloc.rstrip() != (parsed.hostname or "") and port is None:
         return None
     if (
         parsed.username is not None or parsed.password is not None
-        or parsed.port is not None or parsed.path not in {"", "/"}
+        or port is not None or parsed.path not in {"", "/"}
         or parsed.query or parsed.fragment
     ):
         return None
@@ -128,7 +136,10 @@ def build_run_url(
     expected = expected_repository if expected_repository is not None else EXPECTED_REPOSITORY
     if repository.casefold() != expected.casefold():
         return None
-    if not isinstance(run_id, str) or not run_id.isdigit() or len(run_id) > 20:
+    if (
+        not isinstance(run_id, str) or not run_id or len(run_id) > 20
+        or any(char not in "0123456789" for char in run_id)
+    ):
         return None
     return f"https://{parsed.hostname}/{owner}/{name}/actions/runs/{run_id}"
 
@@ -270,10 +281,50 @@ def assert_publication_target_safe(path: Path, *, root: Path, allowed: str = PUB
             break
         if parent.is_symlink():
             raise PublicationBlocked("publication target traverses a symlink")
-    if path.exists() and not path.is_file():
-        raise PublicationBlocked("publication target is not a regular file")
-    if path.resolve() != expected.resolve():
-        raise PublicationBlocked("publication target resolves outside the allow-list")
+    if path.exists():
+        if not path.is_file():
+            raise PublicationBlocked("publication target is not a regular file")
+        try:
+            if path.stat().st_nlink != 1:
+                raise PublicationBlocked("publication target is hard-linked")
+        except OSError as exc:
+            raise PublicationBlocked("publication target cannot be inspected") from exc
+    try:
+        if path.resolve() != expected.resolve():
+            raise PublicationBlocked("publication target resolves outside the allow-list")
+    except (OSError, RuntimeError) as exc:
+        raise PublicationBlocked("publication target cannot be resolved") from exc
+
+
+def atomic_write_publication(path: Path, *, root: Path, content: str,
+                             allowed: str = PUBLICATION_PATH) -> None:
+    """Replace the publication atomically; never write through an existing path."""
+    assert_publication_target_safe(path, root=root, allowed=allowed)
+    descriptor = -1
+    temporary: Path | None = None
+    try:
+        descriptor, temporary_name = tempfile.mkstemp(
+            prefix=".clockwork-publication-", dir=str(path.parent)
+        )
+        temporary = Path(temporary_name)
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as handle:
+            descriptor = -1
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        assert_publication_target_safe(path, root=root, allowed=allowed)
+        os.replace(temporary, path)
+        temporary = None
+    except OSError as exc:
+        raise PublicationBlocked("atomic publication write failed") from exc
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
+        if temporary is not None:
+            try:
+                temporary.unlink()
+            except OSError:
+                pass
 
 
 def is_duplicate_publication(existing: Any, attestation: dict[str, Any]) -> bool:
