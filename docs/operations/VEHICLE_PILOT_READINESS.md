@@ -51,7 +51,7 @@ Local verification: `python -m pytest tests/test_vehicle_pilot.py -q` → **8 pa
 ## 4. Dual-auditor acceptance and owner approval
 
 - Each auditor verdict must be parsed by `hive_audit.concise_audit_verdict`: exactly standalone `PASS`, or a single-line `FAIL: <reason>`. Anything else is `INVALID_AUDIT_RESPONSE` and cannot satisfy the gate.
-- Acceptance requires **two different vendors** returning exact `PASS` over the same immutable candidate/evidence bundle. The five-service AI cross-review is advisory and is not a substitute.
+- Acceptance requires **two different vendors** returning exact `PASS` over the same immutable candidate/evidence bundle. The designated independent cross-review is advisory and is not a substitute.
 - Proof of traceability (an exact quote at a stated locator) is **not** proof of factual truth, source authenticity, market/year identity or legal compliance.
 - Publication requires a recorded owner decision on an exact SHA. No proposal reaches `done` on the basis of a PR, a green check or an AI review alone. The approved-source manifest stays empty until the owner reviews each exact host, URL, relevance and automated-access term.
 
@@ -64,7 +64,7 @@ Local verification: `python -m pytest tests/test_vehicle_pilot.py -q` → **8 pa
 - [x] Dual-auditor quorum and owner-approval criteria defined.
 - [ ] Owner reviews and accepts the pilot design on an exact SHA.
 - [ ] Owner reviews each proposed exact source host/URL/terms before any manifest entry.
-- [ ] Issue #37 owner security verdict and five-service cross-review recorded at an exact integrated SHA.
+- [ ] Issue #37 owner security verdict and designated independent cross-review recorded at an exact integrated SHA.
 - [ ] Exact-head CI and Repository Audit green on the final SHA.
 - [ ] Separate explicit owner authorization before any live retrieval, provider call or queue dispatch.
 
