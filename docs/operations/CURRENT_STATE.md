@@ -1,6 +1,6 @@
 # Current Project State
 
-**Last updated:** 2026-11-22  
+**Last updated:** 2026-11-29  
 **Repository:** CarAutopsy/carautopsy  
 **Default branch:** `main`  
 **Operating model:** one-person, zero-budget project; owner-led human review with AI cross-review
@@ -47,12 +47,13 @@
   and are correctly reported as duplicates with zero new staging records; the
   other 40 rows are rejected before duplicate detection because verified price
   evidence is unavailable. [TRACE_EXECUTION]
-- Draft PR #144 (`copilot/build-ingest-bulk-catalog-script`) remains open and
-  overlaps the scope merged in #145; disposition is an owner decision. [TRACE_EXECUTION]
+- PR #144 (`copilot/build-ingest-bulk-catalog-script`) is closed without merge;
+  overlapping bulk-ingestion scope landed in #145. Historical PR identity only —
+  no assignment or merge instruction remains. [STATIC_READ]
 
 ## Active Hive status
  
-- Open acceptance issues: #37 (retrieval security/provenance review and activation gates) and #47 (owner human audit of prompt-overhaul docs/schema tests).
+- Open acceptance issues: #37 (retrieval security/provenance review and activation gates). #47 is closed with owner PASS at reviewed PR #43 head `492390abec21ea268b22829f1017242d9b930121`.
 - Runtime orchestration is integrated, but not production-enabled.
 - `data-connectors/approved-source-hosts.json` intentionally has empty `approved_hosts` and `source_policies` arrays.
 - `VERIFIED_RETRIEVAL_AVAILABLE = False`; `HIVE_RESEARCH_PAUSED` remains active.
@@ -63,16 +64,16 @@
 
 ## Required owner review and AI cross-review
 
-This is a one-person, zero-budget project. No paid external auditor is required. The project owner performs and records the human review. The five AI services already used by the project provide supplementary cross-review; they do not replace the owner's judgment.
+This is a one-person, zero-budget project. No paid external auditor is required. The project owner performs and records the human review. The designated independent cross-review services (CodeRabbit, Qodo, ChatGPT, Perplexity; Copilot retired) provide supplementary cross-review; they do not replace the owner's judgment.
 
 For #37, record each AI service's findings, disagreements, unresolved risks, and residual limitations alongside the owner's review of the exact audited SHA. Retain the technical acceptance requirements: fail-closed policy, DNS-pinned HTTPS, bounded extraction, evidence traceability, deterministic candidate gate, two independent vendor PASS verdicts, and no retry/restart bypass.
 
-For #47, the owner audits the exact PR #43 merged target and records verdict, findings, exact SHA, the five AI cross-reviews, and the required no-live-activity/scope limitations.
+Issue #47 is closed: owner PASS at reviewed PR #43 head `492390abec21ea268b22829f1017242d9b930121`. The historical record is retained; no fresh audit or review request is outstanding.
 
 ## Remaining acceptance work
 
-1. Complete and record the owner human audit for #47 against the exact commit specified in that issue.
-2. Complete and record the owner security review for #37 against the integrated retrieval/orchestration code. Record cross-review from all five AI services, material disagreements, unresolved risks, and residual limitations.
+1. #47 owner human audit: CLOSED (historical record retained).
+2. Complete and record the owner security review for #37 against the integrated retrieval/orchestration code. Record cross-review from the designated independent cross-review services, material disagreements, unresolved risks, and residual limitations.
 3. Have the owner review each proposed exact OEM/official hostname, exact URL, source relevance, and automated-access terms before any manifest entry is added.
 4. Resolve review findings and run exact-head CI/security validation.
 5. Only after all acceptance criteria are met, obtain explicit owner authorization before considering retrieval activation.
@@ -85,9 +86,9 @@ See [ROADMAP.md](ROADMAP.md), [NEXT_ACTIONS.md](NEXT_ACTIONS.md), and [HIVE_PIPE
 - Do not set `VERIFIED_RETRIEVAL_AVAILABLE = True` or remove the research pause as part of intermediate implementation PRs.
 - Do not use live source requests or paid provider calls in unit/CI tests.
 - Do not treat schema validity, quote presence, or HTTP 2xx as proof that a vehicle claim is true.
-- Preserve two independent vendor PASS verdicts for candidate acceptance; this vendor gate is distinct from the five-service AI cross-review used for security review.
+- Preserve two independent vendor PASS verdicts for candidate acceptance; this vendor gate is distinct from the designated independent cross-review used for security review.
 - AI review output is advisory evidence; the owner records the final human verdict.
 
 ## Static backlog checkpoint (2026-11-25)
 
-PRs #118, #121, #133 and #144 are closed without merge. PR #85 merged at `d3d6188134a8fa1bf5a1046b36dc8e21f139e8cf` (reviewed head `bf9c2f87729777074d11cae725d21c8589b88e23`). #130/#135/#138 merged; #168 addresses an additional publication-path defect. #113 merged at `09f590f41f9db02d48b40fa45d65b78364b8a864`; live crawler-only execution evidence still required for #86. Historical measurements above remain pinned to their original SHA and date. Copilot retired; no new assignments. No test or activation claim.
+PRs #118, #121, #133 and #144 are closed without merge. PR #85 merged at `d3d6188134a8fa1bf5a1046b36dc8e21f139e8cf` (reviewed head `bf9c2f87729777074d11cae725d21c8589b88e23`). #130/#135/#138 merged; #168 addresses an additional publication-path defect. #113 merged at `09f590f41f9db02d48b40fa45d65b78364b8a864`; crawler-only runs observed (run `44760479159`, proposal `sha256:842fb878…`); #86 remains open pending the owner's apply-path scope decision. Historical measurements above remain pinned to their original SHA and date. Copilot retired; active roster CodeRabbit/Qodo/ChatGPT/Perplexity, with `OPEN_OWNER_DECISION_PROVIDER_ROSTER` for any fifth service. No test or activation claim.
