@@ -11,7 +11,7 @@
     "drivetrain": null,
     "make": "Volkswagen",
     "model": "Tiguan",
-    "model_year": null,
+    "model_year": 2026,
     "powertrain": "petrol|diesel|mild_hybrid|phev",
     "variant": "Tiguan (Preis ab)"
   },
@@ -21,7 +21,8 @@
     "evidence_notes": [
       "Official VW Austria page; 'Preis ab €37.490,00 inkl. MwSt.' retrieved 2026-11-22.",
       "Powertrains listed: TSI, TDI, eTSI mild-hybrid, eHybrid plug-in hybrid.",
-      "Bonus-adjusted €30.490 price excluded."
+      "Bonus-adjusted €30.490 price excluded.",
+      "Owner-substantiated model year 2026 from the official Volkswagen Austria Tiguan page; the page identifies the VW Tiguan 2026 and displays the preserved €37,490.00 list price."
     ],
     "limitations": [
       "Model-level base price only; variant/trim-specific price not evidenced.",
