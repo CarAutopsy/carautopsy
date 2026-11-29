@@ -423,7 +423,7 @@ class TcoPublicationHardeningTests(unittest.TestCase):
             except OSError as exc:
                 self.skipTest(f"directory symlink creation unavailable on this platform: {exc}")
             with self.assertRaisesRegex(PublicationBlocked, "symlink"):
-                assert_publication_target_safe(real_parent / "autopsies.json", root=root)
+                assert_publication_target_safe(link_parent / "autopsies.json", root=root)
 
     def test_post_write_gate_recomputes_payload_digest(self):
         valid = {**PAYLOAD, "envelope": {"generated_utc": "2026-11-29T00:00:00Z"}}
