@@ -303,9 +303,19 @@ def calculate_tco(v, t, d, i, allow_draft=False):
     inspection = i["defaults"]["average_cost_eur"] * years
     total = n + mt + energy + maint + insurance + tyres + inspection
     offers = v.get("offers") or []
+    registration = v.get("registration") or {}
+    first_date = registration.get("first_registration_date")
+    production_year = (
+        int(str(first_date)[:4]) if isinstance(first_date, str) and str(first_date)[:4].isdigit() else None
+    )
+    fuel_type = {
+        "bev": "ELECTRIC", "ice_diesel": "DIESEL", "ice_petrol": "PETROL",
+        "hev": "HYBRID", "phev": "PLUG_IN_HYBRID",
+    }.get(pt, "UNKNOWN")
     return {
         "variant_id": v.get("variant_id"), "make": identity.get("make"), "model": identity.get("model"),
         "variant_name": identity.get("variant_name"), "powertrain": pt,
+        "production_year": production_year, "fuel_type": fuel_type,
         "power_kw": round((v.get("performance", {}).get("power_w") or 0) / 1000, 1),
         "co2_gkm": v.get("emissions", {}).get("co2_wltp_gpkm"),
         "list_price_eur": round((offers[0].get("list_price_minor") or 0) / 100, 2) if offers else None,

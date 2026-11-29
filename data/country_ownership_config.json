@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "note": "Country readiness metadata only. Statutory rates are never invented; unprovisioned countries cannot power TCO calculations.",
+  "countries": {
+    "AT": {
+      "status": "CONFIGURED",
+      "source_config": "country-packs/AT/defaults.yaml",
+      "tax_pack_manifest": "country-packs/AT/manifest.yaml",
+      "statutory_rates": "FROM_UNVERIFIED_TAX_PACK",
+      "publication_allowed": false
+    },
+    "DE": {
+      "status": "UNPROVISIONED",
+      "source_config": null,
+      "statutory_rates": "UNKNOWN",
+      "publication_allowed": false
+    },
+    "CH": {
+      "status": "UNPROVISIONED",
+      "source_config": null,
+      "statutory_rates": "UNKNOWN",
+      "publication_allowed": false
+    }
+  }
+}
