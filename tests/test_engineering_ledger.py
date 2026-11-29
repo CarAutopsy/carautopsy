@@ -412,3 +412,18 @@ class RevisionBudgetSemanticsTests(unittest.TestCase):
         self.assertEqual(entry["counters"]["attempts"], 1)
         self.assertEqual(entry["counters"]["verification_attempts"], 1)
         self.assertEqual(revision_allowance_remaining(entry), 2)
+
+    def test_revision_allowance_uses_most_consumed_counter(self):
+        from engineering_ledger import revision_allowance_remaining
+
+        entry = {
+            "code": "provenance_rejection",
+            "counters": {
+                "attempts": MAX_ENGINEERING_ATTEMPTS,
+                "provider_attempts": 0,
+                "format_attempts": 0,
+                "verification_attempts": 0,
+            },
+            "retryable": False,
+        }
+        self.assertEqual(revision_allowance_remaining(entry), 0)
