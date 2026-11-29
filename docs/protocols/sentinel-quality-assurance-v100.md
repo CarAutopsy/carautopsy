@@ -169,26 +169,35 @@ Integrate with existing audit, handover, controller and publication mechanisms;
 do not create a competing orchestration framework. Inspect existing validators
 and schemas before proposing changes. Candidate certificates should bind the
 work order, acceptance digest, base/head SHA, artifact hashes, check evidence
-and authenticated reviewer identity. The existing trusted controller's durable
-SQLite ledger SHOULD be the single authority for stable work-order IDs, candidate
-revisions, attempt counters, finding history and exception records. The future
-implementation MUST atomically bind attempts and certificates to the authorized
+and authenticated reviewer identity. CarAutopsy currently has **no** SQLite or
+compare-and-set trusted controller: `docs/operations/ENGINEERING_AGENT_DESIGN_PROPOSAL.md`
+rejects a SQLite ledger and a second controller, and
+`CIVLAB_AUTOMATION_REUSE_ASSESSMENT.md` explicitly avoids importing CivLab's
+SQLite ledger. The existing authorities are the JSON state ledger in
+`scripts/hive_state.py` (branch/digest/proposal ancestry), the digest-bound
+issue-to-roadmap proposal helpers in `scripts/issue_roadmap_*.py`, and trusted
+GitHub check-run records read by a verified adapter. This document does not
+choose or propose a durable attempt ledger; any such design is a separate
+owner-approved implementation decision and must not be described as existing.
+A future implementation MUST bind attempts and certificates to the authorized
 work order, exact candidate head and policy digest, reject duplicate/replayed
-submissions, and persist counters across restarts, branches and author changes.
+submissions, and state explicitly which counters are persisted and where.
 Do not create a separate worker-owned authoritative ledger. Trusted controller/publisher validates
 these independently, rejects missing or stale evidence and prevents
 self-certification, replay, forged identities and publication races. Validate
 CI evidence against trusted provider records rather than certificate assertions.
-Re-read the remote candidate head before publication and reject stale heads;
-use the existing controller fencing/compare-and-set design where applicable. Worker
-self-attestation alone cannot satisfy independent gates. Maintain owner-only
+Re-read the remote candidate head before publication and reject stale heads.
+Worker self-attestation alone cannot satisfy independent gates. Maintain owner-only
 merge authority and fail closed if required checks or evidence are unavailable.
 
 Before activation, require adversarial tests for fabricated PASS, stale SHA,
 wrong reviewer, missing findings, changed artifacts, skipped checks, invalid
 waiver, unauthorized scope and report/merge race. Require independent audit and
 separate owner approval. This documentation PR implements no validator, runner,
-workflow, branch protection, provider call, or automatic enforcement.
+workflow, branch protection, provider call, or automatic enforcement. No
+independent review PASS is claimed at any head by this document; reviewer
+identity, access method and exact reviewed SHA must be recorded by a non-author
+reviewer before `INDEPENDENT_PASS` may be asserted.
 
 ## 7. Quality measurement (proposed; no measured baseline yet)
 
