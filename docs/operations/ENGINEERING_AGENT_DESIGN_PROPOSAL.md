@@ -96,7 +96,7 @@ Evidence artifact (JSON, stable/diffable) contains: task ID, base SHA, source-ma
 
 - Two independent vendor verdicts are required over the same immutable bundle. They are distinct from Hive's two-vendor *research candidate* quorum and must not reuse a research PASS.
 - A verdict is valid only when bound to the exact evidence digest and base SHA. Missing, stale or ambiguous verdicts fail closed.
-- The five-service AI cross-review remains advisory and separately recorded; it never substitutes for the two-vendor quorum.
+- The designated independent cross-review remains advisory and separately recorded; it never substitutes for the two-vendor quorum.
 - Provider transport/format faults are recorded separately from verification failures and do not consume the code-revision allowance (#87, #136).
 
 ## 8. Draft-PR publication gate and uncertainty reconciliation
