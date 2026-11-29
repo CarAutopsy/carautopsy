@@ -288,7 +288,7 @@ export default async function Home() {
                   <div className="flex justify-between"><dt className="text-neutral-500">Energy 5y</dt><dd>{eur(r.energy_5y_eur)}</dd></div>
                   <div className="flex justify-between"><dt className="text-neutral-500">Maintenance 5y</dt><dd>{eur(r.maintenance_5y_eur)}</dd></div>
                   <div className="flex justify-between"><dt className="text-neutral-500">Insurance 5y</dt><dd>{eur(r.insurance_5y_eur)}</dd></div>
-                  <div className="flex justify-between"><dt className="text-neutral-500">Tyres + §57a 5y</dt><dd>{eur(r.tyres_5y_eur + r.inspection_5y_eur)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-neutral-500">Tyres + inspection 5y</dt><dd>{eur(r.tyres_5y_eur + r.inspection_5y_eur)}</dd></div>
                 </dl>
 
                 <div className="mt-4 pt-4 border-t border-neutral-800 flex items-end justify-between">
