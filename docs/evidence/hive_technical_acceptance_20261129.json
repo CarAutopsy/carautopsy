@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "issue": "#37",
+  "category": "technical_acceptance_evidence",
+  "exact_main_sha": "fbf81834b34e527da953272ac34f7c75dfe2d2e7",
+  "status": "TECHNICAL_COMPLETE_OWNER_REVIEW_PENDING",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "criteria": [
+    {
+      "id": "T-01",
+      "criterion": "Candidate input cannot select a network destination",
+      "evidence": "tests/test_hive_source_policy.py; tests/test_hive_candidate.py; scripts/hive_source_policy.py",
+      "status": "TESTED_OFFLINE"
+    },
+    {
+      "id": "T-02",
+      "criterion": "No localhost/private/link-local destination",
+      "evidence": "tests/test_hive_source_retrieval.py; scripts/hive_source_retrieval.py",
+      "status": "TESTED_OFFLINE"
+    },
+    {
+      "id": "T-03",
+      "criterion": "Robots/terms checked fail-closed before retrieval",
+      "evidence": "tests/test_hive_pipeline_robots_denial.py; tests/test_hive_source_policy.py",
+      "status": "TESTED_OFFLINE"
+    },
+    {
+      "id": "T-04",
+      "criterion": "Bounded extraction and source-traceable evidence",
+      "evidence": "tests/test_hive_source_extract.py; tests/test_hive_evidence.py; tests/test_hive_candidate.py",
+      "status": "TESTED_OFFLINE"
+    },
+    {
+      "id": "T-05",
+      "criterion": "Deterministic gate precedes auditors; no retry bypass",
+      "evidence": "tests/test_hive_orchestration_zero_bypass.py; tests/test_hive_orchestration_retry.py; tests/test_hive_research_gate.py",
+      "status": "TESTED_OFFLINE"
+    },
+    {
+      "id": "T-06",
+      "criterion": "Two independent vendor PASS verdicts remain mandatory",
+      "evidence": "scripts/hive_audit.py; tests/test_hive_audit.py",
+      "status": "TESTED_OFFLINE"
+    },
+    {
+      "id": "T-07",
+      "criterion": "Owner human review at exact head",
+      "evidence": "docs/operations/HIVE_EXTERNAL_SECURITY_REVIEW.md verdict fields still REQUIRED",
+      "status": "OWNER_PENDING"
+    },
+    {
+      "id": "T-08",
+      "criterion": "Five independent AI security reviews recorded",
+      "evidence": "no non-author review records committed",
+      "status": "OWNER_PENDING"
+    },
+    {
+      "id": "T-09",
+      "criterion": "Approved hosts populated and retrieval enabled",
+      "evidence": "data-connectors/approved-source-hosts.json approved_hosts=[]; VERIFIED_RETRIEVAL_AVAILABLE=False",
+      "status": "OWNER_PENDING"
+    }
+  ],
+  "note": "Technical offline acceptance is complete; owner human review, non-author reviews and explicit source authorization remain blocking. No live-source proof is claimed from mocks.",
+  "evidence_sha256": "b43e9b68ec811bc10c7b51a3ca43609b453e7b7dfa4fb2ec49cea1b051bd7c6b"
+}

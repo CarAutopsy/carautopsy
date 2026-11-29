@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "issue": "#114",
+  "category": "phase4_offline_demonstration",
+  "exact_main_sha": "fbf81834b34e527da953272ac34f7c75dfe2d2e7",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "provider_calls": 0,
+  "spend_units": 0,
+  "checks": {
+    "schema_version": 1,
+    "issue": "#114 Phase 4 offline demonstration",
+    "status": "OFFLINE_ONLY",
+    "activation": "FORBIDDEN",
+    "network_calls": 0,
+    "provider_calls": 0,
+    "spend_units": 0,
+    "publication": false,
+    "quota": {
+      "max_spend_units": 0,
+      "nonzero_spend_refused": true,
+      "max_provider_calls": 0
+    },
+    "isolation": {
+      "scrubbed_environment_keys": [
+        "PATH",
+        "PIP_NO_INDEX",
+        "PYTHONIOENCODING",
+        "PYTHONNOUSERSITE",
+        "PYTHONUTF8",
+        "TEMP"
+      ],
+      "leaked_secret_keys": [],
+      "subprocess_exit_code": 0,
+      "subprocess_stdout": "offline-ok",
+      "stdout_sha256": "7a4308e49b09d9790fc877d1466c3ca1dfa0f838d028b43680f9f5d5eb7081d8",
+      "timed_out": false,
+      "execution_error": false
+    },
+    "recovery": {
+      "reservation_id": "33d4f50f36256f9d2599d3d2",
+      "idempotency_key": "12f0be261c668628509f2c9b",
+      "outcome_replay_identical": true,
+      "ledger_counters_unchanged_on_replay": true,
+      "revision_allowance_remaining": 3,
+      "unknown_failure_class": "manual_review_required"
+    },
+    "publication_boundary": {
+      "requires_owner_approval": true,
+      "publication_enabled": false,
+      "execution_enabled": null
+    },
+    "evidence_sha256": "e01dfbaf5ab13f4d1f4a03f36565c4845d620176a3977de47b986c47bb197cd1"
+  },
+  "limits": [
+    "No live provider call",
+    "No repository write",
+    "No publication",
+    "No source activation",
+    "No credential access"
+  ],
+  "note": "Offline evidence only; it does not substitute for the owner-required runtime isolation proof or independent non-author audit.",
+  "evidence_sha256": "828bbbbbbe8decdea005d18f1f0b93cc5de5e69903334e50c9361e5395a768b9"
+}

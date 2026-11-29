@@ -159,3 +159,23 @@ Issue #37 may be considered review-complete only after the owner has recorded th
 Even then, review completion is **not** activation permission. The source manifest remains empty, `VERIFIED_RETRIEVAL_AVAILABLE = False`, and `HIVE_RESEARCH_PAUSED` remains active until the owner separately reviews proposed sources and explicitly authorizes activation.
 
 This document is a review record template, not an audit result, certification, source-access permission, or activation approval.
+
+## 11. Consolidated offline technical evidence (2026-11-29)
+
+Prepared by OPENCODE against merged `main` `fbf81834b34e527da953272ac34f7c75dfe2d2e7`.
+This section records technical evidence only; it is not the owner human verdict
+and not a non-author AI review.
+
+- `docs/evidence/hive_technical_acceptance_20261129.json`: maps technical
+  acceptance criteria T-01..T-06 to committed offline tests and marks T-07..T-09
+  as owner-pending.
+- `docs/evidence/hive_source_curation_20261129.json`: exact source manifests
+  prepared from committed evidence; `approved_hosts` remains empty and no host is
+  authorized for retrieval.
+- `docs/evidence/engineering_phase4_offline_20261129.json`: offline Phase 4
+  isolation, quota, recovery and zero-spend demonstration for issue #114.
+
+The exact audited SHA, review date, owner/AI service identities, findings,
+disagreements and residual risks in sections 2 and 8 remain **REQUIRED**. No live
+retrieval, paid call, source activation or publication was performed to prepare
+this evidence.

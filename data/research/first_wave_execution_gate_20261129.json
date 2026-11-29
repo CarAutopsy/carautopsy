@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "category": "first_wave_execution_readiness",
+  "status": "DISARMED",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "note": "Manifests are templates only. No host is added to approved-source-hosts.json and no URL is fetched. Owner must record exact approval and licence review per source before assert_execution_ready can pass.",
+  "source_count": 2,
+  "approvals": [
+    {
+      "source_id": "byd_austria",
+      "approved_host": "www.bydauto.at",
+      "approved_url": "https://www.bydauto.at/",
+      "licence_status": "PENDING_OWNER_REVIEW",
+      "owner_status": "PENDING_OWNER_APPROVAL",
+      "max_bytes": 250000,
+      "timeout_seconds": 20,
+      "retries": 1,
+      "credentials": false,
+      "model_count": 8
+    },
+    {
+      "source_id": "none",
+      "approved_host": "www.tesla.com",
+      "approved_url": "https://www.tesla.com/de_AT/model3",
+      "licence_status": "PENDING_OWNER_REVIEW",
+      "owner_status": "PENDING_OWNER_APPROVAL",
+      "max_bytes": 250000,
+      "timeout_seconds": 20,
+      "retries": 1,
+      "credentials": false,
+      "model_count": 22
+    }
+  ],
+  "evidence_sha256": "6622c7ab50b985273e12d8c72e6bfbb2761ed4ee19f14eb2c45282f0c885bab9"
+}
