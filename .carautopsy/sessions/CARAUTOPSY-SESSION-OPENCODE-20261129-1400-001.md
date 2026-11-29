@@ -40,7 +40,7 @@ verification without activation or paid calls.
   prepared; `approved_hosts` remains empty; no retrieval enabled.
 - `docs/operations/HIVE_EXTERNAL_SECURITY_REVIEW.md`: consolidated technical
   evidence section added while owner verdict fields remain REQUIRED.
-- `scripts/phase4_offline_demonstration.py` plus
+- `tests/phase4_offline_demonstration.py` plus
   `docs/evidence/engineering_phase4_offline_20261129.json`: offline demonstration
   of scrubbed subprocess isolation, quota refusal, idempotent failure recovery
   and zero-spend/proposal-only publication boundary.
