@@ -55,6 +55,7 @@ export type Assumption = {
   depreciationPctPerYear: number;
   usedCarAgeYears: number;
   usedCarKm: number;
+  unexpectedMaintenanceEur: number;
 };
 
 type CountryConfig = { countries: Record<string, { status: string; statutory_rates: string }> };
@@ -70,12 +71,14 @@ const DEFAULT_ASSUMPTION: Assumption = {
   depreciationPctPerYear: 0,
   usedCarAgeYears: 3,
   usedCarKm: 45000,
+  unexpectedMaintenanceEur: 0,
 };
 
 const ASSUMPTION_BOUNDS: Record<keyof Assumption, [number, number]> = {
   annualKm: [1000, 100000], years: [1, 15], electricity: [0.01, 2],
   petrol: [0.1, 5], diesel: [0.1, 5], purchaseDeltaPct: [-90, 200],
   depreciationPctPerYear: [0, 50], usedCarAgeYears: [0, 30], usedCarKm: [0, 500000],
+  unexpectedMaintenanceEur: [0, 50000],
 };
 
 function clampAssumptions(raw: Partial<Assumption>, fallback: Assumption): Assumption {
@@ -130,7 +133,8 @@ function recalculate(result: Result, a: Assumption, baseline: Baseline): Recalcu
   const tyres = result.tyres_5y_eur * kmRatio * yearRatio;
   const inspection = result.inspection_5y_eur * yearRatio;
   const motorTax = result.motor_tax_monthly_eur * 12 * a.years;
-  const total = result.nova_eur + motorTax + energy + maintenance + insurance + tyres + inspection + depreciation;
+  const total = result.nova_eur + motorTax + energy + maintenance + insurance + tyres + inspection
+    + depreciation + a.unexpectedMaintenanceEur;
   const estimated = a.annualKm !== baseline.annualKm || a.years !== baseline.years
     || a.purchaseDeltaPct !== 0 || a.depreciationPctPerYear !== 0
     || a.electricity !== baseline.electricity || a.petrol !== baseline.petrol
@@ -266,14 +270,16 @@ export default function Explorer({
   const downloadReport = () => {
     const header = ["variant_id", "make", "model", "generation", "fuel_type", "production_year",
       "purchase_eur", "depreciation_eur", "nova_eur", "motor_tax", "energy", "maintenance",
-      "insurance", "tyres", "inspection", "total_adjusted_eur", "monthly_adjusted_eur", "evidence"];
+      "insurance", "tyres", "inspection", "unexpected_maintenance_eur",
+      "total_adjusted_eur", "monthly_adjusted_eur", "evidence"];
     const rows = chosen.map((item) => [
       item.variant_id, item.make ?? "", item.model ?? "", item.variant_name ?? "", fuelOf(item),
       item.production_year ?? "UNKNOWN", item.purchase_eur.toFixed(2), item.depreciation_eur.toFixed(2),
       item.nova_eur.toFixed(2), (item.motor_tax_monthly_eur * 12 * assumption.years).toFixed(2),
       item.energy_5y_eur.toFixed(2), item.maintenance_5y_eur.toFixed(2),
       item.insurance_5y_eur.toFixed(2), item.tyres_5y_eur.toFixed(2),
-      item.inspection_5y_eur.toFixed(2), item.total_adjusted_eur.toFixed(2),
+      item.inspection_5y_eur.toFixed(2), assumption.unexpectedMaintenanceEur.toFixed(2),
+      item.total_adjusted_eur.toFixed(2),
       item.monthly_adjusted_eur.toFixed(2), item.evidence,
     ]);
     const csv = [header, ...rows].map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(",")).join("\n");
@@ -347,6 +353,7 @@ export default function Explorer({
         nova_eur: item.nova_eur, motor_tax_eur: item.motor_tax_monthly_eur * 12 * assumption.years,
         energy_eur: item.energy_5y_eur, maintenance_eur: item.maintenance_5y_eur,
         insurance_eur: item.insurance_5y_eur, tyres_inspection_eur: item.tyres_5y_eur + item.inspection_5y_eur,
+        unexpected_maintenance_eur: assumption.unexpectedMaintenanceEur,
         total_eur: item.total_adjusted_eur, monthly_eur: item.monthly_adjusted_eur,
         evidence: item.evidence,
       })),
@@ -360,7 +367,7 @@ export default function Explorer({
   };
 
   return (
-    <main className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-10">
+    <main id="main-content" className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-10">
       {!ready && <p role="status" className="mb-4 text-sm text-emerald-300">Loading shared comparison…</p>}
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -471,6 +478,7 @@ export default function Explorer({
           {numberInput("depreciationPctPerYear", "Depreciation %/yr (assumption)", 0, 50, 1)}
           {numberInput("usedCarAgeYears", "Used-car age (yr)", 0, 30, 1)}
           {numberInput("usedCarKm", "Used-car km", 0, 500000, 1000)}
+          {numberInput("unexpectedMaintenanceEur", "Unexpected maintenance €", 0, 50000, 100)}
         </div>
         <p className="text-xs text-neutral-500 mt-3">
           Country readiness: AT = {countries.countries.AT?.status}, DE = {countries.countries.DE?.status},
@@ -518,6 +526,7 @@ export default function Explorer({
                   ["Maintenance", (i: Recalculated) => eur(i.maintenance_5y_eur)],
                   ["Insurance proxy", (i: Recalculated) => eur(i.insurance_5y_eur)],
                   ["Tyres + inspection", (i: Recalculated) => eur(i.tyres_5y_eur + i.inspection_5y_eur)],
+                  ["Unexpected maintenance (assumption)", () => eur(assumption.unexpectedMaintenanceEur)],
                   ["Total adjusted", (i: Recalculated) => eur(i.total_adjusted_eur)],
                   ["Monthly", (i: Recalculated) => eur(i.monthly_adjusted_eur)],
                   ["Evidence", (i: Recalculated) => i.evidence],

@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "category": "first_wave_acquisition_plan",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "vehicle_count": 30,
+  "note": "Exact URLs copied from the committed source-lead table. Nothing was fetched. Models without an exact recorded URL are UNKNOWN, not invented. All retrieval remains forbidden until owner SourceApproval.",
+  "items": [
+    {
+      "rank": 1,
+      "brand": "BYD",
+      "model": "Atto 3",
+      "wave": 1,
+      "official_source_references": [
+        "https://www.bydauto.at/"
+      ],
+      "retrieval_status": "CONSULTED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "byd_austria",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 2,
+      "brand": "BYD",
+      "model": "Dolphin",
+      "wave": 1,
+      "official_source_references": [
+        "https://www.bydauto.at/"
+      ],
+      "retrieval_status": "CONSULTED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "byd_austria",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 3,
+      "brand": "BYD",
+      "model": "Seal",
+      "wave": 1,
+      "official_source_references": [
+        "https://www.bydauto.at/"
+      ],
+      "retrieval_status": "CONSULTED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "byd_austria",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 4,
+      "brand": "BYD",
+      "model": "Seal U",
+      "wave": 1,
+      "official_source_references": [
+        "https://www.bydauto.at/"
+      ],
+      "retrieval_status": "CONSULTED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "byd_austria",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 5,
+      "brand": "BYD",
+      "model": "Sealion 7",
+      "wave": 1,
+      "official_source_references": [
+        "https://www.bydauto.at/"
+      ],
+      "retrieval_status": "CONSULTED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "byd_austria",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 6,
+      "brand": "BYD",
+      "model": "Tang",
+      "wave": 1,
+      "official_source_references": [
+        "https://www.bydauto.at/"
+      ],
+      "retrieval_status": "CONSULTED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "byd_austria",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 7,
+      "brand": "Tesla",
+      "model": "Model 3",
+      "wave": 1,
+      "official_source_references": [
+        "https://www.tesla.com/de_AT/model3"
+      ],
+      "retrieval_status": "ATTEMPT_BLOCKED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 8,
+      "brand": "Tesla",
+      "model": "Model Y",
+      "wave": 1,
+      "official_source_references": [
+        "https://www.tesla.com/de_AT"
+      ],
+      "retrieval_status": "ATTEMPT_BLOCKED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 9,
+      "brand": "Audi",
+      "model": "A3",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 10,
+      "brand": "Audi",
+      "model": "Q3",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 11,
+      "brand": "BMW",
+      "model": "3 Series",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "ATTEMPT_BLOCKED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 12,
+      "brand": "BMW",
+      "model": "X1",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "ATTEMPT_BLOCKED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 13,
+      "brand": "Dacia",
+      "model": "Bigster",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 14,
+      "brand": "Dacia",
+      "model": "Duster",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 15,
+      "brand": "Dacia",
+      "model": "Sandero",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 16,
+      "brand": "Hyundai",
+      "model": "Tucson",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 17,
+      "brand": "Kia",
+      "model": "Sportage",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 18,
+      "brand": "Mercedes-Benz",
+      "model": "GLC",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 19,
+      "brand": "Seat",
+      "model": "Ibiza",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 20,
+      "brand": "Toyota",
+      "model": "Corolla",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 21,
+      "brand": "Toyota",
+      "model": "Yaris",
+      "wave": 2,
+      "official_source_references": [
+        "https://www.toyota.at/modelle/yaris"
+      ],
+      "retrieval_status": "ATTEMPT_BLOCKED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 22,
+      "brand": "Toyota",
+      "model": "Yaris Cross",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 23,
+      "brand": "Volvo",
+      "model": "XC40 / EX40",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 24,
+      "brand": "Škoda",
+      "model": "Enyaq",
+      "wave": 2,
+      "official_source_references": [],
+      "retrieval_status": "NOT_CONSULTED",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 25,
+      "brand": "Škoda",
+      "model": "Karoq",
+      "wave": 2,
+      "official_source_references": [
+        "https://www.skoda.at/modelle/kodiaq"
+      ],
+      "retrieval_status": "ATTEMPT_BLOCKED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 26,
+      "brand": "Škoda",
+      "model": "Kodiaq",
+      "wave": 2,
+      "official_source_references": [
+        "https://www.skoda.at/modelle/kodiaq"
+      ],
+      "retrieval_status": "ATTEMPT_BLOCKED_2026_11_22",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 27,
+      "brand": "BYD",
+      "model": "Dolphin Surf",
+      "wave": 3,
+      "official_source_references": [],
+      "retrieval_status": "UNKNOWN",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "byd_austria",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 28,
+      "brand": "BYD",
+      "model": "Seal U DM-i",
+      "wave": 3,
+      "official_source_references": [],
+      "retrieval_status": "UNKNOWN",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "byd_austria",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 29,
+      "brand": "Tesla",
+      "model": "Model S",
+      "wave": 3,
+      "official_source_references": [],
+      "retrieval_status": "UNKNOWN",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    },
+    {
+      "rank": 30,
+      "brand": "Tesla",
+      "model": "Model X",
+      "wave": 3,
+      "official_source_references": [],
+      "retrieval_status": "UNKNOWN",
+      "licence_requirement": "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED",
+      "price_evidence_status": "UNAVAILABLE",
+      "source_id": "none",
+      "owner_action": "Record exact URL, retrieval date, VAT basis and licence/terms permission before any ingestion.",
+      "retrieval_authorization": "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL",
+      "market_applicability": {
+        "AT": "EVIDENCED",
+        "DE": "UNKNOWN",
+        "CH": "UNKNOWN"
+      }
+    }
+  ],
+  "evidence_sha256": "3785babb307a92948fd83aab5d8ffb708b552a8ffd7e840b48a5741d3728169f"
+}

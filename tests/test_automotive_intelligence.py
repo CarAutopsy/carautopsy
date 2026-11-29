@@ -75,3 +75,18 @@ def test_recall_contracts_remain_unverified():
     for source in contracts["sources"]:
         assert source["status"] != "VERIFIED"
         assert source["source_url"] == "UNKNOWN" or source["source_url"].startswith("https://")
+
+
+def test_first_wave_acquisition_plan_is_owner_gated():
+    plan = _load("data/research/first_wave_acquisition_plan_20261129.json")
+    assert plan["status"] == "RESEARCH_ONLY"
+    assert plan["activation"] == "FORBIDDEN"
+    assert plan["network_calls"] == 0
+    assert plan["vehicle_count"] == 30
+    assert len(plan["items"]) == 30
+    for item in plan["items"]:
+        assert item["retrieval_authorization"] == "FORBIDDEN_PENDING_OWNER_SOURCE_APPROVAL"
+        assert item["price_evidence_status"] == "UNAVAILABLE"
+        assert item["licence_requirement"] == "ATTRIBUTION_AND_TERMS_REVIEW_REQUIRED"
+        for url in item["official_source_references"]:
+            assert url.startswith("https://")
