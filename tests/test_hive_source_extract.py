@@ -1,14 +1,17 @@
 """Bounded extraction tests; all documents are synthetic and local."""
 import json
+import signal
 import subprocess
 import unittest
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import MagicMock, patch
 
 from scripts.hive_html_worker import _apply_resource_limits as _apply_html_resource_limits
 from scripts.hive_pdf_worker import _apply_resource_limits, _extract_pdf_body
 from scripts.hive_source_extract import (
     ExtractionRejected,
     MAX_PAGE_CHARS,
+    _terminate_worker_group,
     extract_source_text,
 )
 
@@ -128,6 +131,15 @@ class HiveSourceExtractionTests(unittest.TestCase):
         ):
             with self.assertRaisesRegex(ExtractionRejected, "isolated worker time limit"):
                 extract_source_text(b"%PDF-fake", "application/pdf")
+
+    def test_worker_timeout_terminates_whole_process_group(self):
+        timeout = subprocess.TimeoutExpired("html-worker", 6.5)
+        timeout.process = SimpleNamespace(pid=4242)
+        killpg = MagicMock()
+        fake_os = SimpleNamespace(name="posix", killpg=killpg)
+        with patch("scripts.hive_source_extract.os", fake_os):
+            _terminate_worker_group(timeout)
+        killpg.assert_called_once_with(4242, getattr(signal, "SIGKILL", 9))
 
     def test_pdf_worker_nonzero_exit_is_fail_closed(self):
         completed = subprocess.CompletedProcess(

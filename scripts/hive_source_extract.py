@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,25 @@ DROP_HTML_TAGS = ("script", "style", "template", "noscript", "svg", "canvas", "i
 
 class ExtractionRejected(ValueError):
     """Raised when a source document cannot be safely extracted within bounds."""
+
+
+def _terminate_worker_group(exc: subprocess.TimeoutExpired) -> None:
+    """Kill the isolated worker's whole process group after a timeout.
+
+    Workers start in their own session, so the worker pid is also the process
+    group id. ``subprocess.run`` kills the leader on timeout; this closes the
+    remaining gap by terminating any descendants left in that group.
+    """
+    if os.name != "posix":
+        return
+    process = getattr(exc, "process", None)
+    pid = getattr(process, "pid", None)
+    if not isinstance(pid, int) or pid <= 0:
+        return
+    try:
+        os.killpg(pid, getattr(signal, "SIGKILL", 9))
+    except (ProcessLookupError, PermissionError, OSError):
+        return
 
 
 @dataclass(frozen=True)
@@ -105,6 +125,7 @@ def extract_source_text(
                 start_new_session=True,
             )
         except subprocess.TimeoutExpired as exc:
+            _terminate_worker_group(exc)
             raise ExtractionRejected("HTML parsing exceeded the isolated worker time limit") from exc
         except OSError as exc:
             raise ExtractionRejected("isolated HTML worker could not be started") from exc
@@ -148,6 +169,7 @@ def extract_source_text(
                 start_new_session=True,
             )
         except subprocess.TimeoutExpired as exc:
+            _terminate_worker_group(exc)
             raise ExtractionRejected("PDF parsing exceeded the isolated worker time limit") from exc
         except OSError as exc:
             raise ExtractionRejected("isolated PDF worker could not be started") from exc
