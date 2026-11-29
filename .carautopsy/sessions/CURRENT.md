@@ -1,13 +1,13 @@
 # Current Project Session
 
-**Latest full handover:** `.carautopsy/sessions/CARAUTOPSY-SESSION-OPENCODE-20261129-1400-001.md`
+**Latest full handover:** `.carautopsy/sessions/CARAUTOPSY-SESSION-OPENCODE-20261129-1905-001.md`
 
 **Repository:** CarAutopsy/carautopsy  
-**Commit SHA:** `fbf81834b34e527da953272ac34f7c75dfe2d2e7`  
-**Branch:** `feat/final-acceptance-51-54`  
-**Open PRs:** pending final acceptance PR  
-**Active task:** `final-acceptance-51-54`  
+**Commit SHA:** `34ec9c50802e7581efef6ae071f816786e07d34d`  
+**Branch:** `main`  
+**Open PRs:** []  
+**Active task:** `pr-179-merge-and-staging-execution`  
 **Status:** COMPLETE  
-**Next action:** Owner review/source authorization for #37; runtime proof and audit for #114.  
-**Owner GO required:** false  
-**Note:** Technical acceptance, Phase 4 offline evidence and disarmed acquisition gate are in the linked handover.
+**Next action:** Owner supplies substantiated model years for the 10 remaining evidence-bearing staged records and authorizes controlled research for the 36 quarantined records; no retrieval or promotion is active.  
+**Owner GO required:** true  
+**Note:** Handover and local staging evidence are uncommitted at handover time; no direct push to main.
