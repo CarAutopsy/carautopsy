@@ -63,16 +63,16 @@
 
 ## Required owner review and AI cross-review
 
-This is a one-person, zero-budget project. No paid external auditor is required. The project owner performs and records the human review. The five AI services already used by the project provide supplementary cross-review; they do not replace the owner's judgment.
+This is a one-person, zero-budget project. No paid external auditor is required. The project owner performs and records the human review. The designated independent cross-review services already used by the project provide supplementary cross-review; they do not replace the owner's judgment.
 
 For #37, record each AI service's findings, disagreements, unresolved risks, and residual limitations alongside the owner's review of the exact audited SHA. Retain the technical acceptance requirements: fail-closed policy, DNS-pinned HTTPS, bounded extraction, evidence traceability, deterministic candidate gate, two independent vendor PASS verdicts, and no retry/restart bypass.
 
-For #47, the owner audits the exact PR #43 merged target and records verdict, findings, exact SHA, the five AI cross-reviews, and the required no-live-activity/scope limitations.
+For #47, the owner audits the exact PR #43 merged target and records verdict, findings, exact SHA, the designated independent cross-reviews, and the required no-live-activity/scope limitations.
 
 ## Remaining acceptance work
 
 1. Complete and record the owner human audit for #47 against the exact commit specified in that issue.
-2. Complete and record the owner security review for #37 against the integrated retrieval/orchestration code. Record cross-review from all five AI services, material disagreements, unresolved risks, and residual limitations.
+2. Complete and record the owner security review for #37 against the integrated retrieval/orchestration code. Record cross-review from all designated independent cross-review services, material disagreements, unresolved risks, and residual limitations.
 3. Have the owner review each proposed exact OEM/official hostname, exact URL, source relevance, and automated-access terms before any manifest entry is added.
 4. Resolve review findings and run exact-head CI/security validation.
 5. Only after all acceptance criteria are met, obtain explicit owner authorization before considering retrieval activation.
@@ -85,5 +85,5 @@ See [ROADMAP.md](ROADMAP.md), [NEXT_ACTIONS.md](NEXT_ACTIONS.md), and [HIVE_PIPE
 - Do not set `VERIFIED_RETRIEVAL_AVAILABLE = True` or remove the research pause as part of intermediate implementation PRs.
 - Do not use live source requests or paid provider calls in unit/CI tests.
 - Do not treat schema validity, quote presence, or HTTP 2xx as proof that a vehicle claim is true.
-- Preserve two independent vendor PASS verdicts for candidate acceptance; this vendor gate is distinct from the five-service AI cross-review used for security review.
+- Preserve two independent vendor PASS verdicts for candidate acceptance; this vendor gate is distinct from the designated independent cross-review used for security review.
 - AI review output is advisory evidence; the owner records the final human verdict.
