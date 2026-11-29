@@ -4,15 +4,15 @@ from __future__ import annotations
 
 import copy
 import math
+import unittest
 from datetime import UTC, datetime
 from decimal import Decimal
-
-import pytest
+from pathlib import Path
 
 from catalog_completeness import CompletenessError, score_catalog, score_record
 from tco_engine import calculate_tco, load_country_config
 
-ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
 T, D, I = load_country_config(ROOT)
 NOW = datetime(2026, 11, 29, tzinfo=UTC)
 
@@ -36,65 +36,70 @@ def vehicle(powertrain: str = "bev") -> dict:
     return base
 
 
-def test_component_sum_matches_total_within_rounding():
-    for powertrain in ("bev", "ice_petrol", "ice_diesel"):
-        result = calculate_tco(vehicle(powertrain), T, D, I, allow_draft=True)
-        components = sum(
-            result[key] for key in (
-                "nova_eur", "maintenance_5y_eur", "insurance_5y_eur",
-                "energy_5y_eur", "tyres_5y_eur", "inspection_5y_eur",
-            )
-        ) + result["motor_tax_monthly_eur"] * 12 * D["horizon_years_default"]
-        assert abs(result["total_5y_eur"] - components) <= 0.05
-        assert result["monthly_eur"] == round(
-            result["total_5y_eur"] / (D["horizon_years_default"] * 12), 2
+class TcoPrecisionTests(unittest.TestCase):
+    def test_component_sum_matches_total_within_rounding(self) -> None:
+        for powertrain in ("bev", "ice_petrol", "ice_diesel"):
+            with self.subTest(powertrain=powertrain):
+                result = calculate_tco(vehicle(powertrain), T, D, I, allow_draft=True)
+                components = sum(
+                    result[key] for key in (
+                        "nova_eur", "maintenance_5y_eur", "insurance_5y_eur",
+                        "energy_5y_eur", "tyres_5y_eur", "inspection_5y_eur",
+                    )
+                ) + result["motor_tax_monthly_eur"] * 12 * D["horizon_years_default"]
+                self.assertLessEqual(abs(result["total_5y_eur"] - components), 0.05)
+                self.assertEqual(
+                    result["monthly_eur"],
+                    round(result["total_5y_eur"] / (D["horizon_years_default"] * 12), 2),
+                )
+
+    def test_independent_decimal_reference_for_bev_energy(self) -> None:
+        result = calculate_tco(vehicle("bev"), T, D, I, allow_draft=True)
+        expected = (
+            Decimal("180") / Decimal(1000)
+            * Decimal(D["annual_km_default"])
+            * Decimal(str(D["electricity"]["default_tariff_eur_kwh"]))
+            * Decimal(D["horizon_years_default"])
         )
+        self.assertLessEqual(abs(Decimal(str(result["energy_5y_eur"])) - expected), Decimal("0.01"))
+
+    def test_invalid_consumption_is_refused(self) -> None:
+        for bad in (0, -1, True, float("nan"), None, "180"):
+            with self.subTest(bad=bad):
+                broken = vehicle("bev")
+                broken["energy"]["consumption_wh_km"]["real_world"] = bad
+                with self.assertRaises(ValueError):
+                    calculate_tco(broken, T, D, I, allow_draft=True)
+
+    def test_calculation_is_deterministic_and_does_not_mutate_input(self) -> None:
+        original = vehicle("ice_petrol")
+        before = copy.deepcopy(original)
+        first = calculate_tco(original, T, D, I, allow_draft=True)
+        second = calculate_tco(original, T, D, I, allow_draft=True)
+        self.assertEqual(first, second)
+        self.assertEqual(original, before)
+        for value in first.values():
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                self.assertTrue(math.isfinite(value))
+
+    def test_completeness_scoring_is_bounded_and_freshness_aware(self) -> None:
+        record = vehicle("bev")
+        scored = score_record(record, now=NOW)
+        self.assertTrue(scored["complete"])
+        self.assertEqual(scored["freshness"], "CURRENT")
+        old = copy.deepcopy(record)
+        old["provenance"]["evidence_date"] = "2024-01-01"
+        self.assertEqual(score_record(old, now=NOW)["freshness"], "STALE")
+        missing = copy.deepcopy(record)
+        del missing["offers"]
+        self.assertEqual(score_record(missing, now=NOW)["missing_fields"], ["offers"])
+        report = score_catalog([record, old], now=NOW)
+        self.assertEqual(report["record_count"], 2)
+        self.assertEqual(report["freshness_counts"], {"CURRENT": 1, "STALE": 1})
+        self.assertEqual(report["activation"], "FORBIDDEN")
+        with self.assertRaises(CompletenessError):
+            score_catalog({"not": "a list"}, now=NOW)
 
 
-def test_independent_decimal_reference_for_bev_energy():
-    result = calculate_tco(vehicle("bev"), T, D, I, allow_draft=True)
-    expected = (
-        Decimal("180") / Decimal(1000)
-        * Decimal(D["annual_km_default"])
-        * Decimal(str(D["electricity"]["default_tariff_eur_kwh"]))
-        * Decimal(D["horizon_years_default"])
-    )
-    assert abs(Decimal(str(result["energy_5y_eur"])) - expected) <= Decimal("0.01")
-
-
-@pytest.mark.parametrize("bad", [0, -1, True, float("nan"), None, "180"])
-def test_invalid_consumption_is_refused(bad):
-    broken = vehicle("bev")
-    broken["energy"]["consumption_wh_km"]["real_world"] = bad
-    with pytest.raises(ValueError):
-        calculate_tco(broken, T, D, I, allow_draft=True)
-
-
-def test_calculation_is_deterministic_and_does_not_mutate_input():
-    original = vehicle("ice_petrol")
-    before = copy.deepcopy(original)
-    first = calculate_tco(original, T, D, I, allow_draft=True)
-    second = calculate_tco(original, T, D, I, allow_draft=True)
-    assert first == second
-    assert original == before
-    assert all(math.isfinite(value) for value in first.values() if isinstance(value, (int, float)))
-
-
-def test_completeness_scoring_is_bounded_and_freshness_aware():
-    record = vehicle("bev")
-    record["provenance"]["evidence_date"] = "2026-11-20"
-    scored = score_record(record, now=NOW)
-    assert scored["complete"] is True
-    assert scored["freshness"] == "CURRENT"
-    old = copy.deepcopy(record)
-    old["provenance"]["evidence_date"] = "2024-01-01"
-    assert score_record(old, now=NOW)["freshness"] == "STALE"
-    missing = copy.deepcopy(record)
-    del missing["offers"]
-    assert score_record(missing, now=NOW)["missing_fields"] == ["offers"]
-    report = score_catalog([record, old], now=NOW)
-    assert report["record_count"] == 2
-    assert report["freshness_counts"] == {"CURRENT": 1, "STALE": 1}
-    assert report["activation"] == "FORBIDDEN"
-    with pytest.raises(CompletenessError):
-        score_catalog({"not": "a list"}, now=NOW)
+if __name__ == "__main__":
+    unittest.main()
