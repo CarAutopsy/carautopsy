@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "category": "taxation_dossiers",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "countries": {
+    "AT": {
+      "status": "UNVERIFIED",
+      "tax_pack_status": "draft",
+      "rates_source": "country-packs/AT/taxes.yaml",
+      "sources": [
+        {
+          "id": "at-bmf-nova",
+          "url": "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html",
+          "evidence": "country-packs/AT/taxes.yaml",
+          "retrieved": "2026-11-10"
+        },
+        {
+          "id": "at-bmf-motorbez",
+          "url": "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html",
+          "evidence": "country-packs/AT/taxes.yaml",
+          "retrieved": "2026-11-10"
+        },
+        {
+          "id": "at-rules-v1",
+          "url": "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-befreiung.html",
+          "evidence": "docs/data-sources/statutory/at-rules-v1.json",
+          "retrieved": "2026-11-21"
+        }
+      ],
+      "publication_allowed": false,
+      "note": "Tax pack remains draft; audit F-004/F-005 requires official-source verification."
+    },
+    "DE": {
+      "status": "UNPROVISIONED",
+      "tax_pack_status": "ABSENT",
+      "rates_source": "UNKNOWN",
+      "sources": [],
+      "publication_allowed": false,
+      "note": "No German statutory tax source URL is committed; KBA PDFs in tasks/failed.json are rejected evidence."
+    },
+    "CH": {
+      "status": "UNPROVISIONED",
+      "tax_pack_status": "ABSENT",
+      "rates_source": "UNKNOWN",
+      "sources": [],
+      "publication_allowed": false,
+      "note": "No Swiss statutory tax source URL is committed."
+    }
+  },
+  "evidence_sha256": "2b0c42f943f1d7a26ed1b137f2eb2ad87f77dbe3d8f7a54cfd2441b36702efb9"
+}

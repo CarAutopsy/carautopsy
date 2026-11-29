@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "category": "commercial_reuse_source_research",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "note": "All URLs copied from repository evidence only; none fetched or verified here. No source is approved for retrieval while approved_hosts is empty.",
+  "candidates": [
+    {
+      "source_id": "eea-co2-microdata",
+      "name": "EEA type-approval CO2 microdata",
+      "urls": [
+        "https://www.eea.europa.eu/data-and-maps/data/co2-cars-emission-20",
+        "https://co2cars.apps.eea.europa.eu/",
+        "https://sdi.eea.europa.eu/data/0a8985f6-af2d-44b7-ac88-a749da19a155"
+      ],
+      "evidence": "docs/data-sources/bulk-source-selection.md",
+      "licence": "CC_BY_4_0_RECORDED",
+      "status": "RESEARCH_CANDIDATE",
+      "caveat": "Attribution required; sampled 2018 data only; no price or fuel consumption; no approved host."
+    },
+    {
+      "source_id": "epa-doe-fuel-economy",
+      "name": "US EPA / DOE fuel economy bulk data",
+      "urls": [
+        "https://www.fueleconomy.gov/feg/epadata/vehicles.csv"
+      ],
+      "evidence": "docs/data-sources/bulk-source-selection.md",
+      "licence": "PUBLIC_DOMAIN_CLAIM_UNCONFIRMED",
+      "status": "RESEARCH_CANDIDATE",
+      "caveat": "US market only; confirm attribution before commercial reuse."
+    },
+    {
+      "source_id": "eea-discodata",
+      "name": "EEA CO2 viewer / discodata",
+      "urls": [
+        "https://discodata.eea.europa.eu/"
+      ],
+      "evidence": "docs/data-sources/bulk-source-selection.md",
+      "licence": "CC_BY_4_0_RECORDED",
+      "status": "RESEARCH_CANDIDATE",
+      "caveat": "Aggregated statistics; no stable documented variant-level bulk endpoint."
+    },
+    {
+      "source_id": "opendatasoft-registries",
+      "name": "OpenDataSoft car registries",
+      "urls": [
+        "https://data.opendatasoft.com/"
+      ],
+      "evidence": "docs/data-sources/bulk-source-selection.md",
+      "licence": "UNKNOWN",
+      "status": "RESEARCH_CANDIDATE",
+      "caveat": "Per-dataset licence unknown; registrations only."
+    },
+    {
+      "source_id": "oem-press-pages",
+      "name": "Official manufacturer press/spec pages",
+      "urls": [
+        "https://www.tesla.com/press"
+      ],
+      "evidence": "catalog/sources.yaml",
+      "licence": "PROPRIETARY",
+      "status": "REJECTED_FOR_BULK_REUSE",
+      "caveat": "No stable bulk licence; official classification is not verification of reuse terms."
+    },
+    {
+      "source_id": "ev-database",
+      "name": "EV Database",
+      "urls": [
+        "https://ev-database.org/"
+      ],
+      "evidence": "data/sources/registry.json",
+      "licence": "UNKNOWN",
+      "status": "REFERENCE_ONLY_PROHIBITED_AUTOMATION",
+      "caveat": "Manual reference only; prohibited source for automation; approximate prices."
+    },
+    {
+      "source_id": "oneauto-api",
+      "name": "One Auto API",
+      "urls": [],
+      "evidence": "data/sources/registry.json",
+      "licence": "UNKNOWN",
+      "status": "ENABLED_PENDING_ADAPTER",
+      "caveat": "Secret-backed; no credential use; AT coverage unverified."
+    },
+    {
+      "source_id": "at-oem-price-pages",
+      "name": "Austrian OEM model/price pages",
+      "urls": [
+        "https://www.bydauto.at/",
+        "https://www.volkswagen.at/golf/golf"
+      ],
+      "evidence": "docs/research/pilot-gap-price-candidates.json",
+      "licence": "PROPRIETARY",
+      "status": "MANUAL_RESEARCH_ONLY",
+      "caveat": "Model-level list prices only; no automated retrieval; owner review required."
+    },
+    {
+      "source_id": "official-statistics",
+      "name": "Statistik Austria / Eurostat / BMF",
+      "urls": [
+        "https://www.statistik.at/",
+        "https://ec.europa.eu/eurostat/",
+        "https://www.bmf.gv.at/"
+      ],
+      "evidence": "docs/data-sources/price-source-plan.md",
+      "licence": "PUBLIC_WITH_ATTRIBUTION",
+      "status": "STATUTORY_CONTEXT_ONLY",
+      "caveat": "No variant-level MSRP."
+    },
+    {
+      "source_id": "listing-portals",
+      "name": "Public listing portals",
+      "urls": [
+        "https://www.autoscout24.at/",
+        "https://www.mobile.de/"
+      ],
+      "evidence": "docs/data-sources/price-source-plan.md",
+      "licence": "UNKNOWN",
+      "status": "REJECTED",
+      "caveat": "ToS prohibit scraping; asking price is not MSRP; mobile.de prohibited."
+    }
+  ],
+  "evidence_sha256": "36aaf21919a95a1ecb0854c20b99589d4d308c5ac064d37ee70d6b68d15a77d8"
+}
