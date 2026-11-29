@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "UNPROVISIONED",
+  "note": "Evidence-gated generation profiles. No reliability claim, maintenance interval or repair category is asserted without a primary source reference; unsupported values remain UNKNOWN.",
+  "allowed_fields": [
+    "known_reliability_issues",
+    "maintenance_intervals",
+    "common_repair_categories",
+    "ownership_considerations"
+  ],
+  "profiles": {}
+}
