@@ -96,12 +96,14 @@ const eur = (n: number | null | undefined) =>
     : `€${n.toLocaleString("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 const fuelLabel: Record<string, string> = {
-  BEV: "Electric", ELECTRIC: "Electric", PETROL: "Petrol", DIESEL: "Diesel",
-  HYBRID: "Hybrid", PLUG_IN_HYBRID: "Plug-in hybrid", UNKNOWN: "UNKNOWN",
+  BEV: "Electric", ELECTRIC: "Electric", ICE_PETROL: "Petrol", PETROL: "Petrol",
+  ICE_DIESEL: "Diesel", DIESEL: "Diesel", HYBRID: "Hybrid",
+  PLUG_IN_HYBRID: "Plug-in hybrid", UNKNOWN: "UNKNOWN",
 };
 
 function fuelOf(result: Result): string {
-  return result.fuel_type ?? fuelLabel[result.powertrain] ?? result.powertrain ?? "UNKNOWN";
+  const key = String(result.fuel_type ?? result.powertrain ?? "UNKNOWN").toUpperCase();
+  return fuelLabel[key] ?? key;
 }
 
 type Recalculated = Result & {
@@ -194,7 +196,9 @@ export default function Explorer({
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const ids = (params.get("v") ?? "").split(",").filter(Boolean);
-    if (ids.length) setSelected(ids.slice(0, 4));
+    if (ids.length) {
+      setSelected(ids.filter((id) => data.results.some((item) => item.variant_id === id)).slice(0, 4));
+    }
     const raw = params.get("a");
     if (raw) {
       try {
@@ -205,7 +209,7 @@ export default function Explorer({
       }
     }
     setReady(true);
-  }, []);
+  }, [data.results]);
 
   useEffect(() => {
     if (!ready) return;
@@ -237,15 +241,21 @@ export default function Explorer({
   );
   const chosen = selected.map((id) => byId.get(id)).filter((item): item is Recalculated => Boolean(item));
 
-  const options = (key: "make" | "model" | "generation" | "productionYear" | "powertrain" | "fuelType") => {
-    const values = data.results.map((item) => {
-      if (key === "fuelType") return fuelOf(item);
-      if (key === "productionYear") return String(item.production_year ?? "UNKNOWN");
-      if (key === "generation") return String(item.variant_name ?? "UNKNOWN");
-      return String(item[key] ?? "UNKNOWN");
-    });
-    return Array.from(new Set(values)).sort();
-  };
+  const filterOptions = useMemo(() => {
+    const keys = ["make", "model", "generation", "productionYear", "powertrain", "fuelType"] as const;
+    const result = {} as Record<(typeof keys)[number], string[]>;
+    for (const key of keys) {
+      const values = data.results.map((item) => {
+        if (key === "fuelType") return fuelOf(item);
+        if (key === "productionYear") return String(item.production_year ?? "UNKNOWN");
+        if (key === "generation") return String(item.variant_name ?? "UNKNOWN");
+        return String(item[key] ?? "UNKNOWN");
+      });
+      result[key] = Array.from(new Set(values)).sort();
+    }
+    return result;
+  }, [data.results]);
+  const options = (key: keyof typeof filterOptions) => filterOptions[key];
 
   const toggle = (id: string) => {
     setSelected((prev) => prev.includes(id)
@@ -323,6 +333,31 @@ export default function Explorer({
       />
     </label>
   );
+
+  const downloadJsonReport = () => {
+    const report = {
+      schema_version: 1,
+      status: "LOCAL_EXPORT",
+      activation: "FORBIDDEN",
+      assumptions: assumption,
+      vehicles: chosen.map((item) => ({
+        variant_id: item.variant_id, make: item.make, model: item.model,
+        generation: item.variant_name, fuel_type: fuelOf(item), production_year: item.production_year,
+        purchase_eur: item.purchase_eur, depreciation_eur: item.depreciation_eur,
+        nova_eur: item.nova_eur, motor_tax_eur: item.motor_tax_monthly_eur * 12 * assumption.years,
+        energy_eur: item.energy_5y_eur, maintenance_eur: item.maintenance_5y_eur,
+        insurance_eur: item.insurance_5y_eur, tyres_inspection_eur: item.tyres_5y_eur + item.inspection_5y_eur,
+        total_eur: item.total_adjusted_eur, monthly_eur: item.monthly_adjusted_eur,
+        evidence: item.evidence,
+      })),
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "carautopsy-ownership-report.json";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <main className="min-h-screen bg-neutral-950 text-neutral-100 p-4 md:p-10">
@@ -446,12 +481,20 @@ export default function Explorer({
       <section id="compare" aria-labelledby="compare-heading">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <h2 id="compare-heading" className="text-xl font-semibold">Side-by-side comparison</h2>
-          <button
-            type="button" onClick={downloadReport} disabled={chosen.length === 0}
-            className="rounded border border-emerald-600 px-3 py-1 text-sm disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-          >
-            Download ownership-cost CSV
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button" onClick={downloadReport} disabled={chosen.length === 0}
+              className="rounded border border-emerald-600 px-3 py-1 text-sm disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            >
+              Download ownership-cost CSV
+            </button>
+            <button
+              type="button" onClick={downloadJsonReport} disabled={chosen.length === 0}
+              className="rounded border border-neutral-600 px-3 py-1 text-sm disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-neutral-400"
+            >
+              Download JSON report
+            </button>
+          </div>
         </div>
         {chosen.length === 0 ? (
           <p className="text-neutral-400">Select up to four vehicles above to compare.</p>
@@ -514,6 +557,89 @@ export default function Explorer({
             {eur(data.summary.ice_avg_monthly_eur)}/mo.
           </p>
         </div>
+      </section>
+      <section aria-labelledby="refinement-heading" className="mt-10 border border-neutral-800 rounded-lg p-4">
+        <h2 id="refinement-heading" className="text-xl font-semibold mb-3">Scenario and sensitivity planning</h2>
+        <div className="flex flex-wrap gap-2 mb-4">
+          {[-10, 0, 10].map((delta) => (
+            <button
+              key={delta}
+              type="button"
+              className="rounded border border-neutral-600 px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-400"
+              onClick={() => setAssumption((prev) => ({ ...prev, purchaseDeltaPct: delta }))}
+            >
+              Purchase price {delta > 0 ? "+" : ""}{delta}%
+            </button>
+          ))}
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div>
+            <h3 className="text-lg font-semibold mb-2">Depreciation sensitivity</h3>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <caption className="sr-only">Total cost by depreciation assumption</caption>
+                <thead><tr className="border-b border-neutral-700">
+                  <th scope="col" className="text-left p-1">Rate / yr</th>
+                  {chosen.map((item) => <th scope="col" key={item.variant_id} className="text-left p-1">{item.variant_id}</th>)}
+                </tr></thead>
+                <tbody>
+                  {[0, 5, 10, 15].map((rate) => (
+                    <tr key={rate} className="border-b border-neutral-800">
+                      <th scope="row" className="text-left p-1 font-normal text-neutral-400">{rate}%</th>
+                      {chosen.map((item) => {
+                        const extra = (item.list_price_eur ?? 0) * (1 + assumption.purchaseDeltaPct / 100) * (rate / 100) * assumption.years;
+                        const current = (item.list_price_eur ?? 0) * (1 + assumption.purchaseDeltaPct / 100) * (assumption.depreciationPctPerYear / 100) * assumption.years;
+                        return <td key={item.variant_id} className="p-1">{eur(item.total_adjusted_eur - current + extra)}</td>;
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold mb-2">Adjusted cost chart</h3>
+            {chosen.length === 0 ? <p className="text-sm text-neutral-400">Select vehicles to chart.</p> : (
+              <ul className="space-y-2">
+                {chosen.map((item) => {
+                  const width = Math.max(2, Math.round(item.total_adjusted_eur / Math.max(1, ...chosen.map((c) => c.total_adjusted_eur)) * 100));
+                  return <li key={item.variant_id}>
+                    <div className="flex justify-between text-xs"><span>{item.variant_id}</span><span>{eur(item.total_adjusted_eur)}</span></div>
+                    <div className="h-3 bg-neutral-800 rounded" role="img" aria-label={`${item.variant_id} adjusted cost`}>
+                      <div className="h-3 bg-emerald-500 rounded" style={{ width: `${width}%` }} />
+                    </div>
+                  </li>;
+                })}
+              </ul>
+            )}
+          </div>
+        </div>
+        <div className="mt-6">
+          <h3 className="text-lg font-semibold mb-2">Upcoming maintenance planning</h3>
+          {chosen.length === 0 ? <p className="text-sm text-neutral-400">Select vehicles to plan maintenance.</p> : (
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              {chosen.map((item) => {
+                const annualMaintenance = item.maintenance_5y_eur / Math.max(1, baseline.years);
+                const years = Array.from({ length: Math.min(5, assumption.years) }, (_, index) => index + 1);
+                return <li key={item.variant_id} className="border border-neutral-800 rounded p-3">
+                  <p className="font-semibold mb-1">{item.variant_id}</p>
+                  <ul className="space-y-1">
+                    {years.map((year) => {
+                      const replacements = Math.floor((year * assumption.annualKm) / baseline.tyreIntervalKm)
+                        - Math.floor(((year - 1) * assumption.annualKm) / baseline.tyreIntervalKm);
+                      return <li key={year} className="flex justify-between">
+                        <span>Year {year}</span>
+                        <span>{eur(annualMaintenance)}{replacements > 0 ? ` + tyres ${eur(baseline.tyreCost * replacements)}` : ""}</span>
+                      </li>;
+                    })}
+                  </ul>
+                  <p className="text-xs text-neutral-500 mt-2">Planning defaults only; vehicle-specific intervals UNKNOWN.</p>
+                </li>;
+              })}
+            </ul>
+          )}
+        </div>
+        <p className="text-xs text-neutral-500 mt-4">On small screens the comparison and sensitivity tables scroll horizontally; all controls remain reachable by keyboard.</p>
       </section>
     </main>
   );

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "category": "recall_and_reliability_evidence_contracts",
+  "status": "UNPROVISIONED",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "required_fields": [
+    "source_id",
+    "source_url",
+    "licence",
+    "retrieval_date",
+    "evidence_grade",
+    "claim_locator",
+    "verification_status"
+  ],
+  "sources": [
+    {
+      "source_id": "official_recall_database",
+      "source_url": "UNKNOWN",
+      "licence": "UNKNOWN",
+      "status": "UNVERIFIED",
+      "note": "No official recall database URL is committed; do not invent."
+    },
+    {
+      "source_id": "manufacturer_service_bulletins",
+      "source_url": "UNKNOWN",
+      "licence": "PROPRIETARY",
+      "status": "UNVERIFIED",
+      "note": "No reuse permission committed."
+    },
+    {
+      "source_id": "kba_coc_pdfs",
+      "source_url": "https://www.kba.de/SharedDocs/Downloads/DE/PT/CoC/2022/22-12345-67890.pdf",
+      "licence": "UNKNOWN",
+      "status": "REJECTED_EVIDENCE",
+      "evidence": "tasks/failed.json",
+      "note": "Found only in records with INDEPENDENT_AUDIT_FAILED; not authority."
+    }
+  ],
+  "note": "All model reliability, recall and repair claims remain UNKNOWN until a primary source passes the evidence contract. No ingestion or activation authorized.",
+  "evidence_sha256": "f87bee41be6a0b0ef3b966ecf41127e756803f35b42b79ceac485541f8540849"
+}
