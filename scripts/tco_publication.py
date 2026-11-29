@@ -9,8 +9,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import tempfile
+from collections.abc import Mapping
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Any
 
 
@@ -24,6 +28,9 @@ ATTESTATION_BINDING_FIELDS = (
     "engine_version",
 )
 MAX_PACK_FILES = 200
+EXPECTED_REPOSITORY = "CarAutopsy/carautopsy"
+TRUSTED_RUN_HOSTS = frozenset({"github.com"})
+_STATUS_CODES = frozenset({" ", "M", "A", "D", "?", "!"})
 PACK_RULE_EXTENSIONS = frozenset({".yaml", ".yml", ".json"})
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 _SHA1 = re.compile(r"[0-9a-f]{40}\Z")
@@ -97,19 +104,44 @@ def country_pack_digest(root: Path, country: str = "AT") -> str:
     return hasher.hexdigest()
 
 
-def build_run_url(server: Any, repository: Any, run_id: Any) -> str | None:
-    """Build exact run evidence from standard GitHub Actions values (pure)."""
-    if not isinstance(server, str) or not server.startswith("https://"):
+def build_run_url(
+    server: Any, repository: Any, run_id: Any, *, expected_repository: str | None = None,
+) -> str | None:
+    """Build exact run evidence from trusted GitHub Actions values (pure)."""
+    if not isinstance(server, str):
         return None
-    if not isinstance(repository, str) or re.fullmatch(
-        r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository
-    ) is None:
+    try:
+        parsed = urlsplit(server)
+        port = parsed.port
+    except ValueError:
         return None
-    if any(part in {".", ".."} for part in repository.split("/")):
+    if parsed.scheme != "https" or parsed.hostname not in TRUSTED_RUN_HOSTS:
         return None
-    if not isinstance(run_id, str) or not run_id.isdigit():
+    if parsed.netloc.rstrip() != (parsed.hostname or "") and port is None:
         return None
-    return f"{server.rstrip('/')}/{repository}/actions/runs/{run_id}"
+    if (
+        parsed.username is not None or parsed.password is not None
+        or port is not None or parsed.path not in {"", "/"}
+        or parsed.query or parsed.fragment
+    ):
+        return None
+    if not isinstance(repository, str) or repository.count("/") != 1:
+        return None
+    owner, name = repository.split("/")
+    if any(
+        re.fullmatch(r"[A-Za-z0-9_.-]+", part) is None or part in {".", ".."}
+        for part in (owner, name)
+    ):
+        return None
+    expected = expected_repository if expected_repository is not None else EXPECTED_REPOSITORY
+    if repository.casefold() != expected.casefold():
+        return None
+    if (
+        not isinstance(run_id, str) or not run_id or len(run_id) > 20
+        or any(char not in "0123456789" for char in run_id)
+    ):
+        return None
+    return f"https://{parsed.hostname}/{owner}/{name}/actions/runs/{run_id}"
 
 
 def build_attestation(
@@ -168,18 +200,29 @@ def parse_status_paths(status_output: str) -> list[str]:
         raise PublicationBlocked("git status output must be text")
     paths: list[str] = []
     for line in status_output.splitlines():
-        if len(line) < 4:
-            continue
+        if len(line) < 4 or line[2] != " ":
+            raise PublicationBlocked("malformed git status line")
+        codes = line[:2]
+        if "R" in codes or "C" in codes:
+            raise PublicationBlocked("rename or copy blocks publication")
+        if "T" in codes:
+            raise PublicationBlocked("type change blocks publication")
+        if any(code not in _STATUS_CODES for code in codes):
+            raise PublicationBlocked("unrecognized git status code")
         raw = line[3:]
-        if " -> " in raw:
-            raw = raw.split(" -> ", 1)[1]
         if raw.startswith('"') and raw.endswith('"'):
             try:
                 raw = json.loads(raw)
             except (ValueError, TypeError) as exc:
                 raise PublicationBlocked("could not decode a quoted git status path") from exc
-        if not isinstance(raw, str) or not raw:
+        if not isinstance(raw, str) or not raw or " -> " in raw:
             raise PublicationBlocked("git status produced an invalid path")
+        if (
+            any(ord(char) < 32 or char == "\x7f" for char in raw)
+            or "\\" in raw or raw.startswith("/") or raw.endswith("/")
+            or any(part in {"", ".", ".."} for part in raw.split("/"))
+        ):
+            raise PublicationBlocked("unsafe publication path")
         paths.append(raw)
     return paths
 
@@ -189,6 +232,12 @@ def assert_only_publication_paths_changed(
 ) -> list[str]:
     """Reject any working-tree change outside the explicit publication allow-list."""
     changed = parse_status_paths(status_output)
+    for path in allowed:
+        if (
+            not isinstance(path, str) or path.startswith("/") or "\\" in path
+            or any(part in {"", ".", ".."} for part in path.split("/"))
+        ):
+            raise PublicationBlocked("publication allow-list contains an unsafe path")
     unrelated = sorted({path for path in changed if path not in allowed})
     if unrelated:
         raise PublicationBlocked(
@@ -203,6 +252,7 @@ def assert_publication_gate(
     status_output: str,
     attestation: dict[str, Any],
     expected_attestation: dict[str, Any],
+    artifact_body: Mapping[str, Any] | None = None,
 ) -> list[str]:
     """Fail closed before any write when failures, stray files or drift exist."""
     if not isinstance(audit_failures, int) or isinstance(audit_failures, bool) or audit_failures < 0:
@@ -211,7 +261,70 @@ def assert_publication_gate(
         raise PublicationBlocked("audit failures prevent publication")
     changed = assert_only_publication_paths_changed(status_output)
     assert_attestation({"attestation": attestation}, expected_attestation)
+    if artifact_body is not None:
+        if not isinstance(artifact_body, Mapping):
+            raise PublicationBlocked("published artifact body must be an object")
+        body = {key: value for key, value in artifact_body.items() if key != "attestation"}
+        recomputed = hashlib.sha256(canonical_bytes(stable_payload(body))).hexdigest()
+        if recomputed != expected_attestation.get("payload_sha256"):
+            raise PublicationBlocked("published payload digest does not match inputs")
     return changed
+
+
+def assert_publication_target_safe(path: Path, *, root: Path, allowed: str = PUBLICATION_PATH) -> None:
+    """Refuse symlinks, directories and paths outside the exact publication target."""
+    expected = Path(root) / allowed
+    if path.is_symlink() or not allowed or allowed.startswith("/") or "\\" in allowed:
+        raise PublicationBlocked("publication target is a symlink or unsafe path")
+    for parent in [path, *path.parents]:
+        if parent == Path(root):
+            break
+        if parent.is_symlink():
+            raise PublicationBlocked("publication target traverses a symlink")
+    if path.exists():
+        if not path.is_file():
+            raise PublicationBlocked("publication target is not a regular file")
+        try:
+            if path.stat().st_nlink != 1:
+                raise PublicationBlocked("publication target is hard-linked")
+        except OSError as exc:
+            raise PublicationBlocked("publication target cannot be inspected") from exc
+    try:
+        if path.resolve() != expected.resolve():
+            raise PublicationBlocked("publication target resolves outside the allow-list")
+    except (OSError, RuntimeError) as exc:
+        raise PublicationBlocked("publication target cannot be resolved") from exc
+
+
+def atomic_write_publication(path: Path, *, root: Path, content: str,
+                             allowed: str = PUBLICATION_PATH) -> None:
+    """Replace the publication atomically; never write through an existing path."""
+    assert_publication_target_safe(path, root=root, allowed=allowed)
+    descriptor = -1
+    temporary: Path | None = None
+    try:
+        descriptor, temporary_name = tempfile.mkstemp(
+            prefix=".clockwork-publication-", dir=str(path.parent)
+        )
+        temporary = Path(temporary_name)
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as handle:
+            descriptor = -1
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        assert_publication_target_safe(path, root=root, allowed=allowed)
+        os.replace(temporary, path)
+        temporary = None
+    except OSError as exc:
+        raise PublicationBlocked("atomic publication write failed") from exc
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
+        if temporary is not None:
+            try:
+                temporary.unlink()
+            except OSError:
+                pass
 
 
 def is_duplicate_publication(existing: Any, attestation: dict[str, Any]) -> bool:
@@ -232,7 +345,13 @@ def is_duplicate_publication(existing: Any, attestation: dict[str, Any]) -> bool
     )
 
 
-def publication_needs_refresh(existing: Any, payload: dict[str, Any], attestation: dict[str, Any]) -> bool:
+def publication_needs_refresh(
+    existing: Any,
+    payload: dict[str, Any],
+    attestation: dict[str, Any],
+    *,
+    now: Any = None,
+) -> bool:
     """Decide whether the local artifact must be rewritten (no git write).
 
     HEAD SHA and run URL are run-specific evidence, not input bindings: they
@@ -247,7 +366,7 @@ def publication_needs_refresh(existing: Any, payload: dict[str, Any], attestatio
         not isinstance(actual, dict)
         or any(actual.get(field) != attestation.get(field) for field in ATTESTATION_BINDING_FIELDS)
     )
-    return binding_changed or not publication_artifact_is_current(existing, payload)
+    return binding_changed or not publication_artifact_is_current(existing, payload, now=now)
 
 
 def classify_publication_response(response: Any) -> str:
