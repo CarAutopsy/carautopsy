@@ -23,9 +23,10 @@ class PublisherError(ValueError):
 
 
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+_SHA1 = re.compile(r"[0-9a-f]{40}\Z")
 _BRANCH = re.compile(r"eng/eng-[a-z0-9][a-z0-9-]{1,63}\Z")
 _DIGEST_MARKER = re.compile(r"proposal_digest:\s*([0-9a-f]{64})")
-_DIGEST_MARKER_LINE = re.compile(r"(?m)^proposal_digest:\s*[0-9a-f]{64}\s*$")
+_DIGEST_MARKER_LINE = re.compile(r"(?m)^proposal_digest:\s*([0-9a-f]{64})\s*$")
 MAX_TITLE_CHARS = 200
 MAX_BODY_CHARS = 4_000
 MAX_EXCERPT_CHARS = 2_000
@@ -165,9 +166,11 @@ def build_draft_pr_proposal(
         "owner_approved": owner_approved,
         "mode": "proposal-only",
     }
+    marker_bytes = len(f"\nproposal_digest: {'0' * 64}\n")
+    final_body = body[:MAX_BODY_CHARS - marker_bytes]
+    proposal["body"] = final_body
     proposal["proposal_digest"] = proposal_digest(proposal)
-    marker = f"\nproposal_digest: {proposal['proposal_digest']}\n"
-    proposal["body"] = (body[:MAX_BODY_CHARS - len(marker)] + marker)[:MAX_BODY_CHARS]
+    proposal["body"] = f"{final_body}\nproposal_digest: {proposal['proposal_digest']}\n"
     verify_proposal_digest(proposal)
     return proposal
 
@@ -182,20 +185,38 @@ def _matching_prs(proposal: dict[str, Any], open_prs: Any) -> list[dict[str, Any
 
 
 def _pr_digest(pr: dict[str, Any]) -> str | None:
-    declared = pr.get("proposal_digest")
-    if isinstance(declared, str) and _SHA256.fullmatch(declared):
-        return declared
+    """Require exactly one canonical body marker, consistent with PR metadata."""
     body = pr.get("body")
     if not isinstance(body, str):
-        return None
-    matches = _DIGEST_MARKER.findall(body)
-    if len(matches) > 1:
+        raise PublisherError("matching PR has no verifiable body")
+    canonical = _DIGEST_MARKER_LINE.findall(body)
+    any_marker = _DIGEST_MARKER.findall(body)
+    if len(any_marker) != len(canonical):
+        raise PublisherError("non-canonical proposal digest marker in PR body")
+    if len(canonical) > 1:
         raise PublisherError("ambiguous proposal digest markers in PR body")
-    return matches[0] if matches else None
+    if not canonical:
+        raise PublisherError("matching PR has no canonical proposal digest marker")
+    declared = pr.get("proposal_digest")
+    if declared is not None and (
+        not isinstance(declared, str) or _SHA256.fullmatch(declared) is None
+        or declared != canonical[0]
+    ):
+        raise PublisherError("conflicting proposal digest metadata in PR")
+    return canonical[0]
 
 
-def reconcile_draft_pr(proposal: dict[str, Any], open_prs: Any) -> dict[str, Any]:
-    """Reconcile a proposal against supplied PR metadata; never fetches GitHub."""
+def reconcile_draft_pr(
+    proposal: dict[str, Any], open_prs: Any, *,
+    expected_repository: str | None = None,
+    expected_head_sha: str | None = None,
+) -> dict[str, Any]:
+    """Reconcile a proposal against supplied PR metadata; never fetches GitHub.
+
+    Digest equality alone is not authenticated PR identity. Future actuation must
+    pass ``expected_repository`` and ``expected_head_sha`` from a trusted adapter;
+    when supplied, a mismatch fails closed.
+    """
     verify_proposal_digest(proposal)
     if proposal.get("draft") is not True or proposal.get("draft_pr_created") is not False:
         raise PublisherError("proposal must remain an uncreated draft")
@@ -218,6 +239,16 @@ def reconcile_draft_pr(proposal: dict[str, Any], open_prs: Any) -> dict[str, Any
             raise PublisherError("matching PR does not target main")
         if pr.get("isDraft") is not True:
             raise PublisherError("matching PR is not a draft")
+        if expected_repository is not None:
+            observed_repo = pr.get("repository") or pr.get("headRepo") or pr.get("repo")
+            if not isinstance(observed_repo, str) or observed_repo.casefold() != expected_repository.casefold():
+                raise PublisherError("matching PR repository identity mismatch")
+        if expected_head_sha is not None:
+            observed_head = pr.get("headRefOid") or pr.get("head_sha")
+            if not isinstance(observed_head, str) or _SHA1.fullmatch(observed_head) is None:
+                raise PublisherError("matching PR has no verified head SHA")
+            if observed_head.casefold() != expected_head_sha.casefold():
+                raise PublisherError("matching PR head SHA mismatch")
         observed = _pr_digest(pr)
         if observed is None or _SHA256.fullmatch(observed) is None:
             raise PublisherError("matching PR has no verifiable proposal digest")
@@ -233,6 +264,8 @@ def reconcile_draft_pr(proposal: dict[str, Any], open_prs: Any) -> dict[str, Any
         "branch": proposal["branch"],
         "proposal_digest": proposal["proposal_digest"],
         "matched_pr_number": matched_number,
+        "identity_verified": bool(expected_repository and expected_head_sha),
+        "digest_equality_only": not bool(expected_repository and expected_head_sha),
         "draft_pr_created": False,
         "execution_enabled": False,
         "direct_main_push": False,

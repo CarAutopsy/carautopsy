@@ -315,3 +315,68 @@ class ProposalRoundTripAndInjectionTests(unittest.TestCase):
         updated = dict(proposal, title="different title")
         updated["proposal_digest"] = proposal_digest(updated)
         self.assertEqual(reconcile_draft_pr(updated, [pr])["status"], "needs_update_proposal")
+
+
+class ReconciliationIdentityTests(unittest.TestCase):
+    """Regressions for the GPT follow-up on head e9f1a5d."""
+
+    def setUp(self):
+        self.proposal = make_proposal()
+        self.pr = {"number": 7, "headRefName": self.proposal["branch"],
+                   "baseRefName": "main", "isDraft": True,
+                   "body": self.proposal["body"]}
+
+    def test_conflicting_metadata_is_rejected(self):
+        bad = dict(self.pr, proposal_digest="1" * 64)
+        with self.assertRaisesRegex(PublisherError, "conflicting"):
+            reconcile_draft_pr(self.proposal, [bad])
+
+    def test_multiple_and_inline_markers_are_rejected(self):
+        extra = dict(self.pr, body=self.pr["body"] + f"\nproposal_digest: {'1' * 64}\n")
+        with self.assertRaisesRegex(PublisherError, "ambiguous"):
+            reconcile_draft_pr(self.proposal, [extra])
+        inline = dict(self.pr, body=self.pr["body"].replace(
+            "proposal_digest:", "notes proposal_digest:"))
+        with self.assertRaisesRegex(PublisherError, "non-canonical"):
+            reconcile_draft_pr(self.proposal, [inline])
+
+    def test_missing_canonical_marker_is_rejected(self):
+        no_marker = dict(self.pr, body="notes only")
+        with self.assertRaisesRegex(PublisherError, "no canonical"):
+            reconcile_draft_pr(self.proposal, [no_marker])
+
+    def test_identity_verification_is_explicit(self):
+        result = reconcile_draft_pr(self.proposal, [self.pr])
+        self.assertFalse(result["identity_verified"])
+        self.assertTrue(result["digest_equality_only"])
+        self.assertFalse(result["draft_pr_created"])
+        verified = dict(self.pr, repository="CarAutopsy/carautopsy", headRefOid="c" * 40)
+        result = reconcile_draft_pr(
+            self.proposal, [verified],
+            expected_repository="CarAutopsy/carautopsy", expected_head_sha="c" * 40,
+        )
+        self.assertTrue(result["identity_verified"])
+        self.assertFalse(result["digest_equality_only"])
+        for bad in (
+            dict(verified, repository="Other/repo"),
+            dict(verified, headRefOid="d" * 40),
+            dict(verified, repository=None),
+        ):
+            with self.subTest(pr=bad):
+                with self.assertRaises(PublisherError):
+                    reconcile_draft_pr(
+                        self.proposal, [bad],
+                        expected_repository="CarAutopsy/carautopsy", expected_head_sha="c" * 40,
+                    )
+
+    def test_long_criteria_digest_is_computed_after_normalization(self):
+        from engineering_publisher import MAX_BODY_CHARS, verify_proposal_digest
+
+        contract = dict(BASE, acceptance_criteria=["x" * 200] * 50)
+        proposal = build_draft_pr_proposal(
+            contract, valid_artifact(), valid_quorum(valid_artifact())
+        )
+        self.assertLessEqual(len(proposal["body"]), MAX_BODY_CHARS)
+        verify_proposal_digest(proposal)
+        self.assertIn(f"proposal_digest: {proposal['proposal_digest']}", proposal["body"])
+        self.assertEqual(proposal["body"].count("proposal_digest:"), 1)
