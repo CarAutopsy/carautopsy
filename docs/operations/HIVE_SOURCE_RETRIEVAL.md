@@ -27,7 +27,7 @@
 
 A successful HTTP response is recorded as `retrieved_unverified`. This means only that bytes were fetched from an allowed endpoint. It does not establish that the source supports any candidate claim. The returned response body is transient; `safe_record()` excludes it from durable diagnostics. Diagnostic URLs retain only the scheme, hostname, and optional port. Credentials, every non-root path, query string (including parameter names), and fragment are omitted or redacted because resource paths may contain VINs, serial numbers, document IDs, or account-specific tokens. Candidate provenance and claim-level support must still pass the deterministic candidate gate and two independent vendor audits.
 
-The deterministic claim-evidence gate proves that each required claim is bound to a quote and locator present in the supplied source text. It does **not** independently prove that the quote is semantically relevant or factually supports the claim. The two independent vendor auditors assess candidate-level semantic support; the owner-led security review and five-service AI cross-review assess the retrieval system's security and residual risks. These review layers serve different purposes.
+The deterministic claim-evidence gate proves that each required claim is bound to a quote and locator present in the supplied source text. It does **not** independently prove that the quote is semantically relevant or factually supports the claim. The two independent vendor auditors assess candidate-level semantic support; the owner-led security review and designated independent cross-review assess the retrieval system's security and residual risks. These review layers serve different purposes.
 
 ## Integrated but disabled
 
@@ -40,7 +40,7 @@ The following components are wired into the research-only path in `scripts/auton
 - `scripts/hive_candidate.py` and `scripts/hive_prompts.py`: schema, reserved identity, evidence, claim-quote/locator, prompt-injection-boundary, and exact verdict validation.
 - `scripts/hive_orchestration.py`: preflight and cache evidence before proposal checkout/state overlay; require two independent auditor vendors to return exact standalone PASS tokens.
 
-The production path remains unreachable because `VERIFIED_RETRIEVAL_AVAILABLE = False` and the research pause remains active. The owner-approved source manifest is empty. Do not enable paid research or live retrieval until the owner review, five-service AI cross-review, source review, exact-head validation, and explicit owner authorization are complete.
+The production path remains unreachable because `VERIFIED_RETRIEVAL_AVAILABLE = False` and the research pause remains active. The owner-approved source manifest is empty. Do not enable paid research or live retrieval until the owner review, designated independent cross-review, source review, exact-head validation, and explicit owner authorization are complete.
 
 ## Tests and limits
 
