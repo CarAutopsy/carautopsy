@@ -96,11 +96,11 @@ def map_record(row: dict[str, str]) -> dict[str, Any]:
     model = row.get("Mk") or row.get("MMS") or "unknown"
     variant = row.get("Ve") or row.get("Va") or row.get("T") or "variant"
     power_kw = _number(row.get("ep (KW)", ""))
-    mass_kg = _number(row.get("m (kg)", ""))
+    mass_in_running_order_kg = _number(row.get("m (kg)", ""))
     co2 = _number(row.get("Ewltp (g/km)", ""))
     co2_legacy = _number(row.get("Enedc (g/km)", ""))
     electric_wh_km = _number(row.get("z (Wh/km)", ""))
-    own_weight = _number(row.get("Mt", ""))
+    test_mass_kg = _number(row.get("Mt", ""))
 
     identity: dict[str, Any] = {
         "make": make.strip(),
@@ -126,11 +126,18 @@ def map_record(row: dict[str, str]) -> dict[str, Any]:
         },
     }
 
+    # EEA "m (kg)" is the mass in running order and "Mt" is the WLTP test mass.
+    # Neither is the technically permissible maximum laden mass, and neither is
+    # the registration Eigengewicht, so both map to fields that say what they
+    # are. max_permissible_mass_kg stays absent because this source has no such
+    # column, and own_weight_kg stays absent because deriving it by subtracting
+    # a driver mass would fabricate a statutory motor-tax input. The readiness
+    # gate rejects on those gaps by design; owner decision 2026-11-30.
     dimensions: dict[str, Any] = {}
-    if mass_kg is not None:
-        dimensions["max_permissible_mass_kg"] = mass_kg
-    if own_weight is not None:
-        dimensions["own_weight_kg"] = own_weight
+    if mass_in_running_order_kg is not None:
+        dimensions["mass_in_running_order_kg"] = mass_in_running_order_kg
+    if test_mass_kg is not None:
+        dimensions["test_mass_kg"] = test_mass_kg
     if dimensions:
         result["dimensions"] = dimensions
 

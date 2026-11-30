@@ -1,0 +1,209 @@
+"""Build the owner-approval proposal for the EEA mass-mapping correction.
+
+Reads catalog/variants/ read-only and emits docs/research/
+eea-mass-correction-proposal-20261130.json. This script never writes to the
+catalog: the owner applies corrections in a separate batch PR.
+
+Background: the EEA CO2 microdata column "m (kg)" is the mass of the vehicle in
+running order and "Mt" is the WLTP test mass. Both were previously mapped into
+statutory registration fields, "m (kg)" into
+dimensions.max_permissible_mass_kg and "Mt" into dimensions.own_weight_kg. That
+inverted the mass relationship for every affected record and let rows pass the
+catalog gate on values the source never stated.
+
+Offline only: no network call, no provider call, no catalog write.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG_VARIANTS = ROOT / "catalog" / "variants"
+DEFAULT_OUT = ROOT / "docs" / "research" / "eea-mass-correction-proposal-20261130.json"
+
+PROPOSAL_ID = "eea-mass-correction-20261130"
+WORK_ORDER = "CA-QWEN-EEA-MASS-20261130"
+PREPARED_AT = "2026-11-30"
+SOURCE_ID = "eea-co2-mrv"
+SOURCE_URL = "https://www.eea.europa.eu/data-and-maps/data/co2-cars-emission-20"
+SOURCE_LICENSE = "CC BY 4.0"
+
+RUNNING_ORDER_COLUMN = "m (kg)"
+TEST_MASS_COLUMN = "Mt"
+
+FIELD_MAPPING: dict[str, Any] = {
+    "dimensions.mass_in_running_order_kg": {
+        "eea_column": RUNNING_ORDER_COLUMN,
+        "action": "populate",
+        "populate_from": "dimensions.max_permissible_mass_kg",
+        "reason": "EEA 'm (kg)' is the mass of the vehicle in running order.",
+    },
+    "dimensions.test_mass_kg": {
+        "eea_column": TEST_MASS_COLUMN,
+        "action": "populate",
+        "populate_from": "dimensions.own_weight_kg",
+        "reason": "EEA 'Mt' is the WLTP laboratory test mass, not a registration weight.",
+    },
+    "dimensions.max_permissible_mass_kg": {
+        "eea_column": None,
+        "action": "set_null",
+        "reason": "EEA microdata has no technically permissible maximum laden mass column. "
+                  "The value present today is the running-order mass and must not be kept.",
+    },
+    "dimensions.own_weight_kg": {
+        "eea_column": None,
+        "action": "set_null",
+        "reason": "Owner decision 2026-11-30: do not derive Eigengewicht by subtracting a "
+                  "driver mass from any EEA column. Left null until a registration-grade "
+                  "source supplies it.",
+    },
+}
+
+
+def _mass(record: dict[str, Any], field: str) -> float | None:
+    dimensions = record.get("dimensions")
+    if not isinstance(dimensions, dict):
+        return None
+    value = dimensions.get(field)
+    return None if value is None else float(value)
+
+
+def eea_record_id(record: dict[str, Any]) -> str | None:
+    """Resolve the EEA row ID without trusting the variant_id slug alone."""
+    source_fields = record.get("source_fields")
+    if isinstance(source_fields, dict) and source_fields.get("record_id"):
+        return str(source_fields["record_id"])
+    provenance = record.get("provenance")
+    if isinstance(provenance, dict):
+        for source in provenance.get("sources") or []:
+            if isinstance(source, dict) and source.get("record_id"):
+                return str(source["record_id"])
+    variant_id = str(record.get("variant_id", ""))
+    parts = variant_id.split("-")
+    if len(parts) >= 2 and parts[0] == "eea" and parts[1].isdigit():
+        return parts[1]
+    return None
+
+
+def collect_records(variants_dir: Path = CATALOG_VARIANTS) -> list[dict[str, Any]]:
+    """Build one proposal entry per affected catalog record, sorted for determinism."""
+    entries: list[dict[str, Any]] = []
+    for path in sorted(variants_dir.glob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        variant_id = record.get("variant_id")
+        if not isinstance(variant_id, str) or not variant_id.startswith("eea-"):
+            continue
+        old_max = _mass(record, "max_permissible_mass_kg")
+        old_own = _mass(record, "own_weight_kg")
+        if old_max is None and old_own is None:
+            continue
+        violation = (
+            old_max is not None and old_own is not None and old_max < old_own
+        )
+        proposed: dict[str, Any] = {
+            "mass_in_running_order_kg": old_max,
+            "test_mass_kg": old_own,
+            "max_permissible_mass_kg": None,
+            "own_weight_kg": None,
+        }
+        entries.append({
+            "variant_id": variant_id,
+            "catalog_path": str(path.relative_to(ROOT)).replace("\\", "/"),
+            "eea_record_id": eea_record_id(record),
+            "source_id": SOURCE_ID,
+            "old_values": {
+                "dimensions.max_permissible_mass_kg": old_max,
+                "dimensions.own_weight_kg": old_own,
+            },
+            "proposed_values": {
+                f"dimensions.{key}": value for key, value in sorted(proposed.items())
+            },
+            "source_columns": {
+                "dimensions.mass_in_running_order_kg": RUNNING_ORDER_COLUMN,
+                "dimensions.test_mass_kg": TEST_MASS_COLUMN,
+                "dimensions.max_permissible_mass_kg": None,
+                "dimensions.own_weight_kg": None,
+            },
+            "invariant_violated": violation,
+            "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
+            "inversion_kg": None if not violation else round(old_own - old_max, 3),
+            "action": "replace_dimensions",
+        })
+    return entries
+
+
+def build_proposal(variants_dir: Path = CATALOG_VARIANTS) -> dict[str, Any]:
+    entries = collect_records(variants_dir)
+    missing_id = sorted(e["variant_id"] for e in entries if not e["eea_record_id"])
+    if missing_id:
+        raise ValueError(f"records without a resolvable EEA row ID: {missing_id}")
+    return {
+        "proposal_id": PROPOSAL_ID,
+        "work_order": WORK_ORDER,
+        "prepared_at": PREPARED_AT,
+        "status": "PROPOSED_AWAITING_OWNER_APPROVAL",
+        "catalog_written": False,
+        "requires_owner_approval": True,
+        "network_calls": 0,
+        "source": {
+            "source_id": SOURCE_ID,
+            "url": SOURCE_URL,
+            "license": SOURCE_LICENSE,
+            "columns_used": [RUNNING_ORDER_COLUMN, TEST_MASS_COLUMN],
+        },
+        "finding": "EEA 'm (kg)' (mass in running order) was mapped to "
+                   "dimensions.max_permissible_mass_kg and 'Mt' (WLTP test mass) to "
+                   "dimensions.own_weight_kg, inverting the mass relationship and making "
+                   "affected variants pass the catalog gate on values the source never stated.",
+        "field_mapping": FIELD_MAPPING,
+        "summary": {
+            "catalog_variants_scanned": len(list(variants_dir.glob("*.json"))),
+            "records_in_proposal": len(entries),
+            "invariant_violations": sum(1 for e in entries if e["invariant_violated"]),
+            "records_with_eea_row_id": sum(1 for e in entries if e["eea_record_id"]),
+        },
+        "records": entries,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--variants-dir", type=Path, default=CATALOG_VARIANTS)
+    parser.add_argument("--check", action="store_true",
+                        help="verify the committed proposal is up to date, write nothing")
+    args = parser.parse_args(argv)
+
+    try:
+        proposal = build_proposal(args.variants_dir)
+    except (ValueError, OSError, json.JSONDecodeError) as exc:
+        print(f"eea-mass-correction-proposal: {exc}", file=sys.stderr)
+        return 2
+    payload = json.dumps(proposal, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+
+    if args.check:
+        if not args.out.exists():
+            print(f"eea-mass-correction-proposal: missing {args.out}", file=sys.stderr)
+            return 1
+        if args.out.read_text(encoding="utf-8") != payload:
+            print("eea-mass-correction-proposal: committed proposal is stale", file=sys.stderr)
+            return 1
+        print(f"eea-mass-correction-proposal: up to date, {proposal['summary']['records_in_proposal']} records")
+        return 0
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(payload, encoding="utf-8")
+    summary = proposal["summary"]
+    print(f"wrote {args.out.relative_to(ROOT) if args.out.is_relative_to(ROOT) else args.out}")
+    print(f"records: {summary['records_in_proposal']} "
+          f"violations: {summary['invariant_violations']} "
+          f"scanned: {summary['catalog_variants_scanned']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

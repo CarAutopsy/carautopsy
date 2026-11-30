@@ -107,7 +107,9 @@ class ResearchCoverageTests(unittest.TestCase):
         self.assertEqual(report["catalog_variants_written"], 0)
         self.assertEqual(report["baseline"]["distinct_variant_codes"], 57)
         self.assertEqual(report["baseline"]["identity_quality_ok_before_research"], 0)
-        self.assertEqual(report["baseline"]["readiness_gate_passing_before_research"], 9)
+        # No EEA row passes readiness: the statutory maximum laden mass is absent
+        # from the source and is no longer fabricated from the "m (kg)" column.
+        self.assertEqual(report["baseline"]["readiness_gate_passing_before_research"], 0)
 
     def test_valid_evidence_resolves_identity_price_and_full_gate(self):
         report = self.report(
@@ -116,8 +118,11 @@ class ResearchCoverageTests(unittest.TestCase):
         # All 9 Nissan A02 rows share the same exact match key.
         self.assertEqual(report["identity"]["resolvable"], 9)
         self.assertEqual(report["price"]["verified"], 9)
-        self.assertEqual(report["gate_ready_after_resolution"]["count"], 9)
-        self.assertEqual(report["gate_ready_after_resolution"]["pct"], 5.8)
+        # Identity and price resolve, but the gate still fails on the missing
+        # statutory maximum laden mass, so resolution alone no longer yields
+        # gate-ready rows.
+        self.assertEqual(report["gate_ready_after_resolution"]["count"], 0)
+        self.assertEqual(report["gate_ready_after_resolution"]["pct"], 0.0)
         self.assertEqual(report["identity"]["resolvable_pct"], 5.8)
         self.assertEqual(report["price"]["verified_pct"], 5.8)
 

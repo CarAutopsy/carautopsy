@@ -152,7 +152,11 @@ class HarvestEvidenceTests(unittest.TestCase):
         self.assertEqual(report["identity"]["resolvable_pct"], 100.0)
         self.assertEqual(report["price"]["verified"], 114)
         self.assertEqual(report["price"]["precision_breakdown"]["model_level"], 114)
-        self.assertEqual(report["gate_ready_after_resolution"]["count"], 114)
+        # Identity and price evidence still resolve for every row, but no EEA row
+        # is gate-ready any more: the source has no technically permissible
+        # maximum laden mass, and the mapper no longer fabricates one from the
+        # "m (kg)" mass-in-running-order column.
+        self.assertEqual(report["gate_ready_after_resolution"]["count"], 0)
         self.assertEqual(report["gate_ready_after_resolution"]["tco_ready_count"], 0)
         self.assertEqual(report["catalog_variants_written"], 0)
         self.assertEqual({path.name: path.read_bytes() for path in catalog.glob("*.json")}, before)

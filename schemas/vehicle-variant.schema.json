@@ -165,6 +165,24 @@
           ],
           "minimum": 0,
           "description": "Technically permissible maximum laden mass in kg; Austrian M1 motor-tax schedule applies up to 3500 kg."
+        },
+        "mass_in_running_order_kg": {
+          "type": [
+            "integer",
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Mass of the vehicle in running order in kg, e.g. EEA CO2 microdata column 'm (kg)'. This is neither the technically permissible maximum laden mass nor the registration Eigengewicht; never substitute it for either statutory input."
+        },
+        "test_mass_kg": {
+          "type": [
+            "integer",
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Laboratory test mass in kg as used for the emission test cycle, e.g. EEA CO2 microdata column 'Mt'. A test condition, not a registration weight."
         }
       }
     },
