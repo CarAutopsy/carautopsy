@@ -1,0 +1,185 @@
+# Austrian tax-pack E01–E23 open questions
+
+**Status:** every item below is `PENDING_OWNER`. These questions are derived only from repository context; none is answered by external research in this task.
+
+**Companion documents:** [source map](e01-e23-source-map.md) · [research plan](e01-e23-research-plan.md)
+
+### OQ-01 — Evidence-request directory name and merge state
+
+- **Question:** The assignment names `docs/at-tax-pack-evidence-requests-20261129/`; the actual E01–E23 `EVIDENCE_REQUEST.md` files are at `docs/evidence/at-tax-pack/owner-supplied/E<NN>/EVIDENCE_REQUEST.md` on open PR #185 head `05f228378d846258d09ba0e35c04f24053f4fe98`. Which path is authoritative for this research series, and should these research documents link to PR #185 or await its merge?
+- **Affected E01–E23 item(s):** all (E01–E23)
+- **Why it blocks research or verification:** internal links to request files cannot resolve on this branch; audit trail needs one canonical request location.
+- **Recommended owner decision:** confirm the PR #185 path as canonical and decide whether PR #185 must merge before final evidence intake; do not rename or edit request files here.
+- **Current status:** PENDING_OWNER
+
+### OQ-02 — Missing staging/candidate artifacts named in handover
+
+- **Question:** `docs/research/staging-research-task-queue-2026-11-29.json`, `docs/research/staging-owner-decision-dossier-2026-11-29.json`, `docs/research/staging-completion-worksheet-2026-11-29.csv`, and `reports/catalog-quality.json` are named in the handover/decision package but are absent at the branch base, `main`, and fetched PR refs. Should they be supplied to the research branch, or treated as local-only evidence outside repository scope?
+- **Affected E01–E23 item(s):** E20, E21; indirectly E18/E19
+- **Why it blocks research or verification:** candidate/staging evidence cannot be cross-checked against repository records; catalog-quality provenance referenced by the decision package is unavailable.
+- **Recommended owner decision:** supply the exact artifacts or confirm that catalog acceptance (E20/E21) relies solely on the two `catalog/variants/*.json` records.
+- **Current status:** PENDING_OWNER
+
+### OQ-03 — Base commit versus latest handover
+
+- **Question:** The task fixes base `7ade7187f9561e1d3cf9033e42c8427b26fb204b`, whose `CURRENT.md` points to handover `...20261129-1905-001`, while the requested latest handover `...20261129-2130-001` and the evidence-gaps addendum exist only on later `main` commits from PR #181/#182. Should research deliverables be based strictly on `7ade718`, or rebased onto current `main`?
+- **Affected E01–E23 item(s):** all (E01–E23)
+- **Why it blocks research or verification:** the authoritative handover and E22/E23 addendum are not present in the working branch; audits may compare against different baselines.
+- **Recommended owner decision:** confirm `7ade718` as the research baseline and accept external references to later handover/addendum commits, or authorize a rebase onto current `main`.
+- **Current status:** PENDING_OWNER
+
+### OQ-04 — NoVA temporal basis and 2025 partial year
+
+- **Question:** `taxes.yaml` sets `nova.effective_from: 2025-07-01`, but E02 asks for "2025" parameters. Does the 2025 value (94 g/km) apply only from 2025-07-01, and are rules keyed by first-registration year or by calculation year across a five-year horizon?
+- **Affected E01–E23 item(s):** E01, E02, E17
+- **Why it blocks research or verification:** without the attachment rule, an official rate table cannot be mapped to a vehicle reliably.
+- **Recommended owner decision:** specify the temporal attachment rule and the 2025 cut-over date in writing.
+- **Current status:** PENDING_OWNER
+
+### OQ-05 — 2027–2029 NoVA values: enacted law or draft projection
+
+- **Question:** Repository contains yearly deductions 94/91/88/85/82 with no official source pointer for 2027–2029. Are these enacted statutory values, draft projections, or placeholders requiring replacement?
+- **Affected E01–E23 item(s):** E02
+- **Why it blocks research or verification:** no official source can be targeted from repository context; interpolation is explicitly forbidden.
+- **Recommended owner decision:** supply the official BMF pages/documents for each year, or mark the affected years out of verification scope.
+- **Current status:** PENDING_OWNER
+
+### OQ-06 — Conflicting BMF NoVA source pointers
+
+- **Question:** `country-packs/AT/sources.yaml` records `https://www.bmf.gv.at/themen/steuern/verkehr-und-immobilien/normverbrauchsabgabe.html`, while `taxes.yaml` and `data/research/taxation_dossiers_20261129.json` record the `nova-steuersatz/rechtslage_ab_1_juli_2025.html` path. Which is the authoritative source register entry for the tax base and rate table?
+- **Affected E01–E23 item(s):** E01, E02, E03, E04
+- **Why it blocks research or verification:** evidence may be attributed to the wrong official page.
+- **Recommended owner decision:** choose the authoritative URL(s) and require the register to be reconciled in a later, separately authorized change.
+- **Current status:** PENDING_OWNER
+
+### OQ-07 — FCEV NoVA exemption wording
+
+- **Question:** The pack lists `exemptions: [bev, fcev]`, while the repository's named statutory rule covers zero-CO2 electric/hydrogen vehicles under `§ 3 Abs. 1 Z 1 NoVAG 1991`. Does this expressly cover FCEV M1 vehicles for 2026, and what evidence wording is required?
+- **Affected E01–E23 item(s):** E03, E18
+- **Why it blocks research or verification:** E03 forbids inferring the exemption from CO2 = 0; the repository has no FCEV-specific excerpt.
+- **Recommended owner decision:** supply the official provision covering FCEV or narrow the pack exemption scope by owner decision.
+- **Current status:** PENDING_OWNER
+
+### OQ-08 — BEV weight-tax basis and tier interpretation
+
+- **Question:** The engine reads `dimensions.curb_mass_kg` into the BEV weight tier calculation; the pack records `deduction_kg: 900` and tiers. Is the statutory basis own weight/curb mass or max permissible mass, and are tier rates progressive or flat-at-band?
+- **Affected E01–E23 item(s):** E06
+- **Why it blocks research or verification:** wrong mass basis or tier interpretation changes monthly tax for the Tesla result.
+- **Recommended owner decision:** confirm the statutory basis and tier application method, with official wording.
+- **Current status:** PENDING_OWNER
+
+### OQ-09 — Effective-date split between NoVA and motor-related insurance tax
+
+- **Question:** `manifest.yaml` has `effective_from: 2025-04-01`, `taxes.yaml.nova.effective_from` is `2025-07-01`, and BEV motor-tax tiers are `2025-04-01`. Should the manifest date be interpreted as the earliest component date, and does it create any additional transition rule for vehicles registered between those dates?
+- **Affected E01–E23 item(s):** E01–E08, E19
+- **Why it blocks research or verification:** transition claims could be misdated.
+- **Recommended owner decision:** document the intended meaning of the manifest date and any transition cases.
+- **Current status:** PENDING_OWNER
+
+### OQ-10 — PHEV schedule and exclusion option
+
+- **Question:** Draft PHEV CO2 deductions are 13/12/24/24/36/35 g/km for 2024–2029 (non-monotonic). Are these exact statutory yearly values, and will the owner verify all six years or formally exclude PHEV rules from scope under E08?
+- **Affected E01–E23 item(s):** E08, E18, E19, E23
+- **Why it blocks research or verification:** no official excerpt explains the sequence, and pack completeness versus verification scope is unresolved.
+- **Recommended owner decision:** supply all six official yearly rows or a dated exclusion decision.
+- **Current status:** PENDING_OWNER
+
+### OQ-11 — Definitions of tyre, maintenance and insurance proxies
+
+- **Question:** `defaults.yaml` gives single BEV/ICE values for tyres (30,000 km / EUR 800), maintenance (EUR 150/450 per year) and insurance (EUR 900/1100 per year). What scope, vehicle class, coverage level, price basis and as-of date do these proxies represent?
+- **Affected E01–E23 item(s):** E11, E12, E13
+- **Why it blocks research or verification:** without definitions, an attributable source or owner approval cannot be evaluated.
+- **Recommended owner decision:** provide dated written definitions/approvals for all three proxy families.
+- **Current status:** PENDING_OWNER
+
+### OQ-12 — E-Control tariff source and tariff type
+
+- **Question:** `sources.yaml` records only the E-Control homepage for `at-econtrol`. Which exact E-Control page/document provides EUR 0.35/kWh, what is its effective date, and is it a regulated tariff, a published average, or a household offer?
+- **Affected E01–E23 item(s):** E14
+- **Why it blocks research or verification:** homepage is not attributable evidence and tariff type affects applicability.
+- **Recommended owner decision:** supply the exact page/document with effective date or authorize controlled source discovery.
+- **Current status:** PENDING_OWNER
+
+### OQ-13 — Fuel-price geography, series and relevance
+
+- **Question:** Petrol EUR 1.65/L and diesel EUR 1.55/L have no date or geography in `defaults.yaml`. Which official series/location/date applies, and should E15 (petrol) be excluded from scope because the accepted Tiguan is `ice_diesel`?
+- **Affected E01–E23 item(s):** E15, E16
+- **Why it blocks research or verification:** no target source can be identified; scope of E15 is ambiguous.
+- **Recommended owner decision:** provide dated attributable price evidence and decide whether E15 is excluded for the accepted results.
+- **Current status:** PENDING_OWNER
+
+### OQ-14 — Accepted results versus current draft pack
+
+- **Question:** The published artifact envelope is `engine_version: 0.4.0`, `country_pack: AT@1.0.0`, generated `2026-11-10T08:52:24.474152+00:00`, with results 198.60 (Tesla) and 387.16 (Tiguan) EUR/month; the repository pack is `AT@1.2.0-draft`. Which figures are the "accepted results" the E-requests refer to, and under what owner decision may `scripts/publish_tco.py` regenerate the artifact after verification?
+- **Affected E01–E23 item(s):** E20, E21; indirectly all items affecting TCO values
+- **Why it blocks research or verification:** acceptance evidence may attach to a different pack version than current rules.
+- **Recommended owner decision:** identify the accepted artifact/pack identity and keep regeneration draft-PR-only until explicit owner GO.
+- **Current status:** PENDING_OWNER
+
+### OQ-15 — §57a grace-period interpretation
+
+- **Question:** `inspections.yaml` records `grace_period_months: 4` with a comment saying "before or after the due date". Is the authoritative rule four months before, four months after, or both, and does it change the interval sequence?
+- **Affected E01–E23 item(s):** E09
+- **Why it blocks research or verification:** acceptance requires explicit authoritative wording, not a YAML comment.
+- **Recommended owner decision:** supply the ÖAMTC/ARBÖ or statutory wording resolving the interpretation.
+- **Current status:** PENDING_OWNER
+
+### OQ-16 — Exception register for regional/class/fuel/ownership scope
+
+- **Question:** E18 asks for "every" exception, but the repository has only `inspections.yaml.applies_to`/`exemptions` and no tax-wide exception register. What is the exhaustive exception list and which accepted results does each exception touch?
+- **Affected E01–E23 item(s):** E18, E03, E08, E09, E22
+- **Why it blocks research or verification:** unstated exceptions could invalidate either accepted result.
+- **Recommended owner decision:** provide a dated exception register or commission an attestation covering both results.
+- **Current status:** PENDING_OWNER
+
+### OQ-17 — "Material rule" and cut-off for pending changes through 2029
+
+- **Question:** E19 requires a statement on "all material rules through 2029" and any enacted or pending change. Which rules count as material, and what is the statement's "as of" cut-off date?
+- **Affected E01–E23 item(s):** E19, E22
+- **Why it blocks research or verification:** an unbounded future-law question cannot be closed with a finite evidence set.
+- **Recommended owner decision:** define materiality, cut-off date and accepted attestation form.
+- **Current status:** PENDING_OWNER
+
+### OQ-18 — Tesla catalog acceptance with low-confidence provenance
+
+- **Question:** `catalog/variants/tesla.model-3.highland.rwd-60.json` has `provenance.confidence: low`, `reviewed_by: null`, and a source described as "field inventory check only". Does the owner accept this record as-is under E20, or supply replacement attributable evidence?
+- **Affected E01–E23 item(s):** E20
+- **Why it blocks research or verification:** catalog `status: current` is not equivalent to evidenced acceptance.
+- **Recommended owner decision:** issue a dated acceptance statement or supply replacement evidence; do not promote the record silently.
+- **Current status:** PENDING_OWNER
+
+### OQ-19 — Tiguan catalog acceptance with placeholder price
+
+- **Question:** `catalog/variants/vw.tiguan.2026.tdi-150.json` explicitly notes "Placeholder AT list price; verify against VW AT configurator" and has `provenance.confidence: low`. Can E21 be satisfied by owner acceptance of the placeholder, or is replacement evidence mandatory?
+- **Affected E01–E23 item(s):** E21
+- **Why it blocks research or verification:** the request explicitly forbids silent placeholder promotion.
+- **Recommended owner decision:** state whether the placeholder price is accepted with a date or must be replaced.
+- **Current status:** PENDING_OWNER
+
+### OQ-20 — ICE 2028–2029 applicability and remedy
+
+- **Question:** E22 requires an explicit determination for ICE 2028/2029. If the tax applies, does the owner authorize a later, separately scoped pack amendment with the new rule; if it does not apply, which official termination/expiry source closes the item?
+- **Affected E01–E23 item(s):** E22, E07, E17, E19
+- **Why it blocks research or verification:** repository has no ICE 2028/2029 rule; `scripts/tco_engine.py::motor_monthly` fails closed, and this task cannot change pack logic.
+- **Recommended owner decision:** supply the official determination and decide the downstream remediation lane separately.
+- **Current status:** PENDING_OWNER
+
+### OQ-21 — Authoritative BMF Versicherungssteuer source
+
+- **Question:** E23 requires confirmation that the rate page recorded in `taxes.yaml`/`data/research/taxation_dossiers_20261129.json` is authoritative, while `country-packs/AT/sources.yaml` records only `https://www.bmf.gv.at/`. What exact title/version/publication date/licence applies, and which URL is canonical?
+- **Affected E01–E23 item(s):** E23, E05, E06, E07, E08, E22
+- **Why it blocks research or verification:** every Versicherungssteuer value depends on the chosen source; the register conflict is unresolved.
+- **Recommended owner decision:** confirm the authoritative source and record the discrepancy resolution in a later authorized change.
+- **Current status:** PENDING_OWNER
+
+### OQ-22 — Retrieval authorization and evidence-type precedence
+
+- **Question:** Which owner action authorizes retrieval for READY_TO_RESEARCH items, and when an official page and a commissioned attestation disagree, which evidence type prevails for verification?
+- **Affected E01–E23 item(s):** all (E01–E23)
+- **Why it blocks research or verification:** no retrieval or validation may occur without a clear gate; precedence affects acceptance.
+- **Recommended owner decision:** define the controlled-retrieval GO and precedence rule before any research execution.
+- **Current status:** PENDING_OWNER
+
+## Owner decision summary
+
+All 22 questions are `PENDING_OWNER`. The highest-priority decisions are OQ-21 (source authority), OQ-01/OQ-03 (baseline and request path), OQ-04/OQ-05 (NoVA temporal scope), OQ-14 (accepted-result identity), and OQ-20 (ICE 2028–2029 determination). No question is resolved by this research deliverable.
