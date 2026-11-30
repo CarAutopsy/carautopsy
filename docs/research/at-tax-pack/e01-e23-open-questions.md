@@ -18,6 +18,7 @@ The following scoped decisions were recorded by the owner on **2026-11-30** for 
 | E09 | Authoritative **ÖAMTC/ARBÖ or statutory wording** governs the grace-period interpretation; **no owner interpretation is imposed**. | Remains `READY_TO_RESEARCH`; no cost effect until authoritative wording is evidenced. |
 | E10 | EUR 35.00 average inspection and EUR 15.00 reinspection are approved as dated **owner modelling proxies**, not official fees. | `OWNER_DECIDED`; LOW confidence and proxy labelling retained; no membership-discount derivation. |
 | E17 | **5 years** and **15,000 km/year** are approved as the default TCO scenario. | `OWNER_DECIDED`; fixes the horizon for E14–E16 and into E22, but does not close those items or change any TCO output. |
+| E19 | OD-09 fixes the rule-review **cut-off at 2026-11-30** and defines material as **any enacted or pending rule that could change either accepted result's TCO**. | Scope decision only; E19 remains `PENDING_OWNER` until a dated owner statement or commissioned attestation is supplied. E22 is explicitly connected. |
 
 ### OQ-01 — Evidence-request directory name and merge state
 
@@ -138,58 +139,58 @@ The following scoped decisions were recorded by the owner on **2026-11-30** for 
 
 ### OQ-16 — Exception register for regional/class/fuel/ownership scope
 
-- **Question:** E18 asks for "every" exception, but the repository has only `inspections.yaml.applies_to`/`exemptions` and no tax-wide exception register. What is the exhaustive exception list and which accepted results does each exception touch?
-- **Affected E01–E23 item(s):** E18, E03, E08, E09, E22
-- **Why it blocks research or verification:** unstated exceptions could invalidate either accepted result.
-- **Recommended owner decision:** provide a dated exception register or commission an attestation covering both results.
-- **Current status:** PENDING_OWNER
+- **Question:** E18 asks for "every" exception, but the repository has only `inspections.yaml.applies_to`/`exemptions` and no tax-wide exception register. What is the exhaustive dated owner register or commissioned attestation for all seven candidate dimensions — regional, vehicle class, fuel type, ownership, use, registration date and transitional rules — and which E-items and accepted results does each exception touch?
+- **Affected E01–E23 item(s):** E18, E03, E08, E09, E15, E16, E22
+- **Why it blocks research or verification:** unstated exceptions could invalidate either accepted result; each dimension must be mapped to E-items and to Tesla, Tiguan, both or neither.
+- **Recommended owner decision:** provide a dated exception register or commissioned attestation with the seven-dimension mapping; do not treat the candidate mapping in the source map as evidence.
+- **Current status:** PENDING_OWNER (expanded 2026-11-30; E18 remains PENDING_OWNER)
 
 ### OQ-17 — "Material rule" and cut-off for pending changes through 2029
 
-- **Question:** E19 requires a statement on "all material rules through 2029" and any enacted or pending change. Which rules count as material, and what is the statement's "as of" cut-off date?
+- **Question:** E19 requires a statement on "all material rules through 2029" and any enacted or pending change. Which rules count as material, what is the statement's "as of" cut-off date, and how must the statement connect to E22?
 - **Affected E01–E23 item(s):** E19, E22
-- **Owner decision 2026-11-30 (OD-09):** cut-off is **2026-11-30**; material means changes that affect either accepted result. E19 remains `PENDING_OWNER` because the dated statement itself has not been supplied.
-- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (scope only; statement still pending)
+- **Owner decision 2026-11-30 (OD-09):** cut-off is **2026-11-30**; **material** means any enacted or pending rule that could change either accepted result's TCO. E19 remains `PENDING_OWNER` because the dated owner statement or commissioned attestation has not been supplied. The statement must explicitly connect to E22.
+- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (scope and E22 connection only; statement still pending)
 
 ### OQ-18 — Tesla catalog acceptance with low-confidence provenance
 
-- **Question:** `catalog/variants/tesla.model-3.highland.rwd-60.json` has `provenance.confidence: low`, `reviewed_by: null`, and a source described as "field inventory check only". Does the owner accept this record as-is under E20, or supply replacement attributable evidence?
+- **Question:** `catalog/variants/tesla.model-3.highland.rwd-60.json` has `provenance.confidence: low`, `reviewed_by: null`, and a source described as "field inventory check only". Does the owner issue a dated acceptance of this exact record under E20, or supply replacement attributable evidence?
 - **Affected E01–E23 item(s):** E20
-- **Why it blocks research or verification:** catalog `status: current` is not equivalent to evidenced acceptance.
-- **Recommended owner decision:** issue a dated acceptance statement or supply replacement evidence; do not promote the record silently.
-- **Current status:** PENDING_OWNER
+- **Why it blocks research or verification:** catalog `status: current` is **not** equivalent to evidenced acceptance; the low-confidence provenance warning is preserved.
+- **Recommended owner decision:** issue a dated acceptance statement identifying the record or supply replacement evidence; no catalog or promotion state may change in this documentation-only revision.
+- **Current status:** PENDING_OWNER (E20 remains PENDING_OWNER)
 
 ### OQ-19 — Tiguan catalog acceptance with placeholder price
 
-- **Question:** `catalog/variants/vw.tiguan.2026.tdi-150.json` explicitly notes "Placeholder AT list price; verify against VW AT configurator" and has `provenance.confidence: low`. Can E21 be satisfied by owner acceptance of the placeholder, or is replacement evidence mandatory?
+- **Question:** `catalog/variants/vw.tiguan.2026.tdi-150.json` explicitly notes "Placeholder AT list price; verify against VW AT configurator" and has `provenance.confidence: low`. Does the owner issue a dated acceptance of this exact record under E21, or supply replacement attributable evidence?
 - **Affected E01–E23 item(s):** E21
-- **Why it blocks research or verification:** the request explicitly forbids silent placeholder promotion.
-- **Recommended owner decision:** state whether the placeholder price is accepted with a date or must be replaced.
-- **Current status:** PENDING_OWNER
+- **Why it blocks research or verification:** the request explicitly forbids **silent placeholder promotion**; an undated or implicit acceptance is insufficient.
+- **Recommended owner decision:** state with a date whether the placeholder price is accepted or must be replaced; do not promote the placeholder in this revision.
+- **Current status:** PENDING_OWNER (E21 remains PENDING_OWNER)
 
 ### OQ-20 — ICE 2028–2029 applicability and remedy
 
-- **Question:** E22 requires an explicit determination for ICE 2028/2029. If the tax applies, does the owner authorize a later, separately scoped pack amendment with the new rule; if it does not apply, which official termination/expiry source closes the item?
+- **Question:** E22 requires an **explicit official determination for both 2028 and 2029** for M1 ICE. If the tax applies, does the owner authorize a later, separately scoped pack amendment with the new rule; if it does not apply, which official termination/expiry source closes each year?
 - **Affected E01–E23 item(s):** E22, E07, E17, E19
-- **Owner decision 2026-11-30 (OD-02):** insurance tax attaches to the calculation year within the horizon, but no 2028–2029 ICE rule may be inferred from 2026 or 2027. E22 remains `BLOCKED_BY_SCOPE`.
-- **Why it still blocks research or verification:** repository has no ICE 2028/2029 rule; `scripts/tco_engine.py::motor_monthly` fails closed, and this task cannot change pack logic. The 2026 attachment decision does not supply a later-year rule or a remediation lane.
-- **Current status:** PENDING_OWNER (E22 remains BLOCKED_BY_SCOPE)
+- **Owner decision 2026-11-30 (OD-02):** insurance tax attaches to the calculation year within the horizon, but **no 2028–2029 ICE rule may be inferred from 2026 or 2027**. E22 remains `BLOCKED_BY_SCOPE`.
+- **Why it still blocks research or verification:** repository has no ICE 2028/2029 rule; `scripts/tco_engine.py::motor_monthly` fails closed, and this task cannot change pack logic. The 2026 attachment decision supplies neither year's rule. Any downstream remediation must be a **separate, later authorized change**.
+- **Current status:** PENDING_OWNER (E22 remains BLOCKED_BY_SCOPE; remediation not authorized here)
 
 ### OQ-21 — Authoritative BMF Versicherungssteuer source
 
-- **Question:** E23 requires confirmation that the rate page recorded in `taxes.yaml`/`data/research/taxation_dossiers_20261129.json` is authoritative, while `country-packs/AT/sources.yaml` records only TO_VERIFY — `https://www.bmf.gv.at/`. What exact title/version/publication date/licence applies, and which URL is canonical?
+- **Question:** E23 requires the exact document title, version, URL, publication date if available, retrieval date, licence/terms and full rate-table extract. Which URL is canonical given that `country-packs/AT/sources.yaml` points `at-bmf-motorbez` to TO_VERIFY — `https://www.bmf.gv.at/`, while `country-packs/AT/taxes.yaml` and `data/research/taxation_dossiers_20261129.json` record TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html`?
 - **Affected E01–E23 item(s):** E23, E05, E06, E07, E08, E22
-- **Why it blocks research or verification:** every Versicherungssteuer value depends on the chosen source; the register conflict is unresolved.
-- **Recommended owner decision:** confirm the authoritative source and record the discrepancy resolution in a later authorized change.
-- **Current status:** PENDING_OWNER
+- **Why it blocks research or verification:** every Versicherungssteuer value depends on the chosen source; the register conflict is unresolved. **E23 gates E05, E06, E07, E08 and E22.**
+- **Recommended owner decision:** confirm the authoritative source and full metadata set, resolve the register discrepancy, and record the resolution in a later authorized change; no register was edited here.
+- **Current status:** PENDING_OWNER (E23 remains PENDING_OWNER)
 
 ### OQ-22 — Retrieval authorization and evidence-type precedence
 
-- **Question:** Which owner action authorizes retrieval for READY_TO_RESEARCH items, and when an official page and a commissioned attestation disagree, which evidence type prevails for verification?
-- **Affected E01–E23 item(s):** all (E01–E23)
-- **Why it blocks research or verification:** no retrieval or validation may occur without a clear gate; precedence affects acceptance.
-- **Recommended owner decision:** define the controlled-retrieval GO and precedence rule before any research execution.
-- **Current status:** PENDING_OWNER
+- **Question:** Which owner action authorizes retrieval for READY_TO_RESEARCH items, and when an official page and a commissioned attestation disagree, which evidence type prevails for verification? Does that GO apply to the final controlled-retrieval request prepared in the research plan?
+- **Affected E01–E23 item(s):** all (E01–E23); final package limited to E01, E02a, E03 BEV scope, E05, E06, E07, E09
+- **Why it blocks research or verification:** no retrieval or validation may occur without a clear gate; precedence affects acceptance. The final package is prepared only and does not itself authorize execution.
+- **Recommended owner decision:** define the controlled-retrieval GO and precedence rule before any research execution; keep the package scope closed to the seven listed items unless the owner expands it explicitly.
+- **Current status:** PENDING_OWNER (see OQ-28 for the scoped package GO)
 
 ### OQ-23 — Complete 2026/2025 NoVA formula document (E01/E02a)
 
@@ -229,14 +230,22 @@ The following scoped decisions were recorded by the owner on **2026-11-30** for 
 - **Owner decision 2026-11-30 (OD-08):** **5 years** and **15,000 km/year** are approved as the default TCO scenario, dated **2026-11-30**. E17 becomes `OWNER_DECIDED`; the scenario fixes the horizon over which E14–E16 assumptions apply and reaches 2028–2029 for E22, but does not close E14, E15, E16 or E22.
 - **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (scenario approval, not verification or downstream closure)
 
+### OQ-28 — Final controlled-retrieval package GO
+
+- **Question:** Does the owner authorize the final controlled-retrieval request exactly as prepared in the research plan, covering **E01, E02a, E03 BEV scope, E05, E06, E07 and E09**, and confirm the evidence-precedence rule before any retrieval or validation?
+- **Affected E01–E23 item(s):** E01, E02a, E03 (BEV scope), E05, E06, E07, E09; generic gate in OQ-22
+- **Why it blocks research or verification:** the package is prepared from repository context only; without an explicit GO nothing may be retrieved. E06 remains `PENDING_OWNER` and E23 source authority remains unresolved, so package inclusion does not close either item.
+- **Recommended owner decision:** record a dated GO with allowed candidate URLs, retrieval dates, required artifact metadata, cross-check obligations and evidence precedence; do not expand the package without a further decision.
+- **Current status:** PENDING_OWNER (package prepared, not executed)
+
 ## Owner decision summary
 
-The register contains 27 questions. The scoped owner decisions dated **2026-11-30** are recorded in the [owner-decision record](#owner-decision-record--2026-11-30) above.
+The register contains 28 questions. The scoped owner decisions dated **2026-11-30** are recorded in the [owner-decision record](#owner-decision-record--2026-11-30) above.
 
 | Status | Questions | Count |
 | --- | --- | --- |
 | RESOLVED_OWNER_DECISION_2026-11-30 | OQ-04, OQ-07, OQ-10, OQ-17, OQ-25, OQ-26, OQ-27 | 7 |
-| PENDING_OWNER | OQ-01, OQ-02, OQ-03, OQ-05, OQ-06, OQ-08, OQ-09, OQ-11, OQ-12, OQ-13, OQ-14, OQ-15, OQ-16, OQ-18, OQ-19, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24 | 20 |
-| **Total** | — | **27** |
+| PENDING_OWNER | OQ-01, OQ-02, OQ-03, OQ-05, OQ-06, OQ-08, OQ-09, OQ-11, OQ-12, OQ-13, OQ-14, OQ-15, OQ-16, OQ-18, OQ-19, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24, OQ-28 | 21 |
+| **Total** | — | **28** |
 
-Resolved scope decisions are not verification claims: OQ-07 narrows FCEV out of scope, OQ-10 excludes PHEV without promotion, OQ-17 fixes the E19 cut-off/materiality while the dated statement is still pending, OQ-25 fixes only the E07 attachment rule, OQ-26 approves modelling proxies rather than official fees, and OQ-27 approves only the default TCO scenario. OQ-08 and OQ-15 remain `PENDING_OWNER` because official wording is still required; E09 remains `READY_TO_RESEARCH` with no owner interpretation imposed. No question was answered by external research in this task; all URLs remain `TO_VERIFY`.
+Resolved scope decisions are not verification claims: OQ-07 narrows FCEV out of scope, OQ-10 excludes PHEV without promotion, OQ-17 fixes the E19 cut-off/materiality and E22 connection while the dated statement is still pending, OQ-25 fixes only the E07 attachment rule, OQ-26 approves modelling proxies rather than official fees, and OQ-27 approves only the default TCO scenario. OQ-16 now requires the seven-dimension E18 register mapped to E-items and accepted results; OQ-20 requires separate explicit 2028/2029 determinations with later remediation out of scope; OQ-21 requires E23 metadata and canonical-URL resolution with gating over E05/E06/E07/E08/E22; OQ-28 records that the final controlled-retrieval package is prepared but not executed. OQ-08 and OQ-15 remain `PENDING_OWNER` because official wording is still required; E09 remains `READY_TO_RESEARCH` with no owner interpretation imposed. No question was answered by external research in this task; all URLs remain `TO_VERIFY`.

@@ -338,92 +338,106 @@
 ## E18 — Regional, vehicle-class, fuel-type and ownership exceptions
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E18/EVIDENCE_REQUEST.md` (PR #185 head).
-- **Factual fields required:** dated statement enumerating every regional, vehicle-class, fuel-type and ownership exception that could affect either accepted result.
-- **Official source to consult:** no single official source can close this; owner-supplied statement or commissioned attestation.
+- **Factual fields required:** a **dated owner exception register or commissioned attestation** enumerating every candidate exception dimension: **regional, vehicle class, fuel type, ownership, use, registration date, and transitional rules**. For each dimension, state the rule/exception, source or owner-statement date, affected E-items, and whether it affects the Tesla Model 3 result (`tesla.model-3.highland.rwd-60`), the Tiguan result (`vw.tiguan.2026.tdi-150`), both, or neither.
+- **Official source to consult:** no single official source can close this; a dated owner register or commissioned attestation is required.
 - **Current legal/instrument reference identifiable from repository:** none; `inspections.yaml` has `applies_to`/`exemptions`, but no tax-wide exception register.
-- **Effective-date scope required:** statement date and coverage through the E17 horizon.
-- **Evidence type expected:** dated written owner statement or commissioned attestation.
-- **Acceptance criterion:** scope assumptions explicit and no unstated exception affects either accepted result (E18 request).
+- **Effective-date scope required:** register/attestation date and coverage through the E17 default horizon.
+- **Evidence type expected:** dated written owner exception register or commissioned attestation, with each dimension mapped.
+- **Candidate-dimension mapping (to be confirmed by the owner register; this mapping is not evidence):**
+
+| Exception dimension | E-items to check | Accepted result(s) potentially affected |
+| --- | --- | --- |
+| Regional | E09, E18 | Tesla and Tiguan (inspection scope/timing); owner to confirm |
+| Vehicle class | E03 (BEV), E08 (PHEV excluded), E09, E18, E22 | Tesla (BEV/M1) and Tiguan (ICE/M1); owner to confirm class definitions |
+| Fuel type | E03, E08, E15, E16, E18, E22 | Tesla (BEV) and Tiguan (diesel ICE); FCEV/PHEV remain out of scope or unverified |
+| Ownership | E18 plus E05–E08/E22 where ownership-based scope is asserted | Tesla and Tiguan unless the owner states no ownership-based exception |
+| Use | E18 plus E09/E22 where use-based scope is asserted | Tesla and Tiguan; owner to confirm |
+| Registration date | E02a, E02b, E05, E07, E08, E18, E22 | Tesla and Tiguan (OD-01 first registration versus OD-02 calculation year) |
+| Transitional rules | E02b cut-over, E05, E07, E08, E18, E22 | Tesla and Tiguan as applicable; owner to confirm effect or no effect |
+
+- **Acceptance criterion:** all seven dimensions are explicitly enumerated and mapped to affected E-items and accepted results (or explicitly marked as no effect), with dates and scope; no unstated exception may affect either accepted result (E18 request).
 - **Research status:** PENDING_OWNER.
-- **Research notes:** interacts with E03 (FCEV), E08 (PHEV), E09 (vehicle classes) and E22 (ICE applicability).
-- **Direct source URL:** TO_VERIFY — `NO_SOURCE_IN_REPOSITORY` (owner statement, not a URL).
+- **Research notes:** interacts with E03 (FCEV), E08 (PHEV), E09 (vehicle classes), E15/E16 (fuel assumptions) and E22 (ICE applicability). The table above is a candidate map only and does not supply the required owner register.
+- **Direct source URL:** TO_VERIFY — `NO_SOURCE_IN_REPOSITORY` (owner register/attestation, not a URL).
 - **Confidence:** LOW.
-- **Warning:** repository context contains no exception register for these dimensions.
+- **Warning:** repository context contains no exception register; the candidate mapping is not a verification finding and does not close E18.
 
 ## E19 — Pending legal or administrative changes through 2029
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E19/EVIDENCE_REQUEST.md` (PR #185 head).
-- **Factual fields required:** dated statement covering material rules through 2029 and identifying enacted or pending changes that could invalidate the pack.
-- **Official source to consult:** owner-supplied statement or commissioned attestation; no repository pointer to a consolidated Austrian legislative watch source.
+- **Factual fields required:** a **dated owner statement or commissioned attestation** covering rules through **2029** as of the recorded cut-off, identifying every enacted or pending change that could change either accepted result's TCO.
+- **Official source to consult:** dated owner statement or commissioned attestation; no repository pointer to a consolidated Austrian legislative watch source.
 - **Current legal/instrument reference identifiable from repository:** `BSMG 2025, BGBl. I Nr. 7/2025` and historical NoVAG/BMF pointers only; no forward-looking register.
-- **Effective-date scope required:** through 2029; cut-off fixed by owner decision OD-09 (2026-11-30) as **2026-11-30**.
-- **Evidence type expected:** dated written owner statement or commissioned attestation; materiality is defined by OD-09 as changes that affect either accepted result.
-- **Acceptance criterion:** no unrecorded pending change that affects either accepted result may invalidate a material rule (E19 request, scope fixed by OD-09).
-- **Research status:** PENDING_OWNER (scope fixed on 2026-11-30, but the actual dated statement has not been supplied).
-- **Research notes:** E22 is a concrete instance of the gap this item must cover; the OD-09 materiality rule narrows the statement scope without verifying any legal change.
-- **Direct source URL:** TO_VERIFY — `NO_SOURCE_IN_REPOSITORY` (owner statement, not a URL).
+- **Effective-date scope required:** through 2029; owner cut-off fixed by OD-09 on **2026-11-30**.
+- **Materiality definition:** **material** means any enacted or pending rule that could change either accepted result's TCO, including but not limited to rules currently modelled in the draft pack. This is the OD-09 scope decision; it is not a finding that any rule applies.
+- **Evidence type expected:** dated written owner statement or commissioned attestation, with each material change identified and its possible effect on the Tesla or Tiguan result stated.
+- **Acceptance criterion:** no unrecorded enacted or pending change that could change either accepted result's TCO remains unaddressed through 2029 (E19 request, scope fixed by OD-09). The statement must explicitly connect to E22.
+- **Research status:** PENDING_OWNER (cut-off and materiality fixed on 2026-11-30, but the dated statement/attestation has not been supplied).
+- **Research notes:** **E22 is the concrete forward-looking instance this item must cover**: the ICE 2028–2029 determination is not established, and E19 must record whether any enacted or pending rule could change the Tiguan's TCO in those years. OD-09 narrows the statement scope but verifies no legal change. Any resulting pack remediation is a separate, later authorized change, not part of this documentation-only PR.
+- **Direct source URL:** TO_VERIFY — `NO_SOURCE_IN_REPOSITORY` (owner statement/attestation, not a URL).
 - **Confidence:** LOW.
-- **Warning:** repository context provides no evidence about changes after the recorded 2026 rules.
+- **Warning:** repository context provides no evidence about changes after the recorded 2026 rules; E19 cannot be closed by inference and does not itself close E22.
 
 ## E20 — Accepted-catalog evidence — Tesla Model 3 Highland RWD 60
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E20/EVIDENCE_REQUEST.md` (PR #185 head).
-- **Factual fields required:** dated owner statement accepting `catalog/variants/tesla.model-3.highland.rwd-60.json`, or replacement attributable evidence for the accepted result.
-- **Official source to consult:** no new official source required if owner accepts the existing record; otherwise owner-supplied attributable URL/PDF.
+- **Factual fields required:** a **dated owner acceptance** of `catalog/variants/tesla.model-3.highland.rwd-60.json`, or **replacement attributable evidence** for the accepted result. Acceptance must identify the accepted record and date.
+- **Official source to consult:** no new official source required if the owner accepts the existing record; otherwise owner-supplied attributable URL/PDF.
 - **Current legal/instrument reference identifiable from repository:** not applicable (catalog acceptance, not legal rate).
-- **Effective-date scope required:** acceptance date; record has offer `price_as_of: 2026-08-23` and `provenance.confidence: low` with an EV Database "field inventory check only" source.
-- **Evidence type expected:** dated written owner statement, official URL/PDF, or commissioned attestation.
-- **Acceptance criterion:** owner explicitly accepts the record or supplies replacement attributable evidence (E20 request).
+- **Effective-date scope required:** owner acceptance date; record has offer `price_as_of: 2026-08-23` and `provenance.confidence: low` with an EV Database "field inventory check only" source.
+- **Evidence type expected:** dated written owner acceptance statement, official URL/PDF, or commissioned attestation.
+- **Acceptance criterion:** owner explicitly accepts the named catalog record with a date, or supplies replacement attributable evidence (E20 request). **Catalog `status: current` does not equal evidenced acceptance.**
 - **Research status:** PENDING_OWNER.
-- **Research notes:** published artifact result `tesla.model-3.highland.rwd-60` = EUR 198.60/month under envelope `AT@1.0.0`; do not treat that figure as newly verified.
+- **Research notes:** published artifact result `tesla.model-3.highland.rwd-60` = EUR 198.60/month under envelope `AT@1.0.0`; do not treat that figure as newly verified. The low-confidence provenance warning is preserved.
 - **Direct source URL:** TO_VERIFY — `https://ev-database.org/` (record-level pointer only, not fetched); owner statement TO_VERIFY.
 - **Confidence:** LOW.
-- **Warning:** repository context shows low-confidence provenance; acceptance cannot be inferred from catalog `status: current`.
+- **Warning:** provenance is `low`, `reviewed_by: null`, and the source is described as "field inventory check only"; acceptance **must not** be inferred from catalog `status: current`, and no catalog or promotion state was changed.
 
 ## E21 — Accepted-catalog evidence — VW Tiguan 2026 TDI 150
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E21/EVIDENCE_REQUEST.md` (PR #185 head).
-- **Factual fields required:** dated owner statement accepting `catalog/variants/vw.tiguan.2026.tdi-150.json`, or replacement attributable evidence; no silent placeholder promotion.
-- **Official source to consult:** no new official source required if owner accepts; otherwise owner-supplied attributable URL/PDF (record points to TO_VERIFY — `https://www.volkswagen.at/`).
+- **Factual fields required:** a **dated owner acceptance** of `catalog/variants/vw.tiguan.2026.tdi-150.json`, or **replacement attributable evidence**. **Silent placeholder promotion is explicitly prohibited.**
+- **Official source to consult:** no new official source required if the owner accepts; otherwise owner-supplied attributable URL/PDF (record points to TO_VERIFY — `https://www.volkswagen.at/`).
 - **Current legal/instrument reference identifiable from repository:** not applicable (catalog acceptance, not legal rate).
-- **Effective-date scope required:** acceptance date; offer `price_as_of: 2026-11-09`; record note says "Placeholder AT list price; verify against VW AT configurator"; `provenance.confidence: low`.
-- **Evidence type expected:** dated written owner statement, official URL/PDF, or commissioned attestation.
-- **Acceptance criterion:** owner explicitly accepts the record or supplies replacement attributable evidence; no placeholder may be silently promoted (E21 request).
+- **Effective-date scope required:** owner acceptance date; offer `price_as_of: 2026-11-09`; record note says "Placeholder AT list price; verify against VW AT configurator"; `provenance.confidence: low`.
+- **Evidence type expected:** dated written owner acceptance statement, official URL/PDF, or commissioned attestation.
+- **Acceptance criterion:** owner explicitly accepts the named record with a date, or supplies replacement attributable evidence; the placeholder price must not be silently promoted (E21 request).
 - **Research status:** PENDING_OWNER.
 - **Research notes:** published artifact result `vw.tiguan.2026.tdi-150` = EUR 387.16/month under envelope `AT@1.0.0`; do not treat that figure as newly verified.
 - **Direct source URL:** TO_VERIFY — `https://www.volkswagen.at/` (record-level pointer only, not fetched); owner statement TO_VERIFY.
 - **Confidence:** LOW.
-- **Warning:** the repository itself labels the price a placeholder; acceptance requires an explicit owner decision.
+- **Warning:** the repository itself labels the price a placeholder; acceptance requires an explicit dated owner decision. No placeholder was promoted in this documentation-only revision.
 
 ## E22 — Motorbezogene Versicherungssteuer — ICE 2028–2029 applicability and rules
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E22/EVIDENCE_REQUEST.md` (PR #185 head); addendum `docs/operations/AT_TAX_PACK_EVIDENCE_GAPS_ADDENDUM_2026-11-29.md`.
-- **Factual fields required:** explicit determination for ICE 2028 and 2029: applicability; rate, power/CO2 deductions, minima, thresholds, effective dates, vehicle/fuel scope, transition/phase-in/expiry/termination rules.
-- **Official source to consult:** BMF Versicherungssteuer rate page path recorded in `taxes.yaml`/`data/research/taxation_dossiers_20261129.json`, plus any official BMF legal/administrative source supplied by owner. No repository pointer establishes ICE 2028–2029 applicability.
+- **Factual fields required:** an **explicit official determination for both 2028 and 2029** for M1 ICE: applicability or non-applicability; rate, power/CO2 deductions, minima, thresholds, effective dates, vehicle/fuel scope, and transition/phase-in/expiry/termination rules. One year's determination cannot satisfy the other.
+- **Official source to consult:** BMF Versicherungssteuer rate page path recorded in `taxes.yaml`/`data/research/taxation_dossiers_20261129.json`, plus any official BMF legal/administrative source supplied by the owner. No repository pointer establishes ICE 2028–2029 applicability.
 - **Current legal/instrument reference identifiable from repository:** none; `taxes.yaml` contains `annual_rules.2028` and `.2029` with `phev` only. `scripts/tco_engine.py::motor_monthly` fails closed when no yearly rule exists.
-- **Effective-date scope required:** 2028 and 2029; M1 ICE; five-year horizon starting 2026 for `vw.tiguan.2026.tdi-150` (E17 dependency).
-- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation.
-- **Acceptance criterion:** explicit evidence-backed determination for both years; 2027 ICE rule may not be inferred to continue, and no 2028–2029 rule may be inferred from 2026 under OD-02 (E22 request).
+- **Effective-date scope required:** 2028 and 2029; M1 ICE; five-year horizon starting 2026 for `vw.tiguan.2026.tdi-150` (E17 dependency). E19 must record this forward-looking gap.
+- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation covering each year separately.
+- **Acceptance criterion:** an explicit evidence-backed determination exists for **2028** and a separate explicit determination exists for **2029**. **No 2028–2029 ICE rule may be inferred from the 2026 or 2027 rules**; OD-02 fixes only calculation-year attachment and supplies no later-year rule.
 - **Research status:** BLOCKED_BY_SCOPE (unchanged by the 2026-11-30 owner decisions).
-- **Research notes:** repository context cannot answer applicability; owner decision OD-02 fixes calculation-year attachment only and does not establish any 2028–2029 ICE rule. Owner evidence or authorized discovery is required before any pack change (out of scope here).
+- **Research notes:** repository context cannot answer applicability; owner evidence or authorized discovery is required. Any downstream remediation (for example, adding an official 2028/2029 ICE rule to the draft pack or changing `scripts/tco_engine.py`) must be a **separate, later authorized change**; this documentation-only PR makes no pack, TCO, guard, catalog, or promotion change.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
 - **Confidence:** LOW.
-- **Warning:** repository context is insufficient to identify an official source for ICE 2028–2029; no inference from 2027 is permitted.
+- **Warning:** repository context is insufficient to identify an official source for ICE 2028–2029; inference from 2026 or 2027 is prohibited, and the item cannot be closed by E17, E07, or E19 scope decisions alone.
 
 ## E23 — Authoritative BMF source and full rate-table traceability
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E23/EVIDENCE_REQUEST.md` (PR #185 head); addendum `docs/operations/AT_TAX_PACK_EVIDENCE_GAPS_ADDENDUM_2026-11-29.md`.
-- **Factual fields required:** exact document title/version, URL, publication date if available, retrieval date, licence/terms, and a rate-table extract covering BEV power/weight, ICE 2024–2027, PHEV 2024–2029, E22's ICE 2028–2029 determination, and transition/phase-in/expiry/termination rules.
+- **Factual fields required:** exact **document title, version, URL, publication date if available, retrieval date, licence/terms, and a full rate-table extract** covering BEV power/weight, ICE 2024–2027, PHEV 2024–2029, E22's ICE 2028–2029 determination, and transition/phase-in/expiry/termination rules.
 - **Official source to consult:** BMF → Kraftfahrzeuge → Motorbezogene Versicherungssteuer → "Steuersatz motorbezogene Vers" page path recorded in `taxes.yaml`, `data/research/taxation_dossiers_20261129.json` and the addendum; publisher BMF. Exact title/version/section: TO_VERIFY.
-- **Current legal/instrument reference identifiable from repository:** conflicting pointers — `country-packs/AT/sources.yaml` records `at-bmf-motorbez` as TO_VERIFY — `https://www.bmf.gv.at/` while `taxes.yaml` and the dossier record the specific rate page; `at-rules-v1.json` records `BSMG 2025, BGBl. I Nr. 7/2025` for the 2025-04-01 BEV exemption end.
+- **Conflicting source-register entries to resolve:** `country-packs/AT/sources.yaml` points `at-bmf-motorbez` to TO_VERIFY — `https://www.bmf.gv.at/`, while `country-packs/AT/taxes.yaml` and `data/research/taxation_dossiers_20261129.json` record the specific rate page TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html`. The owner must resolve which URL is canonical; this revision does not edit either register.
+- **Current legal/instrument reference identifiable from repository:** `at-rules-v1.json` records `BSMG 2025, BGBl. I Nr. 7/2025` for the 2025-04-01 BEV exemption end; exact tier-statute text and canonical rate-page identity remain TO_VERIFY.
 - **Effective-date scope required:** every Versicherungssteuer rule year used by both accepted results (2024–2029 where applicable), with document publication/retrieval dates.
-- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation.
-- **Acceptance criterion:** every Versicherungssteuer value traceable to the specific official BMF source or another dated official BMF source (E23 request).
+- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation with the complete metadata set above.
+- **Acceptance criterion:** every Versicherungssteuer value is traceable to a resolved, attributable official BMF source with the full rate-table extract and metadata (E23 request).
 - **Research status:** PENDING_OWNER.
-- **Research notes:** E23 gates E05–E08 and E22 because it establishes source authority; the source-register discrepancy requires an owner decision, not a unilateral edit.
+- **Research notes:** **E23 gates E05, E06, E07, E08, and E22** because it establishes source authority and the canonical URL; E06 additionally has its OD-03 mass-basis requirement, E08 is excluded but ungated values must not be promoted, and E22 remains blocked. The conflicting register entries require an owner decision, not a unilateral edit.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html`; TO_VERIFY — `https://www.bmf.gv.at/` (conflicting register value).
 - **Confidence:** LOW.
-- **Warning:** repository context conflicts on the authoritative URL and contains no verified rate-table extract.
+- **Warning:** repository context conflicts on the authoritative URL and contains no verified rate-table extract; no source was retrieved and no register was changed.
 
 ## Coverage summary
 
@@ -436,5 +450,9 @@
 | **Total** | 23 evidence requests (E02a/E02b are two research rows under the single E02 request) | **24** |
 
 Owner decisions dated 2026-11-30 are recorded in the [owner-decision record](e01-e23-open-questions.md#owner-decision-record--2026-11-30). `E02a` is READY_TO_RESEARCH under OD-01; `E03` is BEV-only under OD-05; `E04` remains PENDING_OWNER for VAT non-recovery. `E06` remains PENDING_OWNER: OD-03 fixes official BMF wording as controlling, but `curb_mass_kg` remains an unverified implementation assumption. `E08`, `E10` and `E17` are OWNER_DECIDED, not verified; E08 PHEV values must not be promoted, E10 amounts remain LOW-confidence modelling proxies and not official fees, and E17 fixes only the default TCO scenario. `E09` remains READY_TO_RESEARCH with no owner interpretation imposed. `E02b`, `E14`, `E15`, `E16` and `E22` remain BLOCKED_BY_SCOPE.
+
+For E18–E23, the owner register/attestation (E18), dated rule statement/attestation (E19), catalog acceptances (E20/E21), BMF source authority (E23) and explicit ICE 2028/2029 determinations (E22) are still outstanding; E18, E19, E20, E21 and E23 remain `PENDING_OWNER`, while E22 stays `BLOCKED_BY_SCOPE`. E19 explicitly connects to E22; E22 remediation must be a separate later authorized change. E23 gates E05, E06, E07, E08 and E22 and requires resolution of the conflicting `sources.yaml` homepage pointer versus the specific `taxes.yaml`/dossier rate-page pointer.
+
+A final **controlled-retrieval request is prepared but not executed** in [the research plan](e01-e23-research-plan.md#final-controlled-retrieval-request-prepared-not-executed). Its scope is limited to **E01, E02a, E03 BEV scope, E05, E06, E07, and E09**. E06 remains `PENDING_OWNER` despite inclusion; the package does not authorize retrieval, close any item, or change status.
 
 No item is marked VERIFIED. No source URL, effective date, rate, threshold, or legal citation was checked against an official publication in this task.
