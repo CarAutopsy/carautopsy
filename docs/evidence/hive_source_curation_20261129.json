@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "issue": "#37",
+  "category": "source_curation_evidence",
+  "status": "PENDING_OWNER_APPROVAL",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "approved_hosts_count": 0,
+  "note": "Exact source manifests are prepared but no host is in approved-source-hosts.json. Candidate text cannot broaden the allowlist.",
+  "manifests": [
+    {
+      "source_id": "byd_austria",
+      "approved_host": "www.bydauto.at",
+      "approved_url": "https://www.bydauto.at/",
+      "licence_status": "PENDING_OWNER_REVIEW",
+      "owner_status": "PENDING_OWNER_APPROVAL",
+      "max_bytes": 250000,
+      "timeout_seconds": 20,
+      "retries": 1,
+      "credentials": false,
+      "model_count": 8
+    },
+    {
+      "source_id": "none",
+      "approved_host": "www.tesla.com",
+      "approved_url": "https://www.tesla.com/de_AT/model3",
+      "licence_status": "PENDING_OWNER_REVIEW",
+      "owner_status": "PENDING_OWNER_APPROVAL",
+      "max_bytes": 250000,
+      "timeout_seconds": 20,
+      "retries": 1,
+      "credentials": false,
+      "model_count": 22
+    }
+  ],
+  "evidence_sha256": "ac8411d95fb4d2a774f8faf898520f201ea221d495139157d783af196ff0eb5b"
+}

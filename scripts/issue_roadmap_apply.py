@@ -10,7 +10,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+from pathlib import Path
+import tempfile
 from datetime import datetime
 from typing import Any
 
@@ -45,6 +48,12 @@ def _aware_timestamp(value: Any) -> bool:
     except ValueError:
         return False
     return parsed.tzinfo is not None and parsed.utcoffset() is not None
+
+
+def _blob_sha(data: str) -> str:
+    """Git blob SHA-1 for a roadmap blob, matching GitHub's blob SHA contract."""
+    encoded = data.encode("utf-8")
+    return hashlib.sha1(f"blob {len(encoded)}\0".encode("ascii") + encoded).hexdigest()
 
 
 def _canonical_json(value: Any) -> bytes:
@@ -474,4 +483,72 @@ def build_owner_approved_apply_plan(
         "roadmap_sha256_after": hashlib.sha256(updated.encode("utf-8")).hexdigest(),
         "roadmap_content": updated,
         "roadmap_modified": False,
+    }
+
+
+def apply_owner_approved_plan(
+    roadmap_path: Path,
+    report: Any,
+    approval: Any,
+    *,
+    repository: str,
+    expected_owner_login: str,
+) -> dict[str, Any]:
+    """Apply an owner-approved plan with SHA-bound, atomic, idempotent writes.
+
+    The plan builder is the only authority for validation; this function adds
+    no bypass. A concurrent change between validation and replacement is refused.
+    """
+    path = Path(roadmap_path)
+    if not path.is_file():
+        raise RoadmapApplyError("roadmap file does not exist")
+    current = path.read_text(encoding="utf-8")
+    current_sha = _blob_sha(current)
+    plan = build_owner_approved_apply_plan(
+        report, approval, current, current_sha,
+        repository=repository, expected_owner_login=expected_owner_login,
+    )
+    if plan.get("mode") != "apply-plan" or not plan.get("changed_task_keys"):
+        return {**plan, "status": "no-op-already-applied"}
+    latest = path.read_text(encoding="utf-8")
+    if _blob_sha(latest) != current_sha:
+        raise RoadmapApplyError("roadmap changed during apply; no write performed")
+    descriptor = -1
+    temporary: Path | None = None
+    try:
+        descriptor, temporary_name = tempfile.mkstemp(
+            prefix=".roadmap-apply-", dir=str(path.parent)
+        )
+        temporary = Path(temporary_name)
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as handle:
+            descriptor = -1
+            handle.write(plan["roadmap_content"])
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+        temporary = None
+    except OSError as exc:
+        raise RoadmapApplyError("atomic roadmap apply failed") from exc
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
+        if temporary is not None:
+            try:
+                temporary.unlink()
+            except OSError:
+                pass
+    return {
+        "schema_version": 1,
+        "status": "applied",
+        "mode": "owner-approved-apply",
+        "proposal_id": plan["proposal_id"],
+        "changed_task_keys": plan["changed_task_keys"],
+        "already_applied_task_keys": plan["already_applied_task_keys"],
+        "unresolved_owner_decisions": plan["unresolved_owner_decisions"],
+        "roadmap_sha_before": current_sha,
+        "roadmap_sha256_after": hashlib.sha256(
+            plan["roadmap_content"].encode("utf-8")
+        ).hexdigest(),
+        "roadmap_blob_sha_after": _blob_sha(plan["roadmap_content"]),
+        "roadmap_modified": True,
     }

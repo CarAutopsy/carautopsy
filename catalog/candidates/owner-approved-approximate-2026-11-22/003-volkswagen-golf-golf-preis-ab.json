@@ -11,7 +11,7 @@
     "drivetrain": null,
     "make": "Volkswagen",
     "model": "Golf",
-    "model_year": null,
+    "model_year": 2026,
     "powertrain": "petrol|diesel|mild_hybrid|full_hybrid|phev",
     "variant": "Golf (Preis ab)"
   },
@@ -21,7 +21,8 @@
     "evidence_notes": [
       "Official Volkswagen Austria model page; 'Preis ab €26.790,00 inkl. MwSt.' retrieved 2026-11-22.",
       "Page lists petrol, diesel, mild-hybrid, full-hybrid and plug-in-hybrid as available powertrains.",
-      "Bonus-adjusted 'Preis inkl. Boni ab €21.290' deliberately excluded as promotional."
+      "Bonus-adjusted 'Preis inkl. Boni ab €21.290' deliberately excluded as promotional.",
+      "Owner-substantiated model year 2026 from the official Volkswagen Austria Golf page; the page identifies the VW Golf 2026 and displays the preserved €26,790.00 list price."
     ],
     "limitations": [
       "Model-level base price only; variant/trim-specific price not evidenced.",

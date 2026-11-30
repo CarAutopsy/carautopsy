@@ -40,6 +40,13 @@ class TcoConfigTests(unittest.TestCase):
         self.assertGreater(contract["max_artifact_age_days"], 0)
         self.assertGreaterEqual(contract["max_future_skew_minutes"], 0)
 
+    def test_result_exposes_evidence_backed_filter_fields(self):
+        result = calculate_tco(self.vehicle("bev"), self.t, self.d, self.i, allow_draft=True)
+        self.assertEqual(result["production_year"], 2026)
+        self.assertEqual(result["fuel_type"], "ELECTRIC")
+        petrol = calculate_tco(self.vehicle("ice_petrol"), self.t, self.d, self.i, allow_draft=True)
+        self.assertEqual(petrol["fuel_type"], "PETROL")
+
     def test_publication_artifact_is_current_only_when_metadata_matches_and_is_fresh(self):
         now = datetime(2026, 11, 15, 12, 0, tzinfo=timezone.utc)
         candidate = {
