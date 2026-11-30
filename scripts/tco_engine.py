@@ -165,10 +165,20 @@ def _required_number(mapping, path, label):
     otherwise yield a plausible-looking tax instead of a refusal. Python's json
     accepts NaN/Infinity tokens, so catalog records can carry them. Strings are
     refused rather than coerced; the schema types these fields as numbers.
+    Every statutory quantity here (power, mass, CO2, price) is physically
+    non-negative, so a negative value is refused rather than clamped to a
+    minimum taxable amount. Integers too large for a float are refused too.
     """
     value = _required(mapping, path, label)
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    try:
+        finite = (not isinstance(value, bool) and isinstance(value, (int, float))
+                  and math.isfinite(value))
+    except OverflowError:
+        finite = False
+    if not finite:
         raise ValueError(f"Cannot calculate Austrian tax: {label} must be a finite number")
+    if value < 0:
+        raise ValueError(f"Cannot calculate Austrian tax: {label} must be non-negative")
     return float(value)
 
 

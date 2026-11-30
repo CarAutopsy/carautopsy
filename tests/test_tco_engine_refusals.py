@@ -132,15 +132,35 @@ class TcoEngineRefusalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "NoVA rules unavailable for first-registration year 2099"):
             nova(v, self.t)
 
-    def test_nova_rejects_non_positive_price_and_negative_co2(self):
-        for path, value in (("offers.0.purchase_price_excl_vat_eur", 0),
-                            ("offers.0.purchase_price_excl_vat_eur", -1),
-                            ("emissions.co2_wltp_gpkm", -1)):
-            v = vehicle("ice_petrol")
-            set_path(v, path, value)
-            with self.subTest(path=path, value=value), \
-                    self.assertRaisesRegex(ValueError, "price and CO2 must be positive/non-negative"):
-                nova(v, self.t)
+    def test_nova_rejects_zero_price(self):
+        v = vehicle("ice_petrol")
+        set_path(v, "offers.0.purchase_price_excl_vat_eur", 0)
+        with self.assertRaisesRegex(ValueError, "price and CO2 must be positive/non-negative"):
+            nova(v, self.t)
+
+    def test_negative_statutory_inputs_are_refused_not_clamped(self):
+        # Previously ICE CO2 -500 or power -5 still produced 61.92 / 63.36 EUR/month.
+        cases = [
+            ("ice_petrol", "emissions.co2_wltp_gpkm", motor_monthly),
+            ("ice_petrol", "performance.combustion_engine_power_w", motor_monthly),
+            ("ice_petrol", "dimensions.max_permissible_mass_kg", motor_monthly),
+            ("phev", "emissions.co2_wltp_weighted_combined_gpkm", motor_monthly),
+            ("ice_petrol", "emissions.co2_wltp_gpkm", nova),
+            ("ice_petrol", "offers.0.purchase_price_excl_vat_eur", nova),
+        ]
+        for pt, path, func in cases:
+            v = vehicle(pt)
+            set_path(v, path, -5)
+            with self.subTest(path=path, func=func.__name__), \
+                    self.assertRaisesRegex(ValueError, "must be non-negative"):
+                func(v, self.t)
+
+    def test_integer_too_large_for_float_is_refused_not_overflow(self):
+        for path in ("dimensions.own_weight_kg", "performance.electric_motor_continuous_power_w"):
+            v = vehicle("bev")
+            set_path(v, path, 10**400)
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "finite number"):
+                motor_monthly(v, self.t)
 
     def test_tier_schedule_gap_is_refused(self):
         t = copy.deepcopy(self.t)
