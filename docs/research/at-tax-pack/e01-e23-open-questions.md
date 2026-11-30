@@ -252,13 +252,29 @@ The following scoped decisions were recorded by the owner on **2026-11-30** for 
 - **Recommended owner decision:** record whether the current § 57a text is accepted as a dated modelling proxy for the whole horizon, or supply/authorize retrieval of the successor version. No grace-period cost effect may be applied merely by extrapolation.
 - **Current status:** PENDING_OWNER (added 2026-11-30, work order C)
 
-The register contains 29 questions. The scoped owner decisions dated **2026-11-30** are recorded in the [owner-decision record](#owner-decision-record--2026-11-30) above.
+### OQ-30 — NoVA year for `vw.tiguan.2026.tdi-150`
+
+- **Question:** the accepted catalog record `vw.tiguan.2026.tdi-150` has no `registration.first_registration_date`. NoVA parameters attach by first-registration date/year under OD-01 and NoVAG § 1 Z 3; without that date the applicable year (and therefore the 59/97/5/5/0.72 insurance-tax row and the NoVA row) cannot be resolved from the record.
+- **Affected E01–E23 item(s):** E01, E02a, E07, E20, E21, E22
+- **Why it blocks verification:** no owner-supplied registration date exists; no date may be inferred from the model designation `2026`.
+- **Recommended owner decision:** supply the dated first-registration evidence or an explicit owner modelling assumption recorded with scope.
+- **Current status:** PENDING_OWNER (added 2026-11-30, work order D)
+
+### OQ-31 — § 6 Abs. 7 prior-year transition clause not modelled
+
+- **Question:** NoVAG § 6 Abs. 7 states that vehicles with an irrevocable written purchase contract concluded before 1 December of a year and delivery / intra-Community acquisition before 1 April of the following year may continue to use the values valid to 31 December of that year. Does the pack need this transition, and if so how should it be represented without a contract/delivery date field?
+- **Affected E01–E23 item(s):** E01, E02a, E22
+- **Why it blocks verification:** the clause is evidenced in committed § 6 text but not modelled in `country-packs/AT/taxes.yaml`; no contract or delivery date is present in accepted records.
+- **Recommended owner decision:** confirm out-of-scope modelling assumption or supply the required dates and pack design (pack edits require a separate GO).
+- **Current status:** PENDING_OWNER (added 2026-11-30, work order D)
+
+The register contains 31 questions. The scoped owner decisions dated **2026-11-30** are recorded in the [owner-decision record](#owner-decision-record--2026-11-30) above.
 
 | Status | Questions | Count |
 | --- | --- | --- |
 | RESOLVED_OWNER_DECISION_2026-11-30 | OQ-04, OQ-07, OQ-10, OQ-17, OQ-25, OQ-26, OQ-27 | 7 |
 | PENDING_EVIDENCE | OQ-08 | 1 |
-| PENDING_OWNER | OQ-01, OQ-02, OQ-03, OQ-05, OQ-06, OQ-09, OQ-11, OQ-12, OQ-13, OQ-14, OQ-15, OQ-16, OQ-18, OQ-19, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24, OQ-28, OQ-29 | 21 |
-| **Total** | — | **29** |
+| PENDING_OWNER | OQ-01, OQ-02, OQ-03, OQ-05, OQ-06, OQ-09, OQ-11, OQ-12, OQ-13, OQ-14, OQ-15, OQ-16, OQ-18, OQ-19, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24, OQ-28, OQ-29, OQ-30, OQ-31 | 23 |
+| **Total** | — | **31** |
 
 Resolved scope decisions are not verification claims: OQ-07 narrows FCEV out of scope, OQ-10 excludes PHEV without promotion, OQ-17 fixes the E19 cut-off/materiality and E22 connection while the dated statement is still pending, OQ-25 fixes only the E07 attachment rule, OQ-26 approves modelling proxies rather than official fees, and OQ-27 approves only the default TCO scenario. OQ-16 now requires the seven-dimension E18 register mapped to E-items and accepted results; OQ-20 requires separate explicit 2028/2029 determinations with later remediation out of scope; OQ-21 requires E23 metadata and canonical-URL resolution with gating over E05/E06/E07/E08/E22; OQ-28 records that the controlled-retrieval package was executed on 2026-11-30 under owner GO, with no follow-on links; OQ-29 records that the KFG § 57a version expires 2027-05-18 within the 5-year TCO horizon. OQ-08 remains `PENDING_EVIDENCE` because effective-date and transition wording are still required; OQ-15 remains `PENDING_OWNER` because authoritative wording is still required; E09 is `RETRIEVED_PARTIAL` with no owner interpretation imposed. No question was answered by external research in this task; all URLs remain `TO_VERIFY`.

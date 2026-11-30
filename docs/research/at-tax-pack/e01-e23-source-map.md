@@ -51,7 +51,7 @@
 - **Effective-date scope required:** M1 first registered in 2026; legal position from 2025-07-01. Owner decision OD-01 (2026-11-30) fixes NoVA to the **first-registration date**, with the 2025 cut-over at **2025-07-01** (OQ-04 resolved).
 - **Evidence type expected:** official statutory provision or official BMF document/PDF stating the complete formula, with URL and excerpt; commissioned legal/tax attestation may supplement but not replace that document.
 - **Acceptance criterion:** every listed 2026 parameter is explicitly stated in attributable official material, and the underlying statutory provision/official document for the complete formula is supplied; no value may be inferred and the BMF overview page alone is not sufficient (E01 request plus this revision).
-- **Research status:** RETRIEVED_PARTIAL — work-order C read NoVAG § 6 Abs. 2 in full from the ELI version valid 01.07.2025–29.07.2026. Against the BMF 2026 page, divisor 5, fixed deduction EUR 350, commercial rounding and no-credit minimum match; deduction 112 vs 91 g, cap 50 % vs 80 %, malus threshold 200 vs 155 g/km and malus EUR 50 vs 80 mismatch. No value inferred; not `VERIFIED`.
+- **Research status:** RETRIEVED_PARTIAL — work-order C read NoVAG § 6 Abs. 2 in full (ELI NOR40269623) and work-order D retrieved the FassungVom=2026-08-01 NormDokument version; § 6 Abs. 2 values and § 6 Abs. 7 are unchanged against NOR40269623. Divisor 5, fixed deduction EUR 350, commercial rounding and no-credit minimum match the BMF 2026 page; deduction 112 vs 91 g, cap 50 % vs 80 %, malus threshold 200 vs 155 g/km and malus EUR 50 vs 80 mismatch. No value inferred; not `VERIFIED`.
 - **Research notes:** all eight draft values are in `country-packs/AT/taxes.yaml` under `nova.annual_rules.2026`; `tests/test_at_tax_2026_rules.py` exercises them but is not evidence. The repository-recorded URL and retrieval date `2026-11-10` are unverified here and do not satisfy the new complete-formula evidence field.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html` (repository-recorded pointer, not fetched, overview/legal-position page only); TO_VERIFY — `STATUTORY_PROVISION_OR_OFFICIAL_BMF_DOCUMENT_FOR_COMPLETE_2026_NOVA_FORMULA`.
 - **Confidence:** MEDIUM.
@@ -130,7 +130,7 @@
 - **Effective-date scope required:** from 2025-04-01; M1 BEV first registrations; transition from the pre-2025-04-01 exemption must be evidenced, not assumed.
 - **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, including a separate transition excerpt/document.
 - **Acceptance criterion:** all BEV power-tier values and the effective date are explicitly stated in attributable official material, **and** explicit transition evidence establishes the change from the pre-2025-04-01 exemption to the power-tier regime (E05 request plus this revision).
-- **Research status:** RETRIEVED_PARTIAL — power-tier values explicit; BMF page states 2025-04-01 and BSMG 2025. Work-order C could not retrieve VersStG 1953 § 6 because the authorized BMF page provides no RIS link and guessing a Gesetzesnummer is prohibited; § 6-specific wording remains missing.
+- **Research status:** RETRIEVED_PARTIAL — power-tier values explicit; BMF page states 2025-04-01 and BSMG 2025. Work orders C/D could not retrieve VersStG 1953 § 6 because the authorized BMF page provides no RIS link and guessing a Gesetzesnummer is prohibited; **owner to supply VersStG 1953 § 6 text into owner-supplied/E05/**. § 6-specific wording remains missing.
 - **Research notes:** values are in `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.power`; BMF examples are exercised in `tests/test_at_tax_2026_rules.py`, but tests are not legal evidence. E23 authority decision is a dependency.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched); TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/befreiungen-motorbezogene-vers/informationen-zur-gratis-vignette.html` (repository-recorded pointer to the exemption end, not fetched); TO_VERIFY — `OFFICIAL_TRANSITION_EVIDENCE_BEV_EXEMPTION_TO_POWER_TIERS`.
 - **Confidence:** MEDIUM.
@@ -151,7 +151,7 @@
 - **Effective-date scope required:** from 2025-04-01; M1 BEV. Owner decision OD-03 (2026-11-30) states that **official BMF wording governs** the statutory mass basis; `curb_mass_kg` remains an **unverified implementation assumption**, not a legal finding. The tier application method remains an evidence requirement.
 - **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, with an excerpt identifying the deduction, minimum, tiers, mass basis and tier method.
 - **Acceptance criterion:** all five listed evidence fields and the effective date are explicitly stated in attributable official material (E06 request plus this revision).
-- **Research status:** RETRIEVED_PARTIAL — mass basis `Eigengewicht` with progressive bands and the 2025-04-01 BSMG transition are evidenced. Work-order C fail-closed on VersStG 1953 § 6; no pack or status change.
+- **Research status:** RETRIEVED_PARTIAL — mass basis `Eigengewicht` with progressive bands and the 2025-04-01 BSMG transition are evidenced. Work orders C/D fail-closed on VersStG 1953 § 6; **owner to supply VersStG 1953 § 6 text into owner-supplied/E05/**. No pack or status change.
 - **Research notes:** values are in `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.weight`; `scripts/tco_engine.py` uses `dimensions.curb_mass_kg`, but that implementation assumption is unverified and is not legal evidence.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
 - **Confidence:** MEDIUM for the pointer, LOW for the unresolved mass basis and tier method.
@@ -447,6 +447,19 @@
 - **Confidence:** LOW.
 - **Warning:** repository context conflicts on the authoritative URL and contains no verified rate-table extract; no source was retrieved and no register was changed.
 
+## Owner-reviewed NoVA arithmetic from committed § 6 text — [REASONED_ONLY]
+
+Derived strictly from the committed NoVAG § 6 Abs. 2 base values (112 g deduction, 50 % cap, 200 g/km malus threshold, EUR 50/g malus, EUR 350 fixed deduction, commercial rounding, no tax credit) and § 6 Abs. 7 annual-adjustment mechanics (1.1.2022, 1.1.2023 and 1.1.2024 each: -5 g deduction, +10 percentage points cap, -15 g malus threshold, +EUR 10 malus; from 1.1.2025: -3 g deduction per year). No new official value is asserted; this is `[REASONED_ONLY]` arithmetic from committed text.
+
+| Year | Deduction g/km (§6 Abs.2 + Abs.7) | Cap % (§6 Abs.2 + Abs.7) | Malus threshold g/km (§6 Abs.2 + Abs.7) | Malus EUR/g (§6 Abs.2 + Abs.7) | Fixed EUR (§6 Abs.2) | BMF 2026 rate page | `country-packs/AT/taxes.yaml` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2025 | 94 | 80 | 155 | 80 | 350 | 2025 row: 94 / 80 % / 155 / 80 / 350 | 2025: 94 / 80 / 155 / 80 / 350 |
+| 2026 | 91 | 80 | 155 | 80 | 350 | **exact match**: 91 / 80 % / 155 / 80 / 350 | 2026: 91 / 80 / 155 / 80 / 350 — match |
+| 2027 | 88 | 80 | 155 | 80 | 350 | no 2027 row on BMF 2026 page; values not claimed as BMF-verified | 2027: 88 / 80 / 155 / 80 / 350 — match |
+| 2028 | 85 | 80 | 155 | 80 | 350 | no 2028 row; not claimed | 2028: 85 / 80 / 155 / 80 / 350 — match |
+| 2029 | 82 | 80 | 155 | 80 | 350 | no 2029 row; not claimed | 2029: 82 / 80 / 155 / 80 / 350 — match |
+
+Locators: NoVAG 1991 § 6 Abs. 2 (base formula and values); § 6 Abs. 7 (annual adjustment); § 6 Abs. 2 no-credit sentence for `min_percentage = 0`. The § 6 Abs. 7 transition clause (irrevocable contract before 1 December + delivery before 1 April keeps prior-year values) is **not modelled** in the pack; see OQ-31.
 ## Coverage summary
 
 | Status | Items | Count |
