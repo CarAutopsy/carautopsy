@@ -6,7 +6,7 @@
 
 **PR metadata:** current PR #186 head before this reconciliation commit de8cfbd5623532834f4d426534824b97b343c5f4; live PR base 7ff010d202e6399e6114ae5004e6edae5f3494fb; documented research baseline 7ade7187f9561e1d3cf9033e42c8427b26fb204b. PR #186 changes four files: docs/research/at-tax-pack/e01-e23-source-map.md, docs/research/at-tax-pack/e01-e23-research-plan.md, docs/research/at-tax-pack/e01-e23-open-questions.md, docs/research/at-tax-pack/owner-decisions-20261130.md. E17 relates to OQ-27, not OQ-14. The 10/27/33/14 unittest counts are documented historical results, not checks executed on the current host.
 
-**Retrieval outcome (2026-11-30, owner GO):** the prior work order retrieved five authorized URLs; work order CA-ATTAX-EVIDENCE-20261130-B retrieved 10 further content pages (13 including robots checks) from the authorized hosts, with no crawling, logins or forms. Exact URLs, UTC times, SHA-256 digests, quoted spans, locators and licence/terms status are recorded in [the CA-ATTAX-B retrieval register](../../evidence/at-tax-pack/owner-supplied/CA-ATTAX-B/retrieval-register-20261130.md).
+**Retrieval outcome (2026-11-30, owner GO):** the prior work order retrieved five authorized URLs; work order CA-ATTAX-EVIDENCE-20261130-B retrieved 10 further content pages (13 including robots checks) from the authorized hosts, with no crawling, logins or forms. Exact URLs, UTC times, SHA-256 digests, quoted spans, locators and licence/terms status are recorded in [the CA-ATTAX-B retrieval register](../../evidence/at-tax-pack/owner-supplied/CA-ATTAX-B/retrieval-register-20261130.md). Work order CA-ATTAX-EVIDENCE-20261130-C used 4 of 6 pages and recorded NoVAG §6 mismatches plus a fail-closed VersStG §6 in [the CA-ATTAX-C retrieval register](../../evidence/at-tax-pack/owner-supplied/CA-ATTAX-C/retrieval-register-20261130.md).
 
 **E02 note:** `E02a` and `E02b` are two research rows under the **single original E02 evidence request**; no separate `E02b` evidence request was created or should be created.
 
@@ -244,13 +244,21 @@ The following scoped decisions were recorded by the owner on **2026-11-30** for 
 
 ## Owner decision summary
 
-The register contains 28 questions. The scoped owner decisions dated **2026-11-30** are recorded in the [owner-decision record](#owner-decision-record--2026-11-30) above.
+### OQ-29 — KFG § 57a version expiry within the TCO horizon
+
+- **Question:** the KFG 1967 § 57a text retrieved in work order B states Inkrafttretensdatum `30.07.2026` and Außerkrafttretensdatum `18.05.2027`. A later amendment therefore exists. How should the approved 5-year / 15,000 km default TCO scenario treat a § 57a rule that expires before the horizon ends?
+- **Affected E01–E23 item(s):** E09, E17, E18, E22
+- **Why it blocks verification:** the inspection interval/grace wording currently evidenced applies only until 2027-05-18; no later statutory version was retrieved under work order C.
+- **Recommended owner decision:** record whether the current § 57a text is accepted as a dated modelling proxy for the whole horizon, or supply/authorize retrieval of the successor version. No grace-period cost effect may be applied merely by extrapolation.
+- **Current status:** PENDING_OWNER (added 2026-11-30, work order C)
+
+The register contains 29 questions. The scoped owner decisions dated **2026-11-30** are recorded in the [owner-decision record](#owner-decision-record--2026-11-30) above.
 
 | Status | Questions | Count |
 | --- | --- | --- |
 | RESOLVED_OWNER_DECISION_2026-11-30 | OQ-04, OQ-07, OQ-10, OQ-17, OQ-25, OQ-26, OQ-27 | 7 |
 | PENDING_EVIDENCE | OQ-08 | 1 |
-| PENDING_OWNER | OQ-01, OQ-02, OQ-03, OQ-05, OQ-06, OQ-09, OQ-11, OQ-12, OQ-13, OQ-14, OQ-15, OQ-16, OQ-18, OQ-19, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24, OQ-28 | 20 |
-| **Total** | — | **28** |
+| PENDING_OWNER | OQ-01, OQ-02, OQ-03, OQ-05, OQ-06, OQ-09, OQ-11, OQ-12, OQ-13, OQ-14, OQ-15, OQ-16, OQ-18, OQ-19, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24, OQ-28, OQ-29 | 21 |
+| **Total** | — | **29** |
 
-Resolved scope decisions are not verification claims: OQ-07 narrows FCEV out of scope, OQ-10 excludes PHEV without promotion, OQ-17 fixes the E19 cut-off/materiality and E22 connection while the dated statement is still pending, OQ-25 fixes only the E07 attachment rule, OQ-26 approves modelling proxies rather than official fees, and OQ-27 approves only the default TCO scenario. OQ-16 now requires the seven-dimension E18 register mapped to E-items and accepted results; OQ-20 requires separate explicit 2028/2029 determinations with later remediation out of scope; OQ-21 requires E23 metadata and canonical-URL resolution with gating over E05/E06/E07/E08/E22; OQ-28 records that the controlled-retrieval package was executed on 2026-11-30 under owner GO, with no follow-on links; the revision-7 "not granted" gate was superseded. OQ-08 remains `PENDING_EVIDENCE` because effective-date and transition wording are still required; OQ-15 remains `PENDING_OWNER` because authoritative wording is still required; E09 is `RETRIEVED_PARTIAL` with no owner interpretation imposed. No question was answered by external research in this task; all URLs remain `TO_VERIFY`.
+Resolved scope decisions are not verification claims: OQ-07 narrows FCEV out of scope, OQ-10 excludes PHEV without promotion, OQ-17 fixes the E19 cut-off/materiality and E22 connection while the dated statement is still pending, OQ-25 fixes only the E07 attachment rule, OQ-26 approves modelling proxies rather than official fees, and OQ-27 approves only the default TCO scenario. OQ-16 now requires the seven-dimension E18 register mapped to E-items and accepted results; OQ-20 requires separate explicit 2028/2029 determinations with later remediation out of scope; OQ-21 requires E23 metadata and canonical-URL resolution with gating over E05/E06/E07/E08/E22; OQ-28 records that the controlled-retrieval package was executed on 2026-11-30 under owner GO, with no follow-on links; OQ-29 records that the KFG § 57a version expires 2027-05-18 within the 5-year TCO horizon. OQ-08 remains `PENDING_EVIDENCE` because effective-date and transition wording are still required; OQ-15 remains `PENDING_OWNER` because authoritative wording is still required; E09 is `RETRIEVED_PARTIAL` with no owner interpretation imposed. No question was answered by external research in this task; all URLs remain `TO_VERIFY`.
