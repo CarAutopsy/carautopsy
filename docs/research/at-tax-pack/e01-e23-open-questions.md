@@ -1,8 +1,8 @@
 # Austrian tax-pack E01–E23 open questions
 
-**Status:** every item below is `PENDING_OWNER`. These questions are derived only from repository context; none is answered by external research in this task.
+**Status:** questions resolved by the owner on **2026-11-30** are marked `RESOLVED_OWNER_DECISION_2026-11-30`; items whose governing standard is fixed but official evidence is still needed are `PENDING_EVIDENCE`; all other owner actions remain `PENDING_OWNER`. These questions are derived only from repository context and recorded owner decisions; none is answered by external research in this task.
 
-**Companion documents:** [source map](e01-e23-source-map.md) · [research plan](e01-e23-research-plan.md)
+**Companion documents:** [owner decisions 2026-11-30](owner-decisions-20261130.md) · [source map](e01-e23-source-map.md) · [research plan](e01-e23-research-plan.md)
 
 **E02 note:** `E02a` and `E02b` are two research rows under the **single original E02 evidence request**; no separate `E02b` evidence request was created or should be created.
 
@@ -34,9 +34,8 @@
 
 - **Question:** `taxes.yaml` sets `nova.effective_from: 2025-07-01`, but E02 asks for "2025" parameters. Does the 2025 value (94 g/km) apply only from 2025-07-01, and are rules keyed by first-registration year or by calculation year across a five-year horizon?
 - **Affected E01–E23 item(s):** E01, E02a, E02b, E17
-- **Why it blocks research or verification:** without the attachment rule, an official rate table cannot be mapped to a vehicle reliably. E02a is PENDING_OWNER until this is confirmed and becomes READY_TO_RESEARCH only afterward; E02b remains separately blocked by missing yearly sources.
-- **Recommended owner decision:** specify the temporal attachment rule and the 2025 cut-over date in writing; confirm that no interpolation between years is permitted.
-- **Current status:** PENDING_OWNER
+- **Owner decision 2026-11-30 (OD-01):** NoVA attaches to the **first-registration date**; the 2025 cut-over is **2025-07-01**. E02a is now `READY_TO_RESEARCH`; E02b remains `BLOCKED_BY_SCOPE` because yearly sources are still missing; interpolation remains prohibited.
+- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30
 
 ### OQ-05 — 2027–2029 NoVA values: enacted law or draft projection
 
@@ -58,33 +57,31 @@
 
 - **Question:** The pack lists `exemptions: [bev, fcev]`, while the repository's named statutory rule covers zero-CO2 electric/hydrogen vehicles under `§ 3 Abs. 1 Z 1 NoVAG 1991`. Does this expressly cover FCEV M1 vehicles for 2026, and what separate FCEV acceptance wording is required?
 - **Affected E01–E23 item(s):** E03 (FCEV acceptance field), E18
-- **Why it blocks research or verification:** E03 now requires separate BEV and FCEV acceptance criteria; FCEV eligibility may not be inferred from CO2 = 0, from the BEV/zero-CO2 statute, or from the pack's own exemption list. The repository has no FCEV-specific excerpt.
-- **Recommended owner decision:** supply the official hydrogen/FCEV eligibility wording with date and scope, or narrow the pack exemption scope by owner decision.
-- **Current status:** PENDING_OWNER
+- **Owner decision 2026-11-30 (OD-05):** E03 verification is narrowed to **BEV**; FCEV is **unverified and out of scope**. No FCEV eligibility is inferred from CO2 = 0, the BEV/zero-CO2 statute, or the pack's exemption list.
+- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (scope decision only; not FCEV verification)
 
 ### OQ-08 — BEV weight-tax basis and tier interpretation (E06)
 
 - **Question:** Does official evidence establish each E06 field: the `900 kg` deduction, `200 kg` minimum taxable mass, `0.015`/`0.030`/`0.045 EUR/kg` tiers, the exact statutory mass basis (own weight/curb mass versus maximum permissible mass), and the tier application method (progressive versus flat rate within band)?
 - **Affected E01–E23 item(s):** E06
-- **Why it blocks research or verification:** E06 is PENDING_OWNER until the owner confirms the statutory mass basis; it becomes READY_TO_RESEARCH only after that confirmation. Wrong mass basis or tier interpretation changes monthly tax for the Tesla result.
-- **Recommended owner decision:** confirm the statutory mass basis under official wording, then require official evidence for the deduction, minimum, tiers and tier application method.
-- **Current status:** PENDING_OWNER
+- **Owner decision 2026-11-30 (OD-03):** the **official BMF wording governs** the statutory mass basis; `curb_mass` in the implementation is **unverified**. E06 remains gated on official mass-basis wording, with status `PENDING_EVIDENCE`.
+- **Why it still blocks research or verification:** no official excerpt identifying the mass basis or tier application method has been supplied; wrong mass basis or tier interpretation would change monthly tax for the Tesla result.
+- **Current status:** PENDING_EVIDENCE
 
 ### OQ-09 — Effective-date split between NoVA and motor-related insurance tax
 
 - **Question:** `manifest.yaml` has `effective_from: 2025-04-01`, `taxes.yaml.nova.effective_from` is `2025-07-01`, and BEV motor-tax tiers are `2025-04-01`. Should the manifest date be interpreted as the earliest component date, and does it create any additional transition rule for vehicles registered between those dates?
 - **Affected E01–E23 item(s):** E01, E02a, E02b, E03, E04, E05, E06, E07, E08, E19
-- **Why it blocks research or verification:** transition claims could be misdated.
-- **Recommended owner decision:** document the intended meaning of the manifest date and any transition cases.
-- **Current status:** PENDING_OWNER
+- **Owner decisions 2026-11-30:** OD-01 fixes NoVA to first-registration date with a 2025-07-01 cut-over; OD-02 fixes insurance tax to the calculation year within the horizon. These rules affect mapping but do not interpret the manifest date.
+- **Why it still blocks research or verification:** transition claims could be misdated; the manifest-date meaning and any transition cases remain undecided.
+- **Current status:** PENDING_OWNER (partially informed by OD-01/OD-02; not resolved)
 
 ### OQ-10 — PHEV full-evidence versus dated-exclusion paths (E08)
 
 - **Question:** Under E08, will the owner choose path A — full official evidence for every yearly value from 2024–2029 (power deductions 61/60/59/58/57/56 kW; CO2 deductions 13/12/24/24/36/35 g/km; 5 kW/5 g/km minima; 0.72 EUR rate) — or path B — a dated formal exclusion of PHEV rules from verification scope? The paths are mutually exclusive.
 - **Affected E01–E23 item(s):** E08, E18, E19, E23
-- **Why it blocks research or verification:** no official excerpt explains the non-monotonic CO2 sequence, and pack completeness versus verification scope is unresolved. Partial yearly evidence does not satisfy path A.
-- **Recommended owner decision:** select one path; if path A, supply an official explanation of the non-monotonic CO2 sequence with every yearly value; if path B, issue a dated exclusion decision.
-- **Current status:** PENDING_OWNER
+- **Owner decision 2026-11-30 (OD-04):** path B selected; PHEV rules are **excluded from verification scope** and PHEV values remain **unverified**. Pack completeness is unchanged.
+- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (exclusion, not verification)
 
 ### OQ-11 — Definitions of tyre, maintenance and insurance proxies
 
@@ -122,9 +119,9 @@
 
 - **Question:** Does authoritative wording establish the `3-2-1-1-1` interval schedule, the four-month grace period, whether grace applies before, after, or both before and after the due date, and the vehicle-class scope? Can the owner authorize later cross-checking of both ÖAMTC and ARBÖ sources without any retrieval in this task?
 - **Affected E01–E23 item(s):** E09
-- **Why it blocks research or verification:** E09 requires explicit authoritative wording for all four fields and cross-checking of both publisher sources; a YAML comment is not sufficient. Neither source was retrieved here.
-- **Recommended owner decision:** supply the ÖAMTC/ARBÖ or statutory wording, record any discrepancy between publishers, and authorize controlled retrieval later if needed.
-- **Current status:** PENDING_OWNER
+- **Owner decision 2026-11-30 (OD-06):** **official wording governs**; the grace period **must not affect costs until evidenced**. E09 remains `READY_TO_RESEARCH` with this cost guard recorded.
+- **Why it still blocks verification:** explicit authoritative wording for all four fields and cross-checking of both publisher sources are still required; a YAML comment is not sufficient. Neither source was retrieved here and no cost output changed.
+- **Current status:** PENDING_EVIDENCE
 
 ### OQ-16 — Exception register for regional/class/fuel/ownership scope
 
@@ -138,9 +135,8 @@
 
 - **Question:** E19 requires a statement on "all material rules through 2029" and any enacted or pending change. Which rules count as material, and what is the statement's "as of" cut-off date?
 - **Affected E01–E23 item(s):** E19, E22
-- **Why it blocks research or verification:** an unbounded future-law question cannot be closed with a finite evidence set.
-- **Recommended owner decision:** define materiality, cut-off date and accepted attestation form.
-- **Current status:** PENDING_OWNER
+- **Owner decision 2026-11-30 (OD-09):** cut-off is **2026-11-30**; material means changes that affect either accepted result. E19 remains `PENDING_OWNER` because the dated statement itself has not been supplied.
+- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (scope only; statement still pending)
 
 ### OQ-18 — Tesla catalog acceptance with low-confidence provenance
 
@@ -162,9 +158,9 @@
 
 - **Question:** E22 requires an explicit determination for ICE 2028/2029. If the tax applies, does the owner authorize a later, separately scoped pack amendment with the new rule; if it does not apply, which official termination/expiry source closes the item?
 - **Affected E01–E23 item(s):** E22, E07, E17, E19
-- **Why it blocks research or verification:** repository has no ICE 2028/2029 rule; `scripts/tco_engine.py::motor_monthly` fails closed, and this task cannot change pack logic.
-- **Recommended owner decision:** supply the official determination and decide the downstream remediation lane separately.
-- **Current status:** PENDING_OWNER
+- **Owner decision 2026-11-30 (OD-02):** insurance tax attaches to the calculation year within the horizon, but no 2028–2029 ICE rule may be inferred from 2026 or 2027. E22 remains `BLOCKED_BY_SCOPE`.
+- **Why it still blocks research or verification:** repository has no ICE 2028/2029 rule; `scripts/tco_engine.py::motor_monthly` fails closed, and this task cannot change pack logic. The 2026 attachment decision does not supply a later-year rule or a remediation lane.
+- **Current status:** PENDING_OWNER (E22 remains BLOCKED_BY_SCOPE)
 
 ### OQ-21 — Authoritative BMF Versicherungssteuer source
 
@@ -202,18 +198,33 @@
 
 - **Question:** Does official evidence establish every E07 field — `59 kW` power deduction, `97 g/km` CO2 deduction, `5 kW` and `5 g/km` minima, `0.72 EUR` rate, effective date, M1 petrol/diesel/HEV scope, and first-registration-year versus calculation-year attachment? Can the owner confirm that no 2028–2029 ICE rule may be inferred from 2026 or 2027?
 - **Affected E01–E23 item(s):** E07 (with E22 kept separate)
-- **Why it blocks research or verification:** acceptance requires explicit official wording for each field; the attachment rule changes vehicle mapping, and later-year ICE applicability is outside E07.
-- **Recommended owner decision:** supply the official excerpt with scope and attachment wording, and confirm that E22 requires its own determination.
-- **Current status:** PENDING_OWNER
+- **Owner decision 2026-11-30 (OD-02):** insurance tax attaches to the **calculation year within the horizon**. No 2028–2029 ICE rule may be inferred from 2026 or 2027; E22 remains `BLOCKED_BY_SCOPE`.
+- **Why evidence is still needed:** official wording for the remaining E07 fields has not been retrieved; the attachment rule is owner-decided, not verified.
+- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (attachment rule only)
 
 ### OQ-26 — Inspection-cost acceptance path (E10)
 
 - **Question:** Under E10, will the owner accept path A — attributable official source plus retrieval date for EUR 35.00 average inspection and EUR 15.00 reinspection — or path B — dated owner approval of both amounts as modelling proxies? Can the owner confirm that no cost may be derived from membership discounts?
 - **Affected E01–E23 item(s):** E10
-- **Why it blocks research or verification:** repository context contains neither attributable cost evidence nor dated proxy approval; membership-discount derivation is not permitted.
-- **Recommended owner decision:** select one path and provide the dated source/approval with scope for both values.
-- **Current status:** PENDING_OWNER
+- **Owner decision 2026-11-30 (OD-07):** path B satisfied; EUR 35.00 average inspection and EUR 15.00 reinspection are approved as **owner modelling proxies** dated **2026-11-30**. No cost is derived from membership discounts.
+- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (proxy approval, not verification)
+
+### OQ-27 — Default horizon and annual kilometres (E17)
+
+- **Question:** Are the 5-year horizon and 15,000 km/year in `country-packs/AT/defaults.yaml` accepted as the default scenario for both accepted results and for the consumption assumptions in E14–E16?
+- **Affected E01–E23 item(s):** E17, E14, E15, E16, E22
+- **Owner decision 2026-11-30 (OD-08):** **5 years** and **15,000 km/year** are approved as the default scenario, dated **2026-11-30**. E17 becomes `OWNER_DECIDED`; E22 remains `BLOCKED_BY_SCOPE` despite the five-year horizon.
+- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (scenario approval, not verification)
 
 ## Owner decision summary
 
-All 26 questions are `PENDING_OWNER`. The highest-priority decisions are OQ-21 (source authority), OQ-01/OQ-03 (baseline and request path), OQ-23 (complete NoVA formula document), OQ-04/OQ-05 (NoVA temporal scope and E02a/E02b split), OQ-07 (FCEV wording), OQ-24 (E05 transition), OQ-08 (E06 mass basis), OQ-25 (E07 attachment), OQ-10 (E08 path), OQ-15 (E09 wording/cross-check), OQ-26 (E10 proxy path), OQ-14 (accepted-result identity), and OQ-20 (ICE 2028–2029 determination). No question is resolved by this research deliverable.
+The register contains 27 questions. Owner decisions dated **2026-11-30** are recorded in [owner-decisions-20261130.md](owner-decisions-20261130.md).
+
+| Status | Questions | Count |
+| --- | --- | --- |
+| RESOLVED_OWNER_DECISION_2026-11-30 | OQ-04, OQ-07, OQ-10, OQ-17, OQ-25, OQ-26, OQ-27 | 7 |
+| PENDING_EVIDENCE | OQ-08, OQ-15 | 2 |
+| PENDING_OWNER | OQ-01, OQ-02, OQ-03, OQ-05, OQ-06, OQ-09, OQ-11, OQ-12, OQ-13, OQ-14, OQ-16, OQ-18, OQ-19, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24 | 18 |
+| **Total** | — | **27** |
+
+Resolved scope decisions are not verification claims: OQ-07 narrows FCEV out of scope, OQ-17 fixes the E19 cut-off/materiality while the dated statement is still pending, OQ-25 fixes only the E07 attachment rule, and OQ-27 approves only the default scenario. OQ-08 and OQ-15 remain `PENDING_EVIDENCE` because official wording is still required. No question was answered by external research in this task; all URLs remain `TO_VERIFY`.

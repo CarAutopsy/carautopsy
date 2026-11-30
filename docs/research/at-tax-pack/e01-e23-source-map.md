@@ -10,12 +10,14 @@
 
 **Revision note:** `E02a` and `E02b` are two research rows under the **single original E02 evidence request** (`docs/evidence/at-tax-pack/owner-supplied/E02/EVIDENCE_REQUEST.md`); no separate `E02b` evidence request was created or should be created. All 23 evidence requests remain covered; the status table below therefore totals 24 research rows.
 
-**Companion documents:** [research plan](e01-e23-research-plan.md) · [open questions](e01-e23-open-questions.md)
+**Companion documents:** [owner decisions 2026-11-30](owner-decisions-20261130.md) · [research plan](e01-e23-research-plan.md) · [open questions](e01-e23-open-questions.md)
 
 ## Status definitions
 
 - **READY_TO_RESEARCH** — an official source pointer (publisher plus page/section) is identifiable from repository context; retrieval still requires owner authorization.
 - **BLOCKED_BY_SCOPE** — repository context does not identify an exact official source and the hard boundary forbids open-ended source discovery; owner-supplied evidence or an authorized source discovery decision is required.
+- **OWNER_DECIDED** — the owner path (approval, exclusion or scenario decision) is satisfied in documentation dated 2026-11-30; this is **not** a verification claim.
+- **PENDING_EVIDENCE** — the owner has fixed the governing standard, but the required official wording/document has not been supplied; this is **not** a verification claim.
 - **PENDING_OWNER** — the request needs a dated owner statement, acceptance, scope decision, or exclusion decision independent of source retrieval.
 
 **Confidence** describes the strength of the *repository pointer*, not verification of the underlying law: HIGH = repository contains a named instrument, publisher, page and date; MEDIUM = publisher/page identifiable but title/version/excerpt unchecked; LOW = no exact page, conflicting pointers, or owner-only value.
@@ -29,7 +31,7 @@
 | Accepted catalog records | `catalog/variants/tesla.model-3.highland.rwd-60.json`, `catalog/variants/vw.tiguan.2026.tdi-150.json` |
 | Existing staging / candidate records | Named in handover as `docs/research/staging-research-task-queue-2026-11-29.json`, `docs/research/staging-owner-decision-dossier-2026-11-29.json`, `docs/research/staging-completion-worksheet-2026-11-29.csv`; **not present** at branch base, `main`, or fetched PR refs — see open question OQ-02 |
 | Tests and validation scripts | `tests/test_at_tax_2026_rules.py`, `tests/test_tco_engine.py`, `tests/test_tco_publication.py`, `tests/test_tco_readiness.py`, `scripts/validate_tco_readiness.py`, `country-packs/AT/tests/test_tesla_model_3.yaml` |
-| Owner decision / gaps context | `docs/operations/AT_TAX_PACK_VERIFICATION_DECISION_2026-11-29.md` and `docs/operations/AT_TAX_PACK_EVIDENCE_GAPS_ADDENDUM_2026-11-29.md` (present on current `main` after PR #181/#182, not at branch base) |
+| Owner decision / gaps context | `docs/research/at-tax-pack/owner-decisions-20261130.md` (this PR); `docs/operations/AT_TAX_PACK_VERIFICATION_DECISION_2026-11-29.md` and `docs/operations/AT_TAX_PACK_EVIDENCE_GAPS_ADDENDUM_2026-11-29.md` (present on current `main` after PR #181/#182, not at branch base) |
 | Historical statutory pointers | `docs/data-sources/statutory/at-rules-v1.json`, `docs/data-sources/statutory/at-2017-2019-research.md`, `data/research/taxation_dossiers_20261129.json` |
 
 ## E01 — BMF NoVA rate formula — 2026 M1
@@ -39,7 +41,7 @@
 - **Additional required evidence field:** the underlying statutory provision or official BMF document that states the **complete** 2026 NoVA formula (all eight parameters together). A BMF overview page, index page, or landing page is **not** sufficient on its own.
 - **Official source to consult:** Bundesministerium für Finanzen (BMF); NoVA → NoVA-Steuersatz → "Rechtslage ab 1. Juli 2025" page path recorded in `country-packs/AT/taxes.yaml` (`at-bmf-nova`) and `data/research/taxation_dossiers_20261129.json` **only as a pointer**; the complete-formula statutory provision/official document must be supplied separately. Exact title/version and relevant section heading: TO_VERIFY.
 - **Current legal/instrument reference identifiable from repository:** BMF "Rechtslage ab 1. Juli 2025"; `taxes.yaml` sets `nova.effective_from: 2025-07-01`. The statute for the 2025–2029 formula is **not** identified in the repository (the named `NoVAG 1991 § 3 Abs. 1 Z 1` in `at-rules-v1.json` concerns the zero-CO2 exemption only); the complete-formula provision remains TO_VERIFY (see OQ-23).
-- **Effective-date scope required:** M1 first registered in 2026; legal position from 2025-07-01; confirm whether rules attach to registration year or calculation year (see OQ-04).
+- **Effective-date scope required:** M1 first registered in 2026; legal position from 2025-07-01. Owner decision OD-01 (2026-11-30) fixes NoVA to the **first-registration date**, with the 2025 cut-over at **2025-07-01** (OQ-04 resolved).
 - **Evidence type expected:** official statutory provision or official BMF document/PDF stating the complete formula, with URL and excerpt; commissioned legal/tax attestation may supplement but not replace that document.
 - **Acceptance criterion:** every listed 2026 parameter is explicitly stated in attributable official material, and the underlying statutory provision/official document for the complete formula is supplied; no value may be inferred and the BMF overview page alone is not sufficient (E01 request plus this revision).
 - **Research status:** READY_TO_RESEARCH.
@@ -55,14 +57,14 @@
 - **Additional required evidence field:** the underlying statutory provision or official BMF document stating the complete 2025 NoVA formula, consistent with E01's complete-formula requirement. A BMF overview page alone is not sufficient.
 - **Official source to consult:** Bundesministerium für Finanzen (BMF); NoVA → NoVA-Steuersatz → "Rechtslage ab 1. Juli 2025" pointer recorded in `country-packs/AT/taxes.yaml` and `data/research/taxation_dossiers_20261129.json`; exact title/version and complete-formula document: TO_VERIFY.
 - **Current legal/instrument reference identifiable from repository:** BMF "Rechtslage ab 1. Juli 2025"; `nova.effective_from: 2025-07-01`. The 2025 statutory provision for the full formula is not identified in repository context (OQ-23).
-- **Effective-date scope required:** 2025 only; M1; **owner must first confirm the temporal attachment rule** (registration-year versus calculation-year and the 2025-07-01 cut-over) under OQ-04.
+- **Effective-date scope required:** 2025 only; M1. Owner decision OD-01 (2026-11-30) resolves OQ-04: NoVA attaches to the **first-registration date**, with the 2025 cut-over at **2025-07-01**.
 - **Evidence type expected:** official statutory provision/official BMF document or PDF, with URL and excerpt; commissioned attestation may supplement.
 - **Acceptance criterion:** the 2025 value and all shared parameters are explicitly stated in attributable official material for the confirmed scope; **no interpolation is permitted** — the 2025 value may not be derived from 2026 or any other year.
-- **Research status:** PENDING_OWNER — becomes **READY_TO_RESEARCH only after the owner confirms the temporal attachment rule (OQ-04)**; it is not READY_TO_RESEARCH merely because a page pointer exists.
-- **Research notes:** the draft 2025 value `94` exists only in `country-packs/AT/taxes.yaml`; no official excerpt was checked. This sub-item isolates the 2025 portion of E02 so the owner decision can be recorded before research starts.
+- **Research status:** READY_TO_RESEARCH (owner temporal rule resolved under OD-01/OQ-04; retrieval still requires separate authorization).
+- **Research notes:** the draft 2025 value `94` exists only in `country-packs/AT/taxes.yaml`; no official excerpt was checked. This sub-item is one of two research rows under the single E02 request; the complete-formula document remains required under OQ-23.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html` (repository-recorded pointer, not fetched); TO_VERIFY — `STATUTORY_PROVISION_OR_OFFICIAL_BMF_DOCUMENT_FOR_COMPLETE_2025_NOVA_FORMULA`.
 - **Confidence:** LOW.
-- **Warning:** repository context is insufficient to determine the 2025 temporal attachment rule or to identify the complete-formula provision; owner confirmation is required first.
+- **Warning:** the temporal attachment rule is owner-decided, but repository context still does not identify the complete-formula provision; official evidence remains required.
 
 ## E02b — BMF NoVA temporal schedule — 2027–2029 (split from E02)
 
@@ -70,7 +72,7 @@
 - **Factual fields required:** 2027 (draft 88), 2028 (85), 2029 (82) `co2_deduction_gkm`, with divisor, min/max, rounding, malus threshold/rate and fixed deduction per year; effective dates and M1 scope.
 - **Official source to consult:** no official yearly source is identifiable from repository context. The "Rechtslage ab 1. Juli 2025" page pointer covers the post-July-2025 position but is not shown to contain 2027–2029 yearly values; the historical 2014–2019 page in `at-rules-v1.json` does not cover these years.
 - **Current legal/instrument reference identifiable from repository:** none for 2027–2029; repository contains only draft YAML values (OQ-05).
-- **Effective-date scope required:** 2027, 2028, 2029; M1; temporal attachment rule still subject to OQ-04.
+- **Effective-date scope required:** 2027, 2028, 2029; M1. Owner decision OD-01 resolves the attachment rule as first-registration date, but E02b remains `BLOCKED_BY_SCOPE` because no yearly official source is identifiable.
 - **Evidence type expected:** one official BMF URL/PDF/document per yearly value, or commissioned attestation; owner-supplied sources or authorized discovery required.
 - **Acceptance criterion:** every yearly value is explicitly stated in attributable official material; **interpolation is explicitly prohibited** — no 2027/2028/2029 value may be inferred, extrapolated, or interpolated from 2025/2026, from neighboring years, or from a monotonic pattern.
 - **Research status:** BLOCKED_BY_SCOPE — remains blocked until official yearly sources are supplied by the owner or authorized discovery is approved.
@@ -82,18 +84,18 @@
 ## E03 — BMF NoVA exemption — BEV/FCEV
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E03/EVIDENCE_REQUEST.md` (PR #185 head).
-- **Factual fields required:** separate explicit BEV and FCEV NoVA exemptions, each with effective dates and M1 scope for 2026.
-- **Official source to consult:** BMF; NoVA → "nova-befreiung" page path recorded in `docs/data-sources/statutory/at-rules-v1.json` and `data/research/taxation_dossiers_20261129.json`; publisher recorded as Bundesministerium für Finanzen (BMF). Exact section heading/version and FCEV-specific wording: TO_VERIFY.
-- **Current legal/instrument reference identifiable from repository:** `§ 3 Abs. 1 Z 1 NoVAG 1991` for zero-CO2 electric/hydrogen vehicles, applicable from 2014-03-01 per `at-rules-v1.json`; hybrids with another fuel source excluded. FCEV-specific eligibility wording beyond "hydrogen" is **not** identified in the repository and must not be inferred from this citation (OQ-07).
-- **Effective-date scope required:** 2026 M1 BEV and FCEV, assessed separately; historical starting date 2014-03-01 recorded but must be confirmed for each powertrain and the 2026 scope.
-- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, with separate excerpt for BEV and for FCEV eligibility.
-- **Acceptance criterion — BEV:** explicit zero-CO2/electric-vehicle exemption wording is present in attributable official material; the exemption may not be inferred solely from `co2_wltp_gpkm = 0` (E03 request plus this revision).
-- **Acceptance criterion — FCEV:** explicit hydrogen/FCEV eligibility wording is present in attributable official material; eligibility may **not** be inferred from the existing zero-CO2 electric statute, from `co2_wltp_gpkm = 0`, or from the pack's `exemptions: [bev, fcev]` entry.
-- **Research status:** READY_TO_RESEARCH (the BEV pointer is identifiable; the FCEV sub-item remains PENDING_OWNER until explicit hydrogen/FCEV wording is supplied under OQ-07).
+- **Factual fields required:** explicit BEV NoVA exemption with effective date and M1 scope for 2026. FCEV is out of verification scope under owner decision OD-05 (2026-11-30).
+- **Official source to consult:** BMF; NoVA → "nova-befreiung" page path recorded in `docs/data-sources/statutory/at-rules-v1.json` and `data/research/taxation_dossiers_20261129.json`; publisher recorded as Bundesministerium für Finanzen (BMF). Exact BEV section heading/version: TO_VERIFY.
+- **Current legal/instrument reference identifiable from repository:** `§ 3 Abs. 1 Z 1 NoVAG 1991` for zero-CO2 electric/hydrogen vehicles, applicable from 2014-03-01 per `at-rules-v1.json`; hybrids with another fuel source excluded. FCEV-specific eligibility wording beyond "hydrogen" is **not** identified in the repository and must not be inferred from this citation (OQ-07 resolved as scope decision).
+- **Effective-date scope required:** 2026 M1 BEV only for verification. FCEV scope is reduced by owner decision; no FCEV effective date or eligibility is asserted.
+- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation with explicit zero-CO2/electric BEV exemption wording.
+- **Acceptance criterion — BEV:** explicit zero-CO2/electric-vehicle exemption wording is present in attributable official material; the exemption may not be inferred solely from `co2_wltp_gpkm = 0`.
+- **Acceptance criterion — FCEV:** out of verification scope under OD-05; FCEV remains **unverified** and no eligibility is inferred from the zero-CO2 electric statute, `co2_wltp_gpkm = 0`, or the pack's `exemptions: [bev, fcev]` entry.
+- **Research status:** READY_TO_RESEARCH for BEV only (owner scope narrowed on 2026-11-30; retrieval still requires authorization).
 - **Research notes:** pack has `nova.exemptions: [bev, fcev]`; `incentives.yaml` also states M1 BEV NoVA exemption. These are repository assertions, not verification, and neither establishes FCEV eligibility.
-- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-befreiung.html` (repository-recorded pointer, not fetched); TO_VERIFY — `OFFICIAL_WORDING_FOR_FCEV_HYDROGEN_ELIGIBILITY`.
-- **Confidence:** MEDIUM for the BEV pointer (LOW for FCEV eligibility).
-- **Warning:** only the BEV/zero-CO2 rule has a named statute in the repository; FCEV eligibility requires explicit official wording and cannot be inferred.
+- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-befreiung.html` (repository-recorded pointer, not fetched); TO_VERIFY — `OFFICIAL_WORDING_FOR_BEV_ZERO_CO2_EXEMPTION`.
+- **Confidence:** MEDIUM for the BEV pointer (FCEV not assessed by owner decision).
+- **Warning:** only the BEV/zero-CO2 rule has a named statute in the repository; FCEV eligibility is out of scope and unverified.
 
 ## E04 — NoVA price base / VAT treatment
 
@@ -106,7 +108,7 @@
 - **Acceptance criterion — official net-of-VAT/NoVA purchase-base rule:** the rule is explicitly stated in attributable official material with date and attribution; a bare overview page is not sufficient.
 - **Acceptance criterion — dated owner statement on VAT non-recovery:** a dated written owner statement explicitly confirms that VAT is not recoverable under the private-purchase TCO assumption.
 - **Research status:** PENDING_OWNER — remains PENDING_OWNER until **both** acceptance fields are present; satisfying only one field does not close E04.
-- **Research notes:** the owner-side VAT non-recovery statement is missing; official-source research alone cannot satisfy the request. Two repository URL variants exist for BMF NoVA (see OQ-06).
+- **Research notes:** owner decision OD-10 (2026-11-30) records VAT non-recovery as **PENDING owner confirmation**; the owner-side statement is still missing. Official-source research alone cannot satisfy the request. Two repository URL variants exist for BMF NoVA (see OQ-06).
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html`; TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/verkehr-und-immobilien/normverbrauchsabgabe.html`; TO_VERIFY — `DATED_OWNER_STATEMENT_VAT_NOT_RECOVERABLE`.
 - **Confidence:** LOW.
 - **Warning:** repository context supplies no legal citation for the price-base rule and no owner statement; neither factual field is established.
@@ -139,14 +141,14 @@
   5. the tier application method — progressive calculation versus a flat rate within the applicable band.
 - **Official source to consult:** same BMF Versicherungssteuer rate page as E05; exact weight-tier section, mass-basis definition and tier-method wording: TO_VERIFY.
 - **Current legal/instrument reference identifiable from repository:** `BSMG 2025, BGBl. I Nr. 7/2025, effective 2025-04-01` recorded in `at-rules-v1.json`; exact weight-tier statute, mass basis and tier method not recorded.
-- **Effective-date scope required:** from 2025-04-01; M1 BEV. The owner must confirm the statutory mass basis under OQ-08 before this item becomes READY_TO_RESEARCH; the tier application method remains an evidence requirement.
+- **Effective-date scope required:** from 2025-04-01; M1 BEV. Owner decision OD-03 (2026-11-30) states that official BMF wording governs the mass basis; `curb_mass` in the implementation remains unverified. The tier application method remains an evidence requirement.
 - **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, with an excerpt identifying the deduction, minimum, tiers, mass basis and tier method.
 - **Acceptance criterion:** all five listed evidence fields and the effective date are explicitly stated in attributable official material (E06 request plus this revision).
-- **Research status:** PENDING_OWNER — becomes **READY_TO_RESEARCH only after the owner confirms the statutory mass basis (OQ-08)**. The pointer alone does not make the item research-ready because the mass basis is unresolved.
-- **Research notes:** values are in `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.weight`; `scripts/tco_engine.py` uses `dimensions.curb_mass_kg`, but that implementation is not legal evidence.
+- **Research status:** PENDING_EVIDENCE — gated on official BMF mass-basis wording under OD-03/OQ-08; no owner confirmation of curb mass was given and no official excerpt was retrieved.
+- **Research notes:** values are in `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.weight`; `scripts/tco_engine.py` uses `dimensions.curb_mass_kg`, but that implementation is unverified and is not legal evidence.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
 - **Confidence:** MEDIUM for the pointer, LOW for the unresolved mass basis and tier method.
-- **Warning:** no repository excerpt or exact statutory section states the mass basis or tier application method; the owner gate under OQ-08 is required before research.
+- **Warning:** no repository excerpt or exact statutory section states the mass basis or tier application method; official BMF wording is required before research or any conclusion.
 
 ## E07 — Motorbezogene Versicherungssteuer — ICE 2026
 
@@ -159,14 +161,14 @@
   4. the `0.72 EUR` rate;
   5. the effective date;
   6. the M1 petrol/diesel/HEV scope;
-  7. whether the rule attaches by first-registration year or by calculation year (OQ-25).
+  7. whether the rule attaches by first-registration year or by calculation year — owner decision OD-02 resolves this as **calculation year within the horizon** (OQ-25).
 - **Official source to consult:** same BMF Versicherungssteuer rate page as E05/E06; exact 2026 ICE row/section and scope wording: TO_VERIFY.
 - **Current legal/instrument reference identifiable from repository:** none for 2026 ICE values; repository has historical pre-2020 tiers in `at-rules-v1.json` only.
-- **Effective-date scope required:** 2026; M1 petrol/diesel/HEV; first-registration-year versus calculation-year attachment must be explicitly evidenced (OQ-25).
+- **Effective-date scope required:** 2026; M1 petrol/diesel/HEV. Insurance tax attaches to the **calculation year within the horizon** under OD-02 (2026-11-30); this is an owner decision, not a verified official excerpt.
 - **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, with an excerpt covering every listed field.
 - **Acceptance criterion:** each listed 2026 ICE field is explicitly stated in attributable official material; no value or scope may be inferred. **No 2028–2029 ICE rule may be inferred from the 2026 or 2027 rules**; that determination remains E22 and is outside this item.
-- **Research status:** READY_TO_RESEARCH (publisher/page pointer identifiable; retrieval still requires owner authorization).
-- **Research notes:** affected accepted result is `vw.tiguan.2026.tdi-150` (`ice_diesel`, CO2 152 g/km); E22 is a separate dependency for the five-year horizon reaching 2028–2029 and must not be inferred from E07.
+- **Research status:** READY_TO_RESEARCH (publisher/page pointer identifiable and attachment rule owner-decided; retrieval still requires separate authorization).
+- **Research notes:** affected accepted result is `vw.tiguan.2026.tdi-150` (`ice_diesel`, CO2 152 g/km); E22 remains `BLOCKED_BY_SCOPE` for the five-year horizon reaching 2028–2029 and must not be inferred from E07.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
 - **Confidence:** MEDIUM.
 - **Warning:** repository identifies the publisher page but not an official excerpt for the 2026 ICE row; later-year ICE applicability is not established by this item.
@@ -175,19 +177,19 @@
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E08/EVIDENCE_REQUEST.md` (PR #185 head).
 - **Factual fields required:** PHEV yearly values 2024–2029: power deductions 61/60/59/58/57/56 kW; CO2 deductions 13/12/24/24/36/35 g/km; minima 5 kW and 5 g/km; `rate_eur` 0.72.
-- **Acceptance path A — full official evidence:** every yearly value for 2024–2029 is explicitly stated in attributable official material, with the `5 kW`/`5 g/km` minima and `0.72 EUR` rate, and the official source explains the non-monotonic CO2 deduction sequence.
-- **Acceptance path B — dated owner exclusion:** a dated written owner decision formally excludes PHEV rules from verification scope. Paths A and B are **mutually exclusive**; selecting B does not verify the values and does not change pack completeness.
-- **Required explanation:** the non-monotonic CO2 deduction sequence `13, 12, 24, 24, 36, 35 g/km` requires an official explanation under path A, or must be expressly accepted as out of scope under path B (OQ-10).
-- **Official source to consult:** same BMF Versicherungssteuer rate page as E05–E07; exact PHEV rows by year and any explanatory note: TO_VERIFY.
+- **Acceptance path A — full official evidence:** every yearly value for 2024–2029 is explicitly stated in attributable official material, with the `5 kW`/`5 g/km` minima and `0.72 EUR` rate, and the official source explains the non-monotonic CO2 deduction sequence. **Not selected.**
+- **Acceptance path B — dated owner exclusion:** a dated written owner decision formally excludes PHEV rules from verification scope. Paths A and B are **mutually exclusive**; path B was selected by owner decision OD-04 on **2026-11-30**. Selecting B does not verify the values and does not change pack completeness.
+- **Required explanation:** the non-monotonic CO2 deduction sequence `13, 12, 24, 24, 36, 35 g/km` required an official explanation under path A; under selected path B it is expressly out of verification scope (OQ-10 resolved).
+- **Official source to consult:** no source research required under selected path B; if path A were later reopened by owner decision, the BMF Versicherungssteuer rate page pointer (`TO_VERIFY`) would apply.
 - **Current legal/instrument reference identifiable from repository:** none for the PHEV schedule.
-- **Effective-date scope required:** 2024 through 2029; M1 PHEV; no accepted result directly affected, retained for pack completeness.
-- **Evidence type expected:** path A — official BMF URL/PDF/document or commissioned attestation for every yearly value; path B — dated written owner statement of exclusion.
-- **Acceptance criterion:** exactly one of the two mutually exclusive paths is completed; a partial yearly set is not sufficient for path A.
-- **Research status:** PENDING_OWNER until the owner either supplies full official evidence (path A) or issues the dated exclusion decision (path B).
-- **Research notes:** the owner scope decision may avoid six years of source verification; source research alone cannot close this item.
-- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
-- **Confidence:** MEDIUM for the pointer, LOW for the values.
-- **Warning:** no official excerpt in the repository explains the non-monotonic sequence; neither path has been completed.
+- **Effective-date scope required:** 2024 through 2029; M1 PHEV; out of verification scope under OD-04; pack completeness unchanged.
+- **Evidence type expected:** selected path B — dated written owner exclusion decision recorded in `docs/research/at-tax-pack/owner-decisions-20261130.md`.
+- **Acceptance criterion:** path B satisfied by OD-04; PHEV values remain unverified and are excluded from verification scope.
+- **Research status:** OWNER_DECIDED (path B satisfied on 2026-11-30; no verification claim).
+- **Research notes:** the owner scope decision avoids six years of source verification; source research alone cannot verify the excluded values.
+- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched; not needed under selected path B).
+- **Confidence:** MEDIUM for the pointer, LOW for the values (values out of scope).
+- **Warning:** no official excerpt explains the non-monotonic sequence; PHEV is unverified and excluded by owner decision.
 
 ## E09 — §57a inspection intervals and grace period
 
@@ -202,27 +204,27 @@
 - **Current legal/instrument reference identifiable from repository:** `§57a Begutachtung (Pickerl)`; repository comment records effective from 2012-07-01 ("3-2-1-1-1" rule), unverified.
 - **Effective-date scope required:** applicable to both accepted results; vehicle-class scope must come from authoritative wording, not only from `applies_to` in `inspections.yaml`.
 - **Evidence type expected:** official ÖAMTC and ARBÖ URL/PDF/document, or commissioned attestation, with cross-check of both publishers.
-- **Acceptance criterion:** all four listed fields are explicitly stated in attributable authoritative material, and the ÖAMTC and ARBÖ sources are cross-checked with any agreement or discrepancy recorded (E09 request plus this revision).
+- **Acceptance criterion:** all four listed fields are explicitly stated in attributable authoritative material, and the ÖAMTC and ARBÖ sources are cross-checked with any agreement or discrepancy recorded (E09 request plus this revision). Owner decision OD-06 (2026-11-30) states that official wording governs and that the grace period **must not affect costs until evidenced**.
 - **Research status:** READY_TO_RESEARCH (two publisher pointers identifiable; retrieval requires owner authorization and is not performed here).
-- **Research notes:** repository contains two independent source pointers; cross-check both, but do not treat either as verified until inspected under authorization. No retrieval occurred in this task.
+- **Research notes:** repository contains two independent source pointers; cross-check both, but do not treat either as verified until inspected under authorization. No retrieval occurred in this task. The OD-06 cost guard is recorded without changing any calculation.
 - **Direct source URL:** TO_VERIFY — `https://www.oeamtc.at/fahrzeug/begutachtung/`; TO_VERIFY — `https://www.arboe.at/themen/auto-fuehrerschein/pickerl/`.
 - **Confidence:** MEDIUM.
-- **Warning:** neither page's relevant excerpt nor the statutory §57a text is in the repository; the grace-period direction and vehicle-class scope remain unresolved.
+- **Warning:** neither page's relevant excerpt nor the statutory §57a text is in the repository; the grace-period direction and vehicle-class scope remain unresolved, and no grace-related cost effect is permitted until evidenced.
 
 ## E10 — §57a inspection cost proxy
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E10/EVIDENCE_REQUEST.md` (PR #185 head).
 - **Factual fields required:** `average_cost_eur` 35.00 and `reinspection_cost_eur` 15.00, each with retrieval date and scope.
 - **Acceptance path A — attributable official source:** both costs are explicitly stated in an attributable official source, with a retrieval date and scope for each value.
-- **Acceptance path B — dated owner proxy approval:** a dated written owner statement approves EUR 35.00 average inspection and EUR 15.00 reinspection as **modelling proxies**, with scope stated. Paths A and B are alternatives; either can close the factual-field requirement.
+- **Acceptance path B — dated owner proxy approval:** a dated written owner statement approves EUR 35.00 average inspection and EUR 15.00 reinspection as **modelling proxies**, with scope stated. Paths A and B are alternatives; path B was satisfied by owner decision OD-07 on **2026-11-30**.
 - **Prohibited derivation:** costs must **not** be derived from membership discounts or membership pricing; a discount-derived figure does not satisfy either path.
-- **Official source to consult:** ÖAMTC/ARBÖ pages from E09 if they publish cost figures; otherwise dated owner approval under path B. Exact cost excerpts: TO_VERIFY.
+- **Official source to consult:** no source research required under selected path B; path A would remain available only if reopened by owner decision. Exact cost excerpts: TO_VERIFY.
 - **Current legal/instrument reference identifiable from repository:** none; these are `defaults` proxies in `country-packs/AT/inspections.yaml`, not statutory fees.
-- **Effective-date scope required:** as-of/retrieval date for both proxies; both accepted results.
-- **Evidence type expected:** path A — official ÖAMTC/ARBÖ URL/PDF/document with retrieval date; path B — dated written owner statement or commissioned attestation approving the proxies.
-- **Acceptance criterion:** either path A or path B is completed for both values, with no membership-discount derivation (E10 request plus this revision).
-- **Research status:** PENDING_OWNER until one of the two acceptance paths is completed.
-- **Research notes:** official pages may not state a single "average" cost; path B exists for explicit proxy approval. Neither path has been completed in repository context.
+- **Effective-date scope required:** owner approval date **2026-11-30** under OD-07; both accepted results.
+- **Evidence type expected:** selected path B — dated owner proxy approval recorded in `docs/research/at-tax-pack/owner-decisions-20261130.md`.
+- **Acceptance criterion:** path B satisfied for both values, with no membership-discount derivation (E10 request plus OD-07).
+- **Research status:** OWNER_DECIDED (proxy approval dated 2026-11-30; not a verification claim).
+- **Research notes:** official pages may not state a single "average" cost; the owner approved these as modelling proxies. No official source was retrieved and no cost output changed.
 - **Direct source URL:** TO_VERIFY — `https://www.oeamtc.at/fahrzeug/begutachtung/`; TO_VERIFY — `https://www.arboe.at/themen/auto-fuehrerschein/pickerl/`.
 - **Confidence:** LOW.
 - **Warning:** repository contains no attributable cost evidence, retrieval date, or dated proxy approval for these values; membership discounts are not a permitted substitute.
@@ -321,16 +323,16 @@
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E17/EVIDENCE_REQUEST.md` (PR #185 head).
 - **Factual fields required:** 5-year horizon and 15,000 km/year, both with dated owner approval.
-- **Official source to consult:** no official source applicable; dated owner statement required.
+- **Official source to consult:** no official source applicable; owner decision OD-02/OD-08 supplies the dated approval.
 - **Current legal/instrument reference identifiable from repository:** none; values are `country-packs/AT/defaults.yaml` → `horizon_years_default`, `annual_km_default`, also mirrored in the published artifact envelope.
-- **Effective-date scope required:** approval date; applied to both accepted results and to E14–E16 consumption calculations.
-- **Evidence type expected:** dated written owner statement or commissioned attestation.
-- **Acceptance criterion:** both values explicitly approved with a date (E17 request).
-- **Research status:** PENDING_OWNER.
-- **Research notes:** also drives the E22 five-year horizon reaching 2028–2029.
-- **Direct source URL:** TO_VERIFY — `NO_SOURCE_IN_REPOSITORY` (owner statement, not a URL).
+- **Effective-date scope required:** owner approval date **2026-11-30** under OD-08; applied to both accepted results and to E14–E16 consumption calculations.
+- **Evidence type expected:** dated owner decision recorded in `docs/research/at-tax-pack/owner-decisions-20261130.md`.
+- **Acceptance criterion:** both values explicitly approved with a date (E17 request satisfied by OD-08).
+- **Research status:** OWNER_DECIDED (default scenario approved 2026-11-30; not a verification claim).
+- **Research notes:** also drives the E22 five-year horizon reaching 2028–2029; E22 remains `BLOCKED_BY_SCOPE`.
+- **Direct source URL:** TO_VERIFY — `NO_SOURCE_IN_REPOSITORY` (owner decision, not a URL).
 - **Confidence:** LOW.
-- **Warning:** no dated approval exists in repository context.
+- **Warning:** the scenario is owner-approved, but no TCO output, pack default or published artifact was changed and no official source was retrieved.
 
 ## E18 — Regional, vehicle-class, fuel-type and ownership exceptions
 
@@ -353,11 +355,11 @@
 - **Factual fields required:** dated statement covering material rules through 2029 and identifying enacted or pending changes that could invalidate the pack.
 - **Official source to consult:** owner-supplied statement or commissioned attestation; no repository pointer to a consolidated Austrian legislative watch source.
 - **Current legal/instrument reference identifiable from repository:** `BSMG 2025, BGBl. I Nr. 7/2025` and historical NoVAG/BMF pointers only; no forward-looking register.
-- **Effective-date scope required:** through 2029; statement date and "as of" cut-off required.
-- **Evidence type expected:** dated written owner statement or commissioned attestation.
-- **Acceptance criterion:** no unrecorded pending change can invalidate a material rule (E19 request).
-- **Research status:** PENDING_OWNER.
-- **Research notes:** E22 is a concrete instance of the gap this item must cover.
+- **Effective-date scope required:** through 2029; cut-off fixed by owner decision OD-09 (2026-11-30) as **2026-11-30**.
+- **Evidence type expected:** dated written owner statement or commissioned attestation; materiality is defined by OD-09 as changes that affect either accepted result.
+- **Acceptance criterion:** no unrecorded pending change that affects either accepted result may invalidate a material rule (E19 request, scope fixed by OD-09).
+- **Research status:** PENDING_OWNER (scope fixed on 2026-11-30, but the actual dated statement has not been supplied).
+- **Research notes:** E22 is a concrete instance of the gap this item must cover; the OD-09 materiality rule narrows the statement scope without verifying any legal change.
 - **Direct source URL:** TO_VERIFY — `NO_SOURCE_IN_REPOSITORY` (owner statement, not a URL).
 - **Confidence:** LOW.
 - **Warning:** repository context provides no evidence about changes after the recorded 2026 rules.
@@ -400,9 +402,9 @@
 - **Current legal/instrument reference identifiable from repository:** none; `taxes.yaml` contains `annual_rules.2028` and `.2029` with `phev` only. `scripts/tco_engine.py::motor_monthly` fails closed when no yearly rule exists.
 - **Effective-date scope required:** 2028 and 2029; M1 ICE; five-year horizon starting 2026 for `vw.tiguan.2026.tdi-150` (E17 dependency).
 - **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation.
-- **Acceptance criterion:** explicit evidence-backed determination for both years; 2027 ICE rule may not be inferred to continue (E22 request).
-- **Research status:** BLOCKED_BY_SCOPE.
-- **Research notes:** repository context cannot answer applicability; owner evidence or authorized discovery required before any pack change (which is out of scope here).
+- **Acceptance criterion:** explicit evidence-backed determination for both years; 2027 ICE rule may not be inferred to continue, and no 2028–2029 rule may be inferred from 2026 under OD-02 (E22 request).
+- **Research status:** BLOCKED_BY_SCOPE (unchanged by the 2026-11-30 owner decisions).
+- **Research notes:** repository context cannot answer applicability; owner decision OD-02 fixes calculation-year attachment only and does not establish any 2028–2029 ICE rule. Owner evidence or authorized discovery is required before any pack change (out of scope here).
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
 - **Confidence:** LOW.
 - **Warning:** repository context is insufficient to identify an official source for ICE 2028–2029; no inference from 2027 is permitted.
@@ -426,11 +428,13 @@
 
 | Status | Items | Count |
 | --- | --- | --- |
-| READY_TO_RESEARCH | E01, E03, E05, E07, E09 | 5 |
+| READY_TO_RESEARCH | E01, E02a, E03 (BEV only), E05, E07, E09 | 6 |
 | BLOCKED_BY_SCOPE | E02b, E14, E15, E16, E22 | 5 |
-| PENDING_OWNER | E02a, E04, E06, E08, E10, E11, E12, E13, E17, E18, E19, E20, E21, E23 | 14 |
+| OWNER_DECIDED | E08, E10, E17 | 3 |
+| PENDING_EVIDENCE | E06 | 1 |
+| PENDING_OWNER | E04, E11, E12, E13, E18, E19, E20, E21, E23 | 9 |
 | **Total** | 23 evidence requests (E02a/E02b are two research rows under the single E02 request) | **24** |
 
-`E02a` is PENDING_OWNER until OQ-04 is resolved; it becomes READY_TO_RESEARCH only after the owner confirms the temporal attachment rule. `E03`'s FCEV acceptance field remains PENDING_OWNER under OQ-07 even though the BEV pointer is READY_TO_RESEARCH. `E06` is PENDING_OWNER until the owner confirms the statutory mass basis under OQ-08. `E08` and `E10` remain PENDING_OWNER until one of their two mutually exclusive/alternative acceptance paths is completed.
+Owner decisions dated 2026-11-30 are recorded in [owner-decisions-20261130.md](owner-decisions-20261130.md). `E02a` is now READY_TO_RESEARCH because OQ-04 was resolved by OD-01. `E03` is READY_TO_RESEARCH for BEV only; FCEV is unverified and out of scope under OD-05. `E06` is PENDING_EVIDENCE because OD-03 makes official BMF mass-basis wording controlling and leaves curb mass unverified. `E08`, `E10` and `E17` are OWNER_DECIDED, not verified. `E02b` and `E22` remain BLOCKED_BY_SCOPE.
 
 No item is marked VERIFIED. No source URL, effective date, rate, threshold, or legal citation was checked against an official publication in this task.
