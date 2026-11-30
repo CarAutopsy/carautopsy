@@ -1,10 +1,23 @@
 # Austrian tax-pack E01–E23 open questions
 
-**Status:** questions resolved by the owner on **2026-11-30** are marked `RESOLVED_OWNER_DECISION_2026-11-30`; items whose governing standard is fixed but official evidence is still needed are `PENDING_EVIDENCE`; all other owner actions remain `PENDING_OWNER`. These questions are derived only from repository context and recorded owner decisions; none is answered by external research in this task.
+**Status:** questions resolved by the owner on **2026-11-30** are marked `RESOLVED_OWNER_DECISION_2026-11-30`; all other owner actions, including items whose governing standard is fixed but whose evidence is not supplied, remain `PENDING_OWNER`. These questions are derived only from repository context and recorded owner decisions; none is answered by external research in this task.
 
-**Companion documents:** [owner decisions 2026-11-30](owner-decisions-20261130.md) · [source map](e01-e23-source-map.md) · [research plan](e01-e23-research-plan.md)
+**Companion documents:** [source map](e01-e23-source-map.md) · [research plan](e01-e23-research-plan.md)
 
 **E02 note:** `E02a` and `E02b` are two research rows under the **single original E02 evidence request**; no separate `E02b` evidence request was created or should be created.
+
+## Owner-decision record — 2026-11-30
+
+The following scoped decisions were recorded by the owner on **2026-11-30** for documentation only. They do not authorize retrieval, verification, promotion, pack/TCO change, or a legal conclusion.
+
+| Item | Recorded owner decision | Status effect and boundary |
+| --- | --- | --- |
+| E04 | VAT non-recovery statement not yet supplied. | Remains `PENDING_OWNER`; both official net-base rule and dated owner statement are still required. |
+| E06 | **Official BMF wording governs** the statutory mass basis; `curb_mass_kg` remains an **unverified implementation assumption**. | Remains `PENDING_OWNER` until official BMF wording is supplied; no curb-mass finding is made. |
+| E08 | PHEV 2024–2029 is **excluded from the current verification scope**. | Exclusion path selected (`OWNER_DECIDED`); values remain unverified and **must not be promoted**. |
+| E09 | Authoritative **ÖAMTC/ARBÖ or statutory wording** governs the grace-period interpretation; **no owner interpretation is imposed**. | Remains `READY_TO_RESEARCH`; no cost effect until authoritative wording is evidenced. |
+| E10 | EUR 35.00 average inspection and EUR 15.00 reinspection are approved as dated **owner modelling proxies**, not official fees. | `OWNER_DECIDED`; LOW confidence and proxy labelling retained; no membership-discount derivation. |
+| E17 | **5 years** and **15,000 km/year** are approved as the default TCO scenario. | `OWNER_DECIDED`; fixes the horizon for E14–E16 and into E22, but does not close those items or change any TCO output. |
 
 ### OQ-01 — Evidence-request directory name and merge state
 
@@ -64,9 +77,9 @@
 
 - **Question:** Does official evidence establish each E06 field: the `900 kg` deduction, `200 kg` minimum taxable mass, `0.015`/`0.030`/`0.045 EUR/kg` tiers, the exact statutory mass basis (own weight/curb mass versus maximum permissible mass), and the tier application method (progressive versus flat rate within band)?
 - **Affected E01–E23 item(s):** E06
-- **Owner decision 2026-11-30 (OD-03):** the **official BMF wording governs** the statutory mass basis; `curb_mass` in the implementation is **unverified**. E06 remains gated on official mass-basis wording, with status `PENDING_EVIDENCE`.
+- **Owner decision 2026-11-30 (OD-03):** **official BMF wording governs** the statutory mass basis; `curb_mass_kg` remains an **unverified implementation assumption**. E06 remains gated on official mass-basis wording.
 - **Why it still blocks research or verification:** no official excerpt identifying the mass basis or tier application method has been supplied; wrong mass basis or tier interpretation would change monthly tax for the Tesla result.
-- **Current status:** PENDING_EVIDENCE
+- **Current status:** PENDING_OWNER (governing standard recorded; evidence not supplied)
 
 ### OQ-09 — Effective-date split between NoVA and motor-related insurance tax
 
@@ -80,32 +93,32 @@
 
 - **Question:** Under E08, will the owner choose path A — full official evidence for every yearly value from 2024–2029 (power deductions 61/60/59/58/57/56 kW; CO2 deductions 13/12/24/24/36/35 g/km; 5 kW/5 g/km minima; 0.72 EUR rate) — or path B — a dated formal exclusion of PHEV rules from verification scope? The paths are mutually exclusive.
 - **Affected E01–E23 item(s):** E08, E18, E19, E23
-- **Owner decision 2026-11-30 (OD-04):** path B selected; PHEV rules are **excluded from verification scope** and PHEV values remain **unverified**. Pack completeness is unchanged.
-- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (exclusion, not verification)
+- **Owner decision 2026-11-30 (OD-04):** path B selected; PHEV 2024–2029 rules are **excluded from the current verification scope** and PHEV values remain **unverified**. Pack completeness is unchanged and values **must not be promoted**.
+- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (exclusion, not verification or promotion)
 
 ### OQ-11 — Definitions of tyre, maintenance and insurance proxies
 
-- **Question:** `defaults.yaml` gives single BEV/ICE values for tyres (30,000 km / EUR 800), maintenance (EUR 150/450 per year) and insurance (EUR 900/1100 per year). What scope, vehicle class, coverage level, price basis and as-of date do these proxies represent?
+- **Question:** `defaults.yaml` gives single BEV/ICE values for tyres (30,000 km / EUR 800), maintenance (EUR 150/450 per year) and insurance (EUR 900/1100 per year). What scope and as-of date do these proxies represent? For E11, what vehicle class and inclusion scope apply? For E12, what work is included and for which vehicle class? For E13, what coverage level and scope apply, and how is this proxy kept distinct from `motorbezogene Versicherungssteuer`?
 - **Affected E01–E23 item(s):** E11, E12, E13
-- **Why it blocks research or verification:** without definitions, an attributable source or owner approval cannot be evaluated.
-- **Recommended owner decision:** provide dated written definitions/approvals for all three proxy families.
-- **Current status:** PENDING_OWNER
+- **Why it blocks research or verification:** each value needs either dated owner approval or an attributable source; without scope definitions the approval/source cannot be evaluated. Tax-statement evidence must not be substituted for the insurance proxy.
+- **Recommended owner decision:** provide dated written approvals or attributable sources for all three families, with vehicle class, inclusion scope, included work, coverage level and scope as applicable.
+- **Current status:** PENDING_OWNER (expanded 2026-11-30)
 
 ### OQ-12 — E-Control tariff source and tariff type
 
 - **Question:** `sources.yaml` records only the E-Control homepage for `at-econtrol`. Which exact E-Control page/document provides EUR 0.35/kWh, what is its effective date, and is it a regulated tariff, a published average, or a household offer?
 - **Affected E01–E23 item(s):** E14
-- **Why it blocks research or verification:** homepage is not attributable evidence and tariff type affects applicability.
-- **Recommended owner decision:** supply the exact page/document with effective date or authorize controlled source discovery.
-- **Current status:** PENDING_OWNER
+- **Why it blocks research or verification:** E14 remains `BLOCKED_BY_SCOPE` until the exact E-Control tariff page/document, value, effective date and tariff type are identified or supplied; the homepage is not attributable evidence.
+- **Recommended owner decision:** supply the exact page/document with value, effective date and tariff type, or authorize controlled source discovery.
+- **Current status:** PENDING_OWNER (E14 remains BLOCKED_BY_SCOPE)
 
 ### OQ-13 — Fuel-price geography, series and relevance
 
-- **Question:** Petrol EUR 1.65/L and diesel EUR 1.55/L have no date or geography in `defaults.yaml`. Which official series/location/date applies, and should E15 (petrol) be excluded from scope because the accepted Tiguan is `ice_diesel`?
+- **Question:** Petrol EUR 1.65/L and diesel EUR 1.55/L have no date or geography in `defaults.yaml`. Which attributable dated official price series/location/date applies, and should E15 (petrol) be excluded from scope because the accepted Tiguan is `ice_diesel`?
 - **Affected E01–E23 item(s):** E15, E16
-- **Why it blocks research or verification:** no target source can be identified; scope of E15 is ambiguous.
-- **Recommended owner decision:** provide dated attributable price evidence and decide whether E15 is excluded for the accepted results.
-- **Current status:** PENDING_OWNER
+- **Why it blocks research or verification:** E15 and E16 remain `BLOCKED_BY_SCOPE`; no target official dated series can be identified. E15's possible out-of-scope status cannot be treated as closure without an explicit owner decision.
+- **Recommended owner decision:** provide an attributable dated official price series/source, and explicitly decide whether E15 is out of scope for the accepted diesel Tiguan result.
+- **Current status:** PENDING_OWNER (E15/E16 remain BLOCKED_BY_SCOPE; E15 scope question open)
 
 ### OQ-14 — Accepted results versus current draft pack
 
@@ -119,9 +132,9 @@
 
 - **Question:** Does authoritative wording establish the `3-2-1-1-1` interval schedule, the four-month grace period, whether grace applies before, after, or both before and after the due date, and the vehicle-class scope? Can the owner authorize later cross-checking of both ÖAMTC and ARBÖ sources without any retrieval in this task?
 - **Affected E01–E23 item(s):** E09
-- **Owner decision 2026-11-30 (OD-06):** **official wording governs**; the grace period **must not affect costs until evidenced**. E09 remains `READY_TO_RESEARCH` with this cost guard recorded.
+- **Owner decision 2026-11-30 (OD-06):** authoritative **ÖAMTC/ARBÖ or statutory wording governs** the grace-period interpretation; **no owner interpretation is imposed**. The grace period **must not affect costs until evidenced**. E09 remains `READY_TO_RESEARCH`.
 - **Why it still blocks verification:** explicit authoritative wording for all four fields and cross-checking of both publisher sources are still required; a YAML comment is not sufficient. Neither source was retrieved here and no cost output changed.
-- **Current status:** PENDING_EVIDENCE
+- **Current status:** PENDING_OWNER (source wording not supplied; no owner interpretation recorded)
 
 ### OQ-16 — Exception register for regional/class/fuel/ownership scope
 
@@ -206,25 +219,24 @@
 
 - **Question:** Under E10, will the owner accept path A — attributable official source plus retrieval date for EUR 35.00 average inspection and EUR 15.00 reinspection — or path B — dated owner approval of both amounts as modelling proxies? Can the owner confirm that no cost may be derived from membership discounts?
 - **Affected E01–E23 item(s):** E10
-- **Owner decision 2026-11-30 (OD-07):** path B satisfied; EUR 35.00 average inspection and EUR 15.00 reinspection are approved as **owner modelling proxies** dated **2026-11-30**. No cost is derived from membership discounts.
-- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (proxy approval, not verification)
+- **Owner decision 2026-11-30 (OD-07):** path B satisfied; EUR 35.00 average inspection and EUR 15.00 reinspection are approved as **owner modelling proxies** dated **2026-11-30**, **not official fees**. No cost is derived from membership discounts; LOW confidence and proxy labelling are retained.
+- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (proxy approval, not verification or official-fee determination)
 
 ### OQ-27 — Default horizon and annual kilometres (E17)
 
-- **Question:** Are the 5-year horizon and 15,000 km/year in `country-packs/AT/defaults.yaml` accepted as the default scenario for both accepted results and for the consumption assumptions in E14–E16?
+- **Question:** Are the 5-year horizon and 15,000 km/year in `country-packs/AT/defaults.yaml` accepted as the default TCO scenario for both accepted results and for the consumption assumptions in E14–E16?
 - **Affected E01–E23 item(s):** E17, E14, E15, E16, E22
-- **Owner decision 2026-11-30 (OD-08):** **5 years** and **15,000 km/year** are approved as the default scenario, dated **2026-11-30**. E17 becomes `OWNER_DECIDED`; E22 remains `BLOCKED_BY_SCOPE` despite the five-year horizon.
-- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (scenario approval, not verification)
+- **Owner decision 2026-11-30 (OD-08):** **5 years** and **15,000 km/year** are approved as the default TCO scenario, dated **2026-11-30**. E17 becomes `OWNER_DECIDED`; the scenario fixes the horizon over which E14–E16 assumptions apply and reaches 2028–2029 for E22, but does not close E14, E15, E16 or E22.
+- **Current status:** RESOLVED_OWNER_DECISION_2026-11-30 (scenario approval, not verification or downstream closure)
 
 ## Owner decision summary
 
-The register contains 27 questions. Owner decisions dated **2026-11-30** are recorded in [owner-decisions-20261130.md](owner-decisions-20261130.md).
+The register contains 27 questions. The scoped owner decisions dated **2026-11-30** are recorded in the [owner-decision record](#owner-decision-record--2026-11-30) above.
 
 | Status | Questions | Count |
 | --- | --- | --- |
 | RESOLVED_OWNER_DECISION_2026-11-30 | OQ-04, OQ-07, OQ-10, OQ-17, OQ-25, OQ-26, OQ-27 | 7 |
-| PENDING_EVIDENCE | OQ-08, OQ-15 | 2 |
-| PENDING_OWNER | OQ-01, OQ-02, OQ-03, OQ-05, OQ-06, OQ-09, OQ-11, OQ-12, OQ-13, OQ-14, OQ-16, OQ-18, OQ-19, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24 | 18 |
+| PENDING_OWNER | OQ-01, OQ-02, OQ-03, OQ-05, OQ-06, OQ-08, OQ-09, OQ-11, OQ-12, OQ-13, OQ-14, OQ-15, OQ-16, OQ-18, OQ-19, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24 | 20 |
 | **Total** | — | **27** |
 
-Resolved scope decisions are not verification claims: OQ-07 narrows FCEV out of scope, OQ-17 fixes the E19 cut-off/materiality while the dated statement is still pending, OQ-25 fixes only the E07 attachment rule, and OQ-27 approves only the default scenario. OQ-08 and OQ-15 remain `PENDING_EVIDENCE` because official wording is still required. No question was answered by external research in this task; all URLs remain `TO_VERIFY`.
+Resolved scope decisions are not verification claims: OQ-07 narrows FCEV out of scope, OQ-10 excludes PHEV without promotion, OQ-17 fixes the E19 cut-off/materiality while the dated statement is still pending, OQ-25 fixes only the E07 attachment rule, OQ-26 approves modelling proxies rather than official fees, and OQ-27 approves only the default TCO scenario. OQ-08 and OQ-15 remain `PENDING_OWNER` because official wording is still required; E09 remains `READY_TO_RESEARCH` with no owner interpretation imposed. No question was answered by external research in this task; all URLs remain `TO_VERIFY`.
