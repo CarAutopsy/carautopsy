@@ -9,7 +9,7 @@
 
 - [TRACE_EXECUTION] GitHub state was read with the REST API only (`GET /repos/CarAutopsy/carautopsy/issues/{n}` and `GET /repos/CarAutopsy/carautopsy/pulls?state=open&per_page=100`), at 2026-11-30T16:10:30Z. No GraphQL query was used for this reconciliation.
 - [TRACE_EXECUTION] `origin/main` at reconciliation: `7ff010d202e6399e6114ae5004e6edae5f3494fb` (fetched from remote, matched local `git rev-parse HEAD`).
-- [TRACE_EXECUTION] Open PR head SHAs: #178 `8147161ff1ec5126de5f051b03563b0a5fa25d56`; #183 `ed11e6bd07acaec7f7251b092627fc4ae6dff80b`; #185 `05f228378d846258d09ba0e35c04f24053f4fe98`; #186 `f15cd98c9ec1cc929b32093c23ba0beb52ec05f8`.
+- [TRACE_EXECUTION] Open PRs: #178, #183, #185 and #186 (numbers only). Exact open-PR head SHAs are recorded only in `.carautopsy/sessions/CURRENT.md`.
 - [TRACE_EXECUTION] Issue #114 body references `0933695c814d452be3943a778177d06bf492ebfb`; issue #119 references `0afac78c5244e39fbb12f4fb5d4f8419f1c971a5`; issue #136 references `d3d6188134a8fa1bf5a1046b36dc8e21f139e8cf` and `492390abec21ea268b22829f1017242d9b930121`. These are historical body references, not current head certification.
 
 ## GitHub state from REST
@@ -33,13 +33,24 @@
 
 - [STATIC_READ] The documented pack identity is `AT@1.2.0-draft` (`docs/operations/AT_TAX_PACK_VERIFICATION_DECISION_2026-11-29.md` and `docs/operations/AT_TAX_PACK_EVIDENCE_GAPS_ADDENDUM_2026-11-29.md`).
 - [STATIC_READ] TCO figures are intentionally withheld: `apps/web/public/data/autopsies.json` envelope reports `engine_version: 0.4.0`, `country_pack: AT@1.0.0` and `generated_utc: 2026-11-10T08:52:24.474152+00:00`, while `tco-contract.json` requires `engine_version: 0.5.0` and `max_artifact_age_days: 7`.
-- [OWNER_DECISION] Austrian tax-pack verification evidence is the documented critical path. No verification, promotion, or TCO publication is performed or claimed by this documentation reconciliation.
-- [TRACE_EXECUTION] PRs #183, #185 and #186 are open documentation work adjacent to that path; no merge, approval or CI result is claimed here.
+[OWNER_DECISION] Austrian tax-pack verification evidence is the documented critical path, scoped to `tesla.model-3.highland.rwd-60` and `vw.tiguan.2026.tdi-150`. Ordered sequence:
+
+1. [OWNER_DECISION] Close E01/E02a (NoVAG §6, version valid in 2026), E05/E06 (VersStG §6), E22 (ICE 2028–2029), and E09 (done via KFG §57a, partial).
+2. [OWNER_DECISION] Owner verifies the AT pack for that scope.
+3. [OWNER_DECISION] Regenerate `apps/web/public/data/autopsies.json` with engine `0.5.0`.
+4. [OWNER_DECISION] Publish only after steps 1–3 complete; no verification, promotion or TCO publication is performed by this documentation reconciliation.
+
+- [OWNER_DECISION] Two retrieval cases: tax-pack evidence retrieval under a per-work-order owner GO is permitted. Work orders CA-ATTAX-EVIDENCE-20261130 (5 URLs) and CA-ATTAX-EVIDENCE-20261130-B (10 pages on `ris.bka.gv.at` / `bmf.gv.at`, PR #186 head `fe612bf1fddf30c7f8007bc4a5d0f34e3d12271a`) were executed. Hive/OEM retrieval stays OFF (see below). This reconciliation executed no retrieval.
+- [TRACE_EXECUTION] PRs #183, #185 and #186 are open documentation work adjacent to that path; exact open-PR head SHAs are in `.carautopsy/sessions/CURRENT.md`. No merge, approval or CI result is claimed here.
+
+### Known data defects
+
+- [STATIC_READ] EEA bulk mapping in `scripts/validate_bulk_source.py` stores `m (kg)` as `max_permissible_mass_kg` and `Mt` as `own_weight_kg`; 114 of 120 catalog records show `max_permissible_mass_kg < own_weight_kg`. Fix assigned to CA-QWEN-EEA-MASS-20261130; no catalog data was changed here.
 
 ## Retained operational constraints
 
-- [STATIC_READ] `data-connectors/approved-source-hosts.json` remains empty; `VERIFIED_RETRIEVAL_AVAILABLE` remains `False` and `HIVE_RESEARCH_PAUSED` remains active.
-- [OWNER_DECISION] No live OEM retrieval, paid provider call, source activation, catalog write, host-manifest change, gate change, or research dispatch is authorized by this document.
+- [STATIC_READ] `data-connectors/approved-source-hosts.json` remains empty; `VERIFIED_RETRIEVAL_AVAILABLE` remains `False` and `HIVE_RESEARCH_PAUSED` remains active. Hive/OEM retrieval stays OFF; this is distinct from the permitted, per-work-order tax-pack evidence retrieval recorded above.
+- [OWNER_DECISION] No Hive/OEM retrieval, paid provider call, source activation, catalog write, host-manifest change, gate change, or research dispatch is authorized by this document.
 - [STATIC_READ] The vehicle queue and failed-candidate ledger remain quarantined; do not automatically retry or promote failed records.
 - [STATIC_READ] AI cross-review is advisory; the owner records the final human verdict.
 

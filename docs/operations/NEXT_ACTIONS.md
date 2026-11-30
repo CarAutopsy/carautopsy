@@ -6,12 +6,25 @@
 
 ## Immediate
 
-1. [OWNER_DECISION] The Austrian tax pack `AT@1.2.0-draft` is the documented critical path. Owner verification evidence is required before any promotion or TCO publication; this reconciliation performs no verification and publishes no TCO figures.
+1. [OWNER_DECISION] The Austrian tax pack `AT@1.2.0-draft` is the documented critical path, scoped to `tesla.model-3.highland.rwd-60` and `vw.tiguan.2026.tdi-150`. The ordered sequence below replaces any generic "owner supplies evidence" instruction; this reconciliation performs no verification and publishes no TCO figures.
 2. [STATIC_READ] TCO figures remain withheld: `apps/web/public/data/autopsies.json` envelope is `engine_version: 0.4.0`, `country_pack: AT@1.0.0`, `generated_utc: 2026-11-10T08:52:24.474152+00:00`, while `tco-contract.json` requires `engine_version: 0.5.0` and `max_artifact_age_days: 7`.
-3. [TRACE_EXECUTION] Open PRs from REST at 2026-11-30T16:10:30Z: #178 head `8147161ff1ec5126de5f051b03563b0a5fa25d56`, #183 head `ed11e6bd07acaec7f7251b092627fc4ae6dff80b`, #185 head `05f228378d846258d09ba0e35c04f24053f4fe98`, #186 head `f15cd98c9ec1cc929b32093c23ba0beb52ec05f8`. All are `merged: false`; no agent merge or approval is authorized here.
+3. [TRACE_EXECUTION] Open PRs from REST at 2026-11-30T16:10:30Z: #178, #183, #185 and #186; all are `merged: false`. Exact open-PR head SHAs are recorded only in `.carautopsy/sessions/CURRENT.md`. No agent merge or approval is authorized here.
 4. [OWNER_DECISION] Issue #37 (Hive activation) and issue #114 (engineering controller activation) are **PARKED**. No further status documents, consolidation documents, or decision-package documents are to be produced for them until the owner explicitly un-parks them.
 5. [TRACE_EXECUTION] Closed items are historical, not immediate: issue #86 closed 2026-11-29T11:25:17Z; issues #119, #129 and #136 closed 2026-11-29T10:33Z; PRs #118, #121, #133, #144 and #184 closed without merge.
-6. [OWNER_DECISION] Keep retrieval paused, `VERIFIED_RETRIEVAL_AVAILABLE = False`, `HIVE_RESEARCH_PAUSED` active, and the approved-host manifest empty. No live retrieval, paid provider call or research dispatch is authorized. [STATIC_READ]
+6. [OWNER_DECISION] Two retrieval cases: tax-pack evidence retrieval under a per-work-order owner GO is permitted. Work orders CA-ATTAX-EVIDENCE-20261130 (5 URLs) and CA-ATTAX-EVIDENCE-20261130-B (10 pages on `ris.bka.gv.at` / `bmf.gv.at`, PR #186 head `fe612bf1fddf30c7f8007bc4a5d0f34e3d12271a`) were executed. Hive/OEM retrieval stays OFF: `approved-source-hosts.json` is empty, `VERIFIED_RETRIEVAL_AVAILABLE = False`, `HIVE_RESEARCH_PAUSED` active. No paid provider call or research dispatch is authorized. [STATIC_READ]
+
+## Critical path — ordered (two published vehicles)
+
+[OWNER_DECISION] Scope: `tesla.model-3.highland.rwd-60` and `vw.tiguan.2026.tdi-150`.
+
+1. [OWNER_DECISION] Close E01/E02a (NoVAG §6, version valid in 2026), E05/E06 (VersStG §6), E22 (ICE 2028–2029), and E09 (done via KFG §57a, partial).
+2. [OWNER_DECISION] Owner verifies the AT pack for that scope.
+3. [OWNER_DECISION] Regenerate `apps/web/public/data/autopsies.json` with engine `0.5.0`.
+4. [OWNER_DECISION] Publish only after steps 1–3 are complete. No pack, contract, engine output or gate is changed by this documentation PR.
+
+### Known data defects
+
+- [STATIC_READ] EEA bulk mapping in `scripts/validate_bulk_source.py` stores `m (kg)` as `max_permissible_mass_kg` and `Mt` as `own_weight_kg`; 114 of 120 catalog records show `max_permissible_mass_kg < own_weight_kg`. Fix assigned to work order CA-QWEN-EEA-MASS-20261130; no catalog data was changed here.
 
 ## Implemented on main (historical record)
 
@@ -28,7 +41,7 @@
 
 ## Do not do yet
 
-- [OWNER_DECISION] Do not populate `data-connectors/approved-source-hosts.json`, set `VERIFIED_RETRIEVAL_AVAILABLE = True`, remove `HIVE_RESEARCH_PAUSED`, perform live retrieval, or incur paid provider calls.
+- [OWNER_DECISION] Do not populate `data-connectors/approved-source-hosts.json`, set `VERIFIED_RETRIEVAL_AVAILABLE = True`, remove `HIVE_RESEARCH_PAUSED`, perform Hive/OEM retrieval, or incur paid provider calls. Tax-pack evidence retrieval remains permitted only under a per-work-order owner GO such as CA-ATTAX-EVIDENCE-20261130 / -B.
 - [OWNER_DECISION] Do not dispatch, retry or promote the queued/failed vehicle records; do not treat them as verified data.
 - [OWNER_DECISION] Do not publish TCO figures while the artifact envelope does not match `tco-contract.json`; do not change the contract, engine data, catalog, country packs, gates or the approved-host manifest to force a match.
 - [OWNER_DECISION] Do not produce further status, consolidation or decision-package documents for parked issues #37 and #114.
@@ -37,4 +50,4 @@
 ## Backlog reconciliation (2026-11-30, REST source)
 
 - [TRACE_EXECUTION] Priority is the Austrian tax-pack verification evidence path, not the former `#37/#86/#114/#119/#129/#136` immediate list: #37 and #114 are parked, #86/#119/#129/#136 are closed, and #118/#121/#133/#144/#184 are closed without merge.
-- [TRACE_EXECUTION] Open PRs are #178, #183, #185 and #186 with the exact head SHAs recorded above. No CI, test or approval outcome is inferred from REST state.
+- [TRACE_EXECUTION] Open PRs are #178, #183, #185 and #186; exact head SHAs are recorded only in `.carautopsy/sessions/CURRENT.md`. No CI, test or approval outcome is inferred from REST state.

@@ -37,7 +37,7 @@ only, with no code, catalog, country-pack, gate or approved-host changes.
 
 - [TRACE_EXECUTION] Base: `origin/main` at `7ff010d202e6399e6114ae5004e6edae5f3494fb`, fetched and matched to local `git rev-parse HEAD`.
 - [TRACE_EXECUTION] Branch: `docs/opencode-state-reconcile-20261130`; no direct push to `main`, no merge.
-- [TRACE_EXECUTION] REST observation at 2026-11-30T16:10:30Z: open PRs #178 (head `8147161ff1ec5126de5f051b03563b0a5fa25d56`), #183 (`ed11e6bd07acaec7f7251b092627fc4ae6dff80b`), #185 (`05f228378d846258d09ba0e35c04f24053f4fe98`), #186 (`f15cd98c9ec1cc929b32093c23ba0beb52ec05f8`); all `merged: false`.
+- [TRACE_EXECUTION] REST observation at 2026-11-30T16:10:30Z: open PRs #178, #183, #185 and #186, all `merged: false`. Exact open-PR head SHAs are recorded only in `.carautopsy/sessions/CURRENT.md`, refreshed by REST at 2026-11-30T16:19:54Z.
 
 ## Completed this session
 
@@ -50,7 +50,8 @@ only, with no code, catalog, country-pack, gate or approved-host changes.
 ## Decisions made
 
 - [OWNER_DECISION] #37 (Hive activation) and #114 (engineering controller activation) are PARKED; no further status, consolidation or decision-package documents for them until the owner un-parks them.
-- [OWNER_DECISION] Austrian tax-pack verification evidence is the documented critical path; no TCO figures are published and no verification or promotion was performed.
+- [OWNER_DECISION] Two retrieval cases: tax-pack evidence retrieval under a per-work-order owner GO is permitted; Hive/OEM retrieval stays OFF (`approved-source-hosts.json` empty, `VERIFIED_RETRIEVAL_AVAILABLE = False`, `HIVE_RESEARCH_PAUSED` active). Work orders CA-ATTAX-EVIDENCE-20261130 (5 URLs) and CA-ATTAX-EVIDENCE-20261130-B (10 pages on `ris.bka.gv.at` / `bmf.gv.at`, PR #186 head `fe612bf1fddf30c7f8007bc4a5d0f34e3d12271a`) were executed. This reconciliation executed no retrieval.
+- [OWNER_DECISION] Critical path scoped to `tesla.model-3.highland.rwd-60` and `vw.tiguan.2026.tdi-150`: (1) close E01/E02a (NoVAG §6, version valid in 2026), E05/E06 (VersStG §6), E22 (ICE 2028–2029), E09 (done via KFG §57a, partial); (2) owner verifies the AT pack for that scope; (3) regenerate `apps/web/public/data/autopsies.json` with engine `0.5.0`; (4) publish. No TCO figures are published and no verification or promotion was performed by this reconciliation.
 - [OWNER_DECISION] All closed issues/PRs are treated as historical; no stale "immediate" instruction is retained for #86, #136, #144, #118, #121, #133 or #184.
 - [REASONED_ONLY] Only the five allowed paths changed; no code, catalog, country pack, gate or approved-host manifest was modified.
 
@@ -60,6 +61,7 @@ only, with no code, catalog, country-pack, gate or approved-host changes.
 - [STATIC_READ] `tco-contract.json` contains `engine_version: 0.5.0` and `max_artifact_age_days: 7`.
 - [STATIC_READ] `apps/web/public/data/autopsies.json` envelope contains `engine_version: 0.4.0`, `country_pack: AT@1.0.0`, `generated_utc: 2026-11-10T08:52:24.474152+00:00`.
 - [STATIC_READ] `AT@1.2.0-draft` is the documented pack identity in the 2026-11-29 decision and evidence-gap documents.
+- [STATIC_READ] EEA bulk mapping in `scripts/validate_bulk_source.py` stores `m (kg)` as `max_permissible_mass_kg` and `Mt` as `own_weight_kg`; 114 of 120 catalog records show `max_permissible_mass_kg < own_weight_kg`. Fix assigned to CA-QWEN-EEA-MASS-20261130; no catalog data changed here.
 
 ## Not verified and known risks
 
@@ -70,7 +72,7 @@ only, with no code, catalog, country-pack, gate or approved-host changes.
 ## Next actions
 
 1. [OWNER_DECISION] Owner reviews the draft reconciliation PR; no agent merge.
-2. [OWNER_DECISION] Owner supplies or authorizes Austrian tax-pack verification evidence; TCO stays withheld until the artifact/contract mismatch is resolved through the owner-approved path.
+2. [OWNER_DECISION] Follow the ordered critical path for the two published vehicles: close E01/E02a, E05/E06, E22 and E09; owner verifies the AT pack; regenerate `autopsies.json` with engine `0.5.0`; then publish. TCO stays withheld until those steps complete.
 3. [OWNER_DECISION] Do not produce further documents for parked #37/#114 until explicitly un-parked.
 
 ## Owner decisions required
@@ -81,7 +83,7 @@ only, with no code, catalog, country-pack, gate or approved-host changes.
 
 ## Do not do
 
-- [OWNER_DECISION] No direct push to `main`, no merge by agent, no code/catalog/country-pack/gate/approved-host change, no live retrieval, paid call, credential access, activation or issue closure.
+- [OWNER_DECISION] No direct push to `main`, no merge by agent, no code/catalog/country-pack/gate/approved-host change, no Hive/OEM retrieval, paid call, credential access, activation or issue closure. Tax-pack evidence retrieval is permitted only under a separate per-work-order owner GO.
 
 ## Context pointers
 
