@@ -78,9 +78,7 @@ def adapt_record(raw: dict[str, Any], filename: str) -> dict[str, Any]:
     if not isinstance(retrieval_date, str) or len(retrieval_date) != 10:
         retrieval_date = None
 
-    powertrain = raw.get("powertrain")
-    if not isinstance(powertrain, str) or powertrain.strip() not in POWERTRAINS:
-        powertrain = None
+    powertrain = _optional_enum(raw.get("powertrain"), POWERTRAINS)
 
     drivetrain = _optional_enum(raw.get("drivetrain"), DRIVETRAINS, lower=True)
     body_style = _optional_enum(raw.get("body_style"), BODY_STYLES, lower=True)
@@ -252,7 +250,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         payload = generate(args.input_dir, expected_count=args.expected_count)
-        target = safe_report_path(args.tool_input)
+        target = safe_report_path(args.tool_input, ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(
             json.dumps(
@@ -264,6 +262,7 @@ def main(argv: list[str] | None = None) -> int:
                     "observation_count": payload["observation_count"],
                     "observations": payload["observations"],
                     "candidates": payload["observations"],
+                    "records": payload["records"],
                     "skipped_files": payload["skipped_files"],
                     "catalog_writes": 0,
                     "staging_writes": 0,
