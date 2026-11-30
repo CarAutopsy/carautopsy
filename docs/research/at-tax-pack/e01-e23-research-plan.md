@@ -4,7 +4,9 @@
 
 **Inputs:** [source map](e01-e23-source-map.md) and [open questions](e01-e23-open-questions.md). Base `7ade7187f9561e1d3cf9033e42c8427b26fb204b`; E-request files on open PR #185 head `05f228378d846258d09ba0e35c04f24053f4fe98`.
 
-**Owner gating rule:** a "READY_TO_RESEARCH" label means only that an official pointer is identifiable from repository context. It does not authorize retrieval. Every batch stays on hold until the owner supplies evidence or explicitly authorizes retrieval under the controlled source policy. `E02a` is conditional: it becomes READY_TO_RESEARCH only after the owner confirms the temporal attachment rule under OQ-04; until then it is PENDING_OWNER. `E02b` remains BLOCKED_BY_SCOPE until official yearly sources are supplied or authorized discovery is approved.
+**E02 note:** `E02a` and `E02b` are two research rows under the **single original E02 evidence request**; no separate `E02b` evidence request was created or should be created.
+
+**Owner gating rule:** a "READY_TO_RESEARCH" label means only that an official pointer is identifiable from repository context. It does not authorize retrieval. Every batch stays on hold until the owner supplies evidence or explicitly authorizes retrieval under the controlled source policy. `E02a` is conditional: it becomes READY_TO_RESEARCH only after the owner confirms the temporal attachment rule under OQ-04; until then it is PENDING_OWNER. `E02b` remains BLOCKED_BY_SCOPE until official yearly sources are supplied or authorized discovery is approved. `E06` is conditional: it becomes READY_TO_RESEARCH only after the owner confirms the statutory mass basis under OQ-08.
 
 ## Batch 0 — Owner scope and source-authority decisions (blocks all other batches)
 
@@ -34,13 +36,13 @@
 
 | Field | Content |
 | --- | --- |
-| Items | E23 (source authority) → E05 (BEV power), E06 (BEV weight), E07 (ICE 2026), E08 (PHEV 2024–2029), E22 (ICE 2028–2029) |
-| Exact official sources to inspect once authorized | Publisher **BMF**: Motorbezogene Versicherungssteuer → Steuersatz (`https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html`, TO_VERIFY); BMF Befreiungen page recorded in `docs/data-sources/statutory/at-rules-v1.json` for the pre-2025-04-01 BEV exemption; owner-supplied official document for ICE 2028–2029 if the rate page is insufficient. |
-| Factual values to extract | E05 BEV power: 45 kW deduction, 10 kW minimum, tiers 35/0.25, 60/0.35, >60/0.45 EUR/kW, **plus explicit transition evidence from the pre-2025-04-01 BEV exemption to the new power-tier regime** (termination date, start date, applicable first-registration rule). BEV weight: 900 kg deduction, 200 kg minimum, tiers 500/0.015, 1200/0.030, >1200/0.045 EUR/kg. ICE 2026: 59 kW, 97 g/km, 5/5 minima, 0.72 EUR. PHEV 2024–2029: 61/60/59/58/57/56 kW and 13/12/24/24/36/35 g/km, 5/5 minima, 0.72 EUR. E22: explicit ICE 2028/2029 determination. E23: title/version, publication/retrieval dates, licence/terms, full rate extract. |
+| Items | E23 (source authority) → E05 (BEV power), E06 (BEV weight; PENDING_OWNER until OQ-08), E07 (ICE 2026), E08 (PHEV 2024–2029; two mutually exclusive owner paths), E22 (ICE 2028–2029) |
+| Exact official sources to inspect once authorized | Publisher **BMF**: Motorbezogene Versicherungssteuer → Steuersatz (`https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html`, TO_VERIFY); for E06, the same page must state the mass basis and tier application method; for E07, it must state the 2026 ICE row and M1 petrol/diesel/HEV scope; for E08, it must state every yearly PHEV row and explain the non-monotonic CO2 sequence. BMF Befreiungen page recorded in `docs/data-sources/statutory/at-rules-v1.json` for the pre-2025-04-01 BEV exemption; owner-supplied official document for ICE 2028–2029 if the rate page is insufficient. All URLs TO_VERIFY; no retrieval here. |
+| Factual values to extract | E05 BEV power: 45 kW deduction, 10 kW minimum, tiers 35/0.25, 60/0.35, >60/0.45 EUR/kW, **plus explicit transition evidence from the pre-2025-04-01 BEV exemption to the new power-tier regime** (termination date, start date, applicable first-registration rule). E06 BEV weight: 900 kg deduction, 200 kg minimum, tiers 500/0.015, 1200/0.030, >1200/0.045 EUR/kg, **plus exact statutory mass basis (own/curb mass vs maximum permissible mass) and tier application method (progressive vs flat within band)**. E07 ICE 2026: 59 kW deduction, 97 g/km deduction, 5 kW and 5 g/km minima, 0.72 EUR rate, effective date, M1 petrol/diesel/HEV scope, and first-registration-year vs calculation-year attachment (OQ-25). E08 PHEV 2024–2029: 61/60/59/58/57/56 kW and 13/12/24/24/36/35 g/km, 5/5 minima, 0.72 EUR, with either full official evidence per year (path A, including explanation of the non-monotonic CO2 sequence) or dated owner exclusion (path B). E22: explicit ICE 2028/2029 determination, not inferred from 2026 or 2027. E23: title/version, publication/retrieval dates, licence/terms, full rate extract. |
 | Mapping to CarAutopsy fields/calculations | `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.power`, `.weight`, `.annual_rules.<year>.ice`, `.annual_rules.<year>.phev`; consumed by `scripts/tco_engine.py::motor_monthly`, `tests/test_at_tax_2026_rules.py`, accepted results `tesla.model-3.highland.rwd-60` and `vw.tiguan.2026.tdi-150` |
-| Validation / cross-check | E23 authority decision first; reproduce BMF-style examples in `tests/test_at_tax_2026_rules.py` only as arithmetic checks; verify each tier boundary and minimum; for E05 require explicit transition evidence (OQ-24) establishing the end of the pre-2025-04-01 BEV exemption, the start of the power-tier regime, and the first-registration rule — do not treat `BSMG 2025, BGBl. I Nr. 7/2025` as sufficient without the official wording; do **not** infer 2027 ICE into 2028–2029 (E22). |
-| Dependencies | E23 → E05/E06/E07/E08; E07 + E17 → E22; E23 depends on Batch 0 authority decision. |
-| Offline vs owner | Publisher/page pointers identifiable offline; all values, tiers, dates and the E22 determination require owner-supplied or authorized official evidence. |
+| Validation / cross-check | E23 authority decision first; reproduce BMF-style examples in `tests/test_at_tax_2026_rules.py` only as arithmetic checks; verify each tier boundary and minimum; for E05 require explicit transition evidence (OQ-24) establishing the end of the pre-2025-04-01 BEV exemption, the start of the power-tier regime, and the first-registration rule — do not treat `BSMG 2025, BGBl. I Nr. 7/2025` as sufficient without the official wording; for E06 require owner confirmation of the statutory mass basis under OQ-08 before research and evidence for progressive vs flat tier application; for E07 record the attachment rule under OQ-25 and do **not** infer 2028–2029 ICE rules from 2026 or 2027 (E22 remains separate); for E08 require exactly one acceptance path and an explanation of the non-monotonic CO2 sequence. |
+| Dependencies | E23 → E05/E06/E07/E08; OQ-08 blocks E06 (READY_TO_RESEARCH only after mass-basis confirmation); OQ-25 records E07 attachment; E07 + E17 → E22 but no inference of 2028–2029 rules; E08 owner path selection required; E23 depends on Batch 0 authority decision. |
+| Offline vs owner | Publisher/page pointers identifiable offline; E06 mass basis and E08 path selection are owner-gated; all values, tiers, dates and the E22 determination require owner-supplied or authorized official evidence. No retrieval in this task. |
 
 ## Batch 3 — §57a inspection rules and cost proxies (E09, E10)
 
@@ -48,11 +50,11 @@
 | --- | --- |
 | Items | E09 (intervals/grace), E10 (average/reinspection cost) |
 | Exact official sources to inspect once authorized | Publisher **ÖAMTC**: Fahrzeug → Begutachtung (`https://www.oeamtc.at/fahrzeug/begutachtung/`, TO_VERIFY); publisher **ARBÖ**: Themen → Auto/Führerschein → Pickerl-Check (`https://www.arboe.at/themen/auto-fuehrerschein/pickerl/`, TO_VERIFY) |
-| Factual values to extract | Intervals `[3, 2, 1, 1, 1]`; grace 4 months and whether it applies before/after due date; average cost EUR 35.00; reinspection EUR 15.00; retrieval date and vehicle-class scope |
-| Mapping to CarAutopsy fields/calculations | `country-packs/AT/inspections.yaml` → `rules.intervals_years`, `rules.grace_period_months`, `defaults.average_cost_eur`, `defaults.reinspection_cost_eur`; consumed by `scripts/tco_engine.py` inspection calculation and both accepted results |
-| Validation / cross-check | Compare ÖAMTC and ARBÖ wording independently; if cost figures are absent, owner must approve the proxy with a date (E10); do not derive a cost from membership discounts. |
-| Dependencies | E09 scope feeds E18; E10 is owner-gated. |
-| Offline vs owner | Two official pointers identifiable offline; E10 requires owner attribution/approval. |
+| Factual values to extract | E09 authoritative wording for the `3-2-1-1-1` interval schedule, the four-month grace period, whether grace applies before/after/both due date, and vehicle-class scope. E10 either attributable official source plus retrieval date for EUR 35.00 average and EUR 15.00 reinspection (path A), or dated owner approval of both as modelling proxies (path B). |
+| Mapping to CarAutopsy fields/calculations | `country-packs/AT/inspections.yaml` → `rules.intervals_years`, `rules.grace_period_months`, `applies_to`, `defaults.average_cost_eur`, `defaults.reinspection_cost_eur`; consumed by `scripts/tco_engine.py` inspection calculation and both accepted results |
+| Validation / cross-check | For E09, cross-check ÖAMTC and ARBÖ wording independently and record agreement/discrepancy; do not retrieve either source here. For E10, require path A or path B with dates; **do not derive costs from membership discounts**. |
+| Dependencies | E09 scope feeds E18; E10 remains PENDING_OWNER until one acceptance path is completed; no retrieval performed here. |
+| Offline vs owner | Two official pointers identifiable offline for E09; E09 cross-check requires authorized retrieval later; E10 requires owner attribution/approval under one of two paths. |
 
 ## Batch 4 — Owner-supplied modelling assumptions (E04, E11–E17)
 
@@ -82,8 +84,8 @@
 
 1. Batch 0 — owner resolves E23 source authority, E08 scope, E18/E19 scope definitions.
 2. Batch 1 — E01 complete-formula document and E03 separate BEV/FCEV wording; resolve OQ-04 before E02a; E02b stays blocked; E04 requires both official net-base rule and dated VAT non-recovery statement.
-3. Batch 2 — E23 evidence first, then E05/E06/E07/E08; E22 after E07 + E17.
-4. Batch 3 — E09 then E10.
+3. Batch 2 — E23 evidence first, then E05; resolve OQ-08 before E06; E07 records OQ-25 attachment and does not infer E22; E08 requires owner path selection.
+4. Batch 3 — E09 authoritative wording with ÖAMTC/ARBÖ cross-check under authorization, then E10 via official-source path or dated proxy approval; no retrieval here.
 5. Batch 4 — E17 before E14/E15/E16; E04 earlier if available.
 6. Batch 5 — E20/E21 acceptance and E18/E19 statements last, so they can reference final rule scope.
 

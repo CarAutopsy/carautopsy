@@ -8,7 +8,7 @@
 
 **Evidence-request location:** the E01–E23 `EVIDENCE_REQUEST.md` files are present on open PR #185 head `05f228378d846258d09ba0e35c04f24053f4fe98`, at `docs/evidence/at-tax-pack/owner-supplied/E<NN>/EVIDENCE_REQUEST.md`. They are **not** present at the branch base or on `main`; the task's alternative directory name `docs/at-tax-pack-evidence-requests-20261129/` was not found in any fetched ref. Paths below are the exact paths on PR #185 and are not rendered as internal links because those files do not exist on this research branch.
 
-**Revision note:** E02 is analysed as two sub-items, `E02a` (2025) and `E02b` (2027–2029), mapping the single E02 evidence request to two research rows. All 23 evidence requests remain covered; the status table below therefore totals 24 rows.
+**Revision note:** `E02a` and `E02b` are two research rows under the **single original E02 evidence request** (`docs/evidence/at-tax-pack/owner-supplied/E02/EVIDENCE_REQUEST.md`); no separate `E02b` evidence request was created or should be created. All 23 evidence requests remain covered; the status table below therefore totals 24 research rows.
 
 **Companion documents:** [research plan](e01-e23-research-plan.md) · [open questions](e01-e23-open-questions.md)
 
@@ -131,76 +131,101 @@
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E06/EVIDENCE_REQUEST.md` (PR #185 head).
 - **Factual fields required:** `deduction_kg` 900, `minimum_taxable_kg` 200, tiers `up_to_kg: 500 → 0.015`, `up_to_kg: 1200 → 0.030`, above 1200 → `0.045` EUR/kg; effective 2025-04-01; M1 BEV scope.
-- **Official source to consult:** same BMF Versicherungssteuer rate page as E05; exact weight-tier section: TO_VERIFY.
-- **Current legal/instrument reference identifiable from repository:** `BSMG 2025, BGBl. I Nr. 7/2025, effective 2025-04-01` recorded in `at-rules-v1.json`; exact weight-tier statute not recorded.
-- **Effective-date scope required:** from 2025-04-01; M1 BEV; confirm whether `own_weight_kg` or `max_permissible_mass_kg` is the statutory basis (see OQ-08).
-- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation.
-- **Acceptance criterion:** all BEV weight-tier values and the effective date explicitly stated in attributable official material (E06 request).
-- **Research status:** READY_TO_RESEARCH.
-- **Research notes:** values are in `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.weight`.
+- **Additional required evidence fields:** explicit official evidence for each of the following:
+  1. the `900 kg` deduction;
+  2. the `200 kg` minimum taxable mass;
+  3. the `0.015`, `0.030` and `0.045 EUR/kg` tiers, including their band boundaries;
+  4. the exact statutory mass basis — own weight/curb mass versus maximum permissible mass;
+  5. the tier application method — progressive calculation versus a flat rate within the applicable band.
+- **Official source to consult:** same BMF Versicherungssteuer rate page as E05; exact weight-tier section, mass-basis definition and tier-method wording: TO_VERIFY.
+- **Current legal/instrument reference identifiable from repository:** `BSMG 2025, BGBl. I Nr. 7/2025, effective 2025-04-01` recorded in `at-rules-v1.json`; exact weight-tier statute, mass basis and tier method not recorded.
+- **Effective-date scope required:** from 2025-04-01; M1 BEV. The owner must confirm the statutory mass basis under OQ-08 before this item becomes READY_TO_RESEARCH; the tier application method remains an evidence requirement.
+- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, with an excerpt identifying the deduction, minimum, tiers, mass basis and tier method.
+- **Acceptance criterion:** all five listed evidence fields and the effective date are explicitly stated in attributable official material (E06 request plus this revision).
+- **Research status:** PENDING_OWNER — becomes **READY_TO_RESEARCH only after the owner confirms the statutory mass basis (OQ-08)**. The pointer alone does not make the item research-ready because the mass basis is unresolved.
+- **Research notes:** values are in `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.weight`; `scripts/tco_engine.py` uses `dimensions.curb_mass_kg`, but that implementation is not legal evidence.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
-- **Confidence:** MEDIUM.
-- **Warning:** no repository excerpt or exact statutory section for weight tiers; the mass-basis definition is unresolved.
+- **Confidence:** MEDIUM for the pointer, LOW for the unresolved mass basis and tier method.
+- **Warning:** no repository excerpt or exact statutory section states the mass basis or tier application method; the owner gate under OQ-08 is required before research.
 
 ## E07 — Motorbezogene Versicherungssteuer — ICE 2026
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E07/EVIDENCE_REQUEST.md` (PR #185 head).
 - **Factual fields required:** 2026 ICE `power_deduction_kw` 59, `co2_deduction_gpkm` 97, `minimum_taxable_kw` 5, `minimum_taxable_gpkm` 5, `rate_eur` 0.72; effective date and M1 ICE scope.
-- **Official source to consult:** same BMF Versicherungssteuer rate page as E05/E06; exact 2026 ICE row/section: TO_VERIFY.
+- **Additional required evidence fields:** explicit official evidence for each of the following:
+  1. the `59 kW` power deduction;
+  2. the `97 g/km` CO2 deduction;
+  3. the `5 kW` and `5 g/km` minima;
+  4. the `0.72 EUR` rate;
+  5. the effective date;
+  6. the M1 petrol/diesel/HEV scope;
+  7. whether the rule attaches by first-registration year or by calculation year (OQ-25).
+- **Official source to consult:** same BMF Versicherungssteuer rate page as E05/E06; exact 2026 ICE row/section and scope wording: TO_VERIFY.
 - **Current legal/instrument reference identifiable from repository:** none for 2026 ICE values; repository has historical pre-2020 tiers in `at-rules-v1.json` only.
-- **Effective-date scope required:** 2026 M1 diesel/petrol/HEV; confirm first-registration-year basis used by `scripts/tco_engine.py::motor_monthly`.
-- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation.
-- **Acceptance criterion:** each 2026 ICE value explicitly stated in attributable official material; no inference (E07 request).
-- **Research status:** READY_TO_RESEARCH.
-- **Research notes:** affected accepted result is `vw.tiguan.2026.tdi-150` (`ice_diesel`, CO2 152 g/km); E22 is a dependency for the five-year horizon reaching 2028–2029.
+- **Effective-date scope required:** 2026; M1 petrol/diesel/HEV; first-registration-year versus calculation-year attachment must be explicitly evidenced (OQ-25).
+- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, with an excerpt covering every listed field.
+- **Acceptance criterion:** each listed 2026 ICE field is explicitly stated in attributable official material; no value or scope may be inferred. **No 2028–2029 ICE rule may be inferred from the 2026 or 2027 rules**; that determination remains E22 and is outside this item.
+- **Research status:** READY_TO_RESEARCH (publisher/page pointer identifiable; retrieval still requires owner authorization).
+- **Research notes:** affected accepted result is `vw.tiguan.2026.tdi-150` (`ice_diesel`, CO2 152 g/km); E22 is a separate dependency for the five-year horizon reaching 2028–2029 and must not be inferred from E07.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
 - **Confidence:** MEDIUM.
-- **Warning:** repository identifies the publisher page but not an official excerpt or statutory citation for the 2026 ICE row.
+- **Warning:** repository identifies the publisher page but not an official excerpt for the 2026 ICE row; later-year ICE applicability is not established by this item.
 
 ## E08 — Motorbezogene Versicherungssteuer — PHEV temporal rules
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E08/EVIDENCE_REQUEST.md` (PR #185 head).
-- **Factual fields required:** PHEV yearly values 2024–2029: power deductions 61/60/59/58/57/56 kW; CO2 deductions 13/12/24/24/36/35 g/km; minima 5 kW and 5 g/km; `rate_eur` 0.72; or a dated owner decision excluding PHEV rules from verification scope.
-- **Official source to consult:** same BMF Versicherungssteuer rate page as E05–E07; exact PHEV rows by year: TO_VERIFY.
+- **Factual fields required:** PHEV yearly values 2024–2029: power deductions 61/60/59/58/57/56 kW; CO2 deductions 13/12/24/24/36/35 g/km; minima 5 kW and 5 g/km; `rate_eur` 0.72.
+- **Acceptance path A — full official evidence:** every yearly value for 2024–2029 is explicitly stated in attributable official material, with the `5 kW`/`5 g/km` minima and `0.72 EUR` rate, and the official source explains the non-monotonic CO2 deduction sequence.
+- **Acceptance path B — dated owner exclusion:** a dated written owner decision formally excludes PHEV rules from verification scope. Paths A and B are **mutually exclusive**; selecting B does not verify the values and does not change pack completeness.
+- **Required explanation:** the non-monotonic CO2 deduction sequence `13, 12, 24, 24, 36, 35 g/km` requires an official explanation under path A, or must be expressly accepted as out of scope under path B (OQ-10).
+- **Official source to consult:** same BMF Versicherungssteuer rate page as E05–E07; exact PHEV rows by year and any explanatory note: TO_VERIFY.
 - **Current legal/instrument reference identifiable from repository:** none for the PHEV schedule.
 - **Effective-date scope required:** 2024 through 2029; M1 PHEV; no accepted result directly affected, retained for pack completeness.
-- **Evidence type expected:** official BMF URL/PDF/document, commissioned attestation, or dated written owner statement of exclusion.
-- **Acceptance criterion:** either all yearly PHEV values explicitly evidenced, or owner formally excludes them (E08 request).
-- **Research status:** PENDING_OWNER.
-- **Research notes:** owner scope decision may avoid six years of source verification; source research alone cannot close this item.
+- **Evidence type expected:** path A — official BMF URL/PDF/document or commissioned attestation for every yearly value; path B — dated written owner statement of exclusion.
+- **Acceptance criterion:** exactly one of the two mutually exclusive paths is completed; a partial yearly set is not sufficient for path A.
+- **Research status:** PENDING_OWNER until the owner either supplies full official evidence (path A) or issues the dated exclusion decision (path B).
+- **Research notes:** the owner scope decision may avoid six years of source verification; source research alone cannot close this item.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
 - **Confidence:** MEDIUM for the pointer, LOW for the values.
-- **Warning:** draft PHEV CO2 deductions are non-monotonic (13, 12, 24, 24, 36, 35); no official excerpt in repository explains this.
+- **Warning:** no official excerpt in the repository explains the non-monotonic sequence; neither path has been completed.
 
 ## E09 — §57a inspection intervals and grace period
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E09/EVIDENCE_REQUEST.md` (PR #185 head).
-- **Factual fields required:** intervals `[3, 2, 1, 1, 1]` years and grace period `4` months; authoritative wording including whether grace applies before and/or after due date.
-- **Official source to consult:** ÖAMTC; Fahrzeug → Begutachtung page, and ARBÖ; Themen → Auto/Führerschein → Pickerl-Check page, both recorded in `country-packs/AT/inspections.yaml` with publisher names ÖAMTC and ARBÖ. Exact page titles/sections: TO_VERIFY.
+- **Factual fields required:** intervals `[3, 2, 1, 1, 1]` years and grace period `4` months.
+- **Additional required evidence fields:** authoritative wording for each of the following:
+  1. the `3-2-1-1-1` interval schedule;
+  2. the four-month grace period;
+  3. whether the grace period applies before, after, or both before and after the due date;
+  4. the vehicle-class scope.
+- **Official source to consult:** ÖAMTC; Fahrzeug → Begutachtung page, and ARBÖ; Themen → Auto/Führerschein → Pickerl-Check page, both recorded in `country-packs/AT/inspections.yaml` with publisher names ÖAMTC and ARBÖ. Exact page titles/sections: TO_VERIFY. Both sources must be cross-checked; neither was retrieved here.
 - **Current legal/instrument reference identifiable from repository:** `§57a Begutachtung (Pickerl)`; repository comment records effective from 2012-07-01 ("3-2-1-1-1" rule), unverified.
-- **Effective-date scope required:** applicable to both accepted results; confirm vehicle-class scope from `applies_to` in `inspections.yaml`.
-- **Evidence type expected:** official ÖAMTC/ARBÖ URL or PDF/document, or commissioned attestation.
-- **Acceptance criterion:** schedule and grace period explicitly stated in attributable authoritative material (E09 request).
-- **Research status:** READY_TO_RESEARCH.
-- **Research notes:** repository contains two independent source pointers; cross-check both, but do not treat either as verified until inspected under authorization.
+- **Effective-date scope required:** applicable to both accepted results; vehicle-class scope must come from authoritative wording, not only from `applies_to` in `inspections.yaml`.
+- **Evidence type expected:** official ÖAMTC and ARBÖ URL/PDF/document, or commissioned attestation, with cross-check of both publishers.
+- **Acceptance criterion:** all four listed fields are explicitly stated in attributable authoritative material, and the ÖAMTC and ARBÖ sources are cross-checked with any agreement or discrepancy recorded (E09 request plus this revision).
+- **Research status:** READY_TO_RESEARCH (two publisher pointers identifiable; retrieval requires owner authorization and is not performed here).
+- **Research notes:** repository contains two independent source pointers; cross-check both, but do not treat either as verified until inspected under authorization. No retrieval occurred in this task.
 - **Direct source URL:** TO_VERIFY — `https://www.oeamtc.at/fahrzeug/begutachtung/`; TO_VERIFY — `https://www.arboe.at/themen/auto-fuehrerschein/pickerl/`.
 - **Confidence:** MEDIUM.
-- **Warning:** neither page's relevant excerpt nor the statutory §57a text is in the repository.
+- **Warning:** neither page's relevant excerpt nor the statutory §57a text is in the repository; the grace-period direction and vehicle-class scope remain unresolved.
 
 ## E10 — §57a inspection cost proxy
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E10/EVIDENCE_REQUEST.md` (PR #185 head).
 - **Factual fields required:** `average_cost_eur` 35.00 and `reinspection_cost_eur` 15.00, each with retrieval date and scope.
-- **Official source to consult:** ÖAMTC/ARBÖ pages from E09 if they publish cost figures; otherwise owner-supplied attributable material.
+- **Acceptance path A — attributable official source:** both costs are explicitly stated in an attributable official source, with a retrieval date and scope for each value.
+- **Acceptance path B — dated owner proxy approval:** a dated written owner statement approves EUR 35.00 average inspection and EUR 15.00 reinspection as **modelling proxies**, with scope stated. Paths A and B are alternatives; either can close the factual-field requirement.
+- **Prohibited derivation:** costs must **not** be derived from membership discounts or membership pricing; a discount-derived figure does not satisfy either path.
+- **Official source to consult:** ÖAMTC/ARBÖ pages from E09 if they publish cost figures; otherwise dated owner approval under path B. Exact cost excerpts: TO_VERIFY.
 - **Current legal/instrument reference identifiable from repository:** none; these are `defaults` proxies in `country-packs/AT/inspections.yaml`, not statutory fees.
-- **Effective-date scope required:** as-of date for both proxies; both accepted results.
-- **Evidence type expected:** official ÖAMTC/ARBÖ URL/PDF, dated written owner statement, or commissioned attestation.
-- **Acceptance criterion:** both costs explicitly attributable with a retrieval date (E10 request).
-- **Research status:** PENDING_OWNER.
-- **Research notes:** official pages may not state a single "average" cost; owner must approve the proxy even if a page is located.
+- **Effective-date scope required:** as-of/retrieval date for both proxies; both accepted results.
+- **Evidence type expected:** path A — official ÖAMTC/ARBÖ URL/PDF/document with retrieval date; path B — dated written owner statement or commissioned attestation approving the proxies.
+- **Acceptance criterion:** either path A or path B is completed for both values, with no membership-discount derivation (E10 request plus this revision).
+- **Research status:** PENDING_OWNER until one of the two acceptance paths is completed.
+- **Research notes:** official pages may not state a single "average" cost; path B exists for explicit proxy approval. Neither path has been completed in repository context.
 - **Direct source URL:** TO_VERIFY — `https://www.oeamtc.at/fahrzeug/begutachtung/`; TO_VERIFY — `https://www.arboe.at/themen/auto-fuehrerschein/pickerl/`.
 - **Confidence:** LOW.
-- **Warning:** repository contains no attributable cost evidence or retrieval date for these values.
+- **Warning:** repository contains no attributable cost evidence, retrieval date, or dated proxy approval for these values; membership discounts are not a permitted substitute.
 
 ## E11 — Tyre replacement interval and cost
 
@@ -356,7 +381,7 @@
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E21/EVIDENCE_REQUEST.md` (PR #185 head).
 - **Factual fields required:** dated owner statement accepting `catalog/variants/vw.tiguan.2026.tdi-150.json`, or replacement attributable evidence; no silent placeholder promotion.
-- **Official source to consult:** no new official source required if owner accepts; otherwise owner-supplied attributable URL/PDF (record points to `https://www.volkswagen.at/`).
+- **Official source to consult:** no new official source required if owner accepts; otherwise owner-supplied attributable URL/PDF (record points to TO_VERIFY — `https://www.volkswagen.at/`).
 - **Current legal/instrument reference identifiable from repository:** not applicable (catalog acceptance, not legal rate).
 - **Effective-date scope required:** acceptance date; offer `price_as_of: 2026-11-09`; record note says "Placeholder AT list price; verify against VW AT configurator"; `provenance.confidence: low`.
 - **Evidence type expected:** dated written owner statement, official URL/PDF, or commissioned attestation.
@@ -387,7 +412,7 @@
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E23/EVIDENCE_REQUEST.md` (PR #185 head); addendum `docs/operations/AT_TAX_PACK_EVIDENCE_GAPS_ADDENDUM_2026-11-29.md`.
 - **Factual fields required:** exact document title/version, URL, publication date if available, retrieval date, licence/terms, and a rate-table extract covering BEV power/weight, ICE 2024–2027, PHEV 2024–2029, E22's ICE 2028–2029 determination, and transition/phase-in/expiry/termination rules.
 - **Official source to consult:** BMF → Kraftfahrzeuge → Motorbezogene Versicherungssteuer → "Steuersatz motorbezogene Vers" page path recorded in `taxes.yaml`, `data/research/taxation_dossiers_20261129.json` and the addendum; publisher BMF. Exact title/version/section: TO_VERIFY.
-- **Current legal/instrument reference identifiable from repository:** conflicting pointers — `country-packs/AT/sources.yaml` records `at-bmf-motorbez` as `https://www.bmf.gv.at/` while `taxes.yaml` and the dossier record the specific rate page; `at-rules-v1.json` records `BSMG 2025, BGBl. I Nr. 7/2025` for the 2025-04-01 BEV exemption end.
+- **Current legal/instrument reference identifiable from repository:** conflicting pointers — `country-packs/AT/sources.yaml` records `at-bmf-motorbez` as TO_VERIFY — `https://www.bmf.gv.at/` while `taxes.yaml` and the dossier record the specific rate page; `at-rules-v1.json` records `BSMG 2025, BGBl. I Nr. 7/2025` for the 2025-04-01 BEV exemption end.
 - **Effective-date scope required:** every Versicherungssteuer rule year used by both accepted results (2024–2029 where applicable), with document publication/retrieval dates.
 - **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation.
 - **Acceptance criterion:** every Versicherungssteuer value traceable to the specific official BMF source or another dated official BMF source (E23 request).
@@ -401,11 +426,11 @@
 
 | Status | Items | Count |
 | --- | --- | --- |
-| READY_TO_RESEARCH | E01, E03, E05, E06, E07, E09 | 6 |
+| READY_TO_RESEARCH | E01, E03, E05, E07, E09 | 5 |
 | BLOCKED_BY_SCOPE | E02b, E14, E15, E16, E22 | 5 |
-| PENDING_OWNER | E02a, E04, E08, E10, E11, E12, E13, E17, E18, E19, E20, E21, E23 | 13 |
-| **Total** | 23 evidence requests (E02 split into two research rows) | **24** |
+| PENDING_OWNER | E02a, E04, E06, E08, E10, E11, E12, E13, E17, E18, E19, E20, E21, E23 | 14 |
+| **Total** | 23 evidence requests (E02a/E02b are two research rows under the single E02 request) | **24** |
 
-`E02a` is PENDING_OWNER until OQ-04 is resolved; it becomes READY_TO_RESEARCH only after the owner confirms the temporal attachment rule. `E03`'s FCEV acceptance field remains PENDING_OWNER under OQ-07 even though the BEV pointer is READY_TO_RESEARCH.
+`E02a` is PENDING_OWNER until OQ-04 is resolved; it becomes READY_TO_RESEARCH only after the owner confirms the temporal attachment rule. `E03`'s FCEV acceptance field remains PENDING_OWNER under OQ-07 even though the BEV pointer is READY_TO_RESEARCH. `E06` is PENDING_OWNER until the owner confirms the statutory mass basis under OQ-08. `E08` and `E10` remain PENDING_OWNER until one of their two mutually exclusive/alternative acceptance paths is completed.
 
 No item is marked VERIFIED. No source URL, effective date, rate, threshold, or legal citation was checked against an official publication in this task.
