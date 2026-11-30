@@ -4,7 +4,7 @@
 
 **Inputs:** [source map](e01-e23-source-map.md) and [open questions](e01-e23-open-questions.md). Base `7ade7187f9561e1d3cf9033e42c8427b26fb204b`; E-request files on open PR #185 head `05f228378d846258d09ba0e35c04f24053f4fe98`.
 
-**Owner gating rule:** a "READY_TO_RESEARCH" label means only that an official pointer is identifiable from repository context. It does not authorize retrieval. Every batch stays on hold until the owner supplies evidence or explicitly authorizes retrieval under the controlled source policy.
+**Owner gating rule:** a "READY_TO_RESEARCH" label means only that an official pointer is identifiable from repository context. It does not authorize retrieval. Every batch stays on hold until the owner supplies evidence or explicitly authorizes retrieval under the controlled source policy. `E02a` is conditional: it becomes READY_TO_RESEARCH only after the owner confirms the temporal attachment rule under OQ-04; until then it is PENDING_OWNER. `E02b` remains BLOCKED_BY_SCOPE until official yearly sources are supplied or authorized discovery is approved.
 
 ## Batch 0 — Owner scope and source-authority decisions (blocks all other batches)
 
@@ -18,17 +18,17 @@
 | Dependencies | Blocks B2–B3 and all verification conclusions |
 | Offline vs owner | Offline identification only; **owner decision required** |
 
-## Batch 1 — NoVA statutory rules (E01, E02, E03, E04)
+## Batch 1 — NoVA statutory rules (E01, E02a, E02b, E03, E04)
 
 | Field | Content |
 | --- | --- |
-| Items | E01 (2026 formula), E03 (BEV/FCEV exemption), E02 (2025 and 2027–2029), E04 (price base/VAT) |
-| Exact official sources to inspect once authorized | Publisher **BMF**: NoVA → NoVA-Steuersatz → "Rechtslage ab 1. Juli 2025" (`https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html`); NoVA → Befreiung (`.../nova-befreiung.html`); historical path `https://www.bmf.gv.at/themen/steuern/verkehr-und-immobilien/normverbrauchsabgabe.html`. All URLs TO_VERIFY. |
-| Factual values to extract | 2026: 91 g/km, divisor 5, 0–80 %, commercial half-up, malus 155 g/km / EUR 80, fixed deduction EUR 350. E02: 2025 94; 2027 88; 2028 85; 2029 82, with the same shared parameters. E03: BEV and FCEV exemption wording, dates, scope. E04: net-of-VAT/NoVA purchase-base rule. |
+| Items | E01 (complete 2026 formula), E02a (2025), E02b (2027–2029), E03 (BEV and FCEV exemptions assessed separately), E04 (price base/VAT) |
+| Exact official sources to inspect once authorized | Publisher **BMF**: NoVA → NoVA-Steuersatz → "Rechtslage ab 1. Juli 2025" (`https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html`, overview/legal-position pointer only); the **underlying statutory provision or official BMF document stating the complete formula** for 2026 (E01) and 2025 (E02a); NoVA → Befreiung (`.../nova-befreiung.html`) plus separate hydrogen/FCEV eligibility wording; historical path `https://www.bmf.gv.at/themen/steuern/verkehr-und-immobilien/normverbrauchsabgabe.html`. All URLs TO_VERIFY. |
+| Factual values to extract | 2026: 91 g/km, divisor 5, 0–80 %, commercial half-up, malus 155 g/km / EUR 80, fixed deduction EUR 350, plus the complete-formula provision/document. E02a: 2025 value 94 plus shared parameters and the owner-confirmed temporal attachment rule. E02b: 2027 88, 2028 85, 2029 82, one official yearly source each — **no interpolation**. E03: separate BEV zero-CO2/electric wording and FCEV hydrogen/FCEV eligibility wording with dates/scope. E04: two fields — official net-of-VAT/NoVA purchase-base rule and dated owner statement that VAT is not recoverable. |
 | Mapping to CarAutopsy fields/calculations | `country-packs/AT/taxes.yaml` → `nova.annual_rules.<year>`, `nova.exemptions`, `nova.description`, `nova.effective_from`; consumed by `scripts/tco_engine.py::nova` and `assert_tax_pack_publishable`; affects accepted result `tesla.model-3.highland.rwd-60` |
-| Validation / cross-check | Cross-check yearly rows against one another for consistent divisor/min/max/malus/fixed deduction and against `tests/test_at_tax_2026_rules.py` arithmetic; never use test expectations as legal evidence. Confirm registration-year vs calculation-year basis with owner (OQ-04). |
-| Dependencies | E01/E03 before E02 (2027–2029 source not in repository); E04 needs owner VAT statement before any conclusion; E19 covers later legal changes. |
-| Offline vs owner | E01/E03 source pointers identifiable offline; E02 source not identifiable offline; E04 owner statement required. |
+| Validation / cross-check | Cross-check yearly rows against one another for consistent divisor/min/max/malus/fixed deduction and against `tests/test_at_tax_2026_rules.py` arithmetic; never use test expectations as legal evidence. Do not accept a BMF overview page alone for E01/E02a. Record OQ-04 owner decision before E02a research. Explicitly prohibit interpolation for E02a/E02b. For E03, require separate excerpts; do not infer FCEV eligibility from the BEV/zero-CO2 statute. For E04, require both acceptance fields. |
+| Dependencies | OQ-04 blocks E02a (READY_TO_RESEARCH only after owner confirmation); E02b remains BLOCKED_BY_SCOPE until yearly sources are supplied/discovery authorized; E01 complete-formula field and E03 FCEV field require owner-supplied official documents; E04 needs both official rule and owner VAT statement; E19 covers later legal changes. |
+| Offline vs owner | E01/E03 BEV source pointers identifiable offline; E02a pointer identifiable but owner temporal decision required; E02b no yearly source identifiable offline; E03 FCEV wording and E04 owner statement are owner-gated. |
 
 ## Batch 2 — Motorbezogene Versicherungssteuer tables (E05, E06, E07, E08, E22, E23)
 
@@ -36,9 +36,9 @@
 | --- | --- |
 | Items | E23 (source authority) → E05 (BEV power), E06 (BEV weight), E07 (ICE 2026), E08 (PHEV 2024–2029), E22 (ICE 2028–2029) |
 | Exact official sources to inspect once authorized | Publisher **BMF**: Motorbezogene Versicherungssteuer → Steuersatz (`https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html`, TO_VERIFY); BMF Befreiungen page recorded in `docs/data-sources/statutory/at-rules-v1.json` for the pre-2025-04-01 BEV exemption; owner-supplied official document for ICE 2028–2029 if the rate page is insufficient. |
-| Factual values to extract | BEV power: 45 kW deduction, 10 kW minimum, tiers 35/0.25, 60/0.35, >60/0.45 EUR/kW. BEV weight: 900 kg deduction, 200 kg minimum, tiers 500/0.015, 1200/0.030, >1200/0.045 EUR/kg. ICE 2026: 59 kW, 97 g/km, 5/5 minima, 0.72 EUR. PHEV 2024–2029: 61/60/59/58/57/56 kW and 13/12/24/24/36/35 g/km, 5/5 minima, 0.72 EUR. E22: explicit ICE 2028/2029 determination. E23: title/version, publication/retrieval dates, licence/terms, full rate extract. |
+| Factual values to extract | E05 BEV power: 45 kW deduction, 10 kW minimum, tiers 35/0.25, 60/0.35, >60/0.45 EUR/kW, **plus explicit transition evidence from the pre-2025-04-01 BEV exemption to the new power-tier regime** (termination date, start date, applicable first-registration rule). BEV weight: 900 kg deduction, 200 kg minimum, tiers 500/0.015, 1200/0.030, >1200/0.045 EUR/kg. ICE 2026: 59 kW, 97 g/km, 5/5 minima, 0.72 EUR. PHEV 2024–2029: 61/60/59/58/57/56 kW and 13/12/24/24/36/35 g/km, 5/5 minima, 0.72 EUR. E22: explicit ICE 2028/2029 determination. E23: title/version, publication/retrieval dates, licence/terms, full rate extract. |
 | Mapping to CarAutopsy fields/calculations | `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.power`, `.weight`, `.annual_rules.<year>.ice`, `.annual_rules.<year>.phev`; consumed by `scripts/tco_engine.py::motor_monthly`, `tests/test_at_tax_2026_rules.py`, accepted results `tesla.model-3.highland.rwd-60` and `vw.tiguan.2026.tdi-150` |
-| Validation / cross-check | E23 authority decision first; reproduce BMF-style examples in `tests/test_at_tax_2026_rules.py` only as arithmetic checks; verify each tier boundary and minimum; confirm the BSMG 2025 / BGBl. I Nr. 7/2025 transition from BEV exemption; do **not** infer 2027 ICE into 2028–2029 (E22). |
+| Validation / cross-check | E23 authority decision first; reproduce BMF-style examples in `tests/test_at_tax_2026_rules.py` only as arithmetic checks; verify each tier boundary and minimum; for E05 require explicit transition evidence (OQ-24) establishing the end of the pre-2025-04-01 BEV exemption, the start of the power-tier regime, and the first-registration rule — do not treat `BSMG 2025, BGBl. I Nr. 7/2025` as sufficient without the official wording; do **not** infer 2027 ICE into 2028–2029 (E22). |
 | Dependencies | E23 → E05/E06/E07/E08; E07 + E17 → E22; E23 depends on Batch 0 authority decision. |
 | Offline vs owner | Publisher/page pointers identifiable offline; all values, tiers, dates and the E22 determination require owner-supplied or authorized official evidence. |
 
@@ -81,7 +81,7 @@
 ## Execution order (dependency-aware)
 
 1. Batch 0 — owner resolves E23 source authority, E08 scope, E18/E19 scope definitions.
-2. Batch 1 — E01 + E03, then E02; E04 with owner VAT statement.
+2. Batch 1 — E01 complete-formula document and E03 separate BEV/FCEV wording; resolve OQ-04 before E02a; E02b stays blocked; E04 requires both official net-base rule and dated VAT non-recovery statement.
 3. Batch 2 — E23 evidence first, then E05/E06/E07/E08; E22 after E07 + E17.
 4. Batch 3 — E09 then E10.
 5. Batch 4 — E17 before E14/E15/E16; E04 earlier if available.

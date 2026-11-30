@@ -31,33 +31,33 @@
 ### OQ-04 — NoVA temporal basis and 2025 partial year
 
 - **Question:** `taxes.yaml` sets `nova.effective_from: 2025-07-01`, but E02 asks for "2025" parameters. Does the 2025 value (94 g/km) apply only from 2025-07-01, and are rules keyed by first-registration year or by calculation year across a five-year horizon?
-- **Affected E01–E23 item(s):** E01, E02, E17
-- **Why it blocks research or verification:** without the attachment rule, an official rate table cannot be mapped to a vehicle reliably.
-- **Recommended owner decision:** specify the temporal attachment rule and the 2025 cut-over date in writing.
+- **Affected E01–E23 item(s):** E01, E02a, E02b, E17
+- **Why it blocks research or verification:** without the attachment rule, an official rate table cannot be mapped to a vehicle reliably. E02a is PENDING_OWNER until this is confirmed and becomes READY_TO_RESEARCH only afterward; E02b remains separately blocked by missing yearly sources.
+- **Recommended owner decision:** specify the temporal attachment rule and the 2025 cut-over date in writing; confirm that no interpolation between years is permitted.
 - **Current status:** PENDING_OWNER
 
 ### OQ-05 — 2027–2029 NoVA values: enacted law or draft projection
 
 - **Question:** Repository contains yearly deductions 94/91/88/85/82 with no official source pointer for 2027–2029. Are these enacted statutory values, draft projections, or placeholders requiring replacement?
-- **Affected E01–E23 item(s):** E02
-- **Why it blocks research or verification:** no official source can be targeted from repository context; interpolation is explicitly forbidden.
-- **Recommended owner decision:** supply the official BMF pages/documents for each year, or mark the affected years out of verification scope.
+- **Affected E01–E23 item(s):** E02b
+- **Why it blocks research or verification:** E02b remains BLOCKED_BY_SCOPE because no official yearly source can be targeted from repository context; interpolation or extrapolation from 2025/2026 is explicitly forbidden.
+- **Recommended owner decision:** supply one official BMF document/page per year (2027, 2028, 2029) or approve authorized discovery; do not accept pattern-based values.
 - **Current status:** PENDING_OWNER
 
 ### OQ-06 — Conflicting BMF NoVA source pointers
 
 - **Question:** `country-packs/AT/sources.yaml` records `https://www.bmf.gv.at/themen/steuern/verkehr-und-immobilien/normverbrauchsabgabe.html`, while `taxes.yaml` and `data/research/taxation_dossiers_20261129.json` record the `nova-steuersatz/rechtslage_ab_1_juli_2025.html` path. Which is the authoritative source register entry for the tax base and rate table?
-- **Affected E01–E23 item(s):** E01, E02, E03, E04
+- **Affected E01–E23 item(s):** E01, E02a, E03, E04
 - **Why it blocks research or verification:** evidence may be attributed to the wrong official page.
 - **Recommended owner decision:** choose the authoritative URL(s) and require the register to be reconciled in a later, separately authorized change.
 - **Current status:** PENDING_OWNER
 
 ### OQ-07 — FCEV NoVA exemption wording
 
-- **Question:** The pack lists `exemptions: [bev, fcev]`, while the repository's named statutory rule covers zero-CO2 electric/hydrogen vehicles under `§ 3 Abs. 1 Z 1 NoVAG 1991`. Does this expressly cover FCEV M1 vehicles for 2026, and what evidence wording is required?
-- **Affected E01–E23 item(s):** E03, E18
-- **Why it blocks research or verification:** E03 forbids inferring the exemption from CO2 = 0; the repository has no FCEV-specific excerpt.
-- **Recommended owner decision:** supply the official provision covering FCEV or narrow the pack exemption scope by owner decision.
+- **Question:** The pack lists `exemptions: [bev, fcev]`, while the repository's named statutory rule covers zero-CO2 electric/hydrogen vehicles under `§ 3 Abs. 1 Z 1 NoVAG 1991`. Does this expressly cover FCEV M1 vehicles for 2026, and what separate FCEV acceptance wording is required?
+- **Affected E01–E23 item(s):** E03 (FCEV acceptance field), E18
+- **Why it blocks research or verification:** E03 now requires separate BEV and FCEV acceptance criteria; FCEV eligibility may not be inferred from CO2 = 0, from the BEV/zero-CO2 statute, or from the pack's own exemption list. The repository has no FCEV-specific excerpt.
+- **Recommended owner decision:** supply the official hydrogen/FCEV eligibility wording with date and scope, or narrow the pack exemption scope by owner decision.
 - **Current status:** PENDING_OWNER
 
 ### OQ-08 — BEV weight-tax basis and tier interpretation
@@ -71,7 +71,7 @@
 ### OQ-09 — Effective-date split between NoVA and motor-related insurance tax
 
 - **Question:** `manifest.yaml` has `effective_from: 2025-04-01`, `taxes.yaml.nova.effective_from` is `2025-07-01`, and BEV motor-tax tiers are `2025-04-01`. Should the manifest date be interpreted as the earliest component date, and does it create any additional transition rule for vehicles registered between those dates?
-- **Affected E01–E23 item(s):** E01–E08, E19
+- **Affected E01–E23 item(s):** E01, E02a, E02b, E03, E04, E05, E06, E07, E08, E19
 - **Why it blocks research or verification:** transition claims could be misdated.
 - **Recommended owner decision:** document the intended meaning of the manifest date and any transition cases.
 - **Current status:** PENDING_OWNER
@@ -180,6 +180,22 @@
 - **Recommended owner decision:** define the controlled-retrieval GO and precedence rule before any research execution.
 - **Current status:** PENDING_OWNER
 
+### OQ-23 — Complete 2026/2025 NoVA formula document (E01/E02a)
+
+- **Question:** Which statutory provision or official BMF document states the **complete** 2026 NoVA formula (all eight parameters) and the corresponding complete 2025 formula? Can the owner supply such a document, and confirm that a BMF overview page alone is not accepted?
+- **Affected E01–E23 item(s):** E01, E02a
+- **Why it blocks research or verification:** both items now require a complete-formula evidence field; repository context supplies only overview/legal-position page pointers and draft YAML values.
+- **Recommended owner decision:** supply the exact statutory provision/official document with title, URL and excerpt for each year, and confirm the overview-page-only exclusion.
+- **Current status:** PENDING_OWNER
+
+### OQ-24 — Transition evidence from BEV exemption to power tiers (E05)
+
+- **Question:** What official evidence establishes the change from the pre-2025-04-01 BEV motor-tax exemption to the new power-tier regime, including the exemption end date, tier start date, and the rule for first registrations on either side of 2025-04-01?
+- **Affected E01–E23 item(s):** E05
+- **Why it blocks research or verification:** E05 now has an explicit transition-evidence acceptance field; the repository records `BSMG 2025, BGBl. I Nr. 7/2025, effective 2025-04-01` but no official wording or transition rule.
+- **Recommended owner decision:** supply the official transition document/excerpt or commissioned attestation with dates and scope.
+- **Current status:** PENDING_OWNER
+
 ## Owner decision summary
 
-All 22 questions are `PENDING_OWNER`. The highest-priority decisions are OQ-21 (source authority), OQ-01/OQ-03 (baseline and request path), OQ-04/OQ-05 (NoVA temporal scope), OQ-14 (accepted-result identity), and OQ-20 (ICE 2028–2029 determination). No question is resolved by this research deliverable.
+All 24 questions are `PENDING_OWNER`. The highest-priority decisions are OQ-21 (source authority), OQ-01/OQ-03 (baseline and request path), OQ-23 (complete NoVA formula document), OQ-04/OQ-05 (NoVA temporal scope and E02a/E02b split), OQ-07 (FCEV wording), OQ-24 (E05 transition), OQ-14 (accepted-result identity), and OQ-20 (ICE 2028–2029 determination). No question is resolved by this research deliverable.

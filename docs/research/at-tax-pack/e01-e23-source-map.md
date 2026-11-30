@@ -8,6 +8,8 @@
 
 **Evidence-request location:** the E01–E23 `EVIDENCE_REQUEST.md` files are present on open PR #185 head `05f228378d846258d09ba0e35c04f24053f4fe98`, at `docs/evidence/at-tax-pack/owner-supplied/E<NN>/EVIDENCE_REQUEST.md`. They are **not** present at the branch base or on `main`; the task's alternative directory name `docs/at-tax-pack-evidence-requests-20261129/` was not found in any fetched ref. Paths below are the exact paths on PR #185 and are not rendered as internal links because those files do not exist on this research branch.
 
+**Revision note:** E02 is analysed as two sub-items, `E02a` (2025) and `E02b` (2027–2029), mapping the single E02 evidence request to two research rows. All 23 evidence requests remain covered; the status table below therefore totals 24 rows.
+
 **Companion documents:** [research plan](e01-e23-research-plan.md) · [open questions](e01-e23-open-questions.md)
 
 ## Status definitions
@@ -34,59 +36,78 @@
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E01/EVIDENCE_REQUEST.md` (PR #185 head).
 - **Factual fields required:** 2026 `co2_deduction_gkm` (draft 91), `divisor` (5), `min_percentage` (0), `max_percentage` (80), `rounding` (`commercial_half_up`), `malus_threshold_gkm` (155), `malus_eur_per_gkm` (80), `fixed_deduction_eur` (350); each with effective date and M1 scope.
-- **Official source to consult:** Bundesministerium für Finanzen (BMF); NoVA → NoVA-Steuersatz → "Rechtslage ab 1. Juli 2025" page path recorded in `country-packs/AT/taxes.yaml` (`at-bmf-nova`) and `data/research/taxation_dossiers_20261129.json`. Exact page title/version and relevant section heading: TO_VERIFY.
-- **Current legal/instrument reference identifiable from repository:** BMF "Rechtslage ab 1. Juli 2025"; `taxes.yaml` sets `nova.effective_from: 2025-07-01`. The statute for the 2025–2029 formula is **not** identified in the repository (the named `NoVAG 1991 § 3 Abs. 1 Z 1` in `at-rules-v1.json` concerns the zero-CO2 exemption only).
+- **Additional required evidence field:** the underlying statutory provision or official BMF document that states the **complete** 2026 NoVA formula (all eight parameters together). A BMF overview page, index page, or landing page is **not** sufficient on its own.
+- **Official source to consult:** Bundesministerium für Finanzen (BMF); NoVA → NoVA-Steuersatz → "Rechtslage ab 1. Juli 2025" page path recorded in `country-packs/AT/taxes.yaml` (`at-bmf-nova`) and `data/research/taxation_dossiers_20261129.json` **only as a pointer**; the complete-formula statutory provision/official document must be supplied separately. Exact title/version and relevant section heading: TO_VERIFY.
+- **Current legal/instrument reference identifiable from repository:** BMF "Rechtslage ab 1. Juli 2025"; `taxes.yaml` sets `nova.effective_from: 2025-07-01`. The statute for the 2025–2029 formula is **not** identified in the repository (the named `NoVAG 1991 § 3 Abs. 1 Z 1` in `at-rules-v1.json` concerns the zero-CO2 exemption only); the complete-formula provision remains TO_VERIFY (see OQ-23).
 - **Effective-date scope required:** M1 first registered in 2026; legal position from 2025-07-01; confirm whether rules attach to registration year or calculation year (see OQ-04).
-- **Evidence type expected:** official BMF URL/PDF/document, or commissioned legal/tax attestation.
-- **Acceptance criterion:** every listed 2026 parameter is explicitly stated in attributable official material; no value may be inferred (E01 request).
+- **Evidence type expected:** official statutory provision or official BMF document/PDF stating the complete formula, with URL and excerpt; commissioned legal/tax attestation may supplement but not replace that document.
+- **Acceptance criterion:** every listed 2026 parameter is explicitly stated in attributable official material, and the underlying statutory provision/official document for the complete formula is supplied; no value may be inferred and the BMF overview page alone is not sufficient (E01 request plus this revision).
 - **Research status:** READY_TO_RESEARCH.
-- **Research notes:** all eight draft values are in `country-packs/AT/taxes.yaml` under `nova.annual_rules.2026`; `tests/test_at_tax_2026_rules.py` exercises them but is not evidence. The repository-recorded URL and retrieval date `2026-11-10` are unverified here.
-- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html` (repository-recorded pointer, not fetched).
+- **Research notes:** all eight draft values are in `country-packs/AT/taxes.yaml` under `nova.annual_rules.2026`; `tests/test_at_tax_2026_rules.py` exercises them but is not evidence. The repository-recorded URL and retrieval date `2026-11-10` are unverified here and do not satisfy the new complete-formula evidence field.
+- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html` (repository-recorded pointer, not fetched, overview/legal-position page only); TO_VERIFY — `STATUTORY_PROVISION_OR_OFFICIAL_BMF_DOCUMENT_FOR_COMPLETE_2026_NOVA_FORMULA`.
 - **Confidence:** MEDIUM.
-- **Warning:** repository context does not supply an official excerpt or a statutory citation for the 2026 formula; the pointer alone cannot establish any value.
+- **Warning:** repository context supplies neither an official excerpt nor a statutory citation for the complete 2026 formula; an overview page alone cannot establish any value.
 
-## E02 — BMF NoVA temporal schedule — 2025 and 2027–2029
+## E02a — BMF NoVA temporal schedule — 2025 (split from E02)
 
-- **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E02/EVIDENCE_REQUEST.md` (PR #185 head).
-- **Factual fields required:** 2025 `co2_deduction_gkm` (draft 94), 2027 (88), 2028 (85), 2029 (82), with divisor, min/max, rounding, malus threshold/rate and fixed deduction per year; effective dates and scope.
-- **Official source to consult:** BMF NoVA → NoVA-Steuersatz → "Rechtslage ab 1. Juli 2025" for the post-July-2025 position; historical BMF NoVA 2014–2019 page path is recorded in `at-rules-v1.json` but does not cover 2027–2029. No repository pointer to official 2027, 2028 or 2029 NoVA pages.
-- **Current legal/instrument reference identifiable from repository:** none for 2027–2029; repository contains only draft YAML values.
-- **Effective-date scope required:** 2025 (partial-year ambiguity), 2027, 2028, 2029; M1; confirm registration-year basis.
-- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, one source per yearly value.
-- **Acceptance criterion:** all yearly values explicitly stated in attributable official material; no interpolation permitted (E02 request).
-- **Research status:** BLOCKED_BY_SCOPE.
-- **Research notes:** the monotonic sequence 94/91/88/85/82 is present only in draft YAML; it must not be presented as enacted law. No source discovery is permitted in this task.
-- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html` for the 2025 position; TO_VERIFY — `NO_SOURCE_IN_REPOSITORY_FOR_2027_2028_2029`.
+- **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E02/EVIDENCE_REQUEST.md` (PR #185 head; 2025 portion).
+- **Factual fields required:** 2025 `co2_deduction_gkm` (draft 94), with divisor, min/max, rounding, malus threshold/rate and fixed deduction where applicable; effective date and M1 scope.
+- **Additional required evidence field:** the underlying statutory provision or official BMF document stating the complete 2025 NoVA formula, consistent with E01's complete-formula requirement. A BMF overview page alone is not sufficient.
+- **Official source to consult:** Bundesministerium für Finanzen (BMF); NoVA → NoVA-Steuersatz → "Rechtslage ab 1. Juli 2025" pointer recorded in `country-packs/AT/taxes.yaml` and `data/research/taxation_dossiers_20261129.json`; exact title/version and complete-formula document: TO_VERIFY.
+- **Current legal/instrument reference identifiable from repository:** BMF "Rechtslage ab 1. Juli 2025"; `nova.effective_from: 2025-07-01`. The 2025 statutory provision for the full formula is not identified in repository context (OQ-23).
+- **Effective-date scope required:** 2025 only; M1; **owner must first confirm the temporal attachment rule** (registration-year versus calculation-year and the 2025-07-01 cut-over) under OQ-04.
+- **Evidence type expected:** official statutory provision/official BMF document or PDF, with URL and excerpt; commissioned attestation may supplement.
+- **Acceptance criterion:** the 2025 value and all shared parameters are explicitly stated in attributable official material for the confirmed scope; **no interpolation is permitted** — the 2025 value may not be derived from 2026 or any other year.
+- **Research status:** PENDING_OWNER — becomes **READY_TO_RESEARCH only after the owner confirms the temporal attachment rule (OQ-04)**; it is not READY_TO_RESEARCH merely because a page pointer exists.
+- **Research notes:** the draft 2025 value `94` exists only in `country-packs/AT/taxes.yaml`; no official excerpt was checked. This sub-item isolates the 2025 portion of E02 so the owner decision can be recorded before research starts.
+- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html` (repository-recorded pointer, not fetched); TO_VERIFY — `STATUTORY_PROVISION_OR_OFFICIAL_BMF_DOCUMENT_FOR_COMPLETE_2025_NOVA_FORMULA`.
 - **Confidence:** LOW.
-- **Warning:** repository context is insufficient to identify the official source for 2027–2029; owner evidence or an authorized discovery decision is required.
+- **Warning:** repository context is insufficient to determine the 2025 temporal attachment rule or to identify the complete-formula provision; owner confirmation is required first.
+
+## E02b — BMF NoVA temporal schedule — 2027–2029 (split from E02)
+
+- **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E02/EVIDENCE_REQUEST.md` (PR #185 head; 2027–2029 portion).
+- **Factual fields required:** 2027 (draft 88), 2028 (85), 2029 (82) `co2_deduction_gkm`, with divisor, min/max, rounding, malus threshold/rate and fixed deduction per year; effective dates and M1 scope.
+- **Official source to consult:** no official yearly source is identifiable from repository context. The "Rechtslage ab 1. Juli 2025" page pointer covers the post-July-2025 position but is not shown to contain 2027–2029 yearly values; the historical 2014–2019 page in `at-rules-v1.json` does not cover these years.
+- **Current legal/instrument reference identifiable from repository:** none for 2027–2029; repository contains only draft YAML values (OQ-05).
+- **Effective-date scope required:** 2027, 2028, 2029; M1; temporal attachment rule still subject to OQ-04.
+- **Evidence type expected:** one official BMF URL/PDF/document per yearly value, or commissioned attestation; owner-supplied sources or authorized discovery required.
+- **Acceptance criterion:** every yearly value is explicitly stated in attributable official material; **interpolation is explicitly prohibited** — no 2027/2028/2029 value may be inferred, extrapolated, or interpolated from 2025/2026, from neighboring years, or from a monotonic pattern.
+- **Research status:** BLOCKED_BY_SCOPE — remains blocked until official yearly sources are supplied by the owner or authorized discovery is approved.
+- **Research notes:** the draft sequence 94/91/88/85/82 appears only in YAML; the decreasing pattern is not evidence. No source discovery or web retrieval occurred here.
+- **Direct source URL:** TO_VERIFY — `NO_SOURCE_IN_REPOSITORY_FOR_2027_2028_2029`.
+- **Confidence:** LOW.
+- **Warning:** repository context is insufficient to identify any official source for 2027–2029; owner-supplied documents or an authorized discovery decision are required before research can begin.
 
 ## E03 — BMF NoVA exemption — BEV/FCEV
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E03/EVIDENCE_REQUEST.md` (PR #185 head).
-- **Factual fields required:** explicit BEV and FCEV NoVA exemptions, effective dates and scope for M1 in 2026.
-- **Official source to consult:** BMF; NoVA → "nova-befreiung" page path recorded in `docs/data-sources/statutory/at-rules-v1.json` and `data/research/taxation_dossiers_20261129.json`; publisher recorded as Bundesministerium für Finanzen (BMF). Exact section heading/version: TO_VERIFY.
-- **Current legal/instrument reference identifiable from repository:** `§ 3 Abs. 1 Z 1 NoVAG 1991` for zero-CO2 electric/hydrogen vehicles, applicable from 2014-03-01 per `at-rules-v1.json`; hybrids with another fuel source excluded. FCEV-specific wording beyond "hydrogen" is not identified in the repository.
-- **Effective-date scope required:** 2026 M1 BEV and FCEV; historical starting date 2014-03-01 recorded but must be confirmed for the 2026 scope.
-- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation.
-- **Acceptance criterion:** both exemptions explicitly stated; exemption may not be inferred from `co2_wltp_gpkm = 0` (E03 request).
-- **Research status:** READY_TO_RESEARCH.
-- **Research notes:** pack has `nova.exemptions: [bev, fcev]`; `incentives.yaml` also states M1 BEV NoVA exemption. These are repository assertions, not verification.
-- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-befreiung.html` (repository-recorded pointer, not fetched).
-- **Confidence:** MEDIUM (HIGH for the recorded citation string, MEDIUM because page/version/excerpt unchecked).
-- **Warning:** only the BEV/zero-CO2 rule has a named statute in the repository; FCEV eligibility requires explicit official wording.
+- **Factual fields required:** separate explicit BEV and FCEV NoVA exemptions, each with effective dates and M1 scope for 2026.
+- **Official source to consult:** BMF; NoVA → "nova-befreiung" page path recorded in `docs/data-sources/statutory/at-rules-v1.json` and `data/research/taxation_dossiers_20261129.json`; publisher recorded as Bundesministerium für Finanzen (BMF). Exact section heading/version and FCEV-specific wording: TO_VERIFY.
+- **Current legal/instrument reference identifiable from repository:** `§ 3 Abs. 1 Z 1 NoVAG 1991` for zero-CO2 electric/hydrogen vehicles, applicable from 2014-03-01 per `at-rules-v1.json`; hybrids with another fuel source excluded. FCEV-specific eligibility wording beyond "hydrogen" is **not** identified in the repository and must not be inferred from this citation (OQ-07).
+- **Effective-date scope required:** 2026 M1 BEV and FCEV, assessed separately; historical starting date 2014-03-01 recorded but must be confirmed for each powertrain and the 2026 scope.
+- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, with separate excerpt for BEV and for FCEV eligibility.
+- **Acceptance criterion — BEV:** explicit zero-CO2/electric-vehicle exemption wording is present in attributable official material; the exemption may not be inferred solely from `co2_wltp_gpkm = 0` (E03 request plus this revision).
+- **Acceptance criterion — FCEV:** explicit hydrogen/FCEV eligibility wording is present in attributable official material; eligibility may **not** be inferred from the existing zero-CO2 electric statute, from `co2_wltp_gpkm = 0`, or from the pack's `exemptions: [bev, fcev]` entry.
+- **Research status:** READY_TO_RESEARCH (the BEV pointer is identifiable; the FCEV sub-item remains PENDING_OWNER until explicit hydrogen/FCEV wording is supplied under OQ-07).
+- **Research notes:** pack has `nova.exemptions: [bev, fcev]`; `incentives.yaml` also states M1 BEV NoVA exemption. These are repository assertions, not verification, and neither establishes FCEV eligibility.
+- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-befreiung.html` (repository-recorded pointer, not fetched); TO_VERIFY — `OFFICIAL_WORDING_FOR_FCEV_HYDROGEN_ELIGIBILITY`.
+- **Confidence:** MEDIUM for the BEV pointer (LOW for FCEV eligibility).
+- **Warning:** only the BEV/zero-CO2 rule has a named statute in the repository; FCEV eligibility requires explicit official wording and cannot be inferred.
 
 ## E04 — NoVA price base / VAT treatment
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E04/EVIDENCE_REQUEST.md` (PR #185 head).
-- **Factual fields required:** official net-of-VAT/NoVA purchase-base rule; dated owner statement that VAT is not recoverable for the private-purchase TCO assumption.
-- **Official source to consult:** BMF NoVA page path recorded in `country-packs/AT/taxes.yaml` (`at-bmf-nova`) and the older path in `country-packs/AT/sources.yaml`; exact section on the tax base: TO_VERIFY.
+- **Factual fields required:** (1) official net-of-VAT/NoVA purchase-base rule; (2) dated owner statement that VAT is not recoverable for the private-purchase TCO assumption. These are two distinct required evidence fields.
+- **Official source to consult:** BMF NoVA page path recorded in `country-packs/AT/taxes.yaml` (`at-bmf-nova`) and the older path in `country-packs/AT/sources.yaml`; exact section on the tax base and the underlying provision: TO_VERIFY (see OQ-06).
 - **Current legal/instrument reference identifiable from repository:** none; only the `nova.description` sentence in `country-packs/AT/taxes.yaml`.
 - **Effective-date scope required:** purchase used in the 2026 TCO assumption; owner statement must be dated.
-- **Evidence type expected:** official BMF URL/PDF/document plus dated written owner statement or commissioned attestation.
-- **Acceptance criterion:** both net-base rule and non-recovery assumption explicitly documented with dates and attribution (E04 request).
-- **Research status:** PENDING_OWNER.
+- **Evidence type expected:** official BMF URL/PDF/document for field (1); dated written owner statement or commissioned attestation for field (2).
+- **Acceptance criterion — official net-of-VAT/NoVA purchase-base rule:** the rule is explicitly stated in attributable official material with date and attribution; a bare overview page is not sufficient.
+- **Acceptance criterion — dated owner statement on VAT non-recovery:** a dated written owner statement explicitly confirms that VAT is not recoverable under the private-purchase TCO assumption.
+- **Research status:** PENDING_OWNER — remains PENDING_OWNER until **both** acceptance fields are present; satisfying only one field does not close E04.
 - **Research notes:** the owner-side VAT non-recovery statement is missing; official-source research alone cannot satisfy the request. Two repository URL variants exist for BMF NoVA (see OQ-06).
-- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html`; TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/verkehr-und-immobilien/normverbrauchsabgabe.html`.
+- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html`; TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/verkehr-und-immobilien/normverbrauchsabgabe.html`; TO_VERIFY — `DATED_OWNER_STATEMENT_VAT_NOT_RECOVERABLE`.
 - **Confidence:** LOW.
 - **Warning:** repository context supplies no legal citation for the price-base rule and no owner statement; neither factual field is established.
 
@@ -94,16 +115,17 @@
 
 - **Evidence request:** `docs/evidence/at-tax-pack/owner-supplied/E05/EVIDENCE_REQUEST.md` (PR #185 head).
 - **Factual fields required:** `deduction_kw` 45, `minimum_taxable_kw` 10, tiers `up_to_kw: 35 → 0.25`, `up_to_kw: 60 → 0.35`, above 60 → `0.45` EUR/kW; effective 2025-04-01; M1 BEV scope.
-- **Official source to consult:** BMF → Kraftfahrzeuge → Motorbezogene Versicherungssteuer → "Steuersatz motorbezogene Vers" page path recorded in `country-packs/AT/taxes.yaml` (`at-bmf-motorbez`), `data/research/taxation_dossiers_20261129.json`, and `docs/operations/AT_TAX_PACK_EVIDENCE_GAPS_ADDENDUM_2026-11-29.md`. Exact title/version/section: TO_VERIFY.
-- **Current legal/instrument reference identifiable from repository:** `BSMG 2025, BGBl. I Nr. 7/2025, effective 2025-04-01` is recorded in `docs/data-sources/statutory/at-rules-v1.json` as ending the BEV motor-tax exemption; exact tier statute not recorded.
-- **Effective-date scope required:** from 2025-04-01; M1 BEV first registrations; confirm transition from the pre-2025-04-01 exemption.
-- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation.
-- **Acceptance criterion:** all BEV power-tier values and the effective date explicitly stated in attributable official material (E05 request).
-- **Research status:** READY_TO_RESEARCH.
+- **Additional required evidence field — transition:** explicit official evidence for the change from the pre-2025-04-01 BEV motor-tax exemption to the new power-tier regime, including the termination date of the exemption, the start date of the tier regime, and the rule determining which applies to a given first registration (see OQ-24).
+- **Official source to consult:** BMF → Kraftfahrzeuge → Motorbezogene Versicherungssteuer → "Steuersatz motorbezogene Vers" page path recorded in `country-packs/AT/taxes.yaml` (`at-bmf-motorbez`), `data/research/taxation_dossiers_20261129.json`, and `docs/operations/AT_TAX_PACK_EVIDENCE_GAPS_ADDENDUM_2026-11-29.md`; BMF Befreiungen path in `docs/data-sources/statutory/at-rules-v1.json` for the pre-2025-04-01 exemption. Exact title/version/section: TO_VERIFY.
+- **Current legal/instrument reference identifiable from repository:** `BSMG 2025, BGBl. I Nr. 7/2025, effective 2025-04-01` is recorded in `docs/data-sources/statutory/at-rules-v1.json` as ending the BEV motor-tax exemption; exact tier statute and transition rule not recorded.
+- **Effective-date scope required:** from 2025-04-01; M1 BEV first registrations; transition from the pre-2025-04-01 exemption must be evidenced, not assumed.
+- **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, including a separate transition excerpt/document.
+- **Acceptance criterion:** all BEV power-tier values and the effective date are explicitly stated in attributable official material, **and** explicit transition evidence establishes the change from the pre-2025-04-01 exemption to the power-tier regime (E05 request plus this revision).
+- **Research status:** READY_TO_RESEARCH (source pointers identifiable; the transition-evidence field is required for acceptance and remains TO_VERIFY under OQ-24).
 - **Research notes:** values are in `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.power`; BMF examples are exercised in `tests/test_at_tax_2026_rules.py`, but tests are not legal evidence. E23 authority decision is a dependency.
-- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
+- **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched); TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/befreiungen-motorbezogene-vers/informationen-zur-gratis-vignette.html` (repository-recorded pointer to the exemption end, not fetched); TO_VERIFY — `OFFICIAL_TRANSITION_EVIDENCE_BEV_EXEMPTION_TO_POWER_TIERS`.
 - **Confidence:** MEDIUM.
-- **Warning:** the repository records the page and a related instrument but no excerpt proving the tier table.
+- **Warning:** the repository records the page and a related instrument but no excerpt proving the tier table or the transition rule.
 
 ## E06 — Motorbezogene Versicherungssteuer — BEV M1 weight tiers
 
@@ -380,8 +402,10 @@
 | Status | Items | Count |
 | --- | --- | --- |
 | READY_TO_RESEARCH | E01, E03, E05, E06, E07, E09 | 6 |
-| BLOCKED_BY_SCOPE | E02, E14, E15, E16, E22 | 5 |
-| PENDING_OWNER | E04, E08, E10, E11, E12, E13, E17, E18, E19, E20, E21, E23 | 12 |
-| **Total** | E01–E23 | **23** |
+| BLOCKED_BY_SCOPE | E02b, E14, E15, E16, E22 | 5 |
+| PENDING_OWNER | E02a, E04, E08, E10, E11, E12, E13, E17, E18, E19, E20, E21, E23 | 13 |
+| **Total** | 23 evidence requests (E02 split into two research rows) | **24** |
+
+`E02a` is PENDING_OWNER until OQ-04 is resolved; it becomes READY_TO_RESEARCH only after the owner confirms the temporal attachment rule. `E03`'s FCEV acceptance field remains PENDING_OWNER under OQ-07 even though the BEV pointer is READY_TO_RESEARCH.
 
 No item is marked VERIFIED. No source URL, effective date, rate, threshold, or legal citation was checked against an official publication in this task.
