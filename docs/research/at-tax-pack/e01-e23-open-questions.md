@@ -1,8 +1,10 @@
 # Austrian tax-pack E01–E23 open questions
 
-**Status:** questions resolved by the owner on **2026-11-30** are marked `RESOLVED_OWNER_DECISION_2026-11-30`; all other owner actions, including items whose governing standard is fixed but whose evidence is not supplied, remain `PENDING_OWNER`. These questions are derived only from repository context and recorded owner decisions; none is answered by external research in this task.
+**Status:** questions resolved by the owner on **2026-11-30** are marked `RESOLVED_OWNER_DECISION_2026-11-30`; items whose governing standard is fixed but whose official evidence is not supplied are `PENDING_EVIDENCE`; all other owner actions remain `PENDING_OWNER`. These questions are derived only from repository context and recorded owner decisions; none is answered by external research in this task.
 
 **Companion documents:** [source map](e01-e23-source-map.md) · [research plan](e01-e23-research-plan.md)
+
+**PR metadata:** current PR #186 head before this reconciliation commit de8cfbd5623532834f4d426534824b97b343c5f4; live PR base 7ff010d202e6399e6114ae5004e6edae5f3494fb; documented research baseline 7ade7187f9561e1d3cf9033e42c8427b26fb204b. PR #186 changes four files: docs/research/at-tax-pack/e01-e23-source-map.md, docs/research/at-tax-pack/e01-e23-research-plan.md, docs/research/at-tax-pack/e01-e23-open-questions.md, docs/research/at-tax-pack/owner-decisions-20261130.md. E17 relates to OQ-27, not OQ-14. The 10/27/33/14 unittest counts are documented historical results, not checks executed on the current host.
 
 **E02 note:** `E02a` and `E02b` are two research rows under the **single original E02 evidence request**; no separate `E02b` evidence request was created or should be created.
 
@@ -80,7 +82,7 @@ The following scoped decisions were recorded by the owner on **2026-11-30** for 
 - **Affected E01–E23 item(s):** E06
 - **Owner decision 2026-11-30 (OD-03):** **official BMF wording governs** the statutory mass basis; `curb_mass_kg` remains an **unverified implementation assumption**. E06 remains gated on official mass-basis wording.
 - **Why it still blocks research or verification:** no official excerpt identifying the mass basis or tier application method has been supplied; wrong mass basis or tier interpretation would change monthly tax for the Tesla result.
-- **Current status:** PENDING_OWNER (governing standard recorded; evidence not supplied)
+- **Current status:** PENDING_EVIDENCE (governing standard recorded; official wording not supplied)
 
 ### OQ-09 — Effective-date split between NoVA and motor-related insurance tax
 
@@ -234,7 +236,7 @@ The following scoped decisions were recorded by the owner on **2026-11-30** for 
 
 - **Question:** Does the owner authorize the final controlled-retrieval request exactly as prepared in the research plan, covering **E01, E02a, E03 BEV scope, E05, E06, E07 and E09**, and confirm the evidence-precedence rule before any retrieval or validation?
 - **Affected E01–E23 item(s):** E01, E02a, E03 (BEV scope), E05, E06, E07, E09; generic gate in OQ-22
-- **Why it blocks research or verification:** the package is prepared from repository context only; without an explicit GO nothing may be retrieved. E06 remains `PENDING_OWNER` and E23 source authority remains unresolved, so package inclusion does not close either item.
+- **Why it blocks research or verification:** the package is prepared from repository context only; without an explicit GO nothing may be retrieved. E06 remains `PENDING_EVIDENCE` and E23 source authority remains unresolved, so package inclusion does not close either item.
 - **Recommended owner decision:** record a dated GO with allowed candidate URLs, retrieval dates, required artifact metadata, cross-check obligations and evidence precedence; do not expand the package without a further decision.
 - **Current status:** PENDING_OWNER (package prepared, not executed)
 
@@ -245,7 +247,8 @@ The register contains 28 questions. The scoped owner decisions dated **2026-11-3
 | Status | Questions | Count |
 | --- | --- | --- |
 | RESOLVED_OWNER_DECISION_2026-11-30 | OQ-04, OQ-07, OQ-10, OQ-17, OQ-25, OQ-26, OQ-27 | 7 |
-| PENDING_OWNER | OQ-01, OQ-02, OQ-03, OQ-05, OQ-06, OQ-08, OQ-09, OQ-11, OQ-12, OQ-13, OQ-14, OQ-15, OQ-16, OQ-18, OQ-19, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24, OQ-28 | 21 |
+| PENDING_EVIDENCE | OQ-08 | 1 |
+| PENDING_OWNER | OQ-01, OQ-02, OQ-03, OQ-05, OQ-06, OQ-09, OQ-11, OQ-12, OQ-13, OQ-14, OQ-15, OQ-16, OQ-18, OQ-19, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24, OQ-28 | 20 |
 | **Total** | — | **28** |
 
-Resolved scope decisions are not verification claims: OQ-07 narrows FCEV out of scope, OQ-10 excludes PHEV without promotion, OQ-17 fixes the E19 cut-off/materiality and E22 connection while the dated statement is still pending, OQ-25 fixes only the E07 attachment rule, OQ-26 approves modelling proxies rather than official fees, and OQ-27 approves only the default TCO scenario. OQ-16 now requires the seven-dimension E18 register mapped to E-items and accepted results; OQ-20 requires separate explicit 2028/2029 determinations with later remediation out of scope; OQ-21 requires E23 metadata and canonical-URL resolution with gating over E05/E06/E07/E08/E22; OQ-28 records that the final controlled-retrieval package is prepared but not executed. OQ-08 and OQ-15 remain `PENDING_OWNER` because official wording is still required; E09 remains `READY_TO_RESEARCH` with no owner interpretation imposed. No question was answered by external research in this task; all URLs remain `TO_VERIFY`.
+Resolved scope decisions are not verification claims: OQ-07 narrows FCEV out of scope, OQ-10 excludes PHEV without promotion, OQ-17 fixes the E19 cut-off/materiality and E22 connection while the dated statement is still pending, OQ-25 fixes only the E07 attachment rule, OQ-26 approves modelling proxies rather than official fees, and OQ-27 approves only the default TCO scenario. OQ-16 now requires the seven-dimension E18 register mapped to E-items and accepted results; OQ-20 requires separate explicit 2028/2029 determinations with later remediation out of scope; OQ-21 requires E23 metadata and canonical-URL resolution with gating over E05/E06/E07/E08/E22; OQ-28 records that the final controlled-retrieval package is prepared but not executed. OQ-08 remains `PENDING_EVIDENCE` because official BMF wording is still required; OQ-15 remains `PENDING_OWNER` because authoritative wording is still required; E09 remains `READY_TO_RESEARCH` with no owner interpretation imposed. No question was answered by external research in this task; all URLs remain `TO_VERIFY`.

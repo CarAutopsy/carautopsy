@@ -4,11 +4,13 @@
 
 **Scope:** repository-context research only. No official page was retrieved, no source was verified, no tax-pack value was confirmed, and no legal conclusion is asserted. Every source URL below is a **TO_VERIFY** placeholder even where the repository records a URL.
 
-**Branch base:** `7ade7187f9561e1d3cf9033e42c8427b26fb204b` (`main` at handover `CARAUTOPSY-SESSION-OPENCODE-20261129-2130-001`).
+**Current PR head (before this reconciliation commit):** `de8cfbd5623532834f4d426534824b97b343c5f4`. **Live PR base:** `7ff010d202e6399e6114ae5004e6edae5f3494fb`. **Documented research baseline:** `7ade7187f9561e1d3cf9033e42c8427b26fb204b` (`main` at handover `CARAUTOPSY-SESSION-OPENCODE-20261129-2130-001`).
 
 **Evidence-request location:** the E01–E23 `EVIDENCE_REQUEST.md` files are present on open PR #185 head `05f228378d846258d09ba0e35c04f24053f4fe98`, at `docs/evidence/at-tax-pack/owner-supplied/E<NN>/EVIDENCE_REQUEST.md`. They are **not** present at the branch base or on `main`; the task's alternative directory name `docs/at-tax-pack-evidence-requests-20261129/` was not found in any fetched ref. Paths below are the exact paths on PR #185 and are not rendered as internal links because those files do not exist on this research branch.
 
 **Revision note:** `E02a` and `E02b` are two research rows under the **single original E02 evidence request** (`docs/evidence/at-tax-pack/owner-supplied/E02/EVIDENCE_REQUEST.md`); no separate `E02b` evidence request was created or should be created. All 23 evidence requests remain covered; the status table below therefore totals 24 research rows.
+
+**Changed files on PR #186 (four):** docs/research/at-tax-pack/e01-e23-source-map.md, docs/research/at-tax-pack/e01-e23-research-plan.md, docs/research/at-tax-pack/e01-e23-open-questions.md, docs/research/at-tax-pack/owner-decisions-20261130.md. The 10/27/33/14 unittest counts recorded for this PR are documented historical results on an earlier head, not checks freshly executed on the current host.
 
 **Companion documents:** [owner-decision record 2026-11-30](e01-e23-open-questions.md#owner-decision-record--2026-11-30) · [research plan](e01-e23-research-plan.md) · [open questions](e01-e23-open-questions.md)
 
@@ -17,6 +19,7 @@
 - **READY_TO_RESEARCH** — an official source pointer (publisher plus page/section) is identifiable from repository context; retrieval still requires owner authorization.
 - **BLOCKED_BY_SCOPE** — repository context does not identify an exact official source and the hard boundary forbids open-ended source discovery; owner-supplied evidence or an authorized source discovery decision is required.
 - **OWNER_DECIDED** — the owner path (approval, exclusion or scenario decision) is satisfied in documentation dated 2026-11-30; this is **not** a verification claim and does not authorize promotion.
+- **PENDING_EVIDENCE** — the owner has fixed the governing standard, but required official wording/document has not been supplied; this is **not** a verification claim.
 - **PENDING_OWNER** — the request still needs a dated owner statement, acceptance, scope decision, exclusion decision, or owner-supplied/authorized evidence. A recorded governing standard does not close the item.
 
 **Confidence** describes the strength of the *repository pointer*, not verification of the underlying law: HIGH = repository contains a named instrument, publisher, page and date; MEDIUM = publisher/page identifiable but title/version/excerpt unchecked; LOW = no exact page, conflicting pointers, or owner-only value.
@@ -143,7 +146,7 @@
 - **Effective-date scope required:** from 2025-04-01; M1 BEV. Owner decision OD-03 (2026-11-30) states that **official BMF wording governs** the statutory mass basis; `curb_mass_kg` remains an **unverified implementation assumption**, not a legal finding. The tier application method remains an evidence requirement.
 - **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, with an excerpt identifying the deduction, minimum, tiers, mass basis and tier method.
 - **Acceptance criterion:** all five listed evidence fields and the effective date are explicitly stated in attributable official material (E06 request plus this revision).
-- **Research status:** PENDING_OWNER — the governing standard is recorded by OD-03/OQ-08, but official BMF mass-basis wording has not been supplied; no owner confirmation of curb mass was given and no official excerpt was retrieved.
+- **Research status:** PENDING_EVIDENCE — the governing standard is recorded by OD-03/OQ-08, but official BMF mass-basis wording has not been supplied; no owner confirmation of curb mass was given and no official excerpt was retrieved.
 - **Research notes:** values are in `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.weight`; `scripts/tco_engine.py` uses `dimensions.curb_mass_kg`, but that implementation assumption is unverified and is not legal evidence.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
 - **Confidence:** MEDIUM for the pointer, LOW for the unresolved mass basis and tier method.
@@ -328,7 +331,7 @@
 - **Effective-date scope required:** owner approval date **2026-11-30** under OD-08; applied to both accepted results and to E14–E16 consumption calculations.
 - **Evidence type expected:** dated owner decision recorded in the owner-decision record in [open questions](e01-e23-open-questions.md#owner-decision-record--2026-11-30).
 - **Acceptance criterion:** both values explicitly approved with a date (E17 request satisfied by OD-08).
-- **Research status:** OWNER_DECIDED (default scenario approved 2026-11-30; not a verification claim).
+- **Research status:** OWNER_DECIDED (default scenario approved 2026-11-30; not a verification claim). Relates to **OQ-27**, not OQ-14; a decision, not verification or promotion.
 - **Effect on E14–E16 and E22:** fixes the horizon over which electricity, petrol and diesel assumptions are applied but **does not close** E14, E15 or E16; it also extends the TCO horizon into 2028–2029 for E22, which remains `BLOCKED_BY_SCOPE`.
 - **Research notes:** no TCO output, pack default or published artifact was changed; no official source was retrieved.
 - **Direct source URL:** TO_VERIFY — `NO_SOURCE_IN_REPOSITORY` (owner decision, not a URL).
@@ -446,13 +449,14 @@
 | READY_TO_RESEARCH | E01, E02a, E03 (BEV only), E05, E07, E09 | 6 |
 | BLOCKED_BY_SCOPE | E02b, E14, E15, E16, E22 | 5 |
 | OWNER_DECIDED | E08, E10, E17 | 3 |
-| PENDING_OWNER | E04, E06, E11, E12, E13, E18, E19, E20, E21, E23 | 10 |
+| PENDING_EVIDENCE | E06 | 1 |
+| PENDING_OWNER | E04, E11, E12, E13, E18, E19, E20, E21, E23 | 9 |
 | **Total** | 23 evidence requests (E02a/E02b are two research rows under the single E02 request) | **24** |
 
-Owner decisions dated 2026-11-30 are recorded in the [owner-decision record](e01-e23-open-questions.md#owner-decision-record--2026-11-30). `E02a` is READY_TO_RESEARCH under OD-01; `E03` is BEV-only under OD-05; `E04` remains PENDING_OWNER for VAT non-recovery. `E06` remains PENDING_OWNER: OD-03 fixes official BMF wording as controlling, but `curb_mass_kg` remains an unverified implementation assumption. `E08`, `E10` and `E17` are OWNER_DECIDED, not verified; E08 PHEV values must not be promoted, E10 amounts remain LOW-confidence modelling proxies and not official fees, and E17 fixes only the default TCO scenario. `E09` remains READY_TO_RESEARCH with no owner interpretation imposed. `E02b`, `E14`, `E15`, `E16` and `E22` remain BLOCKED_BY_SCOPE.
+Owner decisions dated 2026-11-30 are recorded in the [owner-decision record](e01-e23-open-questions.md#owner-decision-record--2026-11-30). `E02a` is READY_TO_RESEARCH under OD-01; `E03` is BEV-only under OD-05; `E04` remains PENDING_OWNER for VAT non-recovery. `E06` remains PENDING_EVIDENCE: OD-03 fixes official BMF wording as controlling, but `curb_mass_kg` remains an unverified implementation assumption. `E08`, `E10` and `E17` are OWNER_DECIDED, not verified; E08 PHEV values must not be promoted, E10 amounts remain LOW-confidence modelling proxies and not official fees, and E17 fixes only the default TCO scenario. `E09` remains READY_TO_RESEARCH with no owner interpretation imposed. `E02b`, `E14`, `E15`, `E16` and `E22` remain BLOCKED_BY_SCOPE.
 
 For E18–E23, the owner register/attestation (E18), dated rule statement/attestation (E19), catalog acceptances (E20/E21), BMF source authority (E23) and explicit ICE 2028/2029 determinations (E22) are still outstanding; E18, E19, E20, E21 and E23 remain `PENDING_OWNER`, while E22 stays `BLOCKED_BY_SCOPE`. E19 explicitly connects to E22; E22 remediation must be a separate later authorized change. E23 gates E05, E06, E07, E08 and E22 and requires resolution of the conflicting `sources.yaml` homepage pointer versus the specific `taxes.yaml`/dossier rate-page pointer.
 
-A final **controlled-retrieval request is prepared but not executed** in [the research plan](e01-e23-research-plan.md#final-controlled-retrieval-request-prepared-not-executed). Its scope is limited to **E01, E02a, E03 BEV scope, E05, E06, E07, and E09**. E06 remains `PENDING_OWNER` despite inclusion; the package does not authorize retrieval, close any item, or change status.
+A final **controlled-retrieval request is prepared but not executed** in [the research plan](e01-e23-research-plan.md#final-controlled-retrieval-request-prepared-not-executed). Its scope is limited to **E01, E02a, E03 BEV scope, E05, E06, E07, and E09**. E06 remains `PENDING_EVIDENCE` despite inclusion; the package does not authorize retrieval, close any item, or change status.
 
 No item is marked VERIFIED. No source URL, effective date, rate, threshold, or legal citation was checked against an official publication in this task.
