@@ -67,14 +67,14 @@ def apply(proposal: dict[str, Any], identity: dict[str, Any], price: dict[str, A
         "source_url": price["source_url"],
         "license": price["license"],
         "retrieved_at": price["retrieved_at"],
-        "price_precision": price.get("price_precision", "variant_level"),
+        "price_precision": price.get("price_precision"),
         "confidence": price.get("confidence"),
-        "tco_ready": bool(price.get("tco_ready", True)),
-        "catalog_eligible": bool(price.get("catalog_eligible", True)),
+        "tco_ready": price.get("tco_ready") is True,
+        "catalog_eligible": price.get("catalog_eligible") is True,
         "price_match": price.get("price", {}).get("match", {}),
     }
-    updated["tco_ready"] = bool(price.get("tco_ready", True))
-    updated["catalog_eligible"] = bool(price.get("catalog_eligible", True))
+    updated["tco_ready"] = price.get("tco_ready") is True
+    updated["catalog_eligible"] = price.get("catalog_eligible") is True
     # Keep the original price block consistent with the verified evidence.
     updated["price"]["price_pending"] = False
     updated["price"]["purchase_price_excl_vat_eur"] = price["purchase_price_excl_vat_eur"]

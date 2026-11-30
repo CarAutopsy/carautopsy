@@ -186,15 +186,15 @@ def build_staging_record(
         "source_url": price_row["source_url"],
         "license": price_row["license"],
         "retrieved_at": price_row["retrieved_at"],
-        "price_precision": price_row.get("price_precision", "variant_level"),
+        "price_precision": price_row.get("price_precision"),
         "confidence": price_row.get("confidence"),
-        "tco_ready": bool(price_row.get("tco_ready", True)),
-        "catalog_eligible": bool(price_row.get("catalog_eligible", True)),
+        "tco_ready": price_row.get("tco_ready") is True,
+        "catalog_eligible": price_row.get("catalog_eligible") is True,
         "price_match": (price_row.get("price") or {}).get("match", {}),
     }
     record["identity_quality"] = "identity_resolved"
-    record["tco_ready"] = bool(price_row.get("tco_ready", True))
-    record["catalog_eligible"] = bool(price_row.get("catalog_eligible", True))
+    record["tco_ready"] = price_row.get("tco_ready") is True
+    record["catalog_eligible"] = price_row.get("catalog_eligible") is True
     record["ingestion"] = {
         "source_id": config["id"],
         "source_name": config["source_name"],
