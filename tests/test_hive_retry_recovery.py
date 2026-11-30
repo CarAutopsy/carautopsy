@@ -15,6 +15,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from hermetic_gh import GH_INTERCEPT, GH_STUB_ENV
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "autonomous_pipeline.py"
 TASK = {"variant_id": "synthetic.model-x", "make": "Synthetic", "model": "Model X"}
@@ -183,6 +185,7 @@ class HiveRetryRecoveryProofTests(unittest.TestCase):
         env = clean_env()
         env.update({
             "PATH": str(sandbox / "bin") + os.pathsep + env.get("PATH", ""),
+            GH_STUB_ENV: str(sandbox / "bin" / "gh"),
             "PYTHONPATH": os.pathsep.join((str(sandbox), str(ROOT / "scripts"))),
             "HIVE_TEST_PROVIDER_MODE": mode,
             "HIVE_RETRY_TRACE": str(trace),
@@ -254,7 +257,7 @@ class HiveRetryRecoveryProofTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            (sandbox / "sitecustomize.py").write_text(SITE_CUSTOMIZE, encoding="utf-8")
+            (sandbox / "sitecustomize.py").write_text(GH_INTERCEPT + SITE_CUSTOMIZE, encoding="utf-8")
             trace = sandbox / "provider-trace.txt"
 
             # First process: a synthetic transient provider failure. The task

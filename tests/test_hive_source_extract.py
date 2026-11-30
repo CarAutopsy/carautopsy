@@ -1,5 +1,6 @@
 """Bounded extraction tests; all documents are synthetic and local."""
 import json
+import os
 import signal
 import subprocess
 import unittest
@@ -35,7 +36,23 @@ class FakePdf:
         return False
 
 
+# Production refuses isolated HTML/PDF parsing without POSIX resource limits
+# (scripts/hive_source_extract.py). These tests exercise the POSIX worker;
+# test_isolated_parsing_fails_closed_without_posix covers every other OS.
+POSIX_ISOLATION = unittest.skipUnless(
+    os.name == "posix", "isolated parsing workers require POSIX resource limits")
+
+
 class HiveSourceExtractionTests(unittest.TestCase):
+    def test_isolated_parsing_fails_closed_without_posix(self):
+        import scripts.hive_source_extract as module
+        with patch.object(module, "os", SimpleNamespace(name="nt", environ=os.environ)):
+            for content_type, label, body in (("text/html", "HTML", b"<p>Model X</p>"),
+                                              ("application/pdf", "PDF", b"%PDF-1.4")):
+                with self.assertRaisesRegex(ExtractionRejected,
+                                            f"isolated {label} parsing requires POSIX"):
+                    extract_source_text(body, content_type)
+
     def test_plain_text_utf8_and_locator(self):
         result = extract_source_text("Model X 第二代".encode(), "text/plain")
         self.assertIn("第二代", result.text)
@@ -45,6 +62,7 @@ class HiveSourceExtractionTests(unittest.TestCase):
         with self.assertRaisesRegex(ExtractionRejected, "UTF-8"):
             extract_source_text(b"\xff", "text/plain")
 
+    @POSIX_ISOLATION
     def test_html_removes_script_style_and_embedded_instructions(self):
         body = b"<html><title>Model X</title><body>Power 150 kW<script>steal secrets</script><style>.x{}</style><svg>hidden</svg></body></html>"
         result = extract_source_text(body, "text/html")
@@ -53,6 +71,7 @@ class HiveSourceExtractionTests(unittest.TestCase):
         self.assertNotIn("steal secrets", result.text)
         self.assertNotIn("hidden", result.text)
 
+    @POSIX_ISOLATION
     def test_html_malformed_input_is_handled_as_text_when_parseable(self):
         result = extract_source_text(b"<p>Model X", "text/html")
         self.assertIn("Model X", result.text)
@@ -71,6 +90,7 @@ class HiveSourceExtractionTests(unittest.TestCase):
         with self.assertRaises(ExtractionRejected):
             extract_source_text(b"   ", "text/plain")
 
+    @POSIX_ISOLATION
     def test_html_uses_isolated_worker_and_minimal_environment(self):
         completed = subprocess.CompletedProcess(
             args=["python"], returncode=0, stdout=b'{"text":"safe html"}', stderr=b"",
@@ -85,6 +105,7 @@ class HiveSourceExtractionTests(unittest.TestCase):
         self.assertNotIn("DEEPSEEK_API_KEY", kwargs["env"])
         self.assertTrue(kwargs["start_new_session"])
 
+    @POSIX_ISOLATION
     def test_html_worker_timeout_is_fail_closed(self):
         with patch(
             "scripts.hive_source_extract.subprocess.run",
@@ -93,6 +114,7 @@ class HiveSourceExtractionTests(unittest.TestCase):
             with self.assertRaisesRegex(ExtractionRejected, "HTML parsing exceeded"):
                 extract_source_text(b"<p>slow</p>", "text/html")
 
+    @POSIX_ISOLATION
     def test_html_worker_sets_hard_address_space_and_cpu_limits(self):
         import resource
         with patch("resource.setrlimit") as setrlimit:
@@ -100,6 +122,7 @@ class HiveSourceExtractionTests(unittest.TestCase):
         setrlimit.assert_any_call(resource.RLIMIT_AS, (512 * 1024 * 1024, 512 * 1024 * 1024))
         setrlimit.assert_any_call(resource.RLIMIT_CPU, (5, 6))
 
+    @POSIX_ISOLATION
     def test_pdf_uses_isolated_worker_with_minimal_environment(self):
         payload = {"text": "[page:1]\npage one\n\n[page:2]\npage two", "locators": ["page:1", "page:2"], "locator_texts": {"page:1": "page one", "page:2": "page two"}}
         completed = subprocess.CompletedProcess(
@@ -117,6 +140,7 @@ class HiveSourceExtractionTests(unittest.TestCase):
         self.assertNotIn("GEMINI_API_KEY", kwargs["env"])
         self.assertTrue(kwargs["start_new_session"])
 
+    @POSIX_ISOLATION
     def test_pdf_worker_sets_hard_address_space_and_cpu_limits(self):
         import resource
         with patch("resource.setrlimit") as setrlimit:
@@ -124,6 +148,7 @@ class HiveSourceExtractionTests(unittest.TestCase):
         setrlimit.assert_any_call(resource.RLIMIT_AS, (512 * 1024 * 1024, 512 * 1024 * 1024))
         setrlimit.assert_any_call(resource.RLIMIT_CPU, (5, 6))
 
+    @POSIX_ISOLATION
     def test_pdf_worker_timeout_is_fail_closed(self):
         with patch(
             "scripts.hive_source_extract.subprocess.run",
@@ -141,6 +166,7 @@ class HiveSourceExtractionTests(unittest.TestCase):
             _terminate_worker_group(timeout)
         killpg.assert_called_once_with(4242, getattr(signal, "SIGKILL", 9))
 
+    @POSIX_ISOLATION
     def test_pdf_worker_nonzero_exit_is_fail_closed(self):
         completed = subprocess.CompletedProcess(
             args=["python"], returncode=2, stdout=b"", stderr=b"ValueError",

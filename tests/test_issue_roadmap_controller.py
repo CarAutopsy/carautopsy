@@ -232,7 +232,9 @@ class IssueRoadmapControllerTests(unittest.TestCase):
                     check=False,
                 )
         self.assertEqual(result.returncode, 2, result.stderr)
-        self.assertIn("could not write report to stdout (BrokenPipeError)", result.stderr)
+        # POSIX raises BrokenPipeError (EPIPE); Windows raises OSError (EINVAL).
+        expected = "BrokenPipeError" if os.name == "posix" else "OSError"
+        self.assertIn(f"could not write report to stdout ({expected})", result.stderr)
         self.assertNotIn("Exception ignored", result.stderr)
         self.assertNotIn("BrokenPipeError: [Errno", result.stderr)
 

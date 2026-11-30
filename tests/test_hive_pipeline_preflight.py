@@ -14,6 +14,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from hermetic_gh import GH_INTERCEPT, GH_STUB_ENV
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "autonomous_pipeline.py"
 
@@ -138,13 +140,14 @@ class PipelinePreflightFailureTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            (sandbox / "sitecustomize.py").write_text(SITE_CUSTOMIZE, encoding="utf-8")
+            (sandbox / "sitecustomize.py").write_text(GH_INTERCEPT + SITE_CUSTOMIZE, encoding="utf-8")
 
             retrieval_marker = sandbox / "retrieval-called.marker"
             provider_marker = sandbox / "provider-called.marker"
             env = os.environ.copy()
             env.update({
                 "PATH": str(bin_dir) + os.pathsep + env.get("PATH", ""),
+                GH_STUB_ENV: str(bin_dir / "gh"),
                 "PYTHONPATH": os.pathsep.join((str(sandbox), str(ROOT / "scripts"))),
                 "PYTHONDONTWRITEBYTECODE": "1",
                 "HIVE_RETRIEVAL_MARKER": str(retrieval_marker),

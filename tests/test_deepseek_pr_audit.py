@@ -1,4 +1,5 @@
 import json
+import os
 import unittest
 import tempfile
 from unittest.mock import patch
@@ -47,10 +48,13 @@ class DeepSeekAuditParserTests(unittest.TestCase):
         self.assertNotIn("\n# injected heading",report)
         self.assertIn(r"\`",report)
     def test_bounded_diff_respects_byte_cap_at_utf8_boundary(self):
-        with tempfile.NamedTemporaryFile() as patch_file:
-            patch_file.write((b"x"*(MAX_DIFF_BYTES-4))+"é".encode("utf-8")+b"tail")
-            patch_file.flush()
-            diff,truncated=bounded_diff(patch_file.name)
+        # A closed file in a temp directory: Windows cannot reopen an open
+        # NamedTemporaryFile by name.
+        with tempfile.TemporaryDirectory() as directory:
+            patch_path=os.path.join(directory,"patch.diff")
+            with open(patch_path,"wb") as patch_file:
+                patch_file.write((b"x"*(MAX_DIFF_BYTES-4))+"é".encode("utf-8")+b"tail")
+            diff,truncated=bounded_diff(patch_path)
         self.assertTrue(truncated)
         self.assertLessEqual(len(diff.encode("utf-8")),MAX_DIFF_BYTES)
         self.assertIn(MARKER,diff)
