@@ -12,7 +12,7 @@
 
 **Changed files on PR #186 (four):** docs/research/at-tax-pack/e01-e23-source-map.md, docs/research/at-tax-pack/e01-e23-research-plan.md, docs/research/at-tax-pack/e01-e23-open-questions.md, docs/research/at-tax-pack/owner-decisions-20261130.md. The 10/27/33/14 unittest counts recorded for this PR are documented historical results on an earlier head, not checks freshly executed on the current host.
 
-**Retrieval outcome (2026-11-30, owner GO):** five authorized URLs were retrieved; no follow-on links were opened. Artifacts: E01-E02a-bmf-nova-rate.md (SHA-256 9ec6b55b7da85824fad3d789c5f72270ddaaccb64bfbc70c490ff612a3dbcf53), E03-bmf-nova-befreiung.md (SHA-256 5f13c512543af1fae9af80363c341cdbda557ff6b2394b0beb974f595e526d8), E05-E06-E07-bmf-verssteuer-rate.md (SHA-256 21e3c14bcbedbc7ff897273f44d3afca77c1a8159ac341020690fa8ee669ad24), vidence-register-20261130.md (SHA-256 5f63e296fbee980442a2a81cc1654a17a0c5896be9931e638d7796e7b052a995), all under /tmp/opencode/carautopsy-finalization/retrieval-20261130/. BMF pages state last update 2026-01-01; licence/terms are **not stated** in retrieved content (recorded as unmet). ÖAMTC and ARBÖ pages returned 404; E09 remains unverified. No value was promoted.
+**Retrieval outcome (2026-11-30, owner GO):** the prior work order retrieved five authorized URLs; work order CA-ATTAX-EVIDENCE-20261130-B retrieved 10 further content pages (13 including robots checks) from the authorized hosts, with no crawling, logins or forms. Exact URLs, UTC times, SHA-256 digests, quoted spans, locators and licence/terms status are recorded in [the CA-ATTAX-B retrieval register](../../evidence/at-tax-pack/owner-supplied/CA-ATTAX-B/retrieval-register-20261130.md).
 
 **Companion documents:** [owner-decision record 2026-11-30](e01-e23-open-questions.md#owner-decision-record--2026-11-30) · [research plan](e01-e23-research-plan.md) · [open questions](e01-e23-open-questions.md)
 
@@ -51,7 +51,7 @@
 - **Effective-date scope required:** M1 first registered in 2026; legal position from 2025-07-01. Owner decision OD-01 (2026-11-30) fixes NoVA to the **first-registration date**, with the 2025 cut-over at **2025-07-01** (OQ-04 resolved).
 - **Evidence type expected:** official statutory provision or official BMF document/PDF stating the complete formula, with URL and excerpt; commissioned legal/tax attestation may supplement but not replace that document.
 - **Acceptance criterion:** every listed 2026 parameter is explicitly stated in attributable official material, and the underlying statutory provision/official document for the complete formula is supplied; no value may be inferred and the BMF overview page alone is not sufficient (E01 request plus this revision).
-- **Research status:** RETRIEVED_PARTIAL — BMF page retrieved 2026-11-30; `min_percentage = 0` and first-registration attachment evidence remain missing.
+- **Research status:** RETRIEVED_PARTIAL — work-order B retrieved NoVAG 1991 § 1 Z 3 lit. a (first-registration attachment) and § 6 Abs. 2 („Die Berechnung kann zu keiner Steuergutschrift führen.“, the no-negative-rate basis). Remaining gap: reconcile the RIS Fassung parameters with the BMF 2026 rate page and supply the complete-formula document.
 - **Research notes:** all eight draft values are in `country-packs/AT/taxes.yaml` under `nova.annual_rules.2026`; `tests/test_at_tax_2026_rules.py` exercises them but is not evidence. The repository-recorded URL and retrieval date `2026-11-10` are unverified here and do not satisfy the new complete-formula evidence field.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html` (repository-recorded pointer, not fetched, overview/legal-position page only); TO_VERIFY — `STATUTORY_PROVISION_OR_OFFICIAL_BMF_DOCUMENT_FOR_COMPLETE_2026_NOVA_FORMULA`.
 - **Confidence:** MEDIUM.
@@ -67,7 +67,7 @@
 - **Effective-date scope required:** 2025 only; M1. Owner decision OD-01 (2026-11-30) resolves OQ-04: NoVA attaches to the **first-registration date**, with the 2025 cut-over at **2025-07-01**.
 - **Evidence type expected:** official statutory provision/official BMF document or PDF, with URL and excerpt; commissioned attestation may supplement.
 - **Acceptance criterion:** the 2025 value and all shared parameters are explicitly stated in attributable official material for the confirmed scope; **no interpolation is permitted** — the 2025 value may not be derived from 2026 or any other year.
-- **Research status:** RETRIEVED_PARTIAL — same missing items as E01; 2025 deduction 94 g/km observed, but `min_percentage = 0` and first-registration attachment evidence remain missing.
+- **Research status:** RETRIEVED_PARTIAL — same statutory fields as E01 are now evidenced; 2025 deduction 94 g/km observed on the BMF rate page. Complete-formula reconciliation remains outstanding.
 - **Research notes:** the draft 2025 value `94` exists only in `country-packs/AT/taxes.yaml`; no official excerpt was checked. This sub-item is one of two research rows under the single E02 request; the complete-formula document remains required under OQ-23.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html` (repository-recorded pointer, not fetched); TO_VERIFY — `STATUTORY_PROVISION_OR_OFFICIAL_BMF_DOCUMENT_FOR_COMPLETE_2025_NOVA_FORMULA`.
 - **Confidence:** LOW.
@@ -130,7 +130,7 @@
 - **Effective-date scope required:** from 2025-04-01; M1 BEV first registrations; transition from the pre-2025-04-01 exemption must be evidenced, not assumed.
 - **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, including a separate transition excerpt/document.
 - **Acceptance criterion:** all BEV power-tier values and the effective date are explicitly stated in attributable official material, **and** explicit transition evidence establishes the change from the pre-2025-04-01 exemption to the power-tier regime (E05 request plus this revision).
-- **Research status:** RETRIEVED_PARTIAL — power-tier values explicit; 2025-04-01 effective date and transition wording remain missing.
+- **Research status:** RETRIEVED_PARTIAL — power-tier values explicit; BMF page retrieved in work-order B states the 2025-04-01 end of the BEV exemption and BSMG 2025. VersStG § 6 official text was not obtained (RIS GeltendeFassung disallowed; two wrong Gesetzesnummer attempts), so § 6-specific wording remains missing.
 - **Research notes:** values are in `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.power`; BMF examples are exercised in `tests/test_at_tax_2026_rules.py`, but tests are not legal evidence. E23 authority decision is a dependency.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched); TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/befreiungen-motorbezogene-vers/informationen-zur-gratis-vignette.html` (repository-recorded pointer to the exemption end, not fetched); TO_VERIFY — `OFFICIAL_TRANSITION_EVIDENCE_BEV_EXEMPTION_TO_POWER_TIERS`.
 - **Confidence:** MEDIUM.
@@ -151,7 +151,7 @@
 - **Effective-date scope required:** from 2025-04-01; M1 BEV. Owner decision OD-03 (2026-11-30) states that **official BMF wording governs** the statutory mass basis; `curb_mass_kg` remains an **unverified implementation assumption**, not a legal finding. The tier application method remains an evidence requirement.
 - **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, with an excerpt identifying the deduction, minimum, tiers, mass basis and tier method.
 - **Acceptance criterion:** all five listed evidence fields and the effective date are explicitly stated in attributable official material (E06 request plus this revision).
-- **Research status:** RETRIEVED_PARTIAL — official BMF wording resolves mass basis as `Eigengewicht` with progressive bands; effective date and transition wording remain missing. No pack or status change.
+- **Research status:** RETRIEVED_PARTIAL — official BMF wording resolves mass basis as `Eigengewicht` with progressive bands; work-order B BMF page states the 2025-04-01 effective date and BSMG 2025 transition. VersStG § 6 official text remains unobtained; no pack or status change.
 - **Research notes:** values are in `country-packs/AT/taxes.yaml` → `motorbezogene_versicherungssteuer.bev_m1.weight`; `scripts/tco_engine.py` uses `dimensions.curb_mass_kg`, but that implementation assumption is unverified and is not legal evidence.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
 - **Confidence:** MEDIUM for the pointer, LOW for the unresolved mass basis and tier method.
@@ -175,7 +175,7 @@
 - **Evidence type expected:** official BMF URL/PDF/document or commissioned attestation, with an excerpt covering every listed field.
 - **Acceptance criterion:** each listed 2026 ICE field is explicitly stated in attributable official material; no value or scope may be inferred. **No 2028–2029 ICE rule may be inferred from the 2026 or 2027 rules**; that determination remains E22 and is outside this item.
 - **Research status:** RETRIEVED_AND_ACCEPTABLE — the 2026-11-30 offline field audit found all acceptance fields explicit (59 kW, 97 g/km, 5 kW, 5 g/km, 0.72 EUR, M1/WLTP scope, first-registration-year attachment). No standalone calendar-day effective date is stated and no 2028–2029 ICE rule is inferred; this is not `VERIFIED`.
-- **Research notes:** affected accepted result is `vw.tiguan.2026.tdi-150` (`ice_diesel`, CO2 152 g/km); E22 remains `BLOCKED_BY_SCOPE` for the five-year horizon reaching 2028–2029 and must not be inferred from E07.
+- **Research notes:** affected accepted result is `vw.tiguan.2026.tdi-150` (`ice_diesel`, CO2 152 g/km); work-order B found no official 2028 or 2029 ICE determination, so E22 remains `BLOCKED_BY_SCOPE` and must not be inferred from E07 or the 2027 deduction.
 - **Direct source URL:** TO_VERIFY — `https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html` (repository-recorded pointer, not fetched).
 - **Confidence:** MEDIUM.
 - **Warning:** repository identifies the publisher page but not an official excerpt for the 2026 ICE row; later-year ICE applicability is not established by this item.
@@ -213,7 +213,7 @@
 - **Evidence type expected:** official ÖAMTC and ARBÖ URL/PDF/document, or commissioned attestation, with cross-check of both publishers.
 - **Owner interpretation:** none imposed. Owner decision OD-06 (2026-11-30) records that authoritative ÖAMTC/ARBÖ or statutory wording governs the grace-period interpretation; the owner did not supply an interpretation of before/after/both due date.
 - **Acceptance criterion:** all four listed fields are explicitly stated in attributable authoritative material, and the ÖAMTC and ARBÖ sources are cross-checked with any agreement or discrepancy recorded (E09 request plus this revision). The grace period **must not affect costs until evidenced**.
-- **Research status:** RETRIEVAL_FAILED — both authorized pages returned 404 on 2026-11-30; E09 remains unverified with no cost effect.
+- **Research status:** RETRIEVED_PARTIAL — KFG 1967 § 57a Abs. 3 Z 3 lit. a sublit. bb retrieved in work-order B states 3-2-1-1-1 for M1, with the statutory inspection window wording. ÖAMTC/ARBÖ 404 cross-check remains unavailable; no cost effect.
 - **Research notes:** repository contains two independent source pointers; cross-check both, but do not treat either as verified until inspected under authorization. No retrieval occurred in this task. The OD-06 cost guard is recorded without changing any calculation or imposing an owner reading.
 - **Direct source URL:** TO_VERIFY — `https://www.oeamtc.at/fahrzeug/begutachtung/`; TO_VERIFY — `https://www.arboe.at/themen/auto-fuehrerschein/pickerl/`.
 - **Confidence:** MEDIUM.
@@ -451,15 +451,14 @@
 
 | Status | Items | Count |
 | --- | --- | --- |
-| RETRIEVED_PARTIAL | E01, E02a, E05, E06 | 4 |
+| RETRIEVED_PARTIAL | E01, E02a, E05, E06, E09 | 5 |
 | BLOCKED_BY_SCOPE | E02b, E14, E15, E16, E22 | 5 |
 | OWNER_DECIDED | E08, E10, E17 | 3 |
 | RETRIEVED_AND_ACCEPTABLE | E03 (BEV only), E07 | 2 |
-| RETRIEVAL_FAILED | E09 | 1 |
 | PENDING_OWNER | E04, E11, E12, E13, E18, E19, E20, E21, E23 | 9 |
 | **Total** | 23 evidence requests (E02a/E02b are two research rows under the single E02 request) | **24** |
 
-After the 2026-11-30 retrieval and offline field audit: E01/E02a/E05/E06 are `RETRIEVED_PARTIAL`; E03 (BEV only) and E07 are `RETRIEVED_AND_ACCEPTABLE` and FCEV remains excluded; E09 is `RETRIEVAL_FAILED`. OD-02 is corrected to first-registration-year attachment. `E04` remains PENDING_OWNER; `E08`, `E10` and `E17` remain OWNER_DECIDED and non-verifying; `E02b`, `E14`, `E15`, `E16`, `E22` remain BLOCKED_BY_SCOPE. No item is marked `VERIFIED`.
+After the 2026-11-30 retrieval and offline field audit: E01/E02a/E05/E06 are `RETRIEVED_PARTIAL`; E03 (BEV only) and E07 are `RETRIEVED_AND_ACCEPTABLE` and FCEV remains excluded; E09 is `RETRIEVED_PARTIAL` after retrieval of KFG § 57a statutory text. OD-02 is corrected to first-registration-year attachment. `E04` remains PENDING_OWNER; `E08`, `E10` and `E17` remain OWNER_DECIDED and non-verifying; `E02b`, `E14`, `E15`, `E16`, `E22` remain BLOCKED_BY_SCOPE. No item is marked `VERIFIED`.
 
 For E18–E23, the owner register/attestation (E18), dated rule statement/attestation (E19), catalog acceptances (E20/E21), BMF source authority (E23) and explicit ICE 2028/2029 determinations (E22) are still outstanding; E18, E19, E20, E21 and E23 remain `PENDING_OWNER`, while E22 stays `BLOCKED_BY_SCOPE`. E19 explicitly connects to E22; E22 remediation must be a separate later authorized change. E23 gates E05, E06, E07, E08 and E22 and requires resolution of the conflicting `sources.yaml` homepage pointer versus the specific `taxes.yaml`/dossier rate-page pointer.
 

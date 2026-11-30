@@ -17,7 +17,7 @@
 | OD-03 | E06 | The **official BMF wording governs** the statutory mass basis; `curb_mass` in the implementation is **unverified**. | Retrieved BMF wording states `Eigengewicht` with progressive bands; E06 is `RETRIEVED_PARTIAL`. | Effective date and transition wording remain missing; no pack or engine logic changed. |
 | OD-04 | E08 | PHEV rules are **excluded from verification scope**; PHEV values remain **unverified**. | Acceptance path B selected; E08 becomes `OWNER_DECIDED`; OQ-10 resolved. | Pack completeness is unchanged; no yearly PHEV value was verified. |
 | OD-05 | E03 | Verification is narrowed to **BEV**; FCEV is **unverified and out of scope**. | OQ-07 resolved; E03 BEV is `RETRIEVED_AND_ACCEPTABLE` after retrieval. | FCEV eligibility is not asserted or inferred from zero-CO2 wording. |
-| OD-06 | E09 | **Official wording governs** the §57a schedule/grace interpretation; the grace period **must not affect costs until evidenced**. | OQ-15 updated with a cost guard; E09 is `RETRIEVAL_FAILED`. | Both authorized pages returned 404; no cost calculation changed. |
+| OD-06 | E09 | **Official wording governs** the §57a schedule/grace interpretation; the grace period **must not affect costs until evidenced**. | OQ-15 updated with a cost guard; E09 is `RETRIEVED_PARTIAL` after KFG § 57a retrieval. | ÖAMTC/ARBÖ pages remain 404 and no publisher cross-check was possible; no cost calculation changed. |
 | OD-07 | E10 | EUR **35.00** average inspection and EUR **15.00** reinspection are approved as **owner modelling proxies**, dated **2026-11-30**. | Acceptance path B satisfied; E10 becomes `OWNER_DECIDED`; OQ-26 resolved. | Not derived from membership discounts; no official-source retrieval performed. |
 | OD-08 | E17 | **5 years** and **15,000 km/year** are approved as the default scenario, dated **2026-11-30**. | OQ-27 recorded as resolved; E17 becomes `OWNER_DECIDED`. | No TCO output, pack default or published artifact changed. |
 | OD-09 | E19 | The cut-off is **2026-11-30**; material means changes that affect either accepted result. | OQ-17 scope definition resolved; E19 remains `PENDING_OWNER` pending the actual dated statement. | No forward-looking legal-change research was performed. |
@@ -27,11 +27,10 @@
 
 | Status | Items | Count |
 | --- | --- | --- |
-| RETRIEVED_PARTIAL | E01, E02a, E05, E06 | 4 |
+| RETRIEVED_PARTIAL | E01, E02a, E05, E06, E09 | 5 |
 | BLOCKED_BY_SCOPE | E02b, E14, E15, E16, E22 | 5 |
 | OWNER_DECIDED | E08, E10, E17 | 3 |
 | RETRIEVED_AND_ACCEPTABLE | E03 (BEV only), E07 | 2 |
-| RETRIEVAL_FAILED | E09 | 1 |
 | PENDING_OWNER | E04, E11, E12, E13, E18, E19, E20, E21, E23 | 9 |
 | **Total** | 23 evidence requests; E02a/E02b are two research rows under one request | **24** |
 
