@@ -157,6 +157,31 @@ def _required(mapping, path, label):
     return value
 
 
+def _required_number(mapping, path, label):
+    """A statutory numeric input: a real, finite number. Fail closed otherwise.
+
+    NaN and infinity must never reach tax arithmetic: comparisons with NaN are
+    False and max(x, nan) returns x, so a NaN power, mass, CO2 or price would
+    otherwise yield a plausible-looking tax instead of a refusal. Python's json
+    accepts NaN/Infinity tokens, so catalog records can carry them. Strings are
+    refused rather than coerced; the schema types these fields as numbers.
+    Every statutory quantity here (power, mass, CO2, price) is physically
+    non-negative, so a negative value is refused rather than clamped to a
+    minimum taxable amount. Integers too large for a float are refused too.
+    """
+    value = _required(mapping, path, label)
+    try:
+        finite = (not isinstance(value, bool) and isinstance(value, (int, float))
+                  and math.isfinite(value))
+    except OverflowError:
+        finite = False
+    if not finite:
+        raise ValueError(f"Cannot calculate Austrian tax: {label} must be a finite number")
+    if value < 0:
+        raise ValueError(f"Cannot calculate Austrian tax: {label} must be non-negative")
+    return float(value)
+
+
 def _first_registration_year(v):
     raw = _required(v, "registration.first_registration_date", "registration.first_registration_date")
     try:
@@ -207,8 +232,8 @@ def nova(v, t):
     if not schedule:
         raise ValueError(f"NoVA rules unavailable for first-registration year {year}")
     co2_path = "emissions.co2_wltp_weighted_combined_gpkm" if pt == "phev" else "emissions.co2_wltp_gpkm"
-    co2 = float(_required(v, co2_path, co2_path))
-    base = float(_required(v, "offers.0.purchase_price_excl_vat_eur", "offers[0].purchase_price_excl_vat_eur"))
+    co2 = _required_number(v, co2_path, co2_path)
+    base = _required_number(v, "offers.0.purchase_price_excl_vat_eur", "offers[0].purchase_price_excl_vat_eur")
     if base <= 0 or co2 < 0:
         raise ValueError("Cannot calculate NoVA: price and CO2 must be positive/non-negative")
     rate = _round_half_up((co2 - float(schedule["co2_deduction_gkm"])) / float(schedule["divisor"]))
@@ -224,14 +249,14 @@ def motor_monthly(v, t):
     if vehicle_class != "M1":
         raise ValueError(f"Motorbezogene Versicherungssteuer unsupported for vehicle class {vehicle_class}")
     year, first_date = _first_registration_year(v)
-    max_mass = float(_required(v, "dimensions.max_permissible_mass_kg", "dimensions.max_permissible_mass_kg"))
+    max_mass = _required_number(v, "dimensions.max_permissible_mass_kg", "dimensions.max_permissible_mass_kg")
     if max_mass > 3500:
         raise ValueError("Motorbezogene Versicherungssteuer M1 calculation supports only vehicles up to 3,500 kg")
     rules = t.get("motorbezogene_versicherungssteuer", {})
     if pt == "bev":
         spec = rules["bev_m1"]
-        power_kw = float(_required(v, "performance.electric_motor_continuous_power_w", "performance.electric_motor_continuous_power_w")) / 1000
-        weight_kg = float(_required(v, "dimensions.own_weight_kg", "dimensions.own_weight_kg"))
+        power_kw = _required_number(v, "performance.electric_motor_continuous_power_w", "performance.electric_motor_continuous_power_w") / 1000
+        weight_kg = _required_number(v, "dimensions.own_weight_kg", "dimensions.own_weight_kg")
         if power_kw < 0 or weight_kg < 0:
             raise ValueError("BEV tax inputs must be non-negative")
         power_taxable = max(float(spec["power"]["minimum_taxable_kw"]), power_kw - float(spec["power"]["deduction_kw"]))
@@ -245,9 +270,9 @@ def motor_monthly(v, t):
         schedule = rules.get("annual_rules", {}).get(year, {}).get(kind)
         if not schedule:
             raise ValueError(f"Motor-tax {kind.upper()} rules unavailable for first-registration year {year}")
-        power_kw = float(_required(v, "performance.combustion_engine_power_w", "performance.combustion_engine_power_w")) / 1000
+        power_kw = _required_number(v, "performance.combustion_engine_power_w", "performance.combustion_engine_power_w") / 1000
         co2_path = "emissions.co2_wltp_weighted_combined_gpkm" if kind == "phev" else "emissions.co2_wltp_gpkm"
-        co2 = float(_required(v, co2_path, co2_path))
+        co2 = _required_number(v, co2_path, co2_path)
         taxable_kw = max(float(schedule["minimum_taxable_kw"]), power_kw - float(schedule["power_deduction_kw"]))
         taxable_co2 = max(float(schedule["minimum_taxable_gpkm"]), co2 - float(schedule["co2_deduction_gpkm"]))
         return round((taxable_kw + taxable_co2) * float(schedule["rate_eur"]), 2)
