@@ -269,15 +269,6 @@ class ProposalBuilderSafetyTests(unittest.TestCase):
             )
             self.assertFalse(direct_target.exists())
 
-            symlink_dir = tmp_path / "catalog-link"
-            symlink_dir.symlink_to(CATALOG_VARIANTS)
-            symlink_target = symlink_dir / "should-not-write-via-link.json"
-            self.assertEqual(
-                proposal_builder.main(["--out", str(symlink_target)]),
-                2,
-            )
-            self.assertFalse((CATALOG_VARIANTS / "should-not-write-via-link.json").exists())
-
             # External --variants-dir input must also be protected (direct and via symlink).
             ext_dir = tmp_path / "external-variants"
             ext_dir.mkdir()
@@ -294,8 +285,23 @@ class ProposalBuilderSafetyTests(unittest.TestCase):
             )
             self.assertEqual(record_file.read_text(encoding="utf-8"), original_text)
 
+            # Symlink cases last: creating links needs a privilege Windows hosts
+            # often lack, and the direct checks above must still run there.
+            symlink_dir = tmp_path / "catalog-link"
             ext_alias = tmp_path / "external-variants-alias"
-            ext_alias.symlink_to(ext_dir)
+            try:
+                symlink_dir.symlink_to(CATALOG_VARIANTS, target_is_directory=True)
+                ext_alias.symlink_to(ext_dir, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks are unavailable on this host")
+
+            symlink_target = symlink_dir / "should-not-write-via-link.json"
+            self.assertEqual(
+                proposal_builder.main(["--out", str(symlink_target)]),
+                2,
+            )
+            self.assertFalse((CATALOG_VARIANTS / "should-not-write-via-link.json").exists())
+
             self.assertEqual(
                 proposal_builder.main([
                     "--variants-dir", str(ext_dir),
