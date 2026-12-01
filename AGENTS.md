@@ -30,3 +30,13 @@ every session.
 Audits are requested from the owner's agents on the runner VM (for example
 OpenCode and DeepSeek). Comment on the PR naming the agent and the scope; the
 result is posted back to the PR by that agent.
+
+## Working copies (git worktrees)
+
+- Create worktrees only under `C:\Users\Architekt\Documents\GitHub\Projects\_worktrees\<repo>\<task>`
+  on the workstation, or `~/_worktrees/<repo>/<task>` on the runner VM. Never directly in
+  `Projects\`, in the runner's `_work` folders, or in Temp folders.
+- One worktree per task, named after the branch or PR (for example `pr191`), not one per attempt.
+- When the PR is merged or closed: commit or discard your changes, then run
+  `git worktree remove <path>` and `git worktree prune`. Do not leave review copies pinned to a
+  single commit behind.
