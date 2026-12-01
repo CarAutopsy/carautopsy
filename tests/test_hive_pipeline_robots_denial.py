@@ -129,6 +129,13 @@ class PipelineRobotsDenialTests(unittest.TestCase):
             if path.is_file() and ".git" not in path.relative_to(root).parts
         }
 
+    @unittest.skipUnless(
+        os.name == "posix",
+        "the fake gh shim is an extensionless shebang script. Windows "
+        "CreateProcess only appends .exe and ignores PATHEXT, so the shim cannot "
+        "shadow the real gh.exe on PATH and this offline proof would issue a "
+        "live GitHub CLI call with the tokens stripped. Runs on ubuntu CI.",
+    )
     def test_robots_denial_precedes_proposal_checkout_state_overlay_and_provider_calls(self):
         for scenario in ("main-task", "state-task", "proposal-task"):
             with self.subTest(denied_queue=scenario):

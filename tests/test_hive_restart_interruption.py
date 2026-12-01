@@ -227,6 +227,11 @@ class HiveRestartInterruptionProofTests(unittest.TestCase):
             timeout=45, check=False,
         )
 
+    @unittest.skipUnless(
+        os.name == "posix",
+        "uncatchable SIGKILL interruption has no Windows equivalent; this proof "
+        "still runs on the ubuntu CI runner",
+    )
     def test_sigkill_after_state_push_recovers_without_duplicate_publication(self):
         with tempfile.TemporaryDirectory() as directory:
             sandbox = Path(directory)

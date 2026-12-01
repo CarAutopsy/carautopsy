@@ -203,6 +203,13 @@ class HiveRetryRecoveryProofTests(unittest.TestCase):
             timeout=45, check=False,
         )
 
+    @unittest.skipUnless(
+        os.name == "posix",
+        "the fake gh shim is an extensionless shebang script. Windows "
+        "CreateProcess only appends .exe and ignores PATHEXT, so the shim cannot "
+        "shadow the real gh.exe on PATH and this offline proof would issue a "
+        "live GitHub CLI call with the tokens stripped. Runs on ubuntu CI.",
+    )
     def test_transport_failure_persists_and_later_run_recovers_same_task(self):
         with tempfile.TemporaryDirectory() as directory:
             sandbox = Path(directory)

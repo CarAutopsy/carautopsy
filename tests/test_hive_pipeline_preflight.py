@@ -79,6 +79,13 @@ class PipelinePreflightFailureTests(unittest.TestCase):
             if path.is_file() and ".git" not in path.relative_to(root).parts
         }
 
+    @unittest.skipUnless(
+        os.name == "posix",
+        "the fake gh shim is an extensionless shebang script. Windows "
+        "CreateProcess only appends .exe and ignores PATHEXT, so the shim cannot "
+        "shadow the real gh.exe on PATH and this offline proof would issue a "
+        "live GitHub CLI call with the tokens stripped. Runs on ubuntu CI.",
+    )
     def test_retrieval_failure_does_not_checkout_proposal_or_overlay_state(self):
         with tempfile.TemporaryDirectory() as directory:
             sandbox = Path(directory)

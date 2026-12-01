@@ -232,9 +232,18 @@ class IssueRoadmapControllerTests(unittest.TestCase):
                     check=False,
                 )
         self.assertEqual(result.returncode, 2, result.stderr)
-        self.assertIn("could not write report to stdout (BrokenPipeError)", result.stderr)
+        # The controller reports the exception class name. Writing to a closed
+        # pipe raises BrokenPipeError on POSIX but plain OSError on Windows, so
+        # assert the stable fail-closed message and accept either name. The
+        # intent under test is that shutdown stays clean, not which subclass the
+        # platform happens to raise.
+        self.assertRegex(
+            result.stderr,
+            r"could not write report to stdout \((BrokenPipeError|OSError)\)",
+        )
         self.assertNotIn("Exception ignored", result.stderr)
         self.assertNotIn("BrokenPipeError: [Errno", result.stderr)
+        self.assertNotIn("OSError: [Errno", result.stderr)
 
     def test_render_report_escapes_non_ascii_for_terminal_compatibility(self):
         report = build_dry_run_report(

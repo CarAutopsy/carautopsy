@@ -1,5 +1,6 @@
 """Bounded extraction tests; all documents are synthetic and local."""
 import json
+import os
 import signal
 import subprocess
 import unittest
@@ -36,6 +37,49 @@ class FakePdf:
 
 
 class HiveSourceExtractionTests(unittest.TestCase):
+    # These exercise the isolated HTML/PDF workers. Production refuses to run
+    # them without POSIX resource limits, and the workers import the POSIX-only
+    # "resource" module, so on Windows they fail with ModuleNotFoundError or with
+    # the guard message instead of the behaviour under test. They still run on
+    # the ubuntu CI runner; gating them here keeps a local Windows run
+    # deterministic without weakening CI coverage.
+    POSIX_ONLY_TESTS = frozenset({
+        "test_html_removes_script_style_and_embedded_instructions",
+        "test_html_malformed_input_is_handled_as_text_when_parseable",
+        "test_html_uses_isolated_worker_and_minimal_environment",
+        "test_html_worker_timeout_is_fail_closed",
+        "test_html_worker_sets_hard_address_space_and_cpu_limits",
+        "test_pdf_uses_isolated_worker_with_minimal_environment",
+        "test_pdf_worker_sets_hard_address_space_and_cpu_limits",
+        "test_pdf_worker_timeout_is_fail_closed",
+        "test_pdf_worker_nonzero_exit_is_fail_closed",
+    })
+
+    def setUp(self):
+        if os.name != "posix" and self._testMethodName in self.POSIX_ONLY_TESTS:
+            self.skipTest(
+                "isolated HTML/PDF parsing requires POSIX resource limits; "
+                "covered on the ubuntu CI runner"
+            )
+
+    @unittest.skipIf(
+        os.name == "posix",
+        "the non-POSIX guard only exists where resource limits are unavailable",
+    )
+    def test_html_extraction_fails_closed_without_posix_limits(self):
+        # Windows coverage for the guard the POSIX tests cannot reach: extraction
+        # must be rejected rather than parsed without hard limits.
+        with self.assertRaisesRegex(ExtractionRejected, "requires POSIX resource limits"):
+            extract_source_text(b"<p>safe html</p>", "text/html")
+
+    @unittest.skipIf(
+        os.name == "posix",
+        "the non-POSIX guard only exists where resource limits are unavailable",
+    )
+    def test_pdf_extraction_fails_closed_without_posix_limits(self):
+        with self.assertRaisesRegex(ExtractionRejected, "requires POSIX resource limits"):
+            extract_source_text(b"%PDF-fake", "application/pdf")
+
     def test_plain_text_utf8_and_locator(self):
         result = extract_source_text("Model X 第二代".encode(), "text/plain")
         self.assertIn("第二代", result.text)
