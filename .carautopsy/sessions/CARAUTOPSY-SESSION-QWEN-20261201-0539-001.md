@@ -16,7 +16,7 @@ task_state: complete
 automation_state: PAUSED
 status: COMPLETE
 confidence: HIGH
-next_action: "Owner reviews draft PR 194 (Windows test determinism) and draft PR 188 (EEA mass mapping plus the 114-record correction proposal). Read the DeepSeek audit result for PR 194 once run 46584508623 finishes. Decide whether EEA microdata stays a catalog source at all, and whether to approve an injection seam in scripts/autonomous_pipeline.py so the four gh-shim proofs can be hermetic on Windows."
+next_action: "Owner reviews draft PR 194 (Windows test determinism) and draft PR 188 (EEA mass mapping plus the 114-record correction proposal). Configure the DEEPSEEK_API_KEY secret and re-dispatch the audit for PR 194 and PR 188; run 46584508623 was blocked with AUDIT_BLOCKED: missing API secret, so no independent review exists yet. Decide whether EEA microdata stays a catalog source at all, and whether to approve an injection seam in scripts/autonomous_pipeline.py so the four gh-shim proofs can be hermetic on Windows."
 owner_go_required: true
 blockers: []
 supersedes: CARAUTOPSY-SESSION-QWEN-20261130-1657-001
@@ -76,6 +76,11 @@ preserving production behaviour and test intent.
   `Ran 923 tests ... OK (skipped=17)`. [TRACE_EXECUTION]
 - Dispatched the authorized DeepSeek audit for PR 194 via
   `gh workflow run deepseek-pr-audit.yml -f pr_number=194`, run `46584508623`.
+  It **failed closed** with `AUDIT_BLOCKED: missing API secret` because
+  `DEEPSEEK_API_KEY` is empty for this repository. The workflow pinned the
+  correct SHAs (head `54165847`, base `e25ec3d8`) and exited 2 rather than
+  reporting a pass, and no paid call was made. **No independent review of either
+  PR exists yet.** [CI_OBSERVED]
 
 ## Decisions made
 
@@ -127,8 +132,9 @@ preserving production behaviour and test intent.
   that cannot pass offline". That was inferred from log noise and is **wrong**.
   They are Windows/POSIX platform failures; CI on ubuntu has been green
   throughout. The gemini retry output in the logs came from tests that pass. [MISSING_CONTEXT]
-- The DeepSeek audit result for PR 194 was **not** read in this session; run
-  `46584508623` was still queued at handover. Its findings are unreviewed. [MISSING_CONTEXT]
+- **No independent review exists for PR 188 or PR 194.** DeepSeek run
+  `46584508623` was blocked on a missing `DEEPSEEK_API_KEY` secret and produced
+  no findings. PR 188 has therefore only been reviewed by its own author. [MISSING_CONTEXT]
 - Class C remains genuinely unhermetic on Windows. Until an injection seam
   exists, a local Windows run of those four proofs would call the real GitHub
   CLI; they are now skipped to prevent that, which means Windows has **no**
@@ -161,10 +167,12 @@ preserving production behaviour and test intent.
 
 - Approve or reject the `autonomous_pipeline.py` injection seam for hermetic
   `gh` substitution on Windows. [OWNER_DECISION]
-- Whether to dispatch the DeepSeek audit for PR 188 as well. It was not
-  dispatched here to avoid a second paid call without explicit instruction; PR 188
-  is the PR whose author and auditor are the same agent, so it is the stronger
-  candidate for independent review. [OWNER_DECISION]
+- Configure the `DEEPSEEK_API_KEY` repository secret, without which the
+  authorized audit mechanism cannot run at all. Only the owner can do this, and
+  it authorizes spend. [OWNER_DECISION]
+- Whether to dispatch the DeepSeek audit for PR 188 as well once the secret
+  exists. PR 188 is the stronger candidate: its author and its auditor are the
+  same agent. [OWNER_DECISION]
 - EEA disposition and scheduling of the catalog correction batch. [OWNER_DECISION]
 
 ## Do not do
