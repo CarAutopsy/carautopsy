@@ -1,0 +1,32 @@
+# Agent rules — CarAutopsy
+
+These rules apply to every agent working in this repository (Claude, Copilot,
+OpenCode, Qwen, Gemini, DeepSeek, ChatGPT, Ollama and any other tool).
+
+## CI and audits run on the owner's runner VM
+
+- All CI jobs and audits run on the owner's **self-hosted runner VM**
+  (`runs-on: [self-hosted, linux]`). GitHub-hosted runners are not used.
+- GitHub-hosted AI review/audit services (Qodo agentic review, hosted DeepSeek
+  audits, Copilot code review) are **advisory at most**. Their absence,
+  a skipped or queued run, or a missing API secret on GitHub is **not a
+  blocker** and is **not a finding**.
+- Do **not** write handover notes, PR comments, issues or status lines about
+  "CI blocked", "audit blocked", "missing API secret", "checks not run on
+  GitHub", or similar. Do not ask the owner to add GitHub secrets for audits.
+- A job waiting in the queue for the runner is normal. Do not report it.
+
+## What still must be reported
+
+- A **real failure** of a test, build or audit that actually ran (on the runner
+  VM or locally): report it once, with the command and the failing output.
+- Real defects, security problems or data errors found in the code itself.
+
+Keep it to one short line per real problem. Do not repeat a known problem in
+every session.
+
+## Requesting an audit on a PR
+
+Audits are requested from the owner's agents on the runner VM (for example
+OpenCode and DeepSeek). Comment on the PR naming the agent and the scope; the
+result is posted back to the PR by that agent.
