@@ -37,6 +37,7 @@ result is posted back to the PR by that agent.
   on the workstation, or `~/_worktrees/<repo>/<task>` on the runner VM. Never directly in
   `Projects\`, in the runner's `_work` folders, or in Temp folders.
 - One worktree per task, named after the branch or PR (for example `pr191`), not one per attempt.
-- When the PR is merged or closed: commit or discard your changes, then run
-  `git worktree remove <path>` and `git worktree prune`. Do not leave review copies pinned to a
-  single commit behind.
+- When the PR is merged or closed: retain any wanted commits on a named branch or ref before
+  removal (especially in detached-HEAD worktrees), never discard unreviewed changes automatically,
+  then run `git worktree remove <path>` and `git worktree prune` (never prune active worktrees).
+  Do not leave review copies pinned to a single commit behind.
