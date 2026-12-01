@@ -162,8 +162,16 @@ class CatalogMassInvariantTests(unittest.TestCase):
             "proposal entry count drifted from the actual violation count",
         )
 
+    @staticmethod
+    def remaining_legacy_entries():
+        return proposal_builder.collect_records(CATALOG_VARIANTS)
+
     def _skip_if_retired(self):
-        if not PROPOSAL_PATH.exists() and not self.violations(self.records()):
+        if (
+            not PROPOSAL_PATH.exists()
+            and not self.violations(self.records())
+            and not self.remaining_legacy_entries()
+        ):
             self.skipTest("proposal artifact retired after all catalog violations were resolved")
 
     def test_proposal_entries_are_complete_and_honest(self):
@@ -270,6 +278,33 @@ class ProposalBuilderSafetyTests(unittest.TestCase):
             )
             self.assertFalse((CATALOG_VARIANTS / "should-not-write-via-link.json").exists())
 
+            # External --variants-dir input must also be protected (direct and via symlink).
+            ext_dir = tmp_path / "external-variants"
+            ext_dir.mkdir()
+            record_file = ext_dir / "eea-2680770-skoda-skoda.json"
+            original_text = json.dumps(self._legacy_record())
+            record_file.write_text(original_text, encoding="utf-8")
+
+            self.assertEqual(
+                proposal_builder.main([
+                    "--variants-dir", str(ext_dir),
+                    "--out", str(record_file),
+                ]),
+                2,
+            )
+            self.assertEqual(record_file.read_text(encoding="utf-8"), original_text)
+
+            ext_alias = tmp_path / "external-variants-alias"
+            ext_alias.symlink_to(ext_dir)
+            self.assertEqual(
+                proposal_builder.main([
+                    "--variants-dir", str(ext_dir),
+                    "--out", str(ext_alias / "eea-2680770-skoda-skoda.json"),
+                ]),
+                2,
+            )
+            self.assertEqual(record_file.read_text(encoding="utf-8"), original_text)
+
     def test_rejects_missing_variants_dir_but_allows_existing_empty_dir(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
@@ -352,6 +387,24 @@ class ProposalBuilderSafetyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 proposal_builder.build_proposal(variants_dir)
 
+        # Partial and non-inverted EEA-only statutory mass cases must fail closed.
+        for label, dims in (
+            ("own_only", {"max_permissible_mass_kg": None, "own_weight_kg": 1414.0}),
+            ("max_only", {"max_permissible_mass_kg": 1489.0, "own_weight_kg": None}),
+            ("non_inverted", {"max_permissible_mass_kg": 1489.0, "own_weight_kg": 1414.0}),
+        ):
+            with self.subTest(case=label), tempfile.TemporaryDirectory() as tmp:
+                vdir = Path(tmp)
+                rec = self._legacy_record(
+                    variant_id="eea-2680773-skoda-skoda",
+                    dimensions=dims,
+                )
+                (vdir / "eea-2680773-skoda-skoda.json").write_text(
+                    json.dumps(rec), encoding="utf-8"
+                )
+                with self.assertRaises(ValueError):
+                    proposal_builder.build_proposal(vdir)
+
     def test_safe_proposal_retirement_only_when_no_violations_remain(self):
         with tempfile.TemporaryDirectory() as tmp:
             missing_proposal = Path(tmp) / "retired-proposal.json"
@@ -366,7 +419,8 @@ class ProposalBuilderSafetyTests(unittest.TestCase):
             }
             case = CatalogMassInvariantTests("test_proposal_entries_are_complete_and_honest")
             with patch.object(sys.modules[__name__], "PROPOSAL_PATH", missing_proposal), \
-                    patch.object(CatalogMassInvariantTests, "records", return_value=[clean_record]):
+                    patch.object(CatalogMassInvariantTests, "records", return_value=[clean_record]), \
+                    patch.object(CatalogMassInvariantTests, "remaining_legacy_entries", return_value=[]):
                 with self.assertRaises(unittest.SkipTest):
                     case.test_proposal_entries_are_complete_and_honest()
                 with self.assertRaises(unittest.SkipTest):
@@ -374,7 +428,21 @@ class ProposalBuilderSafetyTests(unittest.TestCase):
 
             violating_record = self._legacy_record()
             with patch.object(sys.modules[__name__], "PROPOSAL_PATH", missing_proposal), \
-                    patch.object(CatalogMassInvariantTests, "records", return_value=[violating_record]):
+                    patch.object(CatalogMassInvariantTests, "records", return_value=[violating_record]), \
+                    patch.object(CatalogMassInvariantTests, "remaining_legacy_entries", return_value=[]):
+                with self.assertRaises(FileNotFoundError):
+                    case.test_proposal_entries_are_complete_and_honest()
+                with self.assertRaises(FileNotFoundError):
+                    case.test_committed_proposal_is_reproducible_offline()
+
+            # Even without inverted pairs, remaining eligible legacy entries must block retirement.
+            with patch.object(sys.modules[__name__], "PROPOSAL_PATH", missing_proposal), \
+                    patch.object(CatalogMassInvariantTests, "records", return_value=[clean_record]), \
+                    patch.object(
+                        CatalogMassInvariantTests,
+                        "remaining_legacy_entries",
+                        return_value=[{"variant_id": "eea-2680770-skoda-skoda"}],
+                    ):
                 with self.assertRaises(FileNotFoundError):
                     case.test_proposal_entries_are_complete_and_honest()
                 with self.assertRaises(FileNotFoundError):

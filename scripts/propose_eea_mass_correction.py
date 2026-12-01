@@ -113,14 +113,24 @@ def validate_variants_dir(variants_dir: Path) -> Path:
     return resolved
 
 
-def validate_output_path(out_path: Path, catalog_dir: Path | None = None) -> Path:
-    """Reject output paths (including symlinks) that resolve inside the catalog."""
+def validate_output_path(
+    out_path: Path,
+    catalog_dir: Path | None = None,
+    variants_dir: Path | None = None,
+) -> Path:
+    """Reject output paths (including symlinks) inside the catalog or selected variants_dir."""
     target_catalog = (ROOT / "catalog" if catalog_dir is None else Path(catalog_dir)).resolve()
     resolved = Path(out_path).resolve()
     if resolved == target_catalog or resolved.is_relative_to(target_catalog):
         raise ValueError(
             f"refusing to write proposal inside catalog directory: {out_path} -> {resolved}"
         )
+    if variants_dir is not None:
+        resolved_variants = Path(variants_dir).resolve()
+        if resolved == resolved_variants or resolved.is_relative_to(resolved_variants):
+            raise ValueError(
+                f"refusing to write proposal inside variants directory: {out_path} -> {resolved}"
+            )
     return resolved
 
 
@@ -131,7 +141,7 @@ def _is_legacy_eea_statutory_mass(
 ) -> bool:
     """Return True if statutory masses are provably legacy EEA values; False if
     explicitly backed by a non-EEA/registration-grade source; raise ValueError
-    on ambiguous records so registration-grade values are never relabeled.
+    on ambiguous or partial records so registration-grade values are never relabeled.
     """
     provenance = record.get("provenance")
     sources = provenance.get("sources") if isinstance(provenance, dict) else None
@@ -157,16 +167,26 @@ def _is_legacy_eea_statutory_mass(
             f"{variant_id}: record already carries honest EEA mass fields alongside statutory mass "
             "without non-EEA provenance; refusing to relabel"
         )
+    if old_max is None or old_own is None:
+        raise ValueError(
+            f"{variant_id}: partial statutory mass pair (max={old_max}, own={old_own}) cannot be "
+            "proven to belong to the legacy EEA cohort; refusing to relabel"
+        )
     source_fields = record.get("source_fields")
     raw_mass = (
         None
         if not isinstance(source_fields, dict) or source_fields.get("mass_kg") is None
         else float(source_fields["mass_kg"])
     )
-    if old_max is not None and (raw_mass is None or old_max != raw_mass):
+    if raw_mass is None or old_max != raw_mass:
         raise ValueError(
             f"{variant_id}: max_permissible_mass_kg ({old_max}) does not match "
             f"source_fields.mass_kg ({raw_mass}); refusing to relabel"
+        )
+    if old_max >= old_own:
+        raise ValueError(
+            f"{variant_id}: non-inverted statutory masses (max={old_max}, own={old_own}) lack "
+            "field-level proof that own_weight_kg came from EEA Mt; refusing to relabel"
         )
     return True
 
@@ -294,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     try:
-        resolved_out = validate_output_path(args.out)
+        resolved_out = validate_output_path(args.out, variants_dir=args.variants_dir)
     except (ValueError, OSError) as exc:
         print(f"eea-mass-correction-proposal: {exc}", file=sys.stderr)
         return 2
