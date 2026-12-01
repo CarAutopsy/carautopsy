@@ -129,6 +129,31 @@ class TcoReadinessTests(unittest.TestCase):
             issues = validate_variant_readiness(record, taxes)
             self.assertIn("identity.powertrain must be a string", issues)
 
+    def test_own_weight_above_max_permissible_mass_fails_closed(self):
+        # Shape of the 114 EEA records: running-order mass stored as the
+        # maximum, WLTP test mass (larger) stored as the own weight.
+        for powertrain in ("bev", "ice_petrol"):
+            record = vehicle(powertrain)
+            record["dimensions"] = {"max_permissible_mass_kg": 1745, "own_weight_kg": 1832}
+            issues = validate_variant_readiness(record)
+            self.assertTrue(
+                any(i.startswith("dimensions.own_weight_kg exceeds dimensions.max_permissible_mass_kg")
+                    for i in issues), (powertrain, issues))
+
+    def test_consistent_mass_inputs_pass_including_equal_values(self):
+        for own in (1800, 2000):
+            record = vehicle("bev")
+            record["dimensions"] = {"max_permissible_mass_kg": 2000, "own_weight_kg": own}
+            self.assertEqual(validate_variant_readiness(record), [], own)
+
+    def test_mass_invariant_does_not_invent_or_mask_missing_values(self):
+        record = vehicle("bev")
+        record["dimensions"] = {"max_permissible_mass_kg": 2000}
+        issues = validate_variant_readiness(record)
+        self.assertIn("dimensions.own_weight_kg", issues)
+        self.assertFalse(any("exceeds dimensions.max_permissible_mass_kg" in i for i in issues))
+        self.assertNotIn("own_weight_kg", record["dimensions"])
+
     def test_strict_cli_fails_but_advisory_cli_reports(self):
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "sparse.json").write_text(json.dumps({"variant_id": "sparse"}), encoding="utf-8")
