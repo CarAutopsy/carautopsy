@@ -110,6 +110,19 @@ def validate_variant_readiness(
         if mass > 3500:
             issues.append(f"{mass_path} exceeds the engine limit of 3500 kg")
 
+    # Physical invariant: the registration own weight (Eigengewicht) can never
+    # exceed the technically permissible maximum laden mass. A violation means
+    # the two statutory inputs were mis-mapped or swapped (EEA "m (kg)" and
+    # "Mt" were once mapped this way for 114 records), so neither value can be
+    # trusted for motor tax. Fail closed for every powertrain; nothing is
+    # corrected or derived here.
+    own_path = "dimensions.own_weight_kg"
+    if (_finite_number(record, mass_path, positive=True)
+            and _finite_number(record, own_path, positive=True)
+            and _value(record, own_path) > _value(record, mass_path)):
+        issues.append(f"{own_path} exceeds {mass_path}; statutory mass inputs are "
+                      "inconsistent (likely mis-mapped source columns)")
+
     if powertrain == "bev":
         for path in ("performance.electric_motor_continuous_power_w",
                      "dimensions.own_weight_kg"):

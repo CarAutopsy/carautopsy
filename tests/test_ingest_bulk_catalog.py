@@ -144,7 +144,12 @@ class IngestBulkCatalogTests(unittest.TestCase):
 
     def test_batch_mode_writes_only_to_staging(self):
         before = self.catalog_bytes()
-        with patch.object(ingest, "existing_catalog_records", return_value=[]):
+        # EEA microdata has no technically permissible maximum laden mass, so no
+        # EEA row can pass readiness any more. Readiness is stubbed because this
+        # test targets staging-write behaviour; the mass gate itself is covered
+        # by tests/test_eea_mass_mapping.py.
+        with patch.object(ingest, "existing_catalog_records", return_value=[]), \
+                patch.object(ingest, "validate_variant_readiness", return_value=[]):
             code = self.invoke("--limit", "6", "--batch-size", "3",
                                "--output-dir", "staging/catalog-batch-001")
         self.assertEqual(code, ingest.EXIT_OK)
@@ -173,7 +178,10 @@ class IngestBulkCatalogTests(unittest.TestCase):
         duplicate[0] = "9099999"
         lines.append("\t".join(duplicate))
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        with patch.object(ingest, "existing_catalog_records", return_value=[]):
+        # Readiness stubbed: duplicate grouping needs accepted rows, and EEA rows
+        # can no longer satisfy the statutory mass requirement.
+        with patch.object(ingest, "existing_catalog_records", return_value=[]), \
+                patch.object(ingest, "validate_variant_readiness", return_value=[]):
             self.assertEqual(
                 self.invoke("--dry-run", "--limit", "7"), ingest.EXIT_OK
             )
@@ -181,21 +189,46 @@ class IngestBulkCatalogTests(unittest.TestCase):
         self.assertGreaterEqual(report["counts"]["duplicates"], 1)
 
     def test_conflict_finding_excludes_record(self):
-        conflict = {"category": "CONFLICTING_SPECIFICATION", "record_id": "x",
-                    "message": "conflict", "severity": "ERROR"}
-        with patch.object(ingest, "existing_catalog_records", return_value=[]), patch.object(
-            ingest, "detect_duplicates", return_value=[conflict]
-        ):
-            self.assertEqual(self.invoke("--dry-run", "--limit", "6"), ingest.EXIT_OK)
+        conflicted_ids: list[str] = []
+
+        def fake_detect_duplicates(records, _identities):
+            self.assertTrue(records, "expected at least one staged record to test exclusion")
+            target_id = records[0][1]["variant_id"]
+            conflicted_ids.append(target_id)
+            return [{
+                "category": "CONFLICTING_SPECIFICATION",
+                "record_id": target_id,
+                "message": "conflict",
+                "severity": "ERROR",
+            }]
+
+        # Readiness stubbed so EEA rows reach duplicate/conflict exclusion.
+        with patch.object(ingest, "existing_catalog_records", return_value=[]), \
+                patch.object(ingest, "validate_variant_readiness", return_value=[]), \
+                patch.object(ingest, "detect_duplicates", side_effect=fake_detect_duplicates):
+            self.assertEqual(
+                self.invoke("--limit", "6", "--output-dir", "staging/conflict-batch"),
+                ingest.EXIT_OK,
+            )
         report = self.load_report()
         self.assertEqual(report["counts"]["conflicts"], 1)
+        self.assertGreaterEqual(report["counts"]["duplicates"], 1)
+        self.assertEqual(len(conflicted_ids), 1)
+        written_ids = {
+            json.loads(path.read_text(encoding="utf-8"))["variant_id"]
+            for path in (self.root / "staging/conflict-batch").glob("*.json")
+        }
+        self.assertNotIn(conflicted_ids[0], written_ids)
 
     def test_schema_invalid_record_is_rejected(self):
         error = Mock()
         error.message = "bad schema"
         validator = Mock()
         validator.iter_errors.return_value = [error]
-        with patch.object(ingest, "Draft7Validator", return_value=validator):
+        # Readiness stubbed so the row reaches schema validation: this test
+        # targets the schema_invalid rejection path, not the mass gate.
+        with patch.object(ingest, "Draft7Validator", return_value=validator), \
+                patch.object(ingest, "validate_variant_readiness", return_value=[]):
             self.assertEqual(self.invoke("--dry-run", "--limit", "6"), ingest.EXIT_OK)
         all_reasons = [reason for item in self.load_report()["rejections"] for reason in item["reasons"]]
         self.assertIn("schema_invalid", all_reasons)

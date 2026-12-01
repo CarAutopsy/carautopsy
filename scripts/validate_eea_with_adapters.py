@@ -274,8 +274,8 @@ def map_row(
     price = attach_price(variant_id, price_source)
 
     power_kw = _number(row.get("ep (KW)", ""))
-    mass_kg = _number(row.get("m (kg)", ""))
-    own_weight_kg = _number(row.get("Mt", ""))
+    mass_in_running_order_kg = _number(row.get("m (kg)", ""))
+    test_mass_kg = _number(row.get("Mt", ""))
     electric_wh_km = _number(row.get("z (Wh/km)", ""))
     vehicle_class = (row.get("Ct") or row.get("Cr") or "").strip().upper()
 
@@ -301,7 +301,7 @@ def map_row(
             "variant": variant,
             "powertrain": powertrain,
             "vehicle_class": vehicle_class,
-            "mass_kg": mass_kg,
+            "mass_kg": mass_in_running_order_kg,
             "power_kw": power_kw,
             "co2_g_per_km": co2,
             "co2_basis": co2_basis,
@@ -312,11 +312,22 @@ def map_row(
         result["identity"]["powertrain"] = powertrain
     if vehicle_class:
         result["identity"]["vehicle_class"] = vehicle_class
+    # EEA "m (kg)" is the mass in running order and "Mt" is the WLTP test mass.
+    # Neither is the technically permissible maximum laden mass, and neither is
+    # the registration Eigengewicht. Mapping them into those statutory fields
+    # made every EEA variant look gate-eligible while inverting the mass
+    # relationship (running order mass recorded as the maximum, test mass as the
+    # own weight). Both now map to fields that say what they are, and
+    # max_permissible_mass_kg / own_weight_kg stay absent because this source
+    # has no column for either. Deriving Eigengewicht by subtracting a driver
+    # mass would fabricate a motor-tax input, so it is left null by owner
+    # decision 2026-11-30. Consequence: EEA proposals now fail the readiness
+    # portion of the catalog gate instead of passing on invented values.
     dimensions: dict[str, Any] = {}
-    if mass_kg is not None:
-        dimensions["max_permissible_mass_kg"] = mass_kg
-    if own_weight_kg is not None:
-        dimensions["own_weight_kg"] = own_weight_kg
+    if mass_in_running_order_kg is not None:
+        dimensions["mass_in_running_order_kg"] = mass_in_running_order_kg
+    if test_mass_kg is not None:
+        dimensions["test_mass_kg"] = test_mass_kg
     if dimensions:
         result["dimensions"] = dimensions
     if electric_wh_km is not None:

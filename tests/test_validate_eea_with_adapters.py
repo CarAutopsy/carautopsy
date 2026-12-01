@@ -312,7 +312,7 @@ class IdentityQualityTests(unittest.TestCase):
         self.assertFalse(proposal["price"]["price_pending"])
         self.assertGreater(proposal["price"]["purchase_price_excl_vat_eur"], 0)
 
-    def test_run_reports_curation_without_catalog_writes(self):
+    def test_run_rejects_eea_rows_lacking_statutory_mass(self):
         import validate_eea_with_adapters as adapter_module
 
         sample = ROOT / "docs" / "data-sources" / "sample" / "eea_at_2018_wltp_sample.tsv"
@@ -323,15 +323,26 @@ class IdentityQualityTests(unittest.TestCase):
                     sample, dataset_year=2018, price_source=None,
                     output_dir=out, with_taxes=True,
                 )
+            # EEA microdata has no technically permissible maximum laden mass and
+            # no registration Eigengewicht. Now that the mapper no longer
+            # fabricates them from the "m (kg)" and "Mt" columns, every row fails
+            # the readiness gate on honest grounds and nothing is written. The
+            # nine rows that used to be written were eligible only because the
+            # running-order mass was mislabelled as the maximum laden mass.
             self.assertEqual(report["catalog_variants_written"], 0)
-            self.assertEqual(report["artifacts_written"], 9)
-            self.assertEqual(report["identity_curation_required_count"], 9)
-            artifacts = sorted(out.glob("*.json"))
-            self.assertEqual(len(artifacts), 9)
-            for artifact in artifacts:
-                data = json.loads(artifact.read_text(encoding="utf-8"))
-                self.assertEqual(data["identity_quality"], IDENTITY_QUALITY_CURATION)
-                self.assertFalse(data["catalog_written"])
+            self.assertEqual(report["sampled"], 154)
+            self.assertEqual(report["passed"], 0)
+            self.assertEqual(report["rejected"], 154)
+            self.assertEqual(report["artifacts_written"], 0)
+            self.assertEqual(report["identity_curation_required_count"], 0)
+            self.assertEqual(
+                report["rejection_reasons"][
+                    "dimensions.max_permissible_mass_kg must be a finite positive number"
+                ],
+                154,
+            )
+            self.assertEqual(report["rejection_reasons"]["dimensions.own_weight_kg"], 9)
+            self.assertEqual(sorted(out.glob("*.json")), [])
 
 
 if __name__ == "__main__":
