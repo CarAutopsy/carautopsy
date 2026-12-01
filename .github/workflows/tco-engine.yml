@@ -5,7 +5,7 @@ on:
 
 jobs:
   run_tco:
-    runs-on: ubuntu-26.04
+    runs-on: [self-hosted, linux]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
