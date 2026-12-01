@@ -189,14 +189,36 @@ class IngestBulkCatalogTests(unittest.TestCase):
         self.assertGreaterEqual(report["counts"]["duplicates"], 1)
 
     def test_conflict_finding_excludes_record(self):
-        conflict = {"category": "CONFLICTING_SPECIFICATION", "record_id": "x",
-                    "message": "conflict", "severity": "ERROR"}
-        with patch.object(ingest, "existing_catalog_records", return_value=[]), patch.object(
-            ingest, "detect_duplicates", return_value=[conflict]
-        ):
-            self.assertEqual(self.invoke("--dry-run", "--limit", "6"), ingest.EXIT_OK)
+        conflicted_ids: list[str] = []
+
+        def fake_detect_duplicates(records, _identities):
+            self.assertTrue(records, "expected at least one staged record to test exclusion")
+            target_id = records[0][1]["variant_id"]
+            conflicted_ids.append(target_id)
+            return [{
+                "category": "CONFLICTING_SPECIFICATION",
+                "record_id": target_id,
+                "message": "conflict",
+                "severity": "ERROR",
+            }]
+
+        # Readiness stubbed so EEA rows reach duplicate/conflict exclusion.
+        with patch.object(ingest, "existing_catalog_records", return_value=[]), \
+                patch.object(ingest, "validate_variant_readiness", return_value=[]), \
+                patch.object(ingest, "detect_duplicates", side_effect=fake_detect_duplicates):
+            self.assertEqual(
+                self.invoke("--limit", "6", "--output-dir", "staging/conflict-batch"),
+                ingest.EXIT_OK,
+            )
         report = self.load_report()
         self.assertEqual(report["counts"]["conflicts"], 1)
+        self.assertGreaterEqual(report["counts"]["duplicates"], 1)
+        self.assertEqual(len(conflicted_ids), 1)
+        written_ids = {
+            json.loads(path.read_text(encoding="utf-8"))["variant_id"]
+            for path in (self.root / "staging/conflict-batch").glob("*.json")
+        }
+        self.assertNotIn(conflicted_ids[0], written_ids)
 
     def test_schema_invalid_record_is_rejected(self):
         error = Mock()

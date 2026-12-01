@@ -44,8 +44,9 @@ POST_CORRECTION_ACTIONS = [
     "Recompute the gate block for every corrected record. Do not carry over "
     "gate.passed=true: it was derived from the fabricated masses and is stale.",
     "Recompute tco_ready. It stays false while max_permissible_mass_kg is null.",
-    "Re-run scripts/validate_catalog.py and scripts/catalog_quality.py with a "
-    "fixed --now after the batch is applied, and record the exact counts.",
+    "Re-run scripts/validate_catalog.py without arguments, then re-run "
+    "scripts/catalog_quality.py with a fixed --now after the batch is applied, "
+    "and record the exact counts.",
     "Re-run scripts/propose_eea_mass_correction.py --check. It must then report "
     "the proposal as stale, at which point this artifact can be retired.",
 ]
@@ -104,10 +105,77 @@ def eea_record_id(record: dict[str, Any]) -> str | None:
     return None
 
 
+def validate_variants_dir(variants_dir: Path) -> Path:
+    """Normalize variants_dir and fail if it does not exist or is not a directory."""
+    resolved = Path(variants_dir).resolve()
+    if not resolved.exists() or not resolved.is_dir():
+        raise FileNotFoundError(f"variants directory does not exist: {variants_dir}")
+    return resolved
+
+
+def validate_output_path(out_path: Path, catalog_dir: Path | None = None) -> Path:
+    """Reject output paths (including symlinks) that resolve inside the catalog."""
+    target_catalog = (ROOT / "catalog" if catalog_dir is None else Path(catalog_dir)).resolve()
+    resolved = Path(out_path).resolve()
+    if resolved == target_catalog or resolved.is_relative_to(target_catalog):
+        raise ValueError(
+            f"refusing to write proposal inside catalog directory: {out_path} -> {resolved}"
+        )
+    return resolved
+
+
+def _is_legacy_eea_statutory_mass(
+    record: dict[str, Any],
+    old_max: float | None,
+    old_own: float | None,
+) -> bool:
+    """Return True if statutory masses are provably legacy EEA values; False if
+    explicitly backed by a non-EEA/registration-grade source; raise ValueError
+    on ambiguous records so registration-grade values are never relabeled.
+    """
+    provenance = record.get("provenance")
+    sources = provenance.get("sources") if isinstance(provenance, dict) else None
+    source_ids = {
+        str(src["source_id"])
+        for src in (sources or [])
+        if isinstance(src, dict) and src.get("source_id")
+    }
+    non_eea_sources = source_ids - {SOURCE_ID}
+    if non_eea_sources:
+        return False
+
+    variant_id = record.get("variant_id", "<unknown>")
+    if SOURCE_ID not in source_ids:
+        raise ValueError(
+            f"{variant_id}: missing explicit '{SOURCE_ID}' provenance; refusing to relabel statutory mass"
+        )
+    if (
+        _mass(record, "mass_in_running_order_kg") is not None
+        or _mass(record, "test_mass_kg") is not None
+    ):
+        raise ValueError(
+            f"{variant_id}: record already carries honest EEA mass fields alongside statutory mass "
+            "without non-EEA provenance; refusing to relabel"
+        )
+    source_fields = record.get("source_fields")
+    raw_mass = (
+        None
+        if not isinstance(source_fields, dict) or source_fields.get("mass_kg") is None
+        else float(source_fields["mass_kg"])
+    )
+    if old_max is not None and (raw_mass is None or old_max != raw_mass):
+        raise ValueError(
+            f"{variant_id}: max_permissible_mass_kg ({old_max}) does not match "
+            f"source_fields.mass_kg ({raw_mass}); refusing to relabel"
+        )
+    return True
+
+
 def collect_records(variants_dir: Path = CATALOG_VARIANTS) -> list[dict[str, Any]]:
     """Build one proposal entry per affected catalog record, sorted for determinism."""
+    resolved_dir = validate_variants_dir(variants_dir)
     entries: list[dict[str, Any]] = []
-    for path in sorted(variants_dir.glob("*.json")):
+    for path in sorted(resolved_dir.glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
         variant_id = record.get("variant_id")
         if not isinstance(variant_id, str) or not variant_id.startswith("eea-"):
@@ -115,6 +183,8 @@ def collect_records(variants_dir: Path = CATALOG_VARIANTS) -> list[dict[str, Any
         old_max = _mass(record, "max_permissible_mass_kg")
         old_own = _mass(record, "own_weight_kg")
         if old_max is None and old_own is None:
+            continue
+        if not _is_legacy_eea_statutory_mass(record, old_max, old_own):
             continue
         violation = (
             old_max is not None and old_own is not None and old_max < old_own
@@ -125,9 +195,13 @@ def collect_records(variants_dir: Path = CATALOG_VARIANTS) -> list[dict[str, Any
             "max_permissible_mass_kg": None,
             "own_weight_kg": None,
         }
+        if path.is_relative_to(ROOT):
+            catalog_path = str(path.relative_to(ROOT)).replace("\\", "/")
+        else:
+            catalog_path = str(path.relative_to(resolved_dir)).replace("\\", "/")
         entries.append({
             "variant_id": variant_id,
-            "catalog_path": str(path.relative_to(ROOT)).replace("\\", "/"),
+            "catalog_path": catalog_path,
             "eea_record_id": eea_record_id(record),
             "source_id": SOURCE_ID,
             "old_values": {
@@ -156,7 +230,8 @@ def collect_records(variants_dir: Path = CATALOG_VARIANTS) -> list[dict[str, Any
 
 
 def build_proposal(variants_dir: Path = CATALOG_VARIANTS) -> dict[str, Any]:
-    entries = collect_records(variants_dir)
+    resolved_dir = validate_variants_dir(variants_dir)
+    entries = collect_records(resolved_dir)
     missing_id = sorted(e["variant_id"] for e in entries if not e["eea_record_id"])
     if missing_id:
         raise ValueError(f"records without a resolvable EEA row ID: {missing_id}")
@@ -181,7 +256,7 @@ def build_proposal(variants_dir: Path = CATALOG_VARIANTS) -> dict[str, Any]:
         "field_mapping": FIELD_MAPPING,
         "post_correction_actions": POST_CORRECTION_ACTIONS,
         "summary": {
-            "catalog_variants_scanned": len(list(variants_dir.glob("*.json"))),
+            "catalog_variants_scanned": len(list(resolved_dir.glob("*.json"))),
             "records_in_proposal": len(entries),
             "invariant_violations": sum(1 for e in entries if e["invariant_violated"]),
             "records_with_eea_row_id": sum(1 for e in entries if e["eea_record_id"]),
@@ -218,10 +293,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"eea-mass-correction-proposal: up to date, {proposal['summary']['records_in_proposal']} records")
         return 0
 
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(payload, encoding="utf-8")
+    try:
+        resolved_out = validate_output_path(args.out)
+    except (ValueError, OSError) as exc:
+        print(f"eea-mass-correction-proposal: {exc}", file=sys.stderr)
+        return 2
+
+    resolved_out.parent.mkdir(parents=True, exist_ok=True)
+    resolved_out.write_text(payload, encoding="utf-8")
     summary = proposal["summary"]
-    print(f"wrote {args.out.relative_to(ROOT) if args.out.is_relative_to(ROOT) else args.out}")
+    print(f"wrote {resolved_out.relative_to(ROOT) if resolved_out.is_relative_to(ROOT) else resolved_out}")
     print(f"records: {summary['records_in_proposal']} "
           f"violations: {summary['invariant_violations']} "
           f"scanned: {summary['catalog_variants_scanned']}")

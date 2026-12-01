@@ -6,9 +6,12 @@ the technically permissible maximum laden mass and neither is the registration
 Eigengewicht, so neither may populate those statutory fields.
 """
 import json
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -159,7 +162,12 @@ class CatalogMassInvariantTests(unittest.TestCase):
             "proposal entry count drifted from the actual violation count",
         )
 
+    def _skip_if_retired(self):
+        if not PROPOSAL_PATH.exists() and not self.violations(self.records()):
+            self.skipTest("proposal artifact retired after all catalog violations were resolved")
+
     def test_proposal_entries_are_complete_and_honest(self):
+        self._skip_if_retired()
         proposal = json.loads(PROPOSAL_PATH.read_text(encoding="utf-8"))
         self.assertEqual(proposal["status"], "PROPOSED_AWAITING_OWNER_APPROVAL")
         self.assertFalse(proposal["catalog_written"])
@@ -203,11 +211,174 @@ class CatalogMassInvariantTests(unittest.TestCase):
             any("gate.passed" in action for action in proposal["post_correction_actions"]),
             "proposal must instruct the owner to recompute the stale gate result",
         )
+        self.assertTrue(
+            any(
+                "validate_catalog.py without arguments" in action
+                and "catalog_quality.py with a fixed --now" in action
+                for action in proposal["post_correction_actions"]
+            ),
+            "proposal must not instruct passing --now to validate_catalog.py",
+        )
 
     def test_committed_proposal_is_reproducible_offline(self):
+        self._skip_if_retired()
         regenerated = proposal_builder.build_proposal(CATALOG_VARIANTS)
         payload = json.dumps(regenerated, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
         self.assertEqual(PROPOSAL_PATH.read_text(encoding="utf-8"), payload)
+
+
+class ProposalBuilderSafetyTests(unittest.TestCase):
+    """Regression tests for proposal builder safety, provenance, and retirement."""
+
+    @staticmethod
+    def _legacy_record(**overrides):
+        record = {
+            "variant_id": "eea-2680770-skoda-skoda",
+            "dimensions": {
+                "max_permissible_mass_kg": 1489.0,
+                "own_weight_kg": 1616.0,
+            },
+            "source_fields": {
+                "record_id": "2680770",
+                "mass_kg": 1489.0,
+            },
+            "provenance": {
+                "sources": [{"source_id": "eea-co2-mrv", "record_id": "2680770"}],
+            },
+            "gate": {"passed": True, "findings": []},
+            "tco_ready": False,
+        }
+        record.update(overrides)
+        return record
+
+    def test_rejects_catalog_internal_output_and_symlinks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            direct_target = CATALOG_VARIANTS / "should-not-write.json"
+            self.assertEqual(
+                proposal_builder.main(["--out", str(direct_target)]),
+                2,
+            )
+            self.assertFalse(direct_target.exists())
+
+            symlink_dir = tmp_path / "catalog-link"
+            symlink_dir.symlink_to(CATALOG_VARIANTS)
+            symlink_target = symlink_dir / "should-not-write-via-link.json"
+            self.assertEqual(
+                proposal_builder.main(["--out", str(symlink_target)]),
+                2,
+            )
+            self.assertFalse((CATALOG_VARIANTS / "should-not-write-via-link.json").exists())
+
+    def test_rejects_missing_variants_dir_but_allows_existing_empty_dir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            missing = tmp_path / "does-not-exist"
+            with self.assertRaises(FileNotFoundError):
+                proposal_builder.build_proposal(missing)
+            self.assertEqual(
+                proposal_builder.main([
+                    "--variants-dir", str(missing),
+                    "--out", str(tmp_path / "out.json"),
+                ]),
+                2,
+            )
+
+            empty = tmp_path / "empty-variants"
+            empty.mkdir()
+            proposal = proposal_builder.build_proposal(empty)
+            self.assertEqual(proposal["summary"]["catalog_variants_scanned"], 0)
+            self.assertEqual(proposal["summary"]["records_in_proposal"], 0)
+
+    def test_normalizes_relative_variants_dir_and_external_copies(self):
+        prev_cwd = Path.cwd()
+        try:
+            os.chdir(ROOT)
+            from_relative = proposal_builder.build_proposal(Path("catalog/variants"))
+            from_default = proposal_builder.build_proposal(CATALOG_VARIANTS)
+            self.assertEqual(from_relative, from_default)
+        finally:
+            os.chdir(prev_cwd)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ext_dir = Path(tmp) / "ext-variants"
+            ext_dir.mkdir()
+            (ext_dir / "eea-2680770-skoda-skoda.json").write_text(
+                json.dumps(self._legacy_record()), encoding="utf-8"
+            )
+            ext_proposal = proposal_builder.build_proposal(ext_dir)
+            self.assertEqual(ext_proposal["summary"]["records_in_proposal"], 1)
+            self.assertEqual(
+                ext_proposal["records"][0]["catalog_path"],
+                "eea-2680770-skoda-skoda.json",
+            )
+
+    def test_protects_registration_grade_statutory_masses_via_provenance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            variants_dir = Path(tmp)
+            # Record with explicit non-EEA registration-grade provenance must be skipped.
+            reg_record = self._legacy_record(
+                variant_id="eea-2680771-skoda-skoda",
+                dimensions={
+                    "mass_in_running_order_kg": 1489.0,
+                    "test_mass_kg": 1616.0,
+                    "max_permissible_mass_kg": 2100.0,
+                    "own_weight_kg": 1414.0,
+                },
+                provenance={
+                    "sources": [
+                        {"source_id": "eea-co2-mrv", "record_id": "2680771"},
+                        {"source_id": "at-zulassungsschein-coc", "record_id": "coc-1"},
+                    ]
+                },
+            )
+            (variants_dir / "eea-2680771-skoda-skoda.json").write_text(
+                json.dumps(reg_record), encoding="utf-8"
+            )
+            proposal = proposal_builder.build_proposal(variants_dir)
+            self.assertEqual(proposal["records"], [])
+
+            # Record with EEA-only provenance but mismatched statutory mass must fail closed.
+            ambiguous = self._legacy_record(
+                variant_id="eea-2680772-skoda-skoda",
+                dimensions={
+                    "max_permissible_mass_kg": 2100.0,
+                    "own_weight_kg": 1414.0,
+                },
+            )
+            (variants_dir / "eea-2680772-skoda-skoda.json").write_text(
+                json.dumps(ambiguous), encoding="utf-8"
+            )
+            with self.assertRaises(ValueError):
+                proposal_builder.build_proposal(variants_dir)
+
+    def test_safe_proposal_retirement_only_when_no_violations_remain(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            missing_proposal = Path(tmp) / "retired-proposal.json"
+            clean_record = {
+                "variant_id": "eea-2680770-skoda-skoda",
+                "dimensions": {
+                    "mass_in_running_order_kg": 1489.0,
+                    "test_mass_kg": 1616.0,
+                    "max_permissible_mass_kg": None,
+                    "own_weight_kg": None,
+                },
+            }
+            case = CatalogMassInvariantTests("test_proposal_entries_are_complete_and_honest")
+            with patch.object(sys.modules[__name__], "PROPOSAL_PATH", missing_proposal), \
+                    patch.object(CatalogMassInvariantTests, "records", return_value=[clean_record]):
+                with self.assertRaises(unittest.SkipTest):
+                    case.test_proposal_entries_are_complete_and_honest()
+                with self.assertRaises(unittest.SkipTest):
+                    case.test_committed_proposal_is_reproducible_offline()
+
+            violating_record = self._legacy_record()
+            with patch.object(sys.modules[__name__], "PROPOSAL_PATH", missing_proposal), \
+                    patch.object(CatalogMassInvariantTests, "records", return_value=[violating_record]):
+                with self.assertRaises(FileNotFoundError):
+                    case.test_proposal_entries_are_complete_and_honest()
+                with self.assertRaises(FileNotFoundError):
+                    case.test_committed_proposal_is_reproducible_offline()
 
 
 class ReadinessGateTests(unittest.TestCase):

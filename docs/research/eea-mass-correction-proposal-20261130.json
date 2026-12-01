@@ -29,7 +29,7 @@
   "post_correction_actions": [
     "Recompute the gate block for every corrected record. Do not carry over gate.passed=true: it was derived from the fabricated masses and is stale.",
     "Recompute tco_ready. It stays false while max_permissible_mass_kg is null.",
-    "Re-run scripts/validate_catalog.py and scripts/catalog_quality.py with a fixed --now after the batch is applied, and record the exact counts.",
+    "Re-run scripts/validate_catalog.py without arguments, then re-run scripts/catalog_quality.py with a fixed --now after the batch is applied, and record the exact counts.",
     "Re-run scripts/propose_eea_mass_correction.py --check. It must then report the proposal as stale, at which point this artifact can be retired."
   ],
   "prepared_at": "2026-11-30",
