@@ -12,6 +12,7 @@ SCRIPT = ROOT / "scripts" / "autonomous_pipeline.py"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from hive_research_gate import PAUSE_REASON, ResearchPaused, require_verified_retrieval
+from hermetic_gh import GH_INTERCEPT, hermetic_env
 
 
 SITECUSTOMIZE = r"""
@@ -51,17 +52,11 @@ class ResearchOnlySafetyGateTests(unittest.TestCase):
 
     def _sandbox(self, root, extra_env=None):
         root.mkdir(parents=True, exist_ok=True)
-        (root / "sitecustomize.py").write_text(SITECUSTOMIZE, encoding="utf-8")
-        env = os.environ.copy()
-        env.update({
-            "PYTHONPATH": os.pathsep.join((str(root), str(ROOT / "scripts"))),
-            "PATH": os.environ.get("PATH", ""),
-            "PYTHONDONTWRITEBYTECODE": "1",
-        })
-        env.pop("DEEPSEEK_API_KEY", None)
-        env.pop("DEEPSEEK_API_CARAUTOPSY_KEY", None)
-        env.pop("GEMINI_API_KEY", None)
-        env.pop("QWEN_API_KEY", None)
+        (root / "sitecustomize.py").write_text(GH_INTERCEPT + SITECUSTOMIZE, encoding="utf-8")
+        # Allow-listed environment: no provider keys, GitHub tokens or owner
+        # configuration. No gh stub is configured, so any gh call fails closed.
+        env = hermetic_env(root / ".hermetic")
+        env["PYTHONPATH"] = os.pathsep.join((str(root), str(ROOT / "scripts")))
         if extra_env:
             env.update(extra_env)
         return env

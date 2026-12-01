@@ -15,6 +15,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from hermetic_gh import GH_INTERCEPT, GH_STUB_ENV, hermetic_env
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "autonomous_pipeline.py"
 TASK = {"variant_id": "synthetic.model-x", "make": "Synthetic", "model": "Model X"}
@@ -160,37 +162,9 @@ provider_retry.generate_content_with_fallback = synthetic_gemini
 '''
 
 def clean_env(sandbox):
-    env = dict(os.environ)
-    for key in list(env):
-        if key.startswith("GIT_") or key in {
-            "PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE",
-            "GH_TOKEN", "GITHUB_TOKEN", "QWEN_API_KEY", "DEEPSEEK_API_KEY",
-            "DEEPSEEK_API_CARAUTOPSY_KEY", "GEMINI_API_KEY",
-            "HIVE_KILL_AFTER_STATE_PUSH",
-        }:
-            env.pop(key, None)
-
-    # Keep global/system Git settings, templates, URL rewrites and hooks out
-    # of this local-only fixture. The same isolated environment is inherited
-    # by the pipeline and the test Git wrapper.
-    git_home = sandbox / "git-home"
-    git_home.mkdir(parents=True, exist_ok=True)
-    hooks_dir = git_home / "empty-hooks"
-    templates_dir = git_home / "empty-templates"
-    hooks_dir.mkdir(exist_ok=True)
-    templates_dir.mkdir(exist_ok=True)
-    env.update({
-        "HOME": str(git_home),
-        "XDG_CONFIG_HOME": str(git_home / "xdg"),
-        "GIT_CONFIG_NOSYSTEM": "1",
-        "GIT_CONFIG_GLOBAL": os.devnull,
-        "GIT_TEMPLATE_DIR": str(templates_dir),
-        "GIT_CONFIG_COUNT": "1",
-        "GIT_CONFIG_KEY_0": "core.hooksPath",
-        "GIT_CONFIG_VALUE_0": str(hooks_dir),
-        "PYTHONDONTWRITEBYTECODE": "1",
-    })
-    return env
+    # Allow-listed environment only: no inherited credentials, Git config,
+    # templates or hooks. The pipeline and the test Git wrapper inherit it.
+    return hermetic_env(sandbox)
 
 
 class HiveRestartInterruptionProofTests(unittest.TestCase):
@@ -205,6 +179,7 @@ class HiveRestartInterruptionProofTests(unittest.TestCase):
         env = clean_env(sandbox)
         env.update({
             "PATH": str(sandbox / "bin") + os.pathsep + env.get("PATH", ""),
+            GH_STUB_ENV: str(sandbox / "bin" / "gh"),
             "PYTHONPATH": os.pathsep.join((str(sandbox), str(ROOT / "scripts"))),
             "HIVE_TEST_PROVIDER_MODE": mode,
             "HIVE_RETRY_TRACE": str(trace),
@@ -227,6 +202,8 @@ class HiveRestartInterruptionProofTests(unittest.TestCase):
             timeout=45, check=False,
         )
 
+    @unittest.skipUnless(os.name == "posix",
+                         "SIGKILL crash injection and the git wrapper script require POSIX")
     def test_sigkill_after_state_push_recovers_without_duplicate_publication(self):
         with tempfile.TemporaryDirectory() as directory:
             sandbox = Path(directory)
@@ -294,7 +271,7 @@ class HiveRestartInterruptionProofTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            (sandbox / "sitecustomize.py").write_text(SITE_CUSTOMIZE, encoding="utf-8")
+            (sandbox / "sitecustomize.py").write_text(GH_INTERCEPT + SITE_CUSTOMIZE, encoding="utf-8")
             trace = sandbox / "provider-trace.txt"
 
             # First process: fail the synthetic researcher, push the retryable
