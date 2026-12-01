@@ -15,7 +15,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from hermetic_gh import GH_INTERCEPT, GH_STUB_ENV
+from hermetic_gh import GH_INTERCEPT, GH_STUB_ENV, hermetic_env
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "autonomous_pipeline.py"
@@ -162,37 +162,9 @@ provider_retry.generate_content_with_fallback = synthetic_gemini
 '''
 
 def clean_env(sandbox):
-    env = dict(os.environ)
-    for key in list(env):
-        if key.startswith("GIT_") or key in {
-            "PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE",
-            "GH_TOKEN", "GITHUB_TOKEN", "QWEN_API_KEY", "DEEPSEEK_API_KEY",
-            "DEEPSEEK_API_CARAUTOPSY_KEY", "GEMINI_API_KEY",
-            "HIVE_KILL_AFTER_STATE_PUSH",
-        }:
-            env.pop(key, None)
-
-    # Keep global/system Git settings, templates, URL rewrites and hooks out
-    # of this local-only fixture. The same isolated environment is inherited
-    # by the pipeline and the test Git wrapper.
-    git_home = sandbox / "git-home"
-    git_home.mkdir(parents=True, exist_ok=True)
-    hooks_dir = git_home / "empty-hooks"
-    templates_dir = git_home / "empty-templates"
-    hooks_dir.mkdir(exist_ok=True)
-    templates_dir.mkdir(exist_ok=True)
-    env.update({
-        "HOME": str(git_home),
-        "XDG_CONFIG_HOME": str(git_home / "xdg"),
-        "GIT_CONFIG_NOSYSTEM": "1",
-        "GIT_CONFIG_GLOBAL": os.devnull,
-        "GIT_TEMPLATE_DIR": str(templates_dir),
-        "GIT_CONFIG_COUNT": "1",
-        "GIT_CONFIG_KEY_0": "core.hooksPath",
-        "GIT_CONFIG_VALUE_0": str(hooks_dir),
-        "PYTHONDONTWRITEBYTECODE": "1",
-    })
-    return env
+    # Allow-listed environment only: no inherited credentials, Git config,
+    # templates or hooks. The pipeline and the test Git wrapper inherit it.
+    return hermetic_env(sandbox)
 
 
 class HiveRestartInterruptionProofTests(unittest.TestCase):

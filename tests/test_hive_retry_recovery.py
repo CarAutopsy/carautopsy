@@ -15,7 +15,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from hermetic_gh import GH_INTERCEPT, GH_STUB_ENV
+from hermetic_gh import GH_INTERCEPT, GH_STUB_ENV, hermetic_env
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "autonomous_pipeline.py"
@@ -161,28 +161,20 @@ def synthetic_gemini(prompt, api_key, primary_model, fallback_model, temperature
 provider_retry.generate_content_with_fallback = synthetic_gemini
 '''
 
-def clean_env():
-    env = dict(os.environ)
-    for key in list(env):
-        if key.startswith("GIT_") or key in {
-            "PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE",
-            "GH_TOKEN", "GITHUB_TOKEN", "QWEN_API_KEY", "DEEPSEEK_API_KEY",
-            "DEEPSEEK_API_CARAUTOPSY_KEY", "GEMINI_API_KEY",
-        }:
-            env.pop(key, None)
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    return env
+def clean_env(sandbox):
+    # Allow-listed environment only: no inherited credentials or Git config.
+    return hermetic_env(sandbox)
 
 
 class HiveRetryRecoveryProofTests(unittest.TestCase):
     def sh(self, *args, cwd, env=None):
         return subprocess.run(
-            args, cwd=cwd, env=env or clean_env(), check=True,
+            args, cwd=cwd, env=env or clean_env(cwd.parent if cwd.name == "work" else cwd), check=True,
             capture_output=True, text=True,
         )
 
     def pipeline_env(self, sandbox, mode, trace):
-        env = clean_env()
+        env = clean_env(sandbox)
         env.update({
             "PATH": str(sandbox / "bin") + os.pathsep + env.get("PATH", ""),
             GH_STUB_ENV: str(sandbox / "bin" / "gh"),

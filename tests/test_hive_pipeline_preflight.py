@@ -14,7 +14,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from hermetic_gh import GH_INTERCEPT, GH_STUB_ENV
+from hermetic_gh import GH_INTERCEPT, GH_STUB_ENV, hermetic_env
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "autonomous_pipeline.py"
@@ -57,7 +57,9 @@ except ImportError:
 class PipelinePreflightFailureTests(unittest.TestCase):
     def sh(self, *args, cwd, env=None):
         return subprocess.run(
-            args, cwd=cwd, env=env, check=True, capture_output=True, text=True
+            args, cwd=cwd,
+            env=env if env is not None else hermetic_env(cwd.parent if cwd.name == "work" else cwd),
+            check=True, capture_output=True, text=True
         )
 
     def write_queue(self, repo, variant_id):
@@ -144,7 +146,7 @@ class PipelinePreflightFailureTests(unittest.TestCase):
 
             retrieval_marker = sandbox / "retrieval-called.marker"
             provider_marker = sandbox / "provider-called.marker"
-            env = os.environ.copy()
+            env = hermetic_env(sandbox)
             env.update({
                 "PATH": str(bin_dir) + os.pathsep + env.get("PATH", ""),
                 GH_STUB_ENV: str(bin_dir / "gh"),

@@ -14,15 +14,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from hermetic_gh import GH_INTERCEPT, GH_STUB_ENV
+from hermetic_gh import GH_INTERCEPT, GH_STUB_ENV, hermetic_env
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "autonomous_pipeline.py"
-REPO_LOCATION_ENV_VARS = {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY"}
-
-
-def sanitized_env():
-    return {key: value for key, value in os.environ.items() if key not in REPO_LOCATION_ENV_VARS}
 
 SITE_CUSTOMIZE = r"""
 import os
@@ -95,7 +90,8 @@ except ImportError:
 class PipelineTargetServerFailureTests(unittest.TestCase):
     def sh(self, *args, cwd, env=None):
         return subprocess.run(
-            args, cwd=cwd, env=env if env is not None else sanitized_env(),
+            args, cwd=cwd,
+            env=env if env is not None else hermetic_env(cwd.parent if cwd.name == "work" else cwd),
             check=True, capture_output=True, text=True
         )
 
@@ -185,7 +181,7 @@ class PipelineTargetServerFailureTests(unittest.TestCase):
                     robots_marker = sandbox / "robots-request.marker"
                     target_marker = sandbox / "target-request.marker"
                     provider_marker = sandbox / "provider-request.marker"
-                    env = sanitized_env()
+                    env = hermetic_env(sandbox)
                     env.update({
                         "PATH": str(bin_dir) + os.pathsep + env.get("PATH", ""),
                         GH_STUB_ENV: str(bin_dir / "gh"),
