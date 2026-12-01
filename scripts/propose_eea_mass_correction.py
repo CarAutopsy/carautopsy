@@ -35,6 +35,21 @@ SOURCE_LICENSE = "CC BY 4.0"
 RUNNING_ORDER_COLUMN = "m (kg)"
 TEST_MASS_COLUMN = "Mt"
 
+# Derived fields baked into the committed catalog records were computed from the
+# fabricated masses. Correcting dimensions alone would leave those records
+# asserting a gate result that no longer holds, so they must be recomputed.
+STALE_DERIVED_FIELDS = ("gate", "tco_ready")
+
+POST_CORRECTION_ACTIONS = [
+    "Recompute the gate block for every corrected record. Do not carry over "
+    "gate.passed=true: it was derived from the fabricated masses and is stale.",
+    "Recompute tco_ready. It stays false while max_permissible_mass_kg is null.",
+    "Re-run scripts/validate_catalog.py and scripts/catalog_quality.py with a "
+    "fixed --now after the batch is applied, and record the exact counts.",
+    "Re-run scripts/propose_eea_mass_correction.py --check. It must then report "
+    "the proposal as stale, at which point this artifact can be retired.",
+]
+
 FIELD_MAPPING: dict[str, Any] = {
     "dimensions.mass_in_running_order_kg": {
         "eea_column": RUNNING_ORDER_COLUMN,
@@ -131,7 +146,11 @@ def collect_records(variants_dir: Path = CATALOG_VARIANTS) -> list[dict[str, Any
             "invariant_violated": violation,
             "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
             "inversion_kg": None if not violation else round(old_own - old_max, 3),
-            "action": "replace_dimensions",
+            "action": "replace_dimensions_and_recompute_derived",
+            "stale_derived_fields": {
+                field: record.get(field) for field in STALE_DERIVED_FIELDS
+            },
+            "stale_gate_passed": bool((record.get("gate") or {}).get("passed")),
         })
     return entries
 
@@ -160,11 +179,15 @@ def build_proposal(variants_dir: Path = CATALOG_VARIANTS) -> dict[str, Any]:
                    "dimensions.own_weight_kg, inverting the mass relationship and making "
                    "affected variants pass the catalog gate on values the source never stated.",
         "field_mapping": FIELD_MAPPING,
+        "post_correction_actions": POST_CORRECTION_ACTIONS,
         "summary": {
             "catalog_variants_scanned": len(list(variants_dir.glob("*.json"))),
             "records_in_proposal": len(entries),
             "invariant_violations": sum(1 for e in entries if e["invariant_violated"]),
             "records_with_eea_row_id": sum(1 for e in entries if e["eea_record_id"]),
+            "records_with_stale_gate_passed": sum(
+                1 for e in entries if e["stale_gate_passed"]
+            ),
         },
         "records": entries,
     }

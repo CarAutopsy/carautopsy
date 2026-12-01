@@ -188,6 +188,21 @@ class CatalogMassInvariantTests(unittest.TestCase):
             )
             self.assertTrue(entry["invariant_violated"])
             self.assertGreater(entry["inversion_kg"], 0)
+            # The committed records also carry a gate result computed from the
+            # fabricated masses, so the proposal must tell the owner to recompute
+            # the derived fields rather than only replacing dimensions.
+            self.assertEqual(entry["action"], "replace_dimensions_and_recompute_derived")
+            self.assertEqual(sorted(entry["stale_derived_fields"]), ["gate", "tco_ready"])
+            self.assertIsInstance(entry["stale_gate_passed"], bool)
+        self.assertEqual(
+            proposal["summary"]["records_with_stale_gate_passed"],
+            sum(1 for entry in proposal["records"] if entry["stale_gate_passed"]),
+        )
+        self.assertTrue(proposal["post_correction_actions"])
+        self.assertTrue(
+            any("gate.passed" in action for action in proposal["post_correction_actions"]),
+            "proposal must instruct the owner to recompute the stale gate result",
+        )
 
     def test_committed_proposal_is_reproducible_offline(self):
         regenerated = proposal_builder.build_proposal(CATALOG_VARIANTS)

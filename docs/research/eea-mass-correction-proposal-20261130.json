@@ -26,11 +26,17 @@
   },
   "finding": "EEA 'm (kg)' (mass in running order) was mapped to dimensions.max_permissible_mass_kg and 'Mt' (WLTP test mass) to dimensions.own_weight_kg, inverting the mass relationship and making affected variants pass the catalog gate on values the source never stated.",
   "network_calls": 0,
+  "post_correction_actions": [
+    "Recompute the gate block for every corrected record. Do not carry over gate.passed=true: it was derived from the fabricated masses and is stale.",
+    "Recompute tco_ready. It stays false while max_permissible_mass_kg is null.",
+    "Re-run scripts/validate_catalog.py and scripts/catalog_quality.py with a fixed --now after the batch is applied, and record the exact counts.",
+    "Re-run scripts/propose_eea_mass_correction.py --check. It must then report the proposal as stale, at which point this artifact can be retired."
+  ],
   "prepared_at": "2026-11-30",
   "proposal_id": "eea-mass-correction-20261130",
   "records": [
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-11324757-skoda-skoda.json",
       "eea_record_id": "11324757",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -53,10 +59,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-11324757-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-11324761-skoda-skoda.json",
       "eea_record_id": "11324761",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -79,10 +93,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-11324761-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2680770-skoda-skoda.json",
       "eea_record_id": "2680770",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -105,10 +127,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2680770-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2680890-skoda-skoda.json",
       "eea_record_id": "2680890",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -131,10 +161,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2680890-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2681708-skoda-skoda.json",
       "eea_record_id": "2681708",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -157,10 +195,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2681708-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2682463-skoda-skoda.json",
       "eea_record_id": "2682463",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -183,10 +229,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2682463-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2682695-skoda-skoda.json",
       "eea_record_id": "2682695",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -209,10 +263,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2682695-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2683190-skoda-skoda.json",
       "eea_record_id": "2683190",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -235,10 +297,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2683190-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2683295-skoda-skoda.json",
       "eea_record_id": "2683295",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -261,10 +331,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2683295-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2683305-skoda-skoda.json",
       "eea_record_id": "2683305",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -287,10 +365,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2683305-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2683420-skoda-skoda.json",
       "eea_record_id": "2683420",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -313,10 +399,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2683420-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2684266-skoda-skoda.json",
       "eea_record_id": "2684266",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -339,10 +433,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2684266-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2684511-skoda-skoda.json",
       "eea_record_id": "2684511",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -365,10 +467,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2684511-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2685315-skoda-skoda.json",
       "eea_record_id": "2685315",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -391,10 +501,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2685315-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2685842-skoda-skoda.json",
       "eea_record_id": "2685842",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -417,10 +535,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2685842-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2743329-skoda-skoda.json",
       "eea_record_id": "2743329",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -443,10 +569,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2743329-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2743915-skoda-skoda.json",
       "eea_record_id": "2743915",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -469,10 +603,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2743915-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2743987-skoda-skoda.json",
       "eea_record_id": "2743987",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -495,10 +637,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2743987-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2744461-skoda-skoda.json",
       "eea_record_id": "2744461",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -521,10 +671,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2744461-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2744933-skoda-skoda.json",
       "eea_record_id": "2744933",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -547,10 +705,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2744933-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2780060-skoda-skoda.json",
       "eea_record_id": "2780060",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -573,10 +739,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2780060-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2780626-skoda-skoda.json",
       "eea_record_id": "2780626",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -599,10 +773,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2780626-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2780633-skoda-skoda.json",
       "eea_record_id": "2780633",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -625,10 +807,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2780633-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2781180-skoda-skoda.json",
       "eea_record_id": "2781180",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -651,10 +841,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2781180-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2781774-skoda-skoda.json",
       "eea_record_id": "2781774",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -677,10 +875,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2781774-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2781929-skoda-skoda.json",
       "eea_record_id": "2781929",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -703,10 +909,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2781929-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2781937-skoda-skoda.json",
       "eea_record_id": "2781937",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -729,10 +943,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2781937-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2782240-skoda-skoda.json",
       "eea_record_id": "2782240",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -755,10 +977,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2782240-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2782349-skoda-skoda.json",
       "eea_record_id": "2782349",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -781,10 +1011,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2782349-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2782882-skoda-skoda.json",
       "eea_record_id": "2782882",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -807,10 +1045,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2782882-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2783066-skoda-skoda.json",
       "eea_record_id": "2783066",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -833,10 +1079,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2783066-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2783288-skoda-skoda.json",
       "eea_record_id": "2783288",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -859,10 +1113,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2783288-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2783289-skoda-skoda.json",
       "eea_record_id": "2783289",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -885,10 +1147,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2783289-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2783531-skoda-skoda.json",
       "eea_record_id": "2783531",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -911,10 +1181,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2783531-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2783701-skoda-skoda.json",
       "eea_record_id": "2783701",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -937,10 +1215,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2783701-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2784728-skoda-skoda.json",
       "eea_record_id": "2784728",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -963,10 +1249,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2784728-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2785216-skoda-skoda.json",
       "eea_record_id": "2785216",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -989,10 +1283,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2785216-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2807879-skoda-skoda.json",
       "eea_record_id": "2807879",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1015,10 +1317,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2807879-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2807887-skoda-skoda.json",
       "eea_record_id": "2807887",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1041,10 +1351,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2807887-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2807888-skoda-skoda.json",
       "eea_record_id": "2807888",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1067,10 +1385,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2807888-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2808617-skoda-skoda.json",
       "eea_record_id": "2808617",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1093,10 +1419,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2808617-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2808893-skoda-skoda.json",
       "eea_record_id": "2808893",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1119,10 +1453,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2808893-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2809016-skoda-skoda.json",
       "eea_record_id": "2809016",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1145,10 +1487,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2809016-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2809025-skoda-skoda.json",
       "eea_record_id": "2809025",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1171,10 +1521,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2809025-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2809169-skoda-skoda.json",
       "eea_record_id": "2809169",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1197,10 +1555,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2809169-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2809172-skoda-skoda.json",
       "eea_record_id": "2809172",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1223,10 +1589,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2809172-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2809284-skoda-skoda.json",
       "eea_record_id": "2809284",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1249,10 +1623,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2809284-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2809614-skoda-skoda.json",
       "eea_record_id": "2809614",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1275,10 +1657,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2809614-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2810142-skoda-skoda.json",
       "eea_record_id": "2810142",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1301,10 +1691,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2810142-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2810545-skoda-skoda.json",
       "eea_record_id": "2810545",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1327,10 +1725,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2810545-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2810650-skoda-skoda.json",
       "eea_record_id": "2810650",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1353,10 +1759,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2810650-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2810936-skoda-skoda.json",
       "eea_record_id": "2810936",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1379,10 +1793,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2810936-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2811328-skoda-skoda.json",
       "eea_record_id": "2811328",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1405,10 +1827,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2811328-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2811334-skoda-skoda.json",
       "eea_record_id": "2811334",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1431,10 +1861,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2811334-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2811754-skoda-skoda.json",
       "eea_record_id": "2811754",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1457,10 +1895,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2811754-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2811761-skoda-skoda.json",
       "eea_record_id": "2811761",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1483,10 +1929,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2811761-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2812443-skoda-skoda.json",
       "eea_record_id": "2812443",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1509,10 +1963,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2812443-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2812728-skoda-skoda.json",
       "eea_record_id": "2812728",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1535,10 +1997,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2812728-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2812729-skoda-skoda.json",
       "eea_record_id": "2812729",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1561,10 +2031,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2812729-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2813008-skoda-skoda.json",
       "eea_record_id": "2813008",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1587,10 +2065,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2813008-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2813013-skoda-skoda.json",
       "eea_record_id": "2813013",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1613,10 +2099,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2813013-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2814837-skoda-skoda.json",
       "eea_record_id": "2814837",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1639,10 +2133,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2814837-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2814944-skoda-skoda.json",
       "eea_record_id": "2814944",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1665,10 +2167,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2814944-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2815341-skoda-skoda.json",
       "eea_record_id": "2815341",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1691,10 +2201,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2815341-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2816327-skoda-skoda.json",
       "eea_record_id": "2816327",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1717,10 +2235,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2816327-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2816466-skoda-skoda.json",
       "eea_record_id": "2816466",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1743,10 +2269,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2816466-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2817152-skoda-skoda.json",
       "eea_record_id": "2817152",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1769,10 +2303,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2817152-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2817594-skoda-skoda.json",
       "eea_record_id": "2817594",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1795,10 +2337,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2817594-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2817814-skoda-skoda.json",
       "eea_record_id": "2817814",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1821,10 +2371,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2817814-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2818146-skoda-skoda.json",
       "eea_record_id": "2818146",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1847,10 +2405,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2818146-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2818258-skoda-skoda.json",
       "eea_record_id": "2818258",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1873,10 +2439,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2818258-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2818411-skoda-skoda.json",
       "eea_record_id": "2818411",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1899,10 +2473,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2818411-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2818689-skoda-skoda.json",
       "eea_record_id": "2818689",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1925,10 +2507,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2818689-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2819515-skoda-skoda.json",
       "eea_record_id": "2819515",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1951,10 +2541,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2819515-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2819672-skoda-skoda.json",
       "eea_record_id": "2819672",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -1977,10 +2575,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2819672-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2819788-skoda-skoda.json",
       "eea_record_id": "2819788",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2003,10 +2609,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2819788-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2819793-skoda-skoda.json",
       "eea_record_id": "2819793",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2029,10 +2643,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2819793-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2820131-skoda-skoda.json",
       "eea_record_id": "2820131",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2055,10 +2677,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2820131-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2820780-skoda-skoda.json",
       "eea_record_id": "2820780",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2081,10 +2711,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2820780-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2821549-skoda-skoda.json",
       "eea_record_id": "2821549",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2107,10 +2745,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2821549-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2821553-skoda-skoda.json",
       "eea_record_id": "2821553",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2133,10 +2779,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2821553-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2821825-skoda-skoda.json",
       "eea_record_id": "2821825",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2159,10 +2813,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2821825-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2849190-skoda-skoda.json",
       "eea_record_id": "2849190",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2185,10 +2847,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2849190-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2849698-skoda-skoda.json",
       "eea_record_id": "2849698",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2211,10 +2881,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2849698-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2849852-skoda-skoda.json",
       "eea_record_id": "2849852",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2237,10 +2915,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2849852-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2851891-skoda-skoda.json",
       "eea_record_id": "2851891",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2263,10 +2949,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2851891-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2852489-skoda-skoda.json",
       "eea_record_id": "2852489",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2289,10 +2983,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2852489-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2852977-skoda-skoda.json",
       "eea_record_id": "2852977",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2315,10 +3017,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2852977-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2853929-skoda-skoda.json",
       "eea_record_id": "2853929",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2341,10 +3051,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2853929-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2854050-skoda-skoda.json",
       "eea_record_id": "2854050",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2367,10 +3085,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2854050-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2854698-skoda-skoda.json",
       "eea_record_id": "2854698",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2393,10 +3119,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2854698-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2855239-skoda-skoda.json",
       "eea_record_id": "2855239",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2419,10 +3153,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2855239-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2855905-skoda-skoda.json",
       "eea_record_id": "2855905",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2445,10 +3187,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2855905-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2855909-skoda-skoda.json",
       "eea_record_id": "2855909",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2471,10 +3221,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2855909-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2856198-skoda-skoda.json",
       "eea_record_id": "2856198",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2497,10 +3255,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2856198-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2857644-skoda-skoda.json",
       "eea_record_id": "2857644",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2523,10 +3289,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2857644-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2857892-skoda-skoda.json",
       "eea_record_id": "2857892",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2549,10 +3323,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2857892-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2858564-skoda-skoda.json",
       "eea_record_id": "2858564",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2575,10 +3357,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2858564-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2859340-skoda-skoda.json",
       "eea_record_id": "2859340",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2601,10 +3391,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2859340-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2859346-skoda-skoda.json",
       "eea_record_id": "2859346",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2627,10 +3425,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2859346-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2859538-skoda-skoda.json",
       "eea_record_id": "2859538",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2653,10 +3459,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2859538-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2865044-skoda-skoda.json",
       "eea_record_id": "2865044",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2679,10 +3493,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2865044-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2865578-skoda-skoda.json",
       "eea_record_id": "2865578",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2705,10 +3527,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2865578-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2866226-skoda-skoda.json",
       "eea_record_id": "2866226",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2731,10 +3561,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2866226-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2868174-skoda-skoda.json",
       "eea_record_id": "2868174",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2757,10 +3595,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2868174-skoda-skoda"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2887803-nissan-nissan.json",
       "eea_record_id": "2887803",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2783,10 +3629,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2887803-nissan-nissan"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2887804-nissan-nissan.json",
       "eea_record_id": "2887804",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2809,10 +3663,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2887804-nissan-nissan"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2887805-nissan-nissan.json",
       "eea_record_id": "2887805",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2835,10 +3697,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2887805-nissan-nissan"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2887806-nissan-nissan.json",
       "eea_record_id": "2887806",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2861,10 +3731,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2887806-nissan-nissan"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2887807-nissan-nissan.json",
       "eea_record_id": "2887807",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2887,10 +3765,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2887807-nissan-nissan"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2888953-nissan-nissan.json",
       "eea_record_id": "2888953",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2913,10 +3799,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2888953-nissan-nissan"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2888954-nissan-nissan.json",
       "eea_record_id": "2888954",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2939,10 +3833,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2888954-nissan-nissan"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2888955-nissan-nissan.json",
       "eea_record_id": "2888955",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2965,10 +3867,18 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2888955-nissan-nissan"
     },
     {
-      "action": "replace_dimensions",
+      "action": "replace_dimensions_and_recompute_derived",
       "catalog_path": "catalog/variants/eea-2888956-nissan-nissan.json",
       "eea_record_id": "2888956",
       "invariant": "dimensions.max_permissible_mass_kg >= dimensions.own_weight_kg",
@@ -2991,6 +3901,14 @@
         "dimensions.test_mass_kg": "Mt"
       },
       "source_id": "eea-co2-mrv",
+      "stale_derived_fields": {
+        "gate": {
+          "findings": [],
+          "passed": true
+        },
+        "tco_ready": false
+      },
+      "stale_gate_passed": true,
       "variant_id": "eea-2888956-nissan-nissan"
     }
   ],
@@ -3009,7 +3927,8 @@
     "catalog_variants_scanned": 120,
     "invariant_violations": 114,
     "records_in_proposal": 114,
-    "records_with_eea_row_id": 114
+    "records_with_eea_row_id": 114,
+    "records_with_stale_gate_passed": 114
   },
   "work_order": "CA-QWEN-EEA-MASS-20261130"
 }
