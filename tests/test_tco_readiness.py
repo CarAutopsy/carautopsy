@@ -113,9 +113,12 @@ class TcoReadinessTests(unittest.TestCase):
         from tco_engine import load_country_config
         taxes, _, _ = load_country_config(ROOT)
         record = vehicle()
-        record["registration"]["first_registration_date"] = "2028-01-01"
+        # 2030 has no ICE rule in the pack; 2028 has both (VersStG § 6 table, CA-ATTAX-E).
+        record["registration"]["first_registration_date"] = "2030-01-01"
         self.assertTrue(any("Motor-tax ICE rules unavailable" in issue
                             for issue in validate_variant_readiness(record, taxes)))
+        record["registration"]["first_registration_date"] = "2028-01-01"
+        self.assertEqual(validate_variant_readiness(record, taxes), [])
         record["identity"]["powertrain"] = "phev"
         record["emissions"]["co2_wltp_weighted_combined_gpkm"] = 30
         self.assertEqual(validate_variant_readiness(record, taxes), [])
