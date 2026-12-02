@@ -17,6 +17,14 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 - [OWNER_DECISION] Hive/OEM retrieval remains OFF: `approved-source-hosts.json` is empty, `VERIFIED_RETRIEVAL_AVAILABLE = False`, and `HIVE_RESEARCH_PAUSED` is active. No paid provider call or research dispatch is authorized by this reconciliation.
 - [STATIC_READ] TCO figures are withheld: `apps/web/public/data/autopsies.json` envelope is engine `0.4.0`, country pack `AT@1.0.0`, generated `2026-11-10T08:52:24.474152+00:00`, while `tco-contract.json` requires engine `0.5.0` and max artifact age 7 days.
 
+### Carried over from the retired status documents (D4, 2026-12-02)
+
+These rules were stated only in `CURRENT_STATE.md` / `NEXT_ACTIONS.md`, which are now retired. They remain binding.
+
+- [OWNER_DECISION] The vehicle queue and the failed-candidate ledger remain quarantined. Do not dispatch, automatically retry or promote queued or failed records, and do not treat them as verified data.
+- [OWNER_DECISION] Do not change the contract, engine data, catalog, country packs, gates or the approved-host manifest to force the published artifact to match `tco-contract.json`.
+- [STATIC_READ] Known data defect: the EEA bulk mapping in `scripts/validate_bulk_source.py` stores `m (kg)` as `max_permissible_mass_kg` and `Mt` as `own_weight_kg`. 114 of 120 catalog records have `max_permissible_mass_kg < own_weight_kg` (work order CA-QWEN-EEA-MASS-20261130).
+
 ## Austrian tax-pack critical path (two published vehicles)
 
 [OWNER_DECISION] Scope is limited to the two published vehicles `tesla.model-3.highland.rwd-60` and `vw.tiguan.2026.tdi-150`. Ordered sequence:
