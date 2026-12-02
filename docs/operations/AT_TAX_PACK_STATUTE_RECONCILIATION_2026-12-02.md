@@ -42,7 +42,7 @@ This worksheet checks the draft pack against official law text that is **already
 
 Rows 2025–2029 equal the pack exactly. The test checks every field, and changing one pack value makes it fail.
 
-**Owner decision needed (E01/E02a).** The evidence requests ask for each year's value to be "explicitly stated". The statute states the rule; each year's number follows by arithmetic from that rule. Accepting this derivation, which the test performs mechanically, closes E01/E02a without another source. A BMF page or tax-adviser attestation stays optional.
+**Owner decision (E01/E02a): ACCEPTED 2026-12-02.** The owner answered "Yes, accept it" in chat. The request originally read: The evidence requests ask for each year's value to be "explicitly stated". The statute states the rule; each year's number follows by arithmetic from that rule. Accepting this derivation, which the test performs mechanically, closes E01/E02a without another source. A BMF page or tax-adviser attestation stays optional.
 
 Not modelled by the engine, and not needed for the two scoped vehicles if registration and delivery fall in the same year: § 6 Abs. 7 lets a car keep the previous year's values when an irrevocable written purchase contract was signed before 1 December and delivery happens before 1 April of the following year.
 
