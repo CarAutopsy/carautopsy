@@ -1,7 +1,7 @@
 # A29 — GOLD Six-Vehicle Per-Market Readiness Matrix (`AT` & `DE`)
 
 **Work Order:** `CarAutopsy/carautopsy#212` | **Evaluated:** `2026-12-03` | **Gate `VERIFIED_RETRIEVAL_AVAILABLE`:** `False`
-**GOLD Manifest Binding (#243):** `PENDING_PR_243_MERGE` (`expected_sha256=ef8f60e6c703...`) | **AT Tax Pack:** `1.2.0-draft` (`draft`) | **DE Tax Pack:** `MISSING_ON_MAIN`
+**GOLD Manifest Binding (#243):** `PENDING_PR_243_MERGE` (`expected_sha256=b10be17f31e9...`) | **AT Tax Pack:** `1.2.0-draft` (`draft`) | **DE Tax Pack:** `MISSING_ON_MAIN`
 
 | Variant ID | Mkt | Snapshot Claim (Tech/Price/Tax) | Dynamic Verified (Tech/Price/Tax) | Stale | Publication | Primary Blockers |
 |---|---|---|---|---|---|---|

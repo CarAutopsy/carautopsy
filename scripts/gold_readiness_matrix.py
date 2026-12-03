@@ -33,7 +33,7 @@ DEFAULT_JSON_OUT = ROOT / "docs" / "evidence" / "autobahn-gold" / "gold-readines
 DEFAULT_MD_OUT = ROOT / "docs" / "evidence" / "autobahn-gold" / "GOLD_READINESS_MATRIX.md"
 GOLD_MANIFEST_REL = Path("docs") / "evidence" / "autobahn-gold" / "gold-source-hunt-manifest.json"
 GOLD_MANIFEST_PR = "#243"
-EXPECTED_GOLD_MANIFEST_SHA256 = "ef8f60e6c703454f95bf4ed335e0beb29b2f02fc8d241bc0dd4537a80a0e3472"
+EXPECTED_GOLD_MANIFEST_SHA256 = "b10be17f31e967de784361eb650eca1280e34e62782a58e212ccd4cbd6cdd0c7"
 
 SNAPSHOT_CLAIMED_STATUSES = frozenset({"READY", "PARTIAL", "BLOCKED"})
 DYNAMIC_STATUSES = frozenset({
@@ -178,6 +178,12 @@ def _parse_iso_date(value: Any, label: str) -> datetime.date:
         raise ReadinessMatrixError(f"{label}: impossible calendar date '{text}'") from exc
 
 
+def _canonical_text_sha256(path: Path) -> str:
+    """Compute platform-independent UTF-8/LF SHA-256 (immune to Git autocrlf)."""
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
+
+
 def _inspect_manifest_binding(manifest_path: Path) -> dict[str, Any]:
     if not manifest_path.is_file():
         return {
@@ -189,7 +195,7 @@ def _inspect_manifest_binding(manifest_path: Path) -> dict[str, Any]:
             "digest_matches": False,
             "binding_status": "PENDING_PR_243_MERGE",
         }
-    actual = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+    actual = _canonical_text_sha256(manifest_path)
     matches = actual == EXPECTED_GOLD_MANIFEST_SHA256
     return {
         "source_pr": GOLD_MANIFEST_PR,
@@ -215,7 +221,7 @@ def _inspect_tax_packs(root: Path) -> dict[str, dict[str, Any]]:
                 "sha256": None,
             }
             continue
-        raw = p.read_bytes()
+        raw = p.read_bytes().replace(b"\r\n", b"\n")
         text = raw.decode("utf-8", errors="replace")
         ver_match = re.search(r'^version:\s*["\']?([^"\'\r\n#]+)', text, flags=re.MULTILINE)
         status_match = re.search(r'^status:\s*["\']?([^"\'\r\n#]+)', text, flags=re.MULTILINE)
@@ -415,8 +421,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     matrix = build_readiness_matrix(evaluation_date=args.evaluation_date)
     args.json_out.parent.mkdir(parents=True, exist_ok=True)
-    args.json_out.write_text(json.dumps(matrix, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    args.md_out.write_text(render_markdown(matrix), encoding="utf-8")
+    with args.json_out.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(matrix, indent=2, ensure_ascii=False) + "\n")
+    with args.md_out.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(render_markdown(matrix))
     print(f"gold_readiness_matrix: rows={matrix['row_count']} out={args.json_out}")
     return 0
 
