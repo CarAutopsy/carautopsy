@@ -30,6 +30,23 @@ class CoverageManifestTests(unittest.TestCase):
         self.assertEqual(build_manifest(now=NOW)["targets"],
                          {"model_families": 100, "distinct_configurations": 1000})
 
+    def test_ranking_tiers_and_dynamic_mass_gate_counters(self):
+        manifest = build_manifest(now=NOW)
+        ranking = manifest["ranking"]
+        self.assertEqual(ranking["ranking_status"],
+                         "provisional_until_eea_2024_final_aggregation")
+        self.assertEqual(ranking["priority_families_defined"], 25)
+        self.assertEqual(ranking["priority_families_covered"], 5)
+        self.assertEqual(ranking["unranked_slots_remaining"], 75)
+        self.assertEqual(ranking["configs_to_target_gap"], 888)
+        # Dynamic counters reflect the post-A08 catalog, not historical 114s.
+        self.assertEqual(ranking["gate_passed_count"], 0)
+        self.assertEqual(ranking["stale_inverted_mass_count"], 0)
+        fields = {row["field"] for row in ranking["missing_field_breakdown"]}
+        self.assertIn("performance.power_w", fields)
+        self.assertIn("offers.list_price_minor", fields)
+        self.assertEqual(len(manifest["priority_families"]), 25)
+
     def test_manifest_is_deterministic_and_lists_gaps(self):
         first = build_manifest(now=NOW)
         second = build_manifest(now=NOW)

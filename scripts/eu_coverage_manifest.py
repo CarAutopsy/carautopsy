@@ -27,7 +27,21 @@ TARGET_FAMILIES = 100
 TARGET_CONFIGURATIONS = 1000
 DEFAULT_NOW = "2026-12-03T00:00:00Z"
 DEFAULT_OUT = ROOT / "docs" / "data-sources" / "eu-coverage-manifest.json"
+PRIORITY_MANIFEST = ROOT / "data" / "autobahn" / "eu_top100_manifest.json"
 VERIFIED_CONFIDENCE = {"official", "high", "medium"}
+
+
+def _load_priority_manifest() -> dict[str, Any]:
+    document = json.loads(PRIORITY_MANIFEST.read_text(encoding="utf-8"))
+    families = document.get("priority_families")
+    if (document.get("target_families") != TARGET_FAMILIES
+            or document.get("target_configurations") != TARGET_CONFIGURATIONS):
+        raise ValueError("priority manifest targets disagree with the coverage contract")
+    if not isinstance(families, list) or len(families) != 25:
+        raise ValueError("priority manifest must define exactly 25 Tier-1 families")
+    if document.get("unranked_slots_remaining") != 75:
+        raise ValueError("priority manifest must leave exactly 75 unranked slots")
+    return document
 
 
 def _record_verified_price(record: dict[str, Any]) -> bool:
@@ -66,6 +80,9 @@ def build_manifest(*, catalog_dir: Path = ROOT / "catalog" / "variants",
     verified_spec_ids: set[str] = set()
     verified_price_ids: set[str] = set()
     tco_ready_ids: set[str] = set()
+    missing_breakdown: Counter = Counter()
+    gate_passed_count = 0
+    stale_inverted_mass_count = 0
     raw_eea = 0
     for variant_id, details in report["variants"].items():
         identity = details["identity"]
@@ -83,7 +100,17 @@ def build_manifest(*, catalog_dir: Path = ROOT / "catalog" / "variants",
         if any((source or {}).get("source_id") == "eea-co2-mrv"
                for source in (record.get("provenance") or {}).get("sources", [])):
             raw_eea += 1
-        family["missing_fields"].update(details["coverage"].get("critical_missing_fields", []))
+        missing = details["coverage"].get("critical_missing_fields", [])
+        family["missing_fields"].update(missing)
+        missing_breakdown.update(missing)
+        if (record.get("gate") or {}).get("passed") is True:
+            gate_passed_count += 1
+        dimensions = record.get("dimensions") or {}
+        maximum = dimensions.get("max_permissible_mass_kg")
+        own = dimensions.get("own_weight_kg")
+        if (isinstance(maximum, (int, float)) and isinstance(own, (int, float))
+                and float(own) > float(maximum)):
+            stale_inverted_mass_count += 1
         if _record_verified_spec(record, details["coverage"], details["confidence"]):
             verified_spec_ids.add(variant_id)
             family["verified_specifications"] += 1
@@ -125,6 +152,24 @@ def build_manifest(*, catalog_dir: Path = ROOT / "catalog" / "variants",
     families_out.sort(key=lambda row: (row["gap_priority"], -len(row["missing_fields"]),
                                        row["make"], row["model"]))
 
+    priority = _load_priority_manifest()
+    catalog_families = {(row["make"], row["model"]) for row in families_out}
+    priority_out = []
+    for item in priority["priority_families"]:
+        make_slug = catalog_quality.slugify(item.get("make"))
+        model_slug = catalog_quality.slugify(item.get("model"))
+        covered = (make_slug, model_slug) in catalog_families
+        priority_out.append({
+            "family_id": item.get("family_id"),
+            "make": item.get("make"),
+            "model": item.get("model"),
+            "covered": covered,
+            "canonical_configurations": next(
+                (row["canonical_configurations"] for row in families_out
+                 if (row["make"], row["model"]) == (make_slug, model_slug)), 0),
+        })
+    priority_covered = sum(1 for item in priority_out if item["covered"])
+
     manifest = {
         "schema_version": 1,
         "artifact": "eu-vehicle-coverage-manifest",
@@ -146,6 +191,20 @@ def build_manifest(*, catalog_dir: Path = ROOT / "catalog" / "variants",
             "family_target_met": len(families) >= TARGET_FAMILIES,
             "configuration_target_met": len(configuration_ids) >= TARGET_CONFIGURATIONS,
         },
+        "ranking": {
+            "ranking_status": priority.get("ranking_status"),
+            "priority_families_defined": len(priority_out),
+            "priority_families_covered": priority_covered,
+            "unranked_slots_remaining": priority.get("unranked_slots_remaining"),
+            "configs_to_target_gap": max(0, TARGET_CONFIGURATIONS - len(configuration_ids)),
+            "gate_passed_count": gate_passed_count,
+            "stale_inverted_mass_count": stale_inverted_mass_count,
+            "missing_field_breakdown": [
+                {"field": field, "count": count}
+                for field, count in missing_breakdown.most_common()
+            ],
+        },
+        "priority_families": priority_out,
         "families": families_out,
         "gaps": [row for row in families_out if row["gap_priority"] in {"P1", "P2"}],
         "notes": [
