@@ -24,7 +24,7 @@
     "electric_motor_continuous_power_w": 208000
   },
   "energy": {
-    "battery_usable_wh": 60000000,
+    "battery_usable_wh": 60000,
     "dc_peak_w": 110000,
     "consumption_wh_km": {"wltp_combined": 150, "real_world": 145},
     "range_m": {"wltp": 450000, "real_world": 440000}

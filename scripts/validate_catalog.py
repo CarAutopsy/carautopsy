@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
-from typing import Iterable
+from typing import Any, Iterable
 
 from jsonschema import Draft7Validator
 from jsonschema.exceptions import SchemaError
@@ -14,6 +15,39 @@ from jsonschema.exceptions import SchemaError
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SCHEMA = ROOT / "schemas" / "vehicle-variant.schema.json"
 DEFAULT_CATALOG = ROOT / "catalog" / "variants"
+MIN_PASSENGER_EV_BATTERY_WH = 500
+MAX_PASSENGER_EV_BATTERY_WH = 300_000
+
+
+def _validate_battery_capacities(record: dict[str, Any], path: Path) -> list[str]:
+    """Reject implausible or inverted traction battery capacities expressed in Wh."""
+    energy = record.get("energy")
+    if not isinstance(energy, dict):
+        return []
+    errors: list[str] = []
+    parsed: dict[str, float] = {}
+    for field in ("battery_usable_wh", "battery_gross_wh"):
+        value = energy.get(field)
+        if value is None:
+            continue
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            errors.append(f"{path}: energy.{field}: must be a finite numeric value in Wh")
+            continue
+        if value < MIN_PASSENGER_EV_BATTERY_WH or value > MAX_PASSENGER_EV_BATTERY_WH:
+            errors.append(
+                f"{path}: energy.{field}: implausible battery capacity {value} Wh "
+                f"(expected {MIN_PASSENGER_EV_BATTERY_WH}..{MAX_PASSENGER_EV_BATTERY_WH} Wh)"
+            )
+            continue
+        parsed[field] = float(value)
+    usable = parsed.get("battery_usable_wh")
+    gross = parsed.get("battery_gross_wh")
+    if usable is not None and gross is not None and usable > gross:
+        errors.append(
+            f"{path}: energy.battery_usable_wh ({usable} Wh) exceeds "
+            f"energy.battery_gross_wh ({gross} Wh)"
+        )
+    return errors
 
 
 def validate_catalog(
@@ -53,6 +87,8 @@ def validate_catalog(
         for error in sorted(validator.iter_errors(record), key=lambda item: list(map(str, item.path))):
             location = ".".join(str(part) for part in error.absolute_path) or "<root>"
             errors.append(f"{path}: {location}: {error.message}")
+
+        errors.extend(_validate_battery_capacities(record, path))
 
         variant_id = record.get("variant_id")
         if isinstance(variant_id, str) and variant_id:
