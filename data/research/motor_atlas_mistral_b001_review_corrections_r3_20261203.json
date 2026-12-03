@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "task": "MOTOR-ATLAS-MISTRAL-B001",
+  "category": "research_review_corrections",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "title": "B001 review corrections addendum round 3 (GPT static exact-head re-review on PR #234, head 90fe2fe, 2026-12-03T17:15:24Z)",
+  "reviewed_artifact": {
+    "file": "data/research/motor_atlas_mistral_b001_20261203.json",
+    "review_head_sha": "90fe2fe7815f11d9d6b0ab2cb145e9c31b916106",
+    "review_blob_sha": "3f582f4b5064a7c2d63a206ef356832493bdf116",
+    "raw_file_policy": "IMMUTABLE - original research file unchanged by this addendum; all corrections documented here."
+  },
+  "retrieved_at": "2026-12-03",
+  "all_records_remain": "UNVERIFIED",
+  "corrections": [
+    {
+      "correction_id": "B001-C07-R3",
+      "record_ids": [
+        "__dataset__"
+      ],
+      "topic": "count correction to C03-R2 (documented prices across the full dataset)",
+      "review_point": "GPT re-review (17:15Z): 'C03-R2 says five documented prices plus sixth null although B001 has ten records and nine non-null price observations'.",
+      "finding": "C03-R2 was worded from the six-record hybrid re-verification subset ('all five documented prices match... the sixth record null') and could be read as a dataset-level count. The full-dataset counts are: 10 records, 9 documented non-null price observations (all re-read from their own model/market documents on 2026-12-03 and matching), 1 null price (sandero-stepway-de-hybrid-155-extreme, still open under C06/C04-R2). AT prices are 'ab' starting prices (zzgl. Auslieferungspauschale); DE prices are exact list prices.",
+      "action": "COUNT_CORRECTED; NO_VALUE_CHANGE.",
+      "classification_change": "C03-R2 applicability statement corrected: 9 of 10 records carry re-verified documented prices, 1 remains null."
+    },
+    {
+      "correction_id": "B001-C08-R3",
+      "record_ids": [
+        "__dataset__",
+        "duster-de-hybrid-155-journey"
+      ],
+      "topic": "applicability correction to C06-R2 (mass definitions)",
+      "review_point": "GPT re-review (17:15Z): 'C06-R2 says all ten have explicit mass definitions despite missing DE Duster mass/definition'.",
+      "finding": "C06-R2's first sentence ('All ten B001 records carry explicit norm-referenced mass definitions') is wrong for one record. Verified against the raw file: 9 of 10 records carry an explicit norm-referenced curb-mass definition with a numeric value. duster-de-hybrid-155-journey has BOTH curb_weight_kg = null AND curb_weight_definition = null (the DE document extraction did not yield a usable mass), and jogger-at-tce-110-expression-7-sitzer carries a definition but a null numeric curb mass. C06-R2's general null rule (ambiguous or absent definition -> null in A11) is unchanged.",
+      "action": "APPLICABILITY_CORRECTED; NO_VALUE_CHANGE; missing DE Duster mass stays null.",
+      "classification_change": "C06-R2 applicability: 9 of 10 records eligible for numeric A11 curb-mass mapping; duster-de-hybrid-155-journey maps to null on both counts."
+    },
+    {
+      "correction_id": "B001-C09-R3",
+      "record_ids": [
+        "__dataset__"
+      ],
+      "topic": "evidence reporting status: author-reported, not independently verified",
+      "review_point": "GPT re-review (17:15Z): 'Report per-record hybrid evidence as author-reported, not independently verified.'",
+      "finding": "All per-record hybrid system-output bindings (B001-C01-R2), price re-reads (B001-C03-R2 as corrected by C07-R3) and mass definitions were extracted by the research author (Mistral) from the cited manufacturer documents and are AUTHOR-REPORTED. No independent third party has re-fetched or verified them; the 'Source documents and reported digest not independently verified' reservation in the re-review is accepted. Record status remains UNVERIFIED; review_required remains an intake-workflow state, not evidence verification and not a licence permission.",
+      "action": "EVIDENCE_STATUS_DOCUMENTED; NO_VALUE_CHANGE.",
+      "classification_change": "All B001 evidence entries are labeled author-reported (provenance.confidence_tier unchanged); independent verification is a precondition for any future review_status upgrade, not satisfied by this addendum."
+    }
+  ],
+  "candidate_identity_links": {
+    "summary": "1 candidate cross-market technical identity within B001, kept separate until verified.",
+    "policy": "Matching trim/powertrain labels across markets are NOT proof of identity equivalence. B001-LINK-01 (AT/DE Sandero Stepway Extreme Hybrid 155) is relabeled a CANDIDATE cross-market identity link pending authorized evidence-based verification; the records stay unmerged with separate prices, documents and provenance."
+  },
+  "intake_policy_note": "Research-only; no catalog writes, no NEXUS transfer, no activation, no publication, no automatic merge. All 10 records remain UNVERIFIED and RESEARCH_ONLY. This addendum corrects counts and applicability statements of the round-2 addendum (C07-R3, C08-R3) and labels all evidence author-reported (C09-R3); raw research file byte-identical. Licence gate unchanged: OEM price-list terms match no licence enum value, so no schema-conformant A11 conversion is emitted."
+}
