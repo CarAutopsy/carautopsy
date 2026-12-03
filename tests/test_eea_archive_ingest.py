@@ -132,10 +132,14 @@ class EeaArchiveIngestTests(unittest.TestCase):
         tsv.write_bytes(text.encode(encoding))
         archive_sha = hashlib.sha256(archive.read_bytes()).hexdigest()
         tsv_sha = hashlib.sha256(tsv.read_bytes()).hexdigest()
-        receipt = self.tmp / "receipt.txt"
-        receipt.write_text(
-            f"archive {archive_sha}\nextracted {tsv_sha}\nsnapshot {snapshot}\n",
-            encoding="utf-8")
+        receipt = self.tmp / "receipt.json"
+        receipt.write_text(json.dumps({
+            "archive_sha256": archive_sha,
+            "extracted_sha256": tsv_sha,
+            "snapshot_id": snapshot,
+            "tool": "zipfile-deflate64",
+            "version": "0.2.0",
+        }), encoding="utf-8")
         manifest = {
             "schema_version": 1,
             "snapshot_id": snapshot,
@@ -144,7 +148,7 @@ class EeaArchiveIngestTests(unittest.TestCase):
             "extracted": {"path": "eea.tsv", "sha256": tsv_sha,
                           "size_bytes": tsv.stat().st_size},
             "extraction": {"tool": "zipfile-deflate64", "version": "0.2.0",
-                           "receipt_path": "receipt.txt",
+                           "receipt_path": "receipt.json",
                            "receipt_sha256": hashlib.sha256(receipt.read_bytes()).hexdigest()},
         }
         path = self.tmp / "manifest.json"
@@ -156,6 +160,10 @@ class EeaArchiveIngestTests(unittest.TestCase):
         self.assertEqual(report["counts"]["final"], 1)
         self.assertEqual(report["archive"]["mode"], "staged_tsv")
         self.assertEqual(report["archive"]["extraction_tool"], "zipfile-deflate64")
+        self.assertEqual(report["archive"]["digest_consistency"], "MATCH")
+        self.assertFalse(report["archive"]["extraction_provenance_verified"])
+        self.assertEqual(report["archive"]["real_format_verification"],
+                         "UNRESOLVED_2024_2025")
 
     def test_staged_utf16le_tsv_is_accepted(self):
         report = self._run_staged(self._staged("utf-16-le"))
@@ -169,7 +177,35 @@ class EeaArchiveIngestTests(unittest.TestCase):
         with self.assertRaises(Exception):
             self._run_staged(manifest_path)
         manifest_path = self._staged("utf-8")
-        (self.tmp / "receipt.txt").write_text("unbound receipt\n", encoding="utf-8")
+        receipt = self.tmp / "receipt.json"
+        receipt.write_text(json.dumps({
+            "archive_sha256": "0" * 64,
+            "extracted_sha256": "0" * 64,
+            "snapshot_id": "TEST-EEA-2025-RUN-001",
+            "tool": "zipfile-deflate64",
+            "version": "0.2.0",
+        }), encoding="utf-8")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["extraction"]["receipt_sha256"] = hashlib.sha256(
+            receipt.read_bytes()).hexdigest()
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        with self.assertRaises(Exception):
+            self._run_staged(manifest_path)
+
+    def test_duplicate_manifest_keys_and_oversized_receipt_fail_closed(self):
+        manifest_path = self._staged("utf-8")
+        raw = manifest_path.read_text(encoding="utf-8")
+        manifest_path.write_text(raw[:-1] + ', "snapshot_id": "DUP"}', encoding="utf-8")
+        with self.assertRaises(Exception):
+            self._run_staged(manifest_path)
+
+        manifest_path = self._staged("utf-8")
+        receipt = self.tmp / "receipt.json"
+        receipt.write_text("x" * (64 * 1024 + 1), encoding="utf-8")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["extraction"]["receipt_sha256"] = hashlib.sha256(
+            receipt.read_bytes()).hexdigest()
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
         with self.assertRaises(Exception):
             self._run_staged(manifest_path)
 

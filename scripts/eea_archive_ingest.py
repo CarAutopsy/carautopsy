@@ -77,6 +77,7 @@ REGISTRATION_PROXY_DOC = (
     "into per-vehicle rows or treated as a per-car count."
 )
 MAX_STAGED_MANIFEST_BYTES = 1024 * 1024
+MAX_RECEIPT_BYTES = 64 * 1024
 PROPOSALS_RELATIVE = Path("docs") / "data-sources" / "proposals"
 FIXTURE_OUTPUT_RELATIVE = Path("tests") / "fixtures" / "eea_archive" / "output"
 CONFIG_FIELDS = ("snapshot_id", "dataset_year", "source_name", "license")
@@ -851,6 +852,33 @@ def run_ingest(
     )
 
 
+def _no_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def _sha256_bounded(path: Path, limit: int) -> tuple[str, int]:
+    """Hash at most limit+1 bytes and reject oversize input before full processing."""
+    if not path.is_file():
+        raise IngestError(f"staged file is missing: {path.name}", EXIT_READ)
+    digest = hashlib.sha256()
+    count = 0
+    with path.open("rb") as handle:
+        while True:
+            chunk = handle.read(65536)
+            if not chunk:
+                break
+            count += len(chunk)
+            if count > limit:
+                raise IngestError("staged file exceeds its configured byte limit", EXIT_READ)
+            digest.update(chunk)
+    return digest.hexdigest(), count
+
+
 def _bounded_token(value: Any, field: str, *, max_length: int = 256) -> str:
     if not isinstance(value, str) or not value.strip() or len(value) > max_length:
         raise IngestError(f"staged manifest {field} is missing or invalid", EXIT_USAGE)
@@ -864,14 +892,19 @@ def _inside_root(path: Path, root: Path) -> Path:
     return resolved
 
 
-def load_staged_manifest(path: Path, root: Path) -> dict[str, Any]:
-    """Validate a dependency-free extraction manifest and every bound digest."""
+def load_staged_manifest(path: Path, root: Path,
+                         limits: AcquisitionLimits) -> dict[str, Any]:
+    """Validate bounded manifest/archive/extracted/receipt evidence before use."""
     resolved = _inside_root(path if path.is_absolute() else root / path, root)
-    if not resolved.is_file() or resolved.stat().st_size > MAX_STAGED_MANIFEST_BYTES:
+    if not resolved.is_file():
+        raise IngestError("staged manifest is missing", EXIT_USAGE)
+    with resolved.open("rb") as handle:
+        raw = handle.read(MAX_STAGED_MANIFEST_BYTES + 1)
+    if not 0 < len(raw) <= MAX_STAGED_MANIFEST_BYTES:
         raise IngestError("staged manifest is missing or oversized", EXIT_USAGE)
     try:
-        manifest = json.loads(resolved.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        manifest = json.loads(raw.decode("utf-8"), object_pairs_hook=_no_duplicate_keys)
+    except (UnicodeError, ValueError) as exc:
         raise IngestError("staged manifest is not readable JSON", EXIT_USAGE) from exc
     if not isinstance(manifest, dict) or manifest.get("schema_version") != 1:
         raise IngestError("staged manifest must be a version 1 JSON object", EXIT_USAGE)
@@ -884,10 +917,6 @@ def load_staged_manifest(path: Path, root: Path) -> dict[str, Any]:
     archive_path = _inside_root(root / _bounded_token(archive.get("path"), "archive.path"), root)
     extracted_path = _inside_root(root / _bounded_token(extracted.get("path"), "extracted.path"), root)
     receipt_path = _inside_root(root / _bounded_token(extraction.get("receipt_path"), "extraction.receipt_path"), root)
-    for label, candidate in (("archive", archive_path), ("extracted", extracted_path),
-                             ("receipt", receipt_path)):
-        if not candidate.is_file():
-            raise IngestError(f"staged {label} file is missing", EXIT_READ)
     archive_sha = _bounded_token(archive.get("sha256"), "archive.sha256", max_length=64)
     extracted_sha = _bounded_token(extracted.get("sha256"), "extracted.sha256", max_length=64)
     receipt_sha = _bounded_token(extraction.get("receipt_sha256"), "extraction.receipt_sha256", max_length=64)
@@ -901,20 +930,40 @@ def load_staged_manifest(path: Path, root: Path) -> dict[str, Any]:
         raise IngestError("staged archive size is invalid", EXIT_USAGE)
     if not isinstance(extracted_size, int) or extracted_size < 1:
         raise IngestError("staged extracted size is invalid", EXIT_USAGE)
-    if sha256_file(archive_path) != archive_sha or archive_path.stat().st_size != archive_size:
+    if archive_size > limits.max_archive_bytes:
+        raise IngestError("staged archive exceeds the archive byte limit", EXIT_READ)
+    if extracted_size > limits.max_member_uncompressed_bytes:
+        raise IngestError("staged extracted file exceeds the member byte limit", EXIT_READ)
+    actual_archive_sha, actual_archive_size = _sha256_bounded(archive_path, limits.max_archive_bytes)
+    actual_extracted_sha, actual_extracted_size = _sha256_bounded(
+        extracted_path, limits.max_member_uncompressed_bytes)
+    actual_receipt_sha, receipt_size = _sha256_bounded(receipt_path, MAX_RECEIPT_BYTES)
+    if actual_archive_sha != archive_sha or actual_archive_size != archive_size:
         raise IngestError("staged archive digest or size does not match the manifest", EXIT_READ)
-    if sha256_file(extracted_path) != extracted_sha or extracted_path.stat().st_size != extracted_size:
+    if actual_extracted_sha != extracted_sha or actual_extracted_size != extracted_size:
         raise IngestError("staged extracted digest or size does not match the manifest", EXIT_READ)
-    if sha256_file(receipt_path) != receipt_sha:
+    if actual_receipt_sha != receipt_sha:
         raise IngestError("staged extraction receipt digest does not match the manifest", EXIT_READ)
+    with receipt_path.open("rb") as handle:
+        receipt_raw = handle.read(MAX_RECEIPT_BYTES + 1)
+    if not 0 < len(receipt_raw) <= MAX_RECEIPT_BYTES:
+        raise IngestError("staged extraction receipt is missing or oversized", EXIT_READ)
     try:
-        receipt_text = receipt_path.read_text(encoding="utf-8")
-    except (OSError, UnicodeError) as exc:
-        raise IngestError("staged extraction receipt is not readable", EXIT_READ) from exc
-    if archive_sha not in receipt_text or extracted_sha not in receipt_text or snapshot_id not in receipt_text:
+        receipt = json.loads(receipt_raw.decode("utf-8"),
+                             object_pairs_hook=_no_duplicate_keys)
+    except (UnicodeError, ValueError) as exc:
+        raise IngestError("staged extraction receipt is not structured JSON", EXIT_READ) from exc
+    required = {"archive_sha256", "extracted_sha256", "snapshot_id", "tool", "version"}
+    if not isinstance(receipt, dict) or set(receipt) != required:
+        raise IngestError("staged extraction receipt fields are invalid", EXIT_READ)
+    if (receipt.get("archive_sha256") != archive_sha
+            or receipt.get("extracted_sha256") != extracted_sha
+            or receipt.get("snapshot_id") != snapshot_id):
         raise IngestError("staged extraction receipt does not bind archive, extracted file and snapshot", EXIT_READ)
     tool = _bounded_token(extraction.get("tool"), "extraction.tool", max_length=128)
     version = _bounded_token(extraction.get("version"), "extraction.version", max_length=64)
+    if receipt.get("tool") != tool or receipt.get("version") != version:
+        raise IngestError("staged extraction receipt tool/version does not match the manifest", EXIT_READ)
     return {
         "snapshot_id": snapshot_id,
         "archive_path": archive_path,
@@ -925,8 +974,11 @@ def load_staged_manifest(path: Path, root: Path) -> dict[str, Any]:
         "extracted_size": extracted_size,
         "receipt_path": receipt_path,
         "receipt_sha256": receipt_sha,
+        "receipt_size": receipt_size,
         "tool": tool,
         "version": version,
+        "digest_consistency": "MATCH",
+        "extraction_provenance_verified": False,
     }
 
 
@@ -941,11 +993,9 @@ def run_staged_ingest(
 ) -> dict[str, Any]:
     """Ingest an already-extracted TSV with bound archive/receipt evidence."""
     offline = assert_offline_plan(config)
-    evidence = load_staged_manifest(manifest_path, root)
+    evidence = load_staged_manifest(manifest_path, root, limits)
     if evidence["snapshot_id"] != config["snapshot_id"]:
         raise IngestError("staged manifest snapshot does not match the ingest config", EXIT_USAGE)
-    if evidence["archive_size"] > limits.max_archive_bytes:
-        raise ArchiveLimitError("staged archive exceeds the archive byte limit")
     destination = safe_output_dir(output_dir, root)
     report_location = safe_report_path_checked(report_path, root)
     archive_info = {
@@ -960,6 +1010,10 @@ def run_staged_ingest(
         "extraction_receipt_sha256": evidence["receipt_sha256"],
         "extraction_tool": evidence["tool"],
         "extraction_version": evidence["version"],
+        "extraction_receipt_size_bytes": evidence["receipt_size"],
+        "digest_consistency": evidence["digest_consistency"],
+        "extraction_provenance_verified": evidence["extraction_provenance_verified"],
+        "real_format_verification": "UNRESOLVED_2024_2025",
         "untracked_extraction": False,
     }
     return _build_report(
