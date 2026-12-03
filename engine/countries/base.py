@@ -65,3 +65,14 @@ class CountryAdapter(ABC):
     @abstractmethod
     def assert_publishable(self, taxes):
         """Raise unless the tax pack may back a production publication."""
+
+    def inspection_due_dates(self, vehicle, inspections, start, end):
+        """Modelled periodic-inspection due dates in ``[start, end)``.
+
+        ``start`` of ``None`` means the first-registration date. Adapters
+        without a retained inspection statute refuse instead of guessing.
+        """
+        raise ValueError(f"{self.name or self.code}: periodic-inspection schedule is not implemented")
+
+    def first_registration(self, vehicle):
+        raise ValueError(f"{self.name or self.code}: first-registration date is not implemented")

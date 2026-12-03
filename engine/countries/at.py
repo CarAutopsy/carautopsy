@@ -5,7 +5,10 @@ are identical. Rates live in ``country-packs/AT/taxes.yaml``.
 """
 from datetime import date
 
+from engine import provenance as prov
+
 from . import _statutory as s
+from ._statutory import anniversary  # noqa: F401  (re-exported for tests)
 from .base import CountryAdapter
 
 _PREFIX = "Cannot calculate Austrian tax"
@@ -21,6 +24,24 @@ def _required_number(mapping, path, label):
 
 def _first_registration_year(v):
     return s.first_registration_date(v, _PREFIX)
+
+
+#: Cost fields in ``defaults.yaml`` that must carry a provenance entry (#209).
+#: ``horizon_years_default`` and ``annual_km_default`` are scenario parameters,
+#: not cost assumptions, and are deliberately excluded.
+DEFAULTS_PROVENANCE_PATHS = (
+    "tyres.replacement_interval_km", "tyres.average_cost_eur",
+    "maintenance.bev_annual_eur", "maintenance.ice_annual_eur",
+    "insurance_proxy.bev_annual_eur", "insurance_proxy.ice_annual_eur",
+    "electricity.default_tariff_eur_kwh", "fuel.petrol_eur_l", "fuel.diesel_eur_l",
+)
+INSPECTIONS_PROVENANCE_PATHS = (
+    "rules.intervals_years", "defaults.average_cost_eur", "defaults.reinspection_cost_eur",
+)
+
+
+def _source_ids(doc):
+    return [src.get("id") for src in doc.get("sources") or [] if isinstance(src, dict)]
 
 
 def validate_config(d, i):
@@ -42,9 +63,48 @@ def validate_config(d, i):
             value = value[key]
         if value <= 0:
             raise ValueError(f"Austria TCO config must be greater than zero: {path}")
+    if not float(d["horizon_years_default"]).is_integer():
+        raise ValueError("Austria TCO config must be a whole number of years: horizon_years_default")
     cost = (i.get("defaults") or {}).get("average_cost_eur")
     if not isinstance(cost, (int, float)) or isinstance(cost, bool) or cost < 0:
         raise ValueError("Invalid or missing Austria inspection config: defaults.average_cost_eur")
+    intervals = (i.get("rules") or {}).get("intervals_years")
+    if (not isinstance(intervals, list) or not intervals
+            or any(isinstance(n, bool) or not isinstance(n, int) or n <= 0 for n in intervals)):
+        raise ValueError("Invalid or missing Austria inspection config: rules.intervals_years")
+    prov.validate_entries(d, DEFAULTS_PROVENANCE_PATHS, "Austria defaults", _source_ids(d))
+    prov.validate_entries(i, INSPECTIONS_PROVENANCE_PATHS, "Austria inspections", _source_ids(i))
+    if prov.class_of(i, "rules.intervals_years") != prov.STATUTORY:
+        raise ValueError("Austria § 57a intervals must be STATUTORY with a retained source")
+
+
+def section_57a_due_dates(first_registration, start, end, intervals_years):
+    """Modelled § 57a due dates in the half-open period ``[start, end)``.
+
+    KFG 1967 § 57a Abs. 3 Z 3 lit. a sublit. bb (M1): due three years after
+    first registration, two years after the first inspection, then yearly.
+    ``intervals_years`` comes from the pack (``[3, 2, 1, ...]``); its last
+    value repeats. Due points are anchored on first-registration anniversaries.
+
+    Half-open counting is a modelling convention that attributes each modelled
+    due date to exactly one ownership period. It is not a statement about who
+    is legally obliged to have the inspection done, or when it is actually
+    carried out (the Z 3 window runs from the start of the preceding month to
+    the end of the fourth month after the due date).
+    """
+    if start < first_registration:
+        raise ValueError("Cannot schedule § 57a inspections: ownership starts before first registration")
+    if end <= start:
+        raise ValueError("Cannot schedule § 57a inspections: empty ownership period")
+    dates, offset, k = [], 0, 0
+    while True:
+        offset += intervals_years[min(k, len(intervals_years) - 1)]
+        k += 1
+        due = anniversary(first_registration, offset)
+        if due >= end:
+            return dates
+        if due >= start:
+            dates.append(due)
 
 
 def nova(v, t):
@@ -137,3 +197,14 @@ class AustriaAdapter(CountryAdapter):
 
     def assert_publishable(self, taxes):
         assert_tax_pack_publishable(taxes)
+
+    def inspection_due_dates(self, vehicle, inspections, start, end):
+        vehicle_class = _required(vehicle, "identity.vehicle_class", "identity.vehicle_class")
+        if vehicle_class != "M1":
+            raise ValueError(f"§ 57a schedule unsupported for vehicle class {vehicle_class}")
+        _, first_date = _first_registration_year(vehicle)
+        return section_57a_due_dates(first_date, start or first_date, end,
+                                     inspections["rules"]["intervals_years"])
+
+    def first_registration(self, vehicle):
+        return _first_registration_year(vehicle)[1]
