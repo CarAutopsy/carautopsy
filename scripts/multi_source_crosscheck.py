@@ -217,6 +217,8 @@ def _validate_tolerance(value: float, name: str) -> float:
 
 
 def _valid_evidenced_source(record: dict[str, Any]) -> str | None:
+    if catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE") is not True:
+        return None
     prov = record.get("provenance")
     if not isinstance(prov, dict):
         return None
@@ -268,7 +270,7 @@ def _group_identity(record: dict[str, Any]) -> tuple[str, str | None]:
     if not market or market not in EU_WLTP_COMPATIBLE_MARKETS:
         return f"market|{norm['canonical_key']}|{norm['powertrain']}|{market or 'MISSING'}", "INCOMPATIBLE_CYCLE_OR_MARKET"
 
-    return f"{norm['canonical_key']}|{norm['powertrain']}|{cycle}", None
+    return f"{norm['canonical_key']}|{norm['powertrain']}|{cycle}|{market}", None
 
 
 def _check_field_corroboration(
@@ -334,13 +336,18 @@ def _evaluate_group(
 
     unverified = [r for r in records if _valid_evidenced_source(r) is None]
     if unverified:
+        reason = (
+            "Verified retrieval disabled (VERIFIED_RETRIEVAL_AVAILABLE=False); self-attested provenance rejected"
+            if catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE") is not True
+            else "One or more records lack verified reviewer, official evidence_class, HTTPS URL, or SHA-256 digest"
+        )
         return {
             "group_key": group_key,
             "verdict": "UNVERIFIED_SOURCE_PROVENANCE",
             "evidenced_sources": sorted({s for r in records if (s := _valid_evidenced_source(r))}),
             "record_count": len(records),
             "field_results": {},
-            "findings": ["One or more records lack source_id, URL, or SHA-256 payload digest"],
+            "findings": [reason],
         }
 
     evidenced_sources = sorted({_valid_evidenced_source(r) or "" for r in records})
@@ -438,7 +445,7 @@ def reconcile_multi_source_candidates(
         verdict_counts[row["verdict"]] = verdict_counts.get(row["verdict"], 0) + 1
 
     body: dict[str, Any] = {
-        "identity_contract": "catalog_quality.normalize_identity+powertrain+cycle",
+        "identity_contract": "catalog_quality.normalize_identity+powertrain+cycle+market",
         "tolerances": {
             "co2_tolerance_gkm": co2_tol,
             "power_tolerance_kw": power_tol,

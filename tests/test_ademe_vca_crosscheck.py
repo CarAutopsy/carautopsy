@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from jsonschema import Draft7Validator
 
@@ -76,6 +77,17 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
         for row in synth_report["comparisons"]:
             self.assertEqual(row["verdict"], "UNVERIFIED_SOURCE_PROVENANCE")
 
+        # Direct self-attested JSON (official, reviewed_by, license_verified=True, 64-hex SHA) MUST also reject
+        # at the reconciliation boundary while VERIFIED_RETRIEVAL_AVAILABLE is False
+        self_attested_a = _mark_verified_for_unit_test(ademe_res["records"][0], source_id="self-attested-a")
+        self_attested_b = _mark_verified_for_unit_test(ademe_res["records"][0], source_id="self-attested-b")
+        self_attested_a["market"] = "FR"
+        self_attested_b["market"] = "FR"
+        self.assertFalse(xcheck.catalog_quality.GATES["VERIFIED_RETRIEVAL_AVAILABLE"])
+        blocked_direct = xcheck.reconcile_multi_source_candidates([[self_attested_a], [self_attested_b]])
+        self.assertEqual(blocked_direct["comparisons"][0]["verdict"], "UNVERIFIED_SOURCE_PROVENANCE")
+        self.assertEqual(blocked_direct["comparisons"][0]["evidenced_sources"], [])
+
         # Caller-supplied verified_binding cannot elevate unverified local files
         with self.assertRaises(xcheck.OfflineAdapterError):
             ademe.parse_ademe_file(
@@ -88,65 +100,80 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
                 verified_binding={"payload_sha256": FAKE_SHA, "license_verified": True},
             )
 
-    def test_partial_vs_full_corroboration_explicit_cycle_market_and_conflicts(self) -> None:
+    def test_partial_vs_full_corroboration_market_isolation_and_conflicts(self) -> None:
         ademe_raw = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv")["records"]
         vca_raw = vca.parse_vca_file(FIXTURES / "sample_vca.csv")["records"]
 
-        ademe_ver = [_mark_verified_for_unit_test(r, source_id="ademe-official") for r in ademe_raw]
-        vca_ver = [_mark_verified_for_unit_test(r, source_id="vca-official") for r in vca_raw]
+        # Distinct markets (FR vs GB) MUST remain isolated even under VERIFIED_RETRIEVAL_AVAILABLE=True
+        with patch.dict(xcheck.catalog_quality.GATES, {"VERIFIED_RETRIEVAL_AVAILABLE": True}):
+            ademe_ver = [_mark_verified_for_unit_test(r, source_id="ademe-official") for r in ademe_raw]
+            vca_ver = [_mark_verified_for_unit_test(r, source_id="vca-official") for r in vca_raw]
 
-        # VCA lacks mass_in_running_order_kg -> 2/3 fields corroborated -> PARTIALLY_CORROBORATED (NOT AGREED)
-        partial_rep = xcheck.reconcile_multi_source_candidates([ademe_ver, vca_ver])
-        by_key = {row["group_key"]: row for row in partial_rep["comparisons"]}
-        golf = by_key["volkswagen|golf|viii|1-5-etsi-150-dsg7|2025|ice_petrol|WLTP"]
-        self.assertEqual(golf["verdict"], "PARTIALLY_CORROBORATED")
-        self.assertEqual(golf["corroborated_fields"], 2)
-        self.assertEqual(golf["field_results"]["mass_in_running_order_kg"]["status"], "MISSING_CORROBORATION")
+            iso_rep = xcheck.reconcile_multi_source_candidates([ademe_ver, vca_ver])
+            iso_by_key = {row["group_key"]: row for row in iso_rep["comparisons"]}
+            self.assertEqual(
+                iso_by_key["volkswagen|golf|viii|1-5-etsi-150-dsg7|2025|ice_petrol|WLTP|FR"]["verdict"],
+                "MISSING_CORROBORATION",
+            )
+            self.assertEqual(
+                iso_by_key["volkswagen|golf|viii|1-5-etsi-150-dsg7|2025|ice_petrol|WLTP|GB"]["verdict"],
+                "MISSING_CORROBORATION",
+            )
 
-        # When running-order mass is also verified across >=2 sources -> 3/3 -> AGREED
-        vca_with_mass = copy.deepcopy(vca_ver)
-        for rec in vca_with_mass:
-            if rec["identity"]["model"] == "Golf":
-                rec["dimensions"]["mass_in_running_order_kg"] = 1400.0
-        full_rep = xcheck.reconcile_multi_source_candidates([ademe_ver, vca_with_mass])
-        golf_full = {r["group_key"]: r for r in full_rep["comparisons"]}[
-            "volkswagen|golf|viii|1-5-etsi-150-dsg7|2025|ice_petrol|WLTP"
-        ]
-        self.assertEqual(golf_full["verdict"], "AGREED")
-        self.assertEqual(golf_full["corroborated_fields"], 3)
+            # Same-market corroboration: 2/3 fields -> PARTIALLY_CORROBORATED; 3/3 -> AGREED
+            vca_same_market = copy.deepcopy(vca_ver)
+            for rec in vca_same_market:
+                rec["market"] = "FR"
 
-        # Missing measurement_cycle or missing market MUST fail with INCOMPATIBLE_CYCLE_OR_MARKET (no WLTP default)
-        no_cycle = copy.deepcopy(vca_ver[0])
-        no_cycle["measurement_cycle"] = None
-        no_market = copy.deepcopy(vca_ver[0])
-        no_market["market"] = None
-        missing_meta = xcheck.reconcile_multi_source_candidates([[no_cycle], [no_market]])
-        for row in missing_meta["comparisons"]:
-            self.assertEqual(row["verdict"], "INCOMPATIBLE_CYCLE_OR_MARKET")
+            partial_rep = xcheck.reconcile_multi_source_candidates([ademe_ver, vca_same_market])
+            by_key = {row["group_key"]: row for row in partial_rep["comparisons"]}
+            golf = by_key["volkswagen|golf|viii|1-5-etsi-150-dsg7|2025|ice_petrol|WLTP|FR"]
+            self.assertEqual(golf["verdict"], "PARTIALLY_CORROBORATED")
+            self.assertEqual(golf["corroborated_fields"], 2)
+            self.assertEqual(golf["field_results"]["mass_in_running_order_kg"]["status"], "MISSING_CORROBORATION")
 
-        # Uncorroborated single source -> MISSING_CORROBORATION
-        octavia = by_key["skoda|octavia|iv|2-0-tdi-150-ps|2025|ice_diesel|WLTP"]
-        self.assertEqual(octavia["verdict"], "MISSING_CORROBORATION")
+            vca_with_mass = copy.deepcopy(vca_same_market)
+            for rec in vca_with_mass:
+                if rec["identity"]["model"] == "Golf":
+                    rec["dimensions"]["mass_in_running_order_kg"] = 1400.0
+            full_rep = xcheck.reconcile_multi_source_candidates([ademe_ver, vca_with_mass])
+            golf_full = {r["group_key"]: r for r in full_rep["comparisons"]}[
+                "volkswagen|golf|viii|1-5-etsi-150-dsg7|2025|ice_petrol|WLTP|FR"
+            ]
+            self.assertEqual(golf_full["verdict"], "AGREED")
+            self.assertEqual(golf_full["corroborated_fields"], 3)
 
-        # Two verified sources with zero overlapping comparable fields -> UNRESOLVED_NO_CORROBORATED_FIELDS
-        s1 = copy.deepcopy(ademe_ver[0])
-        s2 = copy.deepcopy(vca_ver[2])
-        s2["identity"] = copy.deepcopy(s1["identity"])
-        s1["emissions"] = {}
-        s1["performance"] = {}
-        s1["dimensions"] = {}
-        s2["emissions"] = {"co2_wltp_gpkm": 124.0}
-        s2["performance"] = {"power_w": 110000}
-        s2["dimensions"] = {}
-        no_field = xcheck.reconcile_multi_source_candidates([[s1], [s2]])
-        self.assertEqual(no_field["comparisons"][0]["verdict"], "UNRESOLVED_NO_CORROBORATED_FIELDS")
+            # Missing measurement_cycle or missing market MUST fail with INCOMPATIBLE_CYCLE_OR_MARKET
+            no_cycle = copy.deepcopy(vca_same_market[0])
+            no_cycle["measurement_cycle"] = None
+            no_market = copy.deepcopy(vca_same_market[0])
+            no_market["market"] = None
+            missing_meta = xcheck.reconcile_multi_source_candidates([[no_cycle], [no_market]])
+            for row in missing_meta["comparisons"]:
+                self.assertEqual(row["verdict"], "INCOMPATIBLE_CYCLE_OR_MARKET")
 
-        # Intra-source conflict detected cleanly
-        dup_a = copy.deepcopy(vca_ver[0])
-        dup_b = copy.deepcopy(vca_ver[0])
-        dup_b["emissions"]["co2_wltp_gpkm"] = 140.0
-        intra = xcheck.reconcile_multi_source_candidates([[dup_a, dup_b]])
-        self.assertEqual(intra["comparisons"][0]["verdict"], "INTRA_SOURCE_CONFLICT")
+            octavia = by_key["skoda|octavia|iv|2-0-tdi-150-ps|2025|ice_diesel|WLTP|FR"]
+            self.assertEqual(octavia["verdict"], "MISSING_CORROBORATION")
+
+            # Two verified sources with zero overlapping comparable fields -> UNRESOLVED_NO_CORROBORATED_FIELDS
+            s1 = copy.deepcopy(ademe_ver[0])
+            s2 = copy.deepcopy(vca_same_market[2])
+            s2["identity"] = copy.deepcopy(s1["identity"])
+            s1["emissions"] = {}
+            s1["performance"] = {}
+            s1["dimensions"] = {}
+            s2["emissions"] = {"co2_wltp_gpkm": 124.0}
+            s2["performance"] = {"power_w": 110000}
+            s2["dimensions"] = {}
+            no_field = xcheck.reconcile_multi_source_candidates([[s1], [s2]])
+            self.assertEqual(no_field["comparisons"][0]["verdict"], "UNRESOLVED_NO_CORROBORATED_FIELDS")
+
+            # Intra-source conflict detected cleanly
+            dup_a = copy.deepcopy(vca_same_market[0])
+            dup_b = copy.deepcopy(vca_same_market[0])
+            dup_b["emissions"]["co2_wltp_gpkm"] = 140.0
+            intra = xcheck.reconcile_multi_source_candidates([[dup_a, dup_b]])
+            self.assertEqual(intra["comparisons"][0]["verdict"], "INTRA_SOURCE_CONFLICT")
 
     def test_adversarial_no_wltp_column_tolerances_headers_size_and_overwrite(self) -> None:
         with self.assertRaises(xcheck.OfflineAdapterError):
@@ -198,12 +225,23 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
 
             a_out = tmp / "ademe.json"
             v_out = tmp / "vca.json"
+            self_att_json = tmp / "self_attested.json"
             c_out = tmp / "xcheck.json"
+            c_cli_blocked = tmp / "xcheck_blocked.json"
             ademe.main(["--input", str(FIXTURES / "sample_ademe.csv"), "--out", str(a_out)])
             vca.main(["--input", str(FIXTURES / "sample_vca.csv"), "--out", str(v_out)])
             xcheck.main(["--inputs", str(a_out), str(v_out), "--out", str(c_out)])
             rep = json.loads(c_out.read_text(encoding="utf-8"))
-            self.assertEqual(rep["identity_contract"], "catalog_quality.normalize_identity+powertrain+cycle")
+            self.assertEqual(rep["identity_contract"], "catalog_quality.normalize_identity+powertrain+cycle+market")
+
+            # Direct CLI JSON adversarial regression: self-attested JSON input cannot pass VERIFIED_RETRIEVAL_AVAILABLE=False
+            raw_a = json.loads(a_out.read_text(encoding="utf-8"))["records"][0]
+            self_a = _mark_verified_for_unit_test(raw_a, source_id="forged-a")
+            self_b = _mark_verified_for_unit_test(raw_a, source_id="forged-b")
+            self_att_json.write_text(json.dumps([self_a, self_b]), encoding="utf-8")
+            xcheck.main(["--inputs", str(self_att_json), "--out", str(c_cli_blocked)])
+            blocked_cli_rep = json.loads(c_cli_blocked.read_text(encoding="utf-8"))
+            self.assertEqual(blocked_cli_rep["comparisons"][0]["verdict"], "UNVERIFIED_SOURCE_PROVENANCE")
 
 
 if __name__ == "__main__":
