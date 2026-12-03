@@ -1,7 +1,8 @@
 """EEA fuel type/mode contract, engine capacity and plug-in hybrid CO2 (issue #226, G7).
 
 Authority: European Commission, "Guidelines on monitoring and reporting CO2
-emissions from light-duty vehicles", Version 11 (December 2019):
+emissions from light-duty vehicles", Version 11 (December 2019, reporting year
+2019; reporting year 2020 uses Version 12, section 3.2.20, with the same table):
 section 3.2.19 (fuel type and fuel mode table, pages 16-18), sections 3.2.16
 and 3.2.17 (weighted combined CO2 for OVC hybrids) and 3.2.20 plus the field
 table (engine capacity: integer, at most 4 digits).
@@ -21,6 +22,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from validate_bulk_source import (  # noqa: E402
     FUEL_CONTRACT_EVIDENCE,
+    FUEL_CONTRACT_PENDING,
     PERMITTED_FUEL_MODES,
     SUPPORTED_POWERTRAINS,
     classify_fuel,
@@ -109,6 +111,18 @@ class DatasetYearBoundaryTests(unittest.TestCase):
         self.assertEqual(sorted(FUEL_CONTRACT_EVIDENCE), [2017, 2018, 2019, 2020])
         for year in FUEL_CONTRACT_EVIDENCE:
             self.assertEqual(classify_fuel("PETROL", "M", year), ("ice_petrol", "supported"), year)
+
+    def test_2020_cites_its_own_guideline_version(self):
+        self.assertIn("Version 12", FUEL_CONTRACT_EVIDENCE[2020])
+        self.assertIn("3.2.20", FUEL_CONTRACT_EVIDENCE[2020])
+        self.assertNotIn("Version 11", FUEL_CONTRACT_EVIDENCE[2020])
+
+    def test_researched_post_2020_years_stay_locked(self):
+        self.assertEqual(sorted(FUEL_CONTRACT_PENDING), [2021, 2022, 2023, 2024, 2025])
+        self.assertFalse(set(FUEL_CONTRACT_PENDING) & set(FUEL_CONTRACT_EVIDENCE))
+        for year in FUEL_CONTRACT_PENDING:
+            for fuel, mode in (("PETROL", "M"), ("PETROL/ELECTRIC", "P"), ("ELECTRIC", "E"), ("NG", "B")):
+                self.assertEqual(classify_fuel(fuel, mode, year), (None, "unverified_year"), (year, fuel, mode))
 
     def test_other_years_are_unverified_even_for_plain_codes(self):
         for year in (2010, 2016, 2021, 2023, 2026, None, "2020", 2020.0, True):

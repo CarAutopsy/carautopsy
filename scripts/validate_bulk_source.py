@@ -52,9 +52,16 @@ COLUMNS = (
 )
 # Fuel type ("Ft") and fuel mode ("Fm") contract, from the European Commission
 # "Guidelines on monitoring and reporting CO2 emissions from light-duty
-# vehicles", Version 11 (December 2019), section 3.2.19, pages 16-18
-# (https://circabc.europa.eu/sd/a/d9cff59f-5117-48f4-9a37-07b94027110c/MS%20Guidelines%202019,
-# retrieved 2026-12-03, PDF sha256 5849a95a0f2057591d239315487e9b16c5e30116db895e512785e72e066a9763).
+# vehicles" for Member States (CIRCABC, Monitoring of CO2 emissions from cars
+# and vans > Member States), all retrieved 2026-12-03:
+#   reporting year 2019: Version 11 (December 2019), section 3.2.19, pages 16-18
+#     (https://circabc.europa.eu/sd/a/d9cff59f-5117-48f4-9a37-07b94027110c/MS%20Guidelines%202019,
+#     PDF sha256 5849a95a0f2057591d239315487e9b16c5e30116db895e512785e72e066a9763);
+#   reporting year 2020: "MS Guidelines 2020(2021)", Version 12 (December 2020),
+#     section 3.2.20 (https://circabc.europa.eu/sd/a/d344a40e-6776-4051-ba12-0ce2f07cbc7c/,
+#     PDF sha256 47168bba08496696397b38af3db451ce2d3079f212293368161f61540334c134);
+#     its Ft/Fm table is identical to Version 11.
+# See docs/data-sources/eea-fuel-codes-by-year.md for every year 2019-2025.
 # Fuel modes: M mono-fuel, B bi-fuel, F flex-fuel, E battery electric,
 # P off-vehicle-charging hybrid (plug-in), H not-off-vehicle-charging hybrid.
 # A non-plug-in hybrid keeps its single fuel type (Petrol, E85 or Diesel) with
@@ -98,13 +105,23 @@ IGNITION_BY_FUEL = {
 IGNITION_RULE = "petrol fuel types: spark ignition; diesel fuel types: compression ignition"
 # Reporting years whose Ft/Fm conventions are evidenced. Other years stay
 # "unverified_year" (no powertrain, no CO2 field) until an owner-accepted
-# source covers them; the 2024/2025 EEA statistical metadata list fuel types but
-# not the fuel-mode code list.
+# source covers them.
 FUEL_CONTRACT_EVIDENCE = {
     2017: "committed sample docs/data-sources/sample/eea_at_2017_sample.tsv (and eea_at_120.tsv)",
     2018: "committed sample docs/data-sources/sample/eea_at_2018_wltp_sample.tsv",
-    2019: "EC Guidelines v11 (December 2019), section 3.2.19",
-    2020: "EC Guidelines v11 (December 2019), section 3.2.19; section 3.2.21 sets the 2020 provisions",
+    2019: "EC MS Guidelines Version 11 (December 2019), section 3.2.19",
+    2020: "EC MS Guidelines 2020(2021) Version 12 (December 2020), section 3.2.20",
+}
+# Post-2020 reporting years are deliberately NOT enabled. The Member State
+# guidelines are retrieved and compared, but the published EEA dataset for
+# those years has not been sampled, and the Member State submission schema
+# (cars-detailed.xsd) does not restrict Fm to the guideline codes from 2020 on.
+FUEL_CONTRACT_PENDING = {
+    2021: "Version 14 (January 2022) section 3.2.19: same Ft/Fm table as 2019-2020; adds Dr (first registration date, optional); EEA dataset not sampled",
+    2022: "Version 15 (December 2022) section 3.2.19: same Ft/Fm table; Dr mandatory; EEA dataset not sampled",
+    2023: "Version 16 (November 2023) section 3.2.18: same Ft/Fm table; EEA dataset not sampled",
+    2024: "Version 17 (November 2024) section 3.2.18: Petrol-NG bi-fuel reported as Ft NG (was NG-biomethane); Ec blank for BEV and hydrogen; EEA dataset not sampled",
+    2025: "Version 18 (December 2025) section 3.2.18: same table as 2024; EEA dataset not sampled",
 }
 # Guideline field table: engine capacity "Ec" is an integer of at most 4 digits.
 MAX_ENGINE_CAPACITY_CM3 = 9999
