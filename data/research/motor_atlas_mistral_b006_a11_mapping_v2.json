@@ -1,0 +1,468 @@
+{
+  "mapping_id": "motor_atlas_mistral_b006_a11_mapping_v2",
+  "version": "2.0.0",
+  "task": "MOTOR-ATLAS-MISTRAL-B006",
+  "created": "2026-12-03",
+  "supersedes": "motor_atlas_mistral_b006_a11_mapping_v1 (1.0.0)",
+  "base_semantics": {
+    "description": "Uebernimmt die durch GPT-Reviews (PR #234/#236/#237/#238) verbindlich gemachten A11-Semantikregeln aus motor_atlas_mistral_b001_a11_mapping_v3.json (3.0.0), b002_a11_mapping_v3.json (3.0.0), b003_a11_mapping_v2.json (2.0.0), b004_a11_mapping_v1.json (1.0.0) und b005_a11_mapping_v1.json (1.0.0) und wendet sie ab dem ersten B006-Record an.",
+    "target_schema": "A11 research-intake (scripts/automotive_research_intake.py; jsonschema Draft-07, additionalProperties false; measures peak_power/curb_mass/length/price_minor; price_tier enum {verified,derived,approximate,approximate_cross_market,range,unavailable}; REVIEW_STATUSES={owner_reviewed,review_required,unverified}; dedup key make|model|generation|variant|model_year, Powertrain EXCLUDED per normalize_identity in scripts/catalog_quality.py)",
+    "licence_gate": "Die Lizenz-Begriffe der Opel-Quellen (Stellantis-Marktdokumente, OPEL Automobile GmbH) matchen KEINEN Wert des A11-Lizenz-Enums {synthetic, cc_by_4_0, owner_curated}. Gemaess der in Mapping v3 (B001/B002), v2 (B003), v1 (B004) und v1 (B005) verbindlich gemachten Regel verhindert eine nicht unterstuetzte Lizenz die schema-konforme A11-Konversion VOLLSTAENDIG. Alle 44 B006-Records bleiben ausserhalb des A11-Schemas (RESEARCH_ONLY, UNVERIFIED); kein Konversionsversuch, keine Lizenz-Erfindung.",
+    "no_stellantis_transfer": "Keine Uebertragung technischer Werte zwischen Opel, Peugeot, Citroen oder Fiat aufgrund geteilter Stellantis-Plattformen oder Engine-Badges; auch nicht zwischen Opel-Modellen (z.B. Frontera-Electric-Werte nicht auf Corsa uebertragen; Corsa/Mokka-Massen trotz abgeschnittener TECHNISCHE DATEN nicht aus Frontera ergaenzt)."
+  },
+  "evidence_reporting_status": "AUTHOR_REPORTED_NOT_INDEPENDENTLY_VERIFIED",
+  "field_mapping": [
+    {
+      "research_field": "identity.make/model/generation",
+      "a11_target": "identity.make/model/generation",
+      "rule": "Direkt uebernommen. Generation (Corsa 'F (seit 2019)', Mokka 'B (seit 2020)', Frontera 'B (seit 2024)', Astra 'L (seit 2021, Facelift 2026)', Grandland 'II (seit 2024/2025)') aus der Modellhistorie; keines der 5 Opel-Dokumente weist eine Generationsbezeichnung aus -> in der A11-Sicht als Modellhistorie-Feld gekennzeichnet, nicht als Dokumentbeleg.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "identity.trim",
+      "a11_target": "identity.variant",
+      "rule": "Trim-Labels direkt aus den Preistabellen-Spaltenkoepfen (START/EDITION/GS/YES/ULTIMATE/GSE; Astra-Dokument schreibt 'Ultimate' abweichend, so uebernommen). Trim-Unterschiede sind KEINE automatisch eigenen technischen Konfigurationen.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "identity.market",
+      "a11_target": "market observation",
+      "rule": "DE-Marktbeobachtung; nicht modellimmanent. Alle 44 Records sind Deutschland (UVP ab Werk inkl. 19% MwSt.); keine AT-Opel-Belege in B006 (siehe missing_field_report).",
+      "a11_value": "market_observation"
+    },
+    {
+      "research_field": "identity.model_year",
+      "a11_target": "identity.model_year",
+      "rule": "Kein Modelljahr in den Preislisten ausgewiesen (nur Dokumentstand 01.12.2026) -> null.",
+      "a11_value": "null"
+    },
+    {
+      "research_field": "identity.seats",
+      "a11_target": "identity.seats",
+      "rule": "Nur Frontera dokumentiert 5/7-Sitzer-Konfigurationen getrennt (7-Sitzer als Paket AN10); Records erfassen die 5-Sitzer-Serienkonfiguration mit 7-Sitzer-Hinweis in measurement_note; uebrige Modelle null.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "identity.order_code",
+      "a11_target": "identity.order_code",
+      "rule": "VIN-Codes je Preisspalte (z.B. 1GJOA5CJLKB0A0K0) als order_code uebernommen, wo im Extrakt der Spalte zugeordnet; uebrige Spalten null.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "powertrain.combustion_engine.power_*",
+      "a11_target": "measures.peak_power (ICE-Anteil, konditional)",
+      "rule": "Dokumentierte Verbrennerleistung als Komponentenbeleg; nur bei reinen ICE-Konfigurationen zugleich Systemleistung. Drehmoment/Drehzahl nur wo dokumentiert (Frontera TECHNISCHE DATEN 205 Nm/1.750); Corsa/Mokka/Astra-Drehmomente im abgeschnittenen Extrakt nicht erfasst -> null, keine Uebertragung aus Frontera.",
+      "a11_value": "component_power"
+    },
+    {
+      "research_field": "powertrain.system_power_*",
+      "a11_target": "measures.peak_power (konditional)",
+      "rule": "Ausschliesslich direkt dokumentierte Systemleistung (Preistabellenzeile und Fussnote 'Systemleistung aus Benzinmotor ... und Elektromotor ...'); nie durch Addition abgeleitet. Bei PHEV ist die dokumentierte Systemleistung kleiner als die Summe der dokumentierten Komponenten (Astra 144 vs. 110+92; Grandland 165 vs. 110+92) -> Systemwert wie dokumentiert, keine Normalisierung.",
+      "a11_value": "documented_system_power_only"
+    },
+    {
+      "research_field": "powertrain.electric_motor.power_*",
+      "a11_target": "kein eigenes A11-Feld (Komponentenbeleg)",
+      "rule": "Komponentenleistungen aus Dokument-Fussnoten (15,6 kW (21 PS) Hybrid; 92 kW (125 PS) PHEV) sind direkt dokumentiert und werden als Komponentenbeleg gefuehrt; 30-Minuten-Dauerleistung nur Frontera Electric 53 kW (77 PS) dokumentiert, sonst null.",
+      "a11_value": "component_power"
+    },
+    {
+      "research_field": "powertrain.displacement_cm3",
+      "a11_target": "engine displacement (Beobachtungsfeld)",
+      "rule": "Nur Frontera dokumentiert '1.199 ccm, 3 Zyl.'; Corsa/Mokka/Astra/Grandland-Extrakte ohne Hubraum-Ausweis -> null, keine Ableitung aus der Motorbezeichnung '1.2' (keine Rechnung). (Ersetzt die B005-AT-Preis-Entries, da B006 keine AT-Records hat.)",
+      "a11_value": "documented_or_null"
+    },
+    {
+      "research_field": "identity.powertrain_name",
+      "a11_target": "identity.powertrain_name (Beobachtungsfeld)",
+      "rule": "Dokumentzeilen-Labels wie '1.2 DI Turbo 100', 'Hybrid 110/145', 'Electric e-136/e-156', 'GSE 281', 'Plug-in-Hybrid 196/225', 'Electric 213/325 AWD' direkt uebernommen; Namen sind keine normalisierten Klassen.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "powertrain.battery_kWh/battery_usable_kwh/battery_gross_kwh",
+      "a11_target": "battery capacity (konditional)",
+      "rule": "Mit der im Dokument verwendeten Basis uebernommen: 'netto (brutto)' (Corsa 46(49), 51(54); Frontera 43(44), 52(54)) -> usable/gross getrennt; Astra '55 kWh' und Grandland '97 kWh'/'73 kWh' ohne Basis-Ausweis -> nur battery_kWh, usable/gross null. Keine Umrechnung, keine Basiszuordnung. Dokumentinterne Widersprueche (Corsa 46(49) vs. '50 kWh' Ausstattungsteil; Mokka 51(54) vs. '54 kWh') als Konfliktobjekte.",
+      "a11_value": "documented_basis_only"
+    },
+    {
+      "research_field": "powertrain.charging.ac_onboard_kw",
+      "a11_target": "charging (AC)",
+      "rule": "Serie/Option-Status je Dokument: Corsa ES 7,4 kW Serie (LZ02)/11 kW Option (LZ04); Corsa ZI V2L 7,4 Serie (LZ11)/11 Option (LZ06); Mokka 7,4 Serie/11 Option; Frontera 11 kW Serie (LZ04); Astra PHEV 7,4/Mode-2 3,7, Electric 11 bidirektional V2L/Mode-3 22; Grandland PHEV 7,4 Serie, Electric 11 bidirektional V2L-Vorbereitung, 22 kW Option (LZ08 800 EUR).",
+      "a11_value": "documented"
+    },
+    {
+      "research_field": "powertrain.charging.dc_max_kw",
+      "a11_target": "charging (DC)",
+      "rule": "Nur Frontera dokumentiert DC (100 kW, 26/28 Min); Corsa/Mokka/Astra/Grandland-DC im abgeschnittenen Extrakt nicht erfasst -> null.",
+      "a11_value": "documented_or_null"
+    },
+    {
+      "research_field": "powertrain.transmission/gears/drivetrain",
+      "a11_target": "powertrain.transmission/drivetrain",
+      "rule": "Dokumentbegriffe: '6-Gang(-Schaltgetriebe)' Manuell, 'Elektrisches 6-/7-Gang-Doppelkupplungsgetriebe (eDCT)', '8-Stufen-Automatik' (Astra Diesel), 'Automatik-Elektroantrieb mit fester Getriebeuebersetzung' (BEV). Drivetrain FWD dokumentiert (Frontera 'Frontantrieb'); Grandland AWD nur bei 'AWD 239 kW (325 PS)'.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "wltp.consumption_*",
+      "a11_target": "consumption",
+      "rule": "Direkt uebernommen; PHEV gewichtete Werte (l/100km UND kWh/100km) als getrennte Felder; 'bei entladener Batterie'-Werte im wltp_note. Grandland-PHEV-Fragmente nur mit Extraktions-Konfliktobjekt zugeordnet.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "wltp.co2_combined_g_km(_range)",
+      "a11_target": "co2",
+      "rule": "Direkt uebernommen; BEV CO2 0 (Dokument '-'); Grandland PHEV CO2 im Extrakt nicht erfasst -> null.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "wltp.co2_class",
+      "a11_target": "co2_class",
+      "rule": "Dokumentierte CO2-Klassen (D/C/E/B/D-Kombinationen, BEV A) direkt uebernommen; Grandland PHEV-Klassenfragment 'B/E' nicht als Wert uebernommen (Konflikt).",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "wltp.range_km",
+      "a11_target": "electric_range",
+      "rule": "Nur Frontera Electric 304-307 km / Extended 429-440 km (Stadt 545-549 km als Zusatzangabe im wltp_note) dokumentiert; Corsa/Mokka/Astra/Grandland-Reichweiten im abgeschnittenen Extrakt nicht erfasst -> null.",
+      "a11_value": "documented_range_or_null"
+    },
+    {
+      "research_field": "mass_measurements.curb_weight_kg",
+      "a11_target": "measures.curb_mass (konditional)",
+      "rule": "Nur Frontera dokumentiert Punktwerte je Variante mit Originalterminologie 'Leergewicht inkl. Fahrer (nach Richtlinie 70/156/EWG)'; 5/7-Sitzer getrennt (7-Sitzer in measurement_note). Corsa/Mokka/Astra/Grandland-Massen im abgeschnittenen Extrakt nicht erfasst -> null + missing_fields; KEINE Uebertragung aus Frontera.",
+      "a11_value": "point_or_null_with_note"
+    },
+    {
+      "research_field": "mass_measurements.gross_vehicle_weight_kg",
+      "a11_target": "zGM (Beobachtungsfeld)",
+      "rule": "Nur Frontera ('zGM' 1.780-2.070 je Variante); Zuladung/Stuetzlast/Anhaengelast im measurement_note mit Originalbegriffen; uebrige Modelle null.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "pricing.value_eur (DE)",
+      "a11_target": "price observation (minor units)",
+      "rule": "'UVP ab Werk inkl. 19% MwSt.' je Trim-Spalte ist der dokumentierte Listenpreis (is_exact_price true, is_starting_price false); Ueberfuehrungskosten nicht als Betrag ausgewiesen.",
+      "a11_value": "exact_list_price"
+    },
+    {
+      "research_field": "pricing.price_date",
+      "a11_target": "price observation date",
+      "rule": "Alle 5 Opel-Preislisten mit Datum 'Stand/Preislistendatum 01.12.2026' -> price_date 2026-12-01 je Record.",
+      "a11_value": "documented"
+    },
+    {
+      "research_field": "pricing.future_price",
+      "a11_target": "future price observations",
+      "rule": "Keine kuenftigen Preisangaben in den Preislisten -> leere Liste.",
+      "a11_value": "empty"
+    },
+    {
+      "research_field": "maintenance_intervals",
+      "a11_target": "maintenance",
+      "rule": "Keine Wartungsintervalle in den Preislisten-Extrakten -> null.",
+      "a11_value": "null"
+    },
+    {
+      "research_field": "production_status",
+      "a11_target": "listing vs. production status",
+      "rule": "SEPARATION (GPT Finding 4): 'listed_at_document_date' (2026-12-01, im Marktdokument mit Preis/Konfiguration gelistet) ist NICHT der verifizierte Produktionsstatus; 'verified_production_status' = UNKNOWN (kein Dokumentbeleg fuer Serienproduktion/Auslauf in den Extraktern).",
+      "a11_value": "listed_only_production_unknown"
+    }
+  ],
+  "conditional_peak_power_table": [
+    {
+      "powertrain_class": "ICE (Benzin/Diesel, kein Elektrifizierungsausweis)",
+      "rule": "dokumentierte Nennleistung als Systemleistung; Drehmoment nur wo dokumentiert",
+      "examples": [
+        "Corsa 1.2 DI Turbo 74 kW (100 PS) 6-Gang",
+        "Mokka 1.2 DI Turbo 100 kW (136 PS) 6-Gang",
+        "Astra 1.5 Diesel 96 kW (130 PS) 8-Stufen-Automatik",
+        "Frontera 1.2 DI Turbo 74 kW (100 PS), 1.199 ccm, 205 Nm/1.750 (TECHNISCHE DATEN)"
+      ]
+    },
+    {
+      "powertrain_class": "HEV (Hybrid 110/145)",
+      "rule": "direkt dokumentierte Systemleistung (81/107 kW); Fussnoten-Komponenten (Benziner 74/100 kW, E-Motor 15,6 kW (21 PS)) als Komponentenbeleg; nie Addition",
+      "examples": [
+        "Corsa Hybrid 110: 81 kW (110 PS), FN2",
+        "Corsa/Mokka/Frontera/Astra/Grandland Hybrid 145: 107 kW (145 PS), FN2/FN3"
+      ]
+    },
+    {
+      "powertrain_class": "PHEV",
+      "rule": "direkt dokumentierte Systemleistung; Systemwert kleiner als Komponentensumme -> keine Addition/Normalisierung",
+      "examples": [
+        "Astra Plug-in-Hybrid 196: 144 kW (FN3: 110 kW + 92 kW (125 PS))",
+        "Grandland Plug-in-Hybrid 225: 165 kW (FN3: 110 kW + 92 kW (125 PS))"
+      ]
+    },
+    {
+      "powertrain_class": "BEV single motor",
+      "rule": "dokumentierte Maximalleistung als Systemleistung (A11-Vorgehen); 30-Minuten-Dauerleistung nur wo dokumentiert (Frontera), sonst null",
+      "examples": [
+        "Corsa e-136: Elektromotor ES 100 kW (136 PS); e-156: ZI 115 kW (156 PS)",
+        "Mokka/Astra Electric 156: 115 kW (156 PS)",
+        "Frontera Electric 113: 83 kW (113 PS) max / 53 kW (77 PS) 30-min",
+        "Grandland Electric 231/213/325 AWD: 170/157/239 kW"
+      ]
+    },
+    {
+      "powertrain_class": "BEV GSE",
+      "rule": "dokumentierte Maximalleistung als Systemleistung",
+      "examples": [
+        "Corsa GSE 207 kW (281 PS)",
+        "Mokka GSE 207 kW (281 PS)"
+      ]
+    }
+  ],
+  "collision_report": {
+    "note": "Gemaess Review-Regel (Runden 2/3) werden Identitaetsverknuepfungen als KANDIDATEN gefuehrt, bis sie durch Bestellcode-/Dokumentbelege verifiziert sind. Dedup-Schluessel im Research-JSON ist market|model|generation|trim|powertrain_name (mit Powertrain); der A11-Dedup-Schluessel (make|model|generation|variant|model_year, ohne Powertrain) wuerde die folgenden Paare zusammenfallen lassen. Keine der Gruppen impliziert technische Uebertragbarkeit.",
+    "groups": [
+      {
+        "group_id": "B006-COLL-01",
+        "market_independent_key": "Opel|Corsa|F (seit 2019)|ULTIMATE",
+        "record_ids": [
+          "opel-corsa-de-1-2-di-turbo-100-ultimate",
+          "opel-corsa-de-hybrid-110-ultimate",
+          "opel-corsa-de-hybrid-145-ultimate",
+          "opel-corsa-de-electric-e-136-ultimate",
+          "opel-corsa-de-electric-e-156-ultimate"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Fuenf dokumentierte Antriebsvarianten desselben Trims fallen im A11-Schluessel zusammen; Powertrain-Exclusion (normalize_identity) ist verbindlich; keine Zusammenfuehrung, keine technische Uebertragung."
+      },
+      {
+        "group_id": "B006-COLL-02",
+        "market_independent_key": "Opel|Astra|L (seit 2021, Facelift 2026)|START",
+        "record_ids": [
+          "opel-astra-de-hybrid-145-start",
+          "opel-astra-de-diesel-130-start",
+          "opel-astra-de-electric-156-start"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Drei Antriebsvarianten desselben Trims (5-Tuerer) fallen im A11-Schluessel zusammen; getrennte VIN-Codes belegen getrennte Konfigurationen."
+      },
+      {
+        "group_id": "B006-COLL-03",
+        "market_independent_key": "Opel|Grandland|II (seit 2024/2025)|EDITION",
+        "record_ids": [
+          "opel-grandland-de-plug-in-hybrid-225-edition",
+          "opel-grandland-de-electric-213-edition",
+          "opel-grandland-de-electric-325-awd-edition"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Drei Antriebsvarianten desselben Trims fallen im A11-Schluessel zusammen; Electric-213-EDITION und Electric-325-AWD-EDITION tragen zudem identische Listenpreise (51.950 EUR) bei unterschiedlichen VIN-Codes (Konflikt B006-CONFLICT-GRANDLAND-ELECTRIC-ROW-ASSIGNMENT)."
+      },
+      {
+        "group_id": "B006-COLL-04",
+        "market_independent_key": "Opel|Electric 156 (115 kW (156 PS), Mokka vs. Astra vs. Corsa e-156)",
+        "record_ids": [
+          "opel-mokka-de-electric-156-start",
+          "opel-astra-de-electric-156-start",
+          "opel-corsa-de-electric-e-156-start"
+        ],
+        "status": "TECHNICAL_SIMILARITY_UNVERIFIED",
+        "note": "RECLASSIFIZIERT (GPT Finding 3): Gleiche dokumentierte Motorleistung (115 kW (156 PS)) ueber Mokka/Astra/Corsa ist eine technische Aehnlichkeit, KEINE Fahrzeugidentitaets-Verknuepfung; Aequivalenz UNVERIFIZIERT; Batterie-Basen unterschiedlich ausgewiesen (netto/brutto vs. ohne Basis); keine Uebertragung, keine Normalisierung, keine Identitaetszusammenfuehrung."
+      }
+    ]
+  },
+  "source_rights_assessment": {
+    "sources": [
+      {
+        "source_id": "DE-CORSA-PL",
+        "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/corsa-preisliste.pdf",
+        "document_date": "2026-12-01",
+        "publisher": "OPEL Automobile GmbH (opel.de)",
+        "rights": "(c) OPEL Automobile GmbH (opel.de) / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY)."
+      },
+      {
+        "source_id": "DE-MOKKA-PL",
+        "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/mokka-preisliste.pdf",
+        "document_date": "2026-12-01",
+        "publisher": "OPEL Automobile GmbH (opel.de)",
+        "rights": "(c) OPEL Automobile GmbH (opel.de) / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY)."
+      },
+      {
+        "source_id": "DE-FRONTERA-PL",
+        "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/frontera-preisliste.pdf",
+        "document_date": "2026-12-01",
+        "publisher": "OPEL Automobile GmbH (opel.de)",
+        "rights": "(c) OPEL Automobile GmbH (opel.de) / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY)."
+      },
+      {
+        "source_id": "DE-ASTRA-PL",
+        "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/astra-preisliste.pdf",
+        "document_date": "2026-12-01",
+        "publisher": "OPEL Automobile GmbH (opel.de)",
+        "rights": "(c) OPEL Automobile GmbH (opel.de) / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY)."
+      },
+      {
+        "source_id": "DE-GRANDLAND-PL",
+        "url": "https://www.opel.de/content/dam/opel/germany/tools/preislisten/grandland-preisliste.pdf",
+        "document_date": "2026-12-01",
+        "publisher": "OPEL Automobile GmbH (opel.de)",
+        "rights": "(c) OPEL Automobile GmbH (opel.de) / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY)."
+      }
+    ],
+    "access_boundaries": [
+      "Combo-Life- und Zafira-Life-Preislisten-URLs (opel.de CDN) lieferten bei einmaligem Abrufversuch 'page could not be read: the site does not allow automated access'; gemessene Zugriffs-Grenze akzeptiert, NICHT erneut und NICHT ueber Mirrors/Caches/Proxies versucht; 0 Records fuer beide Modelle.",
+      "AT-Opel-Preislisten (opel.at Kataloge) nicht abgerufen (Kontextbudget-Entscheidung); keine AT-Opel-Records in B006.",
+      "Keine Access-Control-Bypass-Versuche; die in B004 blockierten e-308/308-SW-Quellen wurden nicht erneut versucht."
+    ]
+  },
+  "missing_field_report": [
+    {
+      "topic": "Combo Life / Zafira Life",
+      "detail": "Quellen verweigern automatisierten Zugriff (einmaliger Versuch, nicht wiederholt); Modelle in B006 NICHT abgedeckt; 0 Records ohne Dokumentbeleg erstellt.",
+      "records_created": 0
+    },
+    {
+      "topic": "AT Opel (Corsa/Mokka/Frontera/Astra/Grandland)",
+      "detail": "Nicht abgerufen (Kontextbudget-Entscheidung); alle 44 Records DE.",
+      "records_created": 0
+    },
+    {
+      "topic": "Corsa TECHNISCHE DATEN (Massen/Reichweite/DC/Abgasnorm)",
+      "detail": "Abschnitt im PDF-Extrakt abgeschnitten; null + missing_fields; keine Uebertragung aus Frontera.",
+      "records_created": 10
+    },
+    {
+      "topic": "Mokka TECHNISCHE DATEN (Massen/Reichweite)",
+      "detail": "Abschnitt abgeschnitten; null + missing_fields.",
+      "records_created": 7
+    },
+    {
+      "topic": "Mokka Hybrid EDITION/YES-Zeilenmehrdeutigkeit",
+      "detail": "Zuordnung EDITION-vs-YES in der Hybrid-Zeile des Extrakts mehrdeutig (zwei VIN-Codes); mehrdeutige Zeile NICHT als Record rekonstruiert; nur GS/ULTIMATE erfasst.",
+      "records_created": 0
+    },
+    {
+      "topic": "Astra TECHNISCHE DATEN + fehlende Benziner-ICE-Zeilen",
+      "detail": "Massen-Abschnitt abgeschnitten; keine reine Benzin-ICE-Zeile im Extrakt dokumentiert/erfasst; nicht rekonstruiert.",
+      "records_created": 10
+    },
+    {
+      "topic": "Grandland TECHNISCHE DATEN + PHEV CO2",
+      "detail": "TECHNISCHE-DATEN-Abschnitt nur als Ueberschrift erfasst; PHEV CO2 g/km nicht erfasst; Fragmente als Konfliktobjekte (B006-CONFLICT-GRANDLAND-PHEV-SPEC-FRAGMENTS).",
+      "records_created": 9
+    },
+    {
+      "topic": "Astra/Grandland BEV-Batterie ohne netto/brutto-Basis",
+      "detail": "'55 kWh' (Astra), '97 kWh'/'73 kWh' (Grandland) ohne Basis-Ausweis -> nur battery_kWh; usable/gross null; keine Zuordnung.",
+      "records_created": 0
+    },
+    {
+      "topic": "30-Minuten-Dauerleistung (Opel-weit)",
+      "detail": "Nur Frontera Electric dokumentiert 53 kW (77 PS); Corsa/Mokka/Astra/Grandland-BEV ohne Ausweis im Extrakt -> null.",
+      "records_created": 0
+    },
+    {
+      "topic": "Nicht erfasste Preisspalten (Scope)",
+      "detail": "Je Antriebszeile wurden VIN-verankerte Spalten plus START/ULTIMATE-Klammer erfasst; uebrige dokumentierte Trim-Spalten (u.a. Corsa EDITION/YES/GS, Mokka EDITION/GS/YES, Frontera EDITION/GS, Astra EDITION/GS, Grandland EDITION/GS) sind in den Quellen dokumentiert, aber ausserhalb des B006-Record-Scope; Werte in price_note der jeweils erfassten Zeilen erwaehnt, nicht als Records.",
+      "records_created": 0
+    }
+  ],
+  "coverage_and_omissions": {
+    "records": 44,
+    "by_market": {
+      "DE": 44
+    },
+    "by_model": {
+      "Corsa": 10,
+      "Mokka": 7,
+      "Frontera": 8,
+      "Astra": 5,
+      "Astra Sports Tourer": 5,
+      "Grandland": 9
+    },
+    "by_powertrain_class": {
+      "ICE_petrol": 6,
+      "ICE_diesel": 2,
+      "HEV": 12,
+      "PHEV": 4,
+      "BEV": 20
+    },
+    "models_not_covered": [
+      "Combo Life (Zugriffs-Grenze, nicht wiederholt)",
+      "Zafira Life (Zugriffs-Grenze, nicht wiederholt)",
+      "AT-Opel-Varianten (nicht abgerufen)"
+    ],
+    "price_observations": "Alle 5 Dokumente: Stand/Preislistendatum 2026-12-01; UVP ab Werk inkl. 19% MwSt.; price_date 2026-12-01 je Record.",
+    "scope_rule": "Pro Antriebskonfiguration: VIN-verankerte Spalten plus START/ULTIMATE-Preisklammer; andere Trim-Spalten als Scope-Omission dokumentiert (siehe missing_field_report)."
+  },
+  "review_context": {
+    "kimi_reference": {
+      "external_issue": "FareGraph/nexus issue #74",
+      "carautopsy_issue": null,
+      "status": "OPEN",
+      "note": "Externer KI-Verweis bleibt dem FareGraph/nexus-Repo zugeordnet; kein Zugriff auf restriktives Material, keine Uebertragung, keine CarAutopsy-Issue-Referenz erfunden."
+    },
+    "carries_forward": [
+      "B001-C06 remains OPEN (DE Sandero Stepway Hybrid 155 Extreme price null)",
+      "B003 DE R5 'Techno' trim remains INFERRED CANDIDATE",
+      "B004-COLL-01/02 remain CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+      "B005-COLL-01/02/03 + B005-Konflikte remain OPEN",
+      "B006-COLL-01/02/03/04 neu als CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE; B006-CONFLICT-CORSA-E136-BATTERY, B006-CONFLICT-MOKKA-ELECTRIC-BATTERY-BASIS, B006-CONFLICT-GRANDLAND-ELECTRIC-ROW-ASSIGNMENT, B006-CONFLICT-GRANDLAND-PHEV-SPEC-FRAGMENTS OPEN"
+    ],
+    "kilo_qwen_review_boundary": "Angeforderte unabhaengige Exact-Head-Review durch 'Kilo' via Qwen-API ist in dieser Session NICHT ausfuehrbar: kein Kilo-/Qwen-Tool im Session-Tool-Katalog vorhanden (via list_tools verifiziert). Grenze wird als Execution-Boundary im Receipt ausgewiesen; Review nicht simuliert.",
+    "raw_file_integrity": "Research-JSON ist eine neue, unabhaengige B006-Datei; keine raw files frueherer Batches veraendert."
+  },
+  "validation_results": {
+    "record_count": 44,
+    "max_allowed": 100,
+    "json_bytes": null,
+    "sha256": "ac7644433f563dd1aabaca0bbdff19cc31cb55a61768d5d5dddae3c60689395a",
+    "unique_record_ids": true,
+    "unique_dedup_keys": true,
+    "cross_batch_overlap": "NONE (Identitaetsschluessel gegen B001-B005 via git show geprueft, 2026-12-03; 113 Prior-Records, 0 Opel-Records, 0 Schluessel-Kollisionen)",
+    "catalog_overlap": "NONE (0 Opel-Eintraege in catalog/, geprueft 2026-12-03)",
+    "statuses": [
+      "UNVERIFIED"
+    ],
+    "all_records_research_only": true,
+    "battery_basis_checks": "4/4 netto(brutto)-Batterie-Records (Corsa e-136 46/49, e-156 51/54; Frontera 43/44, 52/54) mit getrennten usable/gross-Werten; 4/4 Basis-fremde BEV (Astra 55, Grandland 97/73) ohne usable/gross.",
+    "no_addition_check": "Astra PHEV: System 144 kW != Komponentensumme 202 kW (110+92); Systemwert wie dokumentiert, keine Addition (Assertion im Generator).",
+    "continuous_power_check": "Frontera Electric: 30-Minuten-Leistung 53 kW (77 PS) separat als continuous erfasst; alle uebrigen BEV null.",
+    "price_assertions": "44/44 Preisspaltenwerte gegen DE_EXPECT-Dict im Generator assert-geprueft.",
+    "intake_script_parity": "B006 INPUT_SIZE_OUT_OF_BOUNDS (380.590 B > 256 KiB); B005/B004 AttributeError; Blocker B006-BLOCK-01..04 in mapping v2; Limits/Adapter unveraendert",
+    "correction_addendum": "data/research/motor_atlas_mistral_b006_correction_addendum_20261203.json",
+    "correction_addendum_sha256": "09228be9c29797cc41ab6a73b34ea749eb9943a0637da3e282539c3b22361f04",
+    "corrections_count": 7,
+    "conflict_reference_check": "PASS: 23 Referenzen in Kollisionsgruppen + Addendum geprueft; 0 unresolved; alle 7 B006-CONFLICT-*-Objekte (Raw) und 4 Kollisionsgruppen (v2) referenzieren existierende record_ids.",
+    "grandland_price_classification": "Electric 73-kWh (213/325 AWD): precision=candidate_row_order, is_exact_price=false (B006-CORR-01, OPEN_PENDING_VISUAL_VERIFICATION)",
+    "frontera_30min": "53 kW / 77 PS wie dokumentiert uebernommen; B006-CONFLICT-FRONTERA-30MIN-CONVERSION OPEN (Wortlaut frisch verifiziert 2026-12-03)",
+    "structural_validation": "PASS (alle 15 Top-Level-Schluessel je Record, 44/44)"
+  },
+  "corrections_applied": [
+    "B006-CORR-01: Grandland Electric 73-kWh-Preise als Kandidat-Beobachtungen reklassifiziert (precision candidate_row_order, is_exact_price false) bis visuelle Verifikation; Raw-Werte unveraendert",
+    "B006-CORR-02: B006-CONFLICT-FRONTERA-30MIN-CONVERSION (OPEN) ergaenzt; dokumentierte 53 kW / 77 PS unveraendert uebernommen, keine stille Korrektur",
+    "B006-CORR-03: production_status in listed_at_document_date vs. verified_production_status=UNKNOWN getrennt (Overlay)",
+    "B006-CORR-04: field_provenance um page_column_binding erweitert; UNKNOWN wo nicht rekonstruierbar",
+    "B006-CORR-05: B006-COLL-04 -> TECHNICAL_SIMILARITY_UNVERIFIED",
+    "B006-CORR-06: downstream_integration_blockers als explizite Blocker dokumentiert (keine Limit-/Adapter-Aenderung)",
+    "B006-CORR-07: Konflikt-/Kollisions-Referenzintegritaet programmatisch geprueft"
+  ],
+  "downstream_integration_blockers": [
+    {
+      "blocker_id": "B006-BLOCK-01",
+      "kind": "licence_gate",
+      "detail": "Opel/Stellantis-Lizenzbegriffe matchen kein A11-Lizenz-Enum; Konversion blockiert; keine Lizenz-Erfindung."
+    },
+    {
+      "blocker_id": "B006-BLOCK-02",
+      "kind": "input_size_gate",
+      "detail": "Raw 380.590 B > 256 KiB (MAX_INPUT_BYTES, scripts/automotive_research_intake.py:32)."
+    },
+    {
+      "blocker_id": "B006-BLOCK-03",
+      "kind": "parser_incompatibility",
+      "detail": "Intake-Parser AttributeError an Research-Formaten (B004/B005 beobachtet)."
+    },
+    {
+      "blocker_id": "B006-BLOCK-04",
+      "kind": "field_length_gate",
+      "detail": "MAX_TEXT_LENGTH 256 kollidiert mit langen Research-note/provenance-Feldern."
+    }
+  ],
+  "provenance_binding_policy": "GPT Finding 5: field_provenance wird um page_column_binding ergaenzt (Addendum B006-CORR-04); wo Seiten-/Spaltenbindung nicht aus dem Extrakt rekonstruierbar ist, explizit UNKNOWN (keine Schaetzung)."
+}

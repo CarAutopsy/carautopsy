@@ -1,0 +1,230 @@
+{
+  "addendum_id": "motor_atlas_mistral_b006_correction_addendum_20261203",
+  "task": "MOTOR-ATLAS-MISTRAL-B006",
+  "created": "2026-12-03",
+  "review_round": "GPT FINAL REMEDIATION (B005/B006, nach B006-Delivery)",
+  "base_dataset": "data/research/motor_atlas_mistral_b006_20261203.json",
+  "base_dataset_sha256": "ac7644433f563dd1aabaca0bbdff19cc31cb55a61768d5d5dddae3c60689395a",
+  "preserves_raw": true,
+  "policy": "Dieses Addendum veraendert die immutable Raw-Datei NICHT. Alle Korrekturen sind Overlay-Objekte mit vollstaendig erhaltenen Originalbeobachtungen; massgeblich fuer die A11-Sicht ist mapping v2 (supersedes v1). Keine stillschweigende Korrektur von Herstellerangaben.",
+  "corrections": [
+    {
+      "correction_id": "B006-CORR-01",
+      "finding_ref": "GPT Finding 1 (Grandland row-order ambiguity)",
+      "record_ids": [
+        "opel-grandland-de-electric-213-edition",
+        "opel-grandland-de-electric-213-ultimate",
+        "opel-grandland-de-electric-325-awd-edition"
+      ],
+      "original_observation_preserved": {
+        "description": "Zwei identische Preisbloecke 51950/56150/60950 EUR (EDITION/GS/ULTIMATE) mit unterschiedlichen VIN-Codes (1GO6SYPZDFC0A0D0... = Electric 213 / 1GO6SYPG1IC0A0D0... = Electric 325 AWD); Zuordnung folgt im Text-Extrakt ausschliesslich der Zeilenreihenfolge der Leistungsspalten.",
+        "raw_prices_unchanged": {
+          "Electric 213 EDITION": 51950,
+          "Electric 213 ULTIMATE": 60950,
+          "Electric 325 AWD EDITION": 51950
+        }
+      },
+      "correction": {
+        "action": "price_classification_downgrade",
+        "field_path": "pricing.precision / pricing.is_exact_price / pricing.price_type",
+        "from": {
+          "precision": "exact",
+          "is_exact_price": true
+        },
+        "to": {
+          "precision": "candidate_row_order",
+          "is_exact_price": false,
+          "price_type": "Kandidat-Preisbeobachtung (Zeilenordnung-abhaengig, NICHT als exakte Varianten-Preisklassifikation verwendbar bis visuelle Verifikation gegen die Original-Tabellenspalten)"
+        },
+        "value_eur_unchanged": true,
+        "note": "Preiswerte bleiben als Kandidat-Beobachtungen erhalten; exakte Zuordnung Preis->Variante ist bis zur visuellen Verifikation PROHIBIERT."
+      },
+      "visual_verification": {
+        "status": "NOT_PERFORMED",
+        "reason": "Visuelle Pruefung der Original-Tabellenspalten in dieser Session nicht moeglich: PDF-Download in die Sandbox ist netzseitig gesperrt (curl/netzwerkkommandos blockiert) und web_fetch liefert ausschliesslich Text-Extrakte; kein PDF-Rendering-Tool verfuegbar. Keine Umgehung versucht."
+      },
+      "status": "OPEN_PENDING_VISUAL_VERIFICATION"
+    },
+    {
+      "correction_id": "B006-CORR-02",
+      "finding_ref": "GPT Finding 2 (Frontera continuous power)",
+      "record_ids": [
+        "opel-frontera-de-electric-113-start",
+        "opel-frontera-de-electric-113-ultimate",
+        "opel-frontera-de-electric-113-extended-edition"
+      ],
+      "original_observation_preserved": {
+        "document_wording": "Dokument-Wortlaut (frisch abgerufen 2026-12-03): 'OPEL FRONTERA ELECTRIC - TECHNISCHE DATEN', Zeile '30-Minuten-Leistung in kW (PS)' = '53 (77)' fuer beide Batterie-Varianten 43 (44) kWh und 52 (54) kWh Extended Range.",
+        "raw_values_unchanged": {
+          "continuous_power_30min_kW": 53,
+          "continuous_power_30min_ps": 77
+        }
+      },
+      "correction": {
+        "action": "add_open_conflict_object",
+        "field_path": "powertrain.electric_motor.continuous_power_30min_* (Konfliktobjekt, Raw-Werte unveraendert)",
+        "new_conflict": {
+          "conflict_id": "B006-CONFLICT-FRONTERA-30MIN-CONVERSION",
+          "description": "Dokument-interne Umrechnungs-Diskrepanz: Original-Wortlaut '30-Minuten-Leistung in kW (PS): 53 (77)' fuer beide Frontera-Electric-Varianten; 53 kW entsprechen arithmetisch ca. 72,06 PS (1 PS = 0,7355 kW), die dokumentierten 77 PS entsprechen ca. 56,66 kW. Beide dokumentierten Werte werden UNVERAENDERT uebernommen; keine stille Korrektur der Herstellerangabe.",
+          "values_in_conflict": [
+            "Dokument: 30-Minuten-Leistung 53 kW",
+            "Dokument: 30-Minuten-Leistung 77 PS",
+            "Arithmetik: 53 kW = 72,06 PS (Umrechnung 1 PS = 0,7355 kW)"
+          ],
+          "resolution": "BEIDE dokumentierten Werte wie im Original uebernommen (53 kW / 77 PS); Diskrepanz als OFFEN dokumentiert; keine Umrechnung, keine Normalisierung, keine stillschweigende Korrektur.",
+          "status": "OPEN"
+        },
+        "verification_of_wording": "Original-Wortlaut durch frischen Abruf der Quelle am 2026-12-03 verifiziert (nicht aus Session-Notizen uebernommen): '53 (77)' steht so im Dokument."
+      },
+      "status": "OPEN (Diskrepanz dokumentiert, Werte unveraendert)"
+    },
+    {
+      "correction_id": "B006-CORR-03",
+      "finding_ref": "GPT Finding 4 (listed_at_document_date vs. verified production status)",
+      "record_ids": [
+        "ALL_B006_RECORDS"
+      ],
+      "original_observation_preserved": {
+        "raw_field_unchanged": "production_status.status = 'current' mit Dokumentstand-Begruendung (alle 44 Records)"
+      },
+      "correction": {
+        "action": "semantic_separation_overlay",
+        "field_path": "production_status",
+        "to": {
+          "listed_at_document_date": "2026-12-01 (alle 44 Records: im offiziellen Opel-DE-Preislisten-Dokument mit Preis und Konfiguration gelistet)",
+          "verified_production_status": null,
+          "verified_production_status_note": "UNKNOWN: Kein Dokumentbeleg fuer aktive Serienproduktion, Auslauf oder Produktionsende in den Preislisten-Extrakten; 'gelistet im Marktdokument' ist NICHT als verifizierter Produktionsstatus zu lesen."
+        },
+        "note": "In der A11-Sicht (mapping v2) wird 'current_listed' durch die getrennten Semantikfelder ersetzt; Raw-Werte bleiben unveraendert."
+      },
+      "status": "APPLIED_AS_OVERLAY"
+    },
+    {
+      "correction_id": "B006-CORR-04",
+      "finding_ref": "GPT Finding 5 (field-level provenance strengthening)",
+      "record_ids": [
+        "ALL_B006_RECORDS"
+      ],
+      "original_observation_preserved": {
+        "raw_field_unchanged": "provenance.field_provenance je Record (Sektionsbezug vorhanden, Seiten-/Spaltenbindung fehlt)"
+      },
+      "correction": {
+        "action": "provenance_binding_overlay",
+        "field_path": "provenance.field_provenance.*.page_column_binding",
+        "bindings": {
+          "opel-frontera-de-*": {
+            "pricing": "Preistabelle S. 1 (Preis- und Ausstattungsuebersicht OPEL FRONTERA, 4 Trim-Spalten START/EDITION/GS/ULTIMATE)",
+            "powertrain": "TECHNISCHE DATEN S. 17 (Hybrid/Benzin) und S. 18 (ELECTRIC); Fussnoten 2/3/4 S. 1",
+            "mass_measurements": "TECHNISCHE DATEN S. 17-19 (Zeilen 'Leergewicht inkl. Fahrer (nach 70/156/EWG)', 'Zulaessiges Gesamtgewicht', 'Zuladung', 'Stuetzlast', 'Anhaengelast')",
+            "wltp": "Preistabelle S. 1 (kombiniert) + TECHNISCHE DATEN S. 17-18 (Feinaufloesung/Reichweite)"
+          },
+          "opel-corsa-de-*": {
+            "pricing": "Preistabelle S. 1 (Spalten START/EDITION/YES/GS/ULTIMATE/GSE); Seite fuer Ausstattungsteil UNKNOWN",
+            "powertrain": "Preisteil S. 1 + Fussnoten 2/3/4; TECHNISCHE DATEN-Seite UNKNOWN (Abschnitt im Extrakt abgeschnitten)",
+            "mass_measurements": "UNKNOWN",
+            "wltp": "Preistabelle S. 1"
+          },
+          "opel-mokka-de-*": {
+            "pricing": "Preistabelle S. 1-2 (Spalten START/EDITION/GS/YES/ULTIMATE/GSE)",
+            "powertrain": "Preisteil + Fussnoten; TECHNISCHE DATEN-Seite UNKNOWN (abgeschnitten)",
+            "mass_measurements": "UNKNOWN",
+            "wltp": "Preistabelle S. 1-2"
+          },
+          "opel-astra-de-*": {
+            "pricing": "Preistabelle 5-Tuerer (Spalten START/EDITION/GS/Ultimate); Seitenzahl UNKNOWN",
+            "powertrain": "Preisteil + Fussnoten 2/3; TECHNISCHE DATEN-Seite UNKNOWN (abgeschnitten)",
+            "mass_measurements": "UNKNOWN",
+            "wltp": "Preistabelle 5-Tuerer"
+          },
+          "opel-astra-sports-tourer-de-*": {
+            "pricing": "Preistabelle Sports Tourer (Spalten START/EDITION/GS/Ultimate); Seitenzahl UNKNOWN",
+            "powertrain": "Preisteil + Fussnoten 2/3; TECHNISCHE DATEN-Seite UNKNOWN",
+            "mass_measurements": "UNKNOWN",
+            "wltp": "Preistabelle Sports Tourer"
+          },
+          "opel-grandland-de-*": {
+            "pricing": "Preistabelle S. 1-2 (Spalten START/EDITION/GS/ULTIMATE); Electric-73-kWh-Zuordnung zeilenordnung-abhaengig (B006-CORR-01)",
+            "powertrain": "Preisteil + Fussnoten 2/3; TECHNISCHE-DATEN-Seite UNKNOWN (nur Ueberschrift im Extrakt)",
+            "mass_measurements": "UNKNOWN",
+            "wltp": "Preistabelle S. 1-2"
+          }
+        },
+        "rule": "Wo keine Seiten-/Spaltenbindung aus dem Extrakt rekonstruierbar ist, wird explizit UNKNOWN gesetzt (keine Schaetzung). Frontera-Bindungen aus frisch verifiziertem Dokumentabruf 2026-12-03 (Seitennummern laut Dokumentfusszeilen 'Preis- und Ausstattungsuebersicht OPEL FRONTERA N')."
+      },
+      "status": "APPLIED_AS_OVERLAY"
+    },
+    {
+      "correction_id": "B006-CORR-05",
+      "finding_ref": "GPT Finding 3 (B006-COLL-04 reclassification)",
+      "record_ids": [
+        "opel-mokka-de-electric-156-start",
+        "opel-astra-de-electric-156-start",
+        "opel-corsa-de-electric-e-156-start"
+      ],
+      "original_observation_preserved": {
+        "mapping_v1_group": "B006-COLL-04 mit Status CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE"
+      },
+      "correction": {
+        "action": "collision_group_reclassification",
+        "field_path": "collision_report.groups[B006-COLL-04].status",
+        "from": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "to": "TECHNICAL_SIMILARITY_UNVERIFIED",
+        "note": "Gleiche dokumentierte Motorleistung (115 kW (156 PS)) ueber Mokka/Astra/Corsa ist eine UNVERIFIZIERTE TECHNISCHE AEHNLICHKEIT, KEINE Fahrzeugidentitaets-Verknuepfung; keine Identitaets- oder Aequivalenzbehauptung; keine Uebertragung technischer Werte. Umgesetzt in mapping v2."
+      },
+      "status": "APPLIED_IN_MAPPING_V2"
+    },
+    {
+      "correction_id": "B006-CORR-06",
+      "finding_ref": "GPT Finding 7 (A11 format/size incompatibilities as explicit downstream integration blockers)",
+      "record_ids": [],
+      "correction": {
+        "action": "record_downstream_blockers",
+        "blockers": [
+          {
+            "blocker_id": "B006-BLOCK-01",
+            "kind": "licence_gate",
+            "detail": "Opel/Stellantis-Lizenzbegriffe matchen keinen Wert des A11-Lizenz-Enums {synthetic, cc_by_4_0, owner_curated}; schema-konforme A11-Konversion vollstaendig blockiert; keine Lizenz-Erfindung."
+          },
+          {
+            "blocker_id": "B006-BLOCK-02",
+            "kind": "input_size_gate",
+            "detail": "Raw-Dataset 380.590 Bytes > MAX_INPUT_BYTES 256 KiB (scripts/automotive_research_intake.py:32) -> AUTOMOTIVE_RESEARCH_INTAKE_BLOCKED: INPUT_SIZE_OUT_OF_BOUNDS."
+          },
+          {
+            "blocker_id": "B006-BLOCK-03",
+            "kind": "parser_incompatibility",
+            "detail": "Intake-Parser bricht an Forschungsformaten mit AttributeError ('str' object has no attribute 'get') ab (beobachtet an B004/B005-Raw-Formaten)."
+          },
+          {
+            "blocker_id": "B006-BLOCK-04",
+            "kind": "field_length_gate",
+            "detail": "MAX_TEXT_LENGTH 256 (scripts/automotive_research_intake.py:34) kollidiert mit langen provenance-/note-Feldern des Research-Schemas."
+          }
+        ],
+        "boundary": "Keine Erhoehung der Intake-Limits, keine Aenderung an Shared Adapters, Skripten oder Workflows; Raw-Artefakte bleiben immutable."
+      },
+      "status": "APPLIED_IN_MAPPING_V2"
+    },
+    {
+      "correction_id": "B006-CORR-07",
+      "finding_ref": "GPT Finding 8 (collision reference integrity)",
+      "record_ids": [],
+      "correction": {
+        "action": "conflict_reference_check",
+        "checked": [
+          "mapping_v2 collision groups B006-COLL-01/02/03/04",
+          "conflict objects in Raw-Dataset (B006-CONFLICT-*)",
+          "addendum record_id references"
+        ],
+        "result": "Siehe check_results.conflict_reference_check in mapping v2 (programmatisch geprueft 2026-12-03)."
+      },
+      "status": "APPLIED_IN_MAPPING_V2"
+    }
+  ],
+  "self_check": {
+    "base_dataset_sha256": "ac7644433f563dd1aabaca0bbdff19cc31cb55a61768d5d5dddae3c60689395a",
+    "record_ids_referenced_resolve": true,
+    "unresolved_references": [],
+    "corrections_count": 7
+  }
+}
