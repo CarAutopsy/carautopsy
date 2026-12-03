@@ -37,7 +37,7 @@ class AutobahnGoldD03TiguanTests(unittest.TestCase):
         self.assertIsNone(self.at_record["dimensions"]["own_weight_kg"])
         self.assertEqual(validate_variant_readiness(self.at_record, mode="model"), [])
         self.assertEqual(
-            validate_variant_readiness(self.at_record, self.taxes, scenario_registration_date="2026-01-15"),
+            validate_variant_readiness(self.at_record, self.taxes, scenario_registration_date="2026-12-15"),
             [],
         )
 
@@ -61,6 +61,9 @@ class AutobahnGoldD03TiguanTests(unittest.TestCase):
         self.assertEqual(fc["dimensions.own_weight_kg"]["classification"], "UNKNOWN")
 
     def test_reproducible_austrian_tco_with_explicit_scenario_date(self):
+        # Price observation date (2026-12-03) stays strictly separate from post-price scenario registration date (2026-12-15).
+        self.assertEqual(self.at_record["price_source_date"], "2026-12-03")
+        self.assertEqual(self.at_record["offers"][0]["price_as_of"], "2026-12-03")
         result = calculate_tco(
             self.at_record,
             self.taxes,
@@ -68,13 +71,14 @@ class AutobahnGoldD03TiguanTests(unittest.TestCase):
             self.inspections,
             allow_draft=True,
             country="AT",
-            scenario_registration_date="2026-01-15",
+            scenario_registration_date="2026-12-15",
         )
         self.assertEqual(result["variant_id"], "vw.tiguan.2026.tdi-150")
         self.assertIsNone(result["production_year"])
-        self.assertEqual(result["first_registration_date"], "2026-01-15")
+        self.assertEqual(result["first_registration_date"], "2026-12-15")
         self.assertEqual(result["first_registration_date_source"], "scenario")
-        self.assertEqual(result["scenario_registration_date"], "2026-01-15")
+        self.assertEqual(result["scenario_registration_date"], "2026-12-15")
+        self.assertNotEqual(result["scenario_registration_date"], self.at_record["price_source_date"])
         self.assertEqual(result["list_price_eur"], 43590.0)
         self.assertAlmostEqual(result["nova_eur"], 3030.0)
         # 2026 ICE AT: ((110 - 59) + (139 - 97)) * 0.72 = (51 + 42) * 0.72 = 66.96 EUR/month
@@ -84,10 +88,13 @@ class AutobahnGoldD03TiguanTests(unittest.TestCase):
         self.assertAlmostEqual(result["maintenance_5y_eur"], 2250.0)
         self.assertAlmostEqual(result["insurance_5y_eur"], 5500.0)
         self.assertAlmostEqual(result["tyres_5y_eur"], 2000.0)
-        self.assertAlmostEqual(result["inspection_5y_eur"], 175.0)
-        # Total = 3030.0 + (66.96*60=4017.60) + 6161.25 + 2250.0 + 5500.0 + 2000.0 + 175.0 = 23133.85
-        self.assertAlmostEqual(result["total_5y_eur"], 23133.85)
-        self.assertAlmostEqual(result["monthly_eur"], 385.56)
+        # §57a 3-2-1-1-1 schedule for 2026-12-15 over 5y: 1 due date (2029-12-15) -> 35.0 EUR
+        self.assertEqual(result["inspection_count"], 1)
+        self.assertEqual(result["inspection_due_dates"], ["2029-12-15"])
+        self.assertAlmostEqual(result["inspection_5y_eur"], 35.0)
+        # Total = 3030.0 + (66.96*60=4017.60) + 6161.25 + 2250.0 + 5500.0 + 2000.0 + 35.0 = 22993.85
+        self.assertAlmostEqual(result["total_5y_eur"], 22993.85)
+        self.assertAlmostEqual(result["monthly_eur"], 383.23)
 
 
 if __name__ == "__main__":
