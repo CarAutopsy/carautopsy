@@ -6,6 +6,9 @@
       "source_system": "RDW",
       "market": "NL",
       "measurement_cycle": "WLTP",
+      "provenance": {
+        "evidence_class": "UNVERIFIED_SYNTHETIC_FIXTURE"
+      },
       "tvv": {
         "type_approval_number": "e6*2018/858*00331*01",
         "variant_code": "F5E22",
@@ -18,6 +21,10 @@
         "variant_name": "Air Long Range FWD",
         "model_year_from": 2027,
         "powertrain": "bev"
+      },
+      "mass_definitions": {
+        "mass_in_running_order_kg": "rdw_massa_rijklaar",
+        "max_permissible_mass_kg": "rdw_toegestane_max_massa"
       },
       "specifications": {
         "continuous_power_30min_kw": 50.0,

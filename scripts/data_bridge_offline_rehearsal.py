@@ -176,6 +176,13 @@ def _adapt_a26_to_a23_record(obs: dict[str, Any]) -> dict[str, Any] | None:
     }
     if isinstance(raw.get("tvv"), dict):
         rec["tvv"] = raw["tvv"]
+    mass_defs: dict[str, str] = {}
+    if masses.get("mass_in_running_order_kg") is not None and masses.get("curb_mass_basis"):
+        mass_defs["mass_in_running_order_kg"] = str(masses["curb_mass_basis"])
+    if masses.get("max_permissible_mass_kg") is not None:
+        mass_defs["max_permissible_mass_kg"] = "gross_vehicle_weight_synthetic"
+    if mass_defs:
+        rec["mass_definitions"] = mass_defs
     if price_payload is not None:
         rec["price"] = price_payload
     if rights.get("rights_status"):
