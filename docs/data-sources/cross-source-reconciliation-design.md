@@ -38,3 +38,10 @@
 - **RDW:** `powertrain_specs`, `dimensions` and `wltp` scalars map to `specifications`. Fields listed in `intra_tvv_conflicts` are omitted.
 - **ADEME:** `engine_specifications` scalars map directly. A published range (`Masse_OM`, WLTP consumption, CO2) is used only when its minimum equals its maximum; otherwise it is omitted. The TVV is read from `identity.tvv`.
 - `own_weight_kg`, prices and any field the adapter did not emit are never produced. Adapter provenance (`evidence_class`, `confidence`, `license_verified`) is carried through to the verification gate.
+
+## 5. Trust Boundaries
+
+- **Provenance is mandatory.** Every input record needs `provenance.evidence_class`; a record without it is rejected. The full provenance block is copied unchanged onto every observation, together with the `original_value` as supplied and, for adapter input, the `source_field_path` it came from.
+- **A11 acceptance is a shape check, not authentication.** `evidence_status: accepted` and `review_status: owner_reviewed` are ordinary caller-supplied JSON. MOTOR ATLAS observations are tagged `trust: UNAUTHENTICATED_A11_CLAIM`, every entity reports `a11_acceptance_authenticated: false`, and a metric seen only in research records has status `RESEARCH_ONLY_UNAUTHENTICATED` with no candidate value.
+- **Reconciled values are analytical candidates.** A metric within tolerance yields `candidate_value` (the mean, or the single distinct value) with `value_kind: ANALYTICAL_CANDIDATE_UNVERIFIED`, `statutory_use_permitted: false` and `selected_by_source_authority: false`. It is never a statutory input, never a verified value, and `at_eigengewicht_kg` stays `null`.
+- **Mass definitions must match.** Mass observations carry a `mass_definition` (adapter mapping sets `NL_RDW_MASSA_RIJKLAAR`, `EU_MRO_MASSE_OM_INCL_75KG_DRIVER` or `TECHNICALLY_PERMISSIBLE_MAX_LADEN_MASS`; anything else is `UNSPECIFIED`). Observations under different definitions are a `definition_conflict` and are never averaged.

@@ -41,6 +41,7 @@ class CrossSourceReconciliationTests(unittest.TestCase):
     def test_ambiguous_fallback_and_multi_tvv_collision_enter_review(self) -> None:
         records = [
             {
+                "provenance": {"evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED"},
                 "source_system": "RDW",
                 "market": "NL",
                 "tvv": {"type_approval_number": "e2*2018/858*00093*11", "variant_code": "RBE", "version_code": "A1CEAAG50400"},
@@ -48,6 +49,7 @@ class CrossSourceReconciliationTests(unittest.TestCase):
                 "specifications": {"continuous_power_30min_kw": 78.0, "mass_in_running_order_kg": 1504.0},
             },
             {
+                "provenance": {"evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED"},
                 "source_system": "ASTRA",
                 "market": "CH",
                 "tvv": {"type_approval_number": "e2*2018/858*00093*11", "variant_code": "RBE", "version_code": "A3CEABC50400"},
@@ -55,6 +57,7 @@ class CrossSourceReconciliationTests(unittest.TestCase):
                 "specifications": {"continuous_power_30min_kw": 78.0, "mass_in_running_order_kg": 1447.0},
             },
             {
+                "provenance": {"evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED"},
                 "source_system": "MOTOR_ATLAS",
                 "market": "DE",
                 "evidence_status": "accepted",
@@ -63,6 +66,7 @@ class CrossSourceReconciliationTests(unittest.TestCase):
                 "specifications": {"mass_in_running_order_kg": 1447.0},
             },
             {
+                "provenance": {"evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED"},
                 "source_system": "VCA",
                 "market": "GB",
                 "identity": {"make": "Fiat", "model": "500e", "powertrain": "bev"},
@@ -78,6 +82,7 @@ class CrossSourceReconciliationTests(unittest.TestCase):
     def test_preserves_conflicts_market_prices_and_flags_foreign_eigengewicht(self) -> None:
         records = [
             {
+                "provenance": {"evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED"},
                 "source_system": "EEA",
                 "market": "AT",
                 "measurement_cycle": "WLTP",
@@ -87,6 +92,7 @@ class CrossSourceReconciliationTests(unittest.TestCase):
                 "price": {"market": "AT", "currency": "EUR", "list_price_minor": 4359000, "price_as_of": "2026-12-01"},
             },
             {
+                "provenance": {"evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED"},
                 "source_system": "VCA",
                 "market": "GB",
                 "measurement_cycle": "WLTP",
@@ -107,7 +113,7 @@ class CrossSourceReconciliationTests(unittest.TestCase):
 
     def test_rejects_self_attested_provenance_and_protected_writes(self) -> None:
         payload = json.loads(FIXTURE.read_text(encoding="utf-8"))
-        payload["records"][0]["provenance"] = {"confidence": "official", "license_verified": True}
+        payload["records"][0]["provenance"] = {"evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED", "confidence": "official", "license_verified": True}
         with self.assertRaisesRegex(ReconciliationError, "VERIFIED_RETRIEVAL_AVAILABLE"):
             reconcile_sources(payload["records"])
 
@@ -132,6 +138,7 @@ def _rec(source, market, *, tvv=None, pt="bev", variant="Air Long Range FWD", sp
         "identity": {"make": "Kia", "model": "EV3", "generation": "MY27", "variant_name": variant,
                      "model_year_from": 2027, "powertrain": pt},
         "specifications": specs or {},
+        "provenance": {"evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED"},
     }
     if tvv:
         rec["tvv"] = dict(tvv)
@@ -218,6 +225,7 @@ class ReconciliationAuditRegressionTests(unittest.TestCase):
         rdw_report = {
             "adapter": "rdw-offline-adapter",
             "records": [{
+                "provenance": {"evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED"},
                 "source_system": "RDW", "market": "NL",
                 "tvv": dict(TVV_A, type_code="CV", eu_vehicle_category="M1"),
                 "identity": {"make": "Kia", "model": "EV3", "powertrain": "bev"},
@@ -233,6 +241,7 @@ class ReconciliationAuditRegressionTests(unittest.TestCase):
         ademe_report = {
             "adapter": "ademe-offline-adapter",
             "records": [{
+                "provenance": {"evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED"},
                 "source_system": "ADEME", "market": "FR", "source_row_id": "row-1",
                 "identity": {"make": "Kia", "model": "EV3", "commercial_description": "Air Long Range FWD",
                              "model_year": 2027, "powertrain": "bev", "tvv": dict(TVV_A)},
@@ -257,10 +266,77 @@ class ReconciliationAuditRegressionTests(unittest.TestCase):
         self.assertEqual(entity["match_method"], "EXACT_TVV_MATCH")
         self.assertEqual(entity["sources"], ["ADEME", "RDW"])
         self.assertEqual(entity["reconciled_metrics"]["continuous_power_30min_kw"]["status"], "AGREED_UNVERIFIED")
-        self.assertEqual(entity["reconciled_metrics"]["wltp_electric_wh_km"]["value"], 149.0)
+        self.assertEqual(entity["reconciled_metrics"]["wltp_electric_wh_km"]["candidate_value"], 149.0)
         self.assertIsNone(entity["at_eigengewicht_kg"])
         with self.assertRaisesRegex(ReconciliationError, "Unsupported adapter"):
             adapter_report_to_records({"adapter": "unknown", "records": []})
+
+
+class ReconciliationTrustBoundaryTests(unittest.TestCase):
+    """GPT conditional-pass boundaries on #244: no trust from caller JSON, no statutory means."""
+
+    def test_missing_provenance_rejected(self) -> None:
+        rec = _rec("RDW", "NL", tvv=TVV_A)
+        del rec["provenance"]
+        with self.assertRaisesRegex(ReconciliationError, "missing provenance.evidence_class"):
+            reconcile_sources([rec])
+        rec["provenance"] = {"confidence": "low"}
+        with self.assertRaisesRegex(ReconciliationError, "missing provenance.evidence_class"):
+            reconcile_sources([rec])
+
+    def test_caller_supplied_a11_acceptance_is_never_authenticated(self) -> None:
+        atlas = dict(_rec("MOTOR_ATLAS", "DE", tvv=TVV_A, specs={"peak_power_kw": 150.0}),
+                     evidence_status="accepted",
+                     provenance_by_field={"peak_power_kw": {"review_status": "owner_reviewed"}})
+        report = reconcile_sources([atlas])
+        entity = report["entities"][0]
+        self.assertFalse(entity["a11_acceptance_authenticated"])
+        self.assertEqual(len(entity["unauthenticated_research_record_ids"]), 1)
+        metric = entity["reconciled_metrics"]["peak_power_kw"]
+        self.assertEqual(metric["status"], "RESEARCH_ONLY_UNAUTHENTICATED")
+        self.assertIsNone(metric["candidate_value"])
+        obs = entity["preserved_observations"]["peak_power_kw"][0]
+        self.assertEqual(obs["trust"], "UNAUTHENTICATED_A11_CLAIM")
+        self.assertFalse(entity["corroboration_gate"]["can_promote_to_verified"])
+
+    def test_averaged_values_are_analytical_candidates_only(self) -> None:
+        report = reconcile_sources([
+            _rec("RDW", "NL", tvv=TVV_A, specs={"peak_power_kw": 150.0}),
+            _rec("EEA", "EU", tvv=TVV_A, specs={"peak_power_kw": 151.0}),
+        ])
+        metric = report["entities"][0]["reconciled_metrics"]["peak_power_kw"]
+        self.assertNotIn("value", metric)
+        self.assertEqual(metric["candidate_value"], 150.5)
+        self.assertEqual(metric["candidate_method"], "MEAN_WITHIN_TOLERANCE")
+        self.assertEqual(metric["value_kind"], "ANALYTICAL_CANDIDATE_UNVERIFIED")
+        self.assertFalse(metric["statutory_use_permitted"])
+        self.assertFalse(metric["selected_by_source_authority"])
+        self.assertIsNone(report["entities"][0]["at_eigengewicht_kg"])
+
+    def test_original_observations_and_provenance_preserved(self) -> None:
+        prov = {"evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED", "confidence": "low",
+                "payload_sha256": {"core": "a" * 64}, "license": "CC0 Public Domain"}
+        rec = dict(_rec("RDW", "NL", tvv=TVV_A, specs={"peak_power_kw": "150.00"}), provenance=prov,
+                   source_field_paths={"peak_power_kw": "powertrain_specs.peak_power_kw"})
+        obs = reconcile_sources([rec])["entities"][0]["preserved_observations"]["peak_power_kw"][0]
+        self.assertEqual(obs["provenance"], prov)
+        self.assertEqual(obs["original_value"], "150.00")
+        self.assertEqual(obs["value"], 150.0)
+        self.assertEqual(obs["source_field_path"], "powertrain_specs.peak_power_kw")
+
+    def test_incompatible_mass_definitions_never_averaged(self) -> None:
+        rdw = dict(_rec("RDW", "NL", tvv=TVV_A, specs={"mass_in_running_order_kg": 1885.0}),
+                   mass_definitions={"mass_in_running_order_kg": "NL_RDW_MASSA_RIJKLAAR"})
+        ademe = dict(_rec("ADEME", "FR", tvv=TVV_A, specs={"mass_in_running_order_kg": 1885.0}),
+                     mass_definitions={"mass_in_running_order_kg": "EU_MRO_MASSE_OM_INCL_75KG_DRIVER"})
+        entity = reconcile_sources([rdw, ademe])["entities"][0]
+        self.assertIsNone(entity["reconciled_metrics"]["mass_in_running_order_kg"])
+        conflict = next(c for c in entity["conflicts"] if c["field"] == "mass_in_running_order_kg")
+        self.assertTrue(conflict["definition_conflict"])
+        self.assertEqual(entity["reconciliation_status"], "CONFLICT_PRESERVED")
+        undeclared = _rec("EEA", "EU", tvv=TVV_A, specs={"mass_in_running_order_kg": 1885.0})
+        entity = reconcile_sources([rdw, undeclared])["entities"][0]
+        self.assertIsNone(entity["reconciled_metrics"]["mass_in_running_order_kg"])
 
 
 if __name__ == "__main__":
