@@ -88,7 +88,7 @@ FIELD_COLUMNS = {
     "variant.identity.make": "Mh",
     "variant.identity.model": "Mk",
     "variant.identity.variant_name": "Ve",
-    "variant.identity.powertrain": "Ft",
+    "variant.identity.powertrain": "Ft|Fm",
     "variant.identity.type_approval_number": "TAN",
     "variant.dimensions.mass_in_running_order_kg": "m (kg)",
     "variant.dimensions.test_mass_kg": "Mt",
@@ -96,14 +96,26 @@ FIELD_COLUMNS = {
     "variant.performance.electric_motor_continuous_power_w": "ep (KW)",
     "variant.emissions.co2_wltp_gpkm": "Ewltp (g/km)",
     "variant.emissions.co2_nedc_gpkm": "Enedc (g/km)",
+    "variant.emissions.co2_wltp_weighted_combined_gpkm": "Ewltp (g/km)",
+    "variant.emissions.co2_nedc_weighted_combined_gpkm": "Enedc (g/km)",
+    "variant.extensions.eea_fuel_classification": "Ft|Fm",
+    "variant.extensions.eea_dataset_year": "",
+    "variant.extensions.engine_displacement_cm3": "ec (cm3)",
+    "variant.extensions.ignition_type": "Ft",
+    "variant.extensions.ignition_type_derivation": "Ft",
+    "variant.registration.dataset_year_proxy": "",
     "variant.energy.consumption_wh_km.wltp_combined": "z (Wh/km)",
     "variant.source_fields.record_id": "ID",
     "variant.source_fields.make": "Mh",
     "variant.source_fields.model": "Mk",
     "variant.source_fields.variant": "Ve",
-    "variant.source_fields.powertrain": "Ft",
+    "variant.source_fields.powertrain": "Ft|Fm",
     "variant.source_fields.vehicle_class": "Ct",
     "variant.source_fields.fuel_code": "Ft",
+    "variant.source_fields.fuel_mode": "Fm",
+    "variant.source_fields.fuel_classification": "Ft|Fm",
+    "variant.source_fields.engine_capacity_raw": "ec (cm3)",
+    "variant.source_fields.co2_weighted_combined": "Fm",
     "variant.source_fields.mass_kg": "m (kg)",
     "variant.source_fields.power_kw": "ep (KW)",
     "variant.source_fields.co2_g_per_km": "",
@@ -113,6 +125,21 @@ FIELD_COLUMNS = {
     "normalized_identity.variant": "Ve",
     "normalized_identity.canonical_key": "Mh|Mk|Ve",
     "eea_status": "",
+}
+# How a field that is not a verbatim copy of its source cell(s) was derived.
+# The shared mapping contract lives in validate_bulk_source.py (#227); this
+# ingester never maps Ft/Fm itself.
+FIELD_DERIVATIONS = {
+    "variant.identity.powertrain": "validate_bulk_source.classify_fuel(Ft, Fm, dataset_year)",
+    "variant.source_fields.powertrain": "validate_bulk_source.classify_fuel(Ft, Fm, dataset_year)",
+    "variant.extensions.eea_fuel_classification": "validate_bulk_source.classify_fuel(Ft, Fm, dataset_year)",
+    "variant.source_fields.fuel_classification": "validate_bulk_source.classify_fuel(Ft, Fm, dataset_year)",
+    "variant.extensions.ignition_type": "validate_bulk_source.IGNITION_BY_FUEL[Ft]",
+    "variant.extensions.ignition_type_derivation": "validate_bulk_source.IGNITION_BY_FUEL[Ft]",
+    "variant.extensions.engine_displacement_cm3": "validate_bulk_source.engine_capacity_cm3(ec)",
+    "variant.source_fields.co2_weighted_combined": "fuel mode P reports weighted combined CO2",
+    "variant.extensions.eea_dataset_year": "config.dataset_year",
+    "variant.registration.dataset_year_proxy": "config.dataset_year (reporting-year proxy, not a first-registration date)",
 }
 
 
@@ -574,18 +601,17 @@ def build_field_provenance(
     """Attach raw SHA-256, snapshot id and record id to every mapped field."""
     provenance: dict[str, dict[str, Any]] = {}
     for path, column in FIELD_COLUMNS.items():
-        if path == "source_fields.co2_g_per_km":
-            basis = artifact.get("source_fields", {}).get("co2_basis")
-            column = "Ewltp (g/km)" if basis == "wltp" else "Enedc (g/km)"
+        if path == "variant.source_fields.co2_g_per_km":
+            basis = _get_path(artifact, "variant.source_fields.co2_basis")
+            column = {"wltp": "Ewltp (g/km)", "nedc": "Enedc (g/km)"}.get(basis, "")
         if path in ("eea_status", "normalized_identity.canonical_key") and source.schema == SCHEMA_V1:
             column = "" if path == "eea_status" else column
         value = _get_path(artifact, path)
         if value is None and path not in ("registration_proxy.count", "eea_status"):
             continue
-        if column == "Mh|Mk|Ve":
-            raw = "\t".join(source.row.get(item, "") for item in ("Mh", "Mk", "Ve"))
-        else:
-            raw = source.row.get(column, "") if column else ""
+        columns = column.split("|") if column else []
+        # A composite field hashes every source cell it depends on, in order.
+        raw = "\t".join(source.row.get(item, "") for item in columns)
         entry = {
             "source_column": column or None,
             "raw_sha256": sha256_text(raw),
@@ -594,18 +620,28 @@ def build_field_provenance(
             "archive_sha256": source.archive_sha256,
             "member_sha256": source.member_sha256,
         }
-        if not column:
-            entry["derivation"] = "config" if path == "registration.first_registration_date" else "computed"
+        if len(columns) > 1:
+            entry["source_columns"] = columns
+        if path in FIELD_DERIVATIONS:
+            entry["derivation"] = FIELD_DERIVATIONS[path]
+        elif not column:
+            entry["derivation"] = "computed"
+        if path in ("variant.extensions.eea_dataset_year", "variant.registration.dataset_year_proxy"):
+            entry["raw_sha256"] = sha256_text(str(dataset_year))
         provenance[path] = entry
-    provenance["registration.first_registration_date"] = {
-        "source_column": None,
-        "raw_sha256": sha256_text(str(dataset_year)),
-        "snapshot_id": snapshot_id,
-        "record_id": source.row.get("ID", ""),
-        "archive_sha256": source.archive_sha256,
-        "member_sha256": source.member_sha256,
-        "derivation": "config.dataset_year",
-    }
+    if _get_path(artifact, "variant.registration.first_registration_date") is not None:
+        # Mapper versions before #227 wrote the reporting year here. It is a
+        # dataset-year proxy, never an actual first-registration date (#228).
+        provenance["registration.first_registration_date"] = {
+            "source_column": None,
+            "raw_sha256": sha256_text(str(dataset_year)),
+            "snapshot_id": snapshot_id,
+            "record_id": source.row.get("ID", ""),
+            "archive_sha256": source.archive_sha256,
+            "member_sha256": source.member_sha256,
+            "derivation": "config.dataset_year (reporting-year proxy, not a first-registration date)",
+            "is_first_registration_date": False,
+        }
     return provenance
 
 

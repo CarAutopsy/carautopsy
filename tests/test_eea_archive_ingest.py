@@ -221,3 +221,102 @@ class EeaArchiveIngestTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FieldProvenanceContractTests(unittest.TestCase):
+    """Field-level provenance for the shared EEA mapping contract (#227, #228)."""
+
+    def _source(self, **cells):
+        from scripts.eea_archive_ingest import SourceRow
+        row = {column: "" for column in COLUMNS}
+        row.update({"ID": "7", "Ft": "PETROL/ELECTRIC", "Fm": "P", "ec (cm3)": "1395",
+                    "Ewltp (g/km)": "32", "Enedc (g/km)": ""}, **cells)
+        return SourceRow(member="eea.tsv", member_sha256="m" * 64, archive_sha256="a" * 64,
+                         schema="v2", encoding="utf-16-le", line_no=2, row=row)
+
+    def _artifact(self, **variant):
+        base = {
+            "identity": {"powertrain": "phev"},
+            "emissions": {"co2_wltp_weighted_combined_gpkm": 32.0},
+            "extensions": {"eea_fuel_classification": "supported", "eea_dataset_year": 2020,
+                           "engine_displacement_cm3": 1395, "ignition_type": "spark",
+                           "ignition_type_derivation": {"derived": True}},
+            "registration": {"dataset_year_proxy": {"dataset_year": 2020, "is_first_registration_date": False}},
+            "source_fields": {"powertrain": "phev", "fuel_mode": "P", "fuel_classification": "supported",
+                              "engine_capacity_raw": "1395", "co2_weighted_combined": True,
+                              "co2_g_per_km": 32.0, "co2_basis": "wltp"},
+        }
+        base.update(variant)
+        return {"variant": base}
+
+    def _provenance(self, artifact=None, source=None):
+        from scripts.eea_archive_ingest import build_field_provenance
+        return build_field_provenance(artifact or self._artifact(), source or self._source(), "SNAP", 2020)
+
+    def test_composite_ft_fm_hashes_both_cells_in_order(self):
+        provenance = self._provenance()
+        for path in ("variant.identity.powertrain", "variant.source_fields.powertrain",
+                     "variant.extensions.eea_fuel_classification", "variant.source_fields.fuel_classification"):
+            entry = provenance[path]
+            self.assertEqual(entry["source_column"], "Ft|Fm", path)
+            self.assertEqual(entry["source_columns"], ["Ft", "Fm"], path)
+            self.assertEqual(entry["raw_sha256"], hashlib.sha256(b"PETROL/ELECTRIC\tP").hexdigest(), path)
+            self.assertIn("classify_fuel(Ft, Fm, dataset_year)", entry["derivation"], path)
+
+    def test_changing_only_the_fuel_mode_changes_the_hash(self):
+        first = self._provenance()["variant.identity.powertrain"]["raw_sha256"]
+        second = self._provenance(source=self._source(Fm="H"))["variant.identity.powertrain"]["raw_sha256"]
+        self.assertNotEqual(first, second)
+
+    def test_new_contract_fields_have_columns_and_derivations(self):
+        provenance = self._provenance()
+        expected = {
+            "variant.emissions.co2_wltp_weighted_combined_gpkm": ("Ewltp (g/km)", None),
+            "variant.extensions.engine_displacement_cm3": ("ec (cm3)", "engine_capacity_cm3"),
+            "variant.extensions.ignition_type": ("Ft", "IGNITION_BY_FUEL"),
+            "variant.extensions.ignition_type_derivation": ("Ft", "IGNITION_BY_FUEL"),
+            "variant.source_fields.fuel_mode": ("Fm", None),
+            "variant.source_fields.engine_capacity_raw": ("ec (cm3)", None),
+            "variant.source_fields.co2_weighted_combined": ("Fm", "fuel mode P"),
+            "variant.source_fields.co2_g_per_km": ("Ewltp (g/km)", None),
+        }
+        for path, (column, derivation) in expected.items():
+            entry = provenance[path]
+            self.assertEqual(entry["source_column"], column, path)
+            raw = self._source().row[column]
+            self.assertEqual(entry["raw_sha256"], hashlib.sha256(raw.encode()).hexdigest(), path)
+            if derivation:
+                self.assertIn(derivation, entry["derivation"], path)
+            else:
+                self.assertNotIn("derivation", entry, path)
+
+    def test_dataset_year_proxy_is_config_derived_and_never_a_registration_date(self):
+        provenance = self._provenance()
+        entry = provenance["variant.registration.dataset_year_proxy"]
+        self.assertIsNone(entry["source_column"])
+        self.assertEqual(entry["raw_sha256"], hashlib.sha256(b"2020").hexdigest())
+        self.assertIn("not a first-registration date", entry["derivation"])
+        self.assertNotIn("registration.first_registration_date", provenance)
+
+    def test_legacy_mapper_date_is_labelled_as_proxy(self):
+        artifact = self._artifact(registration={"first_registration_date": "2020-01-01"})
+        entry = self._provenance(artifact)["registration.first_registration_date"]
+        self.assertIs(entry["is_first_registration_date"], False)
+        self.assertIn("reporting-year proxy", entry["derivation"])
+
+    def test_co2_column_follows_basis_and_is_empty_when_unknown(self):
+        nedc = self._artifact()
+        nedc["variant"]["source_fields"]["co2_basis"] = "nedc"
+        self.assertEqual(self._provenance(nedc)["variant.source_fields.co2_g_per_km"]["source_column"],
+                         "Enedc (g/km)")
+        unknown = self._artifact()
+        unknown["variant"]["source_fields"]["co2_basis"] = None
+        entry = self._provenance(unknown)["variant.source_fields.co2_g_per_km"]
+        self.assertIsNone(entry["source_column"])
+        self.assertEqual(entry["derivation"], "computed")
+
+    def test_ingester_has_no_local_fuel_mapping(self):
+        source = (Path(__file__).resolve().parents[1] / "scripts" / "eea_archive_ingest.py").read_text(
+            encoding="utf-8")
+        for forbidden in ("FUEL_MAP", "PERMITTED_FUEL_MODES", "SUPPORTED_POWERTRAINS", '"ice_petrol"'):
+            self.assertNotIn(forbidden, source, forbidden)
