@@ -128,12 +128,8 @@ class MotorTaxStatuteReconciliation(unittest.TestCase):
         self.assertIn("Bruchteile von Kilogramm, Kilowatt oder Gramm pro Kilometer sind auf volle Kilogramm, "
                       "Kilowatt oder Gramm pro Kilometer aufzurunden", self.texts["NOR40268817"])
 
-    @unittest.expectedFailure
     def test_engine_rounds_fractional_units_up(self):
-        """Known defect: § 6 Abs. 10 requires kW, kg and g/km to be rounded up; the engine uses raw values.
-
-        Remove ``expectedFailure`` once the AT adapter rounds up (after PR #202).
-        """
+        """§ 6 Abs. 10: fractional kW, kg and g/km are rounded up to whole units (fixed by PR #205)."""
         sys.path.insert(0, str(ROOT / "scripts"))
         from tco_engine import motor_monthly
         vehicle = {
