@@ -57,7 +57,7 @@ def validate_entries(doc, required_paths, label, source_ids=()):
             continue
         if not isinstance(source_id, str) or not source_id.strip():
             raise ValueError(f"{cls} requires a source_id: {label}: {path}")
-        if known_sources and source_id not in known_sources:
+        if source_id not in known_sources:
             raise ValueError(f"Unknown provenance source {source_id!r}: {label}: {path}")
         try:
             date.fromisoformat(str(observed))
