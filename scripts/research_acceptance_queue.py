@@ -8,8 +8,9 @@ Evaluates staged research observations into explicit deterministic states:
 5. ``CONFLICTING_OBSERVATIONS``
 6. ``RIGHTS_PENDING``
 7. ``REVIEW_CANDIDATE`` (staged for owner/authenticated review; never accepted on self-attestation)
-8. ``ACCEPTED_EVIDENCE`` (only reachable when ``VERIFIED_RETRIEVAL_AVAILABLE=True`` AND
-   independently bound evidence + rights receipts pass trusted ``authority_verifier``; ``auto_promote=False``)
+8. ``ACCEPTED_EVIDENCE`` (only reachable when ``VERIFIED_RETRIEVAL_AVAILABLE is True``,
+   bound receipt matches observation ID + canonical digest + is unused, and
+   ``authority_verifier(...) is True``; ``auto_promote=False``)
 """
 from __future__ import annotations
 
@@ -21,9 +22,10 @@ import os
 import re
 import stat
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -33,7 +35,7 @@ for _path in (str(SCRIPTS), str(ROOT)):
 
 import catalog_quality  # noqa: E402
 
-SCHEMA_VERSION = "1.1"
+SCHEMA_VERSION = "1.2"
 MAX_FILE_BYTES = 20 * 1024 * 1024
 MAX_RECORDS = 10_000
 STATES = (
@@ -92,7 +94,25 @@ class AcceptanceQueueError(ValueError):
 
 
 def _norm(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "").strip())
+    text = unicodedata.normalize("NFC", str(value or ""))
+    return re.sub(r"\s+", " ", text.strip())
+
+
+def _norm_id(value: Any) -> str:
+    return _norm(value).casefold()
+
+
+def _nfc_obj(value: Any) -> Any:
+    if isinstance(value, str):
+        return unicodedata.normalize("NFC", value)
+    if isinstance(value, list):
+        return [_nfc_obj(v) for v in value]
+    if isinstance(value, dict):
+        return {
+            (unicodedata.normalize("NFC", k) if isinstance(k, str) else k): _nfc_obj(v)
+            for k, v in value.items()
+        }
+    return value
 
 
 def _no_duplicate_json_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -149,15 +169,17 @@ def read_bounded_json(path: Path, *, max_bytes: int = MAX_FILE_BYTES, root: Path
 
 
 def _extract_tech_value(obs: dict[str, Any], field: str) -> float | None:
+    if not isinstance(obs, dict):
+        return None
     raw = obs.get(field)
     if raw is None and isinstance(obs.get("power"), dict):
         raw = obs["power"].get(field)
     if raw is None and isinstance(obs.get("masses"), dict):
         raw = obs["masses"].get(field)
-    if raw is None or isinstance(raw, bool):
+    if raw is None or isinstance(raw, bool) or not isinstance(raw, (int, float)):
         return None
     val = float(raw)
-    return round(val, 4) if math.isfinite(val) else None
+    return round(val, 4) if math.isfinite(val) and val >= 0.0 else None
 
 
 def _extract_price_signature(rec: dict[str, Any]) -> tuple[int, tuple[str, str, str, str]] | None:
@@ -237,6 +259,17 @@ def _has_bound_field_provenance(
     return False
 
 
+def _validate_tech_scalar(val: Any, path: str, reasons: list[str]) -> None:
+    if val is None:
+        return
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        reasons.append(f"invalid non-numeric {path}")
+        return
+    fval = float(val)
+    if not math.isfinite(fval) or fval < 0.0:
+        reasons.append(f"invalid non-finite/negative {path}")
+
+
 def _schema_reasons(rec: Any) -> list[str]:
     if not isinstance(rec, dict):
         return ["record must be a JSON object"]
@@ -257,6 +290,12 @@ def _schema_reasons(rec: Any) -> list[str]:
     if not isinstance(obs, dict):
         reasons.append("missing observations object")
     else:
+        for field in TECHNICAL_FIELDS:
+            _validate_tech_scalar(obs.get(field), f"observations.{field}", reasons)
+            if isinstance(obs.get("power"), dict):
+                _validate_tech_scalar(obs["power"].get(field), f"observations.power.{field}", reasons)
+            if isinstance(obs.get("masses"), dict):
+                _validate_tech_scalar(obs["masses"].get(field), f"observations.masses.{field}", reasons)
         for k, v in obs.items():
             if isinstance(v, (int, float)) and not isinstance(v, bool):
                 if not math.isfinite(float(v)) or float(v) < 0.0:
@@ -267,34 +306,66 @@ def _schema_reasons(rec: Any) -> list[str]:
 def evaluate_queue(
     records: list[dict[str, Any]],
     *,
-    existing_ids: set[str] | None = None,
+    existing_ids: Iterable[str] | None = None,
     authority_verifier: Callable[[str, str, dict[str, Any]], bool] | None = None,
     trusted_receipts: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Deterministically assign each research observation to an explicit review state.
 
     Self-attested ``rights.owner_reviewed=True`` or inline receipt dicts inside
-    a record NEVER grant ``ACCEPTED_EVIDENCE``. Without ``VERIFIED_RETRIEVAL_AVAILABLE=True``
-    and an independently bound receipt confirmed by ``authority_verifier``, clean
-    records stop at ``REVIEW_CANDIDATE``.
+    a record NEVER grant ``ACCEPTED_EVIDENCE``. Acceptance requires strict
+    ``VERIFIED_RETRIEVAL_AVAILABLE is True``, an unused receipt bound to the
+    observation ID + canonical record digest, and ``authority_verifier(...) is True``.
     """
     if not isinstance(records, list) or not records:
         raise AcceptanceQueueError("Input records must be a non-empty list")
     if len(records) > MAX_RECORDS:
         raise AcceptanceQueueError("Record count exceeds MAX_RECORDS bound")
 
-    prior_ids = set(existing_ids or ())
-    seen_ids = Counter(
-        _norm(r.get("observation_id"))
-        for r in records
-        if isinstance(r, dict) and _norm(r.get("observation_id"))
-    )
+    if existing_ids is not None:
+        if isinstance(existing_ids, (str, bytes, dict)):
+            raise AcceptanceQueueError("existing_ids must be a collection of strings, not a string/dict")
+        prior_list = list(existing_ids)
+        if not all(isinstance(x, str) for x in prior_list):
+            raise AcceptanceQueueError("existing_ids elements must all be strings")
+        prior_ids = {_norm_id(x) for x in prior_list if _norm_id(x)}
+    else:
+        prior_ids = set()
+
+    nfc_records: list[Any] = [_nfc_obj(r) for r in records]
+    seen_ids: Counter[str] = Counter()
+    seen_content: Counter[str] = Counter()
+    content_digests: list[str] = []
+    rec_digests: list[str] = []
+
+    for rec in nfc_records:
+        rec_digest = hashlib.sha256(
+            json.dumps(rec, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+        rec_digests.append(rec_digest)
+        if isinstance(rec, dict):
+            norm_oid = _norm_id(rec.get("observation_id"))
+            if norm_oid:
+                seen_ids[norm_oid] += 1
+            content_body = {
+                k: v
+                for k, v in rec.items()
+                if k not in {"observation_id", "record_id", "id", "canonical_record_sha256", "canonical_content_sha256"}
+            }
+            c_digest = hashlib.sha256(
+                json.dumps(content_body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+            ).hexdigest()
+            content_digests.append(c_digest)
+            if not _schema_reasons(rec):
+                seen_content[c_digest] += 1
+        else:
+            content_digests.append("")
 
     canon_by_idx: dict[int, dict[str, Any]] = {}
     tech_groups: dict[tuple[str, str, str], list[int]] = defaultdict(list)
     price_groups: dict[tuple[str, str, str, str, str, str, str], list[tuple[int, int]]] = defaultdict(list)
 
-    for idx, rec in enumerate(records):
+    for idx, rec in enumerate(nfc_records):
         if _schema_reasons(rec):
             continue
         ident = rec["identity"]
@@ -323,16 +394,15 @@ def evaluate_queue(
             if "UNKNOWN" not in (cur, pdate, pcls, vat):
                 price_groups[(ck, pt, mkt, cur, pdate, pcls, vat)].append((idx, minor))
 
-    # Precompute conflicting technical groups and conflicting price buckets.
     tech_conflict_groups: set[tuple[str, str, str]] = set()
     for gk, idxs in tech_groups.items():
         if len(idxs) < 2:
             continue
         for field in TECHNICAL_FIELDS:
             vals = {
-                _extract_tech_value(records[i]["observations"], field)
+                _extract_tech_value(nfc_records[i]["observations"], field)
                 for i in idxs
-                if _extract_tech_value(records[i]["observations"], field) is not None
+                if _extract_tech_value(nfc_records[i]["observations"], field) is not None
             }
             if len(vals) > 1:
                 tech_conflict_groups.add(gk)
@@ -342,22 +412,32 @@ def evaluate_queue(
         pk for pk, pairs in price_groups.items() if len({m for _, m in pairs}) > 1
     }
 
-    verified_gate = bool(catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE", False))
+    verified_gate = catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE") is True
+    norm_receipts: dict[str, dict[str, Any]] = {}
+    if isinstance(trusted_receipts, dict):
+        for rk, rv in trusted_receipts.items():
+            if isinstance(rv, dict):
+                norm_receipts[_norm_id(rk)] = rv
+
+    used_receipts: set[str] = set()
     items: list[dict[str, Any]] = []
     counts: Counter[str] = Counter({s: 0 for s in STATES})
 
-    for idx, rec in enumerate(records):
+    for idx, rec in enumerate(nfc_records):
         obs_id = _norm(rec.get("observation_id")) if isinstance(rec, dict) else f"row-{idx}"
-        rec_digest = hashlib.sha256(
-            json.dumps(rec, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-        ).hexdigest()
+        norm_oid = _norm_id(obs_id)
+        rec_digest = rec_digests[idx]
+        c_digest = content_digests[idx]
         s_reasons = _schema_reasons(rec)
         if s_reasons:
             state = "SCHEMA_INVALID"
             reasons = s_reasons
-        elif seen_ids[obs_id] > 1 or obs_id in prior_ids:
+        elif seen_ids[norm_oid] > 1 or norm_oid in prior_ids:
             state = "DUPLICATE_ID"
-            reasons = [f"duplicate observation_id '{obs_id}'"]
+            reasons = [f"duplicate normalized observation_id '{obs_id}'"]
+        elif seen_content[c_digest] > 1:
+            state = "DUPLICATE_ID"
+            reasons = [f"duplicate canonical content digest across different IDs ('{obs_id}')"]
         else:
             canon = canon_by_idx[idx]
             ident = rec["identity"]
@@ -403,22 +483,35 @@ def evaluate_queue(
                     state = "RIGHTS_PENDING"
                     reasons = [f"rights_status='{r_status or 'UNSET'}', owner_reviewed={owner_ok}"]
                 else:
-                    # Independently verified acceptance is impossible on self-attested flags or inline receipts.
-                    receipt_bundle = (trusted_receipts or {}).get(obs_id)
-                    receipt_ok = (
-                        verified_gate
+                    receipt_bundle = norm_receipts.get(norm_oid)
+                    receipt_ok = False
+                    if (
+                        verified_gate is True
                         and authority_verifier is not None
                         and isinstance(receipt_bundle, dict)
-                        and authority_verifier(obs_id, rec_digest, receipt_bundle)
-                    )
+                    ):
+                        r_oid = _norm_id(receipt_bundle.get("observation_id"))
+                        r_digest = receipt_bundle.get("canonical_record_sha256")
+                        receipt_key = _norm(receipt_bundle.get("receipt_id")) or hashlib.sha256(
+                            json.dumps(receipt_bundle, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+                        ).hexdigest()
+                        if r_oid == norm_oid and r_digest == rec_digest and receipt_key not in used_receipts:
+                            try:
+                                verified = authority_verifier(obs_id, rec_digest, receipt_bundle)
+                            except Exception:
+                                verified = False
+                            if verified is True:
+                                receipt_ok = True
+                                used_receipts.add(receipt_key)
+
                     if receipt_ok:
                         state = "ACCEPTED_EVIDENCE"
                         reasons = ["independently verified evidence & rights receipt cleared (manual promotion only)"]
                     else:
                         state = "REVIEW_CANDIDATE"
                         reasons = [
-                            "review-candidate only: self-attested rights/provenance never grant ACCEPTED_EVIDENCE "
-                            "(VERIFIED_RETRIEVAL_AVAILABLE=False or missing trusted authority receipt)"
+                            "review-candidate only: requires VERIFIED_RETRIEVAL_AVAILABLE=True, unused matching receipt "
+                            "(observation_id + canonical_record_sha256), and strict True from authority_verifier"
                         ]
 
         counts[state] += 1
