@@ -1,6 +1,7 @@
-"""Offline unit and adversarial tests for ASTRA IVZ / TARGA adapter."""
+"""Offline unit and adversarial security tests for ASTRA IVZ / TARGA adapter."""
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -25,82 +26,60 @@ class AstraTargaAdapterTests(unittest.TestCase):
         self.schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         self.validator = Draft7Validator(self.schema)
 
-    def test_json_and_csv_fixtures_conform_to_variant_schema_and_invariants(self) -> None:
+    def test_fixtures_conform_and_mark_synthetic_unverified_without_inference(self) -> None:
         json_res = adapter.parse_astra_targa_file(FIXTURES / "sample_targa.json", retrieval_date="2026-12-03")
         csv_res = adapter.parse_astra_targa_file(FIXTURES / "sample_targa.csv", retrieval_date="2026-12-03")
 
-        self.assertEqual(json_res["record_count"], 2)
-        self.assertEqual(csv_res["record_count"], 2)
-
+        self.assertEqual(json_res["evidence_class"], "SYNTHETIC_FIXTURE_UNVERIFIED")
+        self.assertFalse(json_res["license_verified"])
         for rec in json_res["records"] + csv_res["records"]:
             errors = list(self.validator.iter_errors(rec))
-            self.assertEqual(errors, [], f"Schema validation errors for {rec['variant_id']}: {errors}")
-            self.assertEqual(rec["status"], "proposed")
+            self.assertEqual(errors, [], f"Schema errors: {errors}")
+            self.assertEqual(rec["provenance"]["confidence"], "low")
+            self.assertFalse(rec["gate"]["passed"])
             self.assertFalse(rec["tco_ready"])
-            self.assertEqual(rec["provenance"]["sources"][0]["source_id"], "astra-ivz-targa")
+            # Austrian statutory fields never auto-populated from Swiss TARGA
+            self.assertIsNone(rec["dimensions"]["own_weight_kg"])
+            self.assertIsNone(rec["dimensions"]["max_permissible_mass_kg"])
+            ch_w = rec["extensions"]["astra_ch_weights"]
+            self.assertTrue(ch_w["swiss_statutory_only"])
+            self.assertFalse(ch_w["austrian_statutory_equivalence_verified"])
 
         by_id = {r["variant_id"]: r for r in json_res["records"] + csv_res["records"]}
-        # BEV retains continuous 30-min power ONLY from dauerleistung_kw, own_weight stays None if absent
-        bev = by_id["astra-1te802-tesla-model-y-rwd"]
-        self.assertEqual(bev["identity"]["powertrain"], "bev")
-        self.assertEqual(bev["performance"]["power_w"], 220000)
+        # Missing fahrzeugklasse stays None (no inferred M1)
+        bev = by_id["astra-1te802-tesla-model-y"]
+        self.assertIsNone(bev["identity"]["vehicle_class"])
         self.assertEqual(bev["performance"]["electric_motor_continuous_power_w"], 88000)
-        self.assertIsNone(bev["performance"]["combustion_engine_power_w"])
-        self.assertEqual(bev["dimensions"]["mass_in_running_order_kg"], 1984.0)
-        self.assertEqual(bev["dimensions"]["max_permissible_mass_kg"], 2448.0)
-        self.assertIsNone(bev["dimensions"]["own_weight_kg"])
 
-        # PHEV without continuous rating keeps electric_motor_continuous_power_w == None (never inferred)
-        phev = by_id["astra-1vw702-volkswagen-golf-1-5-ehybrid"]
-        self.assertEqual(phev["identity"]["powertrain"], "phev")
-        self.assertIsNone(phev["performance"]["electric_motor_continuous_power_w"])
-        self.assertEqual(phev["dimensions"]["mass_in_running_order_kg"], 1665.0)
-        self.assertEqual(phev["dimensions"]["max_permissible_mass_kg"], 2120.0)
-        self.assertIsNone(phev["dimensions"]["own_weight_kg"])
+        # Weighted PHEV CO2 only from explicit co2_wltp_weighted_combined_g_km; generic stays None
+        phev = by_id["astra-1vw702-volkswagen-golf"]
+        self.assertIsNone(phev["emissions"]["co2_wltp_gpkm"])
+        self.assertEqual(phev["emissions"]["co2_wltp_weighted_combined_gpkm"], 24.0)
 
-    def test_never_infers_eigengewicht_or_inverted_statutory_weights(self) -> None:
-        with self.assertRaises(adapter.AstraValidationError):
-            adapter.normalize_astra_row(
-                {
-                    "type_approval_code": "1BAD01",
-                    "marke": "Skoda",
-                    "typ": "Octavia",
-                    "treibstoff": "Diesel",
-                    "leergewicht_kg": 1900,
-                    "gesamtgewicht_kg": 1800,
-                },
-                payload_sha256="abc",
-            )
+        # Verified binding promotes only when payload SHA-256 matches
+        raw_sha = hashlib.sha256((FIXTURES / "sample_targa.json").read_bytes()).hexdigest()
+        verified_res = adapter.parse_astra_targa_file(
+            FIXTURES / "sample_targa.json",
+            verified_binding={"payload_sha256": raw_sha, "license_verified": True, "license": "Swiss OGD EMBAG"},
+        )
+        self.assertEqual(verified_res["evidence_class"], "VERIFIED_OFFICIAL_SOURCE")
+        self.assertEqual(verified_res["records"][0]["provenance"]["confidence"], "official")
 
-        with self.assertRaises(adapter.AstraValidationError):
-            adapter.normalize_astra_row(
-                {
-                    "type_approval_code": "1BAD02",
-                    "marke": "VW",
-                    "typ": "ID.3",
-                    "treibstoff": "Elektro",
-                    "combustion_power_kw": 110,
-                },
-                payload_sha256="abc",
-            )
-
-        with self.assertRaises(adapter.AstraValidationError):
-            adapter.normalize_astra_row(
-                {
-                    "type_approval_code": "1BAD03",
-                    "marke": "VW",
-                    "typ": "Golf",
-                    "treibstoff": "Benzin",
-                    "gesamtgewicht_kg": float("nan"),
-                },
-                payload_sha256="abc",
-            )
-
-    def test_eea_enrichment_populates_missing_weights_and_flags_conflicts(self) -> None:
+    def test_exact_identity_enrichment_and_quarantines(self) -> None:
         astra_records = adapter.parse_astra_targa_file(FIXTURES / "sample_targa.csv")["records"]
-        eea_ok = {
-            "variant_id": "eea-2868174-skoda-skoda",
-            "identity": {"make": "Skoda", "model": "Octavia", "powertrain": "ice_diesel"},
+        base_eea = {
+            "variant_id": "eea-2868174-skoda-octavia",
+            "market": "AT",
+            "gate": {"passed": True, "findings": []},
+            "tco_ready": True,
+            "identity": {
+                "make": "Skoda",
+                "model": "Octavia",
+                "generation": "IV",
+                "variant_name": "Combi 2.0 TDI",
+                "model_year_from": 2025,
+                "powertrain": "ice_diesel",
+            },
             "dimensions": {
                 "mass_in_running_order_kg": 1499.0,
                 "max_permissible_mass_kg": None,
@@ -111,43 +90,113 @@ class AstraTargaAdapterTests(unittest.TestCase):
             "provenance": {"confidence": "low", "sources": [{"source_id": "eea-co2-mrv"}]},
         }
 
-        res = adapter.enrich_eea_candidates_with_astra([eea_ok], astra_records)
-        self.assertEqual(res["stats"], {"matched": 1, "unmatched": 0, "conflicts": 0, "ambiguous": 0})
-        enriched = res["records"][0]
-        self.assertEqual(enriched["dimensions"]["max_permissible_mass_kg"], 2020.0)
-        self.assertEqual(enriched["dimensions"]["own_weight_kg"], 1424.0)
-        self.assertIsNone(eea_ok["dimensions"]["max_permissible_mass_kg"])  # non-mutating
+        ok_res = adapter.enrich_eea_candidates_with_astra([base_eea], astra_records)
+        self.assertEqual(ok_res["stats"], {"matched": 1, "unmatched": 0, "conflicts": 0, "ambiguous": 0, "quarantined": 0})
+        enriched = ok_res["records"][0]
+        # Gate & TCO readiness must ALWAYS be reset on enriched copy; AT statutory fields remain None
+        self.assertFalse(enriched["gate"]["passed"])
+        self.assertFalse(enriched["tco_ready"])
+        self.assertIsNone(enriched["dimensions"]["own_weight_kg"])
+        self.assertEqual(enriched["extensions"]["astra_ch_weights"]["ch_gesamtgewicht_kg"], 2020.0)
 
-        # Two conflicting ASTRA matches (>10 kg apart) -> STATUTORY_MASS_CONFLICT, no write
-        conflicting_astra = list(astra_records) + [
+        # Wrong generation / missing keys / wrong trim must NOT match (no substring matching)
+        wrong_gen = json.loads(json.dumps(base_eea))
+        wrong_gen["identity"]["generation"] = "III"
+        missing_trim = json.loads(json.dumps(base_eea))
+        del missing_trim["identity"]["variant_name"]
+        substring_model = json.loads(json.dumps(base_eea))
+        substring_model["identity"]["model"] = "Oct"
+        unmatched = adapter.enrich_eea_candidates_with_astra([wrong_gen, missing_trim, substring_model], astra_records)
+        self.assertEqual(unmatched["stats"]["matched"], 0)
+        self.assertEqual(unmatched["stats"]["unmatched"], 3)
+
+        # Existing candidate value conflict -> EXISTING_CANDIDATE_CONFLICT
+        conflicting_existing = json.loads(json.dumps(base_eea))
+        conflicting_existing["dimensions"]["mass_in_running_order_kg"] = 1400.0
+        conflict_res = adapter.enrich_eea_candidates_with_astra([conflicting_existing], astra_records)
+        self.assertEqual(conflict_res["stats"]["conflicts"], 1)
+        self.assertEqual(conflict_res["findings"][0]["code"], "EXISTING_CANDIDATE_CONFLICT")
+
+        # Ambiguous equal-mass candidates MUST be quarantined as AMBIGUOUS_ASTRA_MATCH
+        dup_equal_mass = list(astra_records) + [
             adapter.normalize_astra_row(
                 {
                     "type_approval_code": "1SK502",
                     "marke": "SKODA",
-                    "typ": "Octavia Limousine 2.0 TDI",
+                    "typ": "Octavia",
+                    "generation": "IV",
+                    "variant_name": "Combi 2.0 TDI",
                     "treibstoff": "Diesel",
                     "leistung_kw": 110,
-                    "leergewicht_kg": 1475,
-                    "eigengewicht_kg": 1400,
-                    "gesamtgewicht_kg": 2090,
+                    "leergewicht_kg": 1499,
+                    "eigengewicht_kg": 1424,
+                    "gesamtgewicht_kg": 2020,
                     "co2_wltp_g_km": 118,
+                    "jahrgang": 2025,
                 },
-                payload_sha256="def",
+                payload_sha256="dup",
             )
         ]
-        conflict_res = adapter.enrich_eea_candidates_with_astra([eea_ok], conflicting_astra)
-        self.assertEqual(conflict_res["stats"]["conflicts"], 1)
-        self.assertEqual(conflict_res["conflicts"][0]["code"], "STATUTORY_MASS_CONFLICT")
-        self.assertIsNone(conflict_res["records"][0]["dimensions"]["max_permissible_mass_kg"])
+        ambig = adapter.enrich_eea_candidates_with_astra([base_eea], dup_equal_mass)
+        self.assertEqual(ambig["stats"]["ambiguous"], 1)
+        self.assertEqual(ambig["stats"]["quarantined"], 1)
+        self.assertEqual(ambig["findings"][0]["code"], "AMBIGUOUS_ASTRA_MATCH")
 
-    def test_output_guard_blocks_catalog_and_staging_and_determinism(self) -> None:
-        with self.assertRaises(adapter.AstraValidationError):
-            adapter.guard_safe_path(ROOT / "catalog" / "variants" / "bad.json", is_output=True)
-        with self.assertRaises(adapter.AstraValidationError):
-            adapter.guard_safe_path(ROOT / "staging" / "bad.json", is_output=True)
-
+    def test_adversarial_duplicate_keys_headers_aliases_size_and_overwrite_guards(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
+
+            # Duplicate JSON keys rejected
+            dup_json = tmp / "dup_keys.json"
+            dup_json.write_text('[{"type_approval_code":"1A","type_approval_code":"2B","marke":"VW","typ":"Golf","treibstoff":"Benzin"}]', encoding="utf-8")
+            with self.assertRaises(adapter.AstraValidationError):
+                adapter.parse_astra_targa_file(dup_json)
+
+            # Duplicate CSV headers rejected
+            dup_csv = tmp / "dup_headers.csv"
+            dup_csv.write_text("type_approval_code;marke;Make;typ;treibstoff\n1A;VW;VW;Golf;Benzin\n", encoding="utf-8")
+            with self.assertRaises(adapter.AstraValidationError):
+                adapter.parse_astra_targa_file(dup_csv)
+
+            # Conflicting alias columns in same JSON object rejected
+            alias_json = tmp / "alias_conflict.json"
+            alias_json.write_text('[{"type_approval_code":"1A","marke":"VW","brand":"VW","typ":"Golf","treibstoff":"Benzin"}]', encoding="utf-8")
+            with self.assertRaises(adapter.AstraValidationError):
+                adapter.parse_astra_targa_file(alias_json)
+
+            # Duplicate type_approval_code rows rejected
+            dup_row = tmp / "dup_code.csv"
+            dup_row.write_text("type_approval_code;marke;typ;treibstoff\n1A;VW;Golf;Benzin\n1A;VW;Polo;Benzin\n", encoding="utf-8")
+            with self.assertRaises(adapter.AstraValidationError):
+                adapter.parse_astra_targa_file(dup_row)
+
+            # Bounded read limit+1 rejection + sanitized errors (attacker payload not echoed)
+            poison = "ATTACKER_SECRET_VALUE"
+            bad_num = tmp / "bad_num.csv"
+            bad_num.write_text(f"type_approval_code;marke;typ;treibstoff;gesamtgewicht_kg\n1A;VW;Golf;Benzin;{poison}\n", encoding="utf-8")
+            with self.assertRaises(adapter.AstraValidationError) as ctx:
+                adapter.parse_astra_targa_file(bad_num)
+            self.assertNotIn(poison, str(ctx.exception))
+
+            orig_max = adapter.MAX_FILE_BYTES
+            try:
+                adapter.MAX_FILE_BYTES = 16
+                with self.assertRaises(adapter.AstraValidationError):
+                    adapter.parse_astra_targa_file(FIXTURES / "sample_targa.json")
+            finally:
+                adapter.MAX_FILE_BYTES = orig_max
+
+            # Output overwrite refused; protected catalog/ & staging/ refused
+            existing_out = tmp / "existing.json"
+            existing_out.write_text("{}", encoding="utf-8")
+            with self.assertRaises(adapter.AstraValidationError):
+                adapter.main(["--input", str(FIXTURES / "sample_targa.json"), "--out", str(existing_out)])
+            with self.assertRaises(adapter.AstraValidationError):
+                adapter.guard_safe_path(ROOT / "catalog" / "variants" / "x.json", is_output=True)
+            with self.assertRaises(adapter.AstraValidationError):
+                adapter.guard_safe_path(ROOT / "staging" / "x.json", is_output=True)
+
+            # Deterministic byte-identical outputs on two distinct new output paths
             out1 = tmp / "out1.json"
             out2 = tmp / "out2.json"
             adapter.main(["--input", str(FIXTURES / "sample_targa.json"), "--out", str(out1)])

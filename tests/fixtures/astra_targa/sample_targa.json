@@ -2,7 +2,9 @@
   {
     "type_approval_code": "1VA901",
     "marke": "VOLKSWAGEN",
-    "typ": "Golf 1.5 eTSI DSG",
+    "typ": "Golf",
+    "generation": "VIII",
+    "variant_name": "1.5 eTSI DSG",
     "treibstoff": "Benzin",
     "hubraum_cm3": 1498,
     "leistung_kw": 110,
@@ -16,14 +18,15 @@
   {
     "type_approval_code": "1TE802",
     "marke": "TESLA",
-    "typ": "Model Y RWD",
+    "typ": "Model Y",
+    "generation": "Juniper",
+    "variant_name": "RWD 60",
     "treibstoff": "Elektro",
     "leistung_kw": 220,
     "dauerleistung_kw": 88,
     "leergewicht_kg": 1984,
     "gesamtgewicht_kg": 2448,
     "co2_wltp_g_km": 0,
-    "fahrzeugklasse": "M1",
     "jahrgang": 2025
   }
 ]

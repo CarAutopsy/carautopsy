@@ -1,3 +1,3 @@
-type_approval_code;marke;typ;treibstoff;hubraum_cm3;leistung_kw;leergewicht_kg;eigengewicht_kg;gesamtgewicht_kg;co2_wltp_g_km;jahrgang
-1SK501;SKODA;Octavia Combi 2.0 TDI;Diesel;1968;110;1499;1424;2020;118;2025
-1VW702;VOLKSWAGEN;Golf 1.5 eHybrid;Plug-in Hybrid;1498;150;1665;;2120;24;2025
+type_approval_code;marke;typ;generation;variant_name;treibstoff;hubraum_cm3;leistung_kw;leergewicht_kg;eigengewicht_kg;gesamtgewicht_kg;co2_wltp_g_km;co2_wltp_weighted_combined_g_km;jahrgang
+1SK501;SKODA;Octavia;IV;Combi 2.0 TDI;Diesel;1968;110;1499;1424;2020;118;;2025
+1VW702;VOLKSWAGEN;Golf;VIII;1.5 eHybrid;Plug-in Hybrid;1498;150;1665;;2120;;24;2025
