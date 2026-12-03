@@ -269,7 +269,10 @@ class TcoConfigTests(unittest.TestCase):
             v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date="2026-01-15"
         )
         self.assertIsNotNone(result)
-        self.assertEqual(result["production_year"], 2026)
+        self.assertIsNone(result["production_year"])
+        self.assertEqual(result["first_registration_date"], "2026-01-15")
+        self.assertEqual(result["first_registration_date_source"], "scenario")
+        self.assertEqual(result["scenario_registration_date"], "2026-01-15")
         self.assertAlmostEqual(result["motor_tax_monthly_eur"], 118.08)
         self.assertNotIn("registration", v)
 
@@ -280,15 +283,19 @@ class TcoConfigTests(unittest.TestCase):
             v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date="2026-01-15"
         )
         self.assertEqual(result["production_year"], 2025)
+        self.assertEqual(result["first_registration_date"], "2025-08-15")
+        self.assertEqual(result["first_registration_date_source"], "observed")
+        self.assertIsNone(result["scenario_registration_date"])
         self.assertAlmostEqual(result["motor_tax_monthly_eur"], 115.20)
 
     def test_calculate_tco_rejects_malformed_scenario_registration_date(self):
         v = self.vehicle("bev")
         del v["registration"]
-        with self.assertRaisesRegex(ValueError, "invalid scenario_registration_date"):
-            calculate_tco(
-                v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date="not-a-date"
-            )
+        for bad in ("not-a-date", "2026-01-15T00:00:00Z", True):
+            with self.assertRaisesRegex(ValueError, "invalid scenario_registration_date"):
+                calculate_tco(
+                    v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date=bad
+                )
 
 if __name__ == "__main__":
     unittest.main()

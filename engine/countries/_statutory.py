@@ -3,9 +3,28 @@
 Every helper takes the refusal-message prefix from the calling country adapter,
 so each country keeps its own exact error wording.
 """
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, ROUND_HALF_UP
 import math
+import re
+
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def parse_iso_date(raw):
+    """Parse a date (not datetime/bool) or strict YYYY-MM-DD string, else None."""
+    if isinstance(raw, bool):
+        return None
+    if isinstance(raw, date) and not isinstance(raw, datetime):
+        return raw
+    if isinstance(raw, str):
+        text = raw.strip()
+        if _ISO_DATE_RE.fullmatch(text):
+            try:
+                return date.fromisoformat(text)
+            except ValueError:
+                return None
+    return None
 
 
 def is_finite_number(value):
@@ -57,10 +76,9 @@ def required_number(mapping, path, label, prefix):
 def first_registration_date(v, prefix):
     raw = required(v, "registration.first_registration_date",
                    "registration.first_registration_date", prefix)
-    try:
-        parsed = date.fromisoformat(str(raw)[:10])
-    except (TypeError, ValueError):
-        raise ValueError(f"{prefix}: invalid registration.first_registration_date") from None
+    parsed = parse_iso_date(raw)
+    if parsed is None:
+        raise ValueError(f"{prefix}: invalid registration.first_registration_date")
     return parsed.year, parsed
 
 
