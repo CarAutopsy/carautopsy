@@ -191,6 +191,14 @@ class ProvenanceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown Austria defaults fields"):
             validate_config(d, self.i)
 
+    def test_sourced_class_requires_a_declared_source_even_without_a_sources_list(self):
+        d = copy.deepcopy(self.d)
+        d.pop("sources", None)
+        d["provenance"]["fuel.petrol_eur_l"] = {"class": prov.MARKET_ESTIMATE, "source_id": "invented",
+                                                "observed": "2026-12-01"}
+        with self.assertRaisesRegex(ValueError, "Unknown provenance source 'invented'"):
+            validate_config(d, self.i)
+
     def test_intervals_must_stay_statutory(self):
         i = copy.deepcopy(self.i)
         i["provenance"]["rules.intervals_years"] = {"class": prov.UNSOURCED_DEFAULT, "source_id": None,
