@@ -33,6 +33,28 @@
         "max_permissible_mass_kg": 2355.0,
         "wltp_electric_wh_km": 149.0
       }
+    },
+    {
+      "record_id": "ademe-fiat-ambig-syn",
+      "source_system": "ADEME",
+      "market": "FR",
+      "measurement_cycle": "WLTP",
+      "provenance": {
+        "evidence_class": "UNVERIFIED_SYNTHETIC_FIXTURE"
+      },
+      "identity": {
+        "make": "Fiat",
+        "model": "500e",
+        "model_year_from": 2026,
+        "powertrain": "bev"
+      },
+      "mass_definitions": {
+        "mass_in_running_order_kg": "ademe_masse_om"
+      },
+      "specifications": {
+        "continuous_power_30min_kw": 43.0,
+        "mass_in_running_order_kg": 1330.0
+      }
     }
   ],
   "research_inputs": [

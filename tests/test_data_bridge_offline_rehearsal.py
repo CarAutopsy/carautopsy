@@ -1,6 +1,7 @@
 """Combined integration tests for real A26+A23+A27+A28 pipeline rehearsal (A30)."""
 from __future__ import annotations
 
+import copy
 import json
 import sys
 import tempfile
@@ -13,6 +14,7 @@ if str(ROOT / "scripts") not in sys.path:
 
 from data_bridge_offline_rehearsal import (  # noqa: E402
     OfflineRehearsalError,
+    _adapt_a26_to_a23_record,
     guard_safe_path,
     main,
     run_offline_rehearsal,
@@ -43,26 +45,48 @@ class OfflineRehearsalTests(unittest.TestCase):
         self.assertEqual(norm_out["normalized_count"], 5)
         self.assertTrue(norm_out["artifact_raw_sha256_preserved"])
 
-        # A23 real reconciliation joined RDW + MOTOR_ATLAS on Kia EV3 TVV and flagged ambiguous Fiat.
+        # A23 reconciled regulatory records while keeping unauthenticated research quarantined out.
         a23_out = report["stage_outputs"]["identity_reconciliation"]
-        self.assertGreaterEqual(a23_out["entity_count"], 2)
-        self.assertGreaterEqual(a23_out["ambiguous_review_count"], 1)
+        self.assertEqual(a23_out["entity_count"], 2)
+        self.assertEqual(a23_out["ambiguous_review_count"], 1)
+        self.assertEqual(len(a23_out["excluded_from_a23"]), 5)
 
-        # A27 queue deterministically quarantined duplicate, rights_pending, ambiguous, missing_evidence,
-        # and demoted forged self-attested evidence to REVIEW_CANDIDATE (zero ACCEPTED_EVIDENCE).
+        # A26 sanitized rights_status='RESEARCH_ONLY_UNVERIFIED' was NOT overwritten by raw caller rights;
+        # so even forged owner_reviewed=True stays blocked at RIGHTS_PENDING / non-accepted.
         reviews = {i["observation_id"]: i["state"] for i in report["stage_outputs"]["evidence_review"]["items"]}
-        self.assertEqual(reviews["rehearsal-kia-forged-self-attest"], "REVIEW_CANDIDATE")
+        self.assertEqual(reviews["rehearsal-kia-forged-self-attest"], "RIGHTS_PENDING")
         self.assertEqual(reviews["rehearsal-existing-dup"], "DUPLICATE_ID")
         self.assertEqual(reviews["rehearsal-r5-rights-pending"], "RIGHTS_PENDING")
         self.assertEqual(reviews["rehearsal-fiat-ambiguous"], "AMBIGUOUS_IDENTITY")
         self.assertEqual(reviews["rehearsal-missing-evidence"], "MISSING_EVIDENCE")
 
-        # Zero records reach accepted staging while VERIFIED_RETRIEVAL_AVAILABLE is False.
         staging = report["stage_outputs"]["staging_proposal"]
         self.assertEqual(staging["accepted_staging_count"], 0)
         self.assertEqual(staging["accepted_staging_proposals"], [])
-        self.assertEqual(staging["review_candidate_count"], 1)
-        self.assertEqual(staging["review_candidates"][0]["observation_id"], "rehearsal-kia-forged-self-attest")
+
+    def test_claude_hold_adapter_self_attestation_and_existing_ids_type_guard(self) -> None:
+        # Adapter must NEVER emit evidence_status='accepted' or review_status='owner_reviewed' from caller flag
+        forged_obs = {
+            "observation_id": "forged-obs-1",
+            "market": "DE",
+            "canonical_record_sha256": "abc123",
+            "field_provenance": {"price": {"source_id": "S1", "locator": "p1"}},
+            "rights": {"rights_status": "CLEARED_OWNER_APPROVED"},
+            "raw_payload": {"rights": {"owner_reviewed": True}},
+            "identity": {"make": "Kia", "model": "EV3", "powertrain": "bev"},
+            "observations": {"list_price_minor": 4159000, "price": {"currency": "EUR"}},
+        }
+        self.assertIsNone(_adapt_a26_to_a23_record(forged_obs))
+
+        # existing_ids: "abc" string confusion must fail closed
+        base_fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_path = Path(tmp) / "bad_existing_ids.json"
+            bad_data = copy.deepcopy(base_fixture)
+            bad_data["existing_ids"] = "abc"
+            bad_path.write_text(json.dumps(bad_data), encoding="utf-8")
+            with self.assertRaisesRegex(OfflineRehearsalError, "existing_ids must be a list of strings"):
+                run_offline_rehearsal(bad_path, evaluation_date="2026-12-03")
 
     def test_requires_explicit_evaluation_date_blocks_overwrite_and_protected_dirs(self) -> None:
         with self.assertRaises(TypeError):

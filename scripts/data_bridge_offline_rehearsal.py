@@ -35,7 +35,7 @@ import motor_atlas_normalizer  # noqa: E402
 import research_acceptance_queue  # noqa: E402
 import validate_source_permissions  # noqa: E402
 
-SCHEMA_VERSION = "2.0"
+SCHEMA_VERSION = "2.1"
 MAX_FILE_BYTES = 10 * 1024 * 1024
 MAX_RECORDS = 1_000
 
@@ -101,22 +101,35 @@ def read_bounded_json(path: Path, *, max_bytes: int = MAX_FILE_BYTES, root: Path
     return parsed, hashlib.sha256(raw).hexdigest()
 
 
-def _adapt_a26_to_a23_record(obs: dict[str, Any]) -> dict[str, Any] | None:
-    """Adapt an A26 normalized observation into A23's exact input contract when eligible.
+def _adapt_a26_to_a23_record(
+    obs: dict[str, Any],
+    *,
+    authenticated_receipt: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
+    """Adapt a sanitized A26 observation into A23 ONLY with an authenticated receipt.
 
-    Only records with unique IDs, A23-supported markets/currencies, non-empty
-    field provenance, and owner-reviewed candidate annotations enter A23
-    reconciliation as ``MOTOR_ATLAS``; unreviewed/incomplete records remain
-    quarantined in ``excluded_from_reconciliation``.
+    Never reads caller ``raw_payload`` or ``owner_reviewed`` flags and NEVER
+    manufactures ``evidence_status='accepted'`` / ``review_status='owner_reviewed'``
+    from unauthenticated claims. Without both ``VERIFIED_RETRIEVAL_AVAILABLE is True``
+    and an ``authenticated_receipt`` bound to ``observation_id`` + ``canonical_record_sha256``,
+    research observations stay out of A23 reconciliation.
     """
+    if catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE") is not True:
+        return None
+    if not isinstance(authenticated_receipt, dict):
+        return None
+    if (
+        authenticated_receipt.get("observation_id") != obs.get("observation_id")
+        or authenticated_receipt.get("canonical_record_sha256") != obs.get("canonical_record_sha256")
+        or authenticated_receipt.get("verified") is not True
+    ):
+        return None
+
     market = _norm(obs.get("market")).upper()
     if market not in cross_source_reconciliation.MARKET_CURRENCY:
         return None
     fprov = obs.get("field_provenance") if isinstance(obs.get("field_provenance"), dict) else {}
-    rights = obs.get("rights") if isinstance(obs.get("rights"), dict) else {}
-    raw = obs.get("raw_payload") if isinstance(obs.get("raw_payload"), dict) else {}
-    raw_rights = raw.get("rights") if isinstance(raw.get("rights"), dict) else {}
-    if not fprov or raw_rights.get("owner_reviewed") is not True:
+    if not fprov:
         return None
 
     o = obs.get("observations") or {}
@@ -140,7 +153,7 @@ def _adapt_a26_to_a23_record(obs: dict[str, Any]) -> dict[str, Any] | None:
             specs[k] = val
 
     prov_by_field = {
-        field_key: {"review_status": "owner_reviewed", "binding": field_val}
+        field_key: {"review_status": "authenticated_receipt", "binding": field_val}
         for field_key, field_val in fprov.items()
     }
 
@@ -161,7 +174,7 @@ def _adapt_a26_to_a23_record(obs: dict[str, Any]) -> dict[str, Any] | None:
         "source_system": "MOTOR_ATLAS",
         "market": market,
         "measurement_cycle": "WLTP",
-        "evidence_status": "accepted",
+        "evidence_status": "authenticated",
         "provenance_by_field": prov_by_field,
         "provenance": {"evidence_class": "UNVERIFIED_RESEARCH_OBSERVATION"},
         "identity": {
@@ -174,19 +187,8 @@ def _adapt_a26_to_a23_record(obs: dict[str, Any]) -> dict[str, Any] | None:
         },
         "specifications": specs,
     }
-    if isinstance(raw.get("tvv"), dict):
-        rec["tvv"] = raw["tvv"]
-    mass_defs: dict[str, str] = {}
-    if masses.get("mass_in_running_order_kg") is not None and masses.get("curb_mass_basis"):
-        mass_defs["mass_in_running_order_kg"] = str(masses["curb_mass_basis"])
-    if masses.get("max_permissible_mass_kg") is not None:
-        mass_defs["max_permissible_mass_kg"] = "gross_vehicle_weight_synthetic"
-    if mass_defs:
-        rec["mass_definitions"] = mass_defs
     if price_payload is not None:
         rec["price"] = price_payload
-    if rights.get("rights_status"):
-        rec["notes"] = f"rights_status={rights['rights_status']}"
     return rec
 
 
@@ -237,43 +239,43 @@ def run_offline_rehearsal(
     raw_items = payload.get("research_inputs")
     if not isinstance(raw_items, list) or not raw_items or len(raw_items) > MAX_RECORDS:
         raise OfflineRehearsalError("Fixture must define 1..MAX_RECORDS items in 'research_inputs'")
-    existing_ids = set(payload.get("existing_ids") or ())
+
+    raw_existing = payload.get("existing_ids")
+    if raw_existing is not None:
+        if not isinstance(raw_existing, list) or not all(isinstance(x, str) for x in raw_existing):
+            raise OfflineRehearsalError("existing_ids must be a list of strings")
+        existing_ids = set(raw_existing)
+    else:
+        existing_ids = set()
+
     regulatory_records = payload.get("regulatory_corroboration") if isinstance(payload.get("regulatory_corroboration"), list) else []
 
-    # Stage 2: A26 MOTOR ATLAS Normalization (real module call)
+    # Stage 2: A26 MOTOR ATLAS Normalization (real module call; strips caller rights & raw_payload)
     a26_result = motor_atlas_normalizer.normalize_motor_atlas_payload(raw_items, artifact_sha256=input_sha)
     normalized = a26_result["observations"]
 
-    # Stage 4 (triage all items via A27 first so duplicate/missing/rights state is visible)
-    a27_inputs: list[dict[str, Any]] = []
-    for obs, raw_rec in zip(normalized, raw_items):
-        obs_copy = json.loads(json.dumps(obs))
-        raw_rights = raw_rec.get("rights") if isinstance(raw_rec.get("rights"), dict) else {}
-        if raw_rights:
-            obs_copy["rights"] = {**obs_copy["rights"], **raw_rights}
-        a27_inputs.append(obs_copy)
-
-    a27_report = research_acceptance_queue.evaluate_queue(a27_inputs, existing_ids=existing_ids)
+    # Stage 4: A27 Acceptance Queue Triage on A26's sanitized outputs (never re-inject caller rights)
+    a27_report = research_acceptance_queue.evaluate_queue(normalized, existing_ids=existing_ids)
     a27_by_idx = {i: item for i, item in enumerate(a27_report["items"])}
 
-    # Stage 3: A23 Cross-Source Reconciliation (real module call on unique, provenance-bound records + RDW/EEA)
+    # Stage 3: A23 Cross-Source Reconciliation (only authenticated observations + regulatory records)
     a23_records: list[dict[str, Any]] = list(regulatory_records)
     excluded_from_a23: list[dict[str, str]] = []
-    seen_a23_ids: set[str] = {str(r.get("record_id") or "") for r in regulatory_records}
     for idx, obs in enumerate(normalized):
         obs_id = obs["observation_id"]
         q_state = a27_by_idx[idx]["state"]
-        if obs_id in seen_a23_ids or q_state == "DUPLICATE_ID":
-            excluded_from_a23.append({"observation_id": obs_id, "reason": f"queue_state={q_state}"})
-            continue
-        adapted = _adapt_a26_to_a23_record({**obs, "raw_payload": {**raw_items[idx]}})
+        adapted = _adapt_a26_to_a23_record(obs, authenticated_receipt=None)
         if adapted is None:
-            excluded_from_a23.append({"observation_id": obs_id, "reason": f"ineligible_for_a23 (queue_state={q_state})"})
+            excluded_from_a23.append({"observation_id": obs_id, "reason": f"unauthenticated_research_quarantined (queue_state={q_state})"})
             continue
-        seen_a23_ids.add(obs_id)
         a23_records.append(adapted)
 
-    a23_report = cross_source_reconciliation.reconcile_sources(a23_records)
+    a23_report = cross_source_reconciliation.reconcile_sources(a23_records) if a23_records else {
+        "entity_count": 0,
+        "ambiguous_review_count": 0,
+        "conflict_preserved_count": 0,
+        "entities": [],
+    }
 
     # Stage 5: Fail-closed Staging Proposal Gate
     accepted_staging_proposals: list[dict[str, Any]] = []
