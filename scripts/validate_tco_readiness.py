@@ -5,7 +5,7 @@ import argparse
 import json
 import math
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -39,14 +39,21 @@ def _finite_number(record: dict[str, Any], path: str, *, positive: bool = False)
     return value > 0 if positive else value >= 0
 
 
+def _parse_iso_date(raw: Any) -> date | None:
+    if isinstance(raw, date) and not isinstance(raw, datetime):
+        return raw
+    if isinstance(raw, str):
+        text = raw.strip()
+        if len(text) == 10 or (len(text) > 10 and text[10] in ("T", " ")):
+            try:
+                return date.fromisoformat(text[:10])
+            except ValueError:
+                return None
+    return None
+
+
 def _date_value(record: dict[str, Any]) -> date | None:
-    raw = _value(record, "registration.first_registration_date")
-    if not isinstance(raw, str):
-        return None
-    try:
-        return date.fromisoformat(raw[:10])
-    except ValueError:
-        return None
+    return _parse_iso_date(_value(record, "registration.first_registration_date"))
 
 
 def _consumption_available(record: dict[str, Any], base: str) -> bool:
@@ -60,9 +67,22 @@ def _consumption_available(record: dict[str, Any], base: str) -> bool:
 
 
 def validate_variant_readiness(
-    record: dict[str, Any], taxes: dict[str, Any] | None = None
+    record: dict[str, Any],
+    taxes: dict[str, Any] | None = None,
+    *,
+    mode: str = "calculation",
+    scenario_registration_date: str | date | None = None,
 ) -> list[str]:
-    """Return all readiness findings; malformed nested data never aborts a catalog scan."""
+    """Return all readiness findings; malformed nested data never aborts a catalog scan.
+
+    ``mode="model"`` checks static model-level attributes without requiring a
+    fabricated ``registration.first_registration_date`` inside the catalog record.
+    ``mode="calculation"`` preserves any independently evidenced registration
+    date on the record and falls back to an explicit ``scenario_registration_date``
+    when provided without mutating ``record``.
+    """
+    if mode not in ("calculation", "model"):
+        raise ValueError(f"Unsupported readiness mode: {mode!r}")
     issues: list[str] = []
     identity = record.get("identity")
     if not isinstance(identity, dict):
@@ -96,11 +116,15 @@ def validate_variant_readiness(
 
     raw_registration_date = _value(record, "registration.first_registration_date")
     registration_date = _date_value(record)
-    if registration_date is None:
-        if raw_registration_date is None:
-            issues.append("registration.first_registration_date")
-        else:
+    if raw_registration_date is not None:
+        if registration_date is None:
             issues.append("registration.first_registration_date must be a valid ISO date")
+    elif scenario_registration_date is not None:
+        registration_date = _parse_iso_date(scenario_registration_date)
+        if registration_date is None:
+            issues.append("scenario_registration_date must be a valid ISO date")
+    elif mode == "calculation":
+        issues.append("registration.first_registration_date")
 
     mass_path = "dimensions.max_permissible_mass_kg"
     if not _finite_number(record, mass_path, positive=True):
@@ -176,9 +200,15 @@ def validate_variant_readiness(
 
 
 def validate_catalog_readiness(
-    catalog_dir: Path = DEFAULT_CATALOG, taxes: dict[str, Any] | None = None
+    catalog_dir: Path = DEFAULT_CATALOG,
+    taxes: dict[str, Any] | None = None,
+    *,
+    mode: str = "calculation",
+    scenario_registration_date: str | date | None = None,
 ) -> list[dict[str, Any]]:
     """Return findings for each JSON record without inventing defaults."""
+    if mode not in ("calculation", "model"):
+        raise ValueError(f"Unsupported readiness mode: {mode!r}")
     if not catalog_dir.is_dir():
         return [{"variant_id": "<catalog>", "issues": [f"catalog directory not found: {catalog_dir}"]}]
     files = sorted(catalog_dir.glob("*.json"))
@@ -194,7 +224,12 @@ def validate_catalog_readiness(
         if not isinstance(record, dict):
             findings.append({"variant_id": path.stem, "issues": ["record must be a JSON object"]})
             continue
-        issues = validate_variant_readiness(record, taxes)
+        issues = validate_variant_readiness(
+            record,
+            taxes,
+            mode=mode,
+            scenario_registration_date=scenario_registration_date,
+        )
         if issues:
             variant_id = record.get("variant_id")
             findings.append({"variant_id": variant_id if isinstance(variant_id, str) else path.stem,
@@ -205,11 +240,19 @@ def validate_catalog_readiness(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog-dir", type=Path, default=DEFAULT_CATALOG)
+    parser.add_argument("--mode", choices=("calculation", "model"), default="calculation",
+                        help="model checks static vehicle specs; calculation checks tax-run readiness")
+    parser.add_argument("--scenario-registration-date", default=None,
+                        help="Explicit scenario ISO date (YYYY-MM-DD) for records lacking an evidenced first_registration_date")
     parser.add_argument("--strict", action="store_true",
                         help="exit non-zero when any record is not calculation-ready")
     parser.add_argument("--json", action="store_true", help="emit machine-readable findings")
     args = parser.parse_args(argv)
-    findings = validate_catalog_readiness(args.catalog_dir)
+    findings = validate_catalog_readiness(
+        args.catalog_dir,
+        mode=args.mode,
+        scenario_registration_date=args.scenario_registration_date,
+    )
     if args.json:
         print(json.dumps({"ready": not findings, "findings": findings}, indent=2))
     elif not findings:
