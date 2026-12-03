@@ -1,7 +1,6 @@
 """Offline unit and adversarial security tests for ASTRA IVZ / TARGA adapter."""
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 import sys
@@ -56,14 +55,12 @@ class AstraTargaAdapterTests(unittest.TestCase):
         self.assertIsNone(phev["emissions"]["co2_wltp_gpkm"])
         self.assertEqual(phev["emissions"]["co2_wltp_weighted_combined_gpkm"], 24.0)
 
-        # Verified binding promotes only when payload SHA-256 matches
-        raw_sha = hashlib.sha256((FIXTURES / "sample_targa.json").read_bytes()).hexdigest()
-        verified_res = adapter.parse_astra_targa_file(
-            FIXTURES / "sample_targa.json",
-            verified_binding={"payload_sha256": raw_sha, "license_verified": True, "license": "Swiss OGD EMBAG"},
-        )
-        self.assertEqual(verified_res["evidence_class"], "VERIFIED_OFFICIAL_SOURCE")
-        self.assertEqual(verified_res["records"][0]["provenance"]["confidence"], "official")
+        # Caller-supplied verified_binding cannot elevate offline local fixtures to official provenance
+        with self.assertRaises(adapter.AstraValidationError):
+            adapter.parse_astra_targa_file(
+                FIXTURES / "sample_targa.json",
+                verified_binding={"payload_sha256": "deadbeef" * 8, "license_verified": True, "license": "Swiss OGD EMBAG"},
+            )
 
     def test_exact_identity_enrichment_and_quarantines(self) -> None:
         astra_records = adapter.parse_astra_targa_file(FIXTURES / "sample_targa.csv")["records"]
@@ -141,6 +138,31 @@ class AstraTargaAdapterTests(unittest.TestCase):
         self.assertEqual(ambig["stats"]["ambiguous"], 1)
         self.assertEqual(ambig["stats"]["quarantined"], 1)
         self.assertEqual(ambig["findings"][0]["code"], "AMBIGUOUS_ASTRA_MATCH")
+
+        # Unknown or missing market rejected even with exact canonical identity
+        missing_mkt = json.loads(json.dumps(base_eea))
+        del missing_mkt["market"]
+        unknown_mkt = json.loads(json.dumps(base_eea))
+        unknown_mkt["market"] = "XX"
+        mkt_res = adapter.enrich_eea_candidates_with_astra([missing_mkt, unknown_mkt], astra_records)
+        self.assertEqual(mkt_res["stats"]["matched"], 0)
+        self.assertEqual(mkt_res["stats"]["unmatched"], 2)
+
+        # Matching type_approval_code MUST still reject conflicting model/generation/year
+        tg_conflict_model = json.loads(json.dumps(base_eea))
+        tg_conflict_model["identity"]["type_approval_code"] = "1SK501"
+        tg_conflict_model["identity"]["model"] = "Superb"
+        tg_conflict_year = json.loads(json.dumps(base_eea))
+        tg_conflict_year["identity"]["type_approval_code"] = "1SK501"
+        tg_conflict_year["identity"]["model_year_from"] = 2023
+        tg_conflict_gen = json.loads(json.dumps(base_eea))
+        tg_conflict_gen["identity"]["type_approval_code"] = "1SK501"
+        tg_conflict_gen["identity"]["generation"] = "III"
+        tg_res = adapter.enrich_eea_candidates_with_astra(
+            [tg_conflict_model, tg_conflict_year, tg_conflict_gen], astra_records
+        )
+        self.assertEqual(tg_res["stats"]["matched"], 0)
+        self.assertEqual(tg_res["stats"]["unmatched"], 3)
 
     def test_adversarial_duplicate_keys_headers_aliases_size_and_overwrite_guards(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

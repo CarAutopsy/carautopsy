@@ -325,14 +325,17 @@ def normalize_astra_row(
         "co2_wltp_weighted_combined_gpkm": co2_weighted,
     }
 
-    is_verified = (
-        isinstance(verified_binding, dict)
-        and verified_binding.get("payload_sha256") == payload_sha256
-        and bool(verified_binding.get("license_verified"))
-    )
-    evidence_class = "VERIFIED_OFFICIAL_SOURCE" if is_verified else "SYNTHETIC_FIXTURE_UNVERIFIED"
-    confidence = "official" if is_verified else "low"
-    license_text = str(verified_binding["license"]) if is_verified and verified_binding.get("license") else UNVERIFIED_ASTRA_LICENSE
+    if verified_binding is not None:
+        if catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE") is not True:
+            raise AstraValidationError(
+                "Verified official provenance rejected while VERIFIED_RETRIEVAL_AVAILABLE is False"
+            )
+        raise AstraValidationError("Caller-supplied verified_binding cannot assert official provenance offline")
+
+    is_verified = False
+    evidence_class = "SYNTHETIC_FIXTURE_UNVERIFIED"
+    confidence = "low"
+    license_text = UNVERIFIED_ASTRA_LICENSE
 
     source_entry: dict[str, Any] = {
         "source_id": ASTRA_SOURCE_ID,
@@ -445,23 +448,33 @@ def _match_reason(candidate: dict[str, Any], astra: dict[str, Any]) -> tuple[boo
     c_norm = catalog_quality.normalize_identity(candidate, str(candidate.get("variant_id") or ""))
     a_norm = catalog_quality.normalize_identity(astra, str(astra.get("variant_id") or ""))
 
-    if c_norm["make_slug"] != a_norm["make_slug"] or c_norm["powertrain"] != a_norm["powertrain"]:
-        return False, None
+    if (
+        c_norm["make_slug"] is None
+        or c_norm["model_slug"] is None
+        or c_norm["powertrain"] is None
+        or c_norm["make_slug"] != a_norm["make_slug"]
+        or c_norm["model_slug"] != a_norm["model_slug"]
+        or c_norm["powertrain"] != a_norm["powertrain"]
+    ):
+        return False, "CONFLICTING_OR_MISSING_CORE_IDENTITY"
+
+    c_market = _normalize_text(candidate.get("market")).upper()
+    if not c_market or c_market not in ("CH", "EU", "AT", "DE"):
+        return False, "MISSING_OR_UNKNOWN_MARKET"
 
     c_tg = _normalize_text((candidate.get("identity") or {}).get("type_approval_code")).upper()
     a_tg = _normalize_text((astra.get("identity") or {}).get("type_approval_code")).upper()
     if c_tg and a_tg:
         if c_tg != a_tg:
             return False, None
+        # Even when type-approval codes match, reject conflicting identity metadata.
+        for key in ("generation_slug", "variant_slug", "model_year_from"):
+            if c_norm[key] is not None and a_norm[key] is not None and c_norm[key] != a_norm[key]:
+                return False, "CONFLICTING_IDENTITY_FIELD"
     else:
         required_keys = ("make_slug", "model_slug", "generation_slug", "variant_slug", "model_year_from", "powertrain")
         if any(c_norm[k] is None or a_norm[k] is None or c_norm[k] != a_norm[k] for k in required_keys):
             return False, "INSUFFICIENT_OR_MISMATCHED_IDENTITY"
-
-    # Market compatibility check (compatible EU/EFTA WLTP market or explicit match required)
-    c_market = _normalize_text(candidate.get("market")).upper()
-    if c_market and c_market not in ("CH", "EU", "AT", "DE"):
-        return False, "INCOMPATIBLE_MARKET"
 
     c_perf = candidate.get("performance") or {}
     a_perf = astra.get("performance") or {}
