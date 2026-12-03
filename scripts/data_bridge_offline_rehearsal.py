@@ -1,23 +1,25 @@
-"""End-to-end offline DATA BRIDGE pipeline rehearsal over synthetic fixtures (A30).
+"""End-to-end offline DATA BRIDGE combined integration rehearsal (A30).
 
-Demonstrates the five offline stages cleanly without network calls, source
-activations, automatic promotions, or writes inside ``catalog/`` or ``staging/``:
-1. ``research_input`` (bounded read + SHA-256 verification)
-2. ``normalization`` (Qwen/Mistral mapping into common observation contract)
-3. ``identity_reconciliation`` (Tier-1 TVV / Tier-2 canonical_key via catalog_quality)
-4. ``evidence_review`` (7-state deterministic acceptance queue triage)
-5. ``staging_proposal`` (staging-ready candidate bundle + before/after catalog SHA-256)
+Actually imports and invokes the real downstream/upstream pipeline modules
+with zero duplicated mock logic and zero catalog/staging writes:
+- Stage 1 (``research_input``): bounded read + **A28** ``validate_source_permissions``
+- Stage 2 (``normalization``): **A26** ``motor_atlas_normalizer``
+- Stage 3 (``identity_reconciliation``): **A23** ``cross_source_reconciliation``
+- Stage 4 (``evidence_review``): **A27** ``research_acceptance_queue``
+- Stage 5 (``staging_proposal``): fail-closed staging gate + before/after catalog SHA-256
+
+Requires merge/stack dependencies: PRs #244 (A23), #245 (A26), #246 (A28), #247 (A27).
 """
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import json
 import os
 import re
 import stat
 import sys
-from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -28,8 +30,12 @@ for _path in (str(SCRIPTS), str(ROOT)):
         sys.path.insert(0, _path)
 
 import catalog_quality  # noqa: E402
+import cross_source_reconciliation  # noqa: E402
+import motor_atlas_normalizer  # noqa: E402
+import research_acceptance_queue  # noqa: E402
+import validate_source_permissions  # noqa: E402
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "2.0"
 MAX_FILE_BYTES = 10 * 1024 * 1024
 MAX_RECORDS = 1_000
 
@@ -95,124 +101,219 @@ def read_bounded_json(path: Path, *, max_bytes: int = MAX_FILE_BYTES, root: Path
     return parsed, hashlib.sha256(raw).hexdigest()
 
 
+def _adapt_a26_to_a23_record(obs: dict[str, Any]) -> dict[str, Any] | None:
+    """Adapt an A26 normalized observation into A23's exact input contract when eligible.
+
+    Only records with unique IDs, A23-supported markets/currencies, non-empty
+    field provenance, and owner-reviewed candidate annotations enter A23
+    reconciliation as ``MOTOR_ATLAS``; unreviewed/incomplete records remain
+    quarantined in ``excluded_from_reconciliation``.
+    """
+    market = _norm(obs.get("market")).upper()
+    if market not in cross_source_reconciliation.MARKET_CURRENCY:
+        return None
+    fprov = obs.get("field_provenance") if isinstance(obs.get("field_provenance"), dict) else {}
+    rights = obs.get("rights") if isinstance(obs.get("rights"), dict) else {}
+    raw = obs.get("raw_payload") if isinstance(obs.get("raw_payload"), dict) else {}
+    raw_rights = raw.get("rights") if isinstance(raw.get("rights"), dict) else {}
+    if not fprov or raw_rights.get("owner_reviewed") is not True:
+        return None
+
+    o = obs.get("observations") or {}
+    ident = obs.get("identity") or {}
+    specs: dict[str, Any] = {}
+    power = o.get("power") if isinstance(o.get("power"), dict) else {}
+    masses = o.get("masses") if isinstance(o.get("masses"), dict) else {}
+
+    mapping = (
+        ("continuous_power_30min_kw", power.get("continuous_power_30min_kw")),
+        ("peak_power_kw", power.get("peak_power_kw")),
+        ("engine_displacement_cm3", o.get("displacement_cm3")),
+        ("mass_in_running_order_kg", masses.get("mass_in_running_order_kg")),
+        ("max_permissible_mass_kg", masses.get("max_permissible_mass_kg")),
+        ("wltp_electric_wh_km", o.get("wltp_consumption_wh_km")),
+        ("wltp_fuel_l_per_100km", o.get("wltp_consumption_l_100km")),
+        ("co2_wltp_gpkm", o.get("co2_wltp_gpkm")),
+    )
+    for k, val in mapping:
+        if val is not None:
+            specs[k] = val
+
+    prov_by_field = {
+        field_key: {"review_status": "owner_reviewed", "binding": field_val}
+        for field_key, field_val in fprov.items()
+    }
+
+    price_payload = None
+    expected_cur = cross_source_reconciliation.MARKET_CURRENCY[market]
+    pblock = o.get("price") if isinstance(o.get("price"), dict) else {}
+    if o.get("list_price_minor") is not None and pblock.get("currency") == expected_cur:
+        price_payload = {
+            "market": market,
+            "currency": expected_cur,
+            "list_price_minor": o["list_price_minor"],
+            "price_as_of": pblock.get("price_date"),
+            "price_tier": pblock.get("price_class"),
+        }
+
+    rec: dict[str, Any] = {
+        "record_id": obs["observation_id"],
+        "source_system": "MOTOR_ATLAS",
+        "market": market,
+        "measurement_cycle": "WLTP",
+        "evidence_status": "accepted",
+        "provenance_by_field": prov_by_field,
+        "provenance": {"evidence_class": "UNVERIFIED_RESEARCH_OBSERVATION"},
+        "identity": {
+            "make": ident.get("make"),
+            "model": ident.get("model"),
+            "generation": ident.get("generation"),
+            "variant_name": ident.get("trim"),
+            "model_year_from": ident.get("model_year"),
+            "powertrain": ident.get("powertrain"),
+        },
+        "specifications": specs,
+    }
+    if isinstance(raw.get("tvv"), dict):
+        rec["tvv"] = raw["tvv"]
+    if price_payload is not None:
+        rec["price"] = price_payload
+    if rights.get("rights_status"):
+        rec["notes"] = f"rights_status={rights['rights_status']}"
+    return rec
+
+
 def run_offline_rehearsal(
     input_path: Path,
     *,
-    catalog_dir: Path = ROOT / "catalog" / "variants",
+    evaluation_date: str | datetime.date,
+    manifest_path: Path | None = None,
+    catalog_dir: Path | None = None,
     root: Path = ROOT,
 ) -> dict[str, Any]:
-    """Execute all five offline stages and verify catalog/variants/ immutability."""
-    before_records = catalog_quality.load_catalog(catalog_dir)
+    """Execute all five real offline DATA BRIDGE stages without catalog mutations."""
+    cat_dir = catalog_dir if catalog_dir is not None else (root / "catalog" / "variants")
+    man_path = manifest_path if manifest_path is not None else (root / "docs" / "data-sources" / "source-permission-manifest.json")
+    doc_path = root / "docs" / "data-sources" / "SOURCE_PERMISSION_MANIFEST.md"
+
+    before_records = catalog_quality.load_catalog(cat_dir)
     before_sha256 = catalog_quality.catalog_sha256(before_records)
 
-    # Stage 1: Research Input
+    # Stage 1: Bounded research input + A28 Source Permission Manifest Enforcement
+    manifest_errors = validate_source_permissions.validate_permission_manifest(man_path, doc_path)
+    if manifest_errors:
+        raise OfflineRehearsalError(f"Permission manifest validation failed: {'; '.join(manifest_errors)}")
+    manifest_data = json.loads(man_path.read_text(encoding="utf-8"))
+    datasets_by_id = {d["dataset_id"]: d for d in manifest_data["datasets"]}
+
+    permission_checks: dict[str, Any] = {}
+    for ds_id in ("motor-atlas-research", "nl-rdw-open-data", "eea-co2-mrv", "oem-pricelists-at-de"):
+        entry = datasets_by_id[ds_id]
+        auth_ok, auth_reason = validate_source_permissions.is_action_authorized(
+            entry, "retrieval", evaluation_date=evaluation_date
+        )
+        policy_ok, policy_reason = validate_source_permissions.evaluate_policy_admissibility(
+            entry, "processing", evaluation_date=evaluation_date
+        )
+        if auth_ok:
+            raise OfflineRehearsalError(f"Unexpected runtime authorization for '{ds_id}' offline!")
+        permission_checks[ds_id] = {
+            "runtime_retrieval_authorized": auth_ok,
+            "runtime_reason": auth_reason,
+            "advisory_processing_admissible": policy_ok,
+            "advisory_reason": policy_reason,
+        }
+
     payload, input_sha = read_bounded_json(input_path, root=root)
-    raw_items = payload.get("research_inputs") if isinstance(payload, dict) else None
+    if not isinstance(payload, dict):
+        raise OfflineRehearsalError("Fixture root must be a JSON object")
+    raw_items = payload.get("research_inputs")
     if not isinstance(raw_items, list) or not raw_items or len(raw_items) > MAX_RECORDS:
         raise OfflineRehearsalError("Fixture must define 1..MAX_RECORDS items in 'research_inputs'")
+    existing_ids = set(payload.get("existing_ids") or ())
+    regulatory_records = payload.get("regulatory_corroboration") if isinstance(payload.get("regulatory_corroboration"), list) else []
 
-    # Stage 2: Normalization (synthetic Qwen/Mistral inputs -> common observation)
-    normalized: list[dict[str, Any]] = []
-    for idx, item in enumerate(raw_items):
-        if not isinstance(item, dict):
-            raise OfflineRehearsalError(f"Item {idx} must be a dict")
-        ident = item.get("identity") if isinstance(item.get("identity"), dict) else {}
-        canon = catalog_quality.normalize_identity({"identity": ident}, variant_id=str(item.get("record_id") or idx))
-        specs = item.get("specs") if isinstance(item.get("specs"), dict) else {}
-        tvv = item.get("tvv") if isinstance(item.get("tvv"), dict) else {}
-        normalized.append({
-            "observation_id": _norm(item.get("record_id")) or f"syn-{idx}",
-            "upstream_format": _norm(item.get("upstream_format")) or "unknown",
-            "market": _norm(item.get("market")).upper(),
-            "tvv": tvv,
-            "canonical_identity": canon,
-            "specs": {**specs, "own_weight_kg": None},
-            "price": item.get("price") if isinstance(item.get("price"), dict) else {},
-            "sources": item.get("sources") if isinstance(item.get("sources"), list) else [],
-            "rights": item.get("rights") if isinstance(item.get("rights"), dict) else {},
-            "conflicts": item.get("conflicts") if isinstance(item.get("conflicts"), list) else [],
-            "raw_sha256": hashlib.sha256(json.dumps(item, sort_keys=True).encode("utf-8")).hexdigest(),
-        })
+    # Stage 2: A26 MOTOR ATLAS Normalization (real module call)
+    a26_result = motor_atlas_normalizer.normalize_motor_atlas_payload(raw_items, artifact_sha256=input_sha)
+    normalized = a26_result["observations"]
 
-    # Stage 3: Identity Reconciliation (Tier-1 TVV else Tier-2 canonical key)
-    groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for obs in normalized:
-        tvv = obs["tvv"]
-        ta, var, ver = _norm(tvv.get("type_approval_number")), _norm(tvv.get("variant_code")), _norm(tvv.get("version_code"))
-        pt = obs["canonical_identity"].get("powertrain") or "unknown"
-        if ta and var and ver:
-            key = f"tvv:{ta}|{var}|{ver}:{pt}"
-        else:
-            key = f"commercial:{obs['canonical_identity']['canonical_key']}:{pt}"
-        groups[key].append(obs)
+    # Stage 4 (triage all items via A27 first so duplicate/missing/rights state is visible)
+    a27_inputs: list[dict[str, Any]] = []
+    for obs, raw_rec in zip(normalized, raw_items):
+        obs_copy = json.loads(json.dumps(obs))
+        raw_rights = raw_rec.get("rights") if isinstance(raw_rec.get("rights"), dict) else {}
+        if raw_rights:
+            obs_copy["rights"] = {**obs_copy["rights"], **raw_rights}
+        a27_inputs.append(obs_copy)
 
-    reconciled_groups = [
-        {
-            "group_key": k,
-            "markets": sorted({o["market"] for o in grp if o["market"]}),
-            "observation_ids": [o["observation_id"] for o in grp],
-            "at_eigengewicht_kg": None,
-        }
-        for k, grp in sorted(groups.items())
-    ]
+    a27_report = research_acceptance_queue.evaluate_queue(a27_inputs, existing_ids=existing_ids)
+    a27_by_idx = {i: item for i, item in enumerate(a27_report["items"])}
 
-    # Stage 4: Evidence Review Triage
-    reviews: list[dict[str, Any]] = []
-    accepted_for_staging: list[dict[str, Any]] = []
-    for obs in normalized:
-        canon = obs["canonical_identity"]
-        rights = obs["rights"]
-        if not obs["market"] or not canon.get("make_slug") or not canon.get("model_slug"):
-            state = "SCHEMA_INVALID"
-        elif not catalog_quality.has_sufficient_identity(canon):
-            state = "AMBIGUOUS_IDENTITY"
-        elif not obs["sources"]:
-            state = "MISSING_EVIDENCE"
-        elif obs["conflicts"]:
-            state = "CONFLICTING_OBSERVATIONS"
-        elif rights.get("owner_reviewed") is not True or not rights.get("rights_cleared"):
-            state = "RIGHTS_PENDING"
-        else:
-            state = "ACCEPTED_EVIDENCE"
-            accepted_for_staging.append(obs)
-        reviews.append({
-            "observation_id": obs["observation_id"],
-            "review_state": state,
-            "auto_promote": False,
-        })
+    # Stage 3: A23 Cross-Source Reconciliation (real module call on unique, provenance-bound records + RDW/EEA)
+    a23_records: list[dict[str, Any]] = list(regulatory_records)
+    excluded_from_a23: list[dict[str, str]] = []
+    seen_a23_ids: set[str] = {str(r.get("record_id") or "") for r in regulatory_records}
+    for idx, obs in enumerate(normalized):
+        obs_id = obs["observation_id"]
+        q_state = a27_by_idx[idx]["state"]
+        if obs_id in seen_a23_ids or q_state == "DUPLICATE_ID":
+            excluded_from_a23.append({"observation_id": obs_id, "reason": f"queue_state={q_state}"})
+            continue
+        adapted = _adapt_a26_to_a23_record({**obs, "raw_payload": {**raw_items[idx]}})
+        if adapted is None:
+            excluded_from_a23.append({"observation_id": obs_id, "reason": f"ineligible_for_a23 (queue_state={q_state})"})
+            continue
+        seen_a23_ids.add(obs_id)
+        a23_records.append(adapted)
 
-    # Stage 5: Staging Proposal (non-mutating candidate list only)
-    staging_proposals = [
-        {
-            "proposal_id": f"staging-prop-{obs['observation_id']}",
-            "canonical_key": obs["canonical_identity"]["canonical_key"],
-            "market": obs["market"],
-            "at_eigengewicht_kg": None,
-            "evidence_class": "STAGED_CANDIDATE_NOT_CATALOG_PROMOTED",
-            "requires_owner_go": True,
-        }
-        for obs in accepted_for_staging
-    ]
+    a23_report = cross_source_reconciliation.reconcile_sources(a23_records)
 
-    after_records = catalog_quality.load_catalog(catalog_dir)
+    # Stage 5: Fail-closed Staging Proposal Gate
+    accepted_staging_proposals: list[dict[str, Any]] = []
+    review_candidates: list[dict[str, Any]] = []
+    motor_atlas_auth, _ = validate_source_permissions.is_action_authorized(
+        datasets_by_id["motor-atlas-research"], "processing", evaluation_date=evaluation_date
+    )
+
+    for idx, obs in enumerate(normalized):
+        q_item = a27_by_idx[idx]
+        if q_item["state"] == "ACCEPTED_EVIDENCE" and motor_atlas_auth:
+            accepted_staging_proposals.append({
+                "proposal_id": f"staging-prop-{obs['observation_id']}",
+                "canonical_key": obs["canonical_identity"]["canonical_key"],
+                "market": obs["market"],
+                "at_eigengewicht_kg": None,
+                "canonical_record_sha256": obs["canonical_record_sha256"],
+            })
+        elif q_item["state"] == "REVIEW_CANDIDATE":
+            review_candidates.append({
+                "observation_id": obs["observation_id"],
+                "canonical_key": obs["canonical_identity"]["canonical_key"],
+                "market": obs["market"],
+                "state": "REVIEW_CANDIDATE",
+                "at_eigengewicht_kg": None,
+                "requires_authenticated_authority": True,
+            })
+
+    after_records = catalog_quality.load_catalog(cat_dir)
     after_sha256 = catalog_quality.catalog_sha256(after_records)
     if before_sha256 != after_sha256:
         raise OfflineRehearsalError("Production catalog mutated unexpectedly during offline rehearsal!")
 
     return {
         "schema_version": SCHEMA_VERSION,
-        "rehearsal": "data-bridge-end-to-end-offline",
+        "rehearsal": "data-bridge-end-to-end-offline-integrated",
+        "evaluation_date": str(evaluation_date),
         "network_calls": 0,
         "catalog_writes": 0,
         "auto_promoted": False,
         "verified_retrieval_available": bool(catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE", False)),
-        "stages_executed": [
-            "research_input",
-            "normalization",
-            "identity_reconciliation",
-            "evidence_review",
-            "staging_proposal",
-        ],
+        "invoked_modules": {
+            "A28": "validate_source_permissions.validate_permission_manifest + is_action_authorized",
+            "A26": "motor_atlas_normalizer.normalize_motor_atlas_payload",
+            "A23": "cross_source_reconciliation.reconcile_sources",
+            "A27": "research_acceptance_queue.evaluate_queue",
+        },
         "catalog_integrity": {
             "record_count": len(before_records),
             "before_sha256": before_sha256,
@@ -220,11 +321,33 @@ def run_offline_rehearsal(
             "catalog_unchanged": before_sha256 == after_sha256,
         },
         "stage_outputs": {
-            "research_input": {"input_sha256": input_sha, "raw_count": len(raw_items)},
-            "normalization": {"normalized_count": len(normalized)},
-            "identity_reconciliation": {"group_count": len(reconciled_groups), "groups": reconciled_groups},
-            "evidence_review": {"reviews": reviews},
-            "staging_proposal": {"proposal_count": len(staging_proposals), "proposals": staging_proposals},
+            "research_input": {
+                "input_sha256": input_sha,
+                "raw_count": len(raw_items),
+                "a28_permission_checks": permission_checks,
+            },
+            "normalization": {
+                "contract": a26_result["contract"],
+                "normalized_count": a26_result["record_count"],
+                "artifact_raw_sha256_preserved": all(o["artifact_raw_sha256"] == input_sha for o in normalized),
+            },
+            "identity_reconciliation": {
+                "entity_count": a23_report["entity_count"],
+                "ambiguous_review_count": a23_report["ambiguous_review_count"],
+                "conflict_preserved_count": a23_report["conflict_preserved_count"],
+                "excluded_from_a23": excluded_from_a23,
+                "entities": a23_report["entities"],
+            },
+            "evidence_review": {
+                "state_counts": a27_report["state_counts"],
+                "items": a27_report["items"],
+            },
+            "staging_proposal": {
+                "accepted_staging_count": len(accepted_staging_proposals),
+                "accepted_staging_proposals": accepted_staging_proposals,
+                "review_candidate_count": len(review_candidates),
+                "review_candidates": review_candidates,
+            },
         },
     }
 
@@ -232,14 +355,19 @@ def run_offline_rehearsal(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--evaluation-date", required=True, help="Explicit YYYY-MM-DD evaluation date")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
 
     out_path = guard_safe_path(args.out, is_output=True, allow_existing_output=False)
-    report = run_offline_rehearsal(args.input)
+    report = run_offline_rehearsal(args.input, evaluation_date=args.evaluation_date)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"data_bridge_offline_rehearsal: proposals={report['stage_outputs']['staging_proposal']['proposal_count']} catalog_unchanged={report['catalog_integrity']['catalog_unchanged']}")
+    sp = report["stage_outputs"]["staging_proposal"]
+    print(
+        f"data_bridge_offline_rehearsal: accepted={sp['accepted_staging_count']} "
+        f"review_candidates={sp['review_candidate_count']} catalog_unchanged={report['catalog_integrity']['catalog_unchanged']}"
+    )
     return 0
 
 
