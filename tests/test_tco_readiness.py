@@ -193,6 +193,16 @@ class TcoReadinessTests(unittest.TestCase):
         )
         self.assertTrue(any("2099" in issue for issue in issues), issues)
 
+    def test_dataset_year_proxy_is_never_accepted_as_registration_date(self):
+        # EEA mappers (#227) record the reporting year only as a labelled proxy.
+        record = vehicle("ice_petrol")
+        record["registration"] = {"dataset_year_proxy": {
+            "dataset_year": 2018, "basis": "EEA reporting (dataset) year",
+            "is_first_registration_date": False}}
+        self.assertEqual(validate_variant_readiness(record), ["registration.first_registration_date"])
+        self.assertEqual(validate_variant_readiness(record, mode="model"), [])
+        self.assertEqual(validate_variant_readiness(record, scenario_registration_date="2026-01-15"), [])
+
     def test_malformed_scenario_registration_date_fails_closed(self):
         record = vehicle("bev")
         del record["registration"]
