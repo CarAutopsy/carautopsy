@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "variant_id": "kia.ev3.my25.long-range-fwd",
+  "aliases": [
+    "kia.ev3.my25.long-range-rwd"
+  ],
+  "status": "current",
+  "identity": {
+    "make": "Kia",
+    "make_slug": "kia",
+    "model": "EV3",
+    "model_slug": "ev3",
+    "generation": "SV1",
+    "generation_slug": "sv1",
+    "variant_name": "Long Range FWD",
+    "variant_slug": "long-range-fwd",
+    "model_year_from": 2025,
+    "powertrain": "bev",
+    "vehicle_class": "M1"
+  },
+  "performance": {
+    "drive": "fwd"
+  },
+  "provenance": {
+    "confidence": "official",
+    "reviewed_by": null,
+    "sources": [
+      {
+        "field_glob": "identity.*,performance.drive",
+        "name": "Kia Austria EV3 Preisliste & Technische Daten (EV3MY27/2701, p. 4 & 10)",
+        "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+        "retrieved": "2026-12-03T15:24:24Z",
+        "document_version": "März 2026 / Modelljahr 2027 (EV3MY27/2701)",
+        "sha256": "f06b0fcd2256c27c5bf4b88421199f330f3ea96609f4c1be44d88a3619c43801",
+        "licence": "official-public-metadata-and-extracts",
+        "role": "primary_official",
+        "confidence": "official"
+      }
+    ]
+  }
+}

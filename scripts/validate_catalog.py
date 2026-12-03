@@ -72,6 +72,7 @@ def validate_catalog(
         return [f"No vehicle JSON files found in {catalog_dir}"]
 
     seen_ids: dict[str, Path] = {}
+    seen_aliases: dict[str, tuple[str | None, Path]] = {}
     for path in files:
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
@@ -96,6 +97,33 @@ def validate_catalog(
                 errors.append(f"{path}: duplicate variant_id '{variant_id}' also used by {previous}")
             else:
                 seen_ids[variant_id] = path
+            alias_owner = seen_aliases.get(variant_id)
+            if alias_owner is not None:
+                errors.append(f"{path}: variant_id '{variant_id}' collides with alias in {alias_owner[1]}")
+
+        aliases = record.get("aliases")
+        if aliases is not None:
+            if not isinstance(aliases, list):
+                errors.append(f"{path}: aliases must be a list of strings")
+            else:
+                local_aliases: set[str] = set()
+                for alias in aliases:
+                    if not isinstance(alias, str) or not alias.strip():
+                        errors.append(f"{path}: aliases entries must be non-empty strings")
+                        continue
+                    if alias == variant_id:
+                        errors.append(f"{path}: alias '{alias}' duplicates variant_id")
+                        continue
+                    if alias in local_aliases:
+                        errors.append(f"{path}: duplicate alias '{alias}' in record")
+                        continue
+                    local_aliases.add(alias)
+                    if alias in seen_ids:
+                        errors.append(f"{path}: alias '{alias}' collides with variant_id in {seen_ids[alias]}")
+                    elif alias in seen_aliases:
+                        errors.append(f"{path}: duplicate alias '{alias}' also used by {seen_aliases[alias][1]}")
+                    else:
+                        seen_aliases[alias] = (variant_id if isinstance(variant_id, str) else None, path)
 
     return errors
 
