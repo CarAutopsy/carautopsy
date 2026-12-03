@@ -31,6 +31,7 @@ from validate_eea_with_adapters import (
     map_row,
     read_rows,
 )
+from validate_bulk_source import statutory_reference_date
 from validate_tco_readiness import validate_variant_readiness
 
 DEFAULT_SAMPLE = ROOT / "docs" / "data-sources" / "sample" / "eea_at_2018_wltp_sample.tsv"
@@ -88,8 +89,10 @@ def key_fields(record: dict[str, Any]) -> dict[str, Any]:
     """Build the exact match key from the record's identity and source fields."""
     identity = record.get("identity") or {}
     source = record.get("source_fields") or {}
-    registered = record.get("registration", {}).get("first_registration_date", "")
-    year = int(str(registered)[:4]) if str(registered)[:4].isdigit() else None
+    try:
+        year = statutory_reference_date(record)[0].year
+    except (ValueError, TypeError):
+        year = None
     return {
         "make": str(identity.get("make") or ""),
         "model": str(identity.get("model") or ""),
@@ -192,8 +195,7 @@ def analyze_sample(
     for record in records:
         key = key_fields(record)
         key_string = "|".join(str(key[field]) for field in KEY_FIELDS)
-        registered_raw = record.get("registration", {}).get("first_registration_date", "")
-        registered = date.fromisoformat(registered_raw)
+        registered, _basis = statutory_reference_date(record)
 
         # Baseline statutory + structural readiness, before research evidence.
         statutory = evaluate_statutory(record, rules, registered)

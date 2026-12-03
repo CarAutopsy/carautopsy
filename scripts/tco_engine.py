@@ -1,11 +1,25 @@
-"""Shared Austrian TCO engine with fail-closed, year-aware M1 tax calculations."""
-from datetime import date, datetime, timezone
-from decimal import Decimal, ROUND_HALF_UP
+"""Shared TCO engine core; country-specific statute lives in ``engine/countries``.
+
+The core owns the horizon loop and the country-neutral cost lines. One-off and
+recurring vehicle taxes, pack loading and publication preconditions come from
+the country adapter (default: Austria). ``nova`` and ``motor_monthly`` remain
+importable from here for existing callers.
+"""
+from datetime import datetime, timezone
 import json
 import math
 import re
+import sys
 from pathlib import Path
-import yaml
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from engine.countries import _statutory, get_adapter  # noqa: E402
+from engine.countries.at import motor_monthly, nova  # noqa: E402,F401  (re-exported)
+
+DEFAULT_COUNTRY = "AT"
 
 _ENGINE_CONTRACT_PATH = Path(__file__).resolve().parents[1] / "tco-contract.json"
 _ENGINE_CONTRACT = json.loads(_ENGINE_CONTRACT_PATH.read_text(encoding="utf-8"))
@@ -14,7 +28,7 @@ if not isinstance(ENGINE_VERSION, str) or not ENGINE_VERSION.strip():
     raise ValueError("TCO engine contract is missing a valid engine_version")
 
 
-def publication_metadata(taxes):
+def publication_metadata(taxes, country=DEFAULT_COUNTRY):
     """Return the engine and tax-pack identity embedded in every published artifact."""
     version = taxes.get("version") if isinstance(taxes, dict) else None
     status = taxes.get("status") if isinstance(taxes, dict) else None
@@ -24,7 +38,7 @@ def publication_metadata(taxes):
         raise ValueError("Cannot publish TCO metadata without a recognized country-pack status")
     return {
         "engine_version": ENGINE_VERSION,
-        "country_pack": f"AT@{version}",
+        "country_pack": get_adapter(country).pack_label(version),
         "country_pack_status": status,
     }
 
@@ -99,208 +113,38 @@ def publication_artifact_is_current(existing, candidate, now=None):
     )
 
 
-def load_country_config(root):
-    root = Path(root)
-    def read(name):
-        with (root / f"country-packs/AT/{name}.yaml").open(encoding="utf-8") as f:
-            return yaml.safe_load(f)
-    taxes, defaults, inspections = read("taxes"), read("defaults"), read("inspections")
-    validate_config(defaults, inspections)
-    return taxes, defaults, inspections
+def load_country_config(root, country=DEFAULT_COUNTRY):
+    """Return ``(taxes, defaults, inspections)`` for a country pack, validated."""
+    return tuple(get_adapter(country).load(root))
 
 
-def validate_config(d, i):
-    paths = (
-        "horizon_years_default", "annual_km_default", "tyres.replacement_interval_km",
-        "tyres.average_cost_eur", "maintenance.bev_annual_eur", "maintenance.ice_annual_eur",
-        "insurance_proxy.bev_annual_eur", "insurance_proxy.ice_annual_eur",
-        "electricity.default_tariff_eur_kwh", "fuel.petrol_eur_l", "fuel.diesel_eur_l",
-    )
-    for path in paths:
-        value = d
-        for key in path.split("."):
-            value = value.get(key) if isinstance(value, dict) else None
-        if not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0:
-            raise ValueError(f"Invalid or missing Austria TCO config: {path}")
-    for path in ("horizon_years_default", "annual_km_default", "tyres.replacement_interval_km"):
-        value = d
-        for key in path.split("."):
-            value = value[key]
-        if value <= 0:
-            raise ValueError(f"Austria TCO config must be greater than zero: {path}")
-    cost = (i.get("defaults") or {}).get("average_cost_eur")
-    if not isinstance(cost, (int, float)) or isinstance(cost, bool) or cost < 0:
-        raise ValueError("Invalid or missing Austria inspection config: defaults.average_cost_eur")
+def validate_config(d, i, country=DEFAULT_COUNTRY):
+    get_adapter(country).validate_config(d, i)
 
 
 FUEL_CONSUMPTION_DEFAULT = {"ice_diesel": 6.5, "ice_petrol": 6.0, "hev": 4.5, "phev": 5.0}
 
 
 def _is_finite_number(value):
-    try:
-        return math.isfinite(value)
-    except (OverflowError, TypeError):
-        return False
+    return _statutory.is_finite_number(value)
 
 
-def _required(mapping, path, label):
-    value = mapping
-    for key in path.split("."):
-        if isinstance(value, dict):
-            value = value.get(key)
-        elif isinstance(value, list) and key.isdigit() and int(key) < len(value):
-            value = value[int(key)]
-        else:
-            value = None
-    if value is None or isinstance(value, bool):
-        raise ValueError(f"Cannot calculate Austrian tax: missing {label}")
-    return value
-
-
-def _required_number(mapping, path, label):
-    """A statutory numeric input: a real, finite number. Fail closed otherwise.
-
-    NaN and infinity must never reach tax arithmetic: comparisons with NaN are
-    False and max(x, nan) returns x, so a NaN power, mass, CO2 or price would
-    otherwise yield a plausible-looking tax instead of a refusal. Python's json
-    accepts NaN/Infinity tokens, so catalog records can carry them. Strings are
-    refused rather than coerced; the schema types these fields as numbers.
-    Every statutory quantity here (power, mass, CO2, price) is physically
-    non-negative, so a negative value is refused rather than clamped to a
-    minimum taxable amount. Integers too large for a float are refused too.
-    """
-    value = _required(mapping, path, label)
-    try:
-        finite = (not isinstance(value, bool) and isinstance(value, (int, float))
-                  and math.isfinite(value))
-    except OverflowError:
-        finite = False
-    if not finite:
-        raise ValueError(f"Cannot calculate Austrian tax: {label} must be a finite number")
-    if value < 0:
-        raise ValueError(f"Cannot calculate Austrian tax: {label} must be non-negative")
-    return float(value)
-
-
-def _first_registration_year(v):
-    raw = _required(v, "registration.first_registration_date", "registration.first_registration_date")
-    try:
-        parsed = date.fromisoformat(str(raw)[:10])
-    except (TypeError, ValueError):
-        raise ValueError("Cannot calculate Austrian tax: invalid registration.first_registration_date") from None
-    return parsed.year, parsed
-
-
-def _round_half_up(value):
-    return int(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
-
-
-def _tiered(amount, tiers, upper_key, rate_key):
-    remaining = max(0.0, float(amount))
-    total = 0.0
-    lower = 0.0
-    for tier in tiers:
-        upper = tier.get(upper_key)
-        rate = float(tier[rate_key])
-        if upper is None:
-            total += remaining * rate
-            remaining = 0
-            break
-        width = max(0.0, float(upper) - lower)
-        applied = min(remaining, width)
-        total += applied * rate
-        remaining -= applied
-        lower = float(upper)
-    if remaining > 0:
-        raise ValueError("Tax tier schedule does not cover the taxable amount")
-    return total
-
-
-def nova(v, t):
-    """One-time M1 NoVA; price must be explicitly VAT-exclusive and NoVA-exclusive."""
-    pt = _required(v, "identity.powertrain", "identity.powertrain")
-    rules = t.get("nova", {})
-    if pt in rules.get("exemptions", []):
-        return 0.0
-    vehicle_class = _required(v, "identity.vehicle_class", "identity.vehicle_class")
-    if vehicle_class != "M1":
-        raise ValueError(f"NoVA calculation unsupported for vehicle class {vehicle_class}")
-    year, _ = _first_registration_year(v)
-    if year == 2025 and _first_registration_year(v)[1] < date(2025, 7, 1):
-        raise ValueError("NoVA rules unavailable before 2025-07-01")
-    schedule = rules.get("annual_rules", {}).get(year)
-    if not schedule:
-        raise ValueError(f"NoVA rules unavailable for first-registration year {year}")
-    co2_path = "emissions.co2_wltp_weighted_combined_gpkm" if pt == "phev" else "emissions.co2_wltp_gpkm"
-    co2 = _required_number(v, co2_path, co2_path)
-    base = _required_number(v, "offers.0.purchase_price_excl_vat_eur", "offers[0].purchase_price_excl_vat_eur")
-    if base <= 0 or co2 < 0:
-        raise ValueError("Cannot calculate NoVA: price and CO2 must be positive/non-negative")
-    rate = _round_half_up((co2 - float(schedule["co2_deduction_gkm"])) / float(schedule["divisor"]))
-    rate = max(int(schedule.get("min_percentage", 0)), min(int(schedule["max_percentage"]), rate))
-    malus = max(0.0, co2 - float(schedule["malus_threshold_gkm"])) * float(schedule["malus_eur_per_gkm"])
-    return round(max(0.0, base * rate / 100.0 + malus - float(schedule["fixed_deduction_eur"])), 2)
-
-
-def motor_monthly(v, t):
-    """M1 monthly motorbezogene Versicherungssteuer, selected by first-registration date."""
-    pt = _required(v, "identity.powertrain", "identity.powertrain")
-    vehicle_class = _required(v, "identity.vehicle_class", "identity.vehicle_class")
-    if vehicle_class != "M1":
-        raise ValueError(f"Motorbezogene Versicherungssteuer unsupported for vehicle class {vehicle_class}")
-    year, first_date = _first_registration_year(v)
-    max_mass = _required_number(v, "dimensions.max_permissible_mass_kg", "dimensions.max_permissible_mass_kg")
-    if max_mass > 3500:
-        raise ValueError("Motorbezogene Versicherungssteuer M1 calculation supports only vehicles up to 3,500 kg")
-    rules = t.get("motorbezogene_versicherungssteuer", {})
-    if pt == "bev":
-        spec = rules["bev_m1"]
-        power_kw = _required_number(v, "performance.electric_motor_continuous_power_w", "performance.electric_motor_continuous_power_w") / 1000
-        weight_kg = _required_number(v, "dimensions.own_weight_kg", "dimensions.own_weight_kg")
-        if power_kw < 0 or weight_kg < 0:
-            raise ValueError("BEV tax inputs must be non-negative")
-        power_taxable = max(float(spec["power"]["minimum_taxable_kw"]), power_kw - float(spec["power"]["deduction_kw"]))
-        weight_taxable = max(float(spec["weight"]["minimum_taxable_kg"]), weight_kg - float(spec["weight"]["deduction_kg"]))
-        return round(
-            _tiered(power_taxable, spec["power"]["tiers"], "up_to_kw", "rate_eur_per_kw") +
-            _tiered(weight_taxable, spec["weight"]["tiers"], "up_to_kg", "rate_eur_per_kg"), 2
-        )
-    if pt in ("ice_petrol", "ice_diesel", "hev", "phev"):
-        kind = "phev" if pt == "phev" else "ice"
-        schedule = rules.get("annual_rules", {}).get(year, {}).get(kind)
-        if not schedule:
-            raise ValueError(f"Motor-tax {kind.upper()} rules unavailable for first-registration year {year}")
-        power_kw = _required_number(v, "performance.combustion_engine_power_w", "performance.combustion_engine_power_w") / 1000
-        co2_path = "emissions.co2_wltp_weighted_combined_gpkm" if kind == "phev" else "emissions.co2_wltp_gpkm"
-        co2 = _required_number(v, co2_path, co2_path)
-        taxable_kw = max(float(schedule["minimum_taxable_kw"]), power_kw - float(schedule["power_deduction_kw"]))
-        taxable_co2 = max(float(schedule["minimum_taxable_gpkm"]), co2 - float(schedule["co2_deduction_gpkm"]))
-        return round((taxable_kw + taxable_co2) * float(schedule["rate_eur"]), 2)
-    raise ValueError(f"Motor-tax rules unsupported for powertrain {pt!r}; refusing zero-tax fallback")
-
-
-def assert_tax_pack_publishable(taxes):
+def assert_tax_pack_publishable(taxes, country=DEFAULT_COUNTRY):
     """Require explicit statutory verification before any production publication."""
-    status = taxes.get("status")
-    if status != "verified":
-        raise ValueError(f"Austria tax pack status is {status!r}; publication requires status 'verified'")
-    if not taxes.get("nova", {}).get("annual_rules"):
-        raise ValueError("Austria NoVA annual_rules are missing; publication refused")
-    motor = taxes.get("motorbezogene_versicherungssteuer", {})
-    if not motor.get("bev_m1") or not motor.get("annual_rules"):
-        raise ValueError("Austria motor-tax schedules are incomplete; publication refused")
+    get_adapter(country).assert_publishable(taxes)
 
 
-def calculate_tco(v, t, d, i, allow_draft=False):
+def calculate_tco(v, t, d, i, allow_draft=False, country=DEFAULT_COUNTRY):
+    adapter = get_adapter(country)
     if t.get("status") == "draft" and not allow_draft:
-        raise ValueError("Austria tax pack is draft; TCO publication is disabled pending legal verification")
+        raise ValueError(f"{adapter.name} tax pack is draft; TCO publication is disabled pending legal verification")
     identity = v.get("identity") or {}
     pt = identity.get("powertrain")
     if not pt:
         return None
     years, km = d["horizon_years_default"], d["annual_km_default"]
-    n = nova(v, t)
-    monthly_tax = motor_monthly(v, t)
+    n = adapter.one_off_taxes(v, t)
+    monthly_tax = adapter.recurring_tax_monthly(v, t)
     mt = monthly_tax * 12 * years
     if pt == "bev":
         cons = (v.get("energy") or {}).get("consumption_wh_km") or {}

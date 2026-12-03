@@ -1,0 +1,1195 @@
+{
+  "achieved": {
+    "configuration_target_met": false,
+    "distinct_configurations": 112,
+    "family_target_met": false,
+    "model_families": 11
+  },
+  "artifact": "eu-vehicle-coverage-manifest",
+  "catalog_writes": 0,
+  "evaluation_time": "2026-12-03T00:00:00+00:00",
+  "families": [
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "fiat",
+      "missing_fields": [
+        {
+          "count": 1,
+          "field": "identity.model"
+        },
+        {
+          "count": 1,
+          "field": "identity.powertrain"
+        },
+        {
+          "count": 1,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 1,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 1,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 1,
+          "field": "offers.country"
+        },
+        {
+          "count": 1,
+          "field": "offers.currency"
+        },
+        {
+          "count": 1,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 1,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 1,
+          "field": "offers.availability"
+        },
+        {
+          "count": 1,
+          "field": "provenance.sources"
+        }
+      ],
+      "model": "unknown",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "kia",
+      "missing_fields": [
+        {
+          "count": 1,
+          "field": "identity.model"
+        },
+        {
+          "count": 1,
+          "field": "identity.powertrain"
+        },
+        {
+          "count": 1,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 1,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 1,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 1,
+          "field": "offers.country"
+        },
+        {
+          "count": 1,
+          "field": "offers.currency"
+        },
+        {
+          "count": 1,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 1,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 1,
+          "field": "offers.availability"
+        },
+        {
+          "count": 1,
+          "field": "provenance.sources"
+        }
+      ],
+      "model": "unknown",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "renault",
+      "missing_fields": [
+        {
+          "count": 1,
+          "field": "identity.model"
+        },
+        {
+          "count": 1,
+          "field": "identity.powertrain"
+        },
+        {
+          "count": 1,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 1,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 1,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 1,
+          "field": "offers.country"
+        },
+        {
+          "count": 1,
+          "field": "offers.currency"
+        },
+        {
+          "count": 1,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 1,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 1,
+          "field": "offers.availability"
+        },
+        {
+          "count": 1,
+          "field": "provenance.sources"
+        }
+      ],
+      "model": "unknown",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "tesla",
+      "missing_fields": [
+        {
+          "count": 1,
+          "field": "identity.model"
+        },
+        {
+          "count": 1,
+          "field": "identity.powertrain"
+        },
+        {
+          "count": 1,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 1,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 1,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 1,
+          "field": "offers.country"
+        },
+        {
+          "count": 1,
+          "field": "offers.currency"
+        },
+        {
+          "count": 1,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 1,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 1,
+          "field": "offers.availability"
+        },
+        {
+          "count": 1,
+          "field": "provenance.sources"
+        }
+      ],
+      "model": "unknown",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "nissan",
+      "missing_fields": [
+        {
+          "count": 9,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 9,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 9,
+          "field": "energy.battery_usable_wh"
+        },
+        {
+          "count": 9,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 9,
+          "field": "offers.country"
+        },
+        {
+          "count": 9,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 9,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 9,
+          "field": "offers.availability"
+        }
+      ],
+      "model": "leaf-40kwh",
+      "raw_records": 9,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 19,
+      "gap_priority": "P1",
+      "make": "skoda",
+      "missing_fields": [
+        {
+          "count": 19,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 19,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 19,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 19,
+          "field": "offers.country"
+        },
+        {
+          "count": 19,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 19,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 19,
+          "field": "offers.availability"
+        }
+      ],
+      "model": "fabia",
+      "raw_records": 19,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 64,
+      "gap_priority": "P1",
+      "make": "skoda",
+      "missing_fields": [
+        {
+          "count": 64,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 64,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 64,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 64,
+          "field": "offers.country"
+        },
+        {
+          "count": 64,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 64,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 64,
+          "field": "offers.availability"
+        }
+      ],
+      "model": "octavia",
+      "raw_records": 64,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 4,
+      "gap_priority": "P1",
+      "make": "skoda",
+      "missing_fields": [
+        {
+          "count": 4,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 4,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 4,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 4,
+          "field": "offers.country"
+        },
+        {
+          "count": 4,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 4,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 4,
+          "field": "offers.availability"
+        }
+      ],
+      "model": "rapid",
+      "raw_records": 4,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 18,
+      "gap_priority": "P1",
+      "make": "skoda",
+      "missing_fields": [
+        {
+          "count": 18,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 18,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 18,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 18,
+          "field": "offers.country"
+        },
+        {
+          "count": 18,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 18,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 18,
+          "field": "offers.availability"
+        }
+      ],
+      "model": "superb",
+      "raw_records": 18,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "tesla",
+      "missing_fields": [],
+      "model": "model-3",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "volkswagen",
+      "missing_fields": [],
+      "model": "tiguan",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    }
+  ],
+  "gaps": [
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "fiat",
+      "missing_fields": [
+        {
+          "count": 1,
+          "field": "identity.model"
+        },
+        {
+          "count": 1,
+          "field": "identity.powertrain"
+        },
+        {
+          "count": 1,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 1,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 1,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 1,
+          "field": "offers.country"
+        },
+        {
+          "count": 1,
+          "field": "offers.currency"
+        },
+        {
+          "count": 1,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 1,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 1,
+          "field": "offers.availability"
+        },
+        {
+          "count": 1,
+          "field": "provenance.sources"
+        }
+      ],
+      "model": "unknown",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "kia",
+      "missing_fields": [
+        {
+          "count": 1,
+          "field": "identity.model"
+        },
+        {
+          "count": 1,
+          "field": "identity.powertrain"
+        },
+        {
+          "count": 1,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 1,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 1,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 1,
+          "field": "offers.country"
+        },
+        {
+          "count": 1,
+          "field": "offers.currency"
+        },
+        {
+          "count": 1,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 1,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 1,
+          "field": "offers.availability"
+        },
+        {
+          "count": 1,
+          "field": "provenance.sources"
+        }
+      ],
+      "model": "unknown",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "renault",
+      "missing_fields": [
+        {
+          "count": 1,
+          "field": "identity.model"
+        },
+        {
+          "count": 1,
+          "field": "identity.powertrain"
+        },
+        {
+          "count": 1,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 1,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 1,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 1,
+          "field": "offers.country"
+        },
+        {
+          "count": 1,
+          "field": "offers.currency"
+        },
+        {
+          "count": 1,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 1,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 1,
+          "field": "offers.availability"
+        },
+        {
+          "count": 1,
+          "field": "provenance.sources"
+        }
+      ],
+      "model": "unknown",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "tesla",
+      "missing_fields": [
+        {
+          "count": 1,
+          "field": "identity.model"
+        },
+        {
+          "count": 1,
+          "field": "identity.powertrain"
+        },
+        {
+          "count": 1,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 1,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 1,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 1,
+          "field": "offers.country"
+        },
+        {
+          "count": 1,
+          "field": "offers.currency"
+        },
+        {
+          "count": 1,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 1,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 1,
+          "field": "offers.availability"
+        },
+        {
+          "count": 1,
+          "field": "provenance.sources"
+        }
+      ],
+      "model": "unknown",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "nissan",
+      "missing_fields": [
+        {
+          "count": 9,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 9,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 9,
+          "field": "energy.battery_usable_wh"
+        },
+        {
+          "count": 9,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 9,
+          "field": "offers.country"
+        },
+        {
+          "count": 9,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 9,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 9,
+          "field": "offers.availability"
+        }
+      ],
+      "model": "leaf-40kwh",
+      "raw_records": 9,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 19,
+      "gap_priority": "P1",
+      "make": "skoda",
+      "missing_fields": [
+        {
+          "count": 19,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 19,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 19,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 19,
+          "field": "offers.country"
+        },
+        {
+          "count": 19,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 19,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 19,
+          "field": "offers.availability"
+        }
+      ],
+      "model": "fabia",
+      "raw_records": 19,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 64,
+      "gap_priority": "P1",
+      "make": "skoda",
+      "missing_fields": [
+        {
+          "count": 64,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 64,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 64,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 64,
+          "field": "offers.country"
+        },
+        {
+          "count": 64,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 64,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 64,
+          "field": "offers.availability"
+        }
+      ],
+      "model": "octavia",
+      "raw_records": 64,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 4,
+      "gap_priority": "P1",
+      "make": "skoda",
+      "missing_fields": [
+        {
+          "count": 4,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 4,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 4,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 4,
+          "field": "offers.country"
+        },
+        {
+          "count": 4,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 4,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 4,
+          "field": "offers.availability"
+        }
+      ],
+      "model": "rapid",
+      "raw_records": 4,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 18,
+      "gap_priority": "P1",
+      "make": "skoda",
+      "missing_fields": [
+        {
+          "count": 18,
+          "field": "identity.model_year_from"
+        },
+        {
+          "count": 18,
+          "field": "performance.power_w"
+        },
+        {
+          "count": 18,
+          "field": "dimensions.curb_mass_kg"
+        },
+        {
+          "count": 18,
+          "field": "offers.country"
+        },
+        {
+          "count": 18,
+          "field": "offers.list_price_minor"
+        },
+        {
+          "count": 18,
+          "field": "offers.price_as_of"
+        },
+        {
+          "count": 18,
+          "field": "offers.availability"
+        }
+      ],
+      "model": "superb",
+      "raw_records": 18,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "tesla",
+      "missing_fields": [],
+      "model": "model-3",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    },
+    {
+      "canonical_configurations": 1,
+      "gap_priority": "P1",
+      "make": "volkswagen",
+      "missing_fields": [],
+      "model": "tiguan",
+      "raw_records": 1,
+      "tco_ready": 0,
+      "verified_prices": 0,
+      "verified_specification_ratio": 0.0,
+      "verified_specifications": 0
+    }
+  ],
+  "manifest_sha256": "561aab0073f7461ba2eae85a7af94dababf56c0feefc0bcda637a7465c7f63a4",
+  "network_calls": 0,
+  "notes": [
+    "raw records are not verified inventory; canonical configurations are post-dedup",
+    "verified specifications require no critical missing fields and non-low confidence",
+    "verified prices require variant-level precision and tco_ready evidence",
+    "candidate/provisional records are never counted as verified"
+  ],
+  "priority_families": [
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "dacia-sandero",
+      "make": "Dacia",
+      "model": "Sandero"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "renault-clio",
+      "make": "Renault",
+      "model": "Clio"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "vw-golf",
+      "make": "Volkswagen",
+      "model": "Golf"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "vw-t-roc",
+      "make": "Volkswagen",
+      "model": "T-Roc"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "tesla-model-y",
+      "make": "Tesla",
+      "model": "Model Y"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "dacia-duster",
+      "make": "Dacia",
+      "model": "Duster"
+    },
+    {
+      "canonical_configurations": 1,
+      "covered": true,
+      "family_id": "vw-tiguan",
+      "make": "Volkswagen",
+      "model": "Tiguan"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "toyota-yaris",
+      "make": "Toyota",
+      "model": "Yaris"
+    },
+    {
+      "canonical_configurations": 64,
+      "covered": true,
+      "family_id": "skoda-octavia",
+      "make": "Skoda",
+      "model": "Octavia"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "toyota-yaris-cross",
+      "make": "Toyota",
+      "model": "Yaris Cross"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "peugeot-208",
+      "make": "Peugeot",
+      "model": "208"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "peugeot-2008",
+      "make": "Peugeot",
+      "model": "2008"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "citroen-c3",
+      "make": "Citroen",
+      "model": "C3"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "opel-corsa",
+      "make": "Opel",
+      "model": "Corsa"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "hyundai-tucson",
+      "make": "Hyundai",
+      "model": "Tucson"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "kia-sportage",
+      "make": "Kia",
+      "model": "Sportage"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "toyota-corolla",
+      "make": "Toyota",
+      "model": "Corolla"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "ford-puma",
+      "make": "Ford",
+      "model": "Puma"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "nissan-qashqai",
+      "make": "Nissan",
+      "model": "Qashqai"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "fiat-panda",
+      "make": "Fiat",
+      "model": "Panda"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "renault-captur",
+      "make": "Renault",
+      "model": "Captur"
+    },
+    {
+      "canonical_configurations": 1,
+      "covered": true,
+      "family_id": "tesla-model-3",
+      "make": "Tesla",
+      "model": "Model 3"
+    },
+    {
+      "canonical_configurations": 0,
+      "covered": false,
+      "family_id": "vw-polo",
+      "make": "Volkswagen",
+      "model": "Polo"
+    },
+    {
+      "canonical_configurations": 19,
+      "covered": true,
+      "family_id": "skoda-fabia",
+      "make": "Skoda",
+      "model": "Fabia"
+    },
+    {
+      "canonical_configurations": 18,
+      "covered": true,
+      "family_id": "skoda-superb",
+      "make": "Skoda",
+      "model": "Superb"
+    }
+  ],
+  "ranking": {
+    "configs_to_target_gap": 888,
+    "gate_passed_count": 0,
+    "missing_field_breakdown": [
+      {
+        "count": 118,
+        "field": "identity.model_year_from"
+      },
+      {
+        "count": 118,
+        "field": "performance.power_w"
+      },
+      {
+        "count": 118,
+        "field": "dimensions.curb_mass_kg"
+      },
+      {
+        "count": 118,
+        "field": "offers.country"
+      },
+      {
+        "count": 118,
+        "field": "offers.list_price_minor"
+      },
+      {
+        "count": 118,
+        "field": "offers.price_as_of"
+      },
+      {
+        "count": 118,
+        "field": "offers.availability"
+      },
+      {
+        "count": 9,
+        "field": "energy.battery_usable_wh"
+      },
+      {
+        "count": 4,
+        "field": "identity.model"
+      },
+      {
+        "count": 4,
+        "field": "identity.powertrain"
+      },
+      {
+        "count": 4,
+        "field": "offers.currency"
+      },
+      {
+        "count": 4,
+        "field": "provenance.sources"
+      }
+    ],
+    "priority_families_covered": 5,
+    "priority_families_defined": 25,
+    "ranking_status": "provisional_until_eea_2024_final_aggregation",
+    "stale_inverted_mass_count": 0,
+    "unranked_slots_remaining": 75
+  },
+  "schema_version": 1,
+  "separation": {
+    "canonical_configurations": 112,
+    "identity_canonical_keys": 11,
+    "raw_catalog_records": 120,
+    "raw_eea_records": 114,
+    "tco_ready_records": 0,
+    "verified_prices": 0,
+    "verified_specifications": 0
+  },
+  "targets": {
+    "distinct_configurations": 1000,
+    "model_families": 100
+  }
+}
