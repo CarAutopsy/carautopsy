@@ -15,8 +15,16 @@ class AutobahnGoldD03TiguanTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.evidence_variants = ROOT / "docs" / "evidence" / "autobahn-gold" / "variants"
-        cls.record = json.loads(
+        cls.at_record = json.loads(
             (cls.evidence_variants / "vw.tiguan.2026.tdi-150.json").read_text(encoding="utf-8")
+        )
+        cls.de_record = json.loads(
+            (cls.evidence_variants / "vw.tiguan.2027.tdi-150.de-trend.json").read_text(encoding="utf-8")
+        )
+        cls.evidence = json.loads(
+            (ROOT / "docs" / "evidence" / "autobahn-gold" / "vw.tiguan.2026.tdi-150.evidence.json").read_text(
+                encoding="utf-8"
+            )
         )
         cls.taxes, cls.defaults, cls.inspections = load_country_config(ROOT, "AT")
 
@@ -24,16 +32,37 @@ class AutobahnGoldD03TiguanTests(unittest.TestCase):
         schema = ROOT / "schemas" / "vehicle-variant.schema.json"
         self.assertEqual(validate_catalog(ROOT / "catalog" / "variants", schema), [])
         self.assertEqual(validate_catalog(self.evidence_variants, schema), [])
-        self.assertNotIn("registration", self.record)
-        self.assertEqual(validate_variant_readiness(self.record, mode="model"), [])
+        self.assertNotIn("registration", self.at_record)
+        self.assertNotIn("registration", self.de_record)
+        self.assertIsNone(self.at_record["dimensions"]["own_weight_kg"])
+        self.assertEqual(validate_variant_readiness(self.at_record, mode="model"), [])
         self.assertEqual(
-            validate_variant_readiness(self.record, self.taxes, scenario_registration_date="2026-01-15"),
+            validate_variant_readiness(self.at_record, self.taxes, scenario_registration_date="2026-01-15"),
             [],
         )
 
+    def test_market_isolation_and_extension_field_alignment(self):
+        self.assertEqual([o["country"] for o in self.at_record["offers"]], ["AT"])
+        self.assertEqual(self.at_record["identity"]["oem_model_code"], "CT1B4ZM1")
+        self.assertEqual([o["country"] for o in self.de_record["offers"]], ["DE"])
+        self.assertEqual(self.de_record["identity"]["oem_model_code"], "CT1B4Z")
+        self.assertEqual(self.de_record["offers"][0]["list_price_minor"], 4431000)
+
+        for record in (self.at_record, self.de_record):
+            self.assertNotIn("displacement_cc", record["performance"])
+            self.assertEqual(record["extensions"]["engine_displacement_cm3"], 1968)
+            self.assertEqual(record["extensions"]["ignition_type"], "compression")
+
+        fc = self.evidence["field_classifications"]
+        self.assertEqual(fc["at.offers[0].list_price_minor"]["classification"], "PRIMARY_VERIFIED")
+        self.assertEqual(fc["at.offers[0].price_excl_vat_incl_nova_eur"]["classification"], "PRIMARY_VERIFIED")
+        self.assertEqual(fc["at.offers[0].purchase_price_excl_vat_eur"]["classification"], "MARKET_ESTIMATE")
+        self.assertEqual(fc["at.offers[0].purchase_price_excl_vat_eur"]["repo_contract"]["price_tier"], "derived")
+        self.assertEqual(fc["dimensions.own_weight_kg"]["classification"], "UNKNOWN")
+
     def test_reproducible_austrian_tco_with_explicit_scenario_date(self):
         result = calculate_tco(
-            self.record,
+            self.at_record,
             self.taxes,
             self.defaults,
             self.inspections,
@@ -42,13 +71,23 @@ class AutobahnGoldD03TiguanTests(unittest.TestCase):
             scenario_registration_date="2026-01-15",
         )
         self.assertEqual(result["variant_id"], "vw.tiguan.2026.tdi-150")
-        self.assertEqual(result["production_year"], 2026)
+        self.assertIsNone(result["production_year"])
+        self.assertEqual(result["first_registration_date"], "2026-01-15")
+        self.assertEqual(result["first_registration_date_source"], "scenario")
+        self.assertEqual(result["scenario_registration_date"], "2026-01-15")
+        self.assertEqual(result["list_price_eur"], 43590.0)
         self.assertAlmostEqual(result["nova_eur"], 3030.0)
         # 2026 ICE AT: ((110 - 59) + (139 - 97)) * 0.72 = (51 + 42) * 0.72 = 66.96 EUR/month
         self.assertAlmostEqual(result["motor_tax_monthly_eur"], 66.96)
-        self.assertEqual(result["list_price_eur"], 43590.0)
-        de_offer = next(o for o in self.record["offers"] if o["country"] == "DE")
-        self.assertEqual(de_offer["list_price_minor"], 4431000)
+        # 5y * 15,000 km * 5.3 L/100km * 1.55 EUR/L = 6161.25 EUR
+        self.assertAlmostEqual(result["energy_5y_eur"], 6161.25)
+        self.assertAlmostEqual(result["maintenance_5y_eur"], 2250.0)
+        self.assertAlmostEqual(result["insurance_5y_eur"], 5500.0)
+        self.assertAlmostEqual(result["tyres_5y_eur"], 2000.0)
+        self.assertAlmostEqual(result["inspection_5y_eur"], 175.0)
+        # Total = 3030.0 + (66.96*60=4017.60) + 6161.25 + 2250.0 + 5500.0 + 2000.0 + 175.0 = 23133.85
+        self.assertAlmostEqual(result["total_5y_eur"], 23133.85)
+        self.assertAlmostEqual(result["monthly_eur"], 385.56)
 
 
 if __name__ == "__main__":

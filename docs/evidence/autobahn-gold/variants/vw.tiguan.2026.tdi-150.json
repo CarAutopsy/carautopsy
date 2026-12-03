@@ -25,7 +25,6 @@
   "performance": {
     "power_w": 110000,
     "combustion_engine_power_w": 110000,
-    "displacement_cc": 1968,
     "torque_nm": 360,
     "accel_0_100_s": 9.4,
     "top_speed_kmh": 210,
@@ -72,20 +71,11 @@
       "list_price_minor": 4359000,
       "price_excl_vat_incl_nova_eur": 36830.0,
       "purchase_price_excl_vat_eur": 33800.0,
+      "price_tier": "derived",
+      "vat_basis": "excl_vat",
       "price_as_of": "2026-12-03",
       "availability": "available_to_order",
-      "note": "Exact Nettopreis exkl. NoVA & MwSt. derived from official VW AT JSON gross (€43,590) and net-incl-NoVA (€36,830): VAT=(43590-36830)=6760; B=6760/0.20=33800; NoVA(2026,139g)=3030."
-    },
-    {
-      "offer_id": "vw.tiguan.2026.tdi-150@DE-Trend-2026",
-      "country": "DE",
-      "currency": "EUR",
-      "trim": "Trend",
-      "oem_model_code": "CT1B4Z",
-      "list_price_minor": 4431000,
-      "price_as_of": "2026-12-03",
-      "availability": "available_to_order",
-      "note": "DE market isolated: VW Deutschland CT1B4Z Trend 2.0 l TDI 110 kW 7-DSG gross list price incl. 19% MwSt."
+      "note": "Gross (43590 EUR) and net-incl-NoVA (36830 EUR) are directly observed from VW AT; NoVA taxable base (33800 EUR) is derived via AT VAT+NoVA decomposition: VAT=(43590-36830)=6760; B=6760/0.20=33800; NoVA(2026,139g)=3030."
     }
   ],
   "price_tier": "derived",
@@ -99,11 +89,20 @@
     "battery_soh_threshold_pct": null
   },
   "extensions": {
+    "engine_displacement_cm3": 1968,
+    "ignition_type": "compression",
+    "ignition_type_derivation": {
+      "derived": true,
+      "measured": false,
+      "derived_from": "TDI / Diesel powertrain",
+      "rule": "petrol fuel types: spark ignition; diesel fuel types: compression ignition"
+    },
     "fuel_consumption_l_100km": {
       "wltp_combined": 5.3,
       "wltp_range": [5.3, 6.5],
       "real_world": null
     },
+    "de_counterpart_variant_id": "vw.tiguan.2027.tdi-150.de-trend",
     "evidence_package": "docs/evidence/autobahn-gold/vw.tiguan.2026.tdi-150.evidence.json"
   },
   "provenance": {
@@ -111,7 +110,7 @@
     "reviewed_by": null,
     "sources": [
       {
-        "field_glob": "identity.*,performance.*,dimensions.length_mm,dimensions.width_mm,dimensions.height_mm,dimensions.wheelbase_mm,dimensions.mass_in_running_order_kg,dimensions.max_permissible_mass_kg,dimensions.cargo_l,dimensions.tow_braked_kg,warranty.*",
+        "field_glob": "identity.*,performance.*,dimensions.length_mm,dimensions.width_mm,dimensions.height_mm,dimensions.wheelbase_mm,dimensions.mass_in_running_order_kg,dimensions.max_permissible_mass_kg,dimensions.cargo_l,dimensions.tow_braked_kg,extensions.engine_displacement_cm3,warranty.*",
         "name": "Volkswagen Austria Der Tiguan Verkaufsunterlage (Ausgabe Dezember 2026, YVW00000105024, pp. 2, 20, 22, 26, 28)",
         "url": "https://www.volkswagen.at/dam/files/d1e7c85031023e539e19bcc6ba3a7c442eafc402/4740f4c88bd128592a4a9045eff39790/f4e2c506-51ef-4083-b19e-c815be4e44d0/Tiguan_Verkaufsunterlage.pdf",
         "retrieved": "2026-12-03T15:23:22Z",
@@ -126,16 +125,6 @@
         "url": "https://www.volkswagen.at/tiguan/tiguan/preisliste",
         "retrieved": "2026-12-03T15:26:16Z",
         "sha256": "5df49f30bfe3bdcbe640c9209657b2b28c73163f010a5f6c76e78f9fecca3d23",
-        "licence": "official-public-metadata-and-extracts",
-        "role": "primary_official",
-        "confidence": "official"
-      },
-      {
-        "field_glob": "offers[1].*",
-        "name": "Volkswagen Deutschland Konfigurator (Tiguan Trend CT1B4Z 2.0 TDI 110 kW DSG MY2027)",
-        "url": "https://www.volkswagen.de/de/konfigurator.html/__app/tiguan.app",
-        "retrieved": "2026-12-03T15:30:23Z",
-        "sha256": "3dba88b87ef1c4679b5f9a9351ea77c8b9417915903b1420b337931d3aa7272b",
         "licence": "official-public-metadata-and-extracts",
         "role": "primary_official",
         "confidence": "official"

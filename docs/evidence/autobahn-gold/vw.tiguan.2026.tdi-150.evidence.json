@@ -1,9 +1,17 @@
 {
   "schema_version": "1.0.0",
   "variant_id": "vw.tiguan.2026.tdi-150",
+  "de_variant_id": "vw.tiguan.2027.tdi-150.de-trend",
   "defect_id": "D-03",
   "generated_utc": "2026-12-03T15:30:23Z",
   "redistribution_policy": "metadata_and_factual_extracts_only (raw OEM PDFs/HTMLs retained locally outside git)",
+  "market_separation": {
+    "policy": "Strict AT vs DE variant and trim isolation until full CoC / trim-equipment equivalence is independently verified",
+    "at_variant_id": "vw.tiguan.2026.tdi-150",
+    "at_trim_and_code": "4Me (CT1B4ZM1, MY2026)",
+    "de_variant_id": "vw.tiguan.2027.tdi-150.de-trend",
+    "de_trim_and_code": "Trend (CT1B4Z, MY2027)"
+  },
   "sources": [
     {
       "source_id": "vw-at-tiguan-pdf-2026-12",
@@ -27,7 +35,7 @@
       "url": "https://www.volkswagen.at/tiguan/tiguan/preisliste",
       "retrieved_utc": "2026-12-03T15:26:16Z",
       "sha256": "5df49f30bfe3bdcbe640c9209657b2b28c73163f010a5f6c76e78f9fecca3d23",
-      "section": "Tiguan 4Me TDI DSG (CT1B4ZM1) & Life TDI DSG (CT1C4Z14)"
+      "section": "Tiguan 4Me TDI DSG (CT1B4ZM1)"
     },
     {
       "source_id": "vw-de-tiguan-configurator",
@@ -39,19 +47,22 @@
   ],
   "field_classifications": {
     "identity.generation": {"value": "Tiguan III (CT1)", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-preisliste-web"},
-    "identity.trim": {"value": "4Me (AT) / Trend (DE)", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-preisliste-web"},
+    "identity.trim_at": {"value": "4Me (CT1B4ZM1)", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-preisliste-web"},
+    "identity.trim_de": {"value": "Trend (CT1B4Z, isolated in vw.tiguan.2027.tdi-150.de-trend)", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-de-tiguan-configurator"},
     "identity.vehicle_class": {"value": "M1", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-pdf-2026-12"},
     "performance.combustion_engine_power_w": {"value": 110000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-pdf-2026-12"},
-    "performance.displacement_cc": {"value": 1968, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-pdf-2026-12"},
-    "dimensions.mass_in_running_order_kg": {"value": 1691, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "RL 92/21/EWG (68kg driver + 7kg luggage + 90% fuel)", "source_id": "vw-at-tiguan-pdf-2026-12"},
+    "extensions.engine_displacement_cm3": {"value": 1968, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-pdf-2026-12"},
+    "extensions.ignition_type": {"value": "compression", "classification": "MARKET_ESTIMATE", "repo_contract": {"confidence": "high", "derived": true}, "note": "Derived from Diesel / TDI fuel type per #227/#223 rule", "source_id": "vw-at-tiguan-pdf-2026-12"},
+    "dimensions.mass_in_running_order_kg": {"value": 1691, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "AT CT1B4ZM1 RL 92/21/EWG (68kg driver + 7kg luggage + 90% fuel); not copied to DE CT1B4Z", "source_id": "vw-at-tiguan-pdf-2026-12"},
     "dimensions.own_weight_kg": {"value": null, "classification": "UNKNOWN", "repo_contract": {"tco_adapter": "unavailable"}, "note": "AT statutory Eigengewicht not substituted with RL 92/21/EWG mass_in_running_order_kg; ICE motor tax uses power+CO2 and M1 <=3500kg"},
-    "dimensions.max_permissible_mass_kg": {"value": 2160, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-pdf-2026-12"},
-    "emissions.co2_wltp_gpkm": {"value": 139, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "Base 4Me CT1B4ZM1 minimum of 139..170 g/km range; corroborated identically by VW DE CT1B4Z (139 g/km)", "source_id": "vw-at-tiguan-preisliste-web"},
+    "dimensions.max_permissible_mass_kg": {"value": 2160, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "AT CT1B4ZM1 only; kept null on DE CT1B4Z pending DE CoC/data", "source_id": "vw-at-tiguan-pdf-2026-12"},
+    "emissions.co2_wltp_gpkm": {"value": 139, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "AT CT1B4ZM1 (139..170 range min); DE CT1B4Z independently observed 139 g/km", "source_id": "vw-at-tiguan-preisliste-web"},
     "emissions.euro_class": {"value": null, "classification": "UNKNOWN", "repo_contract": {"tco_adapter": "unavailable"}, "note": "Exact Euro 6e / 6e-bis sub-class awaits CoC/EEA/ASTRA corroboration"},
-    "extensions.fuel_consumption_l_100km.wltp_combined": {"value": 5.3, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "Corroborated identically by AT CT1B4ZM1 (5.3..6.5) and DE CT1B4Z (5.3)", "source_id": "vw-at-tiguan-preisliste-web"},
-    "offers[0].list_price_minor": {"value": 4359000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "price_tier": "verified"}, "source_id": "vw-at-tiguan-preisliste-web"},
-    "offers[0].purchase_price_excl_vat_eur": {"value": 33800.0, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "price_tier": "derived", "vat_basis": "excl_vat"}, "note": "Exact algebraic VAT+NoVA decomposition verified to 0.00 EUR: VAT = 43590 - 36830 = 6760; B = 6760 / 0.20 = 33800; NoVA(2026,139g) = 33800*10% - 350 = 3030; 33800+3030+6760=43590.", "source_id": "vw-at-tiguan-preisliste-web"},
-    "offers[1].list_price_minor": {"value": 4431000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "price_tier": "verified"}, "source_id": "vw-de-tiguan-configurator"},
+    "extensions.fuel_consumption_l_100km.wltp_combined": {"value": 5.3, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "AT CT1B4ZM1 (5.3..6.5) and DE CT1B4Z (5.3) independently observed", "source_id": "vw-at-tiguan-preisliste-web"},
+    "at.offers[0].list_price_minor": {"value": 4359000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "price_tier": "verified", "vat_basis": "incl_vat"}, "source_id": "vw-at-tiguan-preisliste-web"},
+    "at.offers[0].price_excl_vat_incl_nova_eur": {"value": 36830.0, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "price_tier": "verified", "vat_basis": "excl_vat"}, "source_id": "vw-at-tiguan-preisliste-web"},
+    "at.offers[0].purchase_price_excl_vat_eur": {"value": 33800.0, "classification": "MARKET_ESTIMATE", "repo_contract": {"confidence": "high", "price_tier": "derived", "vat_basis": "excl_vat"}, "note": "Derived NoVA taxable base (not directly printed by OEM): VAT=43590-36830=6760; B=6760/0.20=33800; NoVA(2026,139g)=33800*0.10-350=3030", "source_id": "vw-at-tiguan-preisliste-web"},
+    "de.offers[0].list_price_minor": {"value": 4431000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "price_tier": "verified", "vat_basis": "incl_vat"}, "source_id": "vw-de-tiguan-configurator"},
     "registration.first_registration_date": {"value": null, "classification": "UNKNOWN", "repo_contract": {"tco_adapter": "unavailable"}, "note": "Scenario/user parameter only (D-04); never fabricated in static JSON."}
   }
 }
