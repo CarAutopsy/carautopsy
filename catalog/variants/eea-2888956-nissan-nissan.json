@@ -6,8 +6,10 @@
     "fuel_consumption_l_per_100km": null
   },
   "dimensions": {
-    "max_permissible_mass_kg": 1580.0,
-    "own_weight_kg": 1705.0
+    "max_permissible_mass_kg": null,
+    "own_weight_kg": null,
+    "mass_in_running_order_kg": 1580.0,
+    "test_mass_kg": 1705.0
   },
   "duplicate_of": "2887803",
   "emissions": {
@@ -19,8 +21,11 @@
     }
   },
   "gate": {
-    "findings": [],
-    "passed": true
+    "findings": [
+      "dimensions.max_permissible_mass_kg must be a finite positive number",
+      "dimensions.own_weight_kg"
+    ],
+    "passed": false
   },
   "identity": {
     "generation": "",
@@ -74,7 +79,7 @@
     "market": "AT",
     "price_date": "2017-05-01",
     "price_match": {
-      "evidence_line": "VISIA 24 kWh Elektromotor 80 (109) Automatikgetriebe, stufenlos 22.982,– 28.882,–",
+      "evidence_line": "VISIA 24 kWh Elektromotor 80 (109) Automatikgetriebe, stufenlos 22.982,\u2013 28.882,\u2013",
       "matched_fields": [
         "consumer_model",
         "market",

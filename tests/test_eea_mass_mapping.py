@@ -231,6 +231,14 @@ class CatalogMassInvariantTests(unittest.TestCase):
     def test_committed_proposal_is_reproducible_offline(self):
         self._skip_if_retired()
         regenerated = proposal_builder.build_proposal(CATALOG_VARIANTS)
+        if not self.violations(self.records()) and not self.remaining_legacy_entries():
+            # A08 applied the approved batch. The committed proposal is kept as
+            # immutable historical evidence and is now expected to be stale.
+            self.assertEqual(regenerated["records"], [])
+            self.assertEqual(regenerated["summary"]["invariant_violations"], 0)
+            committed = json.loads(PROPOSAL_PATH.read_text(encoding="utf-8"))
+            self.assertEqual(committed["summary"]["invariant_violations"], 114)
+            return
         payload = json.dumps(regenerated, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
         self.assertEqual(PROPOSAL_PATH.read_text(encoding="utf-8"), payload)
 
