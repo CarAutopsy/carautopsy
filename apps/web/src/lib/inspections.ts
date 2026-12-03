@@ -44,6 +44,26 @@ export function anniversary(date: Ymd, years: number): Ymd {
 
 const key = (date: Ymd) => date.y * 10000 + date.m * 100 + date.d;
 
+function addDays(date: Ymd, days: number): Ymd {
+  const t = new Date(Date.UTC(date.y, date.m - 1, date.d + days));
+  return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+}
+
+/**
+ * End of the half-open period [start, start + years). Whole years end on the
+ * anniversary; a fractional remainder adds that share of the following year's
+ * days (rounded), so 2.5 years ends about half a year after the 2nd anniversary.
+ */
+export function periodEnd(start: Ymd, years: number): Ymd {
+  const whole = Math.floor(years);
+  const base = anniversary(start, whole);
+  const fraction = years - whole;
+  if (fraction === 0) return base;
+  const next = anniversary(start, whole + 1);
+  const yearDays = Math.round((Date.UTC(next.y, next.m - 1, next.d) - Date.UTC(base.y, base.m - 1, base.d)) / 86400000);
+  return addDays(base, Math.round(fraction * yearDays));
+}
+
 export function formatIsoDate(date: Ymd): string {
   return `${String(date.y).padStart(4, "0")}-${String(date.m).padStart(2, "0")}-${String(date.d).padStart(2, "0")}`;
 }
@@ -63,12 +83,12 @@ export function dueDates(
     !first || intervalsYears.length === 0
     || intervalsYears.some((n) => !Number.isInteger(n) || n <= 0)
     || !Number.isInteger(startOffsetYears) || startOffsetYears < 0
-    || !Number.isInteger(horizonYears) || horizonYears <= 0
+    || !Number.isFinite(horizonYears) || horizonYears <= 0
   ) {
     return null;
   }
   const start = anniversary(first, startOffsetYears);
-  const end = anniversary(start, horizonYears);
+  const end = periodEnd(start, horizonYears);
   const dates: string[] = [];
   let offset = 0;
   for (let k = 0; ; k += 1) {
