@@ -92,19 +92,8 @@ def section_57a_due_dates(first_registration, start, end, intervals_years):
     carried out (the Z 3 window runs from the start of the preceding month to
     the end of the fourth month after the due date).
     """
-    if start < first_registration:
-        raise ValueError("Cannot schedule § 57a inspections: ownership starts before first registration")
-    if end <= start:
-        raise ValueError("Cannot schedule § 57a inspections: empty ownership period")
-    dates, offset, k = [], 0, 0
-    while True:
-        offset += intervals_years[min(k, len(intervals_years) - 1)]
-        k += 1
-        due = anniversary(first_registration, offset)
-        if due >= end:
-            return dates
-        if due >= start:
-            dates.append(due)
+    return s.periodic_due_dates(first_registration, start, end, intervals_years, anniversary,
+                                "Cannot schedule § 57a inspections")
 
 
 def nova(v, t):

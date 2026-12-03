@@ -6,8 +6,9 @@ vectors, and one entry in ``_ADAPTERS``.
 """
 from .at import AustriaAdapter
 from .base import CountryAdapter, CountryConfig
+from .de import GermanyAdapter
 
-_ADAPTERS = {"AT": AustriaAdapter}
+_ADAPTERS = {"AT": AustriaAdapter, "DE": GermanyAdapter}
 
 
 def supported_countries():
