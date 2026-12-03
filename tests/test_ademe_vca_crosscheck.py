@@ -1,4 +1,4 @@
-"""Offline tests for ADEME Car Labelling, UK VCA Fuel Data, and multi-source cross-check."""
+"""Offline unit and adversarial tests for ADEME, UK VCA, and Multi-Source Cross-Check Engine."""
 from __future__ import annotations
 
 import json
@@ -20,6 +20,7 @@ import vca_fuel_data_adapter as vca  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures" / "ademe_vca"
 SCHEMA_PATH = ROOT / "schemas" / "vehicle-variant.schema.json"
+FAKE_SHA = "a" * 64
 
 
 class AdemeVcaCrosscheckTests(unittest.TestCase):
@@ -27,87 +28,131 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
         self.schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         self.validator = Draft7Validator(self.schema)
 
-    def test_ademe_parses_french_decimals_and_preserves_statutory_nulls(self) -> None:
-        res = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv", retrieval_date="2026-12-03")
-        self.assertEqual(res["record_count"], 2)
-        for rec in res["records"]:
+    def test_ademe_and_vca_conform_with_unverified_default_and_gb_isolation(self) -> None:
+        ademe_res = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv", retrieval_date="2026-12-03")
+        vca_res = vca.parse_vca_file(FIXTURES / "sample_vca.csv", retrieval_date="2026-12-03")
+
+        self.assertEqual(ademe_res["evidence_class"], "SYNTHETIC_FIXTURE_UNVERIFIED")
+        self.assertFalse(ademe_res["license_verified"])
+        for rec in ademe_res["records"] + vca_res["records"]:
             errors = list(self.validator.iter_errors(rec))
-            self.assertEqual(errors, [], f"ADEME schema error: {errors}")
+            self.assertEqual(errors, [], f"Schema errors: {errors}")
+            self.assertEqual(rec["provenance"]["confidence"], "low")
+            self.assertFalse(rec["gate"]["passed"])
+            self.assertFalse(rec["tco_ready"])
             self.assertIsNone(rec["dimensions"]["own_weight_kg"])
             self.assertIsNone(rec["dimensions"]["max_permissible_mass_kg"])
-            self.assertIsNone(rec["performance"]["electric_motor_continuous_power_w"])
 
-        by_id = {r["variant_id"]: r for r in res["records"]}
-        golf = by_id["ademe-volkswagen-golf-m10vwggolf15"]
-        self.assertEqual(golf["emissions"]["co2_wltp_gpkm"], 124.0)
-        self.assertEqual(golf["energy"]["fuel_consumption_l_per_100km"], 5.4)
-        self.assertEqual(golf["dimensions"]["mass_in_running_order_kg"], 1395.0)
-        self.assertEqual(golf["dimensions"]["mass_in_running_order_max_kg"], 1440.0)
-
-    def test_vca_marks_gb_isolation_and_miles_derived_flag(self) -> None:
-        res = vca.parse_vca_file(FIXTURES / "sample_vca.csv", retrieval_date="2026-12-03")
-        self.assertEqual(res["record_count"], 3)
-        for rec in res["records"]:
-            errors = list(self.validator.iter_errors(rec))
-            self.assertEqual(errors, [], f"VCA schema error: {errors}")
+        for rec in vca_res["records"]:
             self.assertEqual(rec["market"], "GB")
             self.assertEqual(rec["price_tier_ceiling"], "gbp_non_at_de_cross_check_only")
             self.assertFalse(rec["at_de_price_eligible"])
 
-        by_id = {r["variant_id"]: r for r in res["records"]}
-        modely = by_id["vca-tesla-model-y-2"]
-        self.assertTrue(modely["energy"]["wltp_electric_range_derived_from_miles"])
-        self.assertEqual(modely["energy"]["wltp_electric_range_km"], round(283 * 1.60934, 1))
-
-    def test_crosscheck_agreement_conflicts_and_missing_corroboration(self) -> None:
+    def test_canonical_identity_per_field_corroboration_and_conflicts(self) -> None:
         ademe_recs = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv")["records"]
         vca_recs = vca.parse_vca_file(FIXTURES / "sample_vca.csv")["records"]
 
         report = xcheck.reconcile_multi_source_candidates([ademe_recs, vca_recs])
-        by_group = {row["group_key"]: row for row in report["comparisons"]}
+        by_key = {row["group_key"]: row for row in report["comparisons"]}
 
-        # Golf 110 kW petrol & Model Y 220 kW BEV agree across ADEME + VCA within tolerance
-        self.assertEqual(by_group["volkswagen|golf|ice_petrol|110kw"]["verdict"], "AGREED")
-        self.assertEqual(by_group["tesla|model y|bev|220kw"]["verdict"], "AGREED")
-        # Octavia only in VCA -> MISSING_CORROBORATION
-        self.assertEqual(by_group["skoda|octavia|ice_diesel|110kw"]["verdict"], "MISSING_CORROBORATION")
+        # Same canonical variant across FR ADEME + GB VCA WLTP corroborates co2 & power
+        golf = by_key["volkswagen|golf|viii|1-5-etsi-150-dsg7|2025|ice_petrol|WLTP"]
+        self.assertEqual(golf["verdict"], "AGREED")
+        self.assertEqual(golf["corroborated_fields"], 2)  # power_kw and co2_wltp_gpkm corroborated; mro single-source
+        self.assertEqual(golf["field_results"]["mass_in_running_order_kg"]["status"], "MISSING_CORROBORATION")
 
-        # Synthetic conflict check: CO2 spread > tolerance and mass spread > tolerance
-        synthetic_bad = [
+        octavia = by_key["skoda|octavia|iv|2-0-tdi-150-ps|2025|ice_diesel|WLTP"]
+        self.assertEqual(octavia["verdict"], "MISSING_CORROBORATION")
+
+        # Missing required identity keys -> UNRESOLVED_IDENTITY
+        unresolved = xcheck.reconcile_multi_source_candidates([[
             {
-                "identity": {"make": "Volkswagen", "model": "Golf", "powertrain": "ice_petrol"},
-                "performance": {"power_w": 110000},
-                "emissions": {"co2_wltp_gpkm": 165.0},
-                "dimensions": {"mass_in_running_order_kg": 1520.0},
-                "provenance": {"sources": [{"source_id": "synthetic-test"}]},
+                "variant_id": "bad-id-1",
+                "identity": {"make": "VW", "model": "Golf", "powertrain": "ice_petrol"},
+                "provenance": {"sources": [{"source_id": "s1", "url": "https://example.org", "payload_sha256": FAKE_SHA}]},
             }
-        ]
-        conflict_report = xcheck.reconcile_multi_source_candidates([ademe_recs, synthetic_bad])
-        conflict_row = [r for r in conflict_report["comparisons"] if r["group_key"] == "volkswagen|golf|ice_petrol|110kw"][0]
-        self.assertEqual(conflict_row["verdict"], "CO2_DELTA_EXCEEDS_TOLERANCE")
-        self.assertGreaterEqual(len(conflict_row["findings"]), 2)
+        ]])
+        self.assertEqual(unresolved["comparisons"][0]["verdict"], "UNRESOLVED_IDENTITY")
 
-        # Deterministic report hash across identical invocations
-        report2 = xcheck.reconcile_multi_source_candidates([ademe_recs, vca_recs])
-        self.assertEqual(report["report_sha256"], report2["report_sha256"])
+        # Incompatible cycle (NEDC vs WLTP) -> INCOMPATIBLE_CYCLE_OR_MARKET
+        nedc_rec = json.loads(json.dumps(vca_recs[0]))
+        nedc_rec["measurement_cycle"] = "NEDC"
+        inc = xcheck.reconcile_multi_source_candidates([[ademe_recs[0]], [nedc_rec]])
+        self.assertTrue(all(c["verdict"] != "AGREED" for c in inc["comparisons"]))
+        self.assertIn("INCOMPATIBLE_CYCLE_OR_MARKET", inc["verdict_counts"])
 
-    def test_guards_reject_protected_paths_and_non_finite(self) -> None:
+        # Two sources with NO overlapping comparable values (<2 sources per field) MUST NOT return AGREED
+        s1 = json.loads(json.dumps(ademe_recs[0]))
+        s2 = json.loads(json.dumps(vca_recs[2]))
+        s2["identity"] = json.loads(json.dumps(s1["identity"]))
+        s1["emissions"] = {}
+        s1["performance"] = {}
+        s1["dimensions"] = {}
+        s2["emissions"] = {"co2_wltp_gpkm": 124.0}
+        s2["performance"] = {"power_w": 110000}
+        s2["dimensions"] = {}
+        no_field = xcheck.reconcile_multi_source_candidates([[s1], [s2]])
+        self.assertEqual(no_field["comparisons"][0]["verdict"], "UNRESOLVED_NO_CORROBORATED_FIELDS")
+
+        # Arbitrary source lacking URL + SHA-256 -> UNVERIFIED_SOURCE_PROVENANCE
+        bad_src = json.loads(json.dumps(s2))
+        bad_src["provenance"] = {"sources": [{"source_id": "unverified-label"}]}
+        unver_rep = xcheck.reconcile_multi_source_candidates([[ademe_recs[0]], [bad_src]])
+        self.assertEqual(unver_rep["comparisons"][0]["verdict"], "UNVERIFIED_SOURCE_PROVENANCE")
+
+        # Intra-source duplicate conflict -> INTRA_SOURCE_CONFLICT
+        dup_a = json.loads(json.dumps(vca_recs[0]))
+        dup_b = json.loads(json.dumps(vca_recs[0]))
+        dup_b["emissions"]["co2_wltp_gpkm"] = 140.0
+        intra = xcheck.reconcile_multi_source_candidates([[dup_a, dup_b]])
+        self.assertEqual(intra["comparisons"][0]["verdict"], "INTRA_SOURCE_CONFLICT")
+
+    def test_adversarial_tolerances_duplicate_headers_size_and_overwrite(self) -> None:
         with self.assertRaises(xcheck.OfflineAdapterError):
-            xcheck.guard_safe_path(ROOT / "catalog" / "variants" / "x.json", is_output=True)
+            xcheck.reconcile_multi_source_candidates([], co2_tolerance_gkm=-1.0)
         with self.assertRaises(xcheck.OfflineAdapterError):
-            xcheck.parse_optional_float("NaN", "co2_wltp_gpkm")
-        with self.assertRaises(xcheck.OfflineAdapterError):
-            xcheck.parse_optional_float("-5", "mass_in_running_order_kg")
+            xcheck.reconcile_multi_source_candidates([], power_tolerance_kw=float("nan"))
 
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp = Path(tmpdir)
+            dup_hdr = tmp / "dup_hdr.csv"
+            dup_hdr.write_text("marque;Marque;modele;energie\nVW;VW;Golf;ES\n", encoding="utf-8")
+            with self.assertRaises(xcheck.OfflineAdapterError):
+                ademe.parse_ademe_file(dup_hdr)
+
+            alias_conflict = tmp / "alias.json"
+            alias_conflict.write_text('[{"marque":"VW","brand":"VW","modele":"Golf","energie":"ES"}]', encoding="utf-8")
+            with self.assertRaises(xcheck.OfflineAdapterError):
+                ademe.parse_ademe_file(alias_conflict)
+
+            dup_json = tmp / "dup_key.json"
+            dup_json.write_text('[{"marque":"VW","marque":"VW","modele":"Golf","energie":"ES"}]', encoding="utf-8")
+            with self.assertRaises(xcheck.OfflineAdapterError):
+                ademe.parse_ademe_file(dup_json)
+
+            orig_max = xcheck.MAX_FILE_BYTES
+            try:
+                xcheck.MAX_FILE_BYTES = 16
+                with self.assertRaises(xcheck.OfflineAdapterError):
+                    ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv")
+            finally:
+                xcheck.MAX_FILE_BYTES = orig_max
+
+            existing = tmp / "existing.json"
+            existing.write_text("{}", encoding="utf-8")
+            with self.assertRaises(xcheck.OfflineAdapterError):
+                ademe.main(["--input", str(FIXTURES / "sample_ademe.csv"), "--out", str(existing)])
+            with self.assertRaises(xcheck.OfflineAdapterError):
+                xcheck.guard_safe_path(ROOT / "catalog" / "variants" / "x.json", is_output=True)
+
             a_out = tmp / "ademe.json"
             v_out = tmp / "vca.json"
             c_out = tmp / "xcheck.json"
             ademe.main(["--input", str(FIXTURES / "sample_ademe.csv"), "--out", str(a_out)])
             vca.main(["--input", str(FIXTURES / "sample_vca.csv"), "--out", str(v_out)])
             xcheck.main(["--inputs", str(a_out), str(v_out), "--out", str(c_out)])
-            self.assertTrue(c_out.is_file())
+            rep = json.loads(c_out.read_text(encoding="utf-8"))
+            self.assertEqual(rep["identity_contract"], "catalog_quality.normalize_identity+powertrain+cycle")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,19 @@
 """Offline multi-source vehicle specification cross-check and reconciliation engine.
 
 Compares locally staged normalized records from EEA, ASTRA TARGA, ADEME Car
-Labelling, and UK VCA Car Fuel Data on canonical identity tuples without making
-network calls or writing to ``catalog/`` or ``staging/``.
+Labelling, and UK VCA Car Fuel Data using the shared ``catalog_quality``
+canonical identity contract and per-field independent corroboration rules.
+
+Audit & safety invariants:
+- Genuine ``MAX_FILE_BYTES + 1`` bounded reads on regular non-symlink files.
+- Rejects duplicate JSON keys, duplicate CSV headers, conflicting alias columns,
+  non-finite/negative tolerances, and output overwrite.
+- Uses ``catalog_quality.normalize_identity`` + powertrain + measurement_cycle +
+  market scope (never coarse 5 kW buckets).
+- Requires ``>= 2`` independently evidenced sources *per comparable field*
+  before marking a field ``CORROBORATED`` or the group ``AGREED``.
+- Detects intra-source duplicates with conflicting metrics (``INTRA_SOURCE_CONFLICT``).
+- Preserves strict ``GB`` vs ``AT``/``DE`` pricing isolation.
 """
 from __future__ import annotations
 
@@ -12,14 +23,25 @@ import hashlib
 import io
 import json
 import math
+import os
 from pathlib import Path
 import re
+import stat
+import sys
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+import catalog_quality  # noqa: E402
+
 MAX_FILE_BYTES = 20 * 1024 * 1024
 MAX_RECORDS = 50_000
 NULL_TOKENS = frozenset({"", "-", "--", "n/a", "na", "null", "none", "nc", "unknown"})
+EU_WLTP_COMPATIBLE_MARKETS = frozenset({"EU", "AT", "DE", "CH", "FR", "GB"})
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 DEFAULT_CO2_TOLERANCE_GKM = 3.0
 DEFAULT_POWER_TOLERANCE_KW = 2.0
@@ -27,15 +49,11 @@ DEFAULT_MASS_TOLERANCE_KG = 25.0
 
 
 class OfflineAdapterError(ValueError):
-    """Fail-closed error for offline vehicle source parsing and cross-checking."""
+    """Sanitized fail-closed error for offline adapters and cross-checks."""
 
 
 def normalize_text(value: Any) -> str:
     return re.sub(r"\s+", " ", str(value or "").strip())
-
-
-def normalize_key(value: Any) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", normalize_text(value).lower()).strip()
 
 
 def slugify(value: str) -> str:
@@ -43,46 +61,78 @@ def slugify(value: str) -> str:
     return cleaned or "unknown"
 
 
-def guard_safe_path(path: Path, *, is_output: bool = False, root: Path = ROOT) -> Path:
-    """Block symlinks and prevent writes inside protected catalog/ or staging/ directories."""
-    if path.exists() and path.is_symlink():
-        raise OfflineAdapterError(f"Refusing symlink path: {path}")
+def guard_safe_path(
+    path: Path,
+    *,
+    is_output: bool = False,
+    allow_existing_output: bool = False,
+    root: Path = ROOT,
+) -> Path:
+    """Block symlinks, output overwrite, and writes inside catalog/ or staging/."""
+    if path.exists():
+        st = path.lstat()
+        if stat.S_ISLNK(st.st_mode):
+            raise OfflineAdapterError("Refusing symlink path")
+        if is_output and not allow_existing_output:
+            raise OfflineAdapterError("Refusing to overwrite existing output path")
     resolved = path.resolve()
     if is_output:
         for protected in ("catalog", "staging"):
             base = (root / protected).resolve()
             if resolved == base or base in resolved.parents:
-                raise OfflineAdapterError(f"Refusing write inside protected directory: {protected}/")
+                raise OfflineAdapterError(f"Refusing write inside protected directory '{protected}/'")
     return resolved
 
 
+def no_duplicate_json_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj: dict[str, Any] = {}
+    for key, val in pairs:
+        if key in obj:
+            raise OfflineAdapterError("Duplicate JSON object key detected")
+        obj[key] = val
+    return obj
+
+
 def read_bounded_utf8(path: Path) -> tuple[str, str]:
-    """Read local file up to MAX_FILE_BYTES and return (utf8_text, sha256_hex)."""
-    resolved = guard_safe_path(path, is_output=False)
-    if not resolved.is_file():
-        raise OfflineAdapterError(f"Input file not found: {path}")
-    raw = resolved.read_bytes()
+    """Perform a genuine MAX_FILE_BYTES + 1 bounded read on a regular non-symlink file."""
+    guard_safe_path(path, is_output=False)
+    if not path.exists():
+        raise OfflineAdapterError("Input file does not exist")
+    st_link = path.lstat()
+    if stat.S_ISLNK(st_link.st_mode) or not stat.S_ISREG(st_link.st_mode):
+        raise OfflineAdapterError("Input path must be a regular non-symlink file")
+    with path.open("rb") as fh:
+        st_fd = os.fstat(fh.fileno())
+        if not stat.S_ISREG(st_fd.st_mode):
+            raise OfflineAdapterError("Input descriptor is not a regular file")
+        raw = fh.read(MAX_FILE_BYTES + 1)
     if len(raw) > MAX_FILE_BYTES:
-        raise OfflineAdapterError(f"Input file exceeds MAX_FILE_BYTES ({MAX_FILE_BYTES})")
+        raise OfflineAdapterError("Input file exceeds MAX_FILE_BYTES bound")
     if not raw.strip():
-        raise OfflineAdapterError(f"Input file is empty: {path}")
+        raise OfflineAdapterError("Input file is empty")
     sha256 = hashlib.sha256(raw).hexdigest()
     try:
         return raw.decode("utf-8-sig"), sha256
     except UnicodeDecodeError as exc:
-        raise OfflineAdapterError(f"Input is not valid UTF-8: {exc}") from exc
+        raise OfflineAdapterError("Input is not valid UTF-8") from exc
 
 
 def parse_delimited_or_json(text: str, suffix: str) -> list[dict[str, Any]]:
-    """Parse JSON list, NDJSON, or comma/semicolon/tab delimited CSV text cleanly."""
+    """Parse JSON list or CSV/TSV strictly, rejecting duplicate keys and duplicate headers."""
     stripped = text.lstrip()
     if suffix == ".json" or stripped.startswith("["):
         try:
-            parsed = json.loads(text)
+            parsed = json.loads(text, object_pairs_hook=no_duplicate_json_pairs)
+        except OfflineAdapterError:
+            raise
         except json.JSONDecodeError as exc:
-            raise OfflineAdapterError(f"Malformed JSON payload: {exc}") from exc
+            raise OfflineAdapterError("Malformed JSON payload") from exc
         if not isinstance(parsed, list):
-            raise OfflineAdapterError("JSON payload must be an array of records")
+            raise OfflineAdapterError("JSON payload must be a list of records")
+        if len(parsed) > MAX_RECORDS:
+            raise OfflineAdapterError("Record count exceeds MAX_RECORDS bound")
+        if not parsed:
+            raise OfflineAdapterError("Input yielded zero records")
         return parsed
 
     lines = text.splitlines()
@@ -90,12 +140,31 @@ def parse_delimited_or_json(text: str, suffix: str) -> list[dict[str, Any]]:
         raise OfflineAdapterError("Empty delimited payload")
     header = lines[0]
     delimiter = "\t" if "\t" in header else (";" if ";" in header else ",")
-    reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
-    if not reader.fieldnames:
-        raise OfflineAdapterError("Delimited file missing header row")
-    rows = [dict(row) for row in reader]
-    if len(rows) > MAX_RECORDS:
-        raise OfflineAdapterError(f"Record count {len(rows)} exceeds MAX_RECORDS ({MAX_RECORDS})")
+    reader = csv.reader(io.StringIO(text), delimiter=delimiter)
+    try:
+        raw_headers = next(reader)
+    except StopIteration as exc:
+        raise OfflineAdapterError("Delimited file missing header row") from exc
+
+    headers = [h.strip() for h in raw_headers]
+    seen_headers: set[str] = set()
+    for h in headers:
+        low = h.lower()
+        if not low:
+            raise OfflineAdapterError("Delimited file contains empty column header")
+        if low in seen_headers:
+            raise OfflineAdapterError("Duplicate column header detected")
+        seen_headers.add(low)
+
+    rows: list[dict[str, Any]] = []
+    for row_num, values in enumerate(reader, start=2):
+        if not any(v.strip() for v in values):
+            continue
+        if len(values) != len(headers):
+            raise OfflineAdapterError(f"Column count mismatch at row {row_num}")
+        rows.append(dict(zip(headers, values, strict=True)))
+        if len(rows) > MAX_RECORDS:
+            raise OfflineAdapterError("Record count exceeds MAX_RECORDS bound")
     if not rows:
         raise OfflineAdapterError("Input yielded zero rows")
     return rows
@@ -113,99 +182,198 @@ def parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool = True) 
     try:
         value = float(normalized)
     except ValueError as exc:
-        raise OfflineAdapterError(f"Invalid number for {field_name}: {raw!r}") from exc
+        raise OfflineAdapterError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
-        raise OfflineAdapterError(f"Invalid range/non-finite value for {field_name}: {raw!r}")
+        raise OfflineAdapterError(f"Invalid range or non-finite value for field '{field_name}'")
     return round(value, 3)
 
 
-def pick_first(row: dict[str, Any], aliases: tuple[str, ...]) -> Any:
+def pick_unique(row: dict[str, Any], aliases: tuple[str, ...], field_name: str) -> Any:
     lowered = {str(k).strip().lower(): v for k, v in row.items()}
+    found: list[Any] = []
     for alias in aliases:
-        if alias in row and row[alias] is not None and normalize_text(row[alias]) != "":
-            return row[alias]
-        low = alias.lower()
-        if low in lowered and lowered[low] is not None and normalize_text(lowered[low]) != "":
-            return lowered[low]
-    return None
+        val = lowered.get(alias.lower())
+        if val is not None and normalize_text(val) != "":
+            found.append(val)
+    if len(found) > 1:
+        raise OfflineAdapterError(f"Conflicting alias columns supplied for field '{field_name}'")
+    return found[0] if found else None
 
 
-def _source_label(record: dict[str, Any]) -> str:
+def _validate_tolerance(value: float, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)) or float(value) < 0.0:
+        raise OfflineAdapterError(f"Invalid tolerance '{name}': must be finite and >= 0")
+    return float(value)
+
+
+def _valid_evidenced_source(record: dict[str, Any]) -> str | None:
     sources = (record.get("provenance") or {}).get("sources") or []
-    if sources and isinstance(sources[0], dict):
-        return str(sources[0].get("source_id") or "unknown")
-    return "unknown"
+    if not isinstance(sources, list) or not sources:
+        return None
+    src = sources[0]
+    if not isinstance(src, dict):
+        return None
+    source_id = normalize_text(src.get("source_id"))
+    url = normalize_text(src.get("url") or src.get("source_url"))
+    sha = normalize_text(src.get("payload_sha256")).lower()
+    if not source_id or not (url.startswith("https://") or url.startswith("http://")) or not _SHA256_RE.match(sha):
+        return None
+    return source_id
 
 
 def _power_kw(record: dict[str, Any]) -> float | None:
     perf = record.get("performance") or {}
     pw = perf.get("power_w") or perf.get("combustion_engine_power_w")
-    return None if pw is None else round(float(pw) / 1000.0, 2)
+    if pw is None:
+        return None
+    val = float(pw)
+    if not math.isfinite(val) or val < 0:
+        return None
+    return round(val / 1000.0, 2)
 
 
-def _canonical_group_key(record: dict[str, Any]) -> str:
-    ident = record.get("identity") or {}
-    make = normalize_key(ident.get("make"))
-    model = normalize_key(ident.get("model"))
-    powertrain = normalize_text(ident.get("powertrain")).lower()
-    kw = _power_kw(record)
-    kw_bucket = f"{int(round(kw / 5.0) * 5)}kw" if kw is not None else "unk_kw"
-    return f"{make}|{model}|{powertrain}|{kw_bucket}"
+def _group_identity(record: dict[str, Any]) -> tuple[str, str | None]:
+    norm = catalog_quality.normalize_identity(record, str(record.get("variant_id") or ""))
+    req = ("make_slug", "model_slug", "variant_slug", "model_year_from", "powertrain")
+    if any(norm[k] is None for k in req):
+        return f"unresolved|{record.get('variant_id') or 'unknown'}", "UNRESOLVED_IDENTITY"
+
+    cycle = normalize_text(record.get("measurement_cycle") or "WLTP").upper()
+    if cycle != "WLTP":
+        return f"cycle|{norm['canonical_key']}|{norm['powertrain']}|{cycle}", "INCOMPATIBLE_CYCLE_OR_MARKET"
+
+    market = normalize_text(record.get("market")).upper()
+    if market and market not in EU_WLTP_COMPATIBLE_MARKETS:
+        return f"market|{norm['canonical_key']}|{norm['powertrain']}|{market}", "INCOMPATIBLE_CYCLE_OR_MARKET"
+
+    return f"{norm['canonical_key']}|{norm['powertrain']}|{cycle}", None
+
+
+def _check_field_corroboration(
+    values_by_source: dict[str, list[float]],
+    tolerance: float,
+    conflict_code: str,
+    field_name: str,
+) -> tuple[str, dict[str, Any]]:
+    # Check intra-source consistency first
+    for src_id, vals in sorted(values_by_source.items()):
+        if len(vals) > 1 and (max(vals) - min(vals)) > 0.0:
+            return "INTRA_SOURCE_CONFLICT", {
+                "field": field_name,
+                "status": "INTRA_SOURCE_CONFLICT",
+                "source_id": src_id,
+                "range": [min(vals), max(vals)],
+            }
+
+    distinct_sources = sorted(values_by_source)
+    if len(distinct_sources) < 2:
+        return "MISSING_CORROBORATION", {
+            "field": field_name,
+            "status": "MISSING_CORROBORATION",
+            "supporting_sources": distinct_sources,
+        }
+
+    all_vals = [vals[0] for vals in values_by_source.values()]
+    spread = round(max(all_vals) - min(all_vals), 3)
+    if spread > tolerance:
+        return conflict_code, {
+            "field": field_name,
+            "status": conflict_code,
+            "supporting_sources": distinct_sources,
+            "range": [min(all_vals), max(all_vals)],
+            "tolerance": tolerance,
+        }
+    return "CORROBORATED", {
+        "field": field_name,
+        "status": "CORROBORATED",
+        "supporting_sources": distinct_sources,
+        "range": [min(all_vals), max(all_vals)],
+    }
 
 
 def _evaluate_group(
     group_key: str,
     records: list[dict[str, Any]],
+    forced_status: str | None,
     *,
     co2_tolerance_gkm: float,
     power_tolerance_kw: float,
     mass_tolerance_kg: float,
 ) -> dict[str, Any]:
-    sources_present = sorted({_source_label(r) for r in records})
-    if len(sources_present) < 2:
+    if forced_status is not None:
         return {
             "group_key": group_key,
-            "verdict": "MISSING_CORROBORATION",
-            "sources": sources_present,
+            "verdict": forced_status,
+            "evidenced_sources": [],
             "record_count": len(records),
-            "findings": ["Fewer than two independent sources available for comparison"],
+            "field_results": {},
+            "findings": [forced_status],
         }
 
-    findings: list[str] = []
-    co2_vals = [
-        float((r.get("emissions") or {})["co2_wltp_gpkm"])
-        for r in records
-        if (r.get("emissions") or {}).get("co2_wltp_gpkm") is not None
-    ]
-    power_vals = [p for p in (_power_kw(r) for r in records) if p is not None]
-    mro_vals = [
-        float((r.get("dimensions") or {})["mass_in_running_order_kg"])
-        for r in records
-        if (r.get("dimensions") or {}).get("mass_in_running_order_kg") is not None
-    ]
+    unverified = [r for r in records if _valid_evidenced_source(r) is None]
+    if unverified:
+        return {
+            "group_key": group_key,
+            "verdict": "UNVERIFIED_SOURCE_PROVENANCE",
+            "evidenced_sources": sorted({s for r in records if (s := _valid_evidenced_source(r))}),
+            "record_count": len(records),
+            "field_results": {},
+            "findings": ["One or more records lack source_id, URL, or SHA-256 payload digest"],
+        }
 
-    verdict = "AGREED"
-    if len(power_vals) >= 2 and (max(power_vals) - min(power_vals)) > power_tolerance_kw:
-        verdict = "POWER_MISMATCH"
-        findings.append(f"Power spread {min(power_vals)}..{max(power_vals)} kW exceeds {power_tolerance_kw} kW")
-    if len(co2_vals) >= 2 and (max(co2_vals) - min(co2_vals)) > co2_tolerance_gkm:
-        if verdict == "AGREED":
-            verdict = "CO2_DELTA_EXCEEDS_TOLERANCE"
-        findings.append(f"WLTP CO2 spread {min(co2_vals)}..{max(co2_vals)} g/km exceeds {co2_tolerance_gkm} g/km")
-    if len(mro_vals) >= 2 and (max(mro_vals) - min(mro_vals)) > mass_tolerance_kg:
-        if verdict == "AGREED":
-            verdict = "RUNNING_ORDER_MASS_MISMATCH"
-        findings.append(f"Running-order mass spread {min(mro_vals)}..{max(mro_vals)} kg exceeds {mass_tolerance_kg} kg")
+    evidenced_sources = sorted({_valid_evidenced_source(r) or "" for r in records})
+
+    field_collectors: dict[str, dict[str, list[float]]] = {
+        "co2_wltp_gpkm": {},
+        "power_kw": {},
+        "mass_in_running_order_kg": {},
+    }
+    for rec in records:
+        src_id = _valid_evidenced_source(rec) or ""
+        co2 = (rec.get("emissions") or {}).get("co2_wltp_gpkm")
+        if isinstance(co2, (int, float)) and math.isfinite(float(co2)):
+            field_collectors["co2_wltp_gpkm"].setdefault(src_id, []).append(float(co2))
+        pw = _power_kw(rec)
+        if pw is not None:
+            field_collectors["power_kw"].setdefault(src_id, []).append(pw)
+        mro = (rec.get("dimensions") or {}).get("mass_in_running_order_kg")
+        if isinstance(mro, (int, float)) and math.isfinite(float(mro)):
+            field_collectors["mass_in_running_order_kg"].setdefault(src_id, []).append(float(mro))
+
+    specs = (
+        ("power_kw", power_tolerance_kw, "POWER_MISMATCH"),
+        ("co2_wltp_gpkm", co2_tolerance_gkm, "CO2_DELTA_EXCEEDS_TOLERANCE"),
+        ("mass_in_running_order_kg", mass_tolerance_kg, "RUNNING_ORDER_MASS_MISMATCH"),
+    )
+
+    field_results: dict[str, Any] = {}
+    conflicts: list[str] = []
+    corroborated_count = 0
+    for field_name, tol, conflict_code in specs:
+        status, detail = _check_field_corroboration(field_collectors[field_name], tol, conflict_code, field_name)
+        field_results[field_name] = detail
+        if status == "CORROBORATED":
+            corroborated_count += 1
+        elif status != "MISSING_CORROBORATION":
+            conflicts.append(status)
+
+    if conflicts:
+        verdict = conflicts[0]
+    elif corroborated_count >= 1:
+        verdict = "AGREED"
+    elif len(evidenced_sources) < 2:
+        verdict = "MISSING_CORROBORATION"
+    else:
+        verdict = "UNRESOLVED_NO_CORROBORATED_FIELDS"
 
     return {
         "group_key": group_key,
         "verdict": verdict,
-        "sources": sources_present,
+        "evidenced_sources": evidenced_sources,
+        "corroborated_fields": corroborated_count,
         "record_count": len(records),
-        "co2_range_gpkm": [min(co2_vals), max(co2_vals)] if co2_vals else None,
-        "power_range_kw": [min(power_vals), max(power_vals)] if power_vals else None,
-        "running_order_mass_range_kg": [min(mro_vals), max(mro_vals)] if mro_vals else None,
-        "findings": findings,
+        "field_results": field_results,
+        "findings": conflicts,
     }
 
 
@@ -216,19 +384,27 @@ def reconcile_multi_source_candidates(
     power_tolerance_kw: float = DEFAULT_POWER_TOLERANCE_KW,
     mass_tolerance_kg: float = DEFAULT_MASS_TOLERANCE_KG,
 ) -> dict[str, Any]:
-    """Deterministically cross-check candidate variants from multiple vehicle data sources."""
+    """Cross-check candidates using shared canonical identity and per-field corroboration."""
+    co2_tol = _validate_tolerance(co2_tolerance_gkm, "co2_tolerance_gkm")
+    power_tol = _validate_tolerance(power_tolerance_kw, "power_tolerance_kw")
+    mass_tol = _validate_tolerance(mass_tolerance_kg, "mass_tolerance_kg")
+
     grouped: dict[str, list[dict[str, Any]]] = {}
+    forced: dict[str, str | None] = {}
     for batch in candidate_sets:
         for rec in batch:
-            grouped.setdefault(_canonical_group_key(rec), []).append(rec)
+            key, forced_status = _group_identity(rec)
+            grouped.setdefault(key, []).append(rec)
+            forced.setdefault(key, forced_status)
 
     comparisons = [
         _evaluate_group(
             key,
             grouped[key],
-            co2_tolerance_gkm=co2_tolerance_gkm,
-            power_tolerance_kw=power_tolerance_kw,
-            mass_tolerance_kg=mass_tolerance_kg,
+            forced[key],
+            co2_tolerance_gkm=co2_tol,
+            power_tolerance_kw=power_tol,
+            mass_tolerance_kg=mass_tol,
         )
         for key in sorted(grouped)
     ]
@@ -237,11 +413,12 @@ def reconcile_multi_source_candidates(
     for row in comparisons:
         verdict_counts[row["verdict"]] = verdict_counts.get(row["verdict"], 0) + 1
 
-    body = {
+    body: dict[str, Any] = {
+        "identity_contract": "catalog_quality.normalize_identity+powertrain+cycle",
         "tolerances": {
-            "co2_tolerance_gkm": co2_tolerance_gkm,
-            "power_tolerance_kw": power_tolerance_kw,
-            "mass_tolerance_kg": mass_tolerance_kg,
+            "co2_tolerance_gkm": co2_tol,
+            "power_tolerance_kw": power_tol,
+            "mass_tolerance_kg": mass_tol,
         },
         "group_count": len(comparisons),
         "verdict_counts": verdict_counts,
@@ -255,17 +432,17 @@ def reconcile_multi_source_candidates(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", type=Path, nargs="+", required=True, help="Normalized JSON output files to compare")
-    parser.add_argument("--out", type=Path, required=True, help="Safe report output path")
+    parser.add_argument("--out", type=Path, required=True, help="New non-existing safe report output path")
     args = parser.parse_args(argv)
 
     out_path = guard_safe_path(args.out, is_output=True)
     batches: list[list[dict[str, Any]]] = []
     for src_path in args.inputs:
         text, _ = read_bounded_utf8(src_path)
-        loaded = json.loads(text)
+        loaded = json.loads(text, object_pairs_hook=no_duplicate_json_pairs)
         records = loaded["records"] if isinstance(loaded, dict) and isinstance(loaded.get("records"), list) else loaded
         if not isinstance(records, list):
-            raise OfflineAdapterError(f"Expected candidate record list in {src_path}")
+            raise OfflineAdapterError("Expected candidate record list in input file")
         batches.append(records)
 
     report = reconcile_multi_source_candidates(batches)

@@ -1,3 +1,3 @@
-marque;modele;designation_commerciale;energie;puissance_maximale_kw;co2_wltp_g_km;conso_mixte_l_100km;conso_elec_wh_km;autonomie_elec_km;masse_ordma_min;masse_ordma_max;norme_euro;code_cnit
-VOLKSWAGEN;Golf;1.5 eTSI 150 DSG7;ES;110;124,0;5,4;-;-;1395;1440;Euro 6e;M10VWGGOLF15
-TESLA;Model Y;Propulsion 60 kWh;EL;220;0;-;157;455;1984;1984;Euro 6;M10TSLMODY01
+marque;modele;generation;designation_commerciale;model_year;energie;puissance_maximale_kw;co2_wltp_g_km;conso_mixte_l_100km;conso_elec_wh_km;autonomie_elec_km;masse_ordma_min;masse_ordma_max;norme_euro;code_cnit
+VOLKSWAGEN;Golf;VIII;1.5 eTSI 150 DSG7;2025;ES;110;124,0;5,4;-;-;1395;1440;Euro 6e;M10VWGGOLF15
+TESLA;Model Y;Juniper;Propulsion 60 kWh;2025;EL;220;0;-;157;455;1984;1984;Euro 6;M10TSLMODY01
