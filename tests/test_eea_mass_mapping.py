@@ -33,11 +33,11 @@ ICE_ROW = {
     "Ve": "NFD7FD7CW0027CPSTN1C7B", "Ct": "M1",
     "m (kg)": "1489", "Mt": "1616",
     "Enedc (g/km)": "", "Ewltp (g/km)": "160",
-    "Ft": "PETROL", "ep (KW)": "110", "TAN": "E1*2007/46*0220*46",
+    "Ft": "PETROL", "Fm": "M", "ep (KW)": "110", "TAN": "E1*2007/46*0220*46",
     "z (Wh/km)": "",
 }
 BEV_ROW = dict(ICE_ROW, **{
-    "ID": "2887803", "Ft": "ELECTRIC", "Mh": "NISSAN", "Mk": "NISSAN",
+    "ID": "2887803", "Ft": "ELECTRIC", "Fm": "E", "Mh": "NISSAN", "Mk": "NISSAN",
     "Ve": "A02", "Ewltp (g/km)": "", "Enedc (g/km)": "",
     "ep (KW)": "110", "z (Wh/km)": "150", "m (kg)": "1500", "Mt": "1600",
 })
