@@ -18,6 +18,7 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 from harvest_common import write_json
+from validate_bulk_source import statutory_reference_date
 
 DEFAULT_PROPOSALS = ROOT / "docs" / "data-sources" / "proposals"
 DEFAULT_IDENTITY = ROOT / "docs" / "data-sources" / "identity-map" / "v1.json"
@@ -36,7 +37,7 @@ def proposal_key(proposal: dict[str, Any]) -> str:
         variant["identity"]["model"],
         variant["identity"]["variant_name"],
         variant["source_fields"]["powertrain"],
-        int(variant["registration"]["first_registration_date"][:4]),
+        statutory_reference_date(variant)[0].year,
         "AT",
     ))
 
