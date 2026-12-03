@@ -1,0 +1,32 @@
+# Germany (DE) planning defaults. EVERY VALUE IS A PLACEHOLDER copied from the AT pack:
+# no German market source is retained yet (prices, insurance Typklasse/Regionalklasse,
+# maintenance). They are labelled UNSOURCED_DEFAULT and must never be shown as verified.
+country: DE
+version: "0.1.0-draft"
+horizon_years_default: 5
+annual_km_default: 15000
+tyres:
+  replacement_interval_km: 30000
+  average_cost_eur: 800
+maintenance:
+  bev_annual_eur: 150
+  ice_annual_eur: 450
+insurance_proxy:
+  bev_annual_eur: 900
+  ice_annual_eur: 1100
+electricity:
+  default_tariff_eur_kwh: 0.35
+fuel:
+  petrol_eur_l: 1.65
+  diesel_eur_l: 1.55
+
+provenance:
+  tyres.replacement_interval_km: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  tyres.average_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  maintenance.bev_annual_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  maintenance.ice_annual_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  insurance_proxy.bev_annual_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  insurance_proxy.ice_annual_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  electricity.default_tariff_eur_kwh: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  fuel.petrol_eur_l: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  fuel.diesel_eur_l: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}

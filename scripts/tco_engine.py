@@ -197,7 +197,10 @@ def calculate_tco(
     years, km = int(raw_years), d["annual_km_default"]
     n = adapter.one_off_taxes(calc_v, t)
     monthly_tax = adapter.recurring_tax_monthly(calc_v, t)
-    mt = monthly_tax * 12 * years
+    start = _parse_ownership_start(ownership_start) or adapter.first_registration(calc_v)
+    period_end = anniversary(start, years)
+    period_tax = adapter.recurring_tax_for_period(calc_v, t, start, period_end)
+    mt = monthly_tax * 12 * years if period_tax is None else period_tax
     if pt == "bev":
         cons = (calc_v.get("energy") or {}).get("consumption_wh_km") or {}
         raw_consumption = cons.get("real_world") or cons.get("wltp_combined")
@@ -221,20 +224,19 @@ def calculate_tco(
     insurance = d["insurance_proxy"][key] * years
     tyre = d["tyres"]
     tyres = km * years / tyre["replacement_interval_km"] * tyre["average_cost_eur"]
-    start = _parse_ownership_start(ownership_start) or adapter.first_registration(calc_v)
-    due_dates = adapter.inspection_due_dates(calc_v, i, start, anniversary(start, years))
+    due_dates = adapter.inspection_due_dates(calc_v, i, start, period_end)
     inspection = i["defaults"]["average_cost_eur"] * len(due_dates)
+    schedule_path = "rules.intervals_years" if "intervals_years" in i["rules"] else "rules.intervals_months"
     energy_path = ("electricity.default_tariff_eur_kwh" if pt == "bev" else
                    "fuel.diesel_eur_l" if pt == "ice_diesel" else "fuel.petrol_eur_l")
     cost_provenance = {
-        "nova": prov.STATUTORY,
-        "motor_tax": prov.STATUTORY,
+        **adapter.tax_provenance(t),
         "energy": prov.class_of(d, energy_path),
         "maintenance": prov.class_of(d, f"maintenance.{key}"),
         "insurance": prov.class_of(d, f"insurance_proxy.{key}"),
         "tyres": prov.weakest(prov.class_of(d, "tyres.replacement_interval_km"),
                               prov.class_of(d, "tyres.average_cost_eur")),
-        "inspection": prov.weakest(prov.class_of(i, "rules.intervals_years"),
+        "inspection": prov.weakest(prov.class_of(i, schedule_path),
                                    prov.class_of(i, "defaults.average_cost_eur")),
     }
     total = n + mt + energy + maint + insurance + tyres + inspection
@@ -259,13 +261,14 @@ def calculate_tco(
         "co2_gkm": calc_v.get("emissions", {}).get("co2_wltp_gpkm"),
         "list_price_eur": round((offers[0].get("list_price_minor") or 0) / 100, 2) if offers else None,
         "nova_eur": n, "motor_tax_monthly_eur": monthly_tax,
+        "motor_tax_horizon_eur": round(mt, 2),
         "energy_5y_eur": round(energy, 2), "maintenance_5y_eur": round(maint, 2),
         "insurance_5y_eur": round(insurance, 2), "tyres_5y_eur": round(tyres, 2),
         "inspection_5y_eur": round(inspection, 2),
         "inspection_count": len(due_dates),
         "inspection_due_dates": [due.isoformat() for due in due_dates],
         "ownership_start": start.isoformat(),
-        "inspection_intervals_years": list(i["rules"]["intervals_years"]),
+        **{f"inspection_{schedule_path.split('.')[1]}": list(i["rules"][schedule_path.split('.')[1]])},
         "inspection_unit_cost_eur": i["defaults"]["average_cost_eur"],
         "total_5y_eur": round(total, 2),
         "monthly_eur": round(total / (years * 12), 2),
