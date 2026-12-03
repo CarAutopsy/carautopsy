@@ -8,6 +8,12 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 
 ## Current operating state (2026-12-03 reconciliation)
 
+[STATIC_READ] Claim tags:
+- `[TRACE_EXECUTION]`: observed by running a command.
+- `[STATIC_READ]`: read from committed files.
+- `[OWNER_DECISION]`: a ruling by the owner.
+- `[OWNER_REPORTED]`: a figure supplied by the owner that is not recomputable from `main`.
+
 - [TRACE_EXECUTION] GitHub state was read with `gh` on 2026-12-03 after the AUTOBAHN Wave 2 merges. `main` is `22a3c01`. The Wave 2 receipt on #212 records hosted Repository Audit and Validate Catalog as successful on that commit. This document claims no CI result of its own.
 - [TRACE_EXECUTION] Issues #37 and #114 remain OPEN and **PARKED** by owner decision. No further status, consolidation or decision-package documents will be produced for them until the owner un-parks them. [OWNER_DECISION]
 - [TRACE_EXECUTION] The open PRs listed by the 2026-11-30 reconciliation (#178, #183, #185, #186) were merged on 2026-11-30. Their instructions are historical.
@@ -16,6 +22,21 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
   - Statute and evidence retrieval under a per-work-order owner GO is permitted. Examples: the AT tax-pack work orders of 2026-11-30; the DE KraftStG/StVZO retrieval of 2026-12-03, retained in `docs/evidence/de-tax-pack/retained-20261203/`; the EC monitoring guidelines read for #226 G7.
   - Hive/OEM retrieval stays OFF. No paid provider call, research dispatch, source activation or catalog promotion is authorized by this reconciliation.
 - [STATIC_READ] TCO figures are withheld. The `apps/web/public/data/autopsies.json` envelope is still engine `0.4.0`, country pack `AT@1.0.0`, generated `2026-11-10T08:52:24.474152+00:00`, while `tco-contract.json` requires engine `0.5.0` and a maximum artifact age of 7 days.
+
+### Binding governance rules (carried over from the retired status documents)
+
+[OWNER_DECISION] These rules were previously stated in `CURRENT_STATE.md` / `NEXT_ACTIONS.md`, which #208 retires. They remain binding wherever they are written.
+
+- [OWNER_DECISION] **Quarantine:** the vehicle queue (`tasks/queue.json`) and the failed-candidate ledger (`tasks/failed.json`) remain quarantined.
+  - Do not dispatch, retry (manually or automatically) or promote queued or failed records.
+  - Do not treat them as verified data.
+- [OWNER_DECISION] **No forced readiness:** do not change the contract, engine data, catalog, country packs, gates or the approved-host manifest to force the published artifact to match `tco-contract.json`.
+- [OWNER_DECISION] **Exact-head verification:** before a merge, the responsible lane runs these on the exact candidate SHA, with hosted exact-head checks green:
+  - the full Python suite;
+  - catalog validation;
+  - recursive compilation;
+  - the Repository Audit.
+  - A result recorded for any other SHA does not carry over.
 
 ### Merged since the last reconciliation (2026-11-30 → 2026-12-03)
 
@@ -30,6 +51,21 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 | Engine structure | #202 (Austrian statute behind a `CountryAdapter` seam) |
 | AUTOBAHN offline acquisition lane (#212) | #216 (A13 lifecycle planning), #217 (A11 research intake), #218 (A12 coverage manifest), #215 (A10 streaming EEA ingestion), #225 (D3 coverage extension) |
 | AUTOBAHN Wave 1/2 corrections | #227 (#226 G7: EEA fuel type/mode contract, engine capacity, PHEV weighted CO2), #229 (D-02 Tesla M3 battery-unit quarantine), #230 (D-01 Kia EV3 FWD canonical ID and alias) |
+
+### Coverage terms and counts (recomputed on `main` `22a3c01`)
+
+[STATIC_READ] These terms are distinct. A count in one tier is never reported as a count in another.
+
+| Term | Definition | Count on `main` |
+|---|---|---:|
+| Raw catalog records | JSON files in `catalog/variants/` | **120** (114 EEA imports `eea-*`, 6 hand-curated) |
+| Canonical technical configurations | Raw records not marked `deduplication_role: duplicate`. Aliases (for example the Kia EV3 RWD → FWD alias) create no record. | **112** (8 duplicates; all 8 are Nissan Leaf 40 kWh EEA rows) |
+| Model families | Distinct make + model among canonical configurations | **11** across 7 makes. Škoda has 105 of 112 canonical configurations: Octavia 64, Fabia 19, Superb 18, Rapid 4. |
+| Submitted research candidates | Research records submitted for review, outside `catalog/` | **Not on `main`.** MOTOR ATLAS draft PRs #234, #236–#238 hold research JSON only. [OWNER_REPORTED] The latest GPT-audited MOTOR ATLAS inventory is 306 submitted records, with 25 more held for ID correction. They are **not** verified catalog additions. |
+| Independently verified records | Catalog records with a recorded independent review (`provenance.reviewed_by` set) | **0**. One record carries `provenance.confidence: official` (`kia.ev3.my25.long-range-fwd`), but no independent review is recorded. Gold evidence packages #232 (Kia EV3) and #233 (VW Tiguan) are open. |
+| TCO-ready configurations | Records with no findings from `python scripts/validate_tco_readiness.py --json` | **0 of 120**. Typical gaps: `max_permissible_mass_kg` is absent from EEA rows by design; curated records lack an evidenced `first_registration_date`. |
+
+- [OWNER_DECISION] The A05 target (#212) is 1,000 selectable configurations and 100 model families, measured as canonical technical configurations and model families, not raw records.
 
 ## Austrian tax-pack critical path (two published vehicles)
 
@@ -69,11 +105,11 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 | 4 | Scenario registration date (D-04) | #228 (contains #223) | Open | #223; retarget to `main` |
 | 5 | Gold evidence: evidence register, Kia EV3 M1, VW Tiguan D-03 | #231, #232, #233 (#212) | Open; #232 needs retargeting to `main` now that #230 is merged; #233 is stacked on #228 | #228 for #233 |
 | 6 | Offline ASTRA/TARGA, ADEME and UK VCA adapters | #219, #220 (#212) | Open | Sequence position below |
-| 7 | AUTOBAHN catalog expansion (A05/A06/A07) | #212 | Planning lane. The catalog holds 120 variants across 11 model families (87.5 % Škoda) against the A05 target of 1,000 configurations / 100 families. | Owner acquisition decisions; no activation |
+| 7 | AUTOBAHN catalog expansion (A05/A06/A07) | #212 | Planning lane: 112 canonical configurations in 11 model families against the A05 target of 1,000 / 100 (see "Coverage terms and counts") | Owner acquisition decisions; no activation |
 | 8 | DACH completion decision packs (P2–P4) | #226 | G6/G7 delivered to PR stage; owner acceptance of the readings recorded in the DE evidence register is pending | Owner decision |
 | 9 | FIRST DRIVE manual estimator and depreciation | #200, #201 (draft), #204 | Open | AT critical path for any published figure |
-| 10 | Governance: retire CURRENT_STATE/NEXT_ACTIONS | #208 (#206) | Open. Its ROADMAP.md hunk predates #213 and needs refreshing against this reconciliation. | Owner review |
-| 11 | MOTOR-ATLAS research batches (Dacia, Renault) | #234, #236, #237, #238 (drafts) | UNVERIFIED research data; not catalog records | Owner review; no promotion |
+| 10 | Governance: retire CURRENT_STATE/NEXT_ACTIONS | #208 (#206) | Open; reconciled onto this roadmap (its safeguards are above) | This PR (#239) |
+| 11 | MOTOR ATLAS research batches | #234, #236, #237, #238 (drafts) | Submitted research candidates, UNVERIFIED. [OWNER_REPORTED] 306 submitted, plus 25 held for ID correction. Not catalog records. | Owner review; no promotion |
 | 12 | Retrieval/provenance hardening | #37 | PARKED [OWNER_DECISION] | Owner un-park decision |
 | 13 | Reuse of proven CivLab automation patterns | #114 | PARKED [OWNER_DECISION] | Owner un-park decision |
 
@@ -85,6 +121,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 
 - [TRACE_EXECUTION] A throwaway simulation of the remaining sequence on `main` `bef7d5b` merged without conflicts. That simulation was recorded on #226 and claims no CI result for future merge commits.
 - [OWNER_DECISION] Wave 3 (#222 → #223) awaits a separate owner GO.
+- [STATIC_READ] The documentation PRs #239 (this roadmap) and #208 (status-document retirement) are independent of the code sequence. Merge #239 before #208; #208 is reconciled on top of #239.
 
 [STATIC_READ] Issues #44 and #45 are closed; their guarantees remain mandatory regression requirements.
 
