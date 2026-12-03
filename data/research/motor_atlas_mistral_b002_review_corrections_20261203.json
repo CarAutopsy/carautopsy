@@ -28,8 +28,8 @@
       "action": "CLAIM_RETRACTED; no value change in any raw file; correction documented here and superseded mapping note removed in a11_mapping_v2.",
       "classification_change": "intake_policy_note of mapping v1 reclassified from asserted resolution to retracted incorrect claim; B001-C06 status remains OPEN.",
       "evidence": {
-        "source_id": "DE-SANDERO-STEPWAY-PL",
-        "url": "https://cdn.group.renault.com/dac/de/downloadcenter/pdf-sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
+        "source_id": "DE-SANDERO-PL",
+        "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
         "section": "Preistabelle (Seite 1) und Technische Daten (Spalte Hybrid 155)",
         "document_date": "2026-11-02",
         "retrieved_at": "2026-12-03"
