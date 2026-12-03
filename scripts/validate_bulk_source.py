@@ -13,6 +13,7 @@ import math
 import re
 import sys
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -95,6 +96,16 @@ IGNITION_BY_FUEL = {
     "DIESEL/ELECTRIC": "compression",
 }
 IGNITION_RULE = "petrol fuel types: spark ignition; diesel fuel types: compression ignition"
+# Reporting years whose Ft/Fm conventions are evidenced. Other years stay
+# "unverified_year" (no powertrain, no CO2 field) until an owner-accepted
+# source covers them; the 2024/2025 EEA statistical metadata list fuel types but
+# not the fuel-mode code list.
+FUEL_CONTRACT_EVIDENCE = {
+    2017: "committed sample docs/data-sources/sample/eea_at_2017_sample.tsv (and eea_at_120.tsv)",
+    2018: "committed sample docs/data-sources/sample/eea_at_2018_wltp_sample.tsv",
+    2019: "EC Guidelines v11 (December 2019), section 3.2.19",
+    2020: "EC Guidelines v11 (December 2019), section 3.2.19; section 3.2.21 sets the 2020 provisions",
+}
 # Guideline field table: engine capacity "Ec" is an integer of at most 4 digits.
 MAX_ENGINE_CAPACITY_CM3 = 9999
 MODEL_YEAR = 2017  # EEA annual microdata file used for this sample.
@@ -116,14 +127,19 @@ def _code(value: str | None) -> str:
     return (value or "").strip().upper()
 
 
-def classify_fuel(fuel_type: str | None, fuel_mode: str | None) -> tuple[str | None, str]:
-    """``(powertrain, status)`` for an EEA "Ft"/"Fm" pair.
+def classify_fuel(
+    fuel_type: str | None, fuel_mode: str | None, dataset_year: int
+) -> tuple[str | None, str]:
+    """``(powertrain, status)`` for an EEA "Ft"/"Fm" pair of one reporting year.
 
     ``status`` is ``supported``, ``unsupported`` (permitted but not modelled),
     ``inconsistent`` (a pair the guideline does not permit), ``unknown`` (a fuel
-    type outside the guideline) or ``missing``. Only ``supported`` yields a
+    type outside the guideline), ``missing``, or ``unverified_year`` (a dataset
+    year outside ``FUEL_CONTRACT_EVIDENCE``). Only ``supported`` yields a
     powertrain; everything else stays unclassified rather than guessed.
     """
+    if type(dataset_year) is not int or dataset_year not in FUEL_CONTRACT_EVIDENCE:
+        return None, "unverified_year"
     fuel, mode = _code(fuel_type), _code(fuel_mode)
     if not fuel or not mode:
         return None, "missing"
@@ -135,9 +151,9 @@ def classify_fuel(fuel_type: str | None, fuel_mode: str | None) -> tuple[str | N
     return (powertrain, "supported") if powertrain else (None, "unsupported")
 
 
-def map_powertrain(fuel_type: str | None, fuel_mode: str | None) -> str | None:
+def map_powertrain(fuel_type: str | None, fuel_mode: str | None, dataset_year: int) -> str | None:
     """Powertrain from the EEA "Ft" and "Fm" codes, or ``None`` when not supported."""
-    return classify_fuel(fuel_type, fuel_mode)[0]
+    return classify_fuel(fuel_type, fuel_mode, dataset_year)[0]
 
 
 def engine_capacity_cm3(value: str | None) -> int | None:
@@ -152,23 +168,23 @@ def engine_capacity_cm3(value: str | None) -> int | None:
     return number if 0 < number <= MAX_ENGINE_CAPACITY_CM3 else None
 
 
-def engine_extensions(row: dict[str, str]) -> dict[str, Any]:
-    """Source codes and combustion-engine facts for one EEA row.
+def engine_extensions(row: dict[str, str], dataset_year: int) -> dict[str, Any]:
+    """Source evidence and combustion-engine facts for one EEA row.
 
-    The raw ``Ft``, ``Fm`` and ``ec (cm3)`` cells are always preserved. Engine
-    displacement and the derived ignition type are recorded only for a supported
-    combustion powertrain; the ignition type carries its derivation.
+    The raw ``Ft``, ``Fm``, ``ec (cm3)``, ``Ewltp`` and ``Enedc`` cells and the
+    fuel classification are always preserved, also when the row is unresolved.
+    Engine displacement and the derived ignition type are recorded only for a
+    supported combustion powertrain; the ignition type carries its derivation.
     """
     fuel, mode = _code(row.get("Ft")), _code(row.get("Fm"))
-    raw_capacity = (row.get("ec (cm3)") or "").strip()
-    powertrain, status = classify_fuel(fuel, mode)
-    result: dict[str, Any] = {"eea_fuel_classification": status}
-    if fuel:
-        result["eea_fuel_type"] = fuel
-    if mode:
-        result["eea_fuel_mode"] = mode
-    if raw_capacity:
-        result["eea_engine_capacity_raw"] = raw_capacity
+    powertrain, status = classify_fuel(fuel, mode, dataset_year)
+    result: dict[str, Any] = {"eea_fuel_classification": status, "eea_dataset_year": dataset_year}
+    for key, column in (("eea_fuel_type", "Ft"), ("eea_fuel_mode", "Fm"),
+                        ("eea_engine_capacity_raw", "ec (cm3)"),
+                        ("eea_co2_wltp_raw", "Ewltp (g/km)"), ("eea_co2_nedc_raw", "Enedc (g/km)")):
+        raw = (row.get(column) or "").strip()
+        if raw:
+            result[key] = raw.upper() if column in ("Ft", "Fm") else raw
     if powertrain is None or powertrain == "bev":
         return result
     result["ignition_type"] = IGNITION_BY_FUEL[fuel]
@@ -178,20 +194,27 @@ def engine_extensions(row: dict[str, str]) -> dict[str, Any]:
         "derived_from": "Ft",
         "rule": IGNITION_RULE,
     }
-    capacity = engine_capacity_cm3(raw_capacity)
+    capacity = engine_capacity_cm3(row.get("ec (cm3)"))
     if capacity is not None:
         result["engine_displacement_cm3"] = capacity
     return result
 
 
-def co2_fields(row: dict[str, str], powertrain: str | None) -> dict[str, float]:
-    """CO2 under the key that says what it is; plug-in hybrids report weighted combined.
+def co2_fields(row: dict[str, str], dataset_year: int) -> dict[str, float]:
+    """CO2 under the key that says what it is, or nothing when that is not known.
 
-    Guideline sections 3.2.16, 3.2.17 and 3.2.19: for mode P the reported value is
-    the weighted combined CO2, which the engine reads from
-    ``co2_wltp_weighted_combined_gpkm``. NEDC is never relabelled as WLTP.
+    Guideline sections 3.2.16, 3.2.17 and 3.2.19: for fuel mode P the reported
+    value is the weighted combined CO2, whatever the fuel combination (also an
+    unsupported one such as E85/Electric), so it goes to the ``*_weighted_combined``
+    keys and never to the ordinary combined ones. For an inconsistent, unknown,
+    missing or unverified-year classification the basis is unknown, so no CO2
+    field is emitted; the raw cells stay in ``engine_extensions``. NEDC is never
+    relabelled as WLTP.
     """
-    weighted = powertrain == "phev"
+    status = classify_fuel(row.get("Ft"), row.get("Fm"), dataset_year)[1]
+    if status not in ("supported", "unsupported"):
+        return {}
+    weighted = _code(row.get("Fm")) == "P"
     wltp = _number(row.get("Ewltp (g/km)", ""))
     if wltp is not None:
         return {"co2_wltp_weighted_combined_gpkm" if weighted else "co2_wltp_gpkm": wltp}
@@ -199,6 +222,40 @@ def co2_fields(row: dict[str, str], powertrain: str | None) -> dict[str, float]:
     if nedc is not None:
         return {"co2_nedc_weighted_combined_gpkm" if weighted else "co2_nedc_gpkm": nedc}
     return {}
+
+
+def dataset_year_registration(dataset_year: int) -> dict[str, Any]:
+    """The reporting year as an explicitly labelled proxy, never a first-registration date.
+
+    EEA rows carry the year of registration reporting, not the vehicle's first
+    registration date. ``registration.first_registration_date`` therefore stays
+    absent; a calculation must take an evidenced date or an explicit scenario
+    input instead (#228).
+    """
+    return {"dataset_year_proxy": {
+        "dataset_year": dataset_year,
+        "basis": "EEA reporting (dataset) year",
+        "is_first_registration_date": False,
+    }}
+
+
+def statutory_reference_date(record: dict[str, Any]) -> tuple[date, str]:
+    """The date statutory rules are evaluated at, and where it came from.
+
+    An evidenced ``registration.first_registration_date`` wins; otherwise the
+    labelled dataset-year proxy gives 1 January of the reporting year. The basis
+    (``first_registration_date`` or ``dataset_year_proxy``) is returned so that a
+    proxy is never reported as an actual registration date.
+    """
+    registration = record.get("registration") or {}
+    evidenced = registration.get("first_registration_date")
+    if isinstance(evidenced, str) and evidenced.strip():
+        return date.fromisoformat(evidenced.strip()[:10]), "first_registration_date"
+    proxy = registration.get("dataset_year_proxy") or {}
+    year = proxy.get("dataset_year")
+    if isinstance(year, bool) or not isinstance(year, int):
+        raise ValueError("record has neither a first_registration_date nor a dataset_year_proxy")
+    return date(year, 1, 1), "dataset_year_proxy"
 
 
 def read_sample(path: Path) -> list[dict[str, str]]:
@@ -217,9 +274,9 @@ def read_sample(path: Path) -> list[dict[str, str]]:
     return records
 
 
-def map_record(row: dict[str, str]) -> dict[str, Any]:
+def map_record(row: dict[str, str], dataset_year: int = MODEL_YEAR) -> dict[str, Any]:
     """Map one EEA row to the CarAutopsy variant shape, omitting unknown fields."""
-    powertrain = map_powertrain(row.get("Ft"), row.get("Fm"))
+    powertrain = map_powertrain(row.get("Ft"), row.get("Fm"), dataset_year)
     make = row.get("Mh") or row.get("Man") or "Unknown"
     model = row.get("Mk") or row.get("MMS") or "unknown"
     variant = row.get("Ve") or row.get("Va") or row.get("T") or "variant"
@@ -245,7 +302,7 @@ def map_record(row: dict[str, str]) -> dict[str, Any]:
         "variant_id": f"eea-{row['ID']}-{_slug(make)}-{_slug(model)}",
         "status": "draft",
         "identity": identity,
-        "registration": {"first_registration_date": f"{MODEL_YEAR}-01-01"},
+        "registration": dataset_year_registration(dataset_year),
         "provenance": {
             "confidence": "low",
             "sources": [{"source_id": "eea-co2-mrv", "url": "https://co2cars.apps.eea.europa.eu/"}],
@@ -277,12 +334,12 @@ def map_record(row: dict[str, str]) -> dict[str, Any]:
 
     # Never relabel legacy NEDC values as WLTP, and never store a plug-in
     # hybrid's weighted value as a plain combined value.
-    emissions = co2_fields(row, powertrain)
+    emissions = co2_fields(row, dataset_year)
     if emissions:
         result["emissions"] = emissions
     if electric_wh_km is not None:
         result["energy"] = {"consumption_wh_km": {"wltp_combined": electric_wh_km}}
-    extensions = engine_extensions(row)
+    extensions = engine_extensions(row, dataset_year)
     if extensions:
         result["extensions"] = extensions
     if variant:

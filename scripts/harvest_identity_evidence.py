@@ -63,7 +63,7 @@ def load_variants(sample: Path, dataset_year: int) -> list[dict[str, Any]]:
         model = (row.get("Mk") or row.get("MMS") or "unknown").strip()
         variant = (row.get("Ve") or row.get("Va") or row.get("T") or "variant").strip()
         fuel = (row.get("Ft") or "").strip().upper()
-        powertrain = map_powertrain(fuel, row.get("Fm")) or ""
+        powertrain = map_powertrain(fuel, row.get("Fm"), dataset_year) or ""
         market = (row.get("MS") or "").strip()
         key = (make, model, variant, powertrain, dataset_year, market)
         entry = variants.setdefault(key, {

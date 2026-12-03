@@ -6,29 +6,35 @@ section 3.2.19 (fuel type and fuel mode table, pages 16-18), sections 3.2.16
 and 3.2.17 (weighted combined CO2 for OVC hybrids) and 3.2.20 plus the field
 table (engine capacity: integer, at most 4 digits).
 
-Every combination the mapper cannot place with certainty must stay
-unclassified; nothing is guessed.
+Every combination the mapper cannot place with certainty, including any
+reporting year outside the evidenced contract, must stay unclassified, keep its
+raw source evidence and emit no CO2 under a basis it cannot vouch for.
 """
 import math
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from validate_bulk_source import (  # noqa: E402
+    FUEL_CONTRACT_EVIDENCE,
     PERMITTED_FUEL_MODES,
     SUPPORTED_POWERTRAINS,
     classify_fuel,
+    co2_fields,
     engine_capacity_cm3,
     engine_extensions,
     map_powertrain,
     map_record,
+    statutory_reference_date,
 )
 from validate_eea_with_adapters import map_row, read_rows  # noqa: E402
 
 SAMPLES = ROOT / "docs" / "data-sources" / "sample"
+YEAR = 2020
 ROW = {
     "ID": "2680770", "MS": "AT", "Mh": "SKODA", "Mk": "SUPERB",
     "Ve": "NFD7FD7CW0027CPSTN1C7B", "Ct": "M1", "m (kg)": "1489", "Mt": "1616",
@@ -39,6 +45,11 @@ ROW = {
 
 def row(**changes):
     return dict(ROW, **changes)
+
+
+def both(source, year=YEAR):
+    """The bulk and the adapter mapper on the same row."""
+    return map_record(source, year), map_row(source, year, None)
 
 
 class FuelContractTests(unittest.TestCase):
@@ -55,12 +66,12 @@ class FuelContractTests(unittest.TestCase):
             ("ELECTRIC", "E"): "bev",
         }
         for (fuel, mode), expected in cases.items():
-            self.assertEqual(classify_fuel(fuel, mode), (expected, "supported"), (fuel, mode))
+            self.assertEqual(classify_fuel(fuel, mode, YEAR), (expected, "supported"), (fuel, mode))
 
     def test_codes_are_case_and_whitespace_insensitive(self):
-        self.assertEqual(map_powertrain(" Petrol ", "h"), "hev")
-        self.assertEqual(map_powertrain("diesel/electric", " p"), "phev")
-        self.assertEqual(map_powertrain("Electric", "e"), "bev")
+        self.assertEqual(map_powertrain(" Petrol ", "h", YEAR), "hev")
+        self.assertEqual(map_powertrain("diesel/electric", " p", YEAR), "phev")
+        self.assertEqual(map_powertrain("Electric", "e", YEAR), "bev")
 
     def test_inconsistent_pairs_are_rejected(self):
         for fuel, mode in (
@@ -68,7 +79,7 @@ class FuelContractTests(unittest.TestCase):
             ("PETROL", "P"), ("DIESEL", "P"), ("PETROL", "E"), ("DIESEL", "B"),
             ("ELECTRIC", "M"), ("ELECTRIC", "P"), ("NG-BIOMETHANE", "M"), ("PETROL", "X"),
         ):
-            self.assertEqual(classify_fuel(fuel, mode), (None, "inconsistent"), (fuel, mode))
+            self.assertEqual(classify_fuel(fuel, mode, YEAR), (None, "inconsistent"), (fuel, mode))
 
     def test_permitted_gas_ethanol_hydrogen_stay_unclassified(self):
         for fuel, mode in (
@@ -76,19 +87,45 @@ class FuelContractTests(unittest.TestCase):
             ("HYDROGEN", "M"), ("HYDROGEN", "B"), ("E85", "F"), ("E85", "H"),
             ("E85/ELECTRIC", "P"), ("HYDROGEN/ELECTRIC", "P"),
         ):
-            self.assertEqual(classify_fuel(fuel, mode), (None, "unsupported"), (fuel, mode))
+            self.assertEqual(classify_fuel(fuel, mode, YEAR), (None, "unsupported"), (fuel, mode))
 
     def test_unknown_and_legacy_strings_are_not_guessed(self):
         for fuel in ("HYBRID", "HYBRID ELECTRIC", "PLUG-IN HYBRID", "PETROL-ELECTRIC", "GASOLINE", "?"):
-            self.assertEqual(classify_fuel(fuel, "M"), (None, "unknown"), fuel)
+            self.assertEqual(classify_fuel(fuel, "M", YEAR), (None, "unknown"), fuel)
 
     def test_missing_type_or_mode_is_not_guessed(self):
         for fuel, mode in (("PETROL", ""), ("PETROL", None), ("", "M"), (None, None), ("  ", " ")):
-            self.assertEqual(classify_fuel(fuel, mode), (None, "missing"), (fuel, mode))
+            self.assertEqual(classify_fuel(fuel, mode, YEAR), (None, "missing"), (fuel, mode))
 
     def test_supported_pairs_are_a_subset_of_permitted_pairs(self):
         for fuel, mode in SUPPORTED_POWERTRAINS:
             self.assertIn(mode, PERMITTED_FUEL_MODES[fuel], (fuel, mode))
+
+
+class DatasetYearBoundaryTests(unittest.TestCase):
+    """The contract applies only to reporting years with evidence."""
+
+    def test_evidenced_years(self):
+        self.assertEqual(sorted(FUEL_CONTRACT_EVIDENCE), [2017, 2018, 2019, 2020])
+        for year in FUEL_CONTRACT_EVIDENCE:
+            self.assertEqual(classify_fuel("PETROL", "M", year), ("ice_petrol", "supported"), year)
+
+    def test_other_years_are_unverified_even_for_plain_codes(self):
+        for year in (2010, 2016, 2021, 2023, 2026, None, "2020", 2020.0, True):
+            self.assertEqual(classify_fuel("PETROL", "M", year), (None, "unverified_year"), year)
+
+    def test_unverified_year_row_keeps_evidence_but_no_powertrain_co2_or_engine_facts(self):
+        for mapped in both(row(Ft="PETROL/ELECTRIC", Fm="P", **{"Ewltp (g/km)": "32"}), 2021):
+            self.assertNotIn("powertrain", mapped["identity"])
+            self.assertNotIn("emissions", mapped)
+            ext = mapped["extensions"]
+            self.assertEqual(ext["eea_fuel_classification"], "unverified_year")
+            self.assertEqual(ext["eea_dataset_year"], 2021)
+            self.assertNotIn("engine_displacement_cm3", ext)
+            self.assertNotIn("ignition_type", ext)
+        bulk = map_record(row(Ft="PETROL/ELECTRIC", Fm="P", **{"Ewltp (g/km)": "32"}), 2021)
+        self.assertEqual((bulk["extensions"]["eea_fuel_type"], bulk["extensions"]["eea_fuel_mode"],
+                          bulk["extensions"]["eea_co2_wltp_raw"]), ("PETROL/ELECTRIC", "P", "32"))
 
 
 class EngineCapacityTests(unittest.TestCase):
@@ -105,17 +142,18 @@ class EngineCapacityTests(unittest.TestCase):
             self.assertIsNone(engine_capacity_cm3(raw), raw)
 
     def test_rejected_capacity_keeps_raw_cell_but_no_displacement(self):
-        ext = engine_extensions(row(**{"ec (cm3)": "1984.5"}))
+        ext = engine_extensions(row(**{"ec (cm3)": "1984.5"}), YEAR)
         self.assertEqual(ext["eea_engine_capacity_raw"], "1984.5")
         self.assertNotIn("engine_displacement_cm3", ext)
         self.assertEqual(ext["ignition_type"], "spark")
 
 
-class EngineExtensionTests(unittest.TestCase):
+class EvidenceTests(unittest.TestCase):
     def test_source_codes_are_preserved_and_ignition_derivation_labelled(self):
-        ext = engine_extensions(row())
+        ext = engine_extensions(row(), YEAR)
         self.assertEqual((ext["eea_fuel_type"], ext["eea_fuel_mode"]), ("PETROL", "M"))
-        self.assertEqual(ext["eea_engine_capacity_raw"], "1984")
+        self.assertEqual((ext["eea_engine_capacity_raw"], ext["eea_co2_wltp_raw"]), ("1984", "160"))
+        self.assertNotIn("eea_co2_nedc_raw", ext)
         self.assertEqual(ext["eea_fuel_classification"], "supported")
         self.assertEqual(ext["engine_displacement_cm3"], 1984)
         self.assertEqual(ext["ignition_type"], "spark")
@@ -130,53 +168,105 @@ class EngineExtensionTests(unittest.TestCase):
             ("DIESEL", "M", "compression"), ("DIESEL", "H", "compression"),
             ("DIESEL/ELECTRIC", "P", "compression"),
         ):
-            ext = engine_extensions(row(Ft=fuel, Fm=mode))
+            ext = engine_extensions(row(Ft=fuel, Fm=mode), YEAR)
             self.assertEqual(ext["ignition_type"], ignition, (fuel, mode))
             self.assertEqual(ext["engine_displacement_cm3"], 1984, (fuel, mode))
 
-    def test_no_engine_facts_for_bev_unsupported_inconsistent_or_unknown(self):
-        for fuel, mode in (("ELECTRIC", "E"), ("NG-BIOMETHANE", "B"), ("LPG", "B"),
-                           ("PETROL/ELECTRIC", "H"), ("HYBRID", "M"), ("PETROL", "")):
-            ext = engine_extensions(row(Ft=fuel, Fm=mode))
-            self.assertNotIn("ignition_type", ext, (fuel, mode))
-            self.assertNotIn("ignition_type_derivation", ext, (fuel, mode))
-            self.assertNotIn("engine_displacement_cm3", ext, (fuel, mode))
-            self.assertEqual(ext["eea_engine_capacity_raw"], "1984", (fuel, mode))
+    def test_unresolved_rows_keep_classification_and_raw_evidence_in_both_mappers(self):
+        for fuel, mode, status in (("ELECTRIC", "E", "supported"), ("NG-BIOMETHANE", "B", "unsupported"),
+                                   ("PETROL/ELECTRIC", "H", "inconsistent"), ("HYBRID", "M", "unknown"),
+                                   ("PETROL", "", "missing")):
+            source = row(Ft=fuel, Fm=mode)
+            bulk, adapter = both(source)
+            for mapped in (bulk, adapter):
+                ext = mapped["extensions"]
+                self.assertEqual(ext["eea_fuel_classification"], status, (fuel, mode))
+                self.assertNotIn("ignition_type", ext, (fuel, mode))
+                self.assertNotIn("ignition_type_derivation", ext, (fuel, mode))
+                self.assertNotIn("engine_displacement_cm3", ext, (fuel, mode))
+            self.assertEqual(bulk["extensions"]["eea_engine_capacity_raw"], "1984", (fuel, mode))
+            fields = adapter["source_fields"]
+            self.assertEqual((fields["fuel_code"], fields["fuel_classification"], fields["engine_capacity_raw"]),
+                             (fuel.upper(), status, "1984"), (fuel, mode))
 
 
 class PluginHybridCo2Tests(unittest.TestCase):
     """Guideline 3.2.16/3.2.17/3.2.19: mode P reports the weighted combined value."""
 
     def test_phev_wltp_goes_to_weighted_field_only(self):
-        for mapped in (map_record(row(Ft="PETROL/ELECTRIC", Fm="P", **{"Ewltp (g/km)": "32"})),
-                       map_row(row(Ft="PETROL/ELECTRIC", Fm="P", **{"Ewltp (g/km)": "32"}), 2021, None)):
+        for mapped in both(row(Ft="PETROL/ELECTRIC", Fm="P", **{"Ewltp (g/km)": "32"})):
             self.assertEqual(mapped["identity"]["powertrain"], "phev")
             self.assertEqual(mapped["emissions"], {"co2_wltp_weighted_combined_gpkm": 32.0})
 
     def test_phev_nedc_is_neither_wltp_nor_plain_combined(self):
-        record = map_record(row(Ft="DIESEL/ELECTRIC", Fm="P", **{"Ewltp (g/km)": "", "Enedc (g/km)": "45"}))
+        record = map_record(row(Ft="DIESEL/ELECTRIC", Fm="P", **{"Ewltp (g/km)": "", "Enedc (g/km)": "45"}), YEAR)
         self.assertEqual(record["emissions"], {"co2_nedc_weighted_combined_gpkm": 45.0})
 
-    def test_hev_and_ice_keep_plain_combined(self):
-        for fuel, mode in (("PETROL", "H"), ("DIESEL", "M")):
-            self.assertEqual(map_record(row(Ft=fuel, Fm=mode))["emissions"], {"co2_wltp_gpkm": 160.0})
+    def test_unsupported_plugin_combinations_never_use_ordinary_combined(self):
+        for fuel in ("E85/ELECTRIC", "HYDROGEN/ELECTRIC"):
+            for mapped in both(row(Ft=fuel, Fm="P", **{"Ewltp (g/km)": "40"})):
+                self.assertNotIn("powertrain", mapped["identity"], fuel)
+                self.assertEqual(mapped["emissions"], {"co2_wltp_weighted_combined_gpkm": 40.0}, fuel)
+            nedc = map_record(row(Ft=fuel, Fm="P", **{"Ewltp (g/km)": "", "Enedc (g/km)": "50"}), YEAR)
+            self.assertEqual(nedc["emissions"], {"co2_nedc_weighted_combined_gpkm": 50.0}, fuel)
 
-    def test_adapter_labels_phev_co2_basis_and_derives_no_litres(self):
-        record = map_row(row(Ft="PETROL/ELECTRIC", Fm="P", **{"Ewltp (g/km)": "32"}), 2021, None)
+    def test_unresolved_classifications_emit_no_co2_field(self):
+        for fuel, mode, year in (("PETROL/ELECTRIC", "H", YEAR), ("PETROL", "P", YEAR), ("ELECTRIC", "P", YEAR),
+                                 ("HYBRID", "P", YEAR), ("PETROL/ELECTRIC", "", YEAR),
+                                 ("PETROL/ELECTRIC", "P", 2022)):
+            source = row(Ft=fuel, Fm=mode, **{"Ewltp (g/km)": "32", "Enedc (g/km)": "40"})
+            self.assertEqual(co2_fields(source, year), {}, (fuel, mode, year))
+            for mapped in both(source, year):
+                self.assertNotIn("emissions", mapped, (fuel, mode, year))
+
+    def test_hev_ice_and_gas_keep_plain_combined(self):
+        for fuel, mode in (("PETROL", "H"), ("DIESEL", "M"), ("LPG", "B")):
+            self.assertEqual(map_record(row(Ft=fuel, Fm=mode), YEAR)["emissions"], {"co2_wltp_gpkm": 160.0})
+
+    def test_adapter_flags_weighted_co2_and_derives_no_litres(self):
+        record = map_row(row(Ft="PETROL/ELECTRIC", Fm="P", **{"Ewltp (g/km)": "32"}), YEAR, None)
         self.assertEqual(record["source_fields"]["co2_basis"], "wltp")
         self.assertIs(record["source_fields"]["co2_weighted_combined"], True)
-        diesel = map_row(row(Ft="DIESEL"), 2021, None)
-        self.assertIs(diesel["source_fields"]["co2_weighted_combined"], False)
         self.assertNotIn("fuel_consumption_l_100km", record.get("extensions", {}))
+        unsupported = map_row(row(Ft="E85/ELECTRIC", Fm="P"), YEAR, None)
+        self.assertIs(unsupported["source_fields"]["co2_weighted_combined"], True)
+        diesel = map_row(row(Ft="DIESEL"), YEAR, None)
+        self.assertIs(diesel["source_fields"]["co2_weighted_combined"], False)
 
     def test_engine_reads_the_field_the_mapper_writes(self):
         source = (ROOT / "engine" / "countries" / "at.py").read_text(encoding="utf-8")
         self.assertIn('"emissions.co2_wltp_weighted_combined_gpkm" if pt == "phev"', source)
 
 
+class RegistrationProxyTests(unittest.TestCase):
+    """The reporting year is a labelled proxy, never a first-registration date (#228)."""
+
+    def test_mappers_never_write_first_registration_date(self):
+        for mapped in both(row()):
+            registration = mapped["registration"]
+            self.assertNotIn("first_registration_date", registration)
+            self.assertEqual(registration["dataset_year_proxy"], {
+                "dataset_year": YEAR, "basis": "EEA reporting (dataset) year",
+                "is_first_registration_date": False,
+            })
+
+    def test_reference_date_reports_its_basis(self):
+        mapped = map_row(row(), 2018, None)
+        self.assertEqual(statutory_reference_date(mapped), (date(2018, 1, 1), "dataset_year_proxy"))
+        evidenced = dict(mapped, registration={"first_registration_date": "2019-06-14",
+                                               "dataset_year_proxy": {"dataset_year": 2018}})
+        self.assertEqual(statutory_reference_date(evidenced), (date(2019, 6, 14), "first_registration_date"))
+
+    def test_reference_date_refuses_without_either(self):
+        for registration in ({}, {"dataset_year_proxy": {"dataset_year": "2018"}},
+                             {"dataset_year_proxy": {"dataset_year": True}}):
+            with self.assertRaises(ValueError):
+                statutory_reference_date({"registration": registration})
+
+
 class MapperIntegrationTests(unittest.TestCase):
     def test_adapter_mapper_carries_contract_fields(self):
-        record = map_row(row(Ft="DIESEL", **{"Ewltp (g/km)": "130"}), 2021, None)
+        record = map_row(row(Ft="DIESEL", **{"Ewltp (g/km)": "130"}), YEAR, None)
         self.assertEqual(record["identity"]["powertrain"], "ice_diesel")
         ext = record["extensions"]
         self.assertEqual((ext["engine_displacement_cm3"], ext["ignition_type"]), (1984, "compression"))
@@ -187,40 +277,46 @@ class MapperIntegrationTests(unittest.TestCase):
                          ("DIESEL", "M", "1984"))
 
     def test_gas_car_gets_no_powertrain_and_no_petrol_litres(self):
-        record = map_row(row(Ft="NG-BIOMETHANE", Fm="B"), 2021, None)
+        record = map_row(row(Ft="NG-BIOMETHANE", Fm="B"), YEAR, None)
         self.assertNotIn("powertrain", record["identity"])
         self.assertNotIn("fuel_consumption_l_100km", record.get("extensions", {}))
         self.assertEqual(record["extensions"]["eea_fuel_classification"], "unsupported")
 
-    def test_both_mappers_agree_on_powertrain(self):
-        for fuel, mode in list(SUPPORTED_POWERTRAINS) + [("LPG", "B"), ("PETROL/ELECTRIC", "H"), ("X", "M")]:
-            r = row(Ft=fuel, Fm=mode)
-            self.assertEqual(map_record(r)["identity"].get("powertrain"),
-                             map_row(r, 2021, None)["identity"].get("powertrain"), (fuel, mode))
+    def test_both_mappers_agree(self):
+        pairs = list(SUPPORTED_POWERTRAINS) + [("LPG", "B"), ("E85/ELECTRIC", "P"), ("PETROL/ELECTRIC", "H"),
+                                               ("X", "M"), ("PETROL", "")]
+        for year in (2017, 2020, 2021):
+            for fuel, mode in pairs:
+                bulk, adapter = both(row(Ft=fuel, Fm=mode), year)
+                key = (fuel, mode, year)
+                self.assertEqual(bulk["identity"].get("powertrain"), adapter["identity"].get("powertrain"), key)
+                self.assertEqual(bulk.get("emissions"), adapter.get("emissions"), key)
+                self.assertEqual(bulk["extensions"]["eea_fuel_classification"],
+                                 adapter["extensions"]["eea_fuel_classification"], key)
 
 
 class DatasetYearConventionTests(unittest.TestCase):
-    """The committed samples (2017 NEDC, 2018 WLTP, 120-row AT extract) follow the table."""
+    """The committed samples (2017 NEDC, 2018 WLTP, 2017 AT-120 extract) follow the table."""
 
     EXPECTED = {
-        "eea_at_2017_sample.tsv": {("PETROL", "M"): 7, ("DIESEL", "M"): 13},
-        "eea_at_2018_wltp_sample.tsv": {("PETROL", "M"): 60, ("DIESEL", "M"): 85, ("ELECTRIC", "E"): 9},
-        "eea_at_120.tsv": {("PETROL", "M"): 62, ("DIESEL", "M"): 57, ("NG-BIOMETHANE", "B"): 1},
+        ("eea_at_2017_sample.tsv", 2017): {("PETROL", "M"): 7, ("DIESEL", "M"): 13},
+        ("eea_at_2018_wltp_sample.tsv", 2018): {("PETROL", "M"): 60, ("DIESEL", "M"): 85, ("ELECTRIC", "E"): 9},
+        ("eea_at_120.tsv", 2017): {("PETROL", "M"): 62, ("DIESEL", "M"): 57, ("NG-BIOMETHANE", "B"): 1},
     }
 
     def test_every_sample_row_is_a_permitted_pair_with_expected_counts(self):
-        for name, expected in self.EXPECTED.items():
+        for (name, year), expected in self.EXPECTED.items():
             counts = {}
             for source in read_rows(SAMPLES / name):
                 key = (source["Ft"].strip().upper(), source["Fm"].strip().upper())
                 counts[key] = counts.get(key, 0) + 1
-                self.assertNotIn(classify_fuel(*key)[1], {"inconsistent", "unknown", "missing"}, (name, key))
+                self.assertIn(classify_fuel(*key, year)[1], {"supported", "unsupported"}, (name, key))
             self.assertEqual(counts, expected, name)
 
     def test_every_sample_combustion_row_gets_a_valid_displacement(self):
-        for name in self.EXPECTED:
+        for name, year in self.EXPECTED:
             for source in read_rows(SAMPLES / name):
-                ext = map_row(source, 2021, None).get("extensions", {})
+                ext = map_row(source, year, None).get("extensions", {})
                 if ext.get("ignition_type"):
                     value = ext["engine_displacement_cm3"]
                     self.assertTrue(isinstance(value, int) and 0 < value <= 9999 and math.isfinite(value),
