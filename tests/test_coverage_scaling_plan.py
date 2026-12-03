@@ -59,5 +59,21 @@ class CoverageScalingPlanTests(unittest.TestCase):
         self.assertIn("KDV 1967", md_text)
 
 
+    def test_ratios_define_denominators_and_budgets_need_owner_go(self) -> None:
+        data = json.loads(PLAN_JSON.read_text(encoding="utf-8"))
+        ratio_keys = {k for s in data["stages"] for k in s if k.endswith("_min_ratio")}
+        defs = data["ratio_definitions"]
+        self.assertEqual(set(defs), ratio_keys)
+        for definition in defs.values():
+            self.assertTrue(definition["numerator"].strip())
+            self.assertIn("canonical_identities", definition["denominator"])
+        for stage in data["stages"]:
+            self.assertIs(stage["budget"]["requires_owner_go"], True)
+            self.assertEqual(stage["budget"]["authorization"], "NOT_GRANTED")
+        for limits in data["source_limits"].values():
+            self.assertIs(limits["requires_owner_go"], True)
+            self.assertEqual(limits["authorization"], "NOT_GRANTED")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -21,6 +21,20 @@
     "provisional_or_candidate_records_excluded_from_verified": true,
     "foreign_running_order_never_substitutes_at_eigengewicht": true
   },
+  "ratio_definitions": {
+    "verified_specifications_min_ratio": {
+      "numerator": "canonical configurations whose required specification fields are all VERIFIED",
+      "denominator": "post-dedup canonical_identities (layer canonical_identities) at stage close; excludes AMBIGUOUS_REVIEW_REQUIRED and PROBABLE_DUPLICATE"
+    },
+    "verified_prices_min_ratio": {
+      "numerator": "canonical configurations with at least one VERIFIED market-specific list price",
+      "denominator": "post-dedup canonical_identities (same denominator as verified_specifications_min_ratio)"
+    },
+    "tco_ready_min_ratio": {
+      "numerator": "canonical configurations that are tco_ready_configurations for at least one market",
+      "denominator": "post-dedup canonical_identities (same denominator as verified_specifications_min_ratio)"
+    }
+  },
   "stages": [
     {
       "stage_id": "stage-1-top100-bootstrap",
@@ -30,12 +44,19 @@
       "verified_specifications_min_ratio": 0.4,
       "verified_prices_min_ratio": 0.15,
       "tco_ready_min_ratio": 0.1,
-      "primary_sources": ["eea-co2-mrv", "nl-rdw-open-data", "fr-ademe-car-labelling", "ch-astra-ivz"],
+      "primary_sources": [
+        "eea-co2-mrv",
+        "nl-rdw-open-data",
+        "fr-ademe-car-labelling",
+        "ch-astra-ivz"
+      ],
       "budget": {
         "max_raw_records_ingested": 25000,
         "max_manual_owner_dossiers": 25,
         "max_paid_api_calls": 0,
-        "target_run_window_days": 14
+        "target_run_window_days": 14,
+        "requires_owner_go": true,
+        "authorization": "NOT_GRANTED"
       },
       "acceptance_criteria": [
         "100 post-dedup canonical configurations mapped across >= 20 model families.",
@@ -51,12 +72,20 @@
       "verified_specifications_min_ratio": 0.55,
       "verified_prices_min_ratio": 0.25,
       "tco_ready_min_ratio": 0.18,
-      "primary_sources": ["eea-co2-mrv", "nl-rdw-open-data", "fr-ademe-car-labelling", "ch-astra-ivz", "uk-vca-fuel"],
+      "primary_sources": [
+        "eea-co2-mrv",
+        "nl-rdw-open-data",
+        "fr-ademe-car-labelling",
+        "ch-astra-ivz",
+        "uk-vca-fuel"
+      ],
       "budget": {
         "max_raw_records_ingested": 100000,
         "max_manual_owner_dossiers": 60,
         "max_paid_api_calls": 0,
-        "target_run_window_days": 30
+        "target_run_window_days": 30,
+        "requires_owner_go": true,
+        "authorization": "NOT_GRANTED"
       },
       "acceptance_criteria": [
         ">= 250 canonical configurations across >= 45 model families.",
@@ -72,12 +101,22 @@
       "verified_specifications_min_ratio": 0.7,
       "verified_prices_min_ratio": 0.4,
       "tco_ready_min_ratio": 0.3,
-      "primary_sources": ["eea-co2-mrv", "nl-rdw-open-data", "fr-ademe-car-labelling", "ch-astra-ivz", "uk-vca-fuel", "oem-pricelists", "motor-atlas"],
+      "primary_sources": [
+        "eea-co2-mrv",
+        "nl-rdw-open-data",
+        "fr-ademe-car-labelling",
+        "ch-astra-ivz",
+        "uk-vca-fuel",
+        "oem-pricelists",
+        "motor-atlas"
+      ],
       "budget": {
         "max_raw_records_ingested": 250000,
         "max_manual_owner_dossiers": 150,
         "max_paid_api_calls": 1000,
-        "target_run_window_days": 60
+        "target_run_window_days": 60,
+        "requires_owner_go": true,
+        "authorization": "NOT_GRANTED"
       },
       "acceptance_criteria": [
         ">= 500 canonical configurations across >= 75 model families.",
@@ -93,12 +132,23 @@
       "verified_specifications_min_ratio": 0.85,
       "verified_prices_min_ratio": 0.6,
       "tco_ready_min_ratio": 0.5,
-      "primary_sources": ["eea-co2-mrv", "nl-rdw-open-data", "fr-ademe-car-labelling", "ch-astra-ivz", "uk-vca-fuel", "oem-pricelists", "motor-atlas", "owner-coc-uploads"],
+      "primary_sources": [
+        "eea-co2-mrv",
+        "nl-rdw-open-data",
+        "fr-ademe-car-labelling",
+        "ch-astra-ivz",
+        "uk-vca-fuel",
+        "oem-pricelists",
+        "motor-atlas",
+        "owner-coc-uploads"
+      ],
       "budget": {
         "max_raw_records_ingested": 1000000,
         "max_manual_owner_dossiers": 300,
         "max_paid_api_calls": 5000,
-        "target_run_window_days": 90
+        "target_run_window_days": 90,
+        "requires_owner_go": true,
+        "authorization": "NOT_GRANTED"
       },
       "acceptance_criteria": [
         "Meets eu_coverage_manifest.py targets: >= 100 model families and >= 1,000 canonical configurations.",
@@ -108,13 +158,59 @@
     }
   ],
   "source_limits": {
-    "eea-co2-mrv": {"licence": "CC BY 4.0", "max_bulk_archive_bytes": 536870912, "max_rows_per_chunk": 50000, "requires_owner_go": true, "notes": "ep (KW) is peak power, not 30-min P.2; no GVW."},
-    "nl-rdw-open-data": {"licence": "CC0 Public Domain", "max_rows_per_fixture": 50000, "strip_pii_mandatory": true, "notes": "Never retain kenteken/VIN; NL massa_ledig != AT Eigengewicht."},
-    "fr-ademe-car-labelling": {"licence": "Licence Ouverte / Etalab v2.0", "max_rows_per_fixture": 50000, "attribution_required": true, "notes": "FR Poids_a_vide != AT Eigengewicht."},
-    "ch-astra-ivz": {"licence": "CH OGD (Attribution)", "max_rows_per_fixture": 50000, "notes": "Swiss Leergewicht != AT Eigengewicht."},
-    "uk-vca-fuel": {"licence": "OGL v3.0", "max_rows_per_fixture": 50000, "notes": "GB pricing/market strictly isolated from AT/DE."},
-    "motor-atlas": {"licence": "Upstream research intake (A11)", "max_records_per_batch": 100, "notes": "Never promoted to verified without primary/regulatory corroboration."},
-    "oem-pricelists": {"licence": "Copyrighted OEM PDFs/HTML", "max_bytes_per_document": 20971520, "redistribute_raw_pdfs": false, "notes": "Respect HTTP 403 / robots.txt; retain metadata, URLs, SHA256, extracts only unless redistribution permitted."}
+    "eea-co2-mrv": {
+      "licence": "CC BY 4.0",
+      "max_bulk_archive_bytes": 536870912,
+      "max_rows_per_chunk": 50000,
+      "requires_owner_go": true,
+      "notes": "ep (KW) is peak power, not 30-min P.2; no GVW.",
+      "authorization": "NOT_GRANTED"
+    },
+    "nl-rdw-open-data": {
+      "licence": "CC0 Public Domain",
+      "max_rows_per_fixture": 50000,
+      "strip_pii_mandatory": true,
+      "notes": "Never retain kenteken/VIN; NL massa_ledig != AT Eigengewicht.",
+      "requires_owner_go": true,
+      "authorization": "NOT_GRANTED"
+    },
+    "fr-ademe-car-labelling": {
+      "licence": "Licence Ouverte / Etalab v2.0",
+      "max_rows_per_fixture": 50000,
+      "attribution_required": true,
+      "notes": "FR Poids_a_vide != AT Eigengewicht.",
+      "requires_owner_go": true,
+      "authorization": "NOT_GRANTED"
+    },
+    "ch-astra-ivz": {
+      "licence": "CH OGD (Attribution)",
+      "max_rows_per_fixture": 50000,
+      "notes": "Swiss Leergewicht != AT Eigengewicht.",
+      "requires_owner_go": true,
+      "authorization": "NOT_GRANTED"
+    },
+    "uk-vca-fuel": {
+      "licence": "OGL v3.0",
+      "max_rows_per_fixture": 50000,
+      "notes": "GB pricing/market strictly isolated from AT/DE.",
+      "requires_owner_go": true,
+      "authorization": "NOT_GRANTED"
+    },
+    "motor-atlas": {
+      "licence": "Upstream research intake (A11)",
+      "max_records_per_batch": 100,
+      "notes": "Never promoted to verified without primary/regulatory corroboration.",
+      "requires_owner_go": true,
+      "authorization": "NOT_GRANTED"
+    },
+    "oem-pricelists": {
+      "licence": "Copyrighted OEM PDFs/HTML",
+      "max_bytes_per_document": 20971520,
+      "redistribute_raw_pdfs": false,
+      "notes": "Respect HTTP 403 / robots.txt; retain metadata, URLs, SHA256, extracts only unless redistribution permitted.",
+      "requires_owner_go": true,
+      "authorization": "NOT_GRANTED"
+    }
   },
   "deduplication_rules": [
     "Tier 1: Exact normalized EU TVV tuple (type_approval_number, variant_code, version_code) + compatible powertrain.",

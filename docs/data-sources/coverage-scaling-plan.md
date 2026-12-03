@@ -31,6 +31,10 @@ Every scaling milestone reports counts across **five non-overlapping layers** so
 | **Stage 3 — Powertrain Depth** | **500** | **75** | `70%` | `40%` | `30%` | `<= 250,000` raw rows, `<= 150` manual dossiers, `<= 1,000` paid API calls |
 | **Stage 4 — Full Target** | **1,000** | **100** | `85%` | `60%` | `50%` | `<= 1,000,000` raw rows, `<= 300` manual dossiers, `<= 5,000` paid API calls |
 
+**Ratio denominators.** Every ratio uses the same denominator: post-dedup `canonical_identities` at stage close, excluding records in `AMBIGUOUS_REVIEW_REQUIRED` or `PROBABLE_DUPLICATE`. Numerators are configurations with all required specification fields verified, with at least one verified market-specific list price, or TCO-ready for at least one market (see `ratio_definitions` in the JSON).
+
+**Budgets are ceilings, not authorizations.** Every stage budget and every source limit carries `requires_owner_go: true` and `authorization: NOT_GRANTED`. Nothing in this plan permits acquisition; each stage and source needs a separate owner GO.
+
 Stage transition requires:
 1. Meeting all threshold floors in [`coverage-scaling-stages.json`](coverage-scaling-stages.json) as measured by `scripts/eu_coverage_manifest.py`.
 2. Zero catalog validation errors (`scripts/validate_catalog.py`), zero audit errors (`scripts/repo_audit.py`), and zero PII retention (`kenteken`, VINs).
