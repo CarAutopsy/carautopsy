@@ -1,0 +1,89 @@
+"""Country-neutral, fail-closed helpers for statutory tax arithmetic.
+
+Every helper takes the refusal-message prefix from the calling country adapter,
+so each country keeps its own exact error wording.
+"""
+from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
+import math
+
+
+def is_finite_number(value):
+    try:
+        return math.isfinite(value)
+    except (OverflowError, TypeError):
+        return False
+
+
+def required(mapping, path, label, prefix):
+    value = mapping
+    for key in path.split("."):
+        if isinstance(value, dict):
+            value = value.get(key)
+        elif isinstance(value, list) and key.isdigit() and int(key) < len(value):
+            value = value[int(key)]
+        else:
+            value = None
+    if value is None or isinstance(value, bool):
+        raise ValueError(f"{prefix}: missing {label}")
+    return value
+
+
+def required_number(mapping, path, label, prefix):
+    """A statutory numeric input: a real, finite number. Fail closed otherwise.
+
+    NaN and infinity must never reach tax arithmetic: comparisons with NaN are
+    False and max(x, nan) returns x, so a NaN power, mass, CO2 or price would
+    otherwise yield a plausible-looking tax instead of a refusal. Python's json
+    accepts NaN/Infinity tokens, so catalog records can carry them. Strings are
+    refused rather than coerced; the schema types these fields as numbers.
+    Every statutory quantity here (power, mass, CO2, price) is physically
+    non-negative, so a negative value is refused rather than clamped to a
+    minimum taxable amount. Integers too large for a float are refused too.
+    """
+    value = required(mapping, path, label, prefix)
+    try:
+        finite = (not isinstance(value, bool) and isinstance(value, (int, float))
+                  and math.isfinite(value))
+    except OverflowError:
+        finite = False
+    if not finite:
+        raise ValueError(f"{prefix}: {label} must be a finite number")
+    if value < 0:
+        raise ValueError(f"{prefix}: {label} must be non-negative")
+    return float(value)
+
+
+def first_registration_date(v, prefix):
+    raw = required(v, "registration.first_registration_date",
+                   "registration.first_registration_date", prefix)
+    try:
+        parsed = date.fromisoformat(str(raw)[:10])
+    except (TypeError, ValueError):
+        raise ValueError(f"{prefix}: invalid registration.first_registration_date") from None
+    return parsed.year, parsed
+
+
+def round_half_up(value):
+    return int(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
+def tiered(amount, tiers, upper_key, rate_key):
+    remaining = max(0.0, float(amount))
+    total = 0.0
+    lower = 0.0
+    for tier in tiers:
+        upper = tier.get(upper_key)
+        rate = float(tier[rate_key])
+        if upper is None:
+            total += remaining * rate
+            remaining = 0
+            break
+        width = max(0.0, float(upper) - lower)
+        applied = min(remaining, width)
+        total += applied * rate
+        remaining -= applied
+        lower = float(upper)
+    if remaining > 0:
+        raise ValueError("Tax tier schedule does not cover the taxable amount")
+    return total

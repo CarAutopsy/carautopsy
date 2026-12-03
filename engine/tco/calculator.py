@@ -7,7 +7,9 @@ SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from tco_engine import calculate_tco, load_country_config
+from tco_engine import calculate_tco, load_country_config  # noqa: E402
+
+from engine.countries import get_adapter  # noqa: E402
 
 
 class TCOEngine:
@@ -17,20 +19,19 @@ class TCOEngine:
         self.repo_root = Path(repo_root)
 
     def calculate(self, variant_id: str, country: str, annual_km: int, years: int) -> dict:
-        if country != "AT":
-            raise ValueError(f"Legacy TCO adapter supports only AT; got {country!r}")
+        adapter = get_adapter(country)  # refuses unsupported countries
         if annual_km <= 0 or years <= 0:
             raise ValueError("annual_km and years must be positive")
-        taxes, defaults, inspections = load_country_config(self.repo_root)
+        taxes, defaults, inspections = load_country_config(self.repo_root, adapter.code)
         defaults = dict(defaults)
         defaults["annual_km_default"] = annual_km
         defaults["horizon_years_default"] = years
         with (self.repo_root / "catalog" / "variants" / f"{variant_id}.json").open(encoding="utf-8") as f:
             variant = json.load(f)
         # Draft packs are rejected by default; no legacy zero-tax fallback.
-        result = calculate_tco(variant, taxes, defaults, inspections)
+        result = calculate_tco(variant, taxes, defaults, inspections, country=adapter.code)
         result["engine_version"] = "0.5.0"
-        result["country_pack"] = f"AT@{taxes.get('version', 'unknown')}"
+        result["country_pack"] = adapter.pack_label(taxes.get('version', 'unknown'))
         result["inputs"] = {"annual_km": annual_km, "years": years}
         result["outputs"] = {
             "nova_eur": result["nova_eur"],
