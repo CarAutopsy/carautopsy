@@ -151,6 +151,13 @@ class GermanEngineIntegration(unittest.TestCase):
     def calc(self, v, **kw):
         return calculate_tco(v, self.t, self.d, self.i, allow_draft=True, country="DE", **kw)
 
+    def test_fractional_horizon_refused(self):
+        from tco_engine import validate_config
+        d = copy.deepcopy(self.d)
+        d["horizon_years_default"] = 4.5
+        with self.assertRaisesRegex(ValueError, "whole number of years"):
+            validate_config(d, self.i, country="DE")
+
     def test_draft_pack_refuses_without_allow_draft(self):
         with self.assertRaisesRegex(ValueError, "Germany tax pack is draft"):
             calculate_tco(car(), self.t, self.d, self.i, country="DE")
