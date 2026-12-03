@@ -24,6 +24,8 @@ import os
 import re
 import stat
 import sys
+import unicodedata
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -46,7 +48,39 @@ MASS_DEFINITION_NOTE = "FR_POIDS_A_VIDE_NOT_AT_EIGENGEWICHT"
 MAX_FILE_BYTES = 20 * 1024 * 1024
 MAX_RECORDS = 50_000
 NULL_TOKENS = frozenset({"", "-", "--", "n/a", "na", "null", "none", "nc", "unknown"})
-_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}(?:T[0-9:.+-Z]+)?$")
+_DECIMAL_RE = re.compile(r"^\d+(?:[.,]\d+)?$")
+_NON_FINITE_TOKENS = frozenset({"nan", "inf", "infinity"})
+MIN_OBSERVATION_YEAR = 1990
+
+# Licence Ouverte / Etalab version 2.0 only. Identifiers follow data.gouv.fr.
+ETALAB_V2_IDS = frozenset({"lov2", "etalab-2.0", "licence-ouverte-2.0", "fr-lo-2.0"})
+ETALAB_V2_URLS = frozenset({
+    "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+})
+_VERSION_IN_TITLE_RE = re.compile(r"(?:\bv(?:ersion)?\s*|\b)(\d+(?:\.\d+)?)\b", re.I)
+_OTHER_LICENCE_RE = re.compile(r"\b(odbl|cc[- ]?by|cc0|creative commons|gpl|proprietary|all rights reserved)\b", re.I)
+
+# Plausibility bounds (inclusive) for passenger-car label values, in source units.
+PLAUSIBLE_RANGES: dict[str, tuple[float, float]] = {
+    "puissance_nominale_electrique": (0.0, 1500.0),
+    "puissance_maximale": (0.0, 1500.0),
+    "cylindree": (0.0, 10000.0),
+    "nombre_rapports": (0.0, 12.0),
+    "model_year": (1990.0, 2100.0),
+    "poids_a_vide": (300.0, 4500.0),
+    "mass_in_running_order_kg_min": (300.0, 4500.0),
+    "mass_in_running_order_kg_max": (300.0, 4500.0),
+    "wltp_electric_wh_km_min": (50.0, 600.0),
+    "wltp_electric_wh_km_max": (50.0, 600.0),
+    "wltp_fuel_l_per_100km_min": (0.0, 40.0),
+    "wltp_fuel_l_per_100km_max": (0.0, 40.0),
+    "wltp_electric_range_km_min": (0.0, 1500.0),
+    "wltp_electric_range_km_max": (0.0, 1500.0),
+    "co2_wltp_gpkm_min": (0.0, 700.0),
+    "co2_wltp_gpkm_max": (0.0, 700.0),
+}
 
 _REQUIRED_SCHEMA_KEYS = frozenset({
     "marque",
@@ -123,18 +157,25 @@ def read_bounded_utf8(path: Path, *, max_bytes: int = MAX_FILE_BYTES, root: Path
 def _parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool = True) -> float | None:
     if raw is None or isinstance(raw, bool):
         return None
-    text = _normalize_text(raw)
-    if text.lower() in NULL_TOKENS:
-        return None
-    normalized = text.replace(" ", "")
-    if "," in normalized and "." not in normalized:
-        normalized = normalized.replace(",", ".")
-    try:
-        value = float(normalized)
-    except ValueError as exc:
-        raise AdemeAdapterError(f"Invalid numeric value for field '{field_name}'") from exc
+    if isinstance(raw, (int, float)):
+        value = float(raw)
+    else:
+        text = _normalize_text(raw)
+        if text.lower() in NULL_TOKENS:
+            return None
+        if text.lower().lstrip("+-") in _NON_FINITE_TOKENS:
+            raise AdemeAdapterError(f"Invalid range or non-finite value for field '{field_name}'")
+        # Strict plain decimal: no sign, exponent, underscore or thousands grouping.
+        if not _DECIMAL_RE.match(text):
+            raise AdemeAdapterError(f"Invalid numeric value for field '{field_name}'")
+        value = float(text.replace(",", "."))
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
         raise AdemeAdapterError(f"Invalid range or non-finite value for field '{field_name}'")
+    bounds = PLAUSIBLE_RANGES.get(field_name)
+    if bounds is not None and not (bounds[0] <= value <= bounds[1]):
+        raise AdemeAdapterError(
+            f"Implausible value for field '{field_name}': {value} outside [{bounds[0]}, {bounds[1]}]"
+        )
     return round(value, 3)
 
 
@@ -172,6 +213,37 @@ def _reject_unverified_binding_promotion(verified_binding: Any) -> None:
     raise AdemeAdapterError("Caller-supplied verified_binding cannot assert official provenance offline")
 
 
+def _validate_observation_date(text: str) -> None:
+    """Accept a real calendar date (YYYY-MM-DD) or ISO-8601 timestamp, nothing else."""
+    if not text or not re.match(r"^\d{4}-\d{2}-\d{2}(?:$|T)", text):
+        raise AdemeAdapterError("ADEME metadata missing valid ISO observation_date / dataUpdatedAt")
+    try:
+        if "T" in text:
+            parsed = datetime.fromisoformat(text.replace("Z", "+00:00")).date()
+        else:
+            parsed = date.fromisoformat(text)
+    except ValueError as exc:
+        raise AdemeAdapterError(f"ADEME observation_date is not a real calendar date: '{text}'") from exc
+    if parsed.year < MIN_OBSERVATION_YEAR:
+        raise AdemeAdapterError(f"ADEME observation_date before {MIN_OBSERVATION_YEAR}: '{text}'")
+
+
+def _validate_etalab_v2(lic_id: str, lic_title: str, lic_href: str) -> None:
+    """Fail closed unless the licence is unambiguously Licence Ouverte / Etalab v2.0."""
+    if _OTHER_LICENCE_RE.search(lic_title):
+        raise AdemeAdapterError("ADEME metadata must declare Etalab Licence Ouverte; another licence is named")
+    title_low = lic_title.lower()
+    if "licence ouverte" not in title_low and "open licence" not in title_low:
+        raise AdemeAdapterError("ADEME metadata must declare Etalab Licence Ouverte applicability")
+    versions = {m.group(1) for m in _VERSION_IN_TITLE_RE.finditer(lic_title)}
+    if versions and versions != {"2.0"} and versions != {"2"}:
+        raise AdemeAdapterError(f"ADEME licence version must be Etalab v2.0; title declares {sorted(versions)}")
+    if lic_id and lic_id not in ETALAB_V2_IDS:
+        raise AdemeAdapterError(f"ADEME licence id '{lic_id}' is not Etalab Licence Ouverte v2.0")
+    if lic_href not in ETALAB_V2_URLS:
+        raise AdemeAdapterError("ADEME metadata must reference the Etalab Licence Ouverte v2.0 URL exactly")
+
+
 def validate_ademe_metadata(meta: dict[str, Any]) -> dict[str, Any]:
     """Validate Data Fair / Etalab dataset metadata, version, and observation date."""
     if not isinstance(meta, dict):
@@ -180,25 +252,24 @@ def validate_ademe_metadata(meta: dict[str, Any]) -> dict[str, Any]:
     if dataset_id != ADEME_DATASET_ID:
         raise AdemeAdapterError(f"Unexpected ADEME dataset id '{dataset_id}'; expected '{ADEME_DATASET_ID}'")
 
-    dataset_version = _normalize_text(meta.get("dataset_version") or meta.get("version") or meta.get("finalizedAt") or meta.get("updatedAt"))
-    observation_date = _normalize_text(meta.get("observation_date") or meta.get("dataUpdatedAt") or meta.get("updatedAt"))
+    # The dataset version must be declared explicitly; a modification timestamp
+    # is not a version and must not stand in for one.
+    dataset_version = _normalize_text(meta.get("dataset_version") or meta.get("version"))
     if not dataset_version:
-        raise AdemeAdapterError("ADEME metadata missing dataset_version / updatedAt")
-    if not observation_date or not _ISO_DATE_RE.match(observation_date):
-        raise AdemeAdapterError("ADEME metadata missing valid ISO observation_date / dataUpdatedAt")
+        raise AdemeAdapterError("ADEME metadata missing explicit dataset_version")
+    observation_date = _normalize_text(meta.get("observation_date") or meta.get("dataUpdatedAt"))
+    _validate_observation_date(observation_date)
 
     lic = meta.get("license") if "license" in meta else meta.get("licence")
+    lic_id = ""
     if isinstance(lic, dict):
+        lic_id = _normalize_text(lic.get("id")).lower()
         lic_title = _normalize_text(lic.get("title") or lic.get("name"))
         lic_href = _normalize_text(lic.get("href") or lic.get("url"))
     else:
         lic_title = _normalize_text(lic)
         lic_href = _normalize_text(meta.get("licence_url") or meta.get("license_url"))
-
-    if "licence ouverte" not in lic_title.lower() and "open licence" not in lic_title.lower() and "etalab" not in lic_title.lower():
-        raise AdemeAdapterError("ADEME metadata must declare Etalab Licence Ouverte applicability")
-    if "etalab" not in lic_href.lower() and "etalab" not in lic_title.lower():
-        raise AdemeAdapterError("ADEME metadata must reference Etalab open licence")
+    _validate_etalab_v2(lic_id, lic_title, lic_href)
 
     schema = meta.get("schema")
     if not isinstance(schema, list) or not schema:
@@ -230,9 +301,14 @@ def validate_ademe_metadata(meta: dict[str, Any]) -> dict[str, Any]:
 
 def _map_ademe_powertrain(raw_energy: Any) -> str:
     token = _normalize_text(raw_energy).lower()
+    folded = unicodedata.normalize("NFKD", token).encode("ascii", "ignore").decode("ascii")
+    words = set(re.split(r"[^a-z0-9]+", folded))
     if token in {"electric", "el", "electrique", "électrique"}:
         return "bev"
-    if "rechargeable" in token or token == "ee" or "phev" in token:
+    # "non rechargeable" must be tested before "rechargeable": it is a HEV.
+    if re.search(r"\bnon[\s-]*rechargeable\b", folded) or words & {"hnr", "nr", "novc"}:
+        return "hev"
+    if "rechargeable" in folded or token == "ee" or "phev" in words or words & {"hr", "ovc"}:
         return "phev"
     if "ess+elec" in token or "go+elec" in token or "hybride" in token or token in {"eh", "hev", "hnr"}:
         return "hev"
@@ -464,7 +540,17 @@ def run_ademe_offline_adapter(
     meta_info = validate_ademe_metadata(meta_obj)
 
     data_text, data_sha = read_bounded_utf8(data_path, root=root)
+    expected_sha = _normalize_text(meta_obj.get("payload_sha256")).lower()
+    if expected_sha and expected_sha != data_sha:
+        raise AdemeAdapterError("ADEME payload SHA-256 does not match metadata payload_sha256")
     raw_rows, reported_total = _parse_ademe_payload(data_text, data_path.suffix)
+    export_scope = _normalize_text(meta_obj.get("export_scope") or "full").lower()
+    if export_scope not in {"full", "partial"}:
+        raise AdemeAdapterError(f"Unsupported ADEME export_scope '{export_scope}'")
+    if export_scope == "full" and reported_total is not None and reported_total != len(raw_rows):
+        raise AdemeAdapterError(
+            f"ADEME Data Fair total {reported_total} does not match {len(raw_rows)} rows in a full export"
+        )
     records = [
         normalize_ademe_row(
             row,
@@ -485,6 +571,8 @@ def run_ademe_offline_adapter(
         "dataset_version": meta_info["dataset_version"],
         "observation_date": meta_info["observation_date"],
         "reported_total": reported_total,
+        "export_scope": export_scope,
+        "payload_bound_to_metadata": bool(expected_sha),
         "record_count": len(records),
         "input_sha256": {"data": data_sha, "metadata": meta_sha},
         "etalab_attribution": meta_info["attribution"],

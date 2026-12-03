@@ -134,5 +134,99 @@ class AdemeOfflineAdapterTests(unittest.TestCase):
                 run_ademe_offline_adapter(bad_num, META_PATH)
 
 
+def _write_json(directory: Path, name: str, payload) -> Path:
+    path = directory / name
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+class AdemeAuditRegressionTests(unittest.TestCase):
+    """Regressions for the independent A22 audit findings on #240."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name)
+        self.meta = json.loads(META_PATH.read_text(encoding="utf-8"))
+        self.data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def _run(self, *, meta=None, data=None):
+        meta_path = _write_json(self.tmp, "meta.json", meta if meta is not None else self.meta)
+        data_path = _write_json(self.tmp, "data.json", data if data is not None else self.data)
+        return run_ademe_offline_adapter(data_path, meta_path)
+
+    def _with_row(self, **fields):
+        data = json.loads(json.dumps(self.data))
+        data["results"][0].update(fields)
+        return data
+
+    def test_non_rechargeable_hybrids_are_hev_not_phev(self) -> None:
+        from ademe_offline_adapter import _map_ademe_powertrain
+        for label in ("Hybride non rechargeable", "ESSENCE/ELECTRIQUE NON RECHARGEABLE",
+                      "Gazole-électrique non rechargeable", "Non-rechargeable hybrid", "ESS+ELEC HNR"):
+            with self.subTest(label=label):
+                self.assertEqual(_map_ademe_powertrain(label), "hev")
+        for label in ("Hybride rechargeable", "ESSENCE/ELECTRIQUE RECHARGEABLE", "EE"):
+            with self.subTest(label=label):
+                self.assertEqual(_map_ademe_powertrain(label), "phev")
+        res = self._run(data=self._with_row(Energie="Hybride non rechargeable"))
+        self.assertEqual(res["records"][0]["identity"]["powertrain"], "hev")
+        self.assertIsNone(res["records"][0]["engine_specifications"]["continuous_power_30min_kw"])
+
+    def test_misleading_or_wrong_version_licences_rejected(self) -> None:
+        cases = [
+            {"title": "Licence Ouverte / Etalab v1.0", "href": "https://www.etalab.gouv.fr/licence-ouverte-open-licence"},
+            {"title": "Licence Ouverte version 1.0", "href": "https://www.etalab.gouv.fr/licence-ouverte-open-licence"},
+            {"title": "ODbL (not Etalab)", "href": "https://opendatacommons.org/licenses/odbl/"},
+            {"title": "Licence Ouverte / Open Licence", "href": "https://example.invalid/etalab"},
+            {"id": "lov1", "title": "Licence Ouverte / Open Licence",
+             "href": "https://www.etalab.gouv.fr/licence-ouverte-open-licence"},
+            "Etalab",
+        ]
+        for lic in cases:
+            with self.subTest(lic=lic):
+                with self.assertRaises(AdemeAdapterError):
+                    self._run(meta=dict(self.meta, license=lic))
+        ok = self._run(meta=dict(self.meta, license={
+            "id": "lov2", "title": "Licence Ouverte / Open Licence version 2.0",
+            "href": "https://www.etalab.gouv.fr/licence-ouverte-open-licence"}))
+        self.assertEqual(ok["etalab_attribution"]["licence"], ETALAB_LICENCE_NAME)
+
+    def test_impossible_dates_rejected(self) -> None:
+        for bad in ("2024-13-45", "2024-02-30", "0000-00-00", "1970-01-01", "2024-01-01Tgarbage"):
+            with self.subTest(date=bad):
+                with self.assertRaises(AdemeAdapterError):
+                    self._run(meta=dict(self.meta, observation_date=bad))
+        res = self._run(meta=dict(self.meta, observation_date="2024-02-29T00:00:00Z"))
+        self.assertEqual(res["observation_date"], "2024-02-29T00:00:00Z")
+
+    def test_dataset_version_and_payload_binding(self) -> None:
+        meta = {k: v for k, v in self.meta.items() if k not in ("dataset_version", "version")}
+        with self.assertRaisesRegex(AdemeAdapterError, "explicit dataset_version"):
+            self._run(meta=meta)
+        with self.assertRaisesRegex(AdemeAdapterError, "does not match"):
+            self._run(data=dict(self.data, total=999999))
+        partial = self._run(meta=dict(self.meta, export_scope="partial"), data=dict(self.data, total=999999))
+        self.assertEqual((partial["reported_total"], partial["record_count"], partial["export_scope"]), (999999, 3, "partial"))
+        with self.assertRaisesRegex(AdemeAdapterError, "payload_sha256"):
+            self._run(meta=dict(self.meta, payload_sha256="0" * 64))
+
+    def test_malformed_and_implausible_numbers_rejected(self) -> None:
+        cases = {
+            "Masse_OM_Min": ["1.500", "1_500", "1e3", "-1500", "1.500,0"],
+            "Puissance_maximale": ["1e9", "99999"],
+            "model_year": ["99999", "1800"],
+        }
+        for column, values in cases.items():
+            for value in values:
+                with self.subTest(column=column, value=value):
+                    with self.assertRaises(AdemeAdapterError):
+                        self._run(data=self._with_row(**{column: value}))
+        res = self._run(data=self._with_row(Masse_OM_Min="1365", Masse_OM_Max="1365,0"))
+        self.assertEqual(res["records"][0]["mass_definitions"]["mass_in_running_order_kg_max"], 1365.0)
+
+
 if __name__ == "__main__":
     unittest.main()
