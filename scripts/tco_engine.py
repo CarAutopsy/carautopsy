@@ -5,7 +5,7 @@ recurring vehicle taxes, pack loading and publication preconditions come from
 the country adapter (default: Austria). ``nova`` and ``motor_monthly`` remain
 importable from here for existing callers.
 """
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
 import math
 import re
@@ -134,20 +134,47 @@ def assert_tax_pack_publishable(taxes, country=DEFAULT_COUNTRY):
     get_adapter(country).assert_publishable(taxes)
 
 
-def calculate_tco(v, t, d, i, allow_draft=False, country=DEFAULT_COUNTRY):
+def _with_scenario_registration_date(v, scenario_registration_date):
+    """Apply an explicit scenario date in memory only when no evidenced date exists."""
+    if scenario_registration_date is None:
+        return v
+    existing = (v.get("registration") or {}).get("first_registration_date") if isinstance(v, dict) else None
+    if existing is not None:
+        return v
+    if isinstance(scenario_registration_date, date) and not isinstance(scenario_registration_date, datetime):
+        iso_date = scenario_registration_date.isoformat()
+    elif isinstance(scenario_registration_date, str):
+        text = scenario_registration_date.strip()
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+            raise ValueError("Cannot calculate TCO: invalid scenario_registration_date")
+        try:
+            iso_date = date.fromisoformat(text).isoformat()
+        except ValueError:
+            raise ValueError("Cannot calculate TCO: invalid scenario_registration_date") from None
+    else:
+        raise ValueError("Cannot calculate TCO: invalid scenario_registration_date")
+    registration = dict(v.get("registration") or {})
+    registration["first_registration_date"] = iso_date
+    return {**v, "registration": registration}
+
+
+def calculate_tco(
+    v, t, d, i, allow_draft=False, country=DEFAULT_COUNTRY, scenario_registration_date=None
+):
     adapter = get_adapter(country)
     if t.get("status") == "draft" and not allow_draft:
         raise ValueError(f"{adapter.name} tax pack is draft; TCO publication is disabled pending legal verification")
-    identity = v.get("identity") or {}
+    calc_v = _with_scenario_registration_date(v, scenario_registration_date)
+    identity = calc_v.get("identity") or {}
     pt = identity.get("powertrain")
     if not pt:
         return None
     years, km = d["horizon_years_default"], d["annual_km_default"]
-    n = adapter.one_off_taxes(v, t)
-    monthly_tax = adapter.recurring_tax_monthly(v, t)
+    n = adapter.one_off_taxes(calc_v, t)
+    monthly_tax = adapter.recurring_tax_monthly(calc_v, t)
     mt = monthly_tax * 12 * years
     if pt == "bev":
-        cons = (v.get("energy") or {}).get("consumption_wh_km") or {}
+        cons = (calc_v.get("energy") or {}).get("consumption_wh_km") or {}
         raw_consumption = cons.get("real_world") or cons.get("wltp_combined")
         if (isinstance(raw_consumption, bool) or
                 not isinstance(raw_consumption, (int, float)) or
@@ -156,7 +183,7 @@ def calculate_tco(v, t, d, i, allow_draft=False, country=DEFAULT_COUNTRY):
         wh = float(raw_consumption)
         energy = wh / 1000 * km * d["electricity"]["default_tariff_eur_kwh"] * years
     else:
-        cons = ((v.get("extensions") or {}).get("fuel_consumption_l_100km") or {})
+        cons = ((calc_v.get("extensions") or {}).get("fuel_consumption_l_100km") or {})
         raw_consumption = cons.get("real_world") or cons.get("wltp_combined")
         if (isinstance(raw_consumption, bool) or
                 not isinstance(raw_consumption, (int, float)) or
@@ -171,8 +198,8 @@ def calculate_tco(v, t, d, i, allow_draft=False, country=DEFAULT_COUNTRY):
     tyres = km * years / tyre["replacement_interval_km"] * tyre["average_cost_eur"]
     inspection = i["defaults"]["average_cost_eur"] * years
     total = n + mt + energy + maint + insurance + tyres + inspection
-    offers = v.get("offers") or []
-    registration = v.get("registration") or {}
+    offers = calc_v.get("offers") or []
+    registration = calc_v.get("registration") or {}
     first_date = registration.get("first_registration_date")
     production_year = (
         int(str(first_date)[:4]) if isinstance(first_date, str) and str(first_date)[:4].isdigit() else None
@@ -182,16 +209,16 @@ def calculate_tco(v, t, d, i, allow_draft=False, country=DEFAULT_COUNTRY):
         "hev": "HYBRID", "phev": "PLUG_IN_HYBRID",
     }.get(pt, "UNKNOWN")
     return {
-        "variant_id": v.get("variant_id"), "make": identity.get("make"), "model": identity.get("model"),
+        "variant_id": calc_v.get("variant_id"), "make": identity.get("make"), "model": identity.get("model"),
         "variant_name": identity.get("variant_name"), "powertrain": pt,
         "production_year": production_year, "fuel_type": fuel_type,
-        "power_kw": round((v.get("performance", {}).get("power_w") or 0) / 1000, 1),
-        "co2_gkm": v.get("emissions", {}).get("co2_wltp_gpkm"),
+        "power_kw": round((calc_v.get("performance", {}).get("power_w") or 0) / 1000, 1),
+        "co2_gkm": calc_v.get("emissions", {}).get("co2_wltp_gpkm"),
         "list_price_eur": round((offers[0].get("list_price_minor") or 0) / 100, 2) if offers else None,
         "nova_eur": n, "motor_tax_monthly_eur": monthly_tax,
         "energy_5y_eur": round(energy, 2), "maintenance_5y_eur": round(maint, 2),
         "insurance_5y_eur": round(insurance, 2), "tyres_5y_eur": round(tyres, 2),
         "inspection_5y_eur": round(inspection, 2), "total_5y_eur": round(total, 2),
         "monthly_eur": round(total / (years * 12), 2),
-        "data_confidence": (v.get("provenance") or {}).get("confidence"),
+        "data_confidence": (calc_v.get("provenance") or {}).get("confidence"),
     }
