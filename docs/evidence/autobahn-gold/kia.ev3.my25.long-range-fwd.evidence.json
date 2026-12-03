@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "variant_id": "kia.ev3.my25.long-range-fwd",
+  "milestone": "AUTOBAHN_GOLD_II_MILESTONE_1",
+  "generated_utc": "2026-12-03T15:33:00Z",
+  "redistribution_policy": "metadata_and_factual_extracts_only (raw PDF retained locally outside git)",
+  "sources": [
+    {
+      "source_id": "kia-at-ev3-pdf-my27",
+      "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "retrieved_utc": "2026-12-03T15:24:24Z",
+      "sha256": "f06b0fcd2256c27c5bf4b88421199f330f3ea96609f4c1be44d88a3619c43801",
+      "document_version": "März 2026 / Modelljahr 2027 (EV3MY27/2701)",
+      "effective_date": "2026-03-01",
+      "pages": "2, 4, 9, 10, 11"
+    },
+    {
+      "source_id": "kia-de-ev3-specs-web",
+      "url": "https://www.kia.com/de/modelle/ev3/technische-daten/",
+      "retrieved_utc": "2026-12-03T15:26:18Z",
+      "section": "EV3 Air 150 kW (204 PS) WLTP disclaimer"
+    }
+  ],
+  "field_classifications": {
+    "identity.make": {"value": "Kia", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "kia-at-ev3-pdf-my27"},
+    "identity.model": {"value": "EV3", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "kia-at-ev3-pdf-my27"},
+    "identity.trim": {"value": "Air", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "kia-at-ev3-pdf-my27"},
+    "identity.powertrain": {"value": "bev", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "kia-at-ev3-pdf-my27"},
+    "identity.vehicle_class": {"value": "M1", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "kia-at-ev3-pdf-my27"},
+    "performance.drive": {"value": "fwd", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "kia-at-ev3-pdf-my27"},
+    "performance.power_w": {"value": 150000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "kia-at-ev3-pdf-my27"},
+    "performance.electric_motor_continuous_power_w": {"value": 50000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "Page 10 Nenndauerleistung 50 kW (68 PS)", "source_id": "kia-at-ev3-pdf-my27"},
+    "energy.battery_gross_wh": {"value": 81400, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "kia-at-ev3-pdf-my27"},
+    "energy.battery_usable_wh": {"value": null, "classification": "UNKNOWN", "repo_contract": {"tco_adapter": "unavailable"}, "note": "Not explicitly published in Kia AT EV3 MY27 datasheet; unguessed"},
+    "energy.consumption_wh_km.wltp_combined": {"value": 149, "classification": "CORROBORATED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "Kia AT MY27 p.10 lower bound 14.9 kWh/100km + Kia DE Air 14.9 kWh/100km", "source_id": "kia-at-ev3-pdf-my27"},
+    "energy.range_m.wltp": {"value": 605000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "Page 4 Air Long Range bis zu 605 km", "source_id": "kia-at-ev3-pdf-my27"},
+    "dimensions.own_weight_kg": {"value": 1810, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "Base Air 17in minimum of Page 10 Leergewicht 1810..2030 kg; verify exact CoC Eigengewicht (without 75 kg driver) once #219 ASTRA TARGA merges", "source_id": "kia-at-ev3-pdf-my27"},
+    "dimensions.max_permissible_mass_kg": {"value": 2355, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "kia-at-ev3-pdf-my27"},
+    "emissions.co2_wltp_gpkm": {"value": 0, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "kia-at-ev3-pdf-my27"},
+    "offers[0].list_price_minor": {"value": 4274000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "price_tier": "verified", "tco_adapter": "verified"}, "source_id": "kia-at-ev3-pdf-my27"},
+    "offers.DE": {"value": null, "classification": "UNKNOWN", "repo_contract": {"tco_adapter": "unavailable"}, "note": "Strict AT/DE isolation; no accessible DE 81.4 kWh Air gross PDF retrieved"},
+    "registration.first_registration_date": {"value": null, "classification": "UNKNOWN", "repo_contract": {"tco_adapter": "unavailable"}, "note": "Scenario/user input only (D-04); never fabricated in static JSON"}
+  }
+}

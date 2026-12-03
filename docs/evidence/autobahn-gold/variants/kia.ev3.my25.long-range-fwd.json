@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "variant_id": "kia.ev3.my25.long-range-fwd",
+  "aliases": [
+    "kia.ev3.my25.long-range-rwd"
+  ],
+  "status": "current",
+  "identity": {
+    "make": "Kia",
+    "make_slug": "kia",
+    "model": "EV3",
+    "model_slug": "ev3",
+    "generation": "SV1",
+    "generation_slug": "sv1",
+    "variant_name": "Air Long Range FWD",
+    "variant_slug": "long-range-fwd",
+    "trim": "Air",
+    "model_year_from": 2025,
+    "model_year_to": null,
+    "body_style": "suv",
+    "doors": 5,
+    "seats": 5,
+    "powertrain": "bev",
+    "vehicle_class": "M1"
+  },
+  "performance": {
+    "power_w": 150000,
+    "electric_motor_continuous_power_w": 50000,
+    "torque_nm": 283,
+    "accel_0_100_s": 7.7,
+    "top_speed_kmh": 170,
+    "drive": "fwd"
+  },
+  "energy": {
+    "battery_usable_wh": null,
+    "battery_gross_wh": 81400,
+    "battery_chemistry": "Li-Ionen Polymer",
+    "voltage_architecture_v": 343,
+    "consumption_wh_km": {
+      "wltp_combined": 149,
+      "wltp_range_wh_km": [149, 162],
+      "real_world": null
+    },
+    "range_m": {
+      "wltp": 605000,
+      "wltp_range_m": [563000, 605000],
+      "real_world": null
+    }
+  },
+  "dimensions": {
+    "length_mm": 4300,
+    "width_mm": 1850,
+    "height_mm": 1560,
+    "wheelbase_mm": 2680,
+    "own_weight_kg": 1810,
+    "own_weight_range_kg": [1810, 2030],
+    "max_permissible_mass_kg": 2355,
+    "curb_mass_kg": 1810,
+    "cargo_l": 460,
+    "tow_braked_kg": 1000
+  },
+  "emissions": {
+    "co2_wltp_gpkm": 0,
+    "euro_class": null
+  },
+  "offers": [
+    {
+      "offer_id": "kia.ev3.my25.long-range-fwd@AT-Air-2026",
+      "country": "AT",
+      "currency": "EUR",
+      "trim": "Air",
+      "list_price_minor": 4274000,
+      "price_as_of": "2026-03-01",
+      "availability": "available_to_order",
+      "note": "Kia Austria EV3 MY27 pricelist EV3MY27/2701 p.4: AIR e-Motor Long Range 81.4 kWh FWD €42,740 incl. 20% VAT, 0% NoVA."
+    }
+  ],
+  "price_tier": "verified",
+  "vat_basis": "incl_vat",
+  "price_source_date": "2026-03-01",
+  "warranty": {
+    "vehicle_years": 7,
+    "vehicle_km": 150000,
+    "battery_years": 8,
+    "battery_km": 160000,
+    "battery_soh_threshold_pct": 70
+  },
+  "extensions": {
+    "evidence_package": "docs/evidence/autobahn-gold/kia.ev3.my25.long-range-fwd.evidence.json"
+  },
+  "provenance": {
+    "confidence": "official",
+    "reviewed_by": null,
+    "sources": [
+      {
+        "field_glob": "*",
+        "name": "Kia Austria EV3 Preisliste & Technische Daten (EV3MY27/2701, pp. 2, 4, 9, 10, 11)",
+        "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+        "retrieved": "2026-12-03T15:24:24Z",
+        "document_version": "März 2026 / Modelljahr 2027 (EV3MY27/2701)",
+        "effective_date": "2026-03-01",
+        "sha256": "f06b0fcd2256c27c5bf4b88421199f330f3ea96609f4c1be44d88a3619c43801",
+        "licence": "official-public-metadata-and-extracts",
+        "role": "primary_official",
+        "confidence": "official"
+      },
+      {
+        "field_glob": "energy.consumption_wh_km.wltp_combined",
+        "name": "Kia Deutschland EV3 Technische Daten (Air 150 kW 14.9 kWh/100km WLTP)",
+        "url": "https://www.kia.com/de/modelle/ev3/technische-daten/",
+        "retrieved": "2026-12-03T15:26:18Z",
+        "licence": "official-public-metadata-and-extracts",
+        "role": "primary_official",
+        "confidence": "official"
+      }
+    ]
+  }
+}
