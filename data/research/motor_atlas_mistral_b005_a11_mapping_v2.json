@@ -1,0 +1,441 @@
+{
+  "mapping_id": "motor_atlas_mistral_b005_a11_mapping_v2",
+  "version": "2.0.0",
+  "task": "MOTOR-ATLAS-MISTRAL-B005",
+  "created": "2026-12-03",
+  "supersedes": {
+    "mapping_id": "motor_atlas_mistral_b005_a11_mapping_v1",
+    "version": "1.0.0"
+  },
+  "base_semantics": {
+    "description": "Uebernimmt die durch GPT-Reviews (PR #234/#236/#237/#238) verbindlich gemachten A11-Semantikregeln aus motor_atlas_mistral_b001_a11_mapping_v3.json (3.0.0), b002_a11_mapping_v3.json (3.0.0), b003_a11_mapping_v2.json (2.0.0) und b004_a11_mapping_v1.json (1.0.0) und wendet sie ab dem ersten B005-Record an.",
+    "target_schema": "A11 research-intake (scripts/automotive_research_intake.py; jsonschema Draft-07, additionalProperties false; measures peak_power/curb_mass/length/price_minor; price_tier enum {verified,derived,approximate,approximate_cross_market,range,unavailable}; REVIEW_STATUSES={owner_reviewed,review_required,unverified}; dedup key make|model|generation|variant|model_year, Powertrain EXCLUDED per normalize_identity in scripts/catalog_quality.py)",
+    "licence_gate": "Die Lizenz-Begriffe der Citroen-Quellen (Stellantis-Marktdokumente, CITROEN DEUTSCHLAND GmbH bzw. CITROEN Oesterreich Ges.m.b.H.) matchen KEINEN Wert des A11-Lizenz-Enums {synthetic, cc_by_4_0, owner_curated}. Gemaess der in Mapping v3 (B001/B002), v2 (B003) und v1 (B004) verbindlich gemachten Regel verhindert eine nicht unterstuetzte Lizenz die schema-konforme A11-Konversion VOLLSTAENDIG. Alle 30 B005-Records bleiben ausserhalb des A11-Schemas (RESEARCH_ONLY, UNVERIFIED); kein Konversionsversuch, keine Lizenz-Erfindung.",
+    "no_stellantis_transfer": "Keine Uebertragung technischer Werte zwischen Peugeot, Citroen, Opel oder Fiat aufgrund geteilter Stellantis-Plattformen oder Engine-Badges; auch nicht zwischen Citroen-Modellen oder -Maerkten (z.B. C3-Aircross-E-Motor nicht aus C4 uebernommen; AT/DE-Systemleistung Hybrid 145 nicht normalisiert)."
+  },
+  "evidence_reporting_status": "AUTHOR_REPORTED_NOT_INDEPENDENTLY_VERIFIED",
+  "field_mapping": [
+    {
+      "research_field": "identity.make/model/generation",
+      "a11_target": "identity.make/model/generation",
+      "rule": "Direkt uebernommen. Generation (C3 'III (seit 2024)', C3 Aircross 'II (seit 2025)', C4 'III (seit 2020)', C5 Aircross 'II (seit 2025)') aus der Modellhistorie; keines der 6 Citroen-Dokumente weist eine Generationsbezeichnung aus -> in der A11-Sicht als Modellhistorie-Feld gekennzeichnet, nicht als Dokumentbeleg.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "identity.trim",
+      "a11_target": "identity.variant",
+      "rule": "Trim-Labels direkt aus den Preistabellen-Spaltenkoepfen (DE: YOU/TONIC/PLUS/COLLECTION/MAX/TEAM D/OUTDOOR, C5 zusaetzlich EMERAUDE/PRIME; AT: YOU/PLUS & SERVUS!/COLLECTION/MAX). Trim- und Marktunterschiede sind KEINE automatisch eigenen technischen Konfigurationen.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "identity.market",
+      "a11_target": "market observation",
+      "rule": "AT/DE-Marktbeobachtung; nicht modellimmanent. AT- und DE-Identitaeten bleiben getrennt; marktunabhaengige Identitaetsschluessel nur als CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE (siehe collision_report).",
+      "a11_value": "market_observation"
+    },
+    {
+      "research_field": "identity.model_year",
+      "a11_target": "identity.model_year",
+      "rule": "In keinem B005-Dokument ausgewiesen -> null; nur Dokumentstand (2026-09-24 / 2026-07-01 / 2026-10-06 / Juli 2026) als Beobachtungsdatum.",
+      "a11_value": "null"
+    },
+    {
+      "research_field": "identity.seats",
+      "a11_target": "identity.seats",
+      "rule": "AT C3/C3-Aircross-Techniktabellen dokumentieren 5- und 7-Sitzer-Konfigurationen; Records fuehren die 5-Sitzer-Basis (7-Sitzer-Paket WK83 585 EUR netto nur Turbo/Hybrid, C3 Aircross AT). DE-Dokumente weisen Sitzplatzanzahl im Extrakt nicht differenziert aus -> seats bei DE-Records nur wo dokumentiert.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "identity.order_code",
+      "a11_target": "identity.order_code",
+      "rule": "AT: LCDV-Codes je Zeile direkt dokumentiert (z.B. 1CSCA5EJLKC0A032). DE C5 Aircross: Bestellcode-Fragmente je Preisspalte (...HJH7C0/NQ97C0/HFAFC0/NZDFC0...). DE C3/C3 Aircross/C4: keine je-Trim-Codes im Extrakt -> null.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "powertrain.combustion_engine.power_*",
+      "a11_target": "measures.peak_power (ICE-Anteil, konditional)",
+      "rule": "Dokumentierte Nennleistung des Verbrenners (z.B. C3 Turbo 100: 74 kW (101 PS) bei 5.500/min, 205 Nm bei 1.750/min; C4/C5 Hybrid 145: 100 kW (136 PS)) wird als Komponente gefuehrt; A11-Zuordnung nur ueber conditional_peak_power_table.",
+      "a11_value": "component_power"
+    },
+    {
+      "research_field": "powertrain.system_power_*",
+      "a11_target": "measures.peak_power (konditional)",
+      "rule": "NUR direkt dokumentierte Systemleistung ('Systemleistung', 'Systemleistung max.', 'Systemleistung in kW (PS)') wird als Systemleistung gefuehrt: C3/C4 Hybrid 110 = 81 kW (110 PS), C3 Aircross/C4/C5 Hybrid 145 = 107 kW (145 PS) DE bzw. 106 kW (145 PS) AT. NIE Addition von Verbrenner- und E-Motorleistung. PHEV 225: mehrdeutig -> null (Konflikt B005-CONFLICT-C5AX-PHEV225-SYSTEMPOWER). BEV: dokumentierte Maximalleistung als Systemleistung (A11-Vorgehen), 30-Minuten-Dauerleistung separat.",
+      "a11_value": "documented_system_power_only"
+    },
+    {
+      "research_field": "powertrain.electric_motor.power_*",
+      "a11_target": "kein eigenes A11-Feld (Komponentenbeleg)",
+      "rule": "E-Motor-Komponenten (z.B. C4 Hybrid: 15,6 kW (21 PS) bei 4.264/min, 51 Nm, 30-Minuten 6,3 kW (8,6 PS); e-C3: 83 kW (113 PS) max, 30-Minuten 53 kW (72 PS)) bleiben Feldbelege; C3 Aircross Hybrid 145: E-Motor im Extrakt nicht ausgewiesen -> null, KEINE Uebertragung aus C4 (Stellantis-Plattform-Gleichheit ist kein Transfergrund).",
+      "a11_value": "component_power"
+    },
+    {
+      "research_field": "powertrain.system_power_ps (AT-Belege ohne kW)",
+      "a11_target": "measures.peak_power (konditional)",
+      "rule": "AT-Preisspalten zeigen '81/110' bzw. '106/145' (Systemleistung) und '83/113' (Elektro); kW/PS-Paare je Markt wie dokumentiert uebernommen; Preisspalte '73/100' vs. Technik-Tabelle '74 (101)' (AT C3 Turbo) als Konflikt B005-CONFLICT-C3-AT-TURBO-RATING dokumentiert.",
+      "a11_value": "documented_pair_only"
+    },
+    {
+      "research_field": "powertrain.battery_kWh/battery_usable_kwh/battery_gross_kwh",
+      "a11_target": "battery capacity (konditional)",
+      "rule": "Basis wie im Dokument ausgewiesen, keine Umrechnung: BEV 'netto (brutto)' -> usable+gross getrennt (29,3/30,3; 43,8/44,2; 52,8/54; 46,3/50; 51/54; 17,8/21,5; 73/78; 97/104). HEV DE '0,43 netto (0,88 brutto) kWh' -> beide. AT-HEV '0,89 kWh' OHNE Basis -> nur battery_kWh, usable/gross null. DE C3 Hybrid 110: Kapazitaet im Extrakt nicht erfasst -> null (keine Uebertragung).",
+      "a11_value": "documented_basis_only"
+    },
+    {
+      "research_field": "powertrain.charging.ac_onboard_kw",
+      "a11_target": "charging (AC)",
+      "rule": "Dokumentierte OBC-Leistung (BEV 7,4 kW 1-ph Serie bzw. 11 kW 3-ph Serie je Range/Modell; PHEV 225: 3,7 kW Serie, 7,4 kW Option LZ02). AC-Ladedauern mit Zyklusfenster wie dokumentiert; C3-Aircross-DE-Fensterkonflikt (20-100 % vs. 20-80 %) als B005-CONFLICT-C3AX-AC-CYCLE gefuehrt.",
+      "a11_value": "documented"
+    },
+    {
+      "research_field": "powertrain.charging.dc_max_kw",
+      "a11_target": "charging (DC)",
+      "rule": "Dokumentierte DC-Leistung (e-C3 Urban 30 kW nur Option 4301; e-C3 Standard/e-C3 Aircross/e-C4 100 kW; C5 Aircross BEV 'bis 160 kW'; PHEV/HEV: kein DC -> null).",
+      "a11_value": "documented_or_null"
+    },
+    {
+      "research_field": "powertrain.transmission/gears/drivetrain",
+      "a11_target": "powertrain.transmission/drivetrain",
+      "rule": "Dokumentierte Getriebebezeichnungen (6-Gang Manuell; 6-Gang-Doppelkupplung / e-DCS6; Automatik-Elektroantrieb fester Uebersetzung; PHEV 225 nur 'Automatik' -> Variante null) und Vorderradantrieb (FWD) je Record.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "wltp.consumption_*",
+      "a11_target": "consumption",
+      "rule": "Bereiche als Strings in Dokumentnotation ('5,5-5,6'), Punktwerte numerisch; PHEV 225: gewichtete Werte 2,5-2,6 l UND 14,3-14,5 kWh/100km getrennt gefuehrt; keine Mittelung.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "wltp.co2_combined_g_km(_range)",
+      "a11_target": "co2",
+      "rule": "Punktwerte (114/120) bzw. Bereiche ('125-127'); AT-Preisspalten-CO2 als Zeilenbeleg in wltp_note erhalten.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "wltp.co2_class",
+      "a11_target": "co2_class",
+      "rule": "Dokumentierte Klassen (A/D/C/E/B); C3 Aircross DE 'D - E' zeilenuebergreifend -> als 'D-E' ohne Trim-Differenzierung uebernommen; AT-Dokumente weisen keine Klasse aus -> null.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "wltp.range_km",
+      "a11_target": "electric_range",
+      "rule": "BEV-Bereiche als Strings ('310-322'); AT 'bis zu'-Werte als dokumentierte Maxima (212/326/400) mit Qualifier in wltp_note; PHEV: EAER 80-81 km als range_km gekennzeichnet; C3 Urban DE innerstaedtisch nicht ausgewiesen.",
+      "a11_value": "documented_max_or_range"
+    },
+    {
+      "research_field": "mass_measurements.curb_weight_kg",
+      "a11_target": "measures.curb_mass (konditional)",
+      "rule": "Punktwerte mit Dokumentbegriff (AT: 'Leergewicht', C3 AT mit '75 kg Fahrer'; 5-/7-Sitzer getrennt dokumentiert -> 5-Sitzer gefuehrt, Spanne im measurement_note). Min-Max-Spannen (DE: 1.403-1.475, 1.646-1.715, 1.629-1.772 kg) -> curb_weight_kg null + measurement_note; DE C3 gesamt: Abschnitt trunciert -> null + missing_fields. KEINE Uebertragung zwischen Modellen.",
+      "a11_value": "point_or_null_with_note"
+    },
+    {
+      "research_field": "mass_measurements.gross_vehicle_weight_kg",
+      "a11_target": "zGM (Beobachtungsfeld)",
+      "rule": "Dokumentierte zGM-Punktwerte (1.620/1.750/1.810/1.910; 2.030/2.070; 1.805; 2.100 kg); Zuladung teils als Bereich -> null + measurement_note.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "pricing.value_eur (DE)",
+      "a11_target": "price observation (minor units)",
+      "rule": "UVP inkl. 19% MwSt. je Trim-Spalte = exakter Listenpreis (is_exact_price true, is_starting_price false); price_date = Dokumentstand (2026-09-24/2026-07-01/2026-10-06); Ueberfuehrungskosten nicht als Betrag ausgewiesen -> im Preisnotiz vermerkt.",
+      "a11_value": "exact_list_price"
+    },
+    {
+      "research_field": "pricing.value_eur (AT BEV)",
+      "a11_target": "price observation (minor units)",
+      "rule": "Bruttopreis (inkl. NoVA 0% und 20% USt); Nettopreis als zweiter dokumentierter Wert; Paarbildung NUR bei NoVA-0-Zeilen behauptet und arithmetisch verifiziert (netto x 1,2 = brutto, Toleranz 0,5 EUR): 19.075,00->22.890; 21.466,67->25.760; 29.033,33->34.840. price_date null (Dokument nur 'Stand Juli 2026').",
+      "a11_value": "verified_pair_nova0"
+    },
+    {
+      "research_field": "pricing.value_eur (AT Verbrenner/Hybrid)",
+      "a11_target": "price observation (minor units)",
+      "rule": "Bruttopreis inkl. NoVA (7%/5%/9%/6%) und 20% USt; KEINE Paarbildung behauptet (NoVA-Formel im Dokument nicht vollstaendig reproduzierbar); Nettopreis und NoVA-% im price_note erhalten.",
+      "a11_value": "brutto_only_no_pairing"
+    },
+    {
+      "research_field": "pricing.future_price",
+      "a11_target": "future price observations",
+      "rule": "Keine zukunftsbezogenen Preisangaben in den B005-Dokumenten -> future_price [] in allen 30 Records.",
+      "a11_value": "empty"
+    },
+    {
+      "research_field": "maintenance_intervals",
+      "a11_target": "maintenance",
+      "rule": "Keine Wartungsintervalle in den 6 Citroen-Dokumenten ausgewiesen -> null in allen Records (keine Uebertragung aus Peugeot-B004).",
+      "a11_value": "null"
+    },
+    {
+      "research_field": "production_status",
+      "a11_target": "listed_at_document_date / verified_production_status",
+      "rule": "SEPARATION (GPT Finding 4, B005-CORR-01): 'current' bedeutet ausschliesslich 'im Marktdokument (Datenstand X) gelistet' -> listed_at_document_date (Datenstand je Quelle, AT monatsgenau '2026-07', DE tagengenau). verified_production_status ist null/UNKNOWN; keine Produktionsstatus-Behauptung. Kein 'current_listed' mehr als Produktionsstatus.",
+      "a11_value": "listed_at_document_date_only; verified_production_status UNKNOWN"
+    }
+  ],
+  "conditional_peak_power_table": [
+    {
+      "powertrain_class": "ICE (kein Elektrifizierungsausweis)",
+      "rule": "dokumentierte Verbrennerleistung als peak/system",
+      "examples": [
+        "C3/C3 Aircross Turbo 100: 74 kW (101 PS) (AT C3: Preisspalte 73/100 -> Konflikt)"
+      ]
+    },
+    {
+      "powertrain_class": "HEV 48 V (Hybrid 110)",
+      "rule": "direkt dokumentierte Systemleistung; nie Addition",
+      "examples": [
+        "DE C3/C4 Hybrid 110: 81 kW (110 PS)",
+        "AT C3 Hybrid 110: 81 (110)/5.500 (direkt dokumentiert)"
+      ]
+    },
+    {
+      "powertrain_class": "HEV 48 V (Hybrid 145)",
+      "rule": "direkt dokumentierte Systemleistung je Markt; keine Normalisierung der AT/DE-Abweichung",
+      "examples": [
+        "DE C3 Aircross/C4/C5 Aircross: 107 kW (145 PS)",
+        "AT C3 Aircross: 106 kW (145 PS) -> Konflikt B005-CONFLICT-C3AX-AT-DE-HYBRID-145"
+      ]
+    },
+    {
+      "powertrain_class": "PHEV",
+      "rule": "direkt dokumentierte Systemleistung; wenn mehrdeutig -> null (keine Addition, keine Uebertragung)",
+      "examples": [
+        "C5 Aircross Plug-In-Hybrid 225: '157 (213)' und '166 (226) Systemleistung' benachbart -> system_power null + Konflikt"
+      ]
+    },
+    {
+      "powertrain_class": "BEV single motor",
+      "rule": "dokumentierte Maximalleistung als Systemleistung (A11-Vorgehen); 30-Minuten-Dauerleistung separat als continuous erfasst",
+      "examples": [
+        "e-C3 113 Urban/Standard: 83 kW (113 PS) max / 53 kW (72 PS) 30-min",
+        "e-C4 136/156: 100/115 kW max, 57/62 kW 30-min",
+        "C5 Aircross e-210/e-230: 157/170 kW max, 104/105 kW 30-min"
+      ]
+    }
+  ],
+  "collision_report": {
+    "note": "Gemaess Review-Regel (Runden 2/3) werden marktuebergreifende Identitaetsverknuepfungen als KANDIDATEN gefuehrt, bis sie durch Bestellcode-/Dokumentbelege verifiziert sind. Dedup-Schluessel im Research-JSON ist market|model|generation|trim|powertrain_name (mit Markt); der A11-Dedup-Schluessel (make|model|generation|variant|model_year, ohne Powertrain) wuerde die folgenden Paare zusammenfallen lassen.",
+    "groups": [
+      {
+        "group_id": "B005-COLL-01",
+        "market_independent_key": "Citroen|C3|III (seit 2024)|YOU|Turbo 100",
+        "record_ids": [
+          "citroen-c3-de-turbo-100-you",
+          "citroen-c3-at-turbo-100-you"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "AT-Record mit LCDV 1CSCA5EJLKC0A032, DE-Record ohne je-Trim-Code im Extrakt. Technische Abweichungen (AT Euro6d-ISC-FCM vs. DE Euro 6e-bis; AT 160 km/h vs. DE nicht ausgewiesen; AT/DE-Leistungsangaben-Konflikt 73/100 vs. 74(101)) sprechen gegen eine Zusammenfuehrung; keine Aequivalenz behauptet."
+      },
+      {
+        "group_id": "B005-COLL-02",
+        "market_independent_key": "Citroen|C3|III (seit 2024)|YOU|Elektro 113 Standard Range",
+        "record_ids": [
+          "citroen-c3-de-electromotor-113-standard-you",
+          "citroen-c3-at-electromotor-113-standard-you"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "AT-Record mit LCDV 1CSCA5EZFFC0A032, DE-Record ohne je-Trim-Code. Abweichungen je Markt dokumentiert (AT Drehmoment 124 Nm vs. DE 125 Nm; AT Reichweite 'bis zu 326 km' vs. DE 310-322 km; AT Verbrauch 16,5-17,2 vs. DE 16,7-17,3 kWh/100km) -> je-Markt-Werte bleiben getrennt; keine Aequivalenz behauptet."
+      },
+      {
+        "group_id": "B005-COLL-03",
+        "market_independent_key": "Citroen|C3 Aircross|II (seit 2025)|YOU|Turbo 100",
+        "record_ids": [
+          "citroen-c3-aircross-de-turbo-100-you",
+          "citroen-c3-aircross-at-turbo-100-you"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "AT-Record mit LCDV 1CSJSUEJLKC0A032, DE-Record ohne je-Trim-Code. Abweichungen (AT CO2-Basis 134-135 vs. DE 134-139; AT Leergewicht 1.346 kg vs. DE nicht erfasst; AT 179 km/h/12,5 s vs. DE nicht ausgewiesen) -> keine Aequivalenz behauptet."
+      }
+    ]
+  },
+  "source_rights_assessment": {
+    "sources": [
+      {
+        "source_id": "DE-C3-PL",
+        "url": "https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/09-26/Preisliste_C3_24-09-2026.pdf",
+        "document_date": "2026-09-24",
+        "publisher": "CITROEN DEUTSCHLAND GmbH (citroen.de)",
+        "rights": "(c) CITROEN (citroen.de bzw. citroen.at) / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY)."
+      },
+      {
+        "source_id": "DE-C3AX-PL",
+        "url": "https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/10-26/Preisliste_C3-Aircross_24.0926.pdf",
+        "document_date": "2026-09-24",
+        "publisher": "CITROEN DEUTSCHLAND GmbH (citroen.de)",
+        "rights": "(c) CITROEN (citroen.de bzw. citroen.at) / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY)."
+      },
+      {
+        "source_id": "DE-C4-PL",
+        "url": "https://business.citroen.de/content/dam/citroen/germany/b2c/pricelists/07-26/Kundenpreisliste_C4_01.07.2026.pdf",
+        "document_date": "2026-07-01",
+        "publisher": "CITROEN DEUTSCHLAND GmbH (citroen.de)",
+        "rights": "(c) CITROEN (citroen.de bzw. citroen.at) / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY)."
+      },
+      {
+        "source_id": "DE-C5AX-PL",
+        "url": "https://business.citroen.de/content/dam/citroen/germany/b2c/pricelists/10-26/Preisliste_C5_Aircross_06-10-2026-V2.pdf",
+        "document_date": "2026-10-06",
+        "publisher": "CITROEN DEUTSCHLAND GmbH (citroen.de)",
+        "rights": "(c) CITROEN (citroen.de bzw. citroen.at) / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY)."
+      },
+      {
+        "source_id": "AT-C3-PB",
+        "url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/08-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+        "document_date": "2026-07",
+        "publisher": "CITROEN Oesterreich Ges.m.b.H. (citroen.at)",
+        "rights": "(c) CITROEN (citroen.de bzw. citroen.at) / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY)."
+      },
+      {
+        "source_id": "AT-C3AX-PB",
+        "url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/07-26/NEUER_C3_AIRCROSS_Produktblatt_2026_07-2.pdf",
+        "document_date": "2026-07",
+        "publisher": "CITROEN Oesterreich Ges.m.b.H. (citroen.at)",
+        "rights": "(c) CITROEN (citroen.de bzw. citroen.at) / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY)."
+      }
+    ]
+  },
+  "missing_field_report": [
+    {
+      "topic": "C4 X / e-C4 X",
+      "detail": "Quell-URLs identifiziert, aber aus Kontextbudget-Gruenden nicht abgerufen; keine Records ohne Dokumentbeleg erstellt. C4 X/e-C4 X in B005 NICHT abgedeckt.",
+      "records_created": 0
+    },
+    {
+      "topic": "AT C4/C4 X, AT C5 Aircross",
+      "detail": "Nicht abgerufen (Kontextbudget-Entscheidung); Modellfamilien durch DE-Dokumente abgedeckt; nur C3/C3 Aircross mit AT-Belegen.",
+      "records_created": 0
+    },
+    {
+      "topic": "Diesel-Konfigurationen",
+      "detail": "Kein Diesel-Aggregat in den 6 abgerufenen Citroen-Dokumenten belegt -> keine Diesel-Records.",
+      "records_created": 0
+    },
+    {
+      "topic": "DE C3 / e-C3 Massen",
+      "detail": "Leergewicht-/ABMESSUNGEN-Abschnitt der DE-C3-Preisliste im PDF-Extrakt abgeschnitten (Truncation) -> alle mass_measurements der 8 DE-C3-Records null + missing_fields; keine Uebertragung aus C3 Aircross/C4.",
+      "records_created": null
+    },
+    {
+      "topic": "C3 Aircross Hybrid 145 E-Motor-Komponenten (DE)",
+      "detail": "E-Motor-Komponentenleistung im DE-Extrakt nicht ausgewiesen -> electric_motor null; KEINE Uebertragung aus DE C4 (15,6 kW/21 PS) trotz gleicher Badge-Familie.",
+      "records_created": null
+    },
+    {
+      "topic": "DE C3 Hybrid 110 Batteriekapazitaet",
+      "detail": "Im DE-C3-Extrakt nicht erfasst -> null; keine Uebertragung aus C4/C3 Aircross (0,43 netto) oder AT (0,89 kWh).",
+      "records_created": null
+    },
+    {
+      "topic": "C5 Aircross PHEV 225 Systemleistung",
+      "detail": "'157 (213)' und '166 (226) Systemleistung' im Extrakt benachbart/mehrdeutig -> system_power null + Konflikt B005-CONFLICT-C5AX-PHEV225-SYSTEMPOWER.",
+      "records_created": null
+    },
+    {
+      "topic": "C5 Aircross BEV-Zeilen-Attribution",
+      "detail": "Zuordnung Row3/Row4 zu e-210 Komfort/e-230 Long nur per Analogie zu C4 ableitbar -> Konflikt B005-CONFLICT-C5AX-BEV-ROWATTR in beiden BEV-Records.",
+      "records_created": null
+    },
+    {
+      "topic": "AT CO2-Klassen",
+      "detail": "AT-Dokumente weisen keine CO2-Klassen aus -> wltp.co2_class null in allen 7 AT-Records.",
+      "records_created": null
+    },
+    {
+      "topic": "C3 Aircross AC-Zyklusfenster (DE)",
+      "detail": "Preisseite 20-100 % vs. Technikseite 20-80 % -> Konflikt B005-CONFLICT-C3AX-AC-CYCLE auf beiden DE-BEV-Aircross-Records.",
+      "records_created": null
+    }
+  ],
+  "coverage_and_omissions": {
+    "records": 30,
+    "by_market": {
+      "DE": 23,
+      "AT": 7
+    },
+    "by_model": {
+      "C3": 12,
+      "C3 Aircross": 7,
+      "C4": 6,
+      "C5 Aircross": 5
+    },
+    "by_powertrain_class": {
+      "BEV": 14,
+      "HEV_48V": 8,
+      "ICE_petrol": 7,
+      "PHEV": 1
+    },
+    "models_not_covered": [
+      "C4 X",
+      "e-C4 X (URLs identifiziert, nicht abgerufen)",
+      "AT C4/C4 X/C5 Aircross (nicht abgerufen)"
+    ],
+    "price_observations": "DE: Dokumentstaende 2026-09-24 (C3/C3 Aircross), 2026-07-01 (C4), 2026-10-06 (C5 Aircross); AT: nur 'Stand Juli 2026' -> price_date null."
+  },
+  "review_context": {
+    "kimi_reference": {
+      "external_issue": "FareGraph/nexus issue #74",
+      "carautopsy_issue": null,
+      "status": "OPEN",
+      "note": "Externer KI-Verweis bleibt dem FareGraph/nexus-Repo zugeordnet; kein Zugriff auf restriktives Material, keine Uebertragung, keine CarAutopsy-Issue-Referenz erfunden."
+    },
+    "carries_forward": [
+      "B001-C06 remains OPEN (DE Sandero Stepway Hybrid 155 Extreme price null)",
+      "B003 DE R5 'Techno' trim remains INFERRED CANDIDATE",
+      "B004-COLL-01/02 remain CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+      "B005-COLL-01/02/03 neu als CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE"
+    ],
+    "raw_file_integrity": "Research-JSON ist eine neue, unabhaengige B005-Datei; keine raw files frueherer Batches veraendert."
+  },
+  "validation_results": {
+    "record_count": 30,
+    "max_allowed": 100,
+    "json_bytes": null,
+    "sha256": "14507f0262a0d733f48d47bf28e9fd04f0963bf7e1a99a2faaa0430ebf7057f0",
+    "unique_record_ids": true,
+    "unique_dedup_keys": true,
+    "cross_batch_overlap": "NONE (Identitaetsschluessel gegen B001/B002/B003/B004 via git show geprueft, 2026-12-03; 83 Prior-Records, 0 Citroen-Treffer)",
+    "catalog_overlap": "NONE (kein Citroen-Eintrag in catalog/variants/, geprueft 2026-12-03)",
+    "statuses": [
+      "UNVERIFIED"
+    ],
+    "all_records_research_only": true,
+    "at_bev_price_pair_verification": "3 von 3 AT-BEV-Record-Preispaaren bestehen netto x 1,2 = brutto (Toleranz 0,5 EUR): 19.075,00->22.890; 21.466,67->25.760; 29.033,33->34.840 (weitere NoVA-0-Zeilen der Dokumente ohne Record nicht einzeln geprueft)",
+    "intake_script_parity": "scripts/automotive_research_intake.py --check bricht fuer B005 UND B004 identisch ab (Lizenz-Gate: Stellantis-Begriffe matchen kein A11-Lizenz-Enum; Raw-Research-Format ist nicht intake-konvertibel)",
+    "correction_addendum_sha256": "bf8a5a903f62d2a6581a96fe54379ffc2f604ec86e6bf67eb16e01643369a1a2",
+    "correction_addendum": "motor_atlas_mistral_b005_correction_addendum_20261203.json",
+    "uniqueness_after_overlay": {
+      "unique_record_ids": true,
+      "unique_dedup_keys": true
+    },
+    "conflict_reference_check": {
+      "all_resolve": true,
+      "unresolved": []
+    },
+    "mapping_version_note": "v2 supersedes v1; v1 bleibt als historisches Artefakt unveraendert."
+  },
+  "corrections_applied": [
+    "B005-CORR-01: production_status getrennt in listed_at_document_date (Datenstand je Quelle) vs. verified_production_status=null/UNKNOWN; 'current_listed' als Produktionsstatus zurückgezogen",
+    "B005-CORR-02: field_provenance um page_column_binding erweitert; UNKNOWN wo nicht rekonstruierbar (AT-Bindings weitgehend UNKNOWN); section-level-Bindings unveraendert",
+    "B005-CORR-03: B005-COLL-01/02/03 Referenzintegritaet programmatisch geprueft; alle Record-IDs aufloesbar",
+    "B005-CORR-04: 30-Minuten-Paare B005 arithmetisch konsistent verifiziert (e-C3 53 kW (72 PS) korrekt); kein Frontera-analoger Konflikt, keine Uebertragung aus B006",
+    "B005-CORR-05: downstream_integration_blockers B005-BLOCK-01..03 (licence_gate, parser_incompatibility, field_length_gate); Groessengate PASS (254.559 B < 256 KiB); keine Limit-/Adapter-Aenderung"
+  ],
+  "downstream_integration_blockers": [
+    {
+      "blocker_id": "B005-BLOCK-01",
+      "gate": "licence_gate",
+      "detail": "Citroen/Stellantis-Lizenzbedingungen passen zu keiner A11-Lizenzkategorie; Katalogkonversion blockiert bis Rechteklärung."
+    },
+    {
+      "blocker_id": "B005-BLOCK-02",
+      "gate": "parser_incompatibility",
+      "detail": "A11-Intake bricht mit AttributeError ('str' object has no attribute 'get') an Research-Record-Struktur ab."
+    },
+    {
+      "blocker_id": "B005-BLOCK-03",
+      "gate": "field_length_gate",
+      "detail": "MAX_TEXT_LENGTH=256 in scripts/automotive_research_intake.py (Zeile 34) kleiner als mehrere belegte Feldtexte."
+    }
+  ],
+  "provenance_binding_policy": "Feld-Provenance behaelt section-level-Bindings der Raw-Daten bei; page_column_binding wird als Overlay ergaenzt und ist UNKNOWN, wo Seiten/Spalten nicht rekonstruierbar sind (AT-Produktbuecher, DE-PDF-Layouts). UNKNOWN bleibt explizit erhalten; keine erschlossenen Bindings."
+}
