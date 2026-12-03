@@ -59,7 +59,7 @@
             "binding": "DE-DUSTER-PL (Stand 02.11.2026), column Hybrid 155: Benzin 80 (109) @5.300-5.750, Elektro 36 (49), Systemleistung 116 (158). B001 value 116 kW / 158 PS is directly documented for this exact model, market and document.",
             "evidence": {
               "source_id": "DE-DUSTER-PL",
-              "url": "https://cdn.group.renault.com/dac/de/downloadcenter/pdf-dacia-duster-iii/Dacia_Duster_III_Preisliste.pdf.asset.pdf/cb0541121a.pdf",
+              "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/dacia-duster-iii/Dacia_Duster_III_Preisliste.pdf.asset.pdf/cb0541121a.pdf",
               "section": "Technische Daten, rows Benzin / Elektro / Systemleistung",
               "document_date": "2026-11-02",
               "retrieved_at": "2026-12-03"
@@ -70,7 +70,7 @@
             "binding": "DE-JOGGER-PL (gueltig ab 02.11.2026), column Hybrid 155: Benzin 80 (109) @5.300-5.750, Elektro 36 (49), Systemleistung 116 (158), Drehmoment 172 @3.000-4.000 (E-Motor 205), Full Hybrid 280 V. B001 value 116 kW / 158 PS is directly documented for this exact model, market and document.",
             "evidence": {
               "source_id": "DE-JOGGER-PL",
-              "url": "https://cdn.group.renault.com/dac/de/downloadcenter/pdf-jogger/Dacia_Jogger_Preisliste.pdf.asset.pdf/edabd370c7.pdf",
+              "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/pdf-jogger/Dacia_Jogger_Preisliste.pdf.asset.pdf/edabd370c7.pdf",
               "section": "Technische Daten, rows Benzin / Elektro / Systemleistung (Spalte Hybrid 155)",
               "document_date": "2026-11-02",
               "retrieved_at": "2026-12-03"
@@ -81,7 +81,7 @@
             "binding": "DE-SANDERO-STEPWAY-PL (Stand 02.11.2026), column Hybrid 155: Benzin 80 (109) @5.300-5.750, Elektro 36 (49), Systemleistung 116 (158). B001 value 116 kW / 158 PS is directly documented for this exact model, market and document.",
             "evidence": {
               "source_id": "DE-SANDERO-STEPWAY-PL",
-              "url": "https://cdn.group.renault.com/dac/de/downloadcenter/pdf-sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
+              "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
               "section": "Technische Daten, rows Benzin / Elektro / Systemleistung (Spalte Hybrid 155)",
               "document_date": "2026-11-02",
               "retrieved_at": "2026-12-03"
@@ -188,7 +188,7 @@
       "classification_change": "C06 resolution claim reclassified from (incorrectly) resolved to OPEN with retraction note.",
       "evidence": {
         "source_id": "DE-SANDERO-STEPWAY-PL",
-        "url": "https://cdn.group.renault.com/dac/de/downloadcenter/pdf-sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
+        "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
         "section": "Technische Daten, rows Benzin / Elektro / Systemleistung (Spalte Hybrid 155)",
         "document_date": "2026-11-02",
         "retrieved_at": "2026-12-03"
