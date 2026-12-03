@@ -2,13 +2,15 @@
 
 **Work Order:** `CarAutopsy/carautopsy#212` (`A26`)  
 **Normalizer:** `scripts/motor_atlas_normalizer.py`  
-**Mode:** Offline normalization over synthetic fixtures only (`network_calls = 0`, `catalog_writes = 0`, `can_promote = False`).
+**Contract Version:** `1.1`  
+**Mode:** Offline normalization over synthetic shape-faithful fixtures only (`network_calls = 0`, `catalog_writes = 0`, `can_promote = False`).
 
-## Contract Overview (`motor-atlas-common-observation`, v1.0)
+## Contract Overview (`motor-atlas-common-observation`, v1.1)
 
-Maps both **Mistral** (`identity`, `powertrain`, `mass_measurements`, `wltp`, `pricing`, `provenance.field_provenance`, `conflicts`, `missing_fields`) and **Qwen** (`research_agent: "qwen"`, `vehicle`, `specs`, `price`, `source`, `rights`, `field_provenance`) outputs into a single deterministic schema while preserving:
+Maps both **Mistral** (`identity`, `powertrain`, `mass_measurements`, `wltp`, `pricing`, `provenance`, `conflicts`, `missing_fields`) and actual **Qwen** (`manufacturer`, `model_family`, `generation`, `trim`, `market`, `powertrain`, `price`, `provenance`, `conflicts`, `unresolved_fields`) research payloads into one canonical observation contract while preserving:
 
-1. **Verbatim Raw Payload:** Complete unmutated input record under `raw_payload` paired with canonical `raw_payload_sha256`.
-2. **Field-Level Provenance:** Section/field citations (`field_provenance` + `sources`).
-3. **Market & Statutory Isolation:** Explicit 2-letter `market` (`AT`, `DE`, ...) and `own_weight_kg: null` so foreign curb weights never enter as Austrian statutory *Eigengewicht*.
-4. **Temporal & Rights Metadata:** Explicit `dates` (`retrieved_at`, `price_date`, `document_dates`) and `rights` (`redistribution_allowed: false`, `rights_status`, `license_terms`). Self-attested `"confidence_tier": "official"` is recorded only as `declared_confidence_ignored` while `VERIFIED_RETRIEVAL_AVAILABLE` is `False`.
+1. **Separated Power Metrics (`observations.power`):** Keeps `system_power_kw`, `ice_power_kw`, `electric_motor_power_kw`, `peak_power_kw`, and `continuous_power_30min_kw` strictly distinct — never conflating component power with system power or peak with UNECE R85 30-minute continuous power.
+2. **Exact vs Starting Prices & Uncertainty (`observations.price`):** Separates `price_class` (`EXACT`, `STARTING_FROM`, `UNKNOWN`), never defaults missing `currency` or `vat_status` (marks `"UNKNOWN"`), and only populates `list_price_minor` when `price_class == "EXACT"` and currency is explicitly known.
+3. **Mass Definitions (`observations.masses`):** Records explicit `curb_mass_basis` (`eu_mass_in_running_order`, `din_unladen`, `UNKNOWN`) and holds `at_eigengewicht_kg` / `own_weight_kg` at `null`.
+4. **Separated Integrity Digests:** Distinguishes original input byte digest (`artifact_raw_sha256` from bounded file reads) from normalized per-record digest (`canonical_record_sha256`).
+5. **Field-Level Source Bindings & Unresolved Fields:** Preserves `field_provenance`, `sources`, `conflicts`, and `unresolved_fields`; self-attested `confidence_tier` never unlocks promotion while `VERIFIED_RETRIEVAL_AVAILABLE` is `False`.

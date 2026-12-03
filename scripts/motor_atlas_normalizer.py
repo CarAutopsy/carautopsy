@@ -25,11 +25,12 @@ for _path in (str(SCRIPTS), str(ROOT)):
 
 import catalog_quality  # noqa: E402
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 CONTRACT_NAME = "motor-atlas-common-observation"
 MAX_FILE_BYTES = 20 * 1024 * 1024
 MAX_RECORDS = 10_000
 _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
 
 _POWERTRAIN_MAP = {
     "bev": "bev",
@@ -40,6 +41,8 @@ _POWERTRAIN_MAP = {
     "hev": "hev",
     "full hybrid": "hev",
     "vollhybrid": "hev",
+    "mhev": "mhev",
+    "mild hybrid": "mhev",
     "hybrid": "hev",
     "diesel": "ice_diesel",
     "ice_diesel": "ice_diesel",
@@ -47,6 +50,9 @@ _POWERTRAIN_MAP = {
     "benzin": "ice_petrol",
     "ice_petrol": "ice_petrol",
 }
+
+_EXACT_PRICE_TYPES = frozenset({"exact", "exact_trim", "trim_list", "list_price", "fixed"})
+_STARTING_PRICE_TYPES = frozenset({"starting_from", "from", "ab", "starting", "base_from", "starting_price"})
 
 
 class MotorAtlasNormalizerError(ValueError):
@@ -135,17 +141,100 @@ def _norm_powertrain(*tokens: Any) -> str:
     raise MotorAtlasNormalizerError("Unsupported or missing powertrain classification")
 
 
+def _extract_price_block(raw_price: dict[str, Any], *, date_key: str) -> dict[str, Any]:
+    minor: int | None = None
+    if isinstance(raw_price.get("amount_minor"), int) and not isinstance(raw_price.get("amount_minor"), bool):
+        minor = int(raw_price["amount_minor"])
+    elif isinstance(raw_price.get("list_price_minor"), int) and not isinstance(raw_price.get("list_price_minor"), bool):
+        minor = int(raw_price["list_price_minor"])
+    else:
+        for candidate in ("amount", "value_eur", "amount_eur", "gross_eur", "price_eur"):
+            val = _finite_float(raw_price.get(candidate), f"price.{candidate}")
+            if val is not None:
+                minor = int(round(val * 100))
+                break
+    if minor is not None and minor < 0:
+        raise MotorAtlasNormalizerError("Negative price minor value")
+
+    raw_cur = _norm(raw_price.get("currency")).upper()
+    currency = raw_cur if _CURRENCY_RE.match(raw_cur) else "UNKNOWN"
+
+    raw_vat = _norm(raw_price.get("vat_status") or raw_price.get("vat_basis"))
+    if raw_vat:
+        vat_status = raw_vat
+    elif raw_price.get("vat_included") is True:
+        vat_status = "incl_vat"
+    elif raw_price.get("vat_included") is False:
+        vat_status = "excl_vat"
+    else:
+        vat_status = "UNKNOWN"
+
+    ptype = _norm(raw_price.get("price_class") or raw_price.get("price_type") or raw_price.get("pricing_basis")).lower()
+    if raw_price.get("is_starting_price") is True or ptype in _STARTING_PRICE_TYPES:
+        price_class = "STARTING_FROM"
+    elif ptype in _EXACT_PRICE_TYPES or raw_price.get("is_starting_price") is False:
+        price_class = "EXACT"
+    else:
+        price_class = "UNKNOWN"
+
+    list_price_minor = minor if (minor is not None and price_class == "EXACT" and currency != "UNKNOWN") else None
+    starting_price_minor = minor if (minor is not None and price_class == "STARTING_FROM" and currency != "UNKNOWN") else None
+    price_date = _norm(raw_price.get(date_key) or raw_price.get("price_date") or raw_price.get("price_as_of")) or None
+
+    return {
+        "price": {
+            "amount_minor": minor,
+            "price_class": price_class,
+            "currency": currency,
+            "vat_status": vat_status,
+            "price_date": price_date,
+        },
+        "list_price_minor": list_price_minor,
+        "starting_price_minor": starting_price_minor,
+        "price_class": price_class,
+        "currency": currency,
+        "vat_status": vat_status,
+        "price_date": price_date,
+    }
+
+
 def _detect_format(rec: dict[str, Any]) -> str:
     task = _norm(rec.get("task")).upper()
     agent = _norm(rec.get("research_agent")).lower()
-    if task.startswith("MOTOR-ATLAS-MISTRAL") or ("mass_measurements" in rec and "wltp" in rec):
+    if task.startswith("MOTOR-ATLAS-MISTRAL") or ("mass_measurements" in rec and "wltp" in rec and "identity" in rec):
         return "mistral"
-    if agent == "qwen" or ("vehicle" in rec and "specs" in rec):
+    if (
+        agent == "qwen"
+        or ("manufacturer" in rec and "model_family" in rec)
+        or ("vehicle" in rec and "specs" in rec)
+    ):
         return "qwen"
     raise MotorAtlasNormalizerError("Unrecognized MOTOR ATLAS research format (expected Mistral or Qwen)")
 
 
-def _extract_mistral(rec: dict[str, Any], raw_sha: str, idx: int) -> dict[str, Any]:
+def _build_power_dict(
+    *,
+    system_power_kw: float | None,
+    ice_power_kw: float | None,
+    electric_motor_power_kw: float | None,
+    peak_power_kw: float | None,
+    continuous_power_30min_kw: float | None,
+) -> dict[str, float | None]:
+    return {
+        "system_power_kw": system_power_kw,
+        "ice_power_kw": ice_power_kw,
+        "electric_motor_power_kw": electric_motor_power_kw,
+        "peak_power_kw": peak_power_kw,
+        "continuous_power_30min_kw": continuous_power_30min_kw,
+    }
+
+
+def _extract_mistral(
+    rec: dict[str, Any],
+    canonical_record_sha: str,
+    artifact_raw_sha: str | None,
+    idx: int,
+) -> dict[str, Any]:
     ident = rec.get("identity") if isinstance(rec.get("identity"), dict) else {}
     pt = rec.get("powertrain") if isinstance(rec.get("powertrain"), dict) else {}
     masses = rec.get("mass_measurements") if isinstance(rec.get("mass_measurements"), dict) else {}
@@ -157,7 +246,7 @@ def _extract_mistral(rec: dict[str, Any], raw_sha: str, idx: int) -> dict[str, A
     make = _norm(ident.get("make"))
     model = _norm(ident.get("model"))
     market = _norm(ident.get("market")).upper()
-    if not make or not model or len(market) != 2:
+    if not make or not model or len(market) != 2 or not market.isalpha():
         raise MotorAtlasNormalizerError(f"Mistral record {idx} missing required make/model/market")
 
     powertrain_slug = _norm_powertrain(pt.get("hybrid_system_type"), pt.get("fuel"), ident.get("powertrain_name"))
@@ -177,10 +266,32 @@ def _extract_mistral(rec: dict[str, Any], raw_sha: str, idx: int) -> dict[str, A
         variant_id=f"mistral-{idx}",
     )
 
-    val_eur = _finite_float(pricing.get("value_eur"), "pricing.value_eur")
-    price_minor = int(round(val_eur * 100)) if val_eur is not None else None
+    power = _build_power_dict(
+        system_power_kw=_finite_float(pt.get("system_power_kW") or pt.get("system_power_kw"), "system_power_kW"),
+        ice_power_kw=_finite_float(pt.get("ice_power_kW") or pt.get("ice_power_kw"), "ice_power_kW"),
+        electric_motor_power_kw=_finite_float(
+            pt.get("electric_motor_power_kW") or pt.get("electric_motor_power_kw"), "electric_motor_power_kW"
+        ),
+        peak_power_kw=_finite_float(pt.get("peak_power_kW") or pt.get("peak_power_kw"), "peak_power_kW"),
+        continuous_power_30min_kw=_finite_float(
+            pt.get("continuous_power_30min_kW") or pt.get("continuous_power_30min_kw"),
+            "continuous_power_30min_kW",
+        ),
+    )
+
+    curb_kg = _finite_float(masses.get("curb_weight_kg") or masses.get("curb_mass_kg"), "curb_weight_kg")
+    mro_kg = _finite_float(masses.get("mass_in_running_order_kg"), "mass_in_running_order_kg")
+    curb_basis = _norm(masses.get("curb_mass_basis") or masses.get("mass_definition")) or (
+        "eu_mass_in_running_order" if mro_kg is not None else ("UNKNOWN" if curb_kg is not None else None)
+    )
+    gvw_kg = _finite_float(masses.get("gross_vehicle_weight_kg") or masses.get("max_permissible_mass_kg"), "gross_vehicle_weight_kg")
+
+    price_info = _extract_price_block(pricing, date_key="price_date")
     doc_dates = sorted({_norm(s.get("document_date")) for s in sources if isinstance(s, dict) and _ISO_DATE_RE.match(_norm(s.get("document_date")))})
     rights_terms = [_norm(s.get("license_terms")) for s in sources if isinstance(s, dict) and _norm(s.get("license_terms"))]
+
+    unresolved = rec.get("unresolved_fields") if isinstance(rec.get("unresolved_fields"), list) else []
+    missing = rec.get("missing_fields") if isinstance(rec.get("missing_fields"), list) else list(unresolved)
 
     return {
         "schema_version": SCHEMA_VERSION,
@@ -200,22 +311,33 @@ def _extract_mistral(rec: dict[str, Any], raw_sha: str, idx: int) -> dict[str, A
             "model_year": canon["model_year_from"],
         },
         "observations": {
-            "system_power_kw": _finite_float(pt.get("system_power_kW"), "system_power_kW"),
-            "continuous_power_30min_kw": _finite_float(pt.get("continuous_power_30min_kW"), "continuous_power_30min_kW"),
+            **power,
+            "power": power,
             "displacement_cm3": _finite_float(pt.get("displacement_cm3"), "displacement_cm3"),
-            "curb_mass_kg": _finite_float(masses.get("curb_weight_kg"), "curb_weight_kg"),
-            "max_permissible_mass_kg": _finite_float(masses.get("gross_vehicle_weight_kg"), "gross_vehicle_weight_kg"),
+            "curb_mass_kg": curb_kg,
+            "mass_in_running_order_kg": mro_kg,
+            "max_permissible_mass_kg": gvw_kg,
             "own_weight_kg": None,
+            "masses": {
+                "curb_mass_kg": curb_kg,
+                "curb_mass_basis": curb_basis,
+                "mass_in_running_order_kg": mro_kg,
+                "max_permissible_mass_kg": gvw_kg,
+                "at_eigengewicht_kg": None,
+            },
             "wltp_consumption_l_100km": _finite_float(wltp.get("consumption_combined_l_100km"), "wltp_l_100km"),
             "wltp_consumption_wh_km": _finite_float(wltp.get("consumption_combined_wh_km"), "wltp_wh_km"),
             "co2_wltp_gpkm": _finite_float(wltp.get("co2_combined_g_km"), "co2_g_km"),
-            "list_price_minor": price_minor,
-            "currency": _norm(pricing.get("currency")).upper() or "EUR",
-            "vat_status": _norm(pricing.get("vat_status")) or None,
+            "price": price_info["price"],
+            "list_price_minor": price_info["list_price_minor"],
+            "starting_price_minor": price_info["starting_price_minor"],
+            "price_class": price_info["price_class"],
+            "currency": price_info["currency"],
+            "vat_status": price_info["vat_status"],
         },
         "dates": {
             "retrieved_at": _norm(prov.get("retrieved_at")) or None,
-            "price_date": _norm(pricing.get("price_date")) or None,
+            "price_date": price_info["price_date"],
             "document_dates": doc_dates,
         },
         "rights": {
@@ -227,40 +349,65 @@ def _extract_mistral(rec: dict[str, Any], raw_sha: str, idx: int) -> dict[str, A
         "field_provenance": prov.get("field_provenance") if isinstance(prov.get("field_provenance"), dict) else {},
         "sources": sources,
         "conflicts": rec.get("conflicts") if isinstance(rec.get("conflicts"), list) else [],
-        "missing_fields": rec.get("missing_fields") if isinstance(rec.get("missing_fields"), list) else [],
+        "missing_fields": missing,
+        "unresolved_fields": unresolved,
         "evidence_gate": {
             "evidence_class": "UNVERIFIED_RESEARCH_OBSERVATION",
             "verified_retrieval_available": bool(catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE", False)),
             "can_promote": False,
         },
-        "raw_payload_sha256": raw_sha,
+        "artifact_raw_sha256": artifact_raw_sha,
+        "canonical_record_sha256": canonical_record_sha,
         "raw_payload": rec,
     }
 
 
-def _extract_qwen(rec: dict[str, Any], raw_sha: str, idx: int) -> dict[str, Any]:
+def _extract_qwen(
+    rec: dict[str, Any],
+    canonical_record_sha: str,
+    artifact_raw_sha: str | None,
+    idx: int,
+) -> dict[str, Any]:
+    # Support actual Qwen research schema (manufacturer, model_family, generation, trim,
+    # market, powertrain, price, provenance, conflicts, unresolved_fields) as well as
+    # nested synthetic sub-blocks (specs/masses/wltp/rights).
     veh = rec.get("vehicle") if isinstance(rec.get("vehicle"), dict) else {}
     specs = rec.get("specs") if isinstance(rec.get("specs"), dict) else {}
+    masses = rec.get("masses") if isinstance(rec.get("masses"), dict) else {}
+    wltp = rec.get("wltp") if isinstance(rec.get("wltp"), dict) else {}
+    pt_raw = rec.get("powertrain")
+    pt = pt_raw if isinstance(pt_raw, dict) else {}
     price = rec.get("price") if isinstance(rec.get("price"), dict) else {}
-    src = rec.get("source") if isinstance(rec.get("source"), dict) else {}
+    prov = rec.get("provenance") if isinstance(rec.get("provenance"), dict) else {}
     rights = rec.get("rights") if isinstance(rec.get("rights"), dict) else {}
-    fprov = rec.get("field_provenance") if isinstance(rec.get("field_provenance"), dict) else {}
 
-    make = _norm(veh.get("make"))
-    model = _norm(veh.get("model"))
-    market = _norm(veh.get("market") or rec.get("market")).upper()
-    if not make or not model or len(market) != 2:
-        raise MotorAtlasNormalizerError(f"Qwen record {idx} missing required make/model/market")
+    make = _norm(rec.get("manufacturer") or veh.get("make"))
+    model = _norm(rec.get("model_family") or veh.get("model"))
+    market = _norm(rec.get("market") or veh.get("market")).upper()
+    if not make or not model or len(market) != 2 or not market.isalpha():
+        raise MotorAtlasNormalizerError(f"Qwen record {idx} missing required manufacturer/model_family/market")
 
-    powertrain_slug = _norm_powertrain(veh.get("powertrain"), specs.get("fuel_type"))
-    model_year = veh.get("model_year")
+    generation = _norm(rec.get("generation") or veh.get("generation")) or None
+    trim = _norm(rec.get("trim") or veh.get("trim")) or None
+    pt_name = _norm(
+        pt.get("label") or pt.get("name") or (pt_raw if isinstance(pt_raw, str) else "") or veh.get("powertrain")
+    ) or None
+    powertrain_slug = _norm_powertrain(
+        pt.get("type"),
+        pt.get("powertrain"),
+        pt.get("fuel"),
+        pt_raw if isinstance(pt_raw, str) else None,
+        veh.get("powertrain"),
+        specs.get("fuel_type"),
+    )
+    model_year = rec.get("model_year") if rec.get("model_year") is not None else veh.get("model_year")
     canon = catalog_quality.normalize_identity(
         {
             "identity": {
                 "make": make,
                 "model": model,
-                "generation": _norm(veh.get("generation")) or None,
-                "variant_name": _norm(veh.get("trim")) or None,
+                "generation": generation,
+                "variant_name": " ".join(x for x in (trim, pt_name) if x) or None,
                 "model_year_from": model_year if isinstance(model_year, int) and not isinstance(model_year, bool) else None,
                 "powertrain": powertrain_slug,
             }
@@ -268,63 +415,165 @@ def _extract_qwen(rec: dict[str, Any], raw_sha: str, idx: int) -> dict[str, Any]
         variant_id=f"qwen-{idx}",
     )
 
-    gross_eur = _finite_float(price.get("gross_eur"), "price.gross_eur")
-    price_minor = int(price["list_price_minor"]) if isinstance(price.get("list_price_minor"), int) and not isinstance(price.get("list_price_minor"), bool) else (
-        int(round(gross_eur * 100)) if gross_eur is not None else None
+    power = _build_power_dict(
+        system_power_kw=_finite_float(
+            pt.get("system_power_kw") if pt.get("system_power_kw") is not None else specs.get("system_power_kw"),
+            "powertrain.system_power_kw",
+        ),
+        ice_power_kw=_finite_float(
+            pt.get("ice_power_kw") if pt.get("ice_power_kw") is not None else specs.get("ice_power_kw"),
+            "powertrain.ice_power_kw",
+        ),
+        electric_motor_power_kw=_finite_float(
+            pt.get("electric_motor_power_kw")
+            if pt.get("electric_motor_power_kw") is not None
+            else specs.get("electric_motor_power_kw"),
+            "powertrain.electric_motor_power_kw",
+        ),
+        peak_power_kw=_finite_float(
+            pt.get("peak_power_kw") if pt.get("peak_power_kw") is not None else specs.get("peak_power_kw") or specs.get("power_kw"),
+            "powertrain.peak_power_kw",
+        ),
+        continuous_power_30min_kw=_finite_float(
+            pt.get("continuous_power_30min_kw")
+            if pt.get("continuous_power_30min_kw") is not None
+            else specs.get("continuous_power_30min_kw"),
+            "powertrain.continuous_power_30min_kw",
+        ),
     )
-    doc_date = _norm(src.get("document_date"))
+
+    curb_kg = _finite_float(
+        masses.get("curb_mass_kg") if masses.get("curb_mass_kg") is not None else specs.get("curb_mass_kg"),
+        "masses.curb_mass_kg",
+    )
+    mro_kg = _finite_float(
+        masses.get("mass_in_running_order_kg")
+        if masses.get("mass_in_running_order_kg") is not None
+        else specs.get("mass_in_running_order_kg"),
+        "masses.mass_in_running_order_kg",
+    )
+    curb_basis = _norm(masses.get("curb_mass_basis") or specs.get("curb_mass_basis")) or (
+        "eu_mass_in_running_order" if mro_kg is not None else ("UNKNOWN" if curb_kg is not None else None)
+    )
+    gvw_kg = _finite_float(
+        masses.get("max_permissible_mass_kg")
+        if masses.get("max_permissible_mass_kg") is not None
+        else specs.get("max_permissible_mass_kg"),
+        "masses.max_permissible_mass_kg",
+    )
+
+    price_info = _extract_price_block(price, date_key="price_as_of")
+
+    sources: list[dict[str, Any]] = []
+    if isinstance(prov.get("sources"), list):
+        sources = [s for s in prov["sources"] if isinstance(s, dict)]
+    elif isinstance(rec.get("source"), dict):
+        sources = [rec["source"]]
+
+    fprov = (
+        prov.get("field_provenance")
+        if isinstance(prov.get("field_provenance"), dict)
+        else (
+            prov.get("field_sources")
+            if isinstance(prov.get("field_sources"), dict)
+            else (rec.get("field_provenance") if isinstance(rec.get("field_provenance"), dict) else {})
+        )
+    )
+
+    doc_dates = sorted(
+        {
+            _norm(s.get("document_date"))
+            for s in sources
+            if _ISO_DATE_RE.match(_norm(s.get("document_date")))
+        }
+    )
+    rights_terms = [t for t in (_norm(rights.get("license_terms")), *[_norm(s.get("license_terms")) for s in sources]) if t]
+    retrieved_at = _norm(prov.get("retrieved_at")) or (_norm(sources[0].get("retrieved_at")) if sources else "") or None
+
+    unresolved = rec.get("unresolved_fields") if isinstance(rec.get("unresolved_fields"), list) else []
+    missing = rec.get("missing_fields") if isinstance(rec.get("missing_fields"), list) else list(unresolved)
+
     return {
         "schema_version": SCHEMA_VERSION,
         "contract": CONTRACT_NAME,
         "source_format": "qwen",
         "upstream_task": _norm(rec.get("task")) or "MOTOR-ATLAS-QWEN",
-        "observation_id": _norm(rec.get("id") or rec.get("record_id")) or f"qwen-{idx}",
+        "observation_id": _norm(rec.get("record_id") or rec.get("id")) or f"qwen-{idx}",
         "market": market,
         "canonical_identity": canon,
         "identity": {
             "make": make,
             "model": model,
-            "generation": _norm(veh.get("generation")) or None,
-            "trim": _norm(veh.get("trim")) or None,
-            "powertrain_name": _norm(veh.get("powertrain")) or None,
+            "generation": generation,
+            "trim": trim,
+            "powertrain_name": pt_name,
             "powertrain": powertrain_slug,
             "model_year": canon["model_year_from"],
         },
         "observations": {
-            "system_power_kw": _finite_float(specs.get("power_kw"), "specs.power_kw"),
-            "continuous_power_30min_kw": _finite_float(specs.get("continuous_power_30min_kw"), "specs.continuous_power_30min_kw"),
-            "displacement_cm3": _finite_float(specs.get("displacement_cm3"), "specs.displacement_cm3"),
-            "curb_mass_kg": _finite_float(specs.get("curb_mass_kg"), "specs.curb_mass_kg"),
-            "max_permissible_mass_kg": _finite_float(specs.get("max_permissible_mass_kg"), "specs.max_permissible_mass_kg"),
+            **power,
+            "power": power,
+            "displacement_cm3": _finite_float(
+                pt.get("displacement_cm3") if pt.get("displacement_cm3") is not None else specs.get("displacement_cm3"),
+                "displacement_cm3",
+            ),
+            "curb_mass_kg": curb_kg,
+            "mass_in_running_order_kg": mro_kg,
+            "max_permissible_mass_kg": gvw_kg,
             "own_weight_kg": None,
-            "wltp_consumption_l_100km": _finite_float(specs.get("wltp_l_100km"), "specs.wltp_l_100km"),
-            "wltp_consumption_wh_km": _finite_float(specs.get("wltp_wh_km"), "specs.wltp_wh_km"),
-            "co2_wltp_gpkm": _finite_float(specs.get("co2_g_km"), "specs.co2_g_km"),
-            "list_price_minor": price_minor,
-            "currency": _norm(price.get("currency")).upper() or "EUR",
-            "vat_status": _norm(price.get("vat_basis")) or None,
+            "masses": {
+                "curb_mass_kg": curb_kg,
+                "curb_mass_basis": curb_basis,
+                "mass_in_running_order_kg": mro_kg,
+                "max_permissible_mass_kg": gvw_kg,
+                "at_eigengewicht_kg": None,
+            },
+            "wltp_consumption_l_100km": _finite_float(
+                wltp.get("consumption_l_100km")
+                if wltp.get("consumption_l_100km") is not None
+                else specs.get("wltp_l_100km"),
+                "wltp_l_100km",
+            ),
+            "wltp_consumption_wh_km": _finite_float(
+                wltp.get("consumption_wh_km")
+                if wltp.get("consumption_wh_km") is not None
+                else specs.get("wltp_wh_km"),
+                "wltp_wh_km",
+            ),
+            "co2_wltp_gpkm": _finite_float(
+                wltp.get("co2_g_km") if wltp.get("co2_g_km") is not None else specs.get("co2_g_km"),
+                "co2_g_km",
+            ),
+            "price": price_info["price"],
+            "list_price_minor": price_info["list_price_minor"],
+            "starting_price_minor": price_info["starting_price_minor"],
+            "price_class": price_info["price_class"],
+            "currency": price_info["currency"],
+            "vat_status": price_info["vat_status"],
         },
         "dates": {
-            "retrieved_at": _norm(src.get("retrieved_at")) or None,
-            "price_date": _norm(price.get("price_as_of")) or None,
-            "document_dates": [doc_date] if _ISO_DATE_RE.match(doc_date) else [],
+            "retrieved_at": retrieved_at,
+            "price_date": price_info["price_date"],
+            "document_dates": doc_dates,
         },
         "rights": {
             "redistribution_allowed": False,
             "rights_status": _norm(rights.get("status")) or "RESEARCH_ONLY_UNVERIFIED",
-            "license_terms": [_norm(rights.get("license_terms"))] if _norm(rights.get("license_terms")) else [],
-            "declared_confidence_ignored": _norm(rec.get("confidence")) or None,
+            "license_terms": sorted(set(rights_terms)),
+            "declared_confidence_ignored": _norm(prov.get("confidence_tier") or rec.get("confidence")) or None,
         },
         "field_provenance": fprov,
-        "sources": [src] if src else [],
+        "sources": sources,
         "conflicts": rec.get("conflicts") if isinstance(rec.get("conflicts"), list) else [],
-        "missing_fields": rec.get("missing_fields") if isinstance(rec.get("missing_fields"), list) else [],
+        "missing_fields": missing,
+        "unresolved_fields": unresolved,
         "evidence_gate": {
             "evidence_class": "UNVERIFIED_RESEARCH_OBSERVATION",
             "verified_retrieval_available": bool(catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE", False)),
             "can_promote": False,
         },
-        "raw_payload_sha256": raw_sha,
+        "artifact_raw_sha256": artifact_raw_sha,
+        "canonical_record_sha256": canonical_record_sha,
         "raw_payload": rec,
     }
 
@@ -332,6 +581,7 @@ def _extract_qwen(rec: dict[str, Any], raw_sha: str, idx: int) -> dict[str, Any]
 def normalize_motor_atlas_payload(
     payload: Any,
     *,
+    artifact_sha256: str | None = None,
     verified_binding: Any = None,
 ) -> dict[str, Any]:
     """Normalize a list or single dict of Mistral/Qwen research payloads offline."""
@@ -349,14 +599,14 @@ def normalize_motor_atlas_payload(
     for idx, rec in enumerate(records):
         if not isinstance(rec, dict):
             raise MotorAtlasNormalizerError(f"Record {idx} must be a JSON object")
-        raw_sha = hashlib.sha256(
+        canon_sha = hashlib.sha256(
             json.dumps(rec, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
         ).hexdigest()
         fmt = _detect_format(rec)
         if fmt == "mistral":
-            normalized.append(_extract_mistral(rec, raw_sha, idx))
+            normalized.append(_extract_mistral(rec, canon_sha, artifact_sha256, idx))
         else:
-            normalized.append(_extract_qwen(rec, raw_sha, idx))
+            normalized.append(_extract_qwen(rec, canon_sha, artifact_sha256, idx))
 
     return {
         "schema_version": SCHEMA_VERSION,
@@ -380,7 +630,7 @@ def main(argv: list[str] | None = None) -> int:
     input_hashes: list[dict[str, str]] = []
     for p in args.input:
         payload, sha = read_bounded_json(p)
-        res = normalize_motor_atlas_payload(payload)
+        res = normalize_motor_atlas_payload(payload, artifact_sha256=sha)
         all_obs.extend(res["observations"])
         input_hashes.append({"path": p.name, "sha256": sha})
 

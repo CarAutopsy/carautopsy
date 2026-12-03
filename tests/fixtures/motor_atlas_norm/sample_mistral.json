@@ -16,7 +16,9 @@
       "fuel": "Benzin (Vollhybrid)",
       "hybrid_system_type": "Full Hybrid",
       "displacement_cm3": 1789,
-      "system_power_kW": 116
+      "system_power_kW": 116,
+      "ice_power_kW": 78,
+      "electric_motor_power_kW": 36
     },
     "mass_measurements": {
       "curb_weight_kg": null,
@@ -28,6 +30,7 @@
     },
     "pricing": {
       "value_eur": 27290,
+      "price_type": "exact",
       "currency": "EUR",
       "vat_status": "brutto (19% MwSt, DE)",
       "price_date": "2026-11-02"
