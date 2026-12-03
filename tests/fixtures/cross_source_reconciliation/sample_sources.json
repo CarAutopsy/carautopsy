@@ -22,6 +22,11 @@
         "peak_power_kw": 150.0,
         "mass_in_running_order_kg": 1885.0,
         "wltp_electric_wh_km": 149.0
+      },
+      "provenance": {
+        "evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED",
+        "confidence": "low",
+        "license_verified": false
       }
     },
     {
@@ -48,6 +53,11 @@
         "mass_in_running_order_kg": 1885.0,
         "max_permissible_mass_kg": 2355.0,
         "wltp_electric_wh_km": 149.0
+      },
+      "provenance": {
+        "evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED",
+        "confidence": "low",
+        "license_verified": false
       }
     },
     {
@@ -66,6 +76,11 @@
       "specifications": {
         "continuous_power_30min_kw": 50.0,
         "mass_in_running_order_kg": 1885.0
+      },
+      "provenance": {
+        "evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED",
+        "confidence": "low",
+        "license_verified": false
       }
     }
   ]

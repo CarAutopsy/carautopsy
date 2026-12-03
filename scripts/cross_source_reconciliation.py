@@ -56,6 +56,12 @@ MARKET_CURRENCY: dict[str, str] = {
     "CH": "CHF", "GB": "GBP",
 }
 RESEARCH_ONLY_SOURCES = frozenset({"MOTOR_ATLAS"})
+MASS_FIELDS = frozenset({"mass_in_running_order_kg", "max_permissible_mass_kg"})
+ANALYTICAL_CANDIDATE_FLAGS: dict[str, Any] = {
+    "value_kind": "ANALYTICAL_CANDIDATE_UNVERIFIED",
+    "statutory_use_permitted": False,
+    "selected_by_source_authority": False,
+}
 MAX_FILE_BYTES = 20 * 1024 * 1024
 MAX_RECORDS = 50_000
 
@@ -167,7 +173,13 @@ def _reject_verified_promotion(records: list[dict[str, Any]], verified_binding: 
 
 
 def _require_a11_acceptance(rec: dict[str, Any], idx: int) -> None:
-    """MOTOR ATLAS research enters only as A11 accepted, owner-reviewed intake output."""
+    """MOTOR ATLAS research enters only in the shape of A11 accepted, owner-reviewed output.
+
+    This is a shape check, not authentication: ``evidence_status`` and
+    ``review_status`` are ordinary caller-supplied JSON. Passing it never makes
+    a record trusted; observations stay ``UNAUTHENTICATED_A11_CLAIM`` and never
+    count as corroboration.
+    """
     if rec.get("evidence_status") != "accepted":
         raise ReconciliationError(f"Record {idx} MOTOR_ATLAS input must be A11 intake output with evidence_status 'accepted'")
     prov_by_field = rec.get("provenance_by_field")
@@ -281,6 +293,9 @@ def reconcile_sources(
         market = _norm_upper(rec.get("market"))
         if market not in MARKET_CURRENCY:
             raise ReconciliationError(f"Record {idx} market '{market}' is not one of {sorted(MARKET_CURRENCY)}")
+        prov = rec.get("provenance")
+        if not isinstance(prov, dict) or not _norm(prov.get("evidence_class")):
+            raise ReconciliationError(f"Record {idx} missing provenance.evidence_class")
         canon = _normalize_record_identity(rec, idx)
         record_id = _norm(rec.get("record_id")) or _content_record_id(source_sys, rec)
         if record_id in seen_ids:
@@ -293,6 +308,7 @@ def reconcile_sources(
             "canon": canon,
             "tvv": _extract_tvv(rec),
             "price": _validate_price(rec.get("price"), market, idx),
+            "provenance": json.loads(json.dumps(prov, sort_keys=True)),
             "raw": rec,
         })
     prepared.sort(key=_sort_key)
@@ -426,20 +442,34 @@ def _build_entity(
         raw = item["raw"]
         specs = raw.get("specifications") if isinstance(raw.get("specifications"), dict) else {}
         cycle = _norm_upper(raw.get("measurement_cycle") or specs.get("measurement_cycle")) or "UNSPECIFIED"
+        mass_defs = raw.get("mass_definitions") if isinstance(raw.get("mass_definitions"), dict) else {}
+        source_paths = raw.get("source_field_paths") if isinstance(raw.get("source_field_paths"), dict) else {}
         base_obs = {
             "source_system": item["source_system"],
             "record_id": item["record_id"],
             "market": item["market"],
             "measurement_cycle": cycle,
+            # Original provenance travels with every observation, unchanged.
+            "provenance": item["provenance"],
+            "trust": (
+                "UNAUTHENTICATED_A11_CLAIM" if item["source_system"] in RESEARCH_ONLY_SOURCES
+                else "UNVERIFIED_SOURCE_RECORD"
+            ),
         }
 
         if specs.get("own_weight_kg") is not None:
             guard_flags.append(f"FOREIGN_MASS_CANNOT_SUBSTITUTE_AT_EIGENGEWICHT:{item['source_system']}:{item['market']}")
 
         for field in FIELD_TOLERANCES:
-            val = _extract_finite_metric(specs.get(field), field)
+            raw_value = specs.get(field)
+            val = _extract_finite_metric(raw_value, field)
             if val is not None:
-                field_observations[field].append({**base_obs, "value": val})
+                obs = {**base_obs, "value": val, "original_value": raw_value}
+                if field in source_paths:
+                    obs["source_field_path"] = source_paths[field]
+                if field in MASS_FIELDS:
+                    obs["mass_definition"] = _norm_upper(mass_defs.get(field)) or "UNSPECIFIED"
+                field_observations[field].append(obs)
 
         price = item["price"]
         if price is not None:
@@ -458,9 +488,13 @@ def _build_entity(
         tol = tol_map[field]
         cycles = {o["measurement_cycle"] for o in obs_list if o["measurement_cycle"] != "UNSPECIFIED"}
         cycle_conflict = len(cycles) > 1
+        # Mass values are only comparable under one definition; an unspecified
+        # definition is never assumed to match a declared one.
+        definitions = {o["mass_definition"] for o in obs_list if "mass_definition" in o}
+        definition_conflict = len(definitions) > 1
         # Research-only sources (MOTOR ATLAS) never count as independent corroboration.
         sources = sorted({o["source_system"] for o in obs_list if o["source_system"] not in RESEARCH_ONLY_SOURCES})
-        if span > tol or cycle_conflict:
+        if span > tol or cycle_conflict or definition_conflict:
             conflicts.append({
                 "field": field,
                 "min_value": values[0],
@@ -468,14 +502,27 @@ def _build_entity(
                 "span": span,
                 "tolerance": tol,
                 "cycle_conflict": cycle_conflict,
+                "definition_conflict": definition_conflict,
                 "observations": obs_list,
             })
             reconciled_metrics[field] = None
+        elif not sources:
+            # Only unauthenticated research observations: nothing to reconcile.
+            reconciled_metrics[field] = {
+                "candidate_value": None,
+                "independent_sources": [],
+                "status": "RESEARCH_ONLY_UNAUTHENTICATED",
+                **ANALYTICAL_CANDIDATE_FLAGS,
+            }
         else:
             reconciled_metrics[field] = {
-                "value": round(math.fsum(values) / len(values), 3) if len(set(values)) > 1 else values[0],
+                # An analytical candidate only: never a statutory input, never a
+                # verified value, never selected by source authority.
+                "candidate_value": round(math.fsum(values) / len(values), 3) if len(set(values)) > 1 else values[0],
+                "candidate_method": "MEAN_WITHIN_TOLERANCE" if len(set(values)) > 1 else "SINGLE_DISTINCT_VALUE",
                 "independent_sources": sources,
                 "status": "AGREED_UNVERIFIED" if len(sources) >= 2 else "SINGLE_SOURCE_UNVERIFIED",
+                **ANALYTICAL_CANDIDATE_FLAGS,
             }
 
     # Within-market price conflicts only (never across GB/AT/DE).
@@ -505,6 +552,10 @@ def _build_entity(
         "record_ids": [i["record_id"] for i in items],
         "markets_observed": sorted({i["market"] for i in items}),
         "powertrains_observed": sorted({i["canon"]["powertrain"] for i in items}),
+        "a11_acceptance_authenticated": False,
+        "unauthenticated_research_record_ids": [
+            i["record_id"] for i in items if i["source_system"] in RESEARCH_ONLY_SOURCES
+        ],
         "at_eigengewicht_kg": None,
         "austrian_statutory_status": "UNKNOWN_PENDING_AT_COC_OR_ZULASSUNGSSCHEIN",
         "statutory_guard_flags": sorted(set(guard_flags)),
@@ -550,8 +601,20 @@ _ADEME_RANGE_MAP: tuple[tuple[str, str, str], ...] = (
 
 
 def _carry_provenance(rec: dict[str, Any]) -> dict[str, Any]:
+    """Copy the adapter's provenance block unchanged (no field is dropped or added)."""
     prov = rec.get("provenance") if isinstance(rec.get("provenance"), dict) else {}
-    return {k: prov[k] for k in ("evidence_class", "confidence", "license_verified") if k in prov}
+    return json.loads(json.dumps(prov))
+
+
+# Source mass definitions. They are labels, not conversions: values under
+# different definitions are never averaged (they become a definition conflict).
+RDW_MASS_DEFINITIONS = {
+    "mass_in_running_order_kg": "NL_RDW_MASSA_RIJKLAAR",
+    "max_permissible_mass_kg": "TECHNICALLY_PERMISSIBLE_MAX_LADEN_MASS",
+}
+ADEME_MASS_DEFINITIONS = {
+    "mass_in_running_order_kg": "EU_MRO_MASSE_OM_INCL_75KG_DRIVER",
+}
 
 
 def _identity_subset(ident: dict[str, Any]) -> dict[str, Any]:
@@ -564,12 +627,14 @@ def _map_rdw_record(rec: dict[str, Any], idx: int) -> dict[str, Any]:
     tvv = rec.get("tvv") if isinstance(rec.get("tvv"), dict) else {}
     conflicted = set(rec.get("intra_tvv_conflicts") or [])
     specs: dict[str, Any] = {}
+    paths: dict[str, str] = {}
     for section, src_field, dst_field in _RDW_FIELD_MAP:
         block = rec.get(section) if isinstance(rec.get(section), dict) else {}
         if dst_field in conflicted or src_field in conflicted:
             continue
         if block.get(src_field) is not None:
             specs[dst_field] = block[src_field]
+            paths[dst_field] = f"{section}.{src_field}"
     tvv_key = "|".join(_norm(tvv.get(k)) for k in ("type_approval_number", "variant_code", "version_code"))
     return {
         "record_id": (
@@ -581,6 +646,8 @@ def _map_rdw_record(rec: dict[str, Any], idx: int) -> dict[str, Any]:
         "tvv": {k: tvv.get(k) for k in ("type_approval_number", "variant_code", "version_code")},
         "identity": _identity_subset(ident),
         "specifications": specs,
+        "source_field_paths": paths,
+        "mass_definitions": {k: v for k, v in RDW_MASS_DEFINITIONS.items() if k in specs},
         "provenance": _carry_provenance(rec),
     }
 
@@ -588,20 +655,25 @@ def _map_rdw_record(rec: dict[str, Any], idx: int) -> dict[str, Any]:
 def _map_ademe_record(rec: dict[str, Any], idx: int) -> dict[str, Any]:
     ident = rec.get("identity") if isinstance(rec.get("identity"), dict) else {}
     specs: dict[str, Any] = {}
+    paths: dict[str, str] = {}
     engine = rec.get("engine_specifications") if isinstance(rec.get("engine_specifications"), dict) else {}
     for src_field, dst_field in _ADEME_SCALAR_MAP:
         if engine.get(src_field) is not None:
             specs[dst_field] = engine[src_field]
+            paths[dst_field] = f"engine_specifications.{src_field}"
     for section, src_field, dst_field in _ADEME_RANGE_MAP:
         block = rec.get(section) if isinstance(rec.get(section), dict) else {}
         if section == "mass_definitions":
             lo, hi = block.get(f"{src_field}_min"), block.get(f"{src_field}_max")
+            path = f"{section}.{src_field}_min==_max"
         else:
             rng = block.get(src_field) if isinstance(block.get(src_field), dict) else {}
             lo, hi = rng.get("min"), rng.get("max")
+            path = f"{section}.{src_field}.min==max"
         # A published range is only a single value when both bounds agree.
         if lo is not None and lo == hi:
             specs[dst_field] = lo
+            paths[dst_field] = path
     identity = _identity_subset({
         **ident,
         "variant_name": ident.get("commercial_description"),
@@ -616,6 +688,8 @@ def _map_ademe_record(rec: dict[str, Any], idx: int) -> dict[str, Any]:
         "tvv": {k: tvv.get(k) for k in ("type_approval_number", "variant_code", "version_code")},
         "identity": identity,
         "specifications": specs,
+        "source_field_paths": paths,
+        "mass_definitions": {k: v for k, v in ADEME_MASS_DEFINITIONS.items() if k in specs},
         "provenance": _carry_provenance(rec),
     }
 
