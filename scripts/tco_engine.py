@@ -158,7 +158,10 @@ def calculate_tco(v, t, d, i, allow_draft=False, country=DEFAULT_COUNTRY, owners
     pt = identity.get("powertrain")
     if not pt:
         return None
-    years, km = d["horizon_years_default"], d["annual_km_default"]
+    raw_years = d["horizon_years_default"]
+    if isinstance(raw_years, bool) or not float(raw_years).is_integer() or raw_years <= 0:
+        raise ValueError("Cannot calculate TCO: horizon_years_default must be a whole number of years")
+    years, km = int(raw_years), d["annual_km_default"]
     n = adapter.one_off_taxes(v, t)
     monthly_tax = adapter.recurring_tax_monthly(v, t)
     mt = monthly_tax * 12 * years
