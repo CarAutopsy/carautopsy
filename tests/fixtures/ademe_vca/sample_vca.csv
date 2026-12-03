@@ -1,0 +1,4 @@
+Manufacturer,Model,Description,Fuel Type,Engine Capacity,Power (kW),WLTP CO2,WLTP Metric Combined,Wh/km,Electric range (miles),Euro Standard
+VOLKSWAGEN,Golf,1.5 eTSI 150 PS DSG,Petrol,1498,110,125,5.5,,,Euro 6e
+TESLA,Model Y,RWD 60 kWh,Electricity,,220,0,,157,283,Euro 6
+SKODA,Octavia,2.0 TDI 150 PS,Diesel,1968,110,119,4.5,,,Euro 6e
