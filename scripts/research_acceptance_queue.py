@@ -1,4 +1,4 @@
-"""Deterministic 7-state research acceptance queue evaluator (A27).
+"""Deterministic multi-state research acceptance queue evaluator (A27).
 
 Evaluates staged research observations into explicit deterministic states:
 1. ``SCHEMA_INVALID``
@@ -7,7 +7,9 @@ Evaluates staged research observations into explicit deterministic states:
 4. ``MISSING_EVIDENCE``
 5. ``CONFLICTING_OBSERVATIONS``
 6. ``RIGHTS_PENDING``
-7. ``ACCEPTED_EVIDENCE`` (never auto-promotes; ``auto_promote=False``)
+7. ``REVIEW_CANDIDATE`` (staged for owner/authenticated review; never accepted on self-attestation)
+8. ``ACCEPTED_EVIDENCE`` (only reachable when ``VERIFIED_RETRIEVAL_AVAILABLE=True`` AND
+   independently bound evidence + rights receipts pass trusted ``authority_verifier``; ``auto_promote=False``)
 """
 from __future__ import annotations
 
@@ -21,7 +23,7 @@ import stat
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -31,7 +33,7 @@ for _path in (str(SCRIPTS), str(ROOT)):
 
 import catalog_quality  # noqa: E402
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 MAX_FILE_BYTES = 20 * 1024 * 1024
 MAX_RECORDS = 10_000
 STATES = (
@@ -41,10 +43,48 @@ STATES = (
     "MISSING_EVIDENCE",
     "CONFLICTING_OBSERVATIONS",
     "RIGHTS_PENDING",
+    "REVIEW_CANDIDATE",
     "ACCEPTED_EVIDENCE",
 )
 CLEARED_RIGHTS_STATUSES = frozenset({"CLEARED_CC0", "CLEARED_CC_BY_4_0", "CLEARED_ETALAB_2_0", "CLEARED_OWNER_APPROVED"})
 _AMBIGUOUS_TOKENS = frozenset({"/", "|", ",", ";"})
+
+TECHNICAL_FIELDS = (
+    "system_power_kw",
+    "peak_power_kw",
+    "continuous_power_30min_kw",
+    "ice_power_kw",
+    "electric_motor_power_kw",
+    "displacement_cm3",
+    "curb_mass_kg",
+    "mass_in_running_order_kg",
+    "max_permissible_mass_kg",
+    "wltp_consumption_l_100km",
+    "wltp_consumption_wh_km",
+    "co2_wltp_gpkm",
+)
+
+_FIELD_PROVENANCE_ALIASES: dict[str, tuple[str, ...]] = {
+    "list_price_minor": ("list_price_minor", "price", "observations.list_price_minor", "observations.price"),
+    "starting_price_minor": ("starting_price_minor", "price", "observations.starting_price_minor", "observations.price"),
+    "system_power_kw": ("system_power_kw", "power.system_power_kw", "power", "observations.system_power_kw"),
+    "peak_power_kw": ("peak_power_kw", "power.peak_power_kw", "power", "observations.peak_power_kw"),
+    "continuous_power_30min_kw": (
+        "continuous_power_30min_kw",
+        "power.continuous_power_30min_kw",
+        "power",
+        "observations.continuous_power_30min_kw",
+    ),
+    "ice_power_kw": ("ice_power_kw", "power.ice_power_kw", "power"),
+    "electric_motor_power_kw": ("electric_motor_power_kw", "power.electric_motor_power_kw", "power"),
+    "displacement_cm3": ("displacement_cm3", "powertrain.displacement_cm3"),
+    "curb_mass_kg": ("curb_mass_kg", "masses.curb_mass_kg", "masses"),
+    "mass_in_running_order_kg": ("mass_in_running_order_kg", "masses.mass_in_running_order_kg", "masses"),
+    "max_permissible_mass_kg": ("max_permissible_mass_kg", "masses.max_permissible_mass_kg", "masses"),
+    "wltp_consumption_l_100km": ("wltp_consumption_l_100km", "wltp.consumption_l_100km", "wltp"),
+    "wltp_consumption_wh_km": ("wltp_consumption_wh_km", "wltp.consumption_wh_km", "wltp"),
+    "co2_wltp_gpkm": ("co2_wltp_gpkm", "wltp.co2_g_km", "wltp"),
+}
 
 
 class AcceptanceQueueError(ValueError):
@@ -108,6 +148,95 @@ def read_bounded_json(path: Path, *, max_bytes: int = MAX_FILE_BYTES, root: Path
     return parsed, hashlib.sha256(raw).hexdigest()
 
 
+def _extract_tech_value(obs: dict[str, Any], field: str) -> float | None:
+    raw = obs.get(field)
+    if raw is None and isinstance(obs.get("power"), dict):
+        raw = obs["power"].get(field)
+    if raw is None and isinstance(obs.get("masses"), dict):
+        raw = obs["masses"].get(field)
+    if raw is None or isinstance(raw, bool):
+        return None
+    val = float(raw)
+    return round(val, 4) if math.isfinite(val) else None
+
+
+def _extract_price_signature(rec: dict[str, Any]) -> tuple[int, tuple[str, str, str, str]] | None:
+    """Return (price_minor, (currency, price_date, price_class, vat_status)) when exact comparison applies."""
+    obs = rec.get("observations") or {}
+    pblock = obs.get("price") if isinstance(obs.get("price"), dict) else {}
+    dates = rec.get("dates") if isinstance(rec.get("dates"), dict) else {}
+
+    pclass = _norm(pblock.get("price_class") or obs.get("price_class") or "").upper()
+    if not pclass and obs.get("list_price_minor") is not None:
+        pclass = "EXACT"
+    elif not pclass and obs.get("starting_price_minor") is not None:
+        pclass = "STARTING_FROM"
+
+    if pclass == "EXACT":
+        minor = pblock.get("amount_minor") if pblock.get("amount_minor") is not None else obs.get("list_price_minor")
+    elif pclass == "STARTING_FROM":
+        minor = pblock.get("amount_minor") if pblock.get("amount_minor") is not None else obs.get("starting_price_minor")
+    else:
+        return None
+
+    if not isinstance(minor, int) or isinstance(minor, bool) or minor < 0:
+        return None
+
+    currency = _norm(pblock.get("currency") or obs.get("currency")).upper() or "UNKNOWN"
+    price_date = _norm(pblock.get("price_date") or dates.get("price_date") or obs.get("price_date")) or "UNKNOWN"
+    vat_status = _norm(pblock.get("vat_status") or obs.get("vat_status")).upper() or "UNKNOWN"
+    return minor, (currency, price_date, pclass, vat_status)
+
+
+def _populated_metric_keys(rec: dict[str, Any]) -> list[str]:
+    obs = rec.get("observations") or {}
+    keys: list[str] = []
+    if obs.get("list_price_minor") is not None:
+        keys.append("list_price_minor")
+    elif obs.get("starting_price_minor") is not None:
+        keys.append("starting_price_minor")
+    elif isinstance(obs.get("price"), dict) and obs["price"].get("amount_minor") is not None:
+        pcls = _norm(obs["price"].get("price_class")).upper()
+        keys.append("starting_price_minor" if pcls == "STARTING_FROM" else "list_price_minor")
+
+    for field in TECHNICAL_FIELDS:
+        if _extract_tech_value(obs, field) is not None:
+            keys.append(field)
+    return keys
+
+
+def _has_bound_field_provenance(
+    metric: str,
+    fprov: dict[str, Any],
+    source_ids: set[str],
+) -> bool:
+    candidates = _FIELD_PROVENANCE_ALIASES.get(metric, (metric,))
+    entry: Any = None
+    for alias in candidates:
+        if alias in fprov and fprov[alias]:
+            entry = fprov[alias]
+            break
+    if entry is None:
+        return False
+    if isinstance(entry, str):
+        return bool(_norm(entry))
+    if isinstance(entry, dict):
+        has_locator = any(bool(_norm(entry.get(k))) for k in ("locator", "section", "url", "local_ref", "source_id"))
+        has_list_ids = isinstance(entry.get("source_ids"), list) and any(bool(_norm(x)) for x in entry["source_ids"])
+        if not has_locator and not has_list_ids:
+            return False
+        if source_ids:
+            cited: list[str] = []
+            if _norm(entry.get("source_id")):
+                cited.append(_norm(entry["source_id"]))
+            if isinstance(entry.get("source_ids"), list):
+                cited.extend(_norm(x) for x in entry["source_ids"] if _norm(x))
+            if cited and not all(cid in source_ids for cid in cited):
+                return False
+        return True
+    return False
+
+
 def _schema_reasons(rec: Any) -> list[str]:
     if not isinstance(rec, dict):
         return ["record must be a JSON object"]
@@ -139,8 +268,16 @@ def evaluate_queue(
     records: list[dict[str, Any]],
     *,
     existing_ids: set[str] | None = None,
+    authority_verifier: Callable[[str, str, dict[str, Any]], bool] | None = None,
+    trusted_receipts: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Deterministically assign each research observation to one of 7 review states."""
+    """Deterministically assign each research observation to an explicit review state.
+
+    Self-attested ``rights.owner_reviewed=True`` or inline receipt dicts inside
+    a record NEVER grant ``ACCEPTED_EVIDENCE``. Without ``VERIFIED_RETRIEVAL_AVAILABLE=True``
+    and an independently bound receipt confirmed by ``authority_verifier``, clean
+    records stop at ``REVIEW_CANDIDATE``.
+    """
     if not isinstance(records, list) or not records:
         raise AcceptanceQueueError("Input records must be a non-empty list")
     if len(records) > MAX_RECORDS:
@@ -153,13 +290,15 @@ def evaluate_queue(
         if isinstance(r, dict) and _norm(r.get("observation_id"))
     )
 
-    # Precompute cross-record commercial key collisions for ambiguity & metric conflicts.
     canon_by_idx: dict[int, dict[str, Any]] = {}
-    groups_by_ck: dict[tuple[str, str, str], list[int]] = defaultdict(list)
+    tech_groups: dict[tuple[str, str, str], list[int]] = defaultdict(list)
+    price_groups: dict[tuple[str, str, str, str, str, str, str], list[tuple[int, int]]] = defaultdict(list)
+
     for idx, rec in enumerate(records):
         if _schema_reasons(rec):
             continue
         ident = rec["identity"]
+        mkt = _norm(rec["market"]).upper()
         canon = catalog_quality.normalize_identity(
             {
                 "identity": {
@@ -174,13 +313,44 @@ def evaluate_queue(
             variant_id=str(rec.get("observation_id")),
         )
         canon_by_idx[idx] = canon
-        groups_by_ck[(canon["canonical_key"], canon["powertrain"] or "", _norm(rec["market"]).upper())].append(idx)
+        ck = canon["canonical_key"]
+        pt = canon["powertrain"] or ""
+        tech_groups[(ck, pt, mkt)].append(idx)
 
+        psig = _extract_price_signature(rec)
+        if psig is not None:
+            minor, (cur, pdate, pcls, vat) = psig
+            if "UNKNOWN" not in (cur, pdate, pcls, vat):
+                price_groups[(ck, pt, mkt, cur, pdate, pcls, vat)].append((idx, minor))
+
+    # Precompute conflicting technical groups and conflicting price buckets.
+    tech_conflict_groups: set[tuple[str, str, str]] = set()
+    for gk, idxs in tech_groups.items():
+        if len(idxs) < 2:
+            continue
+        for field in TECHNICAL_FIELDS:
+            vals = {
+                _extract_tech_value(records[i]["observations"], field)
+                for i in idxs
+                if _extract_tech_value(records[i]["observations"], field) is not None
+            }
+            if len(vals) > 1:
+                tech_conflict_groups.add(gk)
+                break
+
+    price_conflict_buckets: set[tuple[str, str, str, str, str, str, str]] = {
+        pk for pk, pairs in price_groups.items() if len({m for _, m in pairs}) > 1
+    }
+
+    verified_gate = bool(catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE", False))
     items: list[dict[str, Any]] = []
     counts: Counter[str] = Counter({s: 0 for s in STATES})
 
     for idx, rec in enumerate(records):
         obs_id = _norm(rec.get("observation_id")) if isinstance(rec, dict) else f"row-{idx}"
+        rec_digest = hashlib.sha256(
+            json.dumps(rec, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
         s_reasons = _schema_reasons(rec)
         if s_reasons:
             state = "SCHEMA_INVALID"
@@ -191,31 +361,40 @@ def evaluate_queue(
         else:
             canon = canon_by_idx[idx]
             ident = rec["identity"]
+            mkt = _norm(rec["market"]).upper()
             trim_text = _norm(ident.get("trim") or ident.get("variant_name"))
             sources = rec.get("sources") if isinstance(rec.get("sources"), list) else []
             has_source_ref = any(
                 isinstance(s, dict) and (_norm(s.get("url")) or _norm(s.get("local_ref")))
                 for s in sources
             )
+            source_ids = {_norm(s.get("source_id")) for s in sources if isinstance(s, dict) and _norm(s.get("source_id"))}
             fprov = rec.get("field_provenance") if isinstance(rec.get("field_provenance"), dict) else {}
+            populated_metrics = _populated_metric_keys(rec)
+            unbound_metrics = [m for m in populated_metrics if not _has_bound_field_provenance(m, fprov, source_ids)]
+
             conflicts = rec.get("conflicts") if isinstance(rec.get("conflicts"), list) else []
-            ck_key = (canon["canonical_key"], canon["powertrain"] or "", _norm(rec["market"]).upper())
-            peer_idxs = groups_by_ck[ck_key]
-            peer_prices = {
-                records[p]["observations"].get("list_price_minor")
-                for p in peer_idxs
-                if records[p]["observations"].get("list_price_minor") is not None
-            }
+            ck_tech = (canon["canonical_key"], canon["powertrain"] or "", mkt)
+            has_tech_conflict = ck_tech in tech_conflict_groups
+            psig = _extract_price_signature(rec)
+            has_price_conflict = False
+            if psig is not None:
+                _, (cur, pdate, pcls, vat) = psig
+                if "UNKNOWN" not in (cur, pdate, pcls, vat):
+                    has_price_conflict = (canon["canonical_key"], canon["powertrain"] or "", mkt, cur, pdate, pcls, vat) in price_conflict_buckets
 
             if not catalog_quality.has_sufficient_identity(canon) or any(tok in trim_text for tok in _AMBIGUOUS_TOKENS):
                 state = "AMBIGUOUS_IDENTITY"
                 reasons = ["insufficient canonical identity or multi-trim separator detected"]
-            elif not sources or not has_source_ref or not fprov:
+            elif not sources or not has_source_ref or not populated_metrics or unbound_metrics:
                 state = "MISSING_EVIDENCE"
-                reasons = ["missing structured sources, URL/local_ref locator, or field_provenance"]
-            elif conflicts or len(peer_prices) > 1:
+                reasons = [
+                    "missing structured sources, URL/local_ref locator, populated metric, or field-level provenance: "
+                    + ", ".join(unbound_metrics or ["no_bound_metrics"])
+                ]
+            elif conflicts or has_tech_conflict or has_price_conflict:
                 state = "CONFLICTING_OBSERVATIONS"
-                reasons = ["explicit upstream conflicts or disagreeing peer price observations preserved"]
+                reasons = ["explicit upstream conflicts or disagreeing peer technical/price observations"]
             else:
                 rights = rec.get("rights") if isinstance(rec.get("rights"), dict) else {}
                 r_status = _norm(rights.get("rights_status")).upper()
@@ -224,16 +403,32 @@ def evaluate_queue(
                     state = "RIGHTS_PENDING"
                     reasons = [f"rights_status='{r_status or 'UNSET'}', owner_reviewed={owner_ok}"]
                 else:
-                    state = "ACCEPTED_EVIDENCE"
-                    reasons = ["schema, identity, evidence, consistency, and rights cleared (staged only)"]
+                    # Independently verified acceptance is impossible on self-attested flags or inline receipts.
+                    receipt_bundle = (trusted_receipts or {}).get(obs_id)
+                    receipt_ok = (
+                        verified_gate
+                        and authority_verifier is not None
+                        and isinstance(receipt_bundle, dict)
+                        and authority_verifier(obs_id, rec_digest, receipt_bundle)
+                    )
+                    if receipt_ok:
+                        state = "ACCEPTED_EVIDENCE"
+                        reasons = ["independently verified evidence & rights receipt cleared (manual promotion only)"]
+                    else:
+                        state = "REVIEW_CANDIDATE"
+                        reasons = [
+                            "review-candidate only: self-attested rights/provenance never grant ACCEPTED_EVIDENCE "
+                            "(VERIFIED_RETRIEVAL_AVAILABLE=False or missing trusted authority receipt)"
+                        ]
 
         counts[state] += 1
         items.append({
             "observation_id": obs_id,
+            "canonical_record_sha256": rec_digest,
             "state": state,
             "reasons": reasons,
             "auto_promote": False,
-            "requires_owner_promotion": state == "ACCEPTED_EVIDENCE",
+            "requires_owner_promotion": state in {"REVIEW_CANDIDATE", "ACCEPTED_EVIDENCE"},
         })
 
     return {
@@ -242,7 +437,7 @@ def evaluate_queue(
         "network_calls": 0,
         "catalog_writes": 0,
         "auto_promote": False,
-        "verified_retrieval_available": bool(catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE", False)),
+        "verified_retrieval_available": verified_gate,
         "total_records": len(records),
         "state_counts": {s: counts[s] for s in STATES},
         "items": items,
