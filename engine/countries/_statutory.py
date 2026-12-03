@@ -98,3 +98,42 @@ def anniversary(start, years):
         return start.replace(year=start.year + years)
     except ValueError:
         return start.replace(year=start.year + years, day=28)
+
+
+def add_months(start, months):
+    """Calendar month offset; a day missing in the target month clamps to its last day.
+
+    Like ``anniversary``, a stated modelling assumption rather than statute text.
+    """
+    total = start.month - 1 + months
+    year, month = start.year + total // 12, total % 12 + 1
+    for day in (start.day, 30, 29, 28):
+        try:
+            return start.replace(year=year, month=month, day=min(start.day, day))
+        except ValueError:
+            continue
+    raise ValueError(f"Cannot add {months} months to {start}")
+
+
+def periodic_due_dates(anchor, start, end, intervals, add, prefix):
+    """Modelled due dates of a periodic inspection in the half-open period ``[start, end)``.
+
+    Due points are ``anchor`` advanced by the cumulative ``intervals`` with
+    ``add(anchor, offset)``; the last interval repeats. Half-open counting is a
+    modelling convention that attributes each due date to exactly one period;
+    it does not say who is legally obliged or when the inspection takes place.
+    """
+    if start < anchor:
+        raise ValueError(f"{prefix}: ownership starts before first registration")
+    if end <= start:
+        raise ValueError(f"{prefix}: empty ownership period")
+    dates, offset, k = [], 0, 0
+    while True:
+        offset += intervals[min(k, len(intervals) - 1)]
+        k += 1
+        due = add(anchor, offset)
+        if due >= end:
+            return dates
+        if due >= start:
+            dates.append(due)
+

@@ -1,0 +1,63 @@
+# Germany (DE) Kraftfahrzeugsteuer for Pkw (class M1), retained statute text:
+# docs/evidence/de-tax-pack/retained-20261203/ (gesetze-im-internet.de, 2026-12-03).
+country: DE
+version: "0.1.0-draft"
+status: draft
+currency: EUR
+
+kraftstg:
+  # § 8 Nr. 1 lit. b, § 9 Abs. 1 Nr. 2 lit. c: Pkw first registered from 2021-01-01.
+  # "für je 100 Kubikzentimeter Hubraum oder einem Teil davon 2 Euro für
+  # Fremdzündungsmotoren und 9,50 Euro für Selbstzündungsmotoren zuzüglich für jedes
+  # Gramm Kohlendioxidemission je Kilometer, das 95 Gramm je Kilometer überschreitet"
+  pkw_from_2021:
+    registered_from: "2021-01-01"
+    displacement_unit_cm3: 100
+    rate_spark_ignition_eur: 2.00
+    rate_compression_ignition_eur: 9.50
+    co2_threshold_gkm: 95
+    # Stepwise: each gram above 95 g/km is charged at the rate of its own band.
+    co2_bands:
+      - {up_to_gkm: 115, rate_eur_per_gkm: 2.00}
+      - {up_to_gkm: 135, rate_eur_per_gkm: 2.20}
+      - {up_to_gkm: 155, rate_eur_per_gkm: 2.50}
+      - {up_to_gkm: 175, rate_eur_per_gkm: 2.90}
+      - {up_to_gkm: 195, rate_eur_per_gkm: 3.40}
+      - {up_to_gkm: null, rate_eur_per_gkm: 4.00}
+
+  # § 8 Nr. 2, § 9 Abs. 1 Nr. 3 and Abs. 2: electric vehicles (§ 9 Abs. 2) are excluded
+  # from the § 8 Nr. 1 lit. b basis and taxed on permissible total weight up to 3,500 kg,
+  # "für je 200 Kilogramm Gesamtgewicht oder einen Teil davon", then reduced by 50 %.
+  # That an electric Pkw falls under Nr. 3 is our reading of § 8 Nr. 1 lit. b / Nr. 2.
+  electric_weight:
+    weight_unit_kg: 200
+    max_total_weight_kg: 3500
+    tiers:
+      - {up_to_kg: 2000, rate_eur_per_unit: 11.25}
+      - {up_to_kg: 3000, rate_eur_per_unit: 12.02}
+      - {up_to_kg: 3500, rate_eur_per_unit: 12.78}
+    reduction_percent: 50
+
+  # § 3d Abs. 1: exemption for ten years from first registration, for first
+  # registrations from 2011-05-18 to 2030-12-31, "längstens jedoch bis zum 31. Dezember 2035".
+  electric_exemption:
+    registered_from: "2011-05-18"
+    registered_to: "2030-12-31"
+    years: 10
+    ends_at_latest: "2035-12-31"
+
+  # § 11 Abs. 5: "auf volle Euro nach unten abzurunden" (after the § 9 Abs. 2 reduction).
+  rounding: floor_whole_euro
+
+one_off:
+  # KraftStG contains no one-off registration tax. Absence of evidence is not proof of
+  # absence, and registration fees (GebOSt) are fees, not taxes: the GebOSt annex could
+  # not be retrieved (404). The adapter reports 0 labelled UNSOURCED_DEFAULT.
+  registration_tax_eur: 0
+  status: UNVERIFIED
+
+sources:
+  - {id: de-kraftstg-3d, url: "https://www.gesetze-im-internet.de/kraftstg/__3d.html", retrieved: "2026-12-03"}
+  - {id: de-kraftstg-8, url: "https://www.gesetze-im-internet.de/kraftstg/__8.html", retrieved: "2026-12-03"}
+  - {id: de-kraftstg-9, url: "https://www.gesetze-im-internet.de/kraftstg/__9.html", retrieved: "2026-12-03"}
+  - {id: de-kraftstg-11, url: "https://www.gesetze-im-internet.de/kraftstg/__11.html", retrieved: "2026-12-03"}
