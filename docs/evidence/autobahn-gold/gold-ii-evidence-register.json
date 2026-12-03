@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "work_order": "CarAutopsy/carautopsy#212",
+  "phase": "OPERATION AUTOBAHN GOLD II",
+  "generated_utc": "2026-12-03T15:32:00Z",
+  "policy": {
+    "verified_retrieval_available": false,
+    "redistribution": "metadata_and_factual_extracts_only",
+    "at_de_market_isolation": "strictly_enforced",
+    "no_catalog_writes_or_unverified_promotion": true,
+    "a14_a15_corroboration_status": "PR #219 (ASTRA TARGA) and PR #220 (ADEME/VCA) open on GitHub pending merge; no global enablement or synthetic bypass performed."
+  },
+  "vehicles": [
+    {
+      "variant_id": "fiat.500e.hatch.42kwh",
+      "status": "blocked_by_oem_http_403",
+      "retrieval_attempts": [
+        {"url": "https://www.fiat.at/robots.txt", "http_status": 403, "utc": "2026-12-03T15:21:00Z", "action": "stopped_respected_access_control"},
+        {"url": "https://www.fiat.de/robots.txt", "http_status": 403, "utc": "2026-12-03T15:21:00Z", "action": "stopped_respected_access_control"},
+        {"url": "https://www.media.stellantis.com/at-de/fiat", "http_status": 403, "utc": "2026-12-03T15:26:15Z", "action": "stopped_respected_access_control"},
+        {"url": "https://www.media.stellantis.com/de-de/fiat", "http_status": 403, "utc": "2026-12-03T15:26:15Z", "action": "stopped_respected_access_control"}
+      ],
+      "field_classifications": {
+        "all_unverified_specs_and_prices": "UNKNOWN",
+        "reason": "Public automated HTTP retrieval returned 403 Forbidden; access controls respected with zero bypass. Requires owner-supplied OEM PDF or local ASTRA/ADEME corroboration after #219/#220 merge."
+      },
+      "at_tco_ready": false,
+      "de_tco_ready": false
+    },
+    {
+      "variant_id": "kia.ev3.my25.long-range-fwd",
+      "alias": "kia.ev3.my25.long-range-rwd",
+      "status": "milestone_1_at_primary_verified_in_pr4",
+      "sources_captured": [
+        {
+          "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "http_status": 200,
+          "utc": "2026-12-03T15:24:24Z",
+          "sha256": "f06b0fcd2256c27c5bf4b88421199f330f3ea96609f4c1be44d88a3619c43801",
+          "document_version": "März 2026 / Modelljahr 2027 (EV3MY27/2701)"
+        }
+      ],
+      "at_tco_ready_with_scenario_date": true,
+      "de_tco_ready": false,
+      "de_gap": "kia.com/de/modelle/ev3/technische-daten/ confirmed Air 14.9 kWh/100km WLTP and 58.3 kWh entry price; DE 81.4 kWh Air gross price PDF not linked publicly in static HTML."
+    },
+    {
+      "variant_id": "renault.5.etech.52kwh-150",
+      "status": "at_de_specs_and_prices_extracted_pending_r85_continuous_power",
+      "sources_captured": [
+        {
+          "url": "https://www.renault.at/elektrofahrzeuge/r5-e-tech-electric/technische-daten.html",
+          "http_status": 200,
+          "utc": "2026-12-03T15:23:43Z",
+          "sha256": "9cd327a607b1dcf36fdcfbd46cf1c45201bc1fd40c68edecb9bfe4d1eb3ccfef"
+        },
+        {
+          "url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/technische-daten.html",
+          "http_status": 200,
+          "utc": "2026-12-03T15:23:44Z",
+          "sha256": "b072c79b92380f6687bbbf7d0fee17c291f01a04f6b0951457581a307c0d30ff"
+        }
+      ],
+      "extracted_facts": {
+        "identity.make": {"value": "Renault", "classification": "PRIMARY_VERIFIED"},
+        "identity.model": {"value": "5 E-Tech Electric", "classification": "PRIMARY_VERIFIED"},
+        "identity.powertrain": {"value": "bev", "classification": "PRIMARY_VERIFIED"},
+        "identity.drive": {"value": "fwd", "classification": "PRIMARY_VERIFIED"},
+        "identity.tvv": {"value": "P01RBEA1CEAAG50400", "classification": "PRIMARY_VERIFIED", "source": "renault.de MY26"},
+        "performance.power_w": {"value": 110000, "classification": "PRIMARY_VERIFIED"},
+        "performance.electric_motor_continuous_power_w": {"value": null, "classification": "UNKNOWN", "note": "30-min UNECE R85 P.2 not printed in public HTML; peak 110 kW must NOT be substituted. Requires CoC / ASTRA TARGA (#219)."},
+        "dimensions.max_permissible_mass_kg": {"value": 1865, "classification": "PRIMARY_VERIFIED"},
+        "dimensions.mass_in_running_order_kg_de_iconic": {"value": 1447, "classification": "PRIMARY_VERIFIED"},
+        "dimensions.mass_in_running_order_kg_at": {"value": 1456, "classification": "PRIMARY_VERIFIED"},
+        "dimensions.own_weight_kg": {"value": null, "classification": "UNKNOWN", "note": "AT statutory Eigengewicht not substituted blindly for running-order mass."},
+        "energy.consumption_wh_km.wltp_combined_at": {"value": 142, "classification": "PRIMARY_VERIFIED"},
+        "energy.consumption_wh_km.wltp_combined_de": {"value": 144, "classification": "PRIMARY_VERIFIED"},
+        "offers.AT.entry_techno_150_gross_eur": {"value": 32690, "classification": "PRIMARY_VERIFIED"},
+        "offers.AT.iconic_five_150_gross_eur": {"value": 34890, "price_excl_vat_eur": 29075.0, "classification": "PRIMARY_VERIFIED"},
+        "offers.DE.entry_evolution_150_gross_eur": {"value": 29490, "classification": "PRIMARY_VERIFIED"},
+        "offers.DE.iconic_five_150_gross_eur": {"value": 32990, "price_excl_vat_eur": 27722.69, "classification": "PRIMARY_VERIFIED"}
+      },
+      "at_tco_ready": false,
+      "de_tco_ready": true
+    },
+    {
+      "variant_id": "tesla.model-3.highland.rwd-60",
+      "status": "quarantined_d02_and_oem_http_403",
+      "retrieval_attempts": [
+        {"url": "https://www.tesla.com/robots.txt", "http_status": 403, "utc": "2026-12-03T15:21:00Z", "action": "stopped_respected_access_control"}
+      ],
+      "defect_disposition": "PR #229 quarantined 60,000,000 Wh unit bug (battery_usable_wh=null) and ev-database.org reference-only values under extensions.quarantine.",
+      "at_tco_ready": false,
+      "de_tco_ready": false
+    },
+    {
+      "variant_id": "tesla.model-y.juniper.rwd-60",
+      "status": "blocked_by_oem_http_403",
+      "retrieval_attempts": [
+        {"url": "https://www.tesla.com/robots.txt", "http_status": 403, "utc": "2026-12-03T15:21:00Z", "action": "stopped_respected_access_control"}
+      ],
+      "field_classifications": {
+        "all_unverified_specs_and_prices": "UNKNOWN",
+        "reason": "tesla.com returned 403 Forbidden; access controls respected with zero bypass. Requires owner-supplied CoC / PDF or ASTRA/EEA/ADEME corroboration after #219/#220 merge."
+      },
+      "at_tco_ready": false,
+      "de_tco_ready": false
+    },
+    {
+      "variant_id": "vw.tiguan.2026.tdi-150",
+      "status": "d03_at_and_de_primary_verified_in_pr5",
+      "sources_captured": [
+        {
+          "url": "https://www.volkswagen.at/dam/files/d1e7c85031023e539e19bcc6ba3a7c442eafc402/4740f4c88bd128592a4a9045eff39790/f4e2c506-51ef-4083-b19e-c815be4e44d0/Tiguan_Verkaufsunterlage.pdf",
+          "http_status": 200,
+          "utc": "2026-12-03T15:23:22Z",
+          "sha256": "0d4b27e8d338e04b6344f9b5d184994abf4df5c16875f42213b6016bb3be482b"
+        },
+        {
+          "url": "https://www.volkswagen.at/tiguan/tiguan/preisliste",
+          "http_status": 200,
+          "utc": "2026-12-03T15:26:16Z",
+          "sha256": "5df49f30bfe3bdcbe640c9209657b2b28c73163f010a5f6c76e78f9fecca3d23"
+        },
+        {
+          "url": "https://www.volkswagen.de/de/konfigurator.html/__app/tiguan.app",
+          "http_status": 200,
+          "utc": "2026-12-03T15:30:23Z",
+          "sha256": "3dba88b87ef1c4679b5f9a9351ea77c8b9417915903b1420b337931d3aa7272b"
+        }
+      ],
+      "at_tco_ready_with_scenario_date": true,
+      "de_tco_ready": true
+    }
+  ]
+}
