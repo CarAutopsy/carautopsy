@@ -21,8 +21,9 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 
 These rules were stated only in `CURRENT_STATE.md` / `NEXT_ACTIONS.md`, which are now retired. They remain binding.
 
-- [OWNER_DECISION] The vehicle queue and the failed-candidate ledger remain quarantined. Do not dispatch, automatically retry or promote queued or failed records, and do not treat them as verified data.
+- [OWNER_DECISION] The vehicle queue and the failed-candidate ledger remain quarantined. Do not dispatch, retry (manually or automatically) or promote queued or failed records, and do not treat them as verified data.
 - [OWNER_DECISION] Do not change the contract, engine data, catalog, country packs, gates or the approved-host manifest to force the published artifact to match `tco-contract.json`.
+- [OWNER_DECISION] Required verification (unchanged gates, carried over verbatim in substance): the full Python suite, catalog validation, recursive compilation and the Repository Audit must be executed on the exact candidate SHA by the responsible lane. No result is claimed by this document.
 - [STATIC_READ] Known data defect (EEA masses): the mapper was corrected by #188 (work order CA-QWEN-EEA-MASS-20261130), but the committed EEA catalog records were not regenerated. See "Known data defects" below. Do not treat their mass fields as statutory inputs.
 
 ## Austrian tax-pack critical path (two published vehicles)
