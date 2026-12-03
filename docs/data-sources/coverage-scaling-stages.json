@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "artifact": "coverage-scaling-stages",
+  "aligned_manifest_script": "scripts/eu_coverage_manifest.py",
+  "final_targets": {
+    "model_families": 100,
+    "canonical_configurations": 1000
+  },
+  "layer_separation": [
+    "raw_records",
+    "canonical_identities",
+    "verified_specifications",
+    "verified_prices",
+    "tco_ready_configurations"
+  ],
+  "separation_invariants": {
+    "raw_records_are_not_canonical": true,
+    "canonical_identities_do_not_imply_verified_specs": true,
+    "verified_specs_do_not_imply_verified_prices": true,
+    "tco_ready_requires_market_specific_tax_and_price": true,
+    "provisional_or_candidate_records_excluded_from_verified": true,
+    "foreign_running_order_never_substitutes_at_eigengewicht": true
+  },
+  "stages": [
+    {
+      "stage_id": "stage-1-top100-bootstrap",
+      "name": "Stage 1 — European Top-Model Bootstrap",
+      "canonical_configurations_target": 100,
+      "model_families_min": 20,
+      "verified_specifications_min_ratio": 0.4,
+      "verified_prices_min_ratio": 0.15,
+      "tco_ready_min_ratio": 0.1,
+      "primary_sources": ["eea-co2-mrv", "nl-rdw-open-data", "fr-ademe-car-labelling", "ch-astra-ivz"],
+      "budget": {
+        "max_raw_records_ingested": 25000,
+        "max_manual_owner_dossiers": 25,
+        "max_paid_api_calls": 0,
+        "target_run_window_days": 14
+      },
+      "acceptance_criteria": [
+        "100 post-dedup canonical configurations mapped across >= 20 model families.",
+        "Zero DUPLICATE_IDENTITY or DUPLICATE_VARIANT_ID findings from catalog_quality.",
+        "Strict separation between EU MRO and AT statutory Eigengewicht preserved (0 unverified substitutions)."
+      ]
+    },
+    {
+      "stage_id": "stage-2-multi-market-expansion",
+      "name": "Stage 2 — Core DACH & EU Segment Coverage",
+      "canonical_configurations_target": 250,
+      "model_families_min": 45,
+      "verified_specifications_min_ratio": 0.55,
+      "verified_prices_min_ratio": 0.25,
+      "tco_ready_min_ratio": 0.18,
+      "primary_sources": ["eea-co2-mrv", "nl-rdw-open-data", "fr-ademe-car-labelling", "ch-astra-ivz", "uk-vca-fuel"],
+      "budget": {
+        "max_raw_records_ingested": 100000,
+        "max_manual_owner_dossiers": 60,
+        "max_paid_api_calls": 0,
+        "target_run_window_days": 30
+      },
+      "acceptance_criteria": [
+        ">= 250 canonical configurations across >= 45 model families.",
+        ">= 2 independent official corroborations per verified specification where EEA lacks 30-min P.2.",
+        "Strict AT / DE / GB market isolation verified on all offers and tax packs."
+      ]
+    },
+    {
+      "stage_id": "stage-3-segment-depth",
+      "name": "Stage 3 — Powertrain & Model-Year Depth",
+      "canonical_configurations_target": 500,
+      "model_families_min": 75,
+      "verified_specifications_min_ratio": 0.7,
+      "verified_prices_min_ratio": 0.4,
+      "tco_ready_min_ratio": 0.3,
+      "primary_sources": ["eea-co2-mrv", "nl-rdw-open-data", "fr-ademe-car-labelling", "ch-astra-ivz", "uk-vca-fuel", "oem-pricelists", "motor-atlas"],
+      "budget": {
+        "max_raw_records_ingested": 250000,
+        "max_manual_owner_dossiers": 150,
+        "max_paid_api_calls": 1000,
+        "target_run_window_days": 60
+      },
+      "acceptance_criteria": [
+        ">= 500 canonical configurations across >= 75 model families.",
+        "Automated TVV reconciliation resolves >= 85% of cross-source joins without ambiguity.",
+        "All ambiguous commercial-identity collisions routed to explicit review queue."
+      ]
+    },
+    {
+      "stage_id": "stage-4-full-target-1000",
+      "name": "Stage 4 — Full European Top-100 / 1,000 Target",
+      "canonical_configurations_target": 1000,
+      "model_families_min": 100,
+      "verified_specifications_min_ratio": 0.85,
+      "verified_prices_min_ratio": 0.6,
+      "tco_ready_min_ratio": 0.5,
+      "primary_sources": ["eea-co2-mrv", "nl-rdw-open-data", "fr-ademe-car-labelling", "ch-astra-ivz", "uk-vca-fuel", "oem-pricelists", "motor-atlas", "owner-coc-uploads"],
+      "budget": {
+        "max_raw_records_ingested": 1000000,
+        "max_manual_owner_dossiers": 300,
+        "max_paid_api_calls": 5000,
+        "target_run_window_days": 90
+      },
+      "acceptance_criteria": [
+        "Meets eu_coverage_manifest.py targets: >= 100 model families and >= 1,000 canonical configurations.",
+        "Zero unverified/candidate/provisional records counted in verified_specifications or verified_prices.",
+        "Full CI regression suite, validate_catalog.py, and repo_audit.py pass with zero errors."
+      ]
+    }
+  ],
+  "source_limits": {
+    "eea-co2-mrv": {"licence": "CC BY 4.0", "max_bulk_archive_bytes": 536870912, "max_rows_per_chunk": 50000, "requires_owner_go": true, "notes": "ep (KW) is peak power, not 30-min P.2; no GVW."},
+    "nl-rdw-open-data": {"licence": "CC0 Public Domain", "max_rows_per_fixture": 50000, "strip_pii_mandatory": true, "notes": "Never retain kenteken/VIN; NL massa_ledig != AT Eigengewicht."},
+    "fr-ademe-car-labelling": {"licence": "Licence Ouverte / Etalab v2.0", "max_rows_per_fixture": 50000, "attribution_required": true, "notes": "FR Poids_a_vide != AT Eigengewicht."},
+    "ch-astra-ivz": {"licence": "CH OGD (Attribution)", "max_rows_per_fixture": 50000, "notes": "Swiss Leergewicht != AT Eigengewicht."},
+    "uk-vca-fuel": {"licence": "OGL v3.0", "max_rows_per_fixture": 50000, "notes": "GB pricing/market strictly isolated from AT/DE."},
+    "motor-atlas": {"licence": "Upstream research intake (A11)", "max_records_per_batch": 100, "notes": "Never promoted to verified without primary/regulatory corroboration."},
+    "oem-pricelists": {"licence": "Copyrighted OEM PDFs/HTML", "max_bytes_per_document": 20971520, "redistribute_raw_pdfs": false, "notes": "Respect HTTP 403 / robots.txt; retain metadata, URLs, SHA256, extracts only unless redistribution permitted."}
+  },
+  "deduplication_rules": [
+    "Tier 1: Exact normalized EU TVV tuple (type_approval_number, variant_code, version_code) + compatible powertrain.",
+    "Tier 2: Shared catalog_quality.normalize_identity canonical_key (make_slug|model_slug|generation_slug|variant_slug|model_year_from) + powertrain; collisions or multi-TVV mappings enter AMBIGUOUS_REVIEW_REQUIRED.",
+    "Probable duplicates missing model_year_from match on make/model/variant + technical fingerprint and emit PROBABLE_DUPLICATE without auto-merge.",
+    "EEA registration-count proxy 'r' is never expanded into per-car records."
+  ],
+  "freshness_policies": {
+    "default_max_spec_age_days": 365,
+    "oem_price_list_max_age_days": 90,
+    "regulatory_snapshot_max_age_days": 180,
+    "statutory_tax_pack_max_age_days": 180,
+    "stale_action": "Downgrade readiness from CURRENT to STALE refresh P1; never auto-fetch offline without owner GO."
+  }
+}
