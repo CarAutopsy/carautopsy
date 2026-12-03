@@ -14,6 +14,8 @@ import os
 import re
 import stat
 import sys
+import unicodedata
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -25,12 +27,24 @@ for _path in (str(SCRIPTS), str(ROOT)):
 
 import catalog_quality  # noqa: E402
 
-SCHEMA_VERSION = "1.1"
+SCHEMA_VERSION = "1.2"
 CONTRACT_NAME = "motor-atlas-common-observation"
 MAX_FILE_BYTES = 20 * 1024 * 1024
 MAX_RECORDS = 10_000
+MAX_PLAUSIBLE_PRICE_MAJOR = 10_000_000.0
+MAX_PLAUSIBLE_PRICE_MINOR = 1_000_000_000
 _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
+
+MARKET_EXPECTED_CURRENCY: dict[str, str] = {
+    "AT": "EUR",
+    "DE": "EUR",
+    "FR": "EUR",
+    "NL": "EUR",
+    "EU": "EUR",
+    "CH": "CHF",
+    "GB": "GBP",
+}
 
 _POWERTRAIN_MAP = {
     "bev": "bev",
@@ -60,7 +74,21 @@ class MotorAtlasNormalizerError(ValueError):
 
 
 def _norm(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "").strip())
+    text = unicodedata.normalize("NFC", str(value or ""))
+    return re.sub(r"\s+", " ", text.strip())
+
+
+def _nfc_obj(value: Any) -> Any:
+    if isinstance(value, str):
+        return unicodedata.normalize("NFC", value)
+    if isinstance(value, list):
+        return [_nfc_obj(v) for v in value]
+    if isinstance(value, dict):
+        return {
+            (unicodedata.normalize("NFC", k) if isinstance(k, str) else k): _nfc_obj(v)
+            for k, v in value.items()
+        }
+    return value
 
 
 def _no_duplicate_json_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -117,12 +145,11 @@ def read_bounded_json(path: Path, *, max_bytes: int = MAX_FILE_BYTES, root: Path
 
 
 def _finite_float(raw: Any, field: str) -> float | None:
-    if raw is None or isinstance(raw, bool):
+    if raw is None:
         return None
-    try:
-        val = float(raw)
-    except (TypeError, ValueError) as exc:
-        raise MotorAtlasNormalizerError(f"Invalid numeric value for '{field}'") from exc
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+        raise MotorAtlasNormalizerError(f"Non-numeric value for '{field}' (strings/booleans rejected)")
+    val = float(raw)
     if not math.isfinite(val) or val < 0.0:
         raise MotorAtlasNormalizerError(f"Negative or non-finite value for '{field}'")
     return round(val, 4)
@@ -141,23 +168,36 @@ def _norm_powertrain(*tokens: Any) -> str:
     raise MotorAtlasNormalizerError("Unsupported or missing powertrain classification")
 
 
-def _extract_price_block(raw_price: dict[str, Any], *, date_key: str) -> dict[str, Any]:
+def _extract_price_block(raw_price: dict[str, Any], *, date_key: str, market: str) -> dict[str, Any]:
     minor: int | None = None
-    if isinstance(raw_price.get("amount_minor"), int) and not isinstance(raw_price.get("amount_minor"), bool):
-        minor = int(raw_price["amount_minor"])
-    elif isinstance(raw_price.get("list_price_minor"), int) and not isinstance(raw_price.get("list_price_minor"), bool):
-        minor = int(raw_price["list_price_minor"])
+    if "amount_minor" in raw_price and raw_price["amount_minor"] is not None:
+        raw_minor = raw_price["amount_minor"]
+        if isinstance(raw_minor, bool) or not isinstance(raw_minor, int):
+            raise MotorAtlasNormalizerError("Non-integer value for 'price.amount_minor'")
+        minor = raw_minor
+    elif "list_price_minor" in raw_price and raw_price["list_price_minor"] is not None:
+        raw_minor = raw_price["list_price_minor"]
+        if isinstance(raw_minor, bool) or not isinstance(raw_minor, int):
+            raise MotorAtlasNormalizerError("Non-integer value for 'price.list_price_minor'")
+        minor = raw_minor
     else:
         for candidate in ("amount", "value_eur", "amount_eur", "gross_eur", "price_eur"):
             val = _finite_float(raw_price.get(candidate), f"price.{candidate}")
             if val is not None:
+                if val > MAX_PLAUSIBLE_PRICE_MAJOR:
+                    raise MotorAtlasNormalizerError(f"Price amount out of plausible bounds: {val}")
                 minor = int(round(val * 100))
                 break
-    if minor is not None and minor < 0:
-        raise MotorAtlasNormalizerError("Negative price minor value")
+    if minor is not None and (minor < 0 or minor > MAX_PLAUSIBLE_PRICE_MINOR):
+        raise MotorAtlasNormalizerError(f"Price minor amount out of plausible bounds: {minor}")
 
     raw_cur = _norm(raw_price.get("currency")).upper()
     currency = raw_cur if _CURRENCY_RE.match(raw_cur) else "UNKNOWN"
+    expected_cur = MARKET_EXPECTED_CURRENCY.get(market)
+    currency_mismatch = bool(
+        currency != "UNKNOWN" and expected_cur is not None and currency != expected_cur
+    )
+    price_flags = ["MARKET_CURRENCY_MISMATCH"] if currency_mismatch else []
 
     raw_vat = _norm(raw_price.get("vat_status") or raw_price.get("vat_basis"))
     if raw_vat:
@@ -177,8 +217,9 @@ def _extract_price_block(raw_price: dict[str, Any], *, date_key: str) -> dict[st
     else:
         price_class = "UNKNOWN"
 
-    list_price_minor = minor if (minor is not None and price_class == "EXACT" and currency != "UNKNOWN") else None
-    starting_price_minor = minor if (minor is not None and price_class == "STARTING_FROM" and currency != "UNKNOWN") else None
+    currency_valid = currency != "UNKNOWN" and not currency_mismatch
+    list_price_minor = minor if (minor is not None and price_class == "EXACT" and currency_valid) else None
+    starting_price_minor = minor if (minor is not None and price_class == "STARTING_FROM" and currency_valid) else None
     price_date = _norm(raw_price.get(date_key) or raw_price.get("price_date") or raw_price.get("price_as_of")) or None
 
     return {
@@ -188,6 +229,8 @@ def _extract_price_block(raw_price: dict[str, Any], *, date_key: str) -> dict[st
             "currency": currency,
             "vat_status": vat_status,
             "price_date": price_date,
+            "currency_market_mismatch": currency_mismatch,
+            "price_flags": price_flags,
         },
         "list_price_minor": list_price_minor,
         "starting_price_minor": starting_price_minor,
@@ -219,6 +262,7 @@ def _build_power_dict(
     electric_motor_power_kw: float | None,
     peak_power_kw: float | None,
     continuous_power_30min_kw: float | None,
+    unclassified_power_kw: float | None = None,
 ) -> dict[str, float | None]:
     return {
         "system_power_kw": system_power_kw,
@@ -226,12 +270,14 @@ def _build_power_dict(
         "electric_motor_power_kw": electric_motor_power_kw,
         "peak_power_kw": peak_power_kw,
         "continuous_power_30min_kw": continuous_power_30min_kw,
+        "unclassified_power_kw": unclassified_power_kw,
     }
 
 
 def _extract_mistral(
     rec: dict[str, Any],
     canonical_record_sha: str,
+    canonical_content_sha: str,
     artifact_raw_sha: str | None,
     idx: int,
 ) -> dict[str, Any]:
@@ -249,6 +295,7 @@ def _extract_mistral(
     if not make or not model or len(market) != 2 or not market.isalpha():
         raise MotorAtlasNormalizerError(f"Mistral record {idx} missing required make/model/market")
 
+    obs_id = _norm(rec.get("record_id")) or f"mistral-{canonical_record_sha[:12]}"
     powertrain_slug = _norm_powertrain(pt.get("hybrid_system_type"), pt.get("fuel"), ident.get("powertrain_name"))
     model_year = ident.get("model_year")
     variant_name = " ".join(x for x in (_norm(ident.get("trim")), _norm(ident.get("powertrain_name"))) if x) or None
@@ -263,32 +310,53 @@ def _extract_mistral(
                 "powertrain": powertrain_slug,
             }
         },
-        variant_id=f"mistral-{idx}",
+        variant_id=obs_id,
     )
 
     power = _build_power_dict(
-        system_power_kw=_finite_float(pt.get("system_power_kW") or pt.get("system_power_kw"), "system_power_kW"),
-        ice_power_kw=_finite_float(pt.get("ice_power_kW") or pt.get("ice_power_kw"), "ice_power_kW"),
-        electric_motor_power_kw=_finite_float(
-            pt.get("electric_motor_power_kW") or pt.get("electric_motor_power_kw"), "electric_motor_power_kW"
+        system_power_kw=_finite_float(
+            pt.get("system_power_kW") if pt.get("system_power_kW") is not None else pt.get("system_power_kw"),
+            "system_power_kW",
         ),
-        peak_power_kw=_finite_float(pt.get("peak_power_kW") or pt.get("peak_power_kw"), "peak_power_kW"),
+        ice_power_kw=_finite_float(
+            pt.get("ice_power_kW") if pt.get("ice_power_kW") is not None else pt.get("ice_power_kw"),
+            "ice_power_kW",
+        ),
+        electric_motor_power_kw=_finite_float(
+            pt.get("electric_motor_power_kW")
+            if pt.get("electric_motor_power_kW") is not None
+            else pt.get("electric_motor_power_kw"),
+            "electric_motor_power_kW",
+        ),
+        peak_power_kw=_finite_float(
+            pt.get("peak_power_kW") if pt.get("peak_power_kW") is not None else pt.get("peak_power_kw"),
+            "peak_power_kW",
+        ),
         continuous_power_30min_kw=_finite_float(
-            pt.get("continuous_power_30min_kW") or pt.get("continuous_power_30min_kw"),
+            pt.get("continuous_power_30min_kW")
+            if pt.get("continuous_power_30min_kW") is not None
+            else pt.get("continuous_power_30min_kw"),
             "continuous_power_30min_kW",
         ),
     )
 
-    curb_kg = _finite_float(masses.get("curb_weight_kg") or masses.get("curb_mass_kg"), "curb_weight_kg")
-    mro_kg = _finite_float(masses.get("mass_in_running_order_kg"), "mass_in_running_order_kg")
-    curb_basis = _norm(masses.get("curb_mass_basis") or masses.get("mass_definition")) or (
-        "eu_mass_in_running_order" if mro_kg is not None else ("UNKNOWN" if curb_kg is not None else None)
+    curb_kg = _finite_float(
+        masses.get("curb_weight_kg") if masses.get("curb_weight_kg") is not None else masses.get("curb_mass_kg"),
+        "curb_weight_kg",
     )
-    gvw_kg = _finite_float(masses.get("gross_vehicle_weight_kg") or masses.get("max_permissible_mass_kg"), "gross_vehicle_weight_kg")
+    mro_kg = _finite_float(masses.get("mass_in_running_order_kg"), "mass_in_running_order_kg")
+    explicit_basis = _norm(masses.get("curb_mass_basis") or masses.get("mass_definition"))
+    curb_basis = explicit_basis or ("UNKNOWN" if (curb_kg is not None or mro_kg is not None) else None)
+    gvw_kg = _finite_float(
+        masses.get("gross_vehicle_weight_kg")
+        if masses.get("gross_vehicle_weight_kg") is not None
+        else masses.get("max_permissible_mass_kg"),
+        "gross_vehicle_weight_kg",
+    )
 
-    price_info = _extract_price_block(pricing, date_key="price_date")
+    price_info = _extract_price_block(pricing, date_key="price_date", market=market)
     doc_dates = sorted({_norm(s.get("document_date")) for s in sources if isinstance(s, dict) and _ISO_DATE_RE.match(_norm(s.get("document_date")))})
-    rights_terms = [_norm(s.get("license_terms")) for s in sources if isinstance(s, dict) and _norm(s.get("license_terms"))]
+    rights_terms = sorted({_norm(s.get("license_terms")) for s in sources if isinstance(s, dict) and _norm(s.get("license_terms"))})
 
     unresolved = rec.get("unresolved_fields") if isinstance(rec.get("unresolved_fields"), list) else []
     missing = rec.get("missing_fields") if isinstance(rec.get("missing_fields"), list) else list(unresolved)
@@ -298,7 +366,7 @@ def _extract_mistral(
         "contract": CONTRACT_NAME,
         "source_format": "mistral",
         "upstream_task": _norm(rec.get("task")) or "MOTOR-ATLAS-MISTRAL",
-        "observation_id": _norm(rec.get("record_id")) or f"mistral-{idx}",
+        "observation_id": obs_id,
         "market": market,
         "canonical_identity": canon,
         "identity": {
@@ -343,6 +411,7 @@ def _extract_mistral(
         "rights": {
             "redistribution_allowed": False,
             "rights_status": "RESEARCH_ONLY_UNVERIFIED",
+            "declared_rights_status_ignored": None,
             "license_terms": rights_terms,
             "declared_confidence_ignored": _norm(prov.get("confidence_tier")) or None,
         },
@@ -358,19 +427,17 @@ def _extract_mistral(
         },
         "artifact_raw_sha256": artifact_raw_sha,
         "canonical_record_sha256": canonical_record_sha,
-        "raw_payload": rec,
+        "canonical_content_sha256": canonical_content_sha,
     }
 
 
 def _extract_qwen(
     rec: dict[str, Any],
     canonical_record_sha: str,
+    canonical_content_sha: str,
     artifact_raw_sha: str | None,
     idx: int,
 ) -> dict[str, Any]:
-    # Support actual Qwen research schema (manufacturer, model_family, generation, trim,
-    # market, powertrain, price, provenance, conflicts, unresolved_fields) as well as
-    # nested synthetic sub-blocks (specs/masses/wltp/rights).
     veh = rec.get("vehicle") if isinstance(rec.get("vehicle"), dict) else {}
     specs = rec.get("specs") if isinstance(rec.get("specs"), dict) else {}
     masses = rec.get("masses") if isinstance(rec.get("masses"), dict) else {}
@@ -387,6 +454,7 @@ def _extract_qwen(
     if not make or not model or len(market) != 2 or not market.isalpha():
         raise MotorAtlasNormalizerError(f"Qwen record {idx} missing required manufacturer/model_family/market")
 
+    obs_id = _norm(rec.get("record_id") or rec.get("id")) or f"qwen-{canonical_record_sha[:12]}"
     generation = _norm(rec.get("generation") or veh.get("generation")) or None
     trim = _norm(rec.get("trim") or veh.get("trim")) or None
     pt_name = _norm(
@@ -412,7 +480,7 @@ def _extract_qwen(
                 "powertrain": powertrain_slug,
             }
         },
-        variant_id=f"qwen-{idx}",
+        variant_id=obs_id,
     )
 
     power = _build_power_dict(
@@ -431,7 +499,7 @@ def _extract_qwen(
             "powertrain.electric_motor_power_kw",
         ),
         peak_power_kw=_finite_float(
-            pt.get("peak_power_kw") if pt.get("peak_power_kw") is not None else specs.get("peak_power_kw") or specs.get("power_kw"),
+            pt.get("peak_power_kw") if pt.get("peak_power_kw") is not None else specs.get("peak_power_kw"),
             "powertrain.peak_power_kw",
         ),
         continuous_power_30min_kw=_finite_float(
@@ -439,6 +507,10 @@ def _extract_qwen(
             if pt.get("continuous_power_30min_kw") is not None
             else specs.get("continuous_power_30min_kw"),
             "powertrain.continuous_power_30min_kw",
+        ),
+        unclassified_power_kw=_finite_float(
+            pt.get("power_kw") if pt.get("power_kw") is not None else specs.get("power_kw"),
+            "specs.power_kw",
         ),
     )
 
@@ -452,9 +524,8 @@ def _extract_qwen(
         else specs.get("mass_in_running_order_kg"),
         "masses.mass_in_running_order_kg",
     )
-    curb_basis = _norm(masses.get("curb_mass_basis") or specs.get("curb_mass_basis")) or (
-        "eu_mass_in_running_order" if mro_kg is not None else ("UNKNOWN" if curb_kg is not None else None)
-    )
+    explicit_basis = _norm(masses.get("curb_mass_basis") or specs.get("curb_mass_basis") or masses.get("mass_definition"))
+    curb_basis = explicit_basis or ("UNKNOWN" if (curb_kg is not None or mro_kg is not None) else None)
     gvw_kg = _finite_float(
         masses.get("max_permissible_mass_kg")
         if masses.get("max_permissible_mass_kg") is not None
@@ -462,7 +533,7 @@ def _extract_qwen(
         "masses.max_permissible_mass_kg",
     )
 
-    price_info = _extract_price_block(price, date_key="price_as_of")
+    price_info = _extract_price_block(price, date_key="price_as_of", market=market)
 
     sources: list[dict[str, Any]] = []
     if isinstance(prov.get("sources"), list):
@@ -487,7 +558,9 @@ def _extract_qwen(
             if _ISO_DATE_RE.match(_norm(s.get("document_date")))
         }
     )
-    rights_terms = [t for t in (_norm(rights.get("license_terms")), *[_norm(s.get("license_terms")) for s in sources]) if t]
+    rights_terms = sorted(
+        {t for t in (_norm(rights.get("license_terms")), *[_norm(s.get("license_terms")) for s in sources]) if t}
+    )
     retrieved_at = _norm(prov.get("retrieved_at")) or (_norm(sources[0].get("retrieved_at")) if sources else "") or None
 
     unresolved = rec.get("unresolved_fields") if isinstance(rec.get("unresolved_fields"), list) else []
@@ -498,7 +571,7 @@ def _extract_qwen(
         "contract": CONTRACT_NAME,
         "source_format": "qwen",
         "upstream_task": _norm(rec.get("task")) or "MOTOR-ATLAS-QWEN",
-        "observation_id": _norm(rec.get("record_id") or rec.get("id")) or f"qwen-{idx}",
+        "observation_id": obs_id,
         "market": market,
         "canonical_identity": canon,
         "identity": {
@@ -558,8 +631,9 @@ def _extract_qwen(
         },
         "rights": {
             "redistribution_allowed": False,
-            "rights_status": _norm(rights.get("status")) or "RESEARCH_ONLY_UNVERIFIED",
-            "license_terms": sorted(set(rights_terms)),
+            "rights_status": "RESEARCH_ONLY_UNVERIFIED",
+            "declared_rights_status_ignored": _norm(rights.get("status")) or None,
+            "license_terms": rights_terms,
             "declared_confidence_ignored": _norm(prov.get("confidence_tier") or rec.get("confidence")) or None,
         },
         "field_provenance": fprov,
@@ -574,7 +648,7 @@ def _extract_qwen(
         },
         "artifact_raw_sha256": artifact_raw_sha,
         "canonical_record_sha256": canonical_record_sha,
-        "raw_payload": rec,
+        "canonical_content_sha256": canonical_content_sha,
     }
 
 
@@ -596,17 +670,42 @@ def normalize_motor_atlas_payload(
         raise MotorAtlasNormalizerError("Record count exceeds MAX_RECORDS bound")
 
     normalized: list[dict[str, Any]] = []
-    for idx, rec in enumerate(records):
-        if not isinstance(rec, dict):
+    seen_ids: dict[str, str] = {}
+    ids_by_content: dict[str, list[str]] = defaultdict(list)
+
+    for idx, raw_rec in enumerate(records):
+        if not isinstance(raw_rec, dict):
             raise MotorAtlasNormalizerError(f"Record {idx} must be a JSON object")
+        rec = _nfc_obj(raw_rec)
         canon_sha = hashlib.sha256(
             json.dumps(rec, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
         ).hexdigest()
+        content_body = {k: v for k, v in rec.items() if k not in {"record_id", "id"}}
+        content_sha = hashlib.sha256(
+            json.dumps(content_body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+
         fmt = _detect_format(rec)
-        if fmt == "mistral":
-            normalized.append(_extract_mistral(rec, canon_sha, artifact_sha256, idx))
-        else:
-            normalized.append(_extract_qwen(rec, canon_sha, artifact_sha256, idx))
+        obs = (
+            _extract_mistral(rec, canon_sha, content_sha, artifact_sha256, idx)
+            if fmt == "mistral"
+            else _extract_qwen(rec, canon_sha, content_sha, artifact_sha256, idx)
+        )
+        norm_id = _norm(obs["observation_id"]).casefold()
+        if norm_id in seen_ids:
+            raise MotorAtlasNormalizerError(
+                f"Duplicate observation_id detected: '{obs['observation_id']}' collides with '{seen_ids[norm_id]}'"
+            )
+        seen_ids[norm_id] = obs["observation_id"]
+        ids_by_content[content_sha].append(obs["observation_id"])
+        normalized.append(obs)
+
+    for obs in normalized:
+        peers = sorted(oid for oid in ids_by_content[obs["canonical_content_sha256"]] if oid != obs["observation_id"])
+        obs["duplicate_flags"] = ["DUPLICATE_CANONICAL_CONTENT"] if peers else []
+        obs["duplicate_content_peer_ids"] = peers
+
+    normalized.sort(key=lambda o: (_norm(o["observation_id"]).casefold(), o["observation_id"], o["canonical_record_sha256"]))
 
     return {
         "schema_version": SCHEMA_VERSION,
