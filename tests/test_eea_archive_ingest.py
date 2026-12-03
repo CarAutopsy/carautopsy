@@ -1,9 +1,10 @@
 """Synthetic regression tests for offline streaming EEA archive ingestion (A10)."""
 
 import json
+import tempfile
+import unittest
 import zipfile
-
-import pytest
+from pathlib import Path
 
 from scripts.eea_archive_ingest import (
     AcquisitionLimits,
@@ -50,65 +51,72 @@ def _config():
     }
 
 
-def test_streaming_separates_final_and_provisional_with_provenance(tmp_path):
-    archive = _archive(tmp_path / "eea.zip", [
-        _row(1, "F"), _row(2, "F"), _row(3, "P"), _row(4, "P"),
-    ])
-    config = _config()
-    report = run_ingest(
-        root=tmp_path, archive=archive, config=config,
-        limits=AcquisitionLimits.from_mapping(config["acquisition_limits"]),
-        output_dir=tmp_path / "docs" / "data-sources" / "proposals",
-        report_path=tmp_path / "docs" / "data-sources" / "proposals" / "report.json",
-    )
-    assert report["counts"] == {
-        "rows_read": 4, "final": 2, "provisional": 2, "rejected": 0,
-        "catalog_variants_written": 0,
-    }
-    assert report["status_separation"]["mixed"] is False
-    final = [json.loads(line) for line in
-             (tmp_path / report["status_separation"]["final_artifact"]).read_text(
-                 encoding="utf-8").splitlines()]
-    provisional = [json.loads(line) for line in
-                   (tmp_path / report["status_separation"]["provisional_artifact"]).read_text(
-                       encoding="utf-8").splitlines()]
-    assert {row["eea_status"] for row in final} == {"final"}
-    assert {row["eea_status"] for row in provisional} == {"provisional"}
-    first = final[0]
-    assert first["field_provenance"]["variant.identity.make"]["source_column"] == "Mh"
-    assert first["archive"]["archive_sha256"] == report["archive"]["sha256"]
-    assert first["registration_proxy"]["one_row_equals_one_car"] is False
-    assert first["catalog_written"] is False
+class EeaArchiveIngestTests(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def _run(self, archive, config=None):
+        config = config or _config()
+        return run_ingest(
+            root=self.tmp, archive=archive, config=config,
+            limits=AcquisitionLimits.from_mapping(config["acquisition_limits"]),
+            output_dir=self.tmp / "docs" / "data-sources" / "proposals",
+            report_path=self.tmp / "docs" / "data-sources" / "proposals" / "report.json",
+        )
+
+    def test_streaming_separates_final_and_provisional_with_provenance(self):
+        archive = _archive(self.tmp / "eea.zip", [
+            _row(1, "F"), _row(2, "F"), _row(3, "P"), _row(4, "P"),
+        ])
+        report = self._run(archive)
+        self.assertEqual(report["counts"], {
+            "rows_read": 4, "final": 2, "provisional": 2, "rejected": 0,
+            "catalog_variants_written": 0,
+        })
+        self.assertFalse(report["status_separation"]["mixed"])
+        final = [json.loads(line) for line in
+                 (self.tmp / report["status_separation"]["final_artifact"]).read_text(
+                     encoding="utf-8").splitlines()]
+        provisional = [json.loads(line) for line in
+                       (self.tmp / report["status_separation"]["provisional_artifact"]).read_text(
+                           encoding="utf-8").splitlines()]
+        self.assertEqual({row["eea_status"] for row in final}, {"final"})
+        self.assertEqual({row["eea_status"] for row in provisional}, {"provisional"})
+        first = final[0]
+        self.assertEqual(
+            first["field_provenance"]["variant.identity.make"]["source_column"], "Mh")
+        self.assertEqual(first["archive"]["archive_sha256"], report["archive"]["sha256"])
+        self.assertFalse(first["registration_proxy"]["one_row_equals_one_car"])
+        self.assertFalse(first["catalog_written"])
+
+    def test_duplicate_and_cross_status_conflicts_are_rejected(self):
+        archive = _archive(self.tmp / "eea.zip", [
+            _row(1, "F"), _row(1, "F"), _row(2, "F"), _row(2, "P"),
+        ])
+        report = self._run(archive)
+        reasons = {reason for row in report["rejections"] for reason in row["reasons"]}
+        self.assertIn("duplicate_record", reasons)
+        self.assertTrue(any(reason.startswith("status_conflict:") for reason in reasons))
+        self.assertEqual(report["counts"]["final"], 2)
+        self.assertEqual(report["counts"]["provisional"], 0)
+
+    def test_unsafe_member_and_unknown_schema_fail_closed(self):
+        traversal = _archive(self.tmp / "bad.zip", [_row(1, "F")], member="../evil.tsv")
+        with self.assertRaises(ArchiveUnsafeError):
+            list(stream_rows(traversal, AcquisitionLimits(), "0" * 64))
+        unknown = _archive(self.tmp / "unknown.zip", [["x"]], header=("A", "B"))
+        with self.assertRaises(ArchiveSchemaError):
+            list(stream_rows(unknown, AcquisitionLimits(), "0" * 64))
+
+    def test_configured_row_limit_is_enforced(self):
+        archive = _archive(self.tmp / "eea.zip", [_row(1, "F"), _row(2, "F")])
+        with self.assertRaises(ArchiveLimitError):
+            list(stream_rows(archive, AcquisitionLimits(max_rows=1), "0" * 64))
 
 
-def test_duplicate_and_cross_status_conflicts_are_rejected(tmp_path):
-    archive = _archive(tmp_path / "eea.zip", [
-        _row(1, "F"), _row(1, "F"), _row(2, "F"), _row(2, "P"),
-    ])
-    config = _config()
-    report = run_ingest(
-        root=tmp_path, archive=archive, config=config,
-        limits=AcquisitionLimits.from_mapping(config["acquisition_limits"]),
-        output_dir=tmp_path / "docs" / "data-sources" / "proposals",
-        report_path=tmp_path / "docs" / "data-sources" / "proposals" / "report.json",
-    )
-    reasons = {reason for row in report["rejections"] for reason in row["reasons"]}
-    assert "duplicate_record" in reasons
-    assert any(reason.startswith("status_conflict:") for reason in reasons)
-    assert report["counts"]["final"] == 2
-    assert report["counts"]["provisional"] == 0
-
-
-def test_unsafe_member_and_unknown_schema_fail_closed(tmp_path):
-    traversal = _archive(tmp_path / "bad.zip", [_row(1, "F")], member="../evil.tsv")
-    with pytest.raises(ArchiveUnsafeError):
-        list(stream_rows(traversal, AcquisitionLimits(), "0" * 64))
-    unknown = _archive(tmp_path / "unknown.zip", [["x"]], header=("A", "B"))
-    with pytest.raises(ArchiveSchemaError):
-        list(stream_rows(unknown, AcquisitionLimits(), "0" * 64))
-
-
-def test_configured_row_limit_is_enforced(tmp_path):
-    archive = _archive(tmp_path / "eea.zip", [_row(1, "F"), _row(2, "F")])
-    with pytest.raises(ArchiveLimitError):
-        list(stream_rows(archive, AcquisitionLimits(max_rows=1), "0" * 64))
+if __name__ == "__main__":
+    unittest.main()
