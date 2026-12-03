@@ -109,5 +109,111 @@ class RdwOfflineAdapterTests(unittest.TestCase):
             run_rdw_offline_adapter(CORE_PATH, FUEL_PATH, META_PATH, verified_binding={"license_verified": True})
 
 
+class RdwAuditRegressionTests(unittest.TestCase):
+    """Regressions for the independent A21 audit findings on #242."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name)
+        self.core = json.loads(CORE_PATH.read_text(encoding="utf-8"))
+        self.fuel = json.loads(FUEL_PATH.read_text(encoding="utf-8"))
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def _run(self, core=None, fuel=None):
+        core_path = self.tmp / "core.json"
+        fuel_path = self.tmp / "fuel.json"
+        core_path.write_text(json.dumps(core if core is not None else self.core), encoding="utf-8")
+        fuel_path.write_text(json.dumps(fuel if fuel is not None else self.fuel), encoding="utf-8")
+        return run_rdw_offline_adapter(core_path, fuel_path, META_PATH)
+
+    def _core_with(self, row: int, **fields):
+        core = json.loads(json.dumps(self.core))
+        core[row].update(fields)
+        return core
+
+    def _assert_fails_without_echo(self, secret: str, **kwargs) -> None:
+        with self.assertRaises(RdwAdapterError) as ctx:
+            self._run(**kwargs)
+        self.assertNotIn(secret, str(ctx.exception))
+
+    def test_duplicate_plates_rejected(self) -> None:
+        with self.assertRaisesRegex(RdwAdapterError, "duplicates an earlier vehicle"):
+            self._run(core=self.core + [dict(self.core[0])])
+        with self.assertRaisesRegex(RdwAdapterError, "duplicates an earlier fuel record"):
+            self._run(fuel=self.fuel + [dict(self.fuel[0])])
+        renumbered = dict(self.fuel[0], brandstof_volgnummer="2")
+        with self.assertRaisesRegex(RdwAdapterError, "duplicates an earlier fuel record"):
+            self._run(fuel=self.fuel + [renumbered])
+
+    def test_conflicting_fuel_records_rejected(self) -> None:
+        diesel_on_bev = dict(self.fuel[0], brandstof_volgnummer="2", brandstof_omschrijving="Diesel")
+        with self.assertRaisesRegex(RdwAdapterError, "Conflicting RDW fuel records"):
+            self._run(fuel=self.fuel + [diesel_on_bev])
+        petrol_on_diesel = dict(self.fuel[2], brandstof_volgnummer="2", brandstof_omschrijving="Benzine")
+        with self.assertRaisesRegex(RdwAdapterError, "several combustion fuels"):
+            self._run(fuel=self.fuel + [petrol_on_diesel])
+        # A declared hybrid class makes combustion + electric legitimate.
+        fuel = json.loads(json.dumps(self.fuel))
+        fuel[2]["klasse_hybride_elektrisch_voertuig"] = "OVC-HEV"
+        fuel.append(dict(fuel[2], brandstof_volgnummer="2", brandstof_omschrijving="Elektriciteit"))
+        report = self._run(fuel=fuel)
+        self.assertIn("phev", {r["identity"]["powertrain"] for r in report["records"]})
+
+    def test_no_plate_or_vin_leaks_through_values(self) -> None:
+        plate = self.core[2]["kenteken"]
+        leaks = [
+            self._core_with(2, handelsbenaming=f"TIGUAN {plate}"),
+            self._core_with(2, merk=plate.lower()),
+            self._core_with(2, uitvoering=self.core[2]["uitvoering"] + plate),
+            self._core_with(2, handelsbenaming="WVWZZZ1KZAW000001"),
+            self._core_with(2, type="wvwzzz1kzaw000001"),
+        ]
+        for core in leaks:
+            with self.subTest(core=core[2]):
+                with self.assertRaisesRegex(RdwAdapterError, "leaked"):
+                    self._run(core=core)
+        plain = self._run()
+        self.assertNotIn(plate, json.dumps(plain))
+
+    def test_error_messages_never_echo_plates_or_values(self) -> None:
+        plate = self.core[0]["kenteken"]
+        self._assert_fails_without_echo(plate, core=self._core_with(0, massa_rijklaar=plate))
+        plate2 = self.core[2]["kenteken"]
+        self._assert_fails_without_echo(plate2, core=self._core_with(2, handelsbenaming=f"X {plate2}"))
+        self._assert_fails_without_echo(plate, core=self.core + [dict(self.core[0])])
+        self._assert_fails_without_echo("9999", core=self._core_with(0, massa_rijklaar="9999"))
+
+    def test_mass_and_power_units_validated(self) -> None:
+        for field, value in (
+            ("massa_rijklaar", "1.650"),
+            ("massa_rijklaar", "1_650"),
+            ("massa_rijklaar", "1,650.0"),
+            ("massa_rijklaar", "9999"),
+            ("massa_ledig_voertuig", "17"),
+            ("toegestane_maximum_massa_voertuig", "2e3"),
+        ):
+            with self.subTest(field=field, value=value):
+                with self.assertRaises(RdwAdapterError):
+                    self._run(core=self._core_with(2, **{field: value}))
+        fuel = json.loads(json.dumps(self.fuel))
+        fuel[0]["nominaal_continu_maximumvermogen"] = "50000"
+        with self.assertRaisesRegex(RdwAdapterError, "kW"):
+            self._run(fuel=fuel)
+        report = self._run()
+        kia = next(r for r in report["records"] if r["identity"]["make"] == "KIA")
+        self.assertEqual(kia["powertrain_specs"]["continuous_power_30min_kw"], 50.0)
+        self.assertEqual(kia["powertrain_specs"]["continuous_power_30min_w"], 50000)
+        self.assertEqual(kia["dimensions"]["mass_in_running_order_kg"], 1885.0)
+        self.assertIsNone(kia["dimensions"]["own_weight_kg"])
+
+    def test_unladen_mass_and_displacement_conflicts_reported(self) -> None:
+        core = self._core_with(1, massa_ledig_voertuig="1800")
+        report = self._run(core=core)
+        kia = next(r for r in report["records"] if r["identity"]["make"] == "KIA")
+        self.assertIn("nl_unladen_mass_kg", kia["intra_tvv_conflicts"])
+
+
 if __name__ == "__main__":
     unittest.main()

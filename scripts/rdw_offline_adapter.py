@@ -49,6 +49,37 @@ MAX_FILE_BYTES = 20 * 1024 * 1024
 MAX_RECORDS = 50_000
 NULL_TOKENS = frozenset({"", "-", "--", "n/a", "na", "null", "none", "nc", "unknown"})
 PII_FORBIDDEN_KEYS = frozenset({"kenteken", "vin", "chassisnummer", "meldcode", "license_plate", "plate"})
+_DECIMAL_RE = re.compile(r"^\d+(?:[.,]\d+)?$")
+# 17-character VIN alphabet (no I, O, Q) with at least one digit and one letter.
+_VIN_RE = re.compile(r"(?<![A-Z0-9])(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-HJ-NPR-Z])[A-HJ-NPR-Z0-9]{17}(?![A-Z0-9])")
+_PII_SCAN_EXEMPT_KEY_SUFFIX = "sha256"
+COMBUSTION_FUELS = frozenset({"benzine", "diesel"})
+
+# Plausibility bounds (inclusive) for RDW passenger-car fields, with source units.
+UNITS: dict[str, str] = {
+    "massa_rijklaar": "kg",
+    "massa_ledig_voertuig": "kg",
+    "toegestane_maximum_massa_voertuig": "kg",
+    "nominaal_continu_maximumvermogen": "kW",
+    "peak_power_kw": "kW",
+    "cilinderinhoud": "cm3",
+    "elektrisch_verbruik_enkel_elektrisch_wltp": "Wh/km",
+    "wltp_fuel_l_per_100km": "l/100km",
+    "co2_wltp_gpkm": "g/km",
+    "actie_radius_enkel_elektrisch_wltp": "km",
+}
+PLAUSIBLE_RANGES: dict[str, tuple[float, float]] = {
+    "massa_rijklaar": (300.0, 4500.0),
+    "massa_ledig_voertuig": (300.0, 4500.0),
+    "toegestane_maximum_massa_voertuig": (300.0, 4500.0),
+    "nominaal_continu_maximumvermogen": (0.0, 1500.0),
+    "peak_power_kw": (0.0, 1500.0),
+    "cilinderinhoud": (0.0, 10000.0),
+    "elektrisch_verbruik_enkel_elektrisch_wltp": (0.0, 600.0),
+    "wltp_fuel_l_per_100km": (0.0, 40.0),
+    "co2_wltp_gpkm": (0.0, 700.0),
+    "actie_radius_enkel_elektrisch_wltp": (0.0, 1500.0),
+}
 
 _CORE_REQUIRED_COLS = frozenset({
     "kenteken",
@@ -140,20 +171,26 @@ def read_bounded_json(path: Path, *, max_bytes: int = MAX_FILE_BYTES, root: Path
 
 
 def _parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool = True) -> float | None:
+    """Parse a plain decimal; error messages name the field, never the value."""
     if raw is None or isinstance(raw, bool):
         return None
-    text = _normalize_text(raw)
-    if text.lower() in NULL_TOKENS:
-        return None
-    normalized = text.replace(" ", "")
-    if "," in normalized and "." not in normalized:
-        normalized = normalized.replace(",", ".")
-    try:
-        value = float(normalized)
-    except ValueError as exc:
-        raise RdwAdapterError(f"Invalid numeric value for field '{field_name}'") from exc
+    if isinstance(raw, (int, float)):
+        value = float(raw)
+    else:
+        text = _normalize_text(raw)
+        if text.lower() in NULL_TOKENS:
+            return None
+        # Strict plain decimal: no sign, exponent, underscore or thousands grouping.
+        if not _DECIMAL_RE.match(text):
+            raise RdwAdapterError(f"Invalid numeric value for field '{field_name}'")
+        value = float(text.replace(",", "."))
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
         raise RdwAdapterError(f"Invalid range or non-finite value for field '{field_name}'")
+    bounds = PLAUSIBLE_RANGES.get(field_name)
+    if bounds is not None and not (bounds[0] <= value <= bounds[1]):
+        raise RdwAdapterError(
+            f"Implausible value for field '{field_name}' outside [{bounds[0]}, {bounds[1]}] ({UNITS[field_name]})"
+        )
     return round(value, 3)
 
 
@@ -244,6 +281,15 @@ def _classify_fuel_and_powertrain(fuel_rows: list[dict[str, Any]]) -> tuple[str,
     }
     if not fuels:
         raise RdwAdapterError("RDW fuel rows missing brandstof_omschrijving")
+    combustion = [f for f in fuels if f in COMBUSTION_FUELS]
+    if len(combustion) > 1:
+        raise RdwAdapterError(f"Conflicting RDW fuel records: several combustion fuels {combustion}")
+    # A combustion + electric combination is only a hybrid when RDW says so;
+    # without a hybrid class the rows contradict each other.
+    if combustion and "elektriciteit" in fuels and not hybrid_classes:
+        raise RdwAdapterError(
+            "Conflicting RDW fuel records: combustion and electric rows without klasse_hybride_elektrisch_voertuig"
+        )
     if fuels == ["elektriciteit"]:
         return "bev", fuels
     if "elektriciteit" in fuels and any(f in fuels for f in ("benzine", "diesel")):
@@ -268,20 +314,39 @@ def _metric_summary(values: list[float | int | None]) -> tuple[Any, list[Any], b
     return None, present, True
 
 
-def _assert_no_pii(payload: Any, forbidden_plates: set[str]) -> None:
-    """Guarantee zero registration plates/VINs remain in serialized RDW output."""
+def _plate_forms(plate: str) -> set[str]:
+    """A plate as written and without separators, both upper-case."""
+    upper = plate.strip().upper()
+    return {upper, re.sub(r"[^A-Z0-9]", "", upper)} - {""}
+
+
+def _assert_no_pii(payload: Any, forbidden_plates: set[str], *, _key: str = "") -> None:
+    """Guarantee no registration plate or VIN survives anywhere in RDW output.
+
+    Every output string is checked for any seen plate as a substring (with and
+    without separators) and for a VIN-shaped token. Digest fields are exempt.
+    Errors never echo the offending value.
+    """
     if isinstance(payload, dict):
         for k, v in payload.items():
             if str(k).lower() in PII_FORBIDDEN_KEYS:
                 raise RdwAdapterError(f"Forbidden PII/plate key retained in output: {k}")
-            _assert_no_pii(v, forbidden_plates)
+            _assert_no_pii(v, forbidden_plates, _key=str(k))
+            if isinstance(k, str):
+                _assert_no_pii(k, forbidden_plates, _key="<key>")
     elif isinstance(payload, list):
         for item in payload:
-            _assert_no_pii(item, forbidden_plates)
+            _assert_no_pii(item, forbidden_plates, _key=_key)
     elif isinstance(payload, str):
-        token = payload.strip().upper()
-        if token in forbidden_plates:
-            raise RdwAdapterError("Registration plate leaked into serialized RDW output")
+        if _key.lower().endswith(_PII_SCAN_EXEMPT_KEY_SUFFIX):
+            return
+        upper = payload.upper()
+        compact = re.sub(r"[^A-Z0-9]", "", upper)
+        for plate in forbidden_plates:
+            if plate in upper or plate in compact:
+                raise RdwAdapterError(f"Registration plate leaked into serialized RDW output (field '{_key}')")
+        if _VIN_RE.search(upper):
+            raise RdwAdapterError(f"VIN-shaped value leaked into serialized RDW output (field '{_key}')")
 
 
 def run_rdw_offline_adapter(
@@ -309,23 +374,35 @@ def run_rdw_offline_adapter(
 
     fuel_by_plate: dict[str, list[dict[str, Any]]] = defaultdict(list)
     seen_plates: set[str] = set()
+    fuel_keys_seen: set[tuple[str, str]] = set()
     for idx, frow in enumerate(fuel_rows):
         if not isinstance(frow, dict):
             raise RdwAdapterError(f"RDW fuel row {idx} must be a dict")
         plate = _normalize_text(frow.get("kenteken")).upper()
         if not plate:
             raise RdwAdapterError(f"RDW fuel row {idx} missing join key 'kenteken'")
-        seen_plates.add(plate)
+        seen_plates |= _plate_forms(plate)
+        # One row per (plate, fuel sequence); fall back to fuel name without a sequence.
+        seq = _normalize_text(frow.get("brandstof_volgnummer"))
+        fuel_name = _normalize_text(frow.get("brandstof_omschrijving")).lower()
+        for fuel_key in {(plate, f"seq:{seq}") if seq else None, (plate, f"fuel:{fuel_name}")} - {None}:
+            if fuel_key in fuel_keys_seen:
+                raise RdwAdapterError(f"RDW fuel row {idx} duplicates an earlier fuel record for the same vehicle")
+            fuel_keys_seen.add(fuel_key)
         fuel_by_plate[plate].append(frow)
 
     groups: dict[tuple[str, str, str, str, tuple[str, ...]], list[tuple[dict[str, Any], list[dict[str, Any]], str]]] = defaultdict(list)
+    core_plates_seen: set[str] = set()
     for idx, crow in enumerate(core_rows):
         if not isinstance(crow, dict):
             raise RdwAdapterError(f"RDW core row {idx} must be a dict")
         plate = _normalize_text(crow.get("kenteken")).upper()
         if not plate:
             raise RdwAdapterError(f"RDW core row {idx} missing join key 'kenteken'")
-        seen_plates.add(plate)
+        if plate in core_plates_seen:
+            raise RdwAdapterError(f"RDW core row {idx} duplicates an earlier vehicle registration")
+        core_plates_seen.add(plate)
+        seen_plates |= _plate_forms(plate)
         matched_fuels = fuel_by_plate.get(plate)
         if not matched_fuels:
             raise RdwAdapterError(f"RDW core row {idx} has no matching 8ys7-d773 fuel record")
@@ -366,7 +443,7 @@ def run_rdw_offline_adapter(
             _parse_optional_float(c.get("massa_rijklaar"), "massa_rijklaar", allow_zero=False)
             for c, _, _ in items
         ])
-        nl_unladen_val, nl_unladen_obs, _ = _metric_summary([
+        nl_unladen_val, nl_unladen_obs, nl_unladen_conflict = _metric_summary([
             _parse_optional_float(c.get("massa_ledig_voertuig"), "massa_ledig_voertuig", allow_zero=False)
             for c, _, _ in items
         ])
@@ -374,7 +451,7 @@ def run_rdw_offline_adapter(
             _parse_optional_float(c.get("toegestane_maximum_massa_voertuig"), "toegestane_maximum_massa_voertuig", allow_zero=False)
             for c, _, _ in items
         ])
-        disp_val, disp_obs, _ = _metric_summary([
+        disp_val, disp_obs, disp_conflict = _metric_summary([
             _parse_optional_int(c.get("cilinderinhoud"), "cilinderinhoud")
             for c, _, _ in items
         ])
@@ -399,7 +476,9 @@ def run_rdw_offline_adapter(
         for name, flag in (
             ("continuous_power_30min_kw", cont_conflict),
             ("peak_power_kw", peak_conflict),
+            ("engine_displacement_cm3", disp_conflict),
             ("mass_in_running_order_kg", mro_conflict),
+            ("nl_unladen_mass_kg", nl_unladen_conflict),
             ("max_permissible_mass_kg", gvw_conflict),
             ("wltp_electric_wh_km", elec_wh_conflict),
             ("wltp_fuel_l_per_100km", fuel_l_conflict),
