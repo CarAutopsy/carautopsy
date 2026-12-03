@@ -76,6 +76,7 @@ REGISTRATION_PROXY_DOC = (
     "The proxy is summed for aggregate reporting only and is never expanded "
     "into per-vehicle rows or treated as a per-car count."
 )
+MAX_STAGED_MANIFEST_BYTES = 1024 * 1024
 PROPOSALS_RELATIVE = Path("docs") / "data-sources" / "proposals"
 FIXTURE_OUTPUT_RELATIVE = Path("tests") / "fixtures" / "eea_archive" / "output"
 CONFIG_FIELDS = ("snapshot_id", "dataset_year", "source_name", "license")
@@ -184,6 +185,7 @@ class SourceRow:
     member_sha256: str
     archive_sha256: str
     schema: str
+    encoding: str
     line_no: int
     row: dict[str, str]
 
@@ -239,6 +241,61 @@ class _BoundedStream(io.RawIOBase):
             self._stream.close()
         finally:
             super().close()
+
+
+class _PrefixedRaw(io.RawIOBase):
+    """Replay a sniffed prefix before the rest of a bounded raw stream."""
+
+    def __init__(self, prefix: bytes, stream: Any) -> None:
+        super().__init__()
+        self._prefix = prefix
+        self._stream = stream
+
+    def readable(self) -> bool:
+        return True
+
+    def readinto(self, buffer: Any) -> int:
+        if self._prefix:
+            size = min(len(buffer), len(self._prefix))
+            buffer[:size] = self._prefix[:size]
+            self._prefix = self._prefix[size:]
+            return size
+        return self._stream.readinto(buffer)
+
+    def close(self) -> None:
+        try:
+            self._stream.close()
+        finally:
+            super().close()
+
+
+def detect_encoding(prefix: bytes) -> str:
+    """Strictly detect UTF-8, UTF-16LE/BE from a short prefix; reject ambiguity."""
+    if prefix.startswith(b"\xef\xbb\xbf"):
+        return "utf-8-sig"
+    if prefix.startswith(b"\xff\xfe") or prefix.startswith(b"\xfe\xff"):
+        return "utf-16"
+    if len(prefix) >= 2 and prefix[0] == 0x49 and prefix[1] == 0x00:
+        return "utf-16-le"
+    if len(prefix) >= 2 and prefix[0] == 0x00 and prefix[1] == 0x49:
+        return "utf-16-be"
+    try:
+        prefix.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise ArchiveSchemaError("ambiguous or unsupported TSV encoding") from exc
+    return "utf-8"
+
+
+def _text_stream(raw: Any, limit: int, label: str) -> tuple[Any, str]:
+    prefix = raw.read(4)
+    if not prefix:
+        raise ArchiveSchemaError(f"empty TSV stream: {label}")
+    encoding = detect_encoding(prefix)
+    text = io.TextIOWrapper(
+        _BoundedStream(_PrefixedRaw(prefix, raw), limit, label),
+        encoding=encoding, errors="strict", newline="",
+    )
+    return text, encoding
 
 
 def assert_offline_plan(plan: Mapping[str, Any]) -> dict[str, Any]:
@@ -399,10 +456,8 @@ def stream_rows(
                 continue
             member_sha256 = _member_sha256(zf, info, limits.max_member_uncompressed_bytes)
             with zf.open(info) as raw:
-                bounded = _BoundedStream(raw, info.file_size, info.filename)
-                with io.TextIOWrapper(
-                    bounded, encoding="utf-16-le", errors="strict", newline=""
-                ) as text:
+                text, encoding = _text_stream(raw, info.file_size, info.filename)
+                with text:
                     header_line = text.readline()
                     if not header_line:
                         raise ArchiveSchemaError(f"empty TSV member: {info.filename}")
@@ -428,9 +483,54 @@ def stream_rows(
                             member_sha256=member_sha256,
                             archive_sha256=archive_sha256,
                             schema=schema,
+                            encoding=encoding,
                             line_no=line_no,
                             row=_parse_row(columns, line, info.filename, line_no),
                         )
+
+
+def stream_staged_rows(
+    extracted: Path,
+    limits: AcquisitionLimits,
+    archive_sha256: str,
+    member_sha256: str,
+) -> Iterator[SourceRow]:
+    """Stream an already-extracted TSV with the same bounds and schema checks."""
+    if not extracted.is_file():
+        raise ArchiveLimitError("staged TSV is missing")
+    size = extracted.stat().st_size
+    if size > limits.max_member_uncompressed_bytes:
+        raise ArchiveLimitError("staged TSV exceeds the member byte limit")
+    total_rows = 0
+    with extracted.open("rb") as raw:
+        text, encoding = _text_stream(raw, size, extracted.name)
+        with text:
+            header_line = text.readline()
+            if not header_line:
+                raise ArchiveSchemaError(f"empty staged TSV: {extracted.name}")
+            schema = detect_schema(header_line)
+            columns = HEADERS[schema]
+            for line_no, line in enumerate(text, start=2):
+                if len(line.encode("utf-8")) > limits.max_line_bytes:
+                    raise ArchiveLimitError(
+                        f"{extracted.name}:{line_no} exceeds {limits.max_line_bytes} bytes"
+                    )
+                if not line.strip("\r\n\t "):
+                    continue
+                total_rows += 1
+                if total_rows > limits.max_rows:
+                    raise ArchiveLimitError(
+                        f"staged TSV exceeds {limits.max_rows} rows; stop before ingestion"
+                    )
+                yield SourceRow(
+                    member=extracted.name,
+                    member_sha256=member_sha256,
+                    archive_sha256=archive_sha256,
+                    schema=schema,
+                    encoding=encoding,
+                    line_no=line_no,
+                    row=_parse_row(columns, line, extracted.name, line_no),
+                )
 
 
 def resolve_status(source: SourceRow) -> tuple[str, str, list[str]]:
@@ -563,7 +663,7 @@ def build_artifact(
         "archive_sha256": source.archive_sha256,
         "line_no": source.line_no,
         "schema": source.schema,
-        "encoding": "utf-16-le",
+        "encoding": source.encoding,
     }
     provenance = proposal.setdefault("provenance", {})
     provenance.update({
@@ -583,29 +683,17 @@ def build_artifact(
     return proposal
 
 
-def run_ingest(
+def _build_report(
+    rows: Iterator[SourceRow],
     *,
-    root: Path,
-    archive: Path,
     config: dict[str, Any],
     limits: AcquisitionLimits,
-    output_dir: Path,
-    report_path: Path,
+    destination: Path,
+    report_location: Path,
+    archive_info: dict[str, Any],
+    offline: dict[str, Any],
 ) -> dict[str, Any]:
-    """Execute one offline ingestion pass and return a machine-readable report."""
-    offline = assert_offline_plan(config)
-    archive_path = archive if archive.is_absolute() else root / archive
-    if not archive_path.is_file():
-        raise IngestError(f"archive not found: {archive}", EXIT_READ)
-    archive_size = archive_path.stat().st_size
-    if archive_size > limits.max_archive_bytes:
-        raise ArchiveLimitError(
-            f"archive exceeds {limits.max_archive_bytes} bytes; refusal is fail-closed"
-        )
-    destination = safe_output_dir(output_dir, root)
-    report_location = safe_report_path_checked(report_path, root)
-    archive_sha256 = sha256_file(archive_path)
-
+    """Run the bounded status/dedup pipeline over an iterable of source rows."""
     artifacts: dict[str, list[dict[str, Any]]] = {"final": [], "provisional": []}
     rejections: list[dict[str, Any]] = []
     registration_by_status: dict[str, int] = defaultdict(int)
@@ -614,7 +702,7 @@ def run_ingest(
     detected_schemas: set[str] = set()
     rows_read = 0
 
-    for source in stream_rows(archive_path, limits, archive_sha256):
+    for source in rows:
         rows_read += 1
         detected_schemas.add(source.schema)
         reasons: list[str] = []
@@ -680,11 +768,7 @@ def run_ingest(
             "dataset_year": config["dataset_year"],
             "snapshot_id": config["snapshot_id"],
         },
-        "archive": {
-            "path": str(archive_path),
-            "size_bytes": archive_size,
-            "sha256": archive_sha256,
-        },
+        "archive": archive_info,
         "acquisition": {
             "offline_plan": offline,
             "limits": asdict(limits),
@@ -732,6 +816,160 @@ def run_ingest(
     return report
 
 
+def run_ingest(
+    *,
+    root: Path,
+    archive: Path,
+    config: dict[str, Any],
+    limits: AcquisitionLimits,
+    output_dir: Path,
+    report_path: Path,
+) -> dict[str, Any]:
+    """Execute one offline ZIP ingestion pass and return a report."""
+    offline = assert_offline_plan(config)
+    archive_path = archive if archive.is_absolute() else root / archive
+    if not archive_path.is_file():
+        raise IngestError(f"archive not found: {archive}", EXIT_READ)
+    archive_size = archive_path.stat().st_size
+    if archive_size > limits.max_archive_bytes:
+        raise ArchiveLimitError(
+            f"archive exceeds {limits.max_archive_bytes} bytes; refusal is fail-closed"
+        )
+    destination = safe_output_dir(output_dir, root)
+    report_location = safe_report_path_checked(report_path, root)
+    archive_sha256 = sha256_file(archive_path)
+    archive_info = {
+        "mode": "archive",
+        "path": str(archive_path),
+        "size_bytes": archive_size,
+        "sha256": archive_sha256,
+    }
+    return _build_report(
+        stream_rows(archive_path, limits, archive_sha256),
+        config=config, limits=limits, destination=destination,
+        report_location=report_location, archive_info=archive_info, offline=offline,
+    )
+
+
+def _bounded_token(value: Any, field: str, *, max_length: int = 256) -> str:
+    if not isinstance(value, str) or not value.strip() or len(value) > max_length:
+        raise IngestError(f"staged manifest {field} is missing or invalid", EXIT_USAGE)
+    return value.strip()
+
+
+def _inside_root(path: Path, root: Path) -> Path:
+    resolved = path.resolve()
+    if not resolved.is_relative_to(root.resolve()):
+        raise IngestError("staged manifest path escapes the repository", EXIT_UNSAFE_PATH)
+    return resolved
+
+
+def load_staged_manifest(path: Path, root: Path) -> dict[str, Any]:
+    """Validate a dependency-free extraction manifest and every bound digest."""
+    resolved = _inside_root(path if path.is_absolute() else root / path, root)
+    if not resolved.is_file() or resolved.stat().st_size > MAX_STAGED_MANIFEST_BYTES:
+        raise IngestError("staged manifest is missing or oversized", EXIT_USAGE)
+    try:
+        manifest = json.loads(resolved.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise IngestError("staged manifest is not readable JSON", EXIT_USAGE) from exc
+    if not isinstance(manifest, dict) or manifest.get("schema_version") != 1:
+        raise IngestError("staged manifest must be a version 1 JSON object", EXIT_USAGE)
+    snapshot_id = _bounded_token(manifest.get("snapshot_id"), "snapshot_id")
+    archive = manifest.get("archive")
+    extracted = manifest.get("extracted")
+    extraction = manifest.get("extraction")
+    if not all(isinstance(item, dict) for item in (archive, extracted, extraction)):
+        raise IngestError("staged manifest archive/extracted/extraction blocks are required", EXIT_USAGE)
+    archive_path = _inside_root(root / _bounded_token(archive.get("path"), "archive.path"), root)
+    extracted_path = _inside_root(root / _bounded_token(extracted.get("path"), "extracted.path"), root)
+    receipt_path = _inside_root(root / _bounded_token(extraction.get("receipt_path"), "extraction.receipt_path"), root)
+    for label, candidate in (("archive", archive_path), ("extracted", extracted_path),
+                             ("receipt", receipt_path)):
+        if not candidate.is_file():
+            raise IngestError(f"staged {label} file is missing", EXIT_READ)
+    archive_sha = _bounded_token(archive.get("sha256"), "archive.sha256", max_length=64)
+    extracted_sha = _bounded_token(extracted.get("sha256"), "extracted.sha256", max_length=64)
+    receipt_sha = _bounded_token(extraction.get("receipt_sha256"), "extraction.receipt_sha256", max_length=64)
+    for label, digest in (("archive", archive_sha), ("extracted", extracted_sha),
+                          ("receipt", receipt_sha)):
+        if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+            raise IngestError(f"staged {label} digest is malformed", EXIT_USAGE)
+    archive_size = archive.get("size_bytes")
+    extracted_size = extracted.get("size_bytes")
+    if not isinstance(archive_size, int) or archive_size < 1:
+        raise IngestError("staged archive size is invalid", EXIT_USAGE)
+    if not isinstance(extracted_size, int) or extracted_size < 1:
+        raise IngestError("staged extracted size is invalid", EXIT_USAGE)
+    if sha256_file(archive_path) != archive_sha or archive_path.stat().st_size != archive_size:
+        raise IngestError("staged archive digest or size does not match the manifest", EXIT_READ)
+    if sha256_file(extracted_path) != extracted_sha or extracted_path.stat().st_size != extracted_size:
+        raise IngestError("staged extracted digest or size does not match the manifest", EXIT_READ)
+    if sha256_file(receipt_path) != receipt_sha:
+        raise IngestError("staged extraction receipt digest does not match the manifest", EXIT_READ)
+    try:
+        receipt_text = receipt_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise IngestError("staged extraction receipt is not readable", EXIT_READ) from exc
+    if archive_sha not in receipt_text or extracted_sha not in receipt_text or snapshot_id not in receipt_text:
+        raise IngestError("staged extraction receipt does not bind archive, extracted file and snapshot", EXIT_READ)
+    tool = _bounded_token(extraction.get("tool"), "extraction.tool", max_length=128)
+    version = _bounded_token(extraction.get("version"), "extraction.version", max_length=64)
+    return {
+        "snapshot_id": snapshot_id,
+        "archive_path": archive_path,
+        "archive_sha256": archive_sha,
+        "archive_size": archive_size,
+        "extracted_path": extracted_path,
+        "extracted_sha256": extracted_sha,
+        "extracted_size": extracted_size,
+        "receipt_path": receipt_path,
+        "receipt_sha256": receipt_sha,
+        "tool": tool,
+        "version": version,
+    }
+
+
+def run_staged_ingest(
+    *,
+    root: Path,
+    manifest_path: Path,
+    config: dict[str, Any],
+    limits: AcquisitionLimits,
+    output_dir: Path,
+    report_path: Path,
+) -> dict[str, Any]:
+    """Ingest an already-extracted TSV with bound archive/receipt evidence."""
+    offline = assert_offline_plan(config)
+    evidence = load_staged_manifest(manifest_path, root)
+    if evidence["snapshot_id"] != config["snapshot_id"]:
+        raise IngestError("staged manifest snapshot does not match the ingest config", EXIT_USAGE)
+    if evidence["archive_size"] > limits.max_archive_bytes:
+        raise ArchiveLimitError("staged archive exceeds the archive byte limit")
+    destination = safe_output_dir(output_dir, root)
+    report_location = safe_report_path_checked(report_path, root)
+    archive_info = {
+        "mode": "staged_tsv",
+        "path": str(evidence["archive_path"]),
+        "size_bytes": evidence["archive_size"],
+        "sha256": evidence["archive_sha256"],
+        "extracted_member": str(evidence["extracted_path"]),
+        "extracted_size_bytes": evidence["extracted_size"],
+        "extracted_sha256": evidence["extracted_sha256"],
+        "extraction_receipt": str(evidence["receipt_path"]),
+        "extraction_receipt_sha256": evidence["receipt_sha256"],
+        "extraction_tool": evidence["tool"],
+        "extraction_version": evidence["version"],
+        "untracked_extraction": False,
+    }
+    return _build_report(
+        stream_staged_rows(evidence["extracted_path"], limits,
+                           evidence["archive_sha256"], evidence["extracted_sha256"]),
+        config=config, limits=limits, destination=destination,
+        report_location=report_location, archive_info=archive_info, offline=offline,
+    )
+
+
 def source_schema_name(records: list[dict[str, Any]]) -> str:
     """Return the single detected schema name for a status partition."""
     values = {str(record["archive"]["schema"]) for record in records}
@@ -742,29 +980,43 @@ def source_schema_name(records: list[dict[str, Any]]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", required=True, help="local EEA ZIP archive")
+    parser.add_argument("--archive", help="local EEA ZIP archive (or use --staged-manifest)")
+    parser.add_argument("--staged-manifest", help="dependency-free extraction manifest JSON")
     parser.add_argument("--config", required=True, help="local version 1 ingest config JSON")
     parser.add_argument("--output-dir", required=True, help="explicit staging/report directory")
     parser.add_argument("--report", default=None, help="report JSON path (default: inside output dir)")
     args = parser.parse_args(argv)
+    if bool(args.archive) == bool(args.staged_manifest):
+        print("error: provide exactly one of --archive or --staged-manifest", file=sys.stderr)
+        return EXIT_USAGE
 
     try:
         config, limits = load_config(Path(args.config), ROOT)
-        archive = Path(args.archive)
+        archive = Path(args.archive) if args.archive else None
         output_dir = Path(args.output_dir)
         if not output_dir.is_absolute():
             output_dir = ROOT / output_dir
         report_path = Path(args.report) if args.report else output_dir / f"{config['snapshot_id']}.report.json"
         if not report_path.is_absolute():
             report_path = ROOT / report_path
-        report = run_ingest(
-            root=ROOT,
-            archive=archive,
-            config=config,
-            limits=limits,
-            output_dir=output_dir,
-            report_path=report_path,
-        )
+        if args.staged_manifest:
+            report = run_staged_ingest(
+                root=ROOT,
+                manifest_path=Path(args.staged_manifest),
+                config=config,
+                limits=limits,
+                output_dir=output_dir,
+                report_path=report_path,
+            )
+        else:
+            report = run_ingest(
+                root=ROOT,
+                archive=archive,
+                config=config,
+                limits=limits,
+                output_dir=output_dir,
+                report_path=report_path,
+            )
     except AcquisitionGateError as exc:
         print(f"error: acquisition gate: {exc}", file=sys.stderr)
         return EXIT_GATE

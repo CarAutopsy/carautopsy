@@ -1,5 +1,6 @@
 """Synthetic regression tests for offline streaming EEA archive ingestion (A10)."""
 
+import hashlib
 import json
 import tempfile
 import unittest
@@ -13,6 +14,7 @@ from scripts.eea_archive_ingest import (
     ArchiveUnsafeError,
     COLUMNS,
     run_ingest,
+    run_staged_ingest,
     stream_rows,
 )
 
@@ -30,11 +32,11 @@ def _row(record_id, status, *, make="Skoda", model="Octavia", variant="A02",
     return [values[column] for column in COLUMNS] + [status]
 
 
-def _archive(path, rows, header=HEADER, member="eea.tsv"):
+def _archive(path, rows, header=HEADER, member="eea.tsv", encoding="utf-16-le"):
     text = "\t".join(header) + "\n"
     text += "\n".join("\t".join(row) for row in rows) + "\n"
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr(member, text.encode("utf-16-le"))
+        archive.writestr(member, text.encode(encoding))
     return path
 
 
@@ -93,6 +95,11 @@ class EeaArchiveIngestTests(unittest.TestCase):
         self.assertFalse(first["registration_proxy"]["one_row_equals_one_car"])
         self.assertFalse(first["catalog_written"])
 
+    def test_utf8_zip_member_is_detected(self):
+        archive = _archive(self.tmp / "utf8.zip", [_row(1, "F")], encoding="utf-8")
+        report = self._run(archive)
+        self.assertEqual(report["counts"]["final"], 1)
+
     def test_duplicate_and_cross_status_conflicts_are_rejected(self):
         archive = _archive(self.tmp / "eea.zip", [
             _row(1, "F"), _row(1, "F"), _row(2, "F"), _row(2, "P"),
@@ -116,6 +123,64 @@ class EeaArchiveIngestTests(unittest.TestCase):
         archive = _archive(self.tmp / "eea.zip", [_row(1, "F"), _row(2, "F")])
         with self.assertRaises(ArchiveLimitError):
             list(stream_rows(archive, AcquisitionLimits(max_rows=1), "0" * 64))
+
+    def _staged(self, encoding="utf-8", *, snapshot="TEST-EEA-2025-RUN-001"):
+        archive = self.tmp / "archive.zip"
+        archive.write_bytes(b"synthetic archive bytes")
+        tsv = self.tmp / "eea.tsv"
+        text = "\t".join(HEADER) + "\n" + "\t".join(_row(1, "F")) + "\n"
+        tsv.write_bytes(text.encode(encoding))
+        archive_sha = hashlib.sha256(archive.read_bytes()).hexdigest()
+        tsv_sha = hashlib.sha256(tsv.read_bytes()).hexdigest()
+        receipt = self.tmp / "receipt.txt"
+        receipt.write_text(
+            f"archive {archive_sha}\nextracted {tsv_sha}\nsnapshot {snapshot}\n",
+            encoding="utf-8")
+        manifest = {
+            "schema_version": 1,
+            "snapshot_id": snapshot,
+            "archive": {"path": "archive.zip", "sha256": archive_sha,
+                        "size_bytes": archive.stat().st_size},
+            "extracted": {"path": "eea.tsv", "sha256": tsv_sha,
+                          "size_bytes": tsv.stat().st_size},
+            "extraction": {"tool": "zipfile-deflate64", "version": "0.2.0",
+                           "receipt_path": "receipt.txt",
+                           "receipt_sha256": hashlib.sha256(receipt.read_bytes()).hexdigest()},
+        }
+        path = self.tmp / "manifest.json"
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        return path
+
+    def test_staged_utf8_tsv_is_accepted(self):
+        report = self._run_staged(self._staged("utf-8"))
+        self.assertEqual(report["counts"]["final"], 1)
+        self.assertEqual(report["archive"]["mode"], "staged_tsv")
+        self.assertEqual(report["archive"]["extraction_tool"], "zipfile-deflate64")
+
+    def test_staged_utf16le_tsv_is_accepted(self):
+        report = self._run_staged(self._staged("utf-16-le"))
+        self.assertEqual(report["counts"]["final"], 1)
+
+    def test_staged_digest_mismatch_and_receipt_binding_fail_closed(self):
+        manifest_path = self._staged("utf-8")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["extracted"]["sha256"] = "0" * 64
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        with self.assertRaises(Exception):
+            self._run_staged(manifest_path)
+        manifest_path = self._staged("utf-8")
+        (self.tmp / "receipt.txt").write_text("unbound receipt\n", encoding="utf-8")
+        with self.assertRaises(Exception):
+            self._run_staged(manifest_path)
+
+    def _run_staged(self, manifest_path):
+        config = _config()
+        return run_staged_ingest(
+            root=self.tmp, manifest_path=manifest_path, config=config,
+            limits=AcquisitionLimits.from_mapping(config["acquisition_limits"]),
+            output_dir=self.tmp / "docs" / "data-sources" / "proposals",
+            report_path=self.tmp / "docs" / "data-sources" / "proposals" / "report.json",
+        )
 
 
 if __name__ == "__main__":
