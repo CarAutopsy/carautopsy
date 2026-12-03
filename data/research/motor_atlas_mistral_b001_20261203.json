@@ -1,0 +1,1503 @@
+[
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B001",
+    "record_id": "duster-de-hybrid-155-journey",
+    "status": "UNVERIFIED",
+    "verification_note": "All values transcribed from the official Dacia Deutschland price list (Stand 02.11.2026) and the dacia.de technical data page, both retrieved 2026-12-03. No independent verification against homologation, VIN-level or registration data. Record remains UNVERIFIED by design of task B001.",
+    "identity": {
+      "make": "Dacia",
+      "model": "Duster",
+      "generation": "III",
+      "trim": "Journey",
+      "powertrain_name": "Hybrid 155",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Generation III per official price list filename 'Dacia_Duster_III_Preisliste.pdf' (Duster dritte Generation)."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "Full Hybrid 280 V (Multi-Mode)",
+      "displacement_cm3": 1789,
+      "combustion_engine": {
+        "power_kW": 80,
+        "power_ps": 109,
+        "power_rpm_range": "5300-5750",
+        "torque_Nm": 172,
+        "torque_rpm_range": "3000-4000"
+      },
+      "electric_motor": {
+        "power_kW": 36,
+        "power_ps": 49,
+        "torque_Nm": 205,
+        "torque_rpm_range": null
+      },
+      "system_power_kW": 116,
+      "system_power_ps": 158,
+      "battery_kWh": null,
+      "battery_voltage": "280 V",
+      "transmission": "Multi-Mode (Automatikgetriebe)",
+      "gears": "2+4",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_definition": null,
+      "gross_vehicle_weight_kg": null,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": null,
+      "missing_data_note": "Gewichtstabelle (S. 15 der DE-Preisliste) konnte beim Abruf nicht vollstaendig uebertragen werden; bewusst null statt Uebernahme aus der oesterreichischen Schwesterquelle, da AT- und DE-Leergewichtsdefinitionen abweichen (AT: fahrbereit 2007/46/EG inkl. Fahrer; DE: RL 92/21/EWG, Fahrer 68 kg + Gepaeck 7 kg)."
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": 4.7,
+      "consumption_range_l_100km": null,
+      "co2_combined_g_km": 107,
+      "co2_combined_g_km_range": null,
+      "co2_class": "C",
+      "wltp_note": "AT-DUSTER-PL weist fuer Hybrid 155 4,6-4,7 L/100 km und 105-109 g/km aus; hier nur die DE-Dokumentation (4,7 L / 107 g/km, CO2-Klasse C). Keine marktuebergreifende Zusammenfuehrung."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 27290,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UPE fuer Ausstattung Journey mit Hybrid 155. Nachbar-Positionen desselben Dokuments: Expression 28.890 EUR, Extreme 27.190 EUR (jeweils Hybrid 155).",
+      "price_date": "2026-11-02",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle Duster III, Spalte Journey, Motorisierung Hybrid 155: 27.290 EUR (Stand 02.11.2026)."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-DUSTER-PL",
+          "publisher": "Renault Deutschland AG / Dacia Deutschland",
+          "title": "Dacia Duster III Preisliste (Deutschland)",
+          "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/dacia-duster-iii/Dacia_Duster_III_Preisliste.pdf.asset.pdf/cb0541121a.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        },
+        {
+          "source_id": "DE-DUSTER-TECHPAGE",
+          "publisher": "Renault Deutschland AG (dacia.de)",
+          "title": "Dacia Duster SUV - Merkmale vergleichen (technische Daten)",
+          "url": "https://www.dacia.de/hybrid-und-elektromodelle/duster-suv/merkmale-vergleichen.html",
+          "document_date": null,
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG (dacia.de). Keine Open-Content-Lizenz; Inhalte urheberrechtlich geschuetzt. Research-only."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": ["DE-DUSTER-PL"],
+          "section": "Titelblatt + Preistabelle (Ausstattungslinien, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": ["DE-DUSTER-PL", "DE-DUSTER-TECHPAGE"],
+          "section": "Motorisierungstabelle Hybrid 155 (Technische Daten)"
+        },
+        "wltp": {
+          "source_ids": ["DE-DUSTER-TECHPAGE", "DE-DUSTER-PL"],
+          "section": "Verbrauch / CO2 / CO2-Klasse Hybrid 155"
+        },
+        "pricing": {
+          "source_ids": ["DE-DUSTER-PL"],
+          "section": "Preistabelle Duster III, Stand 02.11.2026, Spalte Journey / Hybrid 155"
+        },
+        "mass_measurements": {
+          "source_ids": [],
+          "section": "S. 15 (bei Abruf nicht vollstaendig uebertragbar)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "UPE Duster Hybrid 155 Journey",
+        "value_a": "DE 27.290 EUR (DE-DUSTER-PL)",
+        "value_b": "AT 27.490 EUR (AT-DUSTER-PL)",
+        "resolution_status": "NOT_RESOLVED",
+        "note": "Verschiedene Maerkte; kein Waehrungsumrechnungs- oder Zusammenfuehrungsversuch."
+      },
+      {
+        "topic": "Getriebestufen-Bezeichnung Multi-Mode",
+        "value_a": "2+4 (DE-DUSTER-PL, Duster/Bigster/Sandero)",
+        "value_b": "4+2 (DE-JOGGER-PL, Jogger)",
+        "resolution_status": "DOCUMENTED_DIFFERENCE",
+        "note": "Identische Getriebearchitektur wird je Modell unterschiedlich benannt; hier jeweils so dokumentiert wie in der jeweiligen Quelle."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.*",
+        "missing_reason": "Gewichtstabelle S. 15 der DE-Preisliste bei Abruf unvollstaendig uebertragen"
+      },
+      {
+        "field": "powertrain.battery_kWh",
+        "missing_reason": "Batteriekapazitaet in den abgerufenen Abschnitten nicht ausgewiesen (nur Spannung 280 V dokumentiert)"
+      },
+      {
+        "field": "identity.order_code",
+        "missing_reason": "Kein eindeutiger Bestellcode fuer Journey Hybrid 155 in abgerufenen DE-Abschnitten"
+      },
+      {
+        "field": "identity.seats",
+        "missing_reason": "Sitzzahl in abgerufenen Abschnitten nicht explizit ausgewiesen"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Duster|III|Journey|Hybrid 155",
+      "unique_in_dataset": true,
+      "check_note": "Kein zweiter Datensatz mit gleichem market|model|generation|trim|powertrain in dieser Datei. AT-Duster-Datensaetze unterscheiden sich nach Marktfeld und Powertrain-Name."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B001",
+    "record_id": "duster-at-hybrid-150-4x4-expression",
+    "status": "UNVERIFIED",
+    "verification_note": "All values transcribed from the official Dacia Oesterreich price list 'Preisliste Neuer Duster' (Datenstand 01.12.2026), retrieved 2026-12-03. No independent verification. Record remains UNVERIFIED by design of task B001.",
+    "identity": {
+      "make": "Dacia",
+      "model": "Duster",
+      "generation": "III (Neuer Duster)",
+      "trim": "Expression",
+      "powertrain_name": "Hybrid 150 4x4",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "P2 4 N6A 6XB",
+      "identity_note": "AT-Quelle benennt das Triebwerk 'Hybrid 150 4x4'. DE-Quellen benennen vergleichbare 113 kW/154-PS-Hardware als 'tribrid 150 4x4' (bivalent LPG) - siehe Konflikt."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Hybrid, 4x4)",
+      "hybrid_system_type": "Hybrid (Tribrid-Hardware laut DE-Dokumentation, AT als Hybrid 150 4x4 ausgewiesen)",
+      "displacement_cm3": 1199,
+      "combustion_engine": {
+        "power_kW": 103,
+        "power_ps": 140,
+        "power_rpm_range": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "electric_motor": {
+        "power_kW": 10,
+        "power_ps": 14,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "system_power_kW": 113,
+      "system_power_ps": 154,
+      "battery_kWh": 0.8,
+      "battery_voltage": null,
+      "transmission": "6-DKG (Doppelkupplungsgetriebe)",
+      "gears": 6,
+      "drivetrain": "4x4",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": 9.2,
+      "top_speed_kmh": null,
+      "tank_capacity_l": 55
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1426,
+      "curb_weight_definition": "Leergewicht fahrbereit gemaess RL 2007/46/EG inkl. Fahrer (oesterreichische Definition, abweichend zur deutschen RL 92/21/EWG-Definition)",
+      "gross_vehicle_weight_kg": 1925,
+      "payload_kg": 499,
+      "trailer_braked_kg": 1500,
+      "trailer_unbraked_kg": 750,
+      "measurement_note": "Werte aus AT-Gewichtstabelle, fahrzeugbezogen (Expression Hybrid 150 4x4).",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": [5.7, 5.8],
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": [130, 130],
+      "co2_class": null,
+      "wltp_note": "AT-Preisliste: 5,7-5,8 L/100 km, 130 g/km CO2. CO2-Klasse im abgerufenen Abschnitt nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "Richtpreis (nicht kartellierter Richtpreis, Oesterreich)",
+      "precision": "starting_price",
+      "value_eur": 27790.00,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% USt, Oesterreich); Netto 21.984,38 EUR; NoVA 8%",
+      "is_starting_price": true,
+      "is_exact_price": false,
+      "price_note": "'ab'-Preis fuer Expression Hybrid 150 4x4 (Serie ohne Zusatzausstattung). Kein individualisierter Endkundenpreis.",
+      "price_date": "2026-12-01",
+      "supersedes": {
+        "note": "Suchindizierte Vorbersion der AT-Duster-Preisliste vom 12.10.2026 wurde durch die vorliegende Fassung (Datenstand 01.12.2026) ersetzt.",
+        "superseded_document_date": "2026-10-12"
+      },
+      "supporting_excerpt": "Preistabelle Neuer Duster (Oesterreich), Position Expression Hybrid 150 4x4, Bestellcode P2 4 N6A 6XB: 27.790,00 ab (Netto 21.984,38, NoVA 8%), Datenstand 01.12.2026."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-DUSTER-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Preisliste Neuer Duster (Oesterreich)",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-duster/preisliste-neuer-duster.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt nicht kartellierte Richtpreise (unverbindliche Preisempfehlung); keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": ["AT-DUSTER-PL"],
+          "section": "Preistabelle Neuer Duster (Typen/Ausstattungen, Bestellcodes)"
+        },
+        "powertrain": {
+          "source_ids": ["AT-DUSTER-PL"],
+          "section": "Technische Daten Hybrid 150 4x4 (Motorisierungstabelle)"
+        },
+        "mass_measurements": {
+          "source_ids": ["AT-DUSTER-PL"],
+          "section": "Gewichte und Anhaengelasten Hybrid 150 4x4"
+        },
+        "wltp": {
+          "source_ids": ["AT-DUSTER-PL"],
+          "section": "Verbrauch/CO2 Hybrid 150 4x4"
+        },
+        "pricing": {
+          "source_ids": ["AT-DUSTER-PL"],
+          "section": "Preistabelle, Datenstand 01.12.2026, Position Expression Hybrid 150 4x4"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "Nomenklatur 113 kW/154 PS 4x4-Triebwerk",
+        "value_a": "AT: 'Hybrid 150 4x4', Benzin 5,7 L / 130 g CO2 (AT-DUSTER-PL)",
+        "value_b": "DE: 'tribrid 150 4x4', bivalent LPG 7,2(5,9) L / 117(134) g CO2 (DE-Dokumentation)",
+        "resolution_status": "NOT_ESTABLISHED_1_TO_1",
+        "note": "Gleiche Hardwareleistung, aber unterschiedliche Energiequelle/Abgaswerte; keine 1:1-Gleichsetzung vorgenommen."
+      },
+      {
+        "topic": "Leergewichtsdefinitionen AT vs. DE",
+        "value_a": "AT: fahrbereit RL 2007/46/EG inkl. Fahrer",
+        "value_b": "DE: RL 92/21/EWG, Fahrer 68 kg + Gepaeck 7 kg",
+        "resolution_status": "DEFINITIONAL_DIFFERENCE",
+        "note": "AT- und DE-Gewichte werden in allen Datensaetzen dieser Datei nie stillschweigend zusammengefuehrt."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "wltp.co2_class",
+        "missing_reason": "CO2-Klasse im abgerufenen AT-Abschnitt nicht ausgewiesen"
+      },
+      {
+        "field": "powertrain.combustion_engine.power_rpm_range / torque",
+        "missing_reason": "Drehzahlen/Drehmoment des Verbrenners fuer Hybrid 150 4x4 im abgerufenen AT-Abschnitt nicht ausgewiesen"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Duster|III|Expression|Hybrid 150 4x4",
+      "unique_in_dataset": true,
+      "check_note": "Einmalig in dieser Datei; der AT-Duster Mild Hybrid 140-Datensatz unterscheidet sich nach Powertrain-Name und Bestellcode."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B001",
+    "record_id": "duster-at-mild-hybrid-140-expression",
+    "status": "UNVERIFIED",
+    "verification_note": "All values transcribed from the official Dacia Oesterreich price list 'Preisliste Neuer Duster' (Datenstand 01.12.2026), retrieved 2026-12-03. No independent verification. Record remains UNVERIFIED by design of task B001.",
+    "identity": {
+      "make": "Dacia",
+      "model": "Duster",
+      "generation": "III (Neuer Duster)",
+      "trim": "Expression",
+      "powertrain_name": "Mild Hybrid 140",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "P2 2 MHM 6XB",
+      "identity_note": null
+    },
+    "powertrain": {
+      "fuel": "Benzin (Mildhybrid)",
+      "hybrid_system_type": "Mild Hybrid 48 V",
+      "displacement_cm3": 1199,
+      "combustion_engine": {
+        "power_kW": 103,
+        "power_ps": 140,
+        "power_rpm_range": "4500-6000",
+        "torque_Nm": 230,
+        "torque_rpm_range": "1900-4000"
+      },
+      "electric_motor": {
+        "power_kW": null,
+        "power_ps": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "system_power_kW": 103,
+      "system_power_ps": 140,
+      "battery_kWh": 0.8,
+      "battery_voltage": "48 V",
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": 6,
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e-BIS",
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null,
+      "tank_capacity_l": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1376,
+      "curb_weight_definition": "Leergewicht fahrbereit gemaess RL 2007/46/EG inkl. Fahrer (oesterreichische Definition)",
+      "gross_vehicle_weight_kg": 1830,
+      "payload_kg": 454,
+      "trailer_braked_kg": 1500,
+      "trailer_unbraked_kg": 685,
+      "measurement_note": "Werte aus AT-Gewichtstabelle (Expression Mild Hybrid 140).",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": 5.4,
+      "consumption_range_l_100km": null,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": [122, 126],
+      "co2_class": null,
+      "wltp_note": "AT-Preisliste: 5,4 L/100 km, CO2-Bereich 122-126 g/km (Ausstattungsvarianten)."
+    },
+    "pricing": {
+      "price_type": "Richtpreis (nicht kartellierter Richtpreis, Oesterreich)",
+      "precision": "starting_price",
+      "value_eur": 21490.00,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% USt, Oesterreich); Netto 17.333,33 EUR; NoVA 6%",
+      "is_starting_price": true,
+      "is_exact_price": false,
+      "price_note": "'ab'-Preis fuer Expression Mild Hybrid 140 (Serie ohne Zusatzausstattung).",
+      "price_date": "2026-12-01",
+      "supersedes": {
+        "note": "Suchindizierte Vorbersion der AT-Duster-Preisliste vom 12.10.2026 wurde durch die vorliegende Fassung (Datenstand 01.12.2026) ersetzt.",
+        "superseded_document_date": "2026-10-12"
+      },
+      "supporting_excerpt": "Preistabelle Neuer Duster (Oesterreich), Position Expression Mild Hybrid 140, Bestellcode P2 2 MHM 6XB: 21.490,00 ab (Netto 17.333,33, NoVA 6%), Datenstand 01.12.2026."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-DUSTER-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Preisliste Neuer Duster (Oesterreich)",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-duster/preisliste-neuer-duster.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt nicht kartellierte Richtpreise; keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": ["AT-DUSTER-PL"],
+          "section": "Preistabelle Neuer Duster (Typen/Ausstattungen, Bestellcodes)"
+        },
+        "powertrain": {
+          "source_ids": ["AT-DUSTER-PL"],
+          "section": "Technische Daten Mild Hybrid 140 (Motorisierungstabelle)"
+        },
+        "mass_measurements": {
+          "source_ids": ["AT-DUSTER-PL"],
+          "section": "Gewichte und Anhaengelasten Mild Hybrid 140"
+        },
+        "wltp": {
+          "source_ids": ["AT-DUSTER-PL"],
+          "section": "Verbrauch/CO2 Mild Hybrid 140"
+        },
+        "pricing": {
+          "source_ids": ["AT-DUSTER-PL"],
+          "section": "Preistabelle, Datenstand 01.12.2026, Position Expression Mild Hybrid 140"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "powertrain.electric_motor.*",
+        "missing_reason": "Leistung/Drehmoment des 48-V-Elektromotors im abgerufenen AT-Abschnitt nicht separat ausgewiesen"
+      },
+      {
+        "field": "powertrain.acceleration_0_100_kmh_s",
+        "missing_reason": "Im abgerufenen AT-Abschnitt nicht ausgewiesen"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Duster|III|Expression|Mild Hybrid 140",
+      "unique_in_dataset": true,
+      "check_note": "Einmalig in dieser Datei; unterscheidet sich vom AT-Duster-Datensatz Hybrid 150 4x4 nach Powertrain-Name und Bestellcode."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B001",
+    "record_id": "bigster-de-mild-hybrid-140-essential",
+    "status": "UNVERIFIED",
+    "verification_note": "All values transcribed from the official Dacia Deutschland price list 'Preisliste Dacia Bigster' (Stand 02.11.2026) and the Dacia Deutschland press release on the Bigster order start, retrieved 2026-12-03. No independent verification. Record remains UNVERIFIED by design of task B001.",
+    "identity": {
+      "make": "Dacia",
+      "model": "Bigster",
+      "generation": "I",
+      "trim": "Essential",
+      "powertrain_name": "Mild Hybrid 140",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Erste Bigster-Generation (Marktstart/Bestellbeginn Januar 2025 laut Pressemitteilung)."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Mildhybrid)",
+      "hybrid_system_type": "Mild Hybrid 48 V",
+      "displacement_cm3": 1199,
+      "combustion_engine": {
+        "power_kW": 103,
+        "power_ps": 140,
+        "power_rpm_range": "4500-6000",
+        "torque_Nm": 230,
+        "torque_rpm_range": "2100"
+      },
+      "electric_motor": {
+        "power_kW": null,
+        "power_ps": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "system_power_kW": 103,
+      "system_power_ps": 140,
+      "battery_kWh": null,
+      "battery_voltage": "48 V",
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": 6,
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1425,
+      "curb_weight_definition": "Leergewicht gemaess RL 92/21/EWG, Fahrer 68 kg + Gepaeck 7 kg (deutsche Definition, abweichend zur oesterreichischen RL 2007/46/EG-Definition)",
+      "gross_vehicle_weight_kg": 1890,
+      "payload_kg": null,
+      "trailer_braked_kg": 1500,
+      "trailer_unbraked_kg": 710,
+      "measurement_note": "Werte aus DE-Gewichtstabelle (Essential Mild Hybrid 140).",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": 5.5,
+      "consumption_range_l_100km": null,
+      "co2_combined_g_km": 124,
+      "co2_combined_g_km_range": null,
+      "co2_class": "D",
+      "wltp_note": null
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "starting_price",
+      "value_eur": 23990,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": true,
+      "is_exact_price": false,
+      "price_note": "Einstiegspreis der Bigster-Baureihe (Essential Mild Hybrid 140) und zugleich exakte UPE dieser Ausstattung. Nachbar-Positionen desselben Dokuments: Expression 25.690 EUR, Journey 27.590 EUR, Extreme 27.790 EUR.",
+      "price_date": "2026-11-02",
+      "supersedes": {
+        "note": "Preis unveraendert gegenuer der Pressemitteilung zum Bestellstart (Januar 2025): 'ab 23.990 Euro'.",
+        "superseded_document_date": "2025-01"
+      },
+      "supporting_excerpt": "Preistabelle Bigster, Position Essential Mild Hybrid 140: 23.990 EUR (Stand 02.11.2026); Kfz-Steuer 83 EUR. Pressemitteilung Dacia Deutschland: 'ab 23.990 Euro - Bestellstart fuer neuen Dacia Bigster'."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-BIGSTER-PL",
+          "publisher": "Renault Deutschland AG / Dacia Deutschland",
+          "title": "Preisliste Dacia Bigster (Deutschland)",
+          "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/pdf-bigster/Preisliste_Dacia_Bigster.pdf.asset.pdf/15693f80c5.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        },
+        {
+          "source_id": "DE-BIGSTER-PI",
+          "publisher": "Renault Deutschland AG (presse.dacia.de)",
+          "title": "'ab 23.990 Euro - Bestellstart fuer neuen Dacia Bigster' (Pressemitteilung)",
+          "url": "https://presse.dacia.de/ab-23990-euro-bestellstart-fur-neuen-dacia-bigster/",
+          "document_date": "2025-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG. Pressemitteilung, urheberrechtlich geschuetzt; keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte eingeraeumt. Research-only."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": ["DE-BIGSTER-PL", "DE-BIGSTER-PI"],
+          "section": "Preistabelle Bigster (Ausstattungslinien) / Pressemitteilung Bestellstart"
+        },
+        "powertrain": {
+          "source_ids": ["DE-BIGSTER-PL"],
+          "section": "Motorisierungstabelle Mild Hybrid 140"
+        },
+        "mass_measurements": {
+          "source_ids": ["DE-BIGSTER-PL"],
+          "section": "Gewichte/Anhaengelasten Mild Hybrid 140 (RL 92/21/EWG-Fussnote)"
+        },
+        "wltp": {
+          "source_ids": ["DE-BIGSTER-PL"],
+          "section": "Verbrauch/CO2/CO2-Klasse Mild Hybrid 140"
+        },
+        "pricing": {
+          "source_ids": ["DE-BIGSTER-PL", "DE-BIGSTER-PI"],
+          "section": "Preistabelle Stand 02.11.2026, Position Essential / Pressemitteilung Januar 2025"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "Leergewicht Bigster Mild Hybrid 140",
+        "value_a": "AT 1439 kg (AT-BIGSTER-PL, Definition RL 2007/46/EG inkl. Fahrer)",
+        "value_b": "DE 1425 kg (DE-BIGSTER-PL, Definition RL 92/21/EWG)",
+        "resolution_status": "DEFINITIONAL_DIFFERENCE",
+        "note": "Unterschiedliche Messdefinitionen; Werte werden nicht zusammengefuehrt."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.payload_kg",
+        "missing_reason": "Zuladung fuer Essential Mild Hybrid 140 in abgerufenen Abschnitten nicht explizit ausgewiesen"
+      },
+      {
+        "field": "powertrain.battery_kWh",
+        "missing_reason": "Kapazitaet der 48-V-Batterie im abgerufenen DE-Abschnitt nicht ausgewiesen"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Bigster|I|Essential|Mild Hybrid 140",
+      "unique_in_dataset": true,
+      "check_note": "Einmalig in dieser Datei; AT-Bigster-Datensaetze unterscheiden sich nach Marktfeld, Trim und Powertrain-Name."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B001",
+    "record_id": "bigster-at-hybrid-155-journey",
+    "status": "UNVERIFIED",
+    "verification_note": "All values transcribed from the official Dacia Oesterreich price list 'bigster-preisliste' (Datenstand 01.12.2026), retrieved 2026-12-03. One engine parameter (rated rpm range) cross-referenced from the German Duster Hybrid 155 documentation and explicitly flagged. No independent verification. Record remains UNVERIFIED by design of task B001.",
+    "identity": {
+      "make": "Dacia",
+      "model": "Bigster",
+      "generation": "I",
+      "trim": "Journey",
+      "powertrain_name": "Hybrid 155",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "B3 2 N7H 6XY",
+      "identity_note": null
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "Full Hybrid 280 V (Multi-Mode)",
+      "displacement_cm3": 1789,
+      "combustion_engine": {
+        "power_kW": 80,
+        "power_ps": 109,
+        "power_rpm_range": "5300-5750",
+        "torque_Nm": 172,
+        "torque_rpm_range": "3000-4000"
+      },
+      "electric_motor": {
+        "power_kW": 36,
+        "power_ps": 49,
+        "torque_Nm": 205,
+        "torque_rpm_range": null
+      },
+      "system_power_kW": 116,
+      "system_power_ps": 158,
+      "battery_kWh": 1.4,
+      "battery_voltage": "280 V",
+      "transmission": "Multi-Mode (Automatikgetriebe)",
+      "gears": "2+4",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1487,
+      "curb_weight_definition": "Leergewicht fahrbereit gemaess RL 2007/46/EG inkl. Fahrer (oesterreichische Definition)",
+      "gross_vehicle_weight_kg": 1940,
+      "payload_kg": 453,
+      "trailer_braked_kg": 1000,
+      "trailer_unbraked_kg": 745,
+      "measurement_note": "Werte aus AT-Gewichtstabelle (Journey Hybrid 155).",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": [4.6, 4.7],
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": [105, 106],
+      "co2_class": null,
+      "wltp_note": "AT-Preisliste: 4,6-4,7 L/100 km, CO2-Bereich 105-106 g/km."
+    },
+    "pricing": {
+      "price_type": "Richtpreis (nicht kartellierter Richtpreis, Oesterreich)",
+      "precision": "starting_price",
+      "value_eur": 30790.00,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% USt, Oesterreich); Netto 25.317,07 EUR; NoVA 3%",
+      "is_starting_price": true,
+      "is_exact_price": false,
+      "price_note": "'ab'-Preis fuer Journey Hybrid 155 (Serie ohne Zusatzausstattung).",
+      "price_date": "2026-12-01",
+      "supersedes": {
+        "note": "Suchindizierte Vorbersion der AT-Bigster-Preisliste vom 12.10.2026 wurde durch die vorliegende Fassung (Datenstand 01.12.2026) ersetzt.",
+        "superseded_document_date": "2026-10-12"
+      },
+      "supporting_excerpt": "Preistabelle Bigster (Oesterreich), Position Journey Hybrid 155, Bestellcode B3 2 N7H 6XY: 30.790,00 ab (Netto 25.317,07, NoVA 3%), Datenstand 01.12.2026."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-BIGSTER-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Preisliste Bigster (Oesterreich)",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/Bigster/bigster-preisliste.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt nicht kartellierte Richtpreise; keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        },
+        {
+          "source_id": "DE-DUSTER-PL",
+          "publisher": "Renault Deutschland AG / Dacia Deutschland",
+          "title": "Dacia Duster III Preisliste (Deutschland) - nur als Querverweis fuer Nenndrehzahl Hybrid 155",
+          "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/dacia-duster-iii/Dacia_Duster_III_Preisliste.pdf.asset.pdf/cb0541121a.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG. Keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte. Research-only."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": ["AT-BIGSTER-PL"],
+          "section": "Preistabelle Bigster (Typen/Ausstattungen, Bestellcodes)"
+        },
+        "powertrain": {
+          "source_ids": ["AT-BIGSTER-PL", "DE-DUSTER-PL"],
+          "section": "Technische Daten Hybrid 155 (AT-BIGSTER-PL); Nenndrehzahlbereich 5300-5750 quergefuellt aus DE-DUSTER-PL (Motorisierungstabelle Hybrid 155), da AT-Quelle ihn auslaesst - CROSS-FILL, explizit markiert"
+        },
+        "mass_measurements": {
+          "source_ids": ["AT-BIGSTER-PL"],
+          "section": "Gewichte und Anhaengelasten Hybrid 155"
+        },
+        "wltp": {
+          "source_ids": ["AT-BIGSTER-PL"],
+          "section": "Verbrauch/CO2 Hybrid 155"
+        },
+        "pricing": {
+          "source_ids": ["AT-BIGSTER-PL"],
+          "section": "Preistabelle, Datenstand 01.12.2026, Position Journey Hybrid 155"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "Getriebestufen-Bezeichnung Multi-Mode",
+        "value_a": "2+4 (AT-BIGSTER-PL)",
+        "value_b": "4+2 (AT-JOGGER-PL / DE-JOGGER-PL, Jogger)",
+        "resolution_status": "DOCUMENTED_DIFFERENCE",
+        "note": "Gleiche Getriebearchitektur, unterschiedliche Benennung je Modell."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "powertrain.combustion_engine.power_rpm_range",
+        "missing_reason": "AT-Quelle weist Nenndrehzahl nicht aus; Wert quergefuellt aus DE-Duster-Dokumentation (explizit markiert, nicht verifiziert fuer Bigster AT)"
+      },
+      {
+        "field": "powertrain.acceleration_0_100_kmh_s",
+        "missing_reason": "Im abgerufenen AT-Abschnitt nicht ausgewiesen"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Bigster|I|Journey|Hybrid 155",
+      "unique_in_dataset": true,
+      "check_note": "Einmalig in dieser Datei; unterscheidet sich vom AT-Bigster-Datensatz Hybrid 150 4x4 nach Powertrain-Name und Bestellcode."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B001",
+    "record_id": "bigster-at-hybrid-150-4x4-extreme",
+    "status": "UNVERIFIED",
+    "verification_note": "All values transcribed from the official Dacia Oesterreich price list 'bigster-preisliste' (Datenstand 01.12.2026), retrieved 2026-12-03. No independent verification. Record remains UNVERIFIED by design of task B001.",
+    "identity": {
+      "make": "Dacia",
+      "model": "Bigster",
+      "generation": "I",
+      "trim": "Extreme",
+      "powertrain_name": "Hybrid 150 4x4",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "BD 4 N6A 6XB",
+      "identity_note": null
+    },
+    "powertrain": {
+      "fuel": "Benzin (Hybrid, 4x4)",
+      "hybrid_system_type": "Hybrid (Tribrid-Hardware laut DE-Dokumentation, AT als Hybrid 150 4x4 ausgewiesen)",
+      "displacement_cm3": 1199,
+      "combustion_engine": {
+        "power_kW": 103,
+        "power_ps": 140,
+        "power_rpm_range": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "electric_motor": {
+        "power_kW": 10,
+        "power_ps": 14,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "system_power_kW": 113,
+      "system_power_ps": 154,
+      "battery_kWh": 0.8,
+      "battery_voltage": null,
+      "transmission": "6-DKG (Doppelkupplungsgetriebe)",
+      "gears": 6,
+      "drivetrain": "4x4",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1469,
+      "curb_weight_definition": "Leergewicht fahrbereit gemaess RL 2007/46/EG inkl. Fahrer (oesterreichische Definition)",
+      "gross_vehicle_weight_kg": 1990,
+      "payload_kg": 449,
+      "trailer_braked_kg": 1500,
+      "trailer_unbraked_kg": 750,
+      "measurement_note": "Werte aus AT-Gewichtstabelle (Extreme Hybrid 150 4x4).",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": 5.7,
+      "consumption_range_l_100km": null,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": [128, 129],
+      "co2_class": null,
+      "wltp_note": "AT-Preisliste: 5,7 L/100 km, CO2-Bereich 128-129 g/km."
+    },
+    "pricing": {
+      "price_type": "Richtpreis (nicht kartellierter Richtpreis, Oesterreich)",
+      "precision": "starting_price",
+      "value_eur": 32890.00,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% USt, Oesterreich); Netto 25.968,75 EUR; NoVA 8% (NoVA-Tabelle 2026)",
+      "is_starting_price": true,
+      "is_exact_price": false,
+      "price_note": "'ab'-Preis fuer Extreme Hybrid 150 4x4 laut NoVA-Tabelle 2026. Dieselbe Position weist in der NoVA-Tabelle 2027 der AT-Quelle 32.990,00 EUR aus; 2026-Wert hier dokumentiert, da Preisstand 01.12.2026.",
+      "price_date": "2026-12-01",
+      "supersedes": {
+        "note": "Suchindizierte Vorbersion der AT-Bigster-Preisliste vom 12.10.2026 wurde durch die vorliegende Fassung (Datenstand 01.12.2026) ersetzt.",
+        "superseded_document_date": "2026-10-12"
+      },
+      "future_price": {
+        "value_eur": 32990.00,
+        "effective_context": "NoVA-Tabelle 2027 derselben AT-Quelle",
+        "documented_at": "2026-12-01"
+      },
+      "supporting_excerpt": "Preistabelle Bigster (Oesterreich), Position Extreme Hybrid 150 4x4, Bestellcode BD 4 N6A 6XB: 32.890,00 ab (Netto 25.968,75, NoVA 8%, Tabelle 2026); Tabelle 2027: 32.990,00. Datenstand 01.12.2026."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-BIGSTER-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Preisliste Bigster (Oesterreich)",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/Bigster/bigster-preisliste.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt nicht kartellierte Richtpreise; keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": ["AT-BIGSTER-PL"],
+          "section": "Preistabelle Bigster (Typen/Ausstattungen, Bestellcodes)"
+        },
+        "powertrain": {
+          "source_ids": ["AT-BIGSTER-PL"],
+          "section": "Technische Daten Hybrid 150 4x4 (Motorisierungstabelle)"
+        },
+        "mass_measurements": {
+          "source_ids": ["AT-BIGSTER-PL"],
+          "section": "Gewichte und Anhaengelasten Hybrid 150 4x4"
+        },
+        "wltp": {
+          "source_ids": ["AT-BIGSTER-PL"],
+          "section": "Verbrauch/CO2 Hybrid 150 4x4"
+        },
+        "pricing": {
+          "source_ids": ["AT-BIGSTER-PL"],
+          "section": "Preistabelle + NoVA-Tabellen 2026/2027, Datenstand 01.12.2026, Position Extreme Hybrid 150 4x4"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "Preis Extreme Hybrid 150 4x4 (NoVA 2026 vs. NoVA 2027)",
+        "value_a": "32.890,00 EUR (NoVA-Tabelle 2026)",
+        "value_b": "32.990,00 EUR (NoVA-Tabelle 2027)",
+        "resolution_status": "BOTH_DOCUMENTED",
+        "note": "Beide Werte stehen in derselben AT-Quelle; dokumentiert wird der zum Preisstand 01.12.2026 gueltige 2026-Wert, der 2027-Wert als future_price."
+      },
+      {
+        "topic": "Nomenklatur 113 kW/154 PS 4x4-Triebwerk",
+        "value_a": "AT: 'Hybrid 150 4x4' (Benzin 5,7 L / 128-129 g)",
+        "value_b": "DE: 'tribrid 150 4x4' (bivalent LPG 7,2(5,9) L / 117(134) g)",
+        "resolution_status": "NOT_ESTABLISHED_1_TO_1",
+        "note": "Keine 1:1-Gleichsetzung der AT- und DE-Triebwerksbezeichnungen vorgenommen."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "wltp.co2_class",
+        "missing_reason": "CO2-Klasse im abgerufenen AT-Abschnitt nicht ausgewiesen"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Bigster|I|Extreme|Hybrid 150 4x4",
+      "unique_in_dataset": true,
+      "check_note": "Einmalig in dieser Datei; unterscheidet sich vom AT-Bigster-Datensatz Journey Hybrid 155 nach Powertrain-Name und Bestellcode."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B001",
+    "record_id": "jogger-de-hybrid-155-expression-7-sitzer",
+    "status": "UNVERIFIED",
+    "verification_note": "All values transcribed from the official Dacia Deutschland price list 'Dacia Jogger Preisliste' (Stand 02.11.2026), retrieved 2026-12-03. No independent verification. Record remains UNVERIFIED by design of task B001.",
+    "identity": {
+      "make": "Dacia",
+      "model": "Jogger",
+      "generation": "I (Neuer Jogger, Longbody)",
+      "trim": "Expression (7-Sitzer)",
+      "powertrain_name": "Hybrid 155",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": 7,
+      "order_code": null,
+      "identity_note": "7-Sitzer-Variante; dieselbe Preistabelle weist die 5-Sitzer-Version Expression Hybrid 155 mit 25.590 EUR aus."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "Full Hybrid 280 V (Multi-Mode)",
+      "displacement_cm3": 1789,
+      "combustion_engine": {
+        "power_kW": 80,
+        "power_ps": 109,
+        "power_rpm_range": "5300-5750",
+        "torque_Nm": 172,
+        "torque_rpm_range": "3000-4000"
+      },
+      "electric_motor": {
+        "power_kW": 36,
+        "power_ps": 49,
+        "torque_Nm": 205,
+        "torque_rpm_range": null
+      },
+      "system_power_kW": 116,
+      "system_power_ps": 158,
+      "battery_kWh": null,
+      "battery_voltage": "280 V",
+      "transmission": "Multi-Mode (Automatikgetriebe)",
+      "gears": "4+2",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": 9.0,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1463,
+      "curb_weight_definition": "Leergewicht gemaess RL 92/21/EWG, Fahrer 68 kg + Gepaeck 7 kg (deutsche Definition)",
+      "gross_vehicle_weight_kg": 2000,
+      "payload_kg": null,
+      "trailer_braked_kg": 1000,
+      "trailer_unbraked_kg": 730,
+      "measurement_note": "Werte aus DE-Gewichtstabelle (7-Sitzer Hybrid 155).",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": 4.6,
+      "consumption_range_l_100km": null,
+      "co2_combined_g_km": 104,
+      "co2_combined_g_km_range": null,
+      "co2_class": "C",
+      "wltp_note": "7-Sitzer: 4,6 L/100 km, 104 g/km."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 26590,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UPE Expression Hybrid 155 als 7-Sitzer. Referenzpositionen desselben Dokuments: 5-Sitzer Expression Hybrid 155 25.590 EUR; Hybrid 155 5-Sitzer sonst 20.790/21.990 EUR, 7-Sitzer sonst 20.490/22.090 EUR; TCe 110 5-Sitzer 17.990/19.490/21.090 EUR, 7-Sitzer 20.490/22.090 EUR; Eco-G 120 EDC 5-Sitzer 20.990/22.590 EUR, 7-Sitzer 21.990/23.590 EUR.",
+      "price_date": "2026-11-02",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle Jogger, Position Expression, Hybrid 155, 7-Sitzer: 26.590 EUR (Stand 02.11.2026); Kfz-Steuer 54 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-JOGGER-PL",
+          "publisher": "Renault Deutschland AG / Dacia Deutschland",
+          "title": "Dacia Jogger Preisliste (Deutschland)",
+          "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/pdf-jogger/Dacia_Jogger_Preisliste.pdf.asset.pdf/edabd370c7.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": ["DE-JOGGER-PL"],
+          "section": "Preistabelle Jogger (Ausstattungslinien, Sitzkonfigurationen)"
+        },
+        "powertrain": {
+          "source_ids": ["DE-JOGGER-PL"],
+          "section": "Motorisierungstabelle Hybrid 155"
+        },
+        "mass_measurements": {
+          "source_ids": ["DE-JOGGER-PL"],
+          "section": "Gewichte/Anhaengelasten 7-Sitzer Hybrid 155"
+        },
+        "wltp": {
+          "source_ids": ["DE-JOGGER-PL"],
+          "section": "Verbrauch/CO2/CO2-Klasse Hybrid 155 (7-Sitzer)"
+        },
+        "pricing": {
+          "source_ids": ["DE-JOGGER-PL"],
+          "section": "Preistabelle Stand 02.11.2026, Position Expression / Hybrid 155 / 7-Sitzer"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "Getriebestufen-Bezeichnung Multi-Mode",
+        "value_a": "4+2 (DE-JOGGER-PL, Jogger)",
+        "value_b": "2+4 (DE-DUSTER-PL / AT-BIGSTER-PL, Duster/Bigster/Sandero)",
+        "resolution_status": "DOCUMENTED_DIFFERENCE",
+        "note": "Gleiche Getriebearchitektur, unterschiedliche Benennung je Modell; hier joggerspezifisch 4+2 dokumentiert."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "powertrain.battery_kWh",
+        "missing_reason": "Batteriekapazitaet im abgerufenen DE-Abschnitt nicht ausgewiesen (AT-Schwesterdokument weist 1,4 kWh aus; Wert nicht uebernommen, da marktuebergreifend und definitionskritisch)"
+      },
+      {
+        "field": "mass_measurements.payload_kg",
+        "missing_reason": "Zuladung im abgerufenen DE-Abschnitt nicht explizit ausgewiesen"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Jogger|I|Expression (7-Sitzer)|Hybrid 155",
+      "unique_in_dataset": true,
+      "check_note": "Einmalig in dieser Datei; der AT-Jogger-Datensatz unterscheidet sich nach Marktfeld und Powertrain-Name (TCe 110)."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B001",
+    "record_id": "jogger-at-tce-110-expression-7-sitzer",
+    "status": "UNVERIFIED",
+    "verification_note": "All values transcribed from the official Dacia Oesterreich price list 'Neuer Jogger Preisliste' (Datenstand 01.12.2026), retrieved 2026-12-03. No independent verification. Record remains UNVERIFIED by design of task B001.",
+    "identity": {
+      "make": "Dacia",
+      "model": "Jogger",
+      "generation": "I (Neuer Jogger, Longbody)",
+      "trim": "Expression (7-Sitzer)",
+      "powertrain_name": "TCe 110",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": 7,
+      "order_code": "3XP7 MD 6X S",
+      "identity_note": null
+    },
+    "powertrain": {
+      "fuel": "Benzin",
+      "hybrid_system_type": null,
+      "displacement_cm3": 999,
+      "combustion_engine": {
+        "power_kW": 81,
+        "power_ps": 110,
+        "power_rpm_range": "5000-5250",
+        "torque_Nm": 200,
+        "torque_rpm_range": "2900-3500"
+      },
+      "electric_motor": {
+        "power_kW": null,
+        "power_ps": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "system_power_kW": 81,
+      "system_power_ps": 110,
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": 6,
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6d-FULL",
+      "acceleration_0_100_kmh_s": 11.2,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_range_kg": [1304, 1317],
+      "curb_weight_definition": "Leergewicht fahrbereit gemaess RL 2007/46/EG inkl. Fahrer (oesterreichische Definition)",
+      "gross_vehicle_weight_kg": 1855,
+      "payload_kg": null,
+      "payload_range_kg": [538, 551],
+      "trailer_braked_kg": 1200,
+      "trailer_unbraked_kg": 645,
+      "measurement_note": "AT-Quelle weist Leergewichtsbereich 1.304-1.317 kg (7-Sitzer) und Zuladungsbereich 538-551 kg aus; als Bereich, nicht als Einzelwert dokumentiert.",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": 6.0,
+      "consumption_range_l_100km": [5.9, 6.0],
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": [134, 138],
+      "co2_class": null,
+      "wltp_note": "AT-Preisliste: 6,0-5,9 L/100 km, CO2-Bereich 138-134 g/km. DE-Quelle (DE-JOGGER-PL) weist fuer den 7-Sitzer 6,0 L und 136 g/km aus; DE-Werte nicht in die AT-Position zusammengefuehrt."
+    },
+    "pricing": {
+      "price_type": "Richtpreis (nicht kartellierter Richtpreis, Oesterreich)",
+      "precision": "starting_price",
+      "value_eur": 21990.00,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% USt, Oesterreich); Netto 17.317,83 EUR; NoVA 9% (NoVA-Tabelle 2026)",
+      "is_starting_price": true,
+      "is_exact_price": false,
+      "price_note": "'ab'-Preis fuer Expression TCe 110 7-Sitzer laut NoVA-Tabelle 2026. NoVA-Tabelle 2027 derselben AT-Quelle: 22.190,00 EUR (NoVA 10%). Referenzposition: Essential TCe 110 5-Sitzer 18.990 ab.",
+      "price_date": "2026-12-01",
+      "supersedes": null,
+      "future_price": {
+        "value_eur": 22190.00,
+        "effective_context": "NoVA-Tabelle 2027 derselben AT-Quelle (NoVA 10%)",
+        "documented_at": "2026-12-01"
+      },
+      "supporting_excerpt": "Preistabelle Neuer Jogger (Oesterreich), Position Expression TCe 110 7-Sitzer, Bestellcode 3XP7 MD 6X S: 21.990,00 ab (Netto 17.317,83, NoVA 9%), Tabelle 2027: 22.190,00 (10%). Datenstand 01.12.2026."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-JOGGER-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Preisliste Neuer Jogger (Oesterreich)",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-jogger/neuer-jogger-preisliste.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt nicht kartellierte Richtpreise; keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": ["AT-JOGGER-PL"],
+          "section": "Preistabelle Neuer Jogger (Typen/Ausstattungen, Bestellcodes)"
+        },
+        "powertrain": {
+          "source_ids": ["AT-JOGGER-PL"],
+          "section": "Technische Daten TCe 110 (Motorisierungstabelle)"
+        },
+        "mass_measurements": {
+          "source_ids": ["AT-JOGGER-PL"],
+          "section": "Gewichte und Anhaengelasten TCe 110 (7-Sitzer)"
+        },
+        "wltp": {
+          "source_ids": ["AT-JOGGER-PL"],
+          "section": "Verbrauch/CO2 TCe 110"
+        },
+        "pricing": {
+          "source_ids": ["AT-JOGGER-PL"],
+          "section": "Preistabelle + NoVA-Tabellen 2026/2027, Datenstand 01.12.2026, Position Expression TCe 110 7-Sitzer"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "WLTP CO2 Jogger TCe 110 7-Sitzer",
+        "value_a": "AT 138-134 g/km (AT-JOGGER-PL)",
+        "value_b": "DE 136 g/km (DE-JOGGER-PL)",
+        "resolution_status": "BOTH_DOCUMENTED",
+        "note": "Marktbezogene Ausweisungen; keine Zusammenfuehrung."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.curb_weight_kg (Einzelwert)",
+        "missing_reason": "AT-Quelle weist nur einen Bereich (1.304-1.317 kg) aus; Einzelwert bewusst null"
+      },
+      {
+        "field": "wltp.co2_class",
+        "missing_reason": "CO2-Klasse im abgerufenen AT-Abschnitt nicht ausgewiesen"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Jogger|I|Expression (7-Sitzer)|TCe 110",
+      "unique_in_dataset": true,
+      "check_note": "Einmalig in dieser Datei; unterscheidet sich vom DE-Jogger-Datensatz nach Marktfeld und Powertrain-Name."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B001",
+    "record_id": "sandero-stepway-de-hybrid-155-extreme",
+    "status": "UNVERIFIED",
+    "verification_note": "All values transcribed from the official Dacia Deutschland price list 'Dacia Sandero Stepway Preisliste' (Stand 02.11.2026), retrieved 2026-12-03. The price-grid assignment for the Extreme trim is ambiguous and the price is therefore null. No independent verification. Record remains UNVERIFIED by design of task B001.",
+    "identity": {
+      "make": "Dacia",
+      "model": "Sandero Stepway",
+      "generation": "III",
+      "trim": "Extreme",
+      "powertrain_name": "Hybrid 155",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Generationszuordnung III (aktuelle Baureihe). Der Preislisten-Dateiname enthaelt historisch '_II_' ('Dacia_Sandero_Stepway_II_Preisliste.pdf') - als Legacy-Artefakt des Dateinamens bewertet, nicht als Generationsaussage; siehe Konflikt."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "Full Hybrid 280 V (Multi-Mode)",
+      "displacement_cm3": 1789,
+      "combustion_engine": {
+        "power_kW": 80,
+        "power_ps": 109,
+        "power_rpm_range": "5300-5750",
+        "torque_Nm": 172,
+        "torque_rpm_range": "3000-4000"
+      },
+      "electric_motor": {
+        "power_kW": 36,
+        "power_ps": 49,
+        "torque_Nm": 205,
+        "torque_rpm_range": null
+      },
+      "system_power_kW": 116,
+      "system_power_ps": 158,
+      "battery_kWh": null,
+      "battery_voltage": "280 V",
+      "transmission": "Multi-Mode (Automatikgetriebe)",
+      "gears": "2+4",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": 8.3,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1341,
+      "curb_weight_definition": "Leergewicht gemaess RL 92/21/EWG, Fahrer 68 kg + Gepaeck 7 kg (deutsche Definition)",
+      "gross_vehicle_weight_kg": 1730,
+      "payload_kg": null,
+      "trailer_braked_kg": 1100,
+      "trailer_unbraked_kg": 670,
+      "measurement_note": "Werte aus DE-Gewichtstabelle (Hybrid 155).",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": 4.4,
+      "consumption_range_l_100km": null,
+      "co2_combined_g_km": 100,
+      "co2_combined_g_km_range": null,
+      "co2_class": "C",
+      "wltp_note": null
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": null,
+      "value_eur": null,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": null,
+      "is_exact_price": null,
+      "price_note": "Die DE-Preisliste weist in der Hybrid-155-Preiszeile 20.790 EUR und 21.990 EUR fuer Essential/Expression/Extreme aus; die Zuordnung der 21.990-EUR-Spalte zu Extreme vs. Expression ist in der uebertragenen Tabellenstruktur mehrdeutig. Preis bewusst null statt einer geratenen Zuordnung. AT-Quergegenprobe (AT-SANDERO-PL) stuetzt Expression = 21.990 EUR, aendert aber nichts an der DE-Mehrdeutigkeit.",
+      "price_date": "2026-11-02",
+      "supersedes": null,
+      "candidate_values_eur": [20790, 21990],
+      "pricing_grid_note": "Spaltenzuordnung Essential/Expression/Extreme in der Hybrid-155-Zeile nicht eindeutig rekonstruierbar.",
+      "supporting_excerpt": "Preistabelle Sandero Stepway, Hybrid-155-Zeile: 20.790 / 21.990 EUR (Stand 02.11.2026); Kfz-Steuer 46 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-SANDERO-STEPWAY-PL",
+          "publisher": "Renault Deutschland AG / Dacia Deutschland",
+          "title": "Dacia Sandero Stepway Preisliste (Deutschland; Dateiname mit Legacy-Suffix '_II_')",
+          "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": ["DE-SANDERO-STEPWAY-PL"],
+          "section": "Titelblatt + Preistabelle (Ausstattungslinien)"
+        },
+        "powertrain": {
+          "source_ids": ["DE-SANDERO-STEPWAY-PL"],
+          "section": "Motorisierungstabelle Hybrid 155"
+        },
+        "mass_measurements": {
+          "source_ids": ["DE-SANDERO-STEPWAY-PL"],
+          "section": "Gewichte/Anhaengelasten Hybrid 155"
+        },
+        "wltp": {
+          "source_ids": ["DE-SANDERO-STEPWAY-PL"],
+          "section": "Verbrauch/CO2/CO2-Klasse Hybrid 155"
+        },
+        "pricing": {
+          "source_ids": ["DE-SANDERO-STEPWAY-PL", "AT-SANDERO-PL"],
+          "section": "Preistabelle Stand 02.11.2026 (Hybrid-155-Zeile, mehrdeutige Spaltenzuordnung); AT-Quergegenprobe aus AT-SANDERO-PL"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "UPE Sandero Stepway Hybrid 155 Extreme (DE)",
+        "value_a": "20.790 EUR oder 21.990 EUR (DE-SANDERO-STEPWAY-PL, Spaltenzuordnung mehrdeutig)",
+        "value_b": "AT-Quergegenprobe: Expression = 21.990 EUR (AT-SANDERO-PL)",
+        "resolution_status": "AMBIGUOUS_UNRESOLVED",
+        "note": "Preisfeld bewusst null; keine Zuordnung ohne gesicherte Spaltenzugehoerigkeit."
+      },
+      {
+        "topic": "Generation vs. Dateiname",
+        "value_a": "Aktuelle Baureihe = Sandero III (Inhalt der Preisliste)",
+        "value_b": "Dateiname 'Dacia_Sandero_Stepway_II_Preisliste.pdf' (Legacy-Suffix)",
+        "resolution_status": "FILENAMING_ARTIFACT",
+        "note": "Inhaltlich aktuelle Preisliste; Dateinamenssuffix nicht als Generationsaussage gewertet, aber dokumentiert."
+      },
+      {
+        "topic": "Leergewicht Sandero/Stepway Hybrid 155",
+        "value_a": "DE 1341 kg (Stepway, RL 92/21/EWG)",
+        "value_b": "AT 1258 kg (AT-SANDERO-PL, einzelner Wert ohne Sandero/Stepway-Aufteilung, RL 2007/46/EG)",
+        "resolution_status": "DEFINITIONAL_DIFFERENCE_PLUS_AMBIGUITY",
+        "note": "AT-Wert ohne Karosserieform-Split; keine Zusammenfuehrung."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "pricing.value_eur / precision / is_starting_price",
+        "missing_reason": "Spaltenzuordnung Essential/Expression/Extreme in der Hybrid-155-Zeile mehrdeutig; kein Preis ohne gesicherte Zuordnung"
+      },
+      {
+        "field": "powertrain.battery_kWh",
+        "missing_reason": "Batteriekapazitaet im abgerufenen DE-Abschnitt nicht ausgewiesen"
+      },
+      {
+        "field": "mass_measurements.payload_kg",
+        "missing_reason": "Zuladung im abgerufenen DE-Abschnitt nicht explizit ausgewiesen"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Sandero Stepway|III|Extreme|Hybrid 155",
+      "unique_in_dataset": true,
+      "check_note": "Einmalig in dieser Datei; der AT-Sandero-Datensatz unterscheidet sich nach Marktfeld (AT) und Preisstatus (DE-Preis mehrdeutig/null)."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B001",
+    "record_id": "sandero-at-hybrid-155-stepway-extreme",
+    "status": "UNVERIFIED",
+    "verification_note": "All values transcribed from the official Dacia Oesterreich price list 'Neuer Sandero Preisliste' (Datenstand 01.12.2026), retrieved 2026-12-03. No independent verification. Record remains UNVERIFIED by design of task B001.",
+    "identity": {
+      "make": "Dacia",
+      "model": "Sandero Stepway",
+      "generation": "III (Neuer Sandero)",
+      "trim": "Extreme (Stepway)",
+      "powertrain_name": "Hybrid 155",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "2XT N7 6X Y",
+      "identity_note": null
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "Full Hybrid 280 V (Multi-Mode)",
+      "displacement_cm3": 1789,
+      "combustion_engine": {
+        "power_kW": 80,
+        "power_ps": 109,
+        "power_rpm_range": null,
+        "torque_Nm": 172,
+        "torque_rpm_range": "3000-4000"
+      },
+      "electric_motor": {
+        "power_kW": 36,
+        "power_ps": 49,
+        "torque_Nm": 205,
+        "torque_rpm_range": null
+      },
+      "system_power_kW": 116,
+      "system_power_ps": 158,
+      "battery_kWh": 1.4,
+      "battery_voltage": "280 V",
+      "transmission": "Multi-Mode (Automatikgetriebe)",
+      "gears": "2+4",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e-BIS",
+      "acceleration_0_100_kmh_s": 8.1,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1258,
+      "curb_weight_definition": "Leergewicht fahrbereit gemaess RL 2007/46/EG inkl. Fahrer (oesterreichische Definition)",
+      "gross_vehicle_weight_kg": 1730,
+      "payload_kg": null,
+      "payload_range_kg": [449, 472],
+      "trailer_braked_kg": 1100,
+      "trailer_unbraked_kg": 665,
+      "measurement_note": "AT-Quelle weist einen einzelnen Leergewichtswert (1.258 kg) ohne Aufteilung Sandero/Stepway sowie Zuladungsbereich 449-472 kg aus; Einzelwert nicht eindeutig Stepway-zuordenbar, siehe Konflikt.",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": 4.4,
+      "consumption_range_l_100km": null,
+      "co2_combined_g_km": 100,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "wltp_note": null
+    },
+    "pricing": {
+      "price_type": "Richtpreis (nicht kartellierter Richtpreis, Oesterreich)",
+      "precision": "starting_price",
+      "value_eur": 22290.00,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% USt, Oesterreich); Netto 18.557,38 EUR; NoVA 2%",
+      "is_starting_price": true,
+      "is_exact_price": false,
+      "price_note": "'ab'-Preis fuer Stepway Extreme Hybrid 155 (Serie ohne Zusatzausstattung).",
+      "price_date": "2026-12-01",
+      "supersedes": {
+        "note": "Suchindizierte Vorbersion der AT-Sandero-Preisliste vom 08.10.2026 wurde durch die vorliegende Fassung (Datenstand 01.12.2026) ersetzt.",
+        "superseded_document_date": "2026-10-08"
+      },
+      "supporting_excerpt": "Preistabelle Neuer Sandero (Oesterreich), Position Stepway Extreme Hybrid 155, Bestellcode 2XT N7 6X Y: 22.290,00 ab (Netto 18.557,38, NoVA 2%), Datenstand 01.12.2026."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-SANDERO-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Preisliste Neuer Sandero (Oesterreich)",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-sandero/neuer-sandero-preisliste.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt nicht kartellierte Richtpreise; keine Weiterverbreitungs- oder kommerzielle Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": ["AT-SANDERO-PL"],
+          "section": "Preistabelle Neuer Sandero (Typen/Ausstattungen, Bestellcodes)"
+        },
+        "powertrain": {
+          "source_ids": ["AT-SANDERO-PL"],
+          "section": "Technische Daten Hybrid 155 (Motorisierungstabelle)"
+        },
+        "mass_measurements": {
+          "source_ids": ["AT-SANDERO-PL"],
+          "section": "Gewichte und Anhaengelasten Hybrid 155"
+        },
+        "wltp": {
+          "source_ids": ["AT-SANDERO-PL"],
+          "section": "Verbrauch/CO2 Hybrid 155"
+        },
+        "pricing": {
+          "source_ids": ["AT-SANDERO-PL"],
+          "section": "Preistabelle, Datenstand 01.12.2026, Position Stepway Extreme Hybrid 155"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "Leergewicht Sandero/Stepway Hybrid 155",
+        "value_a": "AT 1258 kg, einzelner Wert ohne Karosserieform-Split (AT-SANDERO-PL, RL 2007/46/EG)",
+        "value_b": "DE 1341 kg (Stepway, RL 92/21/EWG)",
+        "resolution_status": "DEFINITIONAL_DIFFERENCE_PLUS_AMBIGUITY",
+        "note": "AT-Wert nicht eindeutig Stepway-zuordenbar; keine Zusammenfuehrung, Wert als Einzelausweis der AT-Quelle dokumentiert."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "powertrain.combustion_engine.power_rpm_range",
+        "missing_reason": "AT-Quelle weist Nenndrehzahl fuer Hybrid 155 nicht aus (DE-Schwesterdokument: 5300-5750; nicht uebernommen, da marktuebergreifend)"
+      },
+      {
+        "field": "wltp.co2_class",
+        "missing_reason": "CO2-Klasse im abgerufenen AT-Abschnitt nicht ausgewiesen"
+      },
+      {
+        "field": "mass_measurements.payload_kg (Einzelwert)",
+        "missing_reason": "AT-Quelle weist nur einen Bereich (449-472 kg) aus; Einzelwert bewusst null"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Sandero Stepway|III|Extreme (Stepway)|Hybrid 155",
+      "unique_in_dataset": true,
+      "check_note": "Einmalig in dieser Datei; der DE-Sandero-Datensatz unterscheidet sich nach Marktfeld (DE) und Preisstatus (DE-Preis mehrdeutig/null)."
+    }
+  }
+]
