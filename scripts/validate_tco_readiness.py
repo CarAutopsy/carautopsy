@@ -10,6 +10,11 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from engine.countries._statutory import parse_iso_date  # noqa: E402
+
 DEFAULT_CATALOG = ROOT / "catalog" / "variants"
 SUPPORTED_POWERTRAINS = {"bev", "ice_petrol", "ice_diesel", "hev", "phev"}
 COMBUSTION_POWERTRAINS = {"ice_petrol", "ice_diesel", "hev", "phev"}
@@ -40,16 +45,7 @@ def _finite_number(record: dict[str, Any], path: str, *, positive: bool = False)
 
 
 def _parse_iso_date(raw: Any) -> date | None:
-    if isinstance(raw, date) and not isinstance(raw, datetime):
-        return raw
-    if isinstance(raw, str):
-        text = raw.strip()
-        if len(text) == 10 or (len(text) > 10 and text[10] in ("T", " ")):
-            try:
-                return date.fromisoformat(text[:10])
-            except ValueError:
-                return None
-    return None
+    return parse_iso_date(raw)
 
 
 def _date_value(record: dict[str, Any]) -> date | None:

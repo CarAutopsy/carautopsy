@@ -1,7 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "variant_id": "kia.ev3.my25.long-range-fwd",
+  "variant_id": "kia.ev3.my27.air-long-range-fwd",
   "aliases": [
+    "kia.ev3.my25.long-range-fwd",
     "kia.ev3.my25.long-range-rwd"
   ],
   "status": "current",
@@ -12,10 +13,10 @@
     "model_slug": "ev3",
     "generation": "SV1",
     "generation_slug": "sv1",
-    "variant_name": "Air Long Range FWD",
-    "variant_slug": "long-range-fwd",
+    "variant_name": "Air Long Range FWD (MY27)",
+    "variant_slug": "air-long-range-fwd",
     "trim": "Air",
-    "model_year_from": 2025,
+    "model_year_from": 2027,
     "model_year_to": null,
     "body_style": "suv",
     "doors": 5,
@@ -52,8 +53,8 @@
     "width_mm": 1850,
     "height_mm": 1560,
     "wheelbase_mm": 2680,
-    "own_weight_kg": 1810,
-    "own_weight_range_kg": [1810, 2030],
+    "own_weight_kg": null,
+    "curb_mass_range_kg": [1810, 2030],
     "max_permissible_mass_kg": 2355,
     "curb_mass_kg": 1810,
     "cargo_l": 460,
@@ -65,7 +66,7 @@
   },
   "offers": [
     {
-      "offer_id": "kia.ev3.my25.long-range-fwd@AT-Air-2026",
+      "offer_id": "kia.ev3.my27.air-long-range-fwd@AT-Air-2026-03",
       "country": "AT",
       "currency": "EUR",
       "trim": "Air",
@@ -86,7 +87,8 @@
     "battery_soh_threshold_pct": 70
   },
   "extensions": {
-    "evidence_package": "docs/evidence/autobahn-gold/kia.ev3.my25.long-range-fwd.evidence.json"
+    "predecessor_variant_id": "kia.ev3.my25.long-range-fwd",
+    "evidence_package": "docs/evidence/autobahn-gold/kia.ev3.my27.air-long-range-fwd.evidence.json"
   },
   "provenance": {
     "confidence": "official",
