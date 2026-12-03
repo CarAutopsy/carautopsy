@@ -87,3 +87,14 @@ def tiered(amount, tiers, upper_key, rate_key):
     if remaining > 0:
         raise ValueError("Tax tier schedule does not cover the taxable amount")
     return total
+
+
+def anniversary(start, years):
+    """Calendar anniversary; a 29 February anchor falls on 28 February in common years.
+
+    This is a stated modelling assumption, not statute text (#209 case A6).
+    """
+    try:
+        return start.replace(year=start.year + years)
+    except ValueError:
+        return start.replace(year=start.year + years, day=28)

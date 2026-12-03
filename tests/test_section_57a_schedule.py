@@ -1,0 +1,217 @@
+"""KFG 1967 § 57a inspection schedule and cost provenance (issue #209).
+
+Case ids A1-A11 and B1-B8 match the design packets on #209 and the audit
+follow-ups on #211 (A10: leap-day end, A11: fail-closed refusals).
+"""
+import copy
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
+
+from engine import provenance as prov  # noqa: E402
+from engine.countries.at import anniversary, section_57a_due_dates  # noqa: E402
+from tco_engine import calculate_tco, load_country_config, validate_config  # noqa: E402
+
+INTERVALS = [3, 2, 1, 1, 1]
+
+
+def due(first, start, years):
+    first, start = date.fromisoformat(first), date.fromisoformat(start)
+    return [d.isoformat() for d in section_57a_due_dates(first, start, anniversary(start, years), INTERVALS)]
+
+
+class Section57aScheduleTests(unittest.TestCase):
+    def test_a1_new_car_five_years_counts_one(self):
+        self.assertEqual(due("2026-03-01", "2026-03-01", 5), ["2029-03-01"])
+
+    def test_a2_first_due_date_on_end_boundary_is_excluded(self):
+        self.assertEqual(due("2026-03-01", "2026-03-01", 3), [])
+
+    def test_a3_used_car_bought_at_age_four(self):
+        self.assertEqual(due("2022-06-15", "2026-06-15", 5),
+                         ["2027-06-15", "2028-06-15", "2029-06-15", "2030-06-15"])
+
+    def test_a4_older_car_is_annual(self):
+        self.assertEqual(due("2015-01-10", "2026-02-01", 2), ["2027-01-10", "2028-01-10"])
+
+    def test_a5_due_date_on_start_belongs_to_the_period(self):
+        self.assertEqual(due("2023-04-20", "2026-04-20", 1), ["2026-04-20"])
+
+    def test_a6_leap_day_anchor_falls_on_28_february(self):
+        self.assertEqual(due("2024-02-29", "2024-02-29", 6), ["2027-02-28", "2029-02-28"])
+
+    def test_a9_long_horizon(self):
+        dates = due("2010-05-01", "2026-01-01", 10)
+        self.assertEqual(len(dates), 10)
+        self.assertEqual((dates[0], dates[-1]), ("2026-05-01", "2035-05-01"))
+
+    def test_a10_leap_day_period_end_is_stated(self):
+        # A 29 February start ends on 28 February six years later, so the
+        # 2030-02-28 due date sits on the (excluded) end boundary.
+        self.assertEqual(anniversary(date(2024, 2, 29), 6), date(2030, 2, 28))
+        self.assertEqual(anniversary(date(2024, 2, 29), 4), date(2028, 2, 29))
+
+    def test_a11_start_before_first_registration_refuses(self):
+        with self.assertRaisesRegex(ValueError, "before first registration"):
+            due("2026-03-01", "2026-01-01", 5)
+
+    def test_empty_period_refuses(self):
+        with self.assertRaisesRegex(ValueError, "empty ownership period"):
+            section_57a_due_dates(date(2026, 1, 1), date(2026, 1, 1), date(2026, 1, 1), INTERVALS)
+
+
+class EngineScheduleTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def vehicle(self, pt="bev", first="2026-03-01", vehicle_class="M1"):
+        v = {
+            "variant_id": "t", "identity": {"make": "T", "model": "C", "powertrain": pt,
+                                            "vehicle_class": vehicle_class},
+            "registration": {"first_registration_date": first},
+            "performance": {"power_w": 100000, "combustion_engine_power_w": 140000,
+                            "electric_motor_continuous_power_w": 60000},
+            "dimensions": {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000},
+            "emissions": {"co2_wltp_gpkm": 120, "co2_wltp_weighted_combined_gpkm": 30},
+            "offers": [{"purchase_price_excl_vat_eur": 20000, "list_price_minor": 2400000}],
+        }
+        if pt == "bev":
+            v["energy"] = {"consumption_wh_km": {"real_world": 180}}
+        else:
+            v["extensions"] = {"fuel_consumption_l_100km": {"real_world": 6}}
+        return v
+
+    def calc(self, v, **kw):
+        return calculate_tco(v, self.t, self.d, self.i, allow_draft=True, **kw)
+
+    def test_new_car_cost_is_one_inspection_not_five(self):
+        r = self.calc(self.vehicle())
+        self.assertEqual(r["inspection_count"], 1)
+        self.assertEqual(r["inspection_due_dates"], ["2029-03-01"])
+        self.assertEqual(r["inspection_5y_eur"], 35)
+        self.assertEqual(r["ownership_start"], "2026-03-01")
+
+    def test_used_car_ownership_start_shifts_the_schedule(self):
+        # The pack has no tax rules for 2022 registrations, so the used-car case is
+        # exercised through the adapter seam with a 2026 vehicle bought two years later.
+        r = self.calc(self.vehicle(first="2026-03-01"), ownership_start="2028-03-01")
+        self.assertEqual(r["inspection_due_dates"],
+                         ["2029-03-01", "2031-03-01", "2032-03-01"])
+        self.assertEqual(r["inspection_5y_eur"], 105)
+
+    def test_a7_missing_first_registration_refuses(self):
+        v = self.vehicle()
+        del v["registration"]
+        with self.assertRaisesRegex(ValueError, "first_registration_date"):
+            self.calc(v)
+
+    def test_a8_non_m1_class_refuses(self):
+        with self.assertRaisesRegex(ValueError, "vehicle class N1"):
+            self.calc(self.vehicle(vehicle_class="N1"))
+
+    def test_invalid_ownership_start_refuses(self):
+        with self.assertRaisesRegex(ValueError, "ownership_start"):
+            self.calc(self.vehicle(), ownership_start="not-a-date")
+
+    def test_total_includes_scheduled_inspection_cost(self):
+        r = self.calc(self.vehicle("ice_petrol"))
+        parts = (r["nova_eur"] + r["motor_tax_monthly_eur"] * 60 + r["energy_5y_eur"]
+                 + r["maintenance_5y_eur"] + r["insurance_5y_eur"] + r["tyres_5y_eur"]
+                 + r["inspection_5y_eur"])
+        self.assertAlmostEqual(r["total_5y_eur"], parts, delta=0.05)
+
+    def test_invalid_intervals_refuse(self):
+        for bad in ([], [0], [3, -1], "3,2,1", [3, True]):
+            with self.subTest(bad=bad):
+                i = copy.deepcopy(self.i)
+                i["rules"]["intervals_years"] = bad
+                with self.assertRaisesRegex(ValueError, "intervals_years"):
+                    validate_config(self.d, i)
+
+
+class ProvenanceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def test_b1_bev_insurance_is_unsourced(self):
+        r = EngineScheduleTests.vehicle(self, "bev")
+        out = calculate_tco(r, self.t, self.d, self.i, allow_draft=True)
+        self.assertEqual(out["cost_provenance"]["insurance"], prov.UNSOURCED_DEFAULT)
+        self.assertTrue(out["contains_unsourced"])
+
+    def test_b2_missing_provenance_entry_refuses(self):
+        d = copy.deepcopy(self.d)
+        del d["provenance"]["fuel.petrol_eur_l"]
+        with self.assertRaisesRegex(ValueError, "Missing provenance.*fuel.petrol_eur_l"):
+            validate_config(d, self.i)
+        d = copy.deepcopy(self.d)
+        del d["provenance"]
+        with self.assertRaisesRegex(ValueError, "Missing provenance block"):
+            validate_config(d, self.i)
+
+    def test_b3_sourced_class_without_source_refuses(self):
+        for cls in (prov.STATUTORY, prov.MARKET_ESTIMATE):
+            with self.subTest(cls=cls):
+                d = copy.deepcopy(self.d)
+                d["provenance"]["fuel.petrol_eur_l"] = {"class": cls, "source_id": None, "observed": None}
+                with self.assertRaisesRegex(ValueError, "requires a source_id"):
+                    validate_config(d, self.i)
+
+    def test_b3_self_declared_verification_refuses(self):
+        d = copy.deepcopy(self.d)
+        d["provenance"]["fuel.petrol_eur_l"]["verified"] = True
+        with self.assertRaisesRegex(ValueError, "self-declare verification"):
+            validate_config(d, self.i)
+
+    def test_unknown_class_source_or_field_refuses(self):
+        cases = {
+            "class": ({"class": "VERIFIED", "source_id": None, "observed": None}, "Invalid provenance class"),
+            "source": ({"class": prov.MARKET_ESTIMATE, "source_id": "nowhere", "observed": "2026-01-01"},
+                       "Unknown provenance source"),
+            "date": ({"class": prov.MARKET_ESTIMATE, "source_id": "at-oeamtc-57a", "observed": "soon"},
+                     "observed date"),
+            "unsourced-with-source": ({"class": prov.UNSOURCED_DEFAULT, "source_id": "at-oeamtc-57a",
+                                       "observed": None}, "must not name a source"),
+        }
+        for name, (entry, message) in cases.items():
+            with self.subTest(name=name):
+                i = copy.deepcopy(self.i)
+                i["provenance"]["defaults.average_cost_eur"] = entry
+                with self.assertRaisesRegex(ValueError, message):
+                    validate_config(self.d, i)
+        d = copy.deepcopy(self.d)
+        d["provenance"]["fuel.lpg_eur_l"] = {"class": prov.UNSOURCED_DEFAULT, "source_id": None, "observed": None}
+        with self.assertRaisesRegex(ValueError, "unknown Austria defaults fields"):
+            validate_config(d, self.i)
+
+    def test_intervals_must_stay_statutory(self):
+        i = copy.deepcopy(self.i)
+        i["provenance"]["rules.intervals_years"] = {"class": prov.UNSOURCED_DEFAULT, "source_id": None,
+                                                    "observed": None}
+        with self.assertRaisesRegex(ValueError, "must be STATUTORY"):
+            validate_config(self.d, i)
+
+    def test_b5_inspection_is_market_estimate(self):
+        v = EngineScheduleTests.vehicle(self, "ice_petrol")
+        out = calculate_tco(v, self.t, self.d, self.i, allow_draft=True)
+        self.assertEqual(out["cost_provenance"]["inspection"], prov.MARKET_ESTIMATE)
+        self.assertEqual(out["cost_provenance"]["nova"], prov.STATUTORY)
+        self.assertEqual(out["cost_provenance"]["motor_tax"], prov.STATUTORY)
+        self.assertEqual(self.i["provenance"]["defaults.average_cost_eur"],
+                         {"class": "MARKET_ESTIMATE", "source_id": "at-oeamtc-57a", "observed": "2026-11-09"})
+
+    def test_weakest_class_dominates(self):
+        self.assertEqual(prov.weakest(prov.STATUTORY, prov.MARKET_ESTIMATE), prov.MARKET_ESTIMATE)
+        self.assertEqual(prov.weakest(prov.STATUTORY, prov.UNSOURCED_DEFAULT), prov.UNSOURCED_DEFAULT)
+        self.assertEqual(prov.weakest(prov.USER_ASSUMPTION, prov.MARKET_ESTIMATE), prov.USER_ASSUMPTION)
+
+
+if __name__ == "__main__":
+    unittest.main()

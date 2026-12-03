@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { type CostLine, dueDates, lineClasses, type ProvenanceClass, totalEvidence } from "../lib/inspections";
 
 export type Result = {
   variant_id: string;
@@ -23,6 +24,14 @@ export type Result = {
   total_5y_eur: number;
   monthly_eur: number;
   data_confidence: string | null;
+  // #209: optional so artifacts published before the schedule still parse (shown UNLABELLED).
+  inspection_count?: number;
+  inspection_due_dates?: string[];
+  first_registration_date?: string;
+  inspection_intervals_years?: number[];
+  inspection_unit_cost_eur?: number;
+  cost_provenance?: Record<string, string>;
+  contains_unsourced?: boolean;
 };
 
 export type Payload = {
@@ -114,10 +123,18 @@ type Recalculated = Result & {
   depreciation_eur: number;
   total_adjusted_eur: number;
   monthly_adjusted_eur: number;
-  evidence: "VERIFIED" | "ESTIMATED";
+  inspection_dates_adjusted: string[] | null;
+  line_classes: Record<CostLine, ProvenanceClass> | null;
+  evidence: string;
 };
 
-function recalculate(result: Result, a: Assumption, baseline: Baseline): Recalculated {
+/** Modelled § 57a due dates for a horizon; null when the artifact lacks the schedule. */
+function scheduledInspections(result: Result, startOffsetYears: number, years: number): string[] | null {
+  if (!result.first_registration_date || !result.inspection_intervals_years) return null;
+  return dueDates(result.first_registration_date, result.inspection_intervals_years, startOffsetYears, years);
+}
+
+function recalculate(result: Result, a: Assumption, baseline: Baseline, packStatus: unknown): Recalculated {
   const kmRatio = a.annualKm / baseline.annualKm;
   const yearRatio = a.years / baseline.years;
   const priceRatio = result.powertrain === "bev"
@@ -131,14 +148,24 @@ function recalculate(result: Result, a: Assumption, baseline: Baseline): Recalcu
   const maintenance = result.maintenance_5y_eur * yearRatio;
   const insurance = result.insurance_5y_eur * yearRatio;
   const tyres = result.tyres_5y_eur * kmRatio * yearRatio;
-  const inspection = result.inspection_5y_eur * yearRatio;
+  // § 57a: count modelled due dates in [first registration, + years) instead of
+  // scaling by years. Older artifacts without the schedule fall back to scaling.
+  const inspectionDates = scheduledInspections(result, 0, a.years);
+  const inspection = inspectionDates && result.inspection_unit_cost_eur !== undefined
+    ? inspectionDates.length * result.inspection_unit_cost_eur
+    : result.inspection_5y_eur * yearRatio;
   const motorTax = result.motor_tax_monthly_eur * 12 * a.years;
   const total = result.nova_eur + motorTax + energy + maintenance + insurance + tyres + inspection
     + depreciation + a.unexpectedMaintenanceEur;
-  const estimated = a.annualKm !== baseline.annualKm || a.years !== baseline.years
-    || a.purchaseDeltaPct !== 0 || a.depreciationPctPerYear !== 0
-    || a.electricity !== baseline.electricity || a.petrol !== baseline.petrol
-    || a.diesel !== baseline.diesel;
+  const kmChanged = a.annualKm !== baseline.annualKm;
+  const priceChanged = result.powertrain === "bev"
+    ? a.electricity !== baseline.electricity
+    : result.powertrain === "ice_diesel" ? a.diesel !== baseline.diesel : a.petrol !== baseline.petrol;
+  const classes = lineClasses(
+    result.cost_provenance,
+    { energy: kmChanged, tyres: kmChanged },
+    { energy: priceChanged },
+  );
   return {
     ...result,
     purchase_eur: purchase,
@@ -150,7 +177,9 @@ function recalculate(result: Result, a: Assumption, baseline: Baseline): Recalcu
     insurance_5y_eur: insurance,
     tyres_5y_eur: tyres,
     inspection_5y_eur: inspection,
-    evidence: estimated ? "ESTIMATED" : "VERIFIED",
+    inspection_dates_adjusted: inspectionDates,
+    line_classes: classes,
+    evidence: totalEvidence(classes, packStatus),
   };
 }
 
@@ -173,6 +202,9 @@ function usedCarEvaluation(result: Recalculated, a: Assumption, baseline: Baseli
     upcomingMaintenance: result.maintenance_5y_eur / Math.max(1, a.years),
     tyreBudget: result.tyres_5y_eur * remainingTyres,
     mileageFactor: kmRatioWorld,
+    // The used car's age shifts the § 57a schedule: ownership starts at the
+    // first-registration anniversary equal to its age.
+    inspectionDates: scheduledInspections(result, a.usedCarAgeYears, a.years),
   };
 }
 
@@ -236,8 +268,8 @@ export default function Explorer({
   }), [data.results, filters]);
 
   const recalculated = useMemo(
-    () => data.results.map((item) => recalculate(item, assumption, baseline)),
-    [data.results, assumption, baseline],
+    () => data.results.map((item) => recalculate(item, assumption, baseline, data.envelope.country_pack_status)),
+    [data.results, assumption, baseline, data.envelope.country_pack_status],
   );
   const byId = useMemo(
     () => new Map(recalculated.map((item) => [item.variant_id, item])),
@@ -411,8 +443,13 @@ export default function Explorer({
                       {item.variant_id} · {fuelOf(item)} · {item.production_year ?? "year UNKNOWN"}
                     </p>
                   </div>
-                  <span className="text-xs px-2 py-1 rounded border border-neutral-600">
-                    {badge}<span className="sr-only"> evidence</span>
+                  <span className="flex flex-wrap gap-1 text-xs">
+                    <span className="px-2 py-1 rounded border border-neutral-600">
+                      <span className="sr-only">Vehicle data: </span>data {badge}
+                    </span>
+                    <span className="px-2 py-1 rounded border border-amber-700">
+                      <span className="sr-only">Cost evidence: </span>costs {computed?.evidence ?? "UNLABELLED"}
+                    </span>
                   </span>
                 </div>
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
@@ -439,6 +476,30 @@ export default function Explorer({
                 </div>
                 {expanded === item.variant_id && computed && (
                   <div className="mt-4 border-t border-neutral-800 pt-3 text-sm space-y-2">
+                    <p>
+                      <span className="text-neutral-500">§ 57a inspections (modelled due dates in the period):</span>{" "}
+                      {computed.inspection_dates_adjusted === null
+                        ? "UNLABELLED — published before the schedule existed"
+                        : computed.inspection_dates_adjusted.length === 0
+                          ? "none"
+                          : computed.inspection_dates_adjusted.join(", ")}
+                    </p>
+                    <p className="text-xs text-neutral-500">
+                      Due dates are counted from first registration in the period [start, start + years). This is a
+                      modelling convention; it does not say who must have the inspection done or when.
+                    </p>
+                    <div>
+                      <span className="text-neutral-500">Cost sources:</span>{" "}
+                      {computed.line_classes === null ? "UNLABELLED" : (
+                        <ul className="mt-1 grid grid-cols-2 gap-x-4 text-xs">
+                          {Object.entries(computed.line_classes).map(([line, cls]) => (
+                            <li key={line} className="flex justify-between gap-2">
+                              <span className="text-neutral-500">{line.replace("_", " ")}</span><span>{cls}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                     <p><span className="text-neutral-500">Generation profile:</span> UNKNOWN — no primary-source evidence in registry.</p>
                     <p><span className="text-neutral-500">Known reliability issues:</span> UNKNOWN</p>
                     <p><span className="text-neutral-500">Maintenance intervals:</span> planning default only ({baseline.tyreIntervalKm.toLocaleString("de-AT")} km tyres).</p>
@@ -449,7 +510,8 @@ export default function Explorer({
                         <span className="text-neutral-500">Used-car planning:</span>{" "}
                         {used.age} years / {used.mileage.toLocaleString("de-AT")} km · estimated depreciation{" "}
                         {eur(used.depreciation)} · upcoming maintenance {eur(used.upcomingMaintenance)} · tyre budget{" "}
-                        {eur(used.tyreBudget)} (user assumptions).
+                        {eur(used.tyreBudget)} · § 57a inspections due{" "}
+                        {used.inspectionDates === null ? "UNKNOWN" : used.inspectionDates.length} (user assumptions).
                       </p>;
                     })()}
                     {generationProfiles.status === "UNPROVISIONED" && (
@@ -466,7 +528,7 @@ export default function Explorer({
       <section id="assumptions" aria-labelledby="assumptions-heading" className="mb-10 border border-neutral-800 rounded-lg p-4">
         <h2 id="assumptions-heading" className="text-xl font-semibold mb-3">Interactive assumptions</h2>
         <p className="text-sm text-neutral-400 mb-3">
-          Adjusted figures are labelled ESTIMATED and are never written to the published artifact.
+          Every cost line shows its source class; lines you change become USER_ASSUMPTION. Nothing is written to the published artifact.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {numberInput("annualKm", "Annual km", 1000, 100000, 500)}
