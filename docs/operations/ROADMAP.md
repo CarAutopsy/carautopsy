@@ -1,21 +1,35 @@
 # CarAutopsy engineering roadmap
 
-**Last reconciled:** 2026-11-30  
-**Default branch:** `main` at `7ff010d202e6399e6114ae5004e6edae5f3494fb`. [TRACE_EXECUTION]  
+**Last reconciled:** 2026-12-03  
+**Default branch:** `main` at `22a3c01f444484a673beeadbf02afcbfaabd0b31`. [TRACE_EXECUTION]  
 **Operating model:** one-person, zero-budget project; owner-led human review with cross-review from designated independent review services. [STATIC_READ]
 
 This is the project engineering roadmap for CarAutopsy, not an operational roadmap for the Hive workstream. GitHub issues remain the source of truth for discussion and acceptance; this document provides dependency order and project-level status. [OWNER_DECISION]
 
-## Current operating state (2026-11-30 REST reconciliation)
+## Current operating state (2026-12-03 reconciliation)
 
-- [TRACE_EXECUTION] GitHub REST state was read at 2026-11-30T16:10:30Z; no GraphQL query was used.
-- [TRACE_EXECUTION] Issue #37 is OPEN (`reopened`) and issue #114 is OPEN; both are **PARKED** by owner decision and no further status, consolidation or decision-package documents will be produced for them until the owner un-parks them. [OWNER_DECISION]
-- [TRACE_EXECUTION] Issues #86 (closed 2026-11-29T11:25:17Z), #119, #129 and #136 (closed 2026-11-29T10:33Z) are historical. PRs #118, #121, #133, #144 and #184 are closed without merge; their old instructions are not actionable.
-- [TRACE_EXECUTION] Open PRs from REST: #178, #183, #185 and #186; all `merged: false`. Exact open-PR head SHAs are recorded only in `.carautopsy/sessions/CURRENT.md`. This is a state observation, not an approval or CI claim.
-- [STATIC_READ] `data-connectors/approved-source-hosts.json` remains empty; `VERIFIED_RETRIEVAL_AVAILABLE` remains `False` and `HIVE_RESEARCH_PAUSED` remains active. [OWNER_DECISION]
-- [OWNER_DECISION] Two distinct retrieval cases: tax-pack evidence retrieval under a per-work-order owner GO is permitted; Hive/OEM retrieval stays OFF. Work orders CA-ATTAX-EVIDENCE-20261130 (5 URLs) and CA-ATTAX-EVIDENCE-20261130-B (10 pages on `ris.bka.gv.at` / `bmf.gv.at`, PR #186 head `fe612bf1fddf30c7f8007bc4a5d0f34e3d12271a`) were executed under that authority. This reconciliation itself executed no retrieval.
-- [OWNER_DECISION] Hive/OEM retrieval remains OFF: `approved-source-hosts.json` is empty, `VERIFIED_RETRIEVAL_AVAILABLE = False`, and `HIVE_RESEARCH_PAUSED` is active. No paid provider call or research dispatch is authorized by this reconciliation.
-- [STATIC_READ] TCO figures are withheld: `apps/web/public/data/autopsies.json` envelope is engine `0.4.0`, country pack `AT@1.0.0`, generated `2026-11-10T08:52:24.474152+00:00`, while `tco-contract.json` requires engine `0.5.0` and max artifact age 7 days.
+- [TRACE_EXECUTION] GitHub state was read with `gh` on 2026-12-03 after the AUTOBAHN Wave 2 merges. `main` is `22a3c01`. The Wave 2 receipt on #212 records hosted Repository Audit and Validate Catalog as successful on that commit. This document claims no CI result of its own.
+- [TRACE_EXECUTION] Issues #37 and #114 remain OPEN and **PARKED** by owner decision. No further status, consolidation or decision-package documents will be produced for them until the owner un-parks them. [OWNER_DECISION]
+- [TRACE_EXECUTION] The open PRs listed by the 2026-11-30 reconciliation (#178, #183, #185, #186) were merged on 2026-11-30. Their instructions are historical.
+- [STATIC_READ] `data-connectors/approved-source-hosts.json` remains empty (`approved_hosts: []`). `VERIFIED_RETRIEVAL_AVAILABLE` remains `False` (`scripts/autonomous_pipeline.py`) and `HIVE_RESEARCH_PAUSED` remains active. [OWNER_DECISION]
+- [OWNER_DECISION] Two retrieval cases remain distinct:
+  - Statute and evidence retrieval under a per-work-order owner GO is permitted. Examples: the AT tax-pack work orders of 2026-11-30; the DE KraftStG/StVZO retrieval of 2026-12-03, retained in `docs/evidence/de-tax-pack/retained-20261203/`; the EC monitoring guidelines read for #226 G7.
+  - Hive/OEM retrieval stays OFF. No paid provider call, research dispatch, source activation or catalog promotion is authorized by this reconciliation.
+- [STATIC_READ] TCO figures are withheld. The `apps/web/public/data/autopsies.json` envelope is still engine `0.4.0`, country pack `AT@1.0.0`, generated `2026-11-10T08:52:24.474152+00:00`, while `tco-contract.json` requires engine `0.5.0` and a maximum artifact age of 7 days.
+
+### Merged since the last reconciliation (2026-11-30 → 2026-12-03)
+
+[TRACE_EXECUTION] All are merge commits on `main`.
+
+| Area | PRs |
+|---|---|
+| AT tax-pack evidence docs and staging | #183, #185, #186, #187, #178 |
+| Runner VM, agent rules, hermetic tests | #195, #199, #191, #198 |
+| Fail-closed engine and readiness fixes | #190 (own weight > max mass), #192 (non-finite statutory inputs), #193 (explicit price eligibility) |
+| EEA data correctness | #188 (honest mass fields), #213 (A08: approved 114-record mass repair), #214 (A09: duplicate detection) |
+| Engine structure | #202 (Austrian statute behind a `CountryAdapter` seam) |
+| AUTOBAHN offline acquisition lane (#212) | #216 (A13 lifecycle planning), #217 (A11 research intake), #218 (A12 coverage manifest), #215 (A10 streaming EEA ingestion), #225 (D3 coverage extension) |
+| AUTOBAHN Wave 1/2 corrections | #227 (#226 G7: EEA fuel type/mode contract, engine capacity, PHEV weighted CO2), #229 (D-02 Tesla M3 battery-unit quarantine), #230 (D-01 Kia EV3 FWD canonical ID and alias) |
 
 ## Austrian tax-pack critical path (two published vehicles)
 
@@ -24,26 +38,53 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 1. [OWNER_DECISION] Close E01/E02a (NoVAG §6, version valid in 2026), E05/E06 (VersStG §6), E22 (ICE 2028–2029), and E09 (done via KFG §57a, partial).
 2. [OWNER_DECISION] Owner verifies the AT pack for that scope only.
 3. [OWNER_DECISION] Regenerate `apps/web/public/data/autopsies.json` with engine `0.5.0`.
-4. [OWNER_DECISION] Publish only after the owner verification and regeneration are complete; this docs-only PR changes no pack, contract, engine output or gate.
+4. [OWNER_DECISION] Publish only after the owner verification and regeneration are complete. This docs-only PR changes no pack, contract, engine output or gate.
 
-- [STATIC_READ] Pack identity is `AT@1.2.0-draft` in `docs/operations/AT_TAX_PACK_VERIFICATION_DECISION_2026-11-29.md` and `docs/operations/AT_TAX_PACK_EVIDENCE_GAPS_ADDENDUM_2026-11-29.md`.
-- [TRACE_EXECUTION] PRs #183, #185 and #186 are open documentation work adjacent to this path; exact open-PR head SHAs are in `.carautopsy/sessions/CURRENT.md`. No merge or CI result is inferred.
+- [STATIC_READ] Pack identity is still `version: "1.2.0-draft"`, `status: draft` in `country-packs/AT/taxes.yaml`.
+- [TRACE_EXECUTION] Open PRs adjacent to this path:
+  - #203: AT tax-pack reconciliation against statute;
+  - #205: round fractional kW, kg and g/km up for motor tax, stacked on #203;
+  - #222: § 57a inspection schedule and cost provenance labels (#209);
+  - #228: scenario registration date kept separate from model readiness.
+  - No merge is inferred.
 
 ### Known data defects
 
-- [STATIC_READ] EEA bulk mapping in `scripts/validate_bulk_source.py` stores `m (kg)` as `max_permissible_mass_kg` and `Mt` as `own_weight_kg`; 114 of 120 catalog records show `max_permissible_mass_kg < own_weight_kg`. Fix assigned to work order CA-QWEN-EEA-MASS-20261130; no catalog data was changed by this reconciliation.
+- [STATIC_READ] **EEA masses: resolved.**
+  - #188 corrected the mapper: `m (kg)` maps to `mass_in_running_order_kg` and `Mt` to `test_mass_kg`. `max_permissible_mass_kg` and `own_weight_kg` stay absent because the source has neither.
+  - #213 (A08) applied the owner-approved repair to the committed records. Re-counted on `22a3c01`: all 114 EEA records (`catalog/variants/eea-*`) carry the honest fields, and none carries an inverted legacy pair.
+  - The readiness gate still rejects records that lack a statutory weight, by design.
+- [STATIC_READ] **Tesla Model 3 battery unit:** quarantined by #229 (`quarantine.status=quarantined`, `battery_unit_defect`). The battery guard (`MIN/MAX_PASSENGER_EV_BATTERY_WH`, usable ≤ gross) is enforced in `scripts/validate_catalog.py`.
+- [STATIC_READ] **EEA reporting years after 2020** stay `unverified_year`: no powertrain, no CO2 and no engine facts are derived. Reporting years 2021–2025 have been reviewed (`docs/data-sources/eea-fuel-codes-by-year.md`) but are not enabled.
+  - Enabling a year needs a committed EEA sample for it, a year-specific Ft/Fm table (2024+ changes the Petrol-NG bi-fuel code) and an evidenced mapping of `Dr` (date of first registration).
+  - The dataset reporting year is kept as `registration.dataset_year_proxy` and is never a first-registration date.
 
 ## Open work and dependencies
 
 | Order | Workstream | GitHub issue / PR | Status | Depends on |
 |---:|---|---|---|---|
-| 1 | Austrian tax-pack verification evidence | `AT@1.2.0-draft` | Critical path; TCO withheld | Owner evidence decision [OWNER_DECISION] |
-| 2 | Retrieval/provenance hardening | #37 | PARKED — no further status/consolidation/decision documents until un-parked [OWNER_DECISION] | Owner un-park decision |
-| 3 | Reuse of proven CivLab automation patterns | #114 | PARKED — no further status/consolidation/decision documents until un-parked [OWNER_DECISION] | Owner un-park decision |
-| 4 | Staging input adapter | #178 | Open [TRACE_EXECUTION] | Review under existing gates |
-| 5 | Tax-pack evidence intake/requests/source map | #183, #185, #186 | Open [TRACE_EXECUTION] | Owner evidence decision |
+| 1 | Austrian tax-pack verification evidence | `AT@1.2.0-draft`; #203, #205 | Critical path; TCO withheld | Owner evidence decision [OWNER_DECISION] |
+| 2 | Inspection schedule and cost provenance | #222 (#209) | Open, accepted at head | Owner GO (Wave 3) |
+| 3 | Germany country adapter stack | #223 → #224 → #235 (#211, #226 G6) | Open, stacked, accepted at head; DE pack stays `draft` | #222; then retarget each to `main` |
+| 4 | Scenario registration date (D-04) | #228 (contains #223) | Open | #223; retarget to `main` |
+| 5 | Gold evidence: evidence register, Kia EV3 M1, VW Tiguan D-03 | #231, #232, #233 (#212) | Open; #232 needs retargeting to `main` now that #230 is merged; #233 is stacked on #228 | #228 for #233 |
+| 6 | Offline ASTRA/TARGA, ADEME and UK VCA adapters | #219, #220 (#212) | Open | Sequence position below |
+| 7 | AUTOBAHN catalog expansion (A05/A06/A07) | #212 | Planning lane. The catalog holds 120 variants across 11 model families (87.5 % Škoda) against the A05 target of 1,000 configurations / 100 families. | Owner acquisition decisions; no activation |
+| 8 | DACH completion decision packs (P2–P4) | #226 | G6/G7 delivered to PR stage; owner acceptance of the readings recorded in the DE evidence register is pending | Owner decision |
+| 9 | FIRST DRIVE manual estimator and depreciation | #200, #201 (draft), #204 | Open | AT critical path for any published figure |
+| 10 | Governance: retire CURRENT_STATE/NEXT_ACTIONS | #208 (#206) | Open. Its ROADMAP.md hunk predates #213 and needs refreshing against this reconciliation. | Owner review |
+| 11 | MOTOR-ATLAS research batches (Dacia, Renault) | #234, #236, #237, #238 (drafts) | UNVERIFIED research data; not catalog records | Owner review; no promotion |
+| 12 | Retrieval/provenance hardening | #37 | PARKED [OWNER_DECISION] | Owner un-park decision |
+| 13 | Reuse of proven CivLab automation patterns | #114 | PARKED [OWNER_DECISION] | Owner un-park decision |
 
-[TRACE_EXECUTION] Exact head SHAs for open PRs are recorded only in `.carautopsy/sessions/CURRENT.md`.
+### Merge sequence (owner-revised, 2026-12-03)
+
+[OWNER_DECISION] Merge commits only, each after an owner GO and green exact-head acceptance. Stacked PRs are retargeted to `main` once their prerequisites land:
+
+`#215 → #225 → #227 → #229 → #230` (done) `→ #222 → #223 → #228 → #224 → #235 → #231 → #232 → #233 → #219 → #220`
+
+- [TRACE_EXECUTION] A throwaway simulation of the remaining sequence on `main` `bef7d5b` merged without conflicts. That simulation was recorded on #226 and claims no CI result for future merge commits.
+- [OWNER_DECISION] Wave 3 (#222 → #223) awaits a separate owner GO.
 
 [STATIC_READ] Issues #44 and #45 are closed; their guarantees remain mandatory regression requirements.
 
