@@ -1,7 +1,9 @@
 # CarAutopsy Austria (AT) Inspection Rules (§57a Begutachtung)
 # Version: 1.0.0
 # Effective from: 2012-07-01 (The "3-2-1-1-1" rule)
-# Source: ÖAMTC / ARBÖ
+# Schedule source: KFG 1967 § 57a Abs. 3 (retained RIS text,
+#   docs/evidence/at-tax-pack/owner-supplied/CA-ATTAX-B/KFG-1967-P57a.txt).
+# Price source: ÖAMTC / ARBÖ informational pages (market estimate, not statute).
 
 country: AT
 name: "§57a Begutachtung (Pickerl)"
@@ -9,11 +11,16 @@ version: "1.0.0"
 currency: EUR
 
 rules:
-  # First inspection after 3 years, then 2, then 1, then 1, then 1.
+  # M1 (KFG § 57a Abs. 3 Z 3 lit. a sublit. bb): first inspection 3 years after
+  # first registration, then after 2 years, then yearly. The last value repeats.
+  # Taxis, ambulances (Z 3 other cases) and historic vehicles (Z 4) differ and
+  # are not modelled.
   intervals_years: [3, 2, 1, 1, 1]
-  
-  # You can get the inspection up to 4 months before or 4 months after the due date.
-  grace_period_months: 4 
+
+  # Z 3 window: from the start of the calendar month BEFORE the due month to the
+  # end of the fourth calendar month AFTER it. It shifts timing, never the count,
+  # and is documented here only; the engine does not model it.
+  grace_period_months: 4
   
   applies_to: ["car", "suv", "van", "pickup", "motorcycle"]
   exemptions: []
@@ -31,8 +38,19 @@ sources:
     url: "https://www.oeamtc.at/fahrzeug/begutachtung/"
     retrieved: "2026-11-09"
     licence: "Public / Informational"
+  - id: at-kfg-57a
+    name: "KFG 1967 § 57a (RIS, retained owner-supplied evidence CA-ATTAX-B)"
+    url: "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011384&Paragraf=57a"
+    retrieved: "2026-11-30"
+    licence: "Official law text (§ 7 UrhG)"
   - id: at-arboe-57a
     name: "ARBÖ Pickerl-Check"
     url: "https://www.arboe.at/themen/auto-fuehrerschein/pickerl/"
     retrieved: "2026-11-09"
     licence: "Public / Informational"
+
+# Provenance per cost field (#209 Packet B). Never self-declares "verified".
+provenance:
+  rules.intervals_years: {class: STATUTORY, source_id: at-kfg-57a, observed: "2026-11-30"}
+  defaults.average_cost_eur: {class: MARKET_ESTIMATE, source_id: at-oeamtc-57a, observed: "2026-11-09"}
+  defaults.reinspection_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}

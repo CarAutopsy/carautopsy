@@ -16,7 +16,9 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+from engine import provenance as prov  # noqa: E402
 from engine.countries import _statutory, get_adapter  # noqa: E402
+from engine.countries._statutory import anniversary  # noqa: E402
 from engine.countries.at import motor_monthly, nova  # noqa: E402,F401  (re-exported)
 
 DEFAULT_COUNTRY = "AT"
@@ -134,6 +136,17 @@ def assert_tax_pack_publishable(taxes, country=DEFAULT_COUNTRY):
     get_adapter(country).assert_publishable(taxes)
 
 
+def _parse_ownership_start(value):
+    if value is None:
+        return None
+    if isinstance(value, date) and not isinstance(value, datetime):
+        return value
+    parsed = _statutory.parse_iso_date(value)
+    if parsed is not None:
+        return parsed
+    raise ValueError(f"Cannot calculate TCO: invalid ownership_start {value!r}")
+
+
 def _with_scenario_registration_date(v, scenario_registration_date):
     """Apply an explicit scenario date in memory only when no evidenced date exists.
 
@@ -156,8 +169,20 @@ def _with_scenario_registration_date(v, scenario_registration_date):
 
 
 def calculate_tco(
-    v, t, d, i, allow_draft=False, country=DEFAULT_COUNTRY, scenario_registration_date=None
+    v,
+    t,
+    d,
+    i,
+    allow_draft=False,
+    country=DEFAULT_COUNTRY,
+    ownership_start=None,
+    scenario_registration_date=None,
 ):
+    """Horizon TCO for one vehicle.
+
+    ``ownership_start`` (ISO date or ``date``) defaults to the first-registration
+    date, i.e. the new-car case. The ownership period is ``[start, start + years)``.
+    """
     adapter = get_adapter(country)
     if t.get("status") == "draft" and not allow_draft:
         raise ValueError(f"{adapter.name} tax pack is draft; TCO publication is disabled pending legal verification")
@@ -166,7 +191,10 @@ def calculate_tco(
     pt = identity.get("powertrain")
     if not pt:
         return None
-    years, km = d["horizon_years_default"], d["annual_km_default"]
+    raw_years = d["horizon_years_default"]
+    if isinstance(raw_years, bool) or not float(raw_years).is_integer() or raw_years <= 0:
+        raise ValueError("Cannot calculate TCO: horizon_years_default must be a whole number of years")
+    years, km = int(raw_years), d["annual_km_default"]
     n = adapter.one_off_taxes(calc_v, t)
     monthly_tax = adapter.recurring_tax_monthly(calc_v, t)
     mt = monthly_tax * 12 * years
@@ -193,7 +221,22 @@ def calculate_tco(
     insurance = d["insurance_proxy"][key] * years
     tyre = d["tyres"]
     tyres = km * years / tyre["replacement_interval_km"] * tyre["average_cost_eur"]
-    inspection = i["defaults"]["average_cost_eur"] * years
+    start = _parse_ownership_start(ownership_start) or adapter.first_registration(calc_v)
+    due_dates = adapter.inspection_due_dates(calc_v, i, start, anniversary(start, years))
+    inspection = i["defaults"]["average_cost_eur"] * len(due_dates)
+    energy_path = ("electricity.default_tariff_eur_kwh" if pt == "bev" else
+                   "fuel.diesel_eur_l" if pt == "ice_diesel" else "fuel.petrol_eur_l")
+    cost_provenance = {
+        "nova": prov.STATUTORY,
+        "motor_tax": prov.STATUTORY,
+        "energy": prov.class_of(d, energy_path),
+        "maintenance": prov.class_of(d, f"maintenance.{key}"),
+        "insurance": prov.class_of(d, f"insurance_proxy.{key}"),
+        "tyres": prov.weakest(prov.class_of(d, "tyres.replacement_interval_km"),
+                              prov.class_of(d, "tyres.average_cost_eur")),
+        "inspection": prov.weakest(prov.class_of(i, "rules.intervals_years"),
+                                   prov.class_of(i, "defaults.average_cost_eur")),
+    }
     total = n + mt + energy + maint + insurance + tyres + inspection
     offers = calc_v.get("offers") or []
     # Only an independently evidenced registration date implies an observed production year.
@@ -208,7 +251,7 @@ def calculate_tco(
         "variant_id": calc_v.get("variant_id"), "make": identity.get("make"), "model": identity.get("model"),
         "variant_name": identity.get("variant_name"), "powertrain": pt,
         "production_year": production_year,
-        "first_registration_date": effective_registration_date,
+        "first_registration_date": effective_registration_date or adapter.first_registration(calc_v).isoformat(),
         "first_registration_date_source": date_source,
         "scenario_registration_date": scenario_iso,
         "fuel_type": fuel_type,
@@ -218,7 +261,15 @@ def calculate_tco(
         "nova_eur": n, "motor_tax_monthly_eur": monthly_tax,
         "energy_5y_eur": round(energy, 2), "maintenance_5y_eur": round(maint, 2),
         "insurance_5y_eur": round(insurance, 2), "tyres_5y_eur": round(tyres, 2),
-        "inspection_5y_eur": round(inspection, 2), "total_5y_eur": round(total, 2),
+        "inspection_5y_eur": round(inspection, 2),
+        "inspection_count": len(due_dates),
+        "inspection_due_dates": [due.isoformat() for due in due_dates],
+        "ownership_start": start.isoformat(),
+        "inspection_intervals_years": list(i["rules"]["intervals_years"]),
+        "inspection_unit_cost_eur": i["defaults"]["average_cost_eur"],
+        "total_5y_eur": round(total, 2),
         "monthly_eur": round(total / (years * 12), 2),
         "data_confidence": (calc_v.get("provenance") or {}).get("confidence"),
+        "cost_provenance": cost_provenance,
+        "contains_unsourced": prov.UNSOURCED_DEFAULT in cost_provenance.values(),
     }
