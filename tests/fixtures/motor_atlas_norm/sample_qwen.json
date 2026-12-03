@@ -1,0 +1,43 @@
+[
+  {
+    "research_agent": "qwen",
+    "record_id": "syn-qwen-r5-at",
+    "market": "AT",
+    "vehicle": {
+      "make": "Renault",
+      "model": "5 E-Tech",
+      "generation": "MY26",
+      "trim": "Techno 150",
+      "powertrain": "bev",
+      "model_year": 2026
+    },
+    "specs": {
+      "power_kw": 110,
+      "continuous_power_30min_kw": 78,
+      "curb_mass_kg": 1504,
+      "max_permissible_mass_kg": 1920,
+      "wltp_wh_km": 141,
+      "co2_g_km": 0
+    },
+    "price": {
+      "gross_eur": 32690,
+      "currency": "EUR",
+      "vat_basis": "gross_incl_20_vat",
+      "price_as_of": "2026-11-02"
+    },
+    "source": {
+      "source_id": "QWEN-R5-AT-SYN",
+      "url": "https://example.invalid/renault5-at",
+      "document_date": "2026-11-02",
+      "retrieved_at": "2026-12-03"
+    },
+    "field_provenance": {
+      "price": {"locator": "JSON-LD SRP"},
+      "specs.continuous_power_30min_kw": {"locator": "Synthetic RDW mock"}
+    },
+    "rights": {
+      "status": "RESEARCH_ONLY_PENDING_OWNER",
+      "license_terms": "Synthetic Qwen research fixture"
+    }
+  }
+]
