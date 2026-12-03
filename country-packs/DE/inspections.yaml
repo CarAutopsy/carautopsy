@@ -13,8 +13,11 @@ rules:
   intervals_months: [36, 24]
 
 defaults:
-  # PLACEHOLDER copied from the AT pack. No German HU fee source is retained.
-  average_cost_eur: 35.00
+  # TÜV Rheinland list price, NRW/Rheinland-Pfalz, "PKW, LKW bis 3,5 t", incl. VAT,
+  # sticker and the mandatory UMA emissions part, valid from 2026-01-01. One regional
+  # organisation; others differ. Cited as a fact, document not redistributed.
+  average_cost_eur: 166.90
+  # PLACEHOLDER copied from the AT pack; no German source.
   reinspection_cost_eur: 15.00
 
 sources:
@@ -23,8 +26,13 @@ sources:
     url: "https://www.gesetze-im-internet.de/stvzo_2012/anlage_viii.html"
     retrieved: "2026-12-03"
     licence: "Official law text (§ 5 UrhG)"
+  - id: de-tuv-rheinland-hu-2026
+    name: "TÜV Rheinland Kraftfahrt GmbH, Gebühren Prüfstelle (NRW/RLP), gültig ab 1. Januar 2026"
+    url: "https://www.tuv.com/content-media-files/germany/bs-mobility/pdfs/vehicle-inspections-entgelte-geb%C3%BChren/gebuehren-pruefstelle-mitte.pdf"
+    retrieved: "2026-12-03"
+    licence: "No reuse licence stated; single price cited as a fact, document not stored"
 
 provenance:
   rules.intervals_months: {class: STATUTORY, source_id: de-stvzo-anlage-viii, observed: "2026-12-03"}
-  defaults.average_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  defaults.average_cost_eur: {class: MARKET_ESTIMATE, source_id: de-tuv-rheinland-hu-2026, observed: "2026-01-01"}
   defaults.reinspection_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
