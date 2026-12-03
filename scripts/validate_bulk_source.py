@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from collections import Counter
@@ -48,34 +49,54 @@ COLUMNS = (
     "At2 (mm)", "Ft", "Fm", "ec (cm3)", "ep (KW)", "z (Wh/km)", "It", "Ernedc (g/km)",
     "Erwltp (g/km)", "De", "Vf", "r",
 )
-# Single-fuel "Ft" codes whose powertrain needs no fuel mode. Gas and ethanol
-# fuels (LPG, NG, NG-BIOMETHANE, E85) are deliberately absent: mapping them to
-# ice_petrol gave them petrol fuel prices and petrol-derived consumption.
-FUEL_MAP = {
-    "PETROL": "ice_petrol",
-    "DIESEL": "ice_diesel",
-    "ELECTRIC": "bev",
-    "HYBRID": "hev",
-    "HYBRID ELECTRIC": "hev",
-    "PLUG-IN HYBRID": "phev",
+# Fuel type ("Ft") and fuel mode ("Fm") contract, from the European Commission
+# "Guidelines on monitoring and reporting CO2 emissions from light-duty
+# vehicles", Version 11 (December 2019), section 3.2.19, pages 16-18
+# (https://circabc.europa.eu/sd/a/d9cff59f-5117-48f4-9a37-07b94027110c/MS%20Guidelines%202019,
+# retrieved 2026-12-03, PDF sha256 5849a95a0f2057591d239315487e9b16c5e30116db895e512785e72e066a9763).
+# Fuel modes: M mono-fuel, B bi-fuel, F flex-fuel, E battery electric,
+# P off-vehicle-charging hybrid (plug-in), H not-off-vehicle-charging hybrid.
+# A non-plug-in hybrid keeps its single fuel type (Petrol, E85 or Diesel) with
+# mode H; a plug-in hybrid reports a fuel/electric combination with mode P.
+#
+# Every (Ft, Fm) pair the guideline table permits, upper-cased:
+PERMITTED_FUEL_MODES = {
+    "PETROL": {"M", "H"},
+    "DIESEL": {"M", "H"},
+    "LPG": {"M", "B"},
+    "NG": {"M"},
+    "NG-BIOMETHANE": {"B"},
+    "HYDROGEN": {"M", "B"},
+    "E85": {"F", "H"},
+    "ELECTRIC": {"E"},
+    "PETROL/ELECTRIC": {"P"},
+    "DIESEL/ELECTRIC": {"P"},
+    "E85/ELECTRIC": {"P"},
+    "HYDROGEN/ELECTRIC": {"P"},
 }
-# WLTP-era hybrid "Ft" codes need the "Fm" fuel mode: "P" is an externally
-# chargeable (plug-in) hybrid, "H" a hybrid that is not externally chargeable.
-# Any other or missing mode leaves the powertrain unmapped rather than guessed.
-HYBRID_FUELS = {"PETROL/ELECTRIC", "DIESEL/ELECTRIC"}
-HYBRID_MODE_MAP = {"P": "phev", "H": "hev"}
-# Ignition type of the combustion engine, as KraftStG § 9 distinguishes it.
-# Recorded only for codes where the engine type follows from the fuel itself.
+# The subset CarAutopsy classifies. Gas, ethanol and hydrogen configurations are
+# permitted by the guideline but stay unclassified: no fuel price, consumption
+# or tax model exists for them.
+SUPPORTED_POWERTRAINS = {
+    ("PETROL", "M"): "ice_petrol",
+    ("DIESEL", "M"): "ice_diesel",
+    ("PETROL", "H"): "hev",
+    ("DIESEL", "H"): "hev",
+    ("PETROL/ELECTRIC", "P"): "phev",
+    ("DIESEL/ELECTRIC", "P"): "phev",
+    ("ELECTRIC", "E"): "bev",
+}
+# Ignition type of the combustion engine (the KraftStG § 9 distinction). Derived
+# from the fuel type, not reported by the source, and only for classified pairs.
 IGNITION_BY_FUEL = {
     "PETROL": "spark",
     "PETROL/ELECTRIC": "spark",
-    "LPG": "spark",
-    "NG": "spark",
-    "NG-BIOMETHANE": "spark",
-    "E85": "spark",
     "DIESEL": "compression",
     "DIESEL/ELECTRIC": "compression",
 }
+IGNITION_RULE = "petrol fuel types: spark ignition; diesel fuel types: compression ignition"
+# Guideline field table: engine capacity "Ec" is an integer of at most 4 digits.
+MAX_ENGINE_CAPACITY_CM3 = 9999
 MODEL_YEAR = 2017  # EEA annual microdata file used for this sample.
 
 
@@ -91,36 +112,93 @@ def _number(value: str) -> float | None:
     return result if result >= 0 else None
 
 
+def _code(value: str | None) -> str:
+    return (value or "").strip().upper()
+
+
+def classify_fuel(fuel_type: str | None, fuel_mode: str | None) -> tuple[str | None, str]:
+    """``(powertrain, status)`` for an EEA "Ft"/"Fm" pair.
+
+    ``status`` is ``supported``, ``unsupported`` (permitted but not modelled),
+    ``inconsistent`` (a pair the guideline does not permit), ``unknown`` (a fuel
+    type outside the guideline) or ``missing``. Only ``supported`` yields a
+    powertrain; everything else stays unclassified rather than guessed.
+    """
+    fuel, mode = _code(fuel_type), _code(fuel_mode)
+    if not fuel or not mode:
+        return None, "missing"
+    if fuel not in PERMITTED_FUEL_MODES:
+        return None, "unknown"
+    if mode not in PERMITTED_FUEL_MODES[fuel]:
+        return None, "inconsistent"
+    powertrain = SUPPORTED_POWERTRAINS.get((fuel, mode))
+    return (powertrain, "supported") if powertrain else (None, "unsupported")
+
+
 def map_powertrain(fuel_type: str | None, fuel_mode: str | None) -> str | None:
-    """Powertrain from the EEA "Ft" and "Fm" codes, or ``None`` when not determinable."""
-    fuel = (fuel_type or "").strip().upper()
-    if fuel in HYBRID_FUELS:
-        return HYBRID_MODE_MAP.get((fuel_mode or "").strip().upper())
-    return FUEL_MAP.get(fuel)
+    """Powertrain from the EEA "Ft" and "Fm" codes, or ``None`` when not supported."""
+    return classify_fuel(fuel_type, fuel_mode)[0]
+
+
+def engine_capacity_cm3(value: str | None) -> int | None:
+    """A finite, integral engine capacity of 1 to 9,999 cm3, else ``None``."""
+    try:
+        number = float((value or "").strip())
+    except ValueError:
+        return None
+    if not math.isfinite(number) or not number.is_integer():
+        return None
+    number = int(number)
+    return number if 0 < number <= MAX_ENGINE_CAPACITY_CM3 else None
 
 
 def engine_extensions(row: dict[str, str]) -> dict[str, Any]:
-    """Combustion-engine facts the EEA row states: displacement and ignition type.
+    """Source codes and combustion-engine facts for one EEA row.
 
-    ``ec (cm3)`` is the engine capacity. It is recorded only for a positive value
-    on a fuel with a combustion engine; battery-electric rows carry none. The raw
-    ``Ft`` and ``Fm`` codes are kept so that the derivation can be re-checked.
+    The raw ``Ft``, ``Fm`` and ``ec (cm3)`` cells are always preserved. Engine
+    displacement and the derived ignition type are recorded only for a supported
+    combustion powertrain; the ignition type carries its derivation.
     """
-    fuel = (row.get("Ft") or "").strip().upper()
-    mode = (row.get("Fm") or "").strip().upper()
-    result: dict[str, Any] = {}
+    fuel, mode = _code(row.get("Ft")), _code(row.get("Fm"))
+    raw_capacity = (row.get("ec (cm3)") or "").strip()
+    powertrain, status = classify_fuel(fuel, mode)
+    result: dict[str, Any] = {"eea_fuel_classification": status}
     if fuel:
         result["eea_fuel_type"] = fuel
     if mode:
         result["eea_fuel_mode"] = mode
-    ignition = IGNITION_BY_FUEL.get(fuel)
-    if ignition is None:
+    if raw_capacity:
+        result["eea_engine_capacity_raw"] = raw_capacity
+    if powertrain is None or powertrain == "bev":
         return result
-    result["ignition_type"] = ignition
-    capacity = _number(row.get("ec (cm3)", ""))
-    if capacity is not None and capacity > 0:
-        result["engine_displacement_cm3"] = int(capacity) if capacity.is_integer() else capacity
+    result["ignition_type"] = IGNITION_BY_FUEL[fuel]
+    result["ignition_type_derivation"] = {
+        "derived": True,
+        "measured": False,
+        "derived_from": "Ft",
+        "rule": IGNITION_RULE,
+    }
+    capacity = engine_capacity_cm3(raw_capacity)
+    if capacity is not None:
+        result["engine_displacement_cm3"] = capacity
     return result
+
+
+def co2_fields(row: dict[str, str], powertrain: str | None) -> dict[str, float]:
+    """CO2 under the key that says what it is; plug-in hybrids report weighted combined.
+
+    Guideline sections 3.2.16, 3.2.17 and 3.2.19: for mode P the reported value is
+    the weighted combined CO2, which the engine reads from
+    ``co2_wltp_weighted_combined_gpkm``. NEDC is never relabelled as WLTP.
+    """
+    weighted = powertrain == "phev"
+    wltp = _number(row.get("Ewltp (g/km)", ""))
+    if wltp is not None:
+        return {"co2_wltp_weighted_combined_gpkm" if weighted else "co2_wltp_gpkm": wltp}
+    nedc = _number(row.get("Enedc (g/km)", ""))
+    if nedc is not None:
+        return {"co2_nedc_weighted_combined_gpkm" if weighted else "co2_nedc_gpkm": nedc}
+    return {}
 
 
 def read_sample(path: Path) -> list[dict[str, str]]:
@@ -147,8 +225,6 @@ def map_record(row: dict[str, str]) -> dict[str, Any]:
     variant = row.get("Ve") or row.get("Va") or row.get("T") or "variant"
     power_kw = _number(row.get("ep (KW)", ""))
     mass_in_running_order_kg = _number(row.get("m (kg)", ""))
-    co2 = _number(row.get("Ewltp (g/km)", ""))
-    co2_legacy = _number(row.get("Enedc (g/km)", ""))
     electric_wh_km = _number(row.get("z (Wh/km)", ""))
     test_mass_kg = _number(row.get("Mt", ""))
 
@@ -199,12 +275,11 @@ def map_record(row: dict[str, str]) -> dict[str, Any]:
     if performance:
         result["performance"] = performance
 
-    # Never relabel legacy NEDC values as WLTP: the readiness gate and the TCO
-    # engine treat those as different statutory inputs.
-    if co2 is not None:
-        result["emissions"] = {"co2_wltp_gpkm": co2}
-    elif co2_legacy is not None:
-        result["emissions"] = {"co2_nedc_gpkm": co2_legacy}
+    # Never relabel legacy NEDC values as WLTP, and never store a plug-in
+    # hybrid's weighted value as a plain combined value.
+    emissions = co2_fields(row, powertrain)
+    if emissions:
+        result["emissions"] = emissions
     if electric_wh_km is not None:
         result["energy"] = {"consumption_wh_km": {"wltp_combined": electric_wh_km}}
     extensions = engine_extensions(row)

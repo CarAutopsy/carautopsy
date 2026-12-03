@@ -20,7 +20,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from validate_bulk_source import COLUMNS, FUEL_MAP, _number, _slug, engine_extensions, map_powertrain  # noqa: F401
+from validate_bulk_source import COLUMNS, _number, _slug, co2_fields, engine_extensions, map_powertrain
 from validate_tco_readiness import validate_variant_readiness
 
 MIN_WLTP_YEAR = 2018
@@ -269,6 +269,8 @@ def map_row(
     if co2 is None:
         co2 = _number(row.get("Enedc (g/km)", ""))
         co2_basis = "nedc"
+    if powertrain == "phev":
+        co2_basis += "_weighted_combined"  # guideline 3.2.19: mode P reports weighted combined CO2
     derived = derive_fuel_consumption(co2, powertrain)
     if derived is not None:
         derived["co2_basis"] = co2_basis
@@ -308,7 +310,8 @@ def map_row(
             "co2_basis": co2_basis,
             "fuel_code": fuel,
             "fuel_mode": engine.get("eea_fuel_mode"),
-            "engine_capacity_cm3": engine.get("engine_displacement_cm3"),
+            "fuel_classification": engine["eea_fuel_classification"],
+            "engine_capacity_raw": engine.get("eea_engine_capacity_raw"),
         },
     }
     if powertrain:
@@ -339,10 +342,10 @@ def map_row(
         result.setdefault("performance", {})["combustion_engine_power_w"] = power_kw * 1000
     if power_kw is not None and powertrain == "bev":
         result.setdefault("performance", {})["electric_motor_continuous_power_w"] = power_kw * 1000
-    if co2 is not None:
-        key = "co2_wltp_gpkm" if co2_basis == "wltp" else "co2_nedc_gpkm"
-        result["emissions"] = {key: co2}
-    for key in ("engine_displacement_cm3", "ignition_type"):
+    emissions = co2_fields(row, powertrain)
+    if emissions:
+        result["emissions"] = emissions
+    for key in ("eea_fuel_classification", "engine_displacement_cm3", "ignition_type", "ignition_type_derivation"):
         if key in engine:
             result.setdefault("extensions", {})[key] = engine[key]
     if derived is not None:
