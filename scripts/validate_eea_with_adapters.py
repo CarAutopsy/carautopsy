@@ -20,7 +20,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from validate_bulk_source import COLUMNS, FUEL_MAP, _number, _slug
+from validate_bulk_source import COLUMNS, FUEL_MAP, _number, _slug, engine_extensions, map_powertrain  # noqa: F401
 from validate_tco_readiness import validate_variant_readiness
 
 MIN_WLTP_YEAR = 2018
@@ -257,7 +257,8 @@ def map_row(
 ) -> dict[str, Any]:
     """Map one EEA row to a variant plus attributed derived fields."""
     fuel = row.get("Ft", "").strip().upper()
-    powertrain = FUEL_MAP.get(fuel)
+    powertrain = map_powertrain(fuel, row.get("Fm"))
+    engine = engine_extensions(row)
     make = (row.get("Mh") or row.get("Man") or "Unknown").strip()
     model = (row.get("Mk") or row.get("MMS") or "unknown").strip()
     variant = (row.get("Ve") or row.get("Va") or row.get("T") or "variant").strip()
@@ -306,6 +307,8 @@ def map_row(
             "co2_g_per_km": co2,
             "co2_basis": co2_basis,
             "fuel_code": fuel,
+            "fuel_mode": engine.get("eea_fuel_mode"),
+            "engine_capacity_cm3": engine.get("engine_displacement_cm3"),
         },
     }
     if powertrain:
@@ -339,15 +342,16 @@ def map_row(
     if co2 is not None:
         key = "co2_wltp_gpkm" if co2_basis == "wltp" else "co2_nedc_gpkm"
         result["emissions"] = {key: co2}
+    for key in ("engine_displacement_cm3", "ignition_type"):
+        if key in engine:
+            result.setdefault("extensions", {})[key] = engine[key]
     if derived is not None:
-        result["extensions"] = {
-            "fuel_consumption_l_100km": {
-                "real_world": derived["value"],
-                "derived": True,
-                "derived_from": derived["derived_from"],
-                "conversion_formula": derived["conversion_formula"],
-                "measured": False,
-            }
+        result.setdefault("extensions", {})["fuel_consumption_l_100km"] = {
+            "real_world": derived["value"],
+            "derived": True,
+            "derived_from": derived["derived_from"],
+            "conversion_formula": derived["conversion_formula"],
+            "measured": False,
         }
     result["offers"] = [price]
     result["price_pending"] = price["price_pending"]

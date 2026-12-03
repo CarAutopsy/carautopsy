@@ -48,6 +48,9 @@ COLUMNS = (
     "At2 (mm)", "Ft", "Fm", "ec (cm3)", "ep (KW)", "z (Wh/km)", "It", "Ernedc (g/km)",
     "Erwltp (g/km)", "De", "Vf", "r",
 )
+# Single-fuel "Ft" codes whose powertrain needs no fuel mode. Gas and ethanol
+# fuels (LPG, NG, NG-BIOMETHANE, E85) are deliberately absent: mapping them to
+# ice_petrol gave them petrol fuel prices and petrol-derived consumption.
 FUEL_MAP = {
     "PETROL": "ice_petrol",
     "DIESEL": "ice_diesel",
@@ -55,7 +58,23 @@ FUEL_MAP = {
     "HYBRID": "hev",
     "HYBRID ELECTRIC": "hev",
     "PLUG-IN HYBRID": "phev",
-    "NG-BIOMETHANE": "ice_petrol",
+}
+# WLTP-era hybrid "Ft" codes need the "Fm" fuel mode: "P" is an externally
+# chargeable (plug-in) hybrid, "H" a hybrid that is not externally chargeable.
+# Any other or missing mode leaves the powertrain unmapped rather than guessed.
+HYBRID_FUELS = {"PETROL/ELECTRIC", "DIESEL/ELECTRIC"}
+HYBRID_MODE_MAP = {"P": "phev", "H": "hev"}
+# Ignition type of the combustion engine, as KraftStG § 9 distinguishes it.
+# Recorded only for codes where the engine type follows from the fuel itself.
+IGNITION_BY_FUEL = {
+    "PETROL": "spark",
+    "PETROL/ELECTRIC": "spark",
+    "LPG": "spark",
+    "NG": "spark",
+    "NG-BIOMETHANE": "spark",
+    "E85": "spark",
+    "DIESEL": "compression",
+    "DIESEL/ELECTRIC": "compression",
 }
 MODEL_YEAR = 2017  # EEA annual microdata file used for this sample.
 
@@ -70,6 +89,38 @@ def _number(value: str) -> float | None:
     except (TypeError, ValueError):
         return None
     return result if result >= 0 else None
+
+
+def map_powertrain(fuel_type: str | None, fuel_mode: str | None) -> str | None:
+    """Powertrain from the EEA "Ft" and "Fm" codes, or ``None`` when not determinable."""
+    fuel = (fuel_type or "").strip().upper()
+    if fuel in HYBRID_FUELS:
+        return HYBRID_MODE_MAP.get((fuel_mode or "").strip().upper())
+    return FUEL_MAP.get(fuel)
+
+
+def engine_extensions(row: dict[str, str]) -> dict[str, Any]:
+    """Combustion-engine facts the EEA row states: displacement and ignition type.
+
+    ``ec (cm3)`` is the engine capacity. It is recorded only for a positive value
+    on a fuel with a combustion engine; battery-electric rows carry none. The raw
+    ``Ft`` and ``Fm`` codes are kept so that the derivation can be re-checked.
+    """
+    fuel = (row.get("Ft") or "").strip().upper()
+    mode = (row.get("Fm") or "").strip().upper()
+    result: dict[str, Any] = {}
+    if fuel:
+        result["eea_fuel_type"] = fuel
+    if mode:
+        result["eea_fuel_mode"] = mode
+    ignition = IGNITION_BY_FUEL.get(fuel)
+    if ignition is None:
+        return result
+    result["ignition_type"] = ignition
+    capacity = _number(row.get("ec (cm3)", ""))
+    if capacity is not None and capacity > 0:
+        result["engine_displacement_cm3"] = int(capacity) if capacity.is_integer() else capacity
+    return result
 
 
 def read_sample(path: Path) -> list[dict[str, str]]:
@@ -90,8 +141,7 @@ def read_sample(path: Path) -> list[dict[str, str]]:
 
 def map_record(row: dict[str, str]) -> dict[str, Any]:
     """Map one EEA row to the CarAutopsy variant shape, omitting unknown fields."""
-    fuel = row.get("Ft", "").strip().upper()
-    powertrain = FUEL_MAP.get(fuel)
+    powertrain = map_powertrain(row.get("Ft"), row.get("Fm"))
     make = row.get("Mh") or row.get("Man") or "Unknown"
     model = row.get("Mk") or row.get("MMS") or "unknown"
     variant = row.get("Ve") or row.get("Va") or row.get("T") or "variant"
@@ -157,6 +207,9 @@ def map_record(row: dict[str, str]) -> dict[str, Any]:
         result["emissions"] = {"co2_nedc_gpkm": co2_legacy}
     if electric_wh_km is not None:
         result["energy"] = {"consumption_wh_km": {"wltp_combined": electric_wh_km}}
+    extensions = engine_extensions(row)
+    if extensions:
+        result["extensions"] = extensions
     if variant:
         result["variant_name"] = variant
     return result

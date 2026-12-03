@@ -25,7 +25,7 @@ from harvest_common import (
     utc_now,
     write_json,
 )
-from validate_eea_with_adapters import FUEL_MAP, SOURCE_URL, read_rows
+from validate_eea_with_adapters import SOURCE_URL, map_powertrain, read_rows
 
 DEFAULT_SAMPLE = ROOT / "docs" / "data-sources" / "sample" / "eea_at_2018_wltp_sample.tsv"
 DEFAULT_OUTPUT = ROOT / "docs" / "data-sources" / "identity-map" / "v1.json"
@@ -63,7 +63,7 @@ def load_variants(sample: Path, dataset_year: int) -> list[dict[str, Any]]:
         model = (row.get("Mk") or row.get("MMS") or "unknown").strip()
         variant = (row.get("Ve") or row.get("Va") or row.get("T") or "variant").strip()
         fuel = (row.get("Ft") or "").strip().upper()
-        powertrain = FUEL_MAP.get(fuel, "")
+        powertrain = map_powertrain(fuel, row.get("Fm")) or ""
         market = (row.get("MS") or "").strip()
         key = (make, model, variant, powertrain, dataset_year, market)
         entry = variants.setdefault(key, {
