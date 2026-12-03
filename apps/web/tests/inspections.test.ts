@@ -1,7 +1,7 @@
 // node --test --experimental-strip-types tests/  (Node >= 22.6; native in Node >= 23.6)
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { anniversary, dueDates, lineClasses, totalEvidence, weakest } from "../src/lib/inspections.ts";
+import { anniversary, dueDates, lineClasses, periodEnd, totalEvidence, weakest } from "../src/lib/inspections.ts";
 
 const AT = [3, 2, 1, 1, 1];
 
@@ -36,7 +36,6 @@ test("invalid inputs refuse instead of guessing", () => {
   assert.equal(dueDates("not a date", AT, 0, 5), null);
   assert.equal(dueDates("2026-03-01", [], 0, 5), null);
   assert.equal(dueDates("2026-03-01", [3, 0], 0, 5), null);
-  assert.equal(dueDates("2026-03-01", AT, 0, 2.5), null);
   assert.equal(dueDates("2026-03-01", AT, -1, 5), null);
 });
 
@@ -78,4 +77,14 @@ test("weakest class ordering", () => {
   assert.equal(weakest(["STATUTORY", "MARKET_ESTIMATE"]), "MARKET_ESTIMATE");
   assert.equal(weakest(["USER_ASSUMPTION", "UNSOURCED_DEFAULT"]), "UNSOURCED_DEFAULT");
   assert.equal(weakest([]), null);
+});
+
+test("fractional horizons keep the schedule instead of falling back", () => {
+  // CodeRabbit #222: 2.5 years used to return null and revert to per-year scaling.
+  assert.deepEqual(dueDates("2026-03-01", AT, 0, 2.5), []);
+  assert.deepEqual(dueDates("2026-03-01", AT, 0, 3.5), ["2029-03-01"]);
+  assert.deepEqual(dueDates("2022-06-15", AT, 4, 1.5), ["2027-06-15"]);
+  assert.deepEqual(periodEnd({ y: 2026, m: 3, d: 1 }, 2.5), { y: 2028, m: 8, d: 31 });
+  assert.equal(dueDates("2026-03-01", AT, 0, Number.NaN), null);
+  assert.equal(dueDates("2026-03-01", AT, 0, 0), null);
 });

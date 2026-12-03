@@ -63,6 +63,8 @@ def validate_config(d, i):
             value = value[key]
         if value <= 0:
             raise ValueError(f"Austria TCO config must be greater than zero: {path}")
+    if not float(d["horizon_years_default"]).is_integer():
+        raise ValueError("Austria TCO config must be a whole number of years: horizon_years_default")
     cost = (i.get("defaults") or {}).get("average_cost_eur")
     if not isinstance(cost, (int, float)) or isinstance(cost, bool) or cost < 0:
         raise ValueError("Invalid or missing Austria inspection config: defaults.average_cost_eur")

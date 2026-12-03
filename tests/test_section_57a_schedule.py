@@ -126,6 +126,19 @@ class EngineScheduleTests(unittest.TestCase):
                  + r["inspection_5y_eur"])
         self.assertAlmostEqual(r["total_5y_eur"], parts, delta=0.05)
 
+    def test_integral_float_horizon_is_accepted_and_fractional_refused(self):
+        # CodeRabbit #222: 5.0 passed validation but crashed date.replace.
+        d = copy.deepcopy(self.d)
+        d["horizon_years_default"] = 5.0
+        validate_config(d, self.i)
+        r = calculate_tco(self.vehicle(), self.t, d, self.i, allow_draft=True)
+        self.assertEqual(r["inspection_due_dates"], ["2029-03-01"])
+        d["horizon_years_default"] = 5.5
+        with self.assertRaisesRegex(ValueError, "whole number of years"):
+            validate_config(d, self.i)
+        with self.assertRaisesRegex(ValueError, "whole number of years"):
+            calculate_tco(self.vehicle(), self.t, d, self.i, allow_draft=True)
+
     def test_invalid_intervals_refuse(self):
         for bad in ([], [0], [3, -1], "3,2,1", [3, True]):
             with self.subTest(bad=bad):
