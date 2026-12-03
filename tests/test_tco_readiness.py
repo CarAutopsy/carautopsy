@@ -196,8 +196,9 @@ class TcoReadinessTests(unittest.TestCase):
     def test_malformed_scenario_registration_date_fails_closed(self):
         record = vehicle("bev")
         del record["registration"]
-        issues = validate_variant_readiness(record, scenario_registration_date="15.01.2026")
-        self.assertIn("scenario_registration_date must be a valid ISO date", issues)
+        for bad in ("15.01.2026", "2026-01-15T00:00:00Z", "2026-01-15-extra", True):
+            issues = validate_variant_readiness(record, scenario_registration_date=bad)
+            self.assertIn("scenario_registration_date must be a valid ISO date", issues, bad)
 
     def test_cli_model_mode_and_scenario_registration_date(self):
         record = vehicle("bev")

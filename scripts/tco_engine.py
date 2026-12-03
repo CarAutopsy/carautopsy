@@ -135,27 +135,24 @@ def assert_tax_pack_publishable(taxes, country=DEFAULT_COUNTRY):
 
 
 def _with_scenario_registration_date(v, scenario_registration_date):
-    """Apply an explicit scenario date in memory only when no evidenced date exists."""
-    if scenario_registration_date is None:
-        return v
+    """Apply an explicit scenario date in memory only when no evidenced date exists.
+
+    Returns ``(effective_vehicle, observed_date_iso, scenario_date_iso)`` so callers
+    can distinguish observed registration records from hypothetical scenario dates.
+    """
     existing = (v.get("registration") or {}).get("first_registration_date") if isinstance(v, dict) else None
     if existing is not None:
-        return v
-    if isinstance(scenario_registration_date, date) and not isinstance(scenario_registration_date, datetime):
-        iso_date = scenario_registration_date.isoformat()
-    elif isinstance(scenario_registration_date, str):
-        text = scenario_registration_date.strip()
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
-            raise ValueError("Cannot calculate TCO: invalid scenario_registration_date")
-        try:
-            iso_date = date.fromisoformat(text).isoformat()
-        except ValueError:
-            raise ValueError("Cannot calculate TCO: invalid scenario_registration_date") from None
-    else:
+        parsed_observed = _statutory.parse_iso_date(existing)
+        return v, (parsed_observed.isoformat() if parsed_observed else None), None
+    if scenario_registration_date is None:
+        return v, None, None
+    parsed_scenario = _statutory.parse_iso_date(scenario_registration_date)
+    if parsed_scenario is None:
         raise ValueError("Cannot calculate TCO: invalid scenario_registration_date")
+    iso_date = parsed_scenario.isoformat()
     registration = dict(v.get("registration") or {})
     registration["first_registration_date"] = iso_date
-    return {**v, "registration": registration}
+    return {**v, "registration": registration}, None, iso_date
 
 
 def calculate_tco(
@@ -164,7 +161,7 @@ def calculate_tco(
     adapter = get_adapter(country)
     if t.get("status") == "draft" and not allow_draft:
         raise ValueError(f"{adapter.name} tax pack is draft; TCO publication is disabled pending legal verification")
-    calc_v = _with_scenario_registration_date(v, scenario_registration_date)
+    calc_v, observed_iso, scenario_iso = _with_scenario_registration_date(v, scenario_registration_date)
     identity = calc_v.get("identity") or {}
     pt = identity.get("powertrain")
     if not pt:
@@ -199,11 +196,10 @@ def calculate_tco(
     inspection = i["defaults"]["average_cost_eur"] * years
     total = n + mt + energy + maint + insurance + tyres + inspection
     offers = calc_v.get("offers") or []
-    registration = calc_v.get("registration") or {}
-    first_date = registration.get("first_registration_date")
-    production_year = (
-        int(str(first_date)[:4]) if isinstance(first_date, str) and str(first_date)[:4].isdigit() else None
-    )
+    # Only an independently evidenced registration date implies an observed production year.
+    production_year = int(observed_iso[:4]) if observed_iso else None
+    effective_registration_date = observed_iso or scenario_iso
+    date_source = "observed" if observed_iso else ("scenario" if scenario_iso else None)
     fuel_type = {
         "bev": "ELECTRIC", "ice_diesel": "DIESEL", "ice_petrol": "PETROL",
         "hev": "HYBRID", "phev": "PLUG_IN_HYBRID",
@@ -211,7 +207,11 @@ def calculate_tco(
     return {
         "variant_id": calc_v.get("variant_id"), "make": identity.get("make"), "model": identity.get("model"),
         "variant_name": identity.get("variant_name"), "powertrain": pt,
-        "production_year": production_year, "fuel_type": fuel_type,
+        "production_year": production_year,
+        "first_registration_date": effective_registration_date,
+        "first_registration_date_source": date_source,
+        "scenario_registration_date": scenario_iso,
+        "fuel_type": fuel_type,
         "power_kw": round((calc_v.get("performance", {}).get("power_w") or 0) / 1000, 1),
         "co2_gkm": calc_v.get("emissions", {}).get("co2_wltp_gpkm"),
         "list_price_eur": round((offers[0].get("list_price_minor") or 0) / 100, 2) if offers else None,
