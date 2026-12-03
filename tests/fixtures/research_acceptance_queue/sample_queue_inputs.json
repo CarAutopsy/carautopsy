@@ -1,0 +1,73 @@
+{
+  "observations": [
+    {
+      "observation_id": "q-invalid-01",
+      "market": "INVALID",
+      "identity": {"make": "Kia"}
+    },
+    {
+      "observation_id": "q-dup-02",
+      "market": "AT",
+      "identity": {"make": "VW", "model": "Tiguan", "generation": "III", "trim": "4Me", "model_year": 2026, "powertrain": "ice_diesel"},
+      "observations": {"list_price_minor": 4359000},
+      "sources": [{"url": "https://example.invalid/tiguan"}],
+      "field_provenance": {"price": "p2"},
+      "rights": {"rights_status": "CLEARED_OWNER_APPROVED", "owner_reviewed": true}
+    },
+    {
+      "observation_id": "q-dup-02",
+      "market": "AT",
+      "identity": {"make": "VW", "model": "Tiguan", "generation": "III", "trim": "4Me", "model_year": 2026, "powertrain": "ice_diesel"},
+      "observations": {"list_price_minor": 4359000},
+      "sources": [{"url": "https://example.invalid/tiguan"}],
+      "field_provenance": {"price": "p2"},
+      "rights": {"rights_status": "CLEARED_OWNER_APPROVED", "owner_reviewed": true}
+    },
+    {
+      "observation_id": "q-ambig-03",
+      "market": "DE",
+      "identity": {"make": "Renault", "model": "5", "generation": "MY26", "trim": "Techno / Iconic", "model_year": 2026, "powertrain": "bev"},
+      "observations": {"list_price_minor": 3149000},
+      "sources": [{"url": "https://example.invalid/r5"}],
+      "field_provenance": {"price": "srp"},
+      "rights": {"rights_status": "CLEARED_OWNER_APPROVED", "owner_reviewed": true}
+    },
+    {
+      "observation_id": "q-missing-evid-04",
+      "market": "AT",
+      "identity": {"make": "Fiat", "model": "500e", "generation": "BEV", "trim": "Hatch 42", "model_year": 2026, "powertrain": "bev"},
+      "observations": {"continuous_power_30min_kw": 43.0},
+      "sources": [],
+      "field_provenance": {},
+      "rights": {"rights_status": "CLEARED_CC0", "owner_reviewed": true}
+    },
+    {
+      "observation_id": "q-conflict-05",
+      "market": "DE",
+      "identity": {"make": "Dacia", "model": "Duster", "generation": "III", "trim": "Journey", "model_year": 2026, "powertrain": "hev"},
+      "observations": {"list_price_minor": 2729000},
+      "sources": [{"url": "https://example.invalid/duster"}],
+      "field_provenance": {"price": "p2"},
+      "conflicts": [{"topic": "gears", "value_a": "2+4", "value_b": "4+2"}],
+      "rights": {"rights_status": "CLEARED_OWNER_APPROVED", "owner_reviewed": true}
+    },
+    {
+      "observation_id": "q-rights-06",
+      "market": "AT",
+      "identity": {"make": "Kia", "model": "EV3", "generation": "MY27", "trim": "Air LR", "model_year": 2027, "powertrain": "bev"},
+      "observations": {"list_price_minor": 4274000},
+      "sources": [{"url": "https://example.invalid/ev3-at"}],
+      "field_provenance": {"price": "p2"},
+      "rights": {"rights_status": "RESEARCH_ONLY", "owner_reviewed": false}
+    },
+    {
+      "observation_id": "q-accepted-07",
+      "market": "DE",
+      "identity": {"make": "Kia", "model": "EV3", "generation": "MY27", "trim": "Air LR", "model_year": 2027, "powertrain": "bev"},
+      "observations": {"list_price_minor": 4159000},
+      "sources": [{"url": "https://example.invalid/ev3-de"}],
+      "field_provenance": {"price": "p2"},
+      "rights": {"rights_status": "CLEARED_OWNER_APPROVED", "owner_reviewed": true}
+    }
+  ]
+}
