@@ -26,6 +26,7 @@ from multi_source_crosscheck import (
     parse_optional_float,
     pick_unique,
     read_bounded_utf8,
+    reject_unverified_binding_promotion,
     slugify,
 )
 
@@ -120,14 +121,17 @@ def normalize_ademe_row(
     if mro_max is not None:
         dimensions["mass_in_running_order_max_kg"] = mro_max
 
-    is_verified = (
-        isinstance(verified_binding, dict)
-        and verified_binding.get("payload_sha256") == payload_sha256
-        and bool(verified_binding.get("license_verified"))
+    reject_unverified_binding_promotion(verified_binding)
+    has_explicit_wltp = any(
+        k in {str(col).strip().lower() for col in row}
+        for k in ("co2_wltp_g_km", "conso_mixte_co2_wltp", "conso_wltp_l_100km", "wltp_electric_range_km")
     )
-    evidence_class = "VERIFIED_OFFICIAL_SOURCE" if is_verified else "SYNTHETIC_FIXTURE_UNVERIFIED"
-    confidence = "official" if is_verified else "low"
-    license_text = str(verified_binding["license"]) if is_verified and verified_binding.get("license") else UNVERIFIED_ADEME_LICENSE
+    measurement_cycle = "WLTP" if has_explicit_wltp else None
+
+    is_verified = False
+    evidence_class = "SYNTHETIC_FIXTURE_UNVERIFIED"
+    confidence = "low"
+    license_text = UNVERIFIED_ADEME_LICENSE
 
     source_meta: dict[str, Any] = {
         "source_id": ADEME_SOURCE_ID,
@@ -149,7 +153,7 @@ def normalize_ademe_row(
         "gate": {"passed": False, "findings": ["PROPOSED_CANDIDATE_UNREVIEWED"]},
         "tco_ready": False,
         "market": "FR",
-        "measurement_cycle": "WLTP",
+        "measurement_cycle": measurement_cycle,
         "identity": {
             "make": make,
             "model": model,

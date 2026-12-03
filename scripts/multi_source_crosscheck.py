@@ -200,6 +200,16 @@ def pick_unique(row: dict[str, Any], aliases: tuple[str, ...], field_name: str) 
     return found[0] if found else None
 
 
+def reject_unverified_binding_promotion(verified_binding: Any) -> None:
+    """Reuse catalog_quality trust gate to forbid self-attested official provenance offline."""
+    if verified_binding is not None:
+        if catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE") is not True:
+            raise OfflineAdapterError(
+                "Verified official provenance rejected while VERIFIED_RETRIEVAL_AVAILABLE is False"
+            )
+        raise OfflineAdapterError("Caller-supplied verified_binding cannot assert official provenance offline")
+
+
 def _validate_tolerance(value: float, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)) or float(value) < 0.0:
         raise OfflineAdapterError(f"Invalid tolerance '{name}': must be finite and >= 0")
@@ -207,16 +217,28 @@ def _validate_tolerance(value: float, name: str) -> float:
 
 
 def _valid_evidenced_source(record: dict[str, Any]) -> str | None:
-    sources = (record.get("provenance") or {}).get("sources") or []
+    prov = record.get("provenance")
+    if not isinstance(prov, dict):
+        return None
+    if prov.get("confidence") not in ("official", "high"):
+        return None
+    reviewed_by = prov.get("reviewed_by")
+    if not isinstance(reviewed_by, str) or not reviewed_by.strip():
+        return None
+    if prov.get("evidence_class") != "VERIFIED_OFFICIAL_SOURCE":
+        return None
+    sources = prov.get("sources") or []
     if not isinstance(sources, list) or not sources:
         return None
     src = sources[0]
     if not isinstance(src, dict):
         return None
+    if src.get("license_verified") is not True or src.get("evidence_class") != "VERIFIED_OFFICIAL_SOURCE":
+        return None
     source_id = normalize_text(src.get("source_id"))
     url = normalize_text(src.get("url") or src.get("source_url"))
     sha = normalize_text(src.get("payload_sha256")).lower()
-    if not source_id or not (url.startswith("https://") or url.startswith("http://")) or not _SHA256_RE.match(sha):
+    if not source_id or not url.startswith("https://") or not _SHA256_RE.match(sha):
         return None
     return source_id
 
@@ -238,13 +260,13 @@ def _group_identity(record: dict[str, Any]) -> tuple[str, str | None]:
     if any(norm[k] is None for k in req):
         return f"unresolved|{record.get('variant_id') or 'unknown'}", "UNRESOLVED_IDENTITY"
 
-    cycle = normalize_text(record.get("measurement_cycle") or "WLTP").upper()
+    cycle = normalize_text(record.get("measurement_cycle")).upper()
     if cycle != "WLTP":
-        return f"cycle|{norm['canonical_key']}|{norm['powertrain']}|{cycle}", "INCOMPATIBLE_CYCLE_OR_MARKET"
+        return f"cycle|{norm['canonical_key']}|{norm['powertrain']}|{cycle or 'MISSING'}", "INCOMPATIBLE_CYCLE_OR_MARKET"
 
     market = normalize_text(record.get("market")).upper()
-    if market and market not in EU_WLTP_COMPATIBLE_MARKETS:
-        return f"market|{norm['canonical_key']}|{norm['powertrain']}|{market}", "INCOMPATIBLE_CYCLE_OR_MARKET"
+    if not market or market not in EU_WLTP_COMPATIBLE_MARKETS:
+        return f"market|{norm['canonical_key']}|{norm['powertrain']}|{market or 'MISSING'}", "INCOMPATIBLE_CYCLE_OR_MARKET"
 
     return f"{norm['canonical_key']}|{norm['powertrain']}|{cycle}", None
 
@@ -359,8 +381,10 @@ def _evaluate_group(
 
     if conflicts:
         verdict = conflicts[0]
-    elif corroborated_count >= 1:
+    elif corroborated_count == len(specs):
         verdict = "AGREED"
+    elif corroborated_count > 0:
+        verdict = "PARTIALLY_CORROBORATED"
     elif len(evidenced_sources) < 2:
         verdict = "MISSING_CORROBORATION"
     else:

@@ -23,6 +23,7 @@ from multi_source_crosscheck import (
     parse_optional_float,
     pick_unique,
     read_bounded_utf8,
+    reject_unverified_binding_promotion,
     slugify,
 )
 
@@ -115,14 +116,17 @@ def normalize_vca_row(
     if engine_cc is not None:
         performance["displacement_cc"] = int(round(engine_cc))
 
-    is_verified = (
-        isinstance(verified_binding, dict)
-        and verified_binding.get("payload_sha256") == payload_sha256
-        and bool(verified_binding.get("license_verified"))
+    reject_unverified_binding_promotion(verified_binding)
+    has_explicit_wltp = any(
+        k in {str(col).strip().lower() for col in row}
+        for k in ("wltp co2", "wltp co2 (g/km)", "wltp metric combined", "wltp electric range (km)")
     )
-    evidence_class = "VERIFIED_OFFICIAL_SOURCE" if is_verified else "SYNTHETIC_FIXTURE_UNVERIFIED"
-    confidence = "official" if is_verified else "low"
-    license_text = str(verified_binding["license"]) if is_verified and verified_binding.get("license") else UNVERIFIED_VCA_LICENSE
+    measurement_cycle = "WLTP" if has_explicit_wltp else None
+
+    is_verified = False
+    evidence_class = "SYNTHETIC_FIXTURE_UNVERIFIED"
+    confidence = "low"
+    license_text = UNVERIFIED_VCA_LICENSE
 
     source_meta: dict[str, Any] = {
         "source_id": VCA_SOURCE_ID,
@@ -144,7 +148,7 @@ def normalize_vca_row(
         "gate": {"passed": False, "findings": ["PROPOSED_CANDIDATE_UNREVIEWED"]},
         "tco_ready": False,
         "market": "GB",
-        "measurement_cycle": "WLTP",
+        "measurement_cycle": measurement_cycle,
         "price_tier_ceiling": "gbp_non_at_de_cross_check_only",
         "at_de_price_eligible": False,
         "identity": {
