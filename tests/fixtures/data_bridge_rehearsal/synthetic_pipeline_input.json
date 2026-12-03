@@ -1,0 +1,62 @@
+{
+  "research_inputs": [
+    {
+      "record_id": "rehearsal-kia-ev3-de",
+      "upstream_format": "qwen",
+      "market": "DE",
+      "tvv": {
+        "type_approval_number": "e6*2018/858*00331*01",
+        "variant_code": "F5E22",
+        "version_code": "E11AZ1"
+      },
+      "identity": {
+        "make": "Kia",
+        "model": "EV3",
+        "generation": "MY27",
+        "variant_name": "Air Long Range FWD",
+        "model_year_from": 2027,
+        "powertrain": "bev"
+      },
+      "specs": {
+        "continuous_power_30min_kw": 50.0,
+        "max_permissible_mass_kg": 2355,
+        "wltp_wh_km": 149
+      },
+      "price": {"currency": "EUR", "list_price_minor": 4159000},
+      "sources": [{"url": "https://example.invalid/kia-ev3-de.pdf"}],
+      "rights": {"rights_cleared": true, "owner_reviewed": true},
+      "conflicts": []
+    },
+    {
+      "record_id": "rehearsal-r5-rights-pending",
+      "upstream_format": "mistral",
+      "market": "AT",
+      "identity": {
+        "make": "Renault",
+        "model": "5 E-Tech",
+        "generation": "MY26",
+        "variant_name": "Techno 150",
+        "model_year_from": 2026,
+        "powertrain": "bev"
+      },
+      "specs": {"continuous_power_30min_kw": 78.0},
+      "sources": [{"url": "https://example.invalid/r5-at"}],
+      "rights": {"rights_cleared": false, "owner_reviewed": false},
+      "conflicts": []
+    },
+    {
+      "record_id": "rehearsal-fiat-ambiguous",
+      "upstream_format": "qwen",
+      "market": "AT",
+      "identity": {
+        "make": "Fiat",
+        "model": "500e",
+        "powertrain": "bev"
+      },
+      "specs": {"continuous_power_30min_kw": 43.0},
+      "sources": [{"url": "https://example.invalid/fiat"}],
+      "rights": {"rights_cleared": true, "owner_reviewed": true},
+      "conflicts": []
+    }
+  ]
+}
