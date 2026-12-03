@@ -78,6 +78,35 @@ class CatalogValidationTests(unittest.TestCase):
         errors = validate_catalog(self.catalog, self.schema)
         self.assertTrue(any("Schema error" in error for error in errors))
 
+    def test_rejects_duplicate_and_colliding_aliases(self):
+        self.write_record(
+            "canonical.json",
+            {**VALID_RECORD, "variant_id": "kia.ev3.my25.long-range-fwd", "aliases": ["kia.ev3.my25.long-range-rwd"]},
+        )
+        self.write_record(
+            "duplicate_alias.json",
+            {**VALID_RECORD, "variant_id": "other.variant", "aliases": ["kia.ev3.my25.long-range-rwd"]},
+        )
+        errors = validate_catalog(self.catalog, self.schema)
+        self.assertTrue(any("duplicate alias" in error for error in errors), errors)
+
+        self.write_record(
+            "duplicate_alias.json",
+            {**VALID_RECORD, "variant_id": "kia.ev3.my25.long-range-rwd"},
+        )
+        errors = validate_catalog(self.catalog, self.schema)
+        self.assertTrue(any("collides with alias" in error for error in errors), errors)
+
+    def test_committed_catalog_has_canonical_kia_ev3_fwd_without_duplicate(self):
+        repo_root = Path(__file__).resolve().parents[1]
+        variants_dir = repo_root / "catalog" / "variants"
+        self.assertTrue((variants_dir / "kia.ev3.my25.long-range-fwd.json").is_file())
+        self.assertFalse((variants_dir / "kia.ev3.my25.long-range-rwd.json").exists())
+        self.assertEqual(
+            validate_catalog(variants_dir, repo_root / "schemas" / "vehicle-variant.schema.json"),
+            [],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

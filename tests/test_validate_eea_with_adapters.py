@@ -150,7 +150,7 @@ class AdapterIntegrationTests(unittest.TestCase):
         # never adds or changes a file.
         original = {
             "fiat.500e.hatch.42kwh.json",
-            "kia.ev3.my25.long-range-rwd.json",
+            "kia.ev3.my25.long-range-fwd.json",
             "renault.5.etech.52kwh-150.json",
             "tesla.model-3.highland.rwd-60.json",
             "tesla.model-y.juniper.rwd-60.json",
