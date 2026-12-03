@@ -269,8 +269,6 @@ def map_row(
     if co2 is None:
         co2 = _number(row.get("Enedc (g/km)", ""))
         co2_basis = "nedc"
-    if powertrain == "phev":
-        co2_basis += "_weighted_combined"  # guideline 3.2.19: mode P reports weighted combined CO2
     derived = derive_fuel_consumption(co2, powertrain)
     if derived is not None:
         derived["co2_basis"] = co2_basis
@@ -308,6 +306,8 @@ def map_row(
             "power_kw": power_kw,
             "co2_g_per_km": co2,
             "co2_basis": co2_basis,
+            # Guideline 3.2.19: for mode P the reported CO2 is the weighted combined value.
+            "co2_weighted_combined": powertrain == "phev",
             "fuel_code": fuel,
             "fuel_mode": engine.get("eea_fuel_mode"),
             "fuel_classification": engine["eea_fuel_classification"],

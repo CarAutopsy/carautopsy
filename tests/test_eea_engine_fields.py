@@ -163,7 +163,10 @@ class PluginHybridCo2Tests(unittest.TestCase):
 
     def test_adapter_labels_phev_co2_basis_and_derives_no_litres(self):
         record = map_row(row(Ft="PETROL/ELECTRIC", Fm="P", **{"Ewltp (g/km)": "32"}), 2021, None)
-        self.assertEqual(record["source_fields"]["co2_basis"], "wltp_weighted_combined")
+        self.assertEqual(record["source_fields"]["co2_basis"], "wltp")
+        self.assertIs(record["source_fields"]["co2_weighted_combined"], True)
+        diesel = map_row(row(Ft="DIESEL"), 2021, None)
+        self.assertIs(diesel["source_fields"]["co2_weighted_combined"], False)
         self.assertNotIn("fuel_consumption_l_100km", record.get("extensions", {}))
 
     def test_engine_reads_the_field_the_mapper_writes(self):
