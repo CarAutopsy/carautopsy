@@ -5,11 +5,12 @@ rates live in ``country-packs/DE/taxes.yaml``. The pack is a draft, so
 publication stays refused. Every unsupported case refuses; there is no
 zero-tax fallback.
 
-Supported: class M1 Pkw; petrol (spark ignition) and diesel (compression
-ignition) first registered from 2021-01-01; battery-electric (§ 9 Abs. 2) of any
-registration date up to 3,500 kg permissible total weight. Refused: hybrids
-(engine type not in the record), earlier ICE cohorts, fractional CO2 values,
-missing displacement, other classes.
+Supported: class M1 Pkw first registered from 2021-01-01 with a combustion
+engine: petrol (spark ignition), diesel (compression ignition) and hybrids
+(hev, phev) whose record states the ignition type of the combustion engine;
+battery-electric (§ 9 Abs. 2) of any registration date up to 3,500 kg
+permissible total weight. Refused: hybrids without an ignition type, earlier
+combustion cohorts, fractional CO2 values, missing displacement, other classes.
 """
 from datetime import date
 import math
@@ -32,6 +33,8 @@ INSPECTIONS_PROVENANCE_PATHS = (
     "rules.intervals_months", "defaults.average_cost_eur", "defaults.reinspection_cost_eur",
 )
 DISPLACEMENT_PATH = "extensions.engine_displacement_cm3"
+IGNITION_RATE_KEYS = {"spark": "rate_spark_ignition_eur", "compression": "rate_compression_ignition_eur"}
+ICE_IGNITION = {"ice_petrol": "spark", "ice_diesel": "compression"}
 
 
 def _required(mapping, path):
@@ -44,6 +47,32 @@ def _required_number(mapping, path):
 
 def _first_registration(v):
     return s.first_registration_date(v, _PREFIX)[1]
+
+
+def _optional(mapping, path):
+    value = mapping
+    for key in path.split("."):
+        if not isinstance(value, dict) or key not in value:
+            return None
+        value = value[key]
+    return value
+
+
+def _ignition_and_co2_path(v, t, pt):
+    """Ignition type and CO2 field for a combustion-engined Pkw (§ 8 Nr. 1 lit. b)."""
+    if pt in ICE_IGNITION:
+        ignition = ICE_IGNITION[pt]
+        stated = _optional(v, "extensions.ignition_type")
+        if stated is not None and stated != ignition:
+            raise ValueError(f"{_PREFIX}: extensions.ignition_type {stated!r} contradicts powertrain {pt!r}")
+        return ignition, "emissions.co2_wltp_gpkm"
+    hybrids = _rules(t).get("hybrids") or {}
+    if pt not in (hybrids.get("powertrains") or []):
+        raise ValueError(f"{_PREFIX}: powertrain {pt!r} unsupported")
+    ignition = _required(v, hybrids["ignition_path"])
+    if ignition not in IGNITION_RATE_KEYS:
+        raise ValueError(f"{_PREFIX}: unsupported ignition type {ignition!r}")
+    return ignition, hybrids["co2_paths"][pt]
 
 
 def _require_m1(v):
@@ -94,21 +123,17 @@ def _floor_euro(amount):
 
 
 def ice_annual_tax(v, t):
-    """§ 9 Abs. 1 Nr. 2 lit. c: Pkw with piston engine, first registered from 2021-01-01."""
+    """§ 9 Abs. 1 Nr. 2 lit. c: Pkw with a piston engine (also hybrids), registered from 2021-01-01."""
     _require_m1(v)
     pt = _required(v, "identity.powertrain")
     spec = _rules(t)["pkw_from_2021"]
     first = _first_registration(v)
     if first < date.fromisoformat(spec["registered_from"]):
         raise ValueError(f"{_PREFIX}: first registration {first} before 2021-01-01 is unsupported")
-    if pt == "ice_petrol":
-        rate = float(spec["rate_spark_ignition_eur"])
-    elif pt == "ice_diesel":
-        rate = float(spec["rate_compression_ignition_eur"])
-    else:
-        raise ValueError(f"{_PREFIX}: powertrain {pt!r} unsupported (engine type not in the record)")
+    ignition, co2_path = _ignition_and_co2_path(v, t, pt)
+    rate = float(spec[IGNITION_RATE_KEYS[ignition]])
     displacement = _required_number(v, DISPLACEMENT_PATH)
-    co2 = _required_number(v, "emissions.co2_wltp_gpkm")
+    co2 = _required_number(v, co2_path)
     if displacement <= 0:
         raise ValueError(f"{_PREFIX}: {DISPLACEMENT_PATH} must be positive")
     if co2 != int(co2):

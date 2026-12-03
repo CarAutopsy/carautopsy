@@ -288,3 +288,86 @@ class GermanEvidenceIntegrity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def hybrid(pt, ignition, ccm, co2, first="2026-03-01"):
+    v = car(pt, ccm=ccm, co2=co2, first=first)
+    v["extensions"]["ignition_type"] = ignition
+    if pt == "phev":
+        v["emissions"] = {"co2_wltp_weighted_combined_gpkm": co2}
+    return v
+
+
+class GermanHybridTaxG6(unittest.TestCase):
+    """G6 part 1: hybrids taxed by their combustion engine (§ 8 Nr. 1 lit. b, § 9 Abs. 1 Nr. 2 lit. c)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT, "DE")
+
+    def test_hybrid_vectors(self):
+        cases = [
+            # (powertrain, ignition, cm3, CO2 g/km, expected EUR/year)
+            ("phev", "spark", 1395, 32, 28.0),         # 14 x 2.00; CO2 below 95
+            ("hev", "spark", 1798, 105, 56.0),         # 18 x 2.00 + 10 g x 2.00
+            ("hev", "compression", 1995, 130, 263.0),  # 20 x 9.50 + 20 g x 2.00 + 15 g x 2.20
+            ("phev", "compression", 1950, 40, 190.0),  # 20 x 9.50
+            ("phev", "spark", 2998, 96, 62.0),         # 30 x 2.00 + 1 g x 2.00
+        ]
+        for pt, ignition, ccm, co2, expected in cases:
+            with self.subTest(pt=pt, ignition=ignition, ccm=ccm, co2=co2):
+                self.assertEqual(de.ice_annual_tax(hybrid(pt, ignition, ccm, co2), self.t), expected)
+                self.assertEqual(de.annual_tax(hybrid(pt, ignition, ccm, co2), self.t), expected)
+
+    def test_hybrid_equals_ice_with_same_engine_and_co2(self):
+        self.assertEqual(de.ice_annual_tax(hybrid("hev", "spark", 1498, 128), self.t),
+                         de.ice_annual_tax(car("ice_petrol", 1498, 128), self.t))
+        self.assertEqual(de.ice_annual_tax(hybrid("hev", "compression", 1968, 118), self.t),
+                         de.ice_annual_tax(car("ice_diesel", 1968, 118), self.t))
+
+    def test_phev_uses_only_the_weighted_combined_value(self):
+        v = hybrid("phev", "spark", 1395, 32)
+        v["emissions"]["co2_wltp_gpkm"] = 180  # a charge-sustaining value must be ignored
+        self.assertEqual(de.ice_annual_tax(v, self.t), 28.0)
+        missing = hybrid("phev", "spark", 1395, 32)
+        missing["emissions"] = {"co2_wltp_gpkm": 32}
+        with self.assertRaisesRegex(ValueError, "co2_wltp_weighted_combined_gpkm"):
+            de.ice_annual_tax(missing, self.t)
+
+    def test_hybrid_refusals(self):
+        no_ignition = hybrid("hev", "spark", 1498, 110)
+        del no_ignition["extensions"]["ignition_type"]
+        cases = {
+            "missing ignition type": no_ignition,
+            "unknown ignition type": hybrid("hev", "wankel", 1498, 110),
+            "registered before 2021": hybrid("phev", "spark", 1395, 32, first="2020-12-31"),
+            "missing displacement": dict(hybrid("hev", "spark", 1498, 110),
+                                         extensions={"ignition_type": "spark"}),
+            "fractional CO2": hybrid("hev", "spark", 1498, 110.5),
+            "fuel cell": car("fcev"),
+        }
+        for name, v in cases.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                de.annual_tax(v, self.t)
+
+    def test_contradicting_ignition_on_ice_refuses(self):
+        v = car("ice_petrol")
+        v["extensions"]["ignition_type"] = "compression"
+        with self.assertRaisesRegex(ValueError, "contradicts powertrain"):
+            de.ice_annual_tax(v, self.t)
+        v["extensions"]["ignition_type"] = "spark"
+        self.assertEqual(de.ice_annual_tax(v, self.t), de.ice_annual_tax(car("ice_petrol"), self.t))
+
+    def test_hybrids_get_no_electric_exemption(self):
+        v = hybrid("phev", "spark", 1395, 32, first="2026-03-01")
+        self.assertEqual(de.tax_for_period(v, self.t, date(2026, 3, 1), date(2031, 3, 1)), 140.0)
+
+    def test_pack_records_the_hybrid_rule(self):
+        hybrids = self.t["kraftstg"]["hybrids"]
+        self.assertEqual(hybrids["powertrains"], ["hev", "phev"])
+        self.assertEqual(hybrids["co2_paths"]["phev"], "emissions.co2_wltp_weighted_combined_gpkm")
+        self.assertEqual(self.t["status"], "draft")
+
+    def test_adapter_reports_steady_state_monthly_for_hybrid(self):
+        adapter = get_adapter("DE")
+        self.assertEqual(adapter.recurring_tax_monthly(hybrid("hev", "spark", 1798, 105), self.t), round(56 / 12, 2))

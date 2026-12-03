@@ -25,6 +25,21 @@ kraftstg:
       - {up_to_gkm: 195, rate_eur_per_gkm: 3.40}
       - {up_to_gkm: null, rate_eur_per_gkm: 4.00}
 
+  # § 8 Nr. 1 lit. b: an M1 Pkw first registered from 2009-07-01 that is not an electric
+  # vehicle of § 9 Abs. 2 ("Antrieb ausschließlich durch Elektromotoren") is taxed "nach den
+  # Kohlendioxidemissionen und dem Hubraum". Hybrids therefore take the pkw_from_2021 rates
+  # with the ignition type of their combustion engine (Fremd-/Selbstzündung). Under
+  # VO (EU) 2017/1151, which § 9 Abs. 1 Nr. 2 lit. c names as "maßgebend", the CO2 value of an
+  # off-vehicle-charging hybrid is the weighted combined value (the only value in CoC 49.4;
+  # EC monitoring guidelines v11, § 3.2.19). Our reading of the retained text; draft pack.
+  # The ignition type comes from the EEA fuel type (#227) and is refused when absent.
+  hybrids:
+    powertrains: [hev, phev]
+    ignition_path: extensions.ignition_type
+    co2_paths:
+      hev: emissions.co2_wltp_gpkm
+      phev: emissions.co2_wltp_weighted_combined_gpkm
+
   # § 8 Nr. 2, § 9 Abs. 1 Nr. 3 and Abs. 2: electric vehicles (§ 9 Abs. 2) are excluded
   # from the § 8 Nr. 1 lit. b basis and taxed on permissible total weight up to 3,500 kg,
   # "für je 200 Kilogramm Gesamtgewicht oder einen Teil davon", then reduced by 50 %.
