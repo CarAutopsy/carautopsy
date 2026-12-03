@@ -78,6 +78,33 @@ class CatalogValidationTests(unittest.TestCase):
         errors = validate_catalog(self.catalog, self.schema)
         self.assertTrue(any("Schema error" in error for error in errors))
 
+    def test_rejects_implausible_battery_capacities(self):
+        for bad_wh in (60_000_000, 300_001, 499, 0, -1000):
+            record = {**VALID_RECORD, "energy": {"battery_usable_wh": bad_wh}}
+            self.write_record("bad_battery.json", record)
+            errors = validate_catalog(self.catalog, self.schema)
+            self.assertTrue(
+                any("energy.battery_usable_wh" in error and "implausible" in error for error in errors),
+                (bad_wh, errors),
+            )
+
+    def test_rejects_usable_battery_exceeding_gross_battery(self):
+        record = {**VALID_RECORD, "energy": {"battery_usable_wh": 65_000, "battery_gross_wh": 60_000}}
+        self.write_record("inverted.json", record)
+        errors = validate_catalog(self.catalog, self.schema)
+        self.assertTrue(any("exceeds energy.battery_gross_wh" in error for error in errors), errors)
+
+    def test_quarantined_tesla_model_3_passes_catalog_validation_without_guessed_battery(self):
+        repo_root = Path(__file__).resolve().parents[1]
+        self.assertEqual(
+            validate_catalog(repo_root / "catalog" / "variants", repo_root / "schemas" / "vehicle-variant.schema.json"),
+            [],
+        )
+        m3 = json.loads((repo_root / "catalog" / "variants" / "tesla.model-3.highland.rwd-60.json").read_text(encoding="utf-8"))
+        self.assertIsNone(m3["energy"]["battery_usable_wh"])
+        self.assertEqual(m3["offers"], [])
+        self.assertEqual(m3["extensions"]["quarantine"]["status"], "quarantined")
+
 
 if __name__ == "__main__":
     unittest.main()
