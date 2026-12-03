@@ -23,7 +23,7 @@ These rules were stated only in `CURRENT_STATE.md` / `NEXT_ACTIONS.md`, which ar
 
 - [OWNER_DECISION] The vehicle queue and the failed-candidate ledger remain quarantined. Do not dispatch, automatically retry or promote queued or failed records, and do not treat them as verified data.
 - [OWNER_DECISION] Do not change the contract, engine data, catalog, country packs, gates or the approved-host manifest to force the published artifact to match `tco-contract.json`.
-- [STATIC_READ] Known data defect: the EEA bulk mapping in `scripts/validate_bulk_source.py` stores `m (kg)` as `max_permissible_mass_kg` and `Mt` as `own_weight_kg`. 114 of 120 catalog records have `max_permissible_mass_kg < own_weight_kg` (work order CA-QWEN-EEA-MASS-20261130).
+- [STATIC_READ] Known data defect (EEA masses): the mapper was corrected by #188 (work order CA-QWEN-EEA-MASS-20261130), but the committed EEA catalog records were not regenerated. See "Known data defects" below. Do not treat their mass fields as statutory inputs.
 
 ## Austrian tax-pack critical path (two published vehicles)
 
@@ -39,7 +39,7 @@ These rules were stated only in `CURRENT_STATE.md` / `NEXT_ACTIONS.md`, which ar
 
 ### Known data defects
 
-- [STATIC_READ] EEA bulk mapping in `scripts/validate_bulk_source.py` stores `m (kg)` as `max_permissible_mass_kg` and `Mt` as `own_weight_kg`; 114 of 120 catalog records show `max_permissible_mass_kg < own_weight_kg`. Fix assigned to work order CA-QWEN-EEA-MASS-20261130; no catalog data was changed by this reconciliation.
+- [STATIC_READ] EEA mass mapping. *Historical (to 2026-11-30):* `scripts/validate_bulk_source.py` stored `m (kg)` as `max_permissible_mass_kg` and `Mt` as `own_weight_kg` (work order CA-QWEN-EEA-MASS-20261130). *Current mapper (since #188):* `m (kg)` maps to `mass_in_running_order_kg` and `Mt` to `test_mass_kg`; `max_permissible_mass_kg` and `own_weight_kg` stay absent because the source has neither, and the readiness gate rejects on that gap by design. *Current catalog (re-counted 2026-12-03):* all 114 of the 120 `catalog/variants/` records that are EEA imports (`eea-*`, last written 2026-11-21) still carry the legacy fields with `max_permissible_mass_kg < own_weight_kg`. They were not regenerated, and regenerating or changing them needs an owner decision under the quarantine rule. No catalog data was changed by this reconciliation.
 
 ## Open work and dependencies
 
