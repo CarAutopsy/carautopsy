@@ -79,10 +79,11 @@ bypass a guard, alter a freshness limit, modify a validator, publish directly to
    - Not covered by this amendment: `reinspection_cost_eur: 15.00` (also
      `UNSOURCED_DEFAULT`). The owner has not said whether it is accepted the
      same way; it stays an open owner confirmation.
-   - ~~Superseded: `average_cost_eur: 35.00`, `reinspection_cost_eur: 15.00`;
-     owner-provided official ÖAMTC/ARBÖ §57a information with URL, retrieval
-     date and licence/terms status; source pointers `at-oeamtc-57a`,
-     `at-arboe-57a`.~~ (Those pointers were dropped from the pack in #261.)
+   - ~~Superseded: `average_cost_eur: 35.00`; owner-provided official
+     ÖAMTC/ARBÖ §57a information with URL, retrieval date and licence/terms
+     status; source pointers `at-oeamtc-57a`, `at-arboe-57a`.~~ (Those pointers
+     were dropped from the pack in #261.) `reinspection_cost_eur: 15.00` is NOT
+     superseded: its confirmation stays open, as stated above.
 
 4. **Defaults and assumptions**
    - Confirm in `country-packs/AT/defaults.yaml`: horizon 5 years, 15,000 km/y,
