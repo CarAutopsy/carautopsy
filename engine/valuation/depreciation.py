@@ -5,7 +5,7 @@ or a transparent default curve labelled as an assumption. Nothing here is
 market-verified, and every result says so.
 
 Money is handled in integer cents with half-up rounding. Inputs must be finite,
-non-negative numbers; anything else is refused, never coerced to zero.
+non-negative numbers no greater than EUR 10 trillion.
 """
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 import math
@@ -19,6 +19,9 @@ DEFAULT_CURVES = ROOT / "data" / "valuation" / "default_depreciation_curves.yaml
 LABEL_USER = "USER ASSUMPTION — NOT VERIFIED"
 LABEL_DEFAULT = "DEFAULT CURVE ASSUMPTION — NOT VERIFIED; no market source"
 
+# Keep adjacent cent amounts distinct in the public float-valued EUR fields.
+MAX_EUR = 10_000_000_000_000
+
 
 class DepreciationError(ValueError):
     pass
@@ -28,18 +31,20 @@ def _cents(value, label):
     if value is None or isinstance(value, bool) or not isinstance(value, (int, float, Decimal, str)):
         raise DepreciationError(f"{label} must be a number")
     try:
-        d = Decimal(str(value).strip())
+        d = Decimal(str(value).strip()) if isinstance(value, (float, str)) else Decimal(value)
     except InvalidOperation:
         raise DepreciationError(f"{label} must be a number") from None
     if not d.is_finite():
         raise DepreciationError(f"{label} must be finite")
     if d < 0:
         raise DepreciationError(f"{label} must be non-negative")
-    return int((d * 100).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    if d > MAX_EUR:
+        raise DepreciationError(f"{label} exceeds the maximum of EUR {MAX_EUR:,}")
+    return int(d.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) * 100)
 
 
 def _eur(cents):
-    return float(Decimal(cents) / 100)
+    return cents / 100
 
 
 def _fraction(value, label):
@@ -127,24 +132,34 @@ def ownership_cost(tco_result, *, years, acquisition_price_eur, acquisition_incl
         raise DepreciationError("tco_result must be a calculate_tco result")
     if not isinstance(acquisition_includes_one_off_taxes, bool):
         raise DepreciationError("acquisition_includes_one_off_taxes must be stated as true or false")
+    country_pack = tco_result.get("country_pack")
+    if (not isinstance(country_pack, str) or not country_pack.startswith("AT@")
+            or not country_pack[3:].strip() or tco_result.get("currency") != "EUR"):
+        raise DepreciationError("ownership_cost requires an AT/EUR TCO result")
+    _years(years, 100)
+    inputs = tco_result.get("inputs")
+    horizon = inputs.get("years") if isinstance(inputs, dict) else None
+    if isinstance(horizon, bool) or not isinstance(horizon, int) or horizon != years:
+        raise DepreciationError("years does not match the horizon used for tco_result")
     total = _cents(tco_result.get("total_5y_eur"), "tco_result.total_5y_eur")
     one_off = _cents(tco_result.get("nova_eur"), "tco_result.nova_eur")
-    _years(years, 100)
-    monthly = tco_result.get("monthly_eur")
-    if (isinstance(monthly, bool) or not isinstance(monthly, (int, float)) or not math.isfinite(monthly)
-            or abs(round(total / (years * 12)) - round(monthly * 100)) > 1):
-        raise DepreciationError("years does not match the horizon used for tco_result")
+    if one_off > total:
+        raise DepreciationError("tco_result.nova_eur exceeds tco_result.total_5y_eur")
     dep = residual_value(acquisition_price_eur, years, tco_result.get("powertrain"),
                          resale_value_eur=resale_value_eur, curves=curves)
     running = total - one_off if acquisition_includes_one_off_taxes else total
     depreciation = _cents(dep["depreciation_eur"], "depreciation_eur")
     ownership = running + depreciation
+    if ownership > MAX_EUR * 100:
+        raise DepreciationError(f"total_ownership_cost_eur exceeds the maximum of EUR {MAX_EUR:,}")
+    months = years * 12
+    monthly_ownership = (ownership + months // 2) // months
     return {
         **tco_result,
         "depreciation": dep,
         "acquisition_includes_one_off_taxes": acquisition_includes_one_off_taxes,
         "running_costs_eur": _eur(running),
         "total_ownership_cost_eur": _eur(ownership),
-        "monthly_ownership_cost_eur": round(_eur(ownership) / (years * 12), 2),
+        "monthly_ownership_cost_eur": _eur(monthly_ownership),
         "ownership_label": dep["label"],
     }

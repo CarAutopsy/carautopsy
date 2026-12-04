@@ -5,7 +5,6 @@ import json
 import math
 import re
 from pathlib import Path
-import yaml
 
 _ENGINE_CONTRACT_PATH = Path(__file__).resolve().parents[1] / "tco-contract.json"
 _ENGINE_CONTRACT = json.loads(_ENGINE_CONTRACT_PATH.read_text(encoding="utf-8"))
@@ -100,6 +99,8 @@ def publication_artifact_is_current(existing, candidate, now=None):
 
 
 def load_country_config(root):
+    import yaml
+
     root = Path(root)
     def read(name):
         with (root / f"country-packs/AT/{name}.yaml").open(encoding="utf-8") as f:
@@ -216,8 +217,27 @@ def _tiered(amount, tiers, upper_key, rate_key):
     return total
 
 
+def select_at_offer(offers):
+    """Select an Austrian euro offer, allowing omitted tags on legacy single offers."""
+    if offers is None or offers == []:
+        return None
+    if isinstance(offers, list):
+        for offer in offers:
+            if isinstance(offer, dict) and offer.get("country") == "AT" and offer.get("currency") == "EUR":
+                return offer
+        if len(offers) == 1 and isinstance(offers[0], dict):
+            offer = offers[0]
+            if offer.get("country", "AT") == "AT" and offer.get("currency", "EUR") == "EUR":
+                return offer
+    raise ValueError("Cannot calculate Austrian TCO: offers must include an AT/EUR offer")
+
+
 def nova(v, t):
     """One-time M1 NoVA; price must be explicitly VAT-exclusive and NoVA-exclusive."""
+    return _nova(v, t, select_at_offer(v.get("offers")))
+
+
+def _nova(v, t, offer):
     pt = _required(v, "identity.powertrain", "identity.powertrain")
     rules = t.get("nova", {})
     if pt in rules.get("exemptions", []):
@@ -233,7 +253,7 @@ def nova(v, t):
         raise ValueError(f"NoVA rules unavailable for first-registration year {year}")
     co2_path = "emissions.co2_wltp_weighted_combined_gpkm" if pt == "phev" else "emissions.co2_wltp_gpkm"
     co2 = _required_number(v, co2_path, co2_path)
-    base = _required_number(v, "offers.0.purchase_price_excl_vat_eur", "offers[0].purchase_price_excl_vat_eur")
+    base = _required_number(offer, "purchase_price_excl_vat_eur", "AT/EUR offer purchase_price_excl_vat_eur")
     if base <= 0 or co2 < 0:
         raise ValueError("Cannot calculate NoVA: price and CO2 must be positive/non-negative")
     rate = _round_half_up((co2 - float(schedule["co2_deduction_gkm"])) / float(schedule["divisor"]))
@@ -292,6 +312,9 @@ def assert_tax_pack_publishable(taxes):
 
 
 def calculate_tco(v, t, d, i, allow_draft=False):
+    if any(config.get("country", "AT") != "AT" or config.get("currency", "EUR") != "EUR"
+           for config in (t, d, i)):
+        raise ValueError("Austrian TCO requires AT/EUR configuration")
     if t.get("status") == "draft" and not allow_draft:
         raise ValueError("Austria tax pack is draft; TCO publication is disabled pending legal verification")
     identity = v.get("identity") or {}
@@ -299,7 +322,8 @@ def calculate_tco(v, t, d, i, allow_draft=False):
     if not pt:
         return None
     years, km = d["horizon_years_default"], d["annual_km_default"]
-    n = nova(v, t)
+    offer = select_at_offer(v.get("offers"))
+    n = _nova(v, t, offer)
     monthly_tax = motor_monthly(v, t)
     mt = monthly_tax * 12 * years
     if pt == "bev":
@@ -327,7 +351,6 @@ def calculate_tco(v, t, d, i, allow_draft=False):
     tyres = km * years / tyre["replacement_interval_km"] * tyre["average_cost_eur"]
     inspection = i["defaults"]["average_cost_eur"] * years
     total = n + mt + energy + maint + insurance + tyres + inspection
-    offers = v.get("offers") or []
     registration = v.get("registration") or {}
     first_date = registration.get("first_registration_date")
     production_year = (
@@ -343,11 +366,13 @@ def calculate_tco(v, t, d, i, allow_draft=False):
         "production_year": production_year, "fuel_type": fuel_type,
         "power_kw": round((v.get("performance", {}).get("power_w") or 0) / 1000, 1),
         "co2_gkm": v.get("emissions", {}).get("co2_wltp_gpkm"),
-        "list_price_eur": round((offers[0].get("list_price_minor") or 0) / 100, 2) if offers else None,
+        "list_price_eur": round((offer.get("list_price_minor") or 0) / 100, 2) if offer is not None else None,
         "nova_eur": n, "motor_tax_monthly_eur": monthly_tax,
         "energy_5y_eur": round(energy, 2), "maintenance_5y_eur": round(maint, 2),
         "insurance_5y_eur": round(insurance, 2), "tyres_5y_eur": round(tyres, 2),
         "inspection_5y_eur": round(inspection, 2), "total_5y_eur": round(total, 2),
         "monthly_eur": round(total / (years * 12), 2),
+        "country_pack": f"AT@{t.get('version', 'unknown')}", "currency": "EUR",
+        "inputs": {"annual_km": km, "years": years},
         "data_confidence": (v.get("provenance") or {}).get("confidence"),
     }

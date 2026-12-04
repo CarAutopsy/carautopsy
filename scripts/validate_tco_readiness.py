@@ -63,6 +63,8 @@ def validate_variant_readiness(
     record: dict[str, Any], taxes: dict[str, Any] | None = None
 ) -> list[str]:
     """Return all readiness findings; malformed nested data never aborts a catalog scan."""
+    from tco_engine import select_at_offer
+
     issues: list[str] = []
     identity = record.get("identity")
     if not isinstance(identity, dict):
@@ -123,6 +125,15 @@ def validate_variant_readiness(
         issues.append(f"{own_path} exceeds {mass_path}; statutory mass inputs are "
                       "inconsistent (likely mis-mapped source columns)")
 
+    try:
+        offer = select_at_offer(record.get("offers"))
+    except ValueError as exc:
+        issues.append(str(exc))
+    else:
+        if (isinstance(powertrain, str) and powertrain in COMBUSTION_POWERTRAINS
+                and not _finite_number(offer, "purchase_price_excl_vat_eur", positive=True)):
+            issues.append("AT/EUR offer purchase_price_excl_vat_eur must be a finite positive number")
+
     if powertrain == "bev":
         for path in ("performance.electric_motor_continuous_power_w",
                      "dimensions.own_weight_kg"):
@@ -146,8 +157,6 @@ def validate_variant_readiness(
             issues.append(f"{co2_path} must be a finite non-negative number")
         if not _consumption_available(record, "extensions.fuel_consumption_l_100km"):
             issues.append("extensions.fuel_consumption_l_100km.real_world or wltp_combined must be a finite positive number")
-        if not _finite_number(record, "offers.0.purchase_price_excl_vat_eur", positive=True):
-            issues.append("offers[0].purchase_price_excl_vat_eur must be a finite positive number")
 
     # Validate year-specific statutory coverage against the exact tax pack used
     # by the publisher. This catches valid-looking records the calculator rejects.

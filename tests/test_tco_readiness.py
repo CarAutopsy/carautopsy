@@ -37,6 +37,15 @@ class TcoReadinessTests(unittest.TestCase):
     def test_complete_ice_record_is_ready(self):
         self.assertEqual(validate_variant_readiness(vehicle()), [])
 
+    def test_nova_price_is_required_on_the_austrian_offer(self):
+        record = vehicle()
+        record["offers"] = [{"country": "DE", "currency": "EUR"},
+                            {"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 20000}]
+        self.assertEqual(validate_variant_readiness(record), [])
+        record["offers"][0]["purchase_price_excl_vat_eur"] = record["offers"][1].pop("purchase_price_excl_vat_eur")
+        self.assertTrue(any("AT/EUR offer purchase_price_excl_vat_eur" in issue
+                            for issue in validate_variant_readiness(record)))
+
     def test_complete_bev_record_does_not_require_nova_price_or_combustion_power(self):
         self.assertEqual(validate_variant_readiness(vehicle("bev")), [])
 

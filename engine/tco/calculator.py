@@ -30,8 +30,6 @@ class TCOEngine:
         # Draft packs are rejected by default; no legacy zero-tax fallback.
         result = calculate_tco(variant, taxes, defaults, inspections)
         result["engine_version"] = "0.5.0"
-        result["country_pack"] = f"AT@{taxes.get('version', 'unknown')}"
-        result["inputs"] = {"annual_km": annual_km, "years": years}
         result["outputs"] = {
             "nova_eur": result["nova_eur"],
             "monthly_motor_tax_eur": result["motor_tax_monthly_eur"],

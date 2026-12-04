@@ -31,6 +31,17 @@ def tco():
         defaults["horizon_years_default"]
 
 
+def one_year_diesel(co2, *other_offers):
+    taxes, defaults, inspections = load_country_config(ROOT)
+    defaults["horizon_years_default"] = 1
+    vehicle = copy.deepcopy(DIESEL)
+    vehicle["registration"]["first_registration_date"] = "2026-08-01"
+    vehicle["emissions"]["co2_wltp_gpkm"] = co2
+    vehicle["offers"] = [*other_offers, {"country": "AT", "currency": "EUR",
+                                       "purchase_price_excl_vat_eur": 10000, "list_price_minor": 2000000}]
+    return calculate_tco(vehicle, taxes, defaults, inspections, allow_draft=True)
+
+
 class CurveFileTests(unittest.TestCase):
     def test_default_file_is_an_unverified_assumption(self):
         curves = dep.load_default_curves()
@@ -62,6 +73,14 @@ class ResidualValueTests(unittest.TestCase):
         r = dep.residual_value(30000, 5, "bev", resale_value_eur="12345.67")
         self.assertEqual((r["depreciation_eur"], r["method"], r["confidence"]), (17654.33, "user_resale", "user_supplied"))
         self.assertEqual(dep.residual_value(30000, 5, "bev", resale_value_eur=0)["depreciation_eur"], 30000.0)
+
+    def test_money_range_preserves_cents(self):
+        at_limit = dep.residual_value("10000000000000.00", 1, "bev", resale_value_eur="0.01")
+        self.assertEqual(at_limit["depreciation_eur"], 9999999999999.99)
+        for price in ("10000000000000.01", "100000000000000.01", "100000000000000.02", "1e26", 10**5000):
+            label = price if isinstance(price, str) else "oversized integer"
+            with self.subTest(price=label), self.assertRaisesRegex(dep.DepreciationError, "maximum"):
+                dep.residual_value(price, 1, "bev", resale_value_eur=0)
 
     def test_fail_closed_inputs(self):
         cases = [
@@ -123,6 +142,65 @@ class OwnershipCostTests(unittest.TestCase):
         with self.assertRaisesRegex(dep.DepreciationError, "horizon"):
             dep.ownership_cost(self.result, years=self.years + 1, acquisition_price_eur=44990,
                                acquisition_includes_one_off_taxes=True)
+
+    def test_foreign_offers_do_not_change_austrian_ownership_cost(self):
+        control = one_year_diesel(156)
+        for country, currency, price in (("DE", "EUR", 12300), ("CH", "CHF", 13300),
+                                         ("GB", "GBP", 14300), ("AT", "CHF", 15300)):
+            with self.subTest(country=country, currency=currency):
+                result = one_year_diesel(156, {"country": country, "currency": currency,
+                                              "purchase_price_excl_vat_eur": price, "list_price_minor": 1800000})
+                self.assertEqual(result, control)
+                owned = dep.ownership_cost(result, years=1, acquisition_price_eur=20000,
+                                           acquisition_includes_one_off_taxes=False, resale_value_eur=10000)
+                self.assertEqual((owned["list_price_eur"], owned["nova_eur"],
+                                  owned["total_ownership_cost_eur"]), (20000, 1030, 15313.90))
+                self.assertTrue(owned["country_pack"].startswith("AT@"))
+                self.assertEqual(owned["currency"], "EUR")
+
+    def test_tco_requires_compatible_offer_and_config_metadata(self):
+        taxes, defaults, inspections = load_country_config(ROOT)
+        for field, value in (("country", "DE"), ("currency", "CHF")):
+            with self.subTest(field=field):
+                vehicle = copy.deepcopy(DIESEL)
+                vehicle["offers"][0][field] = value
+                with self.assertRaisesRegex(ValueError, "AT/EUR offer"):
+                    calculate_tco(vehicle, taxes, defaults, inspections, allow_draft=True)
+                with self.assertRaisesRegex(ValueError, "AT/EUR configuration"):
+                    calculate_tco(DIESEL, {**taxes, field: value}, defaults, inspections, allow_draft=True)
+
+    def test_ownership_requires_austrian_euro_metadata(self):
+        for field, value in (("country_pack", "DE@1.2.0"), ("currency", "CHF"),
+                             ("country_pack", None), ("currency", None)):
+            with self.subTest(field=field, value=value), self.assertRaisesRegex(dep.DepreciationError, "AT/EUR"):
+                dep.ownership_cost({**self.result, field: value}, years=self.years, acquisition_price_eur=20000,
+                                   acquisition_includes_one_off_taxes=True, resale_value_eur=10000)
+
+    def test_rounded_monthly_cost_cannot_substitute_for_horizon(self):
+        result = {**self.result, "total_5y_eur": 0.12, "monthly_eur": 0.0, "nova_eur": 0}
+        for inputs in ({"years": 5}, {"years": True}, {"years": 1.0}, {}):
+            with self.subTest(inputs=inputs), self.assertRaisesRegex(dep.DepreciationError, "horizon"):
+                dep.ownership_cost({**result, "inputs": inputs}, years=1, acquisition_price_eur=20000,
+                                   acquisition_includes_one_off_taxes=True, resale_value_eur=10000)
+
+    def test_monthly_ownership_rounds_half_up(self):
+        owned = dep.ownership_cost(one_year_diesel(154), years=1, acquisition_price_eur=20000,
+                                   acquisition_includes_one_off_taxes=True, resale_value_eur=19999.12)
+        self.assertEqual(owned["total_ownership_cost_eur"], 4267.50)
+        self.assertEqual(owned["monthly_ownership_cost_eur"], 355.63)
+
+    def test_one_off_tax_cannot_exceed_tco_total(self):
+        result = {**self.result, "total_5y_eur": 0.12, "monthly_eur": 0.0, "nova_eur": 0.13,
+                  "inputs": {"years": 5}}
+        for includes_tax in (True, False):
+            with self.subTest(includes_tax=includes_tax), self.assertRaisesRegex(dep.DepreciationError, "exceeds"):
+                dep.ownership_cost(result, years=5, acquisition_price_eur=20000,
+                                   acquisition_includes_one_off_taxes=includes_tax, resale_value_eur=10000)
+
+    def test_combined_ownership_cost_must_fit_the_money_range(self):
+        with self.assertRaisesRegex(dep.DepreciationError, "total_ownership_cost_eur exceeds"):
+            dep.ownership_cost(self.result, years=self.years, acquisition_price_eur="10000000000000.00",
+                               acquisition_includes_one_off_taxes=False, resale_value_eur=0)
 
 
 if __name__ == "__main__":
