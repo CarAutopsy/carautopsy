@@ -76,3 +76,17 @@ class CountryAdapter(ABC):
 
     def first_registration(self, vehicle):
         raise ValueError(f"{self.name or self.code}: first-registration date is not implemented")
+
+    def recurring_tax_for_period(self, vehicle, taxes, start, end):
+        """Recurring tax due in ``[start, end)``; ``None`` means monthly x months.
+
+        Override when the tax varies inside the period (for example a time-limited
+        exemption); the core then uses this amount instead of the monthly rate.
+        """
+        return None
+
+    def tax_provenance(self, taxes):
+        """Provenance class of the one-off and the recurring tax lines."""
+        from engine import provenance as prov
+        return {"nova": prov.STATUTORY, "motor_tax": prov.STATUTORY}
+

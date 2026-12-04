@@ -1,0 +1,30 @@
+# Germany (DE) Hauptuntersuchung (HU) for Pkw.
+# Schedule: StVZO Anlage VIII Nr. 2.1.2.1 (retained, gesetze-im-internet.de, 2026-12-03):
+# first HU 36 months after first registration, then every 24 months.
+# Not modelled: taxis and PBefG passenger transport (Nr. 2.1.2.2, 12 months),
+# ambulances (Nr. 2.1.2.3, 12 months), and the 36-month second HU after a keeper change
+# within the first seven months (Nr. 2.1.2.1.1). No catalog field identifies them yet.
+country: DE
+name: "Hauptuntersuchung (HU) nach § 29 StVZO, Anlage VIII"
+version: "0.1.0-draft"
+currency: EUR
+
+rules:
+  intervals_months: [36, 24]
+
+defaults:
+  # PLACEHOLDER copied from the AT pack. No German HU fee source is retained.
+  average_cost_eur: 35.00
+  reinspection_cost_eur: 15.00
+
+sources:
+  - id: de-stvzo-anlage-viii
+    name: "StVZO Anlage VIII (retained)"
+    url: "https://www.gesetze-im-internet.de/stvzo_2012/anlage_viii.html"
+    retrieved: "2026-12-03"
+    licence: "Official law text (§ 5 UrhG)"
+
+provenance:
+  rules.intervals_months: {class: STATUTORY, source_id: de-stvzo-anlage-viii, observed: "2026-12-03"}
+  defaults.average_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  defaults.reinspection_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
