@@ -180,7 +180,9 @@ class GermanEngineIntegration(unittest.TestCase):
         self.assertNotIn("inspection_intervals_years", r)
         self.assertEqual(r["cost_provenance"]["nova"], prov.UNSOURCED_DEFAULT)
         self.assertEqual(r["cost_provenance"]["motor_tax"], prov.STATUTORY)
-        self.assertEqual(r["cost_provenance"]["inspection"], prov.UNSOURCED_DEFAULT)
+        self.assertEqual(r["cost_provenance"]["inspection"], prov.MARKET_ESTIMATE)
+        self.assertEqual(r["cost_provenance"]["energy"], prov.MARKET_ESTIMATE)
+        self.assertEqual(r["cost_provenance"]["insurance"], prov.UNSOURCED_DEFAULT)
         self.assertTrue(r["contains_unsourced"])
         parts = (r["nova_eur"] + r["motor_tax_horizon_eur"] + r["energy_5y_eur"] + r["maintenance_5y_eur"]
                  + r["insurance_5y_eur"] + r["tyres_5y_eur"] + r["inspection_5y_eur"])
@@ -201,6 +203,61 @@ class GermanEngineIntegration(unittest.TestCase):
         r = calculate_tco(v, t, d, i, allow_draft=True)
         self.assertEqual(r["motor_tax_horizon_eur"], round(r["motor_tax_monthly_eur"] * 60, 2))
         self.assertEqual(r["cost_provenance"]["nova"], prov.STATUTORY)
+
+
+class GermanMarketSources(unittest.TestCase):
+    """Pack figures must be derivable from the retained market evidence."""
+
+    MARKET = ROOT / "docs" / "evidence" / "de-market-sources" / "retained-20261203"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT, "DE")
+
+    def test_fuel_prices_match_weekly_oil_bulletin_extract(self):
+        import csv
+        with (self.MARKET / "wob-DE-prices-with-taxes-extract.csv").open(encoding="utf-8") as f:
+            latest = next(csv.DictReader(f))
+        self.assertEqual(latest["week_date"], "2026-11-30")
+        self.assertEqual(self.d["fuel"]["petrol_eur_l"], float(latest["de_euro95_eur_per_1000l"]) / 1000)
+        self.assertEqual(self.d["fuel"]["diesel_eur_l"], float(latest["de_diesel_eur_per_1000l"]) / 1000)
+        self.assertEqual(self.d["provenance"]["fuel.petrol_eur_l"]["observed"], "2026-11-30")
+
+    def test_electricity_matches_eurostat(self):
+        import json
+        data = json.loads((self.MARKET / "eurostat-nrg_pc_204-DE.json").read_text(encoding="utf-8"))
+        dims = data["dimension"]
+        self.assertEqual(list(dims["geo"]["category"]["index"]), ["DE"])
+        self.assertEqual(list(dims["tax"]["category"]["index"]), ["I_TAX"])
+        self.assertEqual(list(dims["nrg_cons"]["category"]["index"]), ["KWH2500-4999"])
+        period = dims["time"]["category"]["index"]["2026-S1"]
+        self.assertEqual(self.d["electricity"]["default_tariff_eur_kwh"], data["value"][str(period)])
+
+    def test_hu_fee_is_a_cited_market_estimate(self):
+        self.assertEqual(self.i["defaults"]["average_cost_eur"], 166.90)
+        entry = self.i["provenance"]["defaults.average_cost_eur"]
+        self.assertEqual((entry["class"], entry["source_id"]), (prov.MARKET_ESTIMATE, "de-tuv-rheinland-hu-2026"))
+        register = (self.MARKET / "retrieval-register.md").read_text(encoding="utf-8")
+        self.assertIn("**166.90**", register)
+        self.assertFalse(list(self.MARKET.glob("*.pdf")), "the TÜV price list must not be redistributed")
+
+    def test_unsourced_fields_stay_unsourced(self):
+        for path in ("insurance_proxy.bev_annual_eur", "insurance_proxy.ice_annual_eur",
+                     "maintenance.bev_annual_eur", "maintenance.ice_annual_eur",
+                     "tyres.average_cost_eur", "tyres.replacement_interval_km"):
+            with self.subTest(path):
+                self.assertEqual(self.d["provenance"][path]["class"], prov.UNSOURCED_DEFAULT)
+
+    def test_registered_hashes_match_retained_files(self):
+        register = (self.MARKET / "retrieval-register.md").read_text(encoding="utf-8")
+        eurostat = re.search(r"verbatim: `eurostat-nrg_pc_204-DE.json`", register)
+        self.assertIsNotNone(eurostat)
+        row = re.search(r"\| de-eurostat-nrg-pc-204 \|.*?`([0-9a-f]{64})`", register)
+        self.assertEqual(hashlib.sha256((self.MARKET / "eurostat-nrg_pc_204-DE.json").read_bytes()).hexdigest(),
+                         row.group(1))
+        extract = re.search(r"wob-DE-prices-with-taxes-extract.csv` \(SHA-256 `([0-9a-f]{64})`", register)
+        self.assertEqual(hashlib.sha256((self.MARKET / "wob-DE-prices-with-taxes-extract.csv").read_bytes())
+                         .hexdigest(), extract.group(1))
 
 
 class GermanEvidenceIntegrity(unittest.TestCase):
