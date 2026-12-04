@@ -1,0 +1,81 @@
+{
+  "task": "MOTOR-ATLAS-MISTRAL-B015",
+  "mapping_version": "2.0.0 (supersedes 1.0.0)",
+  "generated_at": "2026-12-04",
+  "source_dataset": {
+    "file": "motor_atlas_mistral_b015_20261204.json",
+    "records": 53
+  },
+  "target_schema": "automotive_research_intake (A11)",
+  "intake_gates_observed": {
+    "MAX_INPUT_BYTES": 262144,
+    "MAX_RECORDS": 100,
+    "MAX_TEXT_LENGTH": 256,
+    "note": "Grenzen unveraendert; Datensatz als nicht-RECORD_SCHEMA-validierte Rohforschungsdatei abgelegt."
+  },
+  "licence_gate": {
+    "status": "BLOCKED_FOR_CATALOGUE",
+    "reason": "mercedes-benz.at Modellseiten (Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH) urheberrechtlich geschuetzt, keine A11-Enum-Passung; keine Lizenz erfunden (B015-BLOCK-04)."
+  },
+  "field_mapping": {
+    "verification_note_full": "VNOTE pro Record; Status UNVERIFIED / RESEARCH_ONLY.",
+    "granularity": "Ein Record je Markt/Modell/Antrieb; Familien-'ab'-Preis als pricing.price_points[] (is_starting_price=true, is_exact_price=false); identity.trim=null; model_year=null (Modellseiten ohne Stand-Datum/Modelljahr).",
+    "identity": "identity.make='Mercedes-Benz'; market='AT' (Oesterreich); vehicle_class=passenger; powertrain_name aus Variantenzeile + Hybrid-Label wortgetreu (z. B. 'C 300 e (Plug-In Hybrid)', 'E 300 de 4MATIC mit EQ Hybrid Technologie (Plug-In Hybrid)').",
+    "powertrain": "hybrid_system_type: 'Mild Hybrid' -> MHEV, 'Vollhybrid' -> HEV, 'Plug-In Hybrid' -> PHEV, 'Strom' -> BEV, Diesel ohne MHEV-Label -> ICE (B015-C04). Split 'X kW + Y kW (PS + PS)' -> combustion_engine.power_kW + electric_motor.power_kW direkt dokumentiert; PHEV zusaetzlich direkt dokumentierte Systemleistung (B015-C03); MHEV/HEV: system_power=null, keine Addition (B015-C02); BEV: Systemleistung = Motorleistung, zweite Motor-Zeile ungebunden (B015-C05); GLA Summary-vs-Detail-Widerspruch (B015-C01). 'Allradantrieb'/'Hinterradantrieb'/'Vorderradantrieb' wortgetreu; Abgasnorm wortgetreu ('Euro 6e-bis', 'EU6e-bis (EB)', 'Euro 7A'). PHEV: kombinierte Kraftstoff-Strings ('Super/Strom', 'Diesel/Strom', 'Super Plus/Strom') sind Fahrzeugebene -> powertrain.fuel; combustion_engine.fuel per B015-CORR-03 null (keine quellbelegte Verbrenner-Zuordnung).",
+    "mass_measurements": "Aus Technische-Daten-Tabelle uebernommen: 'Leergewicht' -> curb_weight_kg, 'Zuladung' -> payload_kg, 'zGM' -> gross_vehicle_weight_kg; Anhaengelast-Zuordnung korrigiert per B015-CORR-01: die dokumentierten Werte sind im Roheintrag vertauscht; das Overlay liest trailer_braked_kg = groesserer Wert, trailer_unbraked_kg = kleinerer Wert (37/37 Paare skriptgeprueft; Quellzeile 'Anhaengelast gebremst (ungebremst)'). Dachlast wortgetreu in measurement_note; Norm-Definition (EU/DIN) nicht ausgewiesen.",
+    "wltp": "Verbrauch (l/kWh)/CO2/elektrische Reichweite als dokumentierte Einzelwerte (deutsche Dezimalnotation gewandelt, Werte unveraendert); PHEV-Verbrauch ohne 'gewichtet'-Label (B015-C03); EQS-Stadtreichweiten-Zeile ohne Label-Bindung in electric_motor.note wortgetreu.",
+    "pricing": "Nur Familien-'ab'-Preise (Konfigurator-Modelluebersicht): is_starting_price=true, is_exact_price=false, precision=starting_price_web_family; Scope/AMG nicht variantengebunden (B015-C07); Leasing-Monatsraten nicht erfasst; price_date=null; observation_date=accessed 2026-12-04; kein Stand-Datum (B015-BLOCK-05).",
+    "production_status": "listing_status (AT-Konfigurator/Modellangebot, accessed-Datum) getrennt von verified_production_status=null; kein Rückschluss von Verfügbarkeit auf Produktion; nicht gelistete Familien (B-Klasse, EQA, EQB, EQE, EQV) als BLOCK-01 ohne Status-Inferenz.",
+    "duplicate_check": "dup_key 'AT|Mercedes-Benz|<model>||<powertrain_name>'."
+  },
+  "conflicts_mapping": {
+    "OPEN_conflicts": [
+      "B015-C01",
+      "B015-C02",
+      "B015-C03",
+      "B015-C04",
+      "B015-C05",
+      "B015-C06",
+      "B015-C07"
+    ],
+    "collisions": [
+      "B015-COLL-01",
+      "B015-COLL-02",
+      "B015-COLL-03"
+    ],
+    "blockers": [
+      "B015-BLOCK-01",
+      "B015-BLOCK-02",
+      "B015-BLOCK-03",
+      "B015-BLOCK-04",
+      "B015-BLOCK-05",
+      "B015-BLOCK-06",
+      "B015-BLOCK-07",
+      "B015-BLOCK-08"
+    ],
+    "integrity": "PASS (Referenzen beidseitig skriptgeprueft)"
+  },
+  "validation_results": {
+    "self_checks": "PASS (53 Records; unique IDs/dup_keys; Konflikt-/Kollisionsreferenzen; Status/vehicle_class/Market/Make; Source-Subset inkl. OV; Preis-Semantik Familien-'ab'-Preise; BEV-Systemleistung=Motorleistung; PHEV-Systemleistung + Split dokumentiert; keine Addition bei MHEV/HEV/ICE; Massen je Record vorhanden)",
+    "unit_tests": "python3 -m unittest tests.test_automotive_research_intake (Ergebnis im Receipt)",
+    "dataset_bytes_below_intake_limit": null,
+    "missing_mass_recount": "Zuladung 25/53 (28 null); Anhaengelast-Paare 37/53 (16 null); inkl. aller 3 GLC-electric-Zuladungen und A-Diesel-Records (B015-CORR-02)"
+  },
+  "downstream_blockers": [
+    "A11-Lizenzgate: BLOCKED_FOR_CATALOGUE (B015-BLOCK-04)",
+    "Rohforschungsdatei ist kein RECORD_SCHEMA-Input; keine Aufnahme in Produktion",
+    "B-Klasse/EQA/EQB/EQE/EQV nicht gelistet; S-Klasse/GLC-Verbrenner/GLE/GLS/G/GLB nicht erfasst (B015-BLOCK-01/02)",
+    "Batterie-Chemie/Brutto-Nutz-Split variantengebunden nicht dokumentiert (B015-BLOCK-07)",
+    "Modellseiten ohne Stand-Datum -> price_date=null (B015-BLOCK-05)"
+  ],
+  "correction_addendum": {
+    "file": "data/research/motor_atlas_mistral_b015_review_corrections_20261204.json",
+    "addendum_version": "1.0.0",
+    "corrections": [
+      "B015-CORR-01",
+      "B015-CORR-02",
+      "B015-CORR-03"
+    ],
+    "note": "Overlay-Addendum zum gpt-6-luna-Verdict (PR #260, CHANGES_REQUESTED at cc608a3). Roheartefakte unveraendert; Overlay ist massgeblich."
+  }
+}
