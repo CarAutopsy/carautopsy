@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "task": "MOTOR-ATLAS-MISTRAL-B003",
+  "category": "research_review_corrections",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "title": "B003 review corrections addendum round 2 (Qwen CLI review of PR #237)",
+  "reviewed_artifact": {
+    "file": "data/research/motor_atlas_mistral_b003_20261203.json",
+    "review_head_sha": "80e6e1f382fd3d5124f9515edfaa66ce1a41ad2d",
+    "review_blob_sha": "70684262e2d4b94911b2e5af6d19ffcb3095e959",
+    "raw_file_policy": "IMMUTABLE"
+  },
+  "mapping": "data/research/motor_atlas_mistral_b003_a11_mapping_v3.json",
+  "all_records_remain": "UNVERIFIED",
+  "corrections": [
+    {
+      "correction_id": "B003-C07",
+      "review_finding": "F2",
+      "record_ids": [
+        "rafale-at-hyper-hybrid-4x4-300-phev",
+        "rafale-at-atelier-alpine-hyper-300-phev",
+        "rafale-at-hypnotic-hyper-300-phev"
+      ],
+      "finding": "The raw AC value cites DE-RAFALE-PAGE. Both declared record sources and powertrain provenance point exclusively to AT-RAFALE-PL, whose checked-in extract has no AC rating.",
+      "overrides": {
+        "powertrain.charging.ac_onboard_kw": null
+      },
+      "action": "Treat AT AC charging power as undocumented. Disregard the DE charger attribution in the raw charging note for the corrected AT view."
+    },
+    {
+      "correction_id": "B003-C08",
+      "review_finding": "F3",
+      "record_ids": [
+        "rafale-de-techno-full-hybrid-200"
+      ],
+      "finding": "The raw page tile extract reports AC 7 kW on a non-plug-in HEV. The extract supplies no basis to interpret 7 kW as energy recovery. The AT FH200 records mark external charging inapplicable.",
+      "overrides": {
+        "powertrain.charging": null
+      },
+      "action": "Treat external charging as inapplicable (HEV). Preserve the tile text as an unverified source observation."
+    },
+    {
+      "correction_id": "B003-C09",
+      "review_finding": "F5",
+      "record_ids": [
+        "austral-at-evolution-mild-hybrid-150",
+        "austral-at-techno-full-hybrid-200",
+        "austral-at-esprit-alpine-full-hybrid-200",
+        "rafale-at-techno-full-hybrid-200",
+        "rafale-at-esprit-alpine-full-hybrid-200"
+      ],
+      "qualifies": "B003-C04",
+      "field": "pricing.future_price[]",
+      "evidence_status": "AUTHOR_REPORTED_SOURCE_COLUMN_UNCONFIRMED",
+      "finding": "All five future prices equal current gross plus 1% of the stated net, rounded to cents. Each current gross also matches net times (1.20 plus the stated NoVA rate) less EUR 350, rounded to cents. The supporting excerpts contain current prices only. Direct transcription and calculation are both consistent with the figures.",
+      "action": "Treat all five values as unconfirmed author-reported future prices until source-column evidence is available. Keep them out of conversion and current price fields."
+    },
+    {
+      "correction_id": "B003-C10",
+      "review_finding": "F6",
+      "record_ids": [
+        "megane-at-techno-electric-220",
+        "megane-at-esprit-alpine-electric-220",
+        "scenic-at-techno-electric-220-comfort",
+        "scenic-at-techno-electric-220-long-range",
+        "scenic-at-esprit-alpine-electric-220-long-range",
+        "scenic-at-iconic-electric-220-long-range"
+      ],
+      "finding": "The raw powertrain sections attach 5,090–11,925 rpm (Megane) and 11,925 rpm (Scenic) to the 160 kW peak power. They give 300 Nm separately with no associated torque RPM.",
+      "overrides": {
+        "powertrain.electric_motor.torque_rpm_range": null
+      },
+      "action": "Use null for torque RPM in any corrected view. The recorded RPM is eligible only for a dedicated peak-power RPM field."
+    },
+    {
+      "correction_id": "B003-C11",
+      "review_finding": "F8",
+      "record_ids": [
+        "r4-at-evolution-electric-120"
+      ],
+      "finding": "The battery note is populated. The missing_fields entry describes a pending module count.",
+      "disregard_missing_fields": [
+        "powertrain.battery_note"
+      ],
+      "action": "Disregard the missing_fields entry for powertrain.battery_note in a corrected view. Retain the observation that the module count was pending."
+    },
+    {
+      "correction_id": "B003-C12",
+      "review_finding": "F8",
+      "record_ids": [
+        "austral-at-esprit-alpine-full-hybrid-200",
+        "rafale-at-hyper-hybrid-4x4-300-phev",
+        "rafale-at-atelier-alpine-hyper-300-phev",
+        "rafale-at-hypnotic-hyper-300-phev",
+        "r5-at-techno-electric-120",
+        "r5-at-techno-electric-150",
+        "r5-at-roland-garros-electric-150",
+        "r4-at-evolution-electric-120",
+        "r4-at-techno-electric-150",
+        "megane-at-techno-electric-220",
+        "megane-at-esprit-alpine-electric-220",
+        "scenic-at-techno-electric-220-comfort",
+        "scenic-at-techno-electric-220-long-range",
+        "scenic-at-esprit-alpine-electric-220-long-range",
+        "scenic-at-iconic-electric-220-long-range"
+      ],
+      "finding": "Among these notes, the trim-only within-market key repeats for AT Renault 5 Techno 120/150 and AT Scenic Techno Comfort/Long Range. The Austral, Rafale Hyper 300, Renault 4 and Megane comparisons involve different trims, as do the Renault 5 Roland Garros and the remaining Scenic comparisons.",
+      "action": "Use only those two same-trim pairs when discussing the within-market key without powertrain. Use mapping v3 for synthesized A11 tuples and cross-market candidates."
+    }
+  ]
+}
