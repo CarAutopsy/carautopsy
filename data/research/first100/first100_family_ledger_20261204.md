@@ -1,6 +1,8 @@
 # FIRST100 family ledger — deterministic consolidation (2026-12-04)
 
-Authority: FareGraph/nexus issue #173 (OPERATION CONVERGENCE, PRIORITY P1). Generated from 33 digest-verified nexus intake payloads (issues #135–#157, #159–#166, #168, #169, #171) and the staged PR #170 / PR #172 file manifests, cross-referenced against CarAutopsy main @ `caa2b0f`. Every source entry carries its nexus locator and payload SHA-256; nothing is inferred.
+Authority: FareGraph/nexus issue #173 (OPERATION CONVERGENCE, PRIORITY P1). Generated from 32 digest-verified nexus intake payloads — exactly issues #135–#148, #150–#157, #159, #160, #162–#166, #168, #169, #171 (one payload per issue; #149 contributed no FIRST100 intake payload and is recorded as excluded; #161/#167 are report-only receipts without payloads) — and the staged PR #170 / PR #172 file manifests, cross-referenced against CarAutopsy main @ `caa2b0f`.
+
+Source provenance comes in three classes: (1) 130 intake source entries carry nexus issue + inbox locator + payload SHA-256 (over LF-normalized bytes); (2) 19 CarAutopsy-main entries carry the pinned main commit `caa2b0f` + batch IDs (repo-pinned provenance, no nexus locator/SHA); (3) 24 staged-PR entries carry the nexus PR number + pinned head SHA + file manifest (commit-pinned provenance, no payload SHA). Nothing is inferred.
 
 ## Headline counts
 
@@ -29,11 +31,11 @@ Why TCO-ready = 0 (fail-closed): mandatory fields are incomplete or null for eve
 
 ## Deduplication and counting decisions
 
-- **Enrichments are not vehicles:** #166 (QWEN S012, 5 records) and #171 (QWEN S013, LOCAL_ONLY, 3 records) only enrich existing lane observations (Golf, T-Roc, Polo, T-Cross).
+- **Enrichments are not vehicles:** #166 (QWEN S012, 5 records) and #171 (QWEN S013, LOCAL_ONLY — record count not reproduced in public metadata) only enrich existing lane observations (Golf, T-Roc, Polo, T-Cross).
 - **Retractions honored:** #153 retracts 3 S006 value-identity promotions (Enyaq 85x, Elroq 85x AWD, Elroq RS AWD; 77 kW continuous-power) and withdraws 5 CONVENTION_SUPPORTED gradations; only the Enyaq RS 77 kW named-variant basis survives.
 - **Duplicate submissions counted once:** #144/#145 (Enyaq revisions); #163/#164 (T-Roc/Tiguan lane-a/lane-b; lane-a is LOCAL_ONLY and is not forwarded).
 - **Report-only artifacts excluded:** #161 (ZAI bulk receipt — 18 files/88 observations whose original bytes are NOT on GitHub; only the 15 Z07 files staged in PR #172 are verifiable) and #167 (G01 progress report, LOCAL_ONLY).
-- **Historical/discontinued flagged:** Ford Focus, Hyundai i10, MG ZS EV, Nissan Leaf ZE1, Tesla Model S/X, MINI Cooper-adjacent entries are historical scope, not current-new families.
+- **Historical/discontinued flagged:** Ford Focus, Hyundai i10, MG ZS (ZS EV) and Nissan Leaf ZE1 are flagged historical in family notes. Historical-only mentions that produced no ledger family (Tesla Model S/X in D01/D05 conflict records; MINI Cooper-adjacent entries in #136) are not ledger rows and create no coverage.
 - **Conflict-only families unattempted:** Kia EV6 and Nissan X-Trail appear only inside D01/D05 conflict records — no observation-backed source exists, so they stay `unattempted`.
 
 ## Provider attribution (recorded, not guessed)
@@ -142,4 +144,4 @@ LOCAL_ONLY intakes: #150, #157, #163, #167, #168, #171. Their contents stay loca
 
 *Status definitions:* `researched` = at least one observation-backed, non-report-only, non-retracted source; evidence grade remains UNVERIFIED. `verified` requires independent second-agent review with retained source excerpts (none yet). `tco_ready` additionally requires all mandatory TCO fields populated under fail-closed rules (none yet).
 
-*Machine-readable ledger:* `data/research/first100/first100_family_ledger_20261204.json` (this file's companion). Ledger JSON SHA-256: `28dfd6867e286049e552bef0d0247d1114460bf8d46ee1ee8fa6c8e2b35a3b81`.
+*Machine-readable ledger:* `data/research/first100/first100_family_ledger_20261204.json` (this file's companion). Ledger JSON SHA-256: `e30357de2a3f5a7d1d3e8f7bff32f11fc08177e01add78c3b0262bbae1a3c495` — digest over LF-normalized file bytes (as stored in git with `eol=lf` pinned for `data/research/first100/` via `.gitattributes`); a CRLF working-tree checkout hashes differently.
