@@ -61,10 +61,10 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 |---|---|---:|
 | Raw catalog records | JSON files in `catalog/variants/` | **120** (114 EEA imports `eea-*`, 6 hand-curated) |
 | Canonical technical configurations | Raw records not marked `deduplication_role: duplicate`. Aliases (for example the Kia EV3 RWD → FWD alias) create no record. | **112** (8 duplicates; all 8 are Nissan Leaf 40 kWh EEA rows) |
-| Model families | Distinct make + model among canonical configurations | **11** manifest buckets across 7 makes: 8 populated make + model pairs plus 3 `unknown` model buckets (Fiat 500e, Renault 5 and Tesla Model Y records carry only `identity.make`). Škoda has 105 of 112 canonical configurations: Octavia 64, Fabia 19, Superb 18, Rapid 4. |
+| Model families | Distinct make + model among canonical configurations | **11** across 7 makes, recomputed from catalog identities: 8 populated make + model pairs plus 3 make-only records (Fiat 500e, Renault 5 and Tesla Model Y carry only `identity.make`). The committed A05 manifest snapshot (`docs/data-sources/eu-coverage-manifest.json`) still lists Kia as `unknown` (7 populated + 4 unknown buckets). Škoda has 105 of 112 canonical configurations: Octavia 64, Fabia 19, Superb 18, Rapid 4. |
 | Submitted research candidates | Research records submitted for review, outside `catalog/` | **Not on `main`.** MOTOR ATLAS draft PRs #234, #236–#238 hold research JSON only. [OWNER_REPORTED] The latest GPT-audited MOTOR ATLAS inventory is 306 submitted records, with 25 more held for ID correction. They are **not** verified catalog additions. |
 | Independently verified records | Catalog records with a recorded independent review (`provenance.reviewed_by` set) | **0**. One record carries `provenance.confidence: official` (`kia.ev3.my25.long-range-fwd`), but no independent review is recorded. Gold evidence packages #232 (Kia EV3) and #233 (VW Tiguan) are open. |
-| TCO-ready configurations | Records with no findings from `python scripts/validate_tco_readiness.py --json` | **0 of 120**. Typical gaps: `max_permissible_mass_kg` is absent from EEA rows by design; curated records lack an evidenced `first_registration_date`. |
+| TCO-ready configurations | Records with no findings from `python scripts/validate_tco_readiness.py --json` | **0 of 120**. Typical gaps: no committed EEA record has a statutory mass value (all 114 carry `max_permissible_mass_kg: null`; new mapper output omits the key); curated records lack an evidenced `first_registration_date`. |
 
 - [OWNER_DECISION] The A05 target (#212) is 1,000 selectable configurations and 100 model families, measured as canonical technical configurations and model families, not raw records.
 
@@ -105,7 +105,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 | 4 | Scenario registration date (D-04) | #228 (contains #223) | Open | #223; retarget to `main` |
 | 5 | Gold evidence: evidence register, Kia EV3 M1, VW Tiguan D-03 | #231, #232, #233 (#212) | Open; #232 targets `main` but its branch contains #222 and #228 commits; #233 is stacked on #228 | #228 (and #222) for #232 and #233 |
 | 6 | Offline ASTRA/TARGA, ADEME and UK VCA adapters | #219, #220 (#212) | Open | Sequence position below |
-| 7 | AUTOBAHN catalog expansion (A05/A06/A07) | #212 | Planning lane: 112 canonical configurations in 11 manifest model buckets (8 populated + 3 unknown) against the A05 target of 1,000 / 100 (see "Coverage terms and counts") | Owner acquisition decisions; no activation |
+| 7 | AUTOBAHN catalog expansion (A05/A06/A07) | #212 | Planning lane: 112 canonical configurations in 11 model families (8 populated + 3 make-only, recomputed from catalog identities) against the A05 target of 1,000 / 100 (see "Coverage terms and counts") | Owner acquisition decisions; no activation |
 | 8 | DACH completion decision packs (P2–P4) | #226 | G6/G7 delivered to PR stage; owner acceptance of the readings recorded in the DE evidence register is pending | Owner decision |
 | 9 | FIRST DRIVE manual estimator and depreciation | #200, #201 (draft), #204 | Open | AT critical path for any published figure |
 | 10 | Governance: retire CURRENT_STATE/NEXT_ACTIONS | #208 (#206) | Open; reconciled onto this roadmap (its safeguards are above) | This PR (#239) |
