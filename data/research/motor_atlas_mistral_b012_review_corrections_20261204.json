@@ -1,0 +1,150 @@
+{
+  "task": "MOTOR-ATLAS-MISTRAL-B012",
+  "artifact_type": "review_correction_addendum",
+  "addendum_version": "1.0.0",
+  "created": "2026-12-04",
+  "status": "RESEARCH_ONLY",
+  "trigger": "PR #257 gpt-6-luna verdict CHANGES_REQUESTED at eb23ee37b0f040d07e9b54ed1dda6bdbb696ddb1: ungesplittete Antriebsleistung in combustion_engine bei 4 PHEV-Records; PHEV-Zaehler 6/6 statt 4/4; 3 von 4 Ibiza-AT/DE-Kollisionen fehlen; Zuladungs-Basis (75-kg-Fahrer) nicht deklariert.",
+  "immutable_artifacts_untouched": [
+    "data/research/motor_atlas_mistral_b012_20261204.json",
+    "data/research/motor_atlas_mistral_b012_collision_report.json",
+    "data/research/motor_atlas_mistral_b012_a11_mapping_v1.json"
+  ],
+  "corrections": [
+    {
+      "correction_id": "B012-CORR-01",
+      "title": "combustion_engine.power_kW/power_ps der 4 e-HYBRID-Records auf null; 150/204 bzw. 200/272 ist ungesplittete Antriebsleistung",
+      "review_point": "gpt-6-luna Finding 1: Die vier PHEV-Records speichern 150 kW (204 PS) bzw. 200 kW (272 PS) unter powertrain.combustion_engine, obwohl B012-C04 die Werte als ungesplittete 'Antriebsleistung' (Spalte 'KW/PS' unter 'PLUG-IN-HYBRIDMOTOREN', weder als Motor- noch als Systemleistung gelabelt) ausweist. Das weist kombinierte/unbestimmte Leistung der Verbrennungskomponente zu.",
+      "applies_to": [
+        "leon-de-ehybrid-204",
+        "leon-st-de-ehybrid-204",
+        "formentor-de-ehybrid-204",
+        "formentor-de-ehybrid-272"
+      ],
+      "overlay": {
+        "combustion_engine_power_overlay": {
+          "leon-de-ehybrid-204": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B012-CORR-01: dokumentierte 150 kW (204 PS) sind ungesplittete Antriebsleistung (B012-C04); kein belegter Verbrenneranteil -> Komponentenfelder null; bis zur Quell-Evidenz nicht zugeordnet."
+          },
+          "leon-st-de-ehybrid-204": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B012-CORR-01: dokumentierte 150 kW (204 PS) sind ungesplittete Antriebsleistung (B012-C04); kein belegter Verbrenneranteil -> Komponentenfelder null; bis zur Quell-Evidenz nicht zugeordnet."
+          },
+          "formentor-de-ehybrid-204": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B012-CORR-01: dokumentierte 150 kW (204 PS) sind ungesplittete Antriebsleistung (B012-C04); kein belegter Verbrenneranteil -> Komponentenfelder null; bis zur Quell-Evidenz nicht zugeordnet."
+          },
+          "formentor-de-ehybrid-272": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B012-CORR-01: dokumentierte 200 kW (272 PS) sind ungesplittete Antriebsleistung (B012-C04); kein belegter Verbrenneranteil -> Komponentenfelder null; bis zur Quell-Evidenz nicht zugeordnet."
+          }
+        },
+        "assignment_rule": "Werte bleiben unzugeordnet (weder combustion_engine noch system_power), bis eine Quell-Evidenz das jeweilige Feld belegt; keine Addition (B012-C04)."
+      },
+      "rationale": "Die Quell-Evidenz belegt keine ausschliessliche Verbrennungsmotorleistung. Im Overlay werden die Komponentenfelder auf null gelesen; der dokumentierte Wortlaut bleibt in Provenienz/Notizen erhalten. mapping v2 aendert die PHEV-Powertrain-Regel entsprechend. Dieselbe Fehlerklasse wie B004/B010/B011."
+    },
+    {
+      "correction_id": "B012-CORR-02",
+      "title": "missing_field_summary neu gezaehlt: PHEV-Batterie/Laden 4/4 statt 6/6",
+      "review_point": "gpt-6-luna Finding 2: Der Summary-Abschnitt 'by_frequency' sagt 'PHEV 6/6 nicht erfasst' (Batterie) und 'PHEV-Ladeleistung nicht erfasst' im selben 6er-Schema, aber Datensatz und B012-C04 listen nur 4 PHEV-Records (leon-de-ehybrid-204, leon-st-de-ehybrid-204, formentor-de-ehybrid-204, formentor-de-ehybrid-272).",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b012_collision_report.json (missing_field_summary overlay)",
+      "applies_to": [
+        "leon-de-ehybrid-204",
+        "leon-st-de-ehybrid-204",
+        "formentor-de-ehybrid-204",
+        "formentor-de-ehybrid-272"
+      ],
+      "overlay": {
+        "missing_field_summary_overlay": {
+          "powertrain.battery_gross_kwh/battery_usable_kwh": "BEV 6/6 dokumentiert (58/61, 77/82, 79/84); PHEV 4/4 nicht erfasst (B012-CORR-02: neu gegen die 4 PHEV-Records gezaehlt); ICE/MHEV nicht anwendbar bzw. 48-V-kWh nicht ausgewiesen",
+          "powertrain.charging": "BEV 6/6 dokumentiert (AC 11 kW; DC 135/105/183 kW); PHEV-Ladeleistung 4/4 nicht erfasst (B012-CORR-02: neu gezaehlt)",
+          "recount_basis": "4 PHEV-Records laut Datensatz und B012-C04; BEV-Zaehler 6/6 unveraendert (3 Tavascan + 3 Born)."
+        }
+      },
+      "rationale": "Summary-Zaehler muessen gegen die Rohdaten reproduzierbar sein. Roher Collision-Report unveraendert; das Overlay in dieser Addendum-Datei ist massgeblich, mapping v2 verweist darauf."
+    },
+    {
+      "correction_id": "B012-CORR-03",
+      "title": "Drei fehlende Ibiza-AT/DE-Kollisionen ergaenzt (B012-COLL-05/06/07); je Markt erfasste PS wortgetreu erhalten",
+      "review_point": "gpt-6-luna Finding 3: Vergleich der Ibiza-Records nach Hubraum, kW und Getriebe ergibt vier AT/DE-Paare (MPI 59, TSI 85 manuell, TSI 85 DSG, TSI 150); B012-COLL-01 enthaelt nur das manuelle 85er-Paar.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b012_collision_report.json (collisions overlay)",
+      "applies_to": [
+        "ibiza-at-mpi-59",
+        "ibiza-de-mpi-59",
+        "ibiza-at-tsi-85-dsg",
+        "ibiza-de-tsi-85-dsg",
+        "ibiza-at-tsi-150",
+        "ibiza-de-tsi-150"
+      ],
+      "overlay": {
+        "collisions_overlay": [
+          {
+            "collision_id": "B012-COLL-05",
+            "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+            "detail": "Ibiza 1,0 l MPI 59 kW: AT '1,0 l MPI 59 kW (80 PS) 5-Gang' vs. DE '1,0 l MPI 59 kW (80 PS) 5-Gang' - identischer Hubraum/kW/Getriebe; je Markt erfasste PS (AT 80, DE 80) unveraendert; keine Identitaetsverknuepfung, keine Wertuebertragung.",
+            "records": ["ibiza-at-mpi-59", "ibiza-de-mpi-59"],
+            "candidate_identity_link": false
+          },
+          {
+            "collision_id": "B012-COLL-06",
+            "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+            "detail": "Ibiza 1,0 l EcoTSI 85 kW DSG: AT '85 kW (115 PS) 7-Gang-DSG' vs. DE '85 kW (116 PS) 7-Gang-DSG' - identischer Hubraum/kW/Getriebe; je Markt erfasste PS (AT 115, DE 116) wortgetreu erhalten, nicht angleichert (B012-C01); keine Identitaetsverknuepfung, keine Wertuebertragung.",
+            "records": ["ibiza-at-tsi-85-dsg", "ibiza-de-tsi-85-dsg"],
+            "candidate_identity_link": false
+          },
+          {
+            "collision_id": "B012-COLL-07",
+            "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+            "detail": "Ibiza 1,5 l TSI 110 kW: AT '1,5 l TSI ACT 110 kW (150 PS) 7-Gang-DSG' vs. DE 110 kW (150 PS) - identischer Hubraum/kW/Getriebe; je Markt erfasste PS (AT 150, DE 150) unveraendert; keine Identitaetsverknuepfung, keine Wertuebertragung.",
+            "records": ["ibiza-at-tsi-150", "ibiza-de-tsi-150"],
+            "candidate_identity_link": false
+          }
+        ],
+        "note": "B012-COLL-01 (TSI 85 manuell, AT 115 PS / DE 116 PS) bleibt unveraendert; Kollisionsliste damit vollstaendig: 4 von 4 AT/DE-Paaren."
+      },
+      "rationale": "Alle Cross-Market-Kollisionen muessen gelistet sein. Neue Kollisionen nur in diesem Overlay; Rohdatei unveraendert; candidate_identity_link bleibt false."
+    },
+    {
+      "correction_id": "B012-CORR-04",
+      "title": "Zuladungs-Basis deklariert: DE-Zuladung = zGM minus Leergewicht OHNE 75-kg-Fahrer; neu konfliktiert als B012-C09",
+      "review_point": "gpt-6-luna Finding 4: In 13 DE-Massnotizen ist die Zuladung exakt 75 kg hoeher als zul. Gesamtgewicht minus Leergewicht (z. B. Ibiza MPI: 1.630 - 1.111 = 519 kg vs. 594 kg). Da das genannte Leergewicht den 75-kg-Fahrer enthaelt, ist die Basis zu klaeren, bevor die Masswerte als konsistent behandelt werden.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b012_20261204.json (mass-basis overlay; 13 DE-Records mit Leergewicht+zGM+Zuladung)",
+      "applies_to": [
+        "ibiza-de-mpi-59", "ibiza-de-tsi-70", "ibiza-de-tsi-85", "ibiza-de-tsi-85-dsg", "ibiza-de-tsi-150",
+        "arona-de-tsi-70", "arona-de-tsi-85", "arona-de-tsi-85-dsg", "arona-de-tsi-150",
+        "leon-de-tsi-85", "leon-de-tsi-150", "leon-st-de-tsi-85", "leon-st-de-tsi-150"
+      ],
+      "overlay": {
+        "mass_basis_overlay": {
+          "new_conflict": {
+            "conflict_id": "B012-C09",
+            "status": "OPEN",
+            "subject": "DE-Zuladung basiert auf Leergewicht ohne 75-kg-Fahrer; nicht mit dem fahrerbeinhaltenden Leergewicht verrechnen",
+            "detail": "Alle 13 DE-Records mit Leergewicht/zGM/Zuladung: Zuladung = zGM - (Leergewicht - 75 kg) exakt (z. B. Ibiza MPI: 1.630 - (1.111 - 75) = 594). Die gedruckte Zuladung ist zum fahrerfreien Leergewicht konsistent; Differenz gegen das gedruckte (fahrerbeinhaltende) Leergewicht betraegt in allen 13 Faellen genau 75 kg.",
+            "records": [
+              "ibiza-de-mpi-59", "ibiza-de-tsi-70", "ibiza-de-tsi-85", "ibiza-de-tsi-85-dsg", "ibiza-de-tsi-150",
+              "arona-de-tsi-70", "arona-de-tsi-85", "arona-de-tsi-85-dsg", "arona-de-tsi-150",
+              "leon-de-tsi-85", "leon-de-tsi-150", "leon-st-de-tsi-85", "leon-st-de-tsi-150"
+            ],
+            "resolution": "Basis im Overlay deklariert (B012-CORR-04); Quellwortlaut in measurement_note unveraendert; strukturierte Massenfelder bleiben null."
+          },
+          "payload_basis_rule": "DE: Zuladung bezieht sich auf Leergewicht OHNE Fahrer (Leergewicht minus 75 kg); die Zuladung nie gegen das fahrerbeinhaltende Leergewicht pruefen. AT: 'Fahrbereites Eigengewicht' unveraendert eigene AT-Basis (B012-C03); keine Masswerte zwischen AT/DE uebertragen.",
+          "arithmetic_check": "13/13 DE-Notizen: Zuladung - (zGM - Leergewicht) = 75 kg (skriptgeprueft gegen die Rohdatei)."
+        }
+      },
+      "rationale": "Klaerung der Basis statt Zahlenkorrektur: die Quellwerte sind unter der deklarierten Definition in allen 13 Faellen reproduzierbar. Roher Datensatz unveraendert; mapping v2 verankert die Regel."
+    }
+  ],
+  "self_check": {
+    "overlay_record_ids_resolve": "PASS (alle applies_to-IDs gegen die Rohdatei geprueft)",
+    "raw_files_unchanged": "PASS (SHA-256 der 3 unveraenderlichen Artefakte unveraendert)",
+    "collision_completeness": "PASS (4/4 Ibiza-AT/DE-Paare: COLL-01 + COLL-05/06/07)",
+    "summary_recount": "PASS (PHEV 4/4 gegen Datensatz gezaehlt)",
+    "mass_arithmetic": "PASS (13/13: Differenz exakt 75 kg)"
+  }
+}
