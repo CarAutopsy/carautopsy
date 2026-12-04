@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -25,9 +26,16 @@ SCHEMA_PATH = ROOT / "schemas" / "vehicle-variant.schema.json"
 FAKE_SHA = "a" * 64
 
 
-def _mark_verified_for_unit_test(rec: dict, *, source_id: str, reviewer: str = "owner-test-harness") -> dict:
+def _mark_verified_for_unit_test(
+    rec: dict,
+    *,
+    source_id: str,
+    reviewer: str = "owner-test-harness",
+    payload_sha: str | None = None,
+) -> dict:
     """Explicit test-harness helper representing verified, owner-reviewed records."""
     out = copy.deepcopy(rec)
+    sha = payload_sha or hashlib.sha256(source_id.encode("utf-8")).hexdigest()
     out["provenance"] = {
         "confidence": "official",
         "evidence_class": "VERIFIED_OFFICIAL_SOURCE",
@@ -39,7 +47,7 @@ def _mark_verified_for_unit_test(rec: dict, *, source_id: str, reviewer: str = "
                 "license": "Verified Open License",
                 "license_verified": True,
                 "evidence_class": "VERIFIED_OFFICIAL_SOURCE",
-                "payload_sha256": FAKE_SHA,
+                "payload_sha256": sha,
             }
         ],
     }
@@ -256,6 +264,14 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
             xcheck.parse_optional_float("1 650", "mass_in_running_order_kg", allow_zero=False),
             1650.0,
         )
+        self.assertEqual(
+            xcheck.parse_optional_float("1,650.125", "mass_in_running_order_kg", allow_zero=False),
+            1650.125,
+        )
+        self.assertEqual(
+            xcheck.parse_optional_float("1.650,125", "mass_in_running_order_kg", allow_zero=False),
+            1650.125,
+        )
         # A decimal comma leaving a 1.65 kg mass is implausible for an M1 vehicle.
         with self.assertRaises(xcheck.OfflineAdapterError):
             xcheck.parse_optional_float("1,65", "mass_in_running_order_kg", allow_zero=False)
@@ -313,6 +329,7 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
 
     def test_native_json_numbers_and_zero_are_not_mangled(self) -> None:
         self.assertEqual(xcheck.parse_optional_float(5.125, "fuel_l_100km"), 5.125)
+        self.assertEqual(xcheck.parse_optional_float("5,125", "fuel_l_100km"), 5.125)
         self.assertEqual(xcheck.parse_optional_float(0, "co2_wltp_gpkm"), 0.0)
         ademe_rec = ademe.normalize_ademe_row(
             {
@@ -333,10 +350,27 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
     def test_hybrid_markers_in_separate_columns_win_over_pure_fuel(self) -> None:
         self.assertEqual(ademe._map_ademe_powertrain("Essence hybride"), "hev")
         self.assertEqual(ademe._map_ademe_powertrain("Hybride Electrique"), "hev")
+        self.assertEqual(ademe._map_ademe_powertrain("Hybride non rechargeable"), "hev")
         self.assertEqual(vca._map_vca_powertrain("Petrol", "Plug-in Hybrid"), "phev")
         self.assertEqual(vca._map_vca_powertrain("Diesel", "Hybrid"), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Electricity / Petrol", ""), "hev")
+        self.assertEqual(vca._map_vca_powertrain("Electricity / Petrol", ""), "phev")
+        self.assertEqual(vca._map_vca_powertrain("Electricity / Diesel", ""), "phev")
         self.assertEqual(vca._map_vca_powertrain("Electricity/Petrol", ""), "hev")
+
+        vca_separate = vca.normalize_vca_row(
+            {
+                "Manufacturer": "Volvo",
+                "Model": "XC60",
+                "Fuel Type": "Petrol",
+                "Powertrain": "Plug-in Hybrid",
+                "Transmission": "Automatic",
+                "Power (kW)": "335",
+            },
+            row_index=2,
+            payload_sha256="c" * 64,
+        )
+        self.assertEqual(vca_separate["identity"]["powertrain"], "phev")
+        self.assertIsNone(vca_separate["performance"]["combustion_engine_power_w"])
 
     def test_case_variant_json_keys_are_refused(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -362,6 +396,28 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
         )
         self.assertEqual(rec["emissions"]["co2_wltp_gpkm"], 120.0)
         self.assertIsNone(rec["measurement_cycle"])
+
+        vca_rec = vca.normalize_vca_row(
+            {
+                "Manufacturer": "VW",
+                "Model": "Golf",
+                "Fuel Type": "Petrol",
+                "CO2": 120,
+                "WLTP Metric Combined": "5.4",
+            },
+            row_index=1,
+            payload_sha256="a" * 64,
+        )
+        self.assertEqual(vca_rec["emissions"]["co2_wltp_gpkm"], 120.0)
+        self.assertIsNone(vca_rec["measurement_cycle"])
+
+    def test_same_payload_under_two_source_ids_is_not_independent(self) -> None:
+        raw = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv")["records"][0]
+        first = _mark_verified_for_unit_test(raw, source_id="same-payload-a", payload_sha="c" * 64)
+        second = _mark_verified_for_unit_test(raw, source_id="same-payload-b", payload_sha="c" * 64)
+        with patch.dict(xcheck.catalog_quality.GATES, {"VERIFIED_RETRIEVAL_AVAILABLE": True}):
+            report = xcheck.reconcile_multi_source_candidates([[first, second]])
+        self.assertEqual(report["comparisons"][0]["verdict"], "MISSING_CORROBORATION")
 
 
 if __name__ == "__main__":

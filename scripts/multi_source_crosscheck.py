@@ -170,10 +170,12 @@ def parse_delimited_or_json(text: str, suffix: str) -> list[dict[str, Any]]:
     return rows
 
 
-def _normalize_numeric_text(text: str) -> str:
+def _normalize_numeric_text(text: str, *, allow_grouping: bool) -> str:
     normalized = re.sub(r"[\s\u00a0]", "", text)
     # A grouped thousands number such as "1,650" or "1.650" is 1650, not 1.65.
-    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", normalized):
+    # Grouping is only meaningful for mass-like fields; a fuel value "5,125"
+    # is a decimal comma.
+    if allow_grouping and re.fullmatch(r"\d{1,3}(?:([.,])\d{3})(?:\1\d{3})*", normalized):
         return normalized.replace(",", "").replace(".", "")
     if "," in normalized and "." in normalized:
         # The rightmost separator is the decimal separator; the other is grouping.
@@ -188,20 +190,21 @@ def _normalize_numeric_text(text: str) -> str:
 def parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool = True) -> float | None:
     if raw is None or isinstance(raw, bool):
         return None
+    is_mass = field_name.startswith("mass") or field_name in ("mass_in_running_order_kg", "mass_in_running_order_max_kg")
     if isinstance(raw, (int, float)):
         value = float(raw)
     else:
         text = normalize_text(raw)
         if text.lower() in NULL_TOKENS:
             return None
-        normalized = _normalize_numeric_text(text)
+        normalized = _normalize_numeric_text(text, allow_grouping=is_mass)
         try:
             value = float(normalized)
         except ValueError as exc:
             raise OfflineAdapterError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
         raise OfflineAdapterError(f"Invalid range or non-finite value for field '{field_name}'")
-    if field_name.startswith("mass") or field_name in ("mass_in_running_order_kg", "mass_in_running_order_max_kg"):
+    if is_mass:
         if value != 0.0 and not (100.0 <= value <= 10000.0):
             raise OfflineAdapterError(f"Implausible M1 mass value for field '{field_name}'")
     return round(value, 3)
@@ -265,7 +268,9 @@ def _valid_evidenced_source(record: dict[str, Any]) -> str | None:
     sha = normalize_text(src.get("payload_sha256")).lower()
     if not source_id or not url.startswith("https://") or not _SHA256_RE.match(sha):
         return None
-    return source_id
+    # Independence is bound to the payload digest, not the caller-supplied
+    # source_id label: the same bytes under two labels are one source.
+    return sha
 
 
 def _power_kw(record: dict[str, Any]) -> float | None:

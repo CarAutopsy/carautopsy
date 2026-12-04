@@ -52,6 +52,8 @@ def _map_vca_powertrain(fuel_raw: Any, pow_raw: Any) -> str:
     combined = f"{normalize_text(fuel_raw)} {normalize_text(pow_raw)}".strip().lower()
     if "plug-in" in combined or "phev" in combined:
         return "phev"
+    if fuel_token in _VCA_POWERTRAIN_MAP and _VCA_POWERTRAIN_MAP[fuel_token] == "phev":
+        return "phev"
     # The separate powertrain/fuel columns can each carry the hybrid signal.
     # Check it before a pure fuel token so "Petrol" + "Plug-in Hybrid" is not ICE.
     if "hybrid" in combined:
@@ -98,11 +100,16 @@ def normalize_vca_row(
         except ValueError as exc:
             raise OfflineAdapterError("Invalid VCA model year integer") from exc
 
-    powertrain = _map_vca_powertrain(
-        pick_unique(row, ("Fuel Type", "Fuel", "fuel_type"), "fuel_type"),
-        pick_unique(row, ("Powertrain", "Transmission"), "transmission"),
+    fuel_raw = pick_unique(row, ("Fuel Type", "Fuel", "fuel_type"), "fuel_type")
+    pow_raw = pick_unique(row, ("Powertrain",), "powertrain")
+    trans_raw = pick_unique(row, ("Transmission",), "transmission")
+    powertrain = _map_vca_powertrain(fuel_raw, " ".join(part for part in (pow_raw, trans_raw) if part))
+    explicit_co2 = parse_optional_float(
+        pick_unique(row, ("WLTP CO2", "WLTP CO2 (g/km)"), "co2_wltp_gpkm"),
+        "co2_wltp_gpkm",
     )
-    co2_wltp = parse_optional_float(pick_unique(row, ("WLTP CO2", "CO2", "WLTP CO2 (g/km)"), "co2_wltp_gpkm"), "co2_wltp_gpkm")
+    generic_co2 = parse_optional_float(pick_unique(row, ("CO2",), "co2_gpkm"), "co2_gpkm")
+    co2_wltp = explicit_co2 if explicit_co2 is not None else generic_co2
     fuel_l100 = parse_optional_float(pick_unique(row, ("WLTP Metric Combined", "Metric Combined", "Fuel Combined (l/100km)"), "fuel_l_100km"), "fuel_l_100km")
     elec_wh_km = parse_optional_float(pick_unique(row, ("Wh/km", "Electric energy consumption (Wh/km)"), "electric_wh_km"), "electric_wh_km")
     range_km = parse_optional_float(pick_unique(row, ("Electric range (km)", "WLTP Electric Range (km)"), "wltp_electric_range_km"), "wltp_electric_range_km")
@@ -126,11 +133,7 @@ def normalize_vca_row(
         performance["displacement_cc"] = int(round(engine_cc))
 
     reject_unverified_binding_promotion(verified_binding)
-    has_explicit_wltp = any(
-        k in {str(col).strip().lower() for col in row}
-        for k in ("wltp co2", "wltp co2 (g/km)", "wltp metric combined", "wltp electric range (km)")
-    )
-    measurement_cycle = "WLTP" if has_explicit_wltp else None
+    measurement_cycle = "WLTP" if explicit_co2 is not None else None
 
     is_verified = False
     evidence_class = "SYNTHETIC_FIXTURE_UNVERIFIED"

@@ -58,6 +58,8 @@ def _map_ademe_powertrain(raw: Any) -> str:
     token = normalize_text(raw).lower()
     if token in _FUEL_MAP:
         return _FUEL_MAP[token]
+    if "non rechargeable" in token or "non-rechargeable" in token:
+        return "hev"
     if "rechargeable" in token or "phev" in token or "plug-in" in token:
         return "phev"
     # A hybrid marker wins over a pure fuel/electric token: "Essence hybride"
