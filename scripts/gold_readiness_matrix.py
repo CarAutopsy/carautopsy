@@ -71,7 +71,7 @@ GOLD_SNAPSHOT_ROWS: list[dict[str, Any]] = [
         "powertrain": "ice_diesel",
         "evidence_dates": {"technical_as_of": "2026-11-01", "price_as_of": "2026-11-01"},
         "snapshot_claimed_readiness": {"technical": "READY", "price": "PARTIAL", "tax": "READY"},
-        "blocking_fields": ["Optional raw pre-NoVA net invoice (derived EUR 33,800 base labelled MARKET_ESTIMATE)", "Owner publication promotion gate (#233)"],
+        "blocking_fields": ["Optional raw pre-NoVA net invoice (derived EUR 33,800 base labelled UNSOURCED_DEFAULT (no live source))", "Owner publication promotion gate (#233)"],
         "notes": "4Me CT1B4ZM1 AT PDF + web pricelist snapshot: 110 kW, 1,968 cm3, 139 g/km, 2,160 kg F.1, EUR 43,590 gross.",
     },
     {

@@ -56,7 +56,9 @@ class AutobahnGoldD03TiguanTests(unittest.TestCase):
         fc = self.evidence["field_classifications"]
         self.assertEqual(fc["at.offers[0].list_price_minor"]["classification"], "PRIMARY_VERIFIED")
         self.assertEqual(fc["at.offers[0].price_excl_vat_incl_nova_eur"]["classification"], "PRIMARY_VERIFIED")
-        self.assertEqual(fc["at.offers[0].purchase_price_excl_vat_eur"]["classification"], "MARKET_ESTIMATE")
+        # Derived arithmetic, not an observed price and not stated by any retained live source (#233 F3).
+        self.assertEqual(fc["at.offers[0].purchase_price_excl_vat_eur"]["classification"], "UNSOURCED_DEFAULT")
+        self.assertIsNone(fc["at.offers[0].purchase_price_excl_vat_eur"]["source_id"])
         self.assertEqual(fc["at.offers[0].purchase_price_excl_vat_eur"]["repo_contract"]["price_tier"], "derived")
         self.assertEqual(fc["dimensions.own_weight_kg"]["classification"], "UNKNOWN")
 

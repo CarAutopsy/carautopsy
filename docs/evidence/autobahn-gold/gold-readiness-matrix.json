@@ -161,7 +161,7 @@
       },
       "publication_readiness": "BLOCKED",
       "blocking_fields": [
-        "Optional raw pre-NoVA net invoice (derived EUR 33,800 base labelled MARKET_ESTIMATE)",
+        "Optional raw pre-NoVA net invoice (derived EUR 33,800 base labelled UNSOURCED_DEFAULT (no live source))",
         "Owner publication promotion gate (#233)"
       ],
       "notes": "4Me CT1B4ZM1 AT PDF + web pricelist snapshot: 110 kW, 1,968 cm3, 139 g/km, 2,160 kg F.1, EUR 43,590 gross."
@@ -445,5 +445,5 @@
       "notes": "DE TCO & publication blocked until CoC battery kWh and dated DE Tesla offer arrive."
     }
   ],
-  "manifest_sha256": "716b18880c95f154629c8406bfb2c0fd250f5c7a6dbd8b51af7104b41537774f"
+  "manifest_sha256": "610424c6e64a15f9823dfcc4d6ba937b5769d7044ef25279537a3eda49c5096b"
 }
