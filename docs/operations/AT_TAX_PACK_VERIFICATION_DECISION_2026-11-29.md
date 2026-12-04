@@ -58,12 +58,32 @@ bypass a guard, alter a freshness limit, modify a validator, publish directly to
      `country-packs/AT/sources.yaml`.
 
 3. **§57a inspection interval and cost proxy**
-   - Confirm `intervals_years: [3, 2, 1, 1, 1]`, `grace_period_months: 4`,
-     `average_cost_eur: 35.00`, `reinspection_cost_eur: 15.00` in
-     `country-packs/AT/inspections.yaml`.
-   - Owner-provided document: official ÖAMTC/ARBÖ §57a information with URL,
-     retrieval date, and licence/terms status.
-   - Existing source pointers: `at-oeamtc-57a`, `at-arboe-57a`.
+
+   > **OWNER-DECISION AMENDMENT 2026-12-04.** The owner decided in chat on
+   > 2026-12-04 that this condition accepts the tagged research range of PR #261
+   > instead of the ÖAMTC/ARBÖ evidence originally listed below. The amendment
+   > is recorded here by Claude at the owner's instruction; the original text is
+   > kept below as superseded. It changes no pack file, status, guard or test.
+   - Confirm `intervals_years: [3, 2, 1, 1, 1]` and `grace_period_months: 4` in
+     `country-packs/AT/inspections.yaml` against the retained KFG § 57a text
+     (`docs/evidence/at-tax-pack/owner-supplied/CA-ATTAX-B/KFG-1967-P57a.txt`,
+     source `at-kfg-57a`).
+   - Accept the inspection price as an **unverified research range**, class
+     `UNSOURCED_DEFAULT`, with no source URL: `average_cost_min_eur: 60.30`,
+     `average_cost_eur: 94.00` (the value the engine uses),
+     `average_cost_max_eur: 157.32` (PR #261; Gemini research note,
+     nexus FareGraph/nexus#123, payload sha256
+     `409cf365f3edca2b3d6b353f1724846165be4f35c51e551a4658e4f550e43e75`,
+     Vienna 2026 sample). The range must stay tagged `UNSOURCED_DEFAULT` and must
+     not be labelled verified or market price.
+   - Not covered by this amendment: `reinspection_cost_eur: 15.00` (also
+     `UNSOURCED_DEFAULT`). The owner has not said whether it is accepted the
+     same way; it stays an open owner confirmation.
+   - ~~Superseded: `average_cost_eur: 35.00`; owner-provided official
+     ÖAMTC/ARBÖ §57a information with URL, retrieval date and licence/terms
+     status; source pointers `at-oeamtc-57a`, `at-arboe-57a`.~~ (Those pointers
+     were dropped from the pack in #261.) `reinspection_cost_eur: 15.00` is NOT
+     superseded: its confirmation stays open, as stated above.
 
 4. **Defaults and assumptions**
    - Confirm in `country-packs/AT/defaults.yaml`: horizon 5 years, 15,000 km/y,
