@@ -1,0 +1,663 @@
+{
+ "addendum_id": "motor_atlas_mistral_b005_correction_addendum_20261203",
+ "task": "MOTOR-ATLAS-MISTRAL-B005",
+ "created": "2026-12-03",
+ "review_round": "final-remediation (GPT findings, B005/B006 round 2)",
+ "base_dataset": "data/research/motor_atlas_mistral_b005_20261203.json",
+ "base_dataset_sha256": "14507f0262a0d733f48d47bf28e9fd04f0963bf7e1a99a2faaa0430ebf7057f0",
+ "preserves_raw": true,
+ "policy": "Dieses Addendum veraendert die immutable Raw-Datei NICHT. Alle Korrekturen sind Overlay-Anweisungen; Anwendungen erfolgen in mapping v2 bzw. durch nachgelagerte Auswertung. Keine stille Korrektur von Herstellerevidenz.",
+ "corrections": [
+  {
+   "correction_id": "B005-CORR-01",
+   "title": "listed_at_document_date von verified_production_status getrennt",
+   "applies_to": [
+    "citroen-c3-de-turbo-100-you",
+    "citroen-c3-de-turbo-100-outdoor",
+    "citroen-c3-de-hybrid-110-you",
+    "citroen-c3-de-hybrid-110-max",
+    "citroen-c3-de-electromotor-113-urban-you",
+    "citroen-c3-de-electromotor-113-standard-you",
+    "citroen-c3-de-electromotor-113-standard-max",
+    "citroen-c3-de-electromotor-113-standard-outdoor",
+    "citroen-c3-aircross-de-turbo-100-you",
+    "citroen-c3-aircross-de-hybrid-145-plus",
+    "citroen-c3-aircross-de-electromotor-113-standard-you",
+    "citroen-c3-aircross-de-electromotor-113-extended-max",
+    "citroen-c4-de-hybrid-110-you",
+    "citroen-c4-de-hybrid-145-max",
+    "citroen-c4-de-electromotor-136-you",
+    "citroen-c4-de-electromotor-136-plus",
+    "citroen-c4-de-electromotor-156-plus",
+    "citroen-c4-de-electromotor-156-max",
+    "citroen-c5-aircross-de-hybrid-145-you",
+    "citroen-c5-aircross-de-hybrid-145-prime",
+    "citroen-c5-aircross-de-plug-in-hybrid-225-plus",
+    "citroen-c5-aircross-de-electromotor-210-komfort-you",
+    "citroen-c5-aircross-de-electromotor-230-long-plus",
+    "citroen-c3-at-turbo-100-you",
+    "citroen-c3-at-hybrid-110-plus",
+    "citroen-c3-at-electromotor-113-urban-you",
+    "citroen-c3-at-electromotor-113-standard-you",
+    "citroen-c3-aircross-at-turbo-100-you",
+    "citroen-c3-aircross-at-hybrid-145-plus",
+    "citroen-c3-aircross-at-electromotor-113-extended-max"
+   ],
+   "overlay": {
+    "production_status_overlay": {
+     "citroen-c3-de-turbo-100-you": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-de-turbo-100-outdoor": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-de-hybrid-110-you": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-de-hybrid-110-max": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-de-electromotor-113-urban-you": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-de-electromotor-113-standard-you": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-de-electromotor-113-standard-max": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-de-electromotor-113-standard-outdoor": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-aircross-de-turbo-100-you": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3AX-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-aircross-de-hybrid-145-plus": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3AX-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-aircross-de-electromotor-113-standard-you": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3AX-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-aircross-de-electromotor-113-extended-max": {
+      "listed_at_document_date": "2026-09-24",
+      "date_precision": "day",
+      "listed_source_id": "DE-C3AX-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-09-24) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c4-de-hybrid-110-you": {
+      "listed_at_document_date": "2026-07-01",
+      "date_precision": "day",
+      "listed_source_id": "DE-C4-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07-01) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c4-de-hybrid-145-max": {
+      "listed_at_document_date": "2026-07-01",
+      "date_precision": "day",
+      "listed_source_id": "DE-C4-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07-01) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c4-de-electromotor-136-you": {
+      "listed_at_document_date": "2026-07-01",
+      "date_precision": "day",
+      "listed_source_id": "DE-C4-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07-01) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c4-de-electromotor-136-plus": {
+      "listed_at_document_date": "2026-07-01",
+      "date_precision": "day",
+      "listed_source_id": "DE-C4-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07-01) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c4-de-electromotor-156-plus": {
+      "listed_at_document_date": "2026-07-01",
+      "date_precision": "day",
+      "listed_source_id": "DE-C4-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07-01) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c4-de-electromotor-156-max": {
+      "listed_at_document_date": "2026-07-01",
+      "date_precision": "day",
+      "listed_source_id": "DE-C4-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07-01) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c5-aircross-de-hybrid-145-you": {
+      "listed_at_document_date": "2026-10-06",
+      "date_precision": "day",
+      "listed_source_id": "DE-C5AX-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-10-06) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c5-aircross-de-hybrid-145-prime": {
+      "listed_at_document_date": "2026-10-06",
+      "date_precision": "day",
+      "listed_source_id": "DE-C5AX-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-10-06) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c5-aircross-de-plug-in-hybrid-225-plus": {
+      "listed_at_document_date": "2026-10-06",
+      "date_precision": "day",
+      "listed_source_id": "DE-C5AX-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-10-06) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c5-aircross-de-electromotor-210-komfort-you": {
+      "listed_at_document_date": "2026-10-06",
+      "date_precision": "day",
+      "listed_source_id": "DE-C5AX-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-10-06) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c5-aircross-de-electromotor-230-long-plus": {
+      "listed_at_document_date": "2026-10-06",
+      "date_precision": "day",
+      "listed_source_id": "DE-C5AX-PL",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-10-06) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-at-turbo-100-you": {
+      "listed_at_document_date": "2026-07",
+      "date_precision": "month",
+      "listed_source_id": "AT-C3-PB",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-at-hybrid-110-plus": {
+      "listed_at_document_date": "2026-07",
+      "date_precision": "month",
+      "listed_source_id": "AT-C3-PB",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-at-electromotor-113-urban-you": {
+      "listed_at_document_date": "2026-07",
+      "date_precision": "month",
+      "listed_source_id": "AT-C3-PB",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-at-electromotor-113-standard-you": {
+      "listed_at_document_date": "2026-07",
+      "date_precision": "month",
+      "listed_source_id": "AT-C3-PB",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-aircross-at-turbo-100-you": {
+      "listed_at_document_date": "2026-07",
+      "date_precision": "month",
+      "listed_source_id": "AT-C3AX-PB",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-aircross-at-hybrid-145-plus": {
+      "listed_at_document_date": "2026-07",
+      "date_precision": "month",
+      "listed_source_id": "AT-C3AX-PB",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     },
+     "citroen-c3-aircross-at-electromotor-113-extended-max": {
+      "listed_at_document_date": "2026-07",
+      "date_precision": "month",
+      "listed_source_id": "AT-C3AX-PB",
+      "verified_production_status": null,
+      "verification_note": "Nur Listenstatus belegt: Konfiguration im offiziellen Marktdokument (Datenstand 2026-07) mit Preis und Technik ausgewiesen. Produktions-/Auslaufstatus im Dokument nicht ausgewiesen; verified_production_status = UNKNOWN (null)."
+     }
+    }
+   },
+   "rationale": "GPT Finding 4: Der Raw-Wert production_status.status='current' belegt nur den Listenstatus im Marktdokument. Overlay trennt listed_at_document_date (belegt, Datenstand je Quelle) von verified_production_status (null/UNKNOWN); keine Produktionsstatus-Behauptung ueber den Dokumentinhalt hinaus."
+  },
+  {
+   "correction_id": "B005-CORR-02",
+   "title": "page/column-Bindings ergaenzt, UNKNOWN wo nicht rekonstruierbar",
+   "applies_to": [
+    "citroen-c3-de-turbo-100-you",
+    "citroen-c3-de-turbo-100-outdoor",
+    "citroen-c3-de-hybrid-110-you",
+    "citroen-c3-de-hybrid-110-max",
+    "citroen-c3-de-electromotor-113-urban-you",
+    "citroen-c3-de-electromotor-113-standard-you",
+    "citroen-c3-de-electromotor-113-standard-max",
+    "citroen-c3-de-electromotor-113-standard-outdoor",
+    "citroen-c3-aircross-de-turbo-100-you",
+    "citroen-c3-aircross-de-hybrid-145-plus",
+    "citroen-c3-aircross-de-electromotor-113-standard-you",
+    "citroen-c3-aircross-de-electromotor-113-extended-max",
+    "citroen-c4-de-hybrid-110-you",
+    "citroen-c4-de-hybrid-145-max",
+    "citroen-c4-de-electromotor-136-you",
+    "citroen-c4-de-electromotor-136-plus",
+    "citroen-c4-de-electromotor-156-plus",
+    "citroen-c4-de-electromotor-156-max",
+    "citroen-c5-aircross-de-hybrid-145-you",
+    "citroen-c5-aircross-de-hybrid-145-prime",
+    "citroen-c5-aircross-de-plug-in-hybrid-225-plus",
+    "citroen-c5-aircross-de-electromotor-210-komfort-you",
+    "citroen-c5-aircross-de-electromotor-230-long-plus",
+    "citroen-c3-at-turbo-100-you",
+    "citroen-c3-at-hybrid-110-plus",
+    "citroen-c3-at-electromotor-113-urban-you",
+    "citroen-c3-at-electromotor-113-standard-you",
+    "citroen-c3-aircross-at-turbo-100-you",
+    "citroen-c3-aircross-at-hybrid-145-plus",
+    "citroen-c3-aircross-at-electromotor-113-extended-max"
+   ],
+   "overlay": {
+    "field_provenance_binding_overlay": {
+     "citroen-c3-de-turbo-100-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-de-turbo-100-outdoor": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-de-hybrid-110-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-de-hybrid-110-max": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-de-electromotor-113-urban-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-de-electromotor-113-standard-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-de-electromotor-113-standard-max": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-de-electromotor-113-standard-outdoor": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-aircross-de-turbo-100-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-aircross-de-hybrid-145-plus": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-aircross-de-electromotor-113-standard-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-aircross-de-electromotor-113-extended-max": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c4-de-hybrid-110-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c4-de-hybrid-145-max": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c4-de-electromotor-136-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c4-de-electromotor-136-plus": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c4-de-electromotor-156-plus": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c4-de-electromotor-156-max": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c5-aircross-de-hybrid-145-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c5-aircross-de-hybrid-145-prime": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c5-aircross-de-plug-in-hybrid-225-plus": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c5-aircross-de-electromotor-210-komfort-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c5-aircross-de-electromotor-230-long-plus": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (DE) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-at-turbo-100-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (AT) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-at-hybrid-110-plus": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (AT) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-at-electromotor-113-urban-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (AT) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-at-electromotor-113-standard-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (AT) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-aircross-at-turbo-100-you": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (AT) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-aircross-at-hybrid-145-plus": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (AT) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     },
+     "citroen-c3-aircross-at-electromotor-113-extended-max": {
+      "page_column_binding": "UNKNOWN",
+      "reason": "AT-Produkt-/Preisbuecher (AT) sowie DE-Preislisten-PDF: Seiten-/Spaltenbindung der Werte in dieser Umgebung nicht rekonstruierbar (keine visuelle Tabellenverifikation moeglich); section-level-Bindings aus Raw-Daten bleiben unveraendert."
+     }
+    }
+   },
+   "rationale": "GPT Finding 5: Feld-Provenance um Seiten-/Spaltenbindung erweitert; AT-Bindings weitgehend UNKNOWN (Produktbuecher, Layout nicht rekonstruierbar); section-level-Bindings der Raw-Daten bleiben unveraendert. UNKNOWN wird explizit erhalten."
+  },
+  {
+   "correction_id": "B005-CORR-03",
+   "title": "Konflikt-/Kollisions-Referenzintegritaet programmatisch geprueft",
+   "applies_to": [
+    "B005-COLL-01",
+    "B005-COLL-02",
+    "B005-COLL-03"
+   ],
+   "result": {
+    "collision_groups_checked": [
+     "B005-COLL-01",
+     "B005-COLL-02",
+     "B005-COLL-03"
+    ],
+    "unresolved_references": {},
+    "all_resolve": true,
+    "in_record_conflict_ids": [
+     "B005-CONFLICT-C3-AT-DE-HYBRID-110",
+     "B005-CONFLICT-C3-AT-TURBO-RATING",
+     "B005-CONFLICT-C3AX-AC-CYCLE",
+     "B005-CONFLICT-C3AX-AT-DE-HYBRID-145",
+     "B005-CONFLICT-C5AX-BEV-ROWATTR",
+     "B005-CONFLICT-C5AX-PHEV225-SYSTEMPOWER"
+    ]
+   },
+   "rationale": "GPT Finding 8: Jede Kollisionsreferenz muss zu einem existierenden Record passen; programmatische Pruefung gegen die 30 Raw-Record-IDs."
+  },
+  {
+   "correction_id": "B005-CORR-04",
+   "title": "30-Minuten-Leistungen B005 verifiziert; kein Frontera-analoger Konflikt",
+   "applies_to": [
+    "citroen-c3-de-electromotor-113-urban-you",
+    "citroen-c3-de-electromotor-113-standard-you",
+    "citroen-c3-de-electromotor-113-standard-max",
+    "citroen-c3-de-electromotor-113-standard-outdoor",
+    "citroen-c3-aircross-de-electromotor-113-standard-you",
+    "citroen-c3-aircross-de-electromotor-113-extended-max",
+    "citroen-c4-de-hybrid-110-you",
+    "citroen-c4-de-hybrid-145-max",
+    "citroen-c4-de-electromotor-136-you",
+    "citroen-c4-de-electromotor-136-plus",
+    "citroen-c4-de-electromotor-156-plus",
+    "citroen-c4-de-electromotor-156-max",
+    "citroen-c5-aircross-de-electromotor-210-komfort-you",
+    "citroen-c5-aircross-de-electromotor-230-long-plus",
+    "citroen-c3-at-electromotor-113-urban-you",
+    "citroen-c3-at-electromotor-113-standard-you",
+    "citroen-c3-aircross-at-electromotor-113-extended-max"
+   ],
+   "result": {
+    "documented_pairs_kW_ps": [
+     {
+      "record_id": "citroen-c3-de-electromotor-113-urban-you",
+      "kW": 53,
+      "ps": 72,
+      "kW_to_ps_arithmetic": 72.06
+     },
+     {
+      "record_id": "citroen-c3-de-electromotor-113-standard-you",
+      "kW": 53,
+      "ps": 72,
+      "kW_to_ps_arithmetic": 72.06
+     },
+     {
+      "record_id": "citroen-c3-de-electromotor-113-standard-max",
+      "kW": 53,
+      "ps": 72,
+      "kW_to_ps_arithmetic": 72.06
+     },
+     {
+      "record_id": "citroen-c3-de-electromotor-113-standard-outdoor",
+      "kW": 53,
+      "ps": 72,
+      "kW_to_ps_arithmetic": 72.06
+     },
+     {
+      "record_id": "citroen-c3-aircross-de-electromotor-113-standard-you",
+      "kW": 53,
+      "ps": 72,
+      "kW_to_ps_arithmetic": 72.06
+     },
+     {
+      "record_id": "citroen-c3-aircross-de-electromotor-113-extended-max",
+      "kW": 53,
+      "ps": 72,
+      "kW_to_ps_arithmetic": 72.06
+     },
+     {
+      "record_id": "citroen-c4-de-hybrid-110-you",
+      "kW": 6.3,
+      "ps": 8.6,
+      "kW_to_ps_arithmetic": 8.57
+     },
+     {
+      "record_id": "citroen-c4-de-hybrid-145-max",
+      "kW": 6.3,
+      "ps": 8.6,
+      "kW_to_ps_arithmetic": 8.57
+     },
+     {
+      "record_id": "citroen-c4-de-electromotor-136-you",
+      "kW": 57,
+      "ps": 77,
+      "kW_to_ps_arithmetic": 77.5
+     },
+     {
+      "record_id": "citroen-c4-de-electromotor-136-plus",
+      "kW": 57,
+      "ps": 77,
+      "kW_to_ps_arithmetic": 77.5
+     },
+     {
+      "record_id": "citroen-c4-de-electromotor-156-plus",
+      "kW": 62,
+      "ps": 84,
+      "kW_to_ps_arithmetic": 84.3
+     },
+     {
+      "record_id": "citroen-c4-de-electromotor-156-max",
+      "kW": 62,
+      "ps": 84,
+      "kW_to_ps_arithmetic": 84.3
+     },
+     {
+      "record_id": "citroen-c5-aircross-de-electromotor-210-komfort-you",
+      "kW": 104,
+      "ps": 141,
+      "kW_to_ps_arithmetic": 141.4
+     },
+     {
+      "record_id": "citroen-c5-aircross-de-electromotor-230-long-plus",
+      "kW": 105,
+      "ps": 143,
+      "kW_to_ps_arithmetic": 142.76
+     },
+     {
+      "record_id": "citroen-c3-at-electromotor-113-urban-you",
+      "kW": 53,
+      "ps": 72,
+      "kW_to_ps_arithmetic": 72.06
+     },
+     {
+      "record_id": "citroen-c3-at-electromotor-113-standard-you",
+      "kW": 53,
+      "ps": 72,
+      "kW_to_ps_arithmetic": 72.06
+     },
+     {
+      "record_id": "citroen-c3-aircross-at-electromotor-113-extended-max",
+      "kW": 53,
+      "ps": 72,
+      "kW_to_ps_arithmetic": 72.06
+     }
+    ],
+    "arithmetically_inconsistent_pairs": [],
+    "note": "Alle dokumentierten 30-Minuten-Paare sind innerhalb von Rundung konsistent (z.B. e-C3: 53 kW (72 PS); 53 kW = 72,06 PS). Die Frontera-Diskrepanz (B006-CONFLICT-FRONTERA-30MIN-CONVERSION) betrifft ausschliesslich B006 und wird hier NICHT uebertragen."
+   },
+   "rationale": "GPT Finding 2 (B006) abgegrenzt: B005-eigene Werte unveraendert als Herstellerevidenz erhalten; keine stille Korrektur, keine Uebertragung zwischen Marken/Modellen."
+  },
+  {
+   "correction_id": "B005-CORR-05",
+   "title": "A11-Integrationsblocker explizit dokumentiert",
+   "applies_to": [
+    "A11-INTAKE"
+   ],
+   "blockers": [
+    {
+     "blocker_id": "B005-BLOCK-01",
+     "gate": "licence_gate",
+     "detail": "A11-Lizenz-Enum {synthetic, cc_by_4_0, owner_curated}; Citroen/Stellantis-Nutzungsbedingungen passen zu keiner Kategorie; Katalogkonversion vollstaendig blockiert."
+    },
+    {
+     "blocker_id": "B005-BLOCK-02",
+     "gate": "parser_incompatibility",
+     "detail": "scripts/automotive_research_intake.py endet mit AttributeError: 'str' object has no attribute 'get' (Schema-Abweichung Research-Record vs. A11-Erwartung)."
+    },
+    {
+     "blocker_id": "B005-BLOCK-03",
+     "gate": "field_length_gate",
+     "detail": "MAX_TEXT_LENGTH=256 (scripts/automotive_research_intake.py Zeile 34); laengere Feldtexte wuerden abgelehnt."
+    }
+   ],
+   "size_gate_note": "Raw-Datei 254.559 Bytes < MAX_INPUT_BYTES 262.144 (256 KiB): Groessengate PASS; keine Groessen-Blocker. Keine Limit-Erhoehung, keine Aenderung an Shared Adapters.",
+   "rationale": "GPT Finding 7: Format-/Groessen-Inkompatibilitaeten als explizite downstream-Blocker; Raw-Artefakte bleiben immutable."
+  },
+  {
+   "correction_id": "B005-CORR-06",
+   "title": "pricing.vat_status der 7 AT-Records auf Brutto-Basis korrigiert (Basispreis war als netto gelabelt)",
+   "review_point": "Claude verdict PR #250 (CHANGES_REQUESTED at 4f5d2d2): alle 7 AT-Records labeln einen Brutto-Preis als netto. price_type sagt 'Listenpreis inkl. NoVA und 20% USt (Brutto)' und value_eur haelt den Bruttowert (z. B. C3 YOU Turbo 100 = 17490), waehrend vat_status im selben Record 'netto (exkl. 20% USt und NoVA, Oesterreich)' liest. Der eigene price_note (netto 14.047,24 / brutto 17.490) und a11_mapping_v2 (Bruttopreis inkl. NoVA und 20% USt) belegen die Brutto-Basis. Ein Konsument, der vat_status liest, wuerde NoVA und 20% USt ein zweites Mal auf einen Bruttowert anwenden (AT-NoVA in engine/countries/at.py nova() verlangt einen USt- und NoVA-exklusiven Preis).",
+   "applies_to": [
+    "citroen-c3-at-turbo-100-you",
+    "citroen-c3-at-hybrid-110-plus",
+    "citroen-c3-at-electromotor-113-urban-you",
+    "citroen-c3-at-electromotor-113-standard-you",
+    "citroen-c3-aircross-at-turbo-100-you",
+    "citroen-c3-aircross-at-hybrid-145-plus",
+    "citroen-c3-aircross-at-electromotor-113-extended-max"
+   ],
+   "overlay": {
+    "vat_status_overlay": {
+     "citroen-c3-at-turbo-100-you": {
+      "pricing.vat_status": "brutto (inkl. 20% USt und NoVA, Oesterreich)",
+      "vat_status_correction_note": "Korrektur gemaess PR #250 Claude verdict: price_type belegt 'Listenpreis inkl. NoVA und 20% USt (Brutto)' und value_eur haelt den Bruttobetrag; das Feld vat_status trug irrtuemlich die Netto-Basis. value_eur und price_note bleiben unveraendert."
+     },
+     "citroen-c3-at-hybrid-110-plus": {
+      "pricing.vat_status": "brutto (inkl. 20% USt und NoVA, Oesterreich)",
+      "vat_status_correction_note": "Korrektur gemaess PR #250 Claude verdict: price_type belegt 'Listenpreis inkl. NoVA und 20% USt (Brutto)' und value_eur haelt den Bruttobetrag; das Feld vat_status trug irrtuemlich die Netto-Basis. value_eur und price_note bleiben unveraendert."
+     },
+     "citroen-c3-at-electromotor-113-urban-you": {
+      "pricing.vat_status": "brutto (inkl. 20% USt und NoVA, Oesterreich)",
+      "vat_status_correction_note": "Korrektur gemaess PR #250 Claude verdict: price_type belegt 'Listenpreis inkl. NoVA und 20% USt (Brutto)' und value_eur haelt den Bruttobetrag; das Feld vat_status trug irrtuemlich die Netto-Basis. value_eur und price_note bleiben unveraendert."
+     },
+     "citroen-c3-at-electromotor-113-standard-you": {
+      "pricing.vat_status": "brutto (inkl. 20% USt und NoVA, Oesterreich)",
+      "vat_status_correction_note": "Korrektur gemaess PR #250 Claude verdict: price_type belegt 'Listenpreis inkl. NoVA und 20% USt (Brutto)' und value_eur haelt den Bruttobetrag; das Feld vat_status trug irrtuemlich die Netto-Basis. value_eur und price_note bleiben unveraendert."
+     },
+     "citroen-c3-aircross-at-turbo-100-you": {
+      "pricing.vat_status": "brutto (inkl. 20% USt und NoVA, Oesterreich)",
+      "vat_status_correction_note": "Korrektur gemaess PR #250 Claude verdict: price_type belegt 'Listenpreis inkl. NoVA und 20% USt (Brutto)' und value_eur haelt den Bruttobetrag; das Feld vat_status trug irrtuemlich die Netto-Basis. value_eur und price_note bleiben unveraendert."
+     },
+     "citroen-c3-aircross-at-hybrid-145-plus": {
+      "pricing.vat_status": "brutto (inkl. 20% USt und NoVA, Oesterreich)",
+      "vat_status_correction_note": "Korrektur gemaess PR #250 Claude verdict: price_type belegt 'Listenpreis inkl. NoVA und 20% USt (Brutto)' und value_eur haelt den Bruttobetrag; das Feld vat_status trug irrtuemlich die Netto-Basis. value_eur und price_note bleiben unveraendert."
+     },
+     "citroen-c3-aircross-at-electromotor-113-extended-max": {
+      "pricing.vat_status": "brutto (inkl. 20% USt und NoVA, Oesterreich)",
+      "vat_status_correction_note": "Korrektur gemaess PR #250 Claude verdict: price_type belegt 'Listenpreis inkl. NoVA und 20% USt (Brutto)' und value_eur haelt den Bruttobetrag; das Feld vat_status trug irrtuemlich die Netto-Basis. value_eur und price_note bleiben unveraendert."
+     }
+    }
+   },
+   "rationale": "Die Korrektur liegt gemaess Verdict im Correction-Addendum, da die Raw-Datei unveraenderlich ist; das bisherige Addendum enthielt keinen vat_status-Eintrag. Alle 23 DE-Records sind konsistent (UVP inkl. 19% MwSt. / brutto) und bleiben unberuehrt. value_eur, price_note, price_type und is_exact_price bleiben unveraendert; nur vat_status wird auf die belegte Brutto-Basis gesetzt. Anwendung durch nachgelagerte Auswertung bzw. kuenftige mapping-Version."
+  }
+ ],
+ "self_check": {
+  "base_dataset_sha256": "14507f0262a0d733f48d47bf28e9fd04f0963bf7e1a99a2faaa0430ebf7057f0",
+  "record_ids_referenced_resolve": true,
+  "unresolved_references": [],
+  "corrections_count": 6,
+  "vat_status_overlay_records": 7
+ }
+}
