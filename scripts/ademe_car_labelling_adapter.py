@@ -117,7 +117,7 @@ def normalize_ademe_row(
     )
     # A generic CO2 column is not relabelled as WLTP merely because the row has
     # an unrelated WLTP column (e.g. WLTP fuel consumption).
-    co2_wltp = explicit_co2 if explicit_co2 is not None else generic_co2
+    co2_wltp = explicit_co2
     fuel_l100 = parse_optional_float(pick_unique(row, ("conso_mixte_l_100km", "conso_wltp_l_100km", "fuel_l_100km"), "fuel_l_100km"), "fuel_l_100km")
     elec_wh_km = parse_optional_float(pick_unique(row, ("conso_elec_wh_km", "electric_wh_km"), "electric_wh_km"), "electric_wh_km")
     elec_range_km = parse_optional_float(pick_unique(row, ("autonomie_elec_km", "wltp_electric_range_km"), "wltp_electric_range_km"), "wltp_electric_range_km")
@@ -180,7 +180,7 @@ def normalize_ademe_row(
         },
         "dimensions": dimensions,
         "performance": performance,
-        "emissions": {"co2_wltp_gpkm": co2_wltp},
+        "emissions": {"co2_wltp_gpkm": co2_wltp, "co2_gpkm": generic_co2},
         "energy": {
             "fuel_consumption_l_per_100km": fuel_l100,
             "electric_consumption_wh_per_km": elec_wh_km,

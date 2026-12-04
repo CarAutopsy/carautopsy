@@ -394,7 +394,8 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
             row_index=1,
             payload_sha256="a" * 64,
         )
-        self.assertEqual(rec["emissions"]["co2_wltp_gpkm"], 120.0)
+        self.assertIsNone(rec["emissions"]["co2_wltp_gpkm"])
+        self.assertEqual(rec["emissions"]["co2_gpkm"], 120.0)
         self.assertIsNone(rec["measurement_cycle"])
 
         vca_rec = vca.normalize_vca_row(
@@ -408,16 +409,62 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
             row_index=1,
             payload_sha256="a" * 64,
         )
-        self.assertEqual(vca_rec["emissions"]["co2_wltp_gpkm"], 120.0)
+        self.assertIsNone(vca_rec["emissions"]["co2_wltp_gpkm"])
+        self.assertEqual(vca_rec["emissions"]["co2_gpkm"], 120.0)
         self.assertIsNone(vca_rec["measurement_cycle"])
 
     def test_same_payload_under_two_source_ids_is_not_independent(self) -> None:
         raw = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv")["records"][0]
         first = _mark_verified_for_unit_test(raw, source_id="same-payload-a", payload_sha="c" * 64)
         second = _mark_verified_for_unit_test(raw, source_id="same-payload-b", payload_sha="c" * 64)
+        second["provenance"]["sources"][0]["url"] = first["provenance"]["sources"][0]["url"]
         with patch.dict(xcheck.catalog_quality.GATES, {"VERIFIED_RETRIEVAL_AVAILABLE": True}):
             report = xcheck.reconcile_multi_source_candidates([[first, second]])
         self.assertEqual(report["comparisons"][0]["verdict"], "MISSING_CORROBORATION")
+
+    def test_invalid_sources_values_and_power_precision_are_not_corroborated(self) -> None:
+        raw = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv")["records"][0]
+        with patch.dict(xcheck.catalog_quality.GATES, {"VERIFIED_RETRIEVAL_AVAILABLE": True}):
+            first = _mark_verified_for_unit_test(raw, source_id="invalid-a")
+            second = _mark_verified_for_unit_test(raw, source_id="invalid-b")
+            first["provenance"]["sources"][0]["url"] = "https://"
+            self.assertEqual(
+                xcheck.reconcile_multi_source_candidates([[first], [second]])["comparisons"][0]["verdict"],
+                "UNVERIFIED_SOURCE_PROVENANCE",
+            )
+
+            bool_co2_a = _mark_verified_for_unit_test(raw, source_id="bool-a")
+            bool_co2_b = _mark_verified_for_unit_test(raw, source_id="bool-b")
+            bool_co2_a["emissions"] = {"co2_wltp_gpkm": True}
+            bool_co2_b["emissions"] = {"co2_wltp_gpkm": True}
+            bool_report = xcheck.reconcile_multi_source_candidates([[bool_co2_a], [bool_co2_b]])
+            self.assertEqual(
+                bool_report["comparisons"][0]["field_results"]["co2_wltp_gpkm"]["status"],
+                "MISSING_CORROBORATION",
+            )
+
+            negative_mass_a = _mark_verified_for_unit_test(raw, source_id="mass-a")
+            negative_mass_b = _mark_verified_for_unit_test(raw, source_id="mass-b")
+            negative_mass_a["dimensions"] = {"mass_in_running_order_kg": -100}
+            negative_mass_b["dimensions"] = {"mass_in_running_order_kg": -100}
+            mass_report = xcheck.reconcile_multi_source_candidates([[negative_mass_a], [negative_mass_b]])
+            self.assertEqual(
+                mass_report["comparisons"][0]["field_results"]["mass_in_running_order_kg"]["status"],
+                "MISSING_CORROBORATION",
+            )
+
+            power_a = _mark_verified_for_unit_test(raw, source_id="power-a")
+            power_b = _mark_verified_for_unit_test(raw, source_id="power-b")
+            power_a["performance"] = {"power_w": 110001}
+            power_b["performance"] = {"power_w": 110004}
+            power_a["emissions"] = {}
+            power_b["emissions"] = {}
+            power_a["dimensions"] = {}
+            power_b["dimensions"] = {}
+            power_report = xcheck.reconcile_multi_source_candidates(
+                [[power_a], [power_b]], power_tolerance_kw=0.0
+            )
+            self.assertEqual(power_report["comparisons"][0]["verdict"], "POWER_MISMATCH")
 
 
 if __name__ == "__main__":

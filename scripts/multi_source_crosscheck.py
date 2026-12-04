@@ -29,6 +29,7 @@ import re
 import stat
 import sys
 from typing import Any
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -187,6 +188,32 @@ def _normalize_numeric_text(text: str, *, allow_grouping: bool) -> str:
     return normalized
 
 
+def _mass_text_to_float(text: str) -> float:
+    normalized = re.sub(r"[\s\u00a0]", "", text)
+    if "," in normalized and "." in normalized:
+        decimal = "," if normalized.rfind(",") > normalized.rfind(".") else "."
+        grouping = "." if decimal == "," else ","
+        integer_part, fraction = normalized.rsplit(decimal, 1)
+        if (
+            not re.fullmatch(r"\d{1,3}(?:" + re.escape(grouping) + r"\d{3})+", integer_part)
+            or not fraction.isdigit()
+        ):
+            raise ValueError("Malformed grouped mass")
+        return float(integer_part.replace(grouping, "") + "." + fraction)
+    if ("," in normalized) ^ ("." in normalized):
+        separator = "," if "," in normalized else "."
+        if re.fullmatch(r"\d{1,3}(?:" + re.escape(separator) + r"\d{3})+", normalized):
+            grouped = float(normalized.replace(separator, ""))
+            decimal = float(normalized.replace(separator, "."))
+            if 100.0 <= grouped <= 10000.0:
+                return grouped
+            if 100.0 <= decimal <= 10000.0:
+                return decimal
+            return grouped
+        return float(normalized.replace(",", "."))
+    return float(normalized)
+
+
 def parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool = True) -> float | None:
     if raw is None or isinstance(raw, bool):
         return None
@@ -197,9 +224,11 @@ def parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool = True) 
         text = normalize_text(raw)
         if text.lower() in NULL_TOKENS:
             return None
-        normalized = _normalize_numeric_text(text, allow_grouping=is_mass)
         try:
-            value = float(normalized)
+            if is_mass:
+                value = _mass_text_to_float(text)
+            else:
+                value = float(_normalize_numeric_text(text, allow_grouping=False))
         except ValueError as exc:
             raise OfflineAdapterError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
@@ -266,17 +295,18 @@ def _valid_evidenced_source(record: dict[str, Any]) -> str | None:
     source_id = normalize_text(src.get("source_id"))
     url = normalize_text(src.get("url") or src.get("source_url"))
     sha = normalize_text(src.get("payload_sha256")).lower()
-    if not source_id or not url.startswith("https://") or not _SHA256_RE.match(sha):
+    parsed = urlsplit(url)
+    if not source_id or parsed.scheme != "https" or not parsed.hostname or not _SHA256_RE.match(sha):
         return None
-    # Independence is bound to the payload digest, not the caller-supplied
-    # source_id label: the same bytes under two labels are one source.
-    return sha
+    # Independence is bound to the evidence location, not the caller-supplied
+    # source_id label: a renamed copy at the same URL is not a second source.
+    return url
 
 
 def _power_kw(record: dict[str, Any]) -> float | None:
     perf = record.get("performance") or {}
     pw = perf.get("power_w") or perf.get("combustion_engine_power_w")
-    if pw is None:
+    if pw is None or isinstance(pw, bool):
         return None
     try:
         val = float(pw)
@@ -284,7 +314,7 @@ def _power_kw(record: dict[str, Any]) -> float | None:
         return None
     if not math.isfinite(val) or val < 0:
         return None
-    return round(val / 1000.0, 2)
+    return val / 1000.0
 
 
 def _group_identity(record: dict[str, Any]) -> tuple[str, str | None]:
@@ -391,13 +421,13 @@ def _evaluate_group(
     for rec in records:
         src_id = _valid_evidenced_source(rec) or ""
         co2 = (rec.get("emissions") or {}).get("co2_wltp_gpkm")
-        if isinstance(co2, (int, float)) and math.isfinite(float(co2)):
+        if isinstance(co2, (int, float)) and not isinstance(co2, bool) and math.isfinite(float(co2)) and float(co2) >= 0.0:
             field_collectors["co2_wltp_gpkm"].setdefault(src_id, []).append(float(co2))
         pw = _power_kw(rec)
         if pw is not None:
             field_collectors["power_kw"].setdefault(src_id, []).append(pw)
         mro = (rec.get("dimensions") or {}).get("mass_in_running_order_kg")
-        if isinstance(mro, (int, float)) and math.isfinite(float(mro)):
+        if isinstance(mro, (int, float)) and not isinstance(mro, bool) and math.isfinite(float(mro)) and float(mro) >= 0.0:
             field_collectors["mass_in_running_order_kg"].setdefault(src_id, []).append(float(mro))
 
     specs = (
