@@ -11,7 +11,8 @@ registration date up to 3,500 kg permissible total weight. Refused: hybrids
 (engine type not in the record), earlier ICE cohorts, fractional CO2 values,
 missing displacement, other classes.
 """
-from datetime import date
+import calendar
+from datetime import date, timedelta
 import math
 
 from engine import provenance as prov
@@ -67,9 +68,10 @@ def validate_config(d, i):
             raise ValueError(f"Germany TCO config must be greater than zero: {path}")
     if not float(d["horizon_years_default"]).is_integer():
         raise ValueError("Germany TCO config must be a whole number of years: horizon_years_default")
-    cost = (i.get("defaults") or {}).get("average_cost_eur")
-    if not isinstance(cost, (int, float)) or isinstance(cost, bool) or cost < 0:
-        raise ValueError("Invalid or missing Germany inspection config: defaults.average_cost_eur")
+    for field in ("average_cost_eur", "reinspection_cost_eur"):
+        cost = (i.get("defaults") or {}).get(field)
+        if not isinstance(cost, (int, float)) or isinstance(cost, bool) or not math.isfinite(cost) or cost < 0:
+            raise ValueError(f"Invalid or missing Germany inspection config: defaults.{field}")
     intervals = (i.get("rules") or {}).get("intervals_months")
     if (not isinstance(intervals, list) or not intervals
             or any(isinstance(n, bool) or not isinstance(n, int) or n <= 0 for n in intervals)):
@@ -93,8 +95,12 @@ def _floor_euro(amount):
     return float(math.floor(round(amount, 6)))
 
 
-def ice_annual_tax(v, t):
-    """§ 9 Abs. 1 Nr. 2 lit. c: Pkw with piston engine, first registered from 2021-01-01."""
+def ice_annual_tax(v, t, exact=False):
+    """§ 9 Abs. 1 Nr. 2 lit. c: Pkw with piston engine, first registered from 2021-01-01.
+
+    Returns the Abs. 5 payable annual amount; ``exact=True`` returns the unrounded
+    Jahressteuer that § 11 Abs. 4 prorates.
+    """
     _require_m1(v)
     pt = _required(v, "identity.powertrain")
     spec = _rules(t)["pkw_from_2021"]
@@ -125,11 +131,14 @@ def ice_annual_tax(v, t):
         if upper is None or co2 <= upper:
             break
         lower = float(upper)
-    return _floor_euro(tax)
+    return tax if exact else _floor_euro(tax)
 
 
-def electric_annual_tax(v, t):
-    """§ 9 Abs. 1 Nr. 3 with the 50 % reduction of Abs. 2, before any § 3d exemption."""
+def electric_annual_tax(v, t, exact=False):
+    """§ 9 Abs. 1 Nr. 3 with the 50 % reduction of Abs. 2, before any § 3d exemption.
+
+    ``exact=True`` returns the unrounded Jahressteuer (see ``ice_annual_tax``).
+    """
     _require_m1(v)
     spec = _rules(t)["electric_weight"]
     weight = _required_number(v, "dimensions.max_permissible_mass_kg")
@@ -142,7 +151,7 @@ def electric_annual_tax(v, t):
         tier = next(tr for tr in spec["tiers"] if lower < tr["up_to_kg"])
         tax += float(tier["rate_eur_per_unit"])
     tax *= 1 - float(spec["reduction_percent"]) / 100
-    return _floor_euro(tax)
+    return tax if exact else _floor_euro(tax)
 
 
 def exemption_end(v, t):
@@ -155,28 +164,44 @@ def exemption_end(v, t):
     return min(s.anniversary(first, int(spec["years"])), date(latest.year + 1, 1, 1))
 
 
-def annual_tax(v, t):
+def annual_tax(v, t, exact=False):
     pt = _required(v, "identity.powertrain")
-    return electric_annual_tax(v, t) if pt == "bev" else ice_annual_tax(v, t)
+    return electric_annual_tax(v, t, exact) if pt == "bev" else ice_annual_tax(v, t, exact)
+
+
+def _spans_leap_year(first, end):
+    """True when a day of ``[first, end)`` falls in a leap year (§ 11 Abs. 4 Satz 2)."""
+    return any(calendar.isleap(year) for year in range(first.year, (end - timedelta(days=1)).year + 1))
 
 
 def tax_for_period(v, t, start, end):
-    """Annual tax pro rata over ``[start, end)``, excluding § 3d exemption days.
+    """Motor tax payable over ``[start, end)``, excluding § 3d exemption days.
 
-    Each anniversary year of the period is charged in proportion to its taxed
-    days; a fully taxed year costs exactly the annual amount (modelling
-    convention; § 11 payment periods are not modelled).
+    The period is split into anniversary years (§ 11 Abs. 1: the tax is paid for one
+    year). A fully taxed anniversary year costs the annual amount rounded down to whole
+    euros (Abs. 5). A shorter taxed span is a period "nach Tagen berechnet" (Abs. 4):
+    each day is 1/365 of the unrounded Jahressteuer, or 1/366 when any day of the span
+    falls in a leap year (Abs. 4 Satz 2), and the payable amount is rounded down to whole
+    euros (Abs. 5). The end day is not counted (half-open interval, § 9 Abs. 5). Each
+    span is rounded on its own, as a separate payment would be. Splitting a long
+    horizon into anniversary-year payments is a modelling convention; the amount for
+    each span follows the statute.
     """
     annual = annual_tax(v, t)
+    exact = annual_tax(v, t, exact=True)
     exempt_until = exemption_end(v, t) if _required(v, "identity.powertrain") == "bev" else None
     total, year_start, k = 0.0, start, 0
     while year_start < end:
         k += 1
         year_end = min(s.anniversary(start, k), end)
-        full_year = (s.anniversary(start, k) - year_start).days
         taxed_from = max(year_start, exempt_until) if exempt_until else year_start
         taxed_days = max(0, (year_end - taxed_from).days)
-        total += annual * taxed_days / full_year
+        if taxed_days:
+            if taxed_from == s.anniversary(start, k - 1) and year_end == s.anniversary(start, k):
+                total += annual
+            else:
+                days_in_year = 366 if _spans_leap_year(taxed_from, year_end) else 365
+                total += _floor_euro(exact * taxed_days / days_in_year)
         year_start = year_end
     return round(total, 2)
 

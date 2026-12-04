@@ -36,5 +36,5 @@
 - A started 200 kg unit straddling a tier boundary (only 3,400–3,600 kg vs the 3,500 kg cap): assigned by its lower bound ("über 3 000 kg"). Reading.
 - Hybrid Pkw: the vehicle record does not state the engine's ignition type; refused.
 - ICE Pkw first registered 2009-07-01 to 2020-12-31 (§ 9 Abs. 1 Nr. 2 lit. b): text retained but not implemented; refused.
-- Pro-rata within a year (§ 11 payment periods, daily tax on deregistration) is modelled by taxed days per anniversary year.
+- Pro-rata within a year follows § 11 Abs. 4 and 5: per day 1/365 of the unrounded Jahressteuer (1/366 if any day of the span falls in a leap year), end day not counted (§ 9 Abs. 5), payable amount rounded down to whole euros; a full anniversary year is the annual amount floored. Splitting a longer horizon into anniversary-year payments is a modelling convention; seasonal plates (§ 11 Abs. 4 Nr. 3) and Abs. 2 surcharges are not modelled.
 - The pages show no "Stand" line in the extracted body; the HTML is retained for later comparison.
