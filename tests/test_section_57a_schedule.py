@@ -236,3 +236,76 @@ class ProvenanceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Codex222RegressionTests(unittest.TestCase):
+    """Regressions for the Codex CHANGES_REQUESTED findings at 8c6f52c on #222."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def vehicle(self):
+        return EngineScheduleTests.vehicle(self, "bev", first="2026-06-17")
+
+    def calc(self, i=None, d=None, **kw):
+        return calculate_tco(self.vehicle(), self.t, d or self.d, i or self.i, allow_draft=True, **kw)
+
+    def test_f1_statutory_intervals_must_match_section_57a_m1(self):
+        for bad in ([1], [3], [3, 2], [2, 2, 1], [3, 2, 2], [3, 2, 1, 2]):
+            i = copy.deepcopy(self.i)
+            i["rules"]["intervals_years"] = bad
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "contradict KFG"):
+                validate_config(self.d, i)
+            with self.subTest(bad=bad, direct=True), self.assertRaisesRegex(ValueError, "contradict KFG"):
+                self.calc(i=i)
+        i = copy.deepcopy(self.i)
+        i["rules"]["intervals_years"] = [3, 2, 1]
+        validate_config(self.d, i)
+        r = self.calc(i=i)
+        self.assertEqual(r["inspection_due_dates"], ["2029-06-17"])
+
+    def test_f2_direct_calculation_validates_provenance(self):
+        for field in ("source_id", "observed"):
+            i = copy.deepcopy(self.i)
+            i["provenance"]["defaults.average_cost_eur"][field] = None
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.calc(i=i)
+        i = copy.deepcopy(self.i)
+        i["provenance"]["defaults.average_cost_eur"]["verified"] = True
+        with self.assertRaisesRegex(ValueError, "self-declare"):
+            self.calc(i=i)
+
+    def test_f3_id_only_source_cannot_promote_price_to_statutory(self):
+        i = copy.deepcopy(self.i)
+        i["sources"].append({"id": "placeholder"})
+        i["provenance"]["defaults.average_cost_eur"] = {
+            "class": "STATUTORY", "source_id": "placeholder", "observed": "2026-11-09"}
+        with self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+            validate_config(self.d, i)
+        # Even a fully declared source cannot make a workshop price statutory.
+        i["provenance"]["defaults.average_cost_eur"]["source_id"] = "at-kfg-57a"
+        with self.assertRaisesRegex(ValueError, "may not be STATUTORY"):
+            validate_config(self.d, i)
+        with self.assertRaisesRegex(ValueError, "may not be STATUTORY"):
+            self.calc(i=i)
+
+    def test_f4_datetime_ownership_start_refuses_cleanly(self):
+        from datetime import datetime
+        with self.assertRaisesRegex(ValueError, "not a datetime"):
+            self.calc(ownership_start=datetime(2026, 6, 17))
+        self.assertEqual(self.calc(ownership_start=date(2026, 6, 17))["inspection_count"], 1)
+
+    def test_f5_non_finite_inspection_price_refuses(self):
+        for key in ("average_cost_eur", "reinspection_cost_eur"):
+            for bad in (float("nan"), float("inf")):
+                i = copy.deepcopy(self.i)
+                i["defaults"][key] = bad
+                with self.subTest(key=key, bad=bad), self.assertRaises(ValueError):
+                    validate_config(self.d, i)
+                with self.subTest(key=key, bad=bad, direct=True), self.assertRaises(ValueError):
+                    self.calc(i=i)
+        d = copy.deepcopy(self.d)
+        d["maintenance"]["bev_annual_eur"] = float("nan")
+        with self.assertRaises(ValueError):
+            self.calc(d=d)

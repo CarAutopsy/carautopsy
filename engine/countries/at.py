@@ -40,8 +40,26 @@ INSPECTIONS_PROVENANCE_PATHS = (
 )
 
 
+#: KFG 1967 § 57a Abs. 3 Z 3 lit. a sublit. bb (M1): 3 years, then 2, then
+#: yearly. A STATUTORY ``rules.intervals_years`` must encode exactly this.
+SECTION_57A_M1_INTERVALS = (3, 2, 1)
+
+
 def _source_ids(doc):
-    return [src.get("id") for src in doc.get("sources") or [] if isinstance(src, dict)]
+    """Ids of declared sources; an id-only stub (no url/retrieved) is not a source."""
+    ids = []
+    for src in doc.get("sources") or []:
+        if not isinstance(src, dict):
+            continue
+        if all(isinstance(src.get(k), str) and src.get(k).strip() for k in ("id", "url", "retrieved")):
+            ids.append(src["id"])
+    return ids
+
+
+def _is_statutory_57a_m1(intervals):
+    head = list(SECTION_57A_M1_INTERVALS)
+    return (len(intervals) >= len(head) and intervals[:len(head)] == head
+            and all(n == 1 for n in intervals[len(head):]))
 
 
 def validate_config(d, i):
@@ -55,7 +73,8 @@ def validate_config(d, i):
         value = d
         for key in path.split("."):
             value = value.get(key) if isinstance(value, dict) else None
-        if not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0:
+        if (not isinstance(value, (int, float)) or isinstance(value, bool)
+                or not s.is_finite_number(value) or value < 0):
             raise ValueError(f"Invalid or missing Austria TCO config: {path}")
     for path in ("horizon_years_default", "annual_km_default", "tyres.replacement_interval_km"):
         value = d
@@ -65,9 +84,11 @@ def validate_config(d, i):
             raise ValueError(f"Austria TCO config must be greater than zero: {path}")
     if not float(d["horizon_years_default"]).is_integer():
         raise ValueError("Austria TCO config must be a whole number of years: horizon_years_default")
-    cost = (i.get("defaults") or {}).get("average_cost_eur")
-    if not isinstance(cost, (int, float)) or isinstance(cost, bool) or cost < 0:
-        raise ValueError("Invalid or missing Austria inspection config: defaults.average_cost_eur")
+    for key in ("average_cost_eur", "reinspection_cost_eur"):
+        cost = (i.get("defaults") or {}).get(key)
+        if (not isinstance(cost, (int, float)) or isinstance(cost, bool)
+                or not s.is_finite_number(cost) or cost < 0):
+            raise ValueError(f"Invalid or missing Austria inspection config: defaults.{key}")
     intervals = (i.get("rules") or {}).get("intervals_years")
     if (not isinstance(intervals, list) or not intervals
             or any(isinstance(n, bool) or not isinstance(n, int) or n <= 0 for n in intervals)):
@@ -76,6 +97,13 @@ def validate_config(d, i):
     prov.validate_entries(i, INSPECTIONS_PROVENANCE_PATHS, "Austria inspections", _source_ids(i))
     if prov.class_of(i, "rules.intervals_years") != prov.STATUTORY:
         raise ValueError("Austria § 57a intervals must be STATUTORY with a retained source")
+    if not _is_statutory_57a_m1(intervals):
+        raise ValueError("Austria § 57a intervals contradict KFG § 57a Abs. 3 Z 3 (M1 requires [3, 2, 1, ...])")
+    for doc, paths, label in ((d, DEFAULTS_PROVENANCE_PATHS, "defaults"),
+                              (i, INSPECTIONS_PROVENANCE_PATHS[1:], "inspections")):
+        for path in paths:
+            if prov.class_of(doc, path) == prov.STATUTORY:
+                raise ValueError(f"Austria {label} cost {path} is a market or placeholder value and may not be STATUTORY")
 
 
 def section_57a_due_dates(first_registration, start, end, intervals_years):

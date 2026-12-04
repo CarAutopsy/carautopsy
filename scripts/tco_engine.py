@@ -137,6 +137,8 @@ def assert_tax_pack_publishable(taxes, country=DEFAULT_COUNTRY):
 
 
 def _parse_ownership_start(value):
+    if isinstance(value, datetime):
+        raise ValueError(f"Cannot calculate TCO: ownership_start must be a date, not a datetime ({value!r})")
     if value is None or isinstance(value, date):
         return value
     try:
@@ -154,6 +156,9 @@ def calculate_tco(v, t, d, i, allow_draft=False, country=DEFAULT_COUNTRY, owners
     adapter = get_adapter(country)
     if t.get("status") == "draft" and not allow_draft:
         raise ValueError(f"{adapter.name} tax pack is draft; TCO publication is disabled pending legal verification")
+    # Same gate as load(): a direct call may not emit provenance labels for
+    # entries the validator would refuse (#222 Codex finding 2).
+    adapter.validate_config(d, i)
     identity = v.get("identity") or {}
     pt = identity.get("powertrain")
     if not pt:
