@@ -1,0 +1,411 @@
+{
+  "task": "MOTOR-ATLAS-MISTRAL-B015",
+  "artifact_type": "review_correction_addendum",
+  "addendum_version": "1.0.0",
+  "created": "2026-12-04",
+  "status": "RESEARCH_ONLY",
+  "trigger": "PR #260 gpt-6-luna verdict CHANGES_REQUESTED at cc608a3a9cace6ce93b10709c66b2128c30fa0ed: Anhaengelasten in allen 37 Doppelt-Records vertauscht (braked < unbraked); Missing-Mass-Summary untertreibt (Zuladung 25/53, Anhaengelast 37/53, u. a. alle 3 GLC-electric-Zuladungen und A-Diesel-Records fehlen in der Modellliste); 9 PHEV-Records fuehren kombinierte Kraftstoff-Strings in combustion_engine.fuel.",
+  "immutable_artifacts_untouched": [
+    "data/research/motor_atlas_mistral_b015_20261204.json",
+    "data/research/motor_atlas_mistral_b015_collision_report.json",
+    "data/research/motor_atlas_mistral_b015_a11_mapping_v1.json"
+  ],
+  "corrections": [
+    {
+      "correction_id": "B015-CORR-01",
+      "title": "Anhaengelast-Zuordnung korrigiert: trailer_braked_kg erhaelt den groesseren Wert in allen 37 Doppelt-Records (Overlay-Tausch)",
+      "review_point": "gpt-6-luna Finding 1: In allen 37 Records mit beiden Werten gilt trailer_braked_kg < trailer_unbraked_kg (z. B. A 180: 720/1400; C 200: 750/1800). Das mapping v1 sagt, die Quellreihenfolge ist 'Anhaengelast gebremst (ungebremst)'; die Zuordnung im Roheintrag ist vertauscht (gebremsst ist physikalisch der groessere Wert).",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b015_20261204.json (trailer-mass overlay)",
+      "applies_to": [
+        "a-at-180-136-mhev",
+        "c-at-200-177-mhev",
+        "c-at-200d-163-mhev",
+        "c-at-250-218-mhev",
+        "c-at-250-218-mhev-xdrive",
+        "c-at-250d-200-mhev",
+        "c-at-250d-200-mhev-xdrive",
+        "c-at-300-258-mhev",
+        "c-at-300e-326-phev",
+        "c-at-300e-326-phev-xdrive",
+        "c-at-400e-394-phev-xdrive",
+        "cla-at-180-136-hev",
+        "cla-at-200-163-hev",
+        "cla-at-200-163-hev-xdrive",
+        "cla-e-at-200-224-bev",
+        "cla-e-at-350-354-xdrive-bev",
+        "e-at-200-204-mhev-xdrive",
+        "e-at-200d-163-mhev",
+        "e-at-220d-197-mhev",
+        "e-at-220d-197-mhev-xdrive",
+        "e-at-300de-313-phev",
+        "e-at-300de-313-phev-xdrive",
+        "e-at-300e-313-phev",
+        "e-at-300e-313-phev-xdrive",
+        "e-at-400e-381-phev-xdrive",
+        "e-at-450-381-mhev-xdrive",
+        "e-at-450d-367-mhev-xdrive",
+        "eqs-at-450p-408-bev",
+        "eqs-at-500-476-bev-xdrive",
+        "eqs-at-580-585-bev-xdrive",
+        "gla-at-180-156-hev",
+        "gla-at-200-184-hev-xdrive",
+        "gla-e-at-200-224-bev",
+        "gla-e-at-350-354-xdrive-bev",
+        "glc-e-at-250-354-bev",
+        "glc-e-at-300-421-bev-xdrive",
+        "glc-e-at-400-489-bev-xdrive"
+      ],
+      "overlay": {
+        "trailer_mass_swap_overlay": {
+          "a-at-180-136-mhev": {
+            "trailer_braked_kg": 1400,
+            "trailer_unbraked_kg": 720,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "cla-at-180-136-hev": {
+            "trailer_braked_kg": 1600,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "cla-at-200-163-hev": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "cla-at-200-163-hev-xdrive": {
+            "trailer_braked_kg": 2000,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "cla-e-at-200-224-bev": {
+            "trailer_braked_kg": 1500,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "cla-e-at-350-354-xdrive-bev": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "gla-e-at-200-224-bev": {
+            "trailer_braked_kg": 1500,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "gla-e-at-350-354-xdrive-bev": {
+            "trailer_braked_kg": 2000,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "gla-at-180-156-hev": {
+            "trailer_braked_kg": 1600,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "gla-at-200-184-hev-xdrive": {
+            "trailer_braked_kg": 2000,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "c-at-200-177-mhev": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "c-at-250-218-mhev": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "c-at-250-218-mhev-xdrive": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "c-at-300-258-mhev": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "c-at-200d-163-mhev": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "c-at-250d-200-mhev": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "c-at-250d-200-mhev-xdrive": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "c-at-300e-326-phev": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "c-at-300e-326-phev-xdrive": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "c-at-400e-394-phev-xdrive": {
+            "trailer_braked_kg": 1800,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "e-at-200d-163-mhev": {
+            "trailer_braked_kg": 2100,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "e-at-220d-197-mhev": {
+            "trailer_braked_kg": 2100,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "e-at-220d-197-mhev-xdrive": {
+            "trailer_braked_kg": 2100,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "e-at-450d-367-mhev-xdrive": {
+            "trailer_braked_kg": 2100,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "e-at-200-204-mhev-xdrive": {
+            "trailer_braked_kg": 2100,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "e-at-450-381-mhev-xdrive": {
+            "trailer_braked_kg": 2100,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "e-at-300e-313-phev": {
+            "trailer_braked_kg": 2100,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "e-at-300de-313-phev": {
+            "trailer_braked_kg": 2100,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "e-at-300de-313-phev-xdrive": {
+            "trailer_braked_kg": 2100,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "e-at-300e-313-phev-xdrive": {
+            "trailer_braked_kg": 2100,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "e-at-400e-381-phev-xdrive": {
+            "trailer_braked_kg": 2100,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "glc-e-at-250-354-bev": {
+            "trailer_braked_kg": 2200,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "glc-e-at-300-421-bev-xdrive": {
+            "trailer_braked_kg": 2400,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "glc-e-at-400-489-bev-xdrive": {
+            "trailer_braked_kg": 2400,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "eqs-at-450p-408-bev": {
+            "trailer_braked_kg": 1600,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "eqs-at-500-476-bev-xdrive": {
+            "trailer_braked_kg": 1700,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          },
+          "eqs-at-580-585-bev-xdrive": {
+            "trailer_braked_kg": 1700,
+            "trailer_unbraked_kg": 750,
+            "swap_note": "B015-CORR-01: Werte im Overlay getauscht; braked >= unbraked. Quellzeile 'Anhaengelast gebremst (ungebremst)'; Zuordnung im Roheintrag vertauscht."
+          }
+        },
+        "swap_rule": "Overlay liest trailer_braked_kg = der groessere der beiden dokumentierten Werte und trailer_unbraked_kg = der kleinere; Skript-Check: 37/37 Paare im Roheintrag invertiert (braked < unbraked), nach Overlay 37/37 konsistent (braked >= unbraked)."
+      },
+      "rationale": "Die Quellspalte 'Anhaengelast gebremst (ungebremst)' und die physikalische Belegung (gebremsst >= ungebremst) geben die Zuordnung eindeutig vor; die Vertauschung ist ein Zuordnungs-, kein Quellfehler. Roher Datensatz unveraendert; mapping v2 verankert die korrigierte Regel."
+    },
+    {
+      "correction_id": "B015-CORR-02",
+      "title": "Missing-Mass-Summary neu gezaehlt: Zuladung 25/53 (28 null), Anhaengelast-Paare 37/53 (16 null); vollstaendige Auslassungsliste",
+      "review_point": "gpt-6-luna Finding 2: Das Summary ('mass payload/trailer') untertreibt: es nennt nur 'A 200, A 220/250 4MATIC, CLA 220, GLA 220 4MATIC, GLA/CLA-e 250/250+'. Neu gezaehlt gegen die 53 Raw-Records: payload_kg in 25/53 (28 null); trailer_braked/unbraked je in 37/53 (16 Paare null); u. a. alle 3 GLC-electric-Zuladungen und die A-Diesel-Records fehlen in der Modellliste.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b015_collision_report.json (missing_field_summary overlay)",
+      "applies_to": [
+        "a-at-200-163-mhev",
+        "a-at-220-190-mhev-xdrive",
+        "a-at-250-224-mhev-xdrive",
+        "a-at-180d-116",
+        "a-at-200d-150",
+        "a-at-220d-190",
+        "a-at-250e-218-phev",
+        "cla-at-180-136-hev",
+        "cla-at-200-163-hev",
+        "cla-at-200-163-hev-xdrive",
+        "cla-at-220-190-hev",
+        "cla-at-220-190-hev-xdrive",
+        "cla-e-at-200-224-bev",
+        "cla-e-at-250-272-bev",
+        "cla-e-at-250p-272-bev",
+        "cla-e-at-350-354-xdrive-bev",
+        "gla-e-at-200-224-bev",
+        "gla-e-at-250-272-bev",
+        "gla-e-at-250p-272-bev",
+        "gla-e-at-350-354-xdrive-bev",
+        "gla-at-180-156-hev",
+        "gla-at-200-184-hev",
+        "gla-at-220-211-hev",
+        "gla-at-200-184-hev-xdrive",
+        "gla-at-220-211-hev-xdrive",
+        "glc-e-at-250-354-bev",
+        "glc-e-at-300-421-bev-xdrive",
+        "glc-e-at-400-489-bev-xdrive"
+      ],
+      "overlay": {
+        "missing_field_summary_overlay": {
+          "mass payload/trailer": "Zuladung (payload_kg) in 25/53 dokumentiert, 28/53 null; Anhaengelast gebremst/ungebremst je in 37/53 dokumentiert, 16/53 Paare null (B015-CORR-02: neu gegen die 53 Raw-Records gezaehlt)",
+          "payload_null_records": [
+            "a-at-200-163-mhev",
+            "a-at-220-190-mhev-xdrive",
+            "a-at-250-224-mhev-xdrive",
+            "a-at-180d-116",
+            "a-at-200d-150",
+            "a-at-220d-190",
+            "a-at-250e-218-phev",
+            "cla-at-180-136-hev",
+            "cla-at-200-163-hev",
+            "cla-at-200-163-hev-xdrive",
+            "cla-at-220-190-hev",
+            "cla-at-220-190-hev-xdrive",
+            "cla-e-at-200-224-bev",
+            "cla-e-at-250-272-bev",
+            "cla-e-at-250p-272-bev",
+            "cla-e-at-350-354-xdrive-bev",
+            "gla-e-at-200-224-bev",
+            "gla-e-at-250-272-bev",
+            "gla-e-at-250p-272-bev",
+            "gla-e-at-350-354-xdrive-bev",
+            "gla-at-180-156-hev",
+            "gla-at-200-184-hev",
+            "gla-at-220-211-hev",
+            "gla-at-200-184-hev-xdrive",
+            "gla-at-220-211-hev-xdrive",
+            "glc-e-at-250-354-bev",
+            "glc-e-at-300-421-bev-xdrive",
+            "glc-e-at-400-489-bev-xdrive"
+          ],
+          "trailer_null_records": [
+            "a-at-200-163-mhev",
+            "a-at-220-190-mhev-xdrive",
+            "a-at-250-224-mhev-xdrive",
+            "a-at-180d-116",
+            "a-at-200d-150",
+            "a-at-220d-190",
+            "a-at-250e-218-phev",
+            "cla-at-220-190-hev",
+            "cla-at-220-190-hev-xdrive",
+            "cla-e-at-250-272-bev",
+            "cla-e-at-250p-272-bev",
+            "gla-e-at-250-272-bev",
+            "gla-e-at-250p-272-bev",
+            "gla-at-200-184-hev",
+            "gla-at-220-211-hev",
+            "gla-at-220-211-hev-xdrive"
+          ],
+          "notable_omissions_not_in_prior_list": [
+            "Alle 3 GLC-electric-Zuladungen (glc-e-at-250-354-bev, glc-e-at-300-421-bev-xdrive, glc-e-at-400-489-bev-xdrive)",
+            "A-Diesel-Records ohne Zuladung (a-at-180d-116, a-at-200d-150, a-at-220d-190)"
+          ],
+          "recount_basis": "Skriptgeprueft gegen data/research/motor_atlas_mistral_b015_20261204.json (53 Records)."
+        }
+      },
+      "rationale": "Summary-Zaehler muessen gegen die Rohdaten reproduzierbar sein und jede Auslassung nennen. Roher Collision-Report unveraendert; dieses Overlay ist massgeblich."
+    },
+    {
+      "correction_id": "B015-CORR-03",
+      "title": "combustion_engine.fuel der 9 PHEV-Records auf null; kombinierte Kraftstoff-Strings bleiben auf powertrain-Ebene",
+      "review_point": "gpt-6-luna Finding 3: Alle 9 PHEV-Records tragen kombinierte Strings ('Super/Strom', 'Diesel/Strom', 'Super Plus/Strom') in powertrain.combustion_engine.fuel. Das Feld identifiziert den Kraftstoff der Verbrennungskomponente, nicht die Fahrzeug-Ebene.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b015_20261204.json (powertrain fuel overlay)",
+      "applies_to": [
+        "a-at-250e-218-phev",
+        "c-at-300e-326-phev",
+        "c-at-300e-326-phev-xdrive",
+        "c-at-400e-394-phev-xdrive",
+        "e-at-300de-313-phev",
+        "e-at-300de-313-phev-xdrive",
+        "e-at-300e-313-phev",
+        "e-at-300e-313-phev-xdrive",
+        "e-at-400e-381-phev-xdrive"
+      ],
+      "overlay": {
+        "combustion_fuel_overlay": {
+          "a-at-250e-218-phev": {
+            "combustion_engine.fuel": null,
+            "fuel_source_note": "B015-CORR-03: dokumentierter String 'Super/Strom' ist der kombinierte Kraftstoff des Fahrzeugs (Fahrzeug-Ebene, powertrain.fuel unveraendert); keine Verbrenner-Zuordnung belegt -> combustion_engine.fuel null."
+          },
+          "c-at-300e-326-phev": {
+            "combustion_engine.fuel": null,
+            "fuel_source_note": "B015-CORR-03: dokumentierter String 'Super/Strom' ist der kombinierte Kraftstoff des Fahrzeugs (Fahrzeug-Ebene, powertrain.fuel unveraendert); keine Verbrenner-Zuordnung belegt -> combustion_engine.fuel null."
+          },
+          "c-at-300e-326-phev-xdrive": {
+            "combustion_engine.fuel": null,
+            "fuel_source_note": "B015-CORR-03: dokumentierter String 'Super/Strom' ist der kombinierte Kraftstoff des Fahrzeugs (Fahrzeug-Ebene, powertrain.fuel unveraendert); keine Verbrenner-Zuordnung belegt -> combustion_engine.fuel null."
+          },
+          "c-at-400e-394-phev-xdrive": {
+            "combustion_engine.fuel": null,
+            "fuel_source_note": "B015-CORR-03: dokumentierter String 'Super/Strom' ist der kombinierte Kraftstoff des Fahrzeugs (Fahrzeug-Ebene, powertrain.fuel unveraendert); keine Verbrenner-Zuordnung belegt -> combustion_engine.fuel null."
+          },
+          "e-at-300e-313-phev": {
+            "combustion_engine.fuel": null,
+            "fuel_source_note": "B015-CORR-03: dokumentierter String 'Super/Strom' ist der kombinierte Kraftstoff des Fahrzeugs (Fahrzeug-Ebene, powertrain.fuel unveraendert); keine Verbrenner-Zuordnung belegt -> combustion_engine.fuel null."
+          },
+          "e-at-300de-313-phev": {
+            "combustion_engine.fuel": null,
+            "fuel_source_note": "B015-CORR-03: dokumentierter String 'Diesel/Strom' ist der kombinierte Kraftstoff des Fahrzeugs (Fahrzeug-Ebene, powertrain.fuel unveraendert); keine Verbrenner-Zuordnung belegt -> combustion_engine.fuel null."
+          },
+          "e-at-300de-313-phev-xdrive": {
+            "combustion_engine.fuel": null,
+            "fuel_source_note": "B015-CORR-03: dokumentierter String 'Diesel/Strom' ist der kombinierte Kraftstoff des Fahrzeugs (Fahrzeug-Ebene, powertrain.fuel unveraendert); keine Verbrenner-Zuordnung belegt -> combustion_engine.fuel null."
+          },
+          "e-at-300e-313-phev-xdrive": {
+            "combustion_engine.fuel": null,
+            "fuel_source_note": "B015-CORR-03: dokumentierter String 'Super/Strom' ist der kombinierte Kraftstoff des Fahrzeugs (Fahrzeug-Ebene, powertrain.fuel unveraendert); keine Verbrenner-Zuordnung belegt -> combustion_engine.fuel null."
+          },
+          "e-at-400e-381-phev-xdrive": {
+            "combustion_engine.fuel": null,
+            "fuel_source_note": "B015-CORR-03: dokumentierter String 'Super Plus/Strom' ist der kombinierte Kraftstoff des Fahrzeugs (Fahrzeug-Ebene, powertrain.fuel unveraendert); keine Verbrenner-Zuordnung belegt -> combustion_engine.fuel null."
+          }
+        },
+        "rule": "Kombinierte Kraftstoff-Strings ('Super/Strom', 'Diesel/Strom', 'Super Plus/Strom') bleiben auf powertrain.fuel (Fahrzeug-Ebene); combustion_engine.fuel nur mit quellbelegter Verbrenner-Zuordnung setzen."
+      },
+      "rationale": "Keine Zuordnung ohne Quell-Evidenz: der Quellstring unterscheidet nicht nach Komponenten. Roher Datensatz unveraendert; mapping v2 verankert die Regel. Dieselbe Fehlerklasse wie B004/B010/B011/B012."
+    }
+  ],
+  "self_check": {
+    "trailer_swap_recount": "PASS (37/37 Paare invertiert skriptgeprueft; nach Overlay 37/37 braked >= unbraked)",
+    "missing_mass_recount": "PASS (payload 25/53, trailer je 37/53, 16 Paare null skriptgeprueft)",
+    "composite_fuel_recount": "PASS (9/9 PHEV mit kombiniertem String skriptgeprueft)",
+    "raw_files_unchanged": "PASS (SHA-256 der 3 unveraenderlichen Artefakte unveraendert)"
+  }
+}
