@@ -29,7 +29,7 @@ import re
 import stat
 import sys
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -295,12 +295,17 @@ def _valid_evidenced_source(record: dict[str, Any]) -> str | None:
     source_id = normalize_text(src.get("source_id"))
     url = normalize_text(src.get("url") or src.get("source_url"))
     sha = normalize_text(src.get("payload_sha256")).lower()
-    parsed = urlsplit(url)
-    if not source_id or parsed.scheme != "https" or not parsed.hostname or not _SHA256_RE.match(sha):
+    try:
+        parsed = urlsplit(url)
+        hostname = parsed.hostname
+    except ValueError:
+        return None
+    if not source_id or parsed.scheme != "https" or not hostname or not _SHA256_RE.match(sha):
         return None
     # Independence is bound to the evidence location, not the caller-supplied
     # source_id label: a renamed copy at the same URL is not a second source.
-    return url
+    # Fragments do not change the retrieved resource.
+    return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, parsed.query, ""))
 
 
 def _power_kw(record: dict[str, Any]) -> float | None:
@@ -359,7 +364,7 @@ def _check_field_corroboration(
         }
 
     all_vals = [vals[0] for vals in values_by_source.values()]
-    spread = round(max(all_vals) - min(all_vals), 3)
+    spread = max(all_vals) - min(all_vals)
     if spread > tolerance:
         return conflict_code, {
             "field": field_name,

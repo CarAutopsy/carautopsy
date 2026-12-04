@@ -433,6 +433,23 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
                 "UNVERIFIED_SOURCE_PROVENANCE",
             )
 
+            fragment_a = _mark_verified_for_unit_test(raw, source_id="fragment-a")
+            fragment_b = _mark_verified_for_unit_test(raw, source_id="fragment-b")
+            fragment_b["provenance"]["sources"][0]["url"] = (
+                fragment_a["provenance"]["sources"][0]["url"] + "#section"
+            )
+            self.assertEqual(
+                xcheck.reconcile_multi_source_candidates([[fragment_a], [fragment_b]])["comparisons"][0]["verdict"],
+                "MISSING_CORROBORATION",
+            )
+
+            malformed = _mark_verified_for_unit_test(raw, source_id="malformed")
+            malformed["provenance"]["sources"][0]["url"] = "https://[broken"
+            self.assertEqual(
+                xcheck.reconcile_multi_source_candidates([[malformed], [second]])["comparisons"][0]["verdict"],
+                "UNVERIFIED_SOURCE_PROVENANCE",
+            )
+
             bool_co2_a = _mark_verified_for_unit_test(raw, source_id="bool-a")
             bool_co2_b = _mark_verified_for_unit_test(raw, source_id="bool-b")
             bool_co2_a["emissions"] = {"co2_wltp_gpkm": True}
@@ -465,6 +482,19 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
                 [[power_a], [power_b]], power_tolerance_kw=0.0
             )
             self.assertEqual(power_report["comparisons"][0]["verdict"], "POWER_MISMATCH")
+
+            spread_a = _mark_verified_for_unit_test(raw, source_id="spread-a")
+            spread_b = _mark_verified_for_unit_test(raw, source_id="spread-b")
+            spread_a["performance"] = {"power_w": 110000}
+            spread_b["performance"] = {"power_w": 112000.4}
+            spread_a["emissions"] = {}
+            spread_b["emissions"] = {}
+            spread_a["dimensions"] = {}
+            spread_b["dimensions"] = {}
+            spread_report = xcheck.reconcile_multi_source_candidates(
+                [[spread_a], [spread_b]], power_tolerance_kw=2.0
+            )
+            self.assertEqual(spread_report["comparisons"][0]["verdict"], "POWER_MISMATCH")
 
 
 if __name__ == "__main__":
