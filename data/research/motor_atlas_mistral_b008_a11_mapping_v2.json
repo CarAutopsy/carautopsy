@@ -1,0 +1,400 @@
+{
+ "task": "MOTOR-ATLAS-MISTRAL-B008",
+ "mapping_version": "2.0.0 (supersedes 1.0.0)",
+ "generated_at": "2026-12-04",
+ "source_dataset": {
+  "file": "motor_atlas_mistral_b008_20261204.json",
+  "records": 26
+ },
+ "target_schema": "A11 automotive research intake (scripts/automotive_research_intake.py)",
+ "intake_gates_observed": {
+  "MAX_INPUT_BYTES": 262144,
+  "MAX_RECORDS": 100,
+  "MAX_TEXT_LENGTH": 256,
+  "note": "Limits unveraendert; Rohdatensatz deterministisch kompakt serialisiert (separators ohne Whitespace), damit die Datei sicher unter MAX_INPUT_BYTES bleibt. Keine Adapter-/Parser-Aenderungen."
+ },
+ "licence_gate": {
+  "status": "BLOCKED_FOR_CATALOGUE",
+  "reason": "Quellenbedingungen (FCA/Stellantis Copyright) entsprechen keiner A11-Enum {synthetic, cc_by_4_0, owner_curated}; keine Lizenzklassifikation erfunden. Research-only."
+ },
+ "field_mapping": {
+  "verification_note_full": "Alle Werte aus offiziellen Jeep-/Alfa-Romeo-Quellen (AT/DE). Systemleistung nur direkt dokumentiert (Header/Spalte/Tech-Table); nie per Addition von Verbrennungs- und Elektromotorleistung abgeleitet; bei widerspruechlichen Systemleistungsangaben (Preistabelle vs. Tech-Table) Systemleistung bewusst null gelassen und Konflikt OPEN. BEV: dokumentierte Maximalleistung des Elektromotors als Systemleistung uebernommen (A11-Konvention); dokumentierte Nennleistung separat in electric_motor.power_30min_kW erfasst, nie als gesetzliche 30-Minuten-Leistung interpretiert. Batteriekapazitaeten gesamt/nutzbar wie dokumentiert; keine Umrechnung. AT: Richtpreise ab Werk inkl. NoVA je Variante + 20% MwSt. + Frachtkosten (brutto und netto wie gedruckt); DE: UPE ab Werk inkl. 19% MwSt. Ein Record je Markt/Modell/Antrieb; Trim-Preise als price_points; Startpreise aus Marketingseiten immer is_starting_price=true / is_exact_price=false. Modelljahr nur bei expliziter Ausweisung (Avenger/Compass MY2026, Junior DE MY2026, Tonale DE MY27); Listenstatus ist nicht der verifizierte Produktionsstatus; keine Uebertragung technischer Werte zwischen Jeep-/Alfa-Romeo-Modellen, Maerkten oder Stellantis-Marken. UNVERIFIED / RESEARCH_ONLY; 'Kimi'-Referenz = FareGraph/nexus issue #74 (nicht CarAutopsy #74).",
+  "granularity": "B008-Aenderung ggue. B007: ein Record je Markt/Modell/Antrieb (26 Records); Trim-Preise als pricing.price_points[] (trim, order_code, value_eur brutto, netto_eur, note); identity.trim=null; duplicate_check.key = market|model|generation|trim|powertrain_name (trim=null -> 'None'). Startpreise aus Marketingseiten in pricing.promotional[] mit is_starting_price=true / is_exact_price=false.",
+  "identity": "identity.* (make, model, generation=null wenn nicht dokumentiert, trim=null (Granularitaet), powertrain_name, market, market_label, model_year nur bei expliziter Ausweisung, seats, vehicle_class=passenger)",
+  "powertrain": "powertrain.* (fuel, hybrid_system_type {ICE,MHEV,HEV,PHEV,BEV}, combustion_engine, electric_motor inkl. power_30min_kW, system_power_kW/ps nur direkt dokumentiert, battery_gross/usable getrennt, charging, transmission, drivetrain, emission_standard)",
+  "peak_power_conditional": {
+   "ICE": "system_power = dokumentierte Nennleistung; keine Elektrokomponente angenommen",
+   "MHEV": "system_power nur wenn direkt dokumentiert (Avenger e-Hybrid 81 kW; Avenger 4xe 107 kW); bei Widerspruch Preistabelle vs. Tech-Table null + OPEN-Konflikt (Compass e-Hybrid 107 vs. 106; Tonale AT Ibrida 118+15(175) vs. 128/175); bei fehlender Angabe null (Junior AT/AT-Q4, Junior DE-Q4); nie Addition",
+   "PHEV": "system_power nur direkt dokumentiert (Compass PHEV 165/225; Tonale DE 197/268); bei Widerspruch null + OPEN-Konflikt (Tonale AT 110+94(270) vs. 198/270); erschopfte eSAVE-Verbrauchswerte separat in wltp_note",
+   "BEV": "system_power = dokumentierte Elektromotor-Maximalleistung; dokumentierte elektrische Nennleistung separat in electric_motor.power_nominal_kW (B008-CORR-01; NICHT in power_30min_kW, da keine gesetzlichen 30-Minuten-Werte dokumentiert: Avenger 62; Compass 105/143); statutory 30-min-Angaben nirgends ausgewiesen -> nie gefolgert; Compass AWD 276/375 als direkt dokumentierte Systemleistung (Front 157 + Heck 132 NICHT addiert)"
+  },
+  "mass_definitions": "curb_weight_definition traegt Originalterminologie ('Leergewicht min. (Richtlinie 92/21/EG i.d.F. 95/48/EWG; fahrbereit, 90% Tank, 68 kg Fahrer + 7 kg Gepaeck)', 'Gewicht (EU) des fahrbereiten Fahrzeugs inkl. Fahrer (75 kg)'); zGM -> gross_vehicle_weight_kg; Compass AT ohne zGM-Zeile -> null + missing_data_note; Tonale-Anhaengelast-Bindung UNKNOWN -> trailer-Felder null, Werte in measurement_note",
+  "prices": "AT: Richtpreis ab Werk inkl. NoVA je Variante + 20% MwSt. + Frachtkosten; value_eur=brutto, netto_eur je Preispunkt wie gedruckt; NoVA-Saetze je Variante; '+ Opt.'-Codes erhalten; Startpreise (jeep.at/alfaromeo.at) is_starting_price=true / is_exact_price=false. DE: UPE ab Werk inkl. 19% MwSt.; Codes/Suffixe wie gedruckt; unvollstaendige Codes -> order_code=null + note; is_exact_price=true nur bei explizit identifizierbarer Zeile/Spalte; Anomalie 434.1QB als OPEN-Konflikt erhalten.",
+  "conflicts": "conflicts[].conflict_id referenziert Konfliktdefinitionen im Kollisionsreport; alle Referenzen loesen auf (skriptgeprueft)"
+ },
+ "records_index": [
+  {
+   "record_id": "jeep-avenger-at-benzin",
+   "duplicate_check_key": "AT|Avenger|None|None|1.2 GSE T3 Turbo 74 kW (100 PS)",
+   "market": "AT",
+   "model": "Avenger",
+   "trim": null,
+   "powertrain_name": "1.2 GSE T3 Turbo 74 kW (100 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 5,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "jeep-avenger-at-e-hybrid",
+   "duplicate_check_key": "AT|Avenger|None|None|1.2 e-Hybrid 81 kW (110 PS)",
+   "market": "AT",
+   "model": "Avenger",
+   "trim": null,
+   "powertrain_name": "1.2 e-Hybrid 81 kW (110 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": [],
+   "review_correction_overlay": "B008-CORR-01..05 (siehe motor_atlas_mistral_b008_review_corrections_20261204.json)"
+  },
+  {
+   "record_id": "jeep-avenger-at-4xe",
+   "duplicate_check_key": "AT|Avenger|None|None|1.2 T3 4xe 107 kW (145 PS) eAWD",
+   "market": "AT",
+   "model": "Avenger",
+   "trim": null,
+   "powertrain_name": "1.2 T3 4xe 107 kW (145 PS) eAWD",
+   "vehicle_class": "passenger",
+   "price_observation_count": 5,
+   "open_conflict_refs": [],
+   "review_correction_overlay": "B008-CORR-01..05 (siehe motor_atlas_mistral_b008_review_corrections_20261204.json)"
+  },
+  {
+   "record_id": "jeep-avenger-at-elektro",
+   "duplicate_check_key": "AT|Avenger|None|None|Elektro 54 kWh 115 kW (156 PS)",
+   "market": "AT",
+   "model": "Avenger",
+   "trim": null,
+   "powertrain_name": "Elektro 54 kWh 115 kW (156 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": [],
+   "review_correction_overlay": "B008-CORR-01..05 (siehe motor_atlas_mistral_b008_review_corrections_20261204.json)"
+  },
+  {
+   "record_id": "jeep-compass-at-e-hybrid",
+   "duplicate_check_key": "AT|Compass|None|None|1.2 e-Hybrid 107 (145)",
+   "market": "AT",
+   "model": "Compass",
+   "trim": null,
+   "powertrain_name": "1.2 e-Hybrid 107 (145)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": [
+    "B008-CONFLICT-001"
+   ]
+  },
+  {
+   "record_id": "jeep-compass-at-phev",
+   "duplicate_check_key": "AT|Compass|None|None|1.6 Plug-In-Hybrid 165 kW (225 PS)",
+   "market": "AT",
+   "model": "Compass",
+   "trim": null,
+   "powertrain_name": "1.6 Plug-In-Hybrid 165 kW (225 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": [],
+   "review_correction_overlay": "B008-CORR-01..05 (siehe motor_atlas_mistral_b008_review_corrections_20261204.json)"
+  },
+  {
+   "record_id": "jeep-compass-at-e-74",
+   "duplicate_check_key": "AT|Compass|None|None|Elektro 74 kWh 157 kW (213 PS)",
+   "market": "AT",
+   "model": "Compass",
+   "trim": null,
+   "powertrain_name": "Elektro 74 kWh 157 kW (213 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": [
+    "B008-CONFLICT-002",
+    "B008-CONFLICT-007"
+   ],
+   "review_correction_overlay": "B008-CORR-01..05 (siehe motor_atlas_mistral_b008_review_corrections_20261204.json)"
+  },
+  {
+   "record_id": "jeep-compass-at-e-96-fwd",
+   "duplicate_check_key": "AT|Compass|None|None|Elektro 96 kWh 170 kW (231 PS) FWD",
+   "market": "AT",
+   "model": "Compass",
+   "trim": null,
+   "powertrain_name": "Elektro 96 kWh 170 kW (231 PS) FWD",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": [
+    "B008-CONFLICT-002",
+    "B008-CONFLICT-003"
+   ],
+   "review_correction_overlay": "B008-CORR-01..05 (siehe motor_atlas_mistral_b008_review_corrections_20261204.json)"
+  },
+  {
+   "record_id": "jeep-compass-at-e-96-awd",
+   "duplicate_check_key": "AT|Compass|None|None|Elektro 96 kWh AWD 276 kW (375 PS)",
+   "market": "AT",
+   "model": "Compass",
+   "trim": null,
+   "powertrain_name": "Elektro 96 kWh AWD 276 kW (375 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": [
+    "B008-CONFLICT-002"
+   ],
+   "review_correction_overlay": "B008-CORR-01..05 (siehe motor_atlas_mistral_b008_review_corrections_20261204.json)"
+  },
+  {
+   "record_id": "alfa-junior-at-ibrida",
+   "duplicate_check_key": "AT|Junior|None|None|Ibrida 1.2 (FWD, e-DCT6)",
+   "market": "AT",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Ibrida 1.2 (FWD, e-DCT6)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 7,
+   "open_conflict_refs": [],
+   "review_correction_overlay": "B008-CORR-01..05 (siehe motor_atlas_mistral_b008_review_corrections_20261204.json)"
+  },
+  {
+   "record_id": "alfa-junior-at-ibrida-q4",
+   "duplicate_check_key": "AT|Junior|None|None|Ibrida Q4 (eAWD)",
+   "market": "AT",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Ibrida Q4 (eAWD)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 4,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-at-elettrica",
+   "duplicate_check_key": "AT|Junior|None|None|Elettrica 54 kWh 115 kW (156 PS)",
+   "market": "AT",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Elettrica 54 kWh 115 kW (156 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": [],
+   "review_correction_overlay": "B008-CORR-01..05 (siehe motor_atlas_mistral_b008_review_corrections_20261204.json)"
+  },
+  {
+   "record_id": "alfa-junior-at-elettrica-veloce",
+   "duplicate_check_key": "AT|Junior|None|None|Elettrica Veloce 207 kW (280 PS)",
+   "market": "AT",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Elettrica Veloce 207 kW (280 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 2,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-de-ibrida",
+   "duplicate_check_key": "DE|Junior|None|None|Ibrida 107 kW (145 PS) FWD",
+   "market": "DE",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Ibrida 107 kW (145 PS) FWD",
+   "vehicle_class": "passenger",
+   "price_observation_count": 4,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-de-ibrida-q4",
+   "duplicate_check_key": "DE|Junior|None|None|Ibrida Q4 (+21 kW Heckmotor)",
+   "market": "DE",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Ibrida Q4 (+21 kW Heckmotor)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-de-elettrica",
+   "duplicate_check_key": "DE|Junior|None|None|Elettrica 115 kW (156 PS)",
+   "market": "DE",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Elettrica 115 kW (156 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 4,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-de-elettrica-veloce",
+   "duplicate_check_key": "DE|Junior|None|None|Elettrica 280 Veloce 207 kW (280 PS)",
+   "market": "DE",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Elettrica 280 Veloce 207 kW (280 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 2,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-tonale-at-diesel",
+   "duplicate_check_key": "AT|Tonale|None|None|Diesel 1.6 Multijet 96 kW (130 PS)",
+   "market": "AT",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Diesel 1.6 Multijet 96 kW (130 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-tonale-at-ibrida",
+   "duplicate_check_key": "AT|Tonale|None|None|Ibrida 1.5 T4 Hybrid (Header 118+15 (175))",
+   "market": "AT",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Ibrida 1.5 T4 Hybrid (Header 118+15 (175))",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": [
+    "B008-CONFLICT-004"
+   ]
+  },
+  {
+   "record_id": "alfa-tonale-at-phev",
+   "duplicate_check_key": "AT|Tonale|None|None|Ibrida Plug-In 1.3 T4 PHEV (Header 110+94 (270))",
+   "market": "AT",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Ibrida Plug-In 1.3 T4 PHEV (Header 110+94 (270))",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": [
+    "B008-CONFLICT-005"
+   ]
+  },
+  {
+   "record_id": "alfa-tonale-de-ibrida",
+   "duplicate_check_key": "DE|Tonale|None|None|Ibrida 128 kW (174 PS)",
+   "market": "DE",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Ibrida 128 kW (174 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 5,
+   "open_conflict_refs": [
+    "B008-CONFLICT-006"
+   ]
+  },
+  {
+   "record_id": "alfa-tonale-de-phev",
+   "duplicate_check_key": "DE|Tonale|None|None|Ibrida Plug-In 197 kW (268 PS) Q4",
+   "market": "DE",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Ibrida Plug-In 197 kW (268 PS) Q4",
+   "vehicle_class": "passenger",
+   "price_observation_count": 5,
+   "open_conflict_refs": [
+    "B008-CONFLICT-006"
+   ]
+  },
+  {
+   "record_id": "alfa-tonale-de-diesel",
+   "duplicate_check_key": "DE|Tonale|None|None|Diesel 96 kW (130 PS)",
+   "market": "DE",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Diesel 96 kW (130 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 5,
+   "open_conflict_refs": [],
+   "review_correction_overlay": "B008-CORR-01..05 (siehe motor_atlas_mistral_b008_review_corrections_20261204.json)"
+  },
+  {
+   "record_id": "alfa-giulia-quadrifoglio-de",
+   "duplicate_check_key": "DE|Giulia|None|Quadrifoglio|Quadrifoglio 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "market": "DE",
+   "model": "Giulia",
+   "trim": "Quadrifoglio",
+   "powertrain_name": "Quadrifoglio 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 2,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-giulia-quadrifoglio-oro-de",
+   "duplicate_check_key": "DE|Giulia|None|Quadrifoglio ORO|Quadrifoglio ORO 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "market": "DE",
+   "model": "Giulia",
+   "trim": "Quadrifoglio ORO",
+   "powertrain_name": "Quadrifoglio ORO 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 2,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-stelvio-quadrifoglio-de",
+   "duplicate_check_key": "DE|Stelvio|None|Quadrifoglio|Quadrifoglio Q4 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "market": "DE",
+   "model": "Stelvio",
+   "trim": "Quadrifoglio",
+   "powertrain_name": "Quadrifoglio Q4 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 2,
+   "open_conflict_refs": []
+  }
+ ],
+ "blockers": [
+  {
+   "blocker_id": "B008-BLOCK-01",
+   "severity": "access_refused",
+   "description": "jeep.de verweigert automatisierten Zugriff (kein Umgehungversuch). DE-Records fuer Jeep Avenger/Compass daher nicht erstellt; keine Inferenz von Werten ueber Maerkte."
+  },
+  {
+   "blocker_id": "B008-BLOCK-02",
+   "severity": "evidence_gap",
+   "description": "Jeep Renegade, Wrangler, Grand Cherokee und Recon: in den eingesetzten AT/DE-Quelldokumenten nicht belegt bzw. keine amtliche Dokumentation gefunden (Recon nur als Zukunftsankuendigung ohne Preis-/Tech-Dokument). Keine Records erstellt; Luecke dokumentiert statt gefuellt."
+  },
+  {
+   "blocker_id": "B008-BLOCK-03",
+   "severity": "licence_gate",
+   "description": "Stellantis-/FCA-Quellenbedingungen entsprechen keiner A11-Lizenzkategorie {synthetic, cc_by_4_0, owner_curated}; Katalogkonvertierung blockiert. Keine Lizenz-Interpretation erfunden."
+  },
+  {
+   "blocker_id": "B008-BLOCK-04",
+   "severity": "provenance_binding",
+   "description": "Alle Preis-/Tech-Tabellen liegen nur als Textextraktion vor (keine visuelle Verifikation der PDF-Seiten-/Spaltenbindung). is_exact_price nur bei explizit identifizierbarer Zeile (Versionscode) und Trim-Spalte; unbekannte Bindungen bleiben UNKNOWN (inkl. Tonale-Anhaengelast-Bindung und Compass-Reichweiten-Zuordnung)."
+  },
+  {
+   "blocker_id": "B008-BLOCK-05",
+   "severity": "evidence_gap",
+   "description": "Alfa Romeo Junior: AT-Tech-Table (Massen/WLTP) im Extrakt abgeschnitten; AT-Leistungsangaben Ibrida/Q4 nicht erfasst; DE-MY27-Junior-Liste nicht abgerufen. Keine Ableitungen; Luecken als MISSING dokumentiert."
+  },
+  {
+   "blocker_id": "B008-BLOCK-06",
+   "severity": "evidence_gap",
+   "description": "jeep.at listet 'PREISLISTE AVENGER MY27' und 'Neuer Avenger 85th Anniversary' (S-JEEP-AT-WEB); MY27-Liste nicht abgerufen. Keine MY27-Records erstellt; Avenger-Records dokumentieren MY2026 (explizit)."
+  }
+ ],
+ "validation_results": {},
+ "price_index": {
+  "deduplication_rule": "pricing.value_eur ist der Record-Level-Preis und zaehlt NICHT zusaetzlich als Preisbeobachtung; der erste price_points-Eintrag, der value_eur exakt dupliziert, wird in der Indexzaehlung uebersprungen.",
+  "counts": {
+   "stored_price_points_total": 76,
+   "stored_promotional_total": 6,
+   "distinct_stored_point_promotion_entries": 82,
+   "duplicated_first_entries_of_value_eur": 26,
+   "incorrect_v1_index_total": 108
+  }
+ },
+ "open_conflicts_addendum": [
+  "B008-CONFLICT-008"
+ ],
+ "blockers_addendum": [
+  "B008-BLOCK-07"
+ ]
+}

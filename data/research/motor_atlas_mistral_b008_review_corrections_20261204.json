@@ -1,0 +1,174 @@
+{
+ "addendum_id": "motor_atlas_mistral_b008_review_corrections_20261204",
+ "task": "MOTOR-ATLAS-MISTRAL-B008",
+ "created": "2026-12-04",
+ "review_round": "PR #253 gpt-6-luna verdict CHANGES_REQUESTED at 1d465900 remediation",
+ "base_dataset": "data/research/motor_atlas_mistral_b008_20261204.json",
+ "base_dataset_sha256": "b93cd929098fbaa543a24fb31c2112d53807129396937bc55cc4e7f1ca62090d",
+ "preserves_raw": true,
+ "policy": "Dieses Addendum veraendert die immutable Raw-Datei NICHT. Alle Korrekturen sind Overlay-Anweisungen; die Anwendung erfolgt in a11_mapping_v2 bzw. durch nachgelagerte Auswertung. Keine stille Korrektur von Herstellerevidenz, keine erfundenen Quellen-URLs oder Deeplinks.",
+ "corrections": [
+  {
+   "correction_id": "B008-CORR-01",
+   "title": "elektrische Nennleistung aus electric_motor.power_30min_kW in power_nominal_kW ueberfuehrt; power_30min_kW auf null",
+   "review_point": "gpt-6-luna Finding 1: Nominal-Motorleistung steht in electric_motor.power_30min_kW (Avenger BEV 62 kW; Compass 105/143 kW, PHEV 36 kW), obwohl der Report selbst sagt, dass keine gesetzlichen 30-Minuten-Werte dokumentiert sind. Die eigenen Record-Notes sagen 'Nennleistung laut Tech-Table; keine gesetzliche 30-Minuten-Angabe daraus abgeleitet'. Mapping v1 (peak_power_conditional BEV) wiederholt die Fehlzuordnung.",
+   "applies_to": [
+    "jeep-avenger-at-elektro",
+    "jeep-compass-at-phev",
+    "jeep-compass-at-e-74",
+    "jeep-compass-at-e-96-fwd",
+    "jeep-compass-at-e-96-awd"
+   ],
+   "overlay": {
+    "electric_motor_power_overlay": {
+     "jeep-avenger-at-elektro": {
+      "power_30min_kW": null,
+      "power_nominal_kW": 62,
+      "nominal_power_note": "B008-CORR-01: dokumentierte Nennleistung 62 kW (84 PS) aus Tech-Table; im DE/AT-Dokument keine gesetzliche 30-Minuten-Dauerleistung ausgewiesen."
+     },
+     "jeep-compass-at-phev": {
+      "power_30min_kW": null,
+      "power_nominal_kW": 36,
+      "nominal_power_note": "B008-CORR-01: dokumentierte Nennleistung 36 kW (50 PS); keine 30-Minuten-Angabe."
+     },
+     "jeep-compass-at-e-74": {
+      "power_30min_kW": null,
+      "power_nominal_kW": 105,
+      "nominal_power_note": "B008-CORR-01: dokumentierte Nennleistung 105 kW (143 PS); keine 30-Minuten-Angabe."
+     },
+     "jeep-compass-at-e-96-fwd": {
+      "power_30min_kW": null,
+      "power_nominal_kW": 105,
+      "nominal_power_note": "B008-CORR-01: dokumentierte Nennleistung 105 kW (143 PS); keine 30-Minuten-Angabe."
+     },
+     "jeep-compass-at-e-96-awd": {
+      "power_30min_kW": null,
+      "power_nominal_kW": 105,
+      "nominal_power_note": "B008-CORR-01: dokumentierte Nennleistung 105 kW (143 PS) vorne + 66 kW (90 PS) hinten; Summen-Nennleistung nicht gebildet; keine 30-Minuten-Angabe."
+     }
+    }
+   },
+   "rationale": "power_30min_kW ist ein semantisch spezifisches Feld (gesetzliche 30-Minuten-Dauerleistung). Die dokumentierte Nennleistung wird in power_nominal_kW gelesen; mapping v2 aendert die BEV-Regel entsprechend und behebt damit auch die in collision_report (BEV-Statement) wiederholte Fehlzuordnung als Leseregel."
+  },
+  {
+   "correction_id": "B008-CORR-02",
+   "title": "alfa-tonale-de-diesel: Feldshift aufgeloest (Getriebe/Charging/Gears/Drivetrain/Emission)",
+   "review_point": "gpt-6-luna Finding 2: charging='6-Gang DCT (TCT)' (Getriebe im Charging-Feld), transmission=6 (Zahl statt String), gears='FWD' (Antriebsangabe im Gears-Feld), drivetrain='Euro 6e-bis' (Emissionsstandard im Drivetrain-Feld). Referenz: alfa-tonale-at-diesel hat die korrekte Belegung.",
+   "applies_to": [
+    "alfa-tonale-de-diesel"
+   ],
+   "overlay": {
+    "powertrain_field_overlay": {
+     "alfa-tonale-de-diesel": {
+      "charging": null,
+      "charging_note": "Diesel; keine Ladeangabe dokumentiert (Getriebeangabe entfernt, siehe B008-CORR-02).",
+      "transmission": "6-Gang DCT (TCT)",
+      "gears": 6,
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e-bis",
+      "note": "B008-CORR-02: Feldshift korrigiert; Getriebe als transmission-String, Gangzahl als gears, Antrieb als drivetrain, Emissionsstandard als emission_standard. Keine neuen technischen Behauptungen; Werte stammen aus dem selben Dokumentkontext (vgl. alfa-tonale-at-diesel-Belegung)."
+     }
+    }
+   },
+   "rationale": "Kein Datensatzinhalt erfunden: die falsch verschobenen Werte werden in ihre korrekten Felder einsortiert; charging wird null (Diesel)."
+  },
+  {
+   "correction_id": "B008-CORR-03",
+   "title": "Avenger-Massen-Diskrepanzen als ungeloster Varianten-Bindungskonflikt erhalten (B008-CONFLICT-008)",
+   "review_point": "gpt-6-luna Finding 3: e-Hybrid 1782-1288=494 kg vs. berichteter payload 502 kg; 4xe 1965-1475=490 kg vs. 501 kg. Der Report raeumt unbekannte Seiten-/Spaltenbindung ein; die Werte sind nicht als dieselbe Variante aufloesbar.",
+   "applies_to": [
+    "jeep-avenger-at-e-hybrid",
+    "jeep-avenger-at-4xe"
+   ],
+   "overlay": {
+    "mass_binding_overlay": {
+     "jeep-avenger-at-e-hybrid": {
+      "payload_binding": "UNRESOLVED_VARIANT_BINDING",
+      "payload_arithmetic_check": "gross 1782 - curb 1288 = 494 kg != payload 502 kg (Differenz 8 kg)",
+      "note": "B008-CORR-03: Werte wie dokumentiert erhalten; keine stille Korrektur; Bindung der Massenwerte zu identischen Variantenzeilen ungeloesnt."
+     },
+     "jeep-avenger-at-4xe": {
+      "payload_binding": "UNRESOLVED_VARIANT_BINDING",
+      "payload_arithmetic_check": "gross 1965 - curb 1475 = 490 kg != payload 501 kg (Differenz 11 kg)",
+      "note": "B008-CORR-03: Werte wie dokumentiert erhalten; keine stille Korrektur."
+     }
+    },
+    "new_conflict": {
+     "conflict_id": "B008-CONFLICT-008",
+     "title": "Avenger e-Hybrid/4xe: Payload-Betragsdiskrepanz gegen zGM minus Leergewicht; Seiten-/Spaltenbindung UNKNOWN",
+     "status": "OPEN",
+     "records": [
+      "jeep-avenger-at-e-hybrid",
+      "jeep-avenger-at-4xe"
+     ],
+     "resolution_rule": "Massenwerte nur variantengebunden verwenden, sobald Seiten-/Spaltenbindung dokumentiert ist; bis dahin keine Konsolidierung, keine Addition, keine Korrektur der Werte."
+    }
+   },
+   "rationale": "Diskrepanz bleibt als ungelost erhalten und ist explizit deklariert, statt sie still zu reparieren oder zu verbergen."
+  },
+  {
+   "correction_id": "B008-CORR-04",
+   "title": "Preisindex: 26 duplizierte top-level value_eur-Eintraege aus der Zaehlung entfernt (82 gespeicherte Punkte statt 108)",
+   "review_point": "gpt-6-luna Finding 4: Alle 26 Records wiederholen pricing.value_eur als ersten price_points-Eintrag; der Index totalisiert 108, gespeichert sind aber 82 unterschiedliche Punkt-/Promotion-Eintraege.",
+   "applies_to": [
+    "motor_atlas_mistral_b008_a11_mapping_v2"
+   ],
+   "overlay": {
+    "price_index_overlay": {
+     "deduplication_rule": "pricing.value_eur ist der Record-Level-Preis und zaehlt NICHT zusaetzlich als Preisbeobachtung; der erste price_points-Eintrag, der value_eur exakt dupliziert, wird in der Indexzaehlung uebersprungen.",
+     "counts": {
+      "stored_price_points_total": 76,
+      "stored_promotional_total": 6,
+      "distinct_stored_point_promotion_entries": 82,
+      "duplicated_first_entries_of_value_eur": 26,
+      "incorrect_v1_index_total": 108
+     }
+    }
+   },
+   "rationale": "Index-Zahlen werden auf die tatsaechlich gespeicherten 82 Eintraege korrigiert; die Raw-Duplikate bleiben in der Raw-Datei, werden aber in mapping v2 nicht doppelt gezaehlt."
+  },
+  {
+   "correction_id": "B008-CORR-05",
+   "title": "Junior-AT-Startpreise (30.950/39.900 EUR) als HOMEPAGE_ONLY / NOT_INDEPENDENTLY_AUDITABLE markiert",
+   "review_point": "gpt-6-luna Finding 5: Die Junior-AT-Startpreisquelle ist nur https://www.alfaromeo.at/ (Titel: Deeplinks nicht protokolliert). Die 30.950/39.900-EUR-Angaben haben damit keinen reproduzierbaren Seiten-Locator und keine hinterlegte Seiten-Evidenz.",
+   "applies_to": [
+    "alfa-junior-at-ibrida",
+    "alfa-junior-at-elettrica"
+   ],
+   "overlay": {
+    "start_price_overlay": {
+     "alfa-junior-at-ibrida": {
+      "start_price_source_binding": "HOMEPAGE_ONLY_DEEPLINKS_NOT_RECORDED",
+      "start_price_value_treated_as": "NOT_INDEPENDENTLY_AUDITABLE",
+      "note": "B008-CORR-05: 'ab EUR 30.950' (Ibrida, MY27) nur via Homepage-Bezug S-JUN-AT-WEB; Verwendung erst nach Deeplink-/Seitenretention."
+     },
+     "alfa-junior-at-elettrica": {
+      "start_price_source_binding": "HOMEPAGE_ONLY_DEEPLINKS_NOT_RECORDED",
+      "start_price_value_treated_as": "NOT_INDEPENDENTLY_AUDITABLE",
+      "note": "B008-CORR-05: 'ab EUR 39.900' (Elettrica) nur via Homepage-Bezug S-JUN-AT-WEB; Verwendung erst nach Deeplink-/Seitenretention."
+     }
+    },
+    "new_blocker": {
+     "blocker_id": "B008-BLOCK-07",
+     "title": "alfaromeo.at-Modellseiten-Deeplinks nicht protokolliert; Junior-AT-Startpreisbetrags ohne reproduzierbaren Locator",
+     "resolution": "Deeplink-URLs und Seitenstand dokumentieren/retention, bevor Startpreisbetrage als Preisbeobachtungen verwendet werden. Keine Deeplinks erfunden."
+    }
+   },
+   "rationale": "Betragsangaben bleiben erhalten, werden aber als nicht unabhaengig auditierbar markiert bis reproduzierbare Locators hinterlegt sind; keine URLs erfunden."
+  }
+ ],
+ "self_check": {
+  "record_ids_referenced_resolve": true,
+  "unresolved_references": [],
+  "corrections_count": 5,
+  "new_conflicts": [
+   "B008-CONFLICT-008"
+  ],
+  "new_blockers": [
+   "B008-BLOCK-07"
+  ],
+  "no_source_urls_invented": true,
+  "markets_unchanged": "AT 16 / DE 10",
+  "base_dataset_sha256": "b93cd929098fbaa543a24fb31c2112d53807129396937bc55cc4e7f1ca62090d"
+ }
+}
