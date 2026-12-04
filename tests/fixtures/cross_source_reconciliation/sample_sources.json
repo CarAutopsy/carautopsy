@@ -1,0 +1,87 @@
+{
+  "records": [
+    {
+      "record_id": "eea-ev3-01",
+      "source_system": "EEA",
+      "market": "EU",
+      "measurement_cycle": "WLTP",
+      "tvv": {
+        "type_approval_number": "e6*2018/858*00331*01",
+        "variant_code": "F5E22",
+        "version_code": "E11AZ1"
+      },
+      "identity": {
+        "make": "Kia",
+        "model": "EV3",
+        "generation": "MY27",
+        "variant_name": "Air Long Range FWD",
+        "model_year_from": 2027,
+        "powertrain": "bev"
+      },
+      "specifications": {
+        "peak_power_kw": 150.0,
+        "mass_in_running_order_kg": 1885.0,
+        "wltp_electric_wh_km": 149.0
+      },
+      "provenance": {
+        "evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED",
+        "confidence": "low",
+        "license_verified": false
+      }
+    },
+    {
+      "record_id": "rdw-ev3-01",
+      "source_system": "RDW",
+      "market": "NL",
+      "measurement_cycle": "WLTP",
+      "tvv": {
+        "type_approval_number": "e6*2018/858*00331*01",
+        "variant_code": "F5E22",
+        "version_code": "E11AZ1"
+      },
+      "identity": {
+        "make": "KIA",
+        "model": "EV3",
+        "generation": "MY27",
+        "variant_name": "Air Long Range FWD",
+        "model_year_from": 2027,
+        "powertrain": "bev"
+      },
+      "specifications": {
+        "continuous_power_30min_kw": 50.0,
+        "peak_power_kw": 150.0,
+        "mass_in_running_order_kg": 1885.0,
+        "max_permissible_mass_kg": 2355.0,
+        "wltp_electric_wh_km": 149.0
+      },
+      "provenance": {
+        "evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED",
+        "confidence": "low",
+        "license_verified": false
+      }
+    },
+    {
+      "record_id": "ademe-ev3-01",
+      "source_system": "ADEME",
+      "market": "FR",
+      "measurement_cycle": "WLTP",
+      "identity": {
+        "make": "Kia",
+        "model": "EV3",
+        "generation": "MY27",
+        "variant_name": "Air Long Range FWD",
+        "model_year_from": 2027,
+        "powertrain": "bev"
+      },
+      "specifications": {
+        "continuous_power_30min_kw": 50.0,
+        "mass_in_running_order_kg": 1885.0
+      },
+      "provenance": {
+        "evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED",
+        "confidence": "low",
+        "license_verified": false
+      }
+    }
+  ]
+}
