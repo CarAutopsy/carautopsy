@@ -12,6 +12,27 @@ from tco_engine import calculate_tco, load_country_config  # noqa: E402
 from engine.countries import get_adapter  # noqa: E402
 
 
+def _load_variant_by_id_or_alias(variants_dir: Path, variant_id: str) -> dict:
+    """Load a catalog variant by canonical ``variant_id`` or backward-compatible alias."""
+    direct = variants_dir / f"{variant_id}.json"
+    if direct.is_file():
+        with direct.open(encoding="utf-8") as f:
+            return json.load(f)
+    matches: list[dict] = []
+    for path in sorted(variants_dir.glob("*.json")):
+        with path.open(encoding="utf-8") as f:
+            record = json.load(f)
+        if not isinstance(record, dict):
+            continue
+        if record.get("variant_id") == variant_id or variant_id in (record.get("aliases") or ()):
+            matches.append(record)
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        raise ValueError(f"Ambiguous variant identifier or alias: {variant_id}")
+    raise FileNotFoundError(str(direct))
+
+
 class TCOEngine:
     """Preserve the old call signature while delegating to the shared engine."""
 
@@ -28,8 +49,7 @@ class TCOEngine:
         defaults = dict(defaults)
         defaults["annual_km_default"] = annual_km
         defaults["horizon_years_default"] = years
-        with (self.repo_root / "catalog" / "variants" / f"{variant_id}.json").open(encoding="utf-8") as f:
-            variant = json.load(f)
+        variant = _load_variant_by_id_or_alias(self.repo_root / "catalog" / "variants", variant_id)
         # Draft packs are rejected by default; no legacy zero-tax fallback.
         result = calculate_tco(
             variant,
