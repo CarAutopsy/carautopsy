@@ -8,6 +8,24 @@ from decimal import Decimal, ROUND_HALF_UP
 import math
 import re
 
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def parse_iso_date(raw):
+    """Parse a date (not datetime/bool) or strict YYYY-MM-DD string, else None."""
+    if isinstance(raw, bool):
+        return None
+    if isinstance(raw, date) and not isinstance(raw, datetime):
+        return raw
+    if isinstance(raw, str):
+        text = raw.strip()
+        if _ISO_DATE_RE.fullmatch(text):
+            try:
+                return date.fromisoformat(text)
+            except ValueError:
+                return None
+    return None
+
 
 def is_finite_number(value):
     try:
@@ -65,7 +83,7 @@ def first_registration_date(v, prefix):
         # Only a string: a plain YYYY-MM-DD date, or an ISO datetime with a
         # "T" separator. Junk after a valid date prefix, other separators and
         # numbers are refused rather than silently truncated or coerced.
-        if not isinstance(raw, str) or not _ISO_DATE.fullmatch(raw[:10]):
+        if not isinstance(raw, str) or not _ISO_DATE_RE.fullmatch(raw[:10]):
             raise ValueError
         if len(raw) == 10:
             parsed = date.fromisoformat(raw)

@@ -165,6 +165,69 @@ class TcoReadinessTests(unittest.TestCase):
         self.assertIn("need input completion", advisory.stdout)
         self.assertEqual(strict.returncode, 1)
 
+    def test_model_mode_separates_static_model_readiness_from_registration_date(self):
+        record = vehicle("bev")
+        del record["registration"]
+        self.assertEqual(validate_variant_readiness(record), ["registration.first_registration_date"])
+        self.assertEqual(validate_variant_readiness(record, mode="model"), [])
+
+    def test_scenario_registration_date_enables_calculation_readiness_without_mutation(self):
+        record = vehicle("ice_petrol")
+        del record["registration"]
+        snapshot = json.dumps(record, sort_keys=True)
+        self.assertEqual(
+            validate_variant_readiness(record, scenario_registration_date="2026-01-15"),
+            [],
+        )
+        self.assertEqual(json.dumps(record, sort_keys=True), snapshot)
+
+    def test_evidenced_registration_date_is_preserved_and_not_overridden(self):
+        from tco_engine import load_country_config
+        taxes, _, _ = load_country_config(ROOT)
+        record = vehicle("ice_petrol")
+        record["registration"]["first_registration_date"] = "2099-01-01"
+        issues = validate_variant_readiness(
+            record,
+            taxes,
+            scenario_registration_date="2026-01-15",
+        )
+        self.assertTrue(any("2099" in issue for issue in issues), issues)
+
+    def test_dataset_year_proxy_is_never_accepted_as_registration_date(self):
+        # EEA mappers (#227) record the reporting year only as a labelled proxy.
+        record = vehicle("ice_petrol")
+        record["registration"] = {"dataset_year_proxy": {
+            "dataset_year": 2018, "basis": "EEA reporting (dataset) year",
+            "is_first_registration_date": False}}
+        self.assertEqual(validate_variant_readiness(record), ["registration.first_registration_date"])
+        self.assertEqual(validate_variant_readiness(record, mode="model"), [])
+        self.assertEqual(validate_variant_readiness(record, scenario_registration_date="2026-01-15"), [])
+
+    def test_malformed_scenario_registration_date_fails_closed(self):
+        record = vehicle("bev")
+        del record["registration"]
+        for bad in ("15.01.2026", "2026-01-15T00:00:00Z", "2026-01-15-extra", True):
+            issues = validate_variant_readiness(record, scenario_registration_date=bad)
+            self.assertIn("scenario_registration_date must be a valid ISO date", issues, bad)
+
+    def test_cli_model_mode_and_scenario_registration_date(self):
+        record = vehicle("bev")
+        del record["registration"]
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "model.json").write_text(json.dumps(record), encoding="utf-8")
+            script = str(ROOT / "scripts" / "validate_tco_readiness.py")
+            model_run = subprocess.run(
+                [sys.executable, script, "--catalog-dir", tmp, "--mode", "model", "--strict"],
+                capture_output=True, text=True, check=False,
+            )
+            calc_run = subprocess.run(
+                [sys.executable, script, "--catalog-dir", tmp,
+                 "--scenario-registration-date", "2026-01-15", "--strict"],
+                capture_output=True, text=True, check=False,
+            )
+        self.assertEqual(model_run.returncode, 0, model_run.stdout + model_run.stderr)
+        self.assertEqual(calc_run.returncode, 0, calc_run.stdout + calc_run.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
