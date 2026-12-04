@@ -17,6 +17,21 @@ from engine import provenance as prov  # noqa: E402
 from engine.countries.at import anniversary, section_57a_due_dates  # noqa: E402
 from tco_engine import calculate_tco, load_country_config, validate_config  # noqa: E402
 
+
+TEST_SOURCE_ID = "test-market-57a"
+
+
+def load_config_with_test_source():
+    """Real packs plus a test-local declared source, so provenance-validator tests can
+    cite a sourced MARKET_ESTIMATE entry. The shipped AT pack declares no such source."""
+    t, d, i = load_country_config(ROOT)
+    i = copy.deepcopy(i)
+    i["sources"].append({"id": TEST_SOURCE_ID, "name": "Test-only source", "url": "https://www.example.test/57a",
+                         "retrieved": "2026-11-09", "licence": "test"})
+    i["provenance"]["defaults.average_cost_eur"] = {"class": "MARKET_ESTIMATE", "source_id": TEST_SOURCE_ID,
+                                                   "observed": "2026-11-09"}
+    return t, d, i
+
 INTERVALS = [3, 2, 1, 1, 1]
 
 
@@ -79,7 +94,8 @@ class EngineScheduleTests(unittest.TestCase):
                             "electric_motor_continuous_power_w": 60000},
             "dimensions": {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000},
             "emissions": {"co2_wltp_gpkm": 120, "co2_wltp_weighted_combined_gpkm": 30},
-            "offers": [{"purchase_price_excl_vat_eur": 20000, "list_price_minor": 2400000}],
+            "offers": [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 20000,
+                        "list_price_minor": 2400000}],
         }
         if pt == "bev":
             v["energy"] = {"consumption_wh_km": {"real_world": 180}}
@@ -94,7 +110,7 @@ class EngineScheduleTests(unittest.TestCase):
         r = self.calc(self.vehicle())
         self.assertEqual(r["inspection_count"], 1)
         self.assertEqual(r["inspection_due_dates"], ["2029-03-01"])
-        self.assertEqual(r["inspection_5y_eur"], 35)
+        self.assertEqual(r["inspection_5y_eur"], 94)
         self.assertEqual(r["ownership_start"], "2026-03-01")
 
     def test_used_car_ownership_start_shifts_the_schedule(self):
@@ -103,7 +119,7 @@ class EngineScheduleTests(unittest.TestCase):
         r = self.calc(self.vehicle(first="2026-03-01"), ownership_start="2028-03-01")
         self.assertEqual(r["inspection_due_dates"],
                          ["2029-03-01", "2031-03-01", "2032-03-01"])
-        self.assertEqual(r["inspection_5y_eur"], 105)
+        self.assertEqual(r["inspection_5y_eur"], 282)
 
     def test_a7_missing_first_registration_refuses(self):
         v = self.vehicle()
@@ -151,7 +167,7 @@ class EngineScheduleTests(unittest.TestCase):
 class ProvenanceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t, cls.d, cls.i = load_country_config(ROOT)
+        cls.t, cls.d, cls.i = load_config_with_test_source()
 
     def test_b1_bev_insurance_is_unsourced(self):
         r = EngineScheduleTests.vehicle(self, "bev")
@@ -188,9 +204,9 @@ class ProvenanceTests(unittest.TestCase):
             "class": ({"class": "VERIFIED", "source_id": None, "observed": None}, "Invalid provenance class"),
             "source": ({"class": prov.MARKET_ESTIMATE, "source_id": "nowhere", "observed": "2026-01-01"},
                        "Unknown provenance source"),
-            "date": ({"class": prov.MARKET_ESTIMATE, "source_id": "at-oeamtc-57a", "observed": "soon"},
+            "date": ({"class": prov.MARKET_ESTIMATE, "source_id": "test-market-57a", "observed": "soon"},
                      "observed date"),
-            "unsourced-with-source": ({"class": prov.UNSOURCED_DEFAULT, "source_id": "at-oeamtc-57a",
+            "unsourced-with-source": ({"class": prov.UNSOURCED_DEFAULT, "source_id": "test-market-57a",
                                        "observed": None}, "must not name a source"),
         }
         for name, (entry, message) in cases.items():
@@ -219,14 +235,13 @@ class ProvenanceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must be STATUTORY"):
             validate_config(self.d, i)
 
-    def test_b5_inspection_is_market_estimate(self):
+    def test_b5_inspection_is_unsourced_default_in_the_shipped_pack(self):
+        t, d, i = load_country_config(ROOT)
         v = EngineScheduleTests.vehicle(self, "ice_petrol")
-        out = calculate_tco(v, self.t, self.d, self.i, allow_draft=True)
-        self.assertEqual(out["cost_provenance"]["inspection"], prov.MARKET_ESTIMATE)
+        out = calculate_tco(v, t, d, i, allow_draft=True)
+        self.assertEqual(out["cost_provenance"]["inspection"], prov.UNSOURCED_DEFAULT)
         self.assertEqual(out["cost_provenance"]["nova"], prov.STATUTORY)
         self.assertEqual(out["cost_provenance"]["motor_tax"], prov.STATUTORY)
-        self.assertEqual(self.i["provenance"]["defaults.average_cost_eur"],
-                         {"class": "MARKET_ESTIMATE", "source_id": "at-oeamtc-57a", "observed": "2026-11-09"})
 
     def test_weakest_class_dominates(self):
         self.assertEqual(prov.weakest(prov.STATUTORY, prov.MARKET_ESTIMATE), prov.MARKET_ESTIMATE)
@@ -240,7 +255,7 @@ class Codex222RegressionTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.t, cls.d, cls.i = load_country_config(ROOT)
+        cls.t, cls.d, cls.i = load_config_with_test_source()
 
     def vehicle(self):
         return EngineScheduleTests.vehicle(self, "bev", first="2026-06-17")
@@ -313,7 +328,7 @@ class Codex222SecondRoundTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.t, cls.d, cls.i = load_country_config(ROOT)
+        cls.t, cls.d, cls.i = load_config_with_test_source()
 
     def vehicle(self, first="2026-10-19"):
         return EngineScheduleTests.vehicle(self, "bev", first=first)
@@ -335,7 +350,7 @@ class Codex222SecondRoundTests(unittest.TestCase):
 
     def test_r2_statutory_intervals_must_cite_kfg(self):
         i = copy.deepcopy(self.i)
-        i["provenance"]["rules.intervals_years"]["source_id"] = "at-oeamtc-57a"
+        i["provenance"]["rules.intervals_years"]["source_id"] = "test-market-57a"
         with self.assertRaisesRegex(ValueError, "retained KFG source"):
             validate_config(self.d, i)
 
@@ -353,7 +368,7 @@ class Codex222SecondRoundTests(unittest.TestCase):
 
     def test_r4_overflowing_finite_price_refuses(self):
         i = copy.deepcopy(self.i)
-        i["defaults"]["average_cost_eur"] = 1e308
+        i["defaults"]["average_cost_eur"] = i["defaults"]["average_cost_max_eur"] = 1e308
         d = copy.deepcopy(self.d)
         d["horizon_years_default"] = 8
         with self.assertRaisesRegex(ValueError, "not finite"):
@@ -365,7 +380,7 @@ class Codex222ThirdRoundTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.t, cls.d, cls.i = load_country_config(ROOT)
+        cls.t, cls.d, cls.i = load_config_with_test_source()
 
     def vehicle(self):
         return EngineScheduleTests.vehicle(self, "bev", first="2026-07-14")
@@ -405,7 +420,7 @@ class Codex222FourthRoundTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.t, cls.d, cls.i = load_country_config(ROOT)
+        cls.t, cls.d, cls.i = load_config_with_test_source()
 
     def with_kfg_url(self, url):
         i = copy.deepcopy(self.i)
@@ -444,7 +459,7 @@ class Codex222FourthRoundTests(unittest.TestCase):
         for url in ("https://www.oe amtc.at/fahrzeug/begutachtung/", "https://www.oe_amtc.at/x",
                     "https://-oeamtc.at/x", "https://oeamtc..at/x", "https://[::1]/x"):
             i = copy.deepcopy(self.i)
-            next(s for s in i["sources"] if s["id"] == "at-oeamtc-57a")["url"] = url
+            next(s for s in i["sources"] if s["id"] == "test-market-57a")["url"] = url
             with self.subTest(url=url), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
                 validate_config(self.d, i)
             with self.subTest(url=url, via="calculate_tco"), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
@@ -456,7 +471,7 @@ class Codex222FifthRoundTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.t, cls.d, cls.i = load_country_config(ROOT)
+        cls.t, cls.d, cls.i = load_config_with_test_source()
 
     def test_invalid_port_or_ip_literal_is_not_a_source(self):
         v = EngineScheduleTests.vehicle(self, "bev", first="2026-07-14")
@@ -466,7 +481,7 @@ class Codex222FifthRoundTests(unittest.TestCase):
                     "https://www.oeamtc.at:/fahrzeug/begutachtung/",
                     "https://192.0.2.1/fahrzeug/begutachtung/"):
             i = copy.deepcopy(self.i)
-            next(s for s in i["sources"] if s["id"] == "at-oeamtc-57a")["url"] = url
+            next(s for s in i["sources"] if s["id"] == "test-market-57a")["url"] = url
             with self.subTest(url=url), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
                 validate_config(self.d, i)
             with self.subTest(url=url, via="calculate_tco"), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
@@ -474,8 +489,56 @@ class Codex222FifthRoundTests(unittest.TestCase):
 
     def test_explicit_valid_port_still_accepted(self):
         i = copy.deepcopy(self.i)
-        next(s for s in i["sources"] if s["id"] == "at-oeamtc-57a")["url"] = "https://www.oeamtc.at:443/fahrzeug/begutachtung/"
+        next(s for s in i["sources"] if s["id"] == "test-market-57a")["url"] = "https://www.oeamtc.at:443/fahrzeug/begutachtung/"
         validate_config(self.d, i)
+
+
+class AtInspectionRangeTests(unittest.TestCase):
+    """Owner decision (#123 intake): the § 57a price is an unverified research range, not a market price."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def test_range_values(self):
+        dflt = self.i["defaults"]
+        self.assertEqual((dflt["average_cost_min_eur"], dflt["average_cost_eur"], dflt["average_cost_max_eur"]),
+                         (60.30, 94.0, 157.32))
+
+    def test_tag_is_unsourced_default_without_source_and_no_market_estimate(self):
+        for path in ("defaults.average_cost_eur", "defaults.average_cost_min_eur", "defaults.average_cost_max_eur"):
+            self.assertEqual(self.i["provenance"][path], {"class": "UNSOURCED_DEFAULT", "source_id": None,
+                                                          "observed": None}, path)
+        self.assertNotIn("MARKET_ESTIMATE", {e["class"] for e in self.i["provenance"].values()})
+
+    def test_dead_oeamtc_and_arboe_sources_are_gone(self):
+        text = " ".join(f"{s.get('id')} {s.get('url')}" for s in self.i["sources"]).lower()
+        self.assertNotIn("oeamtc", text)
+        self.assertNotIn("arboe", text)
+        raw = (ROOT / "country-packs" / "AT" / "inspections.yaml").read_text(encoding="utf-8")
+        self.assertNotIn("market estimate", raw.lower())
+        self.assertIn("409cf365f3edca2b3d6b353f1724846165be4f35c51e551a4658e4f550e43e75", raw)
+        self.assertIn("unverified", raw)
+
+    def test_engine_uses_typical_and_exposes_min_max(self):
+        v = EngineScheduleTests.vehicle(self, "ice_petrol")
+        out = calculate_tco(v, self.t, self.d, self.i, allow_draft=True)
+        self.assertEqual(out["inspection_unit_cost_eur"], 94.0)
+        self.assertEqual(out["inspection_unit_cost_min_eur"], 60.30)
+        self.assertEqual(out["inspection_unit_cost_max_eur"], 157.32)
+        self.assertEqual(out["inspection_5y_eur"], 94.0 * out["inspection_count"])
+        self.assertEqual(out["cost_provenance"]["inspection"], prov.UNSOURCED_DEFAULT)
+
+    def test_range_order_is_validated(self):
+        for key, value in (("average_cost_min_eur", 100.0), ("average_cost_max_eur", 90.0)):
+            i = copy.deepcopy(self.i)
+            i["defaults"][key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "average_cost_min_eur <="):
+                validate_config(self.d, i)
+        i = copy.deepcopy(self.i)
+        del i["defaults"]["average_cost_max_eur"]
+        with self.assertRaisesRegex(ValueError, "average_cost_max_eur"):
+            validate_config(self.d, i)
 
 
 class EntryPointPlacementTests(unittest.TestCase):

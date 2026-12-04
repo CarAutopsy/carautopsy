@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task": "MOTOR-ATLAS-MISTRAL-B002",
+  "category": "research_review_corrections",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "title": "B002 review corrections addendum round 2 (GPT static exact-head re-review on PR #236, head 1c6b949, 2026-12-03T17:15:26Z)",
+  "reviewed_artifact": {
+    "file": "data/research/motor_atlas_mistral_b002_20261203.json",
+    "review_head_sha": "1c6b9492dbadd932b13f2735e221e0a2fca63ed0",
+    "raw_file_policy": "IMMUTABLE - original research file unchanged by this addendum; all corrections documented here."
+  },
+  "retrieved_at": "2026-12-03",
+  "all_records_remain": "UNVERIFIED",
+  "corrections": [
+    {
+      "correction_id": "B002-C07",
+      "record_ids": [
+        "__collision_groups__"
+      ],
+      "topic": "collision groups relabeled candidate cross-market identity links pending evidence",
+      "review_point": "GPT re-review (17:15Z): 'Treat proposed links as candidate identities pending evidence, not proven equivalence from matching labels.'",
+      "finding": "The five B002-COLL groups (Spring Expression/Journey Electric 80, Clio Evolution TCe 115, Captur Evolution TCe 115, Symbioz Evolution Mild Hybrid 140 - each AT/DE) were previously labeled 'linked market observations', which could be read as asserting equivalence. They are now relabeled CANDIDATE cross-market identity links: matching trim/powertrain labels across markets are NOT evidence of equivalence. The records stay unmerged with separate per-market prices, documents and provenance until an authorized evidence-based verification (for example via the manufacturer's own cross-market model documentation) confirms or refutes each link.",
+      "action": "RELABEL_CANDIDATE_PENDING_EVIDENCE; NO_VALUE_CHANGE; NO_MERGE.",
+      "classification_change": "collision_report groups in a11_mapping_v3 carry status CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE with per-group verification preconditions."
+    },
+    {
+      "correction_id": "B002-C08",
+      "record_ids": [
+        "__dataset__"
+      ],
+      "topic": "Kimi overlap remains unresolved",
+      "review_point": "GPT re-review (17:15Z): 'Kimi overlap remains unresolved.'",
+      "finding": "Accepted: the potential overlap between B002 AT Sandero Essential TCe 100 and the Kimi-referenced dataset (FareGraph/nexus issue #74) is UNRESOLVED. No restricted material was accessed or transferred, and no cross-repo comparison was performed. The record keeps its separate provenance; resolution requires an authorized identity-only comparison. All B002 evidence remains author-reported, not independently verified; review_required is an intake-workflow state, not evidence verification and not a licence permission.",
+      "action": "STATUS_DOCUMENTED_OPEN; NO_VALUE_CHANGE.",
+      "classification_change": "Overlap tracked as OPEN in mapping v3 review_context; not counted as resolved by label matching."
+    }
+  ],
+  "intake_policy_note": "Research-only; no catalog writes, no NEXUS transfer, no activation, no publication, no automatic merge. All 25 records remain UNVERIFIED and RESEARCH_ONLY. This addendum relabels the five collision groups as candidate cross-market identity links pending evidence (B002-C07) and records the Kimi overlap as unresolved (B002-C08); raw research file byte-identical. Licence gate unchanged: OEM terms match no licence enum value, so unsupported licence prevents schema-conformant A11 conversion entirely; owner review alone confers no reuse rights."
+}

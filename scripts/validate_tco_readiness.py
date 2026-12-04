@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from engine.countries._statutory import parse_iso_date  # noqa: E402
+from engine.countries.at import nova_price_base, select_at_offer  # noqa: E402
 
 DEFAULT_CATALOG = ROOT / "catalog" / "variants"
 SUPPORTED_POWERTRAINS = {"bev", "ice_petrol", "ice_diesel", "hev", "phev"}
@@ -152,6 +153,10 @@ def validate_variant_readiness(
                 issues.append(f"{path} must be a finite positive number")
         if not _consumption_available(record, "energy.consumption_wh_km"):
             issues.append("energy.consumption_wh_km.real_world or wltp_combined must be a finite positive number")
+        try:
+            select_at_offer(record)
+        except ValueError as exc:
+            issues.append(str(exc))
     elif isinstance(powertrain, str) and powertrain in COMBUSTION_POWERTRAINS:
         for path in ("performance.combustion_engine_power_w",):
             if _value(record, path) is None:
@@ -166,8 +171,10 @@ def validate_variant_readiness(
             issues.append(f"{co2_path} must be a finite non-negative number")
         if not _consumption_available(record, "extensions.fuel_consumption_l_100km"):
             issues.append("extensions.fuel_consumption_l_100km.real_world or wltp_combined must be a finite positive number")
-        if not _finite_number(record, "offers.0.purchase_price_excl_vat_eur", positive=True):
-            issues.append("offers[0].purchase_price_excl_vat_eur must be a finite positive number")
+        try:
+            nova_price_base(record)
+        except ValueError as exc:
+            issues.append(str(exc))
 
     # Validate year-specific statutory coverage against the exact tax pack used
     # by the publisher. This catches valid-looking records the calculator rejects.

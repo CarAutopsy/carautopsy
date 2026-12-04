@@ -29,7 +29,8 @@ def vehicle(pt, first, country):
         "dimensions": {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000},
         "emissions": {"co2_wltp_gpkm": 128, "co2_wltp_weighted_combined_gpkm": 30},
         "extensions": {"engine_displacement_cm3": 1498, "fuel_consumption_l_100km": {"real_world": 6}},
-        "offers": [{"purchase_price_excl_vat_eur": 20000, "list_price_minor": 2400000}],
+        "offers": [{"country": country, "currency": "EUR", "purchase_price_excl_vat_eur": 20000,
+                    "list_price_minor": 2400000}],
     }
     if pt == "bev":
         v["energy"] = {"consumption_wh_km": {"real_world": 180}}
