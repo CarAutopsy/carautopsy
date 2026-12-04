@@ -1,7 +1,7 @@
 {
   "task": "MOTOR-ATLAS-MISTRAL-B013",
   "artifact_type": "review_correction_addendum",
-  "addendum_version": "1.0.0",
+  "addendum_version": "1.1.0",
   "created": "2026-12-04",
   "status": "RESEARCH_ONLY",
   "trigger": "PR #258 gpt-6-luna verdict CHANGES_REQUESTED at 8ef0e5811a9a2d23963624f49a1f74684a2df371: 39/39 pricing.supporting_excerpt null ohne retinierte Seiten-/Zeilen-Evidenz; B013-COLL-02/-03 verweisen auf B012-/B011-Reports, die in diesem Branch-HEAD nicht existieren, und listen nur B013-AT-Records.",
@@ -13,7 +13,7 @@
   "corrections": [
     {
       "correction_id": "B013-CORR-01",
-      "title": "Evidenz-Retention-Limit deklariert: 39/39 ohne Record-Exzerpte/Seitenbindung; Preis-/WLTP-Werte NOT_INDEPENDENTLY_AUDITABLE",
+      "title": "Evidenz-Retention: initial 39/39 ohne Exzerpte deklariert (B013-CORR-01); Nachcapture 2026-12-04 retiniert Snapshots/Hashes/Record-Exzerpte (B013-CORR-03)",
       "review_point": "gpt-6-luna Finding 1: Alle 39 Records haben pricing.supporting_excerpt=null (skriptgeprueft: 0 mit Exzerpt); das Register haelt URLs/Metadaten, aber keine Seiten-/PDF-Snapshots oder Hashes; Seiten-/Spaltenbindung UNKNOWN (B013-C04/B013-BLOCK-06). Werte sind damit nicht per-Record reproduzierbar.",
       "applies_to_artifact": "data/research/motor_atlas_mistral_b013_20261204.json (evidence-status overlay)",
       "applies_to": [
@@ -21,22 +21,22 @@
       ],
       "overlay": {
         "evidence_retention_overlay": {
-          "retention_status": "URL_METADATA_ONLY_NO_PAGE_CAPTURES_NO_RECORD_EXCERPTS",
+          "retention_status": "RETAINED_20261204_RECAPTURE (superseded by B013-CORR-03; initial: URL_METADATA_ONLY_NO_PAGE_CAPTURES_NO_RECORD_EXCERPTS)",
           "affected_values": "Preis- und WLTP-Werte aller 39 AT-Records",
           "value_treated_as": "NOT_INDEPENDENTLY_AUDITABLE",
-          "supporting_excerpt_status": "39/39 null; keine nachtraeglichen Exzerpte ergaenzt (Quellwortlaut nicht offline reproduzierbar, keine Exzerpte erfunden)",
-          "binding_status": "Seiten-/Spaltenbindung UNKNOWN (B013-C04, B013-BLOCK-06)",
+          "supporting_excerpt_status": "initial 39/39 null; Nachcapture 2026-12-04: 53/54 Preisdatenpunkte an verbatim Web-Zeilen gebunden (motor_atlas_mistral_b013_source_captures_20261204.json), WLTP-Zeilenbindungen je Record; keine Exzerpte erfunden (skriptgeneriert aus HTML-Rohbytes)",
+          "binding_status": "Nachcapture 2026-12-04: HTML-SHA-256 + PDF-SHA-256 + PDF-MOTORISIERUNG-Seitenzeilen je Record; 1 Preispunkt (a3-sportback-at-mhev-85 Basis 35.510) ungebunden (Zeile auf Live-Seite nicht vorhanden, siehe B013-C06)",
           "note": "B013-CORR-01: Ohne retinierte Seiten-/PDF-Snapshots, Hashes oder Record-Exzerpte sind die Werte nicht unabhaengig reproduzierbar. Statt Exzerpte zu erfinden, wird die Limitierung deklariert und ein Blocker gesetzt. Verwendung erst nach Retention von Seiten-/Zeilen-Evidenz.",
           "new_blocker": {
             "blocker_id": "B013-BLOCK-09",
             "severity": "high",
             "category": "evidence_gap",
-            "description": "Keine retinierten Seiten-/PDF-Snapshots, Hashes oder Record-Exzerpte fuer die audi.at Web-Preislisten; alle 39 pricing.supporting_excerpt null, Seiten-/Spaltenbindung UNKNOWN -> Preis-/WLTP-Werte nicht unabhaengig auditierbar.",
-            "resolution": "Seiten-/Zeilen-Evidenz (Snapshots/Hashes/Exzerpte) retinieren, bevor die Werte als auditierte Beobachtungen verwendet werden. Keine Quellen oder Exzerpte erfunden."
+            "description": "Initial keine retinierten Seiten-/PDF-Snapshots, Hashes oder Record-Exzerpte (39/39 supporting_excerpt null). Nachcapture 2026-12-04 (B013-CORR-03) retiniert 9 HTML- + 9 PDF-Snapshots mit SHA-256 und Record-Exzerpte; Usage-Gate verbleibt fuer die 3 divergenten A3-Sportback-WLTP-/CO2-Wertpaare und 1 ungebundenen Preispunkt bis Aufloesung von B013-C06.",
+            "resolution": "B013-CORR-03 umgesetzt (Snapshots/Hashes/Exzerpte retiniert). Verbleibende Gate-Bestandteile: B013-C06-Divergenzen aufloesen oder vom Maintainer als Limitierung akzeptieren lassen, bevor die betroffenen 3 Records als auditierte Beobachtungen verwendet werden."
           }
         }
       },
-      "rationale": "Allgemeine Regel: Jeder Wert muss auf ein retiniertes Quell-Exzerpt rueckfuehrbar sein. Da offline keine Captures beschaffbar sind, wird der Zustand transparent deklariert statt Evidenz zu simulieren. Roher Datensatz unveraendert; mapping v2 verankert den Status."
+      "rationale": "Allgemeine Regel: Jeder Wert muss auf ein retiniertes Quell-Exzerpt rueckfuehrbar sein. Initial war offline keine Capture-Infrastruktur angebunden, daher transparente Deklaration statt simulierter Evidenz. Im qwen4-max-Remediation-Commit (PR #258) wurde das Nachcapture nachgeholt: B013-CORR-03. Roher Datensatz unveraendert."
     },
     {
       "correction_id": "B013-CORR-02",
@@ -398,12 +398,47 @@
         }
       },
       "rationale": "Alle Cross-Market-Kollisionen muessen pruefbar sein. Da die zitierten Reports nicht in diesem HEAD liegen, werden die referenzierten Records mit Markt-/Spezifik-Schluesseln inline gestellt statt Pfad-/Quellenangaben zu erfinden."
+    },
+    {
+      "correction_id": "B013-CORR-03",
+      "title": "Nachcapture 2026-12-04: 9 HTML- + 9 PDF-Snapshots (SHA-256) und 39 Record-Bindungen retiniert; 3 WLTP-Divergenzen als B013-C06 deklariert; B013-BLOCK-06 behoben",
+      "review_point": "qwen4-max re-review PR #258 Finding F1 (PARTIAL): Deklaration allein genuegt nicht; gefordert war Retention von Seiten-/Zeilen-Evidenz (Snapshots + Hashes oder verbatim Record-Exzerpte mit Seiten-/Spaltenbindung) fuer die 39 Records.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b013_source_captures_20261204.json (neu, skriptgeneriert)",
+      "applies_to": [
+        "all_records"
+      ],
+      "overlay": {
+        "capture_evidence_overlay": {
+          "evidence_file": "data/research/motor_atlas_mistral_b013_source_captures_20261204.json",
+          "html_snapshots": "9/9 (SHA-256 ueber Rohbytes je Seite, siehe page_captures)",
+          "pdf_snapshots": "9/9 (Preislisten-PDF Edition 17.11.2026, URLs aus den HTML-Snapshots extrahiert -> B013-BLOCK-06 behoben)",
+          "record_bindings": "39/39 Records mit verbatim Web-Zeilen-Exzerpten (trim caption + row header + Spalten label=value)",
+          "price_points_bound": "53/54 an Live-Zeilen gebunden; ungebunden: a3-sportback-at-mhev-85 Basis 35.510 (Zeile auf Live-Seite/PDF-Edition nicht vorhanden)",
+          "pdf_price_matches": "28 PDF-Zeilen mit Brutto-Preis-Übereinstimmung zum Stored-Wert",
+          "value_divergences_declared_as": "B013-C06"
+        },
+        "new_conflict_006": {
+          "conflict_id": "B013-C06",
+          "category": "capture_divergence",
+          "description": "WLTP-/CO2-Angaben von 3 A3-Sportback-Records divergieren vom Live-Capture 2026-12-04 (Web und PDF-Edition 17.11.2026): a3-sportback-at-mhev-85 stored 5,5-7,4 l/125-168 g vs captured 5,5-6,3 l/125-143 g; a3-sportback-at-tsi-85 stored 5,6-6,7/127-152 vs captured 5,6-6,6/127-151; a3-sportback-at-mhev-160 stored 5,4-7,2/124-164 vs captured 5,4-6,3/124-143. Zusaetzlich: Basis-Preispunkt 35.510 (a3-sportback-at-mhev-85) auf Live-Seite/PDF nicht auffindbar (PDF Basis TFSI 85kW S tronic: 35.230).",
+          "affected_records": [
+            "a3-sportback-at-mhev-85",
+            "a3-sportback-at-tsi-85",
+            "a3-sportback-at-mhev-160"
+          ],
+          "hypothesis": "Beobachtungsstand der Erst-Erfassung (observation_date 2026-12-04) nicht reproduzierbar; Seiten-/PDF-Stand kann sich geaendert haben oder Erst-Erfassung teilweise aus anderem Render. Keine Wertkorrektur im Rohdatensatz (immutable); Divergenz transparent deklariert.",
+          "resolution": "Divergenz durch Quellen-Recherche oder Maintainer-Entscheid aufloesen; bis dahin bleiben die 3 WLTP-Wertpaare und der ungebundene Preispunkt unter B013-BLOCK-09 gesperrt."
+        }
+      },
+      "rationale": "Remediation zum qwen4-max-Befund: Evidenz wurde nachgeliefert, nicht deklariert. Das Nachcapture bestätigt 36/39 Records vollstaendig (Preispunkte, WLTP, CO2, Reichweite); die 3 Divergenzen werden als Konflikt dokumentiert statt stillschweigend korrigiert. Raw-Dateien unveraendert."
     }
   ],
   "self_check": {
-    "supporting_excerpt_recount": "PASS (39/39 null skriptgeprueft gegen die Rohdatei)",
+    "supporting_excerpt_recount": "PASS (39/39 initial null skriptgeprueft gegen die Rohdatei; Nachcapture 2026-12-04 haelt die Exzerpte im separaten Evidence-Artefakt, Rohdatei unveraendert)",
     "inlined_records_resolve": "PASS (17/17 Referenz-Records gegen die Rohdateien der B011-/B012-Branches geprueft: 12 B011-BEV-Leiter + 4 B011-TSI + 1 B012-Tavascan)",
     "raw_files_unchanged": "PASS (SHA-256 der 3 unveraenderlichen Artefakte unveraendert)",
-    "no_value_transfer": "PASS (Overlay enthaelt nur Referenz-/Statusdaten; keine B011-/B012-Werte in B013-Records geschrieben)"
+    "no_value_transfer": "PASS (Overlay enthaelt nur Referenz-/Statusdaten; keine B011-/B012-Werte in B013-Records geschrieben)",
+    "evidence_recapture": "PASS (9/9 HTML-Snapshots + 9/9 PDF-Snapshots mit SHA-256; 39/39 Record-Bindungen skriptgeneriert aus HTML-Rohbytes; 53/54 Preisdatenpunkte an Live-Zeilen gebunden; 28 PDF-Preis-Übereinstimmungen)",
+    "wltp_divergence_recount": "B013-C06 (3/39 Records mit WLTP-/CO2-Divergenz gegen Live-Capture 2026-12-04: a3-sportback-at-mhev-85, a3-sportback-at-tsi-85, a3-sportback-at-mhev-160; plus 1 ungebundener Preispunkt)"
   }
 }

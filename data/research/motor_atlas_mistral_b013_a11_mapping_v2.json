@@ -34,7 +34,8 @@
       "B013-C02",
       "B013-C03",
       "B013-C04",
-      "B013-C05"
+      "B013-C05",
+      "B013-C06"
     ],
     "collisions": [
       "B013-COLL-01",
@@ -59,9 +60,10 @@
     "unit_tests": "python3 -m unittest tests.test_automotive_research_intake (Ergebnis im Receipt)",
     "dataset_bytes_below_intake_limit": null,
     "evidence_retention": {
-      "retention_status": "URL_METADATA_ONLY_NO_PAGE_CAPTURES_NO_RECORD_EXCERPTS",
-      "supporting_excerpt": "39/39 null; Preis-/WLTP-Werte NOT_INDEPENDENTLY_AUDITABLE (B013-CORR-01, B013-BLOCK-09)",
-      "note": "Verwendung erst nach Retention von Seiten-/Zeilen-Evidenz; keine Exzerpte erfunden."
+      "retention_status": "FULL_SNAPSHOT_AND_RECORD_EXCERPTS_RETAINED_20261204 (B013-CORR-03; initial: URL_METADATA_ONLY, B013-CORR-01)",
+      "supporting_excerpt": "39/39 Records mit verbatim Web-Zeilen-Exzerpten im Evidence-Artefakt motor_atlas_mistral_b013_source_captures_20261204.json gebunden; 53/54 Preisdatenpunkte an Live-Zeilen gebunden; 3 A3-Sportback-Records mit WLTP-/CO2-Divergenz (B013-C06)",
+      "snapshot_hashes": "9 HTML-SHA-256 + 9 PDF-SHA-256 (Edition 17.11.2026) im Evidence-Artefakt",
+      "note": "Verwendung der 3 divergenten WLTP-Wertpaare und des ungebundenen Basis-Preispunkts erst nach Aufloesung von B013-C06 (B013-BLOCK-09); alle uebrigen Werte sind per-Record reproduzierbar."
     },
     "cross_batch_references": {
       "status": "REFERENCED_RECORDS_INLINED (B013-CORR-02)",
@@ -72,7 +74,8 @@
     "A11-Lizenzgate: BLOCKED_FOR_CATALOGUE (B013-BLOCK-03)",
     "Rohforschungsdatei ist kein RECORD_SCHEMA-Input; keine Aufnahme in Produktion",
     "A1/A7/A8/Q2 und DE-Quellen nicht erfasst (B013-BLOCK-01/02)",
-    "Massen/Batterien/Ladung/Hubraum/CO2-Klassen auf Web-Preislisten nicht vorhanden (B013-BLOCK-04/05)"
+    "Massen/Batterien/Ladung/Hubraum/CO2-Klassen auf Web-Preislisten nicht vorhanden (B013-BLOCK-04/05)",
+    "B013-BLOCK-09: Usage-Gate fuer die 3 divergenten A3-Sportback-WLTP-/CO2-Wertpaare und den ungebundenen Basis-Preispunkt (a3-sportback-at-mhev-85) bis Aufloesung von B013-C06; uebrige Werte per-Record auditiert (B013-CORR-03)"
   ],
   "correction_addendum": {
     "file": "data/research/motor_atlas_mistral_b013_review_corrections_20261204.json",
