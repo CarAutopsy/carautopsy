@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
-from typing import Iterable
+from typing import Any, Iterable
 
 from jsonschema import Draft7Validator
 from jsonschema.exceptions import SchemaError
@@ -14,6 +15,39 @@ from jsonschema.exceptions import SchemaError
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SCHEMA = ROOT / "schemas" / "vehicle-variant.schema.json"
 DEFAULT_CATALOG = ROOT / "catalog" / "variants"
+MIN_PASSENGER_EV_BATTERY_WH = 500
+MAX_PASSENGER_EV_BATTERY_WH = 300_000
+
+
+def _validate_battery_capacities(record: dict[str, Any], path: Path) -> list[str]:
+    """Reject implausible or inverted traction battery capacities expressed in Wh."""
+    energy = record.get("energy")
+    if not isinstance(energy, dict):
+        return []
+    errors: list[str] = []
+    parsed: dict[str, float] = {}
+    for field in ("battery_usable_wh", "battery_gross_wh"):
+        value = energy.get(field)
+        if value is None:
+            continue
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            errors.append(f"{path}: energy.{field}: must be a finite numeric value in Wh")
+            continue
+        if value < MIN_PASSENGER_EV_BATTERY_WH or value > MAX_PASSENGER_EV_BATTERY_WH:
+            errors.append(
+                f"{path}: energy.{field}: implausible battery capacity {value} Wh "
+                f"(expected {MIN_PASSENGER_EV_BATTERY_WH}..{MAX_PASSENGER_EV_BATTERY_WH} Wh)"
+            )
+            continue
+        parsed[field] = float(value)
+    usable = parsed.get("battery_usable_wh")
+    gross = parsed.get("battery_gross_wh")
+    if usable is not None and gross is not None and usable > gross:
+        errors.append(
+            f"{path}: energy.battery_usable_wh ({usable} Wh) exceeds "
+            f"energy.battery_gross_wh ({gross} Wh)"
+        )
+    return errors
 
 
 def validate_catalog(
@@ -38,6 +72,7 @@ def validate_catalog(
         return [f"No vehicle JSON files found in {catalog_dir}"]
 
     seen_ids: dict[str, Path] = {}
+    seen_aliases: dict[str, tuple[str | None, Path]] = {}
     for path in files:
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
@@ -53,6 +88,8 @@ def validate_catalog(
             location = ".".join(str(part) for part in error.absolute_path) or "<root>"
             errors.append(f"{path}: {location}: {error.message}")
 
+        errors.extend(_validate_battery_capacities(record, path))
+
         variant_id = record.get("variant_id")
         if isinstance(variant_id, str) and variant_id:
             previous = seen_ids.get(variant_id)
@@ -60,6 +97,33 @@ def validate_catalog(
                 errors.append(f"{path}: duplicate variant_id '{variant_id}' also used by {previous}")
             else:
                 seen_ids[variant_id] = path
+            alias_owner = seen_aliases.get(variant_id)
+            if alias_owner is not None:
+                errors.append(f"{path}: variant_id '{variant_id}' collides with alias in {alias_owner[1]}")
+
+        aliases = record.get("aliases")
+        if aliases is not None:
+            if not isinstance(aliases, list):
+                errors.append(f"{path}: aliases must be a list of strings")
+            else:
+                local_aliases: set[str] = set()
+                for alias in aliases:
+                    if not isinstance(alias, str) or not alias.strip():
+                        errors.append(f"{path}: aliases entries must be non-empty strings")
+                        continue
+                    if alias == variant_id:
+                        errors.append(f"{path}: alias '{alias}' duplicates variant_id")
+                        continue
+                    if alias in local_aliases:
+                        errors.append(f"{path}: duplicate alias '{alias}' in record")
+                        continue
+                    local_aliases.add(alias)
+                    if alias in seen_ids:
+                        errors.append(f"{path}: alias '{alias}' collides with variant_id in {seen_ids[alias]}")
+                    elif alias in seen_aliases:
+                        errors.append(f"{path}: duplicate alias '{alias}' also used by {seen_aliases[alias][1]}")
+                    else:
+                        seen_aliases[alias] = (variant_id if isinstance(variant_id, str) else None, path)
 
     return errors
 

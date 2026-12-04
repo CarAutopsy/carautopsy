@@ -37,6 +37,7 @@ from validate_eea_with_adapters import (
     map_row,
     read_rows,
 )
+from validate_bulk_source import statutory_reference_date
 from validate_tco_readiness import validate_variant_readiness
 
 SCHEMA_VERSION = 1
@@ -265,7 +266,7 @@ def run_ingest(
             rejections.append({"variant_id": variant_id, "reasons": reasons})
             continue
         enriched = enrich_record(raw, identity_row, price_row)
-        registered = date.fromisoformat(enriched["registration"]["first_registration_date"])
+        registered, _basis = statutory_reference_date(enriched)
         statutory = evaluate_statutory(enriched, rules, registered)
         if not statutory["verified"] or statutory["findings"]:
             rejections.append({"variant_id": variant_id, "reasons": ["statutory_unverified"]})

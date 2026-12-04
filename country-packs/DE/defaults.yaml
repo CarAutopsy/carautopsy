@@ -1,0 +1,48 @@
+# Germany (DE) planning defaults.
+# Sourced (MARKET_ESTIMATE, docs/evidence/de-market-sources/retained-20261203/):
+#   petrol and diesel (EU Weekly Oil Bulletin, week 2026-11-30) and household
+#   electricity (Eurostat nrg_pc_204, band DC, all taxes, 2026-S1).
+# Still PLACEHOLDERS copied from the AT pack (UNSOURCED_DEFAULT, no open official source):
+#   tyres, maintenance and insurance (Typklasse/Regionalklasse dependent).
+# Nothing here may be shown as verified.
+country: DE
+version: "0.1.0-draft"
+horizon_years_default: 5
+annual_km_default: 15000
+tyres:
+  replacement_interval_km: 30000
+  average_cost_eur: 800
+maintenance:
+  bev_annual_eur: 150
+  ice_annual_eur: 450
+insurance_proxy:
+  bev_annual_eur: 900
+  ice_annual_eur: 1100
+electricity:
+  default_tariff_eur_kwh: 0.3618
+fuel:
+  petrol_eur_l: 1.927
+  diesel_eur_l: 2.105
+
+sources:
+  - id: de-ec-weekly-oil-bulletin
+    name: "European Commission, Weekly Oil Bulletin, prices with taxes (history workbook)"
+    url: "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"
+    retrieved: "2026-12-03"
+    licence: "Commission Decision 2011/833/EU (reuse with attribution)"
+  - id: de-eurostat-nrg-pc-204
+    name: "Eurostat nrg_pc_204, household electricity prices, DE, band DC, all taxes"
+    url: "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table"
+    retrieved: "2026-12-03"
+    licence: "Eurostat copyright notice (CC BY 4.0)"
+
+provenance:
+  tyres.replacement_interval_km: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  tyres.average_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  maintenance.bev_annual_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  maintenance.ice_annual_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  insurance_proxy.bev_annual_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  insurance_proxy.ice_annual_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  electricity.default_tariff_eur_kwh: {class: MARKET_ESTIMATE, source_id: de-eurostat-nrg-pc-204, observed: "2026-06-30"}
+  fuel.petrol_eur_l: {class: MARKET_ESTIMATE, source_id: de-ec-weekly-oil-bulletin, observed: "2026-11-30"}
+  fuel.diesel_eur_l: {class: MARKET_ESTIMATE, source_id: de-ec-weekly-oil-bulletin, observed: "2026-11-30"}

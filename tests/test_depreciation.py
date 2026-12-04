@@ -20,7 +20,7 @@ DIESEL = {
     "dimensions": {"own_weight_kg": 1700, "max_permissible_mass_kg": 2250},
     "emissions": {"co2_wltp_gpkm": 152},
     "extensions": {"fuel_consumption_l_100km": {"wltp_combined": 5.8}},
-    "offers": [{"purchase_price_excl_vat_eur": 37000, "list_price_minor": 4499000}],
+    "offers": [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 37000, "list_price_minor": 4499000}],
     "provenance": {"confidence": "low"},
 }
 
@@ -39,7 +39,8 @@ def one_year_diesel(co2, *other_offers):
     vehicle["emissions"]["co2_wltp_gpkm"] = co2
     vehicle["offers"] = [*other_offers, {"country": "AT", "currency": "EUR",
                                        "purchase_price_excl_vat_eur": 10000, "list_price_minor": 2000000}]
-    return calculate_tco(vehicle, taxes, defaults, inspections, allow_draft=True)
+    return calculate_tco(vehicle, taxes, defaults, inspections, allow_draft=True,
+                         ownership_start="2029-08-01")  # statutory 1st inspection due in window
 
 
 class CurveFileTests(unittest.TestCase):

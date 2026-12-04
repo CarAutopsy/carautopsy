@@ -7,7 +7,7 @@ market-verified, and every result says so.
 Money is handled in integer cents with half-up rounding. Inputs must be finite,
 non-negative numbers no greater than EUR 10 trillion.
 """
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import Context, Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
 import math
 from pathlib import Path
 
@@ -21,6 +21,7 @@ LABEL_DEFAULT = "DEFAULT CURVE ASSUMPTION — NOT VERIFIED; no market source"
 
 # Keep adjacent cent amounts distinct in the public float-valued EUR fields.
 MAX_EUR = 10_000_000_000_000
+_MONEY_CONTEXT = Context(prec=28, rounding=ROUND_HALF_UP)
 
 
 class DepreciationError(ValueError):
@@ -40,7 +41,8 @@ def _cents(value, label):
         raise DepreciationError(f"{label} must be non-negative")
     if d > MAX_EUR:
         raise DepreciationError(f"{label} exceeds the maximum of EUR {MAX_EUR:,}")
-    return int(d.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) * 100)
+    with localcontext(_MONEY_CONTEXT):
+        return int(d.quantize(Decimal("0.01")) * 100)
 
 
 def _eur(cents):
@@ -107,14 +109,16 @@ def residual_value(acquisition_price_eur, years, powertrain, *, resale_value_eur
     curve = curves["curves"][curve_name]
     first = _fraction(curve["first_year_loss"], f"{curve_name}.first_year_loss")
     annual = _fraction(curve["annual_loss"], f"{curve_name}.annual_loss")
-    fraction = (1 - first) * (1 - annual) ** (years - 1)
-    resale = int((Decimal(price) * fraction).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    with localcontext(_MONEY_CONTEXT):
+        fraction = (1 - first) * (1 - annual) ** (years - 1)
+        resale = int((Decimal(price) * fraction).quantize(Decimal("1")))
+        residual_pct = float((fraction * 100).quantize(Decimal("0.01")))
     return {
         "method": "default_curve", "label": LABEL_DEFAULT,
         "curve_set_id": curves.get("curve_set_id"), "curve": curve_name,
         "years": years, "acquisition_price_eur": _eur(price),
         "residual_value_eur": _eur(resale), "depreciation_eur": _eur(price - resale),
-        "residual_pct": float((fraction * 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
+        "residual_pct": residual_pct,
         "confidence": "low",
     }
 

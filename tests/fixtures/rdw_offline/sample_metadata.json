@@ -1,0 +1,43 @@
+{
+  "datasets": {
+    "m9d7-ebf2": {
+      "id": "m9d7-ebf2",
+      "name": "Open Data RDW: Gekentekende_voertuigen",
+      "licenseId": "PUBLIC_DOMAIN",
+      "rowsUpdatedAt": 1796280000,
+      "columns": [
+        {"fieldName": "kenteken"},
+        {"fieldName": "merk"},
+        {"fieldName": "handelsbenaming"},
+        {"fieldName": "type"},
+        {"fieldName": "variant"},
+        {"fieldName": "uitvoering"},
+        {"fieldName": "typegoedkeuringsnummer"},
+        {"fieldName": "massa_ledig_voertuig"},
+        {"fieldName": "massa_rijklaar"},
+        {"fieldName": "toegestane_maximum_massa_voertuig"},
+        {"fieldName": "europese_voertuigcategorie"},
+        {"fieldName": "cilinderinhoud"}
+      ]
+    },
+    "8ys7-d773": {
+      "id": "8ys7-d773",
+      "name": "Open Data RDW: Gekentekende_voertuigen_brandstof",
+      "licenseId": "PUBLIC_DOMAIN",
+      "rowsUpdatedAt": 1796280000,
+      "columns": [
+        {"fieldName": "kenteken"},
+        {"fieldName": "brandstof_volgnummer"},
+        {"fieldName": "brandstof_omschrijving"},
+        {"fieldName": "nettomaximumvermogen"},
+        {"fieldName": "nominaal_continu_maximumvermogen"},
+        {"fieldName": "netto_max_vermogen_elektrisch"},
+        {"fieldName": "elektrisch_verbruik_enkel_elektrisch_wltp"},
+        {"fieldName": "actie_radius_enkel_elektrisch_wltp"},
+        {"fieldName": "brandstof_verbruik_gecombineerd_wltp"},
+        {"fieldName": "emissie_co2_gecombineerd_wltp"},
+        {"fieldName": "klasse_hybride_elektrisch_voertuig"}
+      ]
+    }
+  }
+}

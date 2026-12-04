@@ -21,22 +21,22 @@
     "powertrain": "bev"
   },
   "performance": {
-    "power_w": 208000,
+    "power_w": null,
     "torque_nm": null,
-    "accel_0_100_s": 6.2,
+    "accel_0_100_s": null,
     "top_speed_kmh": null,
     "drive": "rwd"
   },
   "energy": {
-    "battery_usable_wh": 60000000,
+    "battery_usable_wh": null,
     "battery_gross_wh": null,
     "battery_chemistry": null,
     "battery_form_factor": null,
-    "voltage_architecture_v": 400,
-    "consumption_wh_km": { "wltp_combined": null, "real_world": 133 },
-    "range_m": { "wltp": null, "real_world": 450000 },
+    "voltage_architecture_v": null,
+    "consumption_wh_km": { "wltp_combined": null, "real_world": null },
+    "range_m": { "wltp": null, "real_world": null },
     "ac_max_w": null,
-    "dc_peak_w": 110000,
+    "dc_peak_w": null,
     "v2l": null,
     "v2g": null
   },
@@ -45,24 +45,16 @@
     "width_mm": null,
     "height_mm": null,
     "wheelbase_mm": null,
-    "curb_mass_kg": 1847,
-    "cargo_l": 682,
-    "tow_braked_kg": 1000
+    "curb_mass_kg": null,
+    "cargo_l": null,
+    "tow_braked_kg": null
   },
   "emissions": {
     "co2_wltp_gpkm": 0,
     "euro_class": null
   },
-  "offers": [
-    {
-      "offer_id": "tesla.model-3.highland.rwd-60@AT-2026",
-      "country": "AT",
-      "currency": "EUR",
-      "list_price_minor": 3797000,
-      "price_as_of": "2026-08-23",
-      "availability": "available_to_order"
-    }
-  ],
+  "offers": [],
+  "price_tier": "unavailable",
   "warranty": {
     "vehicle_years": null,
     "vehicle_km": null,
@@ -70,14 +62,48 @@
     "battery_km": null,
     "battery_soh_threshold_pct": null
   },
-  "extensions": {},
+  "extensions": {
+    "quarantine": {
+      "defect_id": "D-02",
+      "status": "quarantined",
+      "reason": "Quarantined 1000x battery_usable_wh unit defect (60000000 Wh) and unsupported ev-database.org reference-only values pending primary Tesla/CoC/ASTRA evidence; no guessed replacement values inserted.",
+      "battery_unit_defect": {
+        "field": "energy.battery_usable_wh",
+        "quarantined_value": 60000000,
+        "issue": "implausible_1000x_wh_unit_error",
+        "classification": "CONFLICTING"
+      },
+      "reference_only_snapshot": {
+        "classification": "REFERENCE_ONLY",
+        "source_url": "https://ev-database.org/",
+        "retrieved": "2026-08-23",
+        "performance.power_w": 208000,
+        "performance.accel_0_100_s": 6.2,
+        "energy.voltage_architecture_v": 400,
+        "energy.consumption_wh_km.real_world": 133,
+        "energy.range_m.real_world": 450000,
+        "energy.dc_peak_w": 110000,
+        "dimensions.curb_mass_kg": 1847,
+        "dimensions.cargo_l": 682,
+        "dimensions.tow_braked_kg": 1000,
+        "offers[0]": {
+          "offer_id": "tesla.model-3.highland.rwd-60@AT-2026",
+          "country": "AT",
+          "currency": "EUR",
+          "list_price_minor": 3797000,
+          "price_as_of": "2026-08-23",
+          "availability": "available_to_order"
+        }
+      }
+    }
+  },
   "provenance": {
     "confidence": "low",
     "reviewed_by": null,
     "sources": [
       {
         "field_glob": "*",
-        "name": "EV Database listing (field inventory check only)",
+        "name": "EV Database listing (field inventory check only - quarantined)",
         "url": "https://ev-database.org/",
         "retrieved": "2026-08-23",
         "licence": "reference-only",

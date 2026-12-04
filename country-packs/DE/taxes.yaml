@@ -1,0 +1,130 @@
+# Germany (DE) Kraftfahrzeugsteuer for Pkw (class M1), retained statute text:
+# docs/evidence/de-tax-pack/retained-20261203/ (gesetze-im-internet.de, 2026-12-03).
+country: DE
+version: "0.1.0-draft"
+status: draft
+currency: EUR
+
+kraftstg:
+  # § 8 Nr. 1 lit. b, § 9 Abs. 1 Nr. 2 lit. c: Pkw first registered from 2021-01-01.
+  # "für je 100 Kubikzentimeter Hubraum oder einem Teil davon 2 Euro für
+  # Fremdzündungsmotoren und 9,50 Euro für Selbstzündungsmotoren zuzüglich für jedes
+  # Gramm Kohlendioxidemission je Kilometer, das 95 Gramm je Kilometer überschreitet"
+  pkw_from_2021:
+    registered_from: "2021-01-01"
+    displacement_unit_cm3: 100
+    rate_spark_ignition_eur: 2.00
+    rate_compression_ignition_eur: 9.50
+    co2_threshold_gkm: 95
+    # Stepwise: each gram above 95 g/km is charged at the rate of its own band.
+    co2_bands:
+      - {up_to_gkm: 115, rate_eur_per_gkm: 2.00}
+      - {up_to_gkm: 135, rate_eur_per_gkm: 2.20}
+      - {up_to_gkm: 155, rate_eur_per_gkm: 2.50}
+      - {up_to_gkm: 175, rate_eur_per_gkm: 2.90}
+      - {up_to_gkm: 195, rate_eur_per_gkm: 3.40}
+      - {up_to_gkm: null, rate_eur_per_gkm: 4.00}
+
+  # § 9 Abs. 1 Nr. 2 lit. b: Pkw first registered 2009-07-01 to 2020-12-31. Same displacement
+  # rates as lit. c, "zuzüglich jeweils 2 Euro für jedes Gramm Kohlendioxidemission je
+  # Kilometer", flat (no bands), above the threshold applying on the first-registration date.
+  # § 18 Abs. 5: before 2018-09-01 the CO2 value is the NEDC value (93/116/EG or 715/2007 as
+  # amended by 459/2012); from 2018-09-01 "in der jeweils geltenden Fassung" (WLTP, reading).
+  # § 18 Abs. 11: 2009-07-01 to 2010-06-03 the holder may have elected old § 3b; refused.
+  pkw_2009_to_2020:
+    registered_from: "2009-07-01"
+    registered_to: "2020-12-31"
+    displacement_unit_cm3: 100
+    rate_spark_ignition_eur: 2.00
+    rate_compression_ignition_eur: 9.50
+    co2_rate_eur_per_gkm: 2.00
+    co2_thresholds:
+      - {registered_from: "2009-07-01", gkm: 120}
+      - {registered_from: "2012-01-01", gkm: 110}
+      - {registered_from: "2014-01-01", gkm: 95}
+    measurement_basis:
+      - {registered_from: "2009-07-01", basis: nedc}
+      - {registered_from: "2018-09-01", basis: wltp}
+    holder_election_window: {from: "2009-07-01", to: "2010-06-03"}
+
+  # CO2 value per measurement basis and powertrain. A plug-in hybrid uses only the
+  # weighted combined value; no basis is ever substituted for another.
+  co2_paths:
+    wltp:
+      ice_petrol: emissions.co2_wltp_gpkm
+      ice_diesel: emissions.co2_wltp_gpkm
+      hev: emissions.co2_wltp_gpkm
+      phev: emissions.co2_wltp_weighted_combined_gpkm
+    nedc:
+      ice_petrol: emissions.co2_nedc_gpkm
+      ice_diesel: emissions.co2_nedc_gpkm
+      hev: emissions.co2_nedc_gpkm
+      phev: emissions.co2_nedc_weighted_combined_gpkm
+  # Registration certificate field V.7 (CO2) is preferred over the type-level value when
+  # present, and must state its basis; a missing or different basis refuses.
+  certificate_co2:
+    value_path: registration.certificate_co2_v7_gpkm
+    basis_path: registration.certificate_co2_v7_basis
+
+  # § 10b: EUR 30 a year not levied for five years from first registration for Pkw with
+  # Fremd- or Selbstzündungsmotor and CO2 up to 95 g/km (WLTP, lit. c Satz 2), first registered
+  # 2020-06-12 to 2024-12-31; capped at the lit. c annual tax; ends 2025-12-31 at the latest.
+  low_emission_relief:
+    registered_from: "2020-06-12"
+    registered_to: "2024-12-31"
+    max_co2_gkm: 95
+    annual_relief_eur: 30
+    years: 5
+    ends_at_latest: "2025-12-31"
+
+  # § 8 Nr. 1 lit. b: an M1 Pkw first registered from 2009-07-01 that is not an electric
+  # vehicle of § 9 Abs. 2 ("Antrieb ausschließlich durch Elektromotoren") is taxed "nach den
+  # Kohlendioxidemissionen und dem Hubraum". Hybrids therefore take the pkw_from_2021 rates
+  # with the ignition type of their combustion engine (Fremd-/Selbstzündung). Under
+  # VO (EU) 2017/1151, which § 9 Abs. 1 Nr. 2 lit. c names as "maßgebend", the CO2 value of an
+  # off-vehicle-charging hybrid is the weighted combined value (the only value in CoC 49.4;
+  # EC monitoring guidelines v11, § 3.2.19). Our reading of the retained text; draft pack.
+  # The ignition type comes from the EEA fuel type (#227) and is refused when absent.
+  # CO2 fields per basis are in co2_paths above.
+  hybrids:
+    powertrains: [hev, phev]
+    ignition_path: extensions.ignition_type
+
+  # § 8 Nr. 2, § 9 Abs. 1 Nr. 3 and Abs. 2: electric vehicles (§ 9 Abs. 2) are excluded
+  # from the § 8 Nr. 1 lit. b basis and taxed on permissible total weight up to 3,500 kg,
+  # "für je 200 Kilogramm Gesamtgewicht oder einen Teil davon", then reduced by 50 %.
+  # That an electric Pkw falls under Nr. 3 is our reading of § 8 Nr. 1 lit. b / Nr. 2.
+  electric_weight:
+    weight_unit_kg: 200
+    max_total_weight_kg: 3500
+    tiers:
+      - {up_to_kg: 2000, rate_eur_per_unit: 11.25}
+      - {up_to_kg: 3000, rate_eur_per_unit: 12.02}
+      - {up_to_kg: 3500, rate_eur_per_unit: 12.78}
+    reduction_percent: 50
+
+  # § 3d Abs. 1: exemption for ten years from first registration, for first
+  # registrations from 2011-05-18 to 2030-12-31, "längstens jedoch bis zum 31. Dezember 2035".
+  electric_exemption:
+    registered_from: "2011-05-18"
+    registered_to: "2030-12-31"
+    years: 10
+    ends_at_latest: "2035-12-31"
+
+  # § 11 Abs. 5: "auf volle Euro nach unten abzurunden" (after the § 9 Abs. 2 reduction).
+  rounding: floor_whole_euro
+
+one_off:
+  # KraftStG contains no one-off registration tax. Absence of evidence is not proof of
+  # absence, and registration fees (GebOSt) are fees, not taxes: the GebOSt annex could
+  # not be retrieved (404). The adapter reports 0 labelled UNSOURCED_DEFAULT.
+  registration_tax_eur: 0
+  status: UNVERIFIED
+
+sources:
+  - {id: de-kraftstg-3d, url: "https://www.gesetze-im-internet.de/kraftstg/__3d.html", retrieved: "2026-12-03"}
+  - {id: de-kraftstg-8, url: "https://www.gesetze-im-internet.de/kraftstg/__8.html", retrieved: "2026-12-03"}
+  - {id: de-kraftstg-9, url: "https://www.gesetze-im-internet.de/kraftstg/__9.html", retrieved: "2026-12-03"}
+  - {id: de-kraftstg-10b, url: "https://www.gesetze-im-internet.de/kraftstg/__10b.html", retrieved: "2026-12-03"}
+  - {id: de-kraftstg-11, url: "https://www.gesetze-im-internet.de/kraftstg/__11.html", retrieved: "2026-12-03"}
+  - {id: de-kraftstg-18, url: "https://www.gesetze-im-internet.de/kraftstg/__18.html", retrieved: "2026-12-03"}

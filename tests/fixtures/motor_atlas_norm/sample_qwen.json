@@ -1,0 +1,101 @@
+[
+  {
+    "research_agent": "qwen",
+    "record_id": "syn-qwen-r5-at-exact",
+    "manufacturer": "Renault",
+    "model_family": "5 E-Tech",
+    "generation": "MY26",
+    "trim": "Techno 150",
+    "market": "AT",
+    "model_year": 2026,
+    "powertrain": {
+      "type": "bev",
+      "label": "Electric 150",
+      "peak_power_kw": 110,
+      "continuous_power_30min_kw": 78
+    },
+    "masses": {
+      "curb_mass_kg": 1504,
+      "curb_mass_basis": "eu_mass_in_running_order",
+      "mass_in_running_order_kg": 1504,
+      "max_permissible_mass_kg": 1920
+    },
+    "wltp": {
+      "consumption_wh_km": 141,
+      "co2_g_km": 0
+    },
+    "price": {
+      "amount": 32690,
+      "price_type": "exact",
+      "currency": "EUR",
+      "vat_status": "gross_incl_20_vat",
+      "price_as_of": "2026-11-02"
+    },
+    "provenance": {
+      "retrieved_at": "2026-12-03",
+      "sources": [
+        {
+          "source_id": "QWEN-R5-AT-SYN",
+          "url": "https://example.invalid/renault5-at",
+          "document_date": "2026-11-02",
+          "license_terms": "Synthetic Qwen research fixture"
+        }
+      ],
+      "field_provenance": {
+        "price": {"source_id": "QWEN-R5-AT-SYN", "locator": "JSON-LD SRP"},
+        "continuous_power_30min_kw": {"source_id": "QWEN-R5-AT-SYN", "locator": "Synthetic RDW mock"}
+      }
+    },
+    "conflicts": [],
+    "unresolved_fields": ["at_eigengewicht_kg"]
+  },
+  {
+    "research_agent": "qwen",
+    "record_id": "syn-qwen-hybrid-starting-unknown",
+    "manufacturer": "Toyota",
+    "model_family": "Yaris Cross",
+    "generation": "XP210",
+    "trim": "Active",
+    "market": "DE",
+    "model_year": 2026,
+    "powertrain": {
+      "type": "hev",
+      "label": "Hybrid 130",
+      "system_power_kw": 96,
+      "ice_power_kw": 68,
+      "electric_motor_power_kw": 62,
+      "displacement_cm3": 1490
+    },
+    "masses": {
+      "curb_mass_kg": 1200,
+      "curb_mass_basis": "din_unladen",
+      "max_permissible_mass_kg": 1690
+    },
+    "wltp": {
+      "consumption_l_100km": 4.8,
+      "co2_g_km": 109
+    },
+    "price": {
+      "amount": 25990,
+      "price_type": "starting_from",
+      "price_as_of": "2026-10-15"
+    },
+    "provenance": {
+      "retrieved_at": "2026-12-03",
+      "sources": [
+        {
+          "source_id": "QWEN-YC-DE-SYN",
+          "url": "https://example.invalid/yariscross-de",
+          "document_date": "2026-10-15",
+          "license_terms": "Synthetic Qwen research fixture"
+        }
+      ],
+      "field_provenance": {
+        "power.system_power_kw": {"source_id": "QWEN-YC-DE-SYN", "locator": "System output table"},
+        "price": {"source_id": "QWEN-YC-DE-SYN", "locator": "Starting ab teaser"}
+      }
+    },
+    "conflicts": ["teaser starting_from price omits VAT breakdown"],
+    "unresolved_fields": ["price.currency", "price.vat_status", "trim_exact_price"]
+  }
+]
