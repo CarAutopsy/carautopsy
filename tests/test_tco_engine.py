@@ -26,7 +26,8 @@ class TcoConfigTests(unittest.TestCase):
                             "electric_motor_continuous_power_w": 60000},
             "dimensions": {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000},
             "emissions": {"co2_wltp_gpkm": 180, "co2_wltp_weighted_combined_gpkm": 30},
-            "offers": [{"purchase_price_excl_vat_eur": 20000, "list_price_minor": 2400000}],
+            "offers": [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 20000,
+                        "list_price_minor": 2400000}],
         }
         if pt == "bev":
             v["energy"] = {"consumption_wh_km": {"real_world": 180}}
@@ -269,6 +270,54 @@ class TcoConfigTests(unittest.TestCase):
                                 cwd=ROOT, capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("No files changed", result.stdout)
+
+    def test_calculate_tco_accepts_scenario_registration_date_without_mutation(self):
+        v = self.vehicle("ice_petrol")
+        del v["registration"]
+        result = calculate_tco(
+            v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date="2026-01-15"
+        )
+        self.assertIsNotNone(result)
+        self.assertIsNone(result["production_year"])
+        self.assertEqual(result["first_registration_date"], "2026-01-15")
+        self.assertEqual(result["first_registration_date_source"], "scenario")
+        self.assertEqual(result["scenario_registration_date"], "2026-01-15")
+        self.assertAlmostEqual(result["motor_tax_monthly_eur"], 118.08)
+        self.assertNotIn("registration", v)
+
+    def test_calculate_tco_preserves_evidenced_registration_date(self):
+        v = self.vehicle("ice_petrol")
+        v["registration"]["first_registration_date"] = "2025-08-15"
+        result = calculate_tco(
+            v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date="2026-01-15"
+        )
+        self.assertEqual(result["production_year"], 2025)
+        self.assertEqual(result["first_registration_date"], "2025-08-15")
+        self.assertEqual(result["first_registration_date_source"], "observed")
+        self.assertIsNone(result["scenario_registration_date"])
+        self.assertAlmostEqual(result["motor_tax_monthly_eur"], 115.20)
+
+    def test_dataset_year_proxy_does_not_override_scenario_or_set_production_year(self):
+        v = self.vehicle("ice_petrol")
+        v["registration"] = {"dataset_year_proxy": {
+            "dataset_year": 2018, "basis": "EEA reporting (dataset) year",
+            "is_first_registration_date": False}}
+        result = calculate_tco(
+            v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date="2026-01-15"
+        )
+        self.assertIsNone(result["production_year"])
+        self.assertEqual(result["first_registration_date"], "2026-01-15")
+        self.assertEqual(result["first_registration_date_source"], "scenario")
+        self.assertNotIn("first_registration_date", v["registration"])
+
+    def test_calculate_tco_rejects_malformed_scenario_registration_date(self):
+        v = self.vehicle("bev")
+        del v["registration"]
+        for bad in ("not-a-date", "2026-01-15T00:00:00Z", True):
+            with self.assertRaisesRegex(ValueError, "invalid scenario_registration_date"):
+                calculate_tco(
+                    v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date=bad
+                )
 
 if __name__ == "__main__":
     unittest.main()

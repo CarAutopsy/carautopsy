@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "task": "MOTOR-ATLAS-MISTRAL-B003",
+  "category": "research_review_corrections",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "title": "B003 review corrections addendum round 1 (GPT static exact-head review on PR #237, head 9d64a7e, 2026-12-03T17:15:28Z)",
+  "reviewed_artifact": {
+    "file": "data/research/motor_atlas_mistral_b003_20261203.json",
+    "review_head_sha": "9d64a7eefacb21ce3497e579ad5163bb088eada3",
+    "review_blob_sha": "70684262e2d4b94911b2e5af6d19ffcb3095e959",
+    "raw_file_policy": "IMMUTABLE - original research file unchanged by this addendum; all clarifications documented here."
+  },
+  "retrieved_at": "2026-12-03",
+  "all_records_remain": "UNVERIFIED",
+  "corrections": [
+    {
+      "correction_id": "B003-C01",
+      "record_ids": [
+        "r5-de-techno-electric-150-comfort-range"
+      ],
+      "topic": "inferred DE Renault 5 trim kept as candidate, checked against existing catalog",
+      "review_point": "GPT review (17:15Z): 'verify inferred DE R5 trim and cross-model identity against existing Renault 5 catalog and earlier batches'.",
+      "finding": "Checked against the repository catalog: the only existing Renault 5 entry is catalog/variants/renault.5.etech.52kwh-150.json, a low-confidence stub (identity carries make only, status 'current', no trim/powertrain attributes), so the catalog can neither confirm nor refute the trim label. Earlier batches (B001: Dacia; B002: Spring/Sandero/Clio/Captur/Symbioz) contain no Renault 5 records, so there is no earlier-batch identity collision. The DE trim 'Techno' on r5-de-techno-electric-150-comfort-range therefore remains an INFERRED CANDIDATE from the renault.de page context, explicitly flagged in the record's identity_note, pending authorized evidence-based verification. Cross-model identity check within B003: the 52-kWh 150 powertrain appears in AT records with explicit trims (Techno 150, Roland Garros 150) and in the DE record with the inferred trim; these stay separate records.",
+      "action": "CANDIDATE_STATUS_MAINTAINED; NO_VALUE_CHANGE; trim NOT promoted to evidence.",
+      "classification_change": "Mapping v2 ingestion precondition 'resolution of the inferred DE R5 trim' unchanged; the catalog stub check is documented as performed with a negative-capability result (stub has no trim attribute)."
+    },
+    {
+      "correction_id": "B003-C02",
+      "record_ids": [
+        "__dataset__"
+      ],
+      "topic": "battery capacity basis clarified per record",
+      "review_point": "GPT review (17:15Z): 'Clarify battery capacity basis'.",
+      "finding": "The basis is documented per record in the raw file and is now restated at mapping level: (a) AT BEV records (R5 40/52 kWh, R4 40/52 kWh, Megane 67 kWh, Scenic comfort 67 kWh) state USABLE capacity ('verwendbare Kapazitaet' / 'verwendbar' per document) with gross capacity not stated in the document, so battery_gross_kwh is null and battery_usable_kwh carries the documented value; (b) Scenic long-range 89 kWh: the document extraction does not separate gross vs usable, so battery_usable_kwh is null and only battery_kWh 89 with an explicit basis note is kept; (c) hybrid records (Austral/Rafale Full Hybrid ~2 kWh, Rafale PHEV 22 kWh): the document states a single kWh value without a gross/usable split, so battery_gross_kwh and battery_usable_kwh are both null; (d) DE page records: only the marketing battery size (40/52 kWh) from page context, with chemistry/voltage null.",
+      "action": "BASIS_DOCUMENTED; NO_VALUE_CHANGE.",
+      "classification_change": "Mapping v2 adds an explicit battery_capacity_basis field-mapping entry covering the four cases above."
+    },
+    {
+      "correction_id": "B003-C03",
+      "record_ids": [
+        "__dataset__"
+      ],
+      "topic": "peak vs continuous output restated per record",
+      "review_point": "GPT review (17:15Z): 'actual peak vs continuous output'.",
+      "finding": "Restated per record: (a) AT BEV records carry BOTH the manufacturer's 'kurzfristige Spitzenleistung' (peak: R5/R4 120: 90 kW/122 PS; 150: 110 kW/150 PS; Megane/Scenic 220: 160 kW/218 PS) AND the separate 'Dauerleistung' continuous rating (R5/R4: 78 kW/106 PS; Megane/Scenic: 55 kW/75 PS) in electric_motor.continuous_power_30min_kW; the continuous rating is never used as peak and peak is never used as continuous; (b) DE page records carry only the page's 'maximale Leistung' peak value with no continuous rating stated (continuous_power_30min_kW null, field name kept for schema continuity); (c) HEV/MHEV records map only the directly documented combined system output (146/109/147 kW) and never a combustion+electric sum; (d) Rafale PHEV maps the directly documented 221 kW/300 PS system output.",
+      "action": "RESTATED_PER_RECORD; NO_VALUE_CHANGE.",
+      "classification_change": "Mapping v2 peak_power entry now references this per-record restatement; DE-peak-only limitation documented."
+    },
+    {
+      "correction_id": "B003-C04",
+      "record_ids": [
+        "__pricing__"
+      ],
+      "topic": "future prices kept distinct",
+      "review_point": "GPT review (17:15Z): 'keep future prices distinct'.",
+      "finding": "Confirmed as already implemented: 2027 Austrian NoVA-related price observations (documented in the AT price lists as separate 2027 columns) are carried ONLY in pricing.future_price[] objects with their own value, label and note; they are never merged into pricing.value_eur, never used to derive the 2026 price, and never converted. The distinction is restated here because mapping v1 did not carry an explicit future_price mapping entry.",
+      "action": "DISTINCTION_RESTATED; NO_VALUE_CHANGE.",
+      "classification_change": "Mapping v2 adds a future_price field-mapping entry (not_representable_in_a11: dropped with provenance retained in raw)."
+    },
+    {
+      "correction_id": "B003-C05",
+      "record_ids": [
+        "__collision_groups__"
+      ],
+      "topic": "collision groups relabeled candidate cross-market identity links pending evidence",
+      "review_point": "GPT review (17:15Z): 'Do not equate trim differences or market observations with distinct technical configurations' + candidate-link policy from the B002 re-review.",
+      "finding": "The three B003-COLL groups (R5 Evolution 120 AT/DE, Austral Evolution MH150 AT/DE, Rafale Techno FH200 AT/DE) are relabeled CANDIDATE cross-market identity links pending authorized evidence-based verification; matching labels are not proof of equivalence. Trim-level differences within one model/market document (e.g. R5 Techno 120 vs Techno 150) remain genuinely distinct configurations because the manufacturer documents different powertrains for them, not because of the trim label itself.",
+      "action": "RELABEL_CANDIDATE_PENDING_EVIDENCE; NO_VALUE_CHANGE; NO_MERGE.",
+      "classification_change": "Mapping v2 collision_report groups carry status CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE."
+    },
+    {
+      "correction_id": "B003-C06",
+      "record_ids": [
+        "__dataset__"
+      ],
+      "topic": "evidence reporting status: author-reported, not independently verified",
+      "review_point": "GPT review (17:15Z): 'Source documents and digest not independently verified'.",
+      "finding": "Accepted and documented: all B003 document extractions (prices, power, masses, battery data) are author-reported from the cited manufacturer PDFs and renault.de pages. No independent third-party verification has occurred; record status remains UNVERIFIED, and review_required remains an intake-workflow state, not evidence verification and not a licence permission.",
+      "action": "EVIDENCE_STATUS_DOCUMENTED; NO_VALUE_CHANGE.",
+      "classification_change": "Mapping v2 adds evidence_reporting_status AUTHOR_REPORTED_NOT_INDEPENDENTLY_VERIFIED."
+    }
+  ],
+  "intake_policy_note": "Research-only; no catalog writes, no NEXUS transfer, no activation, no publication, no automatic merge. All 25 records remain UNVERIFIED and RESEARCH_ONLY. This addendum documents the catalog stub check for the inferred DE R5 trim (B003-C01), the per-record battery capacity basis (C02), peak vs continuous restatement (C03), future-price distinctness (C04), candidate-link relabeling (C05) and author-reported evidence status (C06); raw research file byte-identical. Licence gate unchanged: unsupported licence prevents schema-conformant A11 conversion entirely; no owner review alone confers reuse rights."
+}

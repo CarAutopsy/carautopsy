@@ -3,7 +3,7 @@
 # Effective from: 2012-07-01 (The "3-2-1-1-1" rule)
 # Schedule source: KFG 1967 § 57a Abs. 3 (retained RIS text,
 #   docs/evidence/at-tax-pack/owner-supplied/CA-ATTAX-B/KFG-1967-P57a.txt).
-# Price source: ÖAMTC / ARBÖ informational pages (market estimate, not statute).
+# Price: unverified research range (see defaults below); not statute, not a market price.
 
 country: AT
 name: "§57a Begutachtung (Pickerl)"
@@ -26,31 +26,33 @@ rules:
   exemptions: []
 
 defaults:
-  # Average cost at an independent workshop (ÖAMTC/ARBÖ members often get discounts)
-  average_cost_eur: 35.00
+  # UNVERIFIED RESEARCH RANGE for one § 57a inspection (EUR). Not a market price.
+  # Research note: Gemini research, nexus FareGraph/nexus#123, payload sha256 409cf365f3edca2b3d6b353f1724846165be4f35c51e551a4658e4f550e43e75,
+  # Vienna 2026 sample, not nationwide, unverified. No source URL is cited.
+  # average = typical: workshop average across petrol 93.62, diesel 94.45, BEV 94.26;
+  # the TCO engine uses this value.
+  average_cost_eur: 94.00
+  # min: ÖAMTC member flat rate (research figure, unverified).
+  average_cost_min_eur: 60.30
+  # max: workshop maximum (research figure, unverified).
+  average_cost_max_eur: 157.32
+  # Information only, NOT applied in any calculation: bundling the inspection with a
+  # dealer service can reduce the price to EUR 0-50.
   # Cost if the car fails and requires re-inspection
   reinspection_cost_eur: 15.00
 
 # Provenance (Data Rights Policy v1.01)
 sources:
-  - id: at-oeamtc-57a
-    name: "ÖAMTC §57a Begutachtung Info"
-    url: "https://www.oeamtc.at/fahrzeug/begutachtung/"
-    retrieved: "2026-11-09"
-    licence: "Public / Informational"
   - id: at-kfg-57a
     name: "KFG 1967 § 57a (RIS, retained owner-supplied evidence CA-ATTAX-B)"
     url: "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011384&Paragraf=57a"
     retrieved: "2026-11-30"
     licence: "Official law text (§ 7 UrhG)"
-  - id: at-arboe-57a
-    name: "ARBÖ Pickerl-Check"
-    url: "https://www.arboe.at/themen/auto-fuehrerschein/pickerl/"
-    retrieved: "2026-11-09"
-    licence: "Public / Informational"
 
 # Provenance per cost field (#209 Packet B). Never self-declares "verified".
 provenance:
   rules.intervals_years: {class: STATUTORY, source_id: at-kfg-57a, observed: "2026-11-30"}
-  defaults.average_cost_eur: {class: MARKET_ESTIMATE, source_id: at-oeamtc-57a, observed: "2026-11-09"}
+  defaults.average_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  defaults.average_cost_min_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  defaults.average_cost_max_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
   defaults.reinspection_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}

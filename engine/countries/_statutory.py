@@ -3,9 +3,36 @@
 Every helper takes the refusal-message prefix from the calling country adapter,
 so each country keeps its own exact error wording.
 """
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, ROUND_HALF_UP
 import math
+import re
+
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def validate_market_config(country, currency, *documents):
+    """Refuse explicit market metadata that conflicts with the selected adapter."""
+    for document in documents:
+        if (document.get("country", country) != country
+                or document.get("currency", currency) != currency):
+            raise ValueError(f"TCO requires {country}/{currency} configuration")
+
+
+def parse_iso_date(raw):
+    """Parse a date (not datetime/bool) or strict YYYY-MM-DD string, else None."""
+    if isinstance(raw, bool):
+        return None
+    if isinstance(raw, date) and not isinstance(raw, datetime):
+        return raw
+    if isinstance(raw, str):
+        text = raw.strip()
+        if _ISO_DATE_RE.fullmatch(text):
+            try:
+                return date.fromisoformat(text)
+            except ValueError:
+                return None
+    return None
 
 
 def is_finite_number(value):
@@ -54,11 +81,24 @@ def required_number(mapping, path, label, prefix):
     return float(value)
 
 
+_ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
 def first_registration_date(v, prefix):
     raw = required(v, "registration.first_registration_date",
                    "registration.first_registration_date", prefix)
     try:
-        parsed = date.fromisoformat(str(raw)[:10])
+        # Only a string: a plain YYYY-MM-DD date, or an ISO datetime with a
+        # "T" separator. Junk after a valid date prefix, other separators and
+        # numbers are refused rather than silently truncated or coerced.
+        if not isinstance(raw, str) or not _ISO_DATE_RE.fullmatch(raw[:10]):
+            raise ValueError
+        if len(raw) == 10:
+            parsed = date.fromisoformat(raw)
+        elif raw[10] == "T":
+            parsed = datetime.fromisoformat(raw.replace("Z", "+00:00")).date()
+        else:
+            raise ValueError
     except (TypeError, ValueError):
         raise ValueError(f"{prefix}: invalid registration.first_registration_date") from None
     return parsed.year, parsed

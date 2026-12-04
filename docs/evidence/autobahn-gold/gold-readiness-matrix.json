@@ -15,10 +15,10 @@
     "source_pr": "#243",
     "path": "docs/evidence/autobahn-gold/gold-source-hunt-manifest.json",
     "expected_sha256": "b10be17f31e967de784361eb650eca1280e34e62782a58e212ccd4cbd6cdd0c7",
-    "manifest_present": false,
-    "actual_sha256": null,
-    "digest_matches": false,
-    "binding_status": "PENDING_PR_243_MERGE"
+    "manifest_present": true,
+    "actual_sha256": "b10be17f31e967de784361eb650eca1280e34e62782a58e212ccd4cbd6cdd0c7",
+    "digest_matches": true,
+    "binding_status": "VERIFIED"
   },
   "tax_pack_bindings": {
     "AT": {
@@ -26,7 +26,7 @@
       "present": true,
       "version": "1.2.0-draft",
       "status": "draft",
-      "sha256": "6be53412aef1f5f6fe908dcb1ee699212700ea85300d8b0abb5833bdb985efc0"
+      "sha256": "2e8d0a24ed31294132f5d0adfb572af677435fb53f334dc2c8acd2c53d7cf27c"
     },
     "DE": {
       "path": "country-packs/DE/taxes.yaml",
@@ -445,5 +445,5 @@
       "notes": "DE TCO & publication blocked until CoC battery kWh and dated DE Tesla offer arrive."
     }
   ],
-  "manifest_sha256": "9e122309dcacf4fc87a72a792b11c1bca3246a91063bc5a715e666aea1045abc"
+  "manifest_sha256": "86bdfd1c3af261872d3921aa7ef82dd117f3fd87ee1c5f1ee6d8dcb258f9a872"
 }

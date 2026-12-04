@@ -1,5 +1,8 @@
 # Current Project State
 
+> **RETIRED 2026-12-02 — historical snapshot, not maintained.** Owner decision D4 ([#200](https://github.com/CarAutopsy/carautopsy/issues/200#issuecomment-7357687714), work order [#206](https://github.com/CarAutopsy/carautopsy/issues/206)). The content below is the state as last reconciled on 2026-11-30 and is kept unchanged as a record. For live state use open GitHub issues and pull requests and the append-only handovers in `.carautopsy/sessions/`. For sequence and still-binding owner decisions use [ROADMAP.md](ROADMAP.md). For agent and review rules use [AGENTS.md](../../AGENTS.md). Do not update this file.
+
+
 **Last reconciled:** 2026-11-30  
 **Repository:** CarAutopsy/carautopsy  
 **Default branch:** `main` — base `7ff010d202e6399e6114ae5004e6edae5f3494fb` at reconciliation. [TRACE_EXECUTION]  

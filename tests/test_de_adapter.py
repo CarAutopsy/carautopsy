@@ -123,7 +123,6 @@ class GermanTaxVectors(unittest.TestCase):
         # 365 days in the leap year 2028: 540 * 365 / 366 = 538.5 -> 538.
         self.assertEqual(p(big, date(2028, 1, 1), date(2028, 12, 31)), 538)
 
-
     def test_v25_ice_before_july_2009_refuses(self):
         with self.assertRaisesRegex(ValueError, "before 2009-07-01 is unsupported"):
             de.ice_annual_tax(car("ice_petrol", first="2009-06-30"), self.t)
@@ -228,7 +227,8 @@ class GermanEngineIntegration(unittest.TestCase):
         v["identity"]["vehicle_class"] = "M1"
         v["performance"] = {"power_w": 100000, "combustion_engine_power_w": 140000}
         v["dimensions"] = {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000}
-        v["offers"] = [{"purchase_price_excl_vat_eur": 20000, "list_price_minor": 2400000}]
+        v["offers"] = [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 20000,
+                        "list_price_minor": 2400000}]
         r = calculate_tco(v, t, d, i, allow_draft=True)
         self.assertEqual(r["motor_tax_horizon_eur"], round(r["motor_tax_monthly_eur"] * 60, 2))
         self.assertEqual(r["cost_provenance"]["nova"], prov.STATUTORY)
@@ -574,6 +574,15 @@ class GermanHistoricalTaxG6(unittest.TestCase):
         # (§ 11 Abs. 5; was 134.41 before rounding to whole euros). Year 5: 152.
         self.assertEqual(self.period(v, "2022-06-01", "2027-06-01"), 3 * 122 + 134 + 152)
         self.assertEqual(self.period(v, "2026-01-01", "2027-01-01"), 152.0)
+
+    def test_lit_b_part_year_relief_is_prorated_then_floored_once(self):
+        # lit. b, 1998 cm3 petrol, WLTP 90: Jahressteuer 40.00, relief 30 until 2025-07-01.
+        # 2025-04-01 to 2025-10-01 is 183 days, 91 of them relieved:
+        # (40 x 183 - 30 x 91) / 365 = 12.58 -> 12 (prorating tax and relief separately and
+        # flooring each would give 20 - 7 = 13).
+        v = legacy("ice_petrol", 1998, "2020-07-01", wltp=90)
+        self.assertEqual(de.annual_tax(v, self.t, exact=True), 40.0)
+        self.assertEqual(self.period(v, "2025-04-01", "2025-10-01"), 12.0)
 
     def test_relief_runs_five_years_when_it_ends_earlier(self):
         v = legacy("ice_petrol", 1498, "2020-07-01", wltp=90)  # 30/yr, five years to 2025-07-01
