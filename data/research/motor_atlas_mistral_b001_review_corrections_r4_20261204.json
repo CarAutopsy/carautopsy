@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "task": "MOTOR-ATLAS-MISTRAL-B001",
+  "category": "research_review_corrections",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "title": "B001 review corrections addendum round 4 (Qwen CLI review on PR #234)",
+  "reviewed_artifact": {
+    "file": "data/research/motor_atlas_mistral_b001_20261203.json",
+    "review_head_sha": "359984c6e4bf927a51fb0239fc467dd9b8282a48",
+    "review_blob_sha": "3f582f4b5064a7c2d63a206ef356832493bdf116",
+    "raw_file_policy": "IMMUTABLE"
+  },
+  "all_records_remain": "UNVERIFIED",
+  "corrections": [
+    {
+      "correction_id": "B001-C10-R4",
+      "record_ids": ["bigster-at-hybrid-155-journey"],
+      "topic": "Cross-market combustion RPM range",
+      "finding": "AT-BIGSTER-PL omits the combustion engine power RPM range. The raw AT Bigster record contains 5300-5750 from DE-DUSTER-PL and marks it as a cross-fill. The AT Sandero Stepway leaves the same field null when only DE evidence is available.",
+      "mapping_override": {
+        "path": "powertrain.combustion_engine.power_rpm_range",
+        "value": null
+      },
+      "classification_change": "Treat the field as unknown in every downstream mapping. The cross-fill remains a research annotation in the raw record."
+    },
+    {
+      "correction_id": "B001-C11-R4",
+      "record_ids": ["sandero-stepway-de-hybrid-155-extreme"],
+      "topic": "DE Sandero Stepway pricing provenance",
+      "finding": "The raw pricing provenance lists AT-SANDERO-PL as a cross-check. The DE record declares only DE-SANDERO-STEPWAY-PL in its sources. The AT comparison does not resolve the DE price-grid ambiguity.",
+      "mapping_override": {
+        "path": "provenance.field_provenance.pricing",
+        "value": {
+          "source_ids": ["DE-SANDERO-STEPWAY-PL"],
+          "section": "Preistabelle Stand 02.11.2026 (Hybrid-155-Zeile, mehrdeutige Spaltenzuordnung)"
+        }
+      },
+      "classification_change": "Use only the declared DE source for effective pricing provenance. The AT source remains a research cross-check in the raw record. C06 remains OPEN and pricing.value_eur stays null."
+    }
+  ],
+  "intake_policy_note": "Apply the scoped overrides before downstream mapping. All evidence remains author-reported. Research-only with activation forbidden. The OEM licence gate still blocks schema-conformant A11 conversion."
+}
