@@ -30,10 +30,10 @@
     },
     "DE": {
       "path": "country-packs/DE/taxes.yaml",
-      "present": false,
-      "version": null,
-      "status": "MISSING_ON_MAIN",
-      "sha256": null
+      "present": true,
+      "version": "0.1.0-draft",
+      "status": "draft",
+      "sha256": "e6f80956d73ad642518fb632ca61be9321b8bf69672ebab1cc96f483ea721235"
     }
   },
   "market_isolation_enforced": true,
@@ -66,8 +66,7 @@
       },
       "tax": {
         "BLOCKED": 7,
-        "BLOCKED_TAX_PACK_MISSING": 4,
-        "BLOCKED_TAX_PACK_DRAFT": 1
+        "BLOCKED_TAX_PACK_DRAFT": 5
       }
     },
     "stale_row_count": 0,
@@ -128,7 +127,7 @@
       "dynamically_verified_readiness": {
         "technical": "UNVERIFIED_SNAPSHOT_ONLY",
         "price": "UNVERIFIED_SNAPSHOT_ONLY",
-        "tax": "BLOCKED_TAX_PACK_MISSING"
+        "tax": "BLOCKED_TAX_PACK_DRAFT"
       },
       "publication_readiness": "BLOCKED",
       "blocking_fields": [
@@ -189,7 +188,7 @@
       "dynamically_verified_readiness": {
         "technical": "UNVERIFIED_SNAPSHOT_ONLY",
         "price": "UNVERIFIED_SNAPSHOT_ONLY",
-        "tax": "BLOCKED_TAX_PACK_MISSING"
+        "tax": "BLOCKED_TAX_PACK_DRAFT"
       },
       "publication_readiness": "BLOCKED",
       "blocking_fields": [
@@ -250,7 +249,7 @@
       "dynamically_verified_readiness": {
         "technical": "UNVERIFIED_SNAPSHOT_ONLY",
         "price": "UNVERIFIED_SNAPSHOT_ONLY",
-        "tax": "BLOCKED_TAX_PACK_MISSING"
+        "tax": "BLOCKED_TAX_PACK_DRAFT"
       },
       "publication_readiness": "BLOCKED",
       "blocking_fields": [
@@ -311,7 +310,7 @@
       "dynamically_verified_readiness": {
         "technical": "UNVERIFIED_SNAPSHOT_ONLY",
         "price": "BLOCKED",
-        "tax": "BLOCKED_TAX_PACK_MISSING"
+        "tax": "BLOCKED_TAX_PACK_DRAFT"
       },
       "publication_readiness": "BLOCKED",
       "blocking_fields": [
@@ -446,5 +445,5 @@
       "notes": "DE TCO & publication blocked until CoC battery kWh and dated DE Tesla offer arrive."
     }
   ],
-  "manifest_sha256": "f157f7692097141f02ad611822dc10d0c53f30447713b84f213a1517bf5dced3"
+  "manifest_sha256": "716b18880c95f154629c8406bfb2c0fd250f5c7a6dbd8b51af7104b41537774f"
 }

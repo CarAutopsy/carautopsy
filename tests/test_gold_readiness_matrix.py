@@ -51,7 +51,8 @@ class GoldReadinessMatrixTests(unittest.TestCase):
         self.assertEqual(committed["manifest_binding"]["expected_sha256"], EXPECTED_GOLD_MANIFEST_SHA256)
         self.assertEqual(committed["tax_pack_bindings"]["AT"]["version"], "1.2.0-draft")
         self.assertEqual(committed["tax_pack_bindings"]["AT"]["status"], "draft")
-        self.assertEqual(committed["tax_pack_bindings"]["DE"]["status"], "MISSING_ON_MAIN")
+        self.assertEqual(committed["tax_pack_bindings"]["DE"]["status"], "draft")
+        self.assertEqual(committed["tax_pack_bindings"]["DE"]["version"], "0.1.0-draft")
 
         for row in committed["entries"]:
             for axis in ("technical", "price", "tax"):
@@ -67,7 +68,7 @@ class GoldReadinessMatrixTests(unittest.TestCase):
         self.assertEqual(by_key[("kia.ev3.my27.air-long-range-fwd", "DE")]["snapshot_claimed_readiness"]["tax"], "READY")
         self.assertEqual(
             by_key[("kia.ev3.my27.air-long-range-fwd", "DE")]["dynamically_verified_readiness"]["tax"],
-            "BLOCKED_TAX_PACK_MISSING",
+            "BLOCKED_TAX_PACK_DRAFT",
         )
         self.assertEqual(by_key[("kia.ev3.my27.air-long-range-fwd", "AT")]["dynamically_verified_readiness"]["tax"], "BLOCKED")
         self.assertEqual(by_key[("vw.tiguan.2026.tdi-150", "AT")]["dynamically_verified_readiness"]["tax"], "BLOCKED_TAX_PACK_DRAFT")
