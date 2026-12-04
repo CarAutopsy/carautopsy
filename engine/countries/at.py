@@ -60,7 +60,8 @@ _HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 
 def _is_dns_hostname(host):
     labels = host.split(".")
-    return len(labels) >= 2 and all(_HOST_LABEL.fullmatch(label) for label in labels)
+    return (len(labels) >= 2 and all(_HOST_LABEL.fullmatch(label) for label in labels)
+            and not labels[-1].isdigit())  # an all-digit last label is an IPv4 literal, not DNS
 
 
 def _is_section_57a_ris_url(url):
@@ -90,8 +91,10 @@ def _is_declared_source(src):
         return False
     parsed = urlsplit(url)
     try:
-        host = parsed.hostname
+        host, port = parsed.hostname, parsed.port  # .port raises on '443x' / out of range
     except ValueError:
+        return False
+    if port == 0 or parsed.netloc.endswith(":"):
         return False
     if parsed.scheme not in ("https", "http") or not host or not _is_dns_hostname(host):
         return False

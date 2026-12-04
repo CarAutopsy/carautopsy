@@ -452,3 +452,31 @@ class Codex222FourthRoundTests(unittest.TestCase):
                 validate_config(self.d, i)
             with self.subTest(url=url, via="calculate_tco"), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
                 calculate_tco(self.vehicle(), self.t, self.d, i, allow_draft=True)
+
+
+class Codex222FifthRoundTests(unittest.TestCase):
+    """Regressions for the Codex finding (and IPv4 note) at 0141d4b on #222."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def test_invalid_port_or_ip_literal_is_not_a_source(self):
+        v = EngineScheduleTests.vehicle(self, "bev", first="2026-07-14")
+        for url in ("https://www.oeamtc.at:443x/fahrzeug/begutachtung/",
+                    "https://www.oeamtc.at:65536/fahrzeug/begutachtung/",
+                    "https://www.oeamtc.at:0/fahrzeug/begutachtung/",
+                    "https://www.oeamtc.at:/fahrzeug/begutachtung/",
+                    "https://192.0.2.1/fahrzeug/begutachtung/"):
+            i = copy.deepcopy(self.i)
+            next(s for s in i["sources"] if s["id"] == "at-oeamtc-57a")["url"] = url
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                validate_config(self.d, i)
+            with self.subTest(url=url, via="calculate_tco"), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                calculate_tco(v, self.t, self.d, i, allow_draft=True)
+
+    def test_explicit_valid_port_still_accepted(self):
+        i = copy.deepcopy(self.i)
+        next(s for s in i["sources"] if s["id"] == "at-oeamtc-57a")["url"] = "https://www.oeamtc.at:443/fahrzeug/begutachtung/"
+        validate_config(self.d, i)
+
