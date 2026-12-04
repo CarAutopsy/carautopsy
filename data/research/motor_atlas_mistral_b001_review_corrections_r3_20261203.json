@@ -22,21 +22,31 @@
       ],
       "topic": "count correction to C03-R2 (documented prices across the full dataset)",
       "review_point": "GPT re-review (17:15Z): 'C03-R2 says five documented prices plus sixth null although B001 has ten records and nine non-null price observations'.",
-      "finding": "C03-R2 was worded from the six-record hybrid re-verification subset ('all five documented prices match... the sixth record null') and could be read as a dataset-level count. The full-dataset counts are: 10 records, 9 documented non-null price observations (all re-read from their own model/market documents on 2026-12-03 and matching), 1 null price (sandero-stepway-de-hybrid-155-extreme, still open under C06/C04-R2). AT prices are 'ab' starting prices (zzgl. Auslieferungspauschale); DE prices are exact list prices.",
+      "finding": "Across all 10 records there are 9 documented non-null price observations and 1 null price (sandero-stepway-de-hybrid-155-extreme, still open under C06/C04-R2). The author reports seven matching re-reads: five non-null bindings in B001-C03-R2 and two AT Duster prices in B001-C05. The DE Bigster Essential Mild Hybrid 140 (23,990 EUR, DE-BIGSTER-PL) and AT Jogger Expression TCe 110 7-seater (21,990 EUR, AT-JOGGER-PL) have raw price observations without addendum re-read bindings. AT prices are starting prices excluding the delivery fee. DE prices are exact list prices where documented.",
+      "counts": {
+        "non_null_prices": 9,
+        "author_reported_matching_price_rereads": 7,
+        "null_prices": 1
+      },
       "action": "COUNT_CORRECTED; NO_VALUE_CHANGE.",
-      "classification_change": "C03-R2 applicability statement corrected: 9 of 10 records carry re-verified documented prices, 1 remains null."
+      "classification_change": "Seven of the nine non-null price observations have author-reported matching re-reads. The DE Sandero price remains null."
     },
     {
       "correction_id": "B001-C08-R3",
       "record_ids": [
         "__dataset__",
-        "duster-de-hybrid-155-journey"
+        "duster-de-hybrid-155-journey",
+        "jogger-at-tce-110-expression-7-sitzer"
       ],
       "topic": "applicability correction to C06-R2 (mass definitions)",
       "review_point": "GPT re-review (17:15Z): 'C06-R2 says all ten have explicit mass definitions despite missing DE Duster mass/definition'.",
-      "finding": "C06-R2's first sentence ('All ten B001 records carry explicit norm-referenced mass definitions') is wrong for one record. Verified against the raw file: 9 of 10 records carry an explicit norm-referenced curb-mass definition with a numeric value. duster-de-hybrid-155-journey has BOTH curb_weight_kg = null AND curb_weight_definition = null (the DE document extraction did not yield a usable mass), and jogger-at-tce-110-expression-7-sitzer carries a definition but a null numeric curb mass. C06-R2's general null rule (ambiguous or absent definition -> null in A11) is unchanged.",
-      "action": "APPLICABILITY_CORRECTED; NO_VALUE_CHANGE; missing DE Duster mass stays null.",
-      "classification_change": "C06-R2 applicability: 9 of 10 records eligible for numeric A11 curb-mass mapping; duster-de-hybrid-155-journey maps to null on both counts."
+      "finding": "Nine of ten raw records carry an explicit norm-referenced curb-mass definition. Eight of ten also carry a single numeric curb_weight_kg. The DE Duster Hybrid 155 Journey has neither a mass value nor a definition. The AT Jogger TCe 110 Expression 7-seater has a definition and a 1304–1317 kg range with a null scalar.",
+      "counts": {
+        "norm_referenced_curb_mass_definitions": 9,
+        "numeric_a11_curb_masses": 8
+      },
+      "action": "APPLICABILITY_CORRECTED; NO_VALUE_CHANGE.",
+      "classification_change": "Eight records are eligible for numeric A11 curb-mass mapping. The DE Duster and range-only AT Jogger map to null."
     },
     {
       "correction_id": "B001-C09-R3",

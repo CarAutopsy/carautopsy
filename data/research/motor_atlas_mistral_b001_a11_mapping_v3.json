@@ -62,7 +62,7 @@
     {
       "a11_field": "identity.variant.value",
       "b001_path": "no direct counterpart",
-      "transform": "synthesized as trim + powertrain_name (+ body/seat configuration) because A11 dedup key is make|model|generation|variant|model_year and excludes powertrain (e.g. 'journey-hybrid-155' vs 'journey-mild-hybrid-140'); IMPORTANT (v2, per GPT re-review): synthesis does not make the A11 key collision-free. Duplicate technical identities across markets are linked market observations and are reported, not resolved: within B001 the AT/DE Sandero Stepway Extreme Hybrid 155 pair shares one technical identity (label wording 'Extreme (Stepway)' vs 'Extreme' and 'III (Neuer Sandero)' vs 'III' is variance, not identity difference). No identity differences are manufactured and no collision-free tuple claim is made.",
+      "transform": "synthesized as trim + powertrain_name (+ body/seat configuration) because A11 dedup key is make|model|generation|variant|model_year and excludes powertrain (e.g. 'journey-hybrid-155' vs 'journey-mild-hybrid-140'). The AT/DE Sandero Stepway Extreme Hybrid 155 pair is a candidate cross-market identity link pending authorized verification. No collision-free tuple claim is made.",
       "example": "journey-hybrid-155"
     },
     {
@@ -144,7 +144,7 @@
     {
       "a11_field": "price.provenance.source_id / source_url / captured_at",
       "b001_path": "provenance.field_provenance.<group>.source_ids / provenance.sources[].url / provenance.retrieved_at",
-      "transform": "field-level provenance maps 1:1 to A11 per-field provenance; captured_at = provenance.retrieved_at (YYYY-MM-DD)",
+      "transform": "Apply the pricing provenance correction B001-C11-R4 before mapping. Resolve each effective source_id against the record's provenance.sources for its URL. captured_at = provenance.retrieved_at (YYYY-MM-DD).",
       "example": "AT-DUSTER-PL / 2026-12-03"
     },
     {
@@ -168,14 +168,14 @@
       "conflicts[], missing_fields[], duplicate_check, cross_market_reference annotations",
       "identity.order_code, seats, market_label"
     ],
-    "policy": "These remain in the immutable raw research file; they are intentionally dropped in any A11-shaped view. A11 is an intake subset, not a replacement."
+    "policy": "These remain in the immutable raw research file and are omitted from any A11-shaped view. Under B001-C10-R4, the cross-filled AT Bigster Hybrid 155 Journey combustion RPM range is null for any downstream mapping."
   },
   "duplicate_check_mapping": {
     "a11_dedup_key": "make_slug|model_slug|generation_slug|variant_slug|model_year_from (powertrain deliberately excluded per scripts/catalog_quality.py normalize_identity)",
-    "consequence": "Variant synthesis (trim+powertrain) keeps differently-powered trims distinct within a market, but duplicate technical identities across markets remain linked market observations and can produce duplicate or label-variant A11 tuples. Within B001 exactly one such pair exists: Sandero Stepway Extreme Hybrid 155 AT/DE (B001-LINK-01). Its verbatim label differences ('Extreme (Stepway)' vs 'Extreme', 'III (Neuer Sandero)' vs 'III') may slug differently, which is wording variance, not a genuine identity difference; uniqueness must not be claimed on that basis.",
+    "consequence": "Variant synthesis (trim+powertrain) keeps differently powered trims distinct within a market. The AT/DE Sandero Stepway Extreme Hybrid 155 pair (B001-LINK-01) is a candidate cross-market identity link. The verbatim label differences may produce different slugs. Equivalence remains unresolved pending authorized evidence.",
     "b001_keys": "market|model|generation|trim|powertrain (all 10 unique in B001)",
-    "linked_observations": "see top-level linked_observations section; also documented as B001-C05-R2 in the corrections addendum r2",
-    "uniqueness_claim": "NONE. A11 key uniqueness is not claimed for B001; duplicate technical identities across markets are expected and documented as linked observations."
+    "linked_observations": "See top-level linked_observations and candidate_identity_links in the round-3 addendum, which supersedes the identity claim in B001-C05-R2.",
+    "uniqueness_claim": "NONE. A11 key uniqueness is not claimed for B001."
   },
   "ingestion_gates": {
     "expected_outcome_if_converted_today": "All 10 records quarantine with reason UNVERIFIED/missing owner review; zero accepted; UNVERIFIED_COUNTED_AS_ACCEPTED = 0.",
@@ -185,7 +185,7 @@
       "NEXUS transfer/acceptance rules followed; direct PR intake does not bypass them"
     ]
   },
-  "intake_policy_note": "Research-only; no catalog writes, no NEXUS transfer, no activation, no publication, no automatic merge. All 10 records remain UNVERIFIED and RESEARCH_ONLY. Mapping v2 supersedes v1: duplicate technical identities across markets are linked market observations (no collision-free claim), peak-power mapping is conditional per powertrain type with directly documented values only (never a sum), and definition-ambiguous masses map to null. C06 remains OPEN: the DE Extreme TCe 110 price 17.490 EUR belongs to a different powertrain and does not resolve the Hybrid 155 Extreme price, which stays null (retraction in corrections addendum r2 B001-C04-R2). The Kimi reference is FareGraph/nexus issue #74, not CarAutopsy #74; no restricted material was accessed or transferred and no cross-repo transfer is authorized. review_required is an intake workflow state only: it is neither evidence verification nor a licence or reuse-rights permission. Mapping v3 supersedes v2: dataset counts corrected (10 records, 9 documented prices + 1 null under C06; 9 of 10 explicit mass definitions, duster-de-hybrid-155-journey null on both mass fields), all evidence labeled author-reported not independently verified, and the AT/DE Sandero Stepway Extreme Hybrid 155 pair relabeled a candidate cross-market identity link pending authorized evidence. C06 remains OPEN. Licence gate unchanged: unsupported licence blocks schema-conformant A11 conversion entirely; no owner review alone confers reuse rights.",
+  "intake_policy_note": "Research-only; no catalog writes, no NEXUS transfer, no activation, no publication, no automatic merge. All 10 records remain UNVERIFIED and RESEARCH_ONLY. Mapping v2 withdrew the collision-free claim, limited peak-power mapping to directly documented values conditional on powertrain type, and mapped masses with ambiguous definitions to null. C06 remains OPEN: the DE Extreme TCe 110 price of 17.490 EUR is for a different powertrain. The Hybrid 155 Extreme price stays null (B001-C04-R2). The Kimi reference is FareGraph/nexus issue #74. No restricted material was accessed or transferred and no cross-repo transfer is authorized. review_required is an intake workflow state only. Mapping v3 supersedes v2. Of 10 records, 9 have non-null prices, including 7 with author-reported matching re-reads. Nine records have explicit norm-referenced mass definitions and 8 are eligible for numeric A11 curb-mass mapping. The DE Duster and range-only AT Jogger map to null. All evidence is author-reported. The AT/DE Sandero Stepway Extreme Hybrid 155 pair is a candidate cross-market identity link pending authorized evidence. Unsupported OEM licence terms block schema-conformant A11 conversion and owner review alone confers no reuse rights.",
   "supersedes": {
     "mapping_version": "2.0.0",
     "file": "data/research/motor_atlas_mistral_b001_a11_mapping_v2.json",
@@ -195,6 +195,7 @@
   "review_context": {
     "reviewed_head_sha": "90fe2fe7815f11d9d6b0ab2cb145e9c31b916106",
     "corrections_addendum": "data/research/motor_atlas_mistral_b001_review_corrections_r3_20261203.json",
+    "follow_up_addendum": "data/research/motor_atlas_mistral_b001_review_corrections_r4_20261204.json",
     "prior_addenda": [
       "data/research/motor_atlas_mistral_b001_review_corrections_20261203.json",
       "data/research/motor_atlas_mistral_b001_review_corrections_r2_20261203.json"
@@ -202,10 +203,11 @@
     "retrieved_at": "2026-12-03"
   },
   "linked_observations": {
-    "summary": "1 duplicate technical identity across markets within B001, preserved as a linked market observation.",
+    "summary": "1 candidate cross-market identity link within B001, pending authorized verification.",
     "groups": [
       {
         "group_id": "B001-LINK-01",
+        "status": "CANDIDATE",
         "technical_identity": {
           "make": "Dacia",
           "model": "Sandero Stepway",
@@ -220,7 +222,7 @@
           "DE",
           "AT"
         ],
-        "note": "Trim labels differ verbatim ('Extreme' vs 'Extreme (Stepway)') and generation strings differ ('III' vs 'III (Neuer Sandero)'); this is label wording variance, not a manufactured identity difference. Under semantic identity the two records are the same technical configuration observed in two markets with independent documents, prices and provenance."
+        "note": "The observed trim labels are 'Extreme' and 'Extreme (Stepway)' and the generation labels are 'III' and 'III (Neuer Sandero)'. Technical equivalence remains unresolved. Each record retains its separate market, documents, pricing and provenance."
       }
     ],
     "policy": "Candidate cross-market identity links, not proven equivalence: matching trim/powertrain labels across markets are NOT evidence of identity equivalence. B001-LINK-01 stays unmerged with separate per-market prices, documents and provenance until an authorized evidence-based verification confirms it. No collision-free A11 tuple claim is made."

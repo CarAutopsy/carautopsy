@@ -101,7 +101,7 @@
         ]
       },
       "caveats": [
-        "The two Mild Hybrid 140 records (duster-at-mild-hybrid-140-expression, bigster-de-mild-hybrid-140-essential) keep the single directly documented rating 103 (140) as documented system output; the DE-DUSTER-PL tech table confirms '103 (140)' as a single rating for Mild Hybrid 140.",
+        "The AT Duster Mild Hybrid 140 Expression has a single 103 kW (140 PS) rating per B001-C02 (AT-DUSTER-PL). The DE Bigster Mild Hybrid 140 Essential has a single 103 kW (140 PS) rating attributed by the raw record to the DE-BIGSTER-PL Motorisierungstabelle Mild Hybrid 140. The Bigster attribution is author-reported from raw field provenance.",
         "TCe 110 record (jogger-at-tce-110-expression-7-sitzer) keeps the directly documented combustion rating 81 (110)."
       ]
     },
