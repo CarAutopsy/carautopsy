@@ -260,6 +260,9 @@ class GermanMarketSources(unittest.TestCase):
         self.assertEqual(list(dims["nrg_cons"]["category"]["index"]), ["KWH2500-4999"])
         period = dims["time"]["category"]["index"]["2026-S1"]
         self.assertEqual(self.d["electricity"]["default_tariff_eur_kwh"], data["value"][str(period)])
+        entry = self.d["provenance"]["electricity.default_tariff_eur_kwh"]
+        self.assertEqual((entry["class"], entry["source_id"], entry["observed"]),
+                         (prov.MARKET_ESTIMATE, "de-eurostat-nrg-pc-204", "2026-06-30"))
 
     def test_hu_fee_is_a_cited_market_estimate(self):
         self.assertEqual(self.i["defaults"]["average_cost_eur"], 166.90)
@@ -275,15 +278,19 @@ class GermanMarketSources(unittest.TestCase):
                      "tyres.average_cost_eur", "tyres.replacement_interval_km"):
             with self.subTest(path):
                 self.assertEqual(self.d["provenance"][path]["class"], prov.UNSOURCED_DEFAULT)
+        entry = self.i["provenance"]["defaults.reinspection_cost_eur"]
+        self.assertEqual((entry["class"], entry["source_id"]), (prov.UNSOURCED_DEFAULT, None))
 
     def test_registered_hashes_match_retained_files(self):
         register = (self.MARKET / "retrieval-register.md").read_text(encoding="utf-8")
         eurostat = re.search(r"verbatim: `eurostat-nrg_pc_204-DE.json`", register)
         self.assertIsNotNone(eurostat)
         row = re.search(r"\| de-eurostat-nrg-pc-204 \|.*?`([0-9a-f]{64})`", register)
+        self.assertIsNotNone(row, "register row for de-eurostat-nrg-pc-204 not found")
         self.assertEqual(hashlib.sha256((self.MARKET / "eurostat-nrg_pc_204-DE.json").read_bytes()).hexdigest(),
                          row.group(1))
         extract = re.search(r"wob-DE-prices-with-taxes-extract.csv` \(SHA-256 `([0-9a-f]{64})`", register)
+        self.assertIsNotNone(extract, "register SHA-256 for the WOB extract not found")
         self.assertEqual(hashlib.sha256((self.MARKET / "wob-DE-prices-with-taxes-extract.csv").read_bytes())
                          .hexdigest(), extract.group(1))
 
