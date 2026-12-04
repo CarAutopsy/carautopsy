@@ -8,7 +8,7 @@ Authority: FareGraph/nexus issue #173 (OPERATION CONVERGENCE, PRIORITY P1).
 | Family | Pilot role | Ranked? | Observation sources (nexus, digest-verified) |
 |---|---|---|---|
 | Tesla Model Y | rank-6 BEV anchor | rank 6 (nexus #143 S007 `priority_rank: 6`) | #137 S003, #143 S007, #147 S008, #165 D01, #169 D05 |
-| Škoda Elroq | statutory NoVA weight-formula resolved via #140 | unranked (roster rank not published) | #140 QWEN-S004, #146, #147 S008, #148 S009, #153, #165 D01, #169 D05 |
+| Škoda Elroq | statutory NoVA net-price basis resolved via #140 (`gross / 1.20`); Austrian Eigengewicht still outstanding | unranked (roster rank not published) | #140 QWEN-S004, #146, #147 S008, #148 S009, #153, #165 D01, #169 D05 |
 | Kia EV3 | ÖAMTC benchmark-dense BEV | unranked (roster rank not published) | #136 S002, #147 S008, #148 S009, #165 D01, #169 D05 |
 
 Pilot families are `researched` in `data/research/first100/first100_family_ledger_20261204.json`; none is `verified` or `tco_ready`. This plan defines the gates to change that.
@@ -43,7 +43,9 @@ A TCO computation for a pilot family fails (no output artifact) if any of the fo
 5. Configuration identity resolved (e.g. Model Y Juniper vs pre-facelift; Elroq 50/60/85; EV3 Air 58.3 vs 81.4 kWh — D05 corrections applied).
 6. Any value traced to another market's page must be declared `FOREIGN_MARKET_SPEC` and excluded from AT statutory inputs.
 
-On failure the engine emits `TCO_FAIL` with the exhaustive missing-field list; no defaults, no interpolation, no partial artifacts (`tco-contract.json`: artifact age ≤ 7 days, future skew ≤ 5 min).
+On failure the run must produce no output artifact and must surface the exhaustive missing-field list; no defaults, no interpolation, no partial artifacts.
+
+**Plan-defined contract extensions (not existing engine behavior).** `tco-contract.json` engine 0.5.0 defines only `engine_version`, `max_artifact_age_days`, `max_future_skew_minutes`. The following fields/labels are **new, defined by this plan** and require a contract/schema extension before they exist in the engine: `at_homologated_eigengewicht_kg` (record field), `TCO_FAIL` (failure outcome), `SCENARIO_BENCHMARK`, `FOREIGN_MARKET_SPEC`, `NON_EXACT` / `reference_only_non_exact_ecotest`, `DO_NOT_POPULATE_EXACT` (labels/guardrails). Until that extension is merged, tests T02–T06 are acceptance criteria for the extension — OpenCode would be **implementing** the contract, not regression-testing it. Only T01 and T07 (artifact age ≤ 7 days, future skew ≤ 5 min per `tco-contract.json`) can run against engine 0.5.0 as delivered.
 
 ## 5. Test matrix (OpenCode TCO regression)
 
@@ -62,5 +64,5 @@ Regression suite must run green with all FAIL cases actually failing closed befo
 ## 6. Independent review and merge gates
 
 - **Kilo** (independent review): verify § 2 statutory elements against RIS, verify benchmark/statutory separation, verify the ledger's LOCAL_ONLY handling (#150, #157, #163, #167, #168, #171 referenced by locator + SHA-256 only).
-- **OpenCode** (TCO regression): implement and run the § 5 test matrix against `tco-contract.json` engine 0.5.0; publish results on this PR.
+- **OpenCode** (TCO regression): implement and run the § 5 test matrix against `tco-contract.json` engine 0.5.0; publish results on this PR. Merge gate: **PR #266 (the FIRST100 ledger) must be merged before or with this PR** — the § 1 `researched`-status claim references `data/research/first100/first100_family_ledger_20261204.json`, which does not exist at this head until #266 lands.
 - **Owner-only merge.** No activation, no production promotion, no external forwarding of LOCAL_ONLY content.
