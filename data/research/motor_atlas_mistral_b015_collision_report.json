@@ -1,0 +1,1025 @@
+{
+ "task": "MOTOR-ATLAS-MISTRAL-B015",
+ "generated_at": "2026-12-04",
+ "dataset_file": "motor_atlas_mistral_b015_20261204.json",
+ "conflicts": [
+  {
+   "conflict_id": "B015-C01",
+   "status": "OPEN",
+   "subject": "GLA-Verbrenner: Summary- vs Detail-Tabelle Leistungs-Widerspruch",
+   "detail": "GLA 180/200/220: Summary-Tabelle '115/135/155 kW (156/184/211 PS)' vs Detail-Tabelle '100/120/140 kW + 22 kW (136/163/190 PS + 30 PS)'; beide wortgetreu erhalten; Detail-Split als E-Komponente 22 kW dokumentiert; keine Addition zur Klaerung; kein Systemleistungsausweis.",
+   "records": [
+    "gla-at-180-156-hev",
+    "gla-at-200-184-hev",
+    "gla-at-220-211-hev",
+    "gla-at-200-184-hev-xdrive",
+    "gla-at-220-211-hev-xdrive"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B015-C02",
+   "status": "OPEN",
+   "subject": "'Vollhybrid' (CLA/GLA) vs 'Mild Hybrid' (A/C/E) ohne Systemleistungsausweis",
+   "detail": "Hybrid-Labels wortgetreu je Modellreihe; fuer keine Hybrid-Variante eine Systemleistung ausgewiesen (nur Split ICE + E-Komponente); system_power=null; keine Addition von Verbrenner- und E-Leistung.",
+   "records": [
+    "a-at-180-136-mhev",
+    "a-at-200-163-mhev",
+    "a-at-220-190-mhev-xdrive",
+    "a-at-250-224-mhev-xdrive",
+    "c-at-200-177-mhev",
+    "c-at-250-218-mhev",
+    "c-at-250-218-mhev-xdrive",
+    "c-at-300-258-mhev",
+    "c-at-200d-163-mhev",
+    "c-at-250d-200-mhev",
+    "c-at-250d-200-mhev-xdrive",
+    "e-at-200d-163-mhev",
+    "e-at-220d-197-mhev",
+    "e-at-220d-197-mhev-xdrive",
+    "e-at-450d-367-mhev-xdrive",
+    "e-at-200-204-mhev-xdrive",
+    "e-at-450-381-mhev-xdrive",
+    "cla-at-180-136-hev",
+    "cla-at-200-163-hev",
+    "cla-at-200-163-hev-xdrive",
+    "cla-at-220-190-hev",
+    "cla-at-220-190-hev-xdrive",
+    "gla-at-180-156-hev",
+    "gla-at-200-184-hev",
+    "gla-at-220-211-hev",
+    "gla-at-200-184-hev-xdrive",
+    "gla-at-220-211-hev-xdrive"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B015-C03",
+   "status": "OPEN",
+   "subject": "PHEV-Systemleistung direkt dokumentiert ohne SoC-Bedingung auf AT-Modellseiten",
+   "detail": "PHEV-Zeilen dokumentieren Systemleistung direkt (A 250 e 160 kW/218 PS; C 300 e 240 kW/326 PS; C 400 e 290 kW/394 PS; E 300 e/300 de 230 kW/313 PS; E 400 e 280 kW/381 PS) neben der Split-Angabe; SoC-Bedingung auf den AT-Seiten nicht ausgewiesen; Verbrauchsangaben ohne 'gewichtet'-Label wortgetreu.",
+   "records": [
+    "a-at-250e-218-phev",
+    "c-at-300e-326-phev",
+    "c-at-300e-326-phev-xdrive",
+    "c-at-400e-394-phev-xdrive",
+    "e-at-300e-313-phev",
+    "e-at-300de-313-phev",
+    "e-at-300de-313-phev-xdrive",
+    "e-at-300e-313-phev-xdrive",
+    "e-at-400e-381-phev-xdrive"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B015-C04",
+   "status": "OPEN",
+   "subject": "A-Klasse-Diesel ohne Mild-Hybrid-Label und ohne E-Komponente",
+   "detail": "A 180 d/200 d/220 d: kein MHEV-Label, keine E-Komponente in der Tabelle -> hybrid_system_type=ICE; keine Rueckschliessung auf technisch moegliche MHEV-Varianten anderer Reihen (C-/E-Diesel tragen 'Mild Hybrid').",
+   "records": [
+    "a-at-180d-116",
+    "a-at-200d-150",
+    "a-at-220d-190"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B015-C05",
+   "status": "OPEN",
+   "subject": "Zweite Motor-Zeile bei BEV: Bindung unklar",
+   "detail": "CLA 250/250+ elektrisch, GLA 250 elektrisch ('200 kW (272 PS)'), GLC 250 ('180 kW'), GLC 300/400 ('265 kW'), EQS 450+ ('180 kW'), EQS 500/580 ('265 kW'): zweite Motor-Zeile wortgetreu erhalten; Zuordnung (Zweitmotor/Frontmotor/AWD-Komponente) nicht gelabelt; 4MATIC/Allrad nur bei 350/300/400/500/580 ausgewiesen; keine Systemleistung aus zwei Zeilen gebildet.",
+   "records": [
+    "cla-e-at-250-272-bev",
+    "cla-e-at-250p-272-bev",
+    "gla-e-at-250-272-bev",
+    "glc-e-at-250-354-bev",
+    "glc-e-at-300-421-bev-xdrive",
+    "glc-e-at-400-489-bev-xdrive",
+    "eqs-at-450p-408-bev",
+    "eqs-at-500-476-bev-xdrive",
+    "eqs-at-580-585-bev-xdrive"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B015-C06",
+   "status": "OPEN",
+   "subject": "Batterie-Angaben ohne Brutto/Nutz-Label",
+   "detail": "'13 kWh' (A 250 e), '19,53 kWh' (C/E-PHEV), '58/71/85/94/122 kWh' (BEV) ohne Brutto/Nutz-Label -> battery_kWh wortgetreu, gross/usable null; einzige Brutto/Nutz-Angabe: EQS-FAQ familieneben (122,7/122,0 kWh) ohne Variantenbindung -> nicht als Variantenwert uebernommen; Chemie nicht dokumentiert.",
+   "records": [
+    "cla-e-at-200-224-bev",
+    "cla-e-at-250-272-bev",
+    "cla-e-at-250p-272-bev",
+    "cla-e-at-350-354-xdrive-bev",
+    "gla-e-at-200-224-bev",
+    "gla-e-at-250-272-bev",
+    "gla-e-at-250p-272-bev",
+    "gla-e-at-350-354-xdrive-bev",
+    "glc-e-at-250-354-bev",
+    "glc-e-at-300-421-bev-xdrive",
+    "glc-e-at-400-489-bev-xdrive",
+    "eqs-at-450p-408-bev",
+    "eqs-at-500-476-bev-xdrive",
+    "eqs-at-580-585-bev-xdrive",
+    "a-at-250e-218-phev",
+    "c-at-300e-326-phev",
+    "c-at-300e-326-phev-xdrive",
+    "c-at-400e-394-phev-xdrive",
+    "e-at-300e-313-phev",
+    "e-at-300de-313-phev",
+    "e-at-300de-313-phev-xdrive",
+    "e-at-300e-313-phev-xdrive",
+    "e-at-400e-381-phev-xdrive"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B015-C07",
+   "status": "OPEN",
+   "subject": "Familien-'ab'-Preis ohne Variantenbindung",
+   "detail": "Preise nur als Familien-'ab'-Preise der Konfigurator-Modelluebersicht (gemischte Antriebs-Labels, z. B. 'Plug-in-HybridBenzinDiesel'); Zuordnung zu einzelnen Varianten nicht belegt; AMG-'ab'-Eintraege (z. B. A 45, E 53, GLC 63?) nicht variantengebunden belegt -> alle Records is_starting_price=true, is_exact_price=false; Leasing-Raten nicht als Fahrzeugpreis erfasst.",
+   "records": [
+    "a-at-180-136-mhev",
+    "a-at-200-163-mhev",
+    "a-at-220-190-mhev-xdrive",
+    "a-at-250-224-mhev-xdrive",
+    "a-at-180d-116",
+    "a-at-200d-150",
+    "a-at-220d-190",
+    "a-at-250e-218-phev",
+    "cla-at-180-136-hev",
+    "cla-at-200-163-hev",
+    "cla-at-200-163-hev-xdrive",
+    "cla-at-220-190-hev",
+    "cla-at-220-190-hev-xdrive",
+    "cla-e-at-200-224-bev",
+    "cla-e-at-250-272-bev",
+    "cla-e-at-250p-272-bev",
+    "cla-e-at-350-354-xdrive-bev",
+    "gla-e-at-200-224-bev",
+    "gla-e-at-250-272-bev",
+    "gla-e-at-250p-272-bev",
+    "gla-e-at-350-354-xdrive-bev",
+    "gla-at-180-156-hev",
+    "gla-at-200-184-hev",
+    "gla-at-220-211-hev",
+    "gla-at-200-184-hev-xdrive",
+    "gla-at-220-211-hev-xdrive",
+    "c-at-200-177-mhev",
+    "c-at-250-218-mhev",
+    "c-at-250-218-mhev-xdrive",
+    "c-at-300-258-mhev",
+    "c-at-200d-163-mhev",
+    "c-at-250d-200-mhev",
+    "c-at-250d-200-mhev-xdrive",
+    "c-at-300e-326-phev",
+    "c-at-300e-326-phev-xdrive",
+    "c-at-400e-394-phev-xdrive",
+    "e-at-200d-163-mhev",
+    "e-at-220d-197-mhev",
+    "e-at-220d-197-mhev-xdrive",
+    "e-at-450d-367-mhev-xdrive",
+    "e-at-200-204-mhev-xdrive",
+    "e-at-450-381-mhev-xdrive",
+    "e-at-300e-313-phev",
+    "e-at-300de-313-phev",
+    "e-at-300de-313-phev-xdrive",
+    "e-at-300e-313-phev-xdrive",
+    "e-at-400e-381-phev-xdrive",
+    "glc-e-at-250-354-bev",
+    "glc-e-at-300-421-bev-xdrive",
+    "glc-e-at-400-489-bev-xdrive",
+    "eqs-at-450p-408-bev",
+    "eqs-at-500-476-bev-xdrive",
+    "eqs-at-580-585-bev-xdrive"
+   ],
+   "resolution": null
+  }
+ ],
+ "collisions": [
+  {
+   "collision_id": "B015-COLL-01",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Geteilte BEV-Leistungsleitern innerhalb Mercedes-Benz (CLA e / GLA e 165/200/260 kW; GLC e 260/310/360 kW; EQS 300/350/430 kW) und passend zu BEV-Layern der B013/B014-Records (z. B. Q4 150/210/220/250 kW, i5 250/290 kW): technische Aehnlichkeit; keine Identitaetsverknuepfung, keine Wertuebertragung.",
+   "records": [
+    "cla-e-at-200-224-bev",
+    "cla-e-at-250-272-bev",
+    "cla-e-at-250p-272-bev",
+    "cla-e-at-350-354-xdrive-bev",
+    "gla-e-at-200-224-bev",
+    "gla-e-at-250-272-bev",
+    "gla-e-at-250p-272-bev",
+    "gla-e-at-350-354-xdrive-bev",
+    "glc-e-at-250-354-bev",
+    "glc-e-at-300-421-bev-xdrive",
+    "glc-e-at-400-489-bev-xdrive",
+    "eqs-at-450p-408-bev",
+    "eqs-at-500-476-bev-xdrive",
+    "eqs-at-580-585-bev-xdrive"
+   ],
+   "catalog_reference": "data/research/motor_atlas_mistral_b014_collision_report.json#collisions (B014-COLL-02)",
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B015-COLL-02",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Geteilte 48-V-E-Komponenten im Split-Format: 10 kW (A-Klasse), 17 kW (C/E-Klasse), 22 kW (CLA/GLA 'Vollhybrid') ueber Modellreihen hinweg; Aehnlichkeit der Bezeichnungen; keine Identitaetsverknuepfung, keine Wertuebertragung.",
+   "records": [
+    "a-at-180-136-mhev",
+    "a-at-200-163-mhev",
+    "a-at-220-190-mhev-xdrive",
+    "a-at-250-224-mhev-xdrive",
+    "c-at-200-177-mhev",
+    "c-at-250-218-mhev",
+    "c-at-250-218-mhev-xdrive",
+    "c-at-300-258-mhev",
+    "c-at-200d-163-mhev",
+    "c-at-250d-200-mhev",
+    "c-at-250d-200-mhev-xdrive",
+    "e-at-200d-163-mhev",
+    "e-at-220d-197-mhev",
+    "e-at-220d-197-mhev-xdrive",
+    "e-at-450d-367-mhev-xdrive",
+    "e-at-200-204-mhev-xdrive",
+    "e-at-450-381-mhev-xdrive",
+    "cla-at-180-136-hev",
+    "cla-at-200-163-hev",
+    "cla-at-200-163-hev-xdrive",
+    "cla-at-220-190-hev",
+    "cla-at-220-190-hev-xdrive",
+    "gla-at-180-156-hev",
+    "gla-at-200-184-hev",
+    "gla-at-220-211-hev",
+    "gla-at-200-184-hev-xdrive",
+    "gla-at-220-211-hev-xdrive"
+   ],
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B015-COLL-03",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Identische PHEV-Systemleistungen und Batterieangaben ueber Modellreihen: 230 kW/313 PS (E 300 e/300 de), 240 kW/326 PS (C 300 e), gemeinsame 19,53-kWh-Batterie C/E; Aehnlichkeit; keine Identitaetsverknuepfung, keine Wertuebertragung.",
+   "records": [
+    "a-at-250e-218-phev",
+    "c-at-300e-326-phev",
+    "c-at-300e-326-phev-xdrive",
+    "c-at-400e-394-phev-xdrive",
+    "e-at-300e-313-phev",
+    "e-at-300de-313-phev",
+    "e-at-300de-313-phev-xdrive",
+    "e-at-300e-313-phev-xdrive",
+    "e-at-400e-381-phev-xdrive"
+   ],
+   "candidate_identity_link": false
+  }
+ ],
+ "blockers": [
+  {
+   "blocker_id": "B015-BLOCK-01",
+   "severity": "medium",
+   "category": "source_not_listed",
+   "description": "B-Klasse, EQA, EQB, EQE, EQV in der aktuellen AT-Konfigurator-Modelluebersicht (52 Modelle) nicht gelistet; keine Records, keine Rueckschliessung auf discontinued-Status."
+  },
+  {
+   "blocker_id": "B015-BLOCK-02",
+   "severity": "medium",
+   "category": "source_not_captured",
+   "description": "S-Klasse, GLC Verbrenner, GLE, GLS, G-Klasse, GLB (elektrisch/Benzin) in diesem Durchlauf nicht erfasst (Record-Budget ~50 erreicht); keine Records."
+  },
+  {
+   "blocker_id": "B015-BLOCK-03",
+   "severity": "medium",
+   "category": "source_not_captured",
+   "description": "DE-Quellen (mercedes-benz.de) in diesem Durchlauf nicht erfasst (AT-First-Schritt); keine DE-Records."
+  },
+  {
+   "blocker_id": "B015-BLOCK-04",
+   "severity": "high",
+   "category": "licence_gate",
+   "description": "Alle 10 Quellen (Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH): Rechte nicht ausgewiesen, Weiterverbreitung nicht belegt, keine A11-Enum-Passung -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden."
+  },
+  {
+   "blocker_id": "B015-BLOCK-05",
+   "severity": "low",
+   "category": "binding_unknown",
+   "description": "Modellseiten ohne Stand-Datum: document_edition 'Modellseite ohne Stand-Datum (accessed 2026-12-04)'; price_date=null;observation nur ueber accessed_date."
+  },
+  {
+   "blocker_id": "B015-BLOCK-06",
+   "severity": "low",
+   "category": "source_access_blocked",
+   "description": "URL-Muster '/passengercars/models/limousine/cla/cla/overview.html' mit Zugriffsbeschraenkung ('does not allow automated access'); nicht via Mirrors/Proxies umgangen; funktionierendes Muster '/passengercars/models/<category>/<model>/overview.html' verwendet."
+  },
+  {
+   "blocker_id": "B015-BLOCK-07",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "Batterie-Chemie sowie Brutto/Nutz-Split variantengebunden nicht dokumentiert (einzige Ausnahme EQS-FAQ familieneben, nicht variantengebunden -> B015-C06); 48-V-Batteriekapazitaeten nicht ausgewiesen."
+  },
+  {
+   "blocker_id": "B015-BLOCK-08",
+   "severity": "low",
+   "category": "evidence_gap",
+   "description": "AMG-Varianten (A 35/A 45 S, E 53 als Badges in den Konfig-Leisten) ohne technische Daten in den erfassten Tabellen (nur Basismotoren); keine AMG-Records, AMG-'ab'-Preise nicht variantengebunden (B015-C07)."
+  }
+ ],
+ "source_register": [
+  {
+   "source_id": "A",
+   "publisher": "Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH",
+   "title": "Mercedes-Benz A-Klasse - Modellseite Oesterreich (mercedes-benz.at)",
+   "url": "https://www.mercedes-benz.at/passengercars/models/hatchback/a-class/overview.html",
+   "document_type": "official_manufacturer_model_page",
+   "document_edition": "Modellseite ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH. Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B015-BLOCK-04)."
+  },
+  {
+   "source_id": "C",
+   "publisher": "Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH",
+   "title": "Mercedes-Benz C-Klasse Limousine - Modellseite Oesterreich (mercedes-benz.at)",
+   "url": "https://www.mercedes-benz.at/passengercars/models/saloon/c-class/overview.html",
+   "document_type": "official_manufacturer_model_page",
+   "document_edition": "Modellseite ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH. Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B015-BLOCK-04)."
+  },
+  {
+   "source_id": "CLA",
+   "publisher": "Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH",
+   "title": "Mercedes-Benz CLA Limousine - Modellseite Oesterreich (mercedes-benz.at)",
+   "url": "https://www.mercedes-benz.at/passengercars/models/saloon/cla/overview.html",
+   "document_type": "official_manufacturer_model_page",
+   "document_edition": "Modellseite ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH. Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B015-BLOCK-04)."
+  },
+  {
+   "source_id": "CLAE",
+   "publisher": "Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH",
+   "title": "Mercedes-Benz CLA elektrisch - Modellseite Oesterreich (mercedes-benz.at)",
+   "url": "https://www.mercedes-benz.at/passengercars/models/saloon/cla-electric/overview.html",
+   "document_type": "official_manufacturer_model_page",
+   "document_edition": "Modellseite ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH. Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B015-BLOCK-04)."
+  },
+  {
+   "source_id": "E",
+   "publisher": "Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH",
+   "title": "Mercedes-Benz E-Klasse Limousine - Modellseite Oesterreich (mercedes-benz.at)",
+   "url": "https://www.mercedes-benz.at/passengercars/models/saloon/e-class/overview.html",
+   "document_type": "official_manufacturer_model_page",
+   "document_edition": "Modellseite ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH. Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B015-BLOCK-04)."
+  },
+  {
+   "source_id": "EQS",
+   "publisher": "Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH",
+   "title": "Mercedes-Benz EQS Limousine - Modellseite Oesterreich (mercedes-benz.at)",
+   "url": "https://www.mercedes-benz.at/passengercars/models/saloon/eqs/overview.html",
+   "document_type": "official_manufacturer_model_page",
+   "document_edition": "Modellseite ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH. Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B015-BLOCK-04)."
+  },
+  {
+   "source_id": "GLA",
+   "publisher": "Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH",
+   "title": "Mercedes-Benz GLA - Modellseite Oesterreich (mercedes-benz.at)",
+   "url": "https://www.mercedes-benz.at/passengercars/models/suv/gla/overview.html",
+   "document_type": "official_manufacturer_model_page",
+   "document_edition": "Modellseite ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH. Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B015-BLOCK-04)."
+  },
+  {
+   "source_id": "GLAE",
+   "publisher": "Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH",
+   "title": "Mercedes-Benz GLA elektrisch - Modellseite Oesterreich (mercedes-benz.at)",
+   "url": "https://www.mercedes-benz.at/passengercars/models/suv/gla-electric/overview.html",
+   "document_type": "official_manufacturer_model_page",
+   "document_edition": "Modellseite ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH. Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B015-BLOCK-04)."
+  },
+  {
+   "source_id": "GLCE",
+   "publisher": "Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH",
+   "title": "Mercedes-Benz GLC elektrisch - Modellseite Oesterreich (mercedes-benz.at)",
+   "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+   "document_type": "official_manufacturer_model_page",
+   "document_edition": "Modellseite ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH. Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B015-BLOCK-04)."
+  },
+  {
+   "source_id": "OV",
+   "publisher": "Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH",
+   "title": "Mercedes-Benz AT Konfigurator-Modelluebersicht (Familien-'ab'-Preise, 52 Modelle)",
+   "url": "https://www.mercedes-benz.at/passengercars/cars-guide/brochures-download.html",
+   "document_type": "official_manufacturer_configurator_overview_page",
+   "document_edition": "Modellseite ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH. Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preisdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B015-BLOCK-04)."
+  }
+ ],
+ "missing_field_summary": {
+  "by_frequency": {
+   "powertrain.battery_gross_kwh/battery_usable_kwh": "53/53 variantengebunden nicht ausgewiesen (B015-C06/BLOCK-07); EQS-FAQ familieneben, nicht uebernommen",
+   "powertrain.battery_chemistry": "53/53 nicht dokumentiert",
+   "powertrain.electric_motor.power_30min_kW": "53/53 (nicht ausgewiesen; keine 30-min/UN-GTR.21-Fussnoten erfasst)",
+   "identity.model_year/generation/trim": "53/53 (Modellseiten ohne Modelljahr/Generation/Trim-Ausweis)",
+   "identity.order_code": "53/53 (Modellseiten ohne Modellcode-Spalte)",
+   "co2_class": "53/53 (keine CO2-Klassen-Spalte)",
+   "powertrain.charging": "30/30 MHEV/HEV/ICE ohne Ladeangaben (nicht anwendbar/nicht ausgewiesen)",
+   "emission_standard": "BEV 14/14 ohne Euro-Norm-Zeile (Strom/ZEV-Kontext)",
+   "mass payload/trailer": "Teilweise ohne Zuladung/Anhaengelast-Zeilen (A 200, A 220/250 4MATIC, CLA 220, GLA 220 4MATIC, GLA/CLA-e 250/250+) -> null"
+  },
+  "policy": "Unbekannte Werte null; keine Uebertragung zwischen Modellen/Marken; Hybrid-Labels und Split-Notation wortgetreu (B015-C02); PHEV-Systemleistung direkt dokumentiert (B015-C03); Listenstatus nicht als Produktionsstatus."
+ },
+ "readiness": {
+  "records_total": 53,
+  "unique_record_ids": 53,
+  "unique_duplicate_keys": 53,
+  "market_distribution": {
+   "AT": 53
+  },
+  "vehicle_class_distribution": {
+   "passenger": 53
+  },
+  "model_distribution": {
+   "A-Klasse": 8,
+   "CLA Limousine": 5,
+   "CLA elektrisch": 4,
+   "GLA elektrisch": 4,
+   "GLA": 5,
+   "C-Klasse Limousine": 10,
+   "E-Klasse Limousine": 11,
+   "GLC elektrisch": 3,
+   "EQS Limousine": 3
+  },
+  "powertrain_distribution": {
+   "BEV": 14,
+   "PHEV": 9,
+   "MHEV": 17,
+   "HEV": 10,
+   "ICE": 3
+  },
+  "conflict_reference_integrity": "PASS (skriptgeprueft: alle Konflikt-/Kollisionsreferenzen loesen zu definierten IDs und existierenden Records auf)",
+  "intake_size_gates": "Eingehalten (siehe validation_results im A11-Mapping)",
+  "model_year_evidence": "Alle model_year=null; Modellseiten ohne Stand-Datum/Modelljahr; keine Editions-Mischung",
+  "system_power_evidence": "BEV: Systemleistung = dokumentierte Motorleistung (zweite Motor-Zeile B015-C05 ungebunden); PHEV: direkt dokumentierte Systemleistung neben Split (B015-C03); MHEV/HEV: system_power=null, keine Addition (B015-C02); GLA Summary-vs-Detail-Widerspruch offen (B015-C01)",
+  "price_semantics": "Nur Familien-'ab'-Preise der Konfigurator-Modelluebersicht: is_starting_price=true, is_exact_price=false, precision=starting_price_web_family; AMG-/Leasing-Ausweisung nicht variantengebunden (B015-C07); price_date=null (kein Stand-Datum, B015-BLOCK-05)",
+  "gaps": [
+   "B-Klasse, EQA, EQB, EQE, EQV in der aktuellen AT-Konfigurator-Modelluebersicht (52 Modelle) nicht gelistet; keine Records, keine Rueckschliessung auf discontinued-Status.",
+   "S-Klasse, GLC Verbrenner, GLE, GLS, G-Klasse, GLB (elektrisch/Benzin) in diesem Durchlauf nicht erfasst (Record-Budget ~50 erreicht); keine Records.",
+   "DE-Quellen (mercedes-benz.de) in diesem Durchlauf nicht erfasst (AT-First-Schritt); keine DE-Records.",
+   "Alle 10 Quellen (Mercedes-Benz Group AG / Mercedes-Benz Austria GmbH): Rechte nicht ausgewiesen, Weiterverbreitung nicht belegt, keine A11-Enum-Passung -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden.",
+   "Modellseiten ohne Stand-Datum: document_edition 'Modellseite ohne Stand-Datum (accessed 2026-12-04)'; price_date=null;observation nur ueber accessed_date.",
+   "URL-Muster '/passengercars/models/limousine/cla/cla/overview.html' mit Zugriffsbeschraenkung ('does not allow automated access'); nicht via Mirrors/Proxies umgangen; funktionierendes Muster '/passengercars/models/<category>/<model>/overview.html' verwendet.",
+   "Batterie-Chemie sowie Brutto/Nutz-Split variantengebunden nicht dokumentiert (einzige Ausnahme EQS-FAQ familieneben, nicht variantengebunden -> B015-C06); 48-V-Batteriekapazitaeten nicht ausgewiesen.",
+   "AMG-Varianten (A 35/A 45 S, E 53 als Badges in den Konfig-Leisten) ohne technische Daten in den erfassten Tabellen (nur Basismotoren); keine AMG-Records, AMG-'ab'-Preise nicht variantengebunden (B015-C07)."
+  ]
+ },
+ "records_index": [
+  {
+   "record_id": "a-at-180-136-mhev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "A-Klasse",
+   "powertrain_name": "A 180 (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a-at-200-163-mhev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "A-Klasse",
+   "powertrain_name": "A 200 (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a-at-220-190-mhev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "A-Klasse",
+   "powertrain_name": "A 220 4MATIC (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a-at-250-224-mhev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "A-Klasse",
+   "powertrain_name": "A 250 4MATIC (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a-at-180d-116",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "A-Klasse",
+   "powertrain_name": "A 180 d",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a-at-200d-150",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "A-Klasse",
+   "powertrain_name": "A 200 d",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a-at-220d-190",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "A-Klasse",
+   "powertrain_name": "A 220 d",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a-at-250e-218-phev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "A-Klasse",
+   "powertrain_name": "A 250 e (Plug-In Hybrid)",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 160
+  },
+  {
+   "record_id": "cla-at-180-136-hev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "CLA Limousine",
+   "powertrain_name": "CLA 180 (Vollhybrid)",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "cla-at-200-163-hev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "CLA Limousine",
+   "powertrain_name": "CLA 200 (Vollhybrid)",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "cla-at-200-163-hev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "CLA Limousine",
+   "powertrain_name": "CLA 200 4MATIC (Vollhybrid)",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "cla-at-220-190-hev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "CLA Limousine",
+   "powertrain_name": "CLA 220 (Vollhybrid)",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "cla-at-220-190-hev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "CLA Limousine",
+   "powertrain_name": "CLA 220 4MATIC (Vollhybrid)",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "cla-e-at-200-224-bev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "CLA elektrisch",
+   "powertrain_name": "CLA 200 elektrisch",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 165
+  },
+  {
+   "record_id": "cla-e-at-250-272-bev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "CLA elektrisch",
+   "powertrain_name": "CLA 250 elektrisch",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 200
+  },
+  {
+   "record_id": "cla-e-at-250p-272-bev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "CLA elektrisch",
+   "powertrain_name": "CLA 250+ elektrisch",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 200
+  },
+  {
+   "record_id": "cla-e-at-350-354-xdrive-bev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "CLA elektrisch",
+   "powertrain_name": "CLA 350 4MATIC elektrisch",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 260
+  },
+  {
+   "record_id": "gla-e-at-200-224-bev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLA elektrisch",
+   "powertrain_name": "GLA 200 elektrisch",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 165
+  },
+  {
+   "record_id": "gla-e-at-250-272-bev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLA elektrisch",
+   "powertrain_name": "GLA 250 elektrisch",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 200
+  },
+  {
+   "record_id": "gla-e-at-250p-272-bev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLA elektrisch",
+   "powertrain_name": "GLA 250+ elektrisch",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 200
+  },
+  {
+   "record_id": "gla-e-at-350-354-xdrive-bev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLA elektrisch",
+   "powertrain_name": "GLA 350 4MATIC elektrisch",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 260
+  },
+  {
+   "record_id": "gla-at-180-156-hev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLA",
+   "powertrain_name": "GLA 180 (Vollhybrid)",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "gla-at-200-184-hev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLA",
+   "powertrain_name": "GLA 200 (Vollhybrid)",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "gla-at-220-211-hev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLA",
+   "powertrain_name": "GLA 220 (Vollhybrid)",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "gla-at-200-184-hev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLA",
+   "powertrain_name": "GLA 200 4MATIC (Vollhybrid)",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "gla-at-220-211-hev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLA",
+   "powertrain_name": "GLA 220 4MATIC (Vollhybrid)",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "c-at-200-177-mhev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "C-Klasse Limousine",
+   "powertrain_name": "C 200 (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "c-at-250-218-mhev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "C-Klasse Limousine",
+   "powertrain_name": "C 250 (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "c-at-250-218-mhev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "C-Klasse Limousine",
+   "powertrain_name": "C 250 4MATIC (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "c-at-300-258-mhev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "C-Klasse Limousine",
+   "powertrain_name": "C 300 (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "c-at-200d-163-mhev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "C-Klasse Limousine",
+   "powertrain_name": "C 200 d (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "c-at-250d-200-mhev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "C-Klasse Limousine",
+   "powertrain_name": "C 250 d (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "c-at-250d-200-mhev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "C-Klasse Limousine",
+   "powertrain_name": "C 250 d 4MATIC (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "c-at-300e-326-phev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "C-Klasse Limousine",
+   "powertrain_name": "C 300 e (Plug-In Hybrid)",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 240
+  },
+  {
+   "record_id": "c-at-300e-326-phev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "C-Klasse Limousine",
+   "powertrain_name": "C 300 e 4MATIC (Plug-In Hybrid)",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 240
+  },
+  {
+   "record_id": "c-at-400e-394-phev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "C-Klasse Limousine",
+   "powertrain_name": "C 400 e 4MATIC (Plug-In Hybrid)",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 290
+  },
+  {
+   "record_id": "e-at-200d-163-mhev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "E-Klasse Limousine",
+   "powertrain_name": "E 200 d (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "e-at-220d-197-mhev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "E-Klasse Limousine",
+   "powertrain_name": "E 220 d (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "e-at-220d-197-mhev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "E-Klasse Limousine",
+   "powertrain_name": "E 220 d 4MATIC (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "e-at-450d-367-mhev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "E-Klasse Limousine",
+   "powertrain_name": "E 450 d 4MATIC (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "e-at-200-204-mhev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "E-Klasse Limousine",
+   "powertrain_name": "E 200 4MATIC (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "e-at-450-381-mhev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "E-Klasse Limousine",
+   "powertrain_name": "E 450 4MATIC (Mild Hybrid)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "e-at-300e-313-phev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "E-Klasse Limousine",
+   "powertrain_name": "E 300 e (Plug-In Hybrid)",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 230
+  },
+  {
+   "record_id": "e-at-300de-313-phev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "E-Klasse Limousine",
+   "powertrain_name": "E 300 de (Plug-In Hybrid)",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 230
+  },
+  {
+   "record_id": "e-at-300de-313-phev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "E-Klasse Limousine",
+   "powertrain_name": "E 300 de 4MATIC mit EQ Hybrid Technologie (Plug-In Hybrid)",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 230
+  },
+  {
+   "record_id": "e-at-300e-313-phev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "E-Klasse Limousine",
+   "powertrain_name": "E 300 e 4MATIC mit EQ Hybrid Technologie (Plug-In Hybrid)",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 230
+  },
+  {
+   "record_id": "e-at-400e-381-phev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "E-Klasse Limousine",
+   "powertrain_name": "E 400 e 4MATIC mit EQ Hybrid Technologie (Plug-In Hybrid)",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 280
+  },
+  {
+   "record_id": "glc-e-at-250-354-bev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLC elektrisch",
+   "powertrain_name": "GLC 250 elektrisch (mit EQ Technologie)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 260
+  },
+  {
+   "record_id": "glc-e-at-300-421-bev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLC elektrisch",
+   "powertrain_name": "GLC 300 4MATIC elektrisch",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 310
+  },
+  {
+   "record_id": "glc-e-at-400-489-bev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "GLC elektrisch",
+   "powertrain_name": "GLC 400 4MATIC elektrisch mit EQ Technologie",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 360
+  },
+  {
+   "record_id": "eqs-at-450p-408-bev",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "EQS Limousine",
+   "powertrain_name": "EQS 450+",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 300
+  },
+  {
+   "record_id": "eqs-at-500-476-bev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "EQS Limousine",
+   "powertrain_name": "EQS 500 4MATIC",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 350
+  },
+  {
+   "record_id": "eqs-at-580-585-bev-xdrive",
+   "market": "AT",
+   "make": "Mercedes-Benz",
+   "model": "EQS Limousine",
+   "powertrain_name": "EQS 580 4MATIC",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 430
+  }
+ ]
+}
