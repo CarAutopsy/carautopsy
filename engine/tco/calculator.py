@@ -39,7 +39,9 @@ class TCOEngine:
     def __init__(self, repo_root: Path):
         self.repo_root = Path(repo_root)
 
-    def calculate(self, variant_id: str, country: str, annual_km: int, years: int) -> dict:
+    def calculate(
+        self, variant_id: str, country: str, annual_km: int, years: int, *, scenario_registration_date=None
+    ) -> dict:
         adapter = get_adapter(country)  # refuses unsupported countries
         if annual_km <= 0 or years <= 0:
             raise ValueError("annual_km and years must be positive")
@@ -49,7 +51,14 @@ class TCOEngine:
         defaults["horizon_years_default"] = years
         variant = _load_variant_by_id_or_alias(self.repo_root / "catalog" / "variants", variant_id)
         # Draft packs are rejected by default; no legacy zero-tax fallback.
-        result = calculate_tco(variant, taxes, defaults, inspections, country=adapter.code)
+        result = calculate_tco(
+            variant,
+            taxes,
+            defaults,
+            inspections,
+            country=adapter.code,
+            scenario_registration_date=scenario_registration_date,
+        )
         result["engine_version"] = "0.5.0"
         result["country_pack"] = adapter.pack_label(taxes.get('version', 'unknown'))
         result["inputs"] = {"annual_km": annual_km, "years": years}

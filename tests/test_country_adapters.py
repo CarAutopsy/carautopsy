@@ -23,7 +23,8 @@ def bev():
         "dimensions": {"own_weight_kg": 1800, "max_permissible_mass_kg": 2200},
         "emissions": {"co2_wltp_gpkm": 0},
         "energy": {"consumption_wh_km": {"wltp_combined": 160}},
-        "offers": [{"purchase_price_excl_vat_eur": 35000, "list_price_minor": 4200000}],
+        "offers": [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 35000,
+                    "list_price_minor": 4200000}],
         "provenance": {"confidence": "low"},
     }
 
@@ -37,7 +38,8 @@ def diesel():
         "dimensions": {"own_weight_kg": 1700, "max_permissible_mass_kg": 2250},
         "emissions": {"co2_wltp_gpkm": 152},
         "extensions": {"fuel_consumption_l_100km": {"wltp_combined": 5.8}},
-        "offers": [{"purchase_price_excl_vat_eur": 37000, "list_price_minor": 4499000}],
+        "offers": [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 37000,
+                    "list_price_minor": 4499000}],
         "provenance": {"confidence": "low"},
     }
 
@@ -50,18 +52,18 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual((adapter.code, adapter.name), ("AT", "Austria"))
 
     def test_unknown_or_malformed_country_is_refused(self):
-        for code in ("DE", "at", "", "XX", None, 43, ["AT"]):
+        for code in ("FR", "de", "at", "", "XX", None, 43, ["AT"]):
             with self.subTest(code=code), self.assertRaises(ValueError):
                 get_adapter(code)
 
     def test_engine_entry_points_refuse_unknown_country(self):
         taxes, defaults, inspections = tco_engine.load_country_config(ROOT)
         with self.assertRaisesRegex(ValueError, "No TCO country adapter"):
-            tco_engine.load_country_config(ROOT, "DE")
+            tco_engine.load_country_config(ROOT, "FR")
         with self.assertRaisesRegex(ValueError, "No TCO country adapter"):
-            tco_engine.calculate_tco(bev(), taxes, defaults, inspections, allow_draft=True, country="DE")
+            tco_engine.calculate_tco(bev(), taxes, defaults, inspections, allow_draft=True, country="FR")
         with self.assertRaisesRegex(ValueError, "No TCO country adapter"):
-            tco_engine.publication_metadata(taxes, country="DE")
+            tco_engine.publication_metadata(taxes, country="FR")
 
     def test_adapter_contract_is_abstract(self):
         with self.assertRaises(TypeError):
