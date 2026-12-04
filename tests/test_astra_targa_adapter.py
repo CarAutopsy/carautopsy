@@ -238,6 +238,8 @@ class AstraTargaAdapterTests(unittest.TestCase):
         with self.assertRaises(adapter.AstraValidationError):
             adapter._parse_optional_float("16 50.125", "leergewicht_kg", allow_zero=False)
         with self.assertRaises(adapter.AstraValidationError):
+            adapter._parse_optional_float("1 650.1 25", "leergewicht_kg", allow_zero=False)
+        with self.assertRaises(adapter.AstraValidationError):
             adapter._parse_optional_float("16,50.125", "leergewicht_kg", allow_zero=False)
         with self.assertRaises(adapter.AstraValidationError):
             adapter._parse_optional_float("16.50,125", "leergewicht_kg", allow_zero=False)
@@ -308,6 +310,7 @@ class AstraTargaAdapterTests(unittest.TestCase):
         result = adapter.enrich_eea_candidates_with_astra([candidate], [astra])
         self.assertEqual(result["stats"]["quarantined"], 1)
         self.assertIsNone(result["records"][0]["dimensions"]["mass_in_running_order_kg"])
+        self.assertNotIn("astra_ch_weights", result["records"][0].get("extensions") or {})
         self.assertEqual(result["findings"][0]["code"], "POST_JOIN_MASS_INVARIANT_FAILED")
 
     def test_existing_candidate_mass_is_not_replaced_by_swiss_mass(self) -> None:

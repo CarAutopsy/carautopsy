@@ -118,6 +118,8 @@ def _mass_text_to_float(text: str) -> float:
             integer_part, fraction = text, None
         if not re.fullmatch(r"\d{1,3}(?: \d{3})+", integer_part):
             raise ValueError("Malformed spaced mass")
+        if fraction is not None and not fraction.isdigit():
+            raise ValueError("Malformed spaced mass fraction")
         text = integer_part.replace(" ", "") + ((decimal + fraction) if decimal else "")
     normalized = re.sub(r"[\s\u00a0]", "", text)
     if "," in normalized and "." in normalized:
@@ -643,7 +645,6 @@ def enrich_eea_candidates_with_astra(
             enriched.append(copy)
             continue
 
-        copy.setdefault("extensions", {})["astra_ch_weights"] = deepcopy(w_ch)
         # Swiss TARGA masses are not Austrian/German running-order masses. Keep them
         # under extensions for every non-CH record so market isolation is preserved.
         if c_market == "CH" and c_dims.get("mass_in_running_order_kg") is None and winner_mro is not None:
@@ -657,6 +658,8 @@ def enrich_eea_candidates_with_astra(
                 enriched.append(copy)
                 continue
             c_dims["mass_in_running_order_kg"] = winner_mro
+
+        copy.setdefault("extensions", {})["astra_ch_weights"] = deepcopy(w_ch)
 
         prov = copy.setdefault("provenance", {"confidence": "low", "sources": []})
         prov["confidence"] = "low"
@@ -695,7 +698,11 @@ def main(argv: list[str] | None = None) -> int:
         payload = parsed
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    try:
+        with out_path.open("x", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+    except FileExistsError as exc:
+        raise AstraValidationError("Refusing to overwrite existing output path") from exc
     return 0
 
 
