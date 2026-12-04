@@ -19,7 +19,7 @@ def vehicle(powertrain="ice_petrol"):
         "emissions": {"co2_wltp_gpkm": 150},
         "performance": {"combustion_engine_power_w": 100000},
         "extensions": {"fuel_consumption_l_100km": {"real_world": 6.0}},
-        "offers": [{"purchase_price_excl_vat_eur": 20000}],
+        "offers": [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 20000}],
     }
     if powertrain == "bev":
         record["performance"] = {"electric_motor_continuous_power_w": 100000}
@@ -34,6 +34,60 @@ def vehicle(powertrain="ice_petrol"):
 
 
 class TcoReadinessTests(unittest.TestCase):
+    def test_2028_ice_uses_the_at_offer_for_nova_and_list_price(self):
+        from tco_engine import calculate_tco, load_country_config
+        taxes, defaults, inspections = load_country_config(ROOT)
+        record = vehicle()
+        record["registration"]["first_registration_date"] = "2028-01-01"
+        for country, currency, minor in (("GB", "GBP", 1730000), ("DE", "EUR", 2380000),
+                                         ("CH", "CHF", 2120000)):
+            foreign = {"country": country, "currency": currency, "list_price_minor": minor,
+                       "purchase_price_excl_vat_eur": 20000}
+            for market_field in ("country", "market"):
+                austrian = {market_field: "AT", "currency": "EUR", "list_price_minor": 3600000,
+                            "purchase_price_excl_vat_eur": 30000}
+                for offers in ([foreign, austrian], [austrian, foreign]):
+                    with self.subTest(country=country, market_field=market_field, offers=offers):
+                        record["offers"] = offers
+                        self.assertEqual(validate_variant_readiness(record, taxes), [])
+                        result = calculate_tco(record, taxes, defaults, inspections, allow_draft=True)
+                        self.assertEqual(result["nova_eur"], 3550.0)
+                        self.assertEqual(result["list_price_eur"], 36000.0)
+
+    def test_2028_ice_refuses_missing_ambiguous_or_invalid_at_prices(self):
+        from tco_engine import calculate_tco, load_country_config
+        taxes, defaults, inspections = load_country_config(ROOT)
+        record = vehicle()
+        record["registration"]["first_registration_date"] = "2028-01-01"
+        austrian = record["offers"][0]
+        foreign = {**austrian, "country": "DE"}
+        cases = (
+            ([foreign], "AT/EUR"),
+            ([{"purchase_price_excl_vat_eur": 20000}], "AT/EUR"),
+            ([{**austrian, "currency": "CHF"}], "AT/EUR"),
+            ([{**austrian, "market": "DE"}], "AT/EUR"),
+            ([austrian, {**austrian, "purchase_price_excl_vat_eur": 30000}], "AT/EUR"),
+            ([foreign, {**austrian, "purchase_price_excl_vat_eur": float("nan")}],
+             "purchase_price_excl_vat_eur"),
+            ([foreign, {**austrian, "list_price_minor": "3600000"}], "list_price_minor"),
+        )
+        for offers, message in cases:
+            with self.subTest(offers=offers):
+                record["offers"] = offers
+                self.assertTrue(any(message in issue for issue in validate_variant_readiness(record, taxes)))
+                with self.assertRaisesRegex(ValueError, message):
+                    calculate_tco(record, taxes, defaults, inspections, allow_draft=True)
+
+    def test_bev_without_at_offer_has_no_eur_list_price(self):
+        from tco_engine import calculate_tco, load_country_config
+        taxes, defaults, inspections = load_country_config(ROOT)
+        record = vehicle("bev")
+        record["offers"] = [{"country": "GB", "currency": "GBP", "list_price_minor": 1730000}]
+        self.assertEqual(validate_variant_readiness(record, taxes), [])
+        result = calculate_tco(record, taxes, defaults, inspections, allow_draft=True)
+        self.assertEqual(result["nova_eur"], 0.0)
+        self.assertIsNone(result["list_price_eur"])
+
     def test_complete_ice_record_is_ready(self):
         self.assertEqual(validate_variant_readiness(vehicle()), [])
 
@@ -113,9 +167,12 @@ class TcoReadinessTests(unittest.TestCase):
         from tco_engine import load_country_config
         taxes, _, _ = load_country_config(ROOT)
         record = vehicle()
-        record["registration"]["first_registration_date"] = "2028-01-01"
+        # 2030 has no ICE rule in the pack; 2028 has both (VersStG § 6 table, CA-ATTAX-E).
+        record["registration"]["first_registration_date"] = "2030-01-01"
         self.assertTrue(any("Motor-tax ICE rules unavailable" in issue
                             for issue in validate_variant_readiness(record, taxes)))
+        record["registration"]["first_registration_date"] = "2028-01-01"
+        self.assertEqual(validate_variant_readiness(record, taxes), [])
         record["identity"]["powertrain"] = "phev"
         record["emissions"]["co2_wltp_weighted_combined_gpkm"] = 30
         self.assertEqual(validate_variant_readiness(record, taxes), [])
@@ -164,6 +221,69 @@ class TcoReadinessTests(unittest.TestCase):
         self.assertEqual(advisory.returncode, 0, advisory.stderr)
         self.assertIn("need input completion", advisory.stdout)
         self.assertEqual(strict.returncode, 1)
+
+    def test_model_mode_separates_static_model_readiness_from_registration_date(self):
+        record = vehicle("bev")
+        del record["registration"]
+        self.assertEqual(validate_variant_readiness(record), ["registration.first_registration_date"])
+        self.assertEqual(validate_variant_readiness(record, mode="model"), [])
+
+    def test_scenario_registration_date_enables_calculation_readiness_without_mutation(self):
+        record = vehicle("ice_petrol")
+        del record["registration"]
+        snapshot = json.dumps(record, sort_keys=True)
+        self.assertEqual(
+            validate_variant_readiness(record, scenario_registration_date="2026-01-15"),
+            [],
+        )
+        self.assertEqual(json.dumps(record, sort_keys=True), snapshot)
+
+    def test_evidenced_registration_date_is_preserved_and_not_overridden(self):
+        from tco_engine import load_country_config
+        taxes, _, _ = load_country_config(ROOT)
+        record = vehicle("ice_petrol")
+        record["registration"]["first_registration_date"] = "2099-01-01"
+        issues = validate_variant_readiness(
+            record,
+            taxes,
+            scenario_registration_date="2026-01-15",
+        )
+        self.assertTrue(any("2099" in issue for issue in issues), issues)
+
+    def test_dataset_year_proxy_is_never_accepted_as_registration_date(self):
+        # EEA mappers (#227) record the reporting year only as a labelled proxy.
+        record = vehicle("ice_petrol")
+        record["registration"] = {"dataset_year_proxy": {
+            "dataset_year": 2018, "basis": "EEA reporting (dataset) year",
+            "is_first_registration_date": False}}
+        self.assertEqual(validate_variant_readiness(record), ["registration.first_registration_date"])
+        self.assertEqual(validate_variant_readiness(record, mode="model"), [])
+        self.assertEqual(validate_variant_readiness(record, scenario_registration_date="2026-01-15"), [])
+
+    def test_malformed_scenario_registration_date_fails_closed(self):
+        record = vehicle("bev")
+        del record["registration"]
+        for bad in ("15.01.2026", "2026-01-15T00:00:00Z", "2026-01-15-extra", True):
+            issues = validate_variant_readiness(record, scenario_registration_date=bad)
+            self.assertIn("scenario_registration_date must be a valid ISO date", issues, bad)
+
+    def test_cli_model_mode_and_scenario_registration_date(self):
+        record = vehicle("bev")
+        del record["registration"]
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "model.json").write_text(json.dumps(record), encoding="utf-8")
+            script = str(ROOT / "scripts" / "validate_tco_readiness.py")
+            model_run = subprocess.run(
+                [sys.executable, script, "--catalog-dir", tmp, "--mode", "model", "--strict"],
+                capture_output=True, text=True, check=False,
+            )
+            calc_run = subprocess.run(
+                [sys.executable, script, "--catalog-dir", tmp,
+                 "--scenario-registration-date", "2026-01-15", "--strict"],
+                capture_output=True, text=True, check=False,
+            )
+        self.assertEqual(model_run.returncode, 0, model_run.stdout + model_run.stderr)
+        self.assertEqual(calc_run.returncode, 0, calc_run.stdout + calc_run.stderr)
 
 
 if __name__ == "__main__":

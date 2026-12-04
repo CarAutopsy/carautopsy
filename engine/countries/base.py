@@ -65,3 +65,28 @@ class CountryAdapter(ABC):
     @abstractmethod
     def assert_publishable(self, taxes):
         """Raise unless the tax pack may back a production publication."""
+
+    def inspection_due_dates(self, vehicle, inspections, start, end):
+        """Modelled periodic-inspection due dates in ``[start, end)``.
+
+        ``start`` of ``None`` means the first-registration date. Adapters
+        without a retained inspection statute refuse instead of guessing.
+        """
+        raise ValueError(f"{self.name or self.code}: periodic-inspection schedule is not implemented")
+
+    def first_registration(self, vehicle):
+        raise ValueError(f"{self.name or self.code}: first-registration date is not implemented")
+
+    def recurring_tax_for_period(self, vehicle, taxes, start, end):
+        """Recurring tax due in ``[start, end)``; ``None`` means monthly x months.
+
+        Override when the tax varies inside the period (for example a time-limited
+        exemption); the core then uses this amount instead of the monthly rate.
+        """
+        return None
+
+    def tax_provenance(self, taxes):
+        """Provenance class of the one-off and the recurring tax lines."""
+        from engine import provenance as prov
+        return {"nova": prov.STATUTORY, "motor_tax": prov.STATUTORY}
+

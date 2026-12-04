@@ -1,0 +1,12 @@
+country: DE
+name: Germany
+version: "0.1.0-draft"
+status: draft
+effective_from: "2021-01-01"
+currency: EUR
+components:
+  - taxes.yaml
+  - inspections.yaml
+  - defaults.yaml
+# Draft: statute text retained under docs/evidence/de-tax-pack/ (2026-12-03),
+# not yet owner-verified. Publication stays refused while status is draft.
