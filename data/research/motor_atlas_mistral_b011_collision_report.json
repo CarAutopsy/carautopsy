@@ -1,0 +1,1014 @@
+{
+ "task": "MOTOR-ATLAS-MISTRAL-B011",
+ "generated_at": "2026-12-04",
+ "dataset_file": "motor_atlas_mistral_b011_20261204.json",
+ "conflicts": [
+  {
+   "conflict_id": "B011-C01",
+   "status": "OPEN",
+   "subject": "Fabia MPI: CO2-Klasse im selben Dokument widerspruechlich (Technikdatentabelle 'C-E' vs. Modellseite 51 'B-E')",
+   "detail": "Die Fabia-Broschuere (XVF55-000/03/2024) nennt fuer den 1,0 l MPI 59 kW in der Technikdatentabelle CO2-Klasse C-E, im Modelltext (Seite 51) jedoch B-E. Widerspruch dokumentiert; wortgetreu 'C-E' (Techniktabelle) als wltp.co2_class erhalten; keine stillschweigende Korrektur.",
+   "records": [
+    "fabia-de-mpi-59"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B011-C02",
+   "status": "OPEN",
+   "subject": "Superb/Superb Combi/Kodiaq PHEV: Semantik der Spalte 'Leistung' (150/200 kW) nicht als Systemleistung gelabelt",
+   "detail": "Die PHEV-Zeilen zeigen '150 kW (204 PS)' bzw. '200 kW (272 PS)' ohne Label als kombinierte Systemleistung; Elektromotor-/Verbrenner-Split nicht dokumentiert. Werte ausschliesslich als dokumentierte Antriebsleistung erhalten; system_power null; keine Addition.",
+   "records": [
+    "superb-de-phev-150",
+    "superb-de-phev-200",
+    "superb-combi-de-phev-150",
+    "kodiaq-de-phev-150",
+    "kodiaq-de-phev-200"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B011-C03",
+   "status": "OPEN",
+   "subject": "mHEV (Octavia/Octavia Combi/Superb/Kodiaq): 48-V-Riemen-Startergenerator dokumentiert, aber keine BSG- oder Systemleistung",
+   "detail": "Fussnote nennt 'Mild-Hybrid mit 48-V-Riemen-Startergenerator und einer 48-V-Lithium-Ionen-Batterie'; BSG-kW, Batterie-kWh und Systemleistung fehlen. hybrid_system_type=MHEV; Elektro-/Systemleistung null; keine Schaetzung.",
+   "records": [
+    "octavia-de-mhev-85",
+    "octavia-de-mhev-110",
+    "octavia-combi-de-mhev-85",
+    "octavia-combi-de-mhev-110",
+    "superb-de-mhev-118",
+    "superb-combi-de-mhev-118",
+    "kodiaq-de-mhev-118"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B011-C04",
+   "status": "OPEN",
+   "subject": "Octavia/Octavia Combi '1,5 l TSI Hybrid' (HEV): Elektromotor- und Systemleistung nicht getrennt dokumentiert",
+   "detail": "'TSI Hybrid' mit '1-Gang-Automatik' ist ein Vollhybrid; die Spalte 'Leistung' ist nicht als System- oder Verbrennerleistung gelabelt; Komponenten-Split fehlt. system_power null; keine Addition.",
+   "records": [
+    "octavia-de-hybrid-100",
+    "octavia-de-hybrid-125",
+    "octavia-combi-de-hybrid-100",
+    "octavia-combi-de-hybrid-125"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B011-C05",
+   "status": "OPEN",
+   "subject": "Elroq/Enyaq/Enyaq Coupe: Batteriekapazitaet (kWh) im Dokument nicht ausgewiesen; Variantenkuerzel ohne kWh-Label",
+   "detail": "Varianten heissen '60'/'85'/'85x'/'RS' ohne kWh-Angabe; Brutto/Nutz-Kapazitaet nicht gelabelt; keine Rueckschreibung aus dem Variantennamen. battery_*=null.",
+   "records": [
+    "elroq-de-bev-60",
+    "elroq-de-bev-85",
+    "elroq-de-bev-85x",
+    "elroq-de-bev-rs",
+    "enyaq-de-bev-60",
+    "enyaq-de-bev-85",
+    "enyaq-de-bev-85x",
+    "enyaq-de-bev-rs",
+    "enyaq-coupe-de-bev-60",
+    "enyaq-coupe-de-bev-85",
+    "enyaq-coupe-de-bev-85x",
+    "enyaq-coupe-de-bev-rs"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B011-C06",
+   "status": "OPEN",
+   "subject": "Enyaq/Enyaq Coupe 85x/RS: Antriebsspalte nicht gedruckt; Allrad nur ueber '2 Elektromotoren' impliziert",
+   "detail": "Anders als beim Elroq (Spalte 'Antrieb': 'Heck'/'Allrad') fehlt beim Enyaq/Coupe eine Antriebsspalte; '85x'/'RS' als '2 Elektromotoren' gelabelt. drivetrain null; keine Uebertragung aus Elroq.",
+   "records": [
+    "enyaq-de-bev-85x",
+    "enyaq-de-bev-rs",
+    "enyaq-coupe-de-bev-85x",
+    "enyaq-coupe-de-bev-rs"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B011-C07",
+   "status": "OPEN",
+   "subject": "Fabia: Dokumentedition 03/2024 (Broschuere, ohne Preise) gegenueber Preislisten 10/2026 - Editions-Mischverbot",
+   "detail": "Fabia-Technikdaten/Massen stammen aus der Broschuere XVF55-000/03/2024; keine Fabia-Preisliste als _doc-PDF lokalisierbar. Preise bewusst null; keine Vermischung mit 10/2026-Preislisten anderer Modelle.",
+   "records": [
+    "fabia-de-mpi-59",
+    "fabia-de-tsi-70",
+    "fabia-de-tsi-85",
+    "fabia-de-tsi-110"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B011-C08",
+   "status": "OPEN",
+   "subject": "Enyaq/Enyaq Coupe: Zeile 'Maximale DC-Ladeleistung' vorhanden, Werte in Textextraktion nicht lesbar",
+   "detail": "Der Zeilenkopf 'Maximale DC-Ladeleistung (Gleichstrom)' ist dokumentiert; die zugehoerigen Werte sind in der Textextraktion nicht gebunden. charging.kW null; binding UNKNOWN.",
+   "records": [
+    "enyaq-de-bev-60",
+    "enyaq-de-bev-85",
+    "enyaq-de-bev-85x",
+    "enyaq-de-bev-rs",
+    "enyaq-coupe-de-bev-60",
+    "enyaq-coupe-de-bev-85",
+    "enyaq-coupe-de-bev-85x",
+    "enyaq-coupe-de-bev-rs"
+   ],
+   "resolution": null
+  }
+ ],
+ "collisions": [
+  {
+   "collision_id": "B011-COLL-01",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "TDI-Leistungsstufe '142 kW (193 PS)' in Kodiaq/Superb (DE-Preislisten) vs. B010-AT-Record tiguan-at-tdi-193-4motion (TDI 193 PS): gleiche PS-Nennung ueber Modelle/Maerkte hinweg; technische Aehnlichkeit, keine Identitaetsverknuepfung; keine Wertuebertragung.",
+   "records": [
+    "kodiaq-de-tdi-142-4x4",
+    "superb-de-tdi-142-4x4",
+    "superb-combi-de-tdi-142-4x4"
+   ],
+   "catalog_reference": "data/research/motor_atlas_mistral_b010_collision_report.json#collisions (B010-COLL-01)",
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B011-COLL-02",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Identische BEV-Variantenleiter (60/85/85x/RS; 140/210/220/250 kW) in Elroq, Enyaq und Enyaq Coupe: technische Baukasten-Aehnlichkeit innerhalb der Marke; Modelle bleiben getrennte Identitaeten; keine Wertuebertragung (Enyaq-Antriebsspalte nicht aus Elroq ergaenzt, B011-C06).",
+   "records": [
+    "elroq-de-bev-60",
+    "elroq-de-bev-85",
+    "elroq-de-bev-85x",
+    "elroq-de-bev-rs",
+    "enyaq-de-bev-60",
+    "enyaq-de-bev-85",
+    "enyaq-de-bev-85x",
+    "enyaq-de-bev-rs",
+    "enyaq-coupe-de-bev-60",
+    "enyaq-coupe-de-bev-85",
+    "enyaq-coupe-de-bev-85x",
+    "enyaq-coupe-de-bev-rs"
+   ],
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B011-COLL-03",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Gleiche TSI-Motorbezeichnungen (1,0 l TSI 70/85 kW; 1,5 l TSI 110 kW) in Fabia/Scala/Kamiq/Karoq: Bezeichnungs-Aehnlichkeit; Fabia-Werte (Broschuere 03/2024) wurden nicht in Scala/Kamiq/Karoq-Records (Preislisten 10/2026) uebertragen.",
+   "records": [
+    "fabia-de-tsi-70",
+    "scala-de-tsi-70",
+    "kamiq-de-tsi-70",
+    "karoq-de-tsi-85"
+   ],
+   "candidate_identity_link": false
+  }
+ ],
+ "blockers": [
+  {
+   "blocker_id": "B011-BLOCK-01",
+   "severity": "high",
+   "category": "source_access_blocked",
+   "description": "skoda-auto.at (Modelleiten/Preislisten) blockiert automatisierten Zugriff; keine Umgehung versucht -> AT-first fuer SKODA nicht erfuellbar; Lieferung DE-only."
+  },
+  {
+   "blocker_id": "B011-BLOCK-02",
+   "severity": "medium",
+   "category": "source_not_captured",
+   "description": "Fabia-DE-Preisliste nicht als _doc-PDF lokalisierbar; nur Broschuere 03/2024 (XVF55-000/03/2024) erfasst -> Fabia ohne Preise (B011-C07)."
+  },
+  {
+   "blocker_id": "B011-BLOCK-03",
+   "severity": "medium",
+   "category": "source_access_blocked",
+   "description": "SKODA-Modellseiten (skoda-auto.de/modelle/...) mit 'Preis ab'-Angaben blockiert; Startpreis-Observationen nicht erfassbar; keine Records daraus abgeleitet."
+  },
+  {
+   "blocker_id": "B011-BLOCK-04",
+   "severity": "high",
+   "category": "licence_gate",
+   "description": "SKODA-Quellenbedingungen (SKODA Auto a.s.) entsprechen keiner A11-Lizenz-Enum {synthetic, cc_by_4_0, owner_curated} -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden; Gate unveraendert."
+  },
+  {
+   "blocker_id": "B011-BLOCK-05",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "BEV/PHEV-Batteriekapazitaeten (Brutto/Nutz) und Ladeleistungen (kW) in den DE-Preislisten nicht ausgewiesen (B011-C05, B011-C08); keine Schaetzungen."
+  },
+  {
+   "blocker_id": "B011-BLOCK-06",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "Massen nur fuer Fabia (Broschuere 03/2024, als Bereiche) dokumentiert; alle preislistenbasierten Modelle ohne Massenangaben."
+  },
+  {
+   "blocker_id": "B011-BLOCK-07",
+   "severity": "low",
+   "category": "edition_mixing",
+   "description": "Dokumenteditionen gemischt im Batch (Broschuere 03/2024 vs. Preislisten 15.10./22.10./05.11.2026): pro Record nur eine Edition; Fabia-Preisblock null; kein Modelljahr abgeleitet."
+  }
+ ],
+ "source_register": [
+  {
+   "source_id": "SK1",
+   "publisher": "SKODA Auto a.s. / SKODA AUTO Deutschland GmbH",
+   "title": "SKODA Fabia Preis- und Ausstattungsuebersicht (skoda-auto.de)",
+   "url": "https://www.skoda-auto.de/_doc/a7ed090e-322a-4071-a422-58da59ffcab8",
+   "document_type": "official_manufacturer_brochure_pdf",
+   "document_edition": "Broschuere 'Fabia', Edition XVF55-000/03/2024; PDF-Metadatum 2024-04-30; keine Preise",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SKODA Auto a.s. (Preis- und Ausstattungsuebersichten / Broschuere skoda-auto.de). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B011-BLOCK-04)."
+  },
+  {
+   "source_id": "SK2",
+   "publisher": "SKODA Auto a.s. / SKODA AUTO Deutschland GmbH",
+   "title": "SKODA Scala Preis- und Ausstattungsuebersicht (skoda-auto.de)",
+   "url": "https://www.skoda-auto.de/_doc/611ae158-a26b-4685-9acf-5d9a56f51786",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Stand 15.10.2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SKODA Auto a.s. (Preis- und Ausstattungsuebersichten / Broschuere skoda-auto.de). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B011-BLOCK-04)."
+  },
+  {
+   "source_id": "SK3",
+   "publisher": "SKODA Auto a.s. / SKODA AUTO Deutschland GmbH",
+   "title": "SKODA Kamiq Preis- und Ausstattungsuebersicht (skoda-auto.de)",
+   "url": "https://www.skoda-auto.de/_doc/b5cf7c5f-be3e-416e-a98a-0043b101f6d6",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Stand 15.10.2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SKODA Auto a.s. (Preis- und Ausstattungsuebersichten / Broschuere skoda-auto.de). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B011-BLOCK-04)."
+  },
+  {
+   "source_id": "SK4",
+   "publisher": "SKODA Auto a.s. / SKODA AUTO Deutschland GmbH",
+   "title": "SKODA Karoq Preis- und Ausstattungsuebersicht (skoda-auto.de)",
+   "url": "https://www.skoda-auto.de/_doc/c9efbdb5-5c51-4194-9d89-b703e7a47a31",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Stand 15.10.2026; PDF-Metadatum 2026-11-11",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SKODA Auto a.s. (Preis- und Ausstattungsuebersichten / Broschuere skoda-auto.de). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B011-BLOCK-04)."
+  },
+  {
+   "source_id": "SK5",
+   "publisher": "SKODA Auto a.s. / SKODA AUTO Deutschland GmbH",
+   "title": "SKODA Octavia / Octavia Combi Preis- und Ausstattungsuebersicht (skoda-auto.de)",
+   "url": "https://www.skoda-auto.de/_doc/9e7eec07-238b-4dba-8a5a-2a3596c244d9",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Stand 22.10.2026; PDF-Metadatum 2026-10-22",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SKODA Auto a.s. (Preis- und Ausstattungsuebersichten / Broschuere skoda-auto.de). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B011-BLOCK-04)."
+  },
+  {
+   "source_id": "SK6",
+   "publisher": "SKODA Auto a.s. / SKODA AUTO Deutschland GmbH",
+   "title": "SKODA Superb / Superb Combi Preis- und Ausstattungsuebersicht (skoda-auto.de)",
+   "url": "https://www.skoda-auto.de/_doc/cb9eb97a-ff16-4c3d-93d4-82076d812b64",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Stand 22.10.2026; PDF-Metadatum 2026-10-23",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SKODA Auto a.s. (Preis- und Ausstattungsuebersichten / Broschuere skoda-auto.de). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B011-BLOCK-04)."
+  },
+  {
+   "source_id": "SK7",
+   "publisher": "SKODA Auto a.s. / SKODA AUTO Deutschland GmbH",
+   "title": "SKODA Kodiaq Preis- und Ausstattungsuebersicht (skoda-auto.de)",
+   "url": "https://www.skoda-auto.de/_doc/5f2b47c7-7d7e-440d-9b2e-774afd237bad",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Stand 05.11.2026; PDF-Metadatum 2026-11-10",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SKODA Auto a.s. (Preis- und Ausstattungsuebersichten / Broschuere skoda-auto.de). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B011-BLOCK-04)."
+  },
+  {
+   "source_id": "SK8",
+   "publisher": "SKODA Auto a.s. / SKODA AUTO Deutschland GmbH",
+   "title": "SKODA Elroq Preis- und Ausstattungsuebersicht (skoda-auto.de)",
+   "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Stand 15.10.2026; PDF-Metadatum 2026-10-14",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SKODA Auto a.s. (Preis- und Ausstattungsuebersichten / Broschuere skoda-auto.de). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B011-BLOCK-04)."
+  },
+  {
+   "source_id": "SK9",
+   "publisher": "SKODA Auto a.s. / SKODA AUTO Deutschland GmbH",
+   "title": "SKODA Enyaq / Enyaq Coupe Preis- und Ausstattungsuebersicht (skoda-auto.de)",
+   "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Stand 15.10.2026; PDF-Metadatum 2026-10-14",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SKODA Auto a.s. (Preis- und Ausstattungsuebersichten / Broschuere skoda-auto.de). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B011-BLOCK-04)."
+  }
+ ],
+ "missing_field_summary": {
+  "by_frequency": {
+   "mass_measurements.*": "63/67 (Preislisten ohne Massen); Fabia 4/67 als dokumentierte Bereiche (Broschuere 03/2024)",
+   "powertrain.battery_gross_kwh/battery_usable_kwh": "67/67 (BEV/PHEV-kWh nicht ausgewiesen, B011-C05)",
+   "powertrain.charging (kW)": "67/67 (BEV: Anschluesse dokumentiert, kW nicht)",
+   "powertrain.electric_motor.power_30min_kW": "67/67 (nicht ausgewiesen)",
+   "identity.model_year/generation/order_code/seats": "67/67 (nicht ausgewiesen; 'Stand'-Marker ist kein Modelljahr)",
+   "pricing (Fabia)": "4/67 ohne Preise (B011-BLOCK-02)"
+  },
+  "policy": "Unbekannte Werte null; keine Uebertragung zwischen Modellen/Marken/Editionen; Listenstatus nicht als Produktionsstatus."
+ },
+ "readiness": {
+  "records_total": 67,
+  "unique_record_ids": 67,
+  "unique_duplicate_keys": 67,
+  "market_distribution": {
+   "DE": 67
+  },
+  "vehicle_class_distribution": {
+   "passenger": 67
+  },
+  "model_distribution": {
+   "Fabia": 4,
+   "Scala": 5,
+   "Kamiq": 5,
+   "Karoq": 7,
+   "Octavia": 7,
+   "Octavia Combi": 7,
+   "Superb": 7,
+   "Superb Combi": 6,
+   "Kodiaq": 7,
+   "Elroq": 4,
+   "Enyaq": 4,
+   "Enyaq Coupe": 4
+  },
+  "conflict_reference_integrity": "PASS (skriptgeprueft: alle Konflikt-/Kollisionsreferenzen loesen zu definierten IDs und existierenden Records auf)",
+  "intake_size_gates": "Eingehalten (siehe validation_results im A11-Mapping)",
+  "model_year_evidence": "Alle model_year=null; 'Stand 15.10./22.10./05.11.2026' und Broschueren-Edition 03/2024 sind keine Modelljahre",
+  "system_power_evidence": "Systemleistung nur direkt dokumentiert bei BEV (= dokumentierte Motor-/Gesamtleistung, UN-GTR.21-Fussnote); PHEV/MHEV/HEV system_power=null (B011-C02/C03/C04); keine Addition",
+  "gaps": [
+   "skoda-auto.at (Modelleiten/Preislisten) blockiert automatisierten Zugriff; keine Umgehung versucht -> AT-first fuer SKODA nicht erfuellbar; Lieferung DE-only.",
+   "Fabia-DE-Preisliste nicht als _doc-PDF lokalisierbar; nur Broschuere 03/2024 (XVF55-000/03/2024) erfasst -> Fabia ohne Preise (B011-C07).",
+   "SKODA-Modellseiten (skoda-auto.de/modelle/...) mit 'Preis ab'-Angaben blockiert; Startpreis-Observationen nicht erfassbar; keine Records daraus abgeleitet.",
+   "SKODA-Quellenbedingungen (SKODA Auto a.s.) entsprechen keiner A11-Lizenz-Enum {synthetic, cc_by_4_0, owner_curated} -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden; Gate unveraendert.",
+   "BEV/PHEV-Batteriekapazitaeten (Brutto/Nutz) und Ladeleistungen (kW) in den DE-Preislisten nicht ausgewiesen (B011-C05, B011-C08); keine Schaetzungen.",
+   "Massen nur fuer Fabia (Broschuere 03/2024, als Bereiche) dokumentiert; alle preislistenbasierten Modelle ohne Massenangaben.",
+   "Dokumenteditionen gemischt im Batch (Broschuere 03/2024 vs. Preislisten 15.10./22.10./05.11.2026): pro Record nur eine Edition; Fabia-Preisblock null; kein Modelljahr abgeleitet."
+  ]
+ },
+ "records_index": [
+  {
+   "record_id": "fabia-de-mpi-59",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Fabia",
+   "powertrain_name": "1,0 l MPI 59 kW (80 PS) 5-Gang-Schaltgetriebe",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "fabia-de-tsi-70",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Fabia",
+   "powertrain_name": "1,0 l TSI 70 kW (95 PS) 5-Gang-Schaltgetriebe",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "fabia-de-tsi-85",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Fabia",
+   "powertrain_name": "1,0 l TSI 85 kW (115 PS) 6-Gang-Schaltgetriebe (7-Gang-DSG optional)",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "fabia-de-tsi-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Fabia",
+   "powertrain_name": "1,5 l TSI evo2 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "scala-de-tsi-70",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Scala",
+   "powertrain_name": "1,0 l TSI 70 kW (95 PS) 5-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "scala-de-tsi-85",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Scala",
+   "powertrain_name": "1,0 l TSI 85 kW (115 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "scala-de-tsi-85-dsg",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Scala",
+   "powertrain_name": "1,0 l TSI 85 kW (115 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "scala-de-tsi-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Scala",
+   "powertrain_name": "1,5 l TSI 110 kW (150 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "scala-de-tsi-110-dsg",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Scala",
+   "powertrain_name": "1,5 l TSI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kamiq-de-tsi-70",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kamiq",
+   "powertrain_name": "1,0 l TSI 70 kW (95 PS) 5-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kamiq-de-tsi-85",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kamiq",
+   "powertrain_name": "1,0 l TSI 85 kW (115 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kamiq-de-tsi-85-dsg",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kamiq",
+   "powertrain_name": "1,0 l TSI 85 kW (115 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kamiq-de-tsi-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kamiq",
+   "powertrain_name": "1,5 l TSI 110 kW (150 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kamiq-de-tsi-110-dsg",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kamiq",
+   "powertrain_name": "1,5 l TSI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "karoq-de-tsi-85",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Karoq",
+   "powertrain_name": "1,0 l TSI 85 kW (115 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "karoq-de-tsi-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Karoq",
+   "powertrain_name": "1,5 l TSI 110 kW (150 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "karoq-de-tsi-110-dsg",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Karoq",
+   "powertrain_name": "1,5 l TSI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "karoq-de-tsi-140-4x4",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Karoq",
+   "powertrain_name": "2,0 l TSI 4x4 140 kW (190 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "karoq-de-tdi-85",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Karoq",
+   "powertrain_name": "2,0 l TDI 85 kW (115 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "karoq-de-tdi-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Karoq",
+   "powertrain_name": "2,0 l TDI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "karoq-de-tdi-110-4x4",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Karoq",
+   "powertrain_name": "2,0 l TDI 4x4 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-de-mhev-85",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia",
+   "powertrain_name": "1,5 l TSI mHEV 85 kW (116 PS) 7-Gang-DSG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-de-mhev-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia",
+   "powertrain_name": "1,5 l TSI mHEV 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-de-tsi-150-4x4",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia",
+   "powertrain_name": "2,0 l TSI 4x4 150 kW (204 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-de-hybrid-100",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia",
+   "powertrain_name": "1,5 l TSI Hybrid 100 kW (136 PS) 1-Gang-Automatik",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-de-hybrid-125",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia",
+   "powertrain_name": "1,5 l TSI Hybrid 125 kW (170 PS) 1-Gang-Automatik",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-de-tdi-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia",
+   "powertrain_name": "2,0 l TDI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-de-tsi-195-rs",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia",
+   "powertrain_name": "2,0 l TSI 195 kW (265 PS) 7-Gang-DSG (RS)",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-combi-de-mhev-85",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia Combi",
+   "powertrain_name": "1,5 l TSI mHEV 85 kW (116 PS) 7-Gang-DSG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-combi-de-mhev-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia Combi",
+   "powertrain_name": "1,5 l TSI mHEV 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-combi-de-tsi-150-4x4",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia Combi",
+   "powertrain_name": "2,0 l TSI 4x4 150 kW (204 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-combi-de-hybrid-100",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia Combi",
+   "powertrain_name": "1,5 l TSI Hybrid 100 kW (136 PS) 1-Gang-Automatik",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-combi-de-hybrid-125",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia Combi",
+   "powertrain_name": "1,5 l TSI Hybrid 125 kW (170 PS) 1-Gang-Automatik",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-combi-de-tdi-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia Combi",
+   "powertrain_name": "2,0 l TDI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "octavia-combi-de-tsi-195-rs",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Octavia Combi",
+   "powertrain_name": "2,0 l TSI 195 kW (265 PS) 7-Gang-DSG (RS)",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-de-mhev-118",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb",
+   "powertrain_name": "1,5 l TSI mHEV 118 kW (160 PS) 7-Gang-DSG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-de-tsi-150",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb",
+   "powertrain_name": "2,0 l TSI 150 kW (204 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-de-tsi-195-4x4",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb",
+   "powertrain_name": "2,0 l TSI 4x4 195 kW (265 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-de-phev-150",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb",
+   "powertrain_name": "1,5 l TSI PHEV 150 kW (204 PS) 6-Gang-DSG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-de-phev-200",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb",
+   "powertrain_name": "1,5 l TSI PHEV 200 kW (272 PS) 6-Gang-DSG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-de-tdi-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb",
+   "powertrain_name": "2,0 l TDI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-de-tdi-142-4x4",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb",
+   "powertrain_name": "2,0 l TDI 4x4 142 kW (193 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-combi-de-mhev-118",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb Combi",
+   "powertrain_name": "1,5 l TSI mHEV 118 kW (160 PS) 7-Gang-DSG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-combi-de-phev-150",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb Combi",
+   "powertrain_name": "1,5 l TSI PHEV 150 kW (204 PS) 6-Gang-DSG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-combi-de-tsi-150",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb Combi",
+   "powertrain_name": "2,0 l TSI 150 kW (204 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-combi-de-tsi-195-4x4",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb Combi",
+   "powertrain_name": "2,0 l TSI 4x4 195 kW (265 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-combi-de-tdi-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb Combi",
+   "powertrain_name": "2,0 l TDI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "superb-combi-de-tdi-142-4x4",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Superb Combi",
+   "powertrain_name": "2,0 l TDI 4x4 142 kW (193 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kodiaq-de-mhev-118",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kodiaq",
+   "powertrain_name": "1,5 l TSI mHEV 118 kW (160 PS) 7-Gang-DSG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kodiaq-de-tsi-150-4x4",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kodiaq",
+   "powertrain_name": "2,0 l TSI 4x4 150 kW (204 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kodiaq-de-phev-150",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kodiaq",
+   "powertrain_name": "1,5 l TSI PHEV 150 kW (204 PS) 6-Gang-DSG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kodiaq-de-tsi-195-4x4",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kodiaq",
+   "powertrain_name": "2,0 l TSI 4x4 195 kW (265 PS) 7-Gang-DSG (RS)",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kodiaq-de-phev-200",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kodiaq",
+   "powertrain_name": "1,5 l TSI PHEV 200 kW (272 PS) 6-Gang-DSG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kodiaq-de-tdi-110",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kodiaq",
+   "powertrain_name": "2,0 l TDI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "kodiaq-de-tdi-142-4x4",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Kodiaq",
+   "powertrain_name": "2,0 l TDI 4x4 142 kW (193 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "elroq-de-bev-60",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Elroq",
+   "powertrain_name": "BEV 140 kW (190 PS) Heck (Elroq 60)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 140
+  },
+  {
+   "record_id": "elroq-de-bev-85",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Elroq",
+   "powertrain_name": "BEV 210 kW (286 PS) Heck (Elroq 85)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 210
+  },
+  {
+   "record_id": "elroq-de-bev-85x",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Elroq",
+   "powertrain_name": "BEV 220 kW (299 PS) Allrad (Elroq 85x)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 220
+  },
+  {
+   "record_id": "elroq-de-bev-rs",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Elroq",
+   "powertrain_name": "BEV 250 kW (340 PS) Allrad (Elroq RS)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 250
+  },
+  {
+   "record_id": "enyaq-de-bev-60",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Enyaq",
+   "powertrain_name": "BEV 140 kW (190 PS) 1 Elektromotor (Enyaq 60)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 140
+  },
+  {
+   "record_id": "enyaq-de-bev-85",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Enyaq",
+   "powertrain_name": "BEV 210 kW (286 PS) 1 Elektromotor (Enyaq 85)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 210
+  },
+  {
+   "record_id": "enyaq-de-bev-85x",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Enyaq",
+   "powertrain_name": "BEV 220 kW (299 PS) 2 Elektromotoren (Enyaq 85x)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 220
+  },
+  {
+   "record_id": "enyaq-de-bev-rs",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Enyaq",
+   "powertrain_name": "BEV 250 kW (340 PS) 2 Elektromotoren (Enyaq RS)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 250
+  },
+  {
+   "record_id": "enyaq-coupe-de-bev-60",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Enyaq Coupe",
+   "powertrain_name": "BEV 140 kW (190 PS) 1 Elektromotor (Enyaq Coupe 60)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 140
+  },
+  {
+   "record_id": "enyaq-coupe-de-bev-85",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Enyaq Coupe",
+   "powertrain_name": "BEV 210 kW (286 PS) 1 Elektromotor (Enyaq Coupe 85)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 210
+  },
+  {
+   "record_id": "enyaq-coupe-de-bev-85x",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Enyaq Coupe",
+   "powertrain_name": "BEV 220 kW (299 PS) 2 Elektromotoren (Enyaq Coupe 85x)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 220
+  },
+  {
+   "record_id": "enyaq-coupe-de-bev-rs",
+   "market": "DE",
+   "make": "Skoda",
+   "model": "Enyaq Coupe",
+   "powertrain_name": "BEV 250 kW (340 PS) 2 Elektromotoren (Enyaq Coupe RS)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 250
+  }
+ ]
+}
