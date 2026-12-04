@@ -271,7 +271,7 @@ def _validate_tolerance(value: float, name: str) -> float:
     return float(value)
 
 
-def _valid_evidenced_source(record: dict[str, Any]) -> str | None:
+def _valid_evidenced_source(record: dict[str, Any]) -> tuple[str, str] | None:
     if catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE") is not True:
         return None
     prov = record.get("provenance")
@@ -302,10 +302,8 @@ def _valid_evidenced_source(record: dict[str, Any]) -> str | None:
         return None
     if not source_id or parsed.scheme != "https" or not hostname or not _SHA256_RE.match(sha):
         return None
-    # Independence is bound to the evidence location, not the caller-supplied
-    # source_id label: a renamed copy at the same URL is not a second source.
     # Fragments do not change the retrieved resource.
-    return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, parsed.query, ""))
+    return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, parsed.query, "")), sha
 
 
 def _power_kw(record: dict[str, Any]) -> float | None:
@@ -400,8 +398,26 @@ def _evaluate_group(
             "findings": [forced_status],
         }
 
-    unverified = [r for r in records if _valid_evidenced_source(r) is None]
-    if unverified:
+    sources = [_valid_evidenced_source(record) for record in records]
+    url_by_sha: dict[str, str] = {}
+    aliases: dict[str, str] = {}
+
+    def canonical_source(url: str) -> str:
+        while url in aliases:
+            url = aliases[url]
+        return url
+
+    # Records that share a URL or payload belong to the same evidence source.
+    valid_sources = {source for source in sources if source is not None}
+    for url, sha in sorted(valid_sources):
+        first_url = canonical_source(url_by_sha.setdefault(sha, url))
+        current_url = canonical_source(url)
+        if first_url != current_url:
+            representative, alias = sorted((first_url, current_url))
+            aliases[alias] = representative
+    evidenced_sources = sorted({canonical_source(url) for url, _ in valid_sources})
+
+    if None in sources:
         reason = (
             "Verified retrieval disabled (VERIFIED_RETRIEVAL_AVAILABLE=False); self-attested provenance rejected"
             if catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE") is not True
@@ -410,21 +426,20 @@ def _evaluate_group(
         return {
             "group_key": group_key,
             "verdict": "UNVERIFIED_SOURCE_PROVENANCE",
-            "evidenced_sources": sorted({s for r in records if (s := _valid_evidenced_source(r))}),
+            "evidenced_sources": evidenced_sources,
             "record_count": len(records),
             "field_results": {},
             "findings": [reason],
         }
-
-    evidenced_sources = sorted({_valid_evidenced_source(r) or "" for r in records})
 
     field_collectors: dict[str, dict[str, list[float]]] = {
         "co2_wltp_gpkm": {},
         "power_kw": {},
         "mass_in_running_order_kg": {},
     }
-    for rec in records:
-        src_id = _valid_evidenced_source(rec) or ""
+    for rec, source in zip(records, sources):
+        assert source is not None
+        src_id = canonical_source(source[0])
         co2 = (rec.get("emissions") or {}).get("co2_wltp_gpkm")
         if isinstance(co2, (int, float)) and not isinstance(co2, bool) and math.isfinite(float(co2)) and float(co2) >= 0.0:
             field_collectors["co2_wltp_gpkm"].setdefault(src_id, []).append(float(co2))

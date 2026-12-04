@@ -59,6 +59,31 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
         self.schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         self.validator = Draft7Validator(self.schema)
 
+    def test_adapters_reject_out_of_range_model_year(self) -> None:
+        cases = (
+            (ademe.normalize_ademe_row, {"marque": "Peugeot", "modele": "3008", "model_year": "-2025"}),
+            (vca.normalize_vca_row, {"Manufacturer": "Peugeot", "Model": "3008", "Model Year": "-2025"}),
+        )
+        for normalize_row, row in cases:
+            with self.subTest(adapter=normalize_row.__name__), self.assertRaisesRegex(
+                xcheck.OfflineAdapterError, "between 1900 and 2100"
+            ):
+                normalize_row(row, row_index=1, payload_sha256=FAKE_SHA)
+
+    def test_ademe_rejects_reversed_running_order_mass_range(self) -> None:
+        with self.assertRaisesRegex(xcheck.OfflineAdapterError, "minimum running-order mass exceeds maximum"):
+            ademe.normalize_ademe_row(
+                {
+                    "marque": "Peugeot",
+                    "modele": "3008",
+                    "energie": "ES",
+                    "masse_ordma_min": "2000",
+                    "masse_ordma_max": "1500",
+                },
+                row_index=1,
+                payload_sha256=FAKE_SHA,
+            )
+
     def test_ademe_and_vca_stay_unverified_and_reject_caller_binding_promotion(self) -> None:
         ademe_res = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv", retrieval_date="2026-12-03")
         vca_res = vca.parse_vca_file(FIXTURES / "sample_vca.csv", retrieval_date="2026-12-03")
@@ -437,6 +462,18 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
         with patch.dict(xcheck.catalog_quality.GATES, {"VERIFIED_RETRIEVAL_AVAILABLE": True}):
             report = xcheck.reconcile_multi_source_candidates([[first, second]])
         self.assertEqual(report["comparisons"][0]["verdict"], "MISSING_CORROBORATION")
+
+    def test_same_payload_at_different_urls_is_not_independent(self) -> None:
+        raw = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv")["records"][0]
+        first = _mark_verified_for_unit_test(raw, source_id="same-payload-a", payload_sha="c" * 64)
+        second = _mark_verified_for_unit_test(raw, source_id="same-payload-b", payload_sha="C" * 64)
+        with patch.dict(xcheck.catalog_quality.GATES, {"VERIFIED_RETRIEVAL_AVAILABLE": True}):
+            report = xcheck.reconcile_multi_source_candidates([[first, second]])
+        comparison = report["comparisons"][0]
+        self.assertEqual(comparison["verdict"], "MISSING_CORROBORATION")
+        self.assertEqual(len(comparison["evidenced_sources"]), 1)
+        for detail in comparison["field_results"].values():
+            self.assertEqual(detail["status"], "MISSING_CORROBORATION")
 
     def test_invalid_sources_values_and_power_precision_are_not_corroborated(self) -> None:
         raw = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv")["records"][0]

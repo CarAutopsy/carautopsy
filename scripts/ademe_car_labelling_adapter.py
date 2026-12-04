@@ -104,6 +104,8 @@ def normalize_ademe_row(
             model_year = int(str(model_year_raw).strip())
         except ValueError as exc:
             raise OfflineAdapterError("Invalid model_year integer value") from exc
+        if not 1900 <= model_year <= 2100:
+            raise OfflineAdapterError("ADEME model_year must be between 1900 and 2100")
 
     powertrain = _map_ademe_powertrain(pick_unique(row, ("energie", "carburant", "fuel_type", "powertrain"), "powertrain"))
     power_kw = parse_optional_float(pick_unique(row, ("puissance_maximale_kw", "puissance_kw", "power_kw"), "power_kw"), "power_kw", allow_zero=False)
@@ -123,6 +125,8 @@ def normalize_ademe_row(
     elec_range_km = parse_optional_float(pick_unique(row, ("autonomie_elec_km", "wltp_electric_range_km"), "wltp_electric_range_km"), "wltp_electric_range_km")
     mro_min = parse_optional_float(pick_unique(row, ("masse_ordma_min", "mass_in_running_order_kg", "masse_en_ordre_marche_kg"), "mass_in_running_order_kg"), "mass_in_running_order_kg", allow_zero=False)
     mro_max = parse_optional_float(pick_unique(row, ("masse_ordma_max",), "mass_in_running_order_max_kg"), "mass_in_running_order_max_kg", allow_zero=False)
+    if mro_min is not None and mro_max is not None and mro_min > mro_max:
+        raise OfflineAdapterError("ADEME minimum running-order mass exceeds maximum")
     euro_norm = normalize_text(pick_unique(row, ("norme_euro", "euro_standard"), "euro_standard")) or None
     record_ref = normalize_text(pick_unique(row, ("code_cnit", "tvv", "id"), "record_id")) or str(row_index)
 

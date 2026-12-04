@@ -99,6 +99,8 @@ def normalize_vca_row(
             model_year = int(str(model_year_raw).strip())
         except ValueError as exc:
             raise OfflineAdapterError("Invalid VCA model year integer") from exc
+        if not 1900 <= model_year <= 2100:
+            raise OfflineAdapterError("VCA model year must be between 1900 and 2100")
 
     fuel_raw = pick_unique(row, ("Fuel Type", "Fuel", "fuel_type"), "fuel_type")
     pow_raw = pick_unique(row, ("Powertrain",), "powertrain")
