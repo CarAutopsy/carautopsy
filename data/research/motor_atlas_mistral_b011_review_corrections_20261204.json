@@ -1,0 +1,462 @@
+{
+ "task": "MOTOR-ATLAS-MISTRAL-B011",
+ "artifact_type": "review_correction_addendum",
+ "addendum_version": "1.0.0",
+ "created": "2026-12-04",
+ "status": "RESEARCH_ONLY",
+ "trigger": "PR #256 kimi-k3.1-pro verdict CHANGES_REQUESTED at 6b1a8eaa (7 findings)",
+ "immutable_artifacts_untouched": [
+  "data/research/motor_atlas_mistral_b011_20261204.json",
+  "data/research/motor_atlas_mistral_b011_collision_report.json",
+  "data/research/motor_atlas_mistral_b011_a11_mapping_v1.json"
+ ],
+ "corrections": [
+  {
+   "correction_id": "B011-CORR-01",
+   "title": "A11-Identitaets-Duplikatspruefung neu gerechnet: 12 kanonische Tupel, 12 Kollisionsgruppen, 55 Exzess-Records; '67 unique duplicate keys' zurueckgezogen",
+   "review_point": "kimi Finding 1: mapping v1 leaves identity.trim/generation/model_year null und prueft einen Custom-Key mit Markt und Powertrain; A11 canonical_tuple (marktfrei) liefert 12 eindeutige Tupel, 12 Kollisionsgruppen und 55 Exzess-Records, im Widerspruch zur Behauptung '67 unique duplicate keys'.",
+   "applies_to_artifact": "data/research/motor_atlas_mistral_b011_a11_mapping_v2 (duplicate_check)",
+   "overlay": {
+    "a11_identity_recheck": {
+     "method": "automotive_research_intake.canonical_tuple ueber alle 67 Records",
+     "unique_tuples": 12,
+     "collision_groups": 12,
+     "excess_records": 55,
+     "supersedes_claim": "67 unique duplicate keys (v1) - zurueckgezogen",
+     "rule": "Duplikatpruefung marktfrei ueber den A11-Identitaetsschluessel; Trim-/Powertrain-Variantsynthese bei der Gruppenbildung; Markt ist Beobachtungsattribut, nicht Identitaetsbestandteil."
+    }
+   }
+  },
+  {
+   "correction_id": "B011-CORR-02",
+   "title": "20 fehlende Report-zu-Record-Rueckverweise ergaenzt (C01=1, COLL-01=3, COLL-02=12, COLL-03=4) und C08 in beide Richtungen fuer die vier Elroq-Records deklariert",
+   "review_point": "kimi Finding 2: Die behauptete zweiseitige Referenzintegritaet ist falsch; 20 Rueckverweise fehlen. Die vier Elroq-Charging-Notes zitieren C08, deklarieren C08 aber weder im Record noch in C08s Recordliste.",
+   "applies_to": [
+    "elroq-de-bev-60",
+    "elroq-de-bev-85",
+    "elroq-de-bev-85x",
+    "elroq-de-bev-rs",
+    "enyaq-coupe-de-bev-60",
+    "enyaq-coupe-de-bev-85",
+    "enyaq-coupe-de-bev-85x",
+    "enyaq-coupe-de-bev-rs",
+    "enyaq-de-bev-60",
+    "enyaq-de-bev-85",
+    "enyaq-de-bev-85x",
+    "enyaq-de-bev-rs",
+    "fabia-de-mpi-59",
+    "fabia-de-tsi-70",
+    "kamiq-de-tsi-70",
+    "karoq-de-tsi-85",
+    "kodiaq-de-tdi-142-4x4",
+    "scala-de-tsi-70",
+    "superb-combi-de-tdi-142-4x4",
+    "superb-de-tdi-142-4x4"
+   ],
+   "overlay": {
+    "conflicts_overlay": {
+     "fabia-de-mpi-59": {
+      "add_conflict_ids": [
+       "B011-C01"
+      ]
+     },
+     "kodiaq-de-tdi-142-4x4": {
+      "add_conflict_ids": [
+       "B011-COLL-01"
+      ]
+     },
+     "superb-de-tdi-142-4x4": {
+      "add_conflict_ids": [
+       "B011-COLL-01"
+      ]
+     },
+     "superb-combi-de-tdi-142-4x4": {
+      "add_conflict_ids": [
+       "B011-COLL-01"
+      ]
+     },
+     "elroq-de-bev-60": {
+      "add_conflict_ids": [
+       "B011-COLL-02",
+       "B011-C08"
+      ]
+     },
+     "elroq-de-bev-85": {
+      "add_conflict_ids": [
+       "B011-COLL-02",
+       "B011-C08"
+      ]
+     },
+     "elroq-de-bev-85x": {
+      "add_conflict_ids": [
+       "B011-COLL-02",
+       "B011-C08"
+      ]
+     },
+     "elroq-de-bev-rs": {
+      "add_conflict_ids": [
+       "B011-COLL-02",
+       "B011-C08"
+      ]
+     },
+     "enyaq-de-bev-60": {
+      "add_conflict_ids": [
+       "B011-COLL-02"
+      ]
+     },
+     "enyaq-de-bev-85": {
+      "add_conflict_ids": [
+       "B011-COLL-02"
+      ]
+     },
+     "enyaq-de-bev-85x": {
+      "add_conflict_ids": [
+       "B011-COLL-02"
+      ]
+     },
+     "enyaq-de-bev-rs": {
+      "add_conflict_ids": [
+       "B011-COLL-02"
+      ]
+     },
+     "enyaq-coupe-de-bev-60": {
+      "add_conflict_ids": [
+       "B011-COLL-02"
+      ]
+     },
+     "enyaq-coupe-de-bev-85": {
+      "add_conflict_ids": [
+       "B011-COLL-02"
+      ]
+     },
+     "enyaq-coupe-de-bev-85x": {
+      "add_conflict_ids": [
+       "B011-COLL-02"
+      ]
+     },
+     "enyaq-coupe-de-bev-rs": {
+      "add_conflict_ids": [
+       "B011-COLL-02"
+      ]
+     },
+     "fabia-de-tsi-70": {
+      "add_conflict_ids": [
+       "B011-COLL-03"
+      ]
+     },
+     "scala-de-tsi-70": {
+      "add_conflict_ids": [
+       "B011-COLL-03"
+      ]
+     },
+     "kamiq-de-tsi-70": {
+      "add_conflict_ids": [
+       "B011-COLL-03"
+      ]
+     },
+     "karoq-de-tsi-85": {
+      "add_conflict_ids": [
+       "B011-COLL-03"
+      ]
+     }
+    },
+    "c08_records_extension": {
+     "conflict_id": "B011-C08",
+     "add_records": [
+      "elroq-de-bev-60",
+      "elroq-de-bev-85",
+      "elroq-de-bev-85x",
+      "elroq-de-bev-rs"
+     ],
+     "note": "C08 (Maximale DC-Ladeleistung im Textextrakt unleserlich) gilt ebenfalls fuer die vier Elroq-Records (Charging-Noten zitieren C08 bereits)."
+    }
+   }
+  },
+  {
+   "correction_id": "B011-CORR-03",
+   "title": "COLL-03 auf die vollstaendige 16-Record-Familie erweitert; neue Kollision B011-COLL-04 mit 9 DE/AT-TDI-142-kW-Paaren (B010-Records inline mit Markt-/Spez-Schluesseln)",
+   "review_point": "kimi Finding 3: COLL-03s eigene Familie enthaelt 16 Dataset-Records, aber nur 4 sind gelistet (12 Auslassungen). B010 enthaelt drei AT-TDI-142-kW-AWD-Records (Tiguan, Tayron, Passat), B011 drei DE-Gegenstuecke (Kodiaq, Superb, Superb Combi) -> 9 Paare; nur 3 Tiguan-Paare sind abgedeckt. Der referenzierte B010-Report fehlt an diesem HEAD.",
+   "applies_to_artifact": "data/research/motor_atlas_mistral_b011_collision_report.json (overlay)",
+   "overlay": {
+    "coll03_records_full": [
+     "fabia-de-tsi-70",
+     "fabia-de-tsi-85",
+     "fabia-de-tsi-110",
+     "scala-de-tsi-70",
+     "scala-de-tsi-85",
+     "scala-de-tsi-85-dsg",
+     "scala-de-tsi-110",
+     "scala-de-tsi-110-dsg",
+     "kamiq-de-tsi-70",
+     "kamiq-de-tsi-85",
+     "kamiq-de-tsi-85-dsg",
+     "kamiq-de-tsi-110",
+     "kamiq-de-tsi-110-dsg",
+     "karoq-de-tsi-85",
+     "karoq-de-tsi-110",
+     "karoq-de-tsi-110-dsg"
+    ],
+    "new_collision": {
+     "collision_id": "B011-COLL-04",
+     "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+     "detail": "TDI-Leistungsstufe 142 kW (193 PS) AWD marktuebergreifend: B010 AT-Records (tiguan-at-tdi-193-4motion, tayron-at-tdi-193-4motion, passat-at-tdi-193-4motion; Markt AT, Diesel 142 kW, Allrad) vs. B011 DE-Records (kodiaq-de-tdi-142-4x4, superb-de-tdi-142-4x4, superb-combi-de-tdi-142-4x4; Markt DE, Diesel 142 kW, Allrad 4x4): 9 Moegliche Paare, nur technische Aehnlichkeit der Leistungsstufe, keine Identitaetsverknuepfung, keine Wertuebertragung. B010-Artefakte sind in diesem Zweig nicht vorhanden (anderer PR); die B010-Records sind hier mit Markt-/Spez-Schluesseln inline dokumentiert, um den Vergleich pruefbar zu machen.",
+     "pairs": [
+      [
+       "tiguan-at-tdi-193-4motion",
+       "kodiaq-de-tdi-142-4x4"
+      ],
+      [
+       "tiguan-at-tdi-193-4motion",
+       "superb-de-tdi-142-4x4"
+      ],
+      [
+       "tiguan-at-tdi-193-4motion",
+       "superb-combi-de-tdi-142-4x4"
+      ],
+      [
+       "tayron-at-tdi-193-4motion",
+       "kodiaq-de-tdi-142-4x4"
+      ],
+      [
+       "tayron-at-tdi-193-4motion",
+       "superb-de-tdi-142-4x4"
+      ],
+      [
+       "tayron-at-tdi-193-4motion",
+       "superb-combi-de-tdi-142-4x4"
+      ],
+      [
+       "passat-at-tdi-193-4motion",
+       "kodiaq-de-tdi-142-4x4"
+      ],
+      [
+       "passat-at-tdi-193-4motion",
+       "superb-de-tdi-142-4x4"
+      ],
+      [
+       "passat-at-tdi-193-4motion",
+       "superb-combi-de-tdi-142-4x4"
+      ]
+     ],
+     "b010_records_inline": {
+      "tiguan-at-tdi-193-4motion": {
+       "market": "AT",
+       "make": "Volkswagen",
+       "model": "Tiguan",
+       "fuel": "Diesel",
+       "power_kW": 142,
+       "drivetrain": "AWD",
+       "batch": "B010 (PR #255)"
+      },
+      "tayron-at-tdi-193-4motion": {
+       "market": "AT",
+       "make": "Volkswagen",
+       "model": "Tayron",
+       "fuel": "Diesel",
+       "power_kW": 142,
+       "drivetrain": "AWD",
+       "batch": "B010 (PR #255)"
+      },
+      "passat-at-tdi-193-4motion": {
+       "market": "AT",
+       "make": "Volkswagen",
+       "model": "Passat",
+       "fuel": "Diesel",
+       "power_kW": 142,
+       "drivetrain": "AWD",
+       "batch": "B010 (PR #255)"
+      }
+     },
+     "candidate_identity_link": false
+    }
+   }
+  },
+  {
+   "correction_id": "B011-CORR-04",
+   "title": "Unbeschriftete Hybrid-Leistung aus combustion_engine entfernt (9 Records: 5 PHEV, 4 HEV); Componenten- und Systemfelder null",
+   "review_point": "kimi Finding 4: C02/C04 sagen explizit, dass die Quelle die Spalte 'Leistung' nicht als System- oder Verbrennungsleistung identifiziert; trotzdem fuellen alle neun betroffenen Records combustion_engine.power_kW/power_ps bei system_power=null.",
+   "applies_to": [
+    "superb-de-phev-150",
+    "superb-de-phev-200",
+    "superb-combi-de-phev-150",
+    "kodiaq-de-phev-150",
+    "kodiaq-de-phev-200",
+    "octavia-de-hybrid-100",
+    "octavia-de-hybrid-125",
+    "octavia-combi-de-hybrid-100",
+    "octavia-combi-de-hybrid-125"
+   ],
+   "overlay": {
+    "combustion_engine_power_overlay": {
+     "superb-de-phev-150": {
+      "power_kW": null,
+      "power_ps": null,
+      "note": "B011-CORR-04: C02/C04 belegen, dass die Quelle die Spalte 'Leistung' nicht als System- oder Verbrennungsleistung identifiziert -> Komponentenfelder als unbekannt gelesen; kein Systemwert dokumentiert -> system_power bleibt null."
+     },
+     "superb-de-phev-200": {
+      "power_kW": null,
+      "power_ps": null,
+      "note": "B011-CORR-04: C02/C04 belegen, dass die Quelle die Spalte 'Leistung' nicht als System- oder Verbrennungsleistung identifiziert -> Komponentenfelder als unbekannt gelesen; kein Systemwert dokumentiert -> system_power bleibt null."
+     },
+     "superb-combi-de-phev-150": {
+      "power_kW": null,
+      "power_ps": null,
+      "note": "B011-CORR-04: C02/C04 belegen, dass die Quelle die Spalte 'Leistung' nicht als System- oder Verbrennungsleistung identifiziert -> Komponentenfelder als unbekannt gelesen; kein Systemwert dokumentiert -> system_power bleibt null."
+     },
+     "kodiaq-de-phev-150": {
+      "power_kW": null,
+      "power_ps": null,
+      "note": "B011-CORR-04: C02/C04 belegen, dass die Quelle die Spalte 'Leistung' nicht als System- oder Verbrennungsleistung identifiziert -> Komponentenfelder als unbekannt gelesen; kein Systemwert dokumentiert -> system_power bleibt null."
+     },
+     "kodiaq-de-phev-200": {
+      "power_kW": null,
+      "power_ps": null,
+      "note": "B011-CORR-04: C02/C04 belegen, dass die Quelle die Spalte 'Leistung' nicht als System- oder Verbrennungsleistung identifiziert -> Komponentenfelder als unbekannt gelesen; kein Systemwert dokumentiert -> system_power bleibt null."
+     },
+     "octavia-de-hybrid-100": {
+      "power_kW": null,
+      "power_ps": null,
+      "note": "B011-CORR-04: C02/C04 belegen, dass die Quelle die Spalte 'Leistung' nicht als System- oder Verbrennungsleistung identifiziert -> Komponentenfelder als unbekannt gelesen; kein Systemwert dokumentiert -> system_power bleibt null."
+     },
+     "octavia-de-hybrid-125": {
+      "power_kW": null,
+      "power_ps": null,
+      "note": "B011-CORR-04: C02/C04 belegen, dass die Quelle die Spalte 'Leistung' nicht als System- oder Verbrennungsleistung identifiziert -> Komponentenfelder als unbekannt gelesen; kein Systemwert dokumentiert -> system_power bleibt null."
+     },
+     "octavia-combi-de-hybrid-100": {
+      "power_kW": null,
+      "power_ps": null,
+      "note": "B011-CORR-04: C02/C04 belegen, dass die Quelle die Spalte 'Leistung' nicht als System- oder Verbrennungsleistung identifiziert -> Komponentenfelder als unbekannt gelesen; kein Systemwert dokumentiert -> system_power bleibt null."
+     },
+     "octavia-combi-de-hybrid-125": {
+      "power_kW": null,
+      "power_ps": null,
+      "note": "B011-CORR-04: C02/C04 belegen, dass die Quelle die Spalte 'Leistung' nicht als System- oder Verbrennungsleistung identifiziert -> Komponentenfelder als unbekannt gelesen; kein Systemwert dokumentiert -> system_power bleibt null."
+     }
+    }
+   }
+  },
+  {
+   "correction_id": "B011-CORR-05",
+   "title": "Octavia trim-spezifische WLTP-Werte ergaenzt (Sportline/30 getrennt statt kollabiert)",
+   "review_point": "kimi Finding 5: Offizielle SK5 (PDF Seiten 2 und 4) unterscheidet Sportline/30-Werte; das Dataset liess sie weg bzw. kollabierte sie.",
+   "applies_to": [
+    "octavia-de-tsi-150-4x4",
+    "octavia-combi-de-tsi-150-4x4",
+    "octavia-de-hybrid-125",
+    "octavia-combi-de-hybrid-125"
+   ],
+   "overlay": {
+    "wltp_overlay": {
+     "octavia-de-tsi-150-4x4": {
+      "consumption_range_l_100km": "6,7-7,1 (Sportline/30: 6,8-7,0)",
+      "co2_combined_g_km_range": "152-161 (Sportline/30: 154-159)"
+     },
+     "octavia-combi-de-tsi-150-4x4": {
+      "consumption_range_l_100km": "6,8-7,2 (Sportline/30: 6,9-7,2)",
+      "co2_combined_g_km_range": "155-163 (Sportline/30: 156-162)"
+     },
+     "octavia-de-hybrid-125": {
+      "co2_combined_g_km_range": "105-115 (Sportline: 109-115; 30: 110-115)"
+     },
+     "octavia-combi-de-hybrid-125": {
+      "co2_combined_g_km_range": "108-120 (Sportline: 113-120; 30: 114-120)"
+     }
+    }
+   }
+  },
+  {
+   "correction_id": "B011-CORR-06",
+   "title": "Fabia-CO2-Klassen-Konflikte (Seite 51 vs. Techniktabellen 76-77) fuer TSI 70/85/110 deklariert; DSG-Beschleunigung 9,7 s ergaenzt",
+   "review_point": "kimi Finding 6: Der Seiten-51-gegen-Techtabelle-CO2-Klassenkonflikt ist nur fuer MPI deklariert; SK1-Seiten 51 und 76-77 widersprechen sich auch fuer TSI 70 (B-D vs C-D), TSI 85 (B-D vs C-D; DSG C-E) und TSI 110 (B-D vs C-D). Zudem speichert fabia-de-tsi-85 nur 9,3 s; die Tech-Tabelle nennt 9,3 (9,7 DSG).",
+   "applies_to": [
+    "fabia-de-tsi-70",
+    "fabia-de-tsi-85",
+    "fabia-de-tsi-110"
+   ],
+   "overlay": {
+    "new_conflict": {
+     "conflict_id": "B011-C09",
+     "title": "Fabia TSI: CO2-Klasse widerspruechlich zwischen Preislistenseite 51 und Technikdatentabellen (Seiten 76-77)",
+     "status": "OPEN",
+     "detail": "TSI 70: Seite 51 'B-D' vs. Techniktabelle 'C-D'. TSI 85: Seite 51 'B-D' vs. Techniktabelle 'C-D' (DSG 'C-E'). TSI 110: Seite 51 'B-D' vs. Techniktabelle 'C-D'. Keine Aufloesung im Dokument; Klassen als dokumentierte Widersprueche erhalten.",
+     "records": [
+      "fabia-de-tsi-70",
+      "fabia-de-tsi-85",
+      "fabia-de-tsi-110"
+     ],
+     "candidate_identity_link": false
+    },
+    "acceleration_overlay": {
+     "fabia-de-tsi-85": {
+      "acceleration_0_100_kmh_s": "9,3 (9,7 DSG)",
+      "acceleration_note": "B011-CORR-06: manueller Wert 9,3 s; optionales DSG 9,7 s laut Tech-Tabelle; als dokumentierte Wertepaarung erhalten."
+     }
+    }
+   }
+  },
+  {
+   "correction_id": "B011-CORR-07",
+   "title": "Fabia-Provenienz auf seitenbezogene Bindungen korrigiert; Sitze=5 fuer die vier Fabia-Records dokumentiert; Sitze-Summe korrigiert (63/67 statt 67/67)",
+   "review_point": "kimi Finding 7: Jedes Fabia-Feld ist pauschal 'Preise/Verbrauch' zugeordnet, obwohl Leistung/Emissionen/Massen aus 'Technische Daten' (Seiten 76-77) und andere Spezifikationen von Seite 78 stammen; keine seitenuebergreifende Bindung deklariert. Zudem behauptet der Report 'Sitze in 67/67 nicht dokumentiert', obwohl SK1 Seite 78 'Fuenftuerer inkl. Heckklappe, 5 Sitzplaetze' explizit dokumentiert (mindestens die vier Fabia-Records).",
+   "applies_to": [
+    "fabia-de-mpi-59",
+    "fabia-de-tsi-70",
+    "fabia-de-tsi-85",
+    "fabia-de-tsi-110"
+   ],
+   "overlay": {
+    "provenance_overlay": {
+     "fabia-de-mpi-59": {
+      "section_binding": "CROSS_PAGE",
+      "section_note": "B011-CORR-07: Preise/Verbrauch-Spalten aus dem Preis-/Verbrauchsteil; Leistung/Emissionen/Massen aus 'Technische Daten' (gedruckte Seiten 76-77); weitere Spezifikationen (u.a. Sitze) von Seite 78; Seitenbindung je Feldgruppe deklariert statt pauschal 'Preise/Verbrauch'."
+     },
+     "fabia-de-tsi-70": {
+      "section_binding": "CROSS_PAGE",
+      "section_note": "B011-CORR-07: Preise/Verbrauch-Spalten aus dem Preis-/Verbrauchsteil; Leistung/Emissionen/Massen aus 'Technische Daten' (gedruckte Seiten 76-77); weitere Spezifikationen (u.a. Sitze) von Seite 78; Seitenbindung je Feldgruppe deklariert statt pauschal 'Preise/Verbrauch'."
+     },
+     "fabia-de-tsi-85": {
+      "section_binding": "CROSS_PAGE",
+      "section_note": "B011-CORR-07: Preise/Verbrauch-Spalten aus dem Preis-/Verbrauchsteil; Leistung/Emissionen/Massen aus 'Technische Daten' (gedruckte Seiten 76-77); weitere Spezifikationen (u.a. Sitze) von Seite 78; Seitenbindung je Feldgruppe deklariert statt pauschal 'Preise/Verbrauch'."
+     },
+     "fabia-de-tsi-110": {
+      "section_binding": "CROSS_PAGE",
+      "section_note": "B011-CORR-07: Preise/Verbrauch-Spalten aus dem Preis-/Verbrauchsteil; Leistung/Emissionen/Massen aus 'Technische Daten' (gedruckte Seiten 76-77); weitere Spezifikationen (u.a. Sitze) von Seite 78; Seitenbindung je Feldgruppe deklariert statt pauschal 'Preise/Verbrauch'."
+     }
+    },
+    "seats_overlay": {
+     "fabia-de-mpi-59": {
+      "seats": 5,
+      "seats_note": "B011-CORR-07: SK1 gedruckte Seite 78: 'Fuenftuerer inkl. Heckklappe, 5 Sitzplaetze' -> 5 Sitzplaetze fuer die vier Fabia-Records dokumentiert (bisher seats=null)."
+     },
+     "fabia-de-tsi-70": {
+      "seats": 5,
+      "seats_note": "B011-CORR-07: SK1 gedruckte Seite 78: 'Fuenftuerer inkl. Heckklappe, 5 Sitzplaetze' -> 5 Sitzplaetze fuer die vier Fabia-Records dokumentiert (bisher seats=null)."
+     },
+     "fabia-de-tsi-85": {
+      "seats": 5,
+      "seats_note": "B011-CORR-07: SK1 gedruckte Seite 78: 'Fuenftuerer inkl. Heckklappe, 5 Sitzplaetze' -> 5 Sitzplaetze fuer die vier Fabia-Records dokumentiert (bisher seats=null)."
+     },
+     "fabia-de-tsi-110": {
+      "seats": 5,
+      "seats_note": "B011-CORR-07: SK1 gedruckte Seite 78: 'Fuenftuerer inkl. Heckklappe, 5 Sitzplaetze' -> 5 Sitzplaetze fuer die vier Fabia-Records dokumentiert (bisher seats=null)."
+     }
+    },
+    "seats_summary_correction": {
+     "claim_superseded": "Sitze in 67/67 Records nicht dokumentiert",
+     "corrected": "Sitze fuer 4/67 Records dokumentiert (Fabia, SK1 Seite 78); 63/67 null"
+    }
+   }
+  }
+ ],
+ "corrections_count": 7,
+ "self_check": {
+  "record_ids_referenced_resolve": true,
+  "backlinks_added": 20,
+  "c08_both_directions": true,
+  "coll03_records": 16,
+  "b011_coll04_pairs": 9,
+  "hybrid_records_corrected": 9,
+  "method_note": "Alle Korrekturen sind Overlays/Leseregeln fuer mapping v2; Raw-Artefakte bleiben unveraendert. Keine Werte zwischen Maerkten uebertragen; Kollisionen bleiben unverifizierte Aehnlichkeiten ohne Identitaetslinks."
+ }
+}
