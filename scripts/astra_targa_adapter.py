@@ -91,10 +91,12 @@ def _slug(value: str) -> str:
     return cleaned or "unknown"
 
 
-def _normalize_numeric_text(text: str) -> str:
+def _normalize_numeric_text(text: str, *, allow_grouping: bool) -> str:
     normalized = re.sub(r"[\s\u00a0]", "", text)
     # A grouped thousands number such as "1,650" or "1.650" is 1650, not 1.65.
-    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", normalized):
+    # Grouping is only meaningful for mass-like fields; a fuel value "5,125"
+    # is a decimal comma.
+    if allow_grouping and re.fullmatch(r"\d{1,3}(?:([.,])\d{3})(?:\1\d{3})*", normalized):
         return normalized.replace(",", "").replace(".", "")
     if "," in normalized and "." in normalized:
         # The rightmost separator is the decimal separator; the other is grouping.
@@ -109,20 +111,21 @@ def _normalize_numeric_text(text: str) -> str:
 def _parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool) -> float | None:
     if raw is None or isinstance(raw, bool):
         return None
+    is_mass = (field_name.endswith("_kg") and "gewicht" in field_name) or field_name.startswith("mass")
     if isinstance(raw, (int, float)):
         value = float(raw)
     else:
         text = _normalize_text(raw)
         if text.lower() in _NULL_TOKENS:
             return None
-        normalized = _normalize_numeric_text(text)
+        normalized = _normalize_numeric_text(text, allow_grouping=is_mass)
         try:
             value = float(normalized)
         except ValueError as exc:
             raise AstraValidationError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
         raise AstraValidationError(f"Invalid range or non-finite value for field '{field_name}'")
-    if (field_name.endswith("_kg") and "gewicht" in field_name) or field_name.startswith("mass"):
+    if is_mass:
         if value != 0.0 and not (100.0 <= value <= 10000.0):
             raise AstraValidationError(f"Implausible M1 mass value for field '{field_name}'")
     return round(value, 3)
