@@ -1,99 +1,161 @@
 {
- "task": "MOTOR-ATLAS-MISTRAL-B010",
- "artifact_type": "review_correction_addendum",
- "addendum_version": "1.0.0",
- "created": "2026-12-04",
- "status": "RESEARCH_ONLY",
- "trigger": "PR #255 gpt-6-luna verdict CHANGES_REQUESTED at b22bbc49: ungestuetzte Verbrenner-Power-Attribution bei 5 PHEV-Records; Quellwerte ohneretained Evidenz nicht reproduzierbar; Inkonsistenz Intake-Size-Flag",
- "immutable_artifacts_untouched": [
-  "data/research/motor_atlas_mistral_b010_20261204.json",
-  "data/research/motor_atlas_mistral_b010_collision_report.json",
-  "data/research/motor_atlas_mistral_b010_a11_mapping_v1.json"
- ],
- "corrections": [
-  {
-   "correction_id": "B010-CORR-01",
-   "title": "combustion_engine.power_* der 5 eHybrid-PHEV-Records auf null; dokumentierte Antriebsleistung bleibt unter system_power_kW",
-   "review_point": "gpt-6-luna Finding 1: Fuenf PHEV-Records setzen combustion_engine.power_kW = system_power_kW (Tiguan 272/200 kW; Tayron 204/150, 272/200; Passat 204/150, 272/200), obwohl die Provenienz nur die generische Spalte 'Motorleistung' belegt. Die Quell-Evidenz belegt den Wert nicht als ausschliessliche Verbrennungsmotorleistung.",
-   "applies_to": [
-    "tiguan-at-ehybrid-272",
-    "tayron-at-ehybrid-204",
-    "tayron-at-ehybrid-272",
-    "passat-at-ehybrid-204",
-    "passat-at-ehybrid-272"
-   ],
-   "overlay": {
-    "combustion_engine_power_overlay": {
-     "tiguan-at-ehybrid-272": {
-      "power_kW": null,
-      "power_ps": null,
-      "power_source_note": "B010-CORR-01: dokumentierte 'Motorleistung' 200 kW ist die Antriebsleistung (Variantenname eHybrid 272 konsistent); die Quell-Evidenz belegt keinen ausschliesslichen Verbrenneranteil -> Komponentenfelder null. Systemleistung bleibt unter powertrain.system_power_kW mit eigener Provenienz (Spaltenbindung 'Motorleistung')."
-     },
-     "tayron-at-ehybrid-204": {
-      "power_kW": null,
-      "power_ps": null,
-      "power_source_note": "B010-CORR-01: dokumentierte 'Motorleistung' 150 kW ist die Antriebsleistung; kein belegter Verbrenneranteil -> null; Systemleistung bleibt unter system_power_kW."
-     },
-     "tayron-at-ehybrid-272": {
-      "power_kW": null,
-      "power_ps": null,
-      "power_source_note": "B010-CORR-01: dokumentierte 'Motorleistung' 200 kW ist die Antriebsleistung; kein belegter Verbrenneranteil -> null; Systemleistung bleibt unter system_power_kW."
-     },
-     "passat-at-ehybrid-204": {
-      "power_kW": null,
-      "power_ps": null,
-      "power_source_note": "B010-CORR-01: dokumentierte 'Motorleistung' 150 kW ist die Antriebsleistung; kein belegter Verbrenneranteil -> null; Systemleistung bleibt unter system_power_kW."
-     },
-     "passat-at-ehybrid-272": {
-      "power_kW": null,
-      "power_ps": null,
-      "power_source_note": "B010-CORR-01: dokumentierte 'Motorleistung' 200 kW ist die Antriebsleistung; kein belegter Verbrenneranteil -> null; Systemleistung bleibt unter system_power_kW."
-     }
+  "task": "MOTOR-ATLAS-MISTRAL-B010",
+  "artifact_type": "review_correction_addendum",
+  "addendum_version": "1.0.0",
+  "created": "2026-12-04",
+  "status": "RESEARCH_ONLY",
+  "trigger": "PR #255 gpt-6-luna verdict CHANGES_REQUESTED at b22bbc49: ungestuetzte Verbrenner-Power-Attribution bei 5 PHEV-Records; Quellwerte ohneretained Evidenz nicht reproduzierbar; Inkonsistenz Intake-Size-Flag",
+  "immutable_artifacts_untouched": [
+    "data/research/motor_atlas_mistral_b010_20261204.json",
+    "data/research/motor_atlas_mistral_b010_collision_report.json",
+    "data/research/motor_atlas_mistral_b010_a11_mapping_v1.json"
+  ],
+  "corrections": [
+    {
+      "correction_id": "B010-CORR-01",
+      "title": "combustion_engine.power_* der 5 eHybrid-PHEV-Records auf null; dokumentierte Antriebsleistung bleibt unter system_power_kW",
+      "review_point": "gpt-6-luna Finding 1: Fuenf PHEV-Records setzen combustion_engine.power_kW = system_power_kW (Tiguan 272/200 kW; Tayron 204/150, 272/200; Passat 204/150, 272/200), obwohl die Provenienz nur die generische Spalte 'Motorleistung' belegt. Die Quell-Evidenz belegt den Wert nicht als ausschliessliche Verbrennungsmotorleistung. | qwen4-max re-review at eefafe5 (N1): Erweiterung auf die 3 verbleibenden PHEV-Records derselben generischen Spalte.",
+      "applies_to": [
+        "tiguan-at-ehybrid-272",
+        "tayron-at-ehybrid-204",
+        "tayron-at-ehybrid-272",
+        "passat-at-ehybrid-204",
+        "passat-at-ehybrid-272",
+        "tiguan-at-ehybrid-150",
+        "golf-at-ehybrid-150",
+        "golf-at-gte-177"
+      ],
+      "overlay": {
+        "combustion_engine_power_overlay": {
+          "tiguan-at-ehybrid-272": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B010-CORR-01: dokumentierte 'Motorleistung' 200 kW ist die Antriebsleistung (Variantenname eHybrid 272 konsistent); die Quell-Evidenz belegt keinen ausschliesslichen Verbrenneranteil -> Komponentenfelder null. Systemleistung bleibt unter powertrain.system_power_kW mit eigener Provenienz (Spaltenbindung 'Motorleistung')."
+          },
+          "tayron-at-ehybrid-204": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B010-CORR-01: dokumentierte 'Motorleistung' 150 kW ist die Antriebsleistung; kein belegter Verbrenneranteil -> null; Systemleistung bleibt unter system_power_kW."
+          },
+          "tayron-at-ehybrid-272": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B010-CORR-01: dokumentierte 'Motorleistung' 200 kW ist die Antriebsleistung; kein belegter Verbrenneranteil -> null; Systemleistung bleibt unter system_power_kW."
+          },
+          "passat-at-ehybrid-204": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B010-CORR-01: dokumentierte 'Motorleistung' 150 kW ist die Antriebsleistung; kein belegter Verbrenneranteil -> null; Systemleistung bleibt unter system_power_kW."
+          },
+          "passat-at-ehybrid-272": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B010-CORR-01: dokumentierte 'Motorleistung' 200 kW ist die Antriebsleistung; kein belegter Verbrenneranteil -> null; Systemleistung bleibt unter system_power_kW."
+          },
+          "tiguan-at-ehybrid-150": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B010-CORR-01 (Erweiterung, qwen4-max N1): dokumentierte 'Motorleistung' 110 kW ist die Antriebsleistung; die Variante ist eHybrid 150 kW (Widerspruch bleibt B010-C01 offen). Keine ausschliessliche Verbrenner-Evidenz -> Komponentenfelder null; keine Systemleistung gespeichert."
+          },
+          "golf-at-ehybrid-150": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B010-CORR-01 (Erweiterung, qwen4-max N1): dokumentierte 'Motorleistung' 110 kW ist die Antriebsleistung (eHybrid 150 kW); keine ausschliessliche Verbrenner-Evidenz -> Komponentenfelder null."
+          },
+          "golf-at-gte-177": {
+            "power_kW": null,
+            "power_ps": null,
+            "power_source_note": "B010-CORR-01 (Erweiterung, qwen4-max N1): dokumentierte 'Motorleistung' 130 kW ist die Antriebsleistung (GTE 177 kW/177-PS-Nennung); keine ausschliessliche Verbrenner-Evidenz -> Komponentenfelder null."
+          }
+        }
+      },
+      "rationale": "Die generische Spalte 'Motorleistung' belegt die Antriebsleistung, nicht die Verbrennungsmotorleistung. Die Komponentenfelder werden im Overlay auf null gelesen; die dokumentierte Systemleistung bleibt unveraendert mit ihrer Spaltenbindung. mapping v2 aendert die PHEV-Regel entsprechend. Dieselbe Fehlerklasse wie B004/B011/B012."
+    },
+    {
+      "correction_id": "B010-CORR-02",
+      "title": "Evidenz-Retention-Limit deklariert: 116 Preis-/WLTP-Werte ohne Seiten-/PDF-Snapshot als NOT_INDEPENDENTLY_AUDITABLE markiert",
+      "review_point": "gpt-6-luna Finding 2: Das Source-Register haelt Webseiten-URLs und Metadaten, aber keine Seiten-/PDF-Snapshots, Hashes oder zeilenfähige Captures. Dataset-Provenienz nennt generische Tabellen/Spalten und Zeilenlabels; die 116 Preisdatenpunkte und 74 WLTP-Datenwerte sind gegen kein unveraenderlich hinterlegtes Source-Artefakt pruefbar.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b010_20261204.json (evidence-status overlay)",
+      "applies_to": [
+        "all_records"
+      ],
+      "overlay": {
+        "evidence_retention_overlay": {
+          "retention_status": "URL_METADATA_ONLY_NO_PAGE_CAPTURES",
+          "affected_values": "116 Preisdatenpunkte (price_points) und 74 WLTP-Datenwerte (in 51 Records); Summe 190 Werte",
+          "value_treated_as": "NOT_INDEPENDENTLY_AUDITABLE",
+          "note": "B010-CORR-02: Ohne Retention von Seiten-/PDF-Snapshots oder Hashes sind die Werte nicht unabhaengig reproduzierbar. Nachtraegliche Snapshots sind offline nicht beschaffbar; statt Quelle zu erfinden, wird die Limitierung deklariert und ein Blocker gesetzt. Verwendung der Werte erst nach Retention von Seiten-/Zeilen-Evidenz.",
+          "new_blocker": {
+            "blocker_id": "B010-BLOCK-08",
+            "title": "Keine retained Seiten-/PDF-Snapshots oder Hashes; 116 Preis-/WLTP-Werte nicht unabhaengig auditierbar",
+            "resolution": "Seiten-/Zeilen-Evidenz retention (Snapshots/Hashes) beschaffen, bevor die Werte als auditaufbare Beobachtungen verwendet werden. Keine Quellen erfunden."
+          },
+          "affected_values_basis": "Skriptgezaehlt am Raw-Datensatz (qwen4-max N3): 116 price_points-Eintraege; 74 nicht-null WLTP-Datenfelder (Felder wltp_note/measurement_regulation nicht gezaehlt). Die fruehere Formulierung \"116 Preis- und WLTP-Werte\" zaehlte nur die Preispunkte."
+        }
+      }
+    },
+    {
+      "correction_id": "B010-CORR-03",
+      "title": "Intake-Size-Flag konsistent gesetzt: dataset_bytes_below_intake_limit=true (243.057 < 262.144 Bytes)",
+      "review_point": "gpt-6-luna Finding 3: Das Mapping laesst dataset_bytes_below_intake_limit=null, waehrend der Report Size-Gates als eingehalten meldet; nachgerechnet: 243.057 Bytes < 262.144 Bytes Limit.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b010_a11_mapping_v2 (validation_results)",
+      "applies_to": [
+        "motor_atlas_mistral_b010_a11_mapping_v2"
+      ],
+      "overlay": {
+        "validation_results_overlay": {
+          "dataset_bytes_below_intake_limit": true,
+          "dataset_bytes": 243057,
+          "max_allowed_bytes": 262144,
+          "note": "B010-CORR-03: neu berechnet und mit dem Report konsistent gesetzt."
+        }
+      }
+    },
+    {
+      "correction_id": "B010-CORR-04",
+      "title": "Per-record justification: MHEV/HEV generic Motorleistung column read as ICE nominal power",
+      "review_point": "qwen4-max re-review at eefafe5 (N1): 13 MHEV/HEV records carry engine power from the same generic column; cover or document a per-record justification",
+      "applies_to": [
+        "tiguan-at-etsi-130",
+        "tiguan-at-etsi-160",
+        "tiguan-at-etsi-204-4motion",
+        "tiguan-at-etsi-272-4motion",
+        "troc-at-etsi-115",
+        "troc-at-etsi-150",
+        "troc-at-hybrid-130",
+        "troc-at-hybrid-150",
+        "troc-at-etsi-204-4motion",
+        "golf-at-etsi-115",
+        "golf-at-etsi-160",
+        "golf-at-hybrid-130",
+        "golf-at-hybrid-150"
+      ],
+      "overlay": {
+        "combustion_power_reading_rule": {
+          "rule": "Fuer die 13 MHEV/HEV-Records bleibt die dokumentierte Motorleistung-Spalte als Verbrennungsnennleistung gelesen; sie wird NICHT null gesetzt.",
+          "justification_per_record": "AT-Dokument weist fuer eTSI (MHEV) und TSI Hybrid (HEV) genau eine Leistungsspalte aus; die elektrische Maschinenleistung ist dort nicht separat dokumentiert, und die Variantenbezeichnung entspricht der gespeicherten PS-Zahl (eTSI 130 -> 130 PS, eTSI 160 -> 160 PS, TSI Hybrid 130/150 -> 130/150 PS; 4motion 204/272 analog). VW bezeichnet diese Antriebe nach der Verbrenner-PS-Zahl; ein Systemleistungsanspruch wird in der Quelle nicht gemacht, vom Batch nicht gespeichert (system_power_kW bleibt null) und keine Addition ausgefuehrt (B010-Konvention: keine Summenbildung).",
+          "guardrail": "Diese Lesart wird bei DEREN system_power-Dokumentation nicht angewendet (PHEV-Records: siehe B010-CORR-01). Aenderung der Quelleninterpretation bleibt ueber B010-BLOCK-08 (keine retained Seiten-/Zeilen-Evidenz) gesperrt; die Lesart ist deklarativ, keine erfundene Evidenz.",
+          "records": [
+            "tiguan-at-etsi-130",
+            "tiguan-at-etsi-160",
+            "tiguan-at-etsi-204-4motion",
+            "tiguan-at-etsi-272-4motion",
+            "troc-at-etsi-115",
+            "troc-at-etsi-150",
+            "troc-at-hybrid-130",
+            "troc-at-hybrid-150",
+            "troc-at-etsi-204-4motion",
+            "golf-at-etsi-115",
+            "golf-at-etsi-160",
+            "golf-at-hybrid-130",
+            "golf-at-hybrid-150"
+          ]
+        }
+      },
+      "rationale": "Behebt die Einseitigkeit der CORR-01-Regel (qwen4-max N1): PHEV-Records derselben Spalte werden null gelesen, fuer MHEV/HEV wird die ICE-Lesart je Record begruendet statt stillschweigend beibehalten."
     }
-   },
-   "rationale": "Die generische Spalte 'Motorleistung' belegt die Antriebsleistung, nicht die Verbrennungsmotorleistung. Die Komponentenfelder werden im Overlay auf null gelesen; die dokumentierte Systemleistung bleibt unveraendert mit ihrer Spaltenbindung. mapping v2 aendert die PHEV-Regel entsprechend. Dieselbe Fehlerklasse wie B004/B011/B012."
-  },
-  {
-   "correction_id": "B010-CORR-02",
-   "title": "Evidenz-Retention-Limit deklariert: 116 Preis-/WLTP-Werte ohne Seiten-/PDF-Snapshot als NOT_INDEPENDENTLY_AUDITABLE markiert",
-   "review_point": "gpt-6-luna Finding 2: Das Source-Register haelt Webseiten-URLs und Metadaten, aber keine Seiten-/PDF-Snapshots, Hashes oder zeilenfähige Captures. Dataset-Provenienz nennt generische Tabellen/Spalten und Zeilenlabels; die 116 Preis- und WLTP-Werte sind gegen kein unveraenderlich hinterlegtes Source-Artefakt pruefbar.",
-   "applies_to_artifact": "data/research/motor_atlas_mistral_b010_20261204.json (evidence-status overlay)",
-   "applies_to": [
-    "all_records"
-   ],
-   "overlay": {
-    "evidence_retention_overlay": {
-     "retention_status": "URL_METADATA_ONLY_NO_PAGE_CAPTURES",
-     "affected_values": "116 Preis- und WLTP-Werte",
-     "value_treated_as": "NOT_INDEPENDENTLY_AUDITABLE",
-     "note": "B010-CORR-02: Ohne Retention von Seiten-/PDF-Snapshots oder Hashes sind die Werte nicht unabhaengig reproduzierbar. Nachtraegliche Snapshots sind offline nicht beschaffbar; statt Quelle zu erfinden, wird die Limitierung deklariert und ein Blocker gesetzt. Verwendung der Werte erst nach Retention von Seiten-/Zeilen-Evidenz.",
-     "new_blocker": {
-      "blocker_id": "B010-BLOCK-08",
-      "title": "Keine retained Seiten-/PDF-Snapshots oder Hashes; 116 Preis-/WLTP-Werte nicht unabhaengig auditierbar",
-      "resolution": "Seiten-/Zeilen-Evidenz retention (Snapshots/Hashes) beschaffen, bevor die Werte als auditaufbare Beobachtungen verwendet werden. Keine Quellen erfunden."
-     }
-    }
-   }
-  },
-  {
-   "correction_id": "B010-CORR-03",
-   "title": "Intake-Size-Flag konsistent gesetzt: dataset_bytes_below_intake_limit=true (243.057 < 262.144 Bytes)",
-   "review_point": "gpt-6-luna Finding 3: Das Mapping laesst dataset_bytes_below_intake_limit=null, waehrend der Report Size-Gates als eingehalten meldet; nachgerechnet: 243.057 Bytes < 262.144 Bytes Limit.",
-   "applies_to_artifact": "data/research/motor_atlas_mistral_b010_a11_mapping_v2 (validation_results)",
-   "applies_to": [
-    "motor_atlas_mistral_b010_a11_mapping_v2"
-   ],
-   "overlay": {
-    "validation_results_overlay": {
-     "dataset_bytes_below_intake_limit": true,
-     "dataset_bytes": 243057,
-     "max_allowed_bytes": 262144,
-     "note": "B010-CORR-03: neu berechnet und mit dem Report konsistent gesetzt."
-    }
-   }
-  }
- ],
- "corrections_count": 3,
- "method_note": "Alle Korrekturen sind Overlays/Leseregeln fuer mapping v2; Raw-Artefakte bleiben unveraendert. Keine Quellen oder Snapshots erfunden; Limitierung explizit deklariert.",
- "base_dataset_sha256": "9f1bcb1a3892af9f39e85022b8e655a81624bc585f7d81e6900942f46b7974c0"
+  ],
+  "corrections_count": 4,
+  "method_note": "Alle Korrekturen sind Overlays/Leseregeln fuer mapping v2; Raw-Artefakte bleiben unveraendert. Keine Quellen oder Snapshots erfunden; Limitierung explizit deklariert.",
+  "base_dataset_sha256": "9f1bcb1a3892af9f39e85022b8e655a81624bc585f7d81e6900942f46b7974c0"
 }
