@@ -1,0 +1,22 @@
+# NoVAG 1991 § 5 (consolidated, Gesamte Rechtsvorschrift, Fassung vom 04.12.2026)
+
+Source URL: https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004698
+Retrieved: 2026-12-04T18:05:03Z UTC
+Licence: official Austrian law text; no copyright under § 7 UrhG.
+
+§ 5
+Text
+Bemessungsgrundlage
+§ 5.
+Paragraph 5,
+(1)
+Absatz eins,
+Die Abgabe ist in den Fällen der Lieferung (§ 1 Z 1 und 4 lit. a) und in den Fällen des innergemeinschaftlichen Erwerbes (§ 1 Z 2) nach dem Entgelt im Sinne des § 4 UStG 1994 zu bemessen.
+Die Abgabe ist in den Fällen der Lieferung (Paragraph eins, Ziffer eins und 4 Litera a,) und in den Fällen des innergemeinschaftlichen Erwerbes (Paragraph eins, Ziffer 2,) nach dem Entgelt im Sinne des Paragraph 4, UStG 1994 zu bemessen.
+(2)
+Absatz 2,
+Die Abgabe ist in allen anderen Fällen (§ 1 Z 3 und 4 lit. b und c) nach dem ohne Umsatzsteuerkomponente ermittelten gemeinen Wert des Kraftfahrzeuges zu bemessen. Wird das Fahrzeug im übrigen Unionsgebiet bei einem befugten Fahrzeughändler erworben, dann gilt der Anschaffungspreis als gemeiner Wert.
+Die Abgabe ist in allen anderen Fällen (Paragraph eins, Ziffer 3 und 4 Litera b und c) nach dem ohne Umsatzsteuerkomponente ermittelten gemeinen Wert des Kraftfahrzeuges zu bemessen. Wird das Fahrzeug im übrigen Unionsgebiet bei einem befugten Fahrzeughändler erworben, dann gilt der Anschaffungspreis als gemeiner Wert.
+(3)
+Absatz 3,
+Die Normverbrauchsabgabe gehört nicht zur Bemessungsgrundlage.
