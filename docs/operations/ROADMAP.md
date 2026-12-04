@@ -1,7 +1,7 @@
 # CarAutopsy engineering roadmap
 
 **Last reconciled:** 2026-12-03  
-**Default branch:** `main` at `604727e2d4969df0950ade0415dcf7c9306e626c` (read 2026-12-04 01:59 CET). The tables below were reconciled at `22a3c01`; merged since then: #205, #247, #242, #240, #243, #244, #241, #246. [TRACE_EXECUTION]  
+**Default branch:** `main` at `0d8021b` (read 2026-12-04 ~02:45 CET). The tables below were reconciled at `22a3c01`; merged since then: #205, #247, #242, #240, #243, #244, #241, #246, #245, #249, #248. [TRACE_EXECUTION]  
 **Operating model:** one-person, zero-budget project; owner-led human review with cross-review from designated independent review services. [STATIC_READ]
 
 This is the project engineering roadmap for CarAutopsy, not an operational roadmap for the Hive workstream. GitHub issues remain the source of truth for discussion and acceptance; this document provides dependency order and project-level status. [OWNER_DECISION]
@@ -40,7 +40,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 
 ### Merged since the last reconciliation (2026-11-30 → 2026-12-03)
 
-[TRACE_EXECUTION] All are merge commits on `main`.
+[TRACE_EXECUTION] All of this work landed on `main`. Most entries are merge commits; #190, #191, #192, #193 and #195 landed as single-parent commits (#190 is reachable through the #188 merge `e322d79`).
 
 | Area | PRs |
 |---|---|
@@ -61,7 +61,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 |---|---|---:|
 | Raw catalog records | JSON files in `catalog/variants/` | **120** (114 EEA imports `eea-*`, 6 hand-curated) |
 | Canonical technical configurations | Raw records not marked `deduplication_role: duplicate`. Aliases (for example the Kia EV3 RWD → FWD alias) create no record. | **112** (8 duplicates; all 8 are Nissan Leaf 40 kWh EEA rows) |
-| Model families | Distinct make + model among canonical configurations | **11** across 7 makes. Škoda has 105 of 112 canonical configurations: Octavia 64, Fabia 19, Superb 18, Rapid 4. |
+| Model families | Distinct make + model among canonical configurations | **11** manifest buckets across 7 makes: 8 populated make + model pairs plus 3 `unknown` model buckets (Fiat 500e, Renault 5 and Tesla Model Y records carry only `identity.make`). Škoda has 105 of 112 canonical configurations: Octavia 64, Fabia 19, Superb 18, Rapid 4. |
 | Submitted research candidates | Research records submitted for review, outside `catalog/` | **Not on `main`.** MOTOR ATLAS draft PRs #234, #236–#238 hold research JSON only. [OWNER_REPORTED] The latest GPT-audited MOTOR ATLAS inventory is 306 submitted records, with 25 more held for ID correction. They are **not** verified catalog additions. |
 | Independently verified records | Catalog records with a recorded independent review (`provenance.reviewed_by` set) | **0**. One record carries `provenance.confidence: official` (`kia.ev3.my25.long-range-fwd`), but no independent review is recorded. Gold evidence packages #232 (Kia EV3) and #233 (VW Tiguan) are open. |
 | TCO-ready configurations | Records with no findings from `python scripts/validate_tco_readiness.py --json` | **0 of 120**. Typical gaps: `max_permissible_mass_kg` is absent from EEA rows by design; curated records lack an evidenced `first_registration_date`. |
@@ -93,19 +93,19 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 - [STATIC_READ] **Tesla Model 3 battery unit:** quarantined by #229 (`quarantine.status=quarantined`, `battery_unit_defect`). The battery guard (`MIN/MAX_PASSENGER_EV_BATTERY_WH`, usable ≤ gross) is enforced in `scripts/validate_catalog.py`.
 - [STATIC_READ] **EEA reporting years after 2020** stay `unverified_year`: no powertrain, no CO2 and no engine facts are derived. Reporting years 2021–2025 have been reviewed (`docs/data-sources/eea-fuel-codes-by-year.md`) but are not enabled.
   - Enabling a year needs a committed EEA sample for it, a year-specific Ft/Fm table (2024+ changes the Petrol-NG bi-fuel code) and an evidenced mapping of `Dr` (date of first registration).
-  - The dataset reporting year is kept as `registration.dataset_year_proxy` and is never a first-registration date.
+  - In new mapper output the dataset reporting year is kept as `registration.dataset_year_proxy` and is never a first-registration date. The legacy committed catalog predates this rule: all 114 committed EEA records carry `registration.first_registration_date: "2018-01-01"` and none carries `dataset_year_proxy`.
 
 ## Open work and dependencies
 
 | Order | Workstream | GitHub issue / PR | Status | Depends on |
 |---:|---|---|---|---|
 | 1 | Austrian tax-pack verification evidence | `AT@1.2.0-draft`; #203 (#205 merged) | Critical path; TCO withheld | Owner evidence decision [OWNER_DECISION] |
-| 2 | Inspection schedule and cost provenance | #222 (#209) | Open, accepted at head | Owner GO (Wave 3) |
+| 2 | Inspection schedule and cost provenance | #222 (#209) | Open; Codex CHANGES_REQUESTED at `8c6f52c`, repaired at `c22af19`, awaiting non-Claude re-review | Owner GO (Wave 3) |
 | 3 | Germany country adapter stack | #223 → #224 → #235 (#211, #226 G6) | Open, stacked, accepted at head; DE pack stays `draft` | #222; then retarget each to `main` |
 | 4 | Scenario registration date (D-04) | #228 (contains #223) | Open | #223; retarget to `main` |
-| 5 | Gold evidence: evidence register, Kia EV3 M1, VW Tiguan D-03 | #231, #232, #233 (#212) | Open; #232 needs retargeting to `main` now that #230 is merged; #233 is stacked on #228 | #228 for #233 |
+| 5 | Gold evidence: evidence register, Kia EV3 M1, VW Tiguan D-03 | #231, #232, #233 (#212) | Open; #232 targets `main` but its branch contains #222 and #228 commits; #233 is stacked on #228 | #228 (and #222) for #232 and #233 |
 | 6 | Offline ASTRA/TARGA, ADEME and UK VCA adapters | #219, #220 (#212) | Open | Sequence position below |
-| 7 | AUTOBAHN catalog expansion (A05/A06/A07) | #212 | Planning lane: 112 canonical configurations in 11 model families against the A05 target of 1,000 / 100 (see "Coverage terms and counts") | Owner acquisition decisions; no activation |
+| 7 | AUTOBAHN catalog expansion (A05/A06/A07) | #212 | Planning lane: 112 canonical configurations in 11 manifest model buckets (8 populated + 3 unknown) against the A05 target of 1,000 / 100 (see "Coverage terms and counts") | Owner acquisition decisions; no activation |
 | 8 | DACH completion decision packs (P2–P4) | #226 | G6/G7 delivered to PR stage; owner acceptance of the readings recorded in the DE evidence register is pending | Owner decision |
 | 9 | FIRST DRIVE manual estimator and depreciation | #200, #201 (draft), #204 | Open | AT critical path for any published figure |
 | 10 | Governance: retire CURRENT_STATE/NEXT_ACTIONS | #208 (#206) | Open; reconciled onto this roadmap (its safeguards are above) | This PR (#239) |
