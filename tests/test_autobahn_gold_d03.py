@@ -88,7 +88,7 @@ class AutobahnGoldD03TiguanTests(unittest.TestCase):
         self.assertAlmostEqual(result["maintenance_5y_eur"], 2250.0)
         self.assertAlmostEqual(result["insurance_5y_eur"], 5500.0)
         self.assertAlmostEqual(result["tyres_5y_eur"], 2000.0)
-        # §57a 3-2-1-1-1 schedule for 2026-12-15 over 5y: 1 due date (2029-12-15) -> 35.0 EUR
+        # §57a 3-2-1-1-1 schedule for 2026-12-15 over 5y: 1 due date (2029-12-15) -> 94.0 EUR
         self.assertEqual(result["inspection_count"], 1)
         self.assertEqual(result["inspection_due_dates"], ["2029-12-15"])
         self.assertAlmostEqual(result["inspection_5y_eur"], 94.0)
