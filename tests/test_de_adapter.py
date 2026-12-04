@@ -105,6 +105,24 @@ class GermanTaxVectors(unittest.TestCase):
         v = car("bev", first="2020-06-01")
         self.assertEqual(de.tax_for_period(v, self.t, date(2028, 6, 1), date(2033, 6, 1)), 168)
 
+    def test_pro_rata_follows_section_11_abs_4_and_5(self):
+        # § 11 Abs. 4: each day is 1/365 of the Jahressteuer (1/366 if any day falls in a
+        # leap year); Abs. 5: the payable amount is rounded down to whole euros.
+        v = car()  # annual 98.60 unrounded, 98 payable
+        p = lambda v, a, b: de.tax_for_period(v, self.t, a, b)  # noqa: E731
+        # 183 days (end day not counted): 98.60 * 183 / 365 = 49.43 -> 49, not 49.13.
+        self.assertEqual(p(v, date(2026, 7, 1), date(2026, 12, 31)), 49)
+        # a full anniversary year is the Abs. 1 annual amount, floored: 98.60 -> 98.
+        self.assertEqual(p(v, date(2026, 3, 1), date(2027, 3, 1)), 98)
+        big = car(ccm=2998, co2=250)  # annual 540.00
+        # a single day: 540 / 365 = 1.48 -> 1.
+        self.assertEqual(p(big, date(2026, 7, 1), date(2026, 7, 2)), 1)
+        # period in a non-leap year although its anniversary year contains 29 Feb 2028:
+        # 540 * 184 / 365 = 272.2 -> 272 (a 1/366 denominator would give 271).
+        self.assertEqual(p(big, date(2027, 3, 1), date(2027, 9, 1)), 272)
+        # 365 days in the leap year 2028: 540 * 365 / 366 = 538.5 -> 538.
+        self.assertEqual(p(big, date(2028, 1, 1), date(2028, 12, 31)), 538)
+
     def test_v25_ice_before_2021_refuses(self):
         with self.assertRaisesRegex(ValueError, "before 2021-01-01 is unsupported"):
             de.ice_annual_tax(car("ice_petrol", first="2015-06-01"), self.t)
@@ -157,6 +175,16 @@ class GermanEngineIntegration(unittest.TestCase):
         d["horizon_years_default"] = 4.5
         with self.assertRaisesRegex(ValueError, "whole number of years"):
             validate_config(d, self.i, country="DE")
+
+    def test_inspection_costs_must_be_finite_and_non_negative(self):
+        for field in ("average_cost_eur", "reinspection_cost_eur"):
+            for bad in (float("nan"), float("inf"), float("-inf"), -1, True, "15", None):
+                with self.subTest(field=field, bad=bad):
+                    i = copy.deepcopy(self.i)
+                    i["defaults"][field] = bad
+                    with self.assertRaisesRegex(ValueError, f"defaults.{field}"):
+                        de.validate_config(self.d, i)
+        de.validate_config(self.d, self.i)  # the shipped pack stays valid
 
     def test_draft_pack_refuses_without_allow_draft(self):
         with self.assertRaisesRegex(ValueError, "Germany tax pack is draft"):
