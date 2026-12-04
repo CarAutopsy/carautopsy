@@ -75,7 +75,7 @@
       "vat_basis": "excl_vat",
       "price_as_of": "2026-12-03",
       "availability": "available_to_order",
-      "note": "Gross (43590 EUR) and net-incl-NoVA (36830 EUR) are directly observed from VW AT; NoVA taxable base (33800 EUR) is derived via AT VAT+NoVA decomposition: VAT=(43590-36830)=6760; B=6760/0.20=33800; NoVA(2026,139g)=3030."
+      "note": "Gross incl. VAT (43590 EUR) and VW AT net excl. VAT (36830 EUR, keeps NoVA) are directly observed (raw/vw-at-tiguan-preisliste-web-20261204.txt). They are consistent only under VW AT's presentation gross = 1.2*B + NoVA, net = B + NoVA (VAT on the pre-NoVA base), not net*1.2: 1.2*33800+3030=43590, 33800+3030=36830, NoVA=0.10*33800-350. B=33800 is derived, not observed."
     }
   ],
   "price_tier": "derived",

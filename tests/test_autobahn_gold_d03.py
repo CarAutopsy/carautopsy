@@ -61,6 +61,44 @@ class AutobahnGoldD03TiguanTests(unittest.TestCase):
         self.assertIsNone(fc["at.offers[0].purchase_price_excl_vat_eur"]["source_id"])
         self.assertEqual(fc["at.offers[0].purchase_price_excl_vat_eur"]["repo_contract"]["price_tier"], "derived")
         self.assertEqual(fc["dimensions.own_weight_kg"]["classification"], "UNKNOWN")
+        # ignition_type is derived from the TDI fuel type, never an observed market figure (#233 B1).
+        ign = fc["extensions.ignition_type"]
+        self.assertEqual(ign["classification"], "DERIVED")
+        self.assertNotEqual(ign["classification"], "MARKET_ESTIMATE")
+        self.assertTrue(ign["repo_contract"]["derived"])
+        self.assertFalse(ign["repo_contract"]["measured"])
+
+    def test_at_gross_and_net_prices_are_vat_consistent_with_nova(self):
+        # #233 B1: 43590 gross vs 36830 net is not net*1.2 (44196). VW AT net keeps NoVA and VAT 20% is
+        # levied on the pre-NoVA base B only: gross = 1.2*B + NoVA, net = B + NoVA.
+        offer = self.at_record["offers"][0]
+        gross = offer["list_price_minor"] / 100
+        net = offer["price_excl_vat_incl_nova_eur"]
+        base = offer["purchase_price_excl_vat_eur"]
+        self.assertEqual((gross, net, base), (43590.0, 36830.0, 33800.0))
+        self.assertNotAlmostEqual(net * 1.2, gross, places=0)
+        nova = net - base
+        self.assertAlmostEqual(nova, 0.10 * base - 350, places=2)  # page rate 'ab 10', NoVAG deduction 350
+        self.assertAlmostEqual(1.2 * base + nova, gross, places=2)
+        note = self.evidence["field_classifications"]["at.offers[0].price_excl_vat_incl_nova_eur"]["note"]
+        self.assertIn("NOT gross/1.2", note)
+
+    def test_retained_raw_price_page_is_vat_consistent_for_every_trim(self):
+        raw = ROOT / "docs" / "evidence" / "autobahn-gold" / "raw" / "vw-at-tiguan-preisliste-web-20261204.txt"
+        text = raw.read_text(encoding="utf-8")
+        self.assertIn('48:{"value":43590}', text)
+        self.assertIn('49:{"value":36830}', text)
+        rows = [
+            line.split(" | ")
+            for line in text.splitlines()
+            if line.startswith("CT1") and line.count(" | ") == 5
+        ]
+        self.assertEqual(len(rows), 18)
+        for code, _name, _nova, gross, net, _ratio in rows:
+            gross, net = float(gross), float(net)
+            base = (gross - net) / 0.20  # VAT = 20% of the pre-NoVA base
+            self.assertGreaterEqual(net, base - 0.05, code)
+            self.assertAlmostEqual(1.2 * base + (net - base), gross, places=6, msg=code)
 
     def test_reproducible_austrian_tco_with_explicit_scenario_date(self):
         # Price observation date (2026-12-03) stays strictly separate from post-price scenario registration date (2026-12-15).
