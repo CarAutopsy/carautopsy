@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -25,9 +26,16 @@ SCHEMA_PATH = ROOT / "schemas" / "vehicle-variant.schema.json"
 FAKE_SHA = "a" * 64
 
 
-def _mark_verified_for_unit_test(rec: dict, *, source_id: str, reviewer: str = "owner-test-harness") -> dict:
+def _mark_verified_for_unit_test(
+    rec: dict,
+    *,
+    source_id: str,
+    reviewer: str = "owner-test-harness",
+    payload_sha: str | None = None,
+) -> dict:
     """Explicit test-harness helper representing verified, owner-reviewed records."""
     out = copy.deepcopy(rec)
+    sha = payload_sha or hashlib.sha256(source_id.encode("utf-8")).hexdigest()
     out["provenance"] = {
         "confidence": "official",
         "evidence_class": "VERIFIED_OFFICIAL_SOURCE",
@@ -39,7 +47,7 @@ def _mark_verified_for_unit_test(rec: dict, *, source_id: str, reviewer: str = "
                 "license": "Verified Open License",
                 "license_verified": True,
                 "evidence_class": "VERIFIED_OFFICIAL_SOURCE",
-                "payload_sha256": FAKE_SHA,
+                "payload_sha256": sha,
             }
         ],
     }
@@ -50,6 +58,31 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
     def setUp(self) -> None:
         self.schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         self.validator = Draft7Validator(self.schema)
+
+    def test_adapters_reject_out_of_range_model_year(self) -> None:
+        cases = (
+            (ademe.normalize_ademe_row, {"marque": "Peugeot", "modele": "3008", "model_year": "-2025"}),
+            (vca.normalize_vca_row, {"Manufacturer": "Peugeot", "Model": "3008", "Model Year": "-2025"}),
+        )
+        for normalize_row, row in cases:
+            with self.subTest(adapter=normalize_row.__name__), self.assertRaisesRegex(
+                xcheck.OfflineAdapterError, "between 1900 and 2100"
+            ):
+                normalize_row(row, row_index=1, payload_sha256=FAKE_SHA)
+
+    def test_ademe_rejects_reversed_running_order_mass_range(self) -> None:
+        with self.assertRaisesRegex(xcheck.OfflineAdapterError, "minimum running-order mass exceeds maximum"):
+            ademe.normalize_ademe_row(
+                {
+                    "marque": "Peugeot",
+                    "modele": "3008",
+                    "energie": "ES",
+                    "masse_ordma_min": "2000",
+                    "masse_ordma_max": "1500",
+                },
+                row_index=1,
+                payload_sha256=FAKE_SHA,
+            )
 
     def test_ademe_and_vca_stay_unverified_and_reject_caller_binding_promotion(self) -> None:
         ademe_res = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv", retrieval_date="2026-12-03")
@@ -243,7 +276,7 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
             blocked_cli_rep = json.loads(c_cli_blocked.read_text(encoding="utf-8"))
             self.assertEqual(blocked_cli_rep["comparisons"][0]["verdict"], "UNVERIFIED_SOURCE_PROVENANCE")
 
-    def test_grouped_thousands_and_hybrid_powertrain_classification(self) -> None:
+    def test_grouped_thousands(self) -> None:
         self.assertEqual(
             xcheck.parse_optional_float("1,650", "mass_in_running_order_kg", allow_zero=False),
             1650.0,
@@ -256,6 +289,14 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
             xcheck.parse_optional_float("1 650", "mass_in_running_order_kg", allow_zero=False),
             1650.0,
         )
+        self.assertEqual(
+            xcheck.parse_optional_float("1,650.125", "mass_in_running_order_kg", allow_zero=False),
+            1650.125,
+        )
+        self.assertEqual(
+            xcheck.parse_optional_float("1.650,125", "mass_in_running_order_kg", allow_zero=False),
+            1650.125,
+        )
         # A decimal comma leaving a 1.65 kg mass is implausible for an M1 vehicle.
         with self.assertRaises(xcheck.OfflineAdapterError):
             xcheck.parse_optional_float("1,65", "mass_in_running_order_kg", allow_zero=False)
@@ -264,55 +305,75 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
             2100.0,
         )
 
-        # Hybrid fuel strings must not be classified as pure BEV or ICE.
-        self.assertEqual(ademe._map_ademe_powertrain("Gazole/Electrique"), "hev")
-        self.assertEqual(ademe._map_ademe_powertrain("Essence/Electrique"), "hev")
-        self.assertEqual(ademe._map_ademe_powertrain("Electrique/Essence"), "hev")
-        self.assertEqual(ademe._map_ademe_powertrain("Hybride rechargeable"), "phev")
-        self.assertEqual(ademe._map_ademe_powertrain("Electrique"), "bev")
-
-        self.assertEqual(vca._map_vca_powertrain("Petrol Hybrid", ""), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Petrol Electric", ""), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Diesel Electric", ""), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Electricity/Petrol", ""), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Electricity", ""), "bev")
-
         ademe_rec = ademe.normalize_ademe_row(
             {
                 "marque": "Peugeot",
                 "modele": "3008",
-                "energie": "Gazole/Electrique",
-                "puissance_maximale_kw": "110",
+                "energie": "Gazole",
                 "masse_ordma_min": "1,650",
-                "masse_ordma_max": "2,100",
+                "masse_ordma_max": "2.100",
             },
             row_index=1,
             payload_sha256="a" * 64,
         )
-        self.assertEqual(ademe_rec["identity"]["powertrain"], "hev")
         self.assertEqual(ademe_rec["dimensions"]["mass_in_running_order_kg"], 1650.0)
         self.assertEqual(ademe_rec["dimensions"]["mass_in_running_order_max_kg"], 2100.0)
-        self.assertIsNone(ademe_rec["performance"]["combustion_engine_power_w"])
 
-        vca_rec = vca.normalize_vca_row(
-            {
-                "Manufacturer": "Toyota",
-                "Model": "Corolla",
-                "Fuel Type": "Petrol Hybrid",
-                "Power (kW)": "103",
-            },
-            row_index=1,
-            payload_sha256="b" * 64,
-        )
-        self.assertEqual(vca_rec["identity"]["powertrain"], "hev")
-        self.assertIsNone(vca_rec["performance"]["combustion_engine_power_w"])
-        self.assertEqual(vca_rec["performance"]["power_w"], 103000)
+    def test_ademe_hybrid_fuels_keep_power_at_vehicle_level(self) -> None:
+        for fuel, expected in (
+            ("Gazole/Electrique", "hev"),
+            ("Essence/Electrique", "hev"),
+            ("Electrique/Essence", "hev"),
+            ("Hybride rechargeable", "phev"),
+            ("Electrique", "bev"),
+        ):
+            with self.subTest(fuel=fuel):
+                record = ademe.normalize_ademe_row(
+                    {
+                        "marque": "Peugeot",
+                        "modele": "3008",
+                        "energie": fuel,
+                        "puissance_maximale_kw": "110",
+                    },
+                    row_index=1,
+                    payload_sha256=FAKE_SHA,
+                )
+                self.assertEqual(record["identity"]["powertrain"], expected)
+                self.assertEqual(record["performance"]["power_w"], 110000)
+                self.assertIsNone(record["performance"]["combustion_engine_power_w"])
+
+    def test_vca_hybrid_fuels_keep_power_at_vehicle_level(self) -> None:
+        for fuel, expected in (
+            ("Petrol Hybrid", "hev"),
+            ("Petrol Electric", "hev"),
+            ("Diesel Electric", "hev"),
+            ("Electricity/Petrol", "phev"),
+            ("Electricity / Petrol", "phev"),
+            ("Electricity/ Diesel", "phev"),
+            ("Electricity / Diesel", "phev"),
+            ("Electricity", "bev"),
+        ):
+            with self.subTest(fuel=fuel):
+                record = vca.normalize_vca_row(
+                    {
+                        "Manufacturer": "Toyota",
+                        "Model": "Corolla",
+                        "Fuel Type": fuel,
+                        "Power (kW)": "103",
+                    },
+                    row_index=1,
+                    payload_sha256=FAKE_SHA,
+                )
+                self.assertEqual(record["identity"]["powertrain"], expected)
+                self.assertEqual(record["performance"]["power_w"], 103000)
+                self.assertIsNone(record["performance"]["combustion_engine_power_w"])
 
     def test_unparseable_power_is_ignored_instead_of_raising(self) -> None:
         self.assertIsNone(xcheck._power_kw({"performance": {"power_w": "abc"}}))
 
     def test_native_json_numbers_and_zero_are_not_mangled(self) -> None:
         self.assertEqual(xcheck.parse_optional_float(5.125, "fuel_l_100km"), 5.125)
+        self.assertEqual(xcheck.parse_optional_float("5,125", "fuel_l_100km"), 5.125)
         self.assertEqual(xcheck.parse_optional_float(0, "co2_wltp_gpkm"), 0.0)
         ademe_rec = ademe.normalize_ademe_row(
             {
@@ -333,10 +394,24 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
     def test_hybrid_markers_in_separate_columns_win_over_pure_fuel(self) -> None:
         self.assertEqual(ademe._map_ademe_powertrain("Essence hybride"), "hev")
         self.assertEqual(ademe._map_ademe_powertrain("Hybride Electrique"), "hev")
+        self.assertEqual(ademe._map_ademe_powertrain("Hybride non rechargeable"), "hev")
         self.assertEqual(vca._map_vca_powertrain("Petrol", "Plug-in Hybrid"), "phev")
         self.assertEqual(vca._map_vca_powertrain("Diesel", "Hybrid"), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Electricity / Petrol", ""), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Electricity/Petrol", ""), "hev")
+
+        vca_separate = vca.normalize_vca_row(
+            {
+                "Manufacturer": "Volvo",
+                "Model": "XC60",
+                "Fuel Type": "Petrol",
+                "Powertrain": "Plug-in Hybrid",
+                "Transmission": "Automatic",
+                "Power (kW)": "335",
+            },
+            row_index=2,
+            payload_sha256="c" * 64,
+        )
+        self.assertEqual(vca_separate["identity"]["powertrain"], "phev")
+        self.assertIsNone(vca_separate["performance"]["combustion_engine_power_w"])
 
     def test_case_variant_json_keys_are_refused(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -360,8 +435,119 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
             row_index=1,
             payload_sha256="a" * 64,
         )
-        self.assertEqual(rec["emissions"]["co2_wltp_gpkm"], 120.0)
+        self.assertIsNone(rec["emissions"]["co2_wltp_gpkm"])
+        self.assertEqual(rec["emissions"]["co2_gpkm"], 120.0)
         self.assertIsNone(rec["measurement_cycle"])
+
+        vca_rec = vca.normalize_vca_row(
+            {
+                "Manufacturer": "VW",
+                "Model": "Golf",
+                "Fuel Type": "Petrol",
+                "CO2": 120,
+                "WLTP Metric Combined": "5.4",
+            },
+            row_index=1,
+            payload_sha256="a" * 64,
+        )
+        self.assertIsNone(vca_rec["emissions"]["co2_wltp_gpkm"])
+        self.assertEqual(vca_rec["emissions"]["co2_gpkm"], 120.0)
+        self.assertIsNone(vca_rec["measurement_cycle"])
+
+    def test_same_payload_under_two_source_ids_is_not_independent(self) -> None:
+        raw = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv")["records"][0]
+        first = _mark_verified_for_unit_test(raw, source_id="same-payload-a", payload_sha="c" * 64)
+        second = _mark_verified_for_unit_test(raw, source_id="same-payload-b", payload_sha="c" * 64)
+        second["provenance"]["sources"][0]["url"] = first["provenance"]["sources"][0]["url"]
+        with patch.dict(xcheck.catalog_quality.GATES, {"VERIFIED_RETRIEVAL_AVAILABLE": True}):
+            report = xcheck.reconcile_multi_source_candidates([[first, second]])
+        self.assertEqual(report["comparisons"][0]["verdict"], "MISSING_CORROBORATION")
+
+    def test_same_payload_at_different_urls_is_not_independent(self) -> None:
+        raw = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv")["records"][0]
+        first = _mark_verified_for_unit_test(raw, source_id="same-payload-a", payload_sha="c" * 64)
+        second = _mark_verified_for_unit_test(raw, source_id="same-payload-b", payload_sha="C" * 64)
+        with patch.dict(xcheck.catalog_quality.GATES, {"VERIFIED_RETRIEVAL_AVAILABLE": True}):
+            report = xcheck.reconcile_multi_source_candidates([[first, second]])
+        comparison = report["comparisons"][0]
+        self.assertEqual(comparison["verdict"], "MISSING_CORROBORATION")
+        self.assertEqual(len(comparison["evidenced_sources"]), 1)
+        for detail in comparison["field_results"].values():
+            self.assertEqual(detail["status"], "MISSING_CORROBORATION")
+
+    def test_invalid_sources_values_and_power_precision_are_not_corroborated(self) -> None:
+        raw = ademe.parse_ademe_file(FIXTURES / "sample_ademe.csv")["records"][0]
+        with patch.dict(xcheck.catalog_quality.GATES, {"VERIFIED_RETRIEVAL_AVAILABLE": True}):
+            first = _mark_verified_for_unit_test(raw, source_id="invalid-a")
+            second = _mark_verified_for_unit_test(raw, source_id="invalid-b")
+            first["provenance"]["sources"][0]["url"] = "https://"
+            self.assertEqual(
+                xcheck.reconcile_multi_source_candidates([[first], [second]])["comparisons"][0]["verdict"],
+                "UNVERIFIED_SOURCE_PROVENANCE",
+            )
+
+            fragment_a = _mark_verified_for_unit_test(raw, source_id="fragment-a")
+            fragment_b = _mark_verified_for_unit_test(raw, source_id="fragment-b")
+            fragment_b["provenance"]["sources"][0]["url"] = (
+                fragment_a["provenance"]["sources"][0]["url"] + "#section"
+            )
+            self.assertEqual(
+                xcheck.reconcile_multi_source_candidates([[fragment_a], [fragment_b]])["comparisons"][0]["verdict"],
+                "MISSING_CORROBORATION",
+            )
+
+            malformed = _mark_verified_for_unit_test(raw, source_id="malformed")
+            malformed["provenance"]["sources"][0]["url"] = "https://[broken"
+            self.assertEqual(
+                xcheck.reconcile_multi_source_candidates([[malformed], [second]])["comparisons"][0]["verdict"],
+                "UNVERIFIED_SOURCE_PROVENANCE",
+            )
+
+            bool_co2_a = _mark_verified_for_unit_test(raw, source_id="bool-a")
+            bool_co2_b = _mark_verified_for_unit_test(raw, source_id="bool-b")
+            bool_co2_a["emissions"] = {"co2_wltp_gpkm": True}
+            bool_co2_b["emissions"] = {"co2_wltp_gpkm": True}
+            bool_report = xcheck.reconcile_multi_source_candidates([[bool_co2_a], [bool_co2_b]])
+            self.assertEqual(
+                bool_report["comparisons"][0]["field_results"]["co2_wltp_gpkm"]["status"],
+                "MISSING_CORROBORATION",
+            )
+
+            negative_mass_a = _mark_verified_for_unit_test(raw, source_id="mass-a")
+            negative_mass_b = _mark_verified_for_unit_test(raw, source_id="mass-b")
+            negative_mass_a["dimensions"] = {"mass_in_running_order_kg": -100}
+            negative_mass_b["dimensions"] = {"mass_in_running_order_kg": -100}
+            mass_report = xcheck.reconcile_multi_source_candidates([[negative_mass_a], [negative_mass_b]])
+            self.assertEqual(
+                mass_report["comparisons"][0]["field_results"]["mass_in_running_order_kg"]["status"],
+                "MISSING_CORROBORATION",
+            )
+
+            power_a = _mark_verified_for_unit_test(raw, source_id="power-a")
+            power_b = _mark_verified_for_unit_test(raw, source_id="power-b")
+            power_a["performance"] = {"power_w": 110001}
+            power_b["performance"] = {"power_w": 110004}
+            power_a["emissions"] = {}
+            power_b["emissions"] = {}
+            power_a["dimensions"] = {}
+            power_b["dimensions"] = {}
+            power_report = xcheck.reconcile_multi_source_candidates(
+                [[power_a], [power_b]], power_tolerance_kw=0.0
+            )
+            self.assertEqual(power_report["comparisons"][0]["verdict"], "POWER_MISMATCH")
+
+            spread_a = _mark_verified_for_unit_test(raw, source_id="spread-a")
+            spread_b = _mark_verified_for_unit_test(raw, source_id="spread-b")
+            spread_a["performance"] = {"power_w": 110000}
+            spread_b["performance"] = {"power_w": 112000.4}
+            spread_a["emissions"] = {}
+            spread_b["emissions"] = {}
+            spread_a["dimensions"] = {}
+            spread_b["dimensions"] = {}
+            spread_report = xcheck.reconcile_multi_source_candidates(
+                [[spread_a], [spread_b]], power_tolerance_kw=2.0
+            )
+            self.assertEqual(spread_report["comparisons"][0]["verdict"], "POWER_MISMATCH")
 
 
 if __name__ == "__main__":

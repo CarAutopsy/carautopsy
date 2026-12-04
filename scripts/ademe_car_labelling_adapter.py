@@ -58,6 +58,8 @@ def _map_ademe_powertrain(raw: Any) -> str:
     token = normalize_text(raw).lower()
     if token in _FUEL_MAP:
         return _FUEL_MAP[token]
+    if "non rechargeable" in token or "non-rechargeable" in token:
+        return "hev"
     if "rechargeable" in token or "phev" in token or "plug-in" in token:
         return "phev"
     # A hybrid marker wins over a pure fuel/electric token: "Essence hybride"
@@ -102,6 +104,8 @@ def normalize_ademe_row(
             model_year = int(str(model_year_raw).strip())
         except ValueError as exc:
             raise OfflineAdapterError("Invalid model_year integer value") from exc
+        if not 1900 <= model_year <= 2100:
+            raise OfflineAdapterError("ADEME model_year must be between 1900 and 2100")
 
     powertrain = _map_ademe_powertrain(pick_unique(row, ("energie", "carburant", "fuel_type", "powertrain"), "powertrain"))
     power_kw = parse_optional_float(pick_unique(row, ("puissance_maximale_kw", "puissance_kw", "power_kw"), "power_kw"), "power_kw", allow_zero=False)
@@ -115,12 +119,14 @@ def normalize_ademe_row(
     )
     # A generic CO2 column is not relabelled as WLTP merely because the row has
     # an unrelated WLTP column (e.g. WLTP fuel consumption).
-    co2_wltp = explicit_co2 if explicit_co2 is not None else generic_co2
+    co2_wltp = explicit_co2
     fuel_l100 = parse_optional_float(pick_unique(row, ("conso_mixte_l_100km", "conso_wltp_l_100km", "fuel_l_100km"), "fuel_l_100km"), "fuel_l_100km")
     elec_wh_km = parse_optional_float(pick_unique(row, ("conso_elec_wh_km", "electric_wh_km"), "electric_wh_km"), "electric_wh_km")
     elec_range_km = parse_optional_float(pick_unique(row, ("autonomie_elec_km", "wltp_electric_range_km"), "wltp_electric_range_km"), "wltp_electric_range_km")
     mro_min = parse_optional_float(pick_unique(row, ("masse_ordma_min", "mass_in_running_order_kg", "masse_en_ordre_marche_kg"), "mass_in_running_order_kg"), "mass_in_running_order_kg", allow_zero=False)
     mro_max = parse_optional_float(pick_unique(row, ("masse_ordma_max",), "mass_in_running_order_max_kg"), "mass_in_running_order_max_kg", allow_zero=False)
+    if mro_min is not None and mro_max is not None and mro_min > mro_max:
+        raise OfflineAdapterError("ADEME minimum running-order mass exceeds maximum")
     euro_norm = normalize_text(pick_unique(row, ("norme_euro", "euro_standard"), "euro_standard")) or None
     record_ref = normalize_text(pick_unique(row, ("code_cnit", "tvv", "id"), "record_id")) or str(row_index)
 
@@ -178,7 +184,7 @@ def normalize_ademe_row(
         },
         "dimensions": dimensions,
         "performance": performance,
-        "emissions": {"co2_wltp_gpkm": co2_wltp},
+        "emissions": {"co2_wltp_gpkm": co2_wltp, "co2_gpkm": generic_co2},
         "energy": {
             "fuel_consumption_l_per_100km": fuel_l100,
             "electric_consumption_wh_per_km": elec_wh_km,

@@ -29,6 +29,7 @@ import re
 import stat
 import sys
 from typing import Any
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -170,10 +171,12 @@ def parse_delimited_or_json(text: str, suffix: str) -> list[dict[str, Any]]:
     return rows
 
 
-def _normalize_numeric_text(text: str) -> str:
+def _normalize_numeric_text(text: str, *, allow_grouping: bool) -> str:
     normalized = re.sub(r"[\s\u00a0]", "", text)
     # A grouped thousands number such as "1,650" or "1.650" is 1650, not 1.65.
-    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", normalized):
+    # Grouping is only meaningful for mass-like fields; a fuel value "5,125"
+    # is a decimal comma.
+    if allow_grouping and re.fullmatch(r"\d{1,3}(?:([.,])\d{3})(?:\1\d{3})*", normalized):
         return normalized.replace(",", "").replace(".", "")
     if "," in normalized and "." in normalized:
         # The rightmost separator is the decimal separator; the other is grouping.
@@ -185,23 +188,52 @@ def _normalize_numeric_text(text: str) -> str:
     return normalized
 
 
+def _mass_text_to_float(text: str) -> float:
+    normalized = re.sub(r"[\s\u00a0]", "", text)
+    if "," in normalized and "." in normalized:
+        decimal = "," if normalized.rfind(",") > normalized.rfind(".") else "."
+        grouping = "." if decimal == "," else ","
+        integer_part, fraction = normalized.rsplit(decimal, 1)
+        if (
+            not re.fullmatch(r"\d{1,3}(?:" + re.escape(grouping) + r"\d{3})+", integer_part)
+            or not fraction.isdigit()
+        ):
+            raise ValueError("Malformed grouped mass")
+        return float(integer_part.replace(grouping, "") + "." + fraction)
+    if ("," in normalized) ^ ("." in normalized):
+        separator = "," if "," in normalized else "."
+        if re.fullmatch(r"\d{1,3}(?:" + re.escape(separator) + r"\d{3})+", normalized):
+            grouped = float(normalized.replace(separator, ""))
+            decimal = float(normalized.replace(separator, "."))
+            if 100.0 <= grouped <= 10000.0:
+                return grouped
+            if 100.0 <= decimal <= 10000.0:
+                return decimal
+            return grouped
+        return float(normalized.replace(",", "."))
+    return float(normalized)
+
+
 def parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool = True) -> float | None:
     if raw is None or isinstance(raw, bool):
         return None
+    is_mass = field_name.startswith("mass") or field_name in ("mass_in_running_order_kg", "mass_in_running_order_max_kg")
     if isinstance(raw, (int, float)):
         value = float(raw)
     else:
         text = normalize_text(raw)
         if text.lower() in NULL_TOKENS:
             return None
-        normalized = _normalize_numeric_text(text)
         try:
-            value = float(normalized)
+            if is_mass:
+                value = _mass_text_to_float(text)
+            else:
+                value = float(_normalize_numeric_text(text, allow_grouping=False))
         except ValueError as exc:
             raise OfflineAdapterError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
         raise OfflineAdapterError(f"Invalid range or non-finite value for field '{field_name}'")
-    if field_name.startswith("mass") or field_name in ("mass_in_running_order_kg", "mass_in_running_order_max_kg"):
+    if is_mass:
         if value != 0.0 and not (100.0 <= value <= 10000.0):
             raise OfflineAdapterError(f"Implausible M1 mass value for field '{field_name}'")
     return round(value, 3)
@@ -239,7 +271,7 @@ def _validate_tolerance(value: float, name: str) -> float:
     return float(value)
 
 
-def _valid_evidenced_source(record: dict[str, Any]) -> str | None:
+def _valid_evidenced_source(record: dict[str, Any]) -> tuple[str, str] | None:
     if catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE") is not True:
         return None
     prov = record.get("provenance")
@@ -263,15 +295,21 @@ def _valid_evidenced_source(record: dict[str, Any]) -> str | None:
     source_id = normalize_text(src.get("source_id"))
     url = normalize_text(src.get("url") or src.get("source_url"))
     sha = normalize_text(src.get("payload_sha256")).lower()
-    if not source_id or not url.startswith("https://") or not _SHA256_RE.match(sha):
+    try:
+        parsed = urlsplit(url)
+        hostname = parsed.hostname
+    except ValueError:
         return None
-    return source_id
+    if not source_id or parsed.scheme != "https" or not hostname or not _SHA256_RE.match(sha):
+        return None
+    # Fragments do not change the retrieved resource.
+    return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, parsed.query, "")), sha
 
 
 def _power_kw(record: dict[str, Any]) -> float | None:
     perf = record.get("performance") or {}
     pw = perf.get("power_w") or perf.get("combustion_engine_power_w")
-    if pw is None:
+    if pw is None or isinstance(pw, bool):
         return None
     try:
         val = float(pw)
@@ -279,7 +317,7 @@ def _power_kw(record: dict[str, Any]) -> float | None:
         return None
     if not math.isfinite(val) or val < 0:
         return None
-    return round(val / 1000.0, 2)
+    return val / 1000.0
 
 
 def _group_identity(record: dict[str, Any]) -> tuple[str, str | None]:
@@ -324,7 +362,7 @@ def _check_field_corroboration(
         }
 
     all_vals = [vals[0] for vals in values_by_source.values()]
-    spread = round(max(all_vals) - min(all_vals), 3)
+    spread = max(all_vals) - min(all_vals)
     if spread > tolerance:
         return conflict_code, {
             "field": field_name,
@@ -360,8 +398,26 @@ def _evaluate_group(
             "findings": [forced_status],
         }
 
-    unverified = [r for r in records if _valid_evidenced_source(r) is None]
-    if unverified:
+    sources = [_valid_evidenced_source(record) for record in records]
+    url_by_sha: dict[str, str] = {}
+    aliases: dict[str, str] = {}
+
+    def canonical_source(url: str) -> str:
+        while url in aliases:
+            url = aliases[url]
+        return url
+
+    # Records that share a URL or payload belong to the same evidence source.
+    valid_sources = {source for source in sources if source is not None}
+    for url, sha in sorted(valid_sources):
+        first_url = canonical_source(url_by_sha.setdefault(sha, url))
+        current_url = canonical_source(url)
+        if first_url != current_url:
+            representative, alias = sorted((first_url, current_url))
+            aliases[alias] = representative
+    evidenced_sources = sorted({canonical_source(url) for url, _ in valid_sources})
+
+    if None in sources:
         reason = (
             "Verified retrieval disabled (VERIFIED_RETRIEVAL_AVAILABLE=False); self-attested provenance rejected"
             if catalog_quality.GATES.get("VERIFIED_RETRIEVAL_AVAILABLE") is not True
@@ -370,29 +426,28 @@ def _evaluate_group(
         return {
             "group_key": group_key,
             "verdict": "UNVERIFIED_SOURCE_PROVENANCE",
-            "evidenced_sources": sorted({s for r in records if (s := _valid_evidenced_source(r))}),
+            "evidenced_sources": evidenced_sources,
             "record_count": len(records),
             "field_results": {},
             "findings": [reason],
         }
-
-    evidenced_sources = sorted({_valid_evidenced_source(r) or "" for r in records})
 
     field_collectors: dict[str, dict[str, list[float]]] = {
         "co2_wltp_gpkm": {},
         "power_kw": {},
         "mass_in_running_order_kg": {},
     }
-    for rec in records:
-        src_id = _valid_evidenced_source(rec) or ""
+    for rec, source in zip(records, sources):
+        assert source is not None
+        src_id = canonical_source(source[0])
         co2 = (rec.get("emissions") or {}).get("co2_wltp_gpkm")
-        if isinstance(co2, (int, float)) and math.isfinite(float(co2)):
+        if isinstance(co2, (int, float)) and not isinstance(co2, bool) and math.isfinite(float(co2)) and float(co2) >= 0.0:
             field_collectors["co2_wltp_gpkm"].setdefault(src_id, []).append(float(co2))
         pw = _power_kw(rec)
         if pw is not None:
             field_collectors["power_kw"].setdefault(src_id, []).append(pw)
         mro = (rec.get("dimensions") or {}).get("mass_in_running_order_kg")
-        if isinstance(mro, (int, float)) and math.isfinite(float(mro)):
+        if isinstance(mro, (int, float)) and not isinstance(mro, bool) and math.isfinite(float(mro)) and float(mro) >= 0.0:
             field_collectors["mass_in_running_order_kg"].setdefault(src_id, []).append(float(mro))
 
     specs = (
