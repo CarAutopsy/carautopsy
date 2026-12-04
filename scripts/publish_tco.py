@@ -58,7 +58,7 @@ payload = {
         "currency": "EUR",
         "horizon_years": defaults.get("horizon_years_default", 5),
         "annual_km": defaults.get("annual_km_default", 15000),
-        "sources": ["AT-BMF-tax-2025-2029", "AT-OEAMTC-57a", "AT-defaults-assumptions-1.0.0"],
+        "sources": ["AT-BMF-tax-2025-2029", "AT-defaults-assumptions-1.0.0"],
         "note": "Operating + statutory costs only; excludes depreciation and financing.",
         # #209: per-result `cost_provenance` carries one of these classes per cost line.
         # No total is verified while any line is not STATUTORY on a verified pack.

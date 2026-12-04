@@ -186,9 +186,9 @@ class OwnershipCostTests(unittest.TestCase):
 
     def test_monthly_ownership_rounds_half_up(self):
         owned = dep.ownership_cost(one_year_diesel(154), years=1, acquisition_price_eur=20000,
-                                   acquisition_includes_one_off_taxes=True, resale_value_eur=19999.12)
-        self.assertEqual(owned["total_ownership_cost_eur"], 4326.50)
-        self.assertEqual(owned["monthly_ownership_cost_eur"], 360.54)
+                                   acquisition_includes_one_off_taxes=True, resale_value_eur=19999.08)
+        self.assertEqual(owned["total_ownership_cost_eur"], 4326.54)
+        self.assertEqual(owned["monthly_ownership_cost_eur"], 360.55)
 
     def test_one_off_tax_cannot_exceed_tco_total(self):
         result = {**self.result, "total_5y_eur": 0.12, "monthly_eur": 0.0, "nova_eur": 0.13,
