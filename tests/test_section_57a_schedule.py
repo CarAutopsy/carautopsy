@@ -401,3 +401,54 @@ class Codex222ThirdRoundTests(unittest.TestCase):
         v = self.vehicle()
         v["registration"]["first_registration_date"] = "2026-07-14T09:30:00+01:00"
         self.assertEqual(self.calc(v=v)["first_registration_date"], "2026-07-14")
+
+
+class Codex222FourthRoundTests(unittest.TestCase):
+    """Regressions for Codex findings 1-2 at a389251 on #222."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def with_kfg_url(self, url):
+        i = copy.deepcopy(self.i)
+        next(s for s in i["sources"] if s["id"] == "at-kfg-57a")["url"] = url
+        return i
+
+    def vehicle(self):
+        return EngineScheduleTests.vehicle(self, "bev", first="2026-07-14")
+
+    def test_other_ris_documents_refused(self):
+        base = ("https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen"
+                "&Gesetzesnummer=10011384&Paragraf=")
+        for url in (base + "57", base + "57b", base + "57a&Paragraf=58",
+                    base.replace("10011384", "10011385") + "57a",
+                    "https://www.ris.bka.gv.at/", "https://www.ris.bka.gv.at/eli/bgbl/1967/267/P57",
+                    "https://ris.bka.gv.at/eli/bgbl/1967/267/P57a/NOR40279590?x=1",
+                    "http://www.ris.bka.gv.at/eli/bgbl/1967/267/P57a/NOR40279590"):
+            i = self.with_kfg_url(url)
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "RIS law text"):
+                validate_config(self.d, i)
+            with self.subTest(url=url, via="calculate_tco"), self.assertRaisesRegex(ValueError, "RIS law text"):
+                calculate_tco(self.vehicle(), self.t, self.d, i, allow_draft=True)
+
+    def test_retained_official_url_forms_accepted(self):
+        for url in ("https://ris.bka.gv.at/eli/bgbl/1967/267/P57a/NOR40279590",
+                    "https://www.ris.bka.gv.at/eli/bgbl/1967/267/P57a",
+                    "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer="
+                    "10011384&Artikel=&Paragraf=57a&Anlage=&Uebergangsrecht="):
+            i = self.with_kfg_url(url)
+            with self.subTest(url=url):
+                validate_config(self.d, i)
+                r = calculate_tco(self.vehicle(), self.t, self.d, i, allow_draft=True)
+                self.assertEqual(r["cost_provenance"]["inspection"], "MARKET_ESTIMATE")
+
+    def test_hostname_with_invalid_characters_is_not_a_source(self):
+        for url in ("https://www.oe amtc.at/fahrzeug/begutachtung/", "https://www.oe_amtc.at/x",
+                    "https://-oeamtc.at/x", "https://oeamtc..at/x", "https://[::1]/x"):
+            i = copy.deepcopy(self.i)
+            next(s for s in i["sources"] if s["id"] == "at-oeamtc-57a")["url"] = url
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                validate_config(self.d, i)
+            with self.subTest(url=url, via="calculate_tco"), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                calculate_tco(self.vehicle(), self.t, self.d, i, allow_draft=True)

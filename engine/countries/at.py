@@ -4,7 +4,8 @@ Moved unchanged from ``scripts/tco_engine.py``; behaviour and refusal messages
 are identical. Rates live in ``country-packs/AT/taxes.yaml``.
 """
 from datetime import date
-from urllib.parse import urlsplit
+import re
+from urllib.parse import parse_qs, urlsplit
 
 from engine import provenance as prov
 
@@ -46,8 +47,36 @@ INSPECTIONS_PROVENANCE_PATHS = (
 SECTION_57A_M1_INTERVALS = (3, 2, 1)
 #: The only source a STATUTORY § 57a schedule may cite: the retained KFG text.
 SECTION_57A_SOURCE_ID = "at-kfg-57a"
-#: ...and it must point at the official RIS law text.
+#: ...and it must point at the official RIS law text of KFG 1967 § 57a, either
+#: as the NormDokument query (Gesetzesnummer 10011384, Paragraf 57a) or as the
+#: ELI printed in the retained text (/eli/bgbl/1967/267/P57a[/NOR...]).
 SECTION_57A_SOURCE_HOST = "www.ris.bka.gv.at"
+SECTION_57A_SOURCE_HOSTS = frozenset({"www.ris.bka.gv.at", "ris.bka.gv.at"})
+KFG_GESETZESNUMMER = "10011384"
+_SECTION_57A_ELI = re.compile(r"/eli/bgbl/1967/267/P57a(?:/NOR\d+)?/?")
+#: DNS hostname: dot-separated LDH labels (letters, digits, inner hyphens).
+_HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+
+
+def _is_dns_hostname(host):
+    labels = host.split(".")
+    return len(labels) >= 2 and all(_HOST_LABEL.fullmatch(label) for label in labels)
+
+
+def _is_section_57a_ris_url(url):
+    """True only for an https RIS URL that identifies KFG 1967 § 57a itself."""
+    if not isinstance(url, str):
+        return False
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or parsed.hostname not in SECTION_57A_SOURCE_HOSTS:
+        return False
+    if parsed.port is not None or parsed.username is not None or parsed.fragment:
+        return False
+    if parsed.path == "/NormDokument.wxe":
+        q = parse_qs(parsed.query, keep_blank_values=True)
+        return (q.get("Gesetzesnummer") == [KFG_GESETZESNUMMER] and q.get("Paragraf") == ["57a"]
+                and q.get("Abfrage") == ["Bundesnormen"])
+    return not parsed.query and bool(_SECTION_57A_ELI.fullmatch(parsed.path))
 
 
 def _is_declared_source(src):
@@ -60,7 +89,11 @@ def _is_declared_source(src):
     if not isinstance(url, str):
         return False
     parsed = urlsplit(url)
-    if parsed.scheme not in ("https", "http") or not parsed.hostname or "." not in parsed.hostname:
+    try:
+        host = parsed.hostname
+    except ValueError:
+        return False
+    if parsed.scheme not in ("https", "http") or not host or not _is_dns_hostname(host):
         return False
     if not (isinstance(retrieved, str) and len(retrieved) == 10):
         return False
@@ -120,8 +153,10 @@ def validate_config(d, i):
     if i["provenance"]["rules.intervals_years"].get("source_id") != SECTION_57A_SOURCE_ID:
         raise ValueError(f"Austria § 57a intervals must cite the retained KFG source {SECTION_57A_SOURCE_ID!r}")
     kfg = [src for src in i.get("sources") or [] if isinstance(src, dict) and src.get("id") == SECTION_57A_SOURCE_ID]
-    if len(kfg) != 1 or urlsplit(kfg[0].get("url") or "").hostname != SECTION_57A_SOURCE_HOST:
-        raise ValueError(f"Austria § 57a source {SECTION_57A_SOURCE_ID!r} must point at the RIS law text ({SECTION_57A_SOURCE_HOST})")
+    if len(kfg) != 1 or not _is_section_57a_ris_url(kfg[0].get("url")):
+        raise ValueError(f"Austria § 57a source {SECTION_57A_SOURCE_ID!r} must point at the RIS law text "
+                         f"of KFG 1967 § 57a ({SECTION_57A_SOURCE_HOST} NormDokument Gesetzesnummer="
+                         f"{KFG_GESETZESNUMMER}&Paragraf=57a, or ELI /eli/bgbl/1967/267/P57a)")
     if not _is_statutory_57a_m1(intervals):
         raise ValueError("Austria § 57a intervals contradict KFG § 57a Abs. 3 Z 3 (M1 requires [3, 2, 1, ...])")
     for doc, paths, label in ((d, DEFAULTS_PROVENANCE_PATHS, "defaults"),
