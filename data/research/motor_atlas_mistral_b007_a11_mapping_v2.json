@@ -1,617 +1,629 @@
 {
- "task": "MOTOR-ATLAS-MISTRAL-B007",
- "mapping_version": "2.0.0 (supersedes 1.0.0)",
- "generated_at": "2026-12-04",
- "source_dataset": {
-  "file": "motor_atlas_mistral_b007_20261204.json",
-  "records": 43
- },
- "target_schema": "A11 automotive research intake (scripts/automotive_research_intake.py)",
- "intake_gates_observed": {
-  "MAX_INPUT_BYTES": 262144,
-  "MAX_RECORDS": 100,
-  "MAX_TEXT_LENGTH": 256,
-  "note": "Limits unverändert; Rohdatensatz deterministisch kompakt serialisiert (separators ohne Whitespace), damit die Datei sicher unter MAX_INPUT_BYTES bleibt. Keine Adapter-/Parser-Aenderungen."
- },
- "licence_gate": {
-  "status": "BLOCKED_FOR_CATALOGUE",
-  "reason": "Quellenbedingungen (FCA/Stellantis Copyright) entsprechen keiner A11-Enum {synthetic, cc_by_4_0, owner_curated}; keine Lizenzklassifikation erfunden. Research-only."
- },
- "field_mapping": {
-  "verification_note_full": "Alle Werte aus offiziellen Fiat-/Abarth-/Fiat-Professional-Quellen (DE/AT). Systemleistung nur direkt dokumentiert (Fussnote/Spalte); nie per Addition von Verbrennungs- und Elektromotorleistung abgeleitet. BEV: dokumentierte Maximalleistung des Elektromotors als Systemleistung uebernommen (A11-Konvention); 30-Minuten-Nenndauerleistung separat erfasst, nie aus einer unstetigen Dauerleistung gefolgert. Batteriekapazitaeten brutto/netto wie dokumentiert; keine Umrechnung. DE-Preise: UPE ab Werk inkl. 19% MwSt.; AT: Richtpreise inkl. NoVA + 20% MwSt. + Frachtkosten (netto/brutto getrennt). Modelljahr nur bei expliziter Ausweisung; Listenstatus ist nicht der verifizierte Produktionsstatus; keine Uebertragung technischer Werte zwischen Stellantis-Marken/Modellen wegen geteilter Plattformen. UNVERIFIED / RESEARCH_ONLY; 'Kimi'-Referenz = FareGraph/nexus issue #74 (nicht CarAutopsy #74).",
-  "identity": "identity.* (make, model, generation=null wenn nicht dokumentiert, trim, powertrain_name, market, market_label, model_year nur bei expliziter Ausweisung, seats, order_code, vehicle_class NEU: passenger|commercial); Bordnetz-Spannung: '48V'-Namensbestandteile werden nicht als Spannungsbefund gelesen (B007-CONFLICT-007, UNRESOLVED)",
-  "powertrain": "powertrain.* (fuel, hybrid_system_type {ICE,MHEV,HEV,PHEV,BEV}, combustion_engine, electric_motor inkl. power_30min_kW, system_power_kW/ps nur direkt dokumentiert, battery_gross/usable/nominal getrennt, charging, transmission, drivetrain, emission_standard)",
-  "peak_power_conditional": {
-   "ICE": "system_power = dokumentierte Nennleistung; keine Elektrokomponente angenommen",
-   "MHEV": "system_power nur wenn direkt dokumentiert (z.B. Grande Panda 81 kW; 600 Hybrid 110/145); 500 Hybrid und Pandina: system_power = null (nur Verbrennernennleistung dokumentiert, B007-CORR-01); 600 Hybrid 145: Verbrennerkomponente unbekannt (B007-CORR-02, CONFLICT-002), Systemleistung 107 kW mit eigener Bindung; nie Addition",
-   "PHEV": "n/a in B007 (keine PHEV-Quellen)",
-   "BEV": "system_power = dokumentierte Elektromotor-Maximalleistung; 30-Minuten-Dauerleistung separat in electric_motor.power_30min_kW; statutory 30-min-Angaben nur wo explizit"
+  "task": "MOTOR-ATLAS-MISTRAL-B007",
+  "mapping_version": "2.0.0 (supersedes 1.0.0)",
+  "generated_at": "2026-12-04",
+  "source_dataset": {
+    "file": "motor_atlas_mistral_b007_20261204.json",
+    "records": 43
   },
-  "mass_definitions": "curb_weight_definition traegt Originalterminologie ('Leergewicht nach DIN', 'Masse minimal', 'Eigengewicht (ohne Fahrer und Gepaeck, Basismodell)', 'Masse inkl. 75 kg Fahrer'); zGM -> gross_vehicle_weight_kg; Bereiche als String erhalten",
-  "prices": "DE: UPE ab Werk inkl. 19% MwSt. je Trim (is_exact_price=true nur bei expliziter Zeilen-/Spaltenzuordnung via Versionscode; Modell-'ab'-Preise und Promotionspreise is_starting_price=true / is_exact_price=false); AT: netto/brutto getrennt (value_eur=brutto, netto im price_note), NoVA-Satz je Variante, Modellbonus/E-Mobilitaetsbonus als promotional",
-  "conflicts": "conflicts[].conflict_id referenziert Konfliktdefinitionen im Kollisionsreport; alle Referenzen loesen auf (skriptgeprueft)"
- },
- "records_index": [
-  {
-   "record_id": "fiat-500-de-hybrid-limousine",
-   "duplicate_check_key": "DE|500|None|Limousine|Hybrid 1.0 FireFly 48V",
-   "market": "DE",
-   "model": "500",
-   "trim": "Limousine",
-   "powertrain_name": "Hybrid 1.0 FireFly 48V",
-   "vehicle_class": "passenger",
-   "price_observation_count": 5,
-   "open_conflict_refs": [],
-   "review_correction_overlay": "B007-CORR-01..04 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json)"
+  "target_schema": "A11 automotive research intake (scripts/automotive_research_intake.py)",
+  "intake_gates_observed": {
+    "MAX_INPUT_BYTES": 262144,
+    "MAX_RECORDS": 100,
+    "MAX_TEXT_LENGTH": 256,
+    "note": "Limits unverändert; Rohdatensatz deterministisch kompakt serialisiert (separators ohne Whitespace), damit die Datei sicher unter MAX_INPUT_BYTES bleibt. Keine Adapter-/Parser-Aenderungen."
   },
-  {
-   "record_id": "fiat-500e-238-de-limousine",
-   "duplicate_check_key": "DE|500|None|Limousine|Elettrica 23,8 kWh",
-   "market": "DE",
-   "model": "500",
-   "trim": "Limousine",
-   "powertrain_name": "Elettrica 23,8 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 4,
-   "open_conflict_refs": []
+  "licence_gate": {
+    "status": "BLOCKED_FOR_CATALOGUE",
+    "reason": "Quellenbedingungen (FCA/Stellantis Copyright) entsprechen keiner A11-Enum {synthetic, cc_by_4_0, owner_curated}; keine Lizenzklassifikation erfunden. Research-only."
   },
-  {
-   "record_id": "fiat-500e-42-de-limousine",
-   "duplicate_check_key": "DE|500|None|Limousine|Elettrica 42 kWh",
-   "market": "DE",
-   "model": "500",
-   "trim": "Limousine",
-   "powertrain_name": "Elettrica 42 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 4,
-   "open_conflict_refs": []
+  "field_mapping": {
+    "verification_note_full": "Alle Werte aus offiziellen Fiat-/Abarth-/Fiat-Professional-Quellen (DE/AT). Systemleistung nur direkt dokumentiert (Fussnote/Spalte); nie per Addition von Verbrennungs- und Elektromotorleistung abgeleitet. BEV: dokumentierte Maximalleistung des Elektromotors als Systemleistung uebernommen (A11-Konvention); 30-Minuten-Nenndauerleistung separat erfasst, nie aus einer unstetigen Dauerleistung gefolgert. Batteriekapazitaeten brutto/netto wie dokumentiert; keine Umrechnung. DE-Preise: UPE ab Werk inkl. 19% MwSt.; AT: Richtpreise inkl. NoVA + 20% MwSt. + Frachtkosten (netto/brutto getrennt). Modelljahr nur bei expliziter Ausweisung; Listenstatus ist nicht der verifizierte Produktionsstatus; keine Uebertragung technischer Werte zwischen Stellantis-Marken/Modellen wegen geteilter Plattformen. UNVERIFIED / RESEARCH_ONLY; 'Kimi'-Referenz = FareGraph/nexus issue #74 (nicht CarAutopsy #74).",
+    "identity": "identity.* (make, model, generation=null wenn nicht dokumentiert, trim, powertrain_name, market, market_label, model_year nur bei expliziter Ausweisung, seats, order_code, vehicle_class NEU: passenger|commercial); Bordnetz-Spannung: '48V'-Namensbestandteile werden nicht als Spannungsbefund gelesen (B007-CONFLICT-007, UNRESOLVED)",
+    "powertrain": "powertrain.* (fuel, hybrid_system_type {ICE,MHEV,HEV,PHEV,BEV}, combustion_engine, electric_motor inkl. power_30min_kW, system_power_kW/ps nur direkt dokumentiert, battery_gross/usable/nominal getrennt, charging, transmission, drivetrain, emission_standard)",
+    "peak_power_conditional": {
+      "ICE": "system_power = dokumentierte Nennleistung; keine Elektrokomponente angenommen",
+      "MHEV": "system_power nur wenn direkt dokumentiert (z.B. Grande Panda 81 kW; 600 Hybrid 110/145); 500 Hybrid und Pandina: system_power = null (nur Verbrennernennleistung dokumentiert, B007-CORR-01); 600 Hybrid 145: Verbrennerkomponente unbekannt (B007-CORR-02, CONFLICT-002), Systemleistung 107 kW mit eigener Bindung; nie Addition",
+      "PHEV": "n/a in B007 (keine PHEV-Quellen)",
+      "BEV": "system_power = dokumentierte Elektromotor-Maximalleistung; 30-Minuten-Dauerleistung separat in electric_motor.power_30min_kW; statutory 30-min-Angaben nur wo explizit"
+    },
+    "mass_definitions": "curb_weight_definition traegt Originalterminologie ('Leergewicht nach DIN', 'Masse minimal', 'Eigengewicht (ohne Fahrer und Gepaeck, Basismodell)', 'Masse inkl. 75 kg Fahrer'); zGM -> gross_vehicle_weight_kg; Bereiche als String erhalten",
+    "prices": "DE: UPE ab Werk inkl. 19% MwSt. je Trim (is_exact_price=true nur bei expliziter Zeilen-/Spaltenzuordnung via Versionscode; Modell-'ab'-Preise und Promotionspreise is_starting_price=true / is_exact_price=false); AT: netto/brutto getrennt (value_eur=brutto, netto im price_note), NoVA-Satz je Variante, Modellbonus/E-Mobilitaetsbonus als promotional",
+    "conflicts": "conflicts[].conflict_id referenziert Konfliktdefinitionen im Kollisionsreport (B007-CONFLICT-001..006); alle diese Referenzen loesen auf (skriptgeprueft). B007-CONFLICT-007 ist dagegen in der Corrections-Addenda (motor_atlas_mistral_b007_review_corrections_20261204.json, B007-CORR-01-Overlay) definiert, gilt fuer die sechs CORR-01-Records und ist in records_index.open_conflict_refs verlinkt."
   },
-  {
-   "record_id": "fiat-500-de-hybrid-cabrio",
-   "duplicate_check_key": "DE|500|None|Cabrio|Hybrid 1.0 FireFly 48V",
-   "market": "DE",
-   "model": "500",
-   "trim": "Cabrio",
-   "powertrain_name": "Hybrid 1.0 FireFly 48V",
-   "vehicle_class": "passenger",
-   "price_observation_count": 5,
-   "open_conflict_refs": [],
-   "review_correction_overlay": "B007-CORR-01..04 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json)"
+  "records_index": [
+    {
+      "record_id": "fiat-500-de-hybrid-limousine",
+      "duplicate_check_key": "DE|500|None|Limousine|Hybrid 1.0 FireFly 48V",
+      "market": "DE",
+      "model": "500",
+      "trim": "Limousine",
+      "powertrain_name": "Hybrid 1.0 FireFly 48V",
+      "vehicle_class": "passenger",
+      "price_observation_count": 5,
+      "open_conflict_refs": [
+        "B007-CONFLICT-007"
+      ],
+      "review_correction_overlay": "B007-CORR-01, B007-CORR-03 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json; Konfliktdefinitionen siehe Kollisionsreport und Addenda)"
+    },
+    {
+      "record_id": "fiat-500e-238-de-limousine",
+      "duplicate_check_key": "DE|500|None|Limousine|Elettrica 23,8 kWh",
+      "market": "DE",
+      "model": "500",
+      "trim": "Limousine",
+      "powertrain_name": "Elettrica 23,8 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 4,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-500e-42-de-limousine",
+      "duplicate_check_key": "DE|500|None|Limousine|Elettrica 42 kWh",
+      "market": "DE",
+      "model": "500",
+      "trim": "Limousine",
+      "powertrain_name": "Elettrica 42 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 4,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-500-de-hybrid-cabrio",
+      "duplicate_check_key": "DE|500|None|Cabrio|Hybrid 1.0 FireFly 48V",
+      "market": "DE",
+      "model": "500",
+      "trim": "Cabrio",
+      "powertrain_name": "Hybrid 1.0 FireFly 48V",
+      "vehicle_class": "passenger",
+      "price_observation_count": 5,
+      "open_conflict_refs": [
+        "B007-CONFLICT-007"
+      ],
+      "review_correction_overlay": "B007-CORR-01, B007-CORR-03 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json; Konfliktdefinitionen siehe Kollisionsreport und Addenda)"
+    },
+    {
+      "record_id": "fiat-500e-238-de-cabrio",
+      "duplicate_check_key": "DE|500|None|Cabrio|Elettrica 23,8 kWh",
+      "market": "DE",
+      "model": "500",
+      "trim": "Cabrio",
+      "powertrain_name": "Elettrica 23,8 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 4,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-500e-42-de-cabrio",
+      "duplicate_check_key": "DE|500|None|Cabrio|Elettrica 42 kWh",
+      "market": "DE",
+      "model": "500",
+      "trim": "Cabrio",
+      "powertrain_name": "Elettrica 42 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 4,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-500-de-hybrid-3plus1",
+      "duplicate_check_key": "DE|500|None|3+1|Hybrid 1.0 FireFly 48V",
+      "market": "DE",
+      "model": "500",
+      "trim": "3+1",
+      "powertrain_name": "Hybrid 1.0 FireFly 48V",
+      "vehicle_class": "passenger",
+      "price_observation_count": 5,
+      "open_conflict_refs": [
+        "B007-CONFLICT-007"
+      ],
+      "review_correction_overlay": "B007-CORR-01, B007-CORR-03 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json; Konfliktdefinitionen siehe Kollisionsreport und Addenda)"
+    },
+    {
+      "record_id": "fiat-500e-238-de-3plus1",
+      "duplicate_check_key": "DE|500|None|3+1|Elettrica 23,8 kWh",
+      "market": "DE",
+      "model": "500",
+      "trim": "3+1",
+      "powertrain_name": "Elettrica 23,8 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 4,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-500e-42-de-3plus1",
+      "duplicate_check_key": "DE|500|None|3+1|Elettrica 42 kWh",
+      "market": "DE",
+      "model": "500",
+      "trim": "3+1",
+      "powertrain_name": "Elettrica 42 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 4,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-600-de-benzin-turbo-100",
+      "duplicate_check_key": "DE|600|None|alle Trims (POP, ICON, LA PRIMA, SPORT)|1.2 Turbo 100",
+      "market": "DE",
+      "model": "600",
+      "trim": "alle Trims (POP, ICON, LA PRIMA, SPORT)",
+      "powertrain_name": "1.2 Turbo 100",
+      "vehicle_class": "passenger",
+      "price_observation_count": 5,
+      "open_conflict_refs": [
+        "B007-CONFLICT-002"
+      ]
+    },
+    {
+      "record_id": "fiat-600-de-hybrid-110-edct",
+      "duplicate_check_key": "DE|600|None|alle Trims (POP, ICON, LA PRIMA, SPORT)|1.2 Hybrid eDCT 110",
+      "market": "DE",
+      "model": "600",
+      "trim": "alle Trims (POP, ICON, LA PRIMA, SPORT)",
+      "powertrain_name": "1.2 Hybrid eDCT 110",
+      "vehicle_class": "passenger",
+      "price_observation_count": 5,
+      "open_conflict_refs": [
+        "B007-CONFLICT-002"
+      ]
+    },
+    {
+      "record_id": "fiat-600-de-hybrid-145-edct",
+      "duplicate_check_key": "DE|600|None|alle Trims (POP, ICON, LA PRIMA, SPORT)|1.2 Hybrid eDCT 145",
+      "market": "DE",
+      "model": "600",
+      "trim": "alle Trims (POP, ICON, LA PRIMA, SPORT)",
+      "powertrain_name": "1.2 Hybrid eDCT 145",
+      "vehicle_class": "passenger",
+      "price_observation_count": 5,
+      "open_conflict_refs": [
+        "B007-CONFLICT-002"
+      ],
+      "review_correction_overlay": "B007-CORR-02 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json; Konfliktdefinitionen siehe Kollisionsreport und Addenda)"
+    },
+    {
+      "record_id": "fiat-600-de-elettrica-54",
+      "duplicate_check_key": "DE|600|None|alle Trims (POP, ICON, LA PRIMA, SPORT)|Elettrica 54 kWh",
+      "market": "DE",
+      "model": "600",
+      "trim": "alle Trims (POP, ICON, LA PRIMA, SPORT)",
+      "powertrain_name": "Elettrica 54 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 5,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-600-de-street",
+      "duplicate_check_key": "DE|600|None|STREET (limitierte Sonderedition)|1.2 Turbo 100",
+      "market": "DE",
+      "model": "600",
+      "trim": "STREET (limitierte Sonderedition)",
+      "powertrain_name": "1.2 Turbo 100",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": [
+        "B007-CONFLICT-002"
+      ]
+    },
+    {
+      "record_id": "fiat-ulysse-de-basis-l2",
+      "duplicate_check_key": "DE|Ulysse|None|Basis L2|2.2 Diesel 180 S&S (8-Stufen-Automatik)",
+      "market": "DE",
+      "model": "Ulysse",
+      "trim": "Basis L2",
+      "powertrain_name": "2.2 Diesel 180 S&S (8-Stufen-Automatik)",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-ulysse-de-basis-l3",
+      "duplicate_check_key": "DE|Ulysse|None|Basis L3|2.2 Diesel 180 S&S (8-Stufen-Automatik)",
+      "market": "DE",
+      "model": "Ulysse",
+      "trim": "Basis L3",
+      "powertrain_name": "2.2 Diesel 180 S&S (8-Stufen-Automatik)",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-ulysse-de-top-l2",
+      "duplicate_check_key": "DE|Ulysse|None|TOP L2|2.2 Diesel 180 S&S (8-Stufen-Automatik)",
+      "market": "DE",
+      "model": "Ulysse",
+      "trim": "TOP L2",
+      "powertrain_name": "2.2 Diesel 180 S&S (8-Stufen-Automatik)",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": [
+        "B007-CONFLICT-003"
+      ]
+    },
+    {
+      "record_id": "fiat-ulysse-de-top-l3",
+      "duplicate_check_key": "DE|Ulysse|None|TOP L3|2.2 Diesel 180 S&S (8-Stufen-Automatik)",
+      "market": "DE",
+      "model": "Ulysse",
+      "trim": "TOP L3",
+      "powertrain_name": "2.2 Diesel 180 S&S (8-Stufen-Automatik)",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": [
+        "B007-CONFLICT-003"
+      ]
+    },
+    {
+      "record_id": "fiat-grande-panda-at-elektro-pop",
+      "duplicate_check_key": "AT|Grande Panda|None|POP|Elektro 44 kWh LFP",
+      "market": "AT",
+      "model": "Grande Panda",
+      "trim": "POP",
+      "powertrain_name": "Elektro 44 kWh LFP",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-grande-panda-at-elektro-icon",
+      "duplicate_check_key": "AT|Grande Panda|None|ICON|Elektro 44 kWh LFP",
+      "market": "AT",
+      "model": "Grande Panda",
+      "trim": "ICON",
+      "powertrain_name": "Elektro 44 kWh LFP",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-grande-panda-at-elektro-la-prima",
+      "duplicate_check_key": "AT|Grande Panda|None|LA PRIMA|Elektro 44 kWh LFP",
+      "market": "AT",
+      "model": "Grande Panda",
+      "trim": "LA PRIMA",
+      "powertrain_name": "Elektro 44 kWh LFP",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-grande-panda-at-hybrid-pop",
+      "duplicate_check_key": "AT|Grande Panda|None|POP|Hybrid T-Gen3 48V",
+      "market": "AT",
+      "model": "Grande Panda",
+      "trim": "POP",
+      "powertrain_name": "Hybrid T-Gen3 48V",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": [
+        "B007-CONFLICT-004"
+      ]
+    },
+    {
+      "record_id": "fiat-grande-panda-at-hybrid-icon",
+      "duplicate_check_key": "AT|Grande Panda|None|ICON|Hybrid T-Gen3 48V",
+      "market": "AT",
+      "model": "Grande Panda",
+      "trim": "ICON",
+      "powertrain_name": "Hybrid T-Gen3 48V",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": [
+        "B007-CONFLICT-004"
+      ]
+    },
+    {
+      "record_id": "fiat-grande-panda-at-hybrid-la-prima",
+      "duplicate_check_key": "AT|Grande Panda|None|LA PRIMA|Hybrid T-Gen3 48V",
+      "market": "AT",
+      "model": "Grande Panda",
+      "trim": "LA PRIMA",
+      "powertrain_name": "Hybrid T-Gen3 48V",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": [
+        "B007-CONFLICT-004"
+      ]
+    },
+    {
+      "record_id": "fiat-grande-panda-at-benzin-pop",
+      "duplicate_check_key": "AT|Grande Panda|None|POP|1.2 Turbo T-Gen3",
+      "market": "AT",
+      "model": "Grande Panda",
+      "trim": "POP",
+      "powertrain_name": "1.2 Turbo T-Gen3",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-grande-panda-at-benzin-icon",
+      "duplicate_check_key": "AT|Grande Panda|None|ICON|1.2 Turbo T-Gen3",
+      "market": "AT",
+      "model": "Grande Panda",
+      "trim": "ICON",
+      "powertrain_name": "1.2 Turbo T-Gen3",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-grande-panda-at-benzin-la-prima",
+      "duplicate_check_key": "AT|Grande Panda|None|LA PRIMA|1.2 Turbo T-Gen3",
+      "market": "AT",
+      "model": "Grande Panda",
+      "trim": "LA PRIMA",
+      "powertrain_name": "1.2 Turbo T-Gen3",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-pandina-at-pop",
+      "duplicate_check_key": "AT|Pandina|None|POP|1.0 Hybrid 65 (12V RSG)",
+      "market": "AT",
+      "model": "Pandina",
+      "trim": "POP",
+      "powertrain_name": "1.0 Hybrid 65 (12V RSG)",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": [
+        "B007-CONFLICT-007"
+      ],
+      "review_correction_overlay": "B007-CORR-01 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json; Konfliktdefinitionen siehe Kollisionsreport und Addenda)"
+    },
+    {
+      "record_id": "fiat-pandina-at-icon",
+      "duplicate_check_key": "AT|Pandina|None|ICON|1.0 Hybrid 65 (12V RSG)",
+      "market": "AT",
+      "model": "Pandina",
+      "trim": "ICON",
+      "powertrain_name": "1.0 Hybrid 65 (12V RSG)",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": [
+        "B007-CONFLICT-007"
+      ],
+      "review_correction_overlay": "B007-CORR-01 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json; Konfliktdefinitionen siehe Kollisionsreport und Addenda)"
+    },
+    {
+      "record_id": "fiat-pandina-at-cross",
+      "duplicate_check_key": "AT|Pandina|None|CROSS|1.0 Hybrid 65 (12V RSG)",
+      "market": "AT",
+      "model": "Pandina",
+      "trim": "CROSS",
+      "powertrain_name": "1.0 Hybrid 65 (12V RSG)",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": [
+        "B007-CONFLICT-007"
+      ],
+      "review_correction_overlay": "B007-CORR-01 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json; Konfliktdefinitionen siehe Kollisionsreport und Addenda)"
+    },
+    {
+      "record_id": "fiat-tipo-at-tipo",
+      "duplicate_check_key": "AT|Tipo|None|Tipo|1.6 Turbodiesel 130",
+      "market": "AT",
+      "model": "Tipo",
+      "trim": "Tipo",
+      "powertrain_name": "1.6 Turbodiesel 130",
+      "vehicle_class": "passenger",
+      "price_observation_count": 1,
+      "open_conflict_refs": [],
+      "review_correction_overlay": "B007-CORR-04 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json; Konfliktdefinitionen siehe Kollisionsreport und Addenda)"
+    },
+    {
+      "record_id": "fiat-tipo-at-city",
+      "duplicate_check_key": "AT|Tipo|None|CITY|1.6 Turbodiesel 130",
+      "market": "AT",
+      "model": "Tipo",
+      "trim": "CITY",
+      "powertrain_name": "1.6 Turbodiesel 130",
+      "vehicle_class": "passenger",
+      "price_observation_count": 2,
+      "open_conflict_refs": [
+        "B007-CONFLICT-005"
+      ],
+      "review_correction_overlay": "B007-CORR-04 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json; Konfliktdefinitionen siehe Kollisionsreport und Addenda)"
+    },
+    {
+      "record_id": "abarth-600e-at-turismo",
+      "duplicate_check_key": "AT|600e|None|TURISMO|Elettrica 54 kWh",
+      "market": "AT",
+      "model": "600e",
+      "trim": "TURISMO",
+      "powertrain_name": "Elettrica 54 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 2,
+      "open_conflict_refs": [
+        "B007-CONFLICT-006"
+      ]
+    },
+    {
+      "record_id": "abarth-600e-at-competizione",
+      "duplicate_check_key": "AT|600e|None|COMPETIZIONE|Elettrica 54 kWh",
+      "market": "AT",
+      "model": "600e",
+      "trim": "COMPETIZIONE",
+      "powertrain_name": "Elettrica 54 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 2,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "abarth-500e-at-500e-hatchback",
+      "duplicate_check_key": "AT|500e|None|500e Hatchback|Elettrica 42,2 kWh",
+      "market": "AT",
+      "model": "500e",
+      "trim": "500e Hatchback",
+      "powertrain_name": "Elettrica 42,2 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 2,
+      "open_conflict_refs": [
+        "B007-CONFLICT-001"
+      ]
+    },
+    {
+      "record_id": "abarth-500e-at-500e-turismo-hatchback",
+      "duplicate_check_key": "AT|500e|None|500e TURISMO (Hatchback)|Elettrica 42,2 kWh",
+      "market": "AT",
+      "model": "500e",
+      "trim": "500e TURISMO (Hatchback)",
+      "powertrain_name": "Elettrica 42,2 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 2,
+      "open_conflict_refs": [
+        "B007-CONFLICT-001"
+      ]
+    },
+    {
+      "record_id": "abarth-500e-at-500e-cabrio",
+      "duplicate_check_key": "AT|500e|None|500e Cabrio|Elettrica 42,2 kWh",
+      "market": "AT",
+      "model": "500e",
+      "trim": "500e Cabrio",
+      "powertrain_name": "Elettrica 42,2 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 2,
+      "open_conflict_refs": [
+        "B007-CONFLICT-001"
+      ]
+    },
+    {
+      "record_id": "abarth-500e-at-500e-turismo-cabrio",
+      "duplicate_check_key": "AT|500e|None|500e TURISMO (Cabrio)|Elettrica 42,2 kWh",
+      "market": "AT",
+      "model": "500e",
+      "trim": "500e TURISMO (Cabrio)",
+      "powertrain_name": "Elettrica 42,2 kWh",
+      "vehicle_class": "passenger",
+      "price_observation_count": 2,
+      "open_conflict_refs": [
+        "B007-CONFLICT-001"
+      ]
+    },
+    {
+      "record_id": "fiat-doblo-at-edoblo",
+      "duplicate_check_key": "AT|Doblo|None|e-Doblo Kastenwagen L1|E-Antrieb 100 kW (e-Doblo)",
+      "market": "AT",
+      "model": "Doblo",
+      "trim": "e-Doblo Kastenwagen L1",
+      "powertrain_name": "E-Antrieb 100 kW (e-Doblo)",
+      "vehicle_class": "commercial",
+      "price_observation_count": 2,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-doblo-at-diesel-l1-mt",
+      "duplicate_check_key": "AT|Doblo|None|Kastenwagen L1 (6-Gang manuell)|1.5 BlueHDi 130 S&S",
+      "market": "AT",
+      "model": "Doblo",
+      "trim": "Kastenwagen L1 (6-Gang manuell)",
+      "powertrain_name": "1.5 BlueHDi 130 S&S",
+      "vehicle_class": "commercial",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-doblo-at-diesel-l1-at",
+      "duplicate_check_key": "AT|Doblo|None|Kastenwagen L1 (8-Gang Automatik)|1.5 BlueHDi 130 S&S",
+      "market": "AT",
+      "model": "Doblo",
+      "trim": "Kastenwagen L1 (8-Gang Automatik)",
+      "powertrain_name": "1.5 BlueHDi 130 S&S",
+      "vehicle_class": "commercial",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-doblo-at-diesel-l2-mt",
+      "duplicate_check_key": "AT|Doblo|None|Kastenwagen L2 (6-Gang manuell)|1.5 BlueHDi 130 S&S",
+      "market": "AT",
+      "model": "Doblo",
+      "trim": "Kastenwagen L2 (6-Gang manuell)",
+      "powertrain_name": "1.5 BlueHDi 130 S&S",
+      "vehicle_class": "commercial",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    },
+    {
+      "record_id": "fiat-doblo-at-diesel-l2-at",
+      "duplicate_check_key": "AT|Doblo|None|Kastenwagen L2 (8-Gang Automatik)|1.5 BlueHDi 130 S&S",
+      "market": "AT",
+      "model": "Doblo",
+      "trim": "Kastenwagen L2 (8-Gang Automatik)",
+      "powertrain_name": "1.5 BlueHDi 130 S&S",
+      "vehicle_class": "commercial",
+      "price_observation_count": 1,
+      "open_conflict_refs": []
+    }
+  ],
+  "blockers": [
+    {
+      "blocker_id": "B007-BLOCK-01",
+      "severity": "evidence_gap",
+      "description": "fiat.de Grande-Panda-Preisliste verweigert automatisierten Zugriff (kein Umgehungversuch). DE-Grande-Panda-Preise daher nicht erfasst; die in Sekundaermedien diskutierte 52,8-kWh-Variante ist in keinen von uns eingesetzten Quelldokumenten belegt und wurde NICHT erfasst."
+    },
+    {
+      "blocker_id": "B007-BLOCK-02",
+      "severity": "licence_gate",
+      "description": "Stellantis-/FCA-Quellenbedingungen entsprechen keiner A11-Lizenzkategorie {synthetic, cc_by_4_0, owner_curated}; Katalogkonvertierung blockiert. Keine Lizenz-Interpretation erfunden."
+    },
+    {
+      "blocker_id": "B007-BLOCK-03",
+      "severity": "provenance_binding",
+      "description": "Alle Preis-/Tech-Tabellen liegen nur als Textextraktion vor (keine visuelle Verifikation der PDF-Seiten-/Spaltenbindung). is_exact_price wird nur vergeben, wo Zeile (Bestellcode/Modellcode) und Trim-Spalte explizit im Extrakt identifizierbar sind; unbekannte Bindungen bleiben UNKNOWN."
+    },
+    {
+      "blocker_id": "B007-BLOCK-04",
+      "severity": "evidence_gap",
+      "description": "Fiat Multipla und klassischer Fiat Panda: keine amtliche/herrstellerseitige aktuelle AT/DE-Dokumentation gefunden (Pandina-Liste deckt nur Pandina MY2026 ab; Tipo-Liste deckt Tipo ab). Keine Records erstellt; Luecke dokumentiert statt gefuellt."
+    },
+    {
+      "blocker_id": "B007-BLOCK-05",
+      "severity": "evidence_gap",
+      "description": "AT-Deckung fuer Fiat 500/600 nicht eingeholt (DE-Listen liegen vor); AT-Ulysse-Liste (vogl-auto.at) identifiziert, aber nicht abgerufen. Keine Inferenz von Werten ueber Maerkte."
+    },
+    {
+      "blocker_id": "B007-BLOCK-06",
+      "title": "fiat.de-500-Hybrid-Aktionsseite nicht registriert; 14.990-EUR-Promotion UNRESOLVED_SOURCE_BINDING / NOT_AUDITABLE (B007-CORR-03)"
+    }
+  ],
+  "validation_results": {
+    "a11_intake_schema": {
+      "result": "REJECTED",
+      "rows_valid": 0,
+      "rows_total": 43,
+      "note": "Raw-Research-Struktur entspricht nicht dem A11-Record-Schema (u. a. fehlende top-level market/specifications/price-Envelopes); kein A11-Durchlauf beansprucht."
+    },
+    "a11_cli_check": {
+      "result": "ERROR",
+      "command": "python scripts/automotive_research_intake.py --json data/research/motor_atlas_mistral_b007_20261204.json --check",
+      "error": "AttributeError: 'str' object has no attribute 'get' in _provenance (scripts/automotive_research_intake.py:320, called at :509)",
+      "note": "Echter Fehler dokumentiert; kein Intake-Readiness-Claim."
+    },
+    "a26_normalizer": {
+      "result": "PARTIAL",
+      "normalized": 37,
+      "rejected": 6,
+      "rejections": [
+        "fiat-600-de-* wltp_l_100km skalare Stringformate ('5,7')",
+        "fiat-doblo-at-diesel-* curb_weight_kg Bereichsstrings"
+      ],
+      "note": "Originalbereiche und -formate bleiben im Raw-Datensatz erhalten und werden nicht als skalare A26-Messungen ausgegeben."
+    },
+    "size_gates": {
+      "dataset_bytes": 225083,
+      "max_bytes": 262144,
+      "records": 43,
+      "max_records": 100,
+      "note": "Byte- und Record-Caps eingehalten; das allein begruendet keine Intake-Readiness."
+    },
+    "artifact_label": "RAW_RESEARCH_WITH_DESCRIPTIVE_MAPPING",
+    "rights_gate": "BLOCKED_FOR_CATALOGUE (unveraendert, mapping v2)"
   },
-  {
-   "record_id": "fiat-500e-238-de-cabrio",
-   "duplicate_check_key": "DE|500|None|Cabrio|Elettrica 23,8 kWh",
-   "market": "DE",
-   "model": "500",
-   "trim": "Cabrio",
-   "powertrain_name": "Elettrica 23,8 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 4,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-500e-42-de-cabrio",
-   "duplicate_check_key": "DE|500|None|Cabrio|Elettrica 42 kWh",
-   "market": "DE",
-   "model": "500",
-   "trim": "Cabrio",
-   "powertrain_name": "Elettrica 42 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 4,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-500-de-hybrid-3plus1",
-   "duplicate_check_key": "DE|500|None|3+1|Hybrid 1.0 FireFly 48V",
-   "market": "DE",
-   "model": "500",
-   "trim": "3+1",
-   "powertrain_name": "Hybrid 1.0 FireFly 48V",
-   "vehicle_class": "passenger",
-   "price_observation_count": 5,
-   "open_conflict_refs": [],
-   "review_correction_overlay": "B007-CORR-01..04 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json)"
-  },
-  {
-   "record_id": "fiat-500e-238-de-3plus1",
-   "duplicate_check_key": "DE|500|None|3+1|Elettrica 23,8 kWh",
-   "market": "DE",
-   "model": "500",
-   "trim": "3+1",
-   "powertrain_name": "Elettrica 23,8 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 4,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-500e-42-de-3plus1",
-   "duplicate_check_key": "DE|500|None|3+1|Elettrica 42 kWh",
-   "market": "DE",
-   "model": "500",
-   "trim": "3+1",
-   "powertrain_name": "Elettrica 42 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 4,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-600-de-benzin-turbo-100",
-   "duplicate_check_key": "DE|600|None|alle Trims (POP, ICON, LA PRIMA, SPORT)|1.2 Turbo 100",
-   "market": "DE",
-   "model": "600",
-   "trim": "alle Trims (POP, ICON, LA PRIMA, SPORT)",
-   "powertrain_name": "1.2 Turbo 100",
-   "vehicle_class": "passenger",
-   "price_observation_count": 5,
-   "open_conflict_refs": [
-    "B007-CONFLICT-002"
-   ]
-  },
-  {
-   "record_id": "fiat-600-de-hybrid-110-edct",
-   "duplicate_check_key": "DE|600|None|alle Trims (POP, ICON, LA PRIMA, SPORT)|1.2 Hybrid eDCT 110",
-   "market": "DE",
-   "model": "600",
-   "trim": "alle Trims (POP, ICON, LA PRIMA, SPORT)",
-   "powertrain_name": "1.2 Hybrid eDCT 110",
-   "vehicle_class": "passenger",
-   "price_observation_count": 5,
-   "open_conflict_refs": [
-    "B007-CONFLICT-002"
-   ]
-  },
-  {
-   "record_id": "fiat-600-de-hybrid-145-edct",
-   "duplicate_check_key": "DE|600|None|alle Trims (POP, ICON, LA PRIMA, SPORT)|1.2 Hybrid eDCT 145",
-   "market": "DE",
-   "model": "600",
-   "trim": "alle Trims (POP, ICON, LA PRIMA, SPORT)",
-   "powertrain_name": "1.2 Hybrid eDCT 145",
-   "vehicle_class": "passenger",
-   "price_observation_count": 5,
-   "open_conflict_refs": [
-    "B007-CONFLICT-002"
-   ],
-   "review_correction_overlay": "B007-CORR-01..04 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json)"
-  },
-  {
-   "record_id": "fiat-600-de-elettrica-54",
-   "duplicate_check_key": "DE|600|None|alle Trims (POP, ICON, LA PRIMA, SPORT)|Elettrica 54 kWh",
-   "market": "DE",
-   "model": "600",
-   "trim": "alle Trims (POP, ICON, LA PRIMA, SPORT)",
-   "powertrain_name": "Elettrica 54 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 5,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-600-de-street",
-   "duplicate_check_key": "DE|600|None|STREET (limitierte Sonderedition)|1.2 Turbo 100",
-   "market": "DE",
-   "model": "600",
-   "trim": "STREET (limitierte Sonderedition)",
-   "powertrain_name": "1.2 Turbo 100",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": [
-    "B007-CONFLICT-002"
-   ]
-  },
-  {
-   "record_id": "fiat-ulysse-de-basis-l2",
-   "duplicate_check_key": "DE|Ulysse|None|Basis L2|2.2 Diesel 180 S&S (8-Stufen-Automatik)",
-   "market": "DE",
-   "model": "Ulysse",
-   "trim": "Basis L2",
-   "powertrain_name": "2.2 Diesel 180 S&S (8-Stufen-Automatik)",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-ulysse-de-basis-l3",
-   "duplicate_check_key": "DE|Ulysse|None|Basis L3|2.2 Diesel 180 S&S (8-Stufen-Automatik)",
-   "market": "DE",
-   "model": "Ulysse",
-   "trim": "Basis L3",
-   "powertrain_name": "2.2 Diesel 180 S&S (8-Stufen-Automatik)",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-ulysse-de-top-l2",
-   "duplicate_check_key": "DE|Ulysse|None|TOP L2|2.2 Diesel 180 S&S (8-Stufen-Automatik)",
-   "market": "DE",
-   "model": "Ulysse",
-   "trim": "TOP L2",
-   "powertrain_name": "2.2 Diesel 180 S&S (8-Stufen-Automatik)",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": [
-    "B007-CONFLICT-003"
-   ]
-  },
-  {
-   "record_id": "fiat-ulysse-de-top-l3",
-   "duplicate_check_key": "DE|Ulysse|None|TOP L3|2.2 Diesel 180 S&S (8-Stufen-Automatik)",
-   "market": "DE",
-   "model": "Ulysse",
-   "trim": "TOP L3",
-   "powertrain_name": "2.2 Diesel 180 S&S (8-Stufen-Automatik)",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": [
-    "B007-CONFLICT-003"
-   ]
-  },
-  {
-   "record_id": "fiat-grande-panda-at-elektro-pop",
-   "duplicate_check_key": "AT|Grande Panda|None|POP|Elektro 44 kWh LFP",
-   "market": "AT",
-   "model": "Grande Panda",
-   "trim": "POP",
-   "powertrain_name": "Elektro 44 kWh LFP",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-grande-panda-at-elektro-icon",
-   "duplicate_check_key": "AT|Grande Panda|None|ICON|Elektro 44 kWh LFP",
-   "market": "AT",
-   "model": "Grande Panda",
-   "trim": "ICON",
-   "powertrain_name": "Elektro 44 kWh LFP",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-grande-panda-at-elektro-la-prima",
-   "duplicate_check_key": "AT|Grande Panda|None|LA PRIMA|Elektro 44 kWh LFP",
-   "market": "AT",
-   "model": "Grande Panda",
-   "trim": "LA PRIMA",
-   "powertrain_name": "Elektro 44 kWh LFP",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-grande-panda-at-hybrid-pop",
-   "duplicate_check_key": "AT|Grande Panda|None|POP|Hybrid T-Gen3 48V",
-   "market": "AT",
-   "model": "Grande Panda",
-   "trim": "POP",
-   "powertrain_name": "Hybrid T-Gen3 48V",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": [
-    "B007-CONFLICT-004"
-   ]
-  },
-  {
-   "record_id": "fiat-grande-panda-at-hybrid-icon",
-   "duplicate_check_key": "AT|Grande Panda|None|ICON|Hybrid T-Gen3 48V",
-   "market": "AT",
-   "model": "Grande Panda",
-   "trim": "ICON",
-   "powertrain_name": "Hybrid T-Gen3 48V",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": [
-    "B007-CONFLICT-004"
-   ]
-  },
-  {
-   "record_id": "fiat-grande-panda-at-hybrid-la-prima",
-   "duplicate_check_key": "AT|Grande Panda|None|LA PRIMA|Hybrid T-Gen3 48V",
-   "market": "AT",
-   "model": "Grande Panda",
-   "trim": "LA PRIMA",
-   "powertrain_name": "Hybrid T-Gen3 48V",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": [
-    "B007-CONFLICT-004"
-   ]
-  },
-  {
-   "record_id": "fiat-grande-panda-at-benzin-pop",
-   "duplicate_check_key": "AT|Grande Panda|None|POP|1.2 Turbo T-Gen3",
-   "market": "AT",
-   "model": "Grande Panda",
-   "trim": "POP",
-   "powertrain_name": "1.2 Turbo T-Gen3",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-grande-panda-at-benzin-icon",
-   "duplicate_check_key": "AT|Grande Panda|None|ICON|1.2 Turbo T-Gen3",
-   "market": "AT",
-   "model": "Grande Panda",
-   "trim": "ICON",
-   "powertrain_name": "1.2 Turbo T-Gen3",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-grande-panda-at-benzin-la-prima",
-   "duplicate_check_key": "AT|Grande Panda|None|LA PRIMA|1.2 Turbo T-Gen3",
-   "market": "AT",
-   "model": "Grande Panda",
-   "trim": "LA PRIMA",
-   "powertrain_name": "1.2 Turbo T-Gen3",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-pandina-at-pop",
-   "duplicate_check_key": "AT|Pandina|None|POP|1.0 Hybrid 65 (12V RSG)",
-   "market": "AT",
-   "model": "Pandina",
-   "trim": "POP",
-   "powertrain_name": "1.0 Hybrid 65 (12V RSG)",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": [],
-   "review_correction_overlay": "B007-CORR-01..04 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json)"
-  },
-  {
-   "record_id": "fiat-pandina-at-icon",
-   "duplicate_check_key": "AT|Pandina|None|ICON|1.0 Hybrid 65 (12V RSG)",
-   "market": "AT",
-   "model": "Pandina",
-   "trim": "ICON",
-   "powertrain_name": "1.0 Hybrid 65 (12V RSG)",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": [],
-   "review_correction_overlay": "B007-CORR-01..04 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json)"
-  },
-  {
-   "record_id": "fiat-pandina-at-cross",
-   "duplicate_check_key": "AT|Pandina|None|CROSS|1.0 Hybrid 65 (12V RSG)",
-   "market": "AT",
-   "model": "Pandina",
-   "trim": "CROSS",
-   "powertrain_name": "1.0 Hybrid 65 (12V RSG)",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": [],
-   "review_correction_overlay": "B007-CORR-01..04 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json)"
-  },
-  {
-   "record_id": "fiat-tipo-at-tipo",
-   "duplicate_check_key": "AT|Tipo|None|Tipo|1.6 Turbodiesel 130",
-   "market": "AT",
-   "model": "Tipo",
-   "trim": "Tipo",
-   "powertrain_name": "1.6 Turbodiesel 130",
-   "vehicle_class": "passenger",
-   "price_observation_count": 1,
-   "open_conflict_refs": [],
-   "review_correction_overlay": "B007-CORR-01..04 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json)"
-  },
-  {
-   "record_id": "fiat-tipo-at-city",
-   "duplicate_check_key": "AT|Tipo|None|CITY|1.6 Turbodiesel 130",
-   "market": "AT",
-   "model": "Tipo",
-   "trim": "CITY",
-   "powertrain_name": "1.6 Turbodiesel 130",
-   "vehicle_class": "passenger",
-   "price_observation_count": 2,
-   "open_conflict_refs": [
-    "B007-CONFLICT-005"
-   ],
-   "review_correction_overlay": "B007-CORR-01..04 (siehe motor_atlas_mistral_b007_review_corrections_20261204.json)"
-  },
-  {
-   "record_id": "abarth-600e-at-turismo",
-   "duplicate_check_key": "AT|600e|None|TURISMO|Elettrica 54 kWh",
-   "market": "AT",
-   "model": "600e",
-   "trim": "TURISMO",
-   "powertrain_name": "Elettrica 54 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 2,
-   "open_conflict_refs": [
-    "B007-CONFLICT-006"
-   ]
-  },
-  {
-   "record_id": "abarth-600e-at-competizione",
-   "duplicate_check_key": "AT|600e|None|COMPETIZIONE|Elettrica 54 kWh",
-   "market": "AT",
-   "model": "600e",
-   "trim": "COMPETIZIONE",
-   "powertrain_name": "Elettrica 54 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 2,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "abarth-500e-at-500e-hatchback",
-   "duplicate_check_key": "AT|500e|None|500e Hatchback|Elettrica 42,2 kWh",
-   "market": "AT",
-   "model": "500e",
-   "trim": "500e Hatchback",
-   "powertrain_name": "Elettrica 42,2 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 2,
-   "open_conflict_refs": [
-    "B007-CONFLICT-001"
-   ]
-  },
-  {
-   "record_id": "abarth-500e-at-500e-turismo-hatchback",
-   "duplicate_check_key": "AT|500e|None|500e TURISMO (Hatchback)|Elettrica 42,2 kWh",
-   "market": "AT",
-   "model": "500e",
-   "trim": "500e TURISMO (Hatchback)",
-   "powertrain_name": "Elettrica 42,2 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 2,
-   "open_conflict_refs": [
-    "B007-CONFLICT-001"
-   ]
-  },
-  {
-   "record_id": "abarth-500e-at-500e-cabrio",
-   "duplicate_check_key": "AT|500e|None|500e Cabrio|Elettrica 42,2 kWh",
-   "market": "AT",
-   "model": "500e",
-   "trim": "500e Cabrio",
-   "powertrain_name": "Elettrica 42,2 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 2,
-   "open_conflict_refs": [
-    "B007-CONFLICT-001"
-   ]
-  },
-  {
-   "record_id": "abarth-500e-at-500e-turismo-cabrio",
-   "duplicate_check_key": "AT|500e|None|500e TURISMO (Cabrio)|Elettrica 42,2 kWh",
-   "market": "AT",
-   "model": "500e",
-   "trim": "500e TURISMO (Cabrio)",
-   "powertrain_name": "Elettrica 42,2 kWh",
-   "vehicle_class": "passenger",
-   "price_observation_count": 2,
-   "open_conflict_refs": [
-    "B007-CONFLICT-001"
-   ]
-  },
-  {
-   "record_id": "fiat-doblo-at-edoblo",
-   "duplicate_check_key": "AT|Doblo|None|e-Doblo Kastenwagen L1|E-Antrieb 100 kW (e-Doblo)",
-   "market": "AT",
-   "model": "Doblo",
-   "trim": "e-Doblo Kastenwagen L1",
-   "powertrain_name": "E-Antrieb 100 kW (e-Doblo)",
-   "vehicle_class": "commercial",
-   "price_observation_count": 2,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-doblo-at-diesel-l1-mt",
-   "duplicate_check_key": "AT|Doblo|None|Kastenwagen L1 (6-Gang manuell)|1.5 BlueHDi 130 S&S",
-   "market": "AT",
-   "model": "Doblo",
-   "trim": "Kastenwagen L1 (6-Gang manuell)",
-   "powertrain_name": "1.5 BlueHDi 130 S&S",
-   "vehicle_class": "commercial",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-doblo-at-diesel-l1-at",
-   "duplicate_check_key": "AT|Doblo|None|Kastenwagen L1 (8-Gang Automatik)|1.5 BlueHDi 130 S&S",
-   "market": "AT",
-   "model": "Doblo",
-   "trim": "Kastenwagen L1 (8-Gang Automatik)",
-   "powertrain_name": "1.5 BlueHDi 130 S&S",
-   "vehicle_class": "commercial",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-doblo-at-diesel-l2-mt",
-   "duplicate_check_key": "AT|Doblo|None|Kastenwagen L2 (6-Gang manuell)|1.5 BlueHDi 130 S&S",
-   "market": "AT",
-   "model": "Doblo",
-   "trim": "Kastenwagen L2 (6-Gang manuell)",
-   "powertrain_name": "1.5 BlueHDi 130 S&S",
-   "vehicle_class": "commercial",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
-  },
-  {
-   "record_id": "fiat-doblo-at-diesel-l2-at",
-   "duplicate_check_key": "AT|Doblo|None|Kastenwagen L2 (8-Gang Automatik)|1.5 BlueHDi 130 S&S",
-   "market": "AT",
-   "model": "Doblo",
-   "trim": "Kastenwagen L2 (8-Gang Automatik)",
-   "powertrain_name": "1.5 BlueHDi 130 S&S",
-   "vehicle_class": "commercial",
-   "price_observation_count": 1,
-   "open_conflict_refs": []
+  "distribution_gate": {
+    "redistribution": "BLOCKED_PENDING_CLEARANCE",
+    "allowed_channel": "INTERNAL_RESEARCH_QUEUE_ONLY",
+    "note": "evaluate_policy_admissibility(motor-atlas-research): processing=advisory_policy_admissible, redistribution=False ('action redistribution explicitly disallowed by dataset terms'). Der Research-JSON bleibt in der erlaubten internen Research-Queue; keine Distribution (auch keine derivative Metadaten) vor dokumentierter Clearance."
   }
- ],
- "blockers": [
-  {
-   "blocker_id": "B007-BLOCK-01",
-   "severity": "evidence_gap",
-   "description": "fiat.de Grande-Panda-Preisliste verweigert automatisierten Zugriff (kein Umgehungversuch). DE-Grande-Panda-Preise daher nicht erfasst; die in Sekundaermedien diskutierte 52,8-kWh-Variante ist in keinen von uns eingesetzten Quelldokumenten belegt und wurde NICHT erfasst."
-  },
-  {
-   "blocker_id": "B007-BLOCK-02",
-   "severity": "licence_gate",
-   "description": "Stellantis-/FCA-Quellenbedingungen entsprechen keiner A11-Lizenzkategorie {synthetic, cc_by_4_0, owner_curated}; Katalogkonvertierung blockiert. Keine Lizenz-Interpretation erfunden."
-  },
-  {
-   "blocker_id": "B007-BLOCK-03",
-   "severity": "provenance_binding",
-   "description": "Alle Preis-/Tech-Tabellen liegen nur als Textextraktion vor (keine visuelle Verifikation der PDF-Seiten-/Spaltenbindung). is_exact_price wird nur vergeben, wo Zeile (Bestellcode/Modellcode) und Trim-Spalte explizit im Extrakt identifizierbar sind; unbekannte Bindungen bleiben UNKNOWN."
-  },
-  {
-   "blocker_id": "B007-BLOCK-04",
-   "severity": "evidence_gap",
-   "description": "Fiat Multipla und klassischer Fiat Panda: keine amtliche/herrstellerseitige aktuelle AT/DE-Dokumentation gefunden (Pandina-Liste deckt nur Pandina MY2026 ab; Tipo-Liste deckt Tipo ab). Keine Records erstellt; Luecke dokumentiert statt gefuellt."
-  },
-  {
-   "blocker_id": "B007-BLOCK-05",
-   "severity": "evidence_gap",
-   "description": "AT-Deckung fuer Fiat 500/600 nicht eingeholt (DE-Listen liegen vor); AT-Ulysse-Liste (vogl-auto.at) identifiziert, aber nicht abgerufen. Keine Inferenz von Werten ueber Maerkte."
-  },
-  {
-   "blocker_id": "B007-BLOCK-06",
-   "title": "fiat.de-500-Hybrid-Aktionsseite nicht registriert; 14.990-EUR-Promotion UNRESOLVED_SOURCE_BINDING / NOT_AUDITABLE (B007-CORR-03)"
-  }
- ],
- "validation_results": {
-  "a11_intake_schema": {
-   "result": "REJECTED",
-   "rows_valid": 0,
-   "rows_total": 43,
-   "note": "Raw-Research-Struktur entspricht nicht dem A11-Record-Schema (u. a. fehlende top-level market/specifications/price-Envelopes); kein A11-Durchlauf beansprucht."
-  },
-  "a11_cli_check": {
-   "result": "ERROR",
-   "command": "python scripts/automotive_research_intake.py --json data/research/motor_atlas_mistral_b007_20261204.json --check",
-   "error": "AttributeError: 'str' object has no attribute 'get' in _provenance (scripts/automotive_research_intake.py:320, called at :509)",
-   "note": "Echter Fehler dokumentiert; kein Intake-Readiness-Claim."
-  },
-  "a26_normalizer": {
-   "result": "PARTIAL",
-   "normalized": 37,
-   "rejected": 6,
-   "rejections": [
-    "fiat-600-de-* wltp_l_100km skalare Stringformate ('5,7')",
-    "fiat-doblo-at-diesel-* curb_weight_kg Bereichsstrings"
-   ],
-   "note": "Originalbereiche und -formate bleiben im Raw-Datensatz erhalten und werden nicht als skalare A26-Messungen ausgegeben."
-  },
-  "size_gates": {
-   "dataset_bytes": 225083,
-   "max_bytes": 262144,
-   "records": 43,
-   "max_records": 100,
-   "note": "Byte- und Record-Caps eingehalten; das allein begruendet keine Intake-Readiness."
-  },
-  "artifact_label": "RAW_RESEARCH_WITH_DESCRIPTIVE_MAPPING",
-  "rights_gate": "BLOCKED_FOR_CATALOGUE (unveraendert, mapping v2)"
- },
- "distribution_gate": {
-  "redistribution": "BLOCKED_PENDING_CLEARANCE",
-  "allowed_channel": "INTERNAL_RESEARCH_QUEUE_ONLY",
-  "note": "evaluate_policy_admissibility(motor-atlas-research): processing=advisory_policy_admissible, redistribution=False ('action redistribution explicitly disallowed by dataset terms'). Der Research-JSON bleibt in der erlaubten internen Research-Queue; keine Distribution (auch keine derivative Metadaten) vor dokumentierter Clearance."
- }
 }
