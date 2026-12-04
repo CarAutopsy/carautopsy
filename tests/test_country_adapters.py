@@ -121,5 +121,38 @@ class AustriaParityTests(unittest.TestCase):
                          f"AT@{self.config.taxes['version']}")
 
 
+class AustriaMotorTaxRoundingTests(unittest.TestCase):
+    """VersStG 1953 § 6 Abs. 10: fractional kW, kg and g/km are rounded up to whole units."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.taxes = get_adapter("AT").load(ROOT).taxes
+
+    def test_ice_fractional_kw_and_co2_round_up(self):
+        v = diesel()
+        v["performance"]["combustion_engine_power_w"] = 110_400
+        v["emissions"]["co2_wltp_gpkm"] = 151.2
+        # 2026 row: (111 - 59) + (152 - 97) = 107 units x EUR 0.72.
+        self.assertEqual(at_adapter.motor_monthly(v, self.taxes), 77.04)
+
+    def test_whole_units_are_not_bumped_by_float_noise(self):
+        v = diesel()
+        for watts in (110_000, 110_001):
+            v["performance"]["combustion_engine_power_w"] = watts
+            expected = 76.32 if watts == 110_000 else 77.04
+            self.assertEqual(at_adapter.motor_monthly(v, self.taxes), expected, watts)
+
+    def test_bev_fractional_kw_and_kg_round_up(self):
+        whole, fractional = bev(), bev()
+        whole["performance"]["electric_motor_continuous_power_w"] = 81_000
+        whole["dimensions"]["own_weight_kg"] = 1801
+        fractional["performance"]["electric_motor_continuous_power_w"] = 80_100
+        fractional["dimensions"]["own_weight_kg"] = 1800.2
+        self.assertEqual(at_adapter.motor_monthly(fractional, self.taxes),
+                         at_adapter.motor_monthly(whole, self.taxes))
+        self.assertGreater(at_adapter.motor_monthly(fractional, self.taxes),
+                           at_adapter.motor_monthly(bev(), self.taxes))
+
+
 if __name__ == "__main__":
     unittest.main()

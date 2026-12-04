@@ -1,8 +1,9 @@
 """Austria (AT) country adapter: NoVA and motorbezogene Versicherungssteuer.
 
-Moved unchanged from ``scripts/tco_engine.py``; behaviour and refusal messages
-are identical. Rates live in ``country-packs/AT/taxes.yaml``.
+Moved from ``scripts/tco_engine.py``; refusal messages are identical. Motor tax
+rounds fractional kW, kg and g/km up (VersStG § 6 Abs. 10). Rates live in ``country-packs/AT/taxes.yaml``.
 """
+import math
 from datetime import date
 
 from engine import provenance as prov
@@ -12,6 +13,15 @@ from ._statutory import anniversary  # noqa: F401  (re-exported for tests)
 from .base import CountryAdapter
 
 _PREFIX = "Cannot calculate Austrian tax"
+
+
+def _round_up_units(value):
+    """VersStG 1953 § 6 Abs. 10: fractions of kg, kW and g/km are rounded up to whole units.
+
+    The value is first rounded to 9 decimals so float noise from the W -> kW
+    division (for example 110000 / 1000) cannot push a whole number up by one.
+    """
+    return float(math.ceil(round(value, 9)))
 
 
 def _required(mapping, path, label):
@@ -139,6 +149,7 @@ def motor_monthly(v, t):
         weight_kg = _required_number(v, "dimensions.own_weight_kg", "dimensions.own_weight_kg")
         if power_kw < 0 or weight_kg < 0:
             raise ValueError("BEV tax inputs must be non-negative")
+        power_kw, weight_kg = _round_up_units(power_kw), _round_up_units(weight_kg)
         power_taxable = max(float(spec["power"]["minimum_taxable_kw"]), power_kw - float(spec["power"]["deduction_kw"]))
         weight_taxable = max(float(spec["weight"]["minimum_taxable_kg"]), weight_kg - float(spec["weight"]["deduction_kg"]))
         return round(
@@ -153,6 +164,7 @@ def motor_monthly(v, t):
         power_kw = _required_number(v, "performance.combustion_engine_power_w", "performance.combustion_engine_power_w") / 1000
         co2_path = "emissions.co2_wltp_weighted_combined_gpkm" if kind == "phev" else "emissions.co2_wltp_gpkm"
         co2 = _required_number(v, co2_path, co2_path)
+        power_kw, co2 = _round_up_units(power_kw), _round_up_units(co2)
         taxable_kw = max(float(schedule["minimum_taxable_kw"]), power_kw - float(schedule["power_deduction_kw"]))
         taxable_co2 = max(float(schedule["minimum_taxable_gpkm"]), co2 - float(schedule["co2_deduction_gpkm"]))
         return round((taxable_kw + taxable_co2) * float(schedule["rate_eur"]), 2)

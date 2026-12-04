@@ -11,8 +11,10 @@
     }
   },
   "dimensions": {
-    "max_permissible_mass_kg": 1268.0,
-    "own_weight_kg": 1447.0
+    "max_permissible_mass_kg": null,
+    "own_weight_kg": null,
+    "mass_in_running_order_kg": 1268.0,
+    "test_mass_kg": 1447.0
   },
   "emissions": {
     "co2_wltp_gpkm": 139.0
@@ -27,8 +29,10 @@
     }
   },
   "gate": {
-    "findings": [],
-    "passed": true
+    "findings": [
+      "dimensions.max_permissible_mass_kg must be a finite positive number"
+    ],
+    "passed": false
   },
   "identity": {
     "generation": "",
@@ -82,7 +86,7 @@
     "market": "AT",
     "price_date": "2018-11-30",
     "price_match": {
-      "evidence_line": "Benzin 115 PS TSI 6-Gang 22.630,– 3 (4) 23.470,– 4 (5)",
+      "evidence_line": "Benzin 115 PS TSI 6-Gang 22.630,\u2013 3 (4) 23.470,\u2013 4 (5)",
       "matched_fields": [
         "consumer_model",
         "market",

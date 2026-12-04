@@ -36,7 +36,7 @@ from validate_eea_with_adapters import (
 ROW = {
     "ID": "110900", "MS": "AT", "Mh": "VOLKSWAGEN", "Mk": "VOLKSWAGEN, VW",
     "Ve": "KOMBI", "Ct": "M1", "m (kg)": "2001", "Mt": "", "Enedc (g/km)": "164",
-    "Ewltp (g/km)": "", "Ft": "DIESEL", "ep (KW)": "110", "TAN": "E1*2001/116*0220*46",
+    "Ewltp (g/km)": "", "Ft": "DIESEL", "Fm": "M", "ep (KW)": "110", "TAN": "E1*2001/116*0220*46",
     "z (Wh/km)": "",
 }
 
@@ -150,7 +150,7 @@ class AdapterIntegrationTests(unittest.TestCase):
         # never adds or changes a file.
         original = {
             "fiat.500e.hatch.42kwh.json",
-            "kia.ev3.my25.long-range-rwd.json",
+            "kia.ev3.my25.long-range-fwd.json",
             "renault.5.etech.52kwh-150.json",
             "tesla.model-3.highland.rwd-60.json",
             "tesla.model-y.juniper.rwd-60.json",
@@ -194,6 +194,7 @@ class StatutoryGateTests(unittest.TestCase):
     def test_ice_uses_non_electric_schedule(self):
         row = dict(self.bev_row)
         row["Ft"] = "DIESEL"
+        row["Fm"] = "M"
         row["Ewltp (g/km)"] = "150"
         ice = map_row(row, 2018, None)
         result = evaluate_statutory(ice, self.rules, date(2018, 1, 1))
@@ -212,6 +213,7 @@ class StatutoryGateTests(unittest.TestCase):
     def test_record_outside_all_rule_periods_is_rejected(self):
         row = dict(self.bev_row)
         row["Ft"] = "PETROL"
+        row["Fm"] = "M"
         row["Ewltp (g/km)"] = "140"
         record = map_row(row, 2021, None)
         result = evaluate_statutory(record, self.rules, date(2021, 1, 1))

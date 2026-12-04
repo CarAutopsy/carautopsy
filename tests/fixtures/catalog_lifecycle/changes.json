@@ -1,0 +1,89 @@
+[
+  {
+    "change_id": "A13-NEW-001",
+    "change_type": "new_model",
+    "effective_date": "2027-01-15",
+    "evidence": [
+      {
+        "source_id": "oem-2027-price-list",
+        "url": "https://example.invalid/oem/2027-price-list",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "variant_ids": ["kia.ev4.my27.long-range-rwd"],
+    "identity": {
+      "make": "Kia",
+      "model": "EV4",
+      "generation": "MY27",
+      "model_year_from": 2027
+    }
+  },
+  {
+    "change_id": "A13-FL-002",
+    "change_type": "facelift",
+    "effective_date": "2027-03-01",
+    "evidence": [
+      {
+        "source_id": "oem-facelift-notice",
+        "url": "https://example.invalid/oem/facelift-notice",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "variant_ids": ["tesla.model-3.highland-fl.rwd-60"],
+    "predecessor_variant_ids": ["tesla.model-3.highland.rwd-60"],
+    "facelift_phase": "Highland-FL"
+  },
+  {
+    "change_id": "A13-DIS-003",
+    "change_type": "discontinued",
+    "effective_date": "2027-06-30",
+    "evidence": [
+      {
+        "source_id": "oem-production-end",
+        "url": "https://example.invalid/oem/production-end",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "variant_ids": ["vw.tiguan.2026.tdi-150"],
+    "production_end": "2027-06-30"
+  },
+  {
+    "change_id": "A13-SPEC-004",
+    "change_type": "specification_correction",
+    "effective_date": "2027-02-01",
+    "evidence": [
+      {
+        "source_id": "oem-spec-correction",
+        "url": "https://example.invalid/oem/spec-correction",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "variant_ids": ["vw.tiguan.2026.tdi-150-rev2"],
+    "predecessor_variant_ids": ["vw.tiguan.2026.tdi-150"],
+    "fields": {"performance.power_w": 110000}
+  },
+  {
+    "change_id": "A13-PRICE-005",
+    "change_type": "price_change",
+    "effective_date": "2027-04-01",
+    "evidence": [
+      {
+        "source_id": "oem-at-price-2027",
+        "url": "https://example.invalid/oem/at-price-2027",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "variant_ids": ["tesla.model-3.highland.rwd-60"],
+    "previous_price_tier": "verified",
+    "price": {
+      "price_tier": "verified",
+      "price_value": 39990.0,
+      "currency": "EUR",
+      "vat_basis": "incl_vat",
+      "price_source_url": "https://example.invalid/oem/at-price-2027",
+      "price_source_date": "2026-11-30",
+      "price_confidence": "high",
+      "review_required": true
+    }
+  }
+]
