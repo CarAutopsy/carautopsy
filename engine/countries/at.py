@@ -48,7 +48,8 @@ DEFAULTS_PROVENANCE_PATHS = (
     "electricity.default_tariff_eur_kwh", "fuel.petrol_eur_l", "fuel.diesel_eur_l",
 )
 INSPECTIONS_PROVENANCE_PATHS = (
-    "rules.intervals_years", "defaults.average_cost_eur", "defaults.reinspection_cost_eur",
+    "rules.intervals_years", "defaults.average_cost_eur", "defaults.average_cost_min_eur",
+    "defaults.average_cost_max_eur", "defaults.reinspection_cost_eur",
 )
 
 
@@ -150,11 +151,14 @@ def validate_config(d, i):
             raise ValueError(f"Austria TCO config must be greater than zero: {path}")
     if not float(d["horizon_years_default"]).is_integer():
         raise ValueError("Austria TCO config must be a whole number of years: horizon_years_default")
-    for key in ("average_cost_eur", "reinspection_cost_eur"):
+    for key in ("average_cost_eur", "average_cost_min_eur", "average_cost_max_eur", "reinspection_cost_eur"):
         cost = (i.get("defaults") or {}).get(key)
         if (not isinstance(cost, (int, float)) or isinstance(cost, bool)
                 or not s.is_finite_number(cost) or cost < 0):
             raise ValueError(f"Invalid or missing Austria inspection config: defaults.{key}")
+    dflt = i["defaults"]
+    if not dflt["average_cost_min_eur"] <= dflt["average_cost_eur"] <= dflt["average_cost_max_eur"]:
+        raise ValueError("Austria inspection config must satisfy average_cost_min_eur <= average_cost_eur <= average_cost_max_eur")
     intervals = (i.get("rules") or {}).get("intervals_years")
     if (not isinstance(intervals, list) or not intervals
             or any(isinstance(n, bool) or not isinstance(n, int) or n <= 0 for n in intervals)):
