@@ -108,6 +108,34 @@ def _normalize_numeric_text(text: str, *, allow_grouping: bool) -> str:
     return normalized
 
 
+def _mass_text_to_float(text: str) -> float:
+    normalized = re.sub(r"[\s\u00a0]", "", text)
+    if "," in normalized and "." in normalized:
+        decimal = "," if normalized.rfind(",") > normalized.rfind(".") else "."
+        grouping = "." if decimal == "," else ","
+        integer_part, fraction = normalized.rsplit(decimal, 1)
+        if (
+            not re.fullmatch(r"\d{1,3}(?:" + re.escape(grouping) + r"\d{3})+", integer_part)
+            or not fraction.isdigit()
+        ):
+            raise ValueError("Malformed grouped mass")
+        return float(integer_part.replace(grouping, "") + "." + fraction)
+    if ("," in normalized) ^ ("." in normalized):
+        separator = "," if "," in normalized else "."
+        if re.fullmatch(r"\d{1,3}(?:" + re.escape(separator) + r"\d{3})+", normalized):
+            grouped = float(normalized.replace(separator, ""))
+            decimal = float(normalized.replace(separator, "."))
+            # "1.650" is 1650 kg; "950.125" is 950.125 kg because 950125 kg
+            # is outside the plausible M1 mass range.
+            if 100.0 <= grouped <= 10000.0:
+                return grouped
+            if 100.0 <= decimal <= 10000.0:
+                return decimal
+            return grouped
+        return float(normalized.replace(",", "."))
+    return float(normalized)
+
+
 def _parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool) -> float | None:
     if raw is None or isinstance(raw, bool):
         return None
@@ -118,9 +146,11 @@ def _parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool) -> flo
         text = _normalize_text(raw)
         if text.lower() in _NULL_TOKENS:
             return None
-        normalized = _normalize_numeric_text(text, allow_grouping=is_mass)
         try:
-            value = float(normalized)
+            if is_mass:
+                value = _mass_text_to_float(text)
+            else:
+                value = float(_normalize_numeric_text(text, allow_grouping=False))
         except ValueError as exc:
             raise AstraValidationError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):

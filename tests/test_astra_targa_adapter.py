@@ -232,6 +232,12 @@ class AstraTargaAdapterTests(unittest.TestCase):
         self.assertEqual(adapter._parse_optional_float("1 650", "leergewicht_kg", allow_zero=False), 1650.0)
         self.assertEqual(adapter._parse_optional_float("1,650.125", "leergewicht_kg", allow_zero=False), 1650.125)
         self.assertEqual(adapter._parse_optional_float("1.650,125", "leergewicht_kg", allow_zero=False), 1650.125)
+        self.assertEqual(adapter._parse_optional_float("950.125", "leergewicht_kg", allow_zero=False), 950.125)
+        self.assertEqual(adapter._parse_optional_float("950,125", "leergewicht_kg", allow_zero=False), 950.125)
+        with self.assertRaises(adapter.AstraValidationError):
+            adapter._parse_optional_float("16,50.125", "leergewicht_kg", allow_zero=False)
+        with self.assertRaises(adapter.AstraValidationError):
+            adapter._parse_optional_float("16.50,125", "leergewicht_kg", allow_zero=False)
         # A decimal comma that leaves a 1.65 kg mass is implausible for an M1 vehicle.
         with self.assertRaises(adapter.AstraValidationError):
             adapter._parse_optional_float("1,65", "leergewicht_kg", allow_zero=False)
