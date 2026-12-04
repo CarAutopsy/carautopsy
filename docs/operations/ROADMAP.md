@@ -100,7 +100,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 | Order | Workstream | GitHub issue / PR | Status | Depends on |
 |---:|---|---|---|---|
 | 1 | Austrian tax-pack verification evidence | `AT@1.2.0-draft`; #203 (#205 merged) | Critical path; TCO withheld | Owner evidence decision [OWNER_DECISION] |
-| 2 | Inspection schedule and cost provenance | #222 (#209) | Open; Codex CHANGES_REQUESTED at `8c6f52c`, repaired at `c22af19`, awaiting non-Claude re-review | Owner GO (Wave 3) |
+| 2 | Inspection schedule and cost provenance | #222 (#209) | Open, under repair: Claude repair rounds answer successive Codex CHANGES_REQUESTED reviews (first at `8c6f52c`); the €35 inspection-price label (OD-07 owner proxy vs `MARKET_ESTIMATE`) awaits an owner decision. Current head and verdicts: see #222 | Owner GO (Wave 3) |
 | 3 | Germany country adapter stack | #223 → #224 → #235 (#211, #226 G6) | Open, stacked, accepted at head; DE pack stays `draft` | #222; then retarget each to `main` |
 | 4 | Scenario registration date (D-04) | #228 (contains #223) | Open | #223; retarget to `main` |
 | 5 | Gold evidence: evidence register, Kia EV3 M1, VW Tiguan D-03 | #231, #232, #233 (#212) | Open; #232 targets `main` but its branch contains #222 and #228 commits; #233 is stacked on #228 | #228 (and #222) for #232 and #233 |
