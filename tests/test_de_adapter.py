@@ -569,10 +569,10 @@ class GermanHistoricalTaxG6(unittest.TestCase):
         # 2022-06-01: five years would run to 2027-06-01; the relief stops at 2026-01-01.
         v = legacy("ice_diesel", 1598, "2022-06-01", wltp=94)
         self.assertEqual(de.low_emission_relief(v, self.t)[2], date(2026, 1, 1))
-        # Each anniversary year is floored once after the relief is prorated and subtracted
-        # (§ 11 Abs. 5): 3 x (152 - 30) = 366, then floor(152 - 30 x 214/365) = floor(134.41) = 134
-        # for 2025-06-01 to 2026-06-01, then 152; total 652 (was 652.41 before whole-euro flooring).
-        self.assertEqual(self.period(v, "2022-06-01", "2027-06-01"), 652.0)
+        # Years 1-3: floor(152 - 30) = 122 each. Year 4 (2025-06-01 to 2026-06-01, 365 days) has
+        # 214 relieved days: floor((152 x 365 - 30 x 214) / 365) = floor(134.41) = 134
+        # (§ 11 Abs. 5; was 134.41 before rounding to whole euros). Year 5: 152.
+        self.assertEqual(self.period(v, "2022-06-01", "2027-06-01"), 3 * 122 + 134 + 152)
         self.assertEqual(self.period(v, "2026-01-01", "2027-01-01"), 152.0)
 
     def test_lit_b_part_year_relief_is_prorated_then_floored_once(self):
