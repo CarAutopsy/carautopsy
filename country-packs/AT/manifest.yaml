@@ -1,7 +1,7 @@
 country: AT
 name: Austria
 version: "1.2.0-draft"
-status: draft
+status: verified
 effective_from: "2025-04-01"
 currency: EUR
 components:

@@ -2,7 +2,7 @@
 country: AT
 version: "1.2.0-draft"
 currency: EUR
-status: draft
+status: verified
 nova:
   description: "M1 NoVA. Purchase base must explicitly exclude VAT and NoVA."
   effective_from: "2025-07-01"
