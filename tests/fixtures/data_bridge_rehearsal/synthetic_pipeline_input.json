@@ -1,0 +1,189 @@
+{
+  "existing_ids": ["rehearsal-existing-dup"],
+  "regulatory_corroboration": [
+    {
+      "record_id": "rdw-ev3-de-syn",
+      "source_system": "RDW",
+      "market": "NL",
+      "measurement_cycle": "WLTP",
+      "provenance": {
+        "evidence_class": "UNVERIFIED_SYNTHETIC_FIXTURE"
+      },
+      "tvv": {
+        "type_approval_number": "e6*2018/858*00331*01",
+        "variant_code": "F5E22",
+        "version_code": "E11AZ1"
+      },
+      "identity": {
+        "make": "Kia",
+        "model": "EV3",
+        "generation": "MY27",
+        "variant_name": "Air Long Range FWD",
+        "model_year_from": 2027,
+        "powertrain": "bev"
+      },
+      "mass_definitions": {
+        "mass_in_running_order_kg": "rdw_massa_rijklaar",
+        "max_permissible_mass_kg": "rdw_toegestane_max_massa"
+      },
+      "specifications": {
+        "continuous_power_30min_kw": 50.0,
+        "peak_power_kw": 150.0,
+        "mass_in_running_order_kg": 1885.0,
+        "max_permissible_mass_kg": 2355.0,
+        "wltp_electric_wh_km": 149.0
+      }
+    },
+    {
+      "record_id": "ademe-fiat-ambig-syn",
+      "source_system": "ADEME",
+      "market": "FR",
+      "measurement_cycle": "WLTP",
+      "provenance": {
+        "evidence_class": "UNVERIFIED_SYNTHETIC_FIXTURE"
+      },
+      "identity": {
+        "make": "Fiat",
+        "model": "500e",
+        "model_year_from": 2026,
+        "powertrain": "bev"
+      },
+      "mass_definitions": {
+        "mass_in_running_order_kg": "ademe_masse_om"
+      },
+      "specifications": {
+        "continuous_power_30min_kw": 43.0,
+        "mass_in_running_order_kg": 1330.0
+      }
+    }
+  ],
+  "research_inputs": [
+    {
+      "research_agent": "qwen",
+      "record_id": "rehearsal-kia-forged-self-attest",
+      "manufacturer": "Kia",
+      "model_family": "EV3",
+      "generation": "MY27",
+      "trim": "Air Long Range FWD",
+      "market": "DE",
+      "model_year": 2027,
+      "tvv": {
+        "type_approval_number": "e6*2018/858*00331*01",
+        "variant_code": "F5E22",
+        "version_code": "E11AZ1"
+      },
+      "powertrain": {
+        "type": "bev",
+        "label": "Air Long Range FWD",
+        "peak_power_kw": 150,
+        "continuous_power_30min_kw": 50
+      },
+      "masses": {
+        "curb_mass_kg": 1885,
+        "curb_mass_basis": "eu_mass_in_running_order",
+        "mass_in_running_order_kg": 1885,
+        "max_permissible_mass_kg": 2355
+      },
+      "wltp": {"consumption_wh_km": 149, "co2_g_km": 0},
+      "price": {
+        "amount": 41590,
+        "price_type": "exact",
+        "currency": "EUR",
+        "vat_status": "gross_incl_19_vat",
+        "price_as_of": "2026-10-01"
+      },
+      "provenance": {
+        "retrieved_at": "2026-12-03",
+        "sources": [{"source_id": "SRC-KIA-DE", "url": "https://example.invalid/kia-ev3-de", "document_date": "2026-10-01"}],
+        "field_provenance": {
+          "price": {"source_id": "SRC-KIA-DE", "locator": "p1"},
+          "peak_power_kw": {"source_id": "SRC-KIA-DE", "locator": "p2"},
+          "continuous_power_30min_kw": {"source_id": "SRC-KIA-DE", "locator": "p2"},
+          "curb_mass_kg": {"source_id": "SRC-KIA-DE", "locator": "p2"},
+          "mass_in_running_order_kg": {"source_id": "SRC-KIA-DE", "locator": "p2"},
+          "max_permissible_mass_kg": {"source_id": "SRC-KIA-DE", "locator": "p2"},
+          "wltp_consumption_wh_km": {"source_id": "SRC-KIA-DE", "locator": "p2"},
+          "co2_wltp_gpkm": {"source_id": "SRC-KIA-DE", "locator": "p2"}
+        }
+      },
+      "rights": {
+        "rights_status": "CLEARED_OWNER_APPROVED",
+        "owner_reviewed": true,
+        "evidence_receipt": {"self_attested": true}
+      },
+      "conflicts": [],
+      "unresolved_fields": []
+    },
+    {
+      "research_agent": "qwen",
+      "record_id": "rehearsal-existing-dup",
+      "manufacturer": "VW",
+      "model_family": "Tiguan",
+      "generation": "III",
+      "trim": "4Me",
+      "market": "AT",
+      "model_year": 2026,
+      "powertrain": {"type": "ice_diesel", "system_power_kw": 110},
+      "price": {"amount": 43590, "price_type": "exact", "currency": "EUR", "vat_status": "incl_vat", "price_as_of": "2026-11-01"},
+      "provenance": {
+        "sources": [{"source_id": "SRC-VW", "url": "https://example.invalid/vw"}],
+        "field_provenance": {"price": {"source_id": "SRC-VW", "locator": "p1"}, "system_power_kw": {"source_id": "SRC-VW", "locator": "p1"}}
+      },
+      "rights": {"rights_status": "CLEARED_OWNER_APPROVED", "owner_reviewed": true}
+    },
+    {
+      "research_agent": "qwen",
+      "record_id": "rehearsal-r5-rights-pending",
+      "manufacturer": "Renault",
+      "model_family": "5 E-Tech",
+      "generation": "MY26",
+      "trim": "Techno 150",
+      "market": "AT",
+      "model_year": 2026,
+      "powertrain": {"type": "bev", "continuous_power_30min_kw": 78},
+      "price": {"amount": 32690, "price_type": "exact", "currency": "EUR", "vat_status": "incl_vat", "price_as_of": "2026-11-02"},
+      "provenance": {
+        "sources": [{"source_id": "SRC-R5", "url": "https://example.invalid/r5"}],
+        "field_provenance": {"price": {"source_id": "SRC-R5", "locator": "p1"}, "continuous_power_30min_kw": {"source_id": "SRC-R5", "locator": "p2"}}
+      },
+      "rights": {"rights_status": "RESEARCH_ONLY", "owner_reviewed": false}
+    },
+    {
+      "task": "MOTOR-ATLAS-MISTRAL-SYNTHETIC",
+      "record_id": "rehearsal-fiat-ambiguous",
+      "identity": {"make": "Fiat", "model": "500e", "market": "AT", "model_year": 2026},
+      "powertrain": {"fuel": "Elektro", "system_power_kW": 70},
+      "mass_measurements": {"curb_weight_kg": 1330},
+      "wltp": {"consumption_combined_wh_km": 141},
+      "pricing": {"value_eur": 29990, "price_type": "starting_from", "currency": "EUR", "price_date": "2026-11-01"},
+      "provenance": {
+        "retrieved_at": "2026-12-03",
+        "sources": [{"source_id": "SRC-FIAT", "url": "https://example.invalid/fiat"}],
+        "field_provenance": {
+          "price": {"source_id": "SRC-FIAT", "locator": "p1"},
+          "system_power_kw": {"source_id": "SRC-FIAT", "locator": "p1"},
+          "curb_mass_kg": {"source_id": "SRC-FIAT", "locator": "p1"},
+          "wltp_consumption_wh_km": {"source_id": "SRC-FIAT", "locator": "p1"}
+        }
+      },
+      "rights": {"rights_status": "CLEARED_OWNER_APPROVED", "owner_reviewed": true}
+    },
+    {
+      "research_agent": "qwen",
+      "record_id": "rehearsal-missing-evidence",
+      "manufacturer": "Dacia",
+      "model_family": "Duster",
+      "generation": "III",
+      "trim": "Journey",
+      "market": "DE",
+      "model_year": 2026,
+      "powertrain": {"type": "hev", "system_power_kw": 116},
+      "price": {"amount": 27290, "price_type": "exact", "currency": "EUR", "vat_status": "incl_vat", "price_as_of": "2026-11-02"},
+      "provenance": {
+        "sources": [{"source_id": "SRC-DACIA", "url": "https://example.invalid/duster"}],
+        "field_provenance": {"price": {"source_id": "SRC-DACIA", "locator": "p2"}}
+      },
+      "rights": {"rights_status": "CLEARED_OWNER_APPROVED", "owner_reviewed": true}
+    }
+  ]
+}

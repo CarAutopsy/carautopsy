@@ -1,0 +1,56 @@
+[
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-SYNTHETIC",
+    "record_id": "syn-mistral-duster-de",
+    "status": "UNVERIFIED",
+    "identity": {
+      "make": "Dacia",
+      "model": "Duster",
+      "generation": "III",
+      "trim": "Journey",
+      "powertrain_name": "Hybrid 155",
+      "market": "DE",
+      "model_year": 2026
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "Full Hybrid",
+      "displacement_cm3": 1789,
+      "system_power_kW": 116,
+      "ice_power_kW": 78,
+      "electric_motor_power_kW": 36
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null
+    },
+    "wltp": {
+      "consumption_combined_l_100km": 4.7,
+      "co2_combined_g_km": 107
+    },
+    "pricing": {
+      "value_eur": 27290,
+      "price_type": "exact",
+      "currency": "EUR",
+      "vat_status": "brutto (19% MwSt, DE)",
+      "price_date": "2026-11-02"
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "retrieved_at": "2026-12-03",
+      "sources": [
+        {
+          "source_id": "DE-DUSTER-SYN",
+          "url": "https://example.invalid/duster.pdf",
+          "document_date": "2026-11-02",
+          "license_terms": "Synthetic fixture copyright test (research-only)"
+        }
+      ],
+      "field_provenance": {
+        "pricing": {"source_ids": ["DE-DUSTER-SYN"], "section": "Pricelist table p.2"}
+      }
+    },
+    "conflicts": [],
+    "missing_fields": [{"field": "mass_measurements.*", "missing_reason": "Not yet captured"}]
+  }
+]

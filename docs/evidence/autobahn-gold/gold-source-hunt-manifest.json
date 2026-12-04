@@ -1,0 +1,580 @@
+{
+  "schema_version": "1.1.0",
+  "artifact": "gold-source-hunt-handover-manifest",
+  "work_order": "CarAutopsy/carautopsy#212",
+  "retrieved_date_utc": "2026-12-03",
+  "coordination": {
+    "non_overlapping_prs": [
+      "#229",
+      "#230",
+      "#231",
+      "#232",
+      "#233"
+    ],
+    "notes": "Self-contained handover manifest referencing public URLs, exact SHA-256 digests, and field locators only; zero local private scratch paths; no catalog/variants mutations."
+  },
+  "statutory_references": [
+    {
+      "id": "at-kfg-1967-p2",
+      "jurisdiction": "AT",
+      "title": "KFG 1967 § 2 Z 31 (Eigengewicht)",
+      "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011384&Paragraf=2",
+      "retrieved_utc": "2026-12-03T18:10:00Z",
+      "sha256": "e85b3ca297261895a1196fa1f107a902e40b5d7e3bb631ab5ddbef656e954344",
+      "redistribution_policy": "OPEN_LAW_STATUTE",
+      "rule_summary": "Defines Eigengewicht (Zulassungsschein Feld G) distinct from EU mass in running order.",
+      "digest_status": "CLAIMED_UNVERIFIED"
+    },
+    {
+      "id": "at-kdv-1967-p1k",
+      "jurisdiction": "AT",
+      "title": "KDV 1967 § 1k Abs. 1 Z 1 (BGBl. II Nr. 91/2024)",
+      "url": "https://ris.bka.gv.at/eli/bgbl/1967/399/P1k/NOR40261170",
+      "retrieved_utc": "2026-12-03T18:10:00Z",
+      "sha256": "89865856889018f7324ef5d2b271a65f72d844f886be39748718ea52f5efe30d",
+      "redistribution_policy": "OPEN_LAW_STATUTE",
+      "rule_summary": "Eigengewicht = CoC tatsaechliche Masse - 75 kg; if only a mass range is published without individual actual mass, the maximum (Hoechstwert) applies, never brochure minimum.",
+      "digest_status": "CLAIMED_UNVERIFIED"
+    }
+  ],
+  "vehicles": [
+    {
+      "variant_id": "kia.ev3.my27.air-long-range-fwd",
+      "make": "Kia",
+      "model": "EV3",
+      "trim_my": "Air Long Range FWD (81.4 kWh, MY2027)",
+      "market_applicability": [
+        "AT",
+        "DE"
+      ],
+      "evidence_tier": "PRIMARY_SOURCE_UNVERIFIED + REGULATORY_CORROBORATED (NL RDW for TVV/P.2); AT Eigengewicht UNKNOWN",
+      "blocked_hosts": [],
+      "sources": [
+        {
+          "source_id": "kia-at-ev3-my27-pdf",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "retrieved_utc": "2026-12-03T15:24:24Z",
+          "document_version": "Maerz 2026 / Modelljahr 2027 (EV3MY27/2701)",
+          "effective_date": "2026-03-01",
+          "sha256": "f06b0fcd2256c27c5bf4b88421199f330f3ea96609f4c1be44d88a3619c43801",
+          "market_scope": [
+            "AT"
+          ],
+          "field_locators": {
+            "at_list_price_eur": "p.2 Air 81.4 kWh FWD = EUR 42,740 gross",
+            "continuous_power_30min_kw": "Technical table E-Motor 150kW 2WD merged column = 50 kW (68 PS)",
+            "max_permissible_mass_kg": "2,355 kg"
+          },
+          "redistribution_policy": "METADATA_AND_EXTRACTS_ONLY",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "at_brochure_mass_range_kg": "1,810-2,030 kg (unusable as own_weight_kg per KDV 1967 § 1k)"
+          }
+        },
+        {
+          "source_id": "kia-de-ev3-my27-pdf",
+          "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+          "retrieved_utc": "2026-12-03T18:13:07Z",
+          "document_version": "Modelljahr 2027, Stand: 1. Oktober 2026 (Last-Modified: Mon, 16 Nov 2026 05:33:00 GMT)",
+          "effective_date": "2026-10-01",
+          "sha256": "e5d504504071c0b9bae5b05e6036d3721c7ba7e37f3341b71d3377b83832ab36",
+          "market_scope": [
+            "DE"
+          ],
+          "field_locators": {
+            "de_list_price_eur": "p.2 ab EUR 41,590.00 gross incl. 19% VAT",
+            "wltp_consumption_wh_km": "pp.2, 13-14 Air 17-inch = 149 Wh/km (14.9 kWh/100km), 605 km max range",
+            "max_permissible_mass_kg": "p.14 Zulaessiges Gesamtgewicht = 2,355 kg"
+          },
+          "redistribution_policy": "METADATA_AND_EXTRACTS_ONLY",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "eu_mro_range_kg": "p.14 EG-Leergewicht inkl. 75 kg = 1,885-2,005 kg"
+          }
+        },
+        {
+          "source_id": "nl-rdw-m9d7-kia-ev3-f5e22",
+          "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+          "retrieved_utc": "2026-12-03T18:11:14Z",
+          "document_version": "RDW Socrata m9d7-ebf2 F5E22 query",
+          "effective_date": "2026-12-03",
+          "sha256": "43d9f79a31ec4f79e6a890f8559083c10dea3a901e9ee1e703af3030a9cf25e0",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {
+            "tvv": "e6*2018/858*00331*01 | variant=F5E22 | uitvoering=E11AZ1"
+          },
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "mass": "massa_rijklaar=1885 kg, toegestane_maximum_massa_voertuig=2355 kg"
+          }
+        },
+        {
+          "source_id": "nl-rdw-8ys7-kia-ev3-f5e22",
+          "url": "https://opendata.rdw.nl/resource/8ys7-d773.json",
+          "retrieved_utc": "2026-12-03T18:11:14Z",
+          "document_version": "RDW Socrata 8ys7-d773 F5E22 query",
+          "effective_date": "2026-12-03",
+          "sha256": "781f532a783cbc589f9252374bb62606a57d65be1d419e6b3d8930722198d1cf",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {
+            "continuous_power_30min_kw": "nominaal_continu_maximumvermogen=50.00 kW"
+          },
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "wltp_wh_km": "149-158 Wh/km"
+          }
+        }
+      ],
+      "unresolved_fields": [
+        "AT dimensions.own_weight_kg (Zulassungsschein Feld G / CoC item 13.2 actual mass per KDV 1967 § 1k)"
+      ],
+      "quarantined_fields": [
+        {
+          "field": "dimensions.own_weight_kg",
+          "reason": "AT Eigengewicht (Zulassungsschein Feld G) requires CoC actual mass - 75 kg per KDV 1967 § 1k; no CoC or Zulassungsschein source is bound in this manifest."
+        }
+      ]
+    },
+    {
+      "variant_id": "vw.tiguan.2026.tdi-150",
+      "paired_de_variant_id": "vw.tiguan.2027.tdi-150.de-trend",
+      "make": "Volkswagen",
+      "model": "Tiguan",
+      "trim_my": "AT 4Me CT1B4ZM1 (MY2026) / DE Trend CT1B4Z (MY2027)",
+      "market_applicability": [
+        "AT",
+        "DE"
+      ],
+      "evidence_tier": "PRIMARY_SOURCE_UNVERIFIED (AT derived NoVA base EUR 33,800 labelled MARKET_ESTIMATE); DE F.1 UNKNOWN",
+      "blocked_hosts": [],
+      "sources": [
+        {
+          "source_id": "vw-at-tiguan-verkaufsunterlage-pdf",
+          "url": "https://www.volkswagen.at/dam/files/d1e7c85031023e539e19bcc6ba3a7c442eafc402/4740f4c88bd128592a4a9045eff39790/f4e2c506-51ef-4083-b19e-c815be4e44d0/Tiguan_Verkaufsunterlage.pdf",
+          "retrieved_utc": "2026-12-03T15:23:22Z",
+          "document_version": "Ausgabe Dezember 2026 (YVW00000105024)",
+          "effective_date": "2026-12-01",
+          "sha256": "0d4b27e8d338e04b6344f9b5d184994abf4df5c16875f42213b6016bb3be482b",
+          "market_scope": [
+            "AT"
+          ],
+          "field_locators": {
+            "max_permissible_mass_kg": "p.22 Zulaessiges Gesamtgewicht = 2,160 kg"
+          },
+          "redistribution_policy": "METADATA_AND_EXTRACTS_ONLY",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "power_displacement": "p.26/28 110 kW, 1,968 cm3 EA288 evo, 5.3 l/100km, 139 g/km"
+          }
+        },
+        {
+          "source_id": "vw-at-tiguan-preisliste-web",
+          "url": "https://www.volkswagen.at/tiguan/tiguan/preisliste",
+          "retrieved_utc": "2026-12-03T15:26:16Z",
+          "document_version": "CT1B4ZM1 web pricelist",
+          "effective_date": "2026-12-03",
+          "sha256": "5df49f30bfe3bdcbe640c9209657b2b28c73163f010a5f6c76e78f9fecca3d23",
+          "market_scope": [
+            "AT"
+          ],
+          "field_locators": {},
+          "redistribution_policy": "METADATA_AND_EXTRACTS_ONLY",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "at_prices": "Gross EUR 43,590; Net excl. VAT incl. NoVA EUR 36,830"
+          }
+        },
+        {
+          "source_id": "vw-de-tiguan-configurator",
+          "url": "https://www.volkswagen.de/de/konfigurator.html/__app/tiguan.app",
+          "retrieved_utc": "2026-12-03T15:30:23Z",
+          "document_version": "MY2027 Trend CT1B4Z configurator",
+          "effective_date": "2026-12-03",
+          "sha256": "3dba88b87ef1c4679b5f9a9351ea77c8b9417915903b1420b337931d3aa7272b",
+          "market_scope": [
+            "DE"
+          ],
+          "field_locators": {},
+          "redistribution_policy": "METADATA_AND_EXTRACTS_ONLY",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "de_price_and_wltp": "CT1B4Z gross EUR 44,310, 5.3 l/100km, 139 g/km"
+          }
+        },
+        {
+          "source_id": "nl-rdw-m9d7-vw-tiguan-tdi",
+          "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+          "retrieved_utc": "2026-12-03T18:11:19Z",
+          "document_version": "RDW Socrata m9d7-ebf2 TIGUAN TDI query",
+          "effective_date": "2026-12-03",
+          "sha256": "01ccb4d58bc9f7502b695d6a1ff7afd02778166de9751bd1144f9c7b64040ab1",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {
+            "tvv": "e1*2018/858*00302*02..09 | variant=ACDXPAX0, cilinderinhoud=1968, GVW=2240/2260 kg"
+          },
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED"
+        },
+        {
+          "source_id": "nl-rdw-8ys7-vw-tiguan-tdi",
+          "url": "https://opendata.rdw.nl/resource/8ys7-d773.json",
+          "retrieved_utc": "2026-12-03T18:11:19Z",
+          "document_version": "RDW Socrata 8ys7-d773 TIGUAN TDI query",
+          "effective_date": "2026-12-03",
+          "sha256": "4f50e41c3cc1d6490570bc62d39e6401450073e84a731c2f8056b4392bf79f75",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {},
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "power_co2": "nettomaximumvermogen=110.00 kW, CO2=139-148 g/km, 5.3-5.6 l/100km"
+          }
+        }
+      ],
+      "unresolved_fields": [
+        "DE CT1B4Z F.1 max_permissible_mass_kg (not substituted from AT 2,160 kg)",
+        "AT raw pre-NoVA net invoice (optional upgrade of derived EUR 33,800 base)"
+      ],
+      "quarantined_fields": [
+        {
+          "field": "dimensions.own_weight_kg",
+          "reason": "AT Eigengewicht (Zulassungsschein Feld G) requires CoC actual mass - 75 kg per KDV 1967 § 1k; no CoC or Zulassungsschein source is bound in this manifest."
+        }
+      ]
+    },
+    {
+      "variant_id": "renault.5.etech.52kwh-150",
+      "make": "Renault",
+      "model": "5 E-Tech Electric",
+      "trim_my": "52 kWh / 110 kW Comfort Range (MY26)",
+      "market_applicability": [
+        "AT",
+        "DE"
+      ],
+      "evidence_tier": "PRIMARY_SOURCE_UNVERIFIED (AT/DE HTML JSON-LD/SSR) + REGULATORY_CORROBORATED (NL RDW P.2 & GVW); AT Eigengewicht UNKNOWN",
+      "blocked_hosts": [],
+      "sources": [
+        {
+          "source_id": "renault-at-versionen-preise-html",
+          "url": "https://www.renault.at/elektrofahrzeuge/r5-e-tech-electric/versionen-preise.html",
+          "retrieved_utc": "2026-12-03T15:28:00Z",
+          "document_version": "MY26 (validFrom 2026-11-02T23:00:00Z)",
+          "effective_date": "2026-11-02",
+          "sha256": "4915205332580d8db3997c2acf4d423369d54ec1a1a9474594ce58556a5e2502",
+          "market_scope": [
+            "AT"
+          ],
+          "field_locators": {},
+          "redistribution_policy": "METADATA_AND_EXTRACTS_ONLY",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "at_prices": "JSON-LD & hydrated R5E JSON: Techno 150=EUR 32,690; Iconic Five 150=EUR 34,890; Roland Garros 150=EUR 36,590"
+          }
+        },
+        {
+          "source_id": "renault-de-preise-versionen-html",
+          "url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/preise-versionen.html",
+          "retrieved_utc": "2026-12-03T15:29:00Z",
+          "document_version": "MY26 (validFrom 2026-11-02T23:00:00Z)",
+          "effective_date": "2026-11-02",
+          "sha256": "7e0df78ae0c2506bd959f16931a4fb3c89d2b2133499cbbd91b3b90628139b4d",
+          "market_scope": [
+            "DE"
+          ],
+          "field_locators": {},
+          "redistribution_policy": "METADATA_AND_EXTRACTS_ONLY",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "de_prices": "Hydrated R5E & JSON-LD: Evolution 150=EUR 29,490; Techno 150=EUR 31,490; Iconic Five 150=EUR 32,990 (priceWoVAT EUR 27,722.69); Roland-Garros 150=EUR 34,490 (priceWoVAT EUR 28,983.19)"
+          }
+        },
+        {
+          "source_id": "nl-rdw-m9d7-r5",
+          "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+          "retrieved_utc": "2026-12-03T18:11:19Z",
+          "document_version": "RDW Socrata m9d7-ebf2 R5 RBE",
+          "effective_date": "2026-12-03",
+          "sha256": "978589c7a11d7635e560ff64a8448af1bdfac68b4da915f2d2e292e54e346d73",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {
+            "tvv": "e2*2018/858*00093*07..12 | variant=RBE | uitvoering=A1CEAAG50400 (MRO=1504 kg, GVW=1920 kg)"
+          },
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED"
+        },
+        {
+          "source_id": "nl-rdw-8ys7-r5",
+          "url": "https://opendata.rdw.nl/resource/8ys7-d773.json",
+          "retrieved_utc": "2026-12-03T18:11:19Z",
+          "document_version": "RDW Socrata 8ys7-d773 R5 RBE",
+          "effective_date": "2026-12-03",
+          "sha256": "919f214a395c503306a94713675eb8de298f3ba404e38770703f57e9d32eefbf",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {
+            "continuous_power_30min_kw": "nominaal_continu_maximumvermogen=78.00 kW, WLTP 139-144 Wh/km"
+          },
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED"
+        }
+      ],
+      "unresolved_fields": [
+        "AT dimensions.own_weight_kg (Zulassungsschein Feld G / CoC item 13.2)"
+      ],
+      "quarantined_fields": [
+        {
+          "field": "dimensions.own_weight_kg",
+          "reason": "AT Eigengewicht (Zulassungsschein Feld G) requires CoC actual mass - 75 kg per KDV 1967 § 1k; no CoC or Zulassungsschein source is bound in this manifest."
+        }
+      ]
+    },
+    {
+      "variant_id": "fiat.500e.hatch.42kwh",
+      "make": "Fiat",
+      "model": "500e",
+      "trim_my": "Hatchback 42 kWh",
+      "market_applicability": [
+        "AT",
+        "DE"
+      ],
+      "evidence_tier": "REGULATORY_CORROBORATED (NL RDW + FR ADEME); AT/DE Prices & AT Eigengewicht UNKNOWN",
+      "blocked_hosts": [
+        "fiat.at",
+        "fiat.de",
+        "media.stellantis.com"
+      ],
+      "sources": [
+        {
+          "source_id": "nl-rdw-m9d7-fiat-500e",
+          "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+          "retrieved_utc": "2026-12-03T18:11:17Z",
+          "document_version": "RDW Socrata m9d7-ebf2 FIAT 500",
+          "effective_date": "2026-12-03",
+          "sha256": "b669bfbe89e2457c8e1479c3a204dd193e38f68205fdb658824f8dac1463ce1a",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {
+            "tvv": "e3*2018/858*00001*17 | variant=0AEA0000A0 | uitvoering=1E2B000C (MRO=1365 kg, GVW=1690 kg)"
+          },
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED"
+        },
+        {
+          "source_id": "nl-rdw-8ys7-fiat-500e",
+          "url": "https://opendata.rdw.nl/resource/8ys7-d773.json",
+          "retrieved_utc": "2026-12-03T18:11:17Z",
+          "document_version": "RDW Socrata 8ys7-d773 FIAT 500",
+          "effective_date": "2026-12-03",
+          "sha256": "ce7e51d2a36f6b86067679779fcb146147abab7b29e4e7d76e22abb0a4f32ff7",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {
+            "continuous_power_30min_kw": "nominaal_continu_maximumvermogen=43.00 kW, WLTP=141 Wh/km"
+          },
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED"
+        },
+        {
+          "source_id": "fr-ademe-fiat-500e",
+          "url": "https://data.ademe.fr/data-fair/api/v1/datasets/ademe-car-labelling/lines?qs=Marque%3A%22FIAT%22+AND+Mod%C3%A8le%3A%2A500%2A&size=50",
+          "retrieved_utc": "2026-12-03T18:13:52Z",
+          "document_version": "ademe-car-labelling updatedAt 2026-11-15",
+          "effective_date": "2026-11-15",
+          "sha256": "5738695be3364698420d86798ca60eb70d34afae3cca2b1a77083afae051395b",
+          "market_scope": [
+            "EU",
+            "FR"
+          ],
+          "field_locators": {},
+          "redistribution_policy": "ETALAB_LICENCE_OUVERTE_V2",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "specs": "Puissance_nominale_electrique=43 kW, Masse_OM=1365 kg, Poids_a_vide=1290 kg, Conso_elec=133.2-155.8 Wh/km"
+          }
+        }
+      ],
+      "unresolved_fields": [
+        "Dated AT & DE Fiat pricelists (blocked by HTTP 403)",
+        "AT dimensions.own_weight_kg"
+      ],
+      "quarantined_fields": [
+        {
+          "field": "dimensions.own_weight_kg",
+          "reason": "AT Eigengewicht (Zulassungsschein Feld G) requires CoC actual mass - 75 kg per KDV 1967 § 1k; no CoC or Zulassungsschein source is bound in this manifest."
+        }
+      ]
+    },
+    {
+      "variant_id": "tesla.model-3.highland.rwd-60",
+      "make": "Tesla",
+      "model": "Model 3",
+      "trim_my": "Highland RWD",
+      "market_applicability": [
+        "AT",
+        "DE"
+      ],
+      "evidence_tier": "REGULATORY_CORROBORATED (NL RDW + FR ADEME); #229 Battery Quarantine Preserved",
+      "blocked_hosts": [
+        "tesla.com"
+      ],
+      "sources": [
+        {
+          "source_id": "nl-rdw-m9d7-tesla-m3",
+          "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+          "retrieved_utc": "2026-12-03T18:11:18Z",
+          "document_version": "RDW Socrata m9d7-ebf2 TESLA MODEL 3",
+          "effective_date": "2026-12-03",
+          "sha256": "aa24babdd31488f9c0fae315aae06d79bee707021b29c1464572f64cb863ec5c",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {
+            "tvv": "e4*2007/46*1293*54..56 | variant=HB6MN | uitvoering=FB6S5T1W (MRO=1847 kg, GVW=2189 kg)"
+          },
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED"
+        },
+        {
+          "source_id": "nl-rdw-8ys7-tesla-m3",
+          "url": "https://opendata.rdw.nl/resource/8ys7-d773.json",
+          "retrieved_utc": "2026-12-03T18:11:18Z",
+          "document_version": "RDW Socrata 8ys7-d773 TESLA MODEL 3",
+          "effective_date": "2026-12-03",
+          "sha256": "3e4c8271b873b1a4ef8edae3b6e64e887764815062aa35683bce69c76a5f6127",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {
+            "continuous_power_30min_kw": "nominaal_continu_maximumvermogen=88.00 kW, WLTP=122-130 Wh/km"
+          },
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED"
+        },
+        {
+          "source_id": "fr-ademe-tesla-m3",
+          "url": "https://data.ademe.fr/data-fair/api/v1/datasets/ademe-car-labelling",
+          "retrieved_utc": "2026-12-03T18:13:53Z",
+          "document_version": "ademe-car-labelling updatedAt 2026-11-15",
+          "effective_date": "2026-11-15",
+          "sha256": "7206a397c2e6c502f266e3e2a99a11a4d4774a1e79cc05329fb3b98c76231229",
+          "market_scope": [
+            "EU",
+            "FR"
+          ],
+          "field_locators": {},
+          "redistribution_policy": "ETALAB_LICENCE_OUVERTE_V2",
+          "digest_status": "CLAIMED_UNVERIFIED",
+          "context_locators": {
+            "specs": "MODEL 3 (88Kw) Puissance_nominale_electrique=88 kW"
+          }
+        }
+      ],
+      "unresolved_fields": [
+        "energy.battery_usable_wh (quarantined per #229)",
+        "Dated AT & DE Tesla prices (tesla.com HTTP 403)",
+        "AT dimensions.own_weight_kg"
+      ],
+      "quarantined_fields": [
+        {
+          "field": "dimensions.own_weight_kg",
+          "reason": "AT Eigengewicht (Zulassungsschein Feld G) requires CoC actual mass - 75 kg per KDV 1967 § 1k; no CoC or Zulassungsschein source is bound in this manifest."
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "reason": "Tesla usable battery capacity quarantined (#229); no primary source binds it."
+        }
+      ]
+    },
+    {
+      "variant_id": "tesla.model-y.juniper.rwd-60",
+      "make": "Tesla",
+      "model": "Model Y",
+      "trim_my": "Juniper RWD",
+      "market_applicability": [
+        "AT",
+        "DE"
+      ],
+      "evidence_tier": "REGULATORY_CORROBORATED (NL RDW); Battery Wh & AT/DE Prices UNKNOWN",
+      "blocked_hosts": [
+        "tesla.com"
+      ],
+      "sources": [
+        {
+          "source_id": "nl-rdw-m9d7-tesla-my",
+          "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+          "retrieved_utc": "2026-12-03T18:11:19Z",
+          "document_version": "RDW Socrata m9d7-ebf2 TESLA MODEL Y",
+          "effective_date": "2026-12-03",
+          "sha256": "4dd8f7600098f09d3262c72e1448545eef7ccf1f57663f5b4d8a517b663f2079",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {
+            "tvv": "e4*2007/46*1293*55..57 | variant=YB6MN | uitvoering=HB5S5T3X (MRO=1981 kg, GVW=2416 kg)"
+          },
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED"
+        },
+        {
+          "source_id": "nl-rdw-8ys7-tesla-my",
+          "url": "https://opendata.rdw.nl/resource/8ys7-d773.json",
+          "retrieved_utc": "2026-12-03T18:11:19Z",
+          "document_version": "RDW Socrata 8ys7-d773 TESLA MODEL Y",
+          "effective_date": "2026-12-03",
+          "sha256": "95d900729f9eeefb52e8526b017e0f71fa79420c6ff89612c461e3ad87a065c0",
+          "market_scope": [
+            "EU",
+            "NL"
+          ],
+          "field_locators": {
+            "continuous_power_30min_kw": "nominaal_continu_maximumvermogen=114.00 kW, WLTP=131 Wh/km"
+          },
+          "redistribution_policy": "CC0_PUBLIC_DOMAIN",
+          "digest_status": "CLAIMED_UNVERIFIED"
+        }
+      ],
+      "unresolved_fields": [
+        "energy.battery_usable_wh",
+        "Dated AT & DE Tesla prices (tesla.com HTTP 403)",
+        "AT dimensions.own_weight_kg"
+      ],
+      "quarantined_fields": [
+        {
+          "field": "dimensions.own_weight_kg",
+          "reason": "AT Eigengewicht (Zulassungsschein Feld G) requires CoC actual mass - 75 kg per KDV 1967 § 1k; no CoC or Zulassungsschein source is bound in this manifest."
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "reason": "Tesla usable battery capacity quarantined (#229); no primary source binds it."
+        }
+      ]
+    }
+  ],
+  "digest_policy": "sha256 values are digests recorded by the retrieving agent. Raw documents are not committed (METADATA_AND_EXTRACTS_ONLY), so the validator can only check digest format. Every digest is CLAIMED_UNVERIFIED unless artifact_path names a committed file that re-hashes to the same value (ARTIFACT_VERIFIED)."
+}

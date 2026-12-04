@@ -1,0 +1,36 @@
+{
+  "id": "ademe-car-labelling",
+  "title": "ADEME Car Labelling",
+  "dataset_version": "2026.11.15-fixture",
+  "updatedAt": "2026-11-15T00:00:32Z",
+  "dataUpdatedAt": "2026-11-15T00:00:00Z",
+  "observation_date": "2026-11-15",
+  "license": {
+    "title": "Licence Ouverte / Open Licence",
+    "href": "https://www.etalab.gouv.fr/licence-ouverte-open-licence"
+  },
+  "schema": [
+    {"key": "Marque"},
+    {"key": "Modèle"},
+    {"key": "Libellé_modèle"},
+    {"key": "Description_Commerciale"},
+    {"key": "Energie"},
+    {"key": "Carrosserie"},
+    {"key": "Cylindrée"},
+    {"key": "Puissance_maximale"},
+    {"key": "Puissance_nominale_électrique"},
+    {"key": "Masse_OM_Min"},
+    {"key": "Masse_OM_Max"},
+    {"key": "Poids_à_vide"},
+    {"key": "Type_de_boite"},
+    {"key": "Nombre_rapports"},
+    {"key": "Conso_elec_Min"},
+    {"key": "Conso_elec_Max"},
+    {"key": "Autonomie_elec_Min"},
+    {"key": "Autonomie_elec_Max"},
+    {"key": "Conso_vitesse_mixte_Min"},
+    {"key": "Conso_vitesse_mixte_Max"},
+    {"key": "CO2_vitesse_mixte_Min"},
+    {"key": "CO2_vitesse_mixte_Max"}
+  ]
+}
