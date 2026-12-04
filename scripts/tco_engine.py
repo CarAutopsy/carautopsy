@@ -137,9 +137,9 @@ def assert_tax_pack_publishable(taxes, country=DEFAULT_COUNTRY):
 
 
 def _parse_ownership_start(value):
-    if value is None:
-        return None
-    if isinstance(value, date) and not isinstance(value, datetime):
+    if isinstance(value, datetime):
+        raise ValueError(f"Cannot calculate TCO: ownership_start must be a date, not a datetime ({value!r})")
+    if value is None or isinstance(value, date):
         return value
     parsed = _statutory.parse_iso_date(value)
     if parsed is not None:
@@ -187,6 +187,9 @@ def calculate_tco(
     if t.get("status") == "draft" and not allow_draft:
         raise ValueError(f"{adapter.name} tax pack is draft; TCO publication is disabled pending legal verification")
     calc_v, observed_iso, scenario_iso = _with_scenario_registration_date(v, scenario_registration_date)
+    # Same gate as load(): a direct call may not emit provenance labels for
+    # entries the validator would refuse (#222 Codex finding 2).
+    adapter.validate_config(d, i)
     identity = calc_v.get("identity") or {}
     pt = identity.get("powertrain")
     if not pt:
@@ -240,6 +243,10 @@ def calculate_tco(
                                    prov.class_of(i, "defaults.average_cost_eur")),
     }
     total = n + mt + energy + maint + insurance + tyres + inspection
+    for label, value in (("nova", n), ("motor_tax", mt), ("energy", energy), ("maintenance", maint),
+                         ("insurance", insurance), ("tyres", tyres), ("inspection", inspection), ("total", total)):
+        if not math.isfinite(value):
+            raise ValueError(f"Cannot calculate TCO: {label} cost is not finite")
     offers = calc_v.get("offers") or []
     # Only an independently evidenced registration date implies an observed production year.
     production_year = int(observed_iso[:4]) if observed_iso else None
