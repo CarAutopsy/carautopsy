@@ -16,7 +16,7 @@
 
 [COMMIT] Added independent /estimate route, manual integer-cent cost model and ten Node regression tests. No catalog, pack, publication, provider, workflow or restricted NEXUS content changes. User assumptions explicit; no verified claims.
 
-[TEST_OBSERVED] Node v22.16.0, isolated assistant container, byte-identical arithmetic/test blobs e5068b05bacc6aaf8404a816742f4273110f56b4 and 537af50f0397b11f5e127a473b21620b767e46b7 checked using git hash-object. node --test tests/ownership.test.mjs: 10 pass, 0 fail/skipped/cancelled. No Python execution, local owner workstation commands or VM access.
+[TEST_OBSERVED] (WITHDRAWN, see dated correction below) Original entry claimed a Node v22.16.0 run in an isolated assistant container, git hash-object checks, and "10 pass".
 
 ## Remaining
 Independent review of exact PR head, owner VM Node tests, web build/lint/typecheck and browser smoke. No full web verification claimed. Owner acceptance and merge. FD-02 statutory evidence verification and FD-03 existing explorer reconciliation tracked in #200. Do not revive parked #37/#114, enable retrieval, change official artifact/pack status or deploy automatically.
@@ -24,3 +24,7 @@ Independent review of exact PR head, owner VM Node tests, web build/lint/typeche
 ## Reference
 docs/operations/FIRST_DRIVE_MANUAL_ESTIMATOR.md
 https://github.com/CarAutopsy/carautopsy/issues/200
+
+## Correction 2026-12-04 (Claude)
+
+The `[TEST_OBSERVED]` entry in "Scope and evidence" above was withdrawn as unsubstantiated (PR #201 comment 7357618265); it is retained only as history and is not evidence. Observed on 2026-12-04 on a local Windows workstation, Node v26.14.0, from `apps/web` at the PR head: `node --test tests/ownership.test.mjs` gave 10 pass, 0 fail, 0 cancelled, 0 skipped. Lint, typecheck, build and browser checks were not run (no `node_modules`).

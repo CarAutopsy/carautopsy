@@ -20,11 +20,13 @@ Net nominal cost = all-in purchase - net resale + annual running costs * years +
 
 ## Evidence
 
-[TEST_OBSERVED] Isolated ChatGPT container, Node v22.16.0, `node --test tests/ownership.test.mjs` from a temporary directory containing byte-identical copies of the arithmetic and test files. Git blob hashes checked against the GitHub candidate:
-- apps/web/src/app/estimate/ownership.mjs: e5068b05bacc6aaf8404a816742f4273110f56b4
-- apps/web/tests/ownership.test.mjs: 537af50f0397b11f5e127a473b21620b767e46b7
+[WITHDRAWN] An earlier revision of this section claimed a ChatGPT-container Node test run and git blob-hash verification. Those claims were withdrawn as unsubstantiated (PR #201 correction comment 7357618265) and are not evidence.
 
-10 passed, 0 failed/skipped/cancelled. This is arithmetic-only evidence; no React/Next build, browser, full web lint/typecheck or owner VM check executed by ChatGPT.
+[TEST_OBSERVED] 2026-12-04, Claude, local Windows workstation, Node v26.14.0, from `apps/web` at the PR head: `node --test tests/ownership.test.mjs` reported 10 passed, 0 failed, 0 cancelled, 0 skipped. `git hash-object` of `src/app/estimate/ownership.mjs` is e5068b05bacc6aaf8404a816742f4273110f56b4 and of `tests/ownership.test.mjs` is 537af50f0397b11f5e127a473b21620b767e46b7 (observed, not compared with any earlier claim). This is arithmetic-only evidence.
+
+[STATIC_READ] `apps/web/tsconfig.json` sets `allowJs: true`, so the `.mjs` import in `page.tsx` is expected to type-resolve.
+
+Not run: `npm run lint`, `npm run typecheck`, `npm run build` (no `node_modules` installed in the checkout) and any browser check.
 
 ## Independent review and next gates
 
