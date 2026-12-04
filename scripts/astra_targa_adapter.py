@@ -91,13 +91,10 @@ def _slug(value: str) -> str:
     return cleaned or "unknown"
 
 
-def _normalize_numeric_text(text: str, *, allow_grouping: bool) -> str:
+def _normalize_numeric_text(text: str, *, reject_ambiguous_grouping: bool) -> str:
     normalized = re.sub(r"[\s\u00a0]", "", text)
-    # A grouped thousands number such as "1,650" or "1.650" is 1650, not 1.65.
-    # Grouping is only meaningful for mass-like fields; a fuel value "5,125"
-    # is a decimal comma.
-    if allow_grouping and re.fullmatch(r"\d{1,3}(?:([.,])\d{3})(?:\1\d{3})*", normalized):
-        return normalized.replace(",", "").replace(".", "")
+    if reject_ambiguous_grouping and re.fullmatch(r"\+?\d{1,3}([.,])\d{3}(?:\1\d{3})*", normalized):
+        raise ValueError("Ambiguous power separator")
     if "," in normalized and "." in normalized:
         # The rightmost separator is the decimal separator; the other is grouping.
         if normalized.rfind(",") > normalized.rfind("."):
@@ -162,7 +159,7 @@ def _parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool) -> flo
             if is_mass:
                 value = _mass_text_to_float(text)
             else:
-                value = float(_normalize_numeric_text(text, allow_grouping=False))
+                value = float(_normalize_numeric_text(text, reject_ambiguous_grouping=field_name.endswith("_kw")))
         except ValueError as exc:
             raise AstraValidationError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):

@@ -250,31 +250,72 @@ class AstraTargaAdapterTests(unittest.TestCase):
             adapter._parse_optional_float("0,9", "gesamtgewicht_kg", allow_zero=False)
 
     def test_non_ch_candidate_never_receives_swiss_mass(self) -> None:
-        astra_records = adapter.parse_astra_targa_file(FIXTURES / "sample_targa.csv")["records"]
-        at_candidate = {
-            "variant_id": "eea-2868174-skoda-octavia",
-            "market": "AT",
-            "identity": {
-                "make": "Skoda",
-                "model": "Octavia",
-                "generation": "IV",
-                "variant_name": "Combi 2.0 TDI",
-                "model_year_from": 2025,
-                "powertrain": "ice_diesel",
-                "type_approval_code": "1SK501",
+        astra = adapter.normalize_astra_row(
+            {
+                "type_approval_code": "1VB123",
+                "make": "VW",
+                "model": "Golf",
+                "treibstoff": "Benzin",
+                "leergewicht_kg": 1420,
+                "gesamtgewicht_kg": 1900,
+                "leistung_kw": 110,
+                "co2": 130,
             },
-            "dimensions": {"mass_in_running_order_kg": None},
-            "performance": {"combustion_engine_power_w": 110000},
-            "emissions": {"co2_wltp_gpkm": 118.0},
-            "provenance": {"confidence": "low", "sources": [{"source_id": "eea-co2-mrv"}]},
+            payload_sha256="fixture",
+        )
+        candidate = {
+            "identity": {
+                "make": "VW",
+                "model": "Golf",
+                "powertrain": "ice_petrol",
+                "type_approval_code": "1VB123",
+            },
+            "dimensions": {"own_weight_kg": None},
+            "performance": {"power_w": 110000},
+            "emissions": {"co2_wltp_gpkm": 130},
         }
-        result = adapter.enrich_eea_candidates_with_astra([at_candidate], astra_records)
-        self.assertEqual(result["stats"]["matched"], 1)
-        enriched = result["records"][0]
-        self.assertEqual(enriched["market"], "AT")
-        self.assertIsNone(enriched["dimensions"]["mass_in_running_order_kg"])
-        self.assertEqual(enriched["extensions"]["astra_ch_weights"]["ch_leergewicht_kg"], 1499.0)
-        self.assertTrue(enriched["extensions"]["astra_ch_weights"]["swiss_statutory_only"])
+        for market in ("AT", "DE", "EU"):
+            with self.subTest(market=market):
+                result = adapter.enrich_eea_candidates_with_astra([{**candidate, "market": market}], [astra])
+                self.assertEqual(result["stats"]["matched"], 1)
+                enriched = result["records"][0]
+                self.assertEqual(enriched["dimensions"], candidate["dimensions"])
+                weights = enriched["extensions"]["astra_ch_weights"]
+                self.assertEqual(weights["ch_leergewicht_kg"], 1420.0)
+                self.assertEqual(weights["ch_gesamtgewicht_kg"], 1900.0)
+                self.assertTrue(weights["swiss_statutory_only"])
+
+    def test_grouped_mass_rows_preserve_kilograms(self) -> None:
+        for separator in (",", "."):
+            with self.subTest(separator=separator):
+                record = adapter.normalize_astra_row(
+                    {
+                        "type_approval_code": "1VB123",
+                        "make": "VW",
+                        "model": "Golf",
+                        "treibstoff": "Benzin",
+                        "leergewicht_kg": f"1{separator}650",
+                        "gesamtgewicht_kg": f"2{separator}100",
+                    },
+                    payload_sha256="fixture",
+                )
+                weights = record["extensions"]["astra_ch_weights"]
+                self.assertEqual(weights["ch_leergewicht_kg"], 1650.0)
+                self.assertEqual(weights["ch_gesamtgewicht_kg"], 2100.0)
+                self.assertEqual(record["dimensions"]["mass_in_running_order_kg"], 1650.0)
+
+    def test_ambiguous_power_strings_are_rejected(self) -> None:
+        row = {
+            "type_approval_code": "1VB123",
+            "make": "VW",
+            "model": "Golf",
+            "treibstoff": "Benzin",
+        }
+        for field in ("power_kw", "combustion_power_kw", "continuous_power_kw"):
+            for value in ("1,650", "1.650"):
+                with self.subTest(field=field, value=value):
+                    with self.assertRaisesRegex(adapter.AstraValidationError, field):
+                        adapter.normalize_astra_row({**row, field: value}, payload_sha256="fixture")
 
     def test_ch_candidate_mass_above_existing_maximum_is_quarantined(self) -> None:
         astra = adapter.normalize_astra_row(
