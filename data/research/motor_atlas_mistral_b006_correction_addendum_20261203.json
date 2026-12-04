@@ -65,7 +65,7 @@
         "field_path": "powertrain.electric_motor.continuous_power_30min_* (Konfliktobjekt, Raw-Werte unveraendert)",
         "new_conflict": {
           "conflict_id": "B006-CONFLICT-FRONTERA-30MIN-CONVERSION",
-          "description": "Dokument-interne Umrechnungs-Diskrepanz: Original-Wortlaut '30-Minuten-Leistung in kW (PS): 53 (77)' fuer beide Frontera-Electric-Varianten; 53 kW entsprechen arithmetisch ca. 72,06 PS (1 PS = 0,7355 kW), die dokumentierten 77 PS entsprechen ca. 56,66 kW. Beide dokumentierten Werte werden UNVERAENDERT uebernommen; keine stille Korrektur der Herstellerangabe.",
+          "description": "Dokument-interne Umrechnungs-Diskrepanz: Original-Wortlaut '30-Minuten-Leistung in kW (PS): 53 (77)' fuer beide Frontera-Electric-Varianten; 53 kW entsprechen arithmetisch ca. 72,06 PS (1 PS = 0,7355 kW), die dokumentierten 77 PS entsprechen ca. 56,63 kW. Beide dokumentierten Werte werden UNVERAENDERT uebernommen; keine stille Korrektur der Herstellerangabe.",
           "values_in_conflict": [
             "Dokument: 30-Minuten-Leistung 53 kW",
             "Dokument: 30-Minuten-Leistung 77 PS",
@@ -188,7 +188,7 @@
           {
             "blocker_id": "B006-BLOCK-02",
             "kind": "input_size_gate",
-            "detail": "Raw-Dataset 380.590 Bytes > MAX_INPUT_BYTES 256 KiB (scripts/automotive_research_intake.py:32) -> AUTOMOTIVE_RESEARCH_INTAKE_BLOCKED: INPUT_SIZE_OUT_OF_BOUNDS."
+            "detail": "Raw-Dataset 380.597 Bytes > MAX_INPUT_BYTES 256 KiB (scripts/automotive_research_intake.py:32) -> AUTOMOTIVE_RESEARCH_INTAKE_BLOCKED: INPUT_SIZE_OUT_OF_BOUNDS."
           },
           {
             "blocker_id": "B006-BLOCK-03",
@@ -212,19 +212,89 @@
       "correction": {
         "action": "conflict_reference_check",
         "checked": [
-          "mapping_v2 collision groups B006-COLL-01/02/03/04",
-          "conflict objects in Raw-Dataset (B006-CONFLICT-*)",
+          "mapping_v2 collision groups B006-COLL-01 bis B006-COLL-13",
+          "conflict objects attached to Raw records and addendum conflict overlays",
           "addendum record_id references"
         ],
-        "result": "Siehe check_results.conflict_reference_check in mapping v2 (programmatisch geprueft 2026-12-03)."
+        "result": "Siehe validation_results.conflict_reference_check in mapping v2."
       },
       "status": "APPLIED_IN_MAPPING_V2"
+    },
+    {
+      "correction_id": "B006-CORR-08",
+      "finding_ref": "Qwen F1 (Astra PHEV component-sum note)",
+      "record_ids": [
+        "opel-astra-de-plug-in-hybrid-196-edition",
+        "opel-astra-sports-tourer-de-plug-in-hybrid-196-edition"
+      ],
+      "original_observation_preserved": {
+        "system_power_note": "Preistabellenzeile 'Plug-in-Hybrid 144 kW (196 PS)'; Fussnote 3: 'Systemleistung aus Benzinmotor 110 kW (150 PS) und Elektromotor 92 kW (125 PS)'; Systemwert und Komponenten direkt dokumentiert; Systemwert ist kleiner als die Summe der Komponenten (206 kW), keine Addition/Normalisierung."
+      },
+      "correction": {
+        "action": "correct_note_arithmetic",
+        "field_path": "powertrain.system_power_note",
+        "to": "Preistabellenzeile 'Plug-in-Hybrid 144 kW (196 PS)'; Fussnote 3: 'Systemleistung aus Benzinmotor 110 kW (150 PS) und Elektromotor 92 kW (125 PS)'; Systemwert und Komponenten direkt dokumentiert; Systemwert ist kleiner als die Summe der Komponenten (202 kW), keine Addition/Normalisierung."
+      },
+      "status": "APPLIED_AS_OVERLAY"
+    },
+    {
+      "correction_id": "B006-CORR-09",
+      "finding_ref": "Qwen F4 (Mokka GSE battery note without conflict object)",
+      "record_ids": [
+        "opel-mokka-de-gse-281"
+      ],
+      "original_observation_preserved": {
+        "battery_note": "Preistabelle '51 (54)-kWh-Batterie' (Fussnote netto (brutto)); Basis wie dokumentiert uebernommen, keine Umrechnung; Ausstattungsteil nennt 54 kWh ohne Basis (Konflikt, siehe conflicts).",
+        "conflicts": []
+      },
+      "correction": {
+        "action": "add_open_conflict_object",
+        "field_path": "powertrain.battery_note / conflicts",
+        "new_conflict": {
+          "conflict_id": "B006-CONFLICT-MOKKA-GSE-BATTERY-BASIS",
+          "description": "Laut GSE-Raw-Notiz gibt die Preistabelle 51 kWh netto / 54 kWh brutto an; der Ausstattungsteil nennt 54 kWh ohne Basis. Der Konflikt betrifft die Basiszuordnung im GSE-Record.",
+          "values_in_conflict": [
+            "Preistabelle: 51 kWh netto (54 kWh brutto)",
+            "Ausstattungsteil: 54 kWh (ohne Basis)"
+          ],
+          "resolution": "Basisangaben des GSE-Records erhalten; die basislose Ausstattungsangabe bleibt ohne Zuordnung.",
+          "status": "OPEN"
+        }
+      },
+      "status": "OPEN (Overlay)"
+    },
+    {
+      "correction_id": "B006-CORR-10",
+      "finding_ref": "Qwen F7 (Frontera 7-Sitzer mass discrepancy)",
+      "record_ids": [
+        "opel-frontera-de-1-2-di-turbo-100-start",
+        "opel-frontera-de-1-2-di-turbo-100-ultimate"
+      ],
+      "original_observation_preserved": {
+        "measurement_note": "5-Sitzer-Konfiguration (Serienausstattung); 7-Sitzer (Paket AN10, 800 EUR, GS/ULTIMATE): Leergewicht 1.390 kg, zGM 1.980 kg, Zuladung 500 kg; Stuetzlast 75 kg; Anh. ungebremst 600 / gebremst 1.250 (5-Sitzer); Tank 44 l; Begriffe 'Leergewicht inkl. Fahrer (nach Richtlinie 70/156/EWG)', 'zGM', 'Zuladung', 'Stuetzlast', 'Anhaengelast' wie im Dokument uebernommen."
+      },
+      "correction": {
+        "action": "add_open_conflict_object",
+        "field_path": "mass_measurements.measurement_note / conflicts",
+        "new_conflict": {
+          "conflict_id": "B006-CONFLICT-FRONTERA-7SEAT-MASS",
+          "description": "Frontera 1.2 DI Turbo 100, 7-Sitzer (Paket AN10): 1.390 kg Leergewicht + 500 kg Zuladung ergeben 1.890 kg, bei angegebenen 1.980 kg zGM (90 kg Differenz).",
+          "values_in_conflict": [
+            "Leergewicht 1.390 kg",
+            "Zuladung 500 kg",
+            "zGM 1.980 kg"
+          ],
+          "resolution": "Raw-Angaben erhalten; Abweichung bis zur Klaerung offen. 5-Sitzer-Messwerte bleiben separat.",
+          "status": "OPEN"
+        }
+      },
+      "status": "OPEN (Overlay)"
     }
   ],
   "self_check": {
     "base_dataset_sha256": "ac7644433f563dd1aabaca0bbdff19cc31cb55a61768d5d5dddae3c60689395a",
     "record_ids_referenced_resolve": true,
     "unresolved_references": [],
-    "corrections_count": 7
+    "corrections_count": 10
   }
 }

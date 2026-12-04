@@ -45,8 +45,8 @@
     {
       "research_field": "identity.order_code",
       "a11_target": "identity.order_code",
-      "rule": "VIN-Codes je Preisspalte (z.B. 1GJOA5CJLKB0A0K0) als order_code uebernommen, wo im Extrakt der Spalte zugeordnet; uebrige Spalten null.",
-      "a11_value": "pass_through_or_null"
+      "rule": "identity.order_code ist in allen 44 Raw-Records null; VIN-Angaben mit Spaltenbezug sind, soweit erfasst, als Quellenhinweise in pricing.price_note dokumentiert.",
+      "a11_value": "null"
     },
     {
       "research_field": "powertrain.combustion_engine.power_*",
@@ -216,7 +216,7 @@
     }
   ],
   "collision_report": {
-    "note": "Gemaess Review-Regel (Runden 2/3) werden Identitaetsverknuepfungen als KANDIDATEN gefuehrt, bis sie durch Bestellcode-/Dokumentbelege verifiziert sind. Dedup-Schluessel im Research-JSON ist market|model|generation|trim|powertrain_name (mit Powertrain); der A11-Dedup-Schluessel (make|model|generation|variant|model_year, ohne Powertrain) wuerde die folgenden Paare zusammenfallen lassen. Keine der Gruppen impliziert technische Uebertragbarkeit.",
+    "note": "Der Research-Dedup-Schluessel ist market|model|generation|trim|powertrain_name. Unter make|model|generation|variant|model_year fallen die unten als Kandidaten gefuehrten Gruppen (COLL-01 bis COLL-03, COLL-05 bis COLL-13) zusammen; model_year ist durchgaengig null. COLL-04 dokumentiert eine modelluebergreifende technische Aehnlichkeit ausserhalb dieser Schluesselkollisionen. Verknuepfungen erfordern Bestellcode-/Dokumentbelege; keine Zusammenfuehrung oder technische Uebertragung.",
     "groups": [
       {
         "group_id": "B006-COLL-01",
@@ -263,6 +263,103 @@
         ],
         "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
         "note": "Gleiche dokumentierte Motorleistung (115 kW (156 PS)) und nahe Batteriefamilie (51(54) vs. 55 kWh ohne Basis) ueber Modelle; modelluebergreifende technisch-technische Aequivalenz UNVERIFIZIERT; Batterie-Basen unterschiedlich ausgewiesen (netto/brutto vs. ohne Basis); keine Uebertragung, keine Normalisierung."
+      },
+      {
+        "group_id": "B006-COLL-05",
+        "market_independent_key": "Opel|Corsa|F (seit 2019)|START",
+        "record_ids": [
+          "opel-corsa-de-1-2-di-turbo-100-start",
+          "opel-corsa-de-electric-e-136-start",
+          "opel-corsa-de-electric-e-156-start"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Antriebsvarianten desselben A11-Schluessels; Verknuepfung unbestaetigt."
+      },
+      {
+        "group_id": "B006-COLL-06",
+        "market_independent_key": "Opel|Mokka|B (seit 2020)|START",
+        "record_ids": [
+          "opel-mokka-de-1-2-di-turbo-136-start",
+          "opel-mokka-de-electric-156-start"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Antriebsvarianten desselben A11-Schluessels; Verknuepfung unbestaetigt."
+      },
+      {
+        "group_id": "B006-COLL-07",
+        "market_independent_key": "Opel|Mokka|B (seit 2020)|ULTIMATE",
+        "record_ids": [
+          "opel-mokka-de-1-2-di-turbo-136-ultimate",
+          "opel-mokka-de-hybrid-145-ultimate",
+          "opel-mokka-de-electric-156-ultimate"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Antriebsvarianten desselben A11-Schluessels; Verknuepfung unbestaetigt."
+      },
+      {
+        "group_id": "B006-COLL-08",
+        "market_independent_key": "Opel|Frontera|B (seit 2024)|START",
+        "record_ids": [
+          "opel-frontera-de-1-2-di-turbo-100-start",
+          "opel-frontera-de-hybrid-110-start",
+          "opel-frontera-de-electric-113-start"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Antriebsvarianten desselben A11-Schluessels; Verknuepfung unbestaetigt."
+      },
+      {
+        "group_id": "B006-COLL-09",
+        "market_independent_key": "Opel|Frontera|B (seit 2024)|ULTIMATE",
+        "record_ids": [
+          "opel-frontera-de-1-2-di-turbo-100-ultimate",
+          "opel-frontera-de-hybrid-110-ultimate",
+          "opel-frontera-de-electric-113-ultimate"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Antriebsvarianten desselben A11-Schluessels; Verknuepfung unbestaetigt."
+      },
+      {
+        "group_id": "B006-COLL-10",
+        "market_independent_key": "Opel|Frontera|B (seit 2024)|EDITION",
+        "record_ids": [
+          "opel-frontera-de-hybrid-145-edition",
+          "opel-frontera-de-electric-113-extended-edition"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Antriebsvarianten desselben A11-Schluessels; Verknuepfung unbestaetigt."
+      },
+      {
+        "group_id": "B006-COLL-11",
+        "market_independent_key": "Opel|Astra Sports Tourer|L (seit 2021, Facelift 2026)|START",
+        "record_ids": [
+          "opel-astra-sports-tourer-de-hybrid-145-start",
+          "opel-astra-sports-tourer-de-diesel-130-start",
+          "opel-astra-sports-tourer-de-electric-156-start"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Antriebsvarianten desselben A11-Schluessels; Verknuepfung unbestaetigt."
+      },
+      {
+        "group_id": "B006-COLL-12",
+        "market_independent_key": "Opel|Grandland|II (seit 2024/2025)|START",
+        "record_ids": [
+          "opel-grandland-de-hybrid-145-start",
+          "opel-grandland-de-electric-231-long-range-start"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Antriebsvarianten desselben A11-Schluessels; Verknuepfung unbestaetigt."
+      },
+      {
+        "group_id": "B006-COLL-13",
+        "market_independent_key": "Opel|Grandland|II (seit 2024/2025)|ULTIMATE",
+        "record_ids": [
+          "opel-grandland-de-hybrid-145-ultimate",
+          "opel-grandland-de-plug-in-hybrid-225-ultimate",
+          "opel-grandland-de-electric-231-long-range-ultimate",
+          "opel-grandland-de-electric-213-ultimate"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "Antriebsvarianten desselben A11-Schluessels; Verknuepfung unbestaetigt."
       }
     ]
   },
@@ -358,7 +455,7 @@
     },
     {
       "topic": "Nicht erfasste Preisspalten (Scope)",
-      "detail": "Je Antriebszeile wurden VIN-verankerte Spalten plus START/ULTIMATE-Klammer erfasst; uebrige dokumentierte Trim-Spalten (u.a. Corsa EDITION/YES/GS, Mokka EDITION/GS/YES, Frontera EDITION/GS, Astra EDITION/GS, Grandland EDITION/GS) sind in den Quellen dokumentiert, aber ausserhalb des B006-Record-Scope; Werte in price_note der jeweils erfassten Zeilen erwaehnt, nicht als Records.",
+      "detail": "Die Auswahl beruecksichtigt VIN-verankerte Spalten und START/ULTIMATE-Preisklammern. Weitere Preise werden als Notiz-Beobachtungen gefuehrt. Dokumentierte Ausnahmen von der Preisklammer: Grandland Plug-in-Hybrid 225 START (42.650 EUR, price_note in ULTIMATE) und Frontera Electric 113 Extended ULTIMATE (36.040 EUR, price_note in Extended EDITION) wurden nicht als eigene Records erfasst; Frontera Extended START ist laut Notiz nicht angeboten.",
       "records_created": 0
     }
   ],
@@ -388,7 +485,7 @@
       "AT-Opel-Varianten (nicht abgerufen)"
     ],
     "price_observations": "Alle 5 Dokumente: Stand/Preislistendatum 2026-12-01; UVP ab Werk inkl. 19% MwSt.; price_date 2026-12-01 je Record.",
-    "scope_rule": "Pro Antriebskonfiguration: VIN-verankerte Spalten plus START/ULTIMATE-Preisklammer; andere Trim-Spalten als Scope-Omission dokumentiert (siehe missing_field_report)."
+    "scope_rule": "Auswahl nach VIN-Spaltenbezug und START/ULTIMATE-Preisklammern mit dokumentierten Ausnahmen (siehe missing_field_report)."
   },
   "review_context": {
     "kimi_reference": {
@@ -410,7 +507,7 @@
   "validation_results": {
     "record_count": 44,
     "max_allowed": 100,
-    "json_bytes": null,
+    "json_bytes": 380597,
     "sha256": "ac7644433f563dd1aabaca0bbdff19cc31cb55a61768d5d5dddae3c60689395a",
     "unique_record_ids": true,
     "unique_dedup_keys": true,
@@ -424,6 +521,6 @@
     "no_addition_check": "Astra PHEV: System 144 kW != Komponentensumme 202 kW (110+92); Systemwert wie dokumentiert, keine Addition (Assertion im Generator).",
     "continuous_power_check": "Frontera Electric: 30-Minuten-Leistung 53 kW (77 PS) separat als continuous erfasst; alle uebrigen BEV null.",
     "price_assertions": "44/44 Preisspaltenwerte gegen DE_EXPECT-Dict im Generator assert-geprueft.",
-    "intake_script_parity": "scripts/automotive_research_intake.py --check: B006 (380.590 Bytes) bricht mit AUTOMOTIVE_RESEARCH_INTAKE_BLOCKED: INPUT_SIZE_OUT_OF_BOUNDS ab (MAX_INPUT_BYTES 256 KiB, scripts/automotive_research_intake.py:32); B005 (254.559 Bytes) und B004 brechen danach mit AttributeError ('str' object has no attribute 'get') ab. Alle Batches nicht intake-konvertibel (Lizenz-Gate + Format); kein Konversionsversuch."
+    "intake_script_parity": "scripts/automotive_research_intake.py --check: B006 (380.597 Bytes) bricht mit AUTOMOTIVE_RESEARCH_INTAKE_BLOCKED: INPUT_SIZE_OUT_OF_BOUNDS ab (MAX_INPUT_BYTES 256 KiB, scripts/automotive_research_intake.py:32); B005 (254.559 Bytes) und B004 brechen danach mit AttributeError ('str' object has no attribute 'get') ab. Alle Batches nicht intake-konvertibel (Lizenz-Gate + Format); kein Konversionsversuch."
   }
 }
