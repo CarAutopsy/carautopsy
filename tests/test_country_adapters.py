@@ -23,7 +23,8 @@ def bev():
         "dimensions": {"own_weight_kg": 1800, "max_permissible_mass_kg": 2200},
         "emissions": {"co2_wltp_gpkm": 0},
         "energy": {"consumption_wh_km": {"wltp_combined": 160}},
-        "offers": [{"purchase_price_excl_vat_eur": 35000, "list_price_minor": 4200000}],
+        "offers": [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 35000,
+                    "list_price_minor": 4200000}],
         "provenance": {"confidence": "low"},
     }
 
@@ -37,7 +38,8 @@ def diesel():
         "dimensions": {"own_weight_kg": 1700, "max_permissible_mass_kg": 2250},
         "emissions": {"co2_wltp_gpkm": 152},
         "extensions": {"fuel_consumption_l_100km": {"wltp_combined": 5.8}},
-        "offers": [{"purchase_price_excl_vat_eur": 37000, "list_price_minor": 4499000}],
+        "offers": [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 37000,
+                    "list_price_minor": 4499000}],
         "provenance": {"confidence": "low"},
     }
 

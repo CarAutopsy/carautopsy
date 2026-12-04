@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "task": "MOTOR-ATLAS-MISTRAL-B001",
+  "category": "research_review_corrections",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "title": "B001 review corrections addendum round 3 (GPT static exact-head re-review on PR #234, head 90fe2fe, 2026-12-03T17:15:24Z)",
+  "reviewed_artifact": {
+    "file": "data/research/motor_atlas_mistral_b001_20261203.json",
+    "review_head_sha": "90fe2fe7815f11d9d6b0ab2cb145e9c31b916106",
+    "review_blob_sha": "3f582f4b5064a7c2d63a206ef356832493bdf116",
+    "raw_file_policy": "IMMUTABLE - original research file unchanged by this addendum; all corrections documented here."
+  },
+  "retrieved_at": "2026-12-03",
+  "all_records_remain": "UNVERIFIED",
+  "corrections": [
+    {
+      "correction_id": "B001-C07-R3",
+      "record_ids": [
+        "__dataset__"
+      ],
+      "topic": "count correction to C03-R2 (documented prices across the full dataset)",
+      "review_point": "GPT re-review (17:15Z): 'C03-R2 says five documented prices plus sixth null although B001 has ten records and nine non-null price observations'.",
+      "finding": "Across all 10 records there are 9 documented non-null price observations and 1 null price (sandero-stepway-de-hybrid-155-extreme, still open under C06/C04-R2). The author reports seven matching re-reads: five non-null bindings in B001-C03-R2 and two AT Duster prices in B001-C05. The DE Bigster Essential Mild Hybrid 140 (23,990 EUR, DE-BIGSTER-PL) and AT Jogger Expression TCe 110 7-seater (21,990 EUR, AT-JOGGER-PL) have raw price observations without addendum re-read bindings. AT prices are starting prices excluding the delivery fee. DE prices are exact list prices where documented.",
+      "counts": {
+        "non_null_prices": 9,
+        "author_reported_matching_price_rereads": 7,
+        "null_prices": 1
+      },
+      "action": "COUNT_CORRECTED; NO_VALUE_CHANGE.",
+      "classification_change": "Seven of the nine non-null price observations have author-reported matching re-reads. The DE Sandero price remains null."
+    },
+    {
+      "correction_id": "B001-C08-R3",
+      "record_ids": [
+        "__dataset__",
+        "duster-de-hybrid-155-journey",
+        "jogger-at-tce-110-expression-7-sitzer"
+      ],
+      "topic": "applicability correction to C06-R2 (mass definitions)",
+      "review_point": "GPT re-review (17:15Z): 'C06-R2 says all ten have explicit mass definitions despite missing DE Duster mass/definition'.",
+      "finding": "Nine of ten raw records carry an explicit norm-referenced curb-mass definition. Eight of ten also carry a single numeric curb_weight_kg. The DE Duster Hybrid 155 Journey has neither a mass value nor a definition. The AT Jogger TCe 110 Expression 7-seater has a definition and a 1304–1317 kg range with a null scalar.",
+      "counts": {
+        "norm_referenced_curb_mass_definitions": 9,
+        "numeric_a11_curb_masses": 8
+      },
+      "action": "APPLICABILITY_CORRECTED; NO_VALUE_CHANGE.",
+      "classification_change": "Eight records are eligible for numeric A11 curb-mass mapping. The DE Duster and range-only AT Jogger map to null."
+    },
+    {
+      "correction_id": "B001-C09-R3",
+      "record_ids": [
+        "__dataset__"
+      ],
+      "topic": "evidence reporting status: author-reported, not independently verified",
+      "review_point": "GPT re-review (17:15Z): 'Report per-record hybrid evidence as author-reported, not independently verified.'",
+      "finding": "All per-record hybrid system-output bindings (B001-C01-R2), price re-reads (B001-C03-R2 as corrected by C07-R3) and mass definitions were extracted by the research author (Mistral) from the cited manufacturer documents and are AUTHOR-REPORTED. No independent third party has re-fetched or verified them; the 'Source documents and reported digest not independently verified' reservation in the re-review is accepted. Record status remains UNVERIFIED; review_required remains an intake-workflow state, not evidence verification and not a licence permission.",
+      "action": "EVIDENCE_STATUS_DOCUMENTED; NO_VALUE_CHANGE.",
+      "classification_change": "All B001 evidence entries are labeled author-reported (provenance.confidence_tier unchanged); independent verification is a precondition for any future review_status upgrade, not satisfied by this addendum."
+    }
+  ],
+  "candidate_identity_links": {
+    "summary": "1 candidate cross-market technical identity within B001, kept separate until verified.",
+    "policy": "Matching trim/powertrain labels across markets are NOT proof of identity equivalence. B001-LINK-01 (AT/DE Sandero Stepway Extreme Hybrid 155) is relabeled a CANDIDATE cross-market identity link pending authorized evidence-based verification; the records stay unmerged with separate prices, documents and provenance."
+  },
+  "intake_policy_note": "Research-only; no catalog writes, no NEXUS transfer, no activation, no publication, no automatic merge. All 10 records remain UNVERIFIED and RESEARCH_ONLY. This addendum corrects counts and applicability statements of the round-2 addendum (C07-R3, C08-R3) and labels all evidence author-reported (C09-R3); raw research file byte-identical. Licence gate unchanged: OEM price-list terms match no licence enum value, so no schema-conformant A11 conversion is emitted."
+}

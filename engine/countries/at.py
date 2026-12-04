@@ -5,6 +5,8 @@ rounds fractional kW, kg and g/km up (VersStG § 6 Abs. 10). Rates live in ``cou
 """
 import math
 from datetime import date
+import re
+from urllib.parse import parse_qs, urlsplit
 
 from engine import provenance as prov
 
@@ -46,12 +48,85 @@ DEFAULTS_PROVENANCE_PATHS = (
     "electricity.default_tariff_eur_kwh", "fuel.petrol_eur_l", "fuel.diesel_eur_l",
 )
 INSPECTIONS_PROVENANCE_PATHS = (
-    "rules.intervals_years", "defaults.average_cost_eur", "defaults.reinspection_cost_eur",
+    "rules.intervals_years", "defaults.average_cost_eur", "defaults.average_cost_min_eur",
+    "defaults.average_cost_max_eur", "defaults.reinspection_cost_eur",
 )
 
 
+#: KFG 1967 § 57a Abs. 3 Z 3 lit. a sublit. bb (M1): 3 years, then 2, then
+#: yearly. A STATUTORY ``rules.intervals_years`` must encode exactly this.
+SECTION_57A_M1_INTERVALS = (3, 2, 1)
+#: The only source a STATUTORY § 57a schedule may cite: the retained KFG text.
+SECTION_57A_SOURCE_ID = "at-kfg-57a"
+#: ...and it must point at the official RIS law text of KFG 1967 § 57a, either
+#: as the NormDokument query (Gesetzesnummer 10011384, Paragraf 57a) or as the
+#: ELI printed in the retained text (/eli/bgbl/1967/267/P57a[/NOR...]).
+SECTION_57A_SOURCE_HOST = "www.ris.bka.gv.at"
+SECTION_57A_SOURCE_HOSTS = frozenset({"www.ris.bka.gv.at", "ris.bka.gv.at"})
+KFG_GESETZESNUMMER = "10011384"
+_SECTION_57A_ELI = re.compile(r"/eli/bgbl/1967/267/P57a(?:/NOR\d+)?/?")
+#: DNS hostname: dot-separated LDH labels (letters, digits, inner hyphens).
+_HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+
+
+def _is_dns_hostname(host):
+    labels = host.split(".")
+    return (len(labels) >= 2 and all(_HOST_LABEL.fullmatch(label) for label in labels)
+            and not labels[-1].isdigit())  # an all-digit last label is an IPv4 literal, not DNS
+
+
+def _is_section_57a_ris_url(url):
+    """True only for an https RIS URL that identifies KFG 1967 § 57a itself."""
+    if not isinstance(url, str):
+        return False
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or parsed.hostname not in SECTION_57A_SOURCE_HOSTS:
+        return False
+    if parsed.port is not None or parsed.username is not None or parsed.fragment:
+        return False
+    if parsed.path == "/NormDokument.wxe":
+        q = parse_qs(parsed.query, keep_blank_values=True)
+        return (q.get("Gesetzesnummer") == [KFG_GESETZESNUMMER] and q.get("Paragraf") == ["57a"]
+                and q.get("Abfrage") == ["Bundesnormen"])
+    return not parsed.query and bool(_SECTION_57A_ELI.fullmatch(parsed.path))
+
+
+def _is_declared_source(src):
+    """A source needs an id, an http(s) url and an ISO ``retrieved`` date."""
+    if not isinstance(src, dict):
+        return False
+    sid, url, retrieved = src.get("id"), src.get("url"), src.get("retrieved")
+    if not (isinstance(sid, str) and sid.strip()):
+        return False
+    if not isinstance(url, str):
+        return False
+    parsed = urlsplit(url)
+    try:
+        host, port = parsed.hostname, parsed.port  # .port raises on '443x' / out of range
+    except ValueError:
+        return False
+    if port == 0 or parsed.netloc.endswith(":"):
+        return False
+    if parsed.scheme not in ("https", "http") or not host or not _is_dns_hostname(host):
+        return False
+    if not (isinstance(retrieved, str) and len(retrieved) == 10):
+        return False
+    try:
+        date.fromisoformat(retrieved)
+    except ValueError:
+        return False
+    return True
+
+
 def _source_ids(doc):
-    return [src.get("id") for src in doc.get("sources") or [] if isinstance(src, dict)]
+    """Ids of declared sources; stubs without an http(s) url and ISO date are not sources."""
+    return [src["id"] for src in doc.get("sources") or [] if _is_declared_source(src)]
+
+
+def _is_statutory_57a_m1(intervals):
+    head = list(SECTION_57A_M1_INTERVALS)
+    return (len(intervals) >= len(head) and intervals[:len(head)] == head
+            and all(n == 1 for n in intervals[len(head):]))
 
 
 def validate_config(d, i):
@@ -65,7 +140,8 @@ def validate_config(d, i):
         value = d
         for key in path.split("."):
             value = value.get(key) if isinstance(value, dict) else None
-        if not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0:
+        if (not isinstance(value, (int, float)) or isinstance(value, bool)
+                or not s.is_finite_number(value) or value < 0):
             raise ValueError(f"Invalid or missing Austria TCO config: {path}")
     for path in ("horizon_years_default", "annual_km_default", "tyres.replacement_interval_km"):
         value = d
@@ -75,9 +151,14 @@ def validate_config(d, i):
             raise ValueError(f"Austria TCO config must be greater than zero: {path}")
     if not float(d["horizon_years_default"]).is_integer():
         raise ValueError("Austria TCO config must be a whole number of years: horizon_years_default")
-    cost = (i.get("defaults") or {}).get("average_cost_eur")
-    if not isinstance(cost, (int, float)) or isinstance(cost, bool) or cost < 0:
-        raise ValueError("Invalid or missing Austria inspection config: defaults.average_cost_eur")
+    for key in ("average_cost_eur", "average_cost_min_eur", "average_cost_max_eur", "reinspection_cost_eur"):
+        cost = (i.get("defaults") or {}).get(key)
+        if (not isinstance(cost, (int, float)) or isinstance(cost, bool)
+                or not s.is_finite_number(cost) or cost < 0):
+            raise ValueError(f"Invalid or missing Austria inspection config: defaults.{key}")
+    dflt = i["defaults"]
+    if not dflt["average_cost_min_eur"] <= dflt["average_cost_eur"] <= dflt["average_cost_max_eur"]:
+        raise ValueError("Austria inspection config must satisfy average_cost_min_eur <= average_cost_eur <= average_cost_max_eur")
     intervals = (i.get("rules") or {}).get("intervals_years")
     if (not isinstance(intervals, list) or not intervals
             or any(isinstance(n, bool) or not isinstance(n, int) or n <= 0 for n in intervals)):
@@ -86,6 +167,20 @@ def validate_config(d, i):
     prov.validate_entries(i, INSPECTIONS_PROVENANCE_PATHS, "Austria inspections", _source_ids(i))
     if prov.class_of(i, "rules.intervals_years") != prov.STATUTORY:
         raise ValueError("Austria § 57a intervals must be STATUTORY with a retained source")
+    if i["provenance"]["rules.intervals_years"].get("source_id") != SECTION_57A_SOURCE_ID:
+        raise ValueError(f"Austria § 57a intervals must cite the retained KFG source {SECTION_57A_SOURCE_ID!r}")
+    kfg = [src for src in i.get("sources") or [] if isinstance(src, dict) and src.get("id") == SECTION_57A_SOURCE_ID]
+    if len(kfg) != 1 or not _is_section_57a_ris_url(kfg[0].get("url")):
+        raise ValueError(f"Austria § 57a source {SECTION_57A_SOURCE_ID!r} must point at the RIS law text "
+                         f"of KFG 1967 § 57a ({SECTION_57A_SOURCE_HOST} NormDokument Gesetzesnummer="
+                         f"{KFG_GESETZESNUMMER}&Paragraf=57a, or ELI /eli/bgbl/1967/267/P57a)")
+    if not _is_statutory_57a_m1(intervals):
+        raise ValueError("Austria § 57a intervals contradict KFG § 57a Abs. 3 Z 3 (M1 requires [3, 2, 1, ...])")
+    for doc, paths, label in ((d, DEFAULTS_PROVENANCE_PATHS, "defaults"),
+                              (i, INSPECTIONS_PROVENANCE_PATHS[1:], "inspections")):
+        for path in paths:
+            if prov.class_of(doc, path) == prov.STATUTORY:
+                raise ValueError(f"Austria {label} cost {path} is a market or placeholder value and may not be STATUTORY")
 
 
 def section_57a_due_dates(first_registration, start, end, intervals_years):
@@ -106,12 +201,46 @@ def section_57a_due_dates(first_registration, start, end, intervals_years):
                                 "Cannot schedule § 57a inspections")
 
 
+def select_at_offer(v, *, required=False):
+    """Return the unique Austrian euro offer, if one is available."""
+    offers = v.get("offers")
+    matches = [
+        offer for offer in offers
+        if isinstance(offer, dict) and offer.get("currency") == "EUR"
+        and offer.get("country", offer.get("market")) == "AT"
+        and offer.get("market", "AT") == "AT"
+    ] if isinstance(offers, list) else []
+    if len(matches) > 1 or (required and not matches):
+        raise ValueError(f"{_PREFIX}: expected exactly one AT/EUR offer, found {len(matches)}")
+    if not matches:
+        return None
+    offer = matches[0]
+    if offer.get("list_price_minor") is not None:
+        _required_number(offer, "list_price_minor", "AT/EUR offer list_price_minor")
+    return offer
+
+
+def nova_price_base(v):
+    return _nova_price_base(select_at_offer(v, required=True))
+
+
+def _nova_price_base(offer):
+    base = _required_number(offer, "purchase_price_excl_vat_eur", "AT/EUR offer purchase_price_excl_vat_eur")
+    if base <= 0:
+        raise ValueError("Cannot calculate NoVA: price and CO2 must be positive/non-negative")
+    return base
+
+
 def nova(v, t):
     """One-time M1 NoVA; price must be explicitly VAT-exclusive and NoVA-exclusive."""
+    return _nova_and_offer(v, t)[0]
+
+
+def _nova_and_offer(v, t):
     pt = _required(v, "identity.powertrain", "identity.powertrain")
     rules = t.get("nova", {})
     if pt in rules.get("exemptions", []):
-        return 0.0
+        return 0.0, None
     vehicle_class = _required(v, "identity.vehicle_class", "identity.vehicle_class")
     if vehicle_class != "M1":
         raise ValueError(f"NoVA calculation unsupported for vehicle class {vehicle_class}")
@@ -123,13 +252,13 @@ def nova(v, t):
         raise ValueError(f"NoVA rules unavailable for first-registration year {year}")
     co2_path = "emissions.co2_wltp_weighted_combined_gpkm" if pt == "phev" else "emissions.co2_wltp_gpkm"
     co2 = _required_number(v, co2_path, co2_path)
-    base = _required_number(v, "offers.0.purchase_price_excl_vat_eur", "offers[0].purchase_price_excl_vat_eur")
-    if base <= 0 or co2 < 0:
-        raise ValueError("Cannot calculate NoVA: price and CO2 must be positive/non-negative")
+    offer = select_at_offer(v, required=True)
+    base = _nova_price_base(offer)
     rate = s.round_half_up((co2 - float(schedule["co2_deduction_gkm"])) / float(schedule["divisor"]))
     rate = max(int(schedule.get("min_percentage", 0)), min(int(schedule["max_percentage"]), rate))
     malus = max(0.0, co2 - float(schedule["malus_threshold_gkm"])) * float(schedule["malus_eur_per_gkm"])
-    return round(max(0.0, base * rate / 100.0 + malus - float(schedule["fixed_deduction_eur"])), 2)
+    tax = round(max(0.0, base * rate / 100.0 + malus - float(schedule["fixed_deduction_eur"])), 2)
+    return tax, offer
 
 
 def motor_monthly(v, t):
@@ -192,6 +321,12 @@ class AustriaAdapter(CountryAdapter):
 
     def one_off_taxes(self, vehicle, taxes):
         return nova(vehicle, taxes)
+
+    def purchase_costs(self, vehicle, taxes):
+        tax, offer = _nova_and_offer(vehicle, taxes)
+        if offer is None:
+            offer = select_at_offer(vehicle)  # NoVA-exempt vehicles can lack an AT/EUR offer.
+        return tax, offer.get("list_price_minor") if offer is not None else None
 
     def recurring_tax_monthly(self, vehicle, taxes):
         return motor_monthly(vehicle, taxes)

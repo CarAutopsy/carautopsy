@@ -1,0 +1,3719 @@
+[
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "spring-at-expression-electric-80",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 26.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Dacia",
+      "model": "Spring",
+      "generation": "II (Phase 2, 'Neuer Spring')",
+      "trim": "Expression",
+      "powertrain_name": "Electric 80",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "E1DN1 B",
+      "identity_note": "Spring II Phase 2 ('Neuer Spring'); Bestellcode E1DN1 B laut AT-Preisliste (Datenstand 26.11.2026)."
+    },
+    "powertrain": {
+      "fuel": "Elektrisch (BEV)",
+      "hybrid_system_type": "E-Antrieb: permanenterregter Synchronmotor (PMSM) mit Reduktionsgetriebe",
+      "displacement_cm3": null,
+      "combustion_engine": null,
+      "electric_motor": {
+        "power_kW": 60,
+        "power_ps": 82,
+        "torque_Nm": 175,
+        "torque_rpm_range": "0-3274",
+        "continuous_power_30min_kW": null,
+        "continuous_power_30min_ps": null
+      },
+      "system_power_kW": 60,
+      "system_power_ps": 82,
+      "system_power_note": "Vom Hersteller direkt ausgewiesen: 60 kW (82 PS) PMSM; keine Systemleistung berechnet. AT-Liste weist keine 30-Minuten-Dauerleistung aus (DE-Liste separat: 35 kW (48 PS) 30 min).",
+      "battery_kWh": 27.5,
+      "battery_voltage": "300 V (LFP, 90 Zellen)",
+      "transmission": "Reduktionsgetriebe",
+      "gears": "1",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": 130,
+      "acceleration_0_50_kmh_s": 3.9
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1287,
+      "curb_weight_definition": "Leergewicht fahrbereit ohne Optionen (keine EU-Normreferenz im Dokument ausgewiesen)",
+      "gross_vehicle_weight_kg": 1590,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": "Zuladung laut Dokument 351-378 kg (Bereich); Anhaengerzuglast und Dachlast: nicht zugelassen.",
+      "missing_data_note": "Zuladung pro Trim nur als Bereich 351-378 kg dokumentiert."
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": 12.9,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": 245,
+      "wltp_note": "Kombinierter Stromverbrauch 12,9 kWh/100 km; WLTP-Reichweite 245 km. Keine EU-Verordnungsfussnote im Extrakt; CO2-Klasse in AT-Liste nicht ausgewiesen -> null; CO2 0 g/km (BEV) nicht als eigene Tabellenposition erfasst."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung, brutto ab)",
+      "precision": "starting",
+      "value_eur": 17990,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": true,
+      "is_exact_price": false,
+      "price_note": "Netto 14.991,67 EUR, NoVA 0%, brutto ab 17.990,00 EUR ('ab'-Preis); zzgl. 250 EUR netto Auslieferungspauschale. Datenstand 26.11.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-11-26",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle Neuer Spring (Datenstand 26.11.2026): Expression Electric 80 (E1DN1 B) - netto 14.991,67 EUR / NoVA 0% / brutto ab 17.990,00 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-SPRING-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Dacia Neuer Spring Preisliste (Oesterreich)",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+          "document_date": "2026-11-26",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH / Dacia Oesterreich. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-SPRING-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Ausstattungslinien Expression/Journey, Motorisierung Electric 80)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-SPRING-PL"
+          ],
+          "section": "Technische Daten: Elektromotor (60 kW (82 PS) PMSM), Drehmoment, Getriebe, Fahrleistungen, Batterie"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-SPRING-PL"
+          ],
+          "section": "Verbrauchs-/Reichweitetabelle Electric 80"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-SPRING-PL"
+          ],
+          "section": "Preistabelle Neuer Spring, Datenstand 26.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-SPRING-PL"
+          ],
+          "section": "Gewichtstabelle (Leergewicht fahrbereit ohne Optionen, zGM)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "identity.seats",
+        "missing_reason": "Sitzplatzanzahl in AT-Preisliste nicht ausgewiesen"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote im Extrakt der AT-Preisliste"
+      },
+      {
+        "field": "mass_measurements.payload_kg",
+        "missing_reason": "Nur Bereich 351-378 kg ueber die Ausstattungslinien dokumentiert"
+      },
+      {
+        "field": "powertrain.combustion_engine",
+        "missing_reason": "Nicht zutreffend (BEV)"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Spring|II (Phase 2, 'Neuer Spring')|Expression|Electric 80",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "spring-at-journey-electric-80",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 26.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Dacia",
+      "model": "Spring",
+      "generation": "II (Phase 2, 'Neuer Spring')",
+      "trim": "Journey",
+      "powertrain_name": "Electric 80",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "E3DN1 B",
+      "identity_note": "Spring II Phase 2 ('Neuer Spring'); Bestellcode E3DN1 B laut AT-Preisliste (Datenstand 26.11.2026)."
+    },
+    "powertrain": {
+      "fuel": "Elektrisch (BEV)",
+      "hybrid_system_type": "E-Antrieb: permanenterregter Synchronmotor (PMSM) mit Reduktionsgetriebe",
+      "displacement_cm3": null,
+      "combustion_engine": null,
+      "electric_motor": {
+        "power_kW": 60,
+        "power_ps": 82,
+        "torque_Nm": 175,
+        "torque_rpm_range": "0-3274",
+        "continuous_power_30min_kW": null,
+        "continuous_power_30min_ps": null
+      },
+      "system_power_kW": 60,
+      "system_power_ps": 82,
+      "system_power_note": "Vom Hersteller direkt ausgewiesen: 60 kW (82 PS) PMSM; keine Systemleistung berechnet. AT-Liste weist keine 30-Minuten-Dauerleistung aus (DE-Liste separat: 35 kW (48 PS) 30 min).",
+      "battery_kWh": 27.5,
+      "battery_voltage": "300 V (LFP, 90 Zellen)",
+      "transmission": "Reduktionsgetriebe",
+      "gears": "1",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": 130,
+      "acceleration_0_50_kmh_s": 3.9
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1287,
+      "curb_weight_definition": "Leergewicht fahrbereit ohne Optionen (keine EU-Normreferenz im Dokument ausgewiesen)",
+      "gross_vehicle_weight_kg": 1590,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": "Zuladung laut Dokument 351-378 kg (Bereich); Anhaengerzuglast und Dachlast: nicht zugelassen.",
+      "missing_data_note": "Zuladung pro Trim nur als Bereich 351-378 kg dokumentiert."
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": 12.7,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": 250,
+      "wltp_note": "Kombinierter Stromverbrauch 12,7 kWh/100 km; WLTP-Reichweite 250 km. Keine EU-Verordnungsfussnote im Extrakt; CO2-Klasse in AT-Liste nicht ausgewiesen -> null."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung, brutto ab)",
+      "precision": "starting",
+      "value_eur": 19690,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": true,
+      "is_exact_price": false,
+      "price_note": "Netto 16.408,33 EUR, NoVA 0%, brutto ab 19.690,00 EUR ('ab'-Preis); zzgl. 250 EUR netto Auslieferungspauschale. Datenstand 26.11.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-11-26",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle Neuer Spring (Datenstand 26.11.2026): Journey Electric 80 (E3DN1 B) - netto 16.408,33 EUR / NoVA 0% / brutto ab 19.690,00 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-SPRING-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Dacia Neuer Spring Preisliste (Oesterreich)",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+          "document_date": "2026-11-26",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH / Dacia Oesterreich. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-SPRING-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Ausstattungslinien Expression/Journey, Motorisierung Electric 80)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-SPRING-PL"
+          ],
+          "section": "Technische Daten: Elektromotor (60 kW (82 PS) PMSM), Drehmoment, Getriebe, Fahrleistungen, Batterie"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-SPRING-PL"
+          ],
+          "section": "Verbrauchs-/Reichweitetabelle Electric 80"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-SPRING-PL"
+          ],
+          "section": "Preistabelle Neuer Spring, Datenstand 26.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-SPRING-PL"
+          ],
+          "section": "Gewichtstabelle (Leergewicht fahrbereit ohne Optionen, zGM)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "identity.seats",
+        "missing_reason": "Sitzplatzanzahl in AT-Preisliste nicht ausgewiesen"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote im Extrakt der AT-Preisliste"
+      },
+      {
+        "field": "mass_measurements.payload_kg",
+        "missing_reason": "Nur Bereich 351-378 kg ueber die Ausstattungslinien dokumentiert"
+      },
+      {
+        "field": "powertrain.combustion_engine",
+        "missing_reason": "Nicht zutreffend (BEV)"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Spring|II (Phase 2, 'Neuer Spring')|Journey|Electric 80",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "sandero-at-essential-tce-100",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 01.12.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Dacia",
+      "model": "Sandero",
+      "generation": "III (Neuer Sandero)",
+      "trim": "Essential",
+      "powertrain_name": "TCe 100",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "2ES NF 6X S",
+      "identity_note": "Sandero III ('Neuer Sandero', Limousine); Bestellcode 2ES NF 6X S laut AT-Preisliste (Datenstand 01.12.2026)."
+    },
+    "powertrain": {
+      "fuel": "Benzin",
+      "hybrid_system_type": "Kein Hybrid (nur Verbrennungsmotor)",
+      "displacement_cm3": 999,
+      "combustion_engine": {
+        "power_kW": 74,
+        "power_ps": 101,
+        "power_rpm_range": "5000-5250",
+        "torque_Nm": 200,
+        "torque_rpm_range": "2900-3500"
+      },
+      "electric_motor": null,
+      "system_power_kW": null,
+      "system_power_ps": null,
+      "system_power_note": "Reiner Benziner; keine Systemleistung dokumentiert.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e-bis",
+      "acceleration_0_100_kmh_s": 9.7,
+      "top_speed_kmh": 180
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_definition": "** nach 2007/46/EG inkl. Fahrer (Fussnote der AT-Preisliste)",
+      "gross_vehicle_weight_kg": 1570,
+      "payload_kg": null,
+      "trailer_braked_kg": 980,
+      "trailer_unbraked_kg": 565,
+      "measurement_note": "Leergewicht dokumentiert als Bereich 1.143-1.176 kg, Zuladung 394-427 kg ueber die TCe-100-Varianten; Tank 50 l.",
+      "missing_data_note": "Leergewicht/Zuladung nur als Bereich dokumentiert; Einzelwert pro Trim nicht extrahierbar."
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": null,
+      "wltp_note": "Dokumentiert 5,3-5,2 L/100 km und 123-121 g/km (Bereich ueber Varianten); Einzelwerte pro Trim nicht extrahierbar -> null; CO2-Klasse in AT-Liste nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung, brutto ab)",
+      "precision": "starting",
+      "value_eur": 13490,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": true,
+      "is_exact_price": false,
+      "price_note": "Netto ab 10.984,13 EUR, NoVA 6%, brutto ab 13.490 EUR ('ab'-Preis); zzgl. 250 EUR netto Auslieferungspauschale. Datenstand 01.12.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-12-01",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle NoVA 2026: Sandero Essential TCe 100 (2ES NF 6X S) - netto ab 10.984,13 EUR / 6% / brutto ab 13.490 EUR.",
+      "future_price": {
+        "label": "NoVA 2027 (Preisanpassung)",
+        "price_net_eur": 11063.49,
+        "nova_rate_percent": 6,
+        "price_gross_eur": 13590,
+        "note": "NoVA-2027-Tabelle: netto 11.063,49 EUR / 6% / brutto 13.590 EUR; direkt dokumentiert, nicht abgeleitet."
+      }
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-SANDERO-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Dacia Neuer Sandero / Sandero Stepway Preisliste (Oesterreich), inkl. NoVA-2027-Tabelle",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-sandero/neuer-sandero-preisliste.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH / Dacia Oesterreich. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Titelblatt + Preistabellen NoVA 2026/NoVA 2027 (Sandero Limousine / Stepway, Ausstattungslinien, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 100 / TCe 110 / Hybrid 155"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "WLTP-Verbrauchstabelle mit Fussnote EU 2018/1832"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Preistabellen NoVA 2026 und NoVA 2027, Datenstand 01.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote **: nach 2007/46/EG inkl. Fahrer)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.curb_weight_kg",
+        "missing_reason": "Nur Bereich 1.143-1.176 kg ueber TCe-100-Varianten dokumentiert"
+      },
+      {
+        "field": "wltp.consumption_combined_l_100km",
+        "missing_reason": "Nur Bereich 5,3-5,2 L/100 km dokumentiert"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Sandero|III (Neuer Sandero)|Essential|TCe 100",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "sandero-stepway-at-expression-tce-110",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 01.12.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Dacia",
+      "model": "Sandero Stepway",
+      "generation": "III (Neuer Sandero)",
+      "trim": "Expression",
+      "powertrain_name": "TCe 110",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "2SX MD 6X S",
+      "identity_note": "Sandero Stepway (Neuer Sandero); Bestellcode 2SX MD 6X S laut AT-Preisliste (Datenstand 01.12.2026)."
+    },
+    "powertrain": {
+      "fuel": "Benzin",
+      "hybrid_system_type": "Kein Hybrid (nur Verbrennungsmotor)",
+      "displacement_cm3": 999,
+      "combustion_engine": {
+        "power_kW": 81,
+        "power_ps": 110,
+        "power_rpm_range": "5000-5250",
+        "torque_Nm": 200,
+        "torque_rpm_range": "2900-3500"
+      },
+      "electric_motor": null,
+      "system_power_kW": null,
+      "system_power_ps": null,
+      "system_power_note": "Reiner Benziner; keine Systemleistung dokumentiert.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e-bis",
+      "acceleration_0_100_kmh_s": 10.0,
+      "top_speed_kmh": 180
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_definition": "** nach 2007/46/EG inkl. Fahrer (Fussnote der AT-Preisliste)",
+      "gross_vehicle_weight_kg": 1570,
+      "payload_kg": null,
+      "trailer_braked_kg": 1100,
+      "trailer_unbraked_kg": 585,
+      "measurement_note": "Leergewicht dokumentiert als Bereich 1.181-1.191 kg, Zuladung 379-389 kg ueber die TCe-110-Varianten; Tank 50 l.",
+      "missing_data_note": "Leergewicht/Zuladung nur als Bereich dokumentiert; Einzelwert pro Trim nicht extrahierbar."
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": 5.5,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": null,
+      "wltp_note": "5,5 L/100 km kombiniert; CO2 130-128 g/km als Bereich dokumentiert -> co2_combined_g_km null; CO2-Klasse nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 16890,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "Netto 13.574,80 EUR, NoVA 7%, brutto 16.890 EUR; zzgl. 250 EUR netto Auslieferungspauschale. Datenstand 01.12.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-12-01",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle NoVA 2026: Stepway Expression TCe 110 (2SX MD 6X S) - netto 13.574,80 EUR / 7% / brutto 16.890 EUR.",
+      "future_price": {
+        "label": "NoVA 2027 (Preisanpassung)",
+        "price_net_eur": 13703.13,
+        "nova_rate_percent": 8,
+        "price_gross_eur": 17190,
+        "note": "NoVA-2027-Tabelle: netto 13.703,13 EUR / 8% / brutto 17.190 EUR; direkt dokumentiert, nicht abgeleitet."
+      }
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-SANDERO-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Dacia Neuer Sandero / Sandero Stepway Preisliste (Oesterreich), inkl. NoVA-2027-Tabelle",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-sandero/neuer-sandero-preisliste.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH / Dacia Oesterreich. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Titelblatt + Preistabellen NoVA 2026/NoVA 2027 (Sandero Limousine / Stepway, Ausstattungslinien, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 100 / TCe 110 / Hybrid 155"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "WLTP-Verbrauchstabelle mit Fussnote EU 2018/1832"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Preistabellen NoVA 2026 und NoVA 2027, Datenstand 01.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote **: nach 2007/46/EG inkl. Fahrer)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.curb_weight_kg",
+        "missing_reason": "Nur Bereich 1.181-1.191 kg ueber TCe-110-Varianten dokumentiert"
+      },
+      {
+        "field": "wltp.co2_combined_g_km",
+        "missing_reason": "Nur Bereich 130-128 g/km dokumentiert"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Sandero Stepway|III (Neuer Sandero)|Expression|TCe 110",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "sandero-stepway-at-extreme-tce-110",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 01.12.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Dacia",
+      "model": "Sandero Stepway",
+      "generation": "III (Neuer Sandero)",
+      "trim": "Extreme",
+      "powertrain_name": "TCe 110",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "2XT MD 6X S",
+      "identity_note": "Sandero Stepway (Neuer Sandero); Bestellcode 2XT MD 6X S laut AT-Preisliste (Datenstand 01.12.2026)."
+    },
+    "powertrain": {
+      "fuel": "Benzin",
+      "hybrid_system_type": "Kein Hybrid (nur Verbrennungsmotor)",
+      "displacement_cm3": 999,
+      "combustion_engine": {
+        "power_kW": 81,
+        "power_ps": 110,
+        "power_rpm_range": "5000-5250",
+        "torque_Nm": 200,
+        "torque_rpm_range": "2900-3500"
+      },
+      "electric_motor": null,
+      "system_power_kW": null,
+      "system_power_ps": null,
+      "system_power_note": "Reiner Benziner; keine Systemleistung dokumentiert.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e-bis",
+      "acceleration_0_100_kmh_s": 10.0,
+      "top_speed_kmh": 180
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_definition": "** nach 2007/46/EG inkl. Fahrer (Fussnote der AT-Preisliste)",
+      "gross_vehicle_weight_kg": 1570,
+      "payload_kg": null,
+      "trailer_braked_kg": 1100,
+      "trailer_unbraked_kg": 585,
+      "measurement_note": "Leergewicht dokumentiert als Bereich 1.181-1.191 kg, Zuladung 379-389 kg ueber die TCe-110-Varianten; Tank 50 l.",
+      "missing_data_note": "Leergewicht/Zuladung nur als Bereich dokumentiert; Einzelwert pro Trim nicht extrahierbar."
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": 5.5,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": null,
+      "wltp_note": "5,5 L/100 km kombiniert; CO2 130-128 g/km als Bereich dokumentiert -> co2_combined_g_km null; CO2-Klasse nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 18490,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "Netto 14.718,75 EUR, NoVA 8%, brutto 18.490 EUR; zzgl. 250 EUR netto Auslieferungspauschale. Datenstand 01.12.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-12-01",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle NoVA 2026: Stepway Extreme TCe 110 (2XT MD 6X S) - netto 14.718,75 EUR / 8% / brutto 18.490 EUR.",
+      "future_price": {
+        "label": "NoVA 2027 (Preisanpassung)",
+        "price_net_eur": 14796.88,
+        "nova_rate_percent": 8,
+        "price_gross_eur": 18590,
+        "note": "NoVA-2027-Tabelle: netto 14.796,88 EUR / 8% / brutto 18.590 EUR; direkt dokumentiert, nicht abgeleitet."
+      }
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-SANDERO-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Dacia Neuer Sandero / Sandero Stepway Preisliste (Oesterreich), inkl. NoVA-2027-Tabelle",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-sandero/neuer-sandero-preisliste.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH / Dacia Oesterreich. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Titelblatt + Preistabellen NoVA 2026/NoVA 2027 (Sandero Limousine / Stepway, Ausstattungslinien, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 100 / TCe 110 / Hybrid 155"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "WLTP-Verbrauchstabelle mit Fussnote EU 2018/1832"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Preistabellen NoVA 2026 und NoVA 2027, Datenstand 01.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote **: nach 2007/46/EG inkl. Fahrer)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.curb_weight_kg",
+        "missing_reason": "Nur Bereich 1.181-1.191 kg ueber TCe-110-Varianten dokumentiert"
+      },
+      {
+        "field": "wltp.co2_combined_g_km",
+        "missing_reason": "Nur Bereich 130-128 g/km dokumentiert"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Sandero Stepway|III (Neuer Sandero)|Extreme|TCe 110",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "sandero-stepway-at-expression-hybrid-155",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 01.12.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Dacia",
+      "model": "Sandero Stepway",
+      "generation": "III (Neuer Sandero)",
+      "trim": "Expression",
+      "powertrain_name": "Hybrid 155",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "2SX N7 6X Y",
+      "identity_note": "Sandero Stepway (Neuer Sandero); Bestellcode 2SX N7 6X Y laut AT-Preisliste (Datenstand 01.12.2026)."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "Full Hybrid 280 V (Multi-Mode)",
+      "displacement_cm3": 1789,
+      "combustion_engine": {
+        "power_kW": 80,
+        "power_ps": 109,
+        "power_rpm_range": null,
+        "torque_Nm": 172,
+        "torque_rpm_range": "3000"
+      },
+      "electric_motor": {
+        "power_kW": 36,
+        "power_ps": 49,
+        "torque_Nm": 205,
+        "torque_rpm_range": null,
+        "continuous_power_30min_kW": null,
+        "continuous_power_30min_ps": null
+      },
+      "system_power_kW": 116,
+      "system_power_ps": 158,
+      "system_power_note": "Direkt im Dokument: '80 (109) + 36 (49) = 116 (158)'; keine Berechnung durch Addition.",
+      "battery_kWh": null,
+      "battery_voltage": "280 V",
+      "transmission": "Multi-Mode (Automatikgetriebe)",
+      "gears": "2+4",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e-bis",
+      "acceleration_0_100_kmh_s": 8.1,
+      "top_speed_kmh": 180
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1258,
+      "curb_weight_definition": "** nach 2007/46/EG inkl. Fahrer (Fussnote der AT-Preisliste)",
+      "gross_vehicle_weight_kg": 1730,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": 665,
+      "measurement_note": "Zuladung dokumentiert als Bereich 449-472 kg ueber die Hybrid-155-Varianten; gebremste Anhaengerzuglast fuer Hybrid 155 im Dokument nicht zugelassen/nicht ausgewiesen ('-'); Tank 50 l.",
+      "missing_data_note": "Zuladung nur als Bereich 449-472 kg dokumentiert."
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2018/1832",
+      "consumption_combined_l_100km": 4.4,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 100,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": null,
+      "wltp_note": "4,4 L/100 km kombiniert, 100 g/km CO2; CO2-Klasse in AT-Liste nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 20690,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "Netto 17.241,67 EUR, NoVA 2%, brutto 20.690 EUR; zzgl. 250 EUR netto Auslieferungspauschale. Datenstand 01.12.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-12-01",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle NoVA 2026: Stepway Expression Hybrid 155 (2SX N7 6X Y) - netto 17.241,67 EUR / 2% / brutto 20.690 EUR.",
+      "future_price": {
+        "label": "NoVA 2027 (Preisanpassung)",
+        "price_net_eur": 17241.67,
+        "nova_rate_percent": 2,
+        "price_gross_eur": 20690,
+        "note": "NoVA-2027-Tabelle: netto/brutto identisch zur 2026-Tabelle (17.241,67 EUR netto / 2% / 20.690 EUR brutto); direkt dokumentiert."
+      }
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-SANDERO-PL",
+          "publisher": "Renault Austria GmbH / Dacia Oesterreich",
+          "title": "Dacia Neuer Sandero / Sandero Stepway Preisliste (Oesterreich), inkl. NoVA-2027-Tabelle",
+          "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-sandero/neuer-sandero-preisliste.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH / Dacia Oesterreich. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Titelblatt + Preistabellen NoVA 2026/NoVA 2027 (Sandero Limousine / Stepway, Ausstattungslinien, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 100 / TCe 110 / Hybrid 155"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "WLTP-Verbrauchstabelle mit Fussnote EU 2018/1832"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Preistabellen NoVA 2026 und NoVA 2027, Datenstand 01.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-SANDERO-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote **: nach 2007/46/EG inkl. Fahrer)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.trailer_braked_kg",
+        "missing_reason": "Fuer Hybrid 155 im Dokument '-' (nicht zugelassen/nicht ausgewiesen)"
+      },
+      {
+        "field": "mass_measurements.payload_kg",
+        "missing_reason": "Nur Bereich 449-472 kg dokumentiert"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Sandero Stepway|III (Neuer Sandero)|Expression|Hybrid 155",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "clio-at-evolution-tce-115",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 02.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Evolution",
+      "powertrain_name": "TCe 115",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": 5,
+      "order_code": "E2X M1 6X S",
+      "identity_note": "Clio VI (sechste Generation; in der Preisliste selbst keine Generationsbezeichnung ausgewiesen, Zuordnung gemaess Renault-Oesterreich-Kommunikation 'neuer Clio'); Bestellcode E2X M1 6X S."
+    },
+    "powertrain": {
+      "fuel": "Benzin",
+      "hybrid_system_type": "Kein Hybrid (nur Verbrennungsmotor)",
+      "displacement_cm3": 1199,
+      "combustion_engine": {
+        "power_kW": 84,
+        "power_ps": 114,
+        "power_rpm_range": "5500",
+        "torque_Nm": 190,
+        "torque_rpm_range": "4000"
+      },
+      "electric_motor": null,
+      "system_power_kW": null,
+      "system_power_ps": null,
+      "system_power_note": "Reiner Benziner; keine Systemleistung dokumentiert.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e bis",
+      "acceleration_0_100_kmh_s": 10.3,
+      "top_speed_kmh": 180
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1155,
+      "curb_weight_definition": "** nach 2007/46/EG inkl. Fahrer (Fussnote der AT-Preisliste)",
+      "gross_vehicle_weight_kg": 1655,
+      "payload_kg": null,
+      "trailer_braked_kg": 900,
+      "trailer_unbraked_kg": 615,
+      "measurement_note": "Leergewicht 1.155 kg gilt laut Tabelle fuer TCe 115 6MT (EDC 1.178 kg, Full Hybrid 1.271 kg); Tank 39 l.",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2017/1153",
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": null,
+      "wltp_note": "Dokumentiert 5,0-5,1 L/100 km und 114-115 g/km (Bereich ueber Varianten); Einzelwerte pro Trim nicht extrahierbar -> null; CO2-Klasse nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 19990,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "Netto 16.272,00 EUR, NoVA 5%, brutto 19.990,00 EUR; zzgl. 350 EUR netto Auslieferungspauschale. Datenstand 02.11.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-11-02",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle Clio (Datenstand 02.11.2026): Evolution TCe 115 (E2X M1 6X S) - netto 16.272,00 EUR / 5% / brutto 19.990,00 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-CLIO-PL",
+          "publisher": "Renault Austria GmbH",
+          "title": "Renault Clio Preisliste (Oesterreich)",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Ausstattungslinien Evolution/Techno/Esprit Alpine, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 115 / TCe 115 EDC / Full Hybrid 160"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "WLTP-Verbrauchstabelle mit Fussnote EU 2017/1153"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Preistabelle, Datenstand 02.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote **: nach 2007/46/EG inkl. Fahrer)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "wltp.consumption_combined_l_100km",
+        "missing_reason": "Nur Bereich 5,0-5,1 L/100 km dokumentiert"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Clio|VI (sechste Generation)|Evolution|TCe 115",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "clio-at-techno-full-hybrid-160",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 02.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Techno",
+      "powertrain_name": "Full Hybrid 160",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": 5,
+      "order_code": "E3X MAH6X Y",
+      "identity_note": "Clio VI; Bestellcode E3X MAH6X Y laut AT-Preisliste (Datenstand 02.11.2026)."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "E-Tech Full Hybrid 160 (Multi-Mode)",
+      "displacement_cm3": 1789,
+      "combustion_engine": {
+        "power_kW": 80,
+        "power_ps": 109,
+        "power_rpm_range": null,
+        "torque_Nm": 172,
+        "torque_rpm_range": "4000"
+      },
+      "electric_motor": {
+        "power_kW": 36,
+        "power_ps": 49,
+        "torque_Nm": null,
+        "torque_rpm_range": null,
+        "continuous_power_30min_kW": null,
+        "continuous_power_30min_ps": null
+      },
+      "system_power_kW": 116,
+      "system_power_ps": 158,
+      "system_power_note": "Direkt im Dokument: '80 (109) + 36 (49) = 116 (158)'; keine Berechnung durch Addition.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "Multi-Mode (Automatikgetriebe)",
+      "gears": "2 x 4",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e bis",
+      "acceleration_0_100_kmh_s": 8.3,
+      "top_speed_kmh": 180
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1271,
+      "curb_weight_definition": "** nach 2007/46/EG inkl. Fahrer (Fussnote der AT-Preisliste)",
+      "gross_vehicle_weight_kg": 1770,
+      "payload_kg": null,
+      "trailer_braked_kg": 900,
+      "trailer_unbraked_kg": 670,
+      "measurement_note": "Leergewicht 1.271 kg (Full Hybrid); gebremste Anhaengerzuglast 900 kg fuer alle Clio-Motorisierungen; Tank 39 l.",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2017/1153",
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": null,
+      "wltp_note": "Dokumentiert 3,9-4,1 L/100 km und 89-92 g/km (Bereich ueber Varianten); Einzelwerte pro Trim nicht extrahierbar -> null; CO2-Klasse nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 26690,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "Netto 22.241,67 EUR, NoVA 0%, brutto 26.690,00 EUR; zzgl. 350 EUR netto Auslieferungspauschale. Datenstand 02.11.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-11-02",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle Clio (Datenstand 02.11.2026): Techno Full Hybrid 160 (E3X MAH6X Y) - netto 22.241,67 EUR / 0% / brutto 26.690,00 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-CLIO-PL",
+          "publisher": "Renault Austria GmbH",
+          "title": "Renault Clio Preisliste (Oesterreich)",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Ausstattungslinien Evolution/Techno/Esprit Alpine, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 115 / TCe 115 EDC / Full Hybrid 160"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "WLTP-Verbrauchstabelle mit Fussnote EU 2017/1153"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Preistabelle, Datenstand 02.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote **: nach 2007/46/EG inkl. Fahrer)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "wltp.consumption_combined_l_100km",
+        "missing_reason": "Nur Bereich 3,9-4,1 L/100 km dokumentiert"
+      },
+      {
+        "field": "powertrain.battery_voltage",
+        "missing_reason": "Batteriespannung in AT-Preisliste nicht ausgewiesen"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Clio|VI (sechste Generation)|Techno|Full Hybrid 160",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "clio-at-esprit-alpine-full-hybrid-160",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 02.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Esprit Alpine",
+      "powertrain_name": "Full Hybrid 160",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": 5,
+      "order_code": "ELX MAH6X Y",
+      "identity_note": "Clio VI; Bestellcode ELX MAH6X Y laut AT-Preisliste (Datenstand 02.11.2026)."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "E-Tech Full Hybrid 160 (Multi-Mode)",
+      "displacement_cm3": 1789,
+      "combustion_engine": {
+        "power_kW": 80,
+        "power_ps": 109,
+        "power_rpm_range": null,
+        "torque_Nm": 172,
+        "torque_rpm_range": "4000"
+      },
+      "electric_motor": {
+        "power_kW": 36,
+        "power_ps": 49,
+        "torque_Nm": null,
+        "torque_rpm_range": null,
+        "continuous_power_30min_kW": null,
+        "continuous_power_30min_ps": null
+      },
+      "system_power_kW": 116,
+      "system_power_ps": 158,
+      "system_power_note": "Direkt im Dokument: '80 (109) + 36 (49) = 116 (158)'; keine Berechnung durch Addition.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "Multi-Mode (Automatikgetriebe)",
+      "gears": "2 x 4",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e bis",
+      "acceleration_0_100_kmh_s": 8.3,
+      "top_speed_kmh": 180
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1271,
+      "curb_weight_definition": "** nach 2007/46/EG inkl. Fahrer (Fussnote der AT-Preisliste)",
+      "gross_vehicle_weight_kg": 1770,
+      "payload_kg": null,
+      "trailer_braked_kg": 900,
+      "trailer_unbraked_kg": 670,
+      "measurement_note": "Leergewicht 1.271 kg (Full Hybrid); gebremste Anhaengerzuglast 900 kg; Tank 39 l.",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2017/1153",
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": null,
+      "wltp_note": "Dokumentiert 3,9-4,1 L/100 km und 89-92 g/km (Bereich ueber Varianten); Einzelwerte pro Trim nicht extrahierbar -> null; CO2-Klasse nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 28690,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "Netto 23.908,33 EUR, NoVA 0%, brutto 28.690,00 EUR; zzgl. 350 EUR netto Auslieferungspauschale. Datenstand 02.11.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-11-02",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle Clio (Datenstand 02.11.2026): Esprit Alpine Full Hybrid 160 (ELX MAH6X Y) - netto 23.908,33 EUR / 0% / brutto 28.690,00 EUR.",
+      "future_price": {
+        "label": "NoVA 2027 (Preisanpassung)",
+        "price_net_eur": null,
+        "nova_rate_percent": 1,
+        "price_gross_eur": null,
+        "note": "NoVA-2027-Tabelle weist 1% aus; Bruttopreis 2027 im Extrakt nicht erfasst -> null, nicht abgeleitet."
+      }
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-CLIO-PL",
+          "publisher": "Renault Austria GmbH",
+          "title": "Renault Clio Preisliste (Oesterreich)",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Ausstattungslinien Evolution/Techno/Esprit Alpine, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 115 / TCe 115 EDC / Full Hybrid 160"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "WLTP-Verbrauchstabelle mit Fussnote EU 2017/1153"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Preistabelle, Datenstand 02.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-CLIO-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote **: nach 2007/46/EG inkl. Fahrer)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "wltp.consumption_combined_l_100km",
+        "missing_reason": "Nur Bereich 3,9-4,1 L/100 km dokumentiert"
+      },
+      {
+        "field": "pricing.future_price.price_gross_eur",
+        "missing_reason": "NoVA-2027-Bruttopreis im Extrakt nicht erfasst"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Clio|VI (sechste Generation)|Esprit Alpine|Full Hybrid 160",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "captur-at-evolution-tce-115",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 02.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Captur",
+      "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+      "trim": "Evolution",
+      "powertrain_name": "TCe 115",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "3X2BMQH6 6XS",
+      "identity_note": "Captur aktuelle Baureihe; Bestellcode 3X2BMQH6 6XS laut AT-Preisliste (Datenstand 02.11.2026)."
+    },
+    "powertrain": {
+      "fuel": "Benzin",
+      "hybrid_system_type": "Kein Hybrid (nur Verbrennungsmotor)",
+      "displacement_cm3": 1199,
+      "combustion_engine": {
+        "power_kW": 84,
+        "power_ps": 114,
+        "power_rpm_range": "4350-5500",
+        "torque_Nm": 190,
+        "torque_rpm_range": "1750-4000"
+      },
+      "electric_motor": null,
+      "system_power_kW": null,
+      "system_power_ps": null,
+      "system_power_note": "Reiner Benziner; keine Systemleistung dokumentiert.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e-bis",
+      "acceleration_0_100_kmh_s": 12.3,
+      "top_speed_kmh": 180
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1248,
+      "curb_weight_definition": "** nach 2007/46/EG inkl. Fahrer (Fussnote der AT-Preisliste)",
+      "gross_vehicle_weight_kg": 1770,
+      "payload_kg": null,
+      "trailer_braked_kg": 1200,
+      "trailer_unbraked_kg": 660,
+      "measurement_note": "Leergewicht 1.248 kg (TCe 115 6MT); Dachlast 80 kg; Tank 48 l.",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2017/1153",
+      "consumption_combined_l_100km": 5.7,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 130,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": null,
+      "wltp_note": "5,7 L/100 km kombiniert, 130 g/km CO2; CO2-Klasse in AT-Liste nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 24690,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "Netto 19.562,50 EUR, NoVA 8%, brutto 24.690,00 EUR; zzgl. 350 EUR netto Auslieferungspauschale. Datenstand 02.11.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-11-02",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle Captur (Datenstand 02.11.2026): Evolution TCe 115 (3X2BMQH6 6XS) - netto 19.562,50 EUR / 8% / brutto 24.690,00 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-CAPTUR-PL",
+          "publisher": "Renault Austria GmbH",
+          "title": "Renault Captur Preisliste (Oesterreich)",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-CAPTUR-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Ausstattungslinien Evolution/Techno/Esprit Alpine, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-CAPTUR-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 115 / Mild Hybrid 140 EDC / E-Tech Hybrid 160"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-CAPTUR-PL"
+          ],
+          "section": "WLTP-Verbrauchstabelle mit Fussnote EU 2017/1153"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-CAPTUR-PL"
+          ],
+          "section": "Preistabellen NoVA 2026 und NoVA 2027, Datenstand 02.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-CAPTUR-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote **: nach 2007/46/EG inkl. Fahrer)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "identity.seats",
+        "missing_reason": "Sitzplatzanzahl in AT-Preisliste nicht ausgewiesen"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Captur|II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)|Evolution|TCe 115",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "captur-at-techno-mild-hybrid-140-edc",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 02.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Captur",
+      "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+      "trim": "Techno",
+      "powertrain_name": "Mild Hybrid 140 EDC",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "3X3BN0H7 6XS",
+      "identity_note": "Captur aktuelle Baureihe; Bestellcode 3X3BN0H7 6XS laut AT-Preisliste (Datenstand 02.11.2026)."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Mildhybrid 48 V)",
+      "hybrid_system_type": "Mild Hybrid 140 EDC (7-Gang, Multi-Mode)",
+      "displacement_cm3": 1333,
+      "combustion_engine": {
+        "power_kW": 103,
+        "power_ps": 140,
+        "power_rpm_range": "5000-5500",
+        "torque_Nm": 245,
+        "torque_rpm_range": "2500-3500"
+      },
+      "electric_motor": null,
+      "system_power_kW": 103,
+      "system_power_ps": 140,
+      "system_power_note": "Keine separate Elektromotorleistung im Dokument ausgewiesen; Systemleistung = direkt ausgewiesene Verbrennungsmotorleistung 103 kW (140 PS); keine Addition oder Berechnung; Elektromotor bewusst null.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "7-Gang-Automatikgetriebe (Multi-Mode)",
+      "gears": "7",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e-bis",
+      "acceleration_0_100_kmh_s": 9.3,
+      "top_speed_kmh": 180
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1287,
+      "curb_weight_definition": "** nach 2007/46/EG inkl. Fahrer (Fussnote der AT-Preisliste)",
+      "gross_vehicle_weight_kg": 1815,
+      "payload_kg": null,
+      "trailer_braked_kg": 1500,
+      "trailer_unbraked_kg": 680,
+      "measurement_note": "Leergewicht 1.287 kg (Mild Hybrid 140 EDC); Dachlast 80 kg; Tank 48 l.",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2017/1153",
+      "consumption_combined_l_100km": 6.0,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 136,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": null,
+      "wltp_note": "6,0 L/100 km kombiniert, 136 g/km CO2; CO2-Klasse in AT-Liste nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 29260.47,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "Netto 22.953,85 EUR, NoVA 9%, brutto 29.260,47 EUR; zzgl. 350 EUR netto Auslieferungspauschale. Datenstand 02.11.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-11-02",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle NoVA 2026: Techno Mild Hybrid 140 EDC (3X3BN0H7 6XS) - netto 22.953,85 EUR / 9% / brutto 29.260,47 EUR.",
+      "future_price": {
+        "label": "NoVA 2027 (Preisanpassung)",
+        "price_net_eur": null,
+        "nova_rate_percent": 10,
+        "price_gross_eur": 29490,
+        "note": "NoVA-2027-Tabelle: 10% NoVA, brutto 29.490,00 EUR; Nettopreis 2027 nicht restatiert -> null, nicht abgeleitet."
+      }
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-CAPTUR-PL",
+          "publisher": "Renault Austria GmbH",
+          "title": "Renault Captur Preisliste (Oesterreich)",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-CAPTUR-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Ausstattungslinien Evolution/Techno/Esprit Alpine, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-CAPTUR-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 115 / Mild Hybrid 140 EDC / E-Tech Hybrid 160"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-CAPTUR-PL"
+          ],
+          "section": "WLTP-Verbrauchstabelle mit Fussnote EU 2017/1153"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-CAPTUR-PL"
+          ],
+          "section": "Preistabellen NoVA 2026 und NoVA 2027, Datenstand 02.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-CAPTUR-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote **: nach 2007/46/EG inkl. Fahrer)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "identity.seats",
+        "missing_reason": "Sitzplatzanzahl in AT-Preisliste nicht ausgewiesen"
+      },
+      {
+        "field": "powertrain.electric_motor",
+        "missing_reason": "Keine separate E-Motorleistung im Dokument ausgewiesen (Mildhybrid); bewusst null, keine Berechnung"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Captur|II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)|Techno|Mild Hybrid 140 EDC",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "symbioz-at-evolution-mild-hybrid-140",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 01.12.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Symbioz",
+      "generation": "I",
+      "trim": "Evolution",
+      "powertrain_name": "Mild Hybrid 140",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "D2WZ N0H66XS",
+      "identity_note": "Symbioz erste Generation; Bestellcode D2WZ N0H66XS laut AT-Preisliste (Datenstand 01.12.2026)."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Mildhybrid)",
+      "hybrid_system_type": "Mild Hybrid 140",
+      "displacement_cm3": 1333,
+      "combustion_engine": {
+        "power_kW": 103,
+        "power_ps": 140,
+        "power_rpm_range": "4500-6000",
+        "torque_Nm": 260,
+        "torque_rpm_range": "1750-3500"
+      },
+      "electric_motor": null,
+      "system_power_kW": 103,
+      "system_power_ps": 140,
+      "system_power_note": "Keine separate Elektromotorleistung im Dokument ausgewiesen; Systemleistung = direkt ausgewiesene Verbrennungsmotorleistung 103 kW (140 PS); keine Addition oder Berechnung; Elektromotor bewusst null.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e-bis",
+      "acceleration_0_100_kmh_s": 11.2,
+      "top_speed_kmh": 180
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1361,
+      "curb_weight_definition": "** nach 2007/46/EG inkl. Fahrer (Fussnote der AT-Preisliste)",
+      "gross_vehicle_weight_kg": 1815,
+      "payload_kg": null,
+      "trailer_braked_kg": 1200,
+      "trailer_unbraked_kg": 675,
+      "measurement_note": "Leergewicht 1.361 kg (Mild Hybrid 140); Dachlast 80 kg.",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2017/1153",
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": null,
+      "wltp_note": "Dokumentiert 5,9-5,8 L/100 km und 133-132 g/km (Bereich ueber Varianten); Einzelwerte pro Trim nicht extrahierbar -> null; CO2-Klasse nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 29890,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "Netto 23.441,86 EUR, NoVA 9%, brutto 29.890,00 EUR; zzgl. 350 EUR netto Auslieferungspauschale. Datenstand 01.12.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-12-01",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle NoVA 2026: Evolution Mild Hybrid 140 (D2WZ N0H66XS) - netto 23.441,86 EUR / 9% / brutto 29.890,00 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-SYMBIOZ-PL",
+          "publisher": "Renault Austria GmbH",
+          "title": "Renault Symbioz Preisliste (Oesterreich), inkl. NoVA-2027-Tabelle",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/symbioz/symbioz-preisliste.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-SYMBIOZ-PL"
+          ],
+          "section": "Titelblatt + Preistabellen NoVA 2026/NoVA 2027 (Ausstattungslinien Evolution/Techno/Esprit Alpine/Iconic, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-SYMBIOZ-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle Mild Hybrid 140 / Full Hybrid 160"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-SYMBIOZ-PL"
+          ],
+          "section": "WLTP-Verbrauchstabelle mit Fussnote EU 2017/1153"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-SYMBIOZ-PL"
+          ],
+          "section": "Preistabellen NoVA 2026 und NoVA 2027, Datenstand 01.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-SYMBIOZ-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote **: nach 2007/46/EG inkl. Fahrer)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "identity.seats",
+        "missing_reason": "Sitzplatzanzahl in AT-Preisliste nicht ausgewiesen"
+      },
+      {
+        "field": "wltp.consumption_combined_l_100km",
+        "missing_reason": "Nur Bereich 5,9-5,8 L/100 km dokumentiert"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Symbioz|I|Evolution|Mild Hybrid 140",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "symbioz-at-evolution-full-hybrid-160",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 01.12.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Symbioz",
+      "generation": "I",
+      "trim": "Evolution",
+      "powertrain_name": "Full Hybrid 160",
+      "market": "AT",
+      "market_label": "Oesterreich",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": "D2WZ N7H46XY",
+      "identity_note": "Symbioz erste Generation; Bestellcode D2WZ N7H46XY laut AT-Preisliste (Datenstand 01.12.2026)."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "E-Tech Full Hybrid 160 (DHT)",
+      "displacement_cm3": 1789,
+      "combustion_engine": {
+        "power_kW": 80,
+        "power_ps": 109,
+        "power_rpm_range": "5250-5500",
+        "torque_Nm": 265,
+        "torque_rpm_range": "1800-3750"
+      },
+      "electric_motor": {
+        "power_kW": 36,
+        "power_ps": 49,
+        "torque_Nm": null,
+        "torque_rpm_range": null,
+        "continuous_power_30min_kW": null,
+        "continuous_power_30min_ps": null
+      },
+      "system_power_kW": 116,
+      "system_power_ps": 158,
+      "system_power_note": "Direkt im Dokument: '80 (109) + 36 (49) = 116 (158) / 5.250 bis 5.500'; keine Berechnung durch Addition.",
+      "battery_kWh": 1.26,
+      "battery_voltage": "150-285 V (Li-Ion)",
+      "transmission": "DHT (Automatikgetriebe)",
+      "gears": "2 x 4",
+      "drivetrain": "FWD",
+      "emission_standard": "Euro 6e-bis",
+      "acceleration_0_100_kmh_s": 9.1,
+      "top_speed_kmh": 180
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1469,
+      "curb_weight_definition": "** nach 2007/46/EG inkl. Fahrer (Fussnote der AT-Preisliste)",
+      "gross_vehicle_weight_kg": 1920,
+      "payload_kg": null,
+      "trailer_braked_kg": 1000,
+      "trailer_unbraked_kg": 730,
+      "measurement_note": "Leergewicht 1.469 kg (Full Hybrid 160); Dachlast 80 kg; Batterie Li-Ion 1,26 kWh (150-285 V).",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": "EU 2017/1153",
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": null,
+      "co2_combined_g_km_range": null,
+      "co2_class": null,
+      "range_km": null,
+      "wltp_note": "Dokumentiert 4,4-4,3 L/100 km und 100-98 g/km (Bereich ueber Varianten); Einzelwerte pro Trim nicht extrahierbar -> null; CO2-Klasse nicht ausgewiesen."
+    },
+    "pricing": {
+      "price_type": "UPE (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 31908.19,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 20% MwSt, Oesterreich)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "Netto 26.590,16 EUR, NoVA 1%, brutto 31.908,19 EUR; zzgl. 350 EUR netto Auslieferungspauschale. Datenstand 01.12.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-12-01",
+      "supersedes": null,
+      "supporting_excerpt": "Preistabelle NoVA 2026: Evolution Full Hybrid 160 (D2WZ N7H46XY) - netto 26.590,16 EUR / 1% / brutto 31.908,19 EUR.",
+      "future_price": {
+        "label": "NoVA 2027 (Preisanpassung)",
+        "price_net_eur": null,
+        "nova_rate_percent": 2,
+        "price_gross_eur": 32090,
+        "note": "NoVA-2027-Tabelle: 2% NoVA, brutto 32.090,00 EUR; Nettopreis 2027 nicht restatiert -> null, nicht abgeleitet."
+      }
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "AT-SYMBIOZ-PL",
+          "publisher": "Renault Austria GmbH",
+          "title": "Renault Symbioz Preisliste (Oesterreich), inkl. NoVA-2027-Tabelle",
+          "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/symbioz/symbioz-preisliste.pdf",
+          "document_date": "2026-12-01",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Austria GmbH. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "AT-SYMBIOZ-PL"
+          ],
+          "section": "Titelblatt + Preistabellen NoVA 2026/NoVA 2027 (Ausstattungslinien Evolution/Techno/Esprit Alpine/Iconic, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "AT-SYMBIOZ-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle Mild Hybrid 140 / Full Hybrid 160"
+        },
+        "wltp": {
+          "source_ids": [
+            "AT-SYMBIOZ-PL"
+          ],
+          "section": "WLTP-Verbrauchstabelle mit Fussnote EU 2017/1153"
+        },
+        "pricing": {
+          "source_ids": [
+            "AT-SYMBIOZ-PL"
+          ],
+          "section": "Preistabellen NoVA 2026 und NoVA 2027, Datenstand 01.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "AT-SYMBIOZ-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote **: nach 2007/46/EG inkl. Fahrer)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "identity.seats",
+        "missing_reason": "Sitzplatzanzahl in AT-Preisliste nicht ausgewiesen"
+      },
+      {
+        "field": "wltp.consumption_combined_l_100km",
+        "missing_reason": "Nur Bereich 4,4-4,3 L/100 km dokumentiert"
+      }
+    ],
+    "duplicate_check": {
+      "key": "AT|Symbioz|I|Evolution|Full Hybrid 160",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "spring-de-expression-electric-80",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 24.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Dacia",
+      "model": "Spring",
+      "generation": "II (Phase 2, 'Neuer Spring')",
+      "trim": "Expression",
+      "powertrain_name": "Electric 80",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": 4,
+      "order_code": null,
+      "identity_note": "Spring II Phase 2 ('Neuer Spring'); DE-Preisliste 'Dacia_Spring_II_Preisliste' (Stand 24.11.2026, ersetzt Liste vom 08.09.2026); Sitzplaetze: 4; keine Bestellcodes in der DE-Liste."
+    },
+    "powertrain": {
+      "fuel": "Elektrisch (BEV)",
+      "hybrid_system_type": "E-Antrieb: permanenterregter Synchronmotor (PMSM), Frontantrieb",
+      "displacement_cm3": null,
+      "combustion_engine": null,
+      "electric_motor": {
+        "power_kW": 60,
+        "power_ps": 82,
+        "torque_Nm": 175,
+        "torque_rpm_range": "0-3274",
+        "continuous_power_30min_kW": 35,
+        "continuous_power_30min_ps": 48
+      },
+      "system_power_kW": 60,
+      "system_power_ps": 82,
+      "system_power_note": "Max. Leistung 60 kW (82 PS) direkt ausgewiesen; daneben separat dokumentierte 30-Minuten-Leistung 35 kW (48 PS) in continuous_power_30min_*; keine Berechnung.",
+      "battery_kWh": 27.5,
+      "battery_voltage": "300 V (LFP, 90 Zellen)",
+      "transmission": "Automatisches Untersetzungsgetriebe, 1 Gang",
+      "gears": "1",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": 130,
+      "acceleration_0_50_kmh_s": 3.85
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1287,
+      "curb_weight_definition": "Leergewicht inkl. Fahrer (68 kg) + Gepaeck (7 kg) gemaess RL 92/21/EWG (Fussnote 5 der DE-Preisliste)",
+      "gross_vehicle_weight_kg": 1590,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": "Zuladung/Zuglast in DE-Liste nicht vollstaendig extrahiert -> null statt Uebernahme aus der AT-Quelle (abweichende Leergewichtsdefinitionen).",
+      "missing_data_note": "Zuladung und Zuglast DE: nicht extrahiert."
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": 12.9,
+      "co2_combined_g_km": 0,
+      "co2_combined_g_km_range": null,
+      "co2_class": "A",
+      "range_km": 246,
+      "wltp_note": "Kombinierter Stromverbrauch 12,9 kWh/100 km; Reichweite 246 km kombiniert (373 km Stadt); CO2 0 g/km, CO2-Klasse A. KfZ-Steuer laut Liste steuerbefreit (Fussnote: Beguenstigung nur fuer Erstzulassungen 18.05.2011-31.12.2025). Keine EU-Verordnungsfussnote im Extrakt."
+    },
+    "pricing": {
+      "price_type": "UVP (inkl. MwSt., zzgl. Ueberfuehrungs-/Transportkosten)",
+      "precision": "exact",
+      "value_eur": 17900,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UVP Expression Electric 80; kein 'ab'-Preis. supersedes: Preisliste vom 08.09.2026. Stand 24.11.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-11-24",
+      "supersedes": "Preisliste Neuer Spring vom 08.09.2026",
+      "supporting_excerpt": "Preistabelle Spring II (Stand 24.11.2026): Expression Electric 80 - 17.900 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-SPRING-PL",
+          "publisher": "Renault Deutschland AG / Dacia Deutschland",
+          "title": "Dacia Spring II Preisliste (Deutschland), Stand 24.11.2026, ersetzt Preisliste vom 08.09.2026",
+          "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/pdf-neuer-spring-09-26/Dacia_Spring_II_Preisliste.pdf.asset.pdf/9b7bb69422.pdf",
+          "document_date": "2026-11-24",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG / Dacia Deutschland. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-SPRING-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Expression/Journey Electric 80)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-SPRING-PL"
+          ],
+          "section": "Technische Daten: Max. Leistung 60 kW (82 PS), 30-Minuten-Leistung 35 kW (48 PS), Drehmoment, Getriebe, Batterie"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-SPRING-PL"
+          ],
+          "section": "Verbrauchs-/Reichweitetabelle Electric 80; KfZ-Steuer-Hinweis mit Fussnote"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-SPRING-PL"
+          ],
+          "section": "Preistabelle, Stand 24.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-SPRING-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote 5: RL 92/21/EWG)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "Reichweite/0-50 km/h Spring Electric 80",
+        "value_a": "DE: 246 km kombiniert, 0-50 km/h 3,85 s (DE-SPRING-PL)",
+        "value_b": "AT: 245 km kombiniert, 0-50 km/h 3,9 s (AT-SPRING-PL)",
+        "resolution_status": "DOCUMENTED_DIFFERENCE",
+        "note": "Rundungs-/Messpraxis-Unterschied zwischen den Maerktdokumenten; jeweils so dokumentiert uebernommen, keine Zusammenfuehrung."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "identity.order_code",
+        "missing_reason": "DE-Preisliste ohne Bestellcodes"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote im Extrakt der DE-Preisliste"
+      },
+      {
+        "field": "mass_measurements.payload_kg",
+        "missing_reason": "Zuladung in DE-Liste nicht extrahiert"
+      },
+      {
+        "field": "powertrain.combustion_engine",
+        "missing_reason": "Nicht zutreffend (BEV)"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Spring|II (Phase 2, 'Neuer Spring')|Expression|Electric 80",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "spring-de-journey-electric-80",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 24.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Dacia",
+      "model": "Spring",
+      "generation": "II (Phase 2, 'Neuer Spring')",
+      "trim": "Journey",
+      "powertrain_name": "Electric 80",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": 4,
+      "order_code": null,
+      "identity_note": "Spring II Phase 2 ('Neuer Spring'); DE-Preisliste Stand 24.11.2026 (ersetzt Liste vom 08.09.2026); Sitzplaetze: 4; keine Bestellcodes in der DE-Liste."
+    },
+    "powertrain": {
+      "fuel": "Elektrisch (BEV)",
+      "hybrid_system_type": "E-Antrieb: permanenterregter Synchronmotor (PMSM), Frontantrieb",
+      "displacement_cm3": null,
+      "combustion_engine": null,
+      "electric_motor": {
+        "power_kW": 60,
+        "power_ps": 82,
+        "torque_Nm": 175,
+        "torque_rpm_range": "0-3274",
+        "continuous_power_30min_kW": 35,
+        "continuous_power_30min_ps": 48
+      },
+      "system_power_kW": 60,
+      "system_power_ps": 82,
+      "system_power_note": "Max. Leistung 60 kW (82 PS) direkt ausgewiesen; daneben separat dokumentierte 30-Minuten-Leistung 35 kW (48 PS) in continuous_power_30min_*; keine Berechnung.",
+      "battery_kWh": 27.5,
+      "battery_voltage": "300 V (LFP, 90 Zellen)",
+      "transmission": "Automatisches Untersetzungsgetriebe, 1 Gang",
+      "gears": "1",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": 130,
+      "acceleration_0_50_kmh_s": 3.85
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1287,
+      "curb_weight_definition": "Leergewicht inkl. Fahrer (68 kg) + Gepaeck (7 kg) gemaess RL 92/21/EWG (Fussnote 5 der DE-Preisliste)",
+      "gross_vehicle_weight_kg": 1590,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": "Zuladung/Zuglast in DE-Liste nicht vollstaendig extrahiert -> null statt Uebernahme aus der AT-Quelle (abweichende Leergewichtsdefinitionen).",
+      "missing_data_note": "Zuladung und Zuglast DE: nicht extrahiert."
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": null,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": 12.7,
+      "co2_combined_g_km": 0,
+      "co2_combined_g_km_range": null,
+      "co2_class": "A",
+      "range_km": 250,
+      "wltp_note": "Kombinierter Stromverbrauch 12,7 kWh/100 km; Reichweite 250 km kombiniert (377 km Stadt); CO2 0 g/km, CO2-Klasse A. KfZ-Steuer laut Liste steuerbefreit (Fussnote: Beguenstigung nur fuer Erstzulassungen 18.05.2011-31.12.2025)."
+    },
+    "pricing": {
+      "price_type": "UVP (inkl. MwSt., zzgl. Ueberfuehrungs-/Transportkosten)",
+      "precision": "exact",
+      "value_eur": 19400,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UVP Journey Electric 80; kein 'ab'-Preis. supersedes: Preisliste vom 08.09.2026. Stand 24.11.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-11-24",
+      "supersedes": "Preisliste Neuer Spring vom 08.09.2026",
+      "supporting_excerpt": "Preistabelle Spring II (Stand 24.11.2026): Journey Electric 80 - 19.400 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-SPRING-PL",
+          "publisher": "Renault Deutschland AG / Dacia Deutschland",
+          "title": "Dacia Spring II Preisliste (Deutschland), Stand 24.11.2026, ersetzt Preisliste vom 08.09.2026",
+          "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/pdf-neuer-spring-09-26/Dacia_Spring_II_Preisliste.pdf.asset.pdf/9b7bb69422.pdf",
+          "document_date": "2026-11-24",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG / Dacia Deutschland. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-SPRING-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Expression/Journey Electric 80)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-SPRING-PL"
+          ],
+          "section": "Technische Daten: Max. Leistung 60 kW (82 PS), 30-Minuten-Leistung 35 kW (48 PS), Drehmoment, Getriebe, Batterie"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-SPRING-PL"
+          ],
+          "section": "Verbrauchs-/Reichweitetabelle Electric 80; KfZ-Steuer-Hinweis mit Fussnote"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-SPRING-PL"
+          ],
+          "section": "Preistabelle, Stand 24.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-SPRING-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote 5: RL 92/21/EWG)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "Reichweite/0-50 km/h Spring Electric 80",
+        "value_a": "DE: 246 km kombiniert, 0-50 km/h 3,85 s (DE-SPRING-PL)",
+        "value_b": "AT: 245 km kombiniert, 0-50 km/h 3,9 s (AT-SPRING-PL)",
+        "resolution_status": "DOCUMENTED_DIFFERENCE",
+        "note": "Rundungs-/Messpraxis-Unterschied zwischen den Maerktdokumenten; jeweils so dokumentiert uebernommen, keine Zusammenfuehrung."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "identity.order_code",
+        "missing_reason": "DE-Preisliste ohne Bestellcodes"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote im Extrakt der DE-Preisliste"
+      },
+      {
+        "field": "mass_measurements.payload_kg",
+        "missing_reason": "Zuladung in DE-Liste nicht extrahiert"
+      },
+      {
+        "field": "powertrain.combustion_engine",
+        "missing_reason": "Nicht zutreffend (BEV)"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Spring|II (Phase 2, 'Neuer Spring')|Journey|Electric 80",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "sandero-stepway-de-essential-tce-110",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 02.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Dacia",
+      "model": "Sandero Stepway",
+      "generation": "III (Neuer Sandero)",
+      "trim": "Essential",
+      "powertrain_name": "TCe 110",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Sandero Stepway; Dateiname der DE-Liste nennt 'II', inhaltlich aktuelle Neuer-Sandero-Generation (wie in B001 als III gefuehrt); Stand 02.11.2026, ersetzt Liste vom 14.07.2026."
+    },
+    "powertrain": {
+      "fuel": "Benzin",
+      "hybrid_system_type": "Kein Hybrid (nur Verbrennungsmotor)",
+      "displacement_cm3": 999,
+      "combustion_engine": {
+        "power_kW": 81,
+        "power_ps": 110,
+        "power_rpm_range": null,
+        "torque_Nm": 200,
+        "torque_rpm_range": "2900-3500"
+      },
+      "electric_motor": null,
+      "system_power_kW": null,
+      "system_power_ps": null,
+      "system_power_note": "Reiner Benziner; keine Systemleistung dokumentiert.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1170,
+      "curb_weight_definition": "RL 92/21/EWG: Fahrer 68 kg + Gepaeck 7 kg, Tank 90% (Fussnote 2 der DE-Preisliste)",
+      "gross_vehicle_weight_kg": 1585,
+      "payload_kg": null,
+      "trailer_braked_kg": 1100,
+      "trailer_unbraked_kg": 585,
+      "measurement_note": "Gesamtzuggewicht 2.685 kg; Stuetzlast 75 kg; Dachlast 80 kg; Tank 50 l; Werte laut Tabelle pro Motorisierung.",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": 5.7,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 128,
+      "co2_combined_g_km_range": null,
+      "co2_class": "D",
+      "range_km": null,
+      "wltp_note": "5,7 L/100 km kombiniert, 128 g/km CO2, CO2-Klasse D; KfZ-Steuer 90 EUR/Jahr laut Preisliste; keine EU-Verordnungsfussnote im Extrakt."
+    },
+    "pricing": {
+      "price_type": "UVP (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 15290,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UVP Essential TCe 110; kein 'ab'-Preis. supersedes: Preisliste vom 14.07.2026. Stand 02.11.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-11-02",
+      "supersedes": "Preisliste vom 14.07.2026",
+      "supporting_excerpt": "Preistabelle Sandero Stepway (Stand 02.11.2026): ESSENTIAL TCe 110 - 15.290 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-SANDERO-PL",
+          "publisher": "Renault Deutschland AG / Dacia Deutschland",
+          "title": "Dacia Sandero Stepway II Preisliste (Deutschland), Stand 02.11.2026, ersetzt Preisliste vom 14.07.2026",
+          "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG / Dacia Deutschland. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Sandero Stepway, Ausstattungslinien ESSENTIAL/EXPRESSION/EXTREME, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 110 / Eco-G 120 / hybrid 155"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "WLTP-Verbrauchs-/CO2-/CO2-Klassen-Tabelle; KfZ-Steuer-Spalte"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Preistabelle, Stand 02.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote 2: RL 92/21/EWG)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "identity.order_code",
+        "missing_reason": "Bestellcodes in DE-Preisliste nicht extrahiert"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote im Extrakt der DE-Preisliste"
+      },
+      {
+        "field": "powertrain.combustion_engine.power_rpm_range",
+        "missing_reason": "Leistungsdrehzahl in DE-Liste nicht extrahiert"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Sandero Stepway|III (Neuer Sandero)|Essential|TCe 110",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "sandero-stepway-de-extreme-tce-110",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 02.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Dacia",
+      "model": "Sandero Stepway",
+      "generation": "III (Neuer Sandero)",
+      "trim": "Extreme",
+      "powertrain_name": "TCe 110",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Sandero Stepway; DE-Preisliste Stand 02.11.2026 (ersetzt Liste vom 14.07.2026). Loest B001-C06 auf: Preis DE Extreme TCe 110 nun exakt dokumentiert."
+    },
+    "powertrain": {
+      "fuel": "Benzin",
+      "hybrid_system_type": "Kein Hybrid (nur Verbrennungsmotor)",
+      "displacement_cm3": 999,
+      "combustion_engine": {
+        "power_kW": 81,
+        "power_ps": 110,
+        "power_rpm_range": null,
+        "torque_Nm": 200,
+        "torque_rpm_range": "2900-3500"
+      },
+      "electric_motor": null,
+      "system_power_kW": null,
+      "system_power_ps": null,
+      "system_power_note": "Reiner Benziner; keine Systemleistung dokumentiert.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1170,
+      "curb_weight_definition": "RL 92/21/EWG: Fahrer 68 kg + Gepaeck 7 kg, Tank 90% (Fussnote 2 der DE-Preisliste)",
+      "gross_vehicle_weight_kg": 1585,
+      "payload_kg": null,
+      "trailer_braked_kg": 1100,
+      "trailer_unbraked_kg": 585,
+      "measurement_note": "Gesamtzuggewicht 2.685 kg; Stuetzlast 75 kg; Dachlast 80 kg; Tank 50 l.",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": 5.7,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 128,
+      "co2_combined_g_km_range": null,
+      "co2_class": "D",
+      "range_km": null,
+      "wltp_note": "5,7 L/100 km kombiniert, 128 g/km CO2, CO2-Klasse D; KfZ-Steuer 90 EUR/Jahr laut Preisliste."
+    },
+    "pricing": {
+      "price_type": "UVP (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 17490,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UVP Extreme TCe 110 exakt 17.490 EUR; kein 'ab'-Preis. Loest B001-C06 (Preisambiguitaet DE Extreme TCe 110 in motor_atlas_mistral_b001_review_corrections_20261203.json) auf; B001-Rohdatei bleibt unveraendert. supersedes: Preisliste vom 14.07.2026.",
+      "price_date": "2026-11-02",
+      "supersedes": "Preisliste vom 14.07.2026",
+      "supporting_excerpt": "Preistabelle Sandero Stepway (Stand 02.11.2026): EXTREME TCe 110 - 17.490 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-SANDERO-PL",
+          "publisher": "Renault Deutschland AG / Dacia Deutschland",
+          "title": "Dacia Sandero Stepway II Preisliste (Deutschland), Stand 02.11.2026, ersetzt Preisliste vom 14.07.2026",
+          "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG / Dacia Deutschland. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Sandero Stepway, Ausstattungslinien ESSENTIAL/EXPRESSION/EXTREME, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 110 / Eco-G 120 / hybrid 155"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "WLTP-Verbrauchs-/CO2-/CO2-Klassen-Tabelle; KfZ-Steuer-Spalte"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Preistabelle, Stand 02.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote 2: RL 92/21/EWG)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "identity.order_code",
+        "missing_reason": "Bestellcodes in DE-Preisliste nicht extrahiert"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote im Extrakt der DE-Preisliste"
+      },
+      {
+        "field": "powertrain.combustion_engine.power_rpm_range",
+        "missing_reason": "Leistungsdrehzahl in DE-Liste nicht extrahiert"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Sandero Stepway|III (Neuer Sandero)|Extreme|TCe 110",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "sandero-stepway-de-expression-eco-g-120",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte aus der offiziellen Hersteller-Preisliste (Stand/Datenstand 02.11.2026), abgerufen am 2026-12-03. Systemleistungen ausschliesslich direkt dokumentiert uebernommen (Hersteller-'='-Notation wie '80 (109) + 36 (49) = 116 (158)' oder direkt ausgewiesene Motorleistung); nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Dokument-Stand = Beobachtungsdatum, nicht gesetzliches Inkrafttreten der Preise. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Dacia",
+      "model": "Sandero Stepway",
+      "generation": "III (Neuer Sandero)",
+      "trim": "Expression",
+      "powertrain_name": "Eco-G 120",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Sandero Stepway Eco-G (LPG); DE-Preisliste Stand 02.11.2026 (ersetzt Liste vom 14.07.2026); Fussnote '( ) = Werte im Betrieb mit Benzin'."
+    },
+    "powertrain": {
+      "fuel": "Benzin/LPG (Eco-G, LPG-Betrieb)",
+      "hybrid_system_type": "Kein Hybrid (nur Verbrennungsmotor, LPG)",
+      "displacement_cm3": 1199,
+      "combustion_engine": {
+        "power_kW": 90,
+        "power_ps": 122,
+        "power_rpm_range": null,
+        "torque_Nm": 197,
+        "torque_rpm_range": null
+      },
+      "electric_motor": null,
+      "system_power_kW": null,
+      "system_power_ps": null,
+      "system_power_note": "LPG-Betriebswerte 90 kW (122 PS), 197 Nm; laut Dokumentfussnote '( ) = Werte im Betrieb mit Benzin' im Benzinbetrieb 84 kW (114 PS), 190 Nm; keine Systemleistung, keine Berechnung.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": 1269,
+      "curb_weight_definition": "RL 92/21/EWG: Fahrer 68 kg + Gepaeck 7 kg, Tank 90% (Fussnote 2 der DE-Preisliste)",
+      "gross_vehicle_weight_kg": 1660,
+      "payload_kg": null,
+      "trailer_braked_kg": 1100,
+      "trailer_unbraked_kg": 630,
+      "measurement_note": "Gesamtzuggewicht 2.760 kg; Stuetzlast 75 kg; Dachlast 80 kg; Tank 50 l (LPG + Benzin).",
+      "missing_data_note": null
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": 7.2,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 117,
+      "co2_combined_g_km_range": null,
+      "co2_class": "D",
+      "range_km": null,
+      "wltp_note": "LPG-Betrieb: 7,2 L/100 km, 117 g/km CO2, Klasse D; laut Fussnote im Benzinbetrieb ( ): 5,7 L/100 km, 130 g/km, Klasse D; KfZ-Steuer 68 EUR/Jahr."
+    },
+    "pricing": {
+      "price_type": "UVP (Unverbindliche Preisempfehlung)",
+      "precision": "exact",
+      "value_eur": 17190,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UVP Expression Eco-G 120; kein 'ab'-Preis. supersedes: Preisliste vom 14.07.2026. Stand 02.11.2026 = Beobachtungsdatum, nicht gesetzliches Inkrafttreten.",
+      "price_date": "2026-11-02",
+      "supersedes": "Preisliste vom 14.07.2026",
+      "supporting_excerpt": "Preistabelle Sandero Stepway (Stand 02.11.2026): EXPRESSION Eco-G 120 - 17.190 EUR."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-SANDERO-PL",
+          "publisher": "Renault Deutschland AG / Dacia Deutschland",
+          "title": "Dacia Sandero Stepway II Preisliste (Deutschland), Stand 02.11.2026, ersetzt Preisliste vom 14.07.2026",
+          "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
+          "document_date": "2026-11-02",
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG / Dacia Deutschland. Keine Open-Content-Lizenz. Enthaelt unverbindliche Preisempfehlungen; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Aktivierung im Katalog gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Titelblatt + Preistabelle (Sandero Stepway, Ausstattungslinien ESSENTIAL/EXPRESSION/EXTREME, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Technische Daten: Motorisierungstabelle TCe 110 / Eco-G 120 / hybrid 155"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "WLTP-Verbrauchs-/CO2-/CO2-Klassen-Tabelle; KfZ-Steuer-Spalte"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Preistabelle, Stand 02.11.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-SANDERO-PL"
+          ],
+          "section": "Gewichtstabelle (Fussnote 2: RL 92/21/EWG)"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "identity.order_code",
+        "missing_reason": "Bestellcodes in DE-Preisliste nicht extrahiert"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote im Extrakt der DE-Preisliste"
+      },
+      {
+        "field": "powertrain.combustion_engine.power_rpm_range",
+        "missing_reason": "Leistungsdrehzahl in DE-Liste nicht extrahiert"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Sandero Stepway|III (Neuer Sandero)|Expression|Eco-G 120",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "clio-de-evolution-tce-115",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte von der offiziellen renault.de Versions-/Preisseite (kein Dokument-Stand-Datum ausgewiesen; Beobachtungsdatum = Abrufdatum 2026-12-03, price_date daher null). Systemleistungen ausschliesslich direkt dokumentiert uebernommen; nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Evolution",
+      "powertrain_name": "TCe 115",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Clio VI (sechste Generation; Zuordnung gemaess Renault-Kommunikation, auf der Seite selbst nicht ausgewiesen); renault.de Versions-/Preisseite, abgerufen 2026-12-03."
+    },
+    "powertrain": {
+      "fuel": "Benzin",
+      "hybrid_system_type": "Kein Hybrid (nur Verbrennungsmotor)",
+      "displacement_cm3": 1199,
+      "combustion_engine": {
+        "power_kW": 84,
+        "power_ps": 115,
+        "power_rpm_range": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "electric_motor": null,
+      "system_power_kW": null,
+      "system_power_ps": null,
+      "system_power_note": "renault.de weist 84 kW (115 PS) direkt aus; Drehmoment nicht ausgewiesen; keine Systemleistung, keine Berechnung.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_definition": null,
+      "gross_vehicle_weight_kg": null,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": null,
+      "missing_data_note": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus der AT-Quelle wegen abweichender Leergewichtsdefinitionen (AT: 2007/46/EG inkl. Fahrer)."
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": 5.1,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 115,
+      "co2_combined_g_km_range": null,
+      "co2_class": "C",
+      "range_km": null,
+      "wltp_note": "Angaben von WLTP-Bannern der Seite: 5,1 L/100 km, 115 g/km, CO2-Klasse C; keine EU-Verordnungsfussnote, keine Bereiche dokumentiert."
+    },
+    "pricing": {
+      "price_type": "UPE zzgl. Ueberfuehrung",
+      "precision": "exact",
+      "value_eur": 19990,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UPE Evolution TCe 115 zzgl. Ueberfuehrung. Finanzierungsangebot 'Fahrzeugpreis' 18.991 EUR (Angebot 03.11.-31.12.2026, Zulassung bis 30.09.2027) ist Aktionspreis und wurde NICHT als value_eur uebernommen. price_date null (kein Stand-Datum; Beobachtungsdatum = Abruf 2026-12-03).",
+      "price_date": null,
+      "supersedes": null,
+      "supporting_excerpt": "Versionsseite Clio (renault.de, abgerufen 2026-12-03): Evolution TCe 115 - UPE 19.990 EUR zzgl. Ueberfuehrung; 84 kW (115 PS), 6-Gang."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-CLIO-PAGE",
+          "publisher": "Renault Deutschland AG (renault.de)",
+          "title": "Renault Clio - Versionen und Preise (renault.de)",
+          "url": "https://www.renault.de/hybridfahrzeuge/clio/preise-versionen.html",
+          "document_date": null,
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG (renault.de). Keine Open-Content-Lizenz; Inhalte urheberrechtlich geschuetzt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-CLIO-PAGE"
+          ],
+          "section": "Versions-/Preistabelle Clio (Evolution/Techno/Esprit Alpine, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-CLIO-PAGE"
+          ],
+          "section": "Motorbeschreibungen je Version (84 kW (115 PS) 6-Gang; 116 kW (158 PS) Multi-Mode)"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-CLIO-PAGE"
+          ],
+          "section": "WLTP-Verbrauchs-/CO2-/CO2-Klassen-Banner je Version"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-CLIO-PAGE"
+          ],
+          "section": "Versions-/Preistabelle (UPE) + Finanzierungsangebotsblock 03.11.-31.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-CLIO-PAGE"
+          ],
+          "section": "Seite enthaelt keine Gewichtsangaben"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "PS-Angabe TCe 115",
+        "value_a": "DE: 84 kW (115 PS) (DE-CLIO-PAGE)",
+        "value_b": "AT: 84 kW (114 PS) (AT-CLIO-PL)",
+        "resolution_status": "DOCUMENTED_DIFFERENCE",
+        "note": "Identische kW-Leistung, abweichende PS-Rundung zwischen den Maerktdokumenten; jeweils so dokumentiert uebernommen."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.*",
+        "missing_reason": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus AT-Quelle (abweichende Definitionen)"
+      },
+      {
+        "field": "pricing.price_date",
+        "missing_reason": "Kein Stand-Datum auf der Seite; Beobachtungsdatum = Abrufdatum 2026-12-03"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote auf der Seite"
+      },
+      {
+        "field": "identity.order_code",
+        "missing_reason": "Keine Bestellcodes auf der Seite"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Clio|VI (sechste Generation)|Evolution|TCe 115",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "clio-de-evolution-full-hybrid-160",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte von der offiziellen renault.de Versions-/Preisseite (kein Dokument-Stand-Datum ausgewiesen; Beobachtungsdatum = Abrufdatum 2026-12-03, price_date daher null). Systemleistungen ausschliesslich direkt dokumentiert uebernommen; nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Evolution",
+      "powertrain_name": "Full Hybrid 160",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Clio VI; renault.de Versions-/Preisseite, abgerufen 2026-12-03."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "E-Tech Full Hybrid 160 (Multi-Mode)",
+      "displacement_cm3": null,
+      "combustion_engine": {
+        "power_kW": null,
+        "power_ps": null,
+        "power_rpm_range": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "electric_motor": null,
+      "system_power_kW": 116,
+      "system_power_ps": 158,
+      "system_power_note": "renault.de weist direkt 116 kW (158 PS) aus; keine Aufteilung in Verbrennungs-/Elektromotorleistung dokumentiert -> keine Berechnung; electric_motor bewusst null.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "Multi-Mode (Automatikgetriebe)",
+      "gears": null,
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_definition": null,
+      "gross_vehicle_weight_kg": null,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": null,
+      "missing_data_note": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus der AT-Quelle wegen abweichender Leergewichtsdefinitionen (AT: 2007/46/EG inkl. Fahrer)."
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": 4.1,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 92,
+      "co2_combined_g_km_range": null,
+      "co2_class": "B",
+      "range_km": null,
+      "wltp_note": "Angaben von WLTP-Bannern der Seite: 4,1 L/100 km, 92 g/km, CO2-Klasse B; keine EU-Verordnungsfussnote."
+    },
+    "pricing": {
+      "price_type": "UPE zzgl. Ueberfuehrung",
+      "precision": "exact",
+      "value_eur": 24350,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UPE Evolution Full Hybrid 160 zzgl. Ueberfuehrung. Finanzierungsangebot 'Fahrzeugpreis' 23.133 EUR (03.11.-31.12.2026) ist Aktionspreis und wurde NICHT als value_eur uebernommen. price_date null.",
+      "price_date": null,
+      "supersedes": null,
+      "supporting_excerpt": "Versionsseite Clio (renault.de, abgerufen 2026-12-03): Evolution Full Hybrid E-Tech 160 - UPE 24.350 EUR zzgl. Ueberfuehrung; 116 kW (158 PS), Multi-Mode."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-CLIO-PAGE",
+          "publisher": "Renault Deutschland AG (renault.de)",
+          "title": "Renault Clio - Versionen und Preise (renault.de)",
+          "url": "https://www.renault.de/hybridfahrzeuge/clio/preise-versionen.html",
+          "document_date": null,
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG (renault.de). Keine Open-Content-Lizenz; Inhalte urheberrechtlich geschuetzt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-CLIO-PAGE"
+          ],
+          "section": "Versions-/Preistabelle Clio (Evolution/Techno/Esprit Alpine, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-CLIO-PAGE"
+          ],
+          "section": "Motorbeschreibungen je Version (84 kW (115 PS) 6-Gang; 116 kW (158 PS) Multi-Mode)"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-CLIO-PAGE"
+          ],
+          "section": "WLTP-Verbrauchs-/CO2-/CO2-Klassen-Banner je Version"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-CLIO-PAGE"
+          ],
+          "section": "Versions-/Preistabelle (UPE) + Finanzierungsangebotsblock 03.11.-31.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-CLIO-PAGE"
+          ],
+          "section": "Seite enthaelt keine Gewichtsangaben"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.*",
+        "missing_reason": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus AT-Quelle (abweichende Definitionen)"
+      },
+      {
+        "field": "pricing.price_date",
+        "missing_reason": "Kein Stand-Datum auf der Seite; Beobachtungsdatum = Abrufdatum 2026-12-03"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote auf der Seite"
+      },
+      {
+        "field": "identity.order_code",
+        "missing_reason": "Keine Bestellcodes auf der Seite"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Clio|VI (sechste Generation)|Evolution|Full Hybrid 160",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "captur-de-evolution-tce-115",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte von der offiziellen renault.de Versions-/Preisseite (kein Dokument-Stand-Datum ausgewiesen; Beobachtungsdatum = Abrufdatum 2026-12-03, price_date daher null). Systemleistungen ausschliesslich direkt dokumentiert uebernommen; nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Captur",
+      "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+      "trim": "Evolution",
+      "powertrain_name": "TCe 115",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Captur aktuelle Baureihe (Generationsbezeichnung auf der Seite nicht ausgewiesen); renault.de Versions-/Preisseite, abgerufen 2026-12-03."
+    },
+    "powertrain": {
+      "fuel": "Benzin",
+      "hybrid_system_type": "Kein Hybrid (nur Verbrennungsmotor)",
+      "displacement_cm3": 1199,
+      "combustion_engine": {
+        "power_kW": 84,
+        "power_ps": 115,
+        "power_rpm_range": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "electric_motor": null,
+      "system_power_kW": null,
+      "system_power_ps": null,
+      "system_power_note": "renault.de weist 84 kW (115 PS) direkt aus; Drehmoment nicht ausgewiesen; keine Systemleistung, keine Berechnung.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_definition": null,
+      "gross_vehicle_weight_kg": null,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": null,
+      "missing_data_note": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus der AT-Quelle wegen abweichender Leergewichtsdefinitionen (AT: 2007/46/EG inkl. Fahrer)."
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": 5.7,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 130,
+      "co2_combined_g_km_range": null,
+      "co2_class": "D",
+      "range_km": null,
+      "wltp_note": "Angaben von WLTP-Bannern der Seite: 5,7 L/100 km, 130 g/km, CO2-Klasse D."
+    },
+    "pricing": {
+      "price_type": "UPE zzgl. Ueberfuehrung",
+      "precision": "exact",
+      "value_eur": 25150,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UPE Evolution TCe 115 zzgl. Ueberfuehrung. Finanzierungsangebot 'Fahrzeugpreis' 21.378 EUR (03.11.-31.12.2026) ist Aktionspreis und wurde NICHT als value_eur uebernommen. price_date null.",
+      "price_date": null,
+      "supersedes": null,
+      "supporting_excerpt": "Versionsseite Captur (renault.de, abgerufen 2026-12-03): Evolution TCe 115 - UPE 25.150 EUR zzgl. Ueberfuehrung; 84 kW (115 PS), 6-Gang."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-CAPTUR-PAGE",
+          "publisher": "Renault Deutschland AG (renault.de)",
+          "title": "Renault Captur - Versionen und Preise (renault.de)",
+          "url": "https://www.renault.de/hybridfahrzeuge/captur/preise-versionen.html",
+          "document_date": null,
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG (renault.de). Keine Open-Content-Lizenz; Inhalte urheberrechtlich geschuetzt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Versions-/Preistabelle Captur (Evolution/Techno/Esprit Alpine, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Motorbeschreibungen je Version (84 kW (115 PS) 6-Gang; 103 kW (140 PS) 7-Gang-DCT; 116 kW (158 PS) Multi-Mode)"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "WLTP-Verbrauchs-/CO2-/CO2-Klassen-Banner je Version"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Versions-/Preistabelle (UPE) + Finanzierungsangebotsblock 03.11.-31.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Seite enthaelt keine Gewichtsangaben"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [
+      {
+        "topic": "PS-Angabe TCe 115",
+        "value_a": "DE: 84 kW (115 PS) (DE-CAPTUR-PAGE)",
+        "value_b": "AT: 84 kW (114 PS) (AT-CAPTUR-PL)",
+        "resolution_status": "DOCUMENTED_DIFFERENCE",
+        "note": "Identische kW-Leistung, abweichende PS-Rundung zwischen den Maerktdokumenten; jeweils so dokumentiert uebernommen."
+      }
+    ],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.*",
+        "missing_reason": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus AT-Quelle (abweichende Definitionen)"
+      },
+      {
+        "field": "pricing.price_date",
+        "missing_reason": "Kein Stand-Datum auf der Seite; Beobachtungsdatum = Abrufdatum 2026-12-03"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote auf der Seite"
+      },
+      {
+        "field": "identity.order_code",
+        "missing_reason": "Keine Bestellcodes auf der Seite"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Captur|II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)|Evolution|TCe 115",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "captur-de-evolution-mild-hybrid-140-edc",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte von der offiziellen renault.de Versions-/Preisseite (kein Dokument-Stand-Datum ausgewiesen; Beobachtungsdatum = Abrufdatum 2026-12-03, price_date daher null). Systemleistungen ausschliesslich direkt dokumentiert uebernommen; nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Captur",
+      "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+      "trim": "Evolution",
+      "powertrain_name": "Mild Hybrid 140 EDC",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Captur aktuelle Baureihe; renault.de Versions-/Preisseite, abgerufen 2026-12-03."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Mildhybrid 48 V)",
+      "hybrid_system_type": "Mild Hybrid 140 EDC",
+      "displacement_cm3": null,
+      "combustion_engine": {
+        "power_kW": 103,
+        "power_ps": 140,
+        "power_rpm_range": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "electric_motor": null,
+      "system_power_kW": 103,
+      "system_power_ps": 140,
+      "system_power_note": "renault.de weist direkt 103 kW (140 PS) aus; keine separate E-Motorleistung dokumentiert -> Elektromotor null, keine Berechnung.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "7-Gang-Doppelkupplungsgetriebe (DCT)",
+      "gears": "7",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_definition": null,
+      "gross_vehicle_weight_kg": null,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": null,
+      "missing_data_note": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus der AT-Quelle wegen abweichender Leergewichtsdefinitionen (AT: 2007/46/EG inkl. Fahrer)."
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": 6.0,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 137,
+      "co2_combined_g_km_range": null,
+      "co2_class": "E",
+      "range_km": null,
+      "wltp_note": "Angaben von WLTP-Bannern der Seite: 6,0 L/100 km, 137 g/km, CO2-Klasse E."
+    },
+    "pricing": {
+      "price_type": "UPE zzgl. Ueberfuehrung",
+      "precision": "exact",
+      "value_eur": 27650,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UPE Evolution Mild Hybrid 140 EDC zzgl. Ueberfuehrung. price_date null (kein Stand-Datum; Beobachtungsdatum = Abruf 2026-12-03).",
+      "price_date": null,
+      "supersedes": null,
+      "supporting_excerpt": "Versionsseite Captur (renault.de, abgerufen 2026-12-03): Evolution Mild Hybrid 140 EDC - UPE 27.650 EUR zzgl. Ueberfuehrung; 103 kW (140 PS), 7-Gang-DCT."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-CAPTUR-PAGE",
+          "publisher": "Renault Deutschland AG (renault.de)",
+          "title": "Renault Captur - Versionen und Preise (renault.de)",
+          "url": "https://www.renault.de/hybridfahrzeuge/captur/preise-versionen.html",
+          "document_date": null,
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG (renault.de). Keine Open-Content-Lizenz; Inhalte urheberrechtlich geschuetzt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Versions-/Preistabelle Captur (Evolution/Techno/Esprit Alpine, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Motorbeschreibungen je Version (84 kW (115 PS) 6-Gang; 103 kW (140 PS) 7-Gang-DCT; 116 kW (158 PS) Multi-Mode)"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "WLTP-Verbrauchs-/CO2-/CO2-Klassen-Banner je Version"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Versions-/Preistabelle (UPE) + Finanzierungsangebotsblock 03.11.-31.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Seite enthaelt keine Gewichtsangaben"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "powertrain.electric_motor",
+        "missing_reason": "Keine separate E-Motorleistung auf der Seite ausgewiesen (Mildhybrid); bewusst null, keine Berechnung"
+      },
+      {
+        "field": "mass_measurements.*",
+        "missing_reason": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus AT-Quelle (abweichende Definitionen)"
+      },
+      {
+        "field": "pricing.price_date",
+        "missing_reason": "Kein Stand-Datum auf der Seite; Beobachtungsdatum = Abrufdatum 2026-12-03"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote auf der Seite"
+      },
+      {
+        "field": "identity.order_code",
+        "missing_reason": "Keine Bestellcodes auf der Seite"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Captur|II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)|Evolution|Mild Hybrid 140 EDC",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "captur-de-evolution-full-hybrid-160",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte von der offiziellen renault.de Versions-/Preisseite (kein Dokument-Stand-Datum ausgewiesen; Beobachtungsdatum = Abrufdatum 2026-12-03, price_date daher null). Systemleistungen ausschliesslich direkt dokumentiert uebernommen; nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Captur",
+      "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+      "trim": "Evolution",
+      "powertrain_name": "Full Hybrid 160",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Captur aktuelle Baureihe; renault.de Versions-/Preisseite, abgerufen 2026-12-03."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Vollhybrid)",
+      "hybrid_system_type": "E-Tech Full Hybrid 160 (Multi-Mode)",
+      "displacement_cm3": null,
+      "combustion_engine": {
+        "power_kW": null,
+        "power_ps": null,
+        "power_rpm_range": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "electric_motor": null,
+      "system_power_kW": 116,
+      "system_power_ps": 158,
+      "system_power_note": "renault.de weist direkt 116 kW (158 PS) aus; keine Aufteilung in Verbrennungs-/Elektromotorleistung dokumentiert -> keine Berechnung; electric_motor bewusst null.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "Multi-Mode (Automatikgetriebe)",
+      "gears": null,
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_definition": null,
+      "gross_vehicle_weight_kg": null,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": null,
+      "missing_data_note": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus der AT-Quelle wegen abweichender Leergewichtsdefinitionen (AT: 2007/46/EG inkl. Fahrer)."
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": 4.4,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 100,
+      "co2_combined_g_km_range": null,
+      "co2_class": "C",
+      "range_km": null,
+      "wltp_note": "Angaben von WLTP-Bannern der Seite: 4,4 L/100 km, 100 g/km, CO2-Klasse C."
+    },
+    "pricing": {
+      "price_type": "UPE zzgl. Ueberfuehrung",
+      "precision": "exact",
+      "value_eur": 28750,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UPE Evolution Full Hybrid 160 zzgl. Ueberfuehrung. Finanzierungsangebot 'Fahrzeugpreis' 24.438 EUR (03.11.-31.12.2026) ist Aktionspreis und wurde NICHT als value_eur uebernommen. price_date null.",
+      "price_date": null,
+      "supersedes": null,
+      "supporting_excerpt": "Versionsseite Captur (renault.de, abgerufen 2026-12-03): Evolution Full Hybrid 160 - UPE 28.750 EUR zzgl. Ueberfuehrung; 116 kW (158 PS), Multi-Mode."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-CAPTUR-PAGE",
+          "publisher": "Renault Deutschland AG (renault.de)",
+          "title": "Renault Captur - Versionen und Preise (renault.de)",
+          "url": "https://www.renault.de/hybridfahrzeuge/captur/preise-versionen.html",
+          "document_date": null,
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG (renault.de). Keine Open-Content-Lizenz; Inhalte urheberrechtlich geschuetzt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Versions-/Preistabelle Captur (Evolution/Techno/Esprit Alpine, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Motorbeschreibungen je Version (84 kW (115 PS) 6-Gang; 103 kW (140 PS) 7-Gang-DCT; 116 kW (158 PS) Multi-Mode)"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "WLTP-Verbrauchs-/CO2-/CO2-Klassen-Banner je Version"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Versions-/Preistabelle (UPE) + Finanzierungsangebotsblock 03.11.-31.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-CAPTUR-PAGE"
+          ],
+          "section": "Seite enthaelt keine Gewichtsangaben"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.*",
+        "missing_reason": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus AT-Quelle (abweichende Definitionen)"
+      },
+      {
+        "field": "pricing.price_date",
+        "missing_reason": "Kein Stand-Datum auf der Seite; Beobachtungsdatum = Abrufdatum 2026-12-03"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote auf der Seite"
+      },
+      {
+        "field": "identity.order_code",
+        "missing_reason": "Keine Bestellcodes auf der Seite"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Captur|II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)|Evolution|Full Hybrid 160",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "symbioz-de-evolution-mild-hybrid-140",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte von der offiziellen renault.de Versions-/Preisseite (kein Dokument-Stand-Datum ausgewiesen; Beobachtungsdatum = Abrufdatum 2026-12-03, price_date daher null). Systemleistungen ausschliesslich direkt dokumentiert uebernommen; nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Symbioz",
+      "generation": "I",
+      "trim": "Evolution",
+      "powertrain_name": "Mild Hybrid 140",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Symbioz erste Generation (auf der Seite nicht ausgewiesen); renault.de Versions-/Preisseite, abgerufen 2026-12-03."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Mildhybrid 48 V)",
+      "hybrid_system_type": "Mild Hybrid 140",
+      "displacement_cm3": null,
+      "combustion_engine": {
+        "power_kW": 103,
+        "power_ps": 140,
+        "power_rpm_range": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "electric_motor": null,
+      "system_power_kW": 103,
+      "system_power_ps": 140,
+      "system_power_note": "renault.de weist direkt 103 kW (140 PS) aus; keine separate E-Motorleistung dokumentiert -> Elektromotor null, keine Berechnung.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "6-Gang-Schaltgetriebe",
+      "gears": "6",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_definition": null,
+      "gross_vehicle_weight_kg": null,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": null,
+      "missing_data_note": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus der AT-Quelle wegen abweichender Leergewichtsdefinitionen (AT: 2007/46/EG inkl. Fahrer)."
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": 5.9,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 135,
+      "co2_combined_g_km_range": null,
+      "co2_class": "D",
+      "range_km": null,
+      "wltp_note": "Angaben von WLTP-Bannern der Seite: 5,9 L/100 km, 135 g/km, CO2-Klasse D."
+    },
+    "pricing": {
+      "price_type": "UPE zzgl. Ueberfuehrung",
+      "precision": "exact",
+      "value_eur": 29000,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UPE Evolution Mild Hybrid 140 zzgl. Ueberfuehrung. Finanzierungsangebot 'Fahrzeugpreis' 24.955 EUR (03.11.-31.12.2026) ist Aktionspreis und wurde NICHT als value_eur uebernommen. price_date null.",
+      "price_date": null,
+      "supersedes": null,
+      "supporting_excerpt": "Versionsseite Symbioz (renault.de, abgerufen 2026-12-03): Evolution Mild Hybrid 140 - UPE 29.000 EUR zzgl. Ueberfuehrung; 103 kW (140 PS), 6-Gang."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-SYMBIOZ-PAGE",
+          "publisher": "Renault Deutschland AG (renault.de)",
+          "title": "Renault Symbioz - Versionen und Preise (renault.de)",
+          "url": "https://www.renault.de/hybridfahrzeuge/symbioz/preise-versionen.html",
+          "document_date": null,
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG (renault.de). Keine Open-Content-Lizenz; Inhalte urheberrechtlich geschuetzt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-SYMBIOZ-PAGE"
+          ],
+          "section": "Versions-/Preistabelle Symbioz (Evolution/Techno/Esprit Alpine/Iconic, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-SYMBIOZ-PAGE"
+          ],
+          "section": "Motorbeschreibungen je Version (103 kW (140 PS) 6-Gang bzw. 7-Gang-DCT)"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-SYMBIOZ-PAGE"
+          ],
+          "section": "WLTP-Verbrauchs-/CO2-/CO2-Klassen-Banner je Version"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-SYMBIOZ-PAGE"
+          ],
+          "section": "Versions-/Preistabelle (UPE) + Finanzierungsangebotsblock 03.11.-31.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-SYMBIOZ-PAGE"
+          ],
+          "section": "Seite enthaelt keine Gewichtsangaben"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "mass_measurements.*",
+        "missing_reason": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus AT-Quelle (abweichende Definitionen)"
+      },
+      {
+        "field": "pricing.price_date",
+        "missing_reason": "Kein Stand-Datum auf der Seite; Beobachtungsdatum = Abrufdatum 2026-12-03"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote auf der Seite"
+      },
+      {
+        "field": "identity.order_code",
+        "missing_reason": "Keine Bestellcodes auf der Seite"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Symbioz|I|Evolution|Mild Hybrid 140",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  },
+  {
+    "task": "MOTOR-ATLAS-MISTRAL-B002",
+    "record_id": "symbioz-de-evolution-mild-hybrid-140-edc",
+    "status": "UNVERIFIED",
+    "verification_note": "Alle Werte von der offiziellen renault.de Versions-/Preisseite (kein Dokument-Stand-Datum ausgewiesen; Beobachtungsdatum = Abrufdatum 2026-12-03, price_date daher null). Systemleistungen ausschliesslich direkt dokumentiert uebernommen; nie durch Addition von Verbrennungs- und Elektromotorleistung abgeleitet. Keine unabhaengige Verifikation gegen Homologations-, VIN- oder Registrierungsdaten. Record bleibt UNVERIFIED (RESEARCH_ONLY gemaess docs/data-rights-policy.md). Externer KI-Verweis 'Kimi'/Issue #74: BLOCKED_EXTERNAL_REFERENCE (PR/Issue #74 in CarAutopsy/carautopsy betrifft einen Hive-Worker-Cap-Fix, enthaelt keine Forschungsdaten).",
+    "identity": {
+      "make": "Renault",
+      "model": "Symbioz",
+      "generation": "I",
+      "trim": "Evolution",
+      "powertrain_name": "Mild Hybrid 140 EDC",
+      "market": "DE",
+      "market_label": "Deutschland",
+      "model_year": 2026,
+      "seats": null,
+      "order_code": null,
+      "identity_note": "Symbioz erste Generation; renault.de Versions-/Preisseite, abgerufen 2026-12-03; DE-FH160-UPE auf der Seite nicht erfasst -> bewusst kein FH160-Record, nichts abgeleitet."
+    },
+    "powertrain": {
+      "fuel": "Benzin (Mildhybrid 48 V)",
+      "hybrid_system_type": "Mild Hybrid 140 EDC",
+      "displacement_cm3": null,
+      "combustion_engine": {
+        "power_kW": 103,
+        "power_ps": 140,
+        "power_rpm_range": null,
+        "torque_Nm": null,
+        "torque_rpm_range": null
+      },
+      "electric_motor": null,
+      "system_power_kW": 103,
+      "system_power_ps": 140,
+      "system_power_note": "renault.de weist direkt 103 kW (140 PS) aus; keine separate E-Motorleistung dokumentiert -> Elektromotor null, keine Berechnung.",
+      "battery_kWh": null,
+      "battery_voltage": null,
+      "transmission": "7-Gang-Doppelkupplungsgetriebe (DCT)",
+      "gears": "7",
+      "drivetrain": "FWD",
+      "emission_standard": null,
+      "acceleration_0_100_kmh_s": null,
+      "top_speed_kmh": null
+    },
+    "mass_measurements": {
+      "curb_weight_kg": null,
+      "curb_weight_definition": null,
+      "gross_vehicle_weight_kg": null,
+      "payload_kg": null,
+      "trailer_braked_kg": null,
+      "trailer_unbraked_kg": null,
+      "measurement_note": null,
+      "missing_data_note": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus der AT-Quelle wegen abweichender Leergewichtsdefinitionen (AT: 2007/46/EG inkl. Fahrer)."
+    },
+    "wltp": {
+      "measurement_regulation": null,
+      "consumption_combined_l_100km": 6.0,
+      "consumption_range_l_100km": null,
+      "consumption_combined_kwh_100km": null,
+      "co2_combined_g_km": 136,
+      "co2_combined_g_km_range": null,
+      "co2_class": "E",
+      "range_km": null,
+      "wltp_note": "Angaben von WLTP-Bannern der Seite: 6,0 L/100 km, 136 g/km, CO2-Klasse E."
+    },
+    "pricing": {
+      "price_type": "UPE zzgl. Ueberfuehrung",
+      "precision": "exact",
+      "value_eur": 30700,
+      "currency": "EUR",
+      "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
+      "is_starting_price": false,
+      "is_exact_price": true,
+      "price_note": "UPE Evolution Mild Hybrid 140 EDC zzgl. Ueberfuehrung. price_date null (kein Stand-Datum; Beobachtungsdatum = Abruf 2026-12-03).",
+      "price_date": null,
+      "supersedes": null,
+      "supporting_excerpt": "Versionsseite Symbioz (renault.de, abgerufen 2026-12-03): Evolution Mild Hybrid 140 EDC - UPE 30.700 EUR zzgl. Ueberfuehrung; 103 kW (140 PS), 7-Gang-DCT."
+    },
+    "provenance": {
+      "confidence_tier": "official",
+      "sources": [
+        {
+          "source_id": "DE-SYMBIOZ-PAGE",
+          "publisher": "Renault Deutschland AG (renault.de)",
+          "title": "Renault Symbioz - Versionen und Preise (renault.de)",
+          "url": "https://www.renault.de/hybridfahrzeuge/symbioz/preise-versionen.html",
+          "document_date": null,
+          "retrieved_at": "2026-12-03",
+          "license_terms": "(c) Renault Deutschland AG (renault.de). Keine Open-Content-Lizenz; Inhalte urheberrechtlich geschuetzt. Research-only (RESEARCH_ONLY); Aktivierung gemaess docs/data-rights-policy.md verboten."
+        }
+      ],
+      "field_provenance": {
+        "identity": {
+          "source_ids": [
+            "DE-SYMBIOZ-PAGE"
+          ],
+          "section": "Versions-/Preistabelle Symbioz (Evolution/Techno/Esprit Alpine/Iconic, Motorisierungen)"
+        },
+        "powertrain": {
+          "source_ids": [
+            "DE-SYMBIOZ-PAGE"
+          ],
+          "section": "Motorbeschreibungen je Version (103 kW (140 PS) 6-Gang bzw. 7-Gang-DCT)"
+        },
+        "wltp": {
+          "source_ids": [
+            "DE-SYMBIOZ-PAGE"
+          ],
+          "section": "WLTP-Verbrauchs-/CO2-/CO2-Klassen-Banner je Version"
+        },
+        "pricing": {
+          "source_ids": [
+            "DE-SYMBIOZ-PAGE"
+          ],
+          "section": "Versions-/Preistabelle (UPE) + Finanzierungsangebotsblock 03.11.-31.12.2026"
+        },
+        "mass_measurements": {
+          "source_ids": [
+            "DE-SYMBIOZ-PAGE"
+          ],
+          "section": "Seite enthaelt keine Gewichtsangaben"
+        }
+      },
+      "retrieved_at": "2026-12-03"
+    },
+    "conflicts": [],
+    "missing_fields": [
+      {
+        "field": "powertrain.electric_motor",
+        "missing_reason": "Keine separate E-Motorleistung auf der Seite ausgewiesen (Mildhybrid); bewusst null, keine Berechnung"
+      },
+      {
+        "field": "mass_measurements.*",
+        "missing_reason": "renault.de-Seite enthaelt keine Gewichtsangaben; keine Uebernahme aus AT-Quelle (abweichende Definitionen)"
+      },
+      {
+        "field": "pricing.price_date",
+        "missing_reason": "Kein Stand-Datum auf der Seite; Beobachtungsdatum = Abrufdatum 2026-12-03"
+      },
+      {
+        "field": "wltp.measurement_regulation",
+        "missing_reason": "Keine EU-Verordnungsfussnote auf der Seite"
+      },
+      {
+        "field": "identity.order_code",
+        "missing_reason": "Keine Bestellcodes auf der Seite"
+      }
+    ],
+    "duplicate_check": {
+      "key": "DE|Symbioz|I|Evolution|Mild Hybrid 140 EDC",
+      "unique_in_dataset": true,
+      "check_note": "Kein gleichwertiger Eintrag in B001 (motor_atlas_mistral_b001_20261203.json, 10 Records; Overlap-Check 2026-12-03) oder in diesem B002-Datensatz. Schluessel mit Powertrain ist datensatzweit eindeutig. Ohne Powertrain (normalize_identity, scripts/catalog_quality.py) kollidieren bewusst nur Records desselben Modells/Trims mit unterschiedlichen Powertrains (z. B. Clio Evolution TCe 115 vs. Full Hybrid 160); diese Variante-Differenzierung ist in motor_atlas_mistral_b002_a11_mapping_v1.json dokumentiert."
+    }
+  }
+]

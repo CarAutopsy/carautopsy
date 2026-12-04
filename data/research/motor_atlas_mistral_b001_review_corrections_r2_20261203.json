@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "task": "MOTOR-ATLAS-MISTRAL-B001",
+  "category": "research_review_corrections",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "title": "B001 review corrections addendum round 2 (GPT re-review on PR #234, head 2e0cf2a)",
+  "reviewed_artifact": {
+    "file": "data/research/motor_atlas_mistral_b001_20261203.json",
+    "review_head_sha": "2e0cf2abe02fd611d0e4a0b6c12a6970867a4d8a",
+    "review_blob_sha": "3f582f4b5064a7c2d63a206ef356832493bdf116",
+    "raw_file_policy": "IMMUTABLE - original research file unchanged by this addendum; all corrections documented here."
+  },
+  "retrieved_at": "2026-12-03",
+  "all_records_remain": "UNVERIFIED",
+  "corrections": [
+    {
+      "correction_id": "B001-C01-R2",
+      "record_ids": [
+        "bigster-at-hybrid-155-journey",
+        "bigster-at-hybrid-150-4x4-extreme",
+        "duster-de-hybrid-155-journey",
+        "jogger-de-hybrid-155-expression-7-sitzer",
+        "sandero-stepway-de-hybrid-155-extreme",
+        "sandero-at-hybrid-155-stepway-extreme"
+      ],
+      "topic": "per-record hybrid system-output document binding (supersedes the model-level evidence of C01/C02)",
+      "review_point": "GPT re-review on PR #234: C01/C02 Duster evidence alone does not close Bigster, Jogger and Stepway records or DE applicability; exact model/market/document binding is required per affected record.",
+      "finding": "Each of the six full-hybrid B001 records is now bound to its own model/market/document quote showing the manufacturer's own directly documented combined system output. AT documents use the manufacturer's '=' notation; DE documents use separate Benzin/Elektro/Systemleistung rows. In every case the B001 value equals the directly documented output for that exact record; no value was derived by addition. All six bindings were re-fetched and re-checked on 2026-12-03.",
+      "action": "PER_RECORD_BINDING_DOCUMENTED; NO_VALUE_CHANGE.",
+      "classification_change": "powertrain.system_power_kW/PS provenance upgraded from model-level Duster quote to per-record model/market/document binding for all six hybrid records.",
+      "evidence": {
+        "bindings": [
+          {
+            "record_id": "bigster-at-hybrid-155-journey",
+            "binding": "AT-BIGSTER-PL (Datenstand 01.12.2026), column Hybrid 155 (1.989 cm3, Full Hybrid, Multi-Mode): manufacturer's own notation '80 (109) + 36 (49) = 116 (158)' kW(PS). B001 value 116 kW / 158 PS is directly documented for this exact model, market and document.",
+            "evidence": {
+              "source_id": "AT-BIGSTER-PL",
+              "url": "https://cdn.group.renault.com/dac/at/downloadcenter/Bigster/bigster-preisliste.pdf",
+              "section": "Technische Daten, row 'Leistung kW (PS) bei U/min.'",
+              "document_date": "2026-12-01",
+              "retrieved_at": "2026-12-03"
+            }
+          },
+          {
+            "record_id": "bigster-at-hybrid-150-4x4-extreme",
+            "binding": "AT-BIGSTER-PL (Datenstand 01.12.2026), column Hybrid 150 4x4 (1.199 cm3, 6-DCT): manufacturer's own notation '103 (140) + 10 (14) = 113 (154)' kW(PS). B001 value 113 kW / 154 PS is directly documented for this exact model, market and document.",
+            "evidence": {
+              "source_id": "AT-BIGSTER-PL",
+              "url": "https://cdn.group.renault.com/dac/at/downloadcenter/Bigster/bigster-preisliste.pdf",
+              "section": "Technische Daten, row 'Leistung kW (PS) bei U/min.'",
+              "document_date": "2026-12-01",
+              "retrieved_at": "2026-12-03"
+            }
+          },
+          {
+            "record_id": "duster-de-hybrid-155-journey",
+            "binding": "DE-DUSTER-PL (Stand 02.11.2026), column Hybrid 155: Benzin 80 (109) @5.300-5.750, Elektro 36 (49), Systemleistung 116 (158). B001 value 116 kW / 158 PS is directly documented for this exact model, market and document.",
+            "evidence": {
+              "source_id": "DE-DUSTER-PL",
+              "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/dacia-duster-iii/Dacia_Duster_III_Preisliste.pdf.asset.pdf/cb0541121a.pdf",
+              "section": "Technische Daten, rows Benzin / Elektro / Systemleistung",
+              "document_date": "2026-11-02",
+              "retrieved_at": "2026-12-03"
+            }
+          },
+          {
+            "record_id": "jogger-de-hybrid-155-expression-7-sitzer",
+            "binding": "DE-JOGGER-PL (gueltig ab 02.11.2026), column Hybrid 155: Benzin 80 (109) @5.300-5.750, Elektro 36 (49), Systemleistung 116 (158), Drehmoment 172 @3.000-4.000 (E-Motor 205), Full Hybrid 280 V. B001 value 116 kW / 158 PS is directly documented for this exact model, market and document.",
+            "evidence": {
+              "source_id": "DE-JOGGER-PL",
+              "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/pdf-jogger/Dacia_Jogger_Preisliste.pdf.asset.pdf/edabd370c7.pdf",
+              "section": "Technische Daten, rows Benzin / Elektro / Systemleistung (Spalte Hybrid 155)",
+              "document_date": "2026-11-02",
+              "retrieved_at": "2026-12-03"
+            }
+          },
+          {
+            "record_id": "sandero-stepway-de-hybrid-155-extreme",
+            "binding": "DE-SANDERO-STEPWAY-PL (Stand 02.11.2026), column Hybrid 155: Benzin 80 (109) @5.300-5.750, Elektro 36 (49), Systemleistung 116 (158). B001 value 116 kW / 158 PS is directly documented for this exact model, market and document.",
+            "evidence": {
+              "source_id": "DE-SANDERO-STEPWAY-PL",
+              "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
+              "section": "Technische Daten, rows Benzin / Elektro / Systemleistung (Spalte Hybrid 155)",
+              "document_date": "2026-11-02",
+              "retrieved_at": "2026-12-03"
+            }
+          },
+          {
+            "record_id": "sandero-at-hybrid-155-stepway-extreme",
+            "binding": "AT-SANDERO-PL (Datenstand 01.12.2026), column Hybrid 155: manufacturer's own notation '80 (109) + 36 (49) = 116 (158)' kW(PS). B001 value 116 kW / 158 PS is directly documented for this exact model, market and document.",
+            "evidence": {
+              "source_id": "AT-SANDERO-PL",
+              "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-sandero/neuer-sandero-preisliste.pdf",
+              "section": "Technische Daten, row 'Leistung kW (PS) bei U/min.'",
+              "document_date": "2026-12-01",
+              "retrieved_at": "2026-12-03"
+            }
+          }
+        ]
+      },
+      "caveats": [
+        "The AT Duster Mild Hybrid 140 Expression has a single 103 kW (140 PS) rating per B001-C02 (AT-DUSTER-PL). The DE Bigster Mild Hybrid 140 Essential has a single 103 kW (140 PS) rating attributed by the raw record to the DE-BIGSTER-PL Motorisierungstabelle Mild Hybrid 140. The Bigster attribution is author-reported from raw field provenance.",
+        "TCe 110 record (jogger-at-tce-110-expression-7-sitzer) keeps the directly documented combustion rating 81 (110)."
+      ]
+    },
+    {
+      "correction_id": "B001-C02-R2",
+      "record_ids": [
+        "bigster-at-hybrid-155-journey",
+        "bigster-at-hybrid-150-4x4-extreme"
+      ],
+      "topic": "30-Minuten-Leistung 24 kW (33 PS) column ambiguity remains UNRESOLVED",
+      "review_point": "GPT re-review on PR #234: the ambiguous 24 kW column remains unresolved.",
+      "finding": "AT-BIGSTER-PL prints a single flattened '30-Minuten-Leistung 24 (33)' row whose column assignment between the Hybrid 155 and Hybrid 150 4x4 columns cannot be recovered from the document extraction; the battery Nennwert row ('1,4 / 0,8') is flattened the same way. The 24 (33) value therefore stays out of any per-record system-output claim and is treated as UNRESOLVED document ambiguity. It is NOT used as peak power and NOT assigned to a specific record.",
+      "action": "AMBIGUITY_FLAGGED_UNRESOLVED; NO_VALUE_CHANGE.",
+      "classification_change": "electric 30-minute continuous rating stays unassigned/unresolved with explicit caveat in the raw file caveats and this addendum.",
+      "evidence": {
+        "source_id": "AT-BIGSTER-PL",
+        "url": "https://cdn.group.renault.com/dac/at/downloadcenter/Bigster/bigster-preisliste.pdf",
+        "section": "Technische Daten, row 'Leistung kW (PS) bei U/min.'",
+        "document_date": "2026-12-01",
+        "retrieved_at": "2026-12-03"
+      },
+      "caveats": [
+        "30-Minuten-Leistung is a continuous rating and is never peak power.",
+        "Closing this requires a document source whose column structure is recoverable (e.g. per-model tech page), not inference."
+      ]
+    },
+    {
+      "correction_id": "B001-C03-R2",
+      "record_ids": [
+        "bigster-at-hybrid-155-journey",
+        "bigster-at-hybrid-150-4x4-extreme",
+        "duster-de-hybrid-155-journey",
+        "jogger-de-hybrid-155-expression-7-sitzer",
+        "sandero-stepway-de-hybrid-155-extreme",
+        "sandero-at-hybrid-155-stepway-extreme"
+      ],
+      "topic": "per-model price re-verification (supersedes the Duster-only re-read of C05)",
+      "review_point": "GPT re-review on PR #234: the C05 Duster price-grid re-read does not verify the other models' prices.",
+      "finding": "Every B001 price value was re-read from its own model/market document on 2026-12-03. All five documented prices match their recorded values exactly; the sixth record (sandero-stepway-de-hybrid-155-extreme) remains null and open under C06. AT prices are 'ab' starting prices (UPE-Richtpreis, zzgl. Auslieferungspauschale) and DE prices are exact list prices; the starting-vs-exact distinction is preserved in pricing.precision / is_starting_price.",
+      "action": "PER_MODEL_PRICE_VERIFICATION; NO_VALUE_CHANGE.",
+      "classification_change": "pricing.value_eur provenance upgraded from Duster-only re-read to per-record document binding.",
+      "evidence": {
+        "bindings": [
+          {
+            "record_id": "bigster-at-hybrid-155-journey",
+            "binding": "AT-BIGSTER-PL price table, Journey / Hybrid 155: UPE-Richtpreis 30.790,00 EUR ab (NoVA 2026, netto 25.317,07, NoVA 3%). Matches B001 pricing.value_eur 30790 (starting)."
+          },
+          {
+            "record_id": "bigster-at-hybrid-150-4x4-extreme",
+            "binding": "AT-BIGSTER-PL price table, Extreme / Hybrid 150 4x4: UPE-Richtpreis 32.890,00 EUR ab (netto 25.968,75, NoVA 8%). Matches B001 pricing.value_eur 32890 (starting)."
+          },
+          {
+            "record_id": "duster-de-hybrid-155-journey",
+            "binding": "DE-DUSTER-PL price table, Journey / Hybrid 155: 27.290,00 EUR. Matches B001 pricing.value_eur 27290 (exact)."
+          },
+          {
+            "record_id": "jogger-de-hybrid-155-expression-7-sitzer",
+            "binding": "DE-JOGGER-PL price table, 7-Sitzer / Hybrid 155: 26.590,00 EUR. Matches B001 pricing.value_eur 26590 (exact)."
+          },
+          {
+            "record_id": "sandero-stepway-de-hybrid-155-extreme",
+            "binding": "DE-SANDERO-STEPWAY-PL price grid: Hybrid 155 rows only Essential 20.790 / Expression 21.990; Extreme column value for Hybrid 155 not extractable; B001 price remains null (see C06-R2)."
+          },
+          {
+            "record_id": "sandero-at-hybrid-155-stepway-extreme",
+            "binding": "AT-SANDERO-PL price table, Stepway Extreme / Hybrid 155: UPE-Richtpreis 22.290,00 EUR ab. Matches B001 pricing.value_eur 22290 (starting)."
+          }
+        ]
+      },
+      "caveats": [
+        "AT 'ab' prices are observation-date starting prices (Datenstand), not guaranteed effective prices.",
+        "NoVA-2027 figures remain separate future_price observations and are never derived."
+      ]
+    },
+    {
+      "correction_id": "B001-C04-R2",
+      "record_ids": [
+        "sandero-stepway-de-hybrid-155-extreme"
+      ],
+      "topic": "C06 remains OPEN; retraction of the B002-based resolution claim",
+      "review_point": "GPT re-review on PR #234: the B002 TCe 110 Extreme price is not the Hybrid 155 Extreme price; C06 is still open.",
+      "finding": "The prior addendum's intake-level claim that B002 resolves C06 via DE Sandero Stepway Extreme TCe 110 = 17.490 EUR is retracted. 17.490 EUR belongs to the TCe 110 petrol powertrain (DE price grid: TCe 110 Essential 15.290 / Expression 16.290 / Extreme 17.490), whereas C06 concerns the Hybrid 155 Extreme configuration. The DE price grid directly documents Hybrid 155 only for Essential 20.790 and Expression 21.990; the Extreme column value for Hybrid 155 is not extractable from the document extraction. The B001 record keeps price null and C06 remains OPEN. The identical retraction is documented as B002-C01 in the B002 corrections addendum.",
+      "action": "CLAIM_RETRACTED; NO_VALUE_CHANGE; C06 status OPEN.",
+      "classification_change": "C06 resolution claim reclassified from (incorrectly) resolved to OPEN with retraction note.",
+      "evidence": {
+        "source_id": "DE-SANDERO-STEPWAY-PL",
+        "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
+        "section": "Technische Daten, rows Benzin / Elektro / Systemleistung (Spalte Hybrid 155)",
+        "document_date": "2026-11-02",
+        "retrieved_at": "2026-12-03"
+      },
+      "caveats": [
+        "C06 may only be closed by a directly documented Hybrid 155 Extreme DE price bound to the exact powertrain, market and document.",
+        "Raw B001 and B002 files are both untouched."
+      ]
+    },
+    {
+      "correction_id": "B001-C05-R2",
+      "record_ids": [
+        "sandero-at-hybrid-155-stepway-extreme",
+        "sandero-stepway-de-hybrid-155-extreme"
+      ],
+      "topic": "external reference correction (Kimi comparison) and linked market observations",
+      "review_point": "GPT re-review on PR #234 and B003 instruction: the Kimi reference is FareGraph/nexus issue #74, not CarAutopsy #74; duplicate technical identities across markets must be treated as linked observations, not collision-free A11 tuples; no cross-repo transfer authorized.",
+      "finding": "All references to the Kimi comparison are corrected to FareGraph/nexus issue #74. No restricted material was accessed or transferred; GPT may perform a separate authorized identity-only comparison. GPT flagged AT Sandero Essential TCe 100 at 13.490 EUR (a B002 record) as a likely same candidate; that record keeps its separate provenance pending an authorized identity-only verification. Within B001, the AT/DE Sandero Stepway Extreme Hybrid 155 pair is a duplicate technical identity observed in two markets: it is documented as a linked market observation (see a11_mapping_v2 collision_report), not merged, not deduplicated and not presented as two distinct identities.",
+      "action": "REFERENCE_CORRECTION_DOCUMENTED; LINKED_OBSERVATION_DOCUMENTED; no raw file change.",
+      "classification_change": "Kimi reference reclassified to FareGraph/nexus #74; AT/DE Sandero Extreme Hybrid 155 pair reclassified as linked market observations.",
+      "evidence": {
+        "source_id": "OPERATION-INSTRUCTION-B003",
+        "url": null,
+        "section": "PRIORITY 1 - REPAIR instruction of 2026-12-03 and GPT PR #234 re-review comment 2026-12-03T16:44:44Z",
+        "document_date": "2026-12-03",
+        "retrieved_at": "2026-12-03"
+      },
+      "caveats": [
+        "No identity difference between the AT and DE Sandero records is invented and none is claimed to be resolved.",
+        "The pair's differing curb-mass definitions (AT nach 2007/46/EG inkl. Fahrer vs DE RL 92/21/EWG inkl. Fahrer 68 kg + Gepaeck 7 kg, Tank 90%) make their mass values non-comparable across markets; definitions stay in the raw file."
+      ]
+    },
+    {
+      "correction_id": "B001-C06-R2",
+      "record_ids": [
+        "duster-de-hybrid-155-journey",
+        "duster-at-hybrid-150-4x4-expression",
+        "duster-at-mild-hybrid-140-expression",
+        "bigster-de-mild-hybrid-140-essential",
+        "bigster-at-hybrid-155-journey",
+        "bigster-at-hybrid-150-4x4-extreme",
+        "jogger-de-hybrid-155-expression-7-sitzer",
+        "jogger-at-tce-110-expression-7-sitzer",
+        "sandero-stepway-de-hybrid-155-extreme",
+        "sandero-at-hybrid-155-stepway-extreme"
+      ],
+      "topic": "mass-definition mapping rule",
+      "review_point": "GPT re-review on PR #234: ambiguous mass definitions must map to null in the A11 view.",
+      "finding": "All ten B001 records carry explicit norm-referenced mass definitions (AT 'nach 2007/46/EG inkl. Fahrer', DE 'RL 92/21/EWG' incl. Fahrer 68 kg + Gepaeck 7 kg, Sandero-Liste zusaetzlich Tank 90%), so their numeric curb masses remain eligible for A11 mapping. The general rule adopted in a11_mapping_v2 is: any mass whose definition is ambiguous or absent (no norm reference) maps to null, because A11 has no mass-definition field; the AT/DE definitional difference means masses of linked cross-market observations are never compared as like-for-like values.",
+      "action": "MAPPING_V2_MASS_RULE; NO_VALUE_CHANGE.",
+      "classification_change": "mass mapping reclassified from unconditional numeric wrap to norm-referenced-only with null fallback for definition-ambiguous masses.",
+      "evidence": {
+        "source_id": "B001-DATASET",
+        "url": null,
+        "section": "mass_measurements definitions of all 10 records",
+        "document_date": "2026-12-03",
+        "retrieved_at": "2026-12-03"
+      },
+      "caveats": [
+        "A11 conversion remains blocked by the licence and UNVERIFIED gates regardless of this rule."
+      ]
+    }
+  ],
+  "intake_policy_note": "Research-only; no catalog writes, no NEXUS transfer, no activation, no publication, no automatic merge. All records remain UNVERIFIED and RESEARCH_ONLY. review_required is an intake workflow state only: it is neither evidence verification nor a licence or reuse-rights permission. The Kimi reference is FareGraph/nexus issue #74, not CarAutopsy #74; no restricted material was accessed or transferred and no cross-repo transfer is authorized. C06 remains OPEN.",
+  "linked_observations": {
+    "summary": "1 duplicate technical identity across markets within B001, preserved as a linked market observation.",
+    "groups": [
+      {
+        "group_id": "B001-LINK-01",
+        "technical_identity": {
+          "make": "Dacia",
+          "model": "Sandero Stepway",
+          "powertrain": "Hybrid 155",
+          "model_year": 2026
+        },
+        "record_ids": [
+          "sandero-stepway-de-hybrid-155-extreme",
+          "sandero-at-hybrid-155-stepway-extreme"
+        ],
+        "markets": [
+          "DE",
+          "AT"
+        ],
+        "note": "Trim labels differ verbatim ('Extreme' vs 'Extreme (Stepway)') and generation strings differ ('III' vs 'III (Neuer Sandero)'); this is label wording variance, not a manufactured identity difference. Under semantic identity the two records are the same technical configuration observed in two markets with independent documents, prices and provenance."
+      }
+    ],
+    "policy": "Linked market observations keep separate per-market prices, documents and provenance and are never merged, deduplicated or cross-market-converted without owner decision. No collision-free A11 tuple claim is made."
+  }
+}

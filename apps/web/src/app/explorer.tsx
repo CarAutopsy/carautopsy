@@ -30,6 +30,8 @@ export type Result = {
   first_registration_date?: string;
   inspection_intervals_years?: number[];
   inspection_unit_cost_eur?: number;
+  inspection_unit_cost_min_eur?: number | null;
+  inspection_unit_cost_max_eur?: number | null;
   cost_provenance?: Record<string, string>;
   contains_unsourced?: boolean;
 };
