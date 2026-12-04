@@ -1,0 +1,42 @@
+[
+  {
+    "kenteken": "SYN001",
+    "merk": "KIA",
+    "handelsbenaming": "EV3",
+    "type": "SV1",
+    "variant": "F5E22",
+    "uitvoering": "E11AZ1",
+    "typegoedkeuringsnummer": "e6*2018/858*00331*01",
+    "massa_ledig_voertuig": "1785",
+    "massa_rijklaar": "1885",
+    "toegestane_maximum_massa_voertuig": "2355",
+    "europese_voertuigcategorie": "M1"
+  },
+  {
+    "kenteken": "SYN002",
+    "merk": "KIA",
+    "handelsbenaming": "EV3",
+    "type": "SV1",
+    "variant": "F5E22",
+    "uitvoering": "E11AZ1",
+    "typegoedkeuringsnummer": "e6*2018/858*00331*01",
+    "massa_ledig_voertuig": "1785",
+    "massa_rijklaar": "1885",
+    "toegestane_maximum_massa_voertuig": "2355",
+    "europese_voertuigcategorie": "M1"
+  },
+  {
+    "kenteken": "SYN003",
+    "merk": "VOLKSWAGEN",
+    "handelsbenaming": "TIGUAN",
+    "type": "CT",
+    "variant": "ACDXPAX0",
+    "uitvoering": "FD7FD7GC009KN4VNA3JN",
+    "typegoedkeuringsnummer": "e1*2018/858*00302*09",
+    "massa_ledig_voertuig": "1610",
+    "massa_rijklaar": "1710",
+    "toegestane_maximum_massa_voertuig": "2240",
+    "europese_voertuigcategorie": "M1",
+    "cilinderinhoud": "1968"
+  }
+]
