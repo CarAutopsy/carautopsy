@@ -69,7 +69,7 @@
     },
     "cross_batch_references": {
       "status": "REFERENCED_RECORDS_INLINED (B014-CORR-03)",
-      "note": "B013-Report liegt nicht in diesem HEAD; die 4 referenzierten Audi-Records sind mit Markt-/Spezifik-Schluesseln im Addendum inline."
+      "note": "B013-Report liegt nicht in diesem HEAD; die 6 referenzierten Audi-Records (Q6 225/315 kW, Q4 150/210/220/250 kW) sind mit Markt-/Spezifik-Schluesseln im Addendum inline."
     }
   },
   "downstream_blockers": [
