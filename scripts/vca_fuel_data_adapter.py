@@ -50,20 +50,22 @@ _VCA_POWERTRAIN_MAP: dict[str, str] = {
 def _map_vca_powertrain(fuel_raw: Any, pow_raw: Any) -> str:
     fuel_token = normalize_text(fuel_raw).lower()
     combined = f"{normalize_text(fuel_raw)} {normalize_text(pow_raw)}".strip().lower()
-    if fuel_token in _VCA_POWERTRAIN_MAP:
-        return _VCA_POWERTRAIN_MAP[fuel_token]
     if "plug-in" in combined or "phev" in combined:
         return "phev"
+    # The separate powertrain/fuel columns can each carry the hybrid signal.
+    # Check it before a pure fuel token so "Petrol" + "Plug-in Hybrid" is not ICE.
+    if "hybrid" in combined:
+        return "hev"
     has_electric = "electric" in combined or "electricity" in combined or "bev" in combined
     has_combustion = "petrol" in combined or "diesel" in combined
     # "Petrol Electric", "Diesel Electric" and "Electricity/Petrol" are hybrids,
     # not pure combustion vehicles. Do not copy total power into combustion power.
     if has_electric and has_combustion:
         return "hev"
+    if fuel_token in _VCA_POWERTRAIN_MAP:
+        return _VCA_POWERTRAIN_MAP[fuel_token]
     if has_electric:
         return "bev"
-    if "hybrid" in combined:
-        return "hev"
     if "diesel" in combined:
         return "ice_diesel"
     if "petrol" in combined:

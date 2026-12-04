@@ -53,7 +53,7 @@ class OfflineAdapterError(ValueError):
 
 
 def normalize_text(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "").strip())
+    return re.sub(r"\s+", " ", str(value if value is not None else "").strip())
 
 
 def slugify(value: str) -> str:
@@ -188,14 +188,17 @@ def _normalize_numeric_text(text: str) -> str:
 def parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool = True) -> float | None:
     if raw is None or isinstance(raw, bool):
         return None
-    text = normalize_text(raw)
-    if text.lower() in NULL_TOKENS:
-        return None
-    normalized = _normalize_numeric_text(text)
-    try:
-        value = float(normalized)
-    except ValueError as exc:
-        raise OfflineAdapterError(f"Invalid numeric value for field '{field_name}'") from exc
+    if isinstance(raw, (int, float)):
+        value = float(raw)
+    else:
+        text = normalize_text(raw)
+        if text.lower() in NULL_TOKENS:
+            return None
+        normalized = _normalize_numeric_text(text)
+        try:
+            value = float(normalized)
+        except ValueError as exc:
+            raise OfflineAdapterError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
         raise OfflineAdapterError(f"Invalid range or non-finite value for field '{field_name}'")
     if field_name.startswith("mass") or field_name in ("mass_in_running_order_kg", "mass_in_running_order_max_kg"):
@@ -205,10 +208,14 @@ def parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool = True) 
 
 
 def pick_unique(row: dict[str, Any], aliases: tuple[str, ...], field_name: str) -> Any:
-    lowered = {str(k).strip().lower(): v for k, v in row.items()}
+    wanted = {alias.strip().lower() for alias in aliases}
     found: list[Any] = []
-    for alias in aliases:
-        val = lowered.get(alias.lower())
+    # Match every raw key case- and whitespace-insensitively so that JSON
+    # objects containing both "marque" and "MARQUE" are conflicts, not silent
+    # last-key-wins overwrites.
+    for key, val in row.items():
+        if str(key).strip().lower() not in wanted:
+            continue
         if val is not None and normalize_text(val) != "":
             found.append(val)
     if len(found) > 1:

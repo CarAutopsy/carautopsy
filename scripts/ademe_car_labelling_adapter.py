@@ -60,6 +60,10 @@ def _map_ademe_powertrain(raw: Any) -> str:
         return _FUEL_MAP[token]
     if "rechargeable" in token or "phev" in token or "plug-in" in token:
         return "phev"
+    # A hybrid marker wins over a pure fuel/electric token: "Essence hybride"
+    # is not an ICE car and "Hybride Electrique" is not a BEV.
+    if "hybride" in token or "hybrid" in token:
+        return "hev"
     has_electric = "electr" in token or "électr" in token
     has_combustion = any(k in token for k in ("gazole", "diesel", "essence", "petrol"))
     # "Gazole/Electrique" and "Essence/Electrique" are hybrids, not pure BEVs.
@@ -71,8 +75,6 @@ def _map_ademe_powertrain(raw: Any) -> str:
         return "ice_diesel"
     if "essence" in token or "petrol" in token:
         return "ice_petrol"
-    if "hybride" in token:
-        return "hev"
     raise OfflineAdapterError("Unsupported ADEME energy/powertrain classification")
 
 
@@ -103,7 +105,17 @@ def normalize_ademe_row(
 
     powertrain = _map_ademe_powertrain(pick_unique(row, ("energie", "carburant", "fuel_type", "powertrain"), "powertrain"))
     power_kw = parse_optional_float(pick_unique(row, ("puissance_maximale_kw", "puissance_kw", "power_kw"), "power_kw"), "power_kw", allow_zero=False)
-    co2_wltp = parse_optional_float(pick_unique(row, ("co2_wltp_g_km", "conso_mixte_co2_wltp", "co2_g_km", "co2"), "co2_wltp_gpkm"), "co2_wltp_gpkm")
+    explicit_co2 = parse_optional_float(
+        pick_unique(row, ("co2_wltp_g_km", "conso_mixte_co2_wltp"), "co2_wltp_gpkm"),
+        "co2_wltp_gpkm",
+    )
+    generic_co2 = parse_optional_float(
+        pick_unique(row, ("co2_g_km", "co2"), "co2_gpkm"),
+        "co2_gpkm",
+    )
+    # A generic CO2 column is not relabelled as WLTP merely because the row has
+    # an unrelated WLTP column (e.g. WLTP fuel consumption).
+    co2_wltp = explicit_co2 if explicit_co2 is not None else generic_co2
     fuel_l100 = parse_optional_float(pick_unique(row, ("conso_mixte_l_100km", "conso_wltp_l_100km", "fuel_l_100km"), "fuel_l_100km"), "fuel_l_100km")
     elec_wh_km = parse_optional_float(pick_unique(row, ("conso_elec_wh_km", "electric_wh_km"), "electric_wh_km"), "electric_wh_km")
     elec_range_km = parse_optional_float(pick_unique(row, ("autonomie_elec_km", "wltp_electric_range_km"), "wltp_electric_range_km"), "wltp_electric_range_km")
@@ -127,11 +139,7 @@ def normalize_ademe_row(
         dimensions["mass_in_running_order_max_kg"] = mro_max
 
     reject_unverified_binding_promotion(verified_binding)
-    has_explicit_wltp = any(
-        k in {str(col).strip().lower() for col in row}
-        for k in ("co2_wltp_g_km", "conso_mixte_co2_wltp", "conso_wltp_l_100km", "wltp_electric_range_km")
-    )
-    measurement_cycle = "WLTP" if has_explicit_wltp else None
+    measurement_cycle = "WLTP" if explicit_co2 is not None else None
 
     is_verified = False
     evidence_class = "SYNTHETIC_FIXTURE_UNVERIFIED"

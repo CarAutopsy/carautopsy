@@ -311,6 +311,58 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
     def test_unparseable_power_is_ignored_instead_of_raising(self) -> None:
         self.assertIsNone(xcheck._power_kw({"performance": {"power_w": "abc"}}))
 
+    def test_native_json_numbers_and_zero_are_not_mangled(self) -> None:
+        self.assertEqual(xcheck.parse_optional_float(5.125, "fuel_l_100km"), 5.125)
+        self.assertEqual(xcheck.parse_optional_float(0, "co2_wltp_gpkm"), 0.0)
+        ademe_rec = ademe.normalize_ademe_row(
+            {
+                "marque": "VW",
+                "modele": "Golf",
+                "energie": "ES",
+                "puissance_maximale_kw": 110.125,
+                "co2_wltp_g_km": 0,
+                "masse_ordma_min": 1650,
+            },
+            row_index=1,
+            payload_sha256="a" * 64,
+        )
+        self.assertEqual(ademe_rec["performance"]["power_w"], 110125)
+        self.assertEqual(ademe_rec["emissions"]["co2_wltp_gpkm"], 0.0)
+        self.assertEqual(ademe_rec["dimensions"]["mass_in_running_order_kg"], 1650.0)
+
+    def test_hybrid_markers_in_separate_columns_win_over_pure_fuel(self) -> None:
+        self.assertEqual(ademe._map_ademe_powertrain("Essence hybride"), "hev")
+        self.assertEqual(ademe._map_ademe_powertrain("Hybride Electrique"), "hev")
+        self.assertEqual(vca._map_vca_powertrain("Petrol", "Plug-in Hybrid"), "phev")
+        self.assertEqual(vca._map_vca_powertrain("Diesel", "Hybrid"), "hev")
+        self.assertEqual(vca._map_vca_powertrain("Electricity / Petrol", ""), "hev")
+        self.assertEqual(vca._map_vca_powertrain("Electricity/Petrol", ""), "hev")
+
+    def test_case_variant_json_keys_are_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "case_alias.json"
+            path.write_text(
+                '[{"marque":"VW","MARQUE":"BMW","modele":"Golf","energie":"ES"}]',
+                encoding="utf-8",
+            )
+            with self.assertRaises(xcheck.OfflineAdapterError):
+                ademe.parse_ademe_file(path)
+
+    def test_generic_co2_is_not_relabelled_wltp_by_an_unrelated_wltp_column(self) -> None:
+        rec = ademe.normalize_ademe_row(
+            {
+                "marque": "VW",
+                "modele": "Golf",
+                "energie": "ES",
+                "co2_g_km": 120,
+                "conso_wltp_l_100km": "",
+            },
+            row_index=1,
+            payload_sha256="a" * 64,
+        )
+        self.assertEqual(rec["emissions"]["co2_wltp_gpkm"], 120.0)
+        self.assertIsNone(rec["measurement_cycle"])
+
 
 if __name__ == "__main__":
     unittest.main()
