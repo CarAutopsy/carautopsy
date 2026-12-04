@@ -16,8 +16,10 @@ This folder is the operating manual for CarAutopsy.
 | Document | Purpose |
 |:---|:---|
 | [Remote Work Protocol](operations/REMOTE_WORK_PROTOCOL.md) | How to continue development using only GitHub web browser access |
-| [Current State](operations/CURRENT_STATE.md) | Current repository state, known blockers, and active priorities |
-| [Next Actions](operations/NEXT_ACTIONS.md) | Small bounded tasks that can be done remotely |
+| [Engineering Roadmap](operations/ROADMAP.md) | Dependency order and still-binding owner decisions |
+| GitHub issues and pull requests | Live state: current work, blockers and decisions (handovers in `.carautopsy/sessions/`) |
+| [Current State](operations/CURRENT_STATE.md) | **Retired 2026-12-02** — historical snapshot of 2026-11-30, not maintained |
+| [Next Actions](operations/NEXT_ACTIONS.md) | **Retired 2026-12-02** — historical snapshot of 2026-11-30, not maintained |
 | [Data Rights Policy](data-rights-policy-v101.md) | Source licensing and data-use rules |
 
 ## Rule

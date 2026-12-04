@@ -91,11 +91,10 @@ def _slug(value: str) -> str:
     return cleaned or "unknown"
 
 
-def _normalize_numeric_text(text: str) -> str:
+def _normalize_numeric_text(text: str, *, reject_ambiguous_grouping: bool) -> str:
     normalized = re.sub(r"[\s\u00a0]", "", text)
-    # A grouped thousands number such as "1,650" or "1.650" is 1650, not 1.65.
-    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", normalized):
-        return normalized.replace(",", "").replace(".", "")
+    if reject_ambiguous_grouping and re.fullmatch(r"\+?\d{1,3}([.,])\d{3}(?:\1\d{3})*", normalized):
+        raise ValueError("Ambiguous power separator")
     if "," in normalized and "." in normalized:
         # The rightmost separator is the decimal separator; the other is grouping.
         if normalized.rfind(",") > normalized.rfind("."):
@@ -106,23 +105,66 @@ def _normalize_numeric_text(text: str) -> str:
     return normalized
 
 
+def _mass_text_to_float(text: str) -> float:
+    text = re.sub(r"[\u00a0]", " ", text).strip()
+    if " " in text:
+        decimal = "," if text.rfind(",") > text.rfind(".") else ("." if "." in text or "," in text else None)
+        if decimal:
+            integer_part, fraction = text.rsplit(decimal, 1)
+        else:
+            integer_part, fraction = text, None
+        if not re.fullmatch(r"\d{1,3}(?: \d{3})+", integer_part):
+            raise ValueError("Malformed spaced mass")
+        if fraction is not None and not fraction.isdigit():
+            raise ValueError("Malformed spaced mass fraction")
+        text = integer_part.replace(" ", "") + ((decimal + fraction) if decimal else "")
+    normalized = re.sub(r"[\s\u00a0]", "", text)
+    if "," in normalized and "." in normalized:
+        decimal = "," if normalized.rfind(",") > normalized.rfind(".") else "."
+        grouping = "." if decimal == "," else ","
+        integer_part, fraction = normalized.rsplit(decimal, 1)
+        if (
+            not re.fullmatch(r"\d{1,3}(?:" + re.escape(grouping) + r"\d{3})+", integer_part)
+            or not fraction.isdigit()
+        ):
+            raise ValueError("Malformed grouped mass")
+        return float(integer_part.replace(grouping, "") + "." + fraction)
+    if ("," in normalized) ^ ("." in normalized):
+        separator = "," if "," in normalized else "."
+        if re.fullmatch(r"\d{1,3}(?:" + re.escape(separator) + r"\d{3})+", normalized):
+            grouped = float(normalized.replace(separator, ""))
+            decimal = float(normalized.replace(separator, "."))
+            # "1.650" is 1650 kg; "950.125" is 950.125 kg because 950125 kg
+            # is outside the plausible M1 mass range.
+            if 100.0 <= grouped <= 10000.0:
+                return grouped
+            if 100.0 <= decimal <= 10000.0:
+                return decimal
+            return grouped
+        return float(normalized.replace(",", "."))
+    return float(normalized)
+
+
 def _parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool) -> float | None:
     if raw is None or isinstance(raw, bool):
         return None
+    is_mass = (field_name.endswith("_kg") and "gewicht" in field_name) or field_name.startswith("mass")
     if isinstance(raw, (int, float)):
         value = float(raw)
     else:
         text = _normalize_text(raw)
         if text.lower() in _NULL_TOKENS:
             return None
-        normalized = _normalize_numeric_text(text)
         try:
-            value = float(normalized)
+            if is_mass:
+                value = _mass_text_to_float(text)
+            else:
+                value = float(_normalize_numeric_text(text, reject_ambiguous_grouping=field_name.endswith("_kw")))
         except ValueError as exc:
             raise AstraValidationError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
         raise AstraValidationError(f"Invalid range or non-finite value for field '{field_name}'")
-    if (field_name.endswith("_kg") and "gewicht" in field_name) or field_name.startswith("mass"):
+    if is_mass:
         if value != 0.0 and not (100.0 <= value <= 10000.0):
             raise AstraValidationError(f"Implausible M1 mass value for field '{field_name}'")
     return round(value, 3)
@@ -600,11 +642,21 @@ def enrich_eea_candidates_with_astra(
             enriched.append(copy)
             continue
 
-        copy.setdefault("extensions", {})["astra_ch_weights"] = deepcopy(w_ch)
         # Swiss TARGA masses are not Austrian/German running-order masses. Keep them
         # under extensions for every non-CH record so market isolation is preserved.
         if c_market == "CH" and c_dims.get("mass_in_running_order_kg") is None and winner_mro is not None:
+            if existing_max is not None and float(winner_mro) > float(existing_max):
+                stats["conflicts"] += 1
+                stats["quarantined"] += 1
+                findings.append({
+                    "variant_id": copy.get("variant_id"),
+                    "code": "POST_JOIN_MASS_INVARIANT_FAILED",
+                })
+                enriched.append(copy)
+                continue
             c_dims["mass_in_running_order_kg"] = winner_mro
+
+        copy.setdefault("extensions", {})["astra_ch_weights"] = deepcopy(w_ch)
 
         prov = copy.setdefault("provenance", {"confidence": "low", "sources": []})
         prov["confidence"] = "low"
@@ -643,7 +695,11 @@ def main(argv: list[str] | None = None) -> int:
         payload = parsed
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    try:
+        with out_path.open("x", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+    except FileExistsError as exc:
+        raise AstraValidationError("Refusing to overwrite existing output path") from exc
     return 0
 
 

@@ -39,6 +39,12 @@ jobs:
               p.write_text(content.strip() + "\n", encoding="utf-8", newline="\n")
               print(f"Created/updated: {path}")
 
+          def write_if_missing(path, content):
+              if (ROOT / path).exists():
+                  print(f"Kept existing: {path}")
+                  return
+              write(path, content)
+
           def append_unique(path, lines):
               p = ROOT / path
               existing = p.read_text(encoding="utf-8").splitlines() if p.exists() else []
@@ -63,7 +69,7 @@ jobs:
           except Exception:
               base_sha = "UNKNOWN"
 
-          write("docs/README.md", """
+          write_if_missing("docs/README.md", """
           # CarAutopsy Documentation
 
           This folder is the operating manual for CarAutopsy.
@@ -81,8 +87,6 @@ jobs:
           | Document | Purpose |
           |:---|:---|
           | [Remote Work Protocol](operations/REMOTE_WORK_PROTOCOL.md) | How to continue development using only GitHub web browser access |
-          | [Current State](operations/CURRENT_STATE.md) | Current repository state, known blockers, and active priorities |
-          | [Next Actions](operations/NEXT_ACTIONS.md) | Small bounded tasks that can be done remotely |
           | [Data Rights Policy](data-rights-policy-v101.md) | Source licensing and data-use rules |
 
           ## Rule
@@ -162,66 +166,6 @@ jobs:
           ## Current Principle
 
           GitHub Actions is the remote computer. The office PC is only a browser terminal.
-          """)
-
-          write("docs/operations/CURRENT_STATE.md", f"""
-          # Current Project State
-
-          **Last updated:** {date_utc}  
-          **Repository:** CarAutopsy/carautopsy  
-          **Current mode:** Browser-only development
-
-          ## Confirmed Completed
-
-          - GitHub organization created.
-          - Main repository created.
-          - SSH push succeeded from previous machine.
-          - Documentation and protocol folders were created.
-          - Austria country-pack work was started.
-          - TCO engine work was started.
-          - AI data-agent framework was pushed.
-          - Local npm development caused repeated Windows tar/file-lock errors.
-
-          ## Current Constraint
-
-          Owner is now on an office PC with only GitHub web browser access.
-
-          ## Active Strategy
-
-          Use GitHub web + GitHub Actions for repository maintenance, documentation, validation, and later remote deployment.
-
-          ## Known Risks
-
-          - Some earlier generated docs may be shortened placeholders and need replacement with canonical full protocol text.
-          - Some earlier helper scripts may have been committed to the repo root and should later be moved to `scripts/dev/` or removed.
-          - Website npm install should not be attempted on the office PC.
-          - Statutory formulas must be verified against official current sources before paid reports are generated.
-          - Seed vehicle data remains low-confidence until upgraded from official OEM/type-approval sources.
-
-          ## Current Commit Reference
-
-          `{base_sha}`
-          """)
-
-          write("docs/operations/NEXT_ACTIONS.md", """
-          # Next Actions
-
-          ## Browser-Only Tasks
-
-          1. Add full canonical protocol documents under `docs/protocols/`.
-          2. Add a proper docs index and source registry.
-          3. Add repository audit workflow.
-          4. Add issue templates for remote tasks.
-          5. Add session handover files.
-          6. Review root-level helper scripts and move/remove them.
-          7. Prepare web app for remote deployment through Vercel or Cloudflare Pages.
-
-          ## Do Not Do Yet
-
-          - Do not run npm locally on the office PC.
-          - Do not activate crawling schedules.
-          - Do not add paid API credentials.
-          - Do not treat placeholder vehicle specs as verified.
           """)
 
           append_unique(".gitignore", [
@@ -468,8 +412,6 @@ jobs:
           ## Context pointers
 
           - docs/operations/REMOTE_WORK_PROTOCOL.md
-          - docs/operations/CURRENT_STATE.md
-          - docs/operations/NEXT_ACTIONS.md
           - scripts/repo_audit.py
 
           ## References
