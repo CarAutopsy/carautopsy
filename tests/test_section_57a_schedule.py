@@ -361,3 +361,43 @@ class Codex222SecondRoundTests(unittest.TestCase):
         d["horizon_years_default"] = 8
         with self.assertRaisesRegex(ValueError, "not finite"):
             self.calc(i=i, d=d)
+
+
+class Codex222ThirdRoundTests(unittest.TestCase):
+    """Regressions for Codex findings 2-4 at c244195 on #222."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def vehicle(self):
+        return EngineScheduleTests.vehicle(self, "bev", first="2026-07-14")
+
+    def calc(self, v=None, i=None):
+        return calculate_tco(v or self.vehicle(), self.t, self.d, i or self.i, allow_draft=True)
+
+    def test_hostless_url_is_not_a_source(self):
+        for url in ("https:///no-host", "https://", "https://localhost/x", "ftp://example.org/x"):
+            i = copy.deepcopy(self.i)
+            i["sources"].append({"id": "probe", "url": url, "retrieved": "2026-07-14"})
+            i["provenance"]["defaults.average_cost_eur"]["source_id"] = "probe"
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                validate_config(self.d, i)
+
+    def test_kfg_source_must_point_at_ris(self):
+        i = copy.deepcopy(self.i)
+        next(s for s in i["sources"] if s["id"] == "at-kfg-57a")["url"] = "https://example.invalid/unrelated"
+        with self.assertRaisesRegex(ValueError, "RIS law text"):
+            validate_config(self.d, i)
+        with self.assertRaisesRegex(ValueError, "RIS law text"):
+            self.calc(i=i)
+
+    def test_registration_separator_and_number_refused(self):
+        for raw in ("2026-07-14x09:30:00", "2026-07-14 09:30:00", 20260714, "２０２６-07-14"):
+            v = self.vehicle()
+            v["registration"]["first_registration_date"] = raw
+            with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, "first_registration_date"):
+                self.calc(v=v)
+        v = self.vehicle()
+        v["registration"]["first_registration_date"] = "2026-07-14T09:30:00+01:00"
+        self.assertEqual(self.calc(v=v)["first_registration_date"], "2026-07-14")

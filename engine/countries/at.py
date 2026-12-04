@@ -4,6 +4,7 @@ Moved unchanged from ``scripts/tco_engine.py``; behaviour and refusal messages
 are identical. Rates live in ``country-packs/AT/taxes.yaml``.
 """
 from datetime import date
+from urllib.parse import urlsplit
 
 from engine import provenance as prov
 
@@ -45,6 +46,8 @@ INSPECTIONS_PROVENANCE_PATHS = (
 SECTION_57A_M1_INTERVALS = (3, 2, 1)
 #: The only source a STATUTORY § 57a schedule may cite: the retained KFG text.
 SECTION_57A_SOURCE_ID = "at-kfg-57a"
+#: ...and it must point at the official RIS law text.
+SECTION_57A_SOURCE_HOST = "www.ris.bka.gv.at"
 
 
 def _is_declared_source(src):
@@ -54,7 +57,10 @@ def _is_declared_source(src):
     sid, url, retrieved = src.get("id"), src.get("url"), src.get("retrieved")
     if not (isinstance(sid, str) and sid.strip()):
         return False
-    if not (isinstance(url, str) and url.startswith(("https://", "http://")) and len(url) > len("https://")):
+    if not isinstance(url, str):
+        return False
+    parsed = urlsplit(url)
+    if parsed.scheme not in ("https", "http") or not parsed.hostname or "." not in parsed.hostname:
         return False
     if not (isinstance(retrieved, str) and len(retrieved) == 10):
         return False
@@ -113,6 +119,9 @@ def validate_config(d, i):
         raise ValueError("Austria § 57a intervals must be STATUTORY with a retained source")
     if i["provenance"]["rules.intervals_years"].get("source_id") != SECTION_57A_SOURCE_ID:
         raise ValueError(f"Austria § 57a intervals must cite the retained KFG source {SECTION_57A_SOURCE_ID!r}")
+    kfg = [src for src in i.get("sources") or [] if isinstance(src, dict) and src.get("id") == SECTION_57A_SOURCE_ID]
+    if len(kfg) != 1 or urlsplit(kfg[0].get("url") or "").hostname != SECTION_57A_SOURCE_HOST:
+        raise ValueError(f"Austria § 57a source {SECTION_57A_SOURCE_ID!r} must point at the RIS law text ({SECTION_57A_SOURCE_HOST})")
     if not _is_statutory_57a_m1(intervals):
         raise ValueError("Austria § 57a intervals contradict KFG § 57a Abs. 3 Z 3 (M1 requires [3, 2, 1, ...])")
     for doc, paths, label in ((d, DEFAULTS_PROVENANCE_PATHS, "defaults"),

@@ -6,6 +6,7 @@ so each country keeps its own exact error wording.
 from datetime import date, datetime
 from decimal import Decimal, ROUND_HALF_UP
 import math
+import re
 
 
 def is_finite_number(value):
@@ -54,15 +55,24 @@ def required_number(mapping, path, label, prefix):
     return float(value)
 
 
+_ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
 def first_registration_date(v, prefix):
     raw = required(v, "registration.first_registration_date",
                    "registration.first_registration_date", prefix)
-    text = str(raw)
     try:
-        # A plain YYYY-MM-DD date, or a complete ISO datetime; a valid date
-        # prefix followed by junk is refused rather than silently truncated.
-        parsed = (date.fromisoformat(text) if len(text) == 10
-                  else datetime.fromisoformat(text.replace("Z", "+00:00")).date())
+        # Only a string: a plain YYYY-MM-DD date, or an ISO datetime with a
+        # "T" separator. Junk after a valid date prefix, other separators and
+        # numbers are refused rather than silently truncated or coerced.
+        if not isinstance(raw, str) or not _ISO_DATE.fullmatch(raw[:10]):
+            raise ValueError
+        if len(raw) == 10:
+            parsed = date.fromisoformat(raw)
+        elif raw[10] == "T":
+            parsed = datetime.fromisoformat(raw.replace("Z", "+00:00")).date()
+        else:
+            raise ValueError
     except (TypeError, ValueError):
         raise ValueError(f"{prefix}: invalid registration.first_registration_date") from None
     return parsed.year, parsed
