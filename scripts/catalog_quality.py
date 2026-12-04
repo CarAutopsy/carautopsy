@@ -327,26 +327,65 @@ def has_sufficient_identity(identity: dict[str, Any]) -> bool:
     )
 
 
+def _technical_fingerprint(record: dict[str, Any]) -> str:
+    """Distinguishing technical fields used when model_year_from is absent."""
+    fields = (
+        "source_fields.variant", "source_fields.power_kw", "source_fields.mass_kg",
+        "source_fields.fuel_code", "source_fields.co2_g_per_km",
+        "performance.power_w", "dimensions.own_weight_kg",
+        "dimensions.max_permissible_mass_kg", "dimensions.curb_mass_kg",
+        "energy.battery_usable_wh", "identity.powertrain", "identity.body_style",
+    )
+    parts = []
+    for field in fields:
+        value = nested(record, field)
+        if present(value):
+            parts.append(f"{field}={json.dumps(value, sort_keys=True, ensure_ascii=True)}")
+    return "|".join(parts)
+
+
 def detect_duplicates(
     records: list[tuple[Path, dict[str, Any]]],
     identities: dict[str, dict[str, Any]],
 ) -> list[dict[str, str]]:
-    """Detect duplicate variant IDs, identities and conflicting specifications."""
+    """Detect confirmed, probable and unresolved duplicate identities.
+
+    A missing ``identity.model_year_from`` must not suppress detection. Records
+    with a full identity use the canonical key (confirmed). Records with a
+    make/model/variant identity but no model year use a technical fingerprint
+    (probable). Records without variant-level identity are reported as
+    unresolved rather than silently ignored.
+    """
     findings: list[dict[str, str]] = []
     by_variant_id: dict[str, list[str]] = {}
     by_identity: dict[str, list[str]] = {}
+    probable_groups: dict[tuple[str, str, str, str], list[str]] = {}
+    unresolved: list[str] = []
     for path, record in records:
         variant_id = str(record.get("variant_id") or path.stem)
         by_variant_id.setdefault(variant_id, []).append(variant_id)
         identity = identities[variant_id]
         if has_sufficient_identity(identity):
             by_identity.setdefault(identity["canonical_key"], []).append(variant_id)
+            continue
+        variant_component = identity.get("variant_slug") or identity.get("generation_slug")
+        if (identity.get("make_slug") and identity.get("model_slug")
+                and variant_component):
+            fingerprint = _technical_fingerprint(record)
+            if fingerprint:
+                key = (identity["make_slug"], identity["model_slug"],
+                       variant_component, fingerprint)
+                probable_groups.setdefault(key, []).append(variant_id)
+                continue
+        unresolved.append(variant_id)
     for variant_id, items in sorted(by_variant_id.items()):
         if len(items) > 1:
             findings.append(_finding("DUPLICATE_VARIANT_ID", variant_id, f"used by {len(items)} records", "ERROR"))
+    confirmed: set[str] = set()
     for key, items in sorted(by_identity.items()):
         unique = sorted(set(items))
         if len(unique) > 1:
+            confirmed.update(unique)
             findings.append(_finding("DUPLICATE_IDENTITY", unique[0], f"identity key shared by {', '.join(unique)}", "ERROR"))
             first = next(record for path, record in records if str(record.get("variant_id") or path.stem) == unique[0])
             for other_id in unique[1:]:
@@ -362,6 +401,21 @@ def detect_duplicates(
                             "CONFLICTING_SPECIFICATION", other_id,
                             f"{field} differs from {unique[0]}", "ERROR",
                         ))
+    for _key, items in sorted(probable_groups.items()):
+        unique = sorted(set(items))
+        if len(unique) > 1 and not set(unique).issubset(confirmed):
+            findings.append(_finding(
+                "PROBABLE_DUPLICATE", unique[0],
+                f"probable duplicate group (missing model_year_from) aliases {', '.join(unique)}",
+                "WARNING",
+            ))
+    for variant_id in sorted(set(unresolved)):
+        if variant_id not in confirmed:
+            findings.append(_finding(
+                "UNRESOLVED_IDENTITY", variant_id,
+                "identity lacks model_year_from and sufficient variant-level fields for a duplicate verdict",
+                "WARNING",
+            ))
     return findings
 
 

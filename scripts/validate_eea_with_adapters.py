@@ -20,7 +20,16 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from validate_bulk_source import COLUMNS, FUEL_MAP, _number, _slug
+from validate_bulk_source import (
+    COLUMNS,
+    _number,
+    _slug,
+    co2_fields,
+    dataset_year_registration,
+    engine_extensions,
+    map_powertrain,
+    statutory_reference_date,
+)
 from validate_tco_readiness import validate_variant_readiness
 
 MIN_WLTP_YEAR = 2018
@@ -257,7 +266,8 @@ def map_row(
 ) -> dict[str, Any]:
     """Map one EEA row to a variant plus attributed derived fields."""
     fuel = row.get("Ft", "").strip().upper()
-    powertrain = FUEL_MAP.get(fuel)
+    powertrain = map_powertrain(fuel, row.get("Fm"), year)
+    engine = engine_extensions(row, year)
     make = (row.get("Mh") or row.get("Man") or "Unknown").strip()
     model = (row.get("Mk") or row.get("MMS") or "unknown").strip()
     variant = (row.get("Ve") or row.get("Va") or row.get("T") or "variant").strip()
@@ -284,7 +294,7 @@ def map_row(
         "variant_id": variant_id,
         "status": "proposed",
         "identity": {"make": make, "model": model, "variant_name": variant},
-        "registration": {"first_registration_date": f"{year}-01-01"},
+        "registration": dataset_year_registration(year),
         "provenance": {
             "confidence": "low",
             "sources": [{
@@ -305,7 +315,12 @@ def map_row(
             "power_kw": power_kw,
             "co2_g_per_km": co2,
             "co2_basis": co2_basis,
+            # Guideline 3.2.19: for mode P the reported CO2 is the weighted combined value.
+            "co2_weighted_combined": engine.get("eea_fuel_mode") == "P",
             "fuel_code": fuel,
+            "fuel_mode": engine.get("eea_fuel_mode"),
+            "fuel_classification": engine["eea_fuel_classification"],
+            "engine_capacity_raw": engine.get("eea_engine_capacity_raw"),
         },
     }
     if powertrain:
@@ -336,18 +351,20 @@ def map_row(
         result.setdefault("performance", {})["combustion_engine_power_w"] = power_kw * 1000
     if power_kw is not None and powertrain == "bev":
         result.setdefault("performance", {})["electric_motor_continuous_power_w"] = power_kw * 1000
-    if co2 is not None:
-        key = "co2_wltp_gpkm" if co2_basis == "wltp" else "co2_nedc_gpkm"
-        result["emissions"] = {key: co2}
+    emissions = co2_fields(row, year)
+    if emissions:
+        result["emissions"] = emissions
+    for key in ("eea_fuel_classification", "eea_dataset_year", "engine_displacement_cm3", "ignition_type",
+                "ignition_type_derivation"):
+        if key in engine:
+            result.setdefault("extensions", {})[key] = engine[key]
     if derived is not None:
-        result["extensions"] = {
-            "fuel_consumption_l_100km": {
-                "real_world": derived["value"],
-                "derived": True,
-                "derived_from": derived["derived_from"],
-                "conversion_formula": derived["conversion_formula"],
-                "measured": False,
-            }
+        result.setdefault("extensions", {})["fuel_consumption_l_100km"] = {
+            "real_world": derived["value"],
+            "derived": True,
+            "derived_from": derived["derived_from"],
+            "conversion_formula": derived["conversion_formula"],
+            "measured": False,
         }
     result["offers"] = [price]
     result["price_pending"] = price["price_pending"]
@@ -528,7 +545,7 @@ def run_validation(
                 "findings": ["STATUTORY_RULES_NOT_APPLIED: --no-taxes"],
             }
         else:
-            registered = date.fromisoformat(record["registration"]["first_registration_date"])
+            registered, _basis = statutory_reference_date(record)
             statutory = evaluate_statutory(record, statutory_rules, registered)
             findings.extend(statutory["findings"])
         record["statutory"] = statutory

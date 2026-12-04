@@ -11,8 +11,10 @@
     }
   },
   "dimensions": {
-    "max_permissible_mass_kg": 1185.0,
-    "own_weight_kg": 1318.0
+    "max_permissible_mass_kg": null,
+    "own_weight_kg": null,
+    "mass_in_running_order_kg": 1185.0,
+    "test_mass_kg": 1318.0
   },
   "emissions": {
     "co2_wltp_gpkm": 133.0
@@ -27,8 +29,10 @@
     }
   },
   "gate": {
-    "findings": [],
-    "passed": true
+    "findings": [
+      "dimensions.max_permissible_mass_kg must be a finite positive number"
+    ],
+    "passed": false
   },
   "identity": {
     "generation": "",
@@ -82,7 +86,7 @@
     "market": "AT",
     "price_date": "2019-03-01",
     "price_match": {
-      "evidence_line": "60 PS 5-Gang • 5 Jahre ŠKODA Plus Garantie3) 11.480,– 4 – – | 75 PS 5-Gang • Active Austria-Paket 11.980,– 4 12.850,– 4 | VORTEILS-PAKET | FABIA 20 | • 5 Jahre ŠKODA Plus Garantie 3)",
+      "evidence_line": "60 PS 5-Gang \u2022 5 Jahre \u0160KODA Plus Garantie3) 11.480,\u2013 4 \u2013 \u2013 | 75 PS 5-Gang \u2022 Active Austria-Paket 11.980,\u2013 4 12.850,\u2013 4 | VORTEILS-PAKET | FABIA 20 | \u2022 5 Jahre \u0160KODA Plus Garantie 3)",
       "matched_fields": [
         "consumer_model",
         "market",

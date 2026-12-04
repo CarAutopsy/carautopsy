@@ -1,0 +1,28 @@
+# KraftStG-P11 (text extract of the retained HTML)
+
+Source URL: https://www.gesetze-im-internet.de/kraftstg/__11.html
+Retrieved: 2026-12-03T11:11:06Z UTC
+Raw HTML SHA-256: 5017134b15e1e31806850a9e1c659dbf0d6bbf6e20d1a798bced6971ac82ef7e
+Licence: official German law text; no copyright under § 5 UrhG.
+Extraction: HTML tags removed, entities decoded, whitespace collapsed; wording unchanged.
+
+---
+
+(1) Die Steuer ist jeweils für die Dauer eines Jahres im Voraus zu entrichten.
+(2) Die Steuer darf, wenn die Jahressteuer mehr als 500 Euro beträgt, auch für die Dauer eines Halbjahres und, wenn die Jahressteuer mehr als 1 000 Euro beträgt, auch für die Dauer eines Vierteljahres entrichtet werden. In diesen Fällen beträgt die Steuer 1.
+wenn sie halbjährlich entrichtet wird, die Hälfte der Jahressteuer zuzüglich eines Aufgeldes in Höhe von 3 vom Hundert,
+2.
+wenn sie vierteljährlich entrichtet wird, ein Viertel der Jahressteuer zuzüglich eines Aufgeldes in Höhe von 6 vom Hundert.
+Ein Wechsel des Entrichtungszeitraums ist nur zulässig, wenn die Änderung vor oder spätestens mit der Fälligkeit der neu zu entrichtenden Steuer schriftlich angezeigt wird.
+(3) Die Steuer ist bei ausländischen Fahrzeugen, die zum vorübergehenden Aufenthalt in das Inland gelangen, tageweise zu entrichten. Die Tage des Aufenthalts im Inland brauchen nicht unmittelbar aufeinander zu folgen.
+(4) Die Steuer ist abweichend von den Absätzen 1 und 2 für einen nach Tagen berechneten Zeitraum im Voraus zu entrichten, 1.
+a)
+mit Einwilligung oder auf schriftlichen Antrag eines Steuerschuldners, wenn dieser die Steuer für mehr als ein Fahrzeug schuldet und wenn durch die tageweise Entrichtung für mindestens zwei Fahrzeuge ein einheitlicher Fälligkeitstag erreicht wird,
+b)
+auf Anordnung der für die Ausübung der Verwaltung der Kraftfahrzeugsteuer zuständigen Behörde für längstens einen Monat, wenn hierdurch für bestimmte Gruppen von Fahrzeugen ein einheitlicher Fälligkeitstermin erreicht wird und diese Maßnahme der Vereinfachung der Verwaltung dient;
+2.
+wenn die Steuerpflicht für eine bestimmte Zeit besteht,
+3.
+wenn ein Saisonkennzeichen zugeteilt wird; für Fahrzeuge mit Saisonkennzeichen ist die Festlegung eines einheitlichen Fälligkeitstages nicht zulässig.
+Die Steuer beträgt in diesen Fällen für jeden Tag des Berechnungszeitraums den auf ihn entfallenden Bruchteil der Jahressteuer. Fällt ein Tag des Berechnungszeitraums in ein Schaltjahr, so beträgt die Steuer für jeden Tag ein Dreihundertsechsundsechzigstel der Jahressteuer. In den Fällen des Satzes 1 Nr. 3 beträgt die Steuer für jeden Tag des Berechnungszeitraumes ein Dreihundertfünfundsechzigstel der Jahressteuer; der 29. Februar wird in Schaltjahren nicht mitgerechnet.
+(5) Die zu entrichtende Steuer ist in den Fällen der Absätze 1 bis 4 auf volle Euro nach unten abzurunden.

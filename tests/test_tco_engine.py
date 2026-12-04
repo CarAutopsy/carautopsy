@@ -179,7 +179,8 @@ class TcoConfigTests(unittest.TestCase):
     def test_inspection_pack_controls_cost(self):
         i = copy.deepcopy(self.i)
         i["defaults"]["average_cost_eur"] = 70
-        self.assertEqual(calculate_tco(self.vehicle("bev"), self.t, self.d, i, allow_draft=True)["inspection_5y_eur"], 350)
+        # First registration 2026-01-15, 5-year period: one § 57a due date (2029-01-15), #209.
+        self.assertEqual(calculate_tco(self.vehicle("bev"), self.t, self.d, i, allow_draft=True)["inspection_5y_eur"], 70)
 
     def test_missing_registration_or_tax_inputs_fail_closed(self):
         v = self.vehicle("ice_petrol")
@@ -255,12 +256,67 @@ class TcoConfigTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "TCO publication is disabled"):
             TCOEngine(ROOT).calculate("tesla.model-3.highland.rwd-60", "AT", 15000, 5)
 
+    def test_legacy_engine_resolves_backward_compatible_kia_ev3_alias(self):
+        sys.path.insert(0, str(ROOT))
+        from engine.tco.calculator import _load_variant_by_id_or_alias
+        record = _load_variant_by_id_or_alias(ROOT / "catalog" / "variants", "kia.ev3.my25.long-range-rwd")
+        self.assertEqual(record["variant_id"], "kia.ev3.my25.long-range-fwd")
+        self.assertEqual(record["performance"]["drive"], "fwd")
+
     def test_legacy_builder_is_non_mutating(self):
         import subprocess
         result = subprocess.run([sys.executable, str(ROOT / "build_engine.py")],
                                 cwd=ROOT, capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("No files changed", result.stdout)
+
+    def test_calculate_tco_accepts_scenario_registration_date_without_mutation(self):
+        v = self.vehicle("ice_petrol")
+        del v["registration"]
+        result = calculate_tco(
+            v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date="2026-01-15"
+        )
+        self.assertIsNotNone(result)
+        self.assertIsNone(result["production_year"])
+        self.assertEqual(result["first_registration_date"], "2026-01-15")
+        self.assertEqual(result["first_registration_date_source"], "scenario")
+        self.assertEqual(result["scenario_registration_date"], "2026-01-15")
+        self.assertAlmostEqual(result["motor_tax_monthly_eur"], 118.08)
+        self.assertNotIn("registration", v)
+
+    def test_calculate_tco_preserves_evidenced_registration_date(self):
+        v = self.vehicle("ice_petrol")
+        v["registration"]["first_registration_date"] = "2025-08-15"
+        result = calculate_tco(
+            v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date="2026-01-15"
+        )
+        self.assertEqual(result["production_year"], 2025)
+        self.assertEqual(result["first_registration_date"], "2025-08-15")
+        self.assertEqual(result["first_registration_date_source"], "observed")
+        self.assertIsNone(result["scenario_registration_date"])
+        self.assertAlmostEqual(result["motor_tax_monthly_eur"], 115.20)
+
+    def test_dataset_year_proxy_does_not_override_scenario_or_set_production_year(self):
+        v = self.vehicle("ice_petrol")
+        v["registration"] = {"dataset_year_proxy": {
+            "dataset_year": 2018, "basis": "EEA reporting (dataset) year",
+            "is_first_registration_date": False}}
+        result = calculate_tco(
+            v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date="2026-01-15"
+        )
+        self.assertIsNone(result["production_year"])
+        self.assertEqual(result["first_registration_date"], "2026-01-15")
+        self.assertEqual(result["first_registration_date_source"], "scenario")
+        self.assertNotIn("first_registration_date", v["registration"])
+
+    def test_calculate_tco_rejects_malformed_scenario_registration_date(self):
+        v = self.vehicle("bev")
+        del v["registration"]
+        for bad in ("not-a-date", "2026-01-15T00:00:00Z", True):
+            with self.assertRaisesRegex(ValueError, "invalid scenario_registration_date"):
+                calculate_tco(
+                    v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date=bad
+                )
 
 if __name__ == "__main__":
     unittest.main()
