@@ -251,7 +251,7 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
             blocked_cli_rep = json.loads(c_cli_blocked.read_text(encoding="utf-8"))
             self.assertEqual(blocked_cli_rep["comparisons"][0]["verdict"], "UNVERIFIED_SOURCE_PROVENANCE")
 
-    def test_grouped_thousands_and_hybrid_powertrain_classification(self) -> None:
+    def test_grouped_thousands(self) -> None:
         self.assertEqual(
             xcheck.parse_optional_float("1,650", "mass_in_running_order_kg", allow_zero=False),
             1650.0,
@@ -280,49 +280,68 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
             2100.0,
         )
 
-        # Hybrid fuel strings must not be classified as pure BEV or ICE.
-        self.assertEqual(ademe._map_ademe_powertrain("Gazole/Electrique"), "hev")
-        self.assertEqual(ademe._map_ademe_powertrain("Essence/Electrique"), "hev")
-        self.assertEqual(ademe._map_ademe_powertrain("Electrique/Essence"), "hev")
-        self.assertEqual(ademe._map_ademe_powertrain("Hybride rechargeable"), "phev")
-        self.assertEqual(ademe._map_ademe_powertrain("Electrique"), "bev")
-
-        self.assertEqual(vca._map_vca_powertrain("Petrol Hybrid", ""), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Petrol Electric", ""), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Diesel Electric", ""), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Electricity/Petrol", ""), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Electricity", ""), "bev")
-
         ademe_rec = ademe.normalize_ademe_row(
             {
                 "marque": "Peugeot",
                 "modele": "3008",
-                "energie": "Gazole/Electrique",
-                "puissance_maximale_kw": "110",
+                "energie": "Gazole",
                 "masse_ordma_min": "1,650",
-                "masse_ordma_max": "2,100",
+                "masse_ordma_max": "2.100",
             },
             row_index=1,
             payload_sha256="a" * 64,
         )
-        self.assertEqual(ademe_rec["identity"]["powertrain"], "hev")
         self.assertEqual(ademe_rec["dimensions"]["mass_in_running_order_kg"], 1650.0)
         self.assertEqual(ademe_rec["dimensions"]["mass_in_running_order_max_kg"], 2100.0)
-        self.assertIsNone(ademe_rec["performance"]["combustion_engine_power_w"])
 
-        vca_rec = vca.normalize_vca_row(
-            {
-                "Manufacturer": "Toyota",
-                "Model": "Corolla",
-                "Fuel Type": "Petrol Hybrid",
-                "Power (kW)": "103",
-            },
-            row_index=1,
-            payload_sha256="b" * 64,
-        )
-        self.assertEqual(vca_rec["identity"]["powertrain"], "hev")
-        self.assertIsNone(vca_rec["performance"]["combustion_engine_power_w"])
-        self.assertEqual(vca_rec["performance"]["power_w"], 103000)
+    def test_ademe_hybrid_fuels_keep_power_at_vehicle_level(self) -> None:
+        for fuel, expected in (
+            ("Gazole/Electrique", "hev"),
+            ("Essence/Electrique", "hev"),
+            ("Electrique/Essence", "hev"),
+            ("Hybride rechargeable", "phev"),
+            ("Electrique", "bev"),
+        ):
+            with self.subTest(fuel=fuel):
+                record = ademe.normalize_ademe_row(
+                    {
+                        "marque": "Peugeot",
+                        "modele": "3008",
+                        "energie": fuel,
+                        "puissance_maximale_kw": "110",
+                    },
+                    row_index=1,
+                    payload_sha256=FAKE_SHA,
+                )
+                self.assertEqual(record["identity"]["powertrain"], expected)
+                self.assertEqual(record["performance"]["power_w"], 110000)
+                self.assertIsNone(record["performance"]["combustion_engine_power_w"])
+
+    def test_vca_hybrid_fuels_keep_power_at_vehicle_level(self) -> None:
+        for fuel, expected in (
+            ("Petrol Hybrid", "hev"),
+            ("Petrol Electric", "hev"),
+            ("Diesel Electric", "hev"),
+            ("Electricity/Petrol", "phev"),
+            ("Electricity / Petrol", "phev"),
+            ("Electricity/ Diesel", "phev"),
+            ("Electricity / Diesel", "phev"),
+            ("Electricity", "bev"),
+        ):
+            with self.subTest(fuel=fuel):
+                record = vca.normalize_vca_row(
+                    {
+                        "Manufacturer": "Toyota",
+                        "Model": "Corolla",
+                        "Fuel Type": fuel,
+                        "Power (kW)": "103",
+                    },
+                    row_index=1,
+                    payload_sha256=FAKE_SHA,
+                )
+                self.assertEqual(record["identity"]["powertrain"], expected)
+                self.assertEqual(record["performance"]["power_w"], 103000)
+                self.assertIsNone(record["performance"]["combustion_engine_power_w"])
 
     def test_unparseable_power_is_ignored_instead_of_raising(self) -> None:
         self.assertIsNone(xcheck._power_kw({"performance": {"power_w": "abc"}}))
@@ -353,9 +372,6 @@ class AdemeVcaCrosscheckTests(unittest.TestCase):
         self.assertEqual(ademe._map_ademe_powertrain("Hybride non rechargeable"), "hev")
         self.assertEqual(vca._map_vca_powertrain("Petrol", "Plug-in Hybrid"), "phev")
         self.assertEqual(vca._map_vca_powertrain("Diesel", "Hybrid"), "hev")
-        self.assertEqual(vca._map_vca_powertrain("Electricity / Petrol", ""), "phev")
-        self.assertEqual(vca._map_vca_powertrain("Electricity / Diesel", ""), "phev")
-        self.assertEqual(vca._map_vca_powertrain("Electricity/Petrol", ""), "hev")
 
         vca_separate = vca.normalize_vca_row(
             {
