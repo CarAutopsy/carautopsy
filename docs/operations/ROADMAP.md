@@ -1,7 +1,7 @@
 # CarAutopsy engineering roadmap
 
 **Last reconciled:** 2026-12-03  
-**Default branch:** `main` at `22a3c01f444484a673beeadbf02afcbfaabd0b31`. [TRACE_EXECUTION]  
+**Default branch:** `main` at `604727e2d4969df0950ade0415dcf7c9306e626c` (read 2026-12-04 01:59 CET). The tables below were reconciled at `22a3c01`; merged since then: #205, #247, #242, #240, #243, #244, #241, #246. [TRACE_EXECUTION]  
 **Operating model:** one-person, zero-budget project; owner-led human review with cross-review from designated independent review services. [STATIC_READ]
 
 This is the project engineering roadmap for CarAutopsy, not an operational roadmap for the Hive workstream. GitHub issues remain the source of truth for discussion and acceptance; this document provides dependency order and project-level status. [OWNER_DECISION]
@@ -49,6 +49,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 | Fail-closed engine and readiness fixes | #190 (own weight > max mass), #192 (non-finite statutory inputs), #193 (explicit price eligibility) |
 | EEA data correctness | #188 (honest mass fields), #213 (A08: approved 114-record mass repair), #214 (A09: duplicate detection) |
 | Engine structure | #202 (Austrian statute behind a `CountryAdapter` seam) |
+| Austrian motor tax rounding | #205 (round fractional kW, kg and g/km up for motor tax; merged `ddd9c73`) |
 | AUTOBAHN offline acquisition lane (#212) | #216 (A13 lifecycle planning), #217 (A11 research intake), #218 (A12 coverage manifest), #215 (A10 streaming EEA ingestion), #225 (D3 coverage extension) |
 | AUTOBAHN Wave 1/2 corrections | #227 (#226 G7: EEA fuel type/mode contract, engine capacity, PHEV weighted CO2), #229 (D-02 Tesla M3 battery-unit quarantine), #230 (D-01 Kia EV3 FWD canonical ID and alias) |
 
@@ -79,7 +80,6 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 - [STATIC_READ] Pack identity is still `version: "1.2.0-draft"`, `status: draft` in `country-packs/AT/taxes.yaml`.
 - [TRACE_EXECUTION] Open PRs adjacent to this path:
   - #203: AT tax-pack reconciliation against statute;
-  - #205: round fractional kW, kg and g/km up for motor tax, stacked on #203;
   - #222: § 57a inspection schedule and cost provenance labels (#209);
   - #228: scenario registration date kept separate from model readiness.
   - No merge is inferred.
@@ -99,7 +99,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 
 | Order | Workstream | GitHub issue / PR | Status | Depends on |
 |---:|---|---|---|---|
-| 1 | Austrian tax-pack verification evidence | `AT@1.2.0-draft`; #203, #205 | Critical path; TCO withheld | Owner evidence decision [OWNER_DECISION] |
+| 1 | Austrian tax-pack verification evidence | `AT@1.2.0-draft`; #203 (#205 merged) | Critical path; TCO withheld | Owner evidence decision [OWNER_DECISION] |
 | 2 | Inspection schedule and cost provenance | #222 (#209) | Open, accepted at head | Owner GO (Wave 3) |
 | 3 | Germany country adapter stack | #223 → #224 → #235 (#211, #226 G6) | Open, stacked, accepted at head; DE pack stays `draft` | #222; then retarget each to `main` |
 | 4 | Scenario registration date (D-04) | #228 (contains #223) | Open | #223; retarget to `main` |
