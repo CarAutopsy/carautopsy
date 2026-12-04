@@ -1,0 +1,744 @@
+{
+ "task": "MOTOR-ATLAS-MISTRAL-B012",
+ "generated_at": "2026-12-04",
+ "dataset_file": "motor_atlas_mistral_b012_20261204.json",
+ "conflicts": [
+  {
+   "conflict_id": "B012-C01",
+   "status": "OPEN",
+   "subject": "Ibiza 1,0 EcoTSI/TSI 85 kW: PS-Rundung AT 115 vs. DE 116",
+   "detail": "seat.at (Stand 03/2026) nennt '85 kW (115 PS)', seat.de (Stand 28.10.2026) '85 kW (116 PS)'. Beide Nennungen wortgetreu erhalten; keine Korrektur, keine Uebertragung zwischen Maerkten.",
+   "records": [
+    "ibiza-at-tsi-85",
+    "ibiza-at-tsi-85-dsg",
+    "ibiza-de-tsi-85",
+    "ibiza-de-tsi-85-dsg"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B012-C02",
+   "status": "OPEN",
+   "subject": "Ibiza 1,0 MPI Hoechstgeschwindigkeit: AT 172 vs. DE 175 km/h",
+   "detail": "AT-Preisliste (03/2026) 172 km/h, DE-Preisliste (28.10.2026) 175 km/h fuer den 1,0 MPI 59 kW. Beide Werte erhalten; Diskrepanz nicht aufgeloest.",
+   "records": [
+    "ibiza-at-mpi-59",
+    "ibiza-de-mpi-59"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B012-C03",
+   "status": "OPEN",
+   "subject": "Ibiza AT/DE: Verbrauchs-/CO2-Bereiche abweichend und Massendefinitionen unterschiedlich ('Fahrbereites Eigengewicht' vs. 'Leergewicht 90 % Tank + 75 kg Fahrer')",
+   "detail": "AT: Fahrbereites Eigengewicht 1.125-1.245 kg (eigene Definition, Fussnote), CO2 z. B. MPI 119-138 (Spaltenbindung UNKNOWN). DE: Leergewicht (90 % Tank + 75 kg Fahrer) 1.111-1.231 kg, CO2 119-127. Definitionen NICHT verschmolzen; Bereiche je Markt wortgetreu.",
+   "records": [
+    "ibiza-at-mpi-59",
+    "ibiza-at-tsi-70",
+    "ibiza-at-tsi-85",
+    "ibiza-at-tsi-85-dsg",
+    "ibiza-at-tsi-150",
+    "ibiza-de-mpi-59",
+    "ibiza-de-tsi-70",
+    "ibiza-de-tsi-85",
+    "ibiza-de-tsi-85-dsg",
+    "ibiza-de-tsi-150"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B012-C04",
+   "status": "OPEN",
+   "subject": "e-HYBRID (Leon/Leon ST/Formentor): Spalte 'KW/PS' nicht als Systemleistung gelabelt",
+   "detail": "150 kW (204 PS) bzw. 200 kW (272 PS) unter 'PLUG-IN-HYBRIDMOTOREN' ohne Systemleistungs-Label; Verbrenner-/Elektro-Split und Batteriekapazitaet nicht erfasst. Werte ausschliesslich als dokumentierte Antriebsleistung erhalten; system_power null; keine Addition (vgl. B011-C02).",
+   "records": [
+    "leon-de-ehybrid-204",
+    "leon-st-de-ehybrid-204",
+    "formentor-de-ehybrid-204",
+    "formentor-de-ehybrid-272"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B012-C05",
+   "status": "OPEN",
+   "subject": "eTSI (mHEV) Leon/Leon ST/Formentor: 48-V-BSG-Leistung nicht ausgewiesen",
+   "detail": "'Bei eTSI handelt es sich um die mHEV Variante.'; keine BSG-kW, keine Systemleistung; keine separate eTSI-Technikdatenspalte erfasst (Hubraum/Drehmoment null). hybrid_system_type=MHEV; keine Schaetzung (vgl. B011-C03).",
+   "records": [
+    "leon-de-etsi-85",
+    "leon-de-etsi-150",
+    "leon-st-de-etsi-85",
+    "leon-st-de-etsi-150",
+    "formentor-de-etsi-150"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B012-C06",
+   "status": "OPEN",
+   "subject": "Born VZ 240 kW: innerorts-Reichweite im Dokument fallend gedruckt ('799-695')",
+   "detail": "Techniktabelle Born (30.07.2026): 'max. Reichweite innerorts WLTP' fuer 240 kW als '799-695' km gedruckt (vermuteter Setzfehler). Wert wortgetreu im wltp_note erhalten, range_km nicht interpretiert; komb. 553-630 km korrekt gebunden.",
+   "records": [
+    "born-de-bev-240"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B012-C07",
+   "status": "OPEN",
+   "subject": "Tavascan VZ 4Drive 250 kW/77 kWh: voruebergehend nicht konfigurierbar (Bestellstatus)",
+   "detail": "'Voraussichtlich wieder bestellbar ab Juni 2026.' Bestell-/Listenstatus im production_status.listing_status erhalten; nicht als Produktionsende oder Verfuegbarkeitsende interpretiert.",
+   "records": [
+    "tavascan-de-bev-250"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B012-C08",
+   "status": "OPEN",
+   "subject": "Born e-Boost-Fussnoten: 79-kWh-Nennung fuer 170/240 kW doppelt; Legacy-60-kWh-Variante in Technikfussnote, nicht in Preistabelle",
+   "detail": "Fussnote 4 nennt 'etwa 170 kW ... und 240 kW bei einer 79 kWh (84 kWh Brutto)'; Technikfussnote 1 referenziert zusaetzlich 60 kWh (63 kWh Brutto) mit SoC > 55 % fuer ca. 170 kW. 60-kWh-Variante in dieser Preisliste nicht offeriert; keine Records daraus abgeleitet.",
+   "records": [
+    "born-de-bev-170",
+    "born-de-bev-240"
+   ],
+   "resolution": null
+  }
+ ],
+ "collisions": [
+  {
+   "collision_id": "B012-COLL-01",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Gleiche SEAT-TSI-Bezeichnungen (1,0 l TSI 70/85 kW; 1,5 l TSI 110 kW) in Ibiza/Arona/Leon (DE) und EcoTSI/TSI in Ibiza (AT): Bezeichnungs-Aehnlichkeit; Werte nicht zwischen den Modellen uebertragen (Ibiza-DE 116 PS nicht nach AT geschrieben, B012-C01).",
+   "records": [
+    "ibiza-de-tsi-85",
+    "arona-de-tsi-85",
+    "leon-de-tsi-85",
+    "ibiza-at-tsi-85"
+   ],
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B012-COLL-02",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "e-HYBRID-Label '150 kW (204 PS)' in Formentor und Leon/Leon ST (MQB-Evo-Siblings): identische Bezeichnung; keine Identitaetsverknuepfung, keine Wertuebertragung (jeweils eigene WLTP-Evidenz).",
+   "records": [
+    "formentor-de-ehybrid-204",
+    "leon-de-ehybrid-204",
+    "leon-st-de-ehybrid-204"
+   ],
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B012-COLL-03",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Born und Tavascan teilen Labels '140 kW (190 PS)' und '58/61 kWh': technische Baukasten-Aehnlichkeit innerhalb CUPRA; Modelle bleiben getrennte Identitaeten; keine Wertuebertragung (Tavascan-Charging 135 kW DC nicht nach Born geschrieben).",
+   "records": [
+    "born-de-bev-140",
+    "tavascan-de-bev-140"
+   ],
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B012-COLL-04",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Tavascan 250 kW 4Drive (340 PS, 77/82 kWh) passt in die BEV-Leiter der B011-Enyaq/Elroq-Records (250 kW/340 PS): technische Aehnlichkeit ueber Marken hinweg; keine Identitaetsverknuepfung, keine Wertuebertragung.",
+   "records": [
+    "tavascan-de-bev-250"
+   ],
+   "catalog_reference": "data/research/motor_atlas_mistral_b011_collision_report.json#collisions (B011-COLL-02)",
+   "candidate_identity_link": false
+  }
+ ],
+ "blockers": [
+  {
+   "blocker_id": "B012-BLOCK-01",
+   "severity": "high",
+   "category": "source_access_blocked",
+   "description": "cupraofficial.at-Preislistenseiten (Terramar, Tavascan, Born, Leon, Leon Kombi, Formentor) vorhanden, PDF-URLs nicht textextrahierbar (JS-Download); keine Umgehung versucht -> AT-First fuer CUPRA nicht erfuellbar; keine AT-CUPRA-Preislisten erfasst."
+  },
+  {
+   "blocker_id": "B012-BLOCK-02",
+   "severity": "medium",
+   "category": "source_not_captured",
+   "description": "seat.at nur Ibiza-Preisliste (03/2026) erfasst; Ateca/Terramar/Leon-AT-Preislisten in diesem Durchlauf nicht lokalisiert/erfasst."
+  },
+  {
+   "blocker_id": "B012-BLOCK-03",
+   "severity": "high",
+   "category": "licence_gate",
+   "description": "Alle 7 Quellen (SEAT S.A. / CUPRA SEAT Deutschland GmbH / Porsche Austria): Rechte nicht ausgewiesen, Weiterverbreitung nicht belegt, keine A11-Enum-Passung -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden."
+  },
+  {
+   "blocker_id": "B012-BLOCK-04",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "Formentor: Technikdaten-Detailtabellen (Hubraum, Drehmoment, vmax, Beschleunigung, Massen, PHEV-Batterie) nicht erfasst (Extraktion abgeschnitten) -> null + missing_fields."
+  },
+  {
+   "blocker_id": "B012-BLOCK-05",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "Leon/Leon ST: Diesel-Massentabelle und eTSI-/e-HYBRID-Techniktabellen nicht erfasst; PHEV-Batteriekapazitaet nirgends ausgewiesen -> Massen null fuer TDI/eTSI/e-HYBRID."
+  },
+  {
+   "blocker_id": "B012-BLOCK-06",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "Ibiza AT: je-trim-Richtpreis-Matrix nicht vollstaendig transkribiert; Seiten-/Spaltenbindung UNKNOWN; nur 3 ab-Richtpreis-Anker erfasst; keine Exaktpreise verfuegbar."
+  },
+  {
+   "blocker_id": "B012-BLOCK-07",
+   "severity": "medium",
+   "category": "edition_scope",
+   "description": "Formentor VZ5 (2,5 l TSI 287 kW/390 PS): eigene Preisliste 04.08.2026 lokalisiert, nicht extrahiert; VZ5 in 26.08.2026-Edition nicht enthalten -> Status OPEN, keine Records abgeleitet."
+  },
+  {
+   "blocker_id": "B012-BLOCK-08",
+   "severity": "medium",
+   "category": "source_not_captured",
+   "description": "SEAT Ateca und CUPRA Terramar: DE-Preislisten nicht lokalisiert/erfasst -> keine Records (Zielmodelle unvollstaendig)."
+  }
+ ],
+ "source_register": [
+  {
+   "source_id": "ARDE",
+   "publisher": "CUPRA SEAT Deutschland GmbH / SEAT S.A.",
+   "title": "SEAT/CUPRA Arona Preisliste und Technische Daten",
+   "url": "https://www.seat.de/content/dam/countries/de/seat-website/download/pdf/model-range/Preisliste_SEAT_Arona_Doppel_21-07-2026.pdf",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Preisliste und technische Daten SEAT Arona (Doppel), Stand 21.07.2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SEAT S.A. / CUPRA SEAT Deutschland GmbH bzw. Porsche Austria GmbH & Co OG (Preislisten und Technische Daten). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B012-BLOCK-03)."
+  },
+  {
+   "source_id": "BDE",
+   "publisher": "CUPRA SEAT Deutschland GmbH / SEAT S.A.",
+   "title": "SEAT/CUPRA Born Preisliste und Technische Daten",
+   "url": "https://www.cupra.com/content/dam/countries/de/cupra-website/pdf/preisliste/Preisliste_CUPRA_Born_30-07-2026.pdf",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "CUPRA BORN PREISLISTE, Stand 30.07.2026 (Cover traegt zusaetzlich Legacy-Zeile 'Stand: Juli 2022')",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SEAT S.A. / CUPRA SEAT Deutschland GmbH bzw. Porsche Austria GmbH & Co OG (Preislisten und Technische Daten). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B012-BLOCK-03)."
+  },
+  {
+   "source_id": "FDE",
+   "publisher": "CUPRA SEAT Deutschland GmbH / SEAT S.A.",
+   "title": "SEAT/CUPRA Formentor Preisliste und Technische Daten",
+   "url": "https://www.cupra.com/content/dam/countries/de/cupra-website/pdf/preisliste/Preisliste_CUPRA_Formentor_26-08-2026%20(1).pdf",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "CUPRA FORMENTOR PREISLISTE, Stand 26.08.2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SEAT S.A. / CUPRA SEAT Deutschland GmbH bzw. Porsche Austria GmbH & Co OG (Preislisten und Technische Daten). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B012-BLOCK-03)."
+  },
+  {
+   "source_id": "IBAT",
+   "publisher": "Porsche Austria GmbH & Co OG (SEAT Importeur Oesterreich) / SEAT S.A.",
+   "title": "SEAT/CUPRA Ibiza (Oesterreich) Preisliste und Technische Daten",
+   "url": "https://www.seat.at/dam/files/a76bdeaf23e4f557e9162b7e45cd5ba94c4e38a0/7b3c8447d74ab703ae5799c57c8249e9/520d9be1-ce04-4111-85d6-433943c35b2d/Katalog_PL_Ibiza_0326_RZ",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Preisliste und Technische Daten SEAT Ibiza, Stand 03/2026 (Katalog_PL_Ibiza_0326_RZ)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright SEAT S.A. / CUPRA SEAT Deutschland GmbH bzw. Porsche Austria GmbH & Co OG (Preislisten und Technische Daten). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B012-BLOCK-03)."
+  },
+  {
+   "source_id": "IBDE",
+   "publisher": "CUPRA SEAT Deutschland GmbH / SEAT S.A.",
+   "title": "SEAT/CUPRA Ibiza Preisliste und Technische Daten",
+   "url": "https://www.seat.de/content/dam/countries/de/seat-website/download/pdf/model-range/preisliste_seat_ibiza_einzel_28_10_2026.pdf",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Preisliste und technische Daten SEAT Ibiza, Stand 28.10.2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SEAT S.A. / CUPRA SEAT Deutschland GmbH bzw. Porsche Austria GmbH & Co OG (Preislisten und Technische Daten). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B012-BLOCK-03)."
+  },
+  {
+   "source_id": "LDE",
+   "publisher": "CUPRA SEAT Deutschland GmbH / SEAT S.A.",
+   "title": "SEAT/CUPRA Leon / Leon Sportstourer Preisliste und Technische Daten",
+   "url": "https://www.seat.de/content/dam/countries/de/seat-website/download/pdf/autos/modelle/preisliste/leon/Preisliste_SEAT_Leon_LeonST_Doppel_06-08-2026.pdf",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "Preisliste und technische Daten Leon und Leon Sportstourer (Doppel), Stand 06.08.2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SEAT S.A. / CUPRA SEAT Deutschland GmbH bzw. Porsche Austria GmbH & Co OG (Preislisten und Technische Daten). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B012-BLOCK-03)."
+  },
+  {
+   "source_id": "TDE",
+   "publisher": "CUPRA SEAT Deutschland GmbH / SEAT S.A.",
+   "title": "SEAT/CUPRA Tavascan Preisliste und Technische Daten",
+   "url": "https://www.cupra.com/content/dam/countries/de/cupra-website/pdf/preisliste/cars-models-pricelist-KR1-NA-NA-NA.pdf",
+   "document_type": "official_manufacturer_price_list_pdf",
+   "document_edition": "CUPRA TAVASCAN PREISLISTE (KR1), Stand 01.07.2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "DE",
+   "language": "de-DE",
+   "license_terms": "Copyright SEAT S.A. / CUPRA SEAT Deutschland GmbH bzw. Porsche Austria GmbH & Co OG (Preislisten und Technische Daten). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B012-BLOCK-03)."
+  }
+ ],
+ "missing_field_summary": {
+  "by_frequency": {
+   "mass_measurements.*": "24/42 ohne Massen (Formentor 8, Tavascan 3, Born 3, Leon/ST-TDI 4, eTSI 4, e-HYBRID 2); 18/42 mit dokumentierten Definitionen (Ibiza AT 5, Ibiza DE 5, Arona 4, Leon-TSI 2, Leon-ST-TSI 2)",
+   "powertrain.battery_gross_kwh/battery_usable_kwh": "BEV 6/6 dokumentiert (58/61, 77/82, 79/84); PHEV 6/6 nicht erfasst; ICE/MHEV nicht anwendbar bzw. 48-V-kWh nicht ausgewiesen",
+   "powertrain.charging": "BEV 6/6 dokumentiert (AC 11 kW; DC 135/105/183 kW); PHEV-Ladeleistung nicht erfasst",
+   "powertrain.electric_motor.power_30min_kW": "42/42 (nicht ausgewiesen)",
+   "identity.model_year/generation/order_code/seats": "42/42 (nicht ausgewiesen; 'Stand'-Marker ist kein Modelljahr)",
+   "identity.trim": "42/42 (Ausstattungslinien als price_points, trim=null)"
+  },
+  "policy": "Unbekannte Werte null; keine Uebertragung zwischen Modellen/Marken/Editionen; Listenstatus nicht als Produktionsstatus; fallend gedruckte Reichweite wortgetreu (B012-C06)."
+ },
+ "readiness": {
+  "records_total": 42,
+  "unique_record_ids": 42,
+  "unique_duplicate_keys": 42,
+  "market_distribution": {
+   "DE": 37,
+   "AT": 5
+  },
+  "vehicle_class_distribution": {
+   "passenger": 42
+  },
+  "model_distribution": {
+   "Ibiza": 10,
+   "Arona": 4,
+   "Leon": 7,
+   "Leon Sportstourer": 7,
+   "Formentor": 8,
+   "Tavascan": 3,
+   "Born": 3
+  },
+  "conflict_reference_integrity": "PASS (skriptgeprueft: alle Konflikt-/Kollisionsreferenzen loesen zu definierten IDs und existierenden Records auf)",
+  "intake_size_gates": "Eingehalten (siehe validation_results im A11-Mapping)",
+  "model_year_evidence": "Alle model_year=null; 'Stand 03/2026'/'28.10.2026' etc. sind Dokumenteditionen, keine Modelljahre",
+  "system_power_evidence": "Systemleistung nur direkt dokumentiert bei BEV (= dokumentierte Motorleistung, UN-GTR.21-Fussnoten 18 s/30 s); PHEV/MHEV system_power=null (B012-C04/C05); keine Addition",
+  "price_semantics": "AT Ibiza: ab-Richtpreise (is_starting_price=true, is_exact_price=false, Porsche-Bank-Boni-konditioniert); DE: UPE/Bruttopreis je Variante+Linie (is_exact_price=true)",
+  "gaps": [
+   "cupraofficial.at-Preislistenseiten (Terramar, Tavascan, Born, Leon, Leon Kombi, Formentor) vorhanden, PDF-URLs nicht textextrahierbar (JS-Download); keine Umgehung versucht -> AT-First fuer CUPRA nicht erfuellbar; keine AT-CUPRA-Preislisten erfasst.",
+   "seat.at nur Ibiza-Preisliste (03/2026) erfasst; Ateca/Terramar/Leon-AT-Preislisten in diesem Durchlauf nicht lokalisiert/erfasst.",
+   "Alle 7 Quellen (SEAT S.A. / CUPRA SEAT Deutschland GmbH / Porsche Austria): Rechte nicht ausgewiesen, Weiterverbreitung nicht belegt, keine A11-Enum-Passung -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden.",
+   "Formentor: Technikdaten-Detailtabellen (Hubraum, Drehmoment, vmax, Beschleunigung, Massen, PHEV-Batterie) nicht erfasst (Extraktion abgeschnitten) -> null + missing_fields.",
+   "Leon/Leon ST: Diesel-Massentabelle und eTSI-/e-HYBRID-Techniktabellen nicht erfasst; PHEV-Batteriekapazitaet nirgends ausgewiesen -> Massen null fuer TDI/eTSI/e-HYBRID.",
+   "Ibiza AT: je-trim-Richtpreis-Matrix nicht vollstaendig transkribiert; Seiten-/Spaltenbindung UNKNOWN; nur 3 ab-Richtpreis-Anker erfasst; keine Exaktpreise verfuegbar.",
+   "Formentor VZ5 (2,5 l TSI 287 kW/390 PS): eigene Preisliste 04.08.2026 lokalisiert, nicht extrahiert; VZ5 in 26.08.2026-Edition nicht enthalten -> Status OPEN, keine Records abgeleitet.",
+   "SEAT Ateca und CUPRA Terramar: DE-Preislisten nicht lokalisiert/erfasst -> keine Records (Zielmodelle unvollstaendig)."
+  ]
+ },
+ "records_index": [
+  {
+   "record_id": "ibiza-at-mpi-59",
+   "market": "AT",
+   "make": "SEAT",
+   "model": "Ibiza",
+   "powertrain_name": "1,0 l MPI 59 kW (80 PS) 5-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ibiza-at-tsi-70",
+   "market": "AT",
+   "make": "SEAT",
+   "model": "Ibiza",
+   "powertrain_name": "1,0 l EcoTSI 70 kW (95 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ibiza-at-tsi-85",
+   "market": "AT",
+   "make": "SEAT",
+   "model": "Ibiza",
+   "powertrain_name": "1,0 l EcoTSI 85 kW (115 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ibiza-at-tsi-85-dsg",
+   "market": "AT",
+   "make": "SEAT",
+   "model": "Ibiza",
+   "powertrain_name": "1,0 l EcoTSI 85 kW (115 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ibiza-at-tsi-150",
+   "market": "AT",
+   "make": "SEAT",
+   "model": "Ibiza",
+   "powertrain_name": "1,5 l TSI ACT 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ibiza-de-mpi-59",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Ibiza",
+   "powertrain_name": "1,0 l MPI 59 kW (80 PS) 5-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ibiza-de-tsi-70",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Ibiza",
+   "powertrain_name": "1,0 l TSI 70 kW (95 PS) 5-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ibiza-de-tsi-85",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Ibiza",
+   "powertrain_name": "1,0 l TSI 85 kW (116 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ibiza-de-tsi-85-dsg",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Ibiza",
+   "powertrain_name": "1,0 l TSI 85 kW (116 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ibiza-de-tsi-150",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Ibiza",
+   "powertrain_name": "1,5 l TSI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "arona-de-tsi-70",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Arona",
+   "powertrain_name": "1,0 l TSI 70 kW (95 PS) 5-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "arona-de-tsi-85",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Arona",
+   "powertrain_name": "1,0 l TSI 85 kW (116 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "arona-de-tsi-85-dsg",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Arona",
+   "powertrain_name": "1,0 l TSI 85 kW (116 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "arona-de-tsi-150",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Arona",
+   "powertrain_name": "1,5 l TSI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-de-tsi-85",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon",
+   "powertrain_name": "1,5 l TSI 85 kW (116 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-de-etsi-85",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon",
+   "powertrain_name": "1,5 l eTSI 85 kW (116 PS) 7-Gang-DSG (mHEV)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-de-tsi-150",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon",
+   "powertrain_name": "1,5 l TSI ACT 110 kW (150 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-de-etsi-150",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon",
+   "powertrain_name": "1,5 l eTSI ACT 110 kW (150 PS) 7-Gang-DSG (mHEV)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-de-tdi-85",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon",
+   "powertrain_name": "2,0 l TDI 85 kW (116 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-de-tdi-150",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon",
+   "powertrain_name": "2,0 l TDI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-de-ehybrid-204",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon",
+   "powertrain_name": "1,5 l e-HYBRID 150 kW (204 PS) 6-Gang-DSG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-st-de-tsi-85",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon Sportstourer",
+   "powertrain_name": "1,5 l TSI 85 kW (116 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-st-de-etsi-85",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon Sportstourer",
+   "powertrain_name": "1,5 l eTSI 85 kW (116 PS) 7-Gang-DSG (mHEV)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-st-de-tsi-150",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon Sportstourer",
+   "powertrain_name": "1,5 l TSI ACT 110 kW (150 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-st-de-etsi-150",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon Sportstourer",
+   "powertrain_name": "1,5 l eTSI ACT 110 kW (150 PS) 7-Gang-DSG (mHEV)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-st-de-tdi-85",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon Sportstourer",
+   "powertrain_name": "2,0 l TDI 85 kW (116 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-st-de-tdi-150",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon Sportstourer",
+   "powertrain_name": "2,0 l TDI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "leon-st-de-ehybrid-204",
+   "market": "DE",
+   "make": "SEAT",
+   "model": "Leon Sportstourer",
+   "powertrain_name": "1,5 l e-HYBRID 150 kW (204 PS) 6-Gang-DSG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "formentor-de-tsi-150",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Formentor",
+   "powertrain_name": "1,5 l TSI 110 kW (150 PS) 6-Gang",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "formentor-de-etsi-150",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Formentor",
+   "powertrain_name": "1,5 l eTSI 110 kW (150 PS) 7-Gang-DSG (mHEV)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "formentor-de-tsi-204-4drive",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Formentor",
+   "powertrain_name": "2,0 l TSI 4Drive 150 kW (204 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "formentor-de-tdi-150",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Formentor",
+   "powertrain_name": "2,0 l TDI 110 kW (150 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "formentor-de-ehybrid-204",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Formentor",
+   "powertrain_name": "1,5 l e-HYBRID 150 kW (204 PS) 6-Gang-DSG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "formentor-de-tsi-265",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Formentor",
+   "powertrain_name": "2,0 l TSI 195 kW (265 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "formentor-de-tsi-333-4drive",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Formentor",
+   "powertrain_name": "2,0 l TSI 4Drive 245 kW (333 PS) 7-Gang-DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "formentor-de-ehybrid-272",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Formentor",
+   "powertrain_name": "1,5 l e-HYBRID 200 kW (272 PS) 6-Gang-DSG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tavascan-de-bev-140",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Tavascan",
+   "powertrain_name": "Elektromotor Heckantrieb 140 kW (190 PS), 58/61 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 140
+  },
+  {
+   "record_id": "tavascan-de-bev-210",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Tavascan",
+   "powertrain_name": "Elektromotor Heckantrieb 210 kW (286 PS), 77/82 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 210
+  },
+  {
+   "record_id": "tavascan-de-bev-250",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Tavascan",
+   "powertrain_name": "Elektromotor 4Drive 250 kW (340 PS), 77/82 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 250
+  },
+  {
+   "record_id": "born-de-bev-140",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Born",
+   "powertrain_name": "Elektromotor (PSM) 140 kW (190 PS), 58/61 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 140
+  },
+  {
+   "record_id": "born-de-bev-170",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Born",
+   "powertrain_name": "Elektromotor (PSM) 170 kW (231 PS), 79/84 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 170
+  },
+  {
+   "record_id": "born-de-bev-240",
+   "market": "DE",
+   "make": "CUPRA",
+   "model": "Born",
+   "powertrain_name": "Elektromotor (PSM) 240 kW (326 PS), 79/84 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 240
+  }
+ ]
+}
