@@ -26,7 +26,7 @@
       "present": true,
       "version": "1.2.0-draft",
       "status": "draft",
-      "sha256": "6be53412aef1f5f6fe908dcb1ee699212700ea85300d8b0abb5833bdb985efc0"
+      "sha256": "2e8d0a24ed31294132f5d0adfb572af677435fb53f334dc2c8acd2c53d7cf27c"
     },
     "DE": {
       "path": "country-packs/DE/taxes.yaml",
@@ -445,5 +445,5 @@
       "notes": "DE TCO & publication blocked until CoC battery kWh and dated DE Tesla offer arrive."
     }
   ],
-  "manifest_sha256": "9e122309dcacf4fc87a72a792b11c1bca3246a91063bc5a715e666aea1045abc"
+  "manifest_sha256": "068c4b2957aa613a1c637d7482c977bd5a86e50926d9a30bc6e4859d9f069733"
 }

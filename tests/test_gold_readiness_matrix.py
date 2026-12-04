@@ -22,7 +22,7 @@ from gold_readiness_matrix import (  # noqa: E402
     build_readiness_matrix,
 )
 
-AT_TAXES_LF_SHA256 = "6be53412aef1f5f6fe908dcb1ee699212700ea85300d8b0abb5833bdb985efc0"
+AT_TAXES_LF_SHA256 = "2e8d0a24ed31294132f5d0adfb572af677435fb53f334dc2c8acd2c53d7cf27c"
 
 
 class GoldReadinessMatrixTests(unittest.TestCase):
