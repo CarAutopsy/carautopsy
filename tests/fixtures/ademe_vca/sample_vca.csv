@@ -1,0 +1,4 @@
+Manufacturer,Model,Generation,Description,Model Year,Fuel Type,Engine Capacity,Power (kW),WLTP CO2,WLTP Metric Combined,Wh/km,Electric range (miles),Euro Standard
+VOLKSWAGEN,Golf,VIII,1.5 eTSI 150 DSG7,2025,Petrol,1498,110,125,5.5,,,Euro 6e
+TESLA,Model Y,Juniper,Propulsion 60 kWh,2025,Electricity,,220,0,,157,283,Euro 6
+SKODA,Octavia,IV,2.0 TDI 150 PS,2025,Diesel,1968,110,119,4.5,,,Euro 6e
