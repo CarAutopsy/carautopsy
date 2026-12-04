@@ -109,6 +109,16 @@ def _normalize_numeric_text(text: str, *, allow_grouping: bool) -> str:
 
 
 def _mass_text_to_float(text: str) -> float:
+    text = re.sub(r"[\u00a0]", " ", text).strip()
+    if " " in text:
+        decimal = "," if text.rfind(",") > text.rfind(".") else ("." if "." in text or "," in text else None)
+        if decimal:
+            integer_part, fraction = text.rsplit(decimal, 1)
+        else:
+            integer_part, fraction = text, None
+        if not re.fullmatch(r"\d{1,3}(?: \d{3})+", integer_part):
+            raise ValueError("Malformed spaced mass")
+        text = integer_part.replace(" ", "") + ((decimal + fraction) if decimal else "")
     normalized = re.sub(r"[\s\u00a0]", "", text)
     if "," in normalized and "." in normalized:
         decimal = "," if normalized.rfind(",") > normalized.rfind(".") else "."
@@ -637,6 +647,15 @@ def enrich_eea_candidates_with_astra(
         # Swiss TARGA masses are not Austrian/German running-order masses. Keep them
         # under extensions for every non-CH record so market isolation is preserved.
         if c_market == "CH" and c_dims.get("mass_in_running_order_kg") is None and winner_mro is not None:
+            if existing_max is not None and float(winner_mro) > float(existing_max):
+                stats["conflicts"] += 1
+                stats["quarantined"] += 1
+                findings.append({
+                    "variant_id": copy.get("variant_id"),
+                    "code": "POST_JOIN_MASS_INVARIANT_FAILED",
+                })
+                enriched.append(copy)
+                continue
             c_dims["mass_in_running_order_kg"] = winner_mro
 
         prov = copy.setdefault("provenance", {"confidence": "low", "sources": []})
