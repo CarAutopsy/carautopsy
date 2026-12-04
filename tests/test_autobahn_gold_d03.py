@@ -91,10 +91,10 @@ class AutobahnGoldD03TiguanTests(unittest.TestCase):
         # §57a 3-2-1-1-1 schedule for 2026-12-15 over 5y: 1 due date (2029-12-15) -> 35.0 EUR
         self.assertEqual(result["inspection_count"], 1)
         self.assertEqual(result["inspection_due_dates"], ["2029-12-15"])
-        self.assertAlmostEqual(result["inspection_5y_eur"], 35.0)
-        # Total = 3030.0 + (66.96*60=4017.60) + 6161.25 + 2250.0 + 5500.0 + 2000.0 + 35.0 = 22993.85
-        self.assertAlmostEqual(result["total_5y_eur"], 22993.85)
-        self.assertAlmostEqual(result["monthly_eur"], 383.23)
+        self.assertAlmostEqual(result["inspection_5y_eur"], 94.0)
+        # Total = 3030.0 + (66.96*60=4017.60) + 6161.25 + 2250.0 + 5500.0 + 2000.0 + 94.0 = 23052.85
+        self.assertAlmostEqual(result["total_5y_eur"], 23052.85)
+        self.assertAlmostEqual(result["monthly_eur"], 384.21)
 
 
 if __name__ == "__main__":

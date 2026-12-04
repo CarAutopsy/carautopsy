@@ -155,7 +155,7 @@ class OwnershipCostTests(unittest.TestCase):
                 owned = dep.ownership_cost(result, years=1, acquisition_price_eur=20000,
                                            acquisition_includes_one_off_taxes=False, resale_value_eur=10000)
                 self.assertEqual((owned["list_price_eur"], owned["nova_eur"],
-                                  owned["total_ownership_cost_eur"]), (20000, 1030, 15313.90))
+                                  owned["total_ownership_cost_eur"]), (20000, 1030, 15372.90))
                 self.assertTrue(owned["country_pack"].startswith("AT@"))
                 self.assertEqual(owned["currency"], "EUR")
 
@@ -187,8 +187,8 @@ class OwnershipCostTests(unittest.TestCase):
     def test_monthly_ownership_rounds_half_up(self):
         owned = dep.ownership_cost(one_year_diesel(154), years=1, acquisition_price_eur=20000,
                                    acquisition_includes_one_off_taxes=True, resale_value_eur=19999.12)
-        self.assertEqual(owned["total_ownership_cost_eur"], 4267.50)
-        self.assertEqual(owned["monthly_ownership_cost_eur"], 355.63)
+        self.assertEqual(owned["total_ownership_cost_eur"], 4326.50)
+        self.assertEqual(owned["monthly_ownership_cost_eur"], 360.54)
 
     def test_one_off_tax_cannot_exceed_tco_total(self):
         result = {**self.result, "total_5y_eur": 0.12, "monthly_eur": 0.0, "nova_eur": 0.13,

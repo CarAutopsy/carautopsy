@@ -41,7 +41,7 @@ class AutobahnGoldMilestone1Tests(unittest.TestCase):
         # Motor tax weight: (500 * 0.015) + (410 * 0.030) = 7.50 + 12.30 = 19.80 -> 22.30 EUR/mo -> 1,338.00 / 5y
         # Energy: 149/1000 * 15000 * 0.35 * 5 = 3,911.25; Maint: 150*5=750; Ins: 900*5=4,500
         # Tyres: 15000*5/30000*800 = 2,000.0; §57a inspection (2026-04-01 -> 2029-04-01, 1 due in 5y): 35.0
-        # Total = 12,534.25 (208.90/mo)
+        # Total = 12,593.25 (209.89/mo)
         candidate = copy.deepcopy(self.record)
         candidate["dimensions"]["own_weight_kg"] = 1810
         self.assertEqual(
@@ -69,9 +69,9 @@ class AutobahnGoldMilestone1Tests(unittest.TestCase):
         self.assertAlmostEqual(result["tyres_5y_eur"], 2000.0)
         self.assertEqual(result["inspection_count"], 1)
         self.assertEqual(result["inspection_due_dates"], ["2029-04-01"])
-        self.assertAlmostEqual(result["inspection_5y_eur"], 35.0)
-        self.assertAlmostEqual(result["total_5y_eur"], 12534.25)
-        self.assertAlmostEqual(result["monthly_eur"], 208.90)
+        self.assertAlmostEqual(result["inspection_5y_eur"], 94.0)
+        self.assertAlmostEqual(result["total_5y_eur"], 12593.25)
+        self.assertAlmostEqual(result["monthly_eur"], 209.89)
         self.assertEqual(result["list_price_eur"], 42740.0)
 
 

@@ -277,6 +277,8 @@ def calculate_tco(
         "ownership_start": start.isoformat(),
         **{f"inspection_{schedule_path.split('.')[1]}": list(i["rules"][schedule_path.split('.')[1]])},
         "inspection_unit_cost_eur": i["defaults"]["average_cost_eur"],
+        "inspection_unit_cost_min_eur": i["defaults"].get("average_cost_min_eur"),
+        "inspection_unit_cost_max_eur": i["defaults"].get("average_cost_max_eur"),
         "total_5y_eur": round(total, 2),
         "monthly_eur": round(total / (years * 12), 2),
         "country_pack": adapter.pack_label(t.get("version", "unknown")),

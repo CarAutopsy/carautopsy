@@ -41,7 +41,7 @@ test("invalid inputs refuse instead of guessing", () => {
 
 const PUBLISHED = {
   nova: "STATUTORY", motor_tax: "STATUTORY", energy: "UNSOURCED_DEFAULT", maintenance: "UNSOURCED_DEFAULT",
-  insurance: "UNSOURCED_DEFAULT", tyres: "UNSOURCED_DEFAULT", inspection: "MARKET_ESTIMATE",
+  insurance: "UNSOURCED_DEFAULT", tyres: "UNSOURCED_DEFAULT", inspection: "UNSOURCED_DEFAULT",
 };
 
 test("B6 an unadjusted total with unsourced lines is never VERIFIED", () => {
@@ -52,7 +52,7 @@ test("B6 an unadjusted total with unsourced lines is never VERIFIED", () => {
 test("B7 a user-set price makes energy USER_ASSUMPTION, others unchanged", () => {
   const classes = lineClasses(PUBLISHED, {}, { energy: true });
   assert.equal(classes?.energy, "USER_ASSUMPTION");
-  assert.equal(classes?.inspection, "MARKET_ESTIMATE");
+  assert.equal(classes?.inspection, "UNSOURCED_DEFAULT");
   assert.equal(classes?.insurance, "UNSOURCED_DEFAULT");
   // Changing only one of several inputs (annual km) keeps the weaker class.
   assert.equal(lineClasses(PUBLISHED, { tyres: true })?.tyres, "UNSOURCED_DEFAULT");
