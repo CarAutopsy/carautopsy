@@ -179,7 +179,8 @@ class TcoConfigTests(unittest.TestCase):
     def test_inspection_pack_controls_cost(self):
         i = copy.deepcopy(self.i)
         i["defaults"]["average_cost_eur"] = 70
-        self.assertEqual(calculate_tco(self.vehicle("bev"), self.t, self.d, i, allow_draft=True)["inspection_5y_eur"], 350)
+        # First registration 2026-01-15, 5-year period: one § 57a due date (2029-01-15), #209.
+        self.assertEqual(calculate_tco(self.vehicle("bev"), self.t, self.d, i, allow_draft=True)["inspection_5y_eur"], 70)
 
     def test_missing_registration_or_tax_inputs_fail_closed(self):
         v = self.vehicle("ice_petrol")

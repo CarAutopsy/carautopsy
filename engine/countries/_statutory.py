@@ -3,9 +3,10 @@
 Every helper takes the refusal-message prefix from the calling country adapter,
 so each country keeps its own exact error wording.
 """
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, ROUND_HALF_UP
 import math
+import re
 
 
 def is_finite_number(value):
@@ -54,11 +55,24 @@ def required_number(mapping, path, label, prefix):
     return float(value)
 
 
+_ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
 def first_registration_date(v, prefix):
     raw = required(v, "registration.first_registration_date",
                    "registration.first_registration_date", prefix)
     try:
-        parsed = date.fromisoformat(str(raw)[:10])
+        # Only a string: a plain YYYY-MM-DD date, or an ISO datetime with a
+        # "T" separator. Junk after a valid date prefix, other separators and
+        # numbers are refused rather than silently truncated or coerced.
+        if not isinstance(raw, str) or not _ISO_DATE.fullmatch(raw[:10]):
+            raise ValueError
+        if len(raw) == 10:
+            parsed = date.fromisoformat(raw)
+        elif raw[10] == "T":
+            parsed = datetime.fromisoformat(raw.replace("Z", "+00:00")).date()
+        else:
+            raise ValueError
     except (TypeError, ValueError):
         raise ValueError(f"{prefix}: invalid registration.first_registration_date") from None
     return parsed.year, parsed
@@ -87,3 +101,14 @@ def tiered(amount, tiers, upper_key, rate_key):
     if remaining > 0:
         raise ValueError("Tax tier schedule does not cover the taxable amount")
     return total
+
+
+def anniversary(start, years):
+    """Calendar anniversary; a 29 February anchor falls on 28 February in common years.
+
+    This is a stated modelling assumption, not statute text (#209 case A6).
+    """
+    try:
+        return start.replace(year=start.year + years)
+    except ValueError:
+        return start.replace(year=start.year + years, day=28)
