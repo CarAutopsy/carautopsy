@@ -33,11 +33,11 @@ ICE_ROW = {
     "Ve": "NFD7FD7CW0027CPSTN1C7B", "Ct": "M1",
     "m (kg)": "1489", "Mt": "1616",
     "Enedc (g/km)": "", "Ewltp (g/km)": "160",
-    "Ft": "PETROL", "ep (KW)": "110", "TAN": "E1*2007/46*0220*46",
+    "Ft": "PETROL", "Fm": "M", "ep (KW)": "110", "TAN": "E1*2007/46*0220*46",
     "z (Wh/km)": "",
 }
 BEV_ROW = dict(ICE_ROW, **{
-    "ID": "2887803", "Ft": "ELECTRIC", "Mh": "NISSAN", "Mk": "NISSAN",
+    "ID": "2887803", "Ft": "ELECTRIC", "Fm": "E", "Mh": "NISSAN", "Mk": "NISSAN",
     "Ve": "A02", "Ewltp (g/km)": "", "Enedc (g/km)": "",
     "ep (KW)": "110", "z (Wh/km)": "150", "m (kg)": "1500", "Mt": "1600",
 })
@@ -231,6 +231,14 @@ class CatalogMassInvariantTests(unittest.TestCase):
     def test_committed_proposal_is_reproducible_offline(self):
         self._skip_if_retired()
         regenerated = proposal_builder.build_proposal(CATALOG_VARIANTS)
+        if not self.violations(self.records()) and not self.remaining_legacy_entries():
+            # A08 applied the approved batch. The committed proposal is kept as
+            # immutable historical evidence and is now expected to be stale.
+            self.assertEqual(regenerated["records"], [])
+            self.assertEqual(regenerated["summary"]["invariant_violations"], 0)
+            committed = json.loads(PROPOSAL_PATH.read_text(encoding="utf-8"))
+            self.assertEqual(committed["summary"]["invariant_violations"], 114)
+            return
         payload = json.dumps(regenerated, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
         self.assertEqual(PROPOSAL_PATH.read_text(encoding="utf-8"), payload)
 

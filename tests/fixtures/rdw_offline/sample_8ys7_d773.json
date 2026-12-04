@@ -1,0 +1,28 @@
+[
+  {
+    "kenteken": "SYN001",
+    "brandstof_volgnummer": "1",
+    "brandstof_omschrijving": "Elektriciteit",
+    "nominaal_continu_maximumvermogen": "50.00",
+    "netto_max_vermogen_elektrisch": "150.00",
+    "elektrisch_verbruik_enkel_elektrisch_wltp": "149.00",
+    "actie_radius_enkel_elektrisch_wltp": "604"
+  },
+  {
+    "kenteken": "SYN002",
+    "brandstof_volgnummer": "1",
+    "brandstof_omschrijving": "Elektriciteit",
+    "nominaal_continu_maximumvermogen": "50.00",
+    "netto_max_vermogen_elektrisch": "150.00",
+    "elektrisch_verbruik_enkel_elektrisch_wltp": "158.00",
+    "actie_radius_enkel_elektrisch_wltp": "577"
+  },
+  {
+    "kenteken": "SYN003",
+    "brandstof_volgnummer": "1",
+    "brandstof_omschrijving": "Diesel",
+    "nettomaximumvermogen": "110.00",
+    "brandstof_verbruik_gecombineerd_wltp": "5.400",
+    "emissie_co2_gecombineerd_wltp": "143"
+  }
+]
