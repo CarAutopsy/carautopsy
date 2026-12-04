@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.1.0",
+  "artifact": "gold-readiness-matrix",
+  "work_order": "CarAutopsy/carautopsy#212",
+  "evaluation_date": "2026-12-03",
+  "staleness_policy_days": {
+    "technical": 180,
+    "price": 90
+  },
+  "gates": {
+    "HIVE_RESEARCH_PAUSED": true,
+    "VERIFIED_RETRIEVAL_AVAILABLE": false
+  },
+  "manifest_binding": {
+    "source_pr": "#243",
+    "path": "docs/evidence/autobahn-gold/gold-source-hunt-manifest.json",
+    "expected_sha256": "b10be17f31e967de784361eb650eca1280e34e62782a58e212ccd4cbd6cdd0c7",
+    "manifest_present": false,
+    "actual_sha256": null,
+    "digest_matches": false,
+    "binding_status": "PENDING_PR_243_MERGE"
+  },
+  "tax_pack_bindings": {
+    "AT": {
+      "path": "country-packs/AT/taxes.yaml",
+      "present": true,
+      "version": "1.2.0-draft",
+      "status": "draft",
+      "sha256": "6be53412aef1f5f6fe908dcb1ee699212700ea85300d8b0abb5833bdb985efc0"
+    },
+    "DE": {
+      "path": "country-packs/DE/taxes.yaml",
+      "present": false,
+      "version": null,
+      "status": "MISSING_ON_MAIN",
+      "sha256": null
+    }
+  },
+  "market_isolation_enforced": true,
+  "row_count": 12,
+  "summary_counts": {
+    "snapshot_claimed_readiness": {
+      "technical": {
+        "PARTIAL": 4,
+        "READY": 4,
+        "BLOCKED": 4
+      },
+      "price": {
+        "READY": 5,
+        "PARTIAL": 1,
+        "BLOCKED": 6
+      },
+      "tax": {
+        "BLOCKED": 7,
+        "READY": 5
+      }
+    },
+    "dynamically_verified_readiness": {
+      "technical": {
+        "UNVERIFIED_SNAPSHOT_ONLY": 8,
+        "BLOCKED": 4
+      },
+      "price": {
+        "UNVERIFIED_SNAPSHOT_ONLY": 6,
+        "BLOCKED": 6
+      },
+      "tax": {
+        "BLOCKED": 7,
+        "BLOCKED_TAX_PACK_MISSING": 4,
+        "BLOCKED_TAX_PACK_DRAFT": 1
+      }
+    },
+    "stale_row_count": 0,
+    "publication_readiness": {
+      "BLOCKED": 12
+    }
+  },
+  "entries": [
+    {
+      "variant_id": "kia.ev3.my27.air-long-range-fwd",
+      "market": "AT",
+      "powertrain": "bev",
+      "evidence_dates": {
+        "technical_as_of": "2026-12-03",
+        "price_as_of": "2026-11-01"
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 0,
+        "price_age_days": 32
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "PARTIAL",
+        "price": "READY",
+        "tax": "BLOCKED"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "UNVERIFIED_SNAPSHOT_ONLY",
+        "price": "UNVERIFIED_SNAPSHOT_ONLY",
+        "tax": "BLOCKED"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "AT dimensions.own_weight_kg (KDV 1967 § 1k CoC actual mass / Zulassungsschein Feld G)"
+      ],
+      "notes": "P.2=50 kW & F.1=2,355 kg captured; EUR 42,740 dated AT price captured; BEV VersStG requires AT Eigengewicht."
+    },
+    {
+      "variant_id": "kia.ev3.my27.air-long-range-fwd",
+      "market": "DE",
+      "powertrain": "bev",
+      "evidence_dates": {
+        "technical_as_of": "2026-10-01",
+        "price_as_of": "2026-10-01"
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 63,
+        "price_age_days": 63
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "READY",
+        "price": "READY",
+        "tax": "READY"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "UNVERIFIED_SNAPSHOT_ONLY",
+        "price": "UNVERIFIED_SNAPSHOT_ONLY",
+        "tax": "BLOCKED_TAX_PACK_MISSING"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "Owner publication promotion / PR merge gate (#232, VERIFIED_RETRIEVAL_AVAILABLE=False)"
+      ],
+      "notes": "DE MY27 PDF Stand 2026-10-01 (EUR 41,590, 14.9 kWh/100km, 2,355 kg F.1) snapshot supports DE KraftStG § 9 Abs. 2."
+    },
+    {
+      "variant_id": "vw.tiguan.2026.tdi-150",
+      "market": "AT",
+      "powertrain": "ice_diesel",
+      "evidence_dates": {
+        "technical_as_of": "2026-11-01",
+        "price_as_of": "2026-11-01"
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 32,
+        "price_age_days": 32
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "READY",
+        "price": "PARTIAL",
+        "tax": "READY"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "UNVERIFIED_SNAPSHOT_ONLY",
+        "price": "UNVERIFIED_SNAPSHOT_ONLY",
+        "tax": "BLOCKED_TAX_PACK_DRAFT"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "Optional raw pre-NoVA net invoice (derived EUR 33,800 base labelled MARKET_ESTIMATE)",
+        "Owner publication promotion gate (#233)"
+      ],
+      "notes": "4Me CT1B4ZM1 AT PDF + web pricelist snapshot: 110 kW, 1,968 cm3, 139 g/km, 2,160 kg F.1, EUR 43,590 gross."
+    },
+    {
+      "variant_id": "vw.tiguan.2027.tdi-150.de-trend",
+      "market": "DE",
+      "powertrain": "ice_diesel",
+      "evidence_dates": {
+        "technical_as_of": "2026-12-03",
+        "price_as_of": "2026-12-03"
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 0,
+        "price_age_days": 0
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "PARTIAL",
+        "price": "READY",
+        "tax": "READY"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "UNVERIFIED_SNAPSHOT_ONLY",
+        "price": "UNVERIFIED_SNAPSHOT_ONLY",
+        "tax": "BLOCKED_TAX_PACK_MISSING"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "DE CT1B4Z F.1 max_permissible_mass_kg isolated UNKNOWN (not needed for DE Diesel KraftStG)",
+        "Owner publication promotion gate"
+      ],
+      "notes": "DE configurator CT1B4Z snapshot: EUR 44,310 gross, 110 kW, 139 g/km, 5.3 l/100km."
+    },
+    {
+      "variant_id": "renault.5.etech.52kwh-150",
+      "market": "AT",
+      "powertrain": "bev",
+      "evidence_dates": {
+        "technical_as_of": "2026-12-03",
+        "price_as_of": "2026-11-02"
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 0,
+        "price_age_days": 31
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "PARTIAL",
+        "price": "READY",
+        "tax": "BLOCKED"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "UNVERIFIED_SNAPSHOT_ONLY",
+        "price": "UNVERIFIED_SNAPSHOT_ONLY",
+        "tax": "BLOCKED"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "AT dimensions.own_weight_kg (KDV 1967 § 1k CoC / Zulassungsschein Feld G)"
+      ],
+      "notes": "NL RDW snapshot 78.00 kW P.2 & 1,920 kg GVW; AT Techno EUR 32,690 / Iconic Five EUR 34,890 captured."
+    },
+    {
+      "variant_id": "renault.5.etech.52kwh-150",
+      "market": "DE",
+      "powertrain": "bev",
+      "evidence_dates": {
+        "technical_as_of": "2026-12-03",
+        "price_as_of": "2026-11-02"
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 0,
+        "price_age_days": 31
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "READY",
+        "price": "READY",
+        "tax": "READY"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "UNVERIFIED_SNAPSHOT_ONLY",
+        "price": "UNVERIFIED_SNAPSHOT_ONLY",
+        "tax": "BLOCKED_TAX_PACK_MISSING"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "Owner promotion of RDW 1,920 kg GVW + publication gate"
+      ],
+      "notes": "DE Evolution 150 EUR 29,490 / Techno EUR 31,490 / Iconic Five EUR 32,990 / Roland-Garros EUR 34,490 snapshot."
+    },
+    {
+      "variant_id": "fiat.500e.hatch.42kwh",
+      "market": "AT",
+      "powertrain": "bev",
+      "evidence_dates": {
+        "technical_as_of": "2026-12-03",
+        "price_as_of": null
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 0,
+        "price_age_days": null
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "PARTIAL",
+        "price": "BLOCKED",
+        "tax": "BLOCKED"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "UNVERIFIED_SNAPSHOT_ONLY",
+        "price": "BLOCKED",
+        "tax": "BLOCKED"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "Dated AT Fiat pricelist (fiat.at HTTP 403)",
+        "AT dimensions.own_weight_kg"
+      ],
+      "notes": "NL RDW + FR ADEME snapshot 43.00 kW P.2, 1,690 kg F.1, 141 Wh/km; AT offer & Feld G still missing."
+    },
+    {
+      "variant_id": "fiat.500e.hatch.42kwh",
+      "market": "DE",
+      "powertrain": "bev",
+      "evidence_dates": {
+        "technical_as_of": "2026-12-03",
+        "price_as_of": null
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 0,
+        "price_age_days": null
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "READY",
+        "price": "BLOCKED",
+        "tax": "READY"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "UNVERIFIED_SNAPSHOT_ONLY",
+        "price": "BLOCKED",
+        "tax": "BLOCKED_TAX_PACK_MISSING"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "Dated DE Fiat pricelist (fiat.de HTTP 403)"
+      ],
+      "notes": "Technical DE KraftStG inputs corroborated via RDW+ADEME snapshot (M1 BEV <= 3500 kg); blocked on DE price."
+    },
+    {
+      "variant_id": "tesla.model-3.highland.rwd-60",
+      "market": "AT",
+      "powertrain": "bev",
+      "evidence_dates": {
+        "technical_as_of": "2026-12-03",
+        "price_as_of": null
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 0,
+        "price_age_days": null
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "BLOCKED",
+        "price": "BLOCKED",
+        "tax": "BLOCKED"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "BLOCKED",
+        "price": "BLOCKED",
+        "tax": "BLOCKED"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "energy.battery_usable_wh (#229 quarantine)",
+        "Dated AT Tesla price (tesla.com HTTP 403)",
+        "AT dimensions.own_weight_kg"
+      ],
+      "notes": "RDW+ADEME snapshot 88.00 kW P.2 & 2,189 kg F.1; #229 battery quarantine and HTTP 403 prices remain hard blockers."
+    },
+    {
+      "variant_id": "tesla.model-3.highland.rwd-60",
+      "market": "DE",
+      "powertrain": "bev",
+      "evidence_dates": {
+        "technical_as_of": "2026-12-03",
+        "price_as_of": null
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 0,
+        "price_age_days": null
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "BLOCKED",
+        "price": "BLOCKED",
+        "tax": "BLOCKED"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "BLOCKED",
+        "price": "BLOCKED",
+        "tax": "BLOCKED"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "energy.battery_usable_wh (#229 quarantine)",
+        "Dated DE Tesla price (tesla.com HTTP 403)"
+      ],
+      "notes": "DE TCO & publication blocked until CoC battery kWh and dated DE Tesla offer arrive."
+    },
+    {
+      "variant_id": "tesla.model-y.juniper.rwd-60",
+      "market": "AT",
+      "powertrain": "bev",
+      "evidence_dates": {
+        "technical_as_of": "2026-12-03",
+        "price_as_of": null
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 0,
+        "price_age_days": null
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "BLOCKED",
+        "price": "BLOCKED",
+        "tax": "BLOCKED"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "BLOCKED",
+        "price": "BLOCKED",
+        "tax": "BLOCKED"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "energy.battery_usable_wh",
+        "Dated AT Tesla price (tesla.com HTTP 403)",
+        "AT dimensions.own_weight_kg"
+      ],
+      "notes": "RDW snapshot 114.00 kW P.2, 2,416 kg F.1, 131 Wh/km; battery kWh, AT price, and Feld G missing."
+    },
+    {
+      "variant_id": "tesla.model-y.juniper.rwd-60",
+      "market": "DE",
+      "powertrain": "bev",
+      "evidence_dates": {
+        "technical_as_of": "2026-12-03",
+        "price_as_of": null
+      },
+      "staleness": {
+        "is_stale": false,
+        "stale_axes": [],
+        "technical_age_days": 0,
+        "price_age_days": null
+      },
+      "snapshot_claimed_readiness": {
+        "technical": "BLOCKED",
+        "price": "BLOCKED",
+        "tax": "BLOCKED"
+      },
+      "dynamically_verified_readiness": {
+        "technical": "BLOCKED",
+        "price": "BLOCKED",
+        "tax": "BLOCKED"
+      },
+      "publication_readiness": "BLOCKED",
+      "blocking_fields": [
+        "energy.battery_usable_wh",
+        "Dated DE Tesla price (tesla.com HTTP 403)"
+      ],
+      "notes": "DE TCO & publication blocked until CoC battery kWh and dated DE Tesla offer arrive."
+    }
+  ],
+  "manifest_sha256": "f157f7692097141f02ad611822dc10d0c53f30447713b84f213a1517bf5dced3"
+}
