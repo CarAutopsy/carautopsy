@@ -91,21 +91,37 @@ def _slug(value: str) -> str:
     return cleaned or "unknown"
 
 
+def _normalize_numeric_text(text: str) -> str:
+    normalized = re.sub(r"[\s\u00a0]", "", text)
+    # A grouped thousands number such as "1,650" or "1.650" is 1650, not 1.65.
+    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", normalized):
+        return normalized.replace(",", "").replace(".", "")
+    if "," in normalized and "." in normalized:
+        # The rightmost separator is the decimal separator; the other is grouping.
+        if normalized.rfind(",") > normalized.rfind("."):
+            return normalized.replace(".", "").replace(",", ".")
+        return normalized.replace(",", "")
+    if "," in normalized:
+        return normalized.replace(",", ".")
+    return normalized
+
+
 def _parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool) -> float | None:
     if raw is None or isinstance(raw, bool):
         return None
     text = _normalize_text(raw)
     if text.lower() in _NULL_TOKENS:
         return None
-    normalized = text.replace(" ", "")
-    if "," in normalized and "." not in normalized:
-        normalized = normalized.replace(",", ".")
+    normalized = _normalize_numeric_text(text)
     try:
         value = float(normalized)
     except ValueError as exc:
         raise AstraValidationError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
         raise AstraValidationError(f"Invalid range or non-finite value for field '{field_name}'")
+    if (field_name.endswith("_kg") and "gewicht" in field_name) or field_name.startswith("mass"):
+        if value != 0.0 and not (100.0 <= value <= 10000.0):
+            raise AstraValidationError(f"Implausible M1 mass value for field '{field_name}'")
     return round(value, 3)
 
 
@@ -507,6 +523,7 @@ def enrich_eea_candidates_with_astra(
         copy = deepcopy(candidate)
         copy["gate"] = {"passed": False, "findings": ["UNREVIEWED_CANDIDATE"]}
         copy["tco_ready"] = False
+        c_market = _normalize_text(copy.get("market")).upper()
 
         matches: list[dict[str, Any]] = []
         for astra_rec in astra_records:
@@ -576,7 +593,9 @@ def enrich_eea_candidates_with_astra(
             continue
 
         copy.setdefault("extensions", {})["astra_ch_weights"] = deepcopy(w_ch)
-        if c_dims.get("mass_in_running_order_kg") is None and winner_mro is not None:
+        # Swiss TARGA masses are not Austrian/German running-order masses. Keep them
+        # under extensions for every non-CH record so market isolation is preserved.
+        if c_market == "CH" and c_dims.get("mass_in_running_order_kg") is None and winner_mro is not None:
             c_dims["mass_in_running_order_kg"] = winner_mro
 
         prov = copy.setdefault("provenance", {"confidence": "low", "sources": []})

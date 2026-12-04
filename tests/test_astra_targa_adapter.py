@@ -225,6 +225,67 @@ class AstraTargaAdapterTests(unittest.TestCase):
             adapter.main(["--input", str(FIXTURES / "sample_targa.json"), "--out", str(out2)])
             self.assertEqual(out1.read_bytes(), out2.read_bytes())
 
+    def test_grouped_thousands_and_mass_plausibility(self) -> None:
+        self.assertEqual(adapter._parse_optional_float("1,650", "leergewicht_kg", allow_zero=False), 1650.0)
+        self.assertEqual(adapter._parse_optional_float("1.650", "leergewicht_kg", allow_zero=False), 1650.0)
+        self.assertEqual(adapter._parse_optional_float("2,100", "gesamtgewicht_kg", allow_zero=False), 2100.0)
+        self.assertEqual(adapter._parse_optional_float("1 650", "leergewicht_kg", allow_zero=False), 1650.0)
+        # A decimal comma that leaves a 1.65 kg mass is implausible for an M1 vehicle.
+        with self.assertRaises(adapter.AstraValidationError):
+            adapter._parse_optional_float("1,65", "leergewicht_kg", allow_zero=False)
+        with self.assertRaises(adapter.AstraValidationError):
+            adapter._parse_optional_float("0,9", "gesamtgewicht_kg", allow_zero=False)
+
+    def test_non_ch_candidate_never_receives_swiss_mass(self) -> None:
+        astra_records = adapter.parse_astra_targa_file(FIXTURES / "sample_targa.csv")["records"]
+        at_candidate = {
+            "variant_id": "eea-2868174-skoda-octavia",
+            "market": "AT",
+            "identity": {
+                "make": "Skoda",
+                "model": "Octavia",
+                "generation": "IV",
+                "variant_name": "Combi 2.0 TDI",
+                "model_year_from": 2025,
+                "powertrain": "ice_diesel",
+                "type_approval_code": "1SK501",
+            },
+            "dimensions": {"mass_in_running_order_kg": None},
+            "performance": {"combustion_engine_power_w": 110000},
+            "emissions": {"co2_wltp_gpkm": 118.0},
+            "provenance": {"confidence": "low", "sources": [{"source_id": "eea-co2-mrv"}]},
+        }
+        result = adapter.enrich_eea_candidates_with_astra([at_candidate], astra_records)
+        self.assertEqual(result["stats"]["matched"], 1)
+        enriched = result["records"][0]
+        self.assertEqual(enriched["market"], "AT")
+        self.assertIsNone(enriched["dimensions"]["mass_in_running_order_kg"])
+        self.assertEqual(enriched["extensions"]["astra_ch_weights"]["ch_leergewicht_kg"], 1499.0)
+        self.assertTrue(enriched["extensions"]["astra_ch_weights"]["swiss_statutory_only"])
+
+    def test_existing_candidate_mass_is_not_replaced_by_swiss_mass(self) -> None:
+        astra_records = adapter.parse_astra_targa_file(FIXTURES / "sample_targa.csv")["records"]
+        at_candidate = {
+            "variant_id": "eea-2868174-skoda-octavia",
+            "market": "DE",
+            "identity": {
+                "make": "Skoda",
+                "model": "Octavia",
+                "generation": "IV",
+                "variant_name": "Combi 2.0 TDI",
+                "model_year_from": 2025,
+                "powertrain": "ice_diesel",
+                "type_approval_code": "1SK501",
+            },
+            "dimensions": {"mass_in_running_order_kg": 1499.0},
+            "performance": {"combustion_engine_power_w": 110000},
+            "emissions": {"co2_wltp_gpkm": 118.0},
+            "provenance": {"confidence": "low", "sources": [{"source_id": "eea-co2-mrv"}]},
+        }
+        enriched = adapter.enrich_eea_candidates_with_astra([at_candidate], astra_records)["records"][0]
+        self.assertEqual(enriched["dimensions"]["mass_in_running_order_kg"], 1499.0)
+        self.assertEqual(enriched["extensions"]["astra_ch_weights"]["ch_leergewicht_kg"], 1499.0)
+
 
 if __name__ == "__main__":
     unittest.main()
