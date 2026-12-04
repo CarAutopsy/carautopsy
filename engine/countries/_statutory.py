@@ -3,7 +3,7 @@
 Every helper takes the refusal-message prefix from the calling country adapter,
 so each country keeps its own exact error wording.
 """
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, ROUND_HALF_UP
 import math
 
@@ -57,8 +57,12 @@ def required_number(mapping, path, label, prefix):
 def first_registration_date(v, prefix):
     raw = required(v, "registration.first_registration_date",
                    "registration.first_registration_date", prefix)
+    text = str(raw)
     try:
-        parsed = date.fromisoformat(str(raw)[:10])
+        # A plain YYYY-MM-DD date, or a complete ISO datetime; a valid date
+        # prefix followed by junk is refused rather than silently truncated.
+        parsed = (date.fromisoformat(text) if len(text) == 10
+                  else datetime.fromisoformat(text.replace("Z", "+00:00")).date())
     except (TypeError, ValueError):
         raise ValueError(f"{prefix}: invalid registration.first_registration_date") from None
     return parsed.year, parsed

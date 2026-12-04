@@ -43,17 +43,31 @@ INSPECTIONS_PROVENANCE_PATHS = (
 #: KFG 1967 § 57a Abs. 3 Z 3 lit. a sublit. bb (M1): 3 years, then 2, then
 #: yearly. A STATUTORY ``rules.intervals_years`` must encode exactly this.
 SECTION_57A_M1_INTERVALS = (3, 2, 1)
+#: The only source a STATUTORY § 57a schedule may cite: the retained KFG text.
+SECTION_57A_SOURCE_ID = "at-kfg-57a"
+
+
+def _is_declared_source(src):
+    """A source needs an id, an http(s) url and an ISO ``retrieved`` date."""
+    if not isinstance(src, dict):
+        return False
+    sid, url, retrieved = src.get("id"), src.get("url"), src.get("retrieved")
+    if not (isinstance(sid, str) and sid.strip()):
+        return False
+    if not (isinstance(url, str) and url.startswith(("https://", "http://")) and len(url) > len("https://")):
+        return False
+    if not (isinstance(retrieved, str) and len(retrieved) == 10):
+        return False
+    try:
+        date.fromisoformat(retrieved)
+    except ValueError:
+        return False
+    return True
 
 
 def _source_ids(doc):
-    """Ids of declared sources; an id-only stub (no url/retrieved) is not a source."""
-    ids = []
-    for src in doc.get("sources") or []:
-        if not isinstance(src, dict):
-            continue
-        if all(isinstance(src.get(k), str) and src.get(k).strip() for k in ("id", "url", "retrieved")):
-            ids.append(src["id"])
-    return ids
+    """Ids of declared sources; stubs without an http(s) url and ISO date are not sources."""
+    return [src["id"] for src in doc.get("sources") or [] if _is_declared_source(src)]
 
 
 def _is_statutory_57a_m1(intervals):
@@ -97,6 +111,8 @@ def validate_config(d, i):
     prov.validate_entries(i, INSPECTIONS_PROVENANCE_PATHS, "Austria inspections", _source_ids(i))
     if prov.class_of(i, "rules.intervals_years") != prov.STATUTORY:
         raise ValueError("Austria § 57a intervals must be STATUTORY with a retained source")
+    if i["provenance"]["rules.intervals_years"].get("source_id") != SECTION_57A_SOURCE_ID:
+        raise ValueError(f"Austria § 57a intervals must cite the retained KFG source {SECTION_57A_SOURCE_ID!r}")
     if not _is_statutory_57a_m1(intervals):
         raise ValueError("Austria § 57a intervals contradict KFG § 57a Abs. 3 Z 3 (M1 requires [3, 2, 1, ...])")
     for doc, paths, label in ((d, DEFAULTS_PROVENANCE_PATHS, "defaults"),

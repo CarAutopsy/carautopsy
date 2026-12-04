@@ -309,3 +309,55 @@ class Codex222RegressionTests(unittest.TestCase):
         d["maintenance"]["bev_annual_eur"] = float("nan")
         with self.assertRaises(ValueError):
             self.calc(d=d)
+
+
+class Codex222SecondRoundTests(unittest.TestCase):
+    """Regressions for Codex findings 2-4 at c22af19 on #222."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def vehicle(self, first="2026-10-19"):
+        return EngineScheduleTests.vehicle(self, "bev", first=first)
+
+    def calc(self, v=None, i=None, d=None):
+        return calculate_tco(v or self.vehicle(), self.t, d or self.d, i or self.i, allow_draft=True)
+
+    def test_r2_malformed_source_declaration_is_not_a_source(self):
+        for src in ({"id": "review-bogus", "url": "n/a", "retrieved": "yesterday"},
+                    {"id": "review-bogus", "url": "https://example.org/x", "retrieved": "yesterday"},
+                    {"id": "review-bogus", "url": "n/a", "retrieved": "2026-11-09"}):
+            i = copy.deepcopy(self.i)
+            i["sources"].append(src)
+            i["provenance"]["defaults.average_cost_eur"]["source_id"] = "review-bogus"
+            with self.subTest(src=src), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                validate_config(self.d, i)
+            with self.subTest(src=src, direct=True), self.assertRaises(ValueError):
+                self.calc(i=i)
+
+    def test_r2_statutory_intervals_must_cite_kfg(self):
+        i = copy.deepcopy(self.i)
+        i["provenance"]["rules.intervals_years"]["source_id"] = "at-oeamtc-57a"
+        with self.assertRaisesRegex(ValueError, "retained KFG source"):
+            validate_config(self.d, i)
+
+    def test_r3_first_registration_with_trailing_junk_refuses(self):
+        for raw in ("2026-10-19garbage", "2026-10-19Tnot-a-time", "2026-10-19 "):
+            v = self.vehicle()
+            v["registration"]["first_registration_date"] = raw
+            with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, "first_registration_date"):
+                self.calc(v=v)
+        for raw in ("2026-10-19T00:00:00", "2026-10-19T00:00:00Z"):
+            v = self.vehicle()
+            v["registration"]["first_registration_date"] = raw
+            with self.subTest(raw=raw):
+                self.assertEqual(self.calc(v=v)["first_registration_date"], "2026-10-19")
+
+    def test_r4_overflowing_finite_price_refuses(self):
+        i = copy.deepcopy(self.i)
+        i["defaults"]["average_cost_eur"] = 1e308
+        d = copy.deepcopy(self.d)
+        d["horizon_years_default"] = 8
+        with self.assertRaisesRegex(ValueError, "not finite"):
+            self.calc(i=i, d=d)

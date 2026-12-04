@@ -210,6 +210,10 @@ def calculate_tco(v, t, d, i, allow_draft=False, country=DEFAULT_COUNTRY, owners
                                    prov.class_of(i, "defaults.average_cost_eur")),
     }
     total = n + mt + energy + maint + insurance + tyres + inspection
+    for label, value in (("nova", n), ("motor_tax", mt), ("energy", energy), ("maintenance", maint),
+                         ("insurance", insurance), ("tyres", tyres), ("inspection", inspection), ("total", total)):
+        if not math.isfinite(value):
+            raise ValueError(f"Cannot calculate TCO: {label} cost is not finite")
     offers = v.get("offers") or []
     registration = v.get("registration") or {}
     first_date = registration.get("first_registration_date")
