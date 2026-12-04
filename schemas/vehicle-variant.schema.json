@@ -20,6 +20,15 @@
       "type": "string",
       "minLength": 1
     },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Retired or backward-compatible variant identifiers resolving to this canonical variant."
+    },
     "status": {
       "type": "string",
       "minLength": 1

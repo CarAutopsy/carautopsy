@@ -256,6 +256,13 @@ class TcoConfigTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "TCO publication is disabled"):
             TCOEngine(ROOT).calculate("tesla.model-3.highland.rwd-60", "AT", 15000, 5)
 
+    def test_legacy_engine_resolves_backward_compatible_kia_ev3_alias(self):
+        sys.path.insert(0, str(ROOT))
+        from engine.tco.calculator import _load_variant_by_id_or_alias
+        record = _load_variant_by_id_or_alias(ROOT / "catalog" / "variants", "kia.ev3.my25.long-range-rwd")
+        self.assertEqual(record["variant_id"], "kia.ev3.my25.long-range-fwd")
+        self.assertEqual(record["performance"]["drive"], "fwd")
+
     def test_legacy_builder_is_non_mutating(self):
         import subprocess
         result = subprocess.run([sys.executable, str(ROOT / "build_engine.py")],
