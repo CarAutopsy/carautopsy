@@ -407,7 +407,7 @@
   "all_records_research_only": true,
   "at_bev_price_pair_verification": "3 von 3 AT-BEV-Record-Preispaaren bestehen netto x 1,2 = brutto (Toleranz 0,5 EUR): 19.075,00->22.890; 21.466,67->25.760; 29.033,33->34.840 (weitere NoVA-0-Zeilen der Dokumente ohne Record nicht einzeln geprueft)",
   "intake_script_parity": "scripts/automotive_research_intake.py --check bricht fuer B005 UND B004 identisch ab (Lizenz-Gate: Stellantis-Begriffe matchen kein A11-Lizenz-Enum; Raw-Research-Format ist nicht intake-konvertibel)",
-  "correction_addendum_sha256": "bf8a5a903f62d2a6581a96fe54379ffc2f604ec86e6bf67eb16e01643369a1a2",
+  "correction_addendum_sha256": "dcf8a4ad08c128de86426d042db1ce6bbbb5bdd24768d1c7c9841ace0691164a",
   "correction_addendum": "motor_atlas_mistral_b005_correction_addendum_20261203.json",
   "uniqueness_after_overlay": {
    "unique_record_ids": true,
