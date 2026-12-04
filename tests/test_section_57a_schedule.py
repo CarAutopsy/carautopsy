@@ -234,9 +234,6 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual(prov.weakest(prov.USER_ASSUMPTION, prov.MARKET_ESTIMATE), prov.USER_ASSUMPTION)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class Codex222RegressionTests(unittest.TestCase):
     """Regressions for the Codex CHANGES_REQUESTED findings at 8c6f52c on #222."""
@@ -480,3 +477,18 @@ class Codex222FifthRoundTests(unittest.TestCase):
         next(s for s in i["sources"] if s["id"] == "at-oeamtc-57a")["url"] = "https://www.oeamtc.at:443/fahrzeug/begutachtung/"
         validate_config(self.d, i)
 
+
+class EntryPointPlacementTests(unittest.TestCase):
+    """CodeRabbit (79897ab, minor): the __main__ guard must follow every test class,
+    otherwise `python tests/test_section_57a_schedule.py` silently skips the classes below it."""
+    def test_main_guard_is_last_top_level_statement(self):
+        import ast
+        tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+        last = tree.body[-1]
+        self.assertIsInstance(last, ast.If)
+        self.assertIn("__main__", ast.unparse(last.test))
+        self.assertFalse(any(isinstance(n, ast.ClassDef) for n in tree.body[tree.body.index(last):]))
+
+
+if __name__ == "__main__":
+    unittest.main()
