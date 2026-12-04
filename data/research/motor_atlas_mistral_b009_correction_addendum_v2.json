@@ -1,84 +1,122 @@
 {
- "task": "MOTOR-ATLAS-MISTRAL-B009",
- "artifact_type": "review_correction_addendum",
- "addendum_version": "2.0.0",
- "supersedes": "motor_atlas_mistral_b009_correction_addendum_v1.json (erweitert, ersetzt nicht)",
- "created": "2026-12-04",
- "status": "RESEARCH_ONLY",
- "trigger": "PR #254 gpt-6-luna verdict CHANGES_REQUESTED at 73d3c87b: inkonsistente Derivat-Zusammenfassungen (AT-Systemleistung), fehlende DS 3 AT/DE HYBRID-Kollision, unzutreffende AT-Provenienz-Labels",
- "immutable_artifacts_untouched": [
-  "data/research/motor_atlas_mistral_b009_20261204.json",
-  "data/research/motor_atlas_mistral_b009_collision_report.json",
-  "data/research/motor_atlas_mistral_b009_a11_mapping_v1.json",
-  "data/research/motor_atlas_mistral_b009_a11_mapping_v2.json"
- ],
- "corrections": [
-  {
-   "correction_id": "B009-CADD-033",
-   "title": "Kollisionsreport-Index ds-n7-at-hybrid-145 auf system_power_kW=null korrigiert (Konsistenz mit Addendum v1)",
-   "review_point": "gpt-6-luna Finding 1: Der records_index des Kollisionsreports listet ds-n7-at-hybrid-145 weiterhin als MHEV mit system_power_kW=107, waehrend Addendum v1 (B009-CADD) die DE->AT-Systemleistungs-Uebernahme entfernt hat (AT-technische Felder ohne AT-Beleg auf null). Ebenso nennt die Feld-Notiz des Reports (powertrain.system_power_kW: '... N°7 HYBRID 107 ...') die DE-Records; der AT-Eintrag darf dort nicht mehr als 107-kW-Beleg gelesen werden.",
-   "applies_to_artifact": "data/research/motor_atlas_mistral_b009_collision_report.json",
-   "overlay": {
-    "records_index_overlay": {
-     "ds-n7-at-hybrid-145": {
-      "system_power_kW": null,
-      "system_power_note": "B009-CADD-033: AT-Record enthaelt keine AT-belegte Systemleistung (DE->AT-Transfer per Addendum v1 entfernt); 107 kW ist die DE-Dokumentation (ds-n7-de-hybrid), nicht der AT-Beleg."
-     }
+  "task": "MOTOR-ATLAS-MISTRAL-B009",
+  "artifact_type": "review_correction_addendum",
+  "addendum_version": "2.0.0",
+  "supersedes": "motor_atlas_mistral_b009_correction_addendum_v1.json (erweitert, ersetzt nicht)",
+  "created": "2026-12-04",
+  "status": "RESEARCH_ONLY",
+  "trigger": "PR #254 gpt-6-luna verdict CHANGES_REQUESTED at 73d3c87b: inkonsistente Derivat-Zusammenfassungen (AT-Systemleistung), fehlende DS 3 AT/DE HYBRID-Kollision, unzutreffende AT-Provenienz-Labels",
+  "immutable_artifacts_untouched": [
+    "data/research/motor_atlas_mistral_b009_20261204.json",
+    "data/research/motor_atlas_mistral_b009_collision_report.json",
+    "data/research/motor_atlas_mistral_b009_a11_mapping_v1.json",
+    "data/research/motor_atlas_mistral_b009_a11_mapping_v2.json"
+  ],
+  "corrections": [
+    {
+      "correction_id": "B009-CADD-033",
+      "title": "Kollisionsreport-Index ds-n7-at-hybrid-145 auf system_power_kW=null korrigiert (Konsistenz mit Addendum v1)",
+      "review_point": "gpt-6-luna Finding 1: Der records_index des Kollisionsreports listet ds-n7-at-hybrid-145 weiterhin als MHEV mit system_power_kW=107, waehrend Addendum v1 (B009-CADD) die DE->AT-Systemleistungs-Uebernahme entfernt hat (AT-technische Felder ohne AT-Beleg auf null). Ebenso nennt die Feld-Notiz des Reports (powertrain.system_power_kW: '... N°7 HYBRID 107 ...') die DE-Records; der AT-Eintrag darf dort nicht mehr als 107-kW-Beleg gelesen werden.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b009_collision_report.json",
+      "overlay": {
+        "records_index_overlay": {
+          "ds-n7-at-hybrid-145": {
+            "system_power_kW": null,
+            "system_power_note": "B009-CADD-033: AT-Record enthaelt keine AT-belegte Systemleistung (DE->AT-Transfer per Addendum v1 entfernt); 107 kW ist die DE-Dokumentation (ds-n7-de-hybrid), nicht der AT-Beleg."
+          }
+        },
+        "field_note_reading_rule": "Die Systemleistungs-Aufzaehlung im Feld 'powertrain.system_power_kW' des Kollisionsreports ist auf DE/NL-Records beschraenkt zu lesen; fuer ds-n7-at-hybrid-145 gilt system_power=null."
+      }
     },
-    "field_note_reading_rule": "Die Systemleistungs-Aufzaehlung im Feld 'powertrain.system_power_kW' des Kollisionsreports ist auf DE/NL-Records beschraenkt zu lesen; fuer ds-n7-at-hybrid-145 gilt system_power=null."
-   }
-  },
-  {
-   "correction_id": "B009-CADD-034",
-   "title": "Neue Kollision B009-COLL-05: DS 3 AT HYBRID (Maison Sarah Lavoine) vs. DS 3 DE HYBRID (TECHNICAL_SIMILARITY_UNVERIFIED)",
-   "review_point": "gpt-6-luna Finding 2: B009-C05 nennt die DE-DS-3- und AT-N7-Records, aber das Hybrid-Paar DS 3 AT HYBRID vs. DS 3 DE HYBRID hat keinen eigenen Kollisionseintrag; beide Raw-Records identifizieren sich als DS 3 HYBRID.",
-   "applies_to_artifact": "data/research/motor_atlas_mistral_b009_collision_report.json",
-   "overlay": {
-    "new_collision": {
-     "collision_id": "B009-COLL-05",
-     "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
-     "detail": "DS 3 AT HYBRID (Maison Sarah Lavoine, S-DS-AT-WEB) vs. DS 3 DE HYBRID (S-DS-DE-PL): gleiche Modellfamilie und gleicher Hybrid-Antrieb laut jeweiligen Marktdokumenten; lediglich dokumentierte technische Aehnlichkeit, keine Identitaetsverknuepfung; keine Werte zwischen den Maerkten uebertragen; AT-technische Felder bleiben gemaess Addendum v1 ohne AT-Beleg null.",
-     "records": [
-      "ds3-at-hybrid-maison-sarah-lavoine",
-      "ds3-de-hybrid"
-     ],
-     "candidate_identity_link": false
+    {
+      "correction_id": "B009-CADD-034",
+      "title": "Neue Kollision B009-COLL-05: DS 3 AT HYBRID (Maison Sarah Lavoine) vs. DS 3 DE HYBRID (TECHNICAL_SIMILARITY_UNVERIFIED)",
+      "review_point": "gpt-6-luna Finding 2: B009-C05 nennt die DE-DS-3- und AT-N7-Records, aber das Hybrid-Paar DS 3 AT HYBRID vs. DS 3 DE HYBRID hat keinen eigenen Kollisionseintrag; beide Raw-Records identifizieren sich als DS 3 HYBRID.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b009_collision_report.json",
+      "overlay": {
+        "new_collision": {
+          "collision_id": "B009-COLL-05",
+          "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+          "detail": "DS 3 AT HYBRID (Maison Sarah Lavoine, S-DS-AT-WEB) vs. DS 3 DE HYBRID (S-DS-DE-PL): gleiche Modellfamilie und gleicher Hybrid-Antrieb laut jeweiligen Marktdokumenten; lediglich dokumentierte technische Aehnlichkeit, keine Identitaetsverknuepfung; keine Werte zwischen den Maerkten uebertragen; AT-technische Felder bleiben gemaess Addendum v1 ohne AT-Beleg null.",
+          "records": [
+            "ds3-at-hybrid-maison-sarah-lavoine",
+            "ds3-de-hybrid"
+          ],
+          "candidate_identity_link": false
+        }
+      }
+    },
+    {
+      "correction_id": "B009-CADD-035",
+      "title": "AT-field_provenance-Sektions-Labels an Homepage-Quelle S-DS-AT-WEB angepasst (Bindung UNKNOWN)",
+      "review_point": "gpt-6-luna Finding 3: Die vier AT-Records bezeichnen 'TECHNISCHE DATEN / Leistungsspalte' und 'Preistabelle (Bestellcode-Zeilen)' als Feld-Sektionen, obwohl die Quelle S-DS-AT-WEB eine Homepage/Startpreis-Quelle ist (Deeplinks/Unterseiten nicht protokolliert). PDF-artige Sektionsnamen sind hier nicht belegt.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b009_20261204.json",
+      "applies_to": [
+        "ds3-at-e-tense",
+        "ds3-at-hybrid-maison-sarah-lavoine",
+        "ds-n7-at-hybrid-145",
+        "ds-n8-at-e-tense"
+      ],
+      "overlay": {
+        "field_provenance_overlay": {
+          "ds3-at-e-tense": {
+            "section_binding": "UNKNOWN_HOMEPAGE_START_PRICE_SOURCE",
+            "section_note": "B009-CADD-035: Quelle ist S-DS-AT-WEB (Startpreis-/Aktionspreis-Homepage, Deeplinks nicht protokolliert); PDF-Sektionsnamen wie 'TECHNISCHE DATEN / Leistungsspalte' und 'Preistabelle (Bestellcode-Zeilen)' sind fuer diese Quelle nicht belegt und werden als UNKNOWN-Bindung gelesen."
+          },
+          "ds3-at-hybrid-maison-sarah-lavoine": {
+            "section_binding": "UNKNOWN_HOMEPAGE_START_PRICE_SOURCE",
+            "section_note": "B009-CADD-035: identische Regel."
+          },
+          "ds-n7-at-hybrid-145": {
+            "section_binding": "UNKNOWN_HOMEPAGE_START_PRICE_SOURCE",
+            "section_note": "B009-CADD-035: identische Regel."
+          },
+          "ds-n8-at-e-tense": {
+            "section_binding": "UNKNOWN_HOMEPAGE_START_PRICE_SOURCE",
+            "section_note": "B009-CADD-035: identische Regel."
+          }
+        }
+      }
+    },
+    {
+      "correction_id": "B009-CADD-036",
+      "title": "Cross-market collision gap closed: DS N7 AT HYBRID vs DS N7 DE HYBRID",
+      "review_point": "qwen4-max re-review at b775133, N3: pair ds-n7-at-hybrid-145 <-> ds-n7-de-hybrid uncovered; same gap class as the original DS 3 finding",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b009_collision_report.json",
+      "overlay": {
+        "new_collision": {
+          "collision_id": "B009-COLL-06",
+          "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+          "detail": "DS N7 AT HYBRID 145 (S-DS-AT-WEB) vs. DS N7 DE HYBRID (S-DS-DE-PL): gleiche Modellfamilie und gleicher Hybrid-Antrieb laut jeweiligen Marktdokumenten; lediglich dokumentierte technische Aehnlichkeit, keine Identitaetsverknuepfung; keine Werte zwischen den Maerkten uebertragen; AT-Systemleistung bleibt gemaess B009-CADD-033 ohne AT-Beleg null.",
+          "records": [
+            "ds-n7-at-hybrid-145",
+            "ds-n7-de-hybrid"
+          ],
+          "candidate_identity_link": false
+        }
+      },
+      "rationale": "Schliesst die vom Reviewer verifizierte Paarluecke (covered=False) mit demselben unverifizierten Aehnlichkeitsmuster wie B009-COLL-05; keine Marktwerd-Uebertragung."
+    },
+    {
+      "correction_id": "B009-CADD-037",
+      "title": "Cross-market collision coverage completed: DS N8 AT E-Tense vs DS N8 DE E-Tense AWD long-range",
+      "review_point": "qwen4-max re-review at b775133, N3: pair ds-n8-at-e-tense <-> ds-n8-de-e-tense-awd-long-range uncovered; COLL-02 lists only the fwd/fwd-long-range DE variants",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b009_collision_report.json",
+      "overlay": {
+        "new_collision": {
+          "collision_id": "B009-COLL-07",
+          "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+          "detail": "DS N8 AT E-Tense (S-DS-AT-WEB) vs. DS N8 DE E-Tense AWD long-range (S-DS-DE-PL): gleiche Modellfamilie, verschiedene dokumentierte Ausstattungs-/Batterievariante (AT-Eintrag ohne AWD-long-range-Zeilenbindung); lediglich dokumentierte technische Aehnlichkeit, keine Identitaetsverknuepfung; keine Werte zwischen den Maerkten uebertragen.",
+          "records": [
+            "ds-n8-at-e-tense",
+            "ds-n8-de-e-tense-awd-long-range"
+          ],
+          "candidate_identity_link": false
+        }
+      },
+      "rationale": "Vervollstaendigt die AT/DE-Paarabdeckung der N8-Familie; die fehlende Zeilenbindung wird explizit ausgewiesen statt still als identisch behandelt."
     }
-   }
-  },
-  {
-   "correction_id": "B009-CADD-035",
-   "title": "AT-field_provenance-Sektions-Labels an Homepage-Quelle S-DS-AT-WEB angepasst (Bindung UNKNOWN)",
-   "review_point": "gpt-6-luna Finding 3: Die vier AT-Records bezeichnen 'TECHNISCHE DATEN / Leistungsspalte' und 'Preistabelle (Bestellcode-Zeilen)' als Feld-Sektionen, obwohl die Quelle S-DS-AT-WEB eine Homepage/Startpreis-Quelle ist (Deeplinks/Unterseiten nicht protokolliert). PDF-artige Sektionsnamen sind hier nicht belegt.",
-   "applies_to_artifact": "data/research/motor_atlas_mistral_b009_20261204.json (reading rule) / applies_to records:",
-   "applies_to": [
-    "ds3-at-e-tense",
-    "ds3-at-hybrid-maison-sarah-lavoine",
-    "ds-n7-at-hybrid-145",
-    "ds-n8-at-e-tense"
-   ],
-   "overlay": {
-    "field_provenance_overlay": {
-     "ds3-at-e-tense": {
-      "section_binding": "UNKNOWN_HOMEPAGE_START_PRICE_SOURCE",
-      "section_note": "B009-CADD-035: Quelle ist S-DS-AT-WEB (Startpreis-/Aktionspreis-Homepage, Deeplinks nicht protokolliert); PDF-Sektionsnamen wie 'TECHNISCHE DATEN / Leistungsspalte' und 'Preistabelle (Bestellcode-Zeilen)' sind fuer diese Quelle nicht belegt und werden als UNKNOWN-Bindung gelesen."
-     },
-     "ds3-at-hybrid-maison-sarah-lavoine": {
-      "section_binding": "UNKNOWN_HOMEPAGE_START_PRICE_SOURCE",
-      "section_note": "B009-CADD-035: identische Regel."
-     },
-     "ds-n7-at-hybrid-145": {
-      "section_binding": "UNKNOWN_HOMEPAGE_START_PRICE_SOURCE",
-      "section_note": "B009-CADD-035: identische Regel."
-     },
-     "ds-n8-at-e-tense": {
-      "section_binding": "UNKNOWN_HOMEPAGE_START_PRICE_SOURCE",
-      "section_note": "B009-CADD-035: identische Regel."
-     }
-    }
-   }
-  }
- ],
- "corrections_count": 3,
- "method_note": "Alle drei Korrekturen sind Leseregeln/Overlays fuer mapping v3; Raw-Artefakte bleiben unveraendert. Keine Werte zwischen Maerkten uebertragen; Kollision als unverifizierte Aehnlichkeit ohne Identitaetslink deklariert; keine URLs erfunden."
+  ],
+  "corrections_count": 5,
+  "method_note": "Alle drei Korrekturen sind Leseregeln/Overlays fuer mapping v3; Raw-Artefakte bleiben unveraendert. Keine Werte zwischen Maerkten uebertragen; Kollision als unverifizierte Aehnlichkeit ohne Identitaetslink deklariert; keine URLs erfunden."
 }
