@@ -16,10 +16,10 @@ from gold_readiness_matrix import (  # noqa: E402
     DEFAULT_MD_OUT,
     DYNAMIC_STATUSES,
     EXPECTED_GOLD_MANIFEST_SHA256,
-    GOLD_MANIFEST_REL,
     SNAPSHOT_CLAIMED_STATUSES,
     ReadinessMatrixError,
     build_readiness_matrix,
+    render_markdown,
 )
 
 AT_TAXES_LF_SHA256 = "2e8d0a24ed31294132f5d0adfb572af677435fb53f334dc2c8acd2c53d7cf27c"
@@ -29,22 +29,11 @@ class GoldReadinessMatrixTests(unittest.TestCase):
     def test_committed_artifacts_match_generator_and_preserve_bindings(self) -> None:
         generated = build_readiness_matrix(evaluation_date="2026-12-03")
         committed = json.loads(DEFAULT_JSON_OUT.read_text(encoding="utf-8"))
-        self.assertTrue(DEFAULT_MD_OUT.is_file())
+        self.assertEqual(committed, generated)
+        self.assertEqual(DEFAULT_MD_OUT.read_text(encoding="utf-8"), render_markdown(generated))
         self.assertEqual(committed["tax_pack_bindings"]["AT"]["sha256"], AT_TAXES_LF_SHA256)
-        self.assertEqual(generated["tax_pack_bindings"]["AT"]["sha256"], AT_TAXES_LF_SHA256)
-
-        manifest_on_disk = (ROOT / GOLD_MANIFEST_REL).is_file()
-        if not manifest_on_disk:
-            self.assertEqual(committed, generated)
-        else:
-            self.assertEqual(generated["manifest_binding"]["binding_status"], "VERIFIED")
-            self.assertTrue(generated["manifest_binding"]["digest_matches"])
-            with tempfile.TemporaryDirectory() as tmp:
-                absent_generated = build_readiness_matrix(
-                    evaluation_date="2026-12-03",
-                    gold_manifest_path=Path(tmp) / "absent-manifest.json",
-                )
-                self.assertEqual(committed, absent_generated)
+        self.assertEqual(committed["manifest_binding"]["binding_status"], "VERIFIED")
+        self.assertTrue(committed["manifest_binding"]["digest_matches"])
 
         self.assertEqual(len(committed["entries"]), 12)
         self.assertFalse(committed["gates"]["VERIFIED_RETRIEVAL_AVAILABLE"])
@@ -59,9 +48,6 @@ class GoldReadinessMatrixTests(unittest.TestCase):
                 self.assertIn(row["snapshot_claimed_readiness"][axis], SNAPSHOT_CLAIMED_STATUSES)
                 self.assertIn(row["dynamically_verified_readiness"][axis], DYNAMIC_STATUSES)
                 self.assertNotEqual(row["dynamically_verified_readiness"][axis], "VERIFIED_READY")
-            self.assertEqual(row["publication_readiness"], "BLOCKED")
-
-        for row in generated["entries"]:
             self.assertEqual(row["publication_readiness"], "BLOCKED")
 
         by_key = {(r["variant_id"], r["market"]): r for r in committed["entries"]}

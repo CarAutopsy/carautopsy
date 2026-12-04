@@ -19,7 +19,7 @@ def vehicle(powertrain="ice_petrol"):
         "emissions": {"co2_wltp_gpkm": 150},
         "performance": {"combustion_engine_power_w": 100000},
         "extensions": {"fuel_consumption_l_100km": {"real_world": 6.0}},
-        "offers": [{"purchase_price_excl_vat_eur": 20000}],
+        "offers": [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 20000}],
     }
     if powertrain == "bev":
         record["performance"] = {"electric_motor_continuous_power_w": 100000}
@@ -34,6 +34,60 @@ def vehicle(powertrain="ice_petrol"):
 
 
 class TcoReadinessTests(unittest.TestCase):
+    def test_2028_ice_uses_the_at_offer_for_nova_and_list_price(self):
+        from tco_engine import calculate_tco, load_country_config
+        taxes, defaults, inspections = load_country_config(ROOT)
+        record = vehicle()
+        record["registration"]["first_registration_date"] = "2028-01-01"
+        for country, currency, minor in (("GB", "GBP", 1730000), ("DE", "EUR", 2380000),
+                                         ("CH", "CHF", 2120000)):
+            foreign = {"country": country, "currency": currency, "list_price_minor": minor,
+                       "purchase_price_excl_vat_eur": 20000}
+            for market_field in ("country", "market"):
+                austrian = {market_field: "AT", "currency": "EUR", "list_price_minor": 3600000,
+                            "purchase_price_excl_vat_eur": 30000}
+                for offers in ([foreign, austrian], [austrian, foreign]):
+                    with self.subTest(country=country, market_field=market_field, offers=offers):
+                        record["offers"] = offers
+                        self.assertEqual(validate_variant_readiness(record, taxes), [])
+                        result = calculate_tco(record, taxes, defaults, inspections, allow_draft=True)
+                        self.assertEqual(result["nova_eur"], 3550.0)
+                        self.assertEqual(result["list_price_eur"], 36000.0)
+
+    def test_2028_ice_refuses_missing_ambiguous_or_invalid_at_prices(self):
+        from tco_engine import calculate_tco, load_country_config
+        taxes, defaults, inspections = load_country_config(ROOT)
+        record = vehicle()
+        record["registration"]["first_registration_date"] = "2028-01-01"
+        austrian = record["offers"][0]
+        foreign = {**austrian, "country": "DE"}
+        cases = (
+            ([foreign], "AT/EUR"),
+            ([{"purchase_price_excl_vat_eur": 20000}], "AT/EUR"),
+            ([{**austrian, "currency": "CHF"}], "AT/EUR"),
+            ([{**austrian, "market": "DE"}], "AT/EUR"),
+            ([austrian, {**austrian, "purchase_price_excl_vat_eur": 30000}], "AT/EUR"),
+            ([foreign, {**austrian, "purchase_price_excl_vat_eur": float("nan")}],
+             "purchase_price_excl_vat_eur"),
+            ([foreign, {**austrian, "list_price_minor": "3600000"}], "list_price_minor"),
+        )
+        for offers, message in cases:
+            with self.subTest(offers=offers):
+                record["offers"] = offers
+                self.assertTrue(any(message in issue for issue in validate_variant_readiness(record, taxes)))
+                with self.assertRaisesRegex(ValueError, message):
+                    calculate_tco(record, taxes, defaults, inspections, allow_draft=True)
+
+    def test_bev_without_at_offer_has_no_eur_list_price(self):
+        from tco_engine import calculate_tco, load_country_config
+        taxes, defaults, inspections = load_country_config(ROOT)
+        record = vehicle("bev")
+        record["offers"] = [{"country": "GB", "currency": "GBP", "list_price_minor": 1730000}]
+        self.assertEqual(validate_variant_readiness(record, taxes), [])
+        result = calculate_tco(record, taxes, defaults, inspections, allow_draft=True)
+        self.assertEqual(result["nova_eur"], 0.0)
+        self.assertIsNone(result["list_price_eur"])
+
     def test_complete_ice_record_is_ready(self):
         self.assertEqual(validate_variant_readiness(vehicle()), [])
 

@@ -19,7 +19,7 @@ if str(_REPO_ROOT) not in sys.path:
 from engine import provenance as prov  # noqa: E402
 from engine.countries import _statutory, get_adapter  # noqa: E402
 from engine.countries._statutory import anniversary  # noqa: E402
-from engine.countries.at import motor_monthly, nova  # noqa: E402,F401  (re-exported)
+from engine.countries.at import motor_monthly, nova, select_at_offer  # noqa: E402,F401  (tax functions re-exported)
 
 DEFAULT_COUNTRY = "AT"
 
@@ -247,7 +247,12 @@ def calculate_tco(
                          ("insurance", insurance), ("tyres", tyres), ("inspection", inspection), ("total", total)):
         if not math.isfinite(value):
             raise ValueError(f"Cannot calculate TCO: {label} cost is not finite")
-    offers = calc_v.get("offers") or []
+    if adapter.code == "AT":
+        offer = select_at_offer(calc_v)
+        list_price_minor = offer.get("list_price_minor") if offer else None
+    else:
+        offers = calc_v.get("offers") or []
+        list_price_minor = (offers[0].get("list_price_minor") or 0) if offers else None
     # Only an independently evidenced registration date implies an observed production year.
     production_year = int(observed_iso[:4]) if observed_iso else None
     effective_registration_date = observed_iso or scenario_iso
@@ -266,7 +271,7 @@ def calculate_tco(
         "fuel_type": fuel_type,
         "power_kw": round((calc_v.get("performance", {}).get("power_w") or 0) / 1000, 1),
         "co2_gkm": calc_v.get("emissions", {}).get("co2_wltp_gpkm"),
-        "list_price_eur": round((offers[0].get("list_price_minor") or 0) / 100, 2) if offers else None,
+        "list_price_eur": round(list_price_minor / 100, 2) if list_price_minor is not None else None,
         "nova_eur": n, "motor_tax_monthly_eur": monthly_tax,
         "motor_tax_horizon_eur": round(mt, 2),
         "energy_5y_eur": round(energy, 2), "maintenance_5y_eur": round(maint, 2),

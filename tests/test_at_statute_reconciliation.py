@@ -139,8 +139,7 @@ class InspectionStatuteReconciliation(unittest.TestCase):
     def test_late_window_is_four_months_after(self):
         months = one(r"bis zum Ablauf des (\w+)ten darauffolgenden Kalendermonates", self.text, "late window")
         self.assertEqual(self.pack["rules"]["grace_period_months"], GERMAN_NUMBERS[months])
-        # Z 3 vehicles may be inspected from the start of the preceding calendar month only,
-        # not four months early as the pack comment says (comment-only defect; value unaffected).
+        # The Z 3 window opens at the start of the preceding calendar month.
         self.assertIn("vom Beginn des dem vorgesehenen Zeitpunkt vorausgehenden Kalendermonates", self.text)
 
 

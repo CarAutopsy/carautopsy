@@ -15,10 +15,10 @@
     "source_pr": "#243",
     "path": "docs/evidence/autobahn-gold/gold-source-hunt-manifest.json",
     "expected_sha256": "b10be17f31e967de784361eb650eca1280e34e62782a58e212ccd4cbd6cdd0c7",
-    "manifest_present": false,
-    "actual_sha256": null,
-    "digest_matches": false,
-    "binding_status": "PENDING_PR_243_MERGE"
+    "manifest_present": true,
+    "actual_sha256": "b10be17f31e967de784361eb650eca1280e34e62782a58e212ccd4cbd6cdd0c7",
+    "digest_matches": true,
+    "binding_status": "VERIFIED"
   },
   "tax_pack_bindings": {
     "AT": {
@@ -445,5 +445,5 @@
       "notes": "DE TCO & publication blocked until CoC battery kWh and dated DE Tesla offer arrive."
     }
   ],
-  "manifest_sha256": "068c4b2957aa613a1c637d7482c977bd5a86e50926d9a30bc6e4859d9f069733"
+  "manifest_sha256": "86bdfd1c3af261872d3921aa7ef82dd117f3fd87ee1c5f1ee6d8dcb258f9a872"
 }

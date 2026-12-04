@@ -199,7 +199,8 @@ class GermanEngineIntegration(unittest.TestCase):
         v["identity"]["vehicle_class"] = "M1"
         v["performance"] = {"power_w": 100000, "combustion_engine_power_w": 140000}
         v["dimensions"] = {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000}
-        v["offers"] = [{"purchase_price_excl_vat_eur": 20000, "list_price_minor": 2400000}]
+        v["offers"] = [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 20000,
+                        "list_price_minor": 2400000}]
         r = calculate_tco(v, t, d, i, allow_draft=True)
         self.assertEqual(r["motor_tax_horizon_eur"], round(r["motor_tax_monthly_eur"] * 60, 2))
         self.assertEqual(r["cost_provenance"]["nova"], prov.STATUTORY)

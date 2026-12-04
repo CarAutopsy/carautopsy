@@ -10,7 +10,7 @@ This worksheet checks the draft pack against official law text that is **already
 |---|---|---|---|
 | **E01** NoVA M1 2026 | CO2 deduction 91, divisor 5, max 80 %, malus threshold 155 g/km, malus EUR 80/g, fixed deduction EUR 350, min 0 %, half-up rounding | NoVAG 1991 § 6 Abs. 2 + Abs. 7 (RIS NOR40279854, as of 2026-08-01) | **Matches the statute's own schedule** |
 | **E02a** NoVA M1 2025, 2027–2029 | CO2 deduction 94 / 88 / 85 / 82, other values as for 2026 | same | **Matches** |
-| **E09** § 57a intervals and window | `[3, 2, 1, 1, 1]`, grace 4 months | KFG 1967 § 57a Abs. 3 Z 3 lit. a sublit. bb (M1 other than taxis and ambulances) | **Matches.** One defect in a comment only (see below) |
+| **E09** § 57a intervals and window | `[3, 2, 1, 1, 1]`, grace 4 months | KFG 1967 § 57a Abs. 3 Z 3 lit. a sublit. bb (M1 other than taxis and ambulances) | **Matches.** The pack documents the statutory window and cites KFG § 57a for the intervals |
 | **E05** BEV M1 kW tiers | 45 kW deduction, min 10 kW, 0.25 / 0.35 / 0.45 EUR at 35 / 60 kW | VersStG 1953 § 6 Abs. 1 Z 2 lit. a (NOR40268817, from 2025-04-01; NOR40273612, from 2027-01-01, M1 text identical) | **Matches** |
 | **E06** BEV M1 weight tiers | 900 kg deduction, min 200 kg, 0.015 / 0.030 / 0.045 EUR at 500 / 1,200 kg | same | **Matches** |
 | **E22** ICE/PHEV deductions | ICE 2024–2027 and PHEV 2024–2029 rows; EUR 0.72; min 5 kW / 5 g | § 6 Abs. 1 Z 2 lit. c sublit. cc, a table by **first-registration year** for 2020–2032, then stepped | **All existing rows match.** ICE 2028 (57 kW / 91 g) and 2029 (56 / 88) were missing and are **added from the table in this PR** |
@@ -50,8 +50,8 @@ Not modelled by the engine, and not needed for the two scoped vehicles if regist
 
 - Z 3 lit. a sublit. bb covers "Klasse M1, ausgenommen Taxis, Rettungs- und Krankentransportfahrzeuge". The schedule is "drei Jahre nach der ersten Zulassung, zwei Jahre nach der ersten Begutachtung und ein Jahr nach der zweiten und nach jeder weiteren", which is `[3, 2, 1, 1, 1]` over five years.
 - For Z 3 vehicles the inspection window runs from the start of the preceding calendar month to the end of the **fourth** following month, so `grace_period_months: 4` is correct.
-- **Comment defect.** `country-packs/AT/inspections.yaml` says the inspection can be done "up to 4 months before". The statute allows only from the start of the preceding month for Z 3 vehicles; the three-months-before rule applies to Z 1/Z 2. No engine value depends on the comment, so this PR leaves the pack untouched.
-- The pack names ÖAMTC/ARBÖ as its source. The statute is the primary source and can replace them in `sources`.
+- The worksheet originally flagged a pack comment that allowed inspection up to four months early. The current [inspection pack](../../country-packs/AT/inspections.yaml) documents the preceding-month window for Z 3 vehicles. The engine counts inspections at their due dates.
+- The pack classifies `rules.intervals_years` as `STATUTORY` and cites the retained KFG § 57a text under source ID `at-kfg-57a`. ÖAMTC/ARBÖ remain listed for market price information.
 
 ## VersStG 1953 § 6 (E05, E06, E22)
 
@@ -63,6 +63,6 @@ The M1 text (Abs. 1 Z 2) is identical in both; the 2027 amendment changes only t
 
 **E22 was framed wrongly.** The ICE/PHEV deductions are set "für Kraftfahrzeuge, die im jeweiligen Jahr erstmalig zugelassen werden". In other words, they depend on the **year of first registration** and stay fixed for the car's life. The VW Tiguan registered in 2026 therefore pays on the 2026 row (59 kW / 97 g) in every year of a 5-year horizon. No 2028–2029 rule is needed for it, and the engine already selects the row by first-registration year. The rows for cars *first registered* in 2028–2029 come straight from the statute table and are added to the pack.
 
-**Engine defect found.** § 6 Abs. 10: "Bruchteile von Kilogramm, Kilowatt oder Gramm pro Kilometer sind auf volle … aufzurunden". `motor_monthly` uses raw values. For example, 110.4 kW and 151.2 g/km must be taxed as 111 and 152, which is EUR 77.04 a month rather than EUR 76.03. This changes no published figure today: both scoped vehicles have whole-number inputs and nothing is published. `test_engine_rounds_fractional_units_up` records the defect as an expected failure. The fix belongs in `engine/countries/at.py` once PR #202 is merged, and it will flip that test.
+The worksheet originally found that `motor_monthly` used fractional inputs directly. The current [motor tax calculator](../../engine/countries/at.py) rounds fractional kg, kW and g/km up to whole units under § 6 Abs. 10. For a first registration on 2026-03-01, it taxes 110.4 kW and 151.2 g/km as 111 kW and 152 g/km, yielding EUR 77.04 per month. [`test_engine_rounds_fractional_units_up`](../../tests/test_at_motor_tax_statute.py) now asserts that result as a regular passing test.
 
 Also from the statute: the power that counts is the "Nennleistung oder Nenndauerleistung in kW laut Zulassungsbescheinigung". This confirms that a BEV needs its continuous rating, not the EEA or peak kW.

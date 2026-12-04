@@ -197,6 +197,33 @@ def section_57a_due_dates(first_registration, start, end, intervals_years):
                                 "Cannot schedule § 57a inspections")
 
 
+def select_at_offer(v, *, required=False):
+    """Return the unique Austrian euro offer, if one is available."""
+    offers = v.get("offers")
+    matches = [
+        offer for offer in offers
+        if isinstance(offer, dict) and offer.get("currency") == "EUR"
+        and offer.get("country", offer.get("market")) == "AT"
+        and offer.get("market", "AT") == "AT"
+    ] if isinstance(offers, list) else []
+    if len(matches) != 1:
+        if required:
+            raise ValueError(f"{_PREFIX}: expected exactly one AT/EUR offer, found {len(matches)}")
+        return None
+    offer = matches[0]
+    if offer.get("list_price_minor") is not None:
+        _required_number(offer, "list_price_minor", "AT/EUR offer list_price_minor")
+    return offer
+
+
+def nova_price_base(v):
+    offer = select_at_offer(v, required=True)
+    base = _required_number(offer, "purchase_price_excl_vat_eur", "AT/EUR offer purchase_price_excl_vat_eur")
+    if base <= 0:
+        raise ValueError("Cannot calculate NoVA: price and CO2 must be positive/non-negative")
+    return base
+
+
 def nova(v, t):
     """One-time M1 NoVA; price must be explicitly VAT-exclusive and NoVA-exclusive."""
     pt = _required(v, "identity.powertrain", "identity.powertrain")
@@ -214,9 +241,7 @@ def nova(v, t):
         raise ValueError(f"NoVA rules unavailable for first-registration year {year}")
     co2_path = "emissions.co2_wltp_weighted_combined_gpkm" if pt == "phev" else "emissions.co2_wltp_gpkm"
     co2 = _required_number(v, co2_path, co2_path)
-    base = _required_number(v, "offers.0.purchase_price_excl_vat_eur", "offers[0].purchase_price_excl_vat_eur")
-    if base <= 0 or co2 < 0:
-        raise ValueError("Cannot calculate NoVA: price and CO2 must be positive/non-negative")
+    base = nova_price_base(v)
     rate = s.round_half_up((co2 - float(schedule["co2_deduction_gkm"])) / float(schedule["divisor"]))
     rate = max(int(schedule.get("min_percentage", 0)), min(int(schedule["max_percentage"]), rate))
     malus = max(0.0, co2 - float(schedule["malus_threshold_gkm"])) * float(schedule["malus_eur_per_gkm"])
