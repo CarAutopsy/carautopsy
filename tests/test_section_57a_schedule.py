@@ -234,5 +234,261 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual(prov.weakest(prov.USER_ASSUMPTION, prov.MARKET_ESTIMATE), prov.USER_ASSUMPTION)
 
 
+
+class Codex222RegressionTests(unittest.TestCase):
+    """Regressions for the Codex CHANGES_REQUESTED findings at 8c6f52c on #222."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def vehicle(self):
+        return EngineScheduleTests.vehicle(self, "bev", first="2026-06-17")
+
+    def calc(self, i=None, d=None, **kw):
+        return calculate_tco(self.vehicle(), self.t, d or self.d, i or self.i, allow_draft=True, **kw)
+
+    def test_f1_statutory_intervals_must_match_section_57a_m1(self):
+        for bad in ([1], [3], [3, 2], [2, 2, 1], [3, 2, 2], [3, 2, 1, 2]):
+            i = copy.deepcopy(self.i)
+            i["rules"]["intervals_years"] = bad
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "contradict KFG"):
+                validate_config(self.d, i)
+            with self.subTest(bad=bad, direct=True), self.assertRaisesRegex(ValueError, "contradict KFG"):
+                self.calc(i=i)
+        i = copy.deepcopy(self.i)
+        i["rules"]["intervals_years"] = [3, 2, 1]
+        validate_config(self.d, i)
+        r = self.calc(i=i)
+        self.assertEqual(r["inspection_due_dates"], ["2029-06-17"])
+
+    def test_f2_direct_calculation_validates_provenance(self):
+        for field in ("source_id", "observed"):
+            i = copy.deepcopy(self.i)
+            i["provenance"]["defaults.average_cost_eur"][field] = None
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.calc(i=i)
+        i = copy.deepcopy(self.i)
+        i["provenance"]["defaults.average_cost_eur"]["verified"] = True
+        with self.assertRaisesRegex(ValueError, "self-declare"):
+            self.calc(i=i)
+
+    def test_f3_id_only_source_cannot_promote_price_to_statutory(self):
+        i = copy.deepcopy(self.i)
+        i["sources"].append({"id": "placeholder"})
+        i["provenance"]["defaults.average_cost_eur"] = {
+            "class": "STATUTORY", "source_id": "placeholder", "observed": "2026-11-09"}
+        with self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+            validate_config(self.d, i)
+        # Even a fully declared source cannot make a workshop price statutory.
+        i["provenance"]["defaults.average_cost_eur"]["source_id"] = "at-kfg-57a"
+        with self.assertRaisesRegex(ValueError, "may not be STATUTORY"):
+            validate_config(self.d, i)
+        with self.assertRaisesRegex(ValueError, "may not be STATUTORY"):
+            self.calc(i=i)
+
+    def test_f4_datetime_ownership_start_refuses_cleanly(self):
+        from datetime import datetime
+        with self.assertRaisesRegex(ValueError, "not a datetime"):
+            self.calc(ownership_start=datetime(2026, 6, 17))
+        self.assertEqual(self.calc(ownership_start=date(2026, 6, 17))["inspection_count"], 1)
+
+    def test_f5_non_finite_inspection_price_refuses(self):
+        for key in ("average_cost_eur", "reinspection_cost_eur"):
+            for bad in (float("nan"), float("inf")):
+                i = copy.deepcopy(self.i)
+                i["defaults"][key] = bad
+                with self.subTest(key=key, bad=bad), self.assertRaises(ValueError):
+                    validate_config(self.d, i)
+                with self.subTest(key=key, bad=bad, direct=True), self.assertRaises(ValueError):
+                    self.calc(i=i)
+        d = copy.deepcopy(self.d)
+        d["maintenance"]["bev_annual_eur"] = float("nan")
+        with self.assertRaises(ValueError):
+            self.calc(d=d)
+
+
+class Codex222SecondRoundTests(unittest.TestCase):
+    """Regressions for Codex findings 2-4 at c22af19 on #222."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def vehicle(self, first="2026-10-19"):
+        return EngineScheduleTests.vehicle(self, "bev", first=first)
+
+    def calc(self, v=None, i=None, d=None):
+        return calculate_tco(v or self.vehicle(), self.t, d or self.d, i or self.i, allow_draft=True)
+
+    def test_r2_malformed_source_declaration_is_not_a_source(self):
+        for src in ({"id": "review-bogus", "url": "n/a", "retrieved": "yesterday"},
+                    {"id": "review-bogus", "url": "https://example.org/x", "retrieved": "yesterday"},
+                    {"id": "review-bogus", "url": "n/a", "retrieved": "2026-11-09"}):
+            i = copy.deepcopy(self.i)
+            i["sources"].append(src)
+            i["provenance"]["defaults.average_cost_eur"]["source_id"] = "review-bogus"
+            with self.subTest(src=src), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                validate_config(self.d, i)
+            with self.subTest(src=src, direct=True), self.assertRaises(ValueError):
+                self.calc(i=i)
+
+    def test_r2_statutory_intervals_must_cite_kfg(self):
+        i = copy.deepcopy(self.i)
+        i["provenance"]["rules.intervals_years"]["source_id"] = "at-oeamtc-57a"
+        with self.assertRaisesRegex(ValueError, "retained KFG source"):
+            validate_config(self.d, i)
+
+    def test_r3_first_registration_with_trailing_junk_refuses(self):
+        for raw in ("2026-10-19garbage", "2026-10-19Tnot-a-time", "2026-10-19 "):
+            v = self.vehicle()
+            v["registration"]["first_registration_date"] = raw
+            with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, "first_registration_date"):
+                self.calc(v=v)
+        for raw in ("2026-10-19T00:00:00", "2026-10-19T00:00:00Z"):
+            v = self.vehicle()
+            v["registration"]["first_registration_date"] = raw
+            with self.subTest(raw=raw):
+                self.assertEqual(self.calc(v=v)["first_registration_date"], "2026-10-19")
+
+    def test_r4_overflowing_finite_price_refuses(self):
+        i = copy.deepcopy(self.i)
+        i["defaults"]["average_cost_eur"] = 1e308
+        d = copy.deepcopy(self.d)
+        d["horizon_years_default"] = 8
+        with self.assertRaisesRegex(ValueError, "not finite"):
+            self.calc(i=i, d=d)
+
+
+class Codex222ThirdRoundTests(unittest.TestCase):
+    """Regressions for Codex findings 2-4 at c244195 on #222."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def vehicle(self):
+        return EngineScheduleTests.vehicle(self, "bev", first="2026-07-14")
+
+    def calc(self, v=None, i=None):
+        return calculate_tco(v or self.vehicle(), self.t, self.d, i or self.i, allow_draft=True)
+
+    def test_hostless_url_is_not_a_source(self):
+        for url in ("https:///no-host", "https://", "https://localhost/x", "ftp://example.org/x"):
+            i = copy.deepcopy(self.i)
+            i["sources"].append({"id": "probe", "url": url, "retrieved": "2026-07-14"})
+            i["provenance"]["defaults.average_cost_eur"]["source_id"] = "probe"
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                validate_config(self.d, i)
+
+    def test_kfg_source_must_point_at_ris(self):
+        i = copy.deepcopy(self.i)
+        next(s for s in i["sources"] if s["id"] == "at-kfg-57a")["url"] = "https://example.invalid/unrelated"
+        with self.assertRaisesRegex(ValueError, "RIS law text"):
+            validate_config(self.d, i)
+        with self.assertRaisesRegex(ValueError, "RIS law text"):
+            self.calc(i=i)
+
+    def test_registration_separator_and_number_refused(self):
+        for raw in ("2026-07-14x09:30:00", "2026-07-14 09:30:00", 20260714, "２０２６-07-14"):
+            v = self.vehicle()
+            v["registration"]["first_registration_date"] = raw
+            with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, "first_registration_date"):
+                self.calc(v=v)
+        v = self.vehicle()
+        v["registration"]["first_registration_date"] = "2026-07-14T09:30:00+01:00"
+        self.assertEqual(self.calc(v=v)["first_registration_date"], "2026-07-14")
+
+
+class Codex222FourthRoundTests(unittest.TestCase):
+    """Regressions for Codex findings 1-2 at a389251 on #222."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def with_kfg_url(self, url):
+        i = copy.deepcopy(self.i)
+        next(s for s in i["sources"] if s["id"] == "at-kfg-57a")["url"] = url
+        return i
+
+    def vehicle(self):
+        return EngineScheduleTests.vehicle(self, "bev", first="2026-07-14")
+
+    def test_other_ris_documents_refused(self):
+        base = ("https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen"
+                "&Gesetzesnummer=10011384&Paragraf=")
+        for url in (base + "57", base + "57b", base + "57a&Paragraf=58",
+                    base.replace("10011384", "10011385") + "57a",
+                    "https://www.ris.bka.gv.at/", "https://www.ris.bka.gv.at/eli/bgbl/1967/267/P57",
+                    "https://ris.bka.gv.at/eli/bgbl/1967/267/P57a/NOR40279590?x=1",
+                    "http://www.ris.bka.gv.at/eli/bgbl/1967/267/P57a/NOR40279590"):
+            i = self.with_kfg_url(url)
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "RIS law text"):
+                validate_config(self.d, i)
+            with self.subTest(url=url, via="calculate_tco"), self.assertRaisesRegex(ValueError, "RIS law text"):
+                calculate_tco(self.vehicle(), self.t, self.d, i, allow_draft=True)
+
+    def test_retained_official_url_forms_accepted(self):
+        for url in ("https://ris.bka.gv.at/eli/bgbl/1967/267/P57a/NOR40279590",
+                    "https://www.ris.bka.gv.at/eli/bgbl/1967/267/P57a",
+                    "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer="
+                    "10011384&Artikel=&Paragraf=57a&Anlage=&Uebergangsrecht="):
+            i = self.with_kfg_url(url)
+            with self.subTest(url=url):
+                validate_config(self.d, i)
+                r = calculate_tco(self.vehicle(), self.t, self.d, i, allow_draft=True)
+                self.assertEqual(r["cost_provenance"]["inspection"], "MARKET_ESTIMATE")
+
+    def test_hostname_with_invalid_characters_is_not_a_source(self):
+        for url in ("https://www.oe amtc.at/fahrzeug/begutachtung/", "https://www.oe_amtc.at/x",
+                    "https://-oeamtc.at/x", "https://oeamtc..at/x", "https://[::1]/x"):
+            i = copy.deepcopy(self.i)
+            next(s for s in i["sources"] if s["id"] == "at-oeamtc-57a")["url"] = url
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                validate_config(self.d, i)
+            with self.subTest(url=url, via="calculate_tco"), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                calculate_tco(self.vehicle(), self.t, self.d, i, allow_draft=True)
+
+
+class Codex222FifthRoundTests(unittest.TestCase):
+    """Regressions for the Codex finding (and IPv4 note) at 0141d4b on #222."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t, cls.d, cls.i = load_country_config(ROOT)
+
+    def test_invalid_port_or_ip_literal_is_not_a_source(self):
+        v = EngineScheduleTests.vehicle(self, "bev", first="2026-07-14")
+        for url in ("https://www.oeamtc.at:443x/fahrzeug/begutachtung/",
+                    "https://www.oeamtc.at:65536/fahrzeug/begutachtung/",
+                    "https://www.oeamtc.at:0/fahrzeug/begutachtung/",
+                    "https://www.oeamtc.at:/fahrzeug/begutachtung/",
+                    "https://192.0.2.1/fahrzeug/begutachtung/"):
+            i = copy.deepcopy(self.i)
+            next(s for s in i["sources"] if s["id"] == "at-oeamtc-57a")["url"] = url
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                validate_config(self.d, i)
+            with self.subTest(url=url, via="calculate_tco"), self.assertRaisesRegex(ValueError, "Unknown provenance source"):
+                calculate_tco(v, self.t, self.d, i, allow_draft=True)
+
+    def test_explicit_valid_port_still_accepted(self):
+        i = copy.deepcopy(self.i)
+        next(s for s in i["sources"] if s["id"] == "at-oeamtc-57a")["url"] = "https://www.oeamtc.at:443/fahrzeug/begutachtung/"
+        validate_config(self.d, i)
+
+
+class EntryPointPlacementTests(unittest.TestCase):
+    """CodeRabbit (79897ab, minor): the __main__ guard must follow every test class,
+    otherwise `python tests/test_section_57a_schedule.py` silently skips the classes below it."""
+    def test_main_guard_is_last_top_level_statement(self):
+        import ast
+        tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+        last = tree.body[-1]
+        self.assertIsInstance(last, ast.If)
+        self.assertIn("__main__", ast.unparse(last.test))
+        self.assertFalse(any(isinstance(n, ast.ClassDef) for n in tree.body[tree.body.index(last):]))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,8 @@ Moved unchanged from ``scripts/tco_engine.py``; behaviour and refusal messages
 are identical. Rates live in ``country-packs/AT/taxes.yaml``.
 """
 from datetime import date
+import re
+from urllib.parse import parse_qs, urlsplit
 
 from engine import provenance as prov
 
@@ -40,8 +42,80 @@ INSPECTIONS_PROVENANCE_PATHS = (
 )
 
 
+#: KFG 1967 § 57a Abs. 3 Z 3 lit. a sublit. bb (M1): 3 years, then 2, then
+#: yearly. A STATUTORY ``rules.intervals_years`` must encode exactly this.
+SECTION_57A_M1_INTERVALS = (3, 2, 1)
+#: The only source a STATUTORY § 57a schedule may cite: the retained KFG text.
+SECTION_57A_SOURCE_ID = "at-kfg-57a"
+#: ...and it must point at the official RIS law text of KFG 1967 § 57a, either
+#: as the NormDokument query (Gesetzesnummer 10011384, Paragraf 57a) or as the
+#: ELI printed in the retained text (/eli/bgbl/1967/267/P57a[/NOR...]).
+SECTION_57A_SOURCE_HOST = "www.ris.bka.gv.at"
+SECTION_57A_SOURCE_HOSTS = frozenset({"www.ris.bka.gv.at", "ris.bka.gv.at"})
+KFG_GESETZESNUMMER = "10011384"
+_SECTION_57A_ELI = re.compile(r"/eli/bgbl/1967/267/P57a(?:/NOR\d+)?/?")
+#: DNS hostname: dot-separated LDH labels (letters, digits, inner hyphens).
+_HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+
+
+def _is_dns_hostname(host):
+    labels = host.split(".")
+    return (len(labels) >= 2 and all(_HOST_LABEL.fullmatch(label) for label in labels)
+            and not labels[-1].isdigit())  # an all-digit last label is an IPv4 literal, not DNS
+
+
+def _is_section_57a_ris_url(url):
+    """True only for an https RIS URL that identifies KFG 1967 § 57a itself."""
+    if not isinstance(url, str):
+        return False
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or parsed.hostname not in SECTION_57A_SOURCE_HOSTS:
+        return False
+    if parsed.port is not None or parsed.username is not None or parsed.fragment:
+        return False
+    if parsed.path == "/NormDokument.wxe":
+        q = parse_qs(parsed.query, keep_blank_values=True)
+        return (q.get("Gesetzesnummer") == [KFG_GESETZESNUMMER] and q.get("Paragraf") == ["57a"]
+                and q.get("Abfrage") == ["Bundesnormen"])
+    return not parsed.query and bool(_SECTION_57A_ELI.fullmatch(parsed.path))
+
+
+def _is_declared_source(src):
+    """A source needs an id, an http(s) url and an ISO ``retrieved`` date."""
+    if not isinstance(src, dict):
+        return False
+    sid, url, retrieved = src.get("id"), src.get("url"), src.get("retrieved")
+    if not (isinstance(sid, str) and sid.strip()):
+        return False
+    if not isinstance(url, str):
+        return False
+    parsed = urlsplit(url)
+    try:
+        host, port = parsed.hostname, parsed.port  # .port raises on '443x' / out of range
+    except ValueError:
+        return False
+    if port == 0 or parsed.netloc.endswith(":"):
+        return False
+    if parsed.scheme not in ("https", "http") or not host or not _is_dns_hostname(host):
+        return False
+    if not (isinstance(retrieved, str) and len(retrieved) == 10):
+        return False
+    try:
+        date.fromisoformat(retrieved)
+    except ValueError:
+        return False
+    return True
+
+
 def _source_ids(doc):
-    return [src.get("id") for src in doc.get("sources") or [] if isinstance(src, dict)]
+    """Ids of declared sources; stubs without an http(s) url and ISO date are not sources."""
+    return [src["id"] for src in doc.get("sources") or [] if _is_declared_source(src)]
+
+
+def _is_statutory_57a_m1(intervals):
+    head = list(SECTION_57A_M1_INTERVALS)
+    return (len(intervals) >= len(head) and intervals[:len(head)] == head
+            and all(n == 1 for n in intervals[len(head):]))
 
 
 def validate_config(d, i):
@@ -55,7 +129,8 @@ def validate_config(d, i):
         value = d
         for key in path.split("."):
             value = value.get(key) if isinstance(value, dict) else None
-        if not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0:
+        if (not isinstance(value, (int, float)) or isinstance(value, bool)
+                or not s.is_finite_number(value) or value < 0):
             raise ValueError(f"Invalid or missing Austria TCO config: {path}")
     for path in ("horizon_years_default", "annual_km_default", "tyres.replacement_interval_km"):
         value = d
@@ -65,9 +140,11 @@ def validate_config(d, i):
             raise ValueError(f"Austria TCO config must be greater than zero: {path}")
     if not float(d["horizon_years_default"]).is_integer():
         raise ValueError("Austria TCO config must be a whole number of years: horizon_years_default")
-    cost = (i.get("defaults") or {}).get("average_cost_eur")
-    if not isinstance(cost, (int, float)) or isinstance(cost, bool) or cost < 0:
-        raise ValueError("Invalid or missing Austria inspection config: defaults.average_cost_eur")
+    for key in ("average_cost_eur", "reinspection_cost_eur"):
+        cost = (i.get("defaults") or {}).get(key)
+        if (not isinstance(cost, (int, float)) or isinstance(cost, bool)
+                or not s.is_finite_number(cost) or cost < 0):
+            raise ValueError(f"Invalid or missing Austria inspection config: defaults.{key}")
     intervals = (i.get("rules") or {}).get("intervals_years")
     if (not isinstance(intervals, list) or not intervals
             or any(isinstance(n, bool) or not isinstance(n, int) or n <= 0 for n in intervals)):
@@ -76,6 +153,20 @@ def validate_config(d, i):
     prov.validate_entries(i, INSPECTIONS_PROVENANCE_PATHS, "Austria inspections", _source_ids(i))
     if prov.class_of(i, "rules.intervals_years") != prov.STATUTORY:
         raise ValueError("Austria § 57a intervals must be STATUTORY with a retained source")
+    if i["provenance"]["rules.intervals_years"].get("source_id") != SECTION_57A_SOURCE_ID:
+        raise ValueError(f"Austria § 57a intervals must cite the retained KFG source {SECTION_57A_SOURCE_ID!r}")
+    kfg = [src for src in i.get("sources") or [] if isinstance(src, dict) and src.get("id") == SECTION_57A_SOURCE_ID]
+    if len(kfg) != 1 or not _is_section_57a_ris_url(kfg[0].get("url")):
+        raise ValueError(f"Austria § 57a source {SECTION_57A_SOURCE_ID!r} must point at the RIS law text "
+                         f"of KFG 1967 § 57a ({SECTION_57A_SOURCE_HOST} NormDokument Gesetzesnummer="
+                         f"{KFG_GESETZESNUMMER}&Paragraf=57a, or ELI /eli/bgbl/1967/267/P57a)")
+    if not _is_statutory_57a_m1(intervals):
+        raise ValueError("Austria § 57a intervals contradict KFG § 57a Abs. 3 Z 3 (M1 requires [3, 2, 1, ...])")
+    for doc, paths, label in ((d, DEFAULTS_PROVENANCE_PATHS, "defaults"),
+                              (i, INSPECTIONS_PROVENANCE_PATHS[1:], "inspections")):
+        for path in paths:
+            if prov.class_of(doc, path) == prov.STATUTORY:
+                raise ValueError(f"Austria {label} cost {path} is a market or placeholder value and may not be STATUTORY")
 
 
 def section_57a_due_dates(first_registration, start, end, intervals_years):
