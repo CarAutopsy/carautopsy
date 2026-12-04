@@ -31,6 +31,27 @@ Audits are requested from the owner's agents on the runner VM (for example
 OpenCode and DeepSeek). Comment on the PR naming the agent and the scope; the
 result is posted back to the PR by that agent.
 
+## Review loop (owner decision D4, 2026-12-02, #200)
+
+This section makes the review loop leaner. It does not change any acceptance,
+evidence, independence, publication or merge gate, including those in
+`docs/protocols/sentinel-quality-assurance-v100.md`.
+
+- Ask for **one consolidated independent review per exact head**. Finish the
+  change and its checks first, then request the review once, with the scope.
+  Do not request a review for each intermediate commit.
+- When the head changes after a review, ask only for a review of the
+  **material change** (the delta and anything it affects). The reviewer issues
+  a new review bound to the new SHA. Approval is never carried forward
+  silently. A change with no material effect, such as a typo, still needs that
+  short exact-head confirmation before merge.
+- The author never approves their own PR, and the owner merges only on explicit
+  request. A real failure is never waived.
+- Live state lives in GitHub issues, PRs and the append-only handovers in
+  `.carautopsy/sessions/`. `docs/operations/CURRENT_STATE.md` and
+  `NEXT_ACTIONS.md` are retired historical snapshots: do not update them, and
+  do not create new status or consolidation documents in their place.
+
 ## Working copies (git worktrees)
 
 - Create worktrees only under `C:\Users\Architekt\Documents\GitHub\Projects\_worktrees\<repo>\<task>`

@@ -1,0 +1,31 @@
+# Default depreciation curves for engine/valuation/depreciation.py (v1).
+#
+# STATUS: ASSUMPTION. These parameters are NOT sourced from market data. They are
+# placeholders the owner approved as "transparent default curve, labelled as an
+# assumption" (decision D3, 2026-12-02), used only when the user supplies no
+# resale value. Every result computed from them is labelled
+# "DEFAULT CURVE ASSUMPTION — NOT VERIFIED" and carries confidence "low".
+# Replace with a licensed or published residual-value source before any
+# production publication; licensed data (e.g. Eurotax) is paid and needs its own
+# owner decision.
+#
+# Model: residual(years) = (1 - first_year_loss) * (1 - annual_loss) ** (years - 1)
+# Whole years only. No mileage, condition, trim or market adjustment in v1.
+schema_version: 1
+curve_set_id: default-assumption-v1
+status: ASSUMPTION
+verified: false
+source: null
+max_years: 15
+curves:
+  ice:  {first_year_loss: 0.20, annual_loss: 0.12}
+  hev:  {first_year_loss: 0.20, annual_loss: 0.11}
+  phev: {first_year_loss: 0.25, annual_loss: 0.12}
+  bev:  {first_year_loss: 0.30, annual_loss: 0.12}
+powertrain_map:
+  ice_petrol: ice
+  ice_diesel: ice
+  ice_other: ice
+  hev: hev
+  phev: phev
+  bev: bev

@@ -83,6 +83,8 @@ function isResult(value: unknown): value is Result {
     (value.first_registration_date === undefined || typeof value.first_registration_date === "string") &&
     (value.inspection_intervals_years === undefined || isPositiveIntegerArray(value.inspection_intervals_years)) &&
     (value.inspection_unit_cost_eur === undefined || isFiniteNumber(value.inspection_unit_cost_eur)) &&
+    (value.inspection_unit_cost_min_eur == null || isFiniteNumber(value.inspection_unit_cost_min_eur)) &&
+    (value.inspection_unit_cost_max_eur == null || isFiniteNumber(value.inspection_unit_cost_max_eur)) &&
     (value.cost_provenance === undefined || isStringRecord(value.cost_provenance)) &&
     (value.contains_unsourced === undefined || typeof value.contains_unsourced === "boolean")
   );

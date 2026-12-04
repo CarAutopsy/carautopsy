@@ -5,11 +5,16 @@ rates live in ``country-packs/DE/taxes.yaml``. The pack is a draft, so
 publication stays refused. Every unsupported case refuses; there is no
 zero-tax fallback.
 
-Supported: class M1 Pkw; petrol (spark ignition) and diesel (compression
-ignition) first registered from 2021-01-01; battery-electric (§ 9 Abs. 2) of any
-registration date up to 3,500 kg permissible total weight. Refused: hybrids
-(engine type not in the record), earlier ICE cohorts, fractional CO2 values,
-missing displacement, other classes.
+Supported: class M1 Pkw with a combustion engine (petrol: spark ignition;
+diesel: compression ignition; hybrids hev/phev whose record states the ignition
+type of the combustion engine) first registered from 2021-01-01 (§ 9 Abs. 1
+Nr. 2 lit. c) or from 2010-06-04 to 2020-12-31 (lit. b, NEDC before 2018-09-01
+and WLTP from then, § 18 Abs. 5), with the § 10b relief over a period; and
+battery-electric (§ 9 Abs. 2) of any registration date up to 3,500 kg
+permissible total weight. Refused: hybrids without an ignition type, first
+registration before 2009-07-01, the § 18 Abs. 11 election window (2009-07-01 to
+2010-06-03), a CO2 value of the wrong or an unstated measurement basis,
+fractional CO2 values, missing displacement, other classes.
 """
 import calendar
 from datetime import date, timedelta
@@ -33,6 +38,8 @@ INSPECTIONS_PROVENANCE_PATHS = (
     "rules.intervals_months", "defaults.average_cost_eur", "defaults.reinspection_cost_eur",
 )
 DISPLACEMENT_PATH = "extensions.engine_displacement_cm3"
+IGNITION_RATE_KEYS = {"spark": "rate_spark_ignition_eur", "compression": "rate_compression_ignition_eur"}
+ICE_IGNITION = {"ice_petrol": "spark", "ice_diesel": "compression"}
 
 
 def _required(mapping, path):
@@ -45,6 +52,87 @@ def _required_number(mapping, path):
 
 def _first_registration(v):
     return s.first_registration_date(v, _PREFIX)[1]
+
+
+def _optional(mapping, path):
+    value = mapping
+    for key in path.split("."):
+        if not isinstance(value, dict) or key not in value:
+            return None
+        value = value[key]
+    return value
+
+
+def _ignition(v, t, pt):
+    """Ignition type of a combustion-engined Pkw (§ 8 Nr. 1 lit. b)."""
+    if pt in ICE_IGNITION:
+        ignition = ICE_IGNITION[pt]
+        stated = _optional(v, "extensions.ignition_type")
+        if stated is not None and stated != ignition:
+            raise ValueError(f"{_PREFIX}: extensions.ignition_type {stated!r} contradicts powertrain {pt!r}")
+        return ignition
+    hybrids = _rules(t).get("hybrids") or {}
+    if pt not in (hybrids.get("powertrains") or []):
+        raise ValueError(f"{_PREFIX}: powertrain {pt!r} unsupported")
+    ignition = _required(v, hybrids["ignition_path"])
+    if ignition not in IGNITION_RATE_KEYS:
+        raise ValueError(f"{_PREFIX}: unsupported ignition type {ignition!r}")
+    return ignition
+
+
+def co2_for_basis(v, t, pt, basis):
+    """CO2 g/km on ``basis`` ("nedc" or "wltp"); never another basis.
+
+    The registration certificate value (field V.7) wins when present, but only
+    with an explicitly stated basis equal to the required one. Otherwise the
+    type-level value for the powertrain is used (weighted combined for phev).
+    """
+    rules = _rules(t)
+    cert = rules["certificate_co2"]
+    if _optional(v, cert["value_path"]) is not None:
+        stated = _optional(v, cert["basis_path"])
+        if stated not in ("nedc", "wltp"):
+            raise ValueError(f"{_PREFIX}: {cert['value_path']} has no unambiguous measurement basis ({stated!r})")
+        if stated != basis:
+            raise ValueError(f"{_PREFIX}: {cert['value_path']} is {stated}, but this cohort requires {basis}")
+        path = cert["value_path"]
+    else:
+        path = rules["co2_paths"][basis].get(pt)
+        if path is None:
+            raise ValueError(f"{_PREFIX}: no {basis} CO2 field for powertrain {pt!r}")
+    co2 = _required_number(v, path)
+    if co2 != int(co2):
+        # No rounding rule for fractional g/km was found in §§ 9 or 11; refuse.
+        raise ValueError(f"{_PREFIX}: fractional CO2 {co2} g/km has no retained rounding rule")
+    return co2
+
+
+def _displacement_tax(v, spec, ignition):
+    displacement = _required_number(v, DISPLACEMENT_PATH)
+    if displacement <= 0:
+        raise ValueError(f"{_PREFIX}: {DISPLACEMENT_PATH} must be positive")
+    units = math.ceil(displacement / spec["displacement_unit_cm3"])  # "oder einem Teil davon"
+    return units * float(spec[IGNITION_RATE_KEYS[ignition]])
+
+
+def _latest_from(entries, first, key):
+    """Value of the last entry whose ``registered_from`` is on or before ``first``."""
+    chosen = None
+    for entry in entries:
+        if date.fromisoformat(entry["registered_from"]) <= first:
+            chosen = entry[key]
+    return chosen
+
+
+def measurement_basis(t, first):
+    """CO2 measurement basis the statute applies to a first-registration date."""
+    if first >= date.fromisoformat(_rules(t)["pkw_from_2021"]["registered_from"]):
+        return "wltp"  # lit. c Satz 2: 715/2007 and 2017/1151
+    spec = _rules(t)["pkw_2009_to_2020"]
+    basis = _latest_from(spec["measurement_basis"], first, "basis")
+    if basis is None:
+        raise ValueError(f"{_PREFIX}: first registration {first} before 2009-07-01 is unsupported")
+    return basis
 
 
 def _require_m1(v):
@@ -95,33 +183,10 @@ def _floor_euro(amount):
     return float(math.floor(round(amount, 6)))
 
 
-def ice_annual_tax(v, t, exact=False):
-    """§ 9 Abs. 1 Nr. 2 lit. c: Pkw with piston engine, first registered from 2021-01-01.
-
-    Returns the Abs. 5 payable annual amount; ``exact=True`` returns the unrounded
-    Jahressteuer that § 11 Abs. 4 prorates.
-    """
-    _require_m1(v)
-    pt = _required(v, "identity.powertrain")
+def _lit_c_tax(v, t, ignition, co2):
+    """§ 9 Abs. 1 Nr. 2 lit. c amount (stepwise CO2 bands above 95 g/km), unrounded."""
     spec = _rules(t)["pkw_from_2021"]
-    first = _first_registration(v)
-    if first < date.fromisoformat(spec["registered_from"]):
-        raise ValueError(f"{_PREFIX}: first registration {first} before 2021-01-01 is unsupported")
-    if pt == "ice_petrol":
-        rate = float(spec["rate_spark_ignition_eur"])
-    elif pt == "ice_diesel":
-        rate = float(spec["rate_compression_ignition_eur"])
-    else:
-        raise ValueError(f"{_PREFIX}: powertrain {pt!r} unsupported (engine type not in the record)")
-    displacement = _required_number(v, DISPLACEMENT_PATH)
-    co2 = _required_number(v, "emissions.co2_wltp_gpkm")
-    if displacement <= 0:
-        raise ValueError(f"{_PREFIX}: {DISPLACEMENT_PATH} must be positive")
-    if co2 != int(co2):
-        # No rounding rule for fractional g/km was found in §§ 9 or 11; refuse.
-        raise ValueError(f"{_PREFIX}: fractional CO2 {co2} g/km has no retained rounding rule")
-    units = math.ceil(displacement / spec["displacement_unit_cm3"])  # "oder einem Teil davon"
-    tax = units * rate
+    tax = _displacement_tax(v, spec, ignition)
     lower = float(spec["co2_threshold_gkm"])  # charged only for grams "über 95"
     for band in spec["co2_bands"]:
         upper = band["up_to_gkm"]
@@ -131,7 +196,68 @@ def ice_annual_tax(v, t, exact=False):
         if upper is None or co2 <= upper:
             break
         lower = float(upper)
+    return tax
+
+
+def _lit_b_tax(v, t, ignition, co2, first):
+    """§ 9 Abs. 1 Nr. 2 lit. b amount (flat EUR 2 per gram above the cohort threshold), unrounded."""
+    spec = _rules(t)["pkw_2009_to_2020"]
+    threshold = float(_latest_from(spec["co2_thresholds"], first, "gkm"))
+    excess = max(0.0, co2 - threshold)
+    return _displacement_tax(v, spec, ignition) + excess * float(spec["co2_rate_eur_per_gkm"])
+
+
+def _combustion_cohort(t, first):
+    """``"lit_c"`` or ``"lit_b"`` for a first-registration date; refuses other dates."""
+    rules = _rules(t)
+    if first >= date.fromisoformat(rules["pkw_from_2021"]["registered_from"]):
+        return "lit_c"
+    spec = rules["pkw_2009_to_2020"]
+    if first < date.fromisoformat(spec["registered_from"]):
+        raise ValueError(f"{_PREFIX}: first registration {first} before 2009-07-01 is unsupported")
+    window = spec["holder_election_window"]
+    if date.fromisoformat(window["from"]) <= first <= date.fromisoformat(window["to"]):
+        raise ValueError(f"{_PREFIX}: first registration {first} is in the § 18 Abs. 11 window "
+                         f"({window['from']} to {window['to']}); the holder's old § 3b election is unknown")
+    return "lit_b"
+
+
+def ice_annual_tax(v, t, exact=False):
+    """§ 9 Abs. 1 Nr. 2 lit. b or c: Pkw with a piston engine (also hybrids), from 2010-06-04.
+
+    Returns the Abs. 5 payable annual amount; ``exact=True`` returns the unrounded
+    Jahressteuer that § 11 Abs. 4 prorates.
+    """
+    _require_m1(v)
+    pt = _required(v, "identity.powertrain")
+    first = _first_registration(v)
+    cohort = _combustion_cohort(t, first)
+    ignition = _ignition(v, t, pt)
+    co2 = co2_for_basis(v, t, pt, measurement_basis(t, first))
+    tax = _lit_c_tax(v, t, ignition, co2) if cohort == "lit_c" else _lit_b_tax(v, t, ignition, co2, first)
     return tax if exact else _floor_euro(tax)
+
+
+def low_emission_relief(v, t):
+    """``(annual_relief_eur, start, exclusive_end)`` under § 10b, or ``None``."""
+    spec = _rules(t)["low_emission_relief"]
+    pt = _required(v, "identity.powertrain")
+    if pt == "bev":
+        return None
+    first = _first_registration(v)
+    if not (date.fromisoformat(spec["registered_from"]) <= first <= date.fromisoformat(spec["registered_to"])):
+        return None
+    ignition = _ignition(v, t, pt)
+    co2 = co2_for_basis(v, t, pt, "wltp")  # § 10b Abs. 2: determined per lit. c Satz 2
+    if co2 > spec["max_co2_gkm"]:
+        return None
+    # Abs. 3: capped at the annual tax under lit. c (for CO2 <= 95 g/km that is the
+    # displacement part, equal to the lit. b amount for 2020 registrations).
+    cap = _floor_euro(_lit_c_tax(v, t, ignition, co2))
+    relief = min(float(spec["annual_relief_eur"]), cap)
+    latest = date.fromisoformat(spec["ends_at_latest"])
+    end = min(s.anniversary(first, int(spec["years"])), date(latest.year + 1, 1, 1))
+    return relief, first, end
 
 
 def electric_annual_tax(v, t, exact=False):
@@ -175,7 +301,7 @@ def _spans_leap_year(first, end):
 
 
 def tax_for_period(v, t, start, end):
-    """Motor tax payable over ``[start, end)``, excluding § 3d exemption days.
+    """Motor tax payable over ``[start, end)``, less § 3d exemption days and § 10b relief.
 
     The period is split into anniversary years (§ 11 Abs. 1: the tax is paid for one
     year). A fully taxed anniversary year costs the annual amount rounded down to whole
@@ -185,11 +311,13 @@ def tax_for_period(v, t, start, end):
     euros (Abs. 5). The end day is not counted (half-open interval, § 9 Abs. 5). Each
     span is rounded on its own, as a separate payment would be. Splitting a long
     horizon into anniversary-year payments is a modelling convention; the amount for
-    each span follows the statute.
+    each span follows the statute. The § 10b relief (annual amount, capped under Abs. 3)
+    reduces the Jahressteuer for the days it applies, so it is prorated and rounded
+    together with the tax of the same span.
     """
-    annual = annual_tax(v, t)
     exact = annual_tax(v, t, exact=True)
     exempt_until = exemption_end(v, t) if _required(v, "identity.powertrain") == "bev" else None
+    relief = low_emission_relief(v, t)
     total, year_start, k = 0.0, start, 0
     while year_start < end:
         k += 1
@@ -197,11 +325,16 @@ def tax_for_period(v, t, start, end):
         taxed_from = max(year_start, exempt_until) if exempt_until else year_start
         taxed_days = max(0, (year_end - taxed_from).days)
         if taxed_days:
+            relief_days = 0
+            if relief:
+                amount, relief_from, relief_to = relief
+                relief_days = max(0, (min(year_end, relief_to) - max(taxed_from, relief_from)).days)
             if taxed_from == s.anniversary(start, k - 1) and year_end == s.anniversary(start, k):
-                total += annual
+                days_in_year = (year_end - taxed_from).days  # a whole anniversary year: Abs. 1
             else:
                 days_in_year = 366 if _spans_leap_year(taxed_from, year_end) else 365
-                total += _floor_euro(exact * taxed_days / days_in_year)
+            net = exact * taxed_days - (relief[0] * relief_days if relief else 0.0)
+            total += _floor_euro(net / days_in_year)
         year_start = year_end
     return round(total, 2)
 
