@@ -1,0 +1,47 @@
+{
+ "addendum_id": "motor_atlas_mistral_b004_review_corrections_20261204",
+ "task": "MOTOR-ATLAS-MISTRAL-B004",
+ "created": "2026-12-04",
+ "review_round": "PR #238 independent Claude verdict CHANGES_REQUESTED at a81e96d5 remediation",
+ "base_dataset": "data/research/motor_atlas_mistral_b004_20261203.json",
+ "base_dataset_sha256": "a81e96d5e0694d3009fdc923fbe28597b31c7183b9d96674ad04a8ff95876d30",
+ "preserves_raw": true,
+ "policy": "Dieses Addendum veraendert die immutable Raw-Datei NICHT. Alle Korrekturen sind Overlay-Anweisungen; die Anwendung erfolgt in a11_mapping_v2 bzw. durch nachgelagerte Auswertung. Keine stille Korrektur von Herstellerevidenz.",
+ "corrections": [
+  {
+   "correction_id": "B004-CORR-01",
+   "title": "combustion_engine.power_ps auf null fuer DE-Hybrid-/PHEV-Records mit ausschliesslichem Systemleistungsausweis",
+   "review_point": "Claude verdict PR #238: Auf allen DE-Hybrid- und PHEV-Records entspricht powertrain.combustion_engine.power_ps der dokumentierten Systemleistung (DE-Fussnote 'Systemleistung'). Ein Verbraucher, der combustion_engine.power_* liest, erhaelt den Hybrid-Gesamtwert als ICE-Leistung. Die PHEV-Records widersprechen sich zudem selbst, wenn im Text nur die gemeinsame Ausweisung dokumentiert ist.",
+   "applies_to": [
+    "peugeot-208-de-hybrid-110-allure-plus",
+    "peugeot-208-de-hybrid-145-allure-plus",
+    "peugeot-2008-de-hybrid-110-style",
+    "peugeot-2008-de-hybrid-145-allure-plus",
+    "peugeot-3008-de-hybrid-145-style",
+    "peugeot-3008-de-plug-in-hybrid-225-allure-plus",
+    "peugeot-5008-de-hybrid-145-style",
+    "peugeot-5008-de-plug-in-hybrid-225-allure-plus"
+   ],
+   "overlay": {
+    "combustion_engine_power_overlay": {
+     "peugeot-208-de-hybrid-110-allure-plus": {"power_kW": null, "power_ps": null, "power_source_note": "DE-Dokument weist ausschliesslich Systemleistung 81 kW/110 PS aus (Fussnote Systemleistung); Verbrenneranteil nicht separat ausgewiesen -> null. Systemleistung bleibt unter powertrain.system_power_* erhalten."},
+     "peugeot-208-de-hybrid-145-allure-plus": {"power_kW": null, "power_ps": null, "power_source_note": "DE-Dokument weist ausschliesslich Systemleistung 107 kW/145 PS aus (Fussnote Systemleistung); Verbrenneranteil nicht separat ausgewiesen -> null. Systemleistung bleibt unter powertrain.system_power_* erhalten."},
+     "peugeot-2008-de-hybrid-110-style": {"power_kW": null, "power_ps": null, "power_source_note": "DE-Dokument weist ausschliesslich Systemleistung 81 kW/110 PS aus (Fussnote Systemleistung); Verbrenneranteil nicht separat ausgewiesen -> null. Systemleistung bleibt unter powertrain.system_power_* erhalten."},
+     "peugeot-2008-de-hybrid-145-allure-plus": {"power_kW": null, "power_ps": null, "power_source_note": "DE-Dokument weist ausschliesslich Systemleistung 107 kW/145 PS aus (Fussnote Systemleistung); Verbrenneranteil nicht separat ausgewiesen -> null. Systemleistung bleibt unter powertrain.system_power_* erhalten."},
+     "peugeot-3008-de-hybrid-145-style": {"power_kW": null, "power_ps": null, "power_source_note": "DE-Dokument weist ausschliesslich Systemleistung 107 kW/145 PS aus (Fussnote Systemleistung); Verbrenneranteil nicht separat ausgewiesen -> null. Systemleistung bleibt unter powertrain.system_power_* erhalten."},
+     "peugeot-3008-de-plug-in-hybrid-225-allure-plus": {"power_kW": null, "power_ps": null, "power_source_note": "DE-Dokument weist ausschliesslich Systemleistung 165 kW/225 PS aus (Fussnote Systemleistung); Verbrenner-/Elektromotor-Anteile nicht separat ausgewiesen -> null. Systemleistung bleibt unter powertrain.system_power_* erhalten."},
+     "peugeot-5008-de-hybrid-145-style": {"power_kW": null, "power_ps": null, "power_source_note": "DE-Dokument weist ausschliesslich Systemleistung 107 kW/145 PS aus (Fussnote Systemleistung); Verbrenneranteil nicht separat ausgewiesen -> null. Systemleistung bleibt unter powertrain.system_power_* erhalten."},
+     "peugeot-5008-de-plug-in-hybrid-225-allure-plus": {"power_kW": null, "power_ps": null, "power_source_note": "DE-Dokument weist ausschliesslich Systemleistung 165 kW/225 PS aus (Fussnote Systemleistung); Verbrenner-/Elektromotor-Anteile nicht separat ausgewiesen -> null. Systemleistung bleibt unter powertrain.system_power_* erhalten."}
+    }
+   },
+   "rationale": "Die dokumentierten 110/145/225 PS sind Systemleistung (DE-Preislisten-Fussnote 'Systemleistung'), keine Verbrennermotorleistung. Damit ignitionsparkonsumenter von combustion_engine.power_* nicht den Hybrid-Gesamtwert als ICE-Leistung lesen, werden die Componenten-Felder im Overlay auf null gesetzt; die dokumentierte Systemleistung bleibt unveraendert unter powertrain.system_power_kW/system_power_ps. Dieselbe Fehlerklasse wie die Hybrid-Leistungs-Findung auf PR #220. Identische Fehlerklasse wie B005/B008/B011/B012-Hybrid-Zuordnungen. A11 peak_power-Werte aendern sich NICHT: mapping v2 liest fuer MHEV mit nur Systemleistungsausweis die Systemleistung statt des Verbrennerfeldes."
+  }
+ ],
+ "self_check": {
+  "base_dataset_sha256": "a81e96d5e0694d3009fdc923fbe28597b31c7183b9d96674ad04a8ff95876d30",
+  "record_ids_referenced_resolve": true,
+  "unresolved_references": [],
+  "corrections_count": 1,
+  "records_corrected": 8
+ }
+}
