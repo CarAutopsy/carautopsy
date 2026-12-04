@@ -184,6 +184,7 @@ def calculate_tco(
     date, i.e. the new-car case. The ownership period is ``[start, start + years)``.
     """
     adapter = get_adapter(country)
+    adapter.validate_market_config(t, d, i)
     if t.get("status") == "draft" and not allow_draft:
         raise ValueError(f"{adapter.name} tax pack is draft; TCO publication is disabled pending legal verification")
     calc_v, observed_iso, scenario_iso = _with_scenario_registration_date(v, scenario_registration_date)
@@ -198,7 +199,7 @@ def calculate_tco(
     if isinstance(raw_years, bool) or not float(raw_years).is_integer() or raw_years <= 0:
         raise ValueError("Cannot calculate TCO: horizon_years_default must be a whole number of years")
     years, km = int(raw_years), d["annual_km_default"]
-    n = adapter.one_off_taxes(calc_v, t)
+    n, list_price_minor = adapter.purchase_costs(calc_v, t)
     monthly_tax = adapter.recurring_tax_monthly(calc_v, t)
     start = _parse_ownership_start(ownership_start) or adapter.first_registration(calc_v)
     period_end = anniversary(start, years)
@@ -247,12 +248,6 @@ def calculate_tco(
                          ("insurance", insurance), ("tyres", tyres), ("inspection", inspection), ("total", total)):
         if not math.isfinite(value):
             raise ValueError(f"Cannot calculate TCO: {label} cost is not finite")
-    if adapter.code == "AT":
-        offer = select_at_offer(calc_v)
-        list_price_minor = offer.get("list_price_minor") if offer else None
-    else:
-        offers = calc_v.get("offers") or []
-        list_price_minor = (offers[0].get("list_price_minor") or 0) if offers else None
     # Only an independently evidenced registration date implies an observed production year.
     production_year = int(observed_iso[:4]) if observed_iso else None
     effective_registration_date = observed_iso or scenario_iso
@@ -284,6 +279,9 @@ def calculate_tco(
         "inspection_unit_cost_eur": i["defaults"]["average_cost_eur"],
         "total_5y_eur": round(total, 2),
         "monthly_eur": round(total / (years * 12), 2),
+        "country_pack": adapter.pack_label(t.get("version", "unknown")),
+        "currency": adapter.currency,
+        "inputs": {"annual_km": km, "years": years},
         "data_confidence": (calc_v.get("provenance") or {}).get("confidence"),
         "cost_provenance": cost_provenance,
         "contains_unsourced": prov.UNSOURCED_DEFAULT in cost_provenance.values(),

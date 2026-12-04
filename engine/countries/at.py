@@ -206,9 +206,9 @@ def select_at_offer(v, *, required=False):
         and offer.get("country", offer.get("market")) == "AT"
         and offer.get("market", "AT") == "AT"
     ] if isinstance(offers, list) else []
-    if len(matches) != 1:
-        if required:
-            raise ValueError(f"{_PREFIX}: expected exactly one AT/EUR offer, found {len(matches)}")
+    if len(matches) > 1 or (required and not matches):
+        raise ValueError(f"{_PREFIX}: expected exactly one AT/EUR offer, found {len(matches)}")
+    if not matches:
         return None
     offer = matches[0]
     if offer.get("list_price_minor") is not None:
@@ -217,7 +217,10 @@ def select_at_offer(v, *, required=False):
 
 
 def nova_price_base(v):
-    offer = select_at_offer(v, required=True)
+    return _nova_price_base(select_at_offer(v, required=True))
+
+
+def _nova_price_base(offer):
     base = _required_number(offer, "purchase_price_excl_vat_eur", "AT/EUR offer purchase_price_excl_vat_eur")
     if base <= 0:
         raise ValueError("Cannot calculate NoVA: price and CO2 must be positive/non-negative")
@@ -226,10 +229,14 @@ def nova_price_base(v):
 
 def nova(v, t):
     """One-time M1 NoVA; price must be explicitly VAT-exclusive and NoVA-exclusive."""
+    return _nova_and_offer(v, t)[0]
+
+
+def _nova_and_offer(v, t):
     pt = _required(v, "identity.powertrain", "identity.powertrain")
     rules = t.get("nova", {})
     if pt in rules.get("exemptions", []):
-        return 0.0
+        return 0.0, None
     vehicle_class = _required(v, "identity.vehicle_class", "identity.vehicle_class")
     if vehicle_class != "M1":
         raise ValueError(f"NoVA calculation unsupported for vehicle class {vehicle_class}")
@@ -241,11 +248,13 @@ def nova(v, t):
         raise ValueError(f"NoVA rules unavailable for first-registration year {year}")
     co2_path = "emissions.co2_wltp_weighted_combined_gpkm" if pt == "phev" else "emissions.co2_wltp_gpkm"
     co2 = _required_number(v, co2_path, co2_path)
-    base = nova_price_base(v)
+    offer = select_at_offer(v, required=True)
+    base = _nova_price_base(offer)
     rate = s.round_half_up((co2 - float(schedule["co2_deduction_gkm"])) / float(schedule["divisor"]))
     rate = max(int(schedule.get("min_percentage", 0)), min(int(schedule["max_percentage"]), rate))
     malus = max(0.0, co2 - float(schedule["malus_threshold_gkm"])) * float(schedule["malus_eur_per_gkm"])
-    return round(max(0.0, base * rate / 100.0 + malus - float(schedule["fixed_deduction_eur"])), 2)
+    tax = round(max(0.0, base * rate / 100.0 + malus - float(schedule["fixed_deduction_eur"])), 2)
+    return tax, offer
 
 
 def motor_monthly(v, t):
@@ -308,6 +317,12 @@ class AustriaAdapter(CountryAdapter):
 
     def one_off_taxes(self, vehicle, taxes):
         return nova(vehicle, taxes)
+
+    def purchase_costs(self, vehicle, taxes):
+        tax, offer = _nova_and_offer(vehicle, taxes)
+        if offer is None:
+            offer = select_at_offer(vehicle)  # NoVA-exempt vehicles can lack an AT/EUR offer.
+        return tax, offer.get("list_price_minor") if offer is not None else None
 
     def recurring_tax_monthly(self, vehicle, taxes):
         return motor_monthly(vehicle, taxes)
