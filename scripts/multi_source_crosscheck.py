@@ -170,21 +170,37 @@ def parse_delimited_or_json(text: str, suffix: str) -> list[dict[str, Any]]:
     return rows
 
 
+def _normalize_numeric_text(text: str) -> str:
+    normalized = re.sub(r"[\s\u00a0]", "", text)
+    # A grouped thousands number such as "1,650" or "1.650" is 1650, not 1.65.
+    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", normalized):
+        return normalized.replace(",", "").replace(".", "")
+    if "," in normalized and "." in normalized:
+        # The rightmost separator is the decimal separator; the other is grouping.
+        if normalized.rfind(",") > normalized.rfind("."):
+            return normalized.replace(".", "").replace(",", ".")
+        return normalized.replace(",", "")
+    if "," in normalized:
+        return normalized.replace(",", ".")
+    return normalized
+
+
 def parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool = True) -> float | None:
     if raw is None or isinstance(raw, bool):
         return None
     text = normalize_text(raw)
     if text.lower() in NULL_TOKENS:
         return None
-    normalized = text.replace(" ", "")
-    if "," in normalized and "." not in normalized:
-        normalized = normalized.replace(",", ".")
+    normalized = _normalize_numeric_text(text)
     try:
         value = float(normalized)
     except ValueError as exc:
         raise OfflineAdapterError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
         raise OfflineAdapterError(f"Invalid range or non-finite value for field '{field_name}'")
+    if field_name.startswith("mass") or field_name in ("mass_in_running_order_kg", "mass_in_running_order_max_kg"):
+        if value != 0.0 and not (100.0 <= value <= 10000.0):
+            raise OfflineAdapterError(f"Implausible M1 mass value for field '{field_name}'")
     return round(value, 3)
 
 
@@ -250,7 +266,10 @@ def _power_kw(record: dict[str, Any]) -> float | None:
     pw = perf.get("power_w") or perf.get("combustion_engine_power_w")
     if pw is None:
         return None
-    val = float(pw)
+    try:
+        val = float(pw)
+    except (TypeError, ValueError):
+        return None
     if not math.isfinite(val) or val < 0:
         return None
     return round(val / 1000.0, 2)

@@ -58,9 +58,14 @@ def _map_ademe_powertrain(raw: Any) -> str:
     token = normalize_text(raw).lower()
     if token in _FUEL_MAP:
         return _FUEL_MAP[token]
-    if "rechargeable" in token or "phev" in token:
+    if "rechargeable" in token or "phev" in token or "plug-in" in token:
         return "phev"
-    if "electr" in token or "électr" in token:
+    has_electric = "electr" in token or "électr" in token
+    has_combustion = any(k in token for k in ("gazole", "diesel", "essence", "petrol"))
+    # "Gazole/Electrique" and "Essence/Electrique" are hybrids, not pure BEVs.
+    if has_electric and has_combustion:
+        return "hev"
+    if has_electric:
         return "bev"
     if "gazole" in token or "diesel" in token:
         return "ice_diesel"
