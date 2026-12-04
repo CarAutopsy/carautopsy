@@ -83,7 +83,7 @@ class AstraValidationError(ValueError):
 
 
 def _normalize_text(value: Any) -> str:
-    return re.sub(r"\s+", " ", str(value or "").strip())
+    return re.sub(r"\s+", " ", str(value if value is not None else "").strip())
 
 
 def _slug(value: str) -> str:
@@ -109,14 +109,17 @@ def _normalize_numeric_text(text: str) -> str:
 def _parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool) -> float | None:
     if raw is None or isinstance(raw, bool):
         return None
-    text = _normalize_text(raw)
-    if text.lower() in _NULL_TOKENS:
-        return None
-    normalized = _normalize_numeric_text(text)
-    try:
-        value = float(normalized)
-    except ValueError as exc:
-        raise AstraValidationError(f"Invalid numeric value for field '{field_name}'") from exc
+    if isinstance(raw, (int, float)):
+        value = float(raw)
+    else:
+        text = _normalize_text(raw)
+        if text.lower() in _NULL_TOKENS:
+            return None
+        normalized = _normalize_numeric_text(text)
+        try:
+            value = float(normalized)
+        except ValueError as exc:
+            raise AstraValidationError(f"Invalid numeric value for field '{field_name}'") from exc
     if not math.isfinite(value) or value < 0.0 or (not allow_zero and value == 0.0):
         raise AstraValidationError(f"Invalid range or non-finite value for field '{field_name}'")
     if (field_name.endswith("_kg") and "gewicht" in field_name) or field_name.startswith("mass"):
@@ -126,10 +129,14 @@ def _parse_optional_float(raw: Any, field_name: str, *, allow_zero: bool) -> flo
 
 
 def _pick_unique(row: dict[str, Any], aliases: tuple[str, ...], field_name: str) -> Any:
-    lowered = {str(k).strip().lower(): v for k, v in row.items()}
+    wanted = {alias.strip().lower() for alias in aliases}
     found: list[Any] = []
-    for alias in aliases:
-        val = lowered.get(alias.lower())
+    # Match every raw key case- and whitespace-insensitively so that a JSON
+    # object containing both "marke" and "MARKE" is a conflict, not a silent
+    # last-key-wins overwrite.
+    for key, val in row.items():
+        if str(key).strip().lower() not in wanted:
+            continue
         if val is not None and _normalize_text(val) != "":
             found.append(val)
     if len(found) > 1:
@@ -442,9 +449,10 @@ def parse_astra_targa_file(
             verified_binding=verified_binding,
         )
         code = rec["identity"]["type_approval_code"]
-        if code in seen_codes or rec["variant_id"] in seen_ids:
+        code_key = code.upper()
+        if code_key in seen_codes or rec["variant_id"] in seen_ids:
             raise AstraValidationError("Duplicate type_approval_code or variant_id in ASTRA input")
-        seen_codes.add(code)
+        seen_codes.add(code_key)
         seen_ids.add(rec["variant_id"])
         records.append(rec)
 

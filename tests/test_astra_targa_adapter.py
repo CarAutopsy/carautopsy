@@ -286,6 +286,95 @@ class AstraTargaAdapterTests(unittest.TestCase):
         self.assertEqual(enriched["dimensions"]["mass_in_running_order_kg"], 1499.0)
         self.assertEqual(enriched["extensions"]["astra_ch_weights"]["ch_leergewicht_kg"], 1499.0)
 
+    def test_native_json_numbers_are_not_regrouped(self) -> None:
+        rec = adapter.normalize_astra_row(
+            {
+                "type_approval_code": "1NUM01",
+                "marke": "VW",
+                "typ": "Golf",
+                "treibstoff": "Benzin",
+                "leistung_kw": 110.125,
+                "co2_wltp_g_km": 118.125,
+                "leergewicht_kg": 1650,
+                "gesamtgewicht_kg": 2100,
+            },
+            payload_sha256="num",
+        )
+        self.assertEqual(rec["performance"]["power_w"], 110125)
+        self.assertEqual(rec["emissions"]["co2_wltp_gpkm"], 118.125)
+        self.assertEqual(rec["extensions"]["astra_ch_weights"]["ch_leergewicht_kg"], 1650.0)
+        # A native decimal mass is a mass, never a grouped-thousands example.
+        with self.assertRaises(adapter.AstraValidationError):
+            adapter.normalize_astra_row(
+                {
+                    "type_approval_code": "1NUM02",
+                    "marke": "VW",
+                    "typ": "Golf",
+                    "treibstoff": "Benzin",
+                    "leistung_kw": 110,
+                    "leergewicht_kg": 1.651,
+                },
+                payload_sha256="num",
+            )
+
+    def test_native_zero_co2_is_retained(self) -> None:
+        self.assertEqual(adapter._parse_optional_float(0, "co2_wltp_gpkm", allow_zero=True), 0.0)
+        rec = adapter.normalize_astra_row(
+            {
+                "type_approval_code": "1BEV0",
+                "marke": "VW",
+                "typ": "ID.3",
+                "treibstoff": "Elektro",
+                "leistung_kw": 150,
+                "co2_wltp_g_km": 0,
+            },
+            payload_sha256="zero",
+        )
+        self.assertEqual(rec["emissions"]["co2_wltp_gpkm"], 0.0)
+
+        eea = {
+            "variant_id": "eea-zero-co2",
+            "market": "AT",
+            "identity": {
+                "make": "VW",
+                "model": "ID.3",
+                "generation": None,
+                "variant_name": None,
+                "model_year_from": None,
+                "powertrain": "bev",
+                "type_approval_code": "1BEV0",
+            },
+            "dimensions": {"mass_in_running_order_kg": None},
+            "performance": {"power_w": 150000},
+            "emissions": {"co2_wltp_gpkm": 0.0},
+            "provenance": {"confidence": "low", "sources": [{"source_id": "eea"}]},
+        }
+        result = adapter.enrich_eea_candidates_with_astra([eea], [rec])
+        self.assertEqual(result["stats"]["matched"], 1)
+
+    def test_case_variant_json_keys_and_duplicate_codes_are_refused(self) -> None:
+        with self.assertRaises(adapter.AstraValidationError):
+            adapter.normalize_astra_row(
+                {
+                    "type_approval_code": "1AB",
+                    "marke": "VW",
+                    "MARKE": "BMW",
+                    "typ": "Golf",
+                    "treibstoff": "Benzin",
+                },
+                payload_sha256="case",
+            )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "case_duplicate.csv"
+            path.write_text(
+                "type_approval_code;marke;typ;treibstoff;leistung_kw\n"
+                "1AB;VW;Golf;Benzin;110\n"
+                "1ab;VW;Polo;Benzin;110\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(adapter.AstraValidationError):
+                adapter.parse_astra_targa_file(path)
+
 
 if __name__ == "__main__":
     unittest.main()
