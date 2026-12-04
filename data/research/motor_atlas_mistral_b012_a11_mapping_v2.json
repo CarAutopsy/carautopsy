@@ -1,0 +1,88 @@
+{
+  "task": "MOTOR-ATLAS-MISTRAL-B012",
+  "mapping_version": "2.0.0 (supersedes 1.0.0)",
+  "generated_at": "2026-12-04",
+  "source_dataset": {
+    "file": "motor_atlas_mistral_b012_20261204.json",
+    "records": 42
+  },
+  "target_schema": "automotive_research_intake (A11)",
+  "intake_gates_observed": {
+    "MAX_INPUT_BYTES": 262144,
+    "MAX_RECORDS": 100,
+    "MAX_TEXT_LENGTH": 256,
+    "note": "Grenzen unveraendert; Datensatz als nicht-RECORD_SCHEMA-validierte Rohforschungsdatei abgelegt."
+  },
+  "licence_gate": {
+    "status": "BLOCKED_FOR_CATALOGUE",
+    "reason": "SEAT/CUPRA-Preislisten (SEAT S.A. / CUPRA SEAT Deutschland GmbH / Porsche Austria GmbH & Co OG) urheberrechtlich geschuetzt, keine A11-Enum-Passung; keine Lizenz erfunden (B012-BLOCK-03)."
+  },
+  "field_mapping": {
+    "verification_note_full": "VNOTE pro Record; Status UNVERIFIED / RESEARCH_ONLY.",
+    "granularity": "Ein Record je Markt/Modell/Antrieb; Ausstattungslinien als pricing.price_points[]; identity.trim=null; model_year=null ('Stand'-Marker ist kein Modelljahr).",
+    "identity": "identity.make in {SEAT, CUPRA} (ASCII; offiziell 'CUPRA SEAT Deutschland GmbH' bzw. Importeur 'Porsche Austria GmbH & Co OG'); market in {AT, DE}; vehicle_class=passenger; seats=null.",
+    "powertrain": "'KW/PS' wortgetreu; hybrid_system_type: eTSI->MHEV (B012-C05), e-HYBRID->PHEV (B012-C04), TSI/TDI/MPI->ICE, BEV. Systemleistung nur bei BEV = dokumentierte Motorleistung (UN-GTR.21: Tavascan 18 s/SoC>88 %, Born 30 s/SoC>85 %); sonst null; keine Addition. PHEV: die dokumentierten 150/200 kW (204/272 PS) sind ungesplittete Antriebsleistung (B012-C04) und werden auf kein Komponentenfeld abgebildet: combustion_engine.power_* per B012-CORR-01 null; system_power bleibt null; keine Zuordnung ohne Quell-Evidenz. '4Drive'->AWD; PSM als Elektromotor-Typ (Born). Drehmoment je Aggregatspalte (ICE: combustion_engine.torque_Nm; BEV: electric_motor.torque_Nm); rpm-Bereiche als Strings.",
+    "mass_measurements": "Originalterminologie erhalten: AT Ibiza 'Fahrbereites Eigengewicht' (B012-C03, nicht mit DE-Leergewicht verschmolzen); DE 'Leergewicht mit 90 % Tankfuellung und Fahrer (75 kg)'. Zuladungs-Basis: DE-Zuladung = zGM minus Leergewicht OHNE Fahrer (Leergewicht minus 75 kg; B012-C09/B012-CORR-04, 13/13 skriptgeprueft); nie gegen das fahrerbeinhaltende Leergewicht pruefen; keine Masswerte zwischen AT/DE uebertragen. Zahlen als Strings in measurement_note (Bereiche/Einzelwerte); Zahlenfelder null; fp_section UNKNOWN. Formentor/Tavascan/Born/TDI/eTSI/e-HYBRID ohne Massen (B012-BLOCK-04/05).",
+    "wltp": "Verbrauch/CO2/Klassen als dokumentierte Bereiche (deutsche Dezimalnotation); PHEV gewichtet/entladen getrennt in cons/co2/cls-Notation; BEV Verbrauch in kWh-Bereich; Born-innerorts-'799-695' wortgetreu im wltp_note (B012-C06).",
+    "pricing": "AT (Ibiza): ab-Richtpreis, is_starting_price=true, is_exact_price=false, precision=starting_price_richtpreis, MwSt.+NoVA+Porsche-Bank-Boni (gueltig bis 30.06.2026) im vat_status/promotional. DE SEAT: UPE inkl. 19 % MwSt., zzgl. Ueberfuehrungskosten; DE CUPRA-BEV: Bruttopreis inkl. 19 % MwSt., zzgl. Ueberfuehrungs- und Zulassungskosten; price_points is_exact_price=true (Variante+Linie).",
+    "production_status": "listing_status (DE/AT-Angebot, Stand-Marker, Tavascan-Bestellstatus B012-C07) getrennt von verified_production_status=null.",
+    "duplicate_check": "dup_key '<market>|<make>|<model>||<powertrain_name>'."
+  },
+  "conflicts_mapping": {
+    "OPEN_conflicts": [
+      "B012-C01",
+      "B012-C02",
+      "B012-C03",
+      "B012-C04",
+      "B012-C05",
+      "B012-C06",
+      "B012-C07",
+      "B012-C08",
+      "B012-C09"
+    ],
+    "collisions": [
+      "B012-COLL-01",
+      "B012-COLL-02",
+      "B012-COLL-03",
+      "B012-COLL-04",
+      "B012-COLL-05",
+      "B012-COLL-06",
+      "B012-COLL-07"
+    ],
+    "blockers": [
+      "B012-BLOCK-01",
+      "B012-BLOCK-02",
+      "B012-BLOCK-03",
+      "B012-BLOCK-04",
+      "B012-BLOCK-05",
+      "B012-BLOCK-06",
+      "B012-BLOCK-07",
+      "B012-BLOCK-08"
+    ],
+    "integrity": "PASS (Referenzen beidseitig skriptgeprueft); COLL-05/06/07 und B012-C09 neu per B012-CORR-03/04 (Overlay-Addendum)"
+  },
+  "validation_results": {
+    "self_checks": "PASS (42 Records; unique IDs/dup_keys; Konflikt-/Kollisionsreferenzen; Status/vehicle_class/Market/Make; Source-Subset; Preis-Semantik je Markt; BEV-Systemleistung+Batterie konsistent; Formentor ohne Massen)",
+    "unit_tests": "python3 -m unittest tests.test_automotive_research_intake (Ergebnis im Receipt)",
+    "dataset_bytes_below_intake_limit": null,
+    "summary_recount": "PHEV-Batterie/Laden 4/4 (statt 6/6; B012-CORR-02); BEV 6/6 unveraendert",
+    "collision_completeness": "Ibiza-AT/DE: 4/4 Paare gelistet (COLL-01, COLL-05, COLL-06, COLL-07; B012-CORR-03)"
+  },
+  "downstream_blockers": [
+    "A11-Lizenzgate: BLOCKED_FOR_CATALOGUE (B012-BLOCK-03)",
+    "Rohforschungsdatei ist kein RECORD_SCHEMA-Input; keine Aufnahme in Produktion",
+    "AT-Abdeckung nur Ibiza (CUPRA-AT-Preislisten JS-geblockt, B012-BLOCK-01; seat.at-Beschränkung B012-BLOCK-02)",
+    "Formentor/Leon-TDI/eTSI/e-HYBRID-Techniktabellen und Ateca/Terramar fehlen (B012-BLOCK-04/05/08)"
+  ],
+  "correction_addendum": {
+    "file": "data/research/motor_atlas_mistral_b012_review_corrections_20261204.json",
+    "addendum_version": "1.0.0",
+    "corrections": [
+      "B012-CORR-01",
+      "B012-CORR-02",
+      "B012-CORR-03",
+      "B012-CORR-04"
+    ],
+    "note": "Overlay-Addendum zum gpt-6-luna-Verdict (PR #257, CHANGES_REQUESTED at eb23ee37). Roheartefakte unveraendert; Overlay ist massgeblich."
+  }
+}

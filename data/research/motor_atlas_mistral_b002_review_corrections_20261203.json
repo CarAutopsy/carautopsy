@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "task": "MOTOR-ATLAS-MISTRAL-B002",
+  "category": "research_review_corrections",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "title": "B002 review corrections addendum (GPT review on PR #236, head a81202b)",
+  "reviewed_artifact": {
+    "file": "data/research/motor_atlas_mistral_b002_20261203.json",
+    "review_head_sha": "a81202b7e7a6e32c717c3a3272a58fe81979069d",
+    "review_blob_sha": "3d686bb0edc16f811431db6fd365d2aa020080d0",
+    "raw_file_policy": "IMMUTABLE - original research file unchanged by this addendum; all corrections documented here."
+  },
+  "retrieved_at": "2026-12-03",
+  "all_records_remain": "UNVERIFIED",
+  "corrections": [
+    {
+      "correction_id": "B002-C01",
+      "record_ids": [
+        "sandero-stepway-de-extreme-tce-110",
+        "sandero-stepway-de-essential-tce-110",
+        "sandero-stepway-de-expression-eco-g-120"
+      ],
+      "topic": "retraction of incorrect B001-C06 resolution claim",
+      "review_point": "GPT review on PR #236: the claimed B001-C06 resolution is incorrect; DE Sandero Stepway Extreme TCe 110 at 17.490 EUR is a different powertrain than the B001 Hybrid 155 Extreme record, whose original price remains null.",
+      "finding": "Mapping v1 intake_policy_note claimed 'B001-C06 resolution via DE Sandero Stepway Extreme TCe 110 = 17.490 EUR'. This claim is retracted. 17.490 EUR is the price of the TCe 110 petrol powertrain (DE price grid: TCe 110 Essential 15.290 / Expression 16.290 / Extreme 17.490). B001-C06 concerns the Hybrid 155 Extreme configuration in the DE market. The DE price grid directly documents Hybrid 155 only for Essential 20.790 and Expression 21.990; the Extreme column value for Hybrid 155 is not extractable from the document extraction, so the B001 record sandero-stepway-de-hybrid-155-extreme keeps price null and C06 remains OPEN.",
+      "action": "CLAIM_RETRACTED; no value change in any raw file; correction documented here and superseded mapping note removed in a11_mapping_v2.",
+      "classification_change": "intake_policy_note of mapping v1 reclassified from asserted resolution to retracted incorrect claim; B001-C06 status remains OPEN.",
+      "evidence": {
+        "source_id": "DE-SANDERO-PL",
+        "url": "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/sandero-stepway/Dacia_Sandero_Stepway_II_Preisliste.pdf.asset.pdf/715aa8b8e3.pdf",
+        "section": "Preistabelle (Seite 1) und Technische Daten (Spalte Hybrid 155)",
+        "document_date": "2026-11-02",
+        "retrieved_at": "2026-12-03"
+      },
+      "caveats": [
+        "C06 may only be closed by a directly documented Hybrid 155 Extreme DE price bound to the exact powertrain, market and document.",
+        "The B001 raw file and the B002 raw file are both untouched by this retraction."
+      ]
+    },
+    {
+      "correction_id": "B002-C02",
+      "record_ids": [
+        "spring-at-expression-electric-80",
+        "spring-at-journey-electric-80",
+        "sandero-at-essential-tce-100",
+        "sandero-stepway-at-expression-tce-110",
+        "sandero-stepway-at-extreme-tce-110",
+        "sandero-stepway-at-expression-hybrid-155",
+        "clio-at-evolution-tce-115",
+        "clio-at-techno-full-hybrid-160",
+        "clio-at-esprit-alpine-full-hybrid-160",
+        "captur-at-evolution-tce-115",
+        "captur-at-techno-mild-hybrid-140-edc",
+        "symbioz-at-evolution-mild-hybrid-140",
+        "symbioz-at-evolution-full-hybrid-160",
+        "spring-de-expression-electric-80",
+        "spring-de-journey-electric-80",
+        "sandero-stepway-de-essential-tce-110",
+        "sandero-stepway-de-extreme-tce-110",
+        "sandero-stepway-de-expression-eco-g-120",
+        "clio-de-evolution-tce-115",
+        "clio-de-evolution-full-hybrid-160",
+        "captur-de-evolution-tce-115",
+        "captur-de-evolution-mild-hybrid-140-edc",
+        "captur-de-evolution-full-hybrid-160",
+        "symbioz-de-evolution-mild-hybrid-140",
+        "symbioz-de-evolution-mild-hybrid-140-edc"
+      ],
+      "topic": "external reference correction (Kimi comparison)",
+      "review_point": "GPT review on PR #236 and B003 instruction: the Kimi reference is FareGraph/nexus issue #74, not CarAutopsy #74; no cross-repo transfer is authorized.",
+      "finding": "The verification_notes of all 25 B002 records reference the prior Kimi comparison as 'CarAutopsy #74'. The correct reference is FareGraph/nexus issue #74. The raw file is immutable, so the raw text stays byte-identical and the correction is documented here and in a11_mapping_v2. No restricted material was accessed or transferred. GPT separately flagged AT Sandero Essential TCe 100 at 13.490 EUR as a likely same candidate; its provenance remains separate pending an authorized identity-only verification.",
+      "action": "REFERENCE_CORRECTION_DOCUMENTED; no raw file change.",
+      "classification_change": "provenance.reference reclassified from incorrect cross-repo pointer (CarAutopsy #74) to FareGraph/nexus issue #74.",
+      "evidence": {
+        "source_id": "OPERATION-INSTRUCTION-B003",
+        "url": null,
+        "section": "PRIORITY 1 - REPAIR instruction of 2026-12-03 and GPT PR #236 review comment 2026-12-03T16:44:47Z",
+        "document_date": "2026-12-03",
+        "retrieved_at": "2026-12-03"
+      },
+      "caveats": [
+        "No access to or transfer of restricted FareGraph/nexus material was performed; only the pointer text is corrected.",
+        "Identity overlap between B001/B002 records and the Kimi candidate remains unverified."
+      ]
+    },
+    {
+      "correction_id": "B002-C03",
+      "record_ids": [
+        "spring-at-expression-electric-80",
+        "spring-de-expression-electric-80",
+        "spring-at-journey-electric-80",
+        "spring-de-journey-electric-80",
+        "clio-at-evolution-tce-115",
+        "clio-de-evolution-tce-115",
+        "captur-at-evolution-tce-115",
+        "captur-de-evolution-tce-115",
+        "symbioz-at-evolution-mild-hybrid-140",
+        "symbioz-de-evolution-mild-hybrid-140"
+      ],
+      "topic": "A11 market-independent identity collisions reported as linked market observations",
+      "review_point": "GPT review on PR #236: same trim+powertrain pairs across AT and DE (Spring Expression/Journey Electric 80, Clio Evolution TCe 115, Captur Evolution TCe 115, Symbioz Evolution Mild Hybrid 140) still share a market-free A11 identity after variant synthesis; collisions must be preserved and reported, not eliminated by manufacturing identity differences.",
+      "finding": "Variant synthesis (trim + powertrain) removes within-market collisions but cannot separate the same trim+powertrain observed in two markets, because the A11 dedup key make|model|generation|variant|model_year contains neither market nor powertrain. Exactly 5 such collision groups exist among the 25 records (see collision_report in a11_mapping_v2). These pairs are genuine linked market observations of the same technical identity with independent per-market prices, documents and provenance. No identity difference is invented and no uniqueness claim is made.",
+      "action": "MAPPING_V2_LINKED_OBSERVATIONS; mapping v2 replaces the v1 'no two records collide' claim with an explicit collision_report and linked-observation semantics.",
+      "classification_change": "duplicate_check_mapping reclassified from collision-free promise to linked market observations with explicit collision report.",
+      "evidence": {
+        "source_id": "B002-DATASET",
+        "url": null,
+        "section": "identity + powertrain of the 10 affected records; scripts/catalog_quality.py normalize_identity key",
+        "document_date": "2026-12-03",
+        "retrieved_at": "2026-12-03"
+      },
+      "caveats": [
+        "The 5 groups must not be merged, deduplicated or cross-market-converted without owner decision.",
+        "Prices of linked observations differ by market by design (AT vs DE list prices); this is a documented difference, not a conflict error."
+      ]
+    },
+    {
+      "correction_id": "B002-C04",
+      "record_ids": [
+        "sandero-at-essential-tce-100",
+        "sandero-stepway-at-expression-tce-110",
+        "sandero-stepway-at-extreme-tce-110",
+        "clio-at-evolution-tce-115",
+        "captur-at-evolution-tce-115",
+        "sandero-stepway-de-essential-tce-110",
+        "sandero-stepway-de-extreme-tce-110",
+        "sandero-stepway-de-expression-eco-g-120",
+        "clio-de-evolution-tce-115",
+        "captur-de-evolution-tce-115"
+      ],
+      "topic": "conditional peak-power mapping for ICE records",
+      "review_point": "GPT review on PR #236: the v1 peak-power mapping only reads powertrain.system_power_kW, which is null for ICE records, so ICE peak power would drop to null; conditional documented ICE/BEV/HEV semantics are required, never a sum.",
+      "finding": "10 B002 records are pure ICE (system_power_kW null, combustion_engine.power_kW directly documented: TCe 100 74 kW, TCe 110 81 kW, Eco-G 120 90 kW, TCe 115 84 kW). For these, A11 specifications.peak_power maps from the directly documented combustion power. BEV records (Spring Electric 80) map from the directly documented motor peak power (60 kW); the DE 30-minute continuous rating 35 kW (48 PS) is NOT peak power. HEV/MHEV records map only from directly documented combined system output (116 kW Full Hybrid, 103 kW Mild Hybrid 140) and are never recomputed as component sums. B002 contains no PHEV. Records without a directly documented eligible value map to null.",
+      "action": "MAPPING_V2_CONDITIONAL_PEAK_MAPPING; no raw value change.",
+      "classification_change": "field_mapping peak_power entry reclassified from system_power_kW-only to conditional ICE/BEV/HEV semantics with null fallback.",
+      "evidence": {
+        "source_id": "B002-DATASET",
+        "url": null,
+        "section": "powertrain.combustion_engine.power_kW / powertrain.electric_motor.power_kW / powertrain.system_power_kW of the 25 records",
+        "document_date": "2026-12-03",
+        "retrieved_at": "2026-12-03"
+      },
+      "caveats": [
+        "No combustion + electric addition is performed anywhere in the mapping.",
+        "HEV records where the manufacturer documents only component outputs would map to null; in B002 all HEV/MHEV system outputs are directly documented."
+      ]
+    },
+    {
+      "correction_id": "B002-C05",
+      "record_ids": [
+        "spring-at-expression-electric-80",
+        "spring-at-journey-electric-80"
+      ],
+      "topic": "definition-ambiguous curb mass maps to null in A11",
+      "review_point": "GPT review on PR #236: ambiguous mass definitions must map to null; A11 has no mass-definition field.",
+      "finding": "The two AT Spring records carry curb weight 1.287 kg under the definition 'Leergewicht fahrbereit ohne Optionen' with no EU norm reference in the AT Spring document. Because A11 specifications.curb_mass cannot carry the definition, this definition-ambiguous value maps to null in any A11-shaped view. Other AT records (nach 2007/46/EG inkl. Fahrer) and DE records (RL 92/21/EWG, Sandero-Liste zusaetzlich Tank 90%) carry explicit norm definitions and keep their numeric values; DE renault.de-page records have no mass data at all and map to null. All definitions remain in the immutable raw file.",
+      "action": "MAPPING_V2_MASS_NULL_RULE; no raw value change.",
+      "classification_change": "field_mapping curb_mass entry extended with the definition-ambiguous-to-null rule.",
+      "evidence": {
+        "source_id": "AT-SPRING-PL",
+        "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+        "section": "Gewichte (Fussnote ohne EU-Normreferenz)",
+        "document_date": "2026-11-26",
+        "retrieved_at": "2026-12-03"
+      },
+      "caveats": [
+        "The AT Spring AT-vs-DE curb weight equality (1.287 vs 1.287 kg under different definitions) is coincidental output of different definitions, not evidence of identity.",
+        "A11 conversion remains blocked by licence and UNVERIFIED gates regardless of this rule."
+      ]
+    },
+    {
+      "correction_id": "B002-C06",
+      "record_ids": [
+        "spring-at-expression-electric-80",
+        "spring-at-journey-electric-80",
+        "sandero-at-essential-tce-100",
+        "sandero-stepway-at-expression-tce-110",
+        "sandero-stepway-at-extreme-tce-110",
+        "sandero-stepway-at-expression-hybrid-155",
+        "clio-at-evolution-tce-115",
+        "clio-at-techno-full-hybrid-160",
+        "clio-at-esprit-alpine-full-hybrid-160",
+        "captur-at-evolution-tce-115",
+        "captur-at-techno-mild-hybrid-140-edc",
+        "symbioz-at-evolution-mild-hybrid-140",
+        "symbioz-at-evolution-full-hybrid-160",
+        "spring-de-expression-electric-80",
+        "spring-de-journey-electric-80",
+        "sandero-stepway-de-essential-tce-110",
+        "sandero-stepway-de-extreme-tce-110",
+        "sandero-stepway-de-expression-eco-g-120",
+        "clio-de-evolution-tce-115",
+        "clio-de-evolution-full-hybrid-160",
+        "captur-de-evolution-tce-115",
+        "captur-de-evolution-mild-hybrid-140-edc",
+        "captur-de-evolution-full-hybrid-160",
+        "symbioz-de-evolution-mild-hybrid-140",
+        "symbioz-de-evolution-mild-hybrid-140-edc"
+      ],
+      "topic": "review_required semantics clarification",
+      "review_point": "GPT review on PR #236: review_required is not evidence verification and not a rights permission.",
+      "finding": "The A11 field price.review_required is set to true for all records as an intake workflow state. This does not verify any data value, does not confirm licence or reuse rights, and does not lift the UNVERIFIED or RESEARCH_ONLY status. Licence clearance for OEM price-list terms remains an open owner decision (A11 LICENCES enum has no matching value); NEXUS transfer rules apply before any acceptance.",
+      "action": "DOCUMENTATION_ONLY; no value change.",
+      "classification_change": "None; semantic clarification only.",
+      "evidence": {
+        "source_id": "A11-CONTRACT",
+        "url": null,
+        "section": "scripts/automotive_research_intake.py RECORD_SCHEMA + tests/test_automotive_research_intake.py",
+        "document_date": "2026-12-03",
+        "retrieved_at": "2026-12-03"
+      },
+      "caveats": [
+        "All 25 records remain UNVERIFIED and RESEARCH_ONLY; activation FORBIDDEN."
+      ]
+    }
+  ],
+  "intake_policy_note": "Research-only; no catalog writes, no activation, no publication, no automatic merge. All records remain UNVERIFIED and RESEARCH_ONLY. The raw B002 file is immutable; corrections are documented in this addendum and in a11_mapping_v2 (which supersedes v1). review_required is an intake workflow state only: it is neither verification of data accuracy nor a licence or reuse-rights permission. The Kimi reference in record verification_notes is corrected to FareGraph/nexus issue #74 (not CarAutopsy #74); no restricted material was accessed or transferred and no cross-repo transfer is authorized.",
+  "collision_report": {
+    "summary": "5 market-free A11 identity collision groups among 25 records (10 records affected); reported as linked market observations, not merged or resolved.",
+    "groups": [
+      {
+        "group_id": "B002-COLL-01",
+        "a11_key_tuple": {
+          "make": "Dacia",
+          "model": "Spring",
+          "generation": "II (Phase 2, 'Neuer Spring')",
+          "variant_synth": "expression-electric-80",
+          "model_year": 2026
+        },
+        "record_ids": [
+          "spring-at-expression-electric-80",
+          "spring-de-expression-electric-80"
+        ],
+        "markets": [
+          "AT",
+          "DE"
+        ],
+        "powertrain_name": "Electric 80"
+      },
+      {
+        "group_id": "B002-COLL-02",
+        "a11_key_tuple": {
+          "make": "Dacia",
+          "model": "Spring",
+          "generation": "II (Phase 2, 'Neuer Spring')",
+          "variant_synth": "journey-electric-80",
+          "model_year": 2026
+        },
+        "record_ids": [
+          "spring-at-journey-electric-80",
+          "spring-de-journey-electric-80"
+        ],
+        "markets": [
+          "AT",
+          "DE"
+        ],
+        "powertrain_name": "Electric 80"
+      },
+      {
+        "group_id": "B002-COLL-03",
+        "a11_key_tuple": {
+          "make": "Renault",
+          "model": "Clio",
+          "generation": "VI (sechste Generation)",
+          "variant_synth": "evolution-tce-115",
+          "model_year": 2026
+        },
+        "record_ids": [
+          "clio-at-evolution-tce-115",
+          "clio-de-evolution-tce-115"
+        ],
+        "markets": [
+          "AT",
+          "DE"
+        ],
+        "powertrain_name": "TCe 115"
+      },
+      {
+        "group_id": "B002-COLL-04",
+        "a11_key_tuple": {
+          "make": "Renault",
+          "model": "Captur",
+          "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+          "variant_synth": "evolution-tce-115",
+          "model_year": 2026
+        },
+        "record_ids": [
+          "captur-at-evolution-tce-115",
+          "captur-de-evolution-tce-115"
+        ],
+        "markets": [
+          "AT",
+          "DE"
+        ],
+        "powertrain_name": "TCe 115"
+      },
+      {
+        "group_id": "B002-COLL-05",
+        "a11_key_tuple": {
+          "make": "Renault",
+          "model": "Symbioz",
+          "generation": "I",
+          "variant_synth": "evolution-mild-hybrid-140",
+          "model_year": 2026
+        },
+        "record_ids": [
+          "symbioz-at-evolution-mild-hybrid-140",
+          "symbioz-de-evolution-mild-hybrid-140"
+        ],
+        "markets": [
+          "AT",
+          "DE"
+        ],
+        "powertrain_name": "Mild Hybrid 140"
+      }
+    ],
+    "policy": "Linked market observations preserve separate per-market provenance, prices and documents. The A11 key make|model|generation|variant|model_year will produce duplicate tuples for these pairs by design until an owner decides otherwise. No identity differences are manufactured."
+  }
+}

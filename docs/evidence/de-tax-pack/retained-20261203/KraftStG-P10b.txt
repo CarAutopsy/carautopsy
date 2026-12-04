@@ -1,0 +1,13 @@
+# KraftStG-P10b (text extract of the retained HTML)
+
+Source URL: https://www.gesetze-im-internet.de/kraftstg/__10b.html
+Retrieved: 2026-12-03T16:30:59Z UTC
+Raw HTML SHA-256: b54d72faae7d7b73ba0f791ca9d58e6e9991dc0f51ca97fe25948aee2690f586
+Licence: official German law text; no copyright under § 5 UrhG.
+
+(1) Die Steuer für das Halten von besonders emissionsreduzierten Personenkraftwagen mit Fremd- oder Selbstzündungsmotor und Kohlendioxidemissionen bis zu 95 Gramm je Kilometer wird für fünf Jahre ab dem Tag der erstmaligen Zulassung zum Verkehr in Höhe von jährlich 30 Euro nicht erhoben, wenn das Fahrzeug in der Zeit vom 12. Juni 2020 bis zum 31. Dezember 2024 erstmals zugelassen wird.
+(2) Für die Feststellung der Kohlendioxidemissionen nach Absatz 1 durch die Zulassungsbehörde gilt § 9 Absatz 1 Nummer 2 Buchstabe c Satz 2 entsprechend.
+(3) Die Steuervergünstigung ist jeweils begrenzt auf die Jahressteuer nach § 9 Absatz 1 Nummer 2 Buchstabe c und bei Saisonkennzeichen auf den Bruchteil des Jahresbetrages, der sich aus ihrem jeweils auf dem Kennzeichen angegebenen Betriebszeitraum ergibt. Sie endet spätestens am 31. Dezember 2025.
+(4) Soweit die Steuervergünstigung bei einem Halterwechsel noch nicht abgelaufen ist, wird sie dem neuen Halter gewährt.
+(5) Die Zeiten der Außerbetriebsetzung eines Fahrzeugs und die Zeiten außerhalb des auf einem Saisonkennzeichen angegebenen Betriebszeitraums haben keine Auswirkungen auf die Steuervergünstigung.
+(6) Die Steuervergünstigung gilt nicht für rote Kennzeichen im Sinne des § 1 Absatz 1 Nummer 4.

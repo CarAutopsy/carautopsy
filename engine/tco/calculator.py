@@ -60,8 +60,6 @@ class TCOEngine:
             scenario_registration_date=scenario_registration_date,
         )
         result["engine_version"] = "0.5.0"
-        result["country_pack"] = adapter.pack_label(taxes.get('version', 'unknown'))
-        result["inputs"] = {"annual_km": annual_km, "years": years}
         result["outputs"] = {
             "nova_eur": result["nova_eur"],
             "monthly_motor_tax_eur": result["motor_tax_monthly_eur"],

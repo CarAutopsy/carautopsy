@@ -45,8 +45,10 @@ motorbezogene_versicherungssteuer:
       ice: {power_deduction_kw: 58, co2_deduction_gpkm: 94, minimum_taxable_kw: 5, minimum_taxable_gpkm: 5, rate_eur: 0.72}
       phev: {power_deduction_kw: 58, co2_deduction_gpkm: 24, minimum_taxable_kw: 5, minimum_taxable_gpkm: 5, rate_eur: 0.72}
     2028:
+      ice: {power_deduction_kw: 57, co2_deduction_gpkm: 91, minimum_taxable_kw: 5, minimum_taxable_gpkm: 5, rate_eur: 0.72}
       phev: {power_deduction_kw: 57, co2_deduction_gpkm: 36, minimum_taxable_kw: 5, minimum_taxable_gpkm: 5, rate_eur: 0.72}
     2029:
+      ice: {power_deduction_kw: 56, co2_deduction_gpkm: 88, minimum_taxable_kw: 5, minimum_taxable_gpkm: 5, rate_eur: 0.72}
       phev: {power_deduction_kw: 56, co2_deduction_gpkm: 35, minimum_taxable_kw: 5, minimum_taxable_gpkm: 5, rate_eur: 0.72}
 sources:
   - id: at-bmf-nova

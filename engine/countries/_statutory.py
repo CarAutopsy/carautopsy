@@ -11,6 +11,14 @@ import re
 _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
+def validate_market_config(country, currency, *documents):
+    """Refuse explicit market metadata that conflicts with the selected adapter."""
+    for document in documents:
+        if (document.get("country", country) != country
+                or document.get("currency", currency) != currency):
+            raise ValueError(f"TCO requires {country}/{currency} configuration")
+
+
 def parse_iso_date(raw):
     """Parse a date (not datetime/bool) or strict YYYY-MM-DD string, else None."""
     if isinstance(raw, bool):
