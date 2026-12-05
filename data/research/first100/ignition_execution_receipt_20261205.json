@@ -240,7 +240,8 @@
         "Exact Austrian registration-grade 30-minute power and statutory/permissible mass",
         "Accepted configuration-bound evidence and independently accepted numerical provenance"
       ],
-      "evidence_only_engine_refusal": "Cannot calculate Austrian tax: missing dimensions.max_permissible_mass_kg"
+      "evidence_only_engine_refusal": "Cannot calculate Austrian tax: missing dimensions.max_permissible_mass_kg",
+      "source_fixture_note": "Z10-D-ELROQ50-001 is the fixture id of the single ÖAMTC cost table (Elroq 50 / 60 / 85 columns, Stand Jänner 2026) printed in the Elroq 85 autotest article; both Elroq rows cite that one table and URL"
     },
     {
       "configuration_label": "Elroq 85",
@@ -272,7 +273,8 @@
         "Exact Austrian registration-grade 30-minute power and statutory/permissible mass",
         "Accepted configuration-bound evidence and independently accepted numerical provenance"
       ],
-      "evidence_only_engine_refusal": "Cannot calculate Austrian tax: missing dimensions.max_permissible_mass_kg"
+      "evidence_only_engine_refusal": "Cannot calculate Austrian tax: missing dimensions.max_permissible_mass_kg",
+      "source_fixture_note": "Z10-D-ELROQ50-001 is the fixture id of the single ÖAMTC cost table (Elroq 50 / 60 / 85 columns, Stand Jänner 2026) printed in the Elroq 85 autotest article; both Elroq rows cite that one table and URL"
     },
     {
       "configuration_label": "EV3 (58,3 kWh) Air",
@@ -364,7 +366,8 @@
       "INTEGRATED": 0,
       "TCO_READY": 0,
       "BLOCKED": 2
-    }
+    },
+    "count_note": "current_status_counts sums to 182 against 181 intake receipts; the one-count difference is not reconciled in this receipt, and no count here is used for coverage or readiness credit"
   },
   "local_receipt_sha256": {
     "IGNITION_EXECUTION_REPORT.md": "917a4a895edaf67713df5b16d7df804fcf646fafbd524a8de27d2d49858e2766",

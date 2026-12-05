@@ -16,4 +16,4 @@ The separate local #267 acceptance work ran T01–T07 at `8cb2575e1f1136e4d17caf
 
 ## Acceptance
 
-Keep #279 on hold and preserve #280 at the head under independent review. This receipt changes no runtime or publication path. Require exact-head independent acceptance and an OpenCode Go second opinion before merge. No activation or deployment.
+Update 2026-12-05: #279 has since been merged (main `52ff7b0`) after its LOCAL_ONLY details were reduced to locator + SHA-256. Preserve #280 at the head under independent review. This receipt changes no runtime or publication path. Require exact-head independent acceptance and an OpenCode Go second opinion before merge. No activation or deployment.
