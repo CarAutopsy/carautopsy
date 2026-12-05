@@ -116,7 +116,8 @@
         "ds3-at-hybrid-maison-sarah-lavoine",
         "ds3-de-hybrid"
       ],
-      "candidate_identity_link": false
+      "candidate_identity_link": false,
+      "defined_in": "B009-CADD-034 / motor_atlas_mistral_b009_correction_addendum_v2.json"
     },
     {
       "collision_id": "B009-COLL-06",
@@ -127,7 +128,7 @@
         "ds-n7-de-hybrid"
       ],
       "candidate_identity_link": false,
-      "defined_in": "B009-CADD-06 / motor_atlas_mistral_b009_correction_addendum_v2.json"
+      "defined_in": "B009-CADD-036 / motor_atlas_mistral_b009_correction_addendum_v2.json"
     },
     {
       "collision_id": "B009-COLL-07",
@@ -138,7 +139,7 @@
         "ds-n8-de-e-tense-awd-long-range"
       ],
       "candidate_identity_link": false,
-      "defined_in": "B009-CADD-07 / motor_atlas_mistral_b009_correction_addendum_v2.json"
+      "defined_in": "B009-CADD-037 / motor_atlas_mistral_b009_correction_addendum_v2.json"
     }
   ]
 }
