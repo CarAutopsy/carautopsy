@@ -261,6 +261,9 @@ class VerifiedGateTests(unittest.TestCase):
             (root / "country-packs" / "AT" / "manifest.yaml").write_text("status: verified\n", encoding="utf-8")
             good = rehash(self.verified())
             with mock.patch.object(V, "VERIFIED_PATH_ENABLED", True):
+                self.assertTrue(V.verified_blockers(good, root))  # flag alone is not enough
+            with mock.patch.object(V, "VERIFIED_PATH_ENABLED", True), \
+                    mock.patch.object(V, "FIELD_PROVENANCE_GATE", lambda *a: True):
                 self.assertEqual(V.verified_blockers(good, root), [])
                 for path, value in ((("gates", "field_provenance_gate"), "ABSENT"),
                                     (("gates", "country_pack_status"), "draft"),
@@ -482,6 +485,81 @@ class UnitVocabularyTests(unittest.TestCase):
         report["inputs"].append(_input("engine_speed", 1500, unit="RPM", required=False))
         with self.assertRaises(ReportRejected):
             finalize(report)
+
+
+class QwenFollowUpTests(unittest.TestCase):
+    def test_evidence_join(self):
+        report = base()
+        report["inputs"][0]["evidence_status"] = "ACCEPTED"
+        with self.assertRaises(ReportRejected):
+            finalize(report)  # ACCEPTED without a reference
+        report["inputs"][0]["evidence_ref"] = "ev1"
+        report["evidence"] = [{"ref": "ev1", "digest": None, "status": "RETRACTED"}]
+        with self.assertRaises(ReportRejected):
+            finalize(report)  # claim contradicts evidence[]
+        report["evidence"][0]["status"] = "ACCEPTED"
+        self.assertEqual(V.validate_report(finalize(report)), [])
+        report = base()
+        report["inputs"][0].update(evidence_ref="missing", evidence_status="UNVERIFIED")
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+
+    def test_blocked_text_without_figures_and_more_money_names(self):
+        report = base(mode="BLOCKED")
+        report["inputs"].append(_input("total", "9408.63 EUR", kind="text", required=False))
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+        report = base(mode="BLOCKED")
+        report["inputs"].append(_input("note", "9408.63", kind="text", required=False))
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+
+    def test_trailing_newline_rejected_by_patterns(self):
+        report = finalize(base())
+        report["generated_at"] = "2026-12-05T00:00:00Z\n"
+        self.assertTrue(V.validate_report(rehash(report)))
+
+    def test_verdict_figures_consistent(self):
+        bench = copy.deepcopy(BENCH)
+        bench["verdict"]["actual_cents"] = 4125311
+        with self.assertRaises(ReportRejected):
+            finalize(base(mode="SOURCE_BENCHMARK", benchmark=bench))
+        report = base()
+        report["verdict"].update(expected_cents=1, actual_cents=1)
+        with self.assertRaises(ReportRejected):
+            finalize(report)  # NOT_RUN with figures
+
+    def test_duplicate_status_line_is_unknown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pack = Path(tmp) / "country-packs" / "AT"
+            pack.mkdir(parents=True)
+            (pack / "manifest.yaml").write_text("status: verified\nstatus: draft\n", encoding="utf-8")
+            self.assertEqual(V.pack_status(Path(tmp), "AT"), "unknown")
+
+    def test_gates_cross_checked_in_every_mode(self):
+        report = base()
+        report["gates"]["country_pack_status"] = "verified"
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+        report = base()
+        report["gates"]["field_provenance_gate"] = "PASSED"
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+
+    def test_negative_quantity_and_duplicates_rejected(self):
+        report = base()
+        report["inputs"][0]["value"] = -1
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+        report = base()
+        report["labels"].append(LABEL)
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+
+    def test_rule_layer_rejects_float_cents_even_with_permissive_schema(self):
+        report = finalize(base())
+        report["vehicles"][0]["engine_total_cents"] = 12.5
+        self.assertTrue(V.validate_report(rehash(report), schema={"type": "object"}))
 
 
 class CliTests(unittest.TestCase):

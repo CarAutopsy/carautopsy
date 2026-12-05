@@ -38,6 +38,10 @@ BLOCKED = "BLOCKED"
 
 # Owner switch, not data: no payload field can turn this on (#286 section 3).
 VERIFIED_PATH_ENABLED = False
+# PRESSROOM-B must set this to the #280 acceptance callable. Gate values in the
+# payload are claims; without a callable gate VERIFIED is refused even if the
+# flag above is flipped.
+FIELD_PROVENANCE_GATE = None
 FIELD_PROVENANCE_MODULE = Path("engine") / "field_provenance.py"  # #280
 
 # Weakness rank: the report mode is the weakest vehicle mode (#286 section 3).
@@ -77,7 +81,9 @@ RATE_UNITS = frozenset({"basis_points"})  # the only unit a rate exemption may u
 RATE_NAME = re.compile(r"_(rate|rates|ratio|share|percent|bp|basis_points)$")
 MONEY_NAME = re.compile(
     r"(^|[._])(price|cost|costs|fee|fees|tax|taxes|amount|rent|rental|payment|deposit|balloon|"
-    r"residual|value|tariff|premium|discount|rebate|cents|eur|chf|usd)([._]|$)"
+    r"residual|value|tariff|premium|discount|rebate|cents|eur|chf|usd|total|totals|quote|budget|"
+    r"purchase|salary|income|loan|lease|leasing|finance|financing|interest|principal|equity|"
+    r"insurance|maintenance|energy_cost|subsidy|bonus|grant|refund)([._]|$)"
 )
 
 HASH_EXCLUDED_KEYS = ("report_id", "content_sha256")
@@ -218,7 +224,7 @@ def _check(value: Any, node: dict[str, Any], root: dict[str, Any], path: str, er
             errors.append(f"{path}: shorter than {node['minLength']}")
         if "maxLength" in node and len(value) > node["maxLength"]:
             errors.append(f"{path}: longer than {node['maxLength']}")
-        if "pattern" in node and not re.search(node["pattern"], value):
+        if "pattern" in node and (not re.search(node["pattern"], value) or "\n" in value):
             errors.append(f"{path}: does not match {node['pattern']}")
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         if "minimum" in node and value < node["minimum"]:
@@ -273,8 +279,8 @@ def pack_status(root: Path, country: str) -> str:
         text = manifest.read_text(encoding="utf-8")
     except OSError:
         return "unknown"
-    match = re.search(r"^status:\s*['\"]?([A-Za-z_-]+)", text, re.MULTILINE)
-    return match.group(1).lower() if match else "unknown"
+    found = re.findall(r"^status:\s*['\"]?([A-Za-z_-]+)", text, re.MULTILINE)
+    return found[0].lower() if len(found) == 1 else "unknown"
 
 
 def verified_blockers(report: dict[str, Any], root: Path = ROOT) -> list[str]:
@@ -282,6 +288,8 @@ def verified_blockers(report: dict[str, Any], root: Path = ROOT) -> list[str]:
     reasons: list[str] = []
     if not VERIFIED_PATH_ENABLED:
         reasons.append("verified path disabled until PRESSROOM-B wires the #280 gate")
+    if not callable(FIELD_PROVENANCE_GATE):
+        reasons.append("the #280 acceptance gate is not wired into this module")
     if not (Path(root) / FIELD_PROVENANCE_MODULE).is_file():
         reasons.append("field_provenance_gate_absent: #280 is not in this checkout")
     country = (report.get("geography") or {}).get("country")
@@ -355,6 +363,22 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
     # Missing inputs are listed, never defaulted (P04); a missing or retracted
     # required input blocks the report (P07).
     missing = set(report.get("missing_inputs") or [])
+    evidence_status: dict[str, Any] = {}
+    for entry in report.get("evidence") or []:
+        if entry.get("ref") in evidence_status:
+            errors.append(f"duplicate evidence ref {entry.get('ref')}")
+        evidence_status[entry.get("ref")] = entry.get("status")
+    for key in ("missing_inputs", "labels", "mode_reasons"):
+        values = report.get(key) or []
+        if len(values) != len(set(values)):
+            errors.append(f"{key} contains duplicates")
+    # Recorded gates must match this checkout in every mode, not only VERIFIED.
+    gates = report.get("gates") or {}
+    country = (report.get("geography") or {}).get("country")
+    if gates.get("country_pack_status") not in (None, pack_status(root, country)):
+        errors.append("gates.country_pack_status does not match the checkout")
+    if not (Path(root) / FIELD_PROVENANCE_MODULE).is_file() and gates.get("field_provenance_gate") != "ABSENT":
+        errors.append("gates.field_provenance_gate must be ABSENT while #280 is not in the checkout")
     for item in inputs:
         name = item.get("name")
         value = item.get("value")
@@ -389,6 +413,20 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
             errors.append(f"input {name}: only money in a BLOCKED report may be withheld")
         if mode == BLOCKED and kind == "money" and value is not None:
             errors.append(f"BLOCKED reports must not carry monetary input {name}")
+        if mode == BLOCKED and kind == "text" and isinstance(value, str) and re.search(r"[0-9]", value):
+            errors.append(f"BLOCKED reports must not carry figures in text input {name}")
+        if kind == "quantity" and isinstance(value, int) and not isinstance(value, bool) and value < 0 \
+                and unit != "basis_points":
+            errors.append(f"quantity input {name} must not be negative")
+        ref = item.get("evidence_ref")
+        claimed = item.get("evidence_status")
+        if ref is None:
+            if claimed not in ("NOT_APPLICABLE", "UNVERIFIED"):
+                errors.append(f"input {name}: evidence status {claimed} needs an evidence_ref")
+        elif ref not in evidence_status:
+            errors.append(f"input {name}: evidence_ref {ref} is not in evidence[]")
+        elif evidence_status[ref] != claimed:
+            errors.append(f"input {name}: evidence status {claimed} contradicts evidence[] ({evidence_status[ref]})")
         if item.get("required") and mode != BLOCKED:
             if item.get("value") is None:
                 errors.append(f"required input {name} is missing; mode must be BLOCKED")
@@ -397,6 +435,19 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
     known = {item.get("name") for item in inputs}
     for name in missing - known:
         errors.append(f"missing_inputs lists unknown input {name}")
+
+    # Verdict figures must agree with the verdict status (#282 expected/actual cents).
+    verdicts = [("verdict", report.get("verdict") or {})] + [
+        (f"vehicles[{i}].benchmark.verdict", (v.get("benchmark") or {}).get("verdict") or {})
+        for i, v in enumerate(vehicles) if v.get("benchmark")]
+    for where, item in verdicts:
+        expected, actual, status = item.get("expected_cents"), item.get("actual_cents"), item.get("status")
+        if status == "PASS" and (expected is None or expected != actual):
+            errors.append(f"{where}: PASS needs equal expected and actual cents")
+        if status == "FAIL" and expected is not None and expected == actual:
+            errors.append(f"{where}: FAIL with equal expected and actual cents")
+        if status in ("NOT_RUN", "BLOCKED") and (expected is not None or actual is not None):
+            errors.append(f"{where}: {status} must not carry figures")
 
     # BLOCKED carries reasons only, never figures.
     verdict = report.get("verdict") or {}
@@ -418,6 +469,11 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
         where = f"vehicles[{index}]"
         if vehicle.get("mode") == BLOCKED:
             errors.append(f"{where}: blocked vehicles are omitted, not reported with figures")
+        cents = [vehicle.get("engine_total_cents"), vehicle.get("cost_per_100km_cents")]
+        cents += list((vehicle.get("totals") or {}).values()) + list((vehicle.get("residual") or {}).values())
+        cents += [c.get("amount_cents") for c in vehicle.get("components") or []]
+        if any(c is not None and (isinstance(c, bool) or not isinstance(c, int)) for c in cents):
+            errors.append(f"{where}: money must be integer cents")
         if km == 0 and vehicle.get("cost_per_100km_cents") is not None:
             errors.append(f"{where}: cost per distance must be null at zero km")
         names = [c.get("name") for c in vehicle.get("components") or []]
