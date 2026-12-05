@@ -1,12 +1,12 @@
 # CarAutopsy engineering roadmap
 
-**Last reconciled:** 2026-12-03  
-**Default branch:** `main` at `0d8021b` (read 2026-12-04 ~02:45 CET). The tables below were reconciled at `22a3c01`; merged since then: #205, #247, #242, #240, #243, #244, #241, #246, #245, #249, #248. [TRACE_EXECUTION]  
+**Last reconciled:** 2026-12-05  
+**Default branch:** `main` at `4104d82` (read 2026-12-05 ~08:20 CET). The tables below were last fully reconciled at `22a3c01`; merged since then: #205, #247, #242, #240, #243, #244, #241, #246, #245, #249, #248, plus everything in the "merged since" tables for 2026-12-04 and 2026-12-05 below. [TRACE_EXECUTION]  
 **Operating model:** one-person, zero-budget project; owner-led human review with cross-review from designated independent review services. [STATIC_READ]
 
 This is the project engineering roadmap for CarAutopsy, not an operational roadmap for the Hive workstream. GitHub issues remain the source of truth for discussion and acceptance; this document provides dependency order and project-level status. [OWNER_DECISION]
 
-## Current operating state (2026-12-03 reconciliation)
+## Current operating state (2026-12-03 reconciliation; status rows updated 2026-12-05)
 
 [STATIC_READ] Claim tags:
 - `[TRACE_EXECUTION]`: observed by running a command.
@@ -53,6 +53,62 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 | AUTOBAHN offline acquisition lane (#212) | #216 (A13 lifecycle planning), #217 (A11 research intake), #218 (A12 coverage manifest), #215 (A10 streaming EEA ingestion), #225 (D3 coverage extension) |
 | AUTOBAHN Wave 1/2 corrections | #227 (#226 G7: EEA fuel type/mode contract, engine capacity, PHEV weighted CO2), #229 (D-02 Tesla M3 battery-unit quarantine), #230 (D-01 Kia EV3 FWD canonical ID and alias) |
 
+### Merged on 2026-12-04
+
+[TRACE_EXECUTION] Source: `gh pr list --state merged`, read 2026-12-05. Listed by PR number.
+
+| PR | Title | Merge SHA |
+|---|---|---|
+| #201 | FIRST DRIVE manual ownership-cost estimator | `7547608` |
+| #203 | Reconcile AT tax pack (NoVA, motor tax, §57a) against statute | `abf1bf2` |
+| #204 | Depreciation v1 with user resale or labelled default curve | `31c44f3` |
+| #208 | Retire CURRENT_STATE/NEXT_ACTIONS and document the lean review loop (D4, #206) | `7195330` |
+| #219 | Offline ASTRA IVZ/TARGA adapter and EEA enrichment bridge (#212) | `c630417` |
+| #220 | Offline ADEME, UK VCA and multi-source cross-check engine (#212) | `6f67d42` |
+| #222 | § 57a inspection schedule and cost provenance labels (#209) | `f865563` |
+| #223 | Germany country adapter with retained KraftStG/StVZO evidence | `88326d8` |
+| #224 | Sourced German fuel, electricity and HU market estimates (stacked on #223) | `8b7cae8` |
+| #228 | Separate model readiness from scenario registration date (#212 D-04) | `5303b04` |
+| #231 | Autobahn Gold II evidence register and remaining dossiers (#212 M2) | `ed6852a` |
+| #232 | Milestone 1 verified Kia EV3 Air Long Range FWD AT TCO | `29a0e0c` |
+| #234 | MOTOR-ATLAS-MISTRAL-B001 | `aaaf8ca` |
+| #235 | Tax DE hybrids by their combustion engine (#226 G6 part 1, stacked on #224) | `8109c96` |
+| #236 | MOTOR-ATLAS-MISTRAL-B002 | `05203e0` |
+| #237 | MOTOR-ATLAS-MISTRAL-B003 | `c27664e` |
+| #238 | MOTOR-ATLAS-MISTRAL-B004 | `bc5f2c3` |
+| #239 | Roadmap reconciliation with main at `22a3c01` (2026-12-03) | `894b43c` |
+| #240 | Offline ADEME Car Labelling adapter (A22) | `cd35a1c` |
+| #241 | Staged European coverage scaling plan (A25) | `78ff6fe` |
+| #242 | Offline RDW Socrata adapter (A21) | `bb47f5f` |
+| #243 | Reproducible GOLD source hunt evidence handover (A24) | `233ef27` |
+| #244 | Cross-source vehicle reconciliation engine (A23) | `5ebe541` |
+| #245 | Offline Qwen & Mistral MOTOR ATLAS normalizer (A26) | `6b649bc` |
+| #246 | Dataset source permission manifest (A28) | `604727e` |
+| #248 | End-to-end offline DATA BRIDGE pipeline rehearsal (A30) | `0d8021b` |
+| #249 | GOLD per-vehicle per-market readiness matrix (A29) | `007d494` |
+| #250 | MOTOR-ATLAS-MISTRAL-B005 | `b208dab` |
+| #251 | MOTOR-ATLAS-MISTRAL-B006 | `9a89da7` |
+| #256 | MOTOR-ATLAS-MISTRAL-B011 | `af2b86f` |
+| #257 | MOTOR-ATLAS-MISTRAL-B012 | `818a123` |
+| #260 | MOTOR-ATLAS-MISTRAL-B015: Mercedes-Benz AT research dataset | `fc0ada3` |
+| #261 | § 57a inspection price as an unverified research range; drop dead ÖAMTC/ARBÖ sources | `c56231d` |
+| #263 | Retain NoVAG § 3 and § 5 for the BEV/FCEV exemption and price base (CA-ATTAX-F) | `caa2b0f` |
+| #264 | Owner-decision amendment: §57a condition accepts the tagged research range | `32bffea` |
+| #265 | D-03 VW Tiguan 4Me 2.0 TDI 110 kW DSG AT/DE evidence | `b40690b` |
+
+### Merged on 2026-12-05
+
+[TRACE_EXECUTION] Source: `gh pr list --state merged`, read 2026-12-05. Listed by PR number.
+
+| PR | Title | Merge SHA |
+|---|---|---|
+| #252 | MOTOR-ATLAS-MISTRAL-B007 | `266c84f` |
+| #253 | MOTOR-ATLAS-MISTRAL-B008 | `dae73d8` |
+| #254 | MOTOR-ATLAS-MISTRAL-B009 | `6dbca5a` |
+| #255 | MOTOR-ATLAS-MISTRAL-B010 | `dd9be30` |
+| #259 | MOTOR-ATLAS-MISTRAL-B014 — BMW Austria research dataset (44 records, UNVERIFIED/RESEARCH_ONLY) | `4104d82` |
+| #266 | FIRST100: deterministic 90-family consolidation ledger (research-only, nexus #173) | `fac1293` |
+
 ### Coverage terms and counts (recomputed on `main` `22a3c01`)
 
 [STATIC_READ] These terms are distinct. A count in one tier is never reported as a count in another.
@@ -62,7 +118,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 | Raw catalog records | JSON files in `catalog/variants/` | **120** (114 EEA imports `eea-*`, 6 hand-curated) |
 | Canonical technical configurations | Raw records not marked `deduplication_role: duplicate`. Aliases (for example the Kia EV3 RWD → FWD alias) create no record. | **112** (8 duplicates; all 8 are Nissan Leaf 40 kWh EEA rows) |
 | Model families | Distinct make + model among canonical configurations | **11** across 7 makes, recomputed from catalog identities: 8 populated make + model pairs plus 3 make-only records (Fiat 500e, Renault 5 and Tesla Model Y carry only `identity.make`). The committed A05 manifest snapshot (`docs/data-sources/eu-coverage-manifest.json`) still lists Kia as `unknown` (7 populated + 4 unknown buckets). Škoda has 105 of 112 canonical configurations: Octavia 64, Fabia 19, Superb 18, Rapid 4. |
-| Submitted research candidates | Research records submitted for review, outside `catalog/` | **Not on `main`.** MOTOR ATLAS draft PRs #234, #236–#238 hold research JSON only. [OWNER_REPORTED] The latest GPT-audited MOTOR ATLAS inventory is 306 submitted records, with 25 more held for ID correction. They are **not** verified catalog additions. |
+| Submitted research candidates | Research records submitted for review, outside `catalog/` | **Now on `main` as research datasets, still UNVERIFIED.** Status update 2026-12-05: the MOTOR ATLAS PRs (#234, #236–#238, #250, #251, #256, #257, #260 on 2026-12-04; #252–#255, #259 on 2026-12-05) merged, so their research JSON is committed — under `data/research/`, not `catalog/`, and none of it is a verified catalog addition. [OWNER_REPORTED] The latest GPT-audited MOTOR ATLAS inventory is 306 submitted records, with 25 more held for ID correction. |
 | Independently verified records | Catalog records with a recorded independent review (`provenance.reviewed_by` set) | **0**. One record carries `provenance.confidence: official` (`kia.ev3.my25.long-range-fwd`), but no independent review is recorded. Gold evidence packages #232 (Kia EV3) and #233 (VW Tiguan) are open. |
 | TCO-ready configurations | Records with no findings from `python scripts/validate_tco_readiness.py --json` | **0 of 120**. Typical gaps: no committed EEA record has a statutory mass value (all 114 carry `max_permissible_mass_kg: null`; new mapper output omits the key); curated records lack an evidenced `first_registration_date`. |
 
@@ -78,11 +134,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 4. [OWNER_DECISION] Publish only after the owner verification and regeneration are complete. This docs-only PR changes no pack, contract, engine output or gate.
 
 - [STATIC_READ] Pack identity is still `version: "1.2.0-draft"`, `status: draft` in `country-packs/AT/taxes.yaml`.
-- [TRACE_EXECUTION] Open PRs adjacent to this path:
-  - #203: AT tax-pack reconciliation against statute;
-  - #222: § 57a inspection schedule and cost provenance labels (#209);
-  - #228: scenario registration date kept separate from model readiness.
-  - No merge is inferred.
+- [TRACE_EXECUTION] PRs formerly listed as open adjacent to this path — #203 (statute reconciliation), #222 (#209 labels) and #228 (scenario registration date) — all merged on 2026-12-04 (`abf1bf2`, `f865563`, `5303b04`). No merge is inferred for anything else.
 
 ### Known data defects
 
@@ -99,17 +151,17 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 
 | Order | Workstream | GitHub issue / PR | Status | Depends on |
 |---:|---|---|---|---|
-| 1 | Austrian tax-pack verification evidence | `AT@1.2.0-draft`; #203 (#205 merged) | Critical path; TCO withheld | Owner evidence decision [OWNER_DECISION] |
-| 2 | Inspection schedule and cost provenance | #222 (#209) | Open, under repair: Claude repair rounds answer successive Codex CHANGES_REQUESTED reviews (first at `8c6f52c`); the €35 inspection-price label (OD-07 owner proxy vs `MARKET_ESTIMATE`) awaits an owner decision. Current head and verdicts: see #222 | Owner GO (Wave 3) |
-| 3 | Germany country adapter stack | #223 → #224 → #235 (#211, #226 G6) | Open, stacked, accepted at head; DE pack stays `draft` | #222; then retarget each to `main` |
-| 4 | Scenario registration date (D-04) | #228 (contains #223) | Open | #223; retarget to `main` |
-| 5 | Gold evidence: evidence register, Kia EV3 M1, VW Tiguan D-03 | #231, #232, #233 (#212) | Open; #232 targets `main` but its branch contains #222 and #228 commits; #233 is stacked on #228 | #228 (and #222) for #232 and #233 |
-| 6 | Offline ASTRA/TARGA, ADEME and UK VCA adapters | #219, #220 (#212) | Open | Sequence position below |
+| 1 | Austrian tax-pack verification evidence | `AT@1.2.0-draft`; #203 merged 2026-12-04 (`abf1bf2`) | Critical path; TCO withheld | Owner evidence decision [OWNER_DECISION] |
+| 2 | Inspection schedule and cost provenance | #222 (#209) merged 2026-12-04 (`f865563`); follow-up tracked on issue #209 | Closed as PR; issue #209 remains open for the owner's acceptance sign-off | — |
+| 3 | Germany country adapter stack | #223 → #224 → #235 (#211, #226 G6) all merged 2026-12-04 (`88326d8`, `8b7cae8`, `8109c96`) | Merged; DE pack stays `draft` | — |
+| 4 | Scenario registration date (D-04) | #228 (contains #223) merged 2026-12-04 (`5303b04`) | Merged | — |
+| 5 | Gold evidence: evidence register, Kia EV3 M1, VW Tiguan D-03 | #231 (`ed6852a`), #232 (`29a0e0c`), #265 (`b40690b`) merged 2026-12-04; #233 closed unmerged | #231/#232/#265 merged; #233 closed without merge | — |
+| 6 | Offline ASTRA/TARGA, ADEME and UK VCA adapters | #219 (`c630417`), #220 (`6f67d42`) merged 2026-12-04 | Merged | — |
 | 7 | AUTOBAHN catalog expansion (A05/A06/A07) | #212 | Planning lane: 112 canonical configurations in 11 model families (8 populated + 3 make-only, recomputed from catalog identities) against the A05 target of 1,000 / 100 (see "Coverage terms and counts") | Owner acquisition decisions; no activation |
-| 8 | DACH completion decision packs (P2–P4) | #226 | G6/G7 delivered to PR stage; owner acceptance of the readings recorded in the DE evidence register is pending | Owner decision |
-| 9 | FIRST DRIVE manual estimator and depreciation | #200, #201 (draft), #204 | Open | AT critical path for any published figure |
-| 10 | Governance: retire CURRENT_STATE/NEXT_ACTIONS | #208 (#206) | Open; reconciled onto this roadmap (its safeguards are above) | This PR (#239) |
-| 11 | MOTOR ATLAS research batches | #234, #236, #237, #238 (drafts) | Submitted research candidates, UNVERIFIED. [OWNER_REPORTED] 306 submitted, plus 25 held for ID correction. Not catalog records. | Owner review; no promotion |
+| 8 | DACH completion decision packs (P2–P4) | #226 | Issue still open; G6 part 1 (#235) and G7 (#227) merged; owner acceptance of the readings recorded in the DE evidence register is pending | Owner decision |
+| 9 | FIRST DRIVE manual estimator and depreciation | #200 (issue, open), #201 (`7547608`), #204 (`31c44f3`) merged 2026-12-04 | #201/#204 merged; #200 issue open | AT critical path for any published figure |
+| 10 | Governance: retire CURRENT_STATE/NEXT_ACTIONS | #208 (#206) merged 2026-12-04 (`7195330`) | Merged | — |
+| 11 | MOTOR ATLAS research batches | #234, #236–#238, #250, #251, #256, #257, #260 merged 2026-12-04; #252–#255, #259 merged 2026-12-05; #266 (FIRST100 ledger) merged 2026-12-05 | Research datasets merged to `main`, UNVERIFIED/RESEARCH_ONLY — not catalog records. [OWNER_REPORTED] 306 submitted, plus 25 held for ID correction | Owner review; no promotion |
 | 12 | Retrieval/provenance hardening | #37 | PARKED [OWNER_DECISION] | Owner un-park decision |
 | 13 | Reuse of proven CivLab automation patterns | #114 | PARKED [OWNER_DECISION] | Owner un-park decision |
 
@@ -121,7 +173,8 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 
 - [TRACE_EXECUTION] A throwaway simulation of the remaining sequence on `main` `bef7d5b` merged without conflicts. That simulation was recorded on #226 and claims no CI result for future merge commits.
 - [OWNER_DECISION] Wave 3 (#222 → #223) awaits a separate owner GO.
-- [STATIC_READ] The documentation PRs #239 (this roadmap) and #208 (status-document retirement) are independent of the code sequence. Merge #239 before #208; #208 is reconciled on top of #239.
+- [TRACE_EXECUTION] Status update 2026-12-05: every PR in the sequence through #220 is merged (Wave 3 #222 `f865563` and #223 `88326d8` merged 2026-12-04), except #233, which was closed unmerged and was superseded by #265 (D-03 VW Tiguan evidence, `b40690b`).
+- [STATIC_READ] The documentation PR #239 merged 2026-12-04 (`894b43c`); #208 merged the same day (`7195330`), as #239 preceded it.
 
 [STATIC_READ] Issues #44 and #45 are closed; their guarantees remain mandatory regression requirements.
 
