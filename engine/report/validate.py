@@ -61,6 +61,20 @@ INPUT_REGISTRY = {
     "home_charging": ("flag", {None}),
     "region_label": ("text", {None}),
     "note": ("text", {None}),
+    # PRESSROOM-B finance inputs (engine/finance).
+    "cash_price": ("money", {"cents"}),
+    "down_payment": ("money", {"cents"}),
+    "nominal_rate": ("quantity", {"basis_points"}),
+    "term_months": ("quantity", {"months"}),
+    "balloon_payment": ("money", {"cents"}),
+    "finance_fees": ("money", {"cents"}),
+    "monthly_rental": ("money", {"cents"}),
+    "refundable_deposit": ("money", {"cents"}),
+    "km_allowance": ("quantity", {"km"}),
+    "excess_km_charge_per_km": ("money", {"cents"}),  # cents per km over the allowance
+    "wear_charge": ("money", {"cents"}),
+    "purchase_option": ("money", {"cents"}),
+    "resale_value": ("money", {"cents"}),
 }
 # Figures in BLOCKED free text: currency signs/codes, the word cents, or a
 # number with a decimal or thousands separator.
@@ -357,7 +371,7 @@ def report_id_for(digest: str) -> str:
 
 def pack_status(root: Path, country: str) -> str:
     """Read ``status:`` from the pack manifest; anything unreadable is 'unknown'."""
-    if not re.fullmatch(r"[A-Z]{2}", country or ""):
+    if not isinstance(country, str) or not re.fullmatch(r"[A-Z]{2}", country):
         return "unknown"
     manifest = Path(root) / "country-packs" / country / "manifest.yaml"
     try:
@@ -372,11 +386,43 @@ def pack_status(root: Path, country: str) -> str:
     return found[0].lower() if len(found) == 1 else "unknown"
 
 
+def pack_digest(root: Path, country: str) -> str | None:
+    """SHA-256 over the country pack files in this checkout (sorted; length-prefixed path and bytes)."""
+    if not isinstance(country, str) or not re.fullmatch(r"[A-Z]{2}", country):
+        return None
+    pack = Path(root) / "country-packs" / country
+    try:
+        files = sorted(p for p in pack.rglob("*") if p.is_file())
+        if not files:
+            return None
+        digest = hashlib.sha256()
+        for path in files:
+            name = path.relative_to(pack).as_posix().encode("utf-8")
+            body = path.read_bytes()
+            # Length-prefixed framing: no file content can imitate a file boundary.
+            digest.update(len(name).to_bytes(8, "big") + name)
+            digest.update(len(body).to_bytes(8, "big") + body)
+    except OSError:
+        return None
+    return digest.hexdigest()
+
+
+def checkout_commit(root: Path) -> str | None:
+    """HEAD of the checkout at ``root``, or None if it cannot be read (fails closed)."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True,
+                             text=True, timeout=10, check=True).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out if re.fullmatch(r"[0-9a-f]{40}", out) else None
+
+
 def verified_blockers(report: dict[str, Any], root: Path = ROOT) -> list[str]:
     """Every reason VERIFIED_ANALYSIS is not allowed. Empty only if all gates pass."""
     reasons: list[str] = []
     if not VERIFIED_PATH_ENABLED:
-        reasons.append("verified path disabled until PRESSROOM-B wires the #280 gate")
+        reasons.append("verified path disabled until the #280 gate is merged and wired")
     if not callable(FIELD_PROVENANCE_GATE):
         reasons.append("the #280 acceptance gate is not wired into this module")
     else:
@@ -392,6 +438,14 @@ def verified_blockers(report: dict[str, Any], root: Path = ROOT) -> list[str]:
     country = (report.get("geography") or {}).get("country")
     if pack_status(root, country) != "verified":
         reasons.append(f"country pack {country} is not verified in this checkout")
+    if not report.get("inputs"):
+        reasons.append("VERIFIED_ANALYSIS needs at least one input")
+    actual_digest = pack_digest(root, country)
+    if actual_digest is None or report.get("country_pack_digest") != actual_digest:
+        reasons.append("country_pack_digest does not match the pack in this checkout")
+    commit = checkout_commit(root)
+    if commit is None or (report.get("engine") or {}).get("commit") != commit:
+        reasons.append("engine.commit does not match this checkout")
     gates = report.get("gates") or {}
     if gates.get("field_provenance_gate") != "PASSED":
         reasons.append("field provenance gate did not pass")
