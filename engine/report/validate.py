@@ -387,7 +387,7 @@ def pack_status(root: Path, country: str) -> str:
 
 
 def pack_digest(root: Path, country: str) -> str | None:
-    """SHA-256 over the country pack files in this checkout (sorted relative path, NUL, bytes, NUL)."""
+    """SHA-256 over the country pack files in this checkout (sorted; length-prefixed path and bytes)."""
     if not isinstance(country, str) or not re.fullmatch(r"[A-Z]{2}", country):
         return None
     pack = Path(root) / "country-packs" / country
@@ -397,8 +397,11 @@ def pack_digest(root: Path, country: str) -> str | None:
             return None
         digest = hashlib.sha256()
         for path in files:
-            digest.update(path.relative_to(pack).as_posix().encode("utf-8") + b"\0")
-            digest.update(path.read_bytes() + b"\0")
+            name = path.relative_to(pack).as_posix().encode("utf-8")
+            body = path.read_bytes()
+            # Length-prefixed framing: no file content can imitate a file boundary.
+            digest.update(len(name).to_bytes(8, "big") + name)
+            digest.update(len(body).to_bytes(8, "big") + body)
     except OSError:
         return None
     return digest.hexdigest()

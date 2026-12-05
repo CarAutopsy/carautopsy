@@ -177,9 +177,11 @@ def loan(*, cash_price_cents: int, down_payment_cents: int, nominal_rate_bp: int
         if month == term:  # final instalment absorbs the rounding
             principal_part = balance - balloon
         else:
-            principal_part = payment - interest
-        if principal_part < 0 or principal_part > balance - (balloon if month < term else 0):
-            raise FinanceError("instalment does not amortise the loan as scheduled")
+            # A 1-cent rounding drift can overshoot the balloon before the term:
+            # cap the principal so the balance never drops below the balloon.
+            principal_part = min(payment - interest, balance - balloon)
+        if principal_part < 0:
+            raise FinanceError("instalment does not amortise the loan (negative amortisation)")
         due = interest + principal_part
         balance -= principal_part
         interest_total += interest

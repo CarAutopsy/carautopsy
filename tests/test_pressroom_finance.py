@@ -118,6 +118,26 @@ class ModeTests(unittest.TestCase):
         self.assertEqual(V.pack_status(V.ROOT, 42), "unknown")
         self.assertTrue(V.verified_blockers(dict(draft(SYN_INPUTS), geography={"country": 42})))
 
+    def test_pack_digest_framing_is_injective(self):
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            pa, pb = Path(a) / "country-packs" / "AT", Path(b) / "country-packs" / "AT"
+            pa.mkdir(parents=True)
+            pb.mkdir(parents=True)
+            (pa / "a").write_bytes(b"b\x00c\x00d")
+            (pb / "a").write_bytes(b"b")
+            (pb / "c").write_bytes(b"d")
+            self.assertNotEqual(V.pack_digest(Path(a), "AT"), V.pack_digest(Path(b), "AT"))
+
+    def test_balloon_rounding_drift_is_capped_not_rejected(self):
+        # Found by a random sweep (1 in 2000): the instalment rounds so that the
+        # balance would cross the balloon before the term.
+        r = loan(cash_price_cents=438155, down_payment_cents=0, nominal_rate_bp=325, term_months=64,
+                 horizon_months=64, resale_cents=0, balloon_cents=437387)
+        self.assertTrue(all(row["balance_cents"] >= 437387 for row in r["schedule"]))
+        self.assertEqual(r["schedule"][-1]["balance_cents"], 437387)
+        self.assertEqual(sum(x["principal_cents"] for x in r["schedule"]) + 437387, 438155)
+        self.assertEqual(r["totals"]["cash_flow_cents"], r["totals"]["economic_cost_cents"])
+
     def test_p09_report_mode_is_weakest_and_no_flag_sets_it(self):
         self.assertEqual(M.weakest(["VERIFIED_ANALYSIS", "SOURCE_BENCHMARK", "CONDITIONAL_SCENARIO"]),
                          "CONDITIONAL_SCENARIO")
