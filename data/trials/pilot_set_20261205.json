@@ -431,5 +431,10 @@
     "0.5.1 makes BEV motor tax zero before 2025-04-01 and adds a grid/battery consumption boundary with an optional charging-loss fraction.",
     "None of these paths is reached when an input checked earlier (identity.vehicle_class) is missing."
   ],
-  "findings": []
+  "findings": [
+    "All six cars refuse on both engines at the first statutory check, identity.vehicle_class. No committed research states the EU category M1 (B010 says 'passenger'; B003 and the ledger say nothing). Mapping 'passenger' to M1 needs an owner decision; it was not inferred.",
+    "The coverage tables show that the cars would still refuse after M1: the R5 has its own weight only as a range; Model Y, Elroq and EV3 have no committed AT trim record (values sit in external nexus payloads); Golf and Tiguan lack WLTP CO2, an exact fuel consumption, max mass and an exact AT price.",
+    "Engine observation (not fixed here): calculate_tco returns None instead of raising when identity.powertrain is missing (scripts/tco_engine.py, `if not pt: return None`). The harness reports that as REFUSED, but other callers could treat None as a silent skip.",
+    "No engine bug blocked a trial: every refusal is the engine's intended fail-closed path."
+  ]
 }

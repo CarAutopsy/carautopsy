@@ -253,7 +253,7 @@ def _git(repo, *args):
 
 def run_engine(engine_root, vehicles, scenario_date):
     engine_root = Path(engine_root).resolve()
-    proc = subprocess.run([sys.executable, "-I", "-c", _RUNNER, str(engine_root)], cwd=str(engine_root),
+    proc = subprocess.run([sys.executable, "-E", "-P", "-c", _RUNNER, str(engine_root)], cwd=str(engine_root),
                           input=json.dumps({"vehicles": vehicles, "scenario_registration_date": scenario_date}),
                           capture_output=True, text=True, check=False)
     if proc.returncode != 0:
