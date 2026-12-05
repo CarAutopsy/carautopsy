@@ -198,6 +198,9 @@ def assemble_vehicle(car, sources):
             row["json_path"] = entry["json_path"]
             row["source_value"] = raw
             row["transform"] = entry.get("transform")
+        for key in ("owner_ruling", "excerpt", "caveat"):
+            if entry.get(key):
+                row[key] = entry[key]
         if value is None:
             raise TrialError(f"{where}: a {status} input resolved to null; declare it MISSING")
         row["value"] = value
@@ -332,6 +335,22 @@ def _fmt(x):
     return "-" if x is None else f"{x:,.2f}"
 
 
+def _md_cell(text):
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def _provenance(row):
+    """Owner-ruling tag, its cited excerpt and any definition caveat carried by the spec input."""
+    out = ""
+    if row.get("owner_ruling"):
+        out += f"; owner ruling `{row['owner_ruling']}`"
+    if row.get("excerpt"):
+        out += f"; excerpt `{_md_cell(row['excerpt'])}`"
+    if row.get("caveat"):
+        out += f"; caveat: {_md_cell(row['caveat'])}"
+    return out
+
+
 def render_markdown(report):
     L = []
     labels = " / ".join(BOUNDARY_LABELS)
@@ -392,7 +411,8 @@ def render_markdown(report):
                 tr = row.get("transform")
                 tr_s = f"; transform {json.dumps(tr, ensure_ascii=False)}" if tr else ""
                 L.append(f"| `{row['input']}` | RESEARCH_UNVERIFIED | `{row['value']}` | `{row['source']}` "
-                         f"`{row['json_path']}` = `{json.dumps(row['source_value'], ensure_ascii=False)}`{tr_s} |")
+                         f"`{row['json_path']}` = `{json.dumps(row['source_value'], ensure_ascii=False)}`{tr_s}"
+                         f"{_provenance(row)} |")
     L += ["", "## Sources (verified git-blob SHA-256 at the harness repo HEAD)", "",
           "| Alias | File | Blob SHA-256 |", "|---|---|---|"]
     L += [f"| `{a}` | `{s['file']}` | `{s['blob_sha256']}` |" for a, s in report["sources"].items()]
