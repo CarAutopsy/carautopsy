@@ -124,3 +124,5 @@ class FieldProvenanceAcceptanceTests(unittest.TestCase):
     def test_known_bad_digest_blocks_even_without_a_batch_label(self):
         self.record["provenance"] = {"reference": "sha256:" + self.register["retracted"][0]["artifact_sha256"][0]}
         self.assertIn("evidence retracted", evidence_findings(self.record)[0])
+        self.record["provenance"] = {"nexus_issue": 216}
+        self.assertIn("evidence held", evidence_findings(self.record)[0])

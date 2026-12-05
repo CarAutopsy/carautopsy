@@ -40,15 +40,20 @@ def _pairs(value, prefix=""):
         yield prefix, value
 
 
-def _blocked(register, values):
+def _blocked(register, values, issue_refs=()):
     values = [value for value in values if isinstance(value, str)]
     tokens = {token.casefold() for value in values
               for token in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", value, re.IGNORECASE)}
     digests = {token.casefold() for value in values
                for token in re.findall(r"(?<![a-f0-9])[a-f0-9]{64}(?![a-f0-9])", value, re.IGNORECASE)}
+    issues = set(issue_refs)
+    for value in values:
+        issues.update(int(issue) for issue in re.findall(
+            r"(?:\bnexus[ #/-]+|\bFareGraph/nexus/issues/)([0-9]+)\b", value, re.IGNORECASE,
+        ))
     for status in ("retracted", "held"):
         for entry in register[status]:
-            if digests.intersection(entry["artifact_sha256"]):
+            if digests.intersection(entry["artifact_sha256"]) or issues.intersection(entry.get("nexus_issues", [])):
                 return status
             for source_id in entry["source_ids"]:
                 source_id = source_id.casefold()
@@ -106,13 +111,16 @@ def evidence_findings(record, *, verified=False, market="AT", register_path=REGI
         for status in ("retracted", "held"):
             for entry in register[status]:
                 if (not all(SOURCE_ID.fullmatch(item) for item in entry["source_ids"])
-                        or not all(SHA.fullmatch(item) for item in entry["artifact_sha256"])):
+                        or not all(SHA.fullmatch(item) for item in entry["artifact_sha256"])
+                        or not all(type(item) is int and item > 0 for item in entry.get("nexus_issues", []))):
                     raise ValueError("invalid evidence selector")
     except (OSError, ValueError, KeyError, TypeError):
         return ["Field provenance register unavailable or invalid"]
 
     fields = list(_pairs(record))
-    if status := _blocked(register, (item for pair in fields for item in pair)):
+    issue_refs = {value for path, value in fields
+                  if path.split(".")[-1] == "nexus_issue" and type(value) is int}
+    if status := _blocked(register, (item for pair in fields for item in pair), issue_refs):
         return [f"Field evidence {status}: quarantine before verified export or TCO calculation"]
     if not verified:
         return []

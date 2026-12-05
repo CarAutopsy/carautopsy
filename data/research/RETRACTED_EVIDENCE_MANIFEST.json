@@ -6,6 +6,7 @@
     "payload_sha256": "002b09d0d6001b136b0979d9a426f3f921c1d0b6fd54fba739fcfc58760e7382"
   },
   "retracted": [{
+    "nexus_issues": [223],
     "source_ids": ["S024-VOLVO-COMPLETE", "S024-POLESTAR-COMPLETE", "S024-COVERAGE-LEDGER"],
     "artifact_sha256": [
       "8140d65506daae5fab9cd5f6f0d5c671cff4c05b9992142e65ba5ec91068e231",
@@ -13,6 +14,7 @@
     ]
   }],
   "held": [{
+    "nexus_issues": [213, 216, 218, 222],
     "source_ids": ["S024", "S024-POLESTAR-3", "S024-LEDGER-UPDATE-02", "S024-LEDGER-UPDATE-04",
       "S024-VOLVO-EC40", "S024-POLESTAR-4-SUV", "S024-VOLVO-EX60", "S024-S023-CORRECTIONS"],
     "artifact_sha256": [
