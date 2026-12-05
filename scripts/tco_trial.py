@@ -251,6 +251,12 @@ def _git(repo, *args):
     return proc.stdout.strip() if proc.returncode == 0 else None
 
 
+def engine_dirty(root):
+    """True if the checkout has modified, staged or untracked (non-ignored) files, or git fails."""
+    status = _git(root, "status", "--porcelain", "--untracked-files=all")
+    return status is None or bool(status)
+
+
 def run_engine(engine_root, vehicles, scenario_date):
     engine_root = Path(engine_root).resolve()
     proc = subprocess.run([sys.executable, "-E", "-P", "-c", _RUNNER, str(engine_root)], cwd=str(engine_root),
@@ -260,7 +266,7 @@ def run_engine(engine_root, vehicles, scenario_date):
         raise TrialError(f"engine runner failed at {engine_root}: {proc.stderr.strip()[-2000:]}")
     out = json.loads(proc.stdout)
     out["git_sha"] = _git(engine_root, "rev-parse", "HEAD")
-    out["git_dirty"] = bool(_git(engine_root, "status", "--porcelain", "--untracked-files=no"))
+    out["git_dirty"] = engine_dirty(engine_root)
     return out
 
 

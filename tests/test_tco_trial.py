@@ -154,6 +154,17 @@ class OutputBoundaryTest(unittest.TestCase):
             repo.close()
 
 
+class EngineDirtyTest(unittest.TestCase):
+    def test_untracked_file_marks_engine_dirty(self):
+        repo = TrialRepo([_car()])
+        try:
+            self.assertFalse(tt.engine_dirty(repo.root))
+            (repo.root / "engine_extra.py").write_text("x = 1", encoding="utf-8")
+            self.assertTrue(tt.engine_dirty(repo.root))
+        finally:
+            repo.close()
+
+
 class EndToEndTest(unittest.TestCase):
     def test_synthetic_fixture_runs_end_to_end(self):
         repo = TrialRepo([_car()])
