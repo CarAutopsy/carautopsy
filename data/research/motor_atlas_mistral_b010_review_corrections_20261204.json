@@ -73,7 +73,7 @@
     },
     {
       "correction_id": "B010-CORR-02",
-      "title": "Evidenz-Retention-Limit deklariert: 116 Preis-/WLTP-Werte ohne Seiten-/PDF-Snapshot als NOT_INDEPENDENTLY_AUDITABLE markiert",
+      "title": "Evidenz-Retention-Limit deklariert: 190 Preis-/WLTP-Werte ohne Seiten-/PDF-Snapshot als NOT_INDEPENDENTLY_AUDITABLE markiert",
       "review_point": "gpt-6-luna Finding 2: Das Source-Register haelt Webseiten-URLs und Metadaten, aber keine Seiten-/PDF-Snapshots, Hashes oder zeilenfähige Captures. Dataset-Provenienz nennt generische Tabellen/Spalten und Zeilenlabels; die 116 Preisdatenpunkte und 74 WLTP-Datenwerte sind gegen kein unveraenderlich hinterlegtes Source-Artefakt pruefbar.",
       "applies_to_artifact": "data/research/motor_atlas_mistral_b010_20261204.json (evidence-status overlay)",
       "applies_to": [
@@ -87,7 +87,7 @@
           "note": "B010-CORR-02: Ohne Retention von Seiten-/PDF-Snapshots oder Hashes sind die Werte nicht unabhaengig reproduzierbar. Nachtraegliche Snapshots sind offline nicht beschaffbar; statt Quelle zu erfinden, wird die Limitierung deklariert und ein Blocker gesetzt. Verwendung der Werte erst nach Retention von Seiten-/Zeilen-Evidenz.",
           "new_blocker": {
             "blocker_id": "B010-BLOCK-08",
-            "title": "Keine retained Seiten-/PDF-Snapshots oder Hashes; 116 Preis-/WLTP-Werte nicht unabhaengig auditierbar",
+            "title": "Keine retained Seiten-/PDF-Snapshots oder Hashes; 190 Preis-/WLTP-Werte nicht unabhaengig auditierbar",
             "resolution": "Seiten-/Zeilen-Evidenz retention (Snapshots/Hashes) beschaffen, bevor die Werte als auditaufbare Beobachtungen verwendet werden. Keine Quellen erfunden."
           },
           "affected_values_basis": "Skriptgezaehlt am Raw-Datensatz (qwen4-max N3): 116 price_points-Eintraege; 74 nicht-null WLTP-Datenfelder (Felder wltp_note/measurement_regulation nicht gezaehlt). Die fruehere Formulierung \"116 Preis- und WLTP-Werte\" zaehlte nur die Preispunkte."

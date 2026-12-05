@@ -68,7 +68,7 @@
       "note": "B010-CORR-02: Ohne Retention von Seiten-/PDF-Snapshots oder Hashes sind die Werte nicht unabhaengig reproduzierbar. Nachtraegliche Snapshots sind offline nicht beschaffbar; statt Quelle zu erfinden, wird die Limitierung deklariert und ein Blocker gesetzt. Verwendung der Werte erst nach Retention von Seiten-/Zeilen-Evidenz.",
       "new_blocker": {
         "blocker_id": "B010-BLOCK-08",
-        "title": "Keine retained Seiten-/PDF-Snapshots oder Hashes; 116 Preis-/WLTP-Werte nicht unabhaengig auditierbar",
+        "title": "Keine retained Seiten-/PDF-Snapshots oder Hashes; 190 Preis-/WLTP-Werte nicht unabhaengig auditierbar",
         "resolution": "Seiten-/Zeilen-Evidenz retention (Snapshots/Hashes) beschaffen, bevor die Werte als auditaufbare Beobachtungen verwendet werden. Keine Quellen erfunden."
       }
     }
