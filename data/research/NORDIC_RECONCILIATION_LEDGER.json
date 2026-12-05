@@ -1,0 +1,869 @@
+{
+  "schema_version": 1,
+  "status": "RESEARCH_ONLY",
+  "dispositions": [
+    "RETRACTED",
+    "CONFLICTED",
+    "SOURCE_MISSING",
+    "CORROBORATED",
+    "PRIMARY_SOURCE_VERIFIED"
+  ],
+  "primary_source_verified_note": "No numeric claim has a complete independently accepted artifact/edition receipt.",
+  "receipts": [
+    {
+      "issue": 210,
+      "disposition": "S023. Keep prior observations separately; no blanket vindication.",
+      "payload_sha256": "2e53c85c5f0c52c97c733382b4c39ea7b0f37ea539e04724fdd2574d4b5efbba",
+      "wrapper_sha256": "42c459c9c24288474ef1da32aa061c96e51669f28eb3a4a594e6a30042fbed94"
+    },
+    {
+      "issue": 213,
+      "disposition": "LOCAL_ONLY metadata only. Hold pending authorized local audit."
+    },
+    {
+      "issue": 216,
+      "disposition": "S024 EC40, Polestar 4 SUV and coverage update. Hold pending independent restoration.",
+      "payload_sha256": "20d877b1073eb7582d6e3169dab85ef8f6367285f9be452068be23c9467c3d1e",
+      "wrapper_sha256": "8662a0ff545d4f4b723f64052c988fa6e84a12f978be3ad58721df44c76fce70"
+    },
+    {
+      "issue": 218,
+      "disposition": "LOCAL_ONLY metadata only. Hold pending authorized local audit."
+    },
+    {
+      "issue": 222,
+      "disposition": "S024 Polestar 3 and coverage update. Hold despite individual primary corroboration.",
+      "payload_sha256": "2e6f9bc8a9a2f332028c6b82885ccd90f7752ff57d69be0f0e74fa943cc59b50",
+      "wrapper_sha256": "17f09e2db8731598e2cc5b324570b050ee0947c2337eaad412bfb3d1f5b60382"
+    },
+    {
+      "issue": 223,
+      "disposition": "Three explicitly retracted consolidation files.",
+      "payload_sha256": "8140d65506daae5fab9cd5f6f0d5c671cff4c05b9992142e65ba5ec91068e231",
+      "wrapper_sha256": "e433e75408dc35d4cf9c5fb47cea945f78a1edb1e2a6b156d6a7c4c0bfa775be"
+    },
+    {
+      "issue": 224,
+      "disposition": "Retraction and corrective counterclaims. Corrections do not carry independent acceptance.",
+      "payload_sha256": "002b09d0d6001b136b0979d9a426f3f921c1d0b6fd54fba739fcfc58760e7382",
+      "wrapper_sha256": "086dd2bd7b3ed4e9636a798100e403402bf3c70c29746084309758a3ef3c1920"
+    },
+    {
+      "issue": 225,
+      "disposition": "G26 cross-reference. Some manufacturer rows corroborated; no values promoted.",
+      "payload_sha256": "7832897a7423fabe9d553ad0c480121360c653cb0c920858f28d45e4723ad1d4",
+      "wrapper_sha256": "5e17f717699e416704eba548e9f89e89ffbaf7f6bb37ccefde2640c87faaade5"
+    }
+  ],
+  "fields": [
+    {
+      "vehicle": "S024",
+      "field": "Polestar 3 30-minute power",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 3 prices",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 3 peak kW",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 3 range",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 3 battery",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 3 DC power",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 2 prices",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 2 range",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 2 Leergewicht",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 4 Coupé prices",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 4 Coupé Rear Motor peak",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 4 Coupé 30-minute",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Polestar 4 Coupé battery",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Volvo EX30 variant names",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Volvo EX30 usable battery 49 kWh",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Volvo EX30 chemistry LFP/NMC",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Volvo EX30 prices",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Volvo EX30 peak kW",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Volvo EX30 configuration count",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Volvo EX40 Leergewicht",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Volvo EX40 GVW",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Volvo EX40 range",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Volvo 'discloses usable on EX30 but not EX40'",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "S024",
+      "field": "Omitted families",
+      "status": "RETRACTED",
+      "market": null,
+      "intake_receipt": 224,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 2",
+      "field": "published_30_minute_power_kw",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false,
+      "source": "https://www.polestar.com/at/polestar-2/specifications/",
+      "source_row": "Antrieb, 30-minute power",
+      "variants": [
+        "Long Range Single Motor",
+        "Long Range Dual Motor",
+        "Long Range Dual Motor Performance"
+      ],
+      "observed_values": [
+        141,
+        192,
+        192
+      ]
+    },
+    {
+      "vehicle": "Polestar 2",
+      "field": "manufacturer_starting_price_eur",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false,
+      "source": "https://www.polestar.com/at/polestar-2/specifications/",
+      "source_row": "Antrieb, Preis ab",
+      "variants": [
+        "Long Range Single Motor",
+        "Long Range Dual Motor",
+        "Long Range Dual Motor Performance"
+      ],
+      "observed_values": [
+        60790,
+        64290,
+        70790
+      ]
+    },
+    {
+      "vehicle": "Polestar 2",
+      "field": "at_statutory_eigengewicht_kg",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 2",
+      "field": "exact_acquisition_price_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 2",
+      "field": "maintenance_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 2",
+      "field": "depreciation_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 3",
+      "field": "published_30_minute_power_kw",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false,
+      "source": "https://www.polestar.com/at/polestar-3/specifications/",
+      "source_row": "Antrieb, 30-minute power",
+      "variants": [
+        "Rear Motor",
+        "Dual Motor",
+        "Performance"
+      ],
+      "observed_values": [
+        140,
+        230,
+        230
+      ]
+    },
+    {
+      "vehicle": "Polestar 3",
+      "field": "manufacturer_starting_price_eur",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false,
+      "source": "https://www.polestar.com/at/polestar-3/specifications/",
+      "source_row": "Antrieb, Preis ab",
+      "variants": [
+        "Rear Motor",
+        "Dual Motor",
+        "Performance"
+      ],
+      "observed_values": [
+        79900,
+        86900,
+        103400
+      ]
+    },
+    {
+      "vehicle": "Polestar 3",
+      "field": "at_statutory_eigengewicht_kg",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 3",
+      "field": "exact_acquisition_price_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 3",
+      "field": "maintenance_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 3",
+      "field": "depreciation_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 4 Coupé",
+      "field": "published_30_minute_power_kw",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false,
+      "source": "https://www.polestar.com/at/polestar-4-models/polestar-4-coupe/specifications/",
+      "source_row": "Antrieb, 30-minute power",
+      "variants": [
+        "Rear Motor",
+        "Dual Motor"
+      ],
+      "observed_values": [
+        75,
+        150
+      ]
+    },
+    {
+      "vehicle": "Polestar 4 Coupé",
+      "field": "manufacturer_starting_price_eur",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false,
+      "source": "https://www.polestar.com/at/polestar-4-models/polestar-4-coupe/specifications/",
+      "source_row": "Antrieb, Preis ab",
+      "variants": [
+        "Rear Motor",
+        "Dual Motor"
+      ],
+      "observed_values": [
+        59990,
+        65990
+      ]
+    },
+    {
+      "vehicle": "Polestar 4 Coupé",
+      "field": "at_statutory_eigengewicht_kg",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 4 Coupé",
+      "field": "exact_acquisition_price_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 4 Coupé",
+      "field": "maintenance_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 4 Coupé",
+      "field": "depreciation_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 4 SUV",
+      "field": "published_30_minute_power_kw",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false,
+      "source": "https://www.polestar.com/at/polestar-4-models/polestar-4-suv/specifications/",
+      "source_row": "Antrieb, 30-minute power",
+      "variants": [
+        "Rear Motor",
+        "Dual Motor"
+      ],
+      "observed_values": [
+        75,
+        150
+      ]
+    },
+    {
+      "vehicle": "Polestar 4 SUV",
+      "field": "manufacturer_starting_price_eur",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false,
+      "source": "https://www.polestar.com/at/polestar-4-models/polestar-4-suv/specifications/",
+      "source_row": "Antrieb, Preis ab",
+      "variants": [
+        "Rear Motor",
+        "Dual Motor"
+      ],
+      "observed_values": [
+        57990,
+        63990
+      ]
+    },
+    {
+      "vehicle": "Polestar 4 SUV",
+      "field": "at_statutory_eigengewicht_kg",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 4 SUV",
+      "field": "exact_acquisition_price_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 4 SUV",
+      "field": "maintenance_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 4 SUV",
+      "field": "depreciation_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX30",
+      "field": "manufacturer_nominal_battery_kwh",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false,
+      "source": "https://www.volvocars.com/at/cars/ex30-electric/specifications/",
+      "source_row": "Laden, Batteriekapazität (nominal)",
+      "variants": [
+        "P3",
+        "P5",
+        "P5 Long Range",
+        "P8 AWD"
+      ],
+      "observed_values": [
+        51,
+        51,
+        69,
+        69
+      ]
+    },
+    {
+      "vehicle": "Volvo EX30",
+      "field": "battery_usable_kwh",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX30",
+      "field": "at_statutory_eigengewicht_kg",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX30",
+      "field": "homologated_30_min_power_kw",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX30",
+      "field": "exact_acquisition_price_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX30",
+      "field": "exact_variant_wltp_consumption",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX30",
+      "field": "maintenance_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX30",
+      "field": "depreciation_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX40",
+      "field": "manufacturer_nominal_battery_kwh",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false,
+      "source": "https://www.volvocars.com/at/cars/ex40-electric/specifications/",
+      "source_row": "Laden, Batteriekapazität (nominal)",
+      "variants": [
+        "P5",
+        "P5 Long Range",
+        "P8 AWD",
+        "P8 Performance AWD"
+      ],
+      "observed_values": [
+        70,
+        82,
+        82,
+        82
+      ]
+    },
+    {
+      "vehicle": "Volvo EX40",
+      "field": "battery_usable_kwh",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX40",
+      "field": "at_statutory_eigengewicht_kg",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX40",
+      "field": "homologated_30_min_power_kw",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX40",
+      "field": "exact_acquisition_price_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX40",
+      "field": "exact_variant_wltp_consumption",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX40",
+      "field": "maintenance_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX40",
+      "field": "depreciation_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EC40",
+      "field": "manufacturer_nominal_battery_kwh",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false,
+      "source": "https://www.volvocars.com/at/cars/ec40-electric/specifications/",
+      "source_row": "Laden, Batteriekapazität (nominal)",
+      "variants": [
+        "P5",
+        "P5 Long Range",
+        "P8 AWD",
+        "P8 Performance AWD"
+      ],
+      "observed_values": [
+        70,
+        82,
+        82,
+        82
+      ]
+    },
+    {
+      "vehicle": "Volvo EC40",
+      "field": "battery_usable_kwh",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EC40",
+      "field": "at_statutory_eigengewicht_kg",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EC40",
+      "field": "homologated_30_min_power_kw",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EC40",
+      "field": "exact_acquisition_price_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EC40",
+      "field": "exact_variant_wltp_consumption",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EC40",
+      "field": "maintenance_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EC40",
+      "field": "depreciation_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX60",
+      "field": "manufacturer_nominal_battery_kwh",
+      "status": "CORROBORATED",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false,
+      "source": "https://www.volvocars.com/at/cars/ex60-electric/specifications/",
+      "source_row": "Laden, Batteriekapazität (nominal)",
+      "variants": [
+        "P6",
+        "P10 AWD",
+        "P12 AWD"
+      ],
+      "observed_values": [
+        83,
+        95,
+        117
+      ]
+    },
+    {
+      "vehicle": "Volvo EX60",
+      "field": "battery_usable_kwh",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX60",
+      "field": "at_statutory_eigengewicht_kg",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX60",
+      "field": "homologated_30_min_power_kw",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX60",
+      "field": "exact_acquisition_price_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX60",
+      "field": "exact_variant_wltp_consumption",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX60",
+      "field": "maintenance_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Volvo EX60",
+      "field": "depreciation_eur",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false
+    },
+    {
+      "vehicle": "Polestar 4",
+      "field": "battery_gross_usable_basis",
+      "status": "CONFLICTED",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false,
+      "note": "Edition and measurement basis unresolved; do not infer usable from marketed capacity."
+    },
+    {
+      "vehicle": "Polestar 2 and Polestar 3",
+      "field": "historical_and_promotional_price_mapping",
+      "status": "CONFLICTED",
+      "market": "AT",
+      "intake_receipt": 225,
+      "eligible_for_verified_use": false,
+      "note": "Current manufacturer starting prices do not establish historic price or campaign attribution."
+    },
+    {
+      "vehicle": "Polestar 2 / 3 / 4",
+      "field": "exact_variant_wltp_consumption",
+      "status": "SOURCE_MISSING",
+      "market": "AT",
+      "intake_receipt": null,
+      "eligible_for_verified_use": false,
+      "note": "Published ranges or model targets are not an exact vehicle consumption or grid measurement."
+    }
+  ]
+}
