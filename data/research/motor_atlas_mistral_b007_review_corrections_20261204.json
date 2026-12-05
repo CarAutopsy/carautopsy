@@ -1,0 +1,272 @@
+{
+  "addendum_id": "motor_atlas_mistral_b007_review_corrections_20261204",
+  "task": "MOTOR-ATLAS-MISTRAL-B007",
+  "created": "2026-12-04",
+  "review_round": "PR #252 Codex verdict CHANGES_REQUESTED at 8781ff57 remediation",
+  "base_dataset": "data/research/motor_atlas_mistral_b007_20261204.json",
+  "base_dataset_sha256": "c9be9a95ee36a4354a3dbb30d8066fb8930ea97ae26147e408a949302b650f97",
+  "preserves_raw": true,
+  "policy": "Dieses Addendum veraendert die immutable Raw-Datei NICHT. Alle Korrekturen sind Overlay-Anweisungen; die Anwendung erfolgt in a11_mapping_v2 bzw. durch nachgelagerte Auswertung. Keine stille Korrektur von Herstellerevidenz, keine erfundenen Quellen-URLs.",
+  "corrections": [
+    {
+      "correction_id": "B007-CORR-01",
+      "title": "system_power_kW der 500-Hybrid-/Pandina-MHEV-Records auf null; Bordnetz-Spannung als UNRESOLVED markiert",
+      "review_point": "Codex Finding 1 (High): Die drei DE-500-Hybrid- und drei AT-Pandina-Records tragen system_power_kW=48, obwohl die eigenen Notes sagen, dass nur die Verbrennungsnennleistung 48 kW dokumentiert ist und keine Systemgesamtleistung ausgewiesen ist. Ausserdem nennen die Identity-Schluessel '48V', waehrend Motor-Typ und Notes einen 12V Riemen-Starter-Generator dokumentieren.",
+      "applies_to": [
+        "fiat-500-de-hybrid-limousine",
+        "fiat-500-de-hybrid-cabrio",
+        "fiat-500-de-hybrid-3plus1",
+        "fiat-pandina-at-pop",
+        "fiat-pandina-at-icon",
+        "fiat-pandina-at-cross"
+      ],
+      "overlay": {
+        "system_power_overlay": {
+          "fiat-500-de-hybrid-limousine": {
+            "system_power_kW": null,
+            "system_power_ps": null,
+            "note": "B007-CORR-01: Systemgesamtleistung im DE-Dokument nicht ausgewiesen; dokumentierte Verbrennungsmotor-Nennleistung 48 kW (65 PS) bleibt in combustion_engine.power_*."
+          },
+          "fiat-500-de-hybrid-cabrio": {
+            "system_power_kW": null,
+            "system_power_ps": null,
+            "note": "B007-CORR-01: Systemgesamtleistung im DE-Dokument nicht ausgewiesen; dokumentierte Verbrennungsmotor-Nennleistung 48 kW (65 PS) bleibt in combustion_engine.power_*."
+          },
+          "fiat-500-de-hybrid-3plus1": {
+            "system_power_kW": null,
+            "system_power_ps": null,
+            "note": "B007-CORR-01: Systemgesamtleistung im DE-Dokument nicht ausgewiesen; dokumentierte Verbrennungsmotor-Nennleistung 48 kW (65 PS) bleibt in combustion_engine.power_*."
+          },
+          "fiat-pandina-at-pop": {
+            "system_power_kW": null,
+            "system_power_ps": null,
+            "note": "B007-CORR-01: Systemgesamtleistung im AT-Dokument nicht ausgewiesen; dokumentierte Verbrennungsmotorleistung 48 kW (65 PS) bleibt in combustion_engine.power_*."
+          },
+          "fiat-pandina-at-icon": {
+            "system_power_kW": null,
+            "system_power_ps": null,
+            "note": "B007-CORR-01: Systemgesamtleistung im AT-Dokument nicht ausgewiesen; dokumentierte Verbrennungsmotorleistung 48 kW (65 PS) bleibt in combustion_engine.power_*."
+          },
+          "fiat-pandina-at-cross": {
+            "system_power_kW": null,
+            "system_power_ps": null,
+            "note": "B007-CORR-01: Systemgesamtleistung im AT-Dokument nicht ausgewiesen; dokumentierte Verbrennungsmotorleistung 48 kW (65 PS) bleibt in combustion_engine.power_*."
+          }
+        },
+        "voltage_overlay": {
+          "fiat-500-de-hybrid-limousine": {
+            "electrical_system_voltage": "UNRESOLVED",
+            "note": "12V Riemen-Starter-Generator dokumentiert (Motor-Typ und Note); die Spalten-/Modellbezeichnung '48V' in powertrain_name widerspricht dem dokumentierten 12V-Bordnetz. Spannung wird als UNRESOLVED gelesen (B007-CONFLICT-007); keine Uebernahme der 48V-Angabe als Bordnetz-Spannung."
+          },
+          "fiat-500-de-hybrid-cabrio": {
+            "electrical_system_voltage": "UNRESOLVED",
+            "note": "B007-CONFLICT-007: dokumentiertes 12V-RSG-Bordnetz vs. '48V'-Namensbestandteil."
+          },
+          "fiat-500-de-hybrid-3plus1": {
+            "electrical_system_voltage": "UNRESOLVED",
+            "note": "B007-CONFLICT-007: dokumentiertes 12V-RSG-Bordnetz vs. '48V'-Namensbestandteil."
+          },
+          "fiat-pandina-at-pop": {
+            "electrical_system_voltage": "UNRESOLVED",
+            "note": "B007-CONFLICT-007: 12V RSG mit Lithium-Ionen-Batterie dokumentiert; keine 48V-Uebernahme."
+          },
+          "fiat-pandina-at-icon": {
+            "electrical_system_voltage": "UNRESOLVED",
+            "note": "B007-CONFLICT-007: 12V RSG mit Lithium-Ionen-Batterie dokumentiert; keine 48V-Uebernahme."
+          },
+          "fiat-pandina-at-cross": {
+            "electrical_system_voltage": "UNRESOLVED",
+            "note": "B007-CONFLICT-007: 12V RSG mit Lithium-Ionen-Batterie dokumentiert; keine 48V-Uebernahme."
+          }
+        },
+        "new_conflict": {
+          "conflict_id": "B007-CONFLICT-007",
+          "title": "Bordnetz-Spannung 12V (dokumentierter RSG) vs. '48V'-Namensbestandteil (Preislisten-Spalte/Modellname)",
+          "status": "OPEN",
+          "records": [
+            "fiat-500-de-hybrid-limousine",
+            "fiat-500-de-hybrid-cabrio",
+            "fiat-500-de-hybrid-3plus1",
+            "fiat-pandina-at-pop",
+            "fiat-pandina-at-icon",
+            "fiat-pandina-at-cross"
+          ],
+          "resolution_rule": "Spannung als UNRESOLVED lesen; Marktquellen-spezifische Aufloesung erst bei dokumentiertem Beleg."
+        }
+      },
+      "rationale": "Die 48-kW-Eintraege in system_power_kW waren die dokumentierte Verbrennernennleistung, keine Systemleistung. mapping v2 liest system_power fuer diese Records als null und die dokumentierte ICE-Nennleistung ausschliesslich aus combustion_engine.power_*; der '48V'-Namensbestandteil wird nicht als Spannungsbefund gelesen. Der Fehler wurde in beiden Index-Artefakten (mapping records_index, collision report records_index) ueber die powertrain_name-Benennung wiederholt; beide Indizes lesen kuenftig nach mapping v2."
+    },
+    {
+      "correction_id": "B007-CORR-02",
+      "title": "Umstrittene Verbrennerkomponente im 600 Hybrid 145 entfernt (B007-CONFLICT-002); 107-kW-Systemleistung mit eigener Bindung erhalten",
+      "review_point": "Codex Finding 2 (High): Conflict 002 belegt, dass die 100 kW/136 PS/230 Nm-Spalte nicht Hybrid 110 oder 145 zuordenbar ist. Der Hybrid-145-Record fuellt trotzdem seine Verbrennerkomponente und behauptet, 100 kW + 21 kW erklaerten 107 kW 'innerhalb Rundung' (arithmetisch 121 kW).",
+      "applies_to": [
+        "fiat-600-de-hybrid-145-edct"
+      ],
+      "overlay": {
+        "combustion_engine_overlay": {
+          "fiat-600-de-hybrid-145-edct": {
+            "power_kW": null,
+            "power_ps": null,
+            "torque_Nm": null,
+            "note": "B007-CORR-02: 100 kW/136 PS/230 Nm laut B007-CONFLICT-002 nicht eindeutig Hybrid 110 vs. 145 zuordenbar -> Komponentenfelder als unbekannt gelesen; keine Zuweisung einer umstrittenen Messung."
+          }
+        },
+        "system_power_note_overlay": {
+          "fiat-600-de-hybrid-145-edct": "Systemleistung 107 kW (145 PS) direkt dokumentiert (Preistabellen-Spalte) mit eigener Quellbindung an die dokumentierte Preistabellen-Spalte (Arbeitskennung S-600-DE-PL; diese Kennung ist NICHT im Nexus-Quellenregister registriert und wird als UNREGISTERED_SOURCE_LABEL gelesen). NICHT aus Komponenten abgeleitet; die Zuordnung der Tech-Table-Verbrennerspalte zu Hybrid 110 vs. 145 bleibt in B007-CONFLICT-002 offen (Summenbehauptung entfernt: 100 kW + 21 kW = 121 kW erklaert 107 kW nicht)."
+        }
+      },
+      "rationale": "Umstrittene Komponentenmessungen bleiben unbekannt; die direkt dokumentierte 107-kW-Systemleistung bleibt mit eigener Quellbindung erhalten. Der Hybrid-110-Record war bereits korrekt (Verbrennerkomponente bewusst nicht uebernommen)."
+    },
+    {
+      "correction_id": "B007-CORR-03",
+      "title": "14.990-EUR-500-Hybrid-Promotion als UNRESOLVED_SOURCE_BINDING markiert; Startpreis bleibt im dokumentierten PDF-Scope",
+      "review_point": "Codex Finding 3 (High): Die 14.990-EUR-Promotion (aus UPE 19.990 Limousine abgeleitet) haelt an allen drei 500-Hybrid-Records, hat aber keine registrierte Quelle: die einzige registrierte Preisquelle ist das Fiat-500-PDF; die in Prosa genannte fiat.de-Aktionsseite ist nicht im Source-Register (URL, Erfassungsdatum, Scope fehlen) und es gibt keinen Body-Style-Beleg fuer Cabrio/3+1.",
+      "applies_to": [
+        "fiat-500-de-hybrid-limousine",
+        "fiat-500-de-hybrid-cabrio",
+        "fiat-500-de-hybrid-3plus1"
+      ],
+      "overlay": {
+        "promotional_overlay": {
+          "fiat-500-de-hybrid-limousine": {
+            "source_binding_status": "UNRESOLVED_NO_REGISTERED_SOURCE",
+            "value_treated_as": "NOT_AUDITABLE",
+            "body_style_binding": "UNVERIFIED",
+            "note": "B007-CORR-03: Aktionsseite nicht registriert/keine Seiten- oder Zeilenbindung; Betrag wird nicht als auditaufbarer Preis gelesen. Startpreis bleibt der im PDF dokumentierte Scope (UPE-Spalten)."
+          },
+          "fiat-500-de-hybrid-cabrio": {
+            "source_binding_status": "UNRESOLVED_NO_REGISTERED_SOURCE",
+            "value_treated_as": "NOT_AUDITABLE",
+            "body_style_binding": "UNVERIFIED",
+            "note": "B007-CORR-03: identisch; keine Body-Style-Bindung auf Cabrio belegt."
+          },
+          "fiat-500-de-hybrid-3plus1": {
+            "source_binding_status": "UNRESOLVED_NO_REGISTERED_SOURCE",
+            "value_treated_as": "NOT_AUDITABLE",
+            "body_style_binding": "UNVERIFIED",
+            "note": "B007-CORR-03: identisch; keine Body-Style-Bindung auf 3+1 belegt."
+          }
+        },
+        "new_blocker": {
+          "blocker_id": "B007-BLOCK-06",
+          "title": "fiat.de-500-Hybrid-Aktionsseite nicht registriert (URL, Erfassungsdatum, Scope fehlen); Promotion-Betragsbindung unauditable",
+          "resolution": "Quelle registrieren (URL, capture date, Scope) und Zeilen-/Spalten-/Body-Style-Binder hinterlegen, bevor der 14.990-EUR-Betrag als Preisbeobachtung verwendet wird. Keine URL erfunden; Betrag bleibt im Addendum als unauditable markiert."
+        }
+      },
+      "rationale": "Keine Quelle registriert oder erfunden. Der dokumentierte Startpreis bleibt im PDF-Scope (registrierte Quelle S-500-DE, Preisliste-Fiat-500.pdf; die Arbeitskennung S-500-DE-PL ist nicht registergefaehrt und wird nicht mehr verwendet); die Promotion wird bis zur Quellregistrierung als nicht auditierbar gelesen."
+    },
+    {
+      "correction_id": "B007-CORR-04",
+      "title": "production_status.basis der AT-Tipo-Records auf AT-Quellen beschraenkt; DE-Kontext als marktgetaggte Notiz getrennt",
+      "review_point": "Codex Finding 4 (Medium): Beide AT-Tipo-Records erwaehnen die deutsche 'Ehemalige Modelle'-Seite in production_status.basis (DE-Evidenz im AT-Statusfeld). Der S-TIPO-DE-Register-Eintrag vermischt zudem eine separate DE-Angebotsseite (UPE 19.990 EUR, Aktion bis 30.09.2025) mit der URL der Former-Model-Seite.",
+      "applies_to": [
+        "fiat-tipo-at-tipo",
+        "fiat-tipo-at-city"
+      ],
+      "overlay": {
+        "production_status_overlay": {
+          "fiat-tipo-at-tipo": {
+            "basis": "AT-Preisliste Serie 4 (01.12.2024, S-TIPO-AT) und AT-Haendlerseite (2026-12-04, Quellen-ID S-TIPO-AT-WEB, registriert im Quellenregister von motor_atlas_mistral_b007_collision_report.json, https://www.vogl-auto.at/fiat-tipo/) belegen Listenstatus in Oesterreich; verifizierter Produktionsstatus bleibt null.",
+            "market_scope": "AT"
+          },
+          "fiat-tipo-at-city": {
+            "basis": "AT-Preisliste Serie 4 (01.12.2024, S-TIPO-AT) und AT-Haendlerseite (2026-12-04, Quellen-ID S-TIPO-AT-WEB, registriert im Quellenregister von motor_atlas_mistral_b007_collision_report.json, https://www.vogl-auto.at/fiat-tipo/) belegen Listenstatus in Oesterreich; verifizierter Produktionsstatus bleibt null.",
+            "market_scope": "AT"
+          }
+        },
+        "market_tagged_note": {
+          "historical_context_market": "DE",
+          "source_id": "S-TIPO-DE",
+          "note": "Separater, als DE markierter Kontext (kein Bestandteil des AT-Status): fiat.de fuehrt den Tipo als 'Ehemalige Modelle'. Der S-TIPO-DE-Register-Titel nennt zusaetzlich eine Angebotsseite (fiat.de/aktuelle-angebote/fiat-tipo-limousine, UPE 19.990 EUR, Aktion bis 30.09.2025), die durch die registrierte URL (ehemalige-modelle-Seite) nicht abgedeckt ist -> Begleitdokument UNREGISTERED_COMPANION_DOCUMENT; Verwendung nur nach separater Registrierung."
+        }
+      },
+      "rationale": "AT-Statusfelder belegen sich ausschliesslich aus AT-Quellen; DE-Historie bleibt als marktgetaggte Notiz mit einer Quellenkennung je Dokument erhalten. Die Angebotsreferenz im S-TIPO-DE-Titel wird als nicht registriertes Begleitdokument markiert statt als Teil der Former-Model-URL gelesen."
+    },
+    {
+      "correction_id": "B007-CORR-05",
+      "title": "Echte Validierungsergebnisse in mapping v2 eingetragen; Artefakt als Raw-Research mit deskriptivem Mapping gelabelt; A26-Range-Erhalt dokumentiert",
+      "review_point": "Codex Finding 5 (Medium): validation_results des Mappings war leer; A11 lehnt den Batch schema-seitig ab (0/43), die CLI stuerzt bereits im --check-Modus (AttributeError in _provenance, scripts/automotive_research_intake.py:320), und A26 verwirft zwei DE-600-Verbrauchsstrings ('5,7') sowie vier AT-Doblo-Massenbereiche.",
+      "applies_to": [
+        "motor_atlas_mistral_b007_a11_mapping_v2"
+      ],
+      "overlay": {
+        "validation_results_overlay": {
+          "a11_intake_schema": {
+            "result": "REJECTED",
+            "rows_valid": 0,
+            "rows_total": 43,
+            "note": "Raw-Research-Struktur entspricht nicht dem A11-Record-Schema (u. a. fehlende top-level market/specifications/price-Envelopes); kein A11-Durchlauf beansprucht."
+          },
+          "a11_cli_check": {
+            "result": "ERROR",
+            "command": "python scripts/automotive_research_intake.py --json data/research/motor_atlas_mistral_b007_20261204.json --check",
+            "error": "AttributeError: 'str' object has no attribute 'get' in _provenance (scripts/automotive_research_intake.py:320, called at :509)",
+            "note": "Echter Fehler dokumentiert; kein Intake-Readiness-Claim."
+          },
+          "a26_normalizer": {
+            "result": "PARTIAL",
+            "normalized": 37,
+            "rejected": 6,
+            "rejections": [
+              "fiat-600-de-* wltp_l_100km skalare Stringformate ('5,7')",
+              "fiat-doblo-at-diesel-* curb_weight_kg Bereichsstrings"
+            ],
+            "note": "Originalbereiche und -formate bleiben im Raw-Datensatz erhalten und werden nicht als skalare A26-Messungen ausgegeben."
+          },
+          "size_gates": {
+            "dataset_bytes": 225083,
+            "max_bytes": 262144,
+            "records": 43,
+            "max_records": 100,
+            "note": "Byte- und Record-Caps eingehalten; das allein begruendet keine Intake-Readiness."
+          },
+          "artifact_label": "RAW_RESEARCH_WITH_DESCRIPTIVE_MAPPING",
+          "rights_gate": "BLOCKED_FOR_CATALOGUE (unveraendert, mapping v2)"
+        }
+      },
+      "rationale": "Validierungsergebnisse werden wahrheitsgetreu berichtet statt size-gates als Intake-Readiness zu verkaufen; Bereiche werden als Bereiche erhalten."
+    },
+    {
+      "correction_id": "B007-CORR-06",
+      "title": "Redistribution-Clearance als eigene Gate vor Distribution erklaert; Artefakt auf interne Research-Queue beschraenkt",
+      "review_point": "Codex Finding 6 (Medium): Der MOTOR-ATLAS-Policy des Repos erlaubt interne Kandidaten-Triage und untersagt Redistribution explizit (inkl. derivative Metadaten, docs/data-sources/source-permission-manifest.json:111-119). Katalog-Gate und Redistribution-Clearance sind getrennte Gates.",
+      "applies_to": [
+        "motor_atlas_mistral_b007_all_artifacts"
+      ],
+      "overlay": {
+        "distribution_overlay": {
+          "redistribution": "BLOCKED_PENDING_CLEARANCE",
+          "allowed_channel": "INTERNAL_RESEARCH_QUEUE_ONLY",
+          "note": "evaluate_policy_admissibility(motor-atlas-research): processing=advisory_policy_admissible, redistribution=False ('action redistribution explicitly disallowed by dataset terms'). Der Research-JSON bleibt in der erlaubten internen Research-Queue; keine Distribution (auch keine derivative Metadaten) vor dokumentierter Clearance."
+        }
+      },
+      "rationale": "Catalog-Gate (BLOCKED_FOR_CATALOGUE) und Redistribution-Clearance werden als zwei getrennte Gates gefuehrt; bis zur Clearance bleibt das Artefakt intern."
+    },
+    {
+      "correction_id": "B007-CORR-07",
+      "title": "Collision-report reader redirect to mapping v2",
+      "review_point": "qwen4-max re-review at 38fb1be, N1: collision report still points readers to mapping v1 validation_results; addendum claimed both indexes will read via v2 without a mechanism",
+      "applies_to": [
+        "motor_atlas_mistral_b007_collision_report.json"
+      ],
+      "overlay": {
+        "reader_redirect_note": "Overlay-Hinweis fuer Leser des Kollisionsreports (Datei selbst unveraendert): validation_results in mapping v1 (motor_atlas_mistral_b007_a11_mapping_v1.json) sind veraltet/leer; die gueltigen Validierungsergebnisse (A11 0/43, CLI --check Exit 1 automotive_research_intake.py:320, A26 37/43) stehen in motor_atlas_mistral_b007_a11_mapping_v2.json -> validation_results. Konfliktdefinitionen: B007-CONFLICT-001..006 im Kollisionsreport; B007-CONFLICT-007 in der Addenda (B007-CORR-01)."
+      },
+      "rationale": "Der Kollisionsreport bleibt als unverandertes Artefakt bestehen; diese Overlay-Notiz in der Addenda ist der aufloesbare Redirect-Mechanismus zu mapping v2, ohne das Report-Artefakt zu mutieren."
+    }
+  ],
+  "self_check": {
+    "base_dataset_sha256": "c9be9a95ee36a4354a3dbb30d8066fb8930ea97ae26147e408a949302b650f97",
+    "record_ids_referenced_resolve": true,
+    "unresolved_references": [],
+    "corrections_count": 7,
+    "new_conflicts": [
+      "B007-CONFLICT-007"
+    ],
+    "new_blockers": [
+      "B007-BLOCK-06"
+    ],
+    "no_source_urls_invented": true
+  }
+}
