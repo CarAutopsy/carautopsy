@@ -308,6 +308,118 @@
         "ranking_basis": null,
         "ranks": null,
         "note": "payload not read per LOCAL_ONLY privacy rule; recorded by nexus locator + payload SHA-256 only. Whether it carries a ranked list with a stated basis is not assessable externally. Roster fill from this source is reserved to the authorized local lanes (owner note on #208: Codex/Kilo). Published rank state is unchanged: rank 1 and ranks 3-23 known, rank 2 and ranks 24-100 UNKNOWN."
+      },
+      {
+        "id": "autobahn_a01_europe_fy2024_top10",
+        "nexus_issue": 65,
+        "title": "OPERATION AUTOBAHN - MISSION A01: European top model families (section A)",
+        "scope": "PUBLIC_ONLY",
+        "provider": "qwen",
+        "pinned_commit": "8faed6e8f38c7e872a42eaf669816577b495d3c0",
+        "locator": "inbox/qwen/2026-12-03/NX-20261203-d2fe810b-c9ea-4bbd-b71c-c2b3aec2902f.md",
+        "payload_sha256": "0f75bbf52487d0fce95fb777d953b5a79f06fd645a59db637193b473658ba28e",
+        "verified": true,
+        "verify_method": "fence_line_to_eof_minus_final_byte",
+        "ranking_basis": {
+          "geography": "EU + EFTA + UK (Extended Europe)",
+          "period": "Full Calendar Year 2024",
+          "status": "Final",
+          "primary_source": "JATO Dynamics via Focus2Move / ACEA aggregated reporting (citations [[2]], [[45]], [[116]] in the payload)",
+          "coverage_note": "payload states the full Top-100 list is proprietary to JATO Dynamics/ACEA and not openly available; only the documented Top 10 is provided"
+        },
+        "ranks": [
+          {
+            "rank": 1,
+            "manufacturer": "Dacia",
+            "model_family": "Sandero",
+            "registrations_2024": 274702,
+            "powertrain_availability": "Petrol, Mild Hybrid, LPG",
+            "mapped_ledger_family": "Dacia Sandero",
+            "new_family_candidate": false
+          },
+          {
+            "rank": 2,
+            "manufacturer": "Renault",
+            "model_family": "Clio",
+            "registrations_2024": 273354,
+            "powertrain_availability": "Petrol, Hybrid, LPG",
+            "mapped_ledger_family": "Renault Clio",
+            "new_family_candidate": false
+          },
+          {
+            "rank": 3,
+            "manufacturer": "Volkswagen",
+            "model_family": "Golf",
+            "registrations_2024": 230605,
+            "powertrain_availability": "Petrol, Mild Hybrid, PHEV",
+            "mapped_ledger_family": "VW Golf",
+            "new_family_candidate": false
+          },
+          {
+            "rank": 4,
+            "manufacturer": "Volkswagen",
+            "model_family": "T-Roc",
+            "registrations_2024": 221712,
+            "powertrain_availability": "Petrol, Mild Hybrid",
+            "mapped_ledger_family": "VW T-Roc",
+            "new_family_candidate": false
+          },
+          {
+            "rank": 5,
+            "manufacturer": "Tesla",
+            "model_family": "Model Y",
+            "registrations_2024": 215851,
+            "powertrain_availability": "Battery Electric (BEV)",
+            "mapped_ledger_family": "Tesla Model Y",
+            "new_family_candidate": false
+          },
+          {
+            "rank": 6,
+            "manufacturer": "Dacia",
+            "model_family": "Duster",
+            "registrations_2024": 210148,
+            "powertrain_availability": "Petrol, Mild Hybrid, Hybrid",
+            "mapped_ledger_family": "Dacia Duster",
+            "new_family_candidate": false
+          },
+          {
+            "rank": 7,
+            "manufacturer": "Volkswagen",
+            "model_family": "Tiguan",
+            "registrations_2024": 204559,
+            "powertrain_availability": "Petrol, Mild Hybrid, PHEV",
+            "mapped_ledger_family": "VW Tiguan",
+            "new_family_candidate": false
+          },
+          {
+            "rank": 8,
+            "manufacturer": "Lada",
+            "model_family": "Granta",
+            "registrations_2024": 203925,
+            "powertrain_availability": "Petrol, CNG",
+            "mapped_ledger_family": null,
+            "new_family_candidate": true
+          },
+          {
+            "rank": 9,
+            "manufacturer": "Toyota",
+            "model_family": "Yaris",
+            "registrations_2024": 194417,
+            "powertrain_availability": "Petrol, Hybrid",
+            "mapped_ledger_family": "Toyota Yaris",
+            "new_family_candidate": false
+          },
+          {
+            "rank": 10,
+            "manufacturer": "Skoda",
+            "model_family": "Octavia",
+            "registrations_2024": 188634,
+            "powertrain_availability": "Petrol, Mild Hybrid, PHEV, Diesel",
+            "mapped_ledger_family": "Skoda Octavia",
+            "new_family_candidate": false
+          }
+        ],
+        "note": "Added as a separate ranking source; no target_rank and no published roster rank modified. 9/10 rows map to existing ledger families; Lada Granta (petrol/CNG, rank 8) is flagged new_family_candidate and NOT created. Section B of the same payload (20 candidate records for Sandero/Clio/Golf/T-Roc/Model Y) was consolidated into the ledger via later issues #135+. Europe FY2024 basis is one year earlier than the roster's europe_fy2025_sales_rank_s017 basis; the two are kept separate."
       }
     ]
   },
@@ -379,7 +491,10 @@
     ],
     "trial_note": "TCO engine trial PR #273 refused all 6 pilot cars (Model Y, Elroq, EV3, Renault 5, Golf, Tiguan) for missing exact mandatory fields. This digest extracts the exact values now available from #195-#206 into data/research/first100/trial_input_candidates_20261205.json: Model Y (114 kW 30-min, 1981 kg, WLTP 13.1, list 40990 gross), Elroq 50 (70 kW, 1949 kg, WLTP 15.8, list 43980), Elroq 85 (89 kW, 2125 kg, WLTP 15.3, measured 18.2, list 53850 with edition conflict), EV3 Air (50 kW, 1725 kg, list 37490; consumption NOT substitutable from Earth trim), Golf (ICE 110 kW; CO2 only as 123-150 range; list price absent). Renault 5 and Tiguan have no exact values in #195-#206; no payload states an explicit M1 vehicle class or a zuluessiges Gesamtgewicht for any of the 6 cars.",
     "s017_rank_basis_note": "#191 publishes Europe FY2025 sales ranks (secondary source best-selling-cars.com, tier 3) recorded under europe_fy2025_sales_rank_s017; this is NOT the FIRST100 priority_rank anchor (target_rank), e.g. Tiguan sales rank 4 vs target_rank 5, Clio 2 vs 4. No target_rank was changed; rank 2 and 24-100 stay unpublished.",
-    "g18_roster_note": "Chore 'G18 Top-100 European BEVs roster fill' (nexus #208): intake is LOCAL_ONLY, so no ranked list could be read externally; #208 is registered as a held ranking source. Ranks 2 and 24-100 remain UNKNOWN; no published rank changed."
+    "g18_roster_note": "Chore 'G18 Top-100 European BEVs roster fill' (nexus #208): intake is LOCAL_ONLY, so no ranked list could be read externally; #208 is registered as a held ranking source. Ranks 2 and 24-100 remain UNKNOWN; no published rank changed.",
+    "backlog_triage_digest": "nexus #65 (Autobahn A01) DIGEST: Europe FY2024 top-10 ranking added as ranking source autobahn_a01_europe_fy2024_top10; Lada Granta flagged new_family_candidate (not created); no target_rank modified.",
+    "backlog_triage_digest_93": "nexus #93 DIGEST: E-3008 peak-power enrichment (157/170/240 kW per variant, verified primary) recorded on Peugeot 3008; continuous power stays UNKNOWN; no target_rank changed.",
+    "backlog_triage_summary": "Intake backlog triage #16-#134 complete (105 rows incl. #101/#105/#110 excluded by owner instruction): 87/87 fetchable payloads SHA-256-verified at pinned commits (fence rule); 13 LOCAL_ONLY held unread; #59 held (payload self-marks LOCAL_ONLY); #39/#53 have no payload. Classes: 45 OUT_OF_SCOPE (incl. no-payload #39/#53), 39 SUPERSEDED, 17 HELD (13 LOCAL_ONLY + #59 + 3 excluded never-open rows #101/#105/#110), 2 DIGEST (#65 ranking source, #93 E-3008 power), 2 DUPLICATE (#97->#95, #103->#102; #76 is SUPERSEDED by #70, distinct payload). Full table: data/research/first100/intake_backlog_triage_20261205.json."
   },
   "carautopsy_main_cross_reference": {
     "main_head": "e4447f3",
@@ -1004,9 +1119,9 @@
       "pinned_commit": "8faed6e8f38c7e872a42eaf669816577b495d3c0",
       "payload_verified": true,
       "period": "OLD",
-      "in_ledger": false,
-      "digested": false,
-      "reason": "outside FIRST100 family-ledger scope (ledger consolidates #135 onward); earlier ATLAS/MOTOR-ATLAS/PICKERL/engine-room material is not mapped to ledger families here"
+      "in_ledger": true,
+      "digested": true,
+      "reason": "Registered as a separate FY2024 ranking source; no target or published rank changed."
     },
     {
       "issue": 66,
@@ -1398,9 +1513,9 @@
       "pinned_commit": "4f41776ed9bfe22c04b32a44595800583b76f501",
       "payload_verified": true,
       "period": "OLD",
-      "in_ledger": false,
-      "digested": false,
-      "reason": "outside FIRST100 family-ledger scope (ledger consolidates #135 onward); earlier ATLAS/MOTOR-ATLAS/PICKERL/engine-room material is not mapped to ledger families here"
+      "in_ledger": true,
+      "digested": true,
+      "reason": "Enriched Peugeot 3008 with variant-level peak system power; continuous power remains unknown."
     },
     {
       "issue": 94,
@@ -3084,8 +3199,10 @@
   "digestion_summary": {
     "intake_issues": 152,
     "payloads_verified": 150,
-    "digested": 50,
+    "digested": 52,
     "digested_issues": [
+      65,
+      93,
       135,
       136,
       137,
@@ -6915,6 +7032,14 @@
           "scope": "UNCLASSIFIED_STAGING",
           "provider": "gemini",
           "kind": "staged_pr"
+        },
+        {
+          "nexus_issue": 93,
+          "locator": "inbox/deepseek/2026-12-03/NX-20261203-4cb2e277-40be-4b3f-bc43-ccfb36284031.md",
+          "payload_sha256": "cdab15bd8e2536503d2487bbff0959946504d4decba8207e700ecf5103093806",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "enrichment"
         }
       ],
       "missing_mandatory_fields": [
@@ -6924,11 +7049,13 @@
         "verified real-world consumption (exact-configuration)"
       ],
       "evidence_conflicts": [],
-      "notes": [],
+      "notes": [
+        "E-3008 peak system power per variant (nexus #93, C001 targeted correction of B015-003/004/005; Stellantis AT press release 2024-03-13, verified primary): E-3008 Electric 210 (Allure/GT) 157 kW (210 PS); E-3008 Long Range 230: 170 kW (230 PS); E-3008 Dual Motor 320 AWD: 240 kW (320 PS). Continuous power: UNKNOWN (no primary source; #93 leaves it unchanged). Backlog triage 2026-12-05: the family previously carried no power data at all, so this was digested rather than superseded."
+      ],
       "privacy_scope": [
         "PUBLIC_ONLY"
       ],
-      "source_count": 3
+      "source_count": 4
     },
     {
       "canonical_family": "Peugeot 308 / 308 SW / e-308",
@@ -9151,7 +9278,10 @@
     "register_append_only": "PASS (147 prior entries retained unchanged, 12 appended)",
     "supersedes_pointer": "PASS (v2 LF sha256 9b4357f78b745038eb6ad9067b8e0043475541acae2bca5d26c168e11b53af10 recorded; v2 file retained unchanged on disk)",
     "ranking_sources_isolation": "PASS (ranking_sources added as a separate block; no target_rank and no published roster rank modified)",
-    "g18_held_local_only": "PASS (#208 LOCAL_ONLY: payload not read; locator + SHA-256 only; no rank data ingested)"
+    "g18_held_local_only": "PASS (#208 LOCAL_ONLY: payload not read; locator + SHA-256 only; no rank data ingested)",
+    "backlog_ranking_source": "PASS (#65 FY2024 top-10 registered under ranking_sources; no target_rank or published rank modified; counts unchanged)",
+    "backlog_enrichment_93": "PASS (Peugeot 3008: 1 enrichment source + note appended; family status researched unchanged; counts unchanged)",
+    "backlog_triage": "PASS (105/105 range rows classified; every fetchable payload verified at its pinned commit; DIGEST observations limited to #65 + #93; no target_rank or published rank modified) The v3 register and summary include the two research digests."
   },
   "non_roster_observations": {
     "rule": "N1 commercial vehicles observed in intake payloads are recorded here with provenance; they are not FIRST100 passenger-roster families",
