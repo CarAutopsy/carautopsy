@@ -1,0 +1,1107 @@
+{
+  "audience": "personal",
+  "comparisons": {
+    "break_even": [
+      {
+        "baseline_vehicle_id": "sample-a-cash",
+        "month": 43,
+        "vehicle_id": "sample-a-loan"
+      },
+      {
+        "baseline_vehicle_id": "sample-a-cash",
+        "month": 48,
+        "vehicle_id": "sample-a-lease"
+      }
+    ]
+  },
+  "content_sha256": "9b2f52d355886a37b04f504f49b72bb234fc9f8b6c7e9dd1d4e0dfbe33e93794",
+  "country_pack_digest": null,
+  "currency": "EUR",
+  "engine": {
+    "commit": "64a4663b4fe32e2ee1e589104e1f6642934cbd8f",
+    "version": "pressroom-sample-a"
+  },
+  "evidence": [],
+  "gates": {
+    "country_pack_status": "draft",
+    "engine_readiness": "NOT_RUN",
+    "field_provenance_gate": "ABSENT"
+  },
+  "generated_at": "2026-12-05T00:00:00Z",
+  "geography": {
+    "country": "AT",
+    "region_code": null
+  },
+  "horizon": {
+    "km": 60000,
+    "months": 48
+  },
+  "ignition_mode": "SYNTHETIC",
+  "input_sha256": "4792eef79288a169a3cf72826f19cf1b4ecb5b607789d15364c3db9ebd64682e",
+  "inputs": [
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "quantity",
+      "name": "annual_km",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "km_per_year",
+      "value": 15000,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "money",
+      "name": "cash_price",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "cents",
+      "value": 3200000,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "quantity",
+      "name": "discount_rate",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "basis_points",
+      "value": 300,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "money",
+      "name": "down_payment",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "cents",
+      "value": 500000,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "money",
+      "name": "excess_km_charge_per_km",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "cents",
+      "value": 8,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "money",
+      "name": "finance_fees",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "cents",
+      "value": 30000,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "quantity",
+      "name": "horizon_months",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "months",
+      "value": 48,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "quantity",
+      "name": "km_allowance",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "km",
+      "value": 60000,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "money",
+      "name": "monthly_rental",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "cents",
+      "value": 39900,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "quantity",
+      "name": "nominal_rate",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "basis_points",
+      "value": 499,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "money",
+      "name": "refundable_deposit",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "cents",
+      "value": 100000,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "money",
+      "name": "resale_value",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "cents",
+      "value": 1750000,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "quantity",
+      "name": "term_months",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "months",
+      "value": 48,
+      "value_status": "present"
+    },
+    {
+      "evidence_ref": null,
+      "evidence_status": "NOT_APPLICABLE",
+      "kind": "money",
+      "name": "wear_charge",
+      "origin": "synthetic",
+      "provenance_class": "SYNTHETIC",
+      "required": true,
+      "unit": "cents",
+      "value": 40000,
+      "value_status": "present"
+    }
+  ],
+  "labels": [
+    "ILLUSTRATIVE — NOT A BINDING QUOTATION",
+    "SYNTHETIC",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "limitations": [
+    "Synthetic sample: the car, the prices and all offer terms are invented.",
+    "Operating costs (energy, insurance, maintenance, tax) are not modelled in this sample.",
+    "Economic cost adds the opportunity cost of paying earlier at the stated discount rate.",
+    "Not a binding quotation; no real lender or lessor offer is represented."
+  ],
+  "missing_inputs": [],
+  "mode": "SYNTHETIC_SCENARIO",
+  "mode_reasons": [
+    "weakest input class sets SYNTHETIC_SCENARIO"
+  ],
+  "report_id": "PRESSROOM-9b2f52d355886a37",
+  "schema_version": "pressroom-report-result/1",
+  "source_snapshots": [],
+  "vehicles": [
+    {
+      "acquisition": "cash",
+      "benchmark": null,
+      "components": [
+        {
+          "amount_cents": 1450000,
+          "name": "depreciation"
+        },
+        {
+          "amount_cents": 407450,
+          "name": "opportunity_cost"
+        }
+      ],
+      "cost_per_100km_cents": 3096,
+      "engine_total_cents": 1857450,
+      "identity": {
+        "make": "Synthetic",
+        "model": "Household Hatchback",
+        "variant_id": null,
+        "variant_name": null
+      },
+      "mode": "SYNTHETIC_SCENARIO",
+      "residual": {
+        "high_cents": null,
+        "low_cents": null,
+        "value_cents": 1750000
+      },
+      "rounding_source": "decimal_half_even",
+      "series": {
+        "monthly": [
+          {
+            "cash_flow_cents": 3200000,
+            "cumulative_cents": 3200000,
+            "month": 0
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 1
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 2
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 3
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 4
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 5
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 6
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 7
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 8
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 9
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 10
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 11
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 12
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 13
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 14
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 15
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 16
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 17
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 18
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 19
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 20
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 21
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 22
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 23
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 24
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 25
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 26
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 27
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 28
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 29
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 30
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 31
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 32
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 33
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 34
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 35
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 36
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 37
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 38
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 39
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 40
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 41
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 42
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 43
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 44
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 45
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 46
+          },
+          {
+            "cash_flow_cents": 0,
+            "cumulative_cents": 3200000,
+            "month": 47
+          },
+          {
+            "cash_flow_cents": -1750000,
+            "cumulative_cents": 1450000,
+            "month": 48
+          }
+        ]
+      },
+      "totals": {
+        "cash_flow_cents": 1450000,
+        "economic_cost_cents": 1857450
+      },
+      "vehicle_id": "sample-a-cash"
+    },
+    {
+      "acquisition": "loan",
+      "benchmark": null,
+      "components": [
+        {
+          "amount_cents": 1450000,
+          "name": "depreciation"
+        },
+        {
+          "amount_cents": 284009,
+          "name": "interest"
+        },
+        {
+          "amount_cents": 30000,
+          "name": "fees"
+        },
+        {
+          "amount_cents": 249708,
+          "name": "opportunity_cost"
+        }
+      ],
+      "cost_per_100km_cents": 3356,
+      "engine_total_cents": 2013717,
+      "identity": {
+        "make": "Synthetic",
+        "model": "Household Hatchback",
+        "variant_id": null,
+        "variant_name": null
+      },
+      "mode": "SYNTHETIC_SCENARIO",
+      "residual": {
+        "high_cents": null,
+        "low_cents": null,
+        "value_cents": 1750000
+      },
+      "rounding_source": "decimal_half_even",
+      "series": {
+        "monthly": [
+          {
+            "cash_flow_cents": 530000,
+            "cumulative_cents": 530000,
+            "month": 0
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 592167,
+            "month": 1
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 654334,
+            "month": 2
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 716501,
+            "month": 3
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 778668,
+            "month": 4
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 840835,
+            "month": 5
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 903002,
+            "month": 6
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 965169,
+            "month": 7
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1027336,
+            "month": 8
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1089503,
+            "month": 9
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1151670,
+            "month": 10
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1213837,
+            "month": 11
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1276004,
+            "month": 12
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1338171,
+            "month": 13
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1400338,
+            "month": 14
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1462505,
+            "month": 15
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1524672,
+            "month": 16
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1586839,
+            "month": 17
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1649006,
+            "month": 18
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1711173,
+            "month": 19
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1773340,
+            "month": 20
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1835507,
+            "month": 21
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1897674,
+            "month": 22
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 1959841,
+            "month": 23
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2022008,
+            "month": 24
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2084175,
+            "month": 25
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2146342,
+            "month": 26
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2208509,
+            "month": 27
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2270676,
+            "month": 28
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2332843,
+            "month": 29
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2395010,
+            "month": 30
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2457177,
+            "month": 31
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2519344,
+            "month": 32
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2581511,
+            "month": 33
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2643678,
+            "month": 34
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2705845,
+            "month": 35
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2768012,
+            "month": 36
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2830179,
+            "month": 37
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2892346,
+            "month": 38
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 2954513,
+            "month": 39
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 3016680,
+            "month": 40
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 3078847,
+            "month": 41
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 3141014,
+            "month": 42
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 3203181,
+            "month": 43
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 3265348,
+            "month": 44
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 3327515,
+            "month": 45
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 3389682,
+            "month": 46
+          },
+          {
+            "cash_flow_cents": 62167,
+            "cumulative_cents": 3451849,
+            "month": 47
+          },
+          {
+            "cash_flow_cents": -1687840,
+            "cumulative_cents": 1764009,
+            "month": 48
+          }
+        ]
+      },
+      "totals": {
+        "cash_flow_cents": 1764009,
+        "economic_cost_cents": 2013717
+      },
+      "vehicle_id": "sample-a-loan"
+    },
+    {
+      "acquisition": "operating_lease",
+      "benchmark": null,
+      "components": [
+        {
+          "amount_cents": 500000,
+          "name": "down_payment"
+        },
+        {
+          "amount_cents": 1915200,
+          "name": "rentals"
+        },
+        {
+          "amount_cents": 30000,
+          "name": "fees"
+        },
+        {
+          "amount_cents": 40000,
+          "name": "wear"
+        },
+        {
+          "amount_cents": 202252,
+          "name": "opportunity_cost"
+        }
+      ],
+      "cost_per_100km_cents": 4479,
+      "engine_total_cents": 2687452,
+      "identity": {
+        "make": "Synthetic",
+        "model": "Household Hatchback",
+        "variant_id": null,
+        "variant_name": null
+      },
+      "mode": "SYNTHETIC_SCENARIO",
+      "residual": {
+        "high_cents": null,
+        "low_cents": null,
+        "value_cents": null
+      },
+      "rounding_source": "decimal_half_even",
+      "series": {
+        "monthly": [
+          {
+            "cash_flow_cents": 669900,
+            "cumulative_cents": 669900,
+            "month": 0
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 709800,
+            "month": 1
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 749700,
+            "month": 2
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 789600,
+            "month": 3
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 829500,
+            "month": 4
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 869400,
+            "month": 5
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 909300,
+            "month": 6
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 949200,
+            "month": 7
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 989100,
+            "month": 8
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1029000,
+            "month": 9
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1068900,
+            "month": 10
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1108800,
+            "month": 11
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1148700,
+            "month": 12
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1188600,
+            "month": 13
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1228500,
+            "month": 14
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1268400,
+            "month": 15
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1308300,
+            "month": 16
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1348200,
+            "month": 17
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1388100,
+            "month": 18
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1428000,
+            "month": 19
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1467900,
+            "month": 20
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1507800,
+            "month": 21
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1547700,
+            "month": 22
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1587600,
+            "month": 23
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1627500,
+            "month": 24
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1667400,
+            "month": 25
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1707300,
+            "month": 26
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1747200,
+            "month": 27
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1787100,
+            "month": 28
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1827000,
+            "month": 29
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1866900,
+            "month": 30
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1906800,
+            "month": 31
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1946700,
+            "month": 32
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 1986600,
+            "month": 33
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2026500,
+            "month": 34
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2066400,
+            "month": 35
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2106300,
+            "month": 36
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2146200,
+            "month": 37
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2186100,
+            "month": 38
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2226000,
+            "month": 39
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2265900,
+            "month": 40
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2305800,
+            "month": 41
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2345700,
+            "month": 42
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2385600,
+            "month": 43
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2425500,
+            "month": 44
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2465400,
+            "month": 45
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2505300,
+            "month": 46
+          },
+          {
+            "cash_flow_cents": 39900,
+            "cumulative_cents": 2545200,
+            "month": 47
+          },
+          {
+            "cash_flow_cents": -60000,
+            "cumulative_cents": 2485200,
+            "month": 48
+          }
+        ]
+      },
+      "totals": {
+        "cash_flow_cents": 2485200,
+        "economic_cost_cents": 2687452
+      },
+      "vehicle_id": "sample-a-lease"
+    }
+  ],
+  "verdict": {
+    "actual_cents": null,
+    "expected_cents": null,
+    "reason": "synthetic sample; no benchmark to compare against",
+    "status": "NOT_RUN"
+  }
+}
