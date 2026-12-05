@@ -7,6 +7,7 @@ from pathlib import Path
 
 from engine.field_provenance import REGISTER, _fingerprint, canonical_fingerprint, evidence_findings
 from scripts.eu_coverage_manifest import _record_verified_spec
+from scripts.tco_adapter import adapt_record
 from scripts.tco_engine import calculate_tco
 from scripts.validate_catalog import validate_catalog
 from scripts.validate_tco_readiness import validate_catalog_readiness
@@ -110,6 +111,9 @@ class FieldProvenanceAcceptanceTests(unittest.TestCase):
                             for error in item["issues"]))
         with self.assertRaisesRegex(ValueError, "evidence retracted"):
             calculate_tco(self.record, {}, {}, {})
+        adapted = adapt_record(self.record)
+        self.assertIsNone(adapted["tco_input"])
+        self.assertIn("evidence retracted", adapted["validation_failures"][0])
 
     def test_fabricated_assertion_stopped_before_verified_engine(self):
         del self.record["field_provenance"]

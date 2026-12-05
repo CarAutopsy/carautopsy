@@ -20,6 +20,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 from validate_tco_readiness import SUPPORTED_POWERTRAINS  # noqa: E402
+from engine.field_provenance import claims_verified, evidence_findings  # noqa: E402
 
 EVIDENCE_STATUSES = ("verified", "approximate", "unavailable", "owner_decision_required")
 
@@ -166,7 +167,7 @@ def adapt_record(record: dict[str, Any]) -> dict[str, Any]:
     approximate: list[str] = []
     unavailable: list[str] = []
     owner_decision: list[str] = []
-    validation_failures: list[str] = []
+    validation_failures = evidence_findings(record, verified=claims_verified(record))
 
     for engine_path, sources, mandatory, kind in FIELD_MAP:
         raw = next((_get(record, source) for source in sources if _get(record, source) is not None), None)
