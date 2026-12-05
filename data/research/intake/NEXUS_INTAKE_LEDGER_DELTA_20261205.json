@@ -1,0 +1,391 @@
+{
+ "schema_version": 1,
+ "delta_id": "NEXUS_INTAKE_LEDGER_DELTA_20261205",
+ "status": "RESEARCH_ONLY",
+ "production_promotion": false,
+ "base_ledger": "data/research/first100/first100_family_ledger_20261205.json",
+ "rule": "candidate observations only; nothing here is catalog-grade or publishable; each row cites nexus issue + payload SHA-256",
+ "candidates": [
+  {
+   "issue": 210,
+   "payload_sha256": "2e53c85c5f0c52c97c733382b4c39ea7b0f37ea539e04724fdd2574d4b5efbba",
+   "observations": [
+    "GLC continuous power: CANDIDATE Nenndauerleistung 180/265/265 kW (GLC 250/300/400), payload itself flags basis unresolved; NOT closed"
+   ],
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": "ACCEPT_WITH_CAVEATS",
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 215,
+   "payload_sha256": "b51ecd9b093045bba19fcb9f56e3539c023d932f4c7e43d799a8d47096273938",
+   "observations": [
+    "CLA continuous 30-min power: CANDIDATE 135/145/145/200 kW (CLA 200/250/250+/350 4MATIC), source mercedes-benz.at overview page, no quoted row; NOT closed - needs AT price-list/CoC row"
+   ],
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": "ACCEPT_WITH_CAVEATS",
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 228,
+   "payload_sha256": "d2d6d4119a3076387a8463bc2f62d987ab74ba248e05b6dc6b5deb7fd87e7e84",
+   "observations": [
+    "Skoda Elroq: 30-min power 70 kW and AT list prices; no max permissible mass; gap NOT closed"
+   ],
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": "ACCEPT_WITH_CAVEATS",
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 229,
+   "payload_sha256": "5bdb635323396f0505ab99c07382d6c56aaf1bfb35db85390eed5715d03795cc",
+   "observations": [
+    "Lead-verified variant contamination: Model Y Standard RWD identity uses OeAMTC Maximum Range sources; Elroq 50 identity uses Elroq 85 sources. Tesla Model Y: M1 stated, 30-min 114 kW (Maximum Range sheet); max permissible mass ABSENT (only Eigengewicht 1981 kg); gap NOT closed",
+    "Skoda Elroq 85: M1 stated, Eigengewicht 1949/2125 kg only; max permissible mass ABSENT; gap NOT closed"
+   ],
+   "audit": {
+    "qwen4-max": "REJECT",
+    "deepseek-v4-pro": "ACCEPT_WITH_CAVEATS",
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  }
+ ],
+ "new_useful_unmerged": [
+  {
+   "issue": 210,
+   "title": "[INTAKE] qwen - OPERATION GRAND LEDGER - QWEN S023 VOLTAGE",
+   "topic": "vehicle specs",
+   "payload_sha256": "2e53c85c5f0c52c97c733382b4c39ea7b0f37ea539e04724fdd2574d4b5efbba",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": "ACCEPT_WITH_CAVEATS",
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 215,
+   "title": "[INTAKE] other - Deliverable 1: G22-MERCEDES-BEVS.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "b51ecd9b093045bba19fcb9f56e3539c023d932f4c7e43d799a8d47096273938",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": "ACCEPT_WITH_CAVEATS",
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 228,
+   "title": "[INTAKE] other - Deliverable 1: G28-SKODA-INDEPENDENT-AUDIT.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "d2d6d4119a3076387a8463bc2f62d987ab74ba248e05b6dc6b5deb7fd87e7e84",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": "ACCEPT_WITH_CAVEATS",
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 229,
+   "title": "[INTAKE] other - Deliverable 1: G29-TESLA-MODEL-Y.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "5bdb635323396f0505ab99c07382d6c56aaf1bfb35db85390eed5715d03795cc",
+   "audit": {
+    "qwen4-max": "REJECT",
+    "deepseek-v4-pro": "ACCEPT_WITH_CAVEATS",
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 195,
+   "title": "[INTAKE] other - Deliverable 1: G12-AFFORDABLE-BEV.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "3652cb511f8cb2f3c78a29b8cf9cec5c6dd5fa752fb66083dc9a45f42256d595",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 196,
+   "title": "[INTAKE] other - OPERATION MAINSTREAM - QWEN S018",
+   "topic": "vehicle specs",
+   "payload_sha256": "3b4e934ba347c7db57d7c18ce436ff101cafab4acd88ea20eacaa170ac3a2cc3",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 197,
+   "title": "[INTAKE] other - Deliverable 1: G13-LEAPMOTOR-SMART.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "fc7c98d44a27180355ddef5b72a53b2e39041d51387092efeb36d6c7450172e2",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 198,
+   "title": "[INTAKE] qwen - OPERATION MAINSTREAM - QWEN S019",
+   "topic": "vehicle specs",
+   "payload_sha256": "db8042faa36a36b9d7a70ee1e9bd6f81d7d85a90eef57e6f237c2734ec72d7df",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 199,
+   "title": "[INTAKE] qwen - Mission A - Independent Verification of BMW Austria Research",
+   "topic": "vehicle specs",
+   "payload_sha256": "60afb9fdb618f3dbd1ed0535538ed62c8ba9a2a94582f397989b25312ed10fb3",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 200,
+   "title": "[INTAKE] gemini - Deliverable 1: G15-BMW-RESOLUTION.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "6c429caee35237ba730b73a0f1e23c06967ce245f7e26a7fff2931e65328bc05",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 203,
+   "title": "[INTAKE] qwen - OPERATION FIRST DRIVE - QWEN S021",
+   "topic": "vehicle specs",
+   "payload_sha256": "0b25d8986ef913ae97078234b576ac519953ff7eee8c0ef63298ac980d09c86a",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 204,
+   "title": "[INTAKE] other - Deliverable 1: G16-ORIGINAL-BENCHMARKS.md",
+   "topic": "benchmark",
+   "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 205,
+   "title": "[INTAKE] other - Deliverable 1: G17-GOLF-TERMINAL-BENCHMARK.md",
+   "topic": "benchmark",
+   "payload_sha256": "e79ad89feab8ed111c293e7656a536f49774a6da7926db01e517383cc2ada663",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 206,
+   "title": "[INTAKE] qwen - OPERATION FIRST DRIVE - QWEN S022",
+   "topic": "vehicle specs",
+   "payload_sha256": "931fb0accc198d82bf0c8f9f8f4e546898da3a2f64d7d0dedf287a2a2409becb",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 209,
+   "title": "[INTAKE] other - Deliverable 1: G19-POWERTRAIN-CLASSIFICATION.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "bb86b95ec933ce415114174fd218f6860609fd5ded175215eb8b019650972467",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 211,
+   "title": "[INTAKE] other - Deliverable 1: G20-EUROPEAN-MARKET-MATRIX.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "06452c9b0cf12f00e0e239403231fafba311316a371bf889c59e81209d7c8e23",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 219,
+   "title": "[INTAKE] qwen - Deliverable 1: G24-RENAULT-BEVS.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "9a7b3eb788784744642991d320731b52e80af4faaf266cf29934c530e07a2524",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 221,
+   "title": "[INTAKE] other - deliverable_id : G25-LUXURY-SPECIALIST-BEVS ,",
+   "topic": "vehicle specs",
+   "payload_sha256": "48376580718ce8083e5a372634cf28fca358a2e20a3a23f843cf646312e48be0",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 224,
+   "title": "[INTAKE] qwen - INTEGRITY FAILURE - S024 RETRACTED IN FULL",
+   "topic": "vehicle specs",
+   "payload_sha256": "002b09d0d6001b136b0979d9a426f3f921c1d0b6fd54fba739fcfc58760e7382",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 225,
+   "title": "[INTAKE] qwen - Deliverable 1: G26-POLESTAR-CONFLICT-RESOLUTION.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "7832897a7423fabe9d553ad0c480121360c653cb0c920858f28d45e4723ad1d4",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 230,
+   "title": "[INTAKE] qwen - OPERATION MIRROR - QWEN S027 RENAULT AND FORD AUDIT",
+   "topic": "vehicle specs",
+   "payload_sha256": "4547248f01a2b10912a812ba18c772aa8be327413f6f5bf32afc78107340f5f5",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 232,
+   "title": "[INTAKE] other - Deliverable 1: G30-AUSTRIA-ENERGY.md",
+   "topic": "energy-tariff",
+   "payload_sha256": "d13c28e29d40caf85c8e5fc702d8fcfc61853b6576f579c33be9c30a0f5bb985",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 233,
+   "title": "[INTAKE] qwen - OPERATION TREASURY - QWEN S028 AUTOMOTIVE FINANCE INTELLIGENCE",
+   "topic": "finance",
+   "payload_sha256": "ff6c07c5bbc0f8a4ad9dabfef348fcb2a173ace8cbb83e3a23742ae5edde69ed",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 235,
+   "title": "[INTAKE] qwen - OPERATION MIRROR - QWEN S029 (continuation)",
+   "topic": "vehicle specs",
+   "payload_sha256": "c18df900fff021faf458f20c3f409a972422a630e4e9e8b991e1428f344974c8",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 236,
+   "title": "[INTAKE] qwen - OPERATION MIRROR - QWEN S029 (continuation)",
+   "topic": "vehicle specs",
+   "payload_sha256": "de623f955265098126dfb2c35d2691a404df1c52d331c239f34ccb2ce5737d92",
+   "audit": {
+    "qwen4-max": "REJECT",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 239,
+   "title": "[INTAKE] qwen - OPERATION MIRROR III - QWEN S031 TREASURY STATUTORY SENTINEL",
+   "topic": "AT-DE tax",
+   "payload_sha256": "5ad743ef691e41aedaa8f1665a51d520234d3b544c0bfef74bd9c2b3bdfb9b0d",
+   "audit": {
+    "qwen4-max": "REJECT",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 241,
+   "title": "[INTAKE] qwen - OPERATION FINAL MILE - QWEN S032 TCO BENCHMARK SENTINEL",
+   "topic": "benchmark",
+   "payload_sha256": "770bd21e9fdab349bceaa2a3b369f3d8d09dcac9f572133a49e49d6621276882",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 242,
+   "title": "[INTAKE] other - Deliverable 1: G34-01-EUROPE-FY2025-TOP100.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "91d738e2cd53643adc94e3d7f94d90c84c31b6217a8b4a76a32e4f7b3e324871",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 245,
+   "title": "[INTAKE] other - Deliverable 1: G36-01-AMERICAN-BEV-FAMILIES.md",
+   "topic": "vehicle specs",
+   "payload_sha256": "60132e1499d220d26ba3435db183827da6f593a44d81cc89e9c4d860dc710f71",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  },
+  {
+   "issue": 246,
+   "title": "[INTAKE] qwen - OPERATION GRAND LEDGER - QWEN S033 (continuation)",
+   "topic": "vehicle specs",
+   "payload_sha256": "9ddfccf340a411aa974d8b11ba64673e486f17b9d8dc2e47ed2c4ea1b4eb0d35",
+   "audit": {
+    "qwen4-max": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro": null,
+    "lead_verification": "payload digest verified; worker verdicts advisory"
+   }
+  }
+ ]
+}
