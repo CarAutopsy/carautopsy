@@ -10,7 +10,7 @@
  "purpose": "standalone digest of nexus intake #209-#219 with per-family fold-in section for the next FIRST100 ledger version; does NOT create a ledger version",
  "rules": [
   "exact values only; ranges stay ranges; no invented values; no derivation",
-  "LOCAL_ONLY payloads: SHA-256 verified on raw bytes, content not read, recorded by locator + SHA-256 only",
+  "LOCAL_ONLY payloads: SHA-256 computed mechanically by the repo hash rule; content not parsed, displayed or retained; recorded by locator + SHA-256 only, with no content- or receipt-derived detail",
   "owner static-audit caveats (nexus comments) are carried verbatim-labelled",
   "all payloads carry evidence grade UNVERIFIED; nothing here is verified or TCO-ready",
   "no catalog write; no activation"
@@ -55,7 +55,7 @@
    "pinned_commit": "a05ebe07186ecf1f574e1d11d3947e1fefb18199",
    "payload_sha256": "bb86b95ec933ce415114174fd218f6860609fd5ded175215eb8b019650972467",
    "verified": true,
-   "verification_method": "fence line to EOF minus final byte (repo rule); plain bytes did not match",
+   "verification_method": "repo hash rule (bytes after the fence line to EOF, minus the final byte); plain-bytes hash did not match",
    "claimed_by_claude_comment": true,
    "other_lane_claims_found": false,
    "class": "DIGEST",
@@ -102,7 +102,7 @@
    "pinned_commit": "8d2594b79445a347e9efc7d2f3ef9a9cb52f2dfe",
    "payload_sha256": "2e53c85c5f0c52c97c733382b4c39ea7b0f37ea539e04724fdd2574d4b5efbba",
    "verified": true,
-   "verification_method": "fence line to EOF minus final byte (repo rule); plain bytes did not match",
+   "verification_method": "repo hash rule (bytes after the fence line to EOF, minus the final byte); plain-bytes hash did not match",
    "claimed_by_claude_comment": true,
    "other_lane_claims_found": false,
    "class": "DIGEST",
@@ -137,7 +137,7 @@
    "pinned_commit": "6b7749af5b1e812fcd4ce436fb715af201fbd09f",
    "payload_sha256": "06452c9b0cf12f00e0e239403231fafba311316a371bf889c59e81209d7c8e23",
    "verified": true,
-   "verification_method": "fence line to EOF minus final byte (repo rule); plain bytes did not match",
+   "verification_method": "repo hash rule (bytes after the fence line to EOF, minus the final byte); plain-bytes hash did not match",
    "claimed_by_claude_comment": true,
    "other_lane_claims_found": false,
    "class": "DIGEST",
@@ -167,66 +167,45 @@
   },
   {
    "issue": 212,
-   "title": "[INTAKE] qwen - OPERATION GRAND LEDGER - QWEN S023 (continuation) PORSCHE",
    "submission_id": "NX-20261205-237b1545-102b-4f1f-972b-e6fa13e1855f",
-   "provider_label": "qwen",
    "scope": "LOCAL_ONLY",
    "locator": "inbox/qwen/2026-12-05/NX-20261205-237b1545-102b-4f1f-972b-e6fa13e1855f.md",
    "pinned_commit": "6284cdca3a6acf02974ba7a586bd59917b15e71a",
    "payload_sha256": "8d24ba9c9bcc5539887bd06c4f9297df17149461736a5368b438d8d98a63a936",
    "verified": true,
-   "verification_method": "fence line to EOF minus final byte (repo rule); plain bytes did not match",
-   "claimed_by_claude_comment": true,
-   "other_lane_claims_found": false,
+   "verification_method": "repo hash rule (bytes after the fence line to EOF, minus the final byte), computed mechanically; payload content not parsed, displayed, retained or forwarded",
    "class": "HELD",
    "content_read": false,
    "families": [],
-   "held_reason": "LOCAL_ONLY: SHA-256 verified locally on raw bytes; payload content NOT read, parsed or forwarded; recorded by locator + SHA-256 only; content reserved for authorized local lanes; no additive coverage credit",
-   "notes": [
-    "owner receipt: Porsche continuation; overlaps #214 (G21 Porsche); no additive coverage credit until deduplication"
-   ]
+   "held_reason": "LOCAL_ONLY: recorded by locator + SHA-256 only; no title, receipt, overlap, count, attribution or scope detail is recorded; no coverage credit"
   },
   {
    "issue": 213,
-   "title": "[INTAKE] qwen - OPERATION GRAND LEDGER - QWEN S024 NORDIC",
    "submission_id": "NX-20261205-14689b25-8fac-4b6d-8b20-f90b7f24c3f3",
-   "provider_label": "qwen",
    "scope": "LOCAL_ONLY",
    "locator": "inbox/qwen/2026-12-05/NX-20261205-14689b25-8fac-4b6d-8b20-f90b7f24c3f3.md",
    "pinned_commit": "841d7216a3b45d57ff08674e0a909c7599880e40",
    "payload_sha256": "94601c169f7f2979a73d07d6eac5255fd336ac40d699d08c8e0add4dc39ba169",
    "verified": true,
-   "verification_method": "fence line to EOF minus final byte (repo rule); plain bytes did not match",
-   "claimed_by_claude_comment": true,
-   "other_lane_claims_found": false,
+   "verification_method": "repo hash rule (bytes after the fence line to EOF, minus the final byte), computed mechanically; payload content not parsed, displayed, retained or forwarded",
    "class": "HELD",
    "content_read": false,
    "families": [],
-   "held_reason": "LOCAL_ONLY: SHA-256 verified locally on raw bytes; payload content NOT read, parsed or forwarded; recorded by locator + SHA-256 only; content reserved for authorized local lanes; no additive coverage credit",
-   "notes": [
-    "owner receipt: S024 Nordic; reconcile against #210/#216; #216 cumulative count references this issue"
-   ]
+   "held_reason": "LOCAL_ONLY: recorded by locator + SHA-256 only; no title, receipt, overlap, count, attribution or scope detail is recorded; no coverage credit"
   },
   {
    "issue": 214,
-   "title": "[INTAKE] other - Deliverable 1: G21-PORSCHE-TAYCAN.md",
    "submission_id": "NX-20261205-dcb2552b-c62d-44d5-815b-1a0e04864cc5",
-   "provider_label": "other",
    "scope": "LOCAL_ONLY",
    "locator": "inbox/other/2026-12-05/NX-20261205-dcb2552b-c62d-44d5-815b-1a0e04864cc5.md",
    "pinned_commit": "f8d1125bf540d8459654d63fbc1365aed31f0584",
    "payload_sha256": "8222738099dac79262d945c736fc801031676aa4cf22006c27b0a08084dfee50",
    "verified": true,
-   "verification_method": "fence line to EOF minus final byte (repo rule); plain bytes did not match",
-   "claimed_by_claude_comment": true,
-   "other_lane_claims_found": false,
+   "verification_method": "repo hash rule (bytes after the fence line to EOF, minus the final byte), computed mechanically; payload content not parsed, displayed, retained or forwarded",
    "class": "HELD",
    "content_read": false,
    "families": [],
-   "held_reason": "LOCAL_ONLY: SHA-256 verified locally on raw bytes; payload content NOT read, parsed or forwarded; recorded by locator + SHA-256 only; content reserved for authorized local lanes; no additive coverage credit",
-   "notes": [
-    "owner receipt: G21 Porsche; overlaps #212; no duplicate configuration credit"
-   ]
+   "held_reason": "LOCAL_ONLY: recorded by locator + SHA-256 only; no title, receipt, overlap, count, attribution or scope detail is recorded; no coverage credit"
   },
   {
    "issue": 215,
@@ -238,7 +217,7 @@
    "pinned_commit": "6b62a27bc312e572710e13abdf1c82ec093bab6a",
    "payload_sha256": "b51ecd9b093045bba19fcb9f56e3539c023d932f4c7e43d799a8d47096273938",
    "verified": true,
-   "verification_method": "fence line to EOF minus final byte (repo rule); plain bytes did not match",
+   "verification_method": "repo hash rule (bytes after the fence line to EOF, minus the final byte); plain-bytes hash did not match",
    "claimed_by_claude_comment": true,
    "other_lane_claims_found": false,
    "class": "DIGEST",
@@ -270,7 +249,7 @@
    "pinned_commit": "e98cab8e1bac68e6689f420edb85be21dc42971c",
    "payload_sha256": "20d877b1073eb7582d6e3169dab85ef8f6367285f9be452068be23c9467c3d1e",
    "verified": true,
-   "verification_method": "fence line to EOF minus final byte (repo rule); plain bytes did not match",
+   "verification_method": "repo hash rule (bytes after the fence line to EOF, minus the final byte); plain-bytes hash did not match",
    "claimed_by_claude_comment": true,
    "other_lane_claims_found": false,
    "class": "DIGEST",
@@ -282,50 +261,36 @@
    "family_count": 2,
    "notes": [
     "owner static audit: PARTIAL / RESEARCH_ONLY; 3 JSON blocks parsed; EC40 x4, Polestar 4 SUV x2",
-    "cumulative 19 Nordic configurations claim includes LOCAL_ONLY #213 and cannot be confirmed here; 'five families complete' overstates missing fields -> RESEARCHED_PARTIAL"
+    "#216's cumulative configuration claim depends on a LOCAL_ONLY item and cannot be confirmed here; 'five families complete' overstates missing fields -> RESEARCHED_PARTIAL"
    ]
   },
   {
    "issue": 217,
-   "title": "[INTAKE] qwen - Deliverable 1: G23-PEUGEOT-BEVS.md",
    "submission_id": "NX-20261205-0c6119b7-6ea7-4f35-9e1a-3f9aa82e8615",
-   "provider_label": "qwen",
    "scope": "LOCAL_ONLY",
    "locator": "inbox/qwen/2026-12-05/NX-20261205-0c6119b7-6ea7-4f35-9e1a-3f9aa82e8615.md",
    "pinned_commit": "8ffb0724f140ccb13d545a436d8dbda9a25373ac",
    "payload_sha256": "21441d5234668e5aa3b39449ef68147cdfc2ae57c20a37659e24936e33f95cf0",
    "verified": true,
-   "verification_method": "fence line to EOF minus final byte (repo rule); plain bytes did not match",
-   "claimed_by_claude_comment": true,
-   "other_lane_claims_found": false,
+   "verification_method": "repo hash rule (bytes after the fence line to EOF, minus the final byte), computed mechanically; payload content not parsed, displayed, retained or forwarded",
    "class": "HELD",
    "content_read": false,
    "families": [],
-   "held_reason": "LOCAL_ONLY: SHA-256 verified locally on raw bytes; payload content NOT read, parsed or forwarded; recorded by locator + SHA-256 only; content reserved for authorized local lanes; no additive coverage credit",
-   "notes": [
-    "owner receipt: G23 Stellantis/Peugeot; provider registered qwen but assignment was Gemini: authorship unresolved, original attribution preserved"
-   ]
+   "held_reason": "LOCAL_ONLY: recorded by locator + SHA-256 only; no title, receipt, overlap, count, attribution or scope detail is recorded; no coverage credit"
   },
   {
    "issue": 218,
-   "title": "[INTAKE] qwen - OPERATION GRAND LEDGER - QWEN S024 (continuation)",
    "submission_id": "NX-20261205-ccc7a466-59dd-4308-b752-20755485a80d",
-   "provider_label": "qwen",
    "scope": "LOCAL_ONLY",
    "locator": "inbox/qwen/2026-12-05/NX-20261205-ccc7a466-59dd-4308-b752-20755485a80d.md",
    "pinned_commit": "c8bb2f034b322930a704ffc8db5100aaceadd4fb",
    "payload_sha256": "72e92a989d70759280a0416271cacbc64e0a7a63921bfeab2898fd11d0b2c5f3",
    "verified": true,
-   "verification_method": "fence line to EOF minus final byte (repo rule); plain bytes did not match",
-   "claimed_by_claude_comment": true,
-   "other_lane_claims_found": false,
+   "verification_method": "repo hash rule (bytes after the fence line to EOF, minus the final byte), computed mechanically; payload content not parsed, displayed, retained or forwarded",
    "class": "HELD",
    "content_read": false,
    "families": [],
-   "held_reason": "LOCAL_ONLY: SHA-256 verified locally on raw bytes; payload content NOT read, parsed or forwarded; recorded by locator + SHA-256 only; content reserved for authorized local lanes; no additive coverage credit",
-   "notes": [
-    "owner receipt: S024 continuation; reconcile #210/#213/#216/#218; possible overlap with #216 (same title family), relation not determinable without content"
-   ]
+   "held_reason": "LOCAL_ONLY: recorded by locator + SHA-256 only; no title, receipt, overlap, count, attribution or scope detail is recorded; no coverage credit"
   },
   {
    "issue": 219,
@@ -337,7 +302,7 @@
    "pinned_commit": "89186c557a23e7bcced4b7b4462f55fb130230b2",
    "payload_sha256": "9a7b3eb788784744642991d320731b52e80af4faaf266cf29934c530e07a2524",
    "verified": true,
-   "verification_method": "fence line to EOF minus final byte (repo rule); plain bytes did not match",
+   "verification_method": "repo hash rule (bytes after the fence line to EOF, minus the final byte); plain-bytes hash did not match",
    "claimed_by_claude_comment": true,
    "other_lane_claims_found": false,
    "class": "DIGEST",
@@ -413,14 +378,6 @@
    "text": "EX40 values restated as EC40-minus-EX40 deltas; same underlying EX40 figures as #210 (no new EX40 observation)"
   },
   {
-   "type": "OVERLAP_UNRESOLVED",
-   "issues": [
-    212,
-    214
-   ],
-   "text": "Porsche overlap per owner receipts; content not read; no additive credit"
-  },
-  {
    "type": "OWNER_AUDIT_ALREADY_INDEXED",
    "issue": 209,
    "families": [
@@ -432,19 +389,12 @@
   {
    "type": "ATTRIBUTION_MISMATCH",
    "issues": [
-    217,
     219
    ],
    "text": "provider label qwen vs Gemini assignment per owner comment; recorded as labelled, not re-attributed"
   }
  ],
  "attribution_mismatches": [
-  {
-   "nexus_issue": 217,
-   "labeled_provider": "qwen",
-   "assignment": "Gemini (per owner comment)",
-   "resolution": "recorded as labelled; held LOCAL_ONLY"
-  },
   {
    "nexus_issue": 219,
    "labeled_provider": "qwen",
@@ -2447,8 +2397,8 @@
    "evidence_conflicts": [
     "owner audit: WLTP label without 'target' does not itself prove final certification (inspect footnote)",
     "Coupe vs SUV are separate configurations, not a separate family credit",
-    "#216 cumulative 19 includes LOCAL_ONLY #213 content that cannot be confirmed here; 'families complete' overstates missing fields -> RESEARCHED_PARTIAL",
-    "Coupe baseline values quoted in #216 narrative originate from #213 (LOCAL_ONLY) and are NOT recorded here"
+    "#216's cumulative count depends on a LOCAL_ONLY item and cannot be confirmed here; 'families complete' overstates missing fields -> RESEARCHED_PARTIAL",
+    "Coupe baseline values quoted in the #216 narrative are not recorded here (they rest on a LOCAL_ONLY item)"
    ],
    "notes": [],
    "privacy_scope": [
@@ -2797,7 +2747,7 @@
      "nexus_issue": 210,
      "record_locator": "file_id=S023-STELLANTIS-RENAULT -> confirmed_30min_power_inventory",
      "payload_sha256": "2e53c85c5f0c52c97c733382b4c39ea7b0f37ea539e04724fdd2574d4b5efbba",
-     "excerpt_form": "compact JSON re-serialisation of the verbatim payload record (values unchanged; whitespace only)",
+     "excerpt_form": "compact JSON re-serialisation of the verbatim value of key confirmed_30min_power_inventory inside record file_id=S023-STELLANTIS-RENAULT (values unchanged; whitespace only); this is a sub-record value, not a whole record",
      "excerpt": "[{\"family\":\"Citroën ë-C3\",\"kw\":53,\"ps\":72},{\"family\":\"Citroën ë-C3 Aircross\",\"kw\":53,\"ps\":72,\"note\":\"merged cell across SR and ER\"},{\"family\":\"Citroën ë-C4\",\"variants\":{\"136\":57,\"156\":62}},{\"family\":\"Citroën ë-C5 Aircross\",\"variants\":{\"210\":104,\"230\":105}},{\"family\":\"Opel Corsa Electric\",\"variants\":{\"100kW\":57,\"115kW\":57,\"207kW\":105}},{\"family\":\"Opel Mokka Electric\",\"variants\":{\"115kW\":62,\"207kW\":105}},{\"family\":\"Peugeot e-2008 156\",\"kw\":62,\"ps\":84},{\"family\":\"Fiat Grande Panda Elettrica\",\"kw\":53,\"label\":\"Elektrische Nenndauerleistung 30 min. (kW)\"},{\"family\":\"DS 3 E-Tense\",\"kw\":62,\"ps\":84,\"note\":\"prior-schema evidence\"}]"
     }
    ]
@@ -4182,7 +4132,7 @@
    "topic": "S024 label inconsistency register (Polestar/Volvo)",
    "nexus_issue": 216,
    "text": "30-minute power label varies per page (Polestar 2 'Dauerleistung (30 Min)', Polestar 4 SUV 'Maximale Leistung (30 Min)'); range status varies per body (Polestar 4 SUV 'Reichweite (WLTP)'); Volvo 'Batteriekapazitaet (nominal)' and Polestar 'Kapazitaet' do not distinguish gross/usable; 'Leergewicht' unqualified in both",
-   "caveat": "submitter finding; Coupe-side wording originates from LOCAL_ONLY #213 and is not recorded",
+   "caveat": "submitter finding; Coupe-side wording rests on a LOCAL_ONLY item and is not recorded",
    "excerpt": {
     "nexus_issue": 216,
     "record_locator": "file_id=S024-LEDGER-UPDATE-02",
@@ -4514,7 +4464,7 @@
     "note": "Tiguan not mentioned in #209-#219 public payloads"
    }
   },
-  "local_only_payloads_note": "#212, #213, #214, #217, #218 (LOCAL_ONLY) were not read; any pilot-car values they might hold are not assessed here"
+  "local_only_payloads_note": "LOCAL_ONLY payloads were not read; any pilot-car values they might hold are not assessed here"
  },
  "self_checks": {
   "all_11_payload_sha256_verified": true,
@@ -4668,6 +4618,7 @@
     "Ford E-Tourneo Custom (M1)",
     "Ford Kuga"
    ]
-  ]
+  ],
+  "excerpts_exact_match": "106/106: each excerpt equals json.dumps(separators=(',',':'), ensure_ascii=False) of the record (or, for the S023 inventory, the keyed sub-value) parsed from the public payload at the pinned commit"
  }
 }
