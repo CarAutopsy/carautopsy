@@ -569,8 +569,8 @@ def sanitize(manifest: dict, stats: dict, subs: list[dict]) -> dict:
                 "bytes", "mime", "download_url", "background_type", "view_straightness")
     pub = []
     for x in manifest["assets"]:
-        if x["scope"] != "PUBLIC":
-            continue
+        if x["scope"] != "PUBLIC" or x["status"].startswith("NOT_DOWNLOADED"):
+            continue  # not-attempted candidates are summarised as counts only
         e = {k: x.get(k) for k in observed}
         if x.get("download_url") not in x.get("public_urls", []):
             e["download_url"] = None  # first URL of the group may come from a LOCAL_ONLY payload
@@ -588,7 +588,10 @@ def sanitize(manifest: dict, stats: dict, subs: list[dict]) -> dict:
         "totals": {k: stats[k] for k in ("candidate_targets", "attempted", "downloaded", "quarantined", "restricted",
                                          "broken", "exact_duplicate_files", "near_duplicate_pairs", "unique_photos",
                                          "pilot_filled")},
-        "local_only_status_counts": dict(by), "public_assets": pub,
+        "local_only_status_counts": dict(by),
+        "public_not_attempted_counts": {s: sum(1 for x in manifest["assets"] if x["scope"] == "PUBLIC" and x["status"] == s)
+                                        for s in sorted({x["status"] for x in manifest["assets"]}) if s.startswith("NOT_DOWNLOADED")},
+        "public_assets": pub,
     }
 
 
