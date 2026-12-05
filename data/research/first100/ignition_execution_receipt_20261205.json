@@ -15,6 +15,7 @@
       274,
       279,
       280,
+      281,
       282
     ]
   },
@@ -267,7 +268,8 @@
           "strom": "63.11",
           "vignette": "8.90"
         },
-        "reported_running_total_eur_monthly": "181.66"
+        "reported_running_total_eur_monthly": "181.66",
+        "running_total_note": "the printed running total 181.66 is one cent above the sum of the printed components (181.65); source rounding residue, kept as printed (same residue as the monthly 666.22 vs 666.21)"
       },
       "verified_evidence_gaps": [
         "Exact Austrian registration-grade 30-minute power and statutory/permissible mass",

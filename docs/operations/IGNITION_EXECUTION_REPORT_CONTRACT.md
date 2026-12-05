@@ -1,5 +1,5 @@
 # IGNITION execution and reporting contract
-Status: research only. Owner request 2026-12-05. Related #267, #274, #279, #280, #281.
+Status: research only. Owner request 2026-12-05. Related #267, #274, #279, #280, #281, #282 (this PR).
 ## Baseline and evidence
 Pin main, engine version, runtime, configuration and source hashes. Inventory every NEXUS receipt by immutable ID, digest, privacy scope, duplicate group, original-source verification, normalization, integration and readiness. These are separate dimensions, not a single linear state. Preserve retractions and dependency links. LOCAL_ONLY contents stay local. Report missing originals (Z11), G25 gaps, outstanding 91 numerical audits as reported, not current verified counts. No production promotion.
 ## Execution lanes
