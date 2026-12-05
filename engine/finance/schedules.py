@@ -23,7 +23,7 @@ Totals:
 - ``opportunity_cost_cents``: sum of flow_t * ((1+i)^(h-t) - 1) at an explicit
   monthly-compounded nominal discount rate ``i`` (0 by default), i.e. what the
   net flows would have earned by the horizon. It prices only the timing of
-  each flow, never its amount: the interest component is the interest paid,
+  each flow and never re-counts its amount: the interest component is the interest paid,
   and this figure is the forgone return on paying it (and every other flow)
   before the horizon. The two measure different things, so neither is counted
   twice. With a zero discount rate the opportunity cost is zero.
@@ -211,7 +211,7 @@ def loan(*, cash_price_cents: int, down_payment_cents: int, nominal_rate_bp: int
 
 def lease(*, down_payment_cents: int, monthly_rental_cents: int, term_months: int,
           horizon_months: int, nonrefundable_fees_cents: int = 0, refundable_deposit_cents: int = 0,
-          km_allowance: int = 0, km_driven: int = 0, excess_km_charge_cents: int = 0,  # per km over the allowance
+          km_allowance: int = 0, km_driven: int = 0, excess_km_charge_per_km_cents: int = 0,
           wear_charge_cents: int = 0, payment_timing: str = "advance",
           ownership_transfers: bool = False, purchase_option_cents: int = 0,
           resale_cents: int | None = None, discount_rate_bp: int = 0, operating_cents: int = 0,
@@ -235,7 +235,7 @@ def lease(*, down_payment_cents: int, monthly_rental_cents: int, term_months: in
     fees = check_cents("nonrefundable_fees_cents", nonrefundable_fees_cents)
     deposit = check_cents("refundable_deposit_cents", refundable_deposit_cents)
     wear = check_cents("wear_charge_cents", wear_charge_cents)
-    excess_rate = check_cents("excess_km_charge_cents", excess_km_charge_cents)
+    excess_rate = check_cents("excess_km_charge_per_km_cents", excess_km_charge_per_km_cents)
     allowance = check_int("km_allowance", km_allowance, 0, MAX_KM)
     driven = check_int("km_driven", km_driven, 0, MAX_KM)
     option = check_cents("purchase_option_cents", purchase_option_cents)

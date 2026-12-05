@@ -187,7 +187,7 @@ class FinanceTests(unittest.TestCase):
     def test_p13_operating_lease_cost(self):
         r = lease(down_payment_cents=300000, monthly_rental_cents=39900, term_months=36, horizon_months=36,
                   nonrefundable_fees_cents=45000, refundable_deposit_cents=100000, km_allowance=45000,
-                  km_driven=50000, excess_km_charge_cents=8, wear_charge_cents=60000)
+                  km_driven=50000, excess_km_charge_per_km_cents=8, wear_charge_cents=60000)
         expected = 300000 + 39900 * 36 + 45000 + 5000 * 8 + 60000
         self.assertEqual(r["totals"]["economic_cost_cents"], expected)
         self.assertEqual(r["totals"]["cash_flow_cents"], expected)  # deposit paid and refunded
