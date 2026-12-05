@@ -38,12 +38,10 @@ SUBDIRS = ["00_Manifests", "01_Originals", "02_Quarantine", "03_Restricted", "04
            "05_Review", "06_Calibration", "07_Audit_Reports", "08_Missing_Assets", "09_For_Adobe", "10_Adobe_Returns"]
 DOWNLOADABLE = {"DIRECT_ORIGINAL", "RESIZED_DERIVATIVE", "CGI"}  # thumbnails: originals are preferred
 # Hosts whose discovered links may be downloaded. Wikimedia: licence per file, robots allow /wikipedia/.
-# press.kia.com / VW newsroom: terms pages reviewed 2026-12-05, no clause against automated download found.
 # Every other discovered host stays DISCOVERED_TERMS_NOT_VERIFIED (recorded, not downloaded).
-DISCOVERY_DOWNLOAD_HOSTS = {"upload.wikimedia.org": "Wikimedia Commons (per-file licence on the File: page)",
-                            "press.kia.com": "Kia press terms reviewed 2026-12-05 (all rights reserved; private review only)",
-                            "uploads.vw-mms.de": "VW newsroom terms reviewed 2026-12-05 (private review only)",
-                            "assets.vw-mms.de": "VW newsroom terms reviewed 2026-12-05 (private review only)"}
+# OEM press hosts are NOT enabled: absence of an anti-automation clause is not permission (round-2 review).
+# Enabling one needs an affirmative clause or explicit owner sign-off recorded here with date and URL.
+DISCOVERY_DOWNLOAD_HOSTS = {"upload.wikimedia.org": "Wikimedia Commons (per-file licence on the File: page)"}
 NOT_OEM_HOSTS = {"assets.adac.de", "www.adac.de"}
 NEAR_DUP_BITS = 6
 REPO = Path(__file__).resolve().parents[2]
@@ -243,7 +241,8 @@ def cmd_download(a) -> None:
             print("PAUSED: disk guard", ds)
             break
         res += d.run(items[i:i + 20])
-    print("disk", {k: round(v / 1024 ** 3, 2) if isinstance(v, int) else v for k, v in disk_status(P["ws"]).items()}, "GB")
+    ds = disk_status(P["ws"])
+    print(f"disk workspace={ds['workspace_bytes'] / 1024 ** 3:.2f} GB free={ds['free_bytes'] / 1024 ** 3:.1f} GB pause={ds['pause']}")
     by = defaultdict(int)
     for r in res:
         by[r["status"]] += 1
@@ -540,6 +539,8 @@ def sanitize(manifest: dict, stats: dict, subs: list[dict]) -> dict:
         if x["scope"] != "PUBLIC":
             continue
         e = {k: x.get(k) for k in observed}
+        if x.get("download_url") not in x.get("public_urls", []):
+            e["download_url"] = None  # first URL of the group may come from a LOCAL_ONLY payload
         e["public_source_urls"] = x.get("public_urls", [])
         e["public_claims"] = x.get("public_hints", {})
         e["public_submissions"] = [n for n in x["submissions"] if n in public_issues]

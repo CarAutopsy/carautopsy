@@ -31,11 +31,13 @@ def norm(s: str) -> str:
 
 
 def split_family(label: str) -> tuple[str, str]:
-    first = label.split()[0].lower()
+    parts = (label or "").split(None, 1)
+    if not parts:
+        return "", ""
+    first = parts[0].lower()
     if first in NON_MAKE_PREFIX:
         return NON_MAKE_PREFIX[first]
-    make = ALIASES.get(first, label.split()[0])
-    return make, label[len(label.split()[0]):].strip()
+    return ALIASES.get(first, parts[0]), (parts[1].strip() if len(parts) > 1 else "")
 
 
 def build_targets(repo: Path, submission_families: list[tuple[str, str]] = ()) -> list[dict]:
@@ -61,7 +63,15 @@ def build_targets(repo: Path, submission_families: list[tuple[str, str]] = ()) -
         add(mk, i.get("model"), i.get("generation"), "catalog")
     for mk, md in submission_families:
         add(mk, md, None, "optics_submission")
-    # collapse generation-specific duplicates onto the family when the family exists without generation
+    # collapse generation-specific entries onto the family when a generation-less entry exists
+    for key in [k for k in out if k[2]]:
+        base = (key[0], key[1], "")
+        if base in out:
+            for s in out[key]["sources"]:
+                if s not in out[base]["sources"]:
+                    out[base]["sources"].append(s)
+            out[base].setdefault("generations_seen", []).append(out[key]["generation"])
+            del out[key]
     fams = sorted(out.values(), key=lambda t: (t["manufacturer"].lower(), t["model"].lower(), t["generation"] or ""))
     for i, t in enumerate(fams):
         t["target_id"] = f"T{i + 1:03d}"
@@ -122,10 +132,10 @@ def extract_image_links(page_url: str, body: str, cap: int = 300) -> list[dict]:
     p.feed(body)
     out, seen = [], set()
     for kind, href in p.links:
-        u = urllib.parse.urljoin(page_url, html.unescape(href.strip()))
+        u = urllib.parse.urljoin(page_url, html.unescape(href.strip())).split("#")[0]
         if not u.startswith(("http://", "https://")):
             continue
-        orig = core.commons_original_url(u.split("#")[0])
+        orig = core.commons_original_url(u)
         if orig:
             u, kind = orig, "commons-file-link"
         elif not core.IMAGE_EXT_RE.search(urllib.parse.urlsplit(u).path) and kind == "a":

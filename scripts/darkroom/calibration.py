@@ -125,8 +125,8 @@ def calibrate(view: str, dims: Dimensions, bounds: Bounds, img_w: int, img_h: in
            "label": "calibrated approximate scale"}
     if dims.height_mm is None:
         raise CalibrationError("MISSING_DIMENSION:height (secondary 2% check is mandatory)")
-    if True:
-        expected_h = px_per_mm * dims.height_mm
+    expected_h = px_per_mm * dims.height_mm
+    if expected_h:
         observed_h = bounds.h * k
         err = abs(observed_h - expected_h) / expected_h
         out["secondary_relative_error"] = round(err, 5)

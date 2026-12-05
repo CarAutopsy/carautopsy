@@ -276,6 +276,8 @@ def validate_image(data: bytes, declared_mime: str | None = None, max_bytes: int
         if not dims:
             return Validation(False, mime=mime, reason="DECODE_UNAVAILABLE")
         w, h = dims
+        if w * h > MAX_PIXELS:
+            return Validation(False, mime=mime, width=w, height=h, reason="PIXEL_BUDGET_EXCEEDED")
     if w < 16 or h < 16:
         return Validation(False, mime=mime, width=w, height=h, reason="DIMENSIONS_TOO_SMALL")
     return Validation(True, mime=mime, width=w, height=h)
@@ -431,6 +433,7 @@ def background_type(src, band: float = 0.03, share: float = 0.92) -> str:
     if sum(1 for p in border if p[3] < 16) / n >= share:
         return "TRANSPARENT"
     opaque = [p for p in border if p[3] >= 16]
+    n = max(1, len(opaque))  # shares of the opaque border (mixed alpha+white borders stay WHITE_STUDIO)
     if sum(1 for r, g, b, _ in opaque if min(r, g, b) >= 235 and max(r, g, b) - min(r, g, b) <= 12) / n >= share:
         return "WHITE_STUDIO"
     lum = [(r + g + b) / 3 for r, g, b, _ in opaque]
@@ -456,10 +459,10 @@ def background_removal_terms(license_text: str | None, host: str) -> str:
     """Whether the claimed source terms APPEAR to permit derivatives such as background removal.
     Advisory only; removal itself still requires separate owner approval."""
     t = (license_text or "").lower()
-    if re.search(r"cc[\s-]*by(?![\s-]*nd)|cc0|public domain|creative commons attribution(?!.*no ?deriv)", t):
-        return "APPEARS_PERMITTED_UNDER_CLAIMED_LICENCE_UNVERIFIED"
-    if re.search(r"\bnd\b|no ?deriv|media use only|editorial|all rights reserved|prohibited", t):
+    if re.search(r"\bnd\b|-nd\b|no ?deriv|media use only|editorial|all rights reserved|prohibited", t):
         return "NOT_PERMITTED_BY_CLAIMED_TERMS"
+    if re.search(r"cc[\s-]*by|cc0|public domain|creative commons attribution", t):
+        return "APPEARS_PERMITTED_UNDER_CLAIMED_LICENCE_UNVERIFIED"
     if host == "upload.wikimedia.org":
         return "UNKNOWN_CHECK_COMMONS_FILE_PAGE_LICENCE"
     return "UNKNOWN"

@@ -150,6 +150,12 @@ class Darkroom(unittest.TestCase):
                 {"issue": 2, "label": "PUBLIC", "sha256_verified": True},
                 {"issue": 3, "label": "PUBLIC", "sha256_verified": False}]
         plan = build_plan(subs, d)
+        from scripts.darkroom.run_darkroom import sanitize
+        man = {"assets": [{**plan[0], "scope": "PUBLIC", "status": "DOWNLOADED"}]}
+        st = {k: 0 for k in ("candidate_targets", "attempted", "downloaded", "quarantined", "restricted", "broken",
+                             "exact_duplicate_files", "near_duplicate_pairs", "unique_photos", "pilot_filled")}
+        out = json.dumps(sanitize(man, st, subs))
+        self.assertNotIn("upload.wikimedia.org/wikipedia/commons/a/a9", out)  # LOCAL_ONLY-first URL not exported
         self.assertEqual(len(plan), 1)
         self.assertEqual(plan[0]["scope"], "PUBLIC")
         self.assertEqual(plan[0]["submissions"], [1, 2])
@@ -251,6 +257,11 @@ class Darkroom(unittest.TestCase):
         r = self.dl().fetch("DR-000000000018", self.base + "/redir.jpg")
         self.assertEqual(r["status"], "RESTRICTED")  # redirect hop is robots-checked
         self.assertNotIn("/private/y.jpg", HITS)
+        ROUTES["/x.jpg"] = (302, {"Location": "http://localhost:1/other.jpg"}, b"")
+        r = self.dl().fetch("DR-000000000019", self.base + "/x.jpg")
+        self.assertEqual(r["status"], "RESTRICTED")  # cross-host redirect refused
+        r = self.dl().fetch("DR-000000000020", self.base + "/account/login.jpg")
+        self.assertEqual(r["status"], "RESTRICTED")
 
     def test_23_checkpoint_resume_skips_completed(self):
         ROUTES["/c.jpg"] = (200, {"Content-Type": "image/jpeg"}, jpeg())
@@ -303,6 +314,7 @@ class Darkroom(unittest.TestCase):
         self.assertEqual(core.view_straightness(None), "UNKNOWN")
         self.assertTrue(core.background_removal_terms("CC BY-SA 4.0", "x").startswith("APPEARS_PERMITTED"))
         self.assertEqual(core.background_removal_terms("CC BY-ND 4.0", "x"), "NOT_PERMITTED_BY_CLAIMED_TERMS")
+        self.assertEqual(core.background_removal_terms("CC BY-NC-ND 4.0", "x"), "NOT_PERMITTED_BY_CLAIMED_TERMS")
         self.assertEqual(core.background_removal_terms(None, "x"), "UNKNOWN")
 
     def test_26c_targets_and_discovery(self):

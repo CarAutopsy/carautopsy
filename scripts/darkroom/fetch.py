@@ -118,17 +118,19 @@ class Downloader:
 
     def robots_allows(self, url: str) -> tuple[bool, str]:
         p = urllib.parse.urlsplit(url)
-        base = f"{p.scheme}://{p.netloc}"
+        base = f"{p.scheme}://{p.netloc.lower()}"
         if base not in self._robots:
             req = urllib.request.Request(base + "/robots.txt", headers={"User-Agent": USER_AGENT})
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    if "html" in (r.headers.get("Content-Type") or "").lower():
+                        return False, "robots.txt answered with HTML (treated as unavailable)"
                     rp = urllib.robotparser.RobotFileParser()
                     rp.parse(r.read(512 * 1024).decode("utf-8", "replace").splitlines())
                     self._robots[base] = rp
             except urllib.error.HTTPError as e:
                 e.close()
-                if e.code in (401, 403):
+                if e.code in (401, 403, 451):
                     self._robots[base] = "DENY"
                 elif 400 <= e.code < 500 and e.code != 429:
                     self._robots[base] = "ALLOW"  # RFC 9309: 4xx => no restrictions
@@ -175,7 +177,10 @@ class Downloader:
         if urllib.parse.urlsplit(url).scheme not in ("http", "https"):
             rec.update(status="BROKEN", reason="UNSUPPORTED_SCHEME")
             return rec
-        host = urllib.parse.urlsplit(url).netloc
+        if any(h in url.lower() for h in LOGIN_HINTS):
+            rec.update(status="RESTRICTED", reason="URL looks access-controlled (login/paywall)")
+            return rec
+        host = urllib.parse.urlsplit(url).netloc.lower()
         with self._host_lock(host):
             blocked = self._host_block.get(host, 0)
             if blocked > time.time():
@@ -287,13 +292,24 @@ class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         p = urllib.parse.urlsplit(newurl)
+        reason = None
         if p.scheme not in ("http", "https"):
-            raise _Restricted(f"redirect to non-http scheme {p.scheme}")
-        if any(h in newurl.lower() for h in LOGIN_HINTS):
-            raise _Restricted("redirected to access-controlled page")
-        ok, why = self.dl.robots_allows(newurl)
-        if not ok:
-            raise _Restricted(f"redirect target disallowed: {why}")
+            reason = f"redirect to non-http scheme {p.scheme}"
+        elif p.netloc.lower() != urllib.parse.urlsplit(req.full_url).netloc.lower():
+            reason = "cross-host redirect refused (host allowlist and per-host pacing apply to the original host)"
+        elif any(h in newurl.lower() for h in LOGIN_HINTS):
+            reason = "redirected to access-controlled page"
+        else:
+            ok, why = self.dl.robots_allows(newurl)
+            if not ok:
+                reason = f"redirect target disallowed: {why}"
+        if reason:
+            try:
+                fp.read()
+                fp.close()
+            except Exception:  # noqa: BLE001
+                pass
+            raise _Restricted(reason)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -301,8 +317,12 @@ def fetch_html(dl: "Downloader", url: str, max_bytes: int = 5 * 1024 * 1024) -> 
     """Polite single-page fetch for one-hop link discovery. Returns (status, body, reason)."""
     if urllib.parse.urlsplit(url).scheme not in ("http", "https"):
         return "BROKEN", None, "UNSUPPORTED_SCHEME"
-    host = urllib.parse.urlsplit(url).netloc
+    if any(h in url.lower() for h in LOGIN_HINTS):
+        return "RESTRICTED", None, "URL looks access-controlled (login/paywall)"
+    host = urllib.parse.urlsplit(url).netloc.lower()
     with dl._host_lock(host):
+        if dl._host_block.get(host, 0) > time.time():
+            return "DEFERRED", None, "host rate-limited"
         ok, why = dl.robots_allows(url)
         if not ok:
             return "RESTRICTED", None, why
@@ -318,6 +338,9 @@ def fetch_html(dl: "Downloader", url: str, max_bytes: int = 5 * 1024 * 1024) -> 
             return "RESTRICTED", None, str(e)
         except urllib.error.HTTPError as e:
             e.close()
+            if e.code in (429, 503):
+                dl._host_block[host] = time.time() + _retry_after(e.headers.get("Retry-After"), 60.0)
+                return "DEFERRED", None, f"HTTP {e.code}"
             return ("RESTRICTED" if e.code in (401, 403, 407, 451) else "BROKEN"), None, f"HTTP {e.code}"
         except Exception as e:  # noqa: BLE001
             return "BROKEN", None, f"NETWORK:{type(e).__name__}"
