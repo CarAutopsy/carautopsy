@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "generated_utc": "2026-12-05",
+  "generated_by": "Mistral lane (nexus intake digest #195-#206)",
+  "purpose": "exact trial input candidates for the first offline TCO engine trial (CarAutopsy PR #273), which refused all 6 pilot cars for missing explicit mandatory fields; lists only exact values present in digest-verified nexus intake payloads #195-#206",
+  "rules": [
+    "exact values only; ranges are preserved as ranges and never collapsed to points",
+    "no derivation, no estimation, no unit conversion, no interpolation",
+    "missing fields are absent (no nulls representing guesses)",
+    "every entry carries nexus issue, payload SHA-256, and a verbatim excerpt from the digest-verified payload",
+    "owner-audit caveats are recorded verbatim-labelled where they qualify a value (benchmark-vs-OEM, OeAMTC-label weights, trim mismatches)"
+  ],
+  "trial_refused_cars": [
+    "Tesla Model Y",
+    "Skoda Elroq",
+    "Kia EV3",
+    "Renault 5 (120 AT)",
+    "VW Golf TSI 115",
+    "VW Tiguan TDI 150"
+  ],
+  "field_keys_used_by_the_trial": [
+    "explicit vehicle class M1",
+    "exact single-value AT kerb weight (Eigengewicht)",
+    "gross weight (zuluessiges Gesamtgewicht)",
+    "continuous motor power (BEV) or combustion power (ICE)",
+    "WLTP consumption",
+    "WLTP CO2 (ICE)",
+    "exact AT net list price for one named trim"
+  ],
+  "cars": {
+    "Tesla Model Y Standard RWD (MY2026)": {
+      "family": "Tesla Model Y",
+      "candidates": [
+        {
+          "field": "continuous motor power (BEV, statutory 30-min)",
+          "value": 114,
+          "value_type": "single",
+          "unit": "kW",
+          "nexus_issue": 205,
+          "payload_sha256": "e79ad89feab8ed111c293e7656a536f49774a6da7926db01e517383cc2ada663",
+          "source_url": "https://www.oeamtc.at/tests/autotest/tesla-model-y-maximum-range-im-test-daten-und-kosten-87962977",
+          "classification": "OBSERVED_OEM_SPEC_TABLE",
+          "audit_caveat": "owner audit #205: OeAMTC/ADAC label and matching tax do not establish statutory G/P.2; retain selected statutory inputs null pending exact homologation",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G17-TSL-002\",\n      \"field\": \"Statutory Continuous 30-min Power & Eigengewicht\",\n      \"value\": { \"continuous_30min_kw\": 114, \"eigengewicht_kg\": 1981, \"peak_kw\": 220, \"battery_net_kwh\": 60.0 },\n      \"unit\": \"kW / kg / kWh\",\n      \"classification\": \"OBSERVED_OEM_SPEC_TABLE\",\n      \"status\": \"CONFIRMED\",\n      \"source_url\": \"https://www.oeamtc.at/tests/autotest/tesla-model-y-maximum-range-im-test-daten-und-kosten-87962977\",\n      \"secondary_url\": \"https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf\",\n      \"document_date\": \"2026-04\"\n    }"
+        },
+        {
+          "field": "exact AT kerb weight (Eigengewicht)",
+          "value": 1981,
+          "value_type": "single",
+          "unit": "kg",
+          "nexus_issue": 205,
+          "payload_sha256": "e79ad89feab8ed111c293e7656a536f49774a6da7926db01e517383cc2ada663",
+          "source_url": "https://www.oeamtc.at/tests/autotest/tesla-model-y-maximum-range-im-test-daten-und-kosten-87962977",
+          "classification": "OBSERVED_OEM_SPEC_TABLE",
+          "audit_caveat": "same caveat as the 30-min power: OeAMTC/ADAC label, not homologation-grade; #204 G16-VI-P0-02 keeps eigengewicht null for Standard RWD (153 kW / 1979 kg is the LR AWD reference)",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G17-TSL-002\",\n      \"field\": \"Statutory Continuous 30-min Power & Eigengewicht\",\n      \"value\": { \"continuous_30min_kw\": 114, \"eigengewicht_kg\": 1981, \"peak_kw\": 220, \"battery_net_kwh\": 60.0 },\n      \"unit\": \"kW / kg / kWh\",\n      \"classification\": \"OBSERVED_OEM_SPEC_TABLE\",\n      \"status\": \"CONFIRMED\",\n      \"source_url\": \"https://www.oeamtc.at/tests/autotest/tesla-model-y-maximum-range-im-test-daten-und-kosten-87962977\",\n      \"secondary_url\": \"https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf\",\n      \"document_date\": \"2026-04\"\n    }"
+        },
+        {
+          "field": "WLTP consumption",
+          "value": 13.1,
+          "value_type": "single",
+          "unit": "kWh/100km",
+          "nexus_issue": 205,
+          "payload_sha256": "e79ad89feab8ed111c293e7656a536f49774a6da7926db01e517383cc2ada663",
+          "source_url": "https://www.oeamtc.at/tests/autotest/tesla-model-y-maximum-range-im-test-daten-und-kosten-87962977",
+          "classification": "OBSERVED_WLTP_ONLY",
+          "audit_caveat": "16.4 kWh/100km belongs exclusively to Model Y Maximum Range and is NOT transferred to Standard RWD (#205 note, #206 repair)",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G17-TSL-005\",\n      \"field\": \"Consumption (WLTP vs. Measured Standard RWD)\",\n      \"value\": { \"wltp_kwh_100km\": 13.1, \"measured_standard_rwd_kwh_100km\": null },\n      \"unit\": \"kWh/100 km\",\n      \"classification\": \"OBSERVED_WLTP_ONLY\",\n      \"status\": \"PARTIAL\",\n      \"note\": \"16.4 kWh/100 km belongs exclusively to Model Y Maximum Range (AT6613 / ÖAMTC) and is NOT transferred to Standard RWD. Standard RWD measured Ecotest kWh/100 km remains pending.\"\n    }"
+        },
+        {
+          "field": "AT list price (gross, named vehicle: Model Y Standard RWD MY2026)",
+          "value": 40990.0,
+          "value_type": "single",
+          "unit": "EUR",
+          "nexus_issue": 205,
+          "payload_sha256": "e79ad89feab8ed111c293e7656a536f49774a6da7926db01e517383cc2ada663",
+          "source_url": "https://www.oeamtc.at/tests/autotest/tesla-model-y-maximum-range-im-test-daten-und-kosten-87962977",
+          "classification": "OBSERVED_OEM_VIA_OEAMTC",
+          "audit_caveat": "owner audit #205: 40990 benchmark acquisition not independently current OEM UVP; also #204 G16-VI-P0-02",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G17-TSL-001\",\n      \"field\": \"Acquisition Price (AT Official)\",\n      \"value\": 40990.0,\n      \"unit\": \"EUR\",\n      \"classification\": \"OBSERVED_OEM_VIA_OEAMTC\",\n      \"status\": \"CONFIRMED\",\n      \"source_url\": \"https://www.oeamtc.at/tests/autotest/tesla-model-y-maximum-range-im-test-daten-und-kosten-87962977\",\n      \"document_date\": \"2026-04\"\n    }"
+        }
+      ],
+      "absent_fields": {
+        "exact AT net list price": "no ex-VAT/net price for Model Y Standard RWD in #195-#206 (only gross 40990 with 20% VAT / 0% NoVA annotation)",
+        "explicit vehicle class M1": "no payload states a vehicle class for Model Y",
+        "gross weight (zuluessiges Gesamtgewicht)": "absent in #195-#206"
+      },
+      "unverified_claims_present": []
+    },
+    "Skoda Elroq 50 (52 kWh net, MY2026)": {
+      "family": "Skoda Elroq",
+      "candidates": [
+        {
+          "field": "continuous motor power (BEV, statutory 30-min)",
+          "value": 70,
+          "value_type": "single",
+          "unit": "kW",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743",
+          "classification": null,
+          "audit_caveat": "owner audits #204/#205: Elroq/EV3 statutory weights remain unresolved OeAMTC publication labels, not registration-grade",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G16-VI-P0-03\",\n      \"priority\": \"P0\",\n      \"identity\": \"Skoda Elroq 50 (52 kWh net, 125 kW peak / 70 kW 30-min, MY2026)\",\n      \"at_official_list_price_eur\": 43980.0,\n      \"vat_nova_included\": \"20% VAT, 0% NoVA\",\n      \"tax_inputs\": { \"kw_30min\": 70, \"eigengewicht_kg\": 1949 },\n      \"sources\": [{ \"url\": \"https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743\", \"date\": \"2026-01\" }]\n    }"
+        },
+        {
+          "field": "exact AT kerb weight (Eigengewicht)",
+          "value": 1949,
+          "value_type": "single",
+          "unit": "kg",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743",
+          "classification": null,
+          "audit_caveat": "OeAMTC label per owner audits; #200 G15-PILOT-05 uses the same 1949 kg in its mvst formula",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G16-VI-P0-03\",\n      \"priority\": \"P0\",\n      \"identity\": \"Skoda Elroq 50 (52 kWh net, 125 kW peak / 70 kW 30-min, MY2026)\",\n      \"at_official_list_price_eur\": 43980.0,\n      \"vat_nova_included\": \"20% VAT, 0% NoVA\",\n      \"tax_inputs\": { \"kw_30min\": 70, \"eigengewicht_kg\": 1949 },\n      \"sources\": [{ \"url\": \"https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743\", \"date\": \"2026-01\" }]\n    }"
+        },
+        {
+          "field": "WLTP consumption",
+          "value": 15.8,
+          "value_type": "single",
+          "unit": "kWh/100km",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743",
+          "classification": null,
+          "audit_caveat": null,
+          "verbatim_excerpt": "{\n      \"id\": \"G16-TCO-P0-03\",\n      \"vehicle\": \"Skoda Elroq 50 (52 kWh net)\",\n      \"status\": \"COMPLETE_LIABILITY_BASELINE\",\n      \"calculation_type\": \"INDEPENDENT_CARAUTOPSY_WITH_EUROTAX_FORECAST\",\n      \"acquisition_eur\": 43980.0,\n      \"residual_value_eur\": 20055.0,\n      \"depreciation_5yr_eur\": 23925.0,\n      \"energy_home_5yr_eur\": 3887.51,\n      \"energy_public_5yr_eur\": 6399.0,\n      \"energy_basis\": \"15.8 kWh/100 km WLTP (AC mains incl. charging losses)\",\n      \"motor_tax_5yr_eur\": 1813.2,\n      \"insurance_liability_5yr_eur\": 1662.0,\n      \"insurance_comprehensive_5yr_eur\": null,\n      \"maintenance_5yr_eur\": 2179.8,\n      \"tyres_5yr_eur\": \"INCLUDED_IN_MAINTENANCE_EUROTAX\",\n      \"registration_eur\": 270.0,\n      \"optional_vignette_5yr_eur\": 542.4,\n      \"inspection_5yr_eur\": 94.0,\n      \"home_baseline_totals\": { \"five_year_eur\": 34373.91, \"monthly_eur\": 572.9, \"eur_per_km\": 0.4583 },\n      \"public_sensitivity_totals\": { \"five_year_eur\": 36885.4, \"monthly_eur\": 614.76, \"eur_per_km\": 0.4918 }\n    }"
+        },
+        {
+          "field": "AT list price (gross, named vehicle: Skoda Elroq 50 MY2026)",
+          "value": 43980.0,
+          "value_type": "single",
+          "unit": "EUR",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743",
+          "classification": null,
+          "audit_caveat": null,
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G16-VI-P0-03\",\n      \"priority\": \"P0\",\n      \"identity\": \"Skoda Elroq 50 (52 kWh net, 125 kW peak / 70 kW 30-min, MY2026)\",\n      \"at_official_list_price_eur\": 43980.0,\n      \"vat_nova_included\": \"20% VAT, 0% NoVA\",\n      \"tax_inputs\": { \"kw_30min\": 70, \"eigengewicht_kg\": 1949 },\n      \"sources\": [{ \"url\": \"https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743\", \"date\": \"2026-01\" }]\n    }"
+        }
+      ],
+      "absent_fields": {
+        "exact AT net list price": "no ex-VAT/net price for Elroq 50 in #195-#206 (gross 43980 with 20% VAT / 0% NoVA annotation only)",
+        "explicit vehicle class M1": "no payload states a vehicle class for Elroq",
+        "gross weight (zuluessiges Gesamtgewicht)": "absent in #195-#206"
+      },
+      "unverified_claims_present": []
+    },
+    "Skoda Elroq 85 (77 kWh net, MY2026)": {
+      "family": "Skoda Elroq",
+      "candidates": [
+        {
+          "field": "continuous motor power (BEV, statutory 30-min)",
+          "value": 89,
+          "value_type": "single",
+          "unit": "kW",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743",
+          "classification": null,
+          "audit_caveat": "same OeAMTC-label caveat as Elroq 50",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G16-VI-P0-04\",\n      \"priority\": \"P0\",\n      \"identity\": \"Skoda Elroq 85 (77 kWh net, 210 kW peak / 89 kW 30-min, MY2026)\",\n      \"at_official_list_price_eur\": 53850.0,\n      \"vat_nova_included\": \"20% VAT, 0% NoVA\",\n      \"tax_inputs\": { \"kw_30min\": 89, \"eigengewicht_kg\": 2125 },\n      \"sources\": [\n        { \"url\": \"https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743\", \"date\": \"2026-01\" },\n        { \"url\": \"https://www.skoda.at/dam/files/051583fdc1d1879854a8df72fe711c3ec6324a69/2d308d0989ed8e1b1ad5500eb170ea99/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste.pdf\", \"date\": \"2026\" }\n      ]\n    }"
+        },
+        {
+          "field": "exact AT kerb weight (Eigengewicht)",
+          "value": 2125,
+          "value_type": "single",
+          "unit": "kg",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743",
+          "classification": null,
+          "audit_caveat": "same OeAMTC-label caveat as Elroq 50",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G16-VI-P0-04\",\n      \"priority\": \"P0\",\n      \"identity\": \"Skoda Elroq 85 (77 kWh net, 210 kW peak / 89 kW 30-min, MY2026)\",\n      \"at_official_list_price_eur\": 53850.0,\n      \"vat_nova_included\": \"20% VAT, 0% NoVA\",\n      \"tax_inputs\": { \"kw_30min\": 89, \"eigengewicht_kg\": 2125 },\n      \"sources\": [\n        { \"url\": \"https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743\", \"date\": \"2026-01\" },\n        { \"url\": \"https://www.skoda.at/dam/files/051583fdc1d1879854a8df72fe711c3ec6324a69/2d308d0989ed8e1b1ad5500eb170ea99/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste.pdf\", \"date\": \"2026\" }\n      ]\n    }"
+        },
+        {
+          "field": "WLTP consumption",
+          "value": 15.3,
+          "value_type": "single",
+          "unit": "kWh/100km",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743",
+          "classification": null,
+          "audit_caveat": null,
+          "verbatim_excerpt": "{\n      \"id\": \"G16-TCO-P0-04\",\n      \"vehicle\": \"Skoda Elroq 85 (77 kWh net)\",\n      \"status\": \"COMPLETE_LIABILITY_BASELINE\",\n      \"calculation_type\": \"INDEPENDENT_CARAUTOPSY_WITH_EUROTAX_FORECAST\",\n      \"acquisition_eur\": 53850.0,\n      \"residual_value_eur\": 24776.4,\n      \"depreciation_5yr_eur\": 29073.6,\n      \"energy_home_5yr_eur\": 3764.49,\n      \"energy_public_5yr_eur\": 6196.5,\n      \"energy_basis\": \"15.3 kWh/100 km WLTP (AC mains incl. charging losses)\",\n      \"motor_tax_5yr_eur\": 2491.5,\n      \"insurance_liability_5yr_eur\": 1794.6,\n      \"insurance_comprehensive_5yr_eur\": null,\n      \"maintenance_5yr_eur\": 2242.8,\n      \"tyres_5yr_eur\": \"INCLUDED_IN_MAINTENANCE_EUROTAX\",\n      \"registration_eur\": 270.0,\n      \"optional_vignette_5yr_eur\": 542.4,\n      \"inspection_5yr_eur\": 94.0,\n      \"home_baseline_totals\": { \"five_year_eur\": 40273.39, \"monthly_eur\": 671.22, \"eur_per_km\": 0.537 },\n      \"public_sensitivity_totals\": { \"five_year_eur\": 42705.4, \"monthly_eur\": 711.76, \"eur_per_km\": 0.5694 }\n    }"
+        },
+        {
+          "field": "measured consumption (ADAC Ecotest, incl. charging losses)",
+          "value": 18.2,
+          "value_type": "single",
+          "unit": "kWh/100km",
+          "nexus_issue": 205,
+          "payload_sha256": "e79ad89feab8ed111c293e7656a536f49774a6da7926db01e517383cc2ada663",
+          "source_url": null,
+          "classification": null,
+          "audit_caveat": null,
+          "verbatim_excerpt": "{ \"wltp_kwh_100km\": 13.1, \"measured_standard_rwd_kwh_100km\": null }"
+        },
+        {
+          "field": "AT list price (gross, named vehicle: Skoda Elroq 85 MY2026, OeAMTC benchmark edition)",
+          "value": 53850.0,
+          "value_type": "single",
+          "unit": "EUR",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.skoda.at/dam/files/051583fdc1d1879854a8df72fe711c3ec6324a69/2d308d0989ed8e1b1ad5500eb170ea99/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste.pdf",
+          "classification": null,
+          "audit_caveat": "edition conflict: S021 quarantined 53850 (identical to Enyaq 85x) vs Skoda AT list Selection 85 gross 46620 / net 38850 with edition inferred 06/2026; two irreconcilable prices (#203 result note)",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G16-VI-P0-04\",\n      \"priority\": \"P0\",\n      \"identity\": \"Skoda Elroq 85 (77 kWh net, 210 kW peak / 89 kW 30-min, MY2026)\",\n      \"at_official_list_price_eur\": 53850.0,\n      \"vat_nova_included\": \"20% VAT, 0% NoVA\",\n      \"tax_inputs\": { \"kw_30min\": 89, \"eigengewicht_kg\": 2125 },\n      \"sources\": [\n        { \"url\": \"https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743\", \"date\": \"2026-01\" },\n        { \"url\": \"https://www.skoda.at/dam/files/051583fdc1d1879854a8df72fe711c3ec6324a69/2d308d0989ed8e1b1ad5500eb170ea99/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste.pdf\", \"date\": \"2026\" }\n      ]\n    }"
+        }
+      ],
+      "absent_fields": {
+        "exact AT net list price": "Selection 85 net 38850 appears in #203 only as part of a quarantined edition-inferred pairing, not as a standalone exact net list price",
+        "explicit vehicle class M1": "no payload states a vehicle class for Elroq",
+        "gross weight (zuluessiges Gesamtgewicht)": "absent in #195-#206"
+      },
+      "unverified_claims_present": []
+    },
+    "Kia EV3 Air 58.3 kWh (MY2026)": {
+      "family": "Kia EV3",
+      "candidates": [
+        {
+          "field": "continuous motor power (BEV, statutory 30-min)",
+          "value": 50,
+          "value_type": "single",
+          "unit": "kW",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.oeamtc.at/tests/autotest/kia-ev3-58-3-kwh-earth-im-test-daten-und-kosten-87962941",
+          "classification": null,
+          "audit_caveat": "OeAMTC publication label; EV3 statutory weights unresolved per owner audits",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G16-VI-P0-05\",\n      \"priority\": \"P0\",\n      \"identity\": \"Kia EV3 Air 58.3 kWh (150 kW peak / 50 kW 30-min, MY2026)\",\n      \"at_official_list_price_eur\": 37490.0,\n      \"vat_nova_included\": \"20% VAT, 0% NoVA\",\n      \"tax_inputs\": { \"kw_30min\": 50, \"eigengewicht_kg\": 1725 },\n      \"sources\": [{ \"url\": \"https://www.oeamtc.at/tests/autotest/kia-ev3-58-3-kwh-earth-im-test-daten-und-kosten-87962941\", \"date\": \"2026-06\" }]\n    }"
+        },
+        {
+          "field": "exact AT kerb weight (Eigengewicht)",
+          "value": 1725,
+          "value_type": "single",
+          "unit": "kg",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.oeamtc.at/tests/autotest/kia-ev3-58-3-kwh-earth-im-test-daten-und-kosten-87962941",
+          "classification": null,
+          "audit_caveat": "OeAMTC publication label; EV3 statutory weights unresolved per owner audits",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G16-VI-P0-05\",\n      \"priority\": \"P0\",\n      \"identity\": \"Kia EV3 Air 58.3 kWh (150 kW peak / 50 kW 30-min, MY2026)\",\n      \"at_official_list_price_eur\": 37490.0,\n      \"vat_nova_included\": \"20% VAT, 0% NoVA\",\n      \"tax_inputs\": { \"kw_30min\": 50, \"eigengewicht_kg\": 1725 },\n      \"sources\": [{ \"url\": \"https://www.oeamtc.at/tests/autotest/kia-ev3-58-3-kwh-earth-im-test-daten-und-kosten-87962941\", \"date\": \"2026-06\" }]\n    }"
+        },
+        {
+          "field": "AT list price (gross, named vehicle: Kia EV3 Air 58.3 kWh)",
+          "value": 37490.0,
+          "value_type": "single",
+          "unit": "EUR",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.oeamtc.at/tests/autotest/kia-ev3-58-3-kwh-earth-im-test-daten-und-kosten-87962941",
+          "classification": null,
+          "audit_caveat": "#205 resolution confirms Air 58.3 kWh = 37490 list on kia.com/at; conditional 4050 discount gives 33440 (conditional, not a list price)",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G16-VI-P0-05\",\n      \"priority\": \"P0\",\n      \"identity\": \"Kia EV3 Air 58.3 kWh (150 kW peak / 50 kW 30-min, MY2026)\",\n      \"at_official_list_price_eur\": 37490.0,\n      \"vat_nova_included\": \"20% VAT, 0% NoVA\",\n      \"tax_inputs\": { \"kw_30min\": 50, \"eigengewicht_kg\": 1725 },\n      \"sources\": [{ \"url\": \"https://www.oeamtc.at/tests/autotest/kia-ev3-58-3-kwh-earth-im-test-daten-und-kosten-87962941\", \"date\": \"2026-06\" }]\n    }"
+        }
+      ],
+      "absent_fields": {
+        "WLTP consumption": "ABSENT for Air: 17.1 kWh/100km is the ADAC measured figure for EV3 EARTH 58.3 kWh (trim mismatch, explicitly not substituted per #203/#205/#206); no Air-specific WLTP value is printed in #195-#206",
+        "exact AT net list price": "no ex-VAT/net price for EV3 Air in #195-#206",
+        "explicit vehicle class M1": "no payload states a vehicle class for EV3",
+        "gross weight (zuluessiges Gesamtgewicht)": "absent in #195-#206"
+      },
+      "unverified_claims_present": []
+    },
+    "VW Golf VIII Life 1.5 TSI ACT 110 kW (150 PS)": {
+      "family": "VW Golf",
+      "candidates": [
+        {
+          "field": "combustion power (ICE)",
+          "value": 110,
+          "value_type": "single",
+          "unit": "kW",
+          "nexus_issue": 204,
+          "payload_sha256": "051b3df9a28c898ee352614a83eaf70aec5210eb655531676811b8c8c8e690be",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/golf/viii-facelift/353451/",
+          "classification": null,
+          "audit_caveat": "ADAC DE catalog basis; the same record carries NO AT list price (AT Porsche Austria PDF list price not publicly indexed) and wltp_co2_g_km null",
+          "verbatim_excerpt": "{\n      \"evidence_id\": \"G16-VI-P0-01\",\n      \"priority\": \"P0\",\n      \"identity\": \"VW Golf VIII Facelift Life 1.5 TSI ACT 110 kW (150 PS, 6-Gang, Motorcode DXD, HSN/TSN 0603/CNW)\",\n      \"at_official_list_price_eur\": null,\n      \"de_reference_price_eur\": 35950,\n      \"price_note\": \"Porsche Austria AT PDF list price not publicly indexed; ADAC DE (ab 10/26, ID 353451) lists €35,950 DE (NOT transferred to AT).\",\n      \"tax_inputs\": { \"ice_kw\": 110, \"wltp_co2_g_km\": null },\n      \"sources\": [{ \"url\": \"https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/golf/viii-facelift/353451/\", \"date\": \"2026-10\" }]\n    }"
+        },
+        {
+          "field": "WLTP CO2 (ICE)",
+          "value": "123-150",
+          "value_type": "single",
+          "unit": "g/km (range as published; NOT collapsed)",
+          "nexus_issue": 203,
+          "payload_sha256": "0b25d8986ef913ae97078234b576ac519953ff7eee8c0ef63298ac980d09c86a",
+          "source_url": null,
+          "classification": null,
+          "audit_caveat": "range only, from the AT price-list page via #203 vehicles_not_computable note; never collapse to a point",
+          "verbatim_excerpt": "{\"vehicle\": \"VW Golf VIII Life 1.5 TSI ACT 110 kW\", \"reason\": \"No ÖAMTC cost publication retrieved. AT price-list page gives starting price €32,690 and CO2 range 123–150 only. No fuel price, no insurance, no maintenance.\", \"all_components\": null}"
+        }
+      ],
+      "absent_fields": {
+        "exact AT net list price": "absent: AT list price not publicly indexed; ADAC DE reference 35950 explicitly NOT transferred to AT (#204 G16-VI-P0-01)",
+        "WLTP consumption": "absent for the named trim in #195-#206",
+        "exact AT kerb weight (Eigengewicht)": "absent",
+        "gross weight (zuluessiges Gesamtgewicht)": "absent",
+        "explicit vehicle class M1": "no payload states a vehicle class for Golf"
+      },
+      "unverified_claims_present": [
+        {
+          "nexus_issue": 205,
+          "payload_sha256": "e79ad89feab8ed111c293e7656a536f49774a6da7926db01e517383cc2ada663",
+          "claim": "acquisition_eur 31690.00 with 5yr component claims (depreciation 18383.37, maintenance+repairs 1737.47, tyres 472.16, insurance incl. mvst 5062.90, reported monthly total 525.47)",
+          "verification_status": "NOT_REPRODUCIBLE_SOURCE_UNAVAILABLE",
+          "verbatim_excerpt": "{\n    \"acquisition_eur\": 31690.0,\n    \"depreciation_5yr_eur\": 18383.37,\n    \"maintenance_repairs_5yr_eur\": 1737.47,\n    \"tyres_5yr_eur\": 472.16,\n    \"insurance_incl_mvst_5yr_eur\": 5062.9,\n    \"reported_monthly_total_eur\": 525.47,\n    \"verification_status\": \"NOT_REPRODUCIBLE_SOURCE_UNAVAILABLE\",\n    \"implied_missing_energy_and_overhead_5yr_eur\": 5872.3,\n    \"note\": \"525.47 * 60 = €31,528.20; sum of submitted non-energy lines = €25,655.90; difference (€5,872.30) cannot be attributed to fuel/vignette without the original PDF.\"\n  }",
+          "note": "OeAMTC TCO+Berechnung.pdf 86.399.418 blocked in both G16 and G17; 31528.20 - 25655.90 = 5872.30 DERIVED_UNALLOCATED; #206 notes nexus #207 (outside this digest range) supersedes with exact fuel 5872.50 / total 31528.40"
+        }
+      ]
+    },
+    "Renault 5 E-Tech 120 AT": {
+      "family": "Renault 5 E-Tech",
+      "candidates": [],
+      "absent_fields": {
+        "explicit vehicle class M1": "no exact value for Renault 5 in any digest-verified payload of #195-#206",
+        "exact single-value AT kerb weight (Eigengewicht)": "no exact value for Renault 5 in any digest-verified payload of #195-#206",
+        "gross weight (zuluessiges Gesamtgewicht)": "no exact value for Renault 5 in any digest-verified payload of #195-#206",
+        "continuous motor power (BEV)": "no exact value for Renault 5 in any digest-verified payload of #195-#206",
+        "WLTP consumption": "no exact value for Renault 5 in any digest-verified payload of #195-#206",
+        "WLTP CO2 (ICE)": "no exact value for Renault 5 in any digest-verified payload of #195-#206",
+        "exact AT net list price for one named trim": "no exact value for Renault 5 in any digest-verified payload of #195-#206"
+      },
+      "unverified_claims_present": [],
+      "note": "the Renault 5 E-Tech family is researched in the ledger via motor-atlas main batches (B003) and earlier intake; the #195-#206 payloads add nothing for it"
+    },
+    "VW Tiguan TDI 150": {
+      "family": "VW Tiguan",
+      "candidates": [],
+      "absent_fields": {
+        "explicit vehicle class M1": "no exact value for Tiguan in any digest-verified payload of #195-#206",
+        "exact single-value AT kerb weight (Eigengewicht)": "no exact value for Tiguan in any digest-verified payload of #195-#206",
+        "gross weight (zuluessiges Gesamtgewicht)": "no exact value for Tiguan in any digest-verified payload of #195-#206",
+        "combustion power (ICE)": "no exact value for Tiguan in any digest-verified payload of #195-#206",
+        "WLTP consumption": "no exact value for Tiguan in any digest-verified payload of #195-#206",
+        "WLTP CO2 (ICE)": "no exact value for Tiguan in any digest-verified payload of #195-#206",
+        "exact AT net list price for one named trim": "no exact value for Tiguan in any digest-verified payload of #195-#206"
+      },
+      "unverified_claims_present": [],
+      "remark_with_verbatim": {
+        "nexus_issue": 196,
+        "payload_sha256": "3b4e934ba347c7db57d7c18ce436ff101cafab4acd88ea20eacaa170ac3a2cc3",
+        "note": "the only Tiguan mention in #195-#206 is a power-basis divergence remark on prior Tiguan records (Motorleistung vs system power), not an exact value",
+        "verbatim_excerpt": "{\"price_basis_statement_present\": false, \"all_prices_starting\": true, \"all_nova_starting\": true, \"all_co2_ranges\": true, \"net_price_published\": false, \"displacement_published\": false, \"weights_published\": false, \"tyres_published\": false, \"maintenance_published\": false, \"body_scope\": \"Q3 SUV only; Q3 Sportback is a separate page, not fetched\", \"e_hybrid_naming_note\": \"Q3 e-hybrid 200 kW name MATCHES the Motorleistung field 200 kW (272 PS) — unlike A3 and Tiguan where they diverge. The field is therefore likely SYSTEM power here. Not confirmed; both left as published.\"},\n  \"configurations\": [\n    {\"observation_id\": \"FIRST100-QWEN-Q01-AUDI-Q3-TFSI-118-MHEV\", \"identity\": {\"make\": \"Audi\", \"model\": \"Q3\", \"variant_name\": \"Q3 TFSI 118 kW\", \"powertrain\": \"ice_petrol\", \"powertrain_provisional_mapping\": true, \"powertrain_original_label\": \"Benzin(mild) Hybrid\", \"mhev\": true, \"body\": \"SUV\", \"market\": \"AT\"}, \"performance\": {\"combustion_engine_power_w\": null, \"published_motorleistung_kw\": 118, \"power_basis_unstated\": true, \"displacement_cm3\": null, \"transmission_verbatim\": \"Automatik\", \"drivetrain_verbatim\": \"Frontantrieb\"}, \"dimensions\": {\"own_weight_kg\": null, \"max_permissible_mass_kg\": null}, \"emissions\": {\"co2_wltp_gpkm\": null, \"co2_range_gpkm\": [142, 183]}, \"energy\": {\"fuel_l_100km\": {\"wltp_combined\": null, \"real_world\": null}, \"wltp_range_by_trim_l_100km\": {\"Basis\": [6.2, 8.0], \"intense\": [6.2, 6.5]}, \"range_anomaly\": \"Basis upper bound 8,0 vs intense 6,5 on identical powertrain — a 1,5 l spread. Unexplained; both retained.\", \"real_world_gap\": \"no measurement\"}, \"offers\": [{\"purchase_price_excl_vat_eur\": null, \"exact_variant_price_eur\": null, \"starting_price_by_trim_eur\": {\"Basis\": 50115, \"intense\": 50887}, \"nova_rate_percent_from\": 11, \"vat_rate_percent\": null}], \"evidence\": {\"locator\": \"Audi Q3 | Preise, Basis and intense rows 'Q3 TFSI 118 kW'\", \"verbatim\": \"Q3 TFSI 118 kW | Benzin(mild) Hybrid | 118 kW (160 PS) | Automatik | Frontantrieb | 6,2 - 8,0 l/100km | 142 - 183 g/km | ab 11 % | ab € 50.115,00\"}, \"missing\": [\"displacement\", \"exact_co2\", \"exact_nova\", \"net_price\", \"price_basis\", \"all_weights\", \"tyres\", \"measured_consumption\", \"maintenance\", \"M1\"]},"
+      }
+    }
+  }
+}
