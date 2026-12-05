@@ -305,6 +305,25 @@ class Darkroom(unittest.TestCase):
         self.assertEqual(core.background_removal_terms("CC BY-ND 4.0", "x"), "NOT_PERMITTED_BY_CLAIMED_TERMS")
         self.assertEqual(core.background_removal_terms(None, "x"), "UNKNOWN")
 
+    def test_26c_targets_and_discovery(self):
+        from scripts.darkroom import targets as tg
+        T = tg.build_targets(REPO)
+        self.assertGreater(len(T), 100)
+        keys = {(t["manufacturer"].lower(), t["model"].lower(), t["generation"]) for t in T}
+        self.assertEqual(len(keys), len(T))  # deduplicated
+        self.assertEqual(T[[t["model"] for t in T].index("EV3")]["manufacturer"], "Kia")
+        tid = tg.match_target("Kia_EV3_Earth_front.jpg", T)
+        self.assertEqual(next(t["model"] for t in T if t["target_id"] == tid), "EV3")
+        self.assertIsNotNone(tg.match_target("MG4_EV_Automesse.jpg", T))
+        self.assertIsNone(tg.match_target("Random_Landscape.jpg", T))
+        body = ('<meta property="og:image" content="/img/a.jpg"><a href="https://commons.wikimedia.org/wiki/File:Example.jpg">x</a>'
+                '<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Example.jpg/120px-Example.jpg">'
+                '<a href="/page.html">p</a><a href="javascript:alert(1)">j</a>')
+        links = {l["url"]: l["kind"] for l in tg.extract_image_links("https://press.example.com/x/", body)}
+        self.assertIn("https://press.example.com/img/a.jpg", links)
+        self.assertEqual(links["https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg"], "commons-file-link")
+        self.assertEqual(len(links), 2)  # thumbnail, page link and javascript: dropped
+
     # ---- identity
     def test_27_pilot_identity_never_substitutes(self):
         self.assertEqual(core.pilot_match("Kia_EV3_Air_front.jpg")[0], "KIA_EV3_AIR")

@@ -51,4 +51,8 @@ python -m scripts.darkroom.run_darkroom sanitize --out reports/darkroom/DARKROOM
   secondary check within 2 %. `normalize_image` refuses assets without an owner approval bound to the
   SHA-256. Tested on synthetic images only.
 
-Tests: `python -m unittest tests.test_darkroom` (T01–T30, offline, 127.0.0.1 test server).
+Tests: `python -m unittest tests.test_darkroom` (T01–T30 plus 26b/26c, offline, 127.0.0.1 test server).
+
+## Expansion (owner GO 2026-12-05)
+
+`targets` builds the family list (FIRST100 ledger + catalog + submissions, deduplicated). `discover` follows ONE hop from submitted gallery/category/press pages (robots.txt, rate limit, redirect checks). Discovered links are downloaded only from hosts in `DISCOVERY_DOWNLOAD_HOSTS` (Wikimedia originals; Kia and VW press after a terms review) and only when they match a target family; all other hosts are recorded as `DISCOVERED_TERMS_NOT_VERIFIED` or `NOT_OEM_SKIPPED`. `download` processes the list in batches (pilot first, then by manufacturer) and pauses if the workspace exceeds 20 GB or free disk space falls below 30 GB. `register` writes per-target coverage (COMPLETE_8_VIEWS / PARTIAL / SOURCES_NOT_DOWNLOADED / NEEDS_SOURCE) and copies the best original per family/view to `09_For_Adobe/<make>_<model>/<VIEW>_<asset_id>.<ext>`. Owner cut-outs go to `10_Adobe_Returns/`.

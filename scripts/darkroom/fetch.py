@@ -49,7 +49,14 @@ class Checkpoint:
             self.data[key] = rec
             tmp = self.path.with_suffix(".tmp")
             tmp.write_text(json.dumps(self.data, indent=1, sort_keys=True), encoding="utf-8")
-            tmp.replace(self.path)
+            for i in range(10):  # Windows: a reader or scanner may briefly hold the target open
+                try:
+                    tmp.replace(self.path)
+                    break
+                except PermissionError:
+                    if i == 9:
+                        raise
+                    time.sleep(0.2 * (i + 1))
 
 
 def _retry_after(value: str | None, default: float) -> float:
@@ -288,3 +295,29 @@ class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
         if not ok:
             raise _Restricted(f"redirect target disallowed: {why}")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def fetch_html(dl: "Downloader", url: str, max_bytes: int = 5 * 1024 * 1024) -> tuple[str, str | None, str]:
+    """Polite single-page fetch for one-hop link discovery. Returns (status, body, reason)."""
+    if urllib.parse.urlsplit(url).scheme not in ("http", "https"):
+        return "BROKEN", None, "UNSUPPORTED_SCHEME"
+    host = urllib.parse.urlsplit(url).netloc
+    with dl._host_lock(host):
+        ok, why = dl.robots_allows(url)
+        if not ok:
+            return "RESTRICTED", None, why
+        dl._wait_host(host)
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
+        try:
+            with dl._opener.open(req, timeout=dl.timeout) as r:
+                ctype = (r.headers.get("Content-Type") or "").lower()
+                if "html" not in ctype:
+                    return "SKIPPED", None, f"not html ({ctype or 'no content-type'})"
+                return "OK", r.read(max_bytes).decode("utf-8", "replace"), ""
+        except _Restricted as e:
+            return "RESTRICTED", None, str(e)
+        except urllib.error.HTTPError as e:
+            e.close()
+            return ("RESTRICTED" if e.code in (401, 403, 407, 451) else "BROKEN"), None, f"HTTP {e.code}"
+        except Exception as e:  # noqa: BLE001
+            return "BROKEN", None, f"NETWORK:{type(e).__name__}"

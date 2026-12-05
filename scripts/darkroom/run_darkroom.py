@@ -28,15 +28,34 @@ if __package__ in (None, ""):
     __package__ = "scripts.darkroom"
 
 from . import core  # noqa: E402
-from .fetch import Downloader  # noqa: E402
+from . import targets as tg  # noqa: E402
+from .fetch import Downloader, fetch_html  # noqa: E402
 from .gallery import build_gallery  # noqa: E402
 
 DEFAULT_WS = Path(os.environ.get("DARKROOM_WORKSPACE", Path.home() / "Documents" / "CarAutopsy-OPTICS"))
 SUBDIRS = ["00_Manifests", "01_Originals", "02_Quarantine", "03_Restricted", "04_Normalized/master_2400x1600",
            "04_Normalized/webp_1600x1067", "04_Normalized/webp_1200x800", "04_Normalized/webp_600x400",
            "05_Review", "06_Calibration", "07_Audit_Reports", "08_Missing_Assets", "09_For_Adobe", "10_Adobe_Returns"]
-DOWNLOADABLE = {"DIRECT_ORIGINAL", "RESIZED_DERIVATIVE", "THUMBNAIL", "CGI"}
+DOWNLOADABLE = {"DIRECT_ORIGINAL", "RESIZED_DERIVATIVE", "CGI"}  # thumbnails: originals are preferred
+# Hosts whose discovered links may be downloaded. Wikimedia: licence per file, robots allow /wikipedia/.
+# press.kia.com / VW newsroom: terms pages reviewed 2026-12-05, no clause against automated download found.
+# Every other discovered host stays DISCOVERED_TERMS_NOT_VERIFIED (recorded, not downloaded).
+DISCOVERY_DOWNLOAD_HOSTS = {"upload.wikimedia.org": "Wikimedia Commons (per-file licence on the File: page)",
+                            "press.kia.com": "Kia press terms reviewed 2026-12-05 (all rights reserved; private review only)",
+                            "uploads.vw-mms.de": "VW newsroom terms reviewed 2026-12-05 (private review only)",
+                            "assets.vw-mms.de": "VW newsroom terms reviewed 2026-12-05 (private review only)"}
+NOT_OEM_HOSTS = {"assets.adac.de", "www.adac.de"}
 NEAR_DUP_BITS = 6
+REPO = Path(__file__).resolve().parents[2]
+MAX_WORKSPACE_BYTES = 20 * 1024 ** 3
+MIN_FREE_BYTES = 30 * 1024 ** 3
+
+
+def disk_status(ws: Path) -> dict:
+    used = sum(f.stat().st_size for f in Path(ws).rglob("*") if f.is_file())
+    free = shutil.disk_usage(ws).free
+    return {"workspace_bytes": used, "free_bytes": free,
+            "pause": used > MAX_WORKSPACE_BYTES or free < MIN_FREE_BYTES}
 
 
 def _inside_git_worktree(path: Path) -> bool:
@@ -58,7 +77,14 @@ def ws_paths(ws: Path) -> dict[str, Path]:
 def dump(path: Path, obj) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=False), encoding="utf-8")
-    tmp.replace(path)
+    for i in range(10):
+        try:
+            tmp.replace(path)
+            break
+        except PermissionError:
+            if i == 9:
+                raise
+            time.sleep(0.2 * (i + 1))
 
 
 # ------------------------------------------------------------------ intake
@@ -132,6 +158,29 @@ def build_plan(subs: list[dict], payload_dir: Path) -> list[dict]:
                 if hk not in g["hints"]:
                     g["hints"][hk] = hv
                     g["hint_sources"][hk] = f"nexus#{s['issue']} (claimed, unverified)"
+    disc = payload_dir.parent / "DISCOVERED.json"
+    if disc.exists():
+        for d in json.loads(disc.read_text(encoding="utf-8"))["links"]:
+            url = d["url"]
+            cls = core.classify_url(url)
+            key = core.canonical_url(url)
+            g = groups.setdefault(key, {"asset_id": core.asset_id_for(url), "download_url": url, "classification": cls,
+                                        "candidate_urls": [], "submissions": [], "scopes": set(), "hints": {},
+                                        "hint_sources": {}, "keys": set(), "public_urls": [], "public_hints": {}})
+            if url not in g["candidate_urls"]:
+                g["candidate_urls"].append(url)
+            g.setdefault("discovered_from", [])
+            if d["seed_page"] not in g["discovered_from"]:
+                g["discovered_from"].append(d["seed_page"])
+            for n in d["seed_submissions"]:
+                if n not in g["submissions"]:
+                    g["submissions"].append(n)
+            g["scopes"].add(d["seed_scope"])
+            if d["seed_scope"] == "PUBLIC" and url not in g["public_urls"]:
+                g["public_urls"].append(url)
+            g["keys"].add("discovered:" + d["kind"])
+    tf = payload_dir.parent / "TARGET_FAMILIES.json"
+    T = json.loads(tf.read_text(encoding="utf-8"))["targets"] if tf.exists() else []
     plan = []
     for g in groups.values():
         g["scope"] = "PUBLIC" if "PUBLIC" in g["scopes"] else "LOCAL_ONLY"
@@ -143,6 +192,19 @@ def build_plan(subs: list[dict], payload_dir: Path) -> list[dict]:
         g["pilot_slot"], g["pilot_reason"] = core.pilot_match(text)
         g["download_eligible"] = g["classification"] in DOWNLOADABLE and bool(core.IMAGE_EXT_RE.search(
             urllib.parse.urlsplit(g["download_url"]).path) or g["classification"] in ("CGI", "RESIZED_DERIVATIVE"))
+        g["target_id"] = tg.match_target(" ".join([fname, g["hints"].get("manufacturer", ""), g["hints"].get("model", "")]), T) if T else None
+        submitted = any(not u.startswith("discovered:") for u in g["keys"])
+        if g.get("discovered_from") and not submitted:
+            host = urllib.parse.urlsplit(g["download_url"]).netloc
+            if host in NOT_OEM_HOSTS:
+                g["discovery_policy"], g["download_eligible"] = "NOT_OEM_SKIPPED", False
+            elif host not in DISCOVERY_DOWNLOAD_HOSTS:
+                g["discovery_policy"], g["download_eligible"] = "DISCOVERED_TERMS_NOT_VERIFIED", False
+            elif not g["target_id"] and not g["pilot_slot"]:
+                g["discovery_policy"], g["download_eligible"] = "DISCOVERED_NO_TARGET_MATCH", False
+            else:
+                g["discovery_policy"] = "DISCOVERED_ELIGIBLE"
+                g["rights_reference"] = DISCOVERY_DOWNLOAD_HOSTS[host]
         plan.append(g)
     plan.sort(key=lambda g: (g["pilot_slot"] is None, g["asset_id"]))
     return plan
@@ -163,13 +225,25 @@ def cmd_plan(a) -> None:
 def cmd_download(a) -> None:
     P = ws_paths(a.workspace)
     plan = json.loads((P["m"] / "CANDIDATE_PLAN.json").read_text(encoding="utf-8"))
-    items = [(g["asset_id"], g["download_url"]) for g in plan if g["download_eligible"]]
+    elig = [g for g in plan if g["download_eligible"]]
+    # pilot first, then batches by manufacturer (filename/claim token; unknown last)
+    elig.sort(key=lambda g: (g["pilot_slot"] is None,
+                             (g["hints"].get("manufacturer") or core.make_from_text(g["filename_hint"]) or "~"),
+                             g["asset_id"]))
+    items = [(g["asset_id"], g["download_url"]) for g in elig]
     if a.limit:
         items = items[: a.limit]
     d = Downloader(P["orig"], P["quar"], P["m"] / "DOWNLOAD_CHECKPOINT.json", host_delay=max(1.0, a.delay),
                    max_workers=a.workers)
     t0 = time.time()
-    res = d.run(items)
+    res = []
+    for i in range(0, len(items), 20):
+        ds = disk_status(P["ws"])
+        if ds["pause"]:
+            print("PAUSED: disk guard", ds)
+            break
+        res += d.run(items[i:i + 20])
+    print("disk", {k: round(v / 1024 ** 3, 2) if isinstance(v, int) else v for k, v in disk_status(P["ws"]).items()}, "GB")
     by = defaultdict(int)
     for r in res:
         by[r["status"]] += 1
@@ -177,6 +251,44 @@ def cmd_download(a) -> None:
 
 
 # ------------------------------------------------------------------ register
+def cmd_targets(a) -> None:
+    P = ws_paths(a.workspace)
+    plan = json.loads((P["m"] / "CANDIDATE_PLAN.json").read_text(encoding="utf-8"))
+    subfams = sorted({(g["hints"].get("manufacturer"), g["hints"].get("model")) for g in plan
+                      if g["hints"].get("manufacturer") and g["hints"].get("model")})
+    t = tg.build_targets(REPO, subfams)
+    dump(P["m"] / "TARGET_FAMILIES.json", {"count": len(t), "sources": ["first100 ledger", "catalog/variants",
+                                                                        "OPTICS submissions"], "targets": t})
+    print(len(t), "target families")
+
+
+def cmd_discover(a) -> None:
+    """One hop from submitted gallery/category/press pages; robots-checked and rate-limited."""
+    P = ws_paths(a.workspace)
+    plan = json.loads((P["m"] / "CANDIDATE_PLAN.json").read_text(encoding="utf-8"))
+    out_path = P["m"] / "DISCOVERED.json"
+    prev = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {"seeds": {}, "links": []}
+    seeds = [g for g in plan if g["classification"] == "GALLERY_PAGE" and not g.get("discovered_from")
+             and not re.search(r"\.(pdf|xlsx?|zip)$", urllib.parse.urlsplit(g["download_url"]).path, re.I)]
+    d = Downloader(P["orig"], P["quar"], P["m"] / "DISCOVERY_CHECKPOINT.json", host_delay=max(1.0, a.delay))
+    known = {x["url"] for x in prev["links"]}
+    for g in seeds:
+        url = g["download_url"]
+        if url in prev["seeds"]:
+            continue
+        status, body, why = fetch_html(d, url)
+        links = tg.extract_image_links(url, body) if body else []
+        prev["seeds"][url] = {"status": status, "reason": why, "links": len(links), "scope": g["scope"],
+                              "submissions": g["submissions"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        for l in links:
+            if l["url"] not in known:
+                known.add(l["url"])
+                prev["links"].append({**l, "seed_scope": g["scope"], "seed_submissions": g["submissions"]})
+        dump(out_path, prev)  # checkpoint per seed
+        print(status, len(links), url[:100] if g["scope"] == "PUBLIC" else g["asset_id"])
+    print(len(prev["links"]), "discovered links from", len(prev["seeds"]), "seed pages")
+
+
 def family_key(x: dict) -> str:
     """Folder-safe family label from claimed manufacturer/model, else the filename (never invented)."""
     make = x.get("manufacturer") or "UnknownMake"
@@ -330,6 +442,29 @@ def cmd_register(a) -> None:
                           "native": f"{best['width']}x{best['height']}", "copy": str(dst),
                           "alternatives": [y["asset_id"] for y in xs if y is not best]})
     family_missing = {fam: [v for v, xs in vs.items() if not xs] for fam, vs in sorted(fam_views.items())}
+    # coverage against the full target list (TARGET_FAMILIES.json)
+    tf = P["m"] / "TARGET_FAMILIES.json"
+    target_cov = []
+    if tf.exists():
+        T = json.loads(tf.read_text(encoding="utf-8"))["targets"]
+        cand_by_t = defaultdict(list)
+        for x in assets:
+            tid = tg.match_target(" ".join(filter(None, [x["download_url"].rsplit("/", 1)[-1], x.get("manufacturer"),
+                                                         x.get("model")])), T)
+            x["target_id"] = tid
+            if tid:
+                cand_by_t[tid].append(x)
+        for t in T:
+            xs = cand_by_t.get(t["target_id"], [])
+            dl = [x for x in xs if x["status"] == "DOWNLOADED"]
+            views = sorted({x["view"] for x in dl if x["view"] in core.VIEWS})
+            status = ("NEEDS_SOURCE" if not xs else "SOURCES_NOT_DOWNLOADED" if not dl
+                      else "COMPLETE_8_VIEWS" if len(views) == 8 else "PARTIAL")
+            target_cov.append({"target_id": t["target_id"], "family": f"{t['manufacturer']} {t['model']}",
+                               "generation": t["generation"], "candidates": len(xs), "downloaded": len(dl),
+                               "views_known": views, "views_missing": [v for v in core.VIEWS if v not in views],
+                               "unknown_view_downloads": sum(1 for x in dl if x["view"] not in core.VIEWS),
+                               "status": status})
     dump(P["m"] / "ADOBE_EXPORT_MANIFEST.json", {
         "note": "Copies of the best original per family/view (highest native pixels; white/transparent as tie-break). "
                 "Originals in 01_Originals are untouched. Owner removes backgrounds manually in Adobe.",
@@ -359,6 +494,9 @@ def cmd_register(a) -> None:
     dump(P["m"] / "OWNER_REVIEW_QUEUE.json", {"pre_approved": 0, "queue": queue})
     dump(P["m"] / "MISSING_VIEWS_REGISTER.json", miss_reg)
     miss_reg["families"] = family_missing
+    miss_reg["target_families"] = target_cov
+    miss_reg["target_status_counts"] = {s: sum(1 for t in target_cov if t["status"] == s) for s in
+                                        ("COMPLETE_8_VIEWS", "PARTIAL", "SOURCES_NOT_DOWNLOADED", "NEEDS_SOURCE")}
     dump(P["m"] / "MISSING_VIEWS_REGISTER.json", miss_reg)
     dump(P["miss"] / "MISSING_VIEWS_REGISTER.json", miss_reg)
     stats = {
@@ -373,6 +511,10 @@ def cmd_register(a) -> None:
         "straightness": {s: sum(1 for x in ok if x["view_straightness"] == s)
                          for s in ("ORTHOGONAL", "THREE_QUARTER", "UNKNOWN")},
         "uniform_look_candidates": sum(1 for x in ok if x["uniform_look_candidate"]),
+        "target_families": len(target_cov),
+        "target_status_counts": {s: sum(1 for t in target_cov if t["status"] == s) for s in
+                                 ("COMPLETE_8_VIEWS", "PARTIAL", "SOURCES_NOT_DOWNLOADED", "NEEDS_SOURCE")},
+        "disk": disk_status(P["ws"]),
         "adobe_copies": len(adobe), "families_with_downloads": len(fam_views),
         "family_view_slots_covered": sum(1 for vs in fam_views.values() for xs in vs.values() if xs),
         "families": sorted({f"{x['manufacturer']} | {x['model']}" for x in ok}),
@@ -440,11 +582,14 @@ def main(argv=None) -> None:
     d.add_argument("--workers", type=int, default=4)
     d.add_argument("--pilot-first", action="store_true", help="plan order already puts pilot matches first")
     sp.add_parser("register")
+    sp.add_parser("targets")
+    dc = sp.add_parser("discover")
+    dc.add_argument("--delay", type=float, default=2.0)
     z = sp.add_parser("sanitize")
     z.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     {"intake": cmd_intake, "plan": cmd_plan, "download": cmd_download, "register": cmd_register,
-     "sanitize": cmd_sanitize}[a.cmd](a)
+     "sanitize": cmd_sanitize, "targets": cmd_targets, "discover": cmd_discover}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -176,6 +176,8 @@ def classify_url(url: str) -> str:
     p = urllib.parse.urlsplit(url)
     host, path, q = p.netloc.lower(), p.path, p.query
     low = (path + "?" + q).lower()
+    if host == "thumb.wikimedia.org":
+        return "THUMBNAIL"
     if host == "upload.wikimedia.org":
         return "THUMBNAIL" if "/thumb/" in path else "DIRECT_ORIGINAL"
     if host == "commons.wikimedia.org" and "/wiki/File:" in urllib.parse.unquote(path):
