@@ -66,6 +66,61 @@ class FirstDriveStatutoryTests(unittest.TestCase):
         self.assertEqual(self.run_engine(vehicle("phev", co2=55))["nova_eur"], 0)
         self.assertEqual(self.run_engine(vehicle())["nova_eur"], 0)
 
+    def test_s021_corrected_nova_rounding_and_phev_classification(self):
+        cases = [
+            ("NR-08", "2026-01-01", 149, 3250),
+            ("NR-09", "2026-01-01", 143, 2650),
+            ("NR-10", "2026-01-01", 144, 2950),
+            ("NR-11", "2026-01-01", 155, 3550),
+            ("NR-12", "2026-01-01", 200, 9850),
+            ("NR27-06", "2027-01-01", 141, 2950),
+        ]
+        for case, registered, co2, expected in cases:
+            with self.subTest(case=case):
+                result = self.run_engine(vehicle("ice_petrol", registered, co2=co2))
+                self.assertEqual(result["nova_eur"], expected)
+        self.assertEqual(self.run_engine(vehicle("phev", co2=55))["nova_eur"], 0)
+        self.assertEqual(self.run_engine(vehicle("phev", co2=130))["nova_eur"], 2050)
+
+    def test_s021_energy_uses_tariff_once_for_each_grid_measurement(self):
+        defaults = copy.deepcopy(self.defaults)
+        defaults["electricity"]["default_tariff_eur_kwh"] = 0.33
+        defaults["annual_km_default"] = 15000
+        defaults["horizon_years_default"] = 5
+        for origin, consumption, expected in (
+            ("wltp_combined", 153, 3786.75), ("real_world", 182, 4504.50),
+            ("wltp_combined", 131, 3242.25), ("real_world", 164, 4059.00),
+        ):
+            with self.subTest(origin=origin, consumption=consumption):
+                v = vehicle()
+                v["energy"] = {"consumption_wh_km": {origin: consumption}, "consumption_boundary": "grid"}
+                result = calculate_tco(v, self.taxes, defaults, self.inspections, allow_draft=True)
+                self.assertEqual(result["energy_5y_eur"], expected)
+                v["energy"]["charging_loss_fraction"] = 0.1
+                with self.assertRaisesRegex(ValueError, "already includes charging losses"):
+                    calculate_tco(v, self.taxes, defaults, self.inspections, allow_draft=True)
+
+    def test_bundled_costs_keep_disjoint_lines_and_count_each_charge_once(self):
+        v = vehicle(kw=40, kg=1000)
+        separate = self.run_engine(v)
+        bundled = self.run_engine(v, insurance_includes_motor_tax=True, maintenance_includes_tyres=True)
+        self.assertEqual(bundled["motor_tax_horizon_eur"], 66.00)
+        self.assertEqual(bundled["insurance_5y_eur"] + bundled["motor_tax_horizon_eur"],
+                         separate["insurance_5y_eur"])
+        self.assertEqual(bundled["maintenance_5y_eur"], separate["maintenance_5y_eur"])
+        self.assertEqual(bundled["tyres_5y_eur"], 0)
+        self.assertEqual(bundled["cost_provenance"]["tyres"], bundled["cost_provenance"]["maintenance"])
+        expected = sum(bundled[key] for key in ("motor_tax_horizon_eur", "energy_5y_eur",
+                                                "maintenance_5y_eur", "insurance_5y_eur", "inspection_5y_eur"))
+        self.assertAlmostEqual(bundled["total_5y_eur"], expected)
+
+    def test_bundled_premium_below_tax_and_non_boolean_flags_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "bundled premium is below"):
+            self.run_engine(vehicle(kw=500, kg=3500), insurance_includes_motor_tax=True)
+        for key in ("insurance_includes_motor_tax", "maintenance_includes_tyres"):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "flags must be booleans"):
+                self.run_engine(vehicle(), **{key: "true"})
+
     def test_nova_prior_year_election_boundaries_and_transaction_kinds(self):
         for kind in ("domestic_delivery", "intra_eu_acquisition"):
             with self.subTest(kind=kind):
