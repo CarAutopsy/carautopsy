@@ -1,0 +1,328 @@
+"""PRESSROOM-A: report-result schema, validator and assembler (P01-P04 plus mode gates).
+
+Offline, synthetic data only.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from engine.report import validate as V  # noqa: E402
+from engine.report.assemble import (  # noqa: E402
+    ReportRejected,
+    cost_per_100km_cents,
+    euros_to_cents,
+    finalize,
+    vehicle_from_tco,
+)
+
+LABEL = V.ILLUSTRATIVE_LABEL
+COMMIT = "5a3952c" + "0" * 33
+
+TCO_RESULT = {  # synthetic calculate_tco-shaped output (float euros, 2 dp)
+    "variant_id": "SYN-0001", "make": "Synthetic", "model": "Example", "variant_name": "Test 1",
+    "nova_eur": 0.0, "motor_tax_horizon_eur": 0.0, "energy_5y_eur": 3557.25,
+    "maintenance_5y_eur": 1872.33, "insurance_5y_eur": 3229.95, "tyres_5y_eur": 749.1,
+    "inspection_5y_eur": 0.0, "total_5y_eur": 9408.63,
+}
+
+
+def _input(name, value=1, *, required=True, cls="SYNTHETIC", status="NOT_APPLICABLE", origin="synthetic"):
+    return {"name": name, "value": value, "unit": "km" if name == "annual_km" else None,
+            "required": required, "origin": origin, "provenance_class": cls,
+            "evidence_ref": None, "evidence_status": status}
+
+
+def base(mode="SYNTHETIC_SCENARIO", km=75000, **vehicle_kw):
+    vehicles = []
+    if mode != "BLOCKED":
+        vehicles = [vehicle_from_tco(TCO_RESULT, vehicle_id="v1", mode=mode, horizon_km=km, **vehicle_kw)]
+    return {
+        "generated_at": "2026-12-05T00:00:00Z",
+        "mode": mode,
+        "mode_reasons": ["synthetic test fixture"],
+        "verdict": {"status": "BLOCKED" if mode == "BLOCKED" else "NOT_RUN",
+                    "reason": "unit test", "expected_cents": None, "actual_cents": None},
+        "audience": "personal",
+        "engine": {"commit": COMMIT, "version": "0.5.0"},
+        "currency": "EUR",
+        "geography": {"country": "AT", "region_code": None},
+        "horizon": {"months": 60, "km": km},
+        "gates": {"field_provenance_gate": "ABSENT", "country_pack_status": "draft",
+                  "engine_readiness": "NOT_RUN"},
+        "inputs": [_input("annual_km", 15000)],
+        "country_pack_digest": None,
+        "source_snapshots": [],
+        "vehicles": vehicles,
+        "limitations": ["synthetic"],
+        "missing_inputs": [],
+        "evidence": [],
+        "labels": [LABEL, "SYNTHETIC", "NOT_FOR_PUBLICATION"],
+    }
+
+
+BENCH = {"source_ref": "OEAMTC-2026-03-ROW-02", "source_date": "2026-03-01",
+         "verdict": {"status": "PASS", "reason": "reconciled", "expected_cents": 4125312,
+                     "actual_cents": 4125312}}
+
+
+def rehash(report):
+    """Re-seal a mutated report so only the rule under test fails."""
+    report["input_sha256"] = V.input_hash(report["inputs"])
+    report["content_sha256"] = V.content_hash(report)
+    report["report_id"] = V.report_id_for(report["content_sha256"])
+    return report
+
+
+class SchemaTests(unittest.TestCase):
+    def test_schema_file_is_valid_json_and_closed(self):
+        schema = V.load_schema()
+        self.assertFalse(schema["additionalProperties"])
+        self.assertEqual(V.schema_errors({}, {"type": "object", "foo": 1})[0][:2], "$:")
+
+    def test_p01_synthetic_report_validates(self):
+        report = finalize(base())
+        self.assertEqual(V.validate_report(report), [])
+        self.assertEqual(report["ignition_mode"], "SYNTHETIC")
+
+    def test_p01_unknown_keys_rejected(self):
+        report = finalize(base())
+        report["extra"] = 1
+        self.assertTrue(any("unknown key 'extra'" in e for e in V.validate_report(report)))
+        report = finalize(base())
+        report["vehicles"][0]["totals"]["sneaky"] = 1
+        self.assertTrue(V.validate_report(report))
+
+    def test_money_must_be_integer_cents(self):
+        for bad in (12.5, "1250", True):
+            report = finalize(base())
+            report["vehicles"][0]["engine_total_cents"] = bad
+            self.assertTrue(V.validate_report(rehash(report)), bad)
+
+    def test_currency_and_types(self):
+        report = finalize(base())
+        report["currency"] = "eur"
+        self.assertTrue(V.validate_report(rehash(report)))
+
+
+class HashTests(unittest.TestCase):
+    def test_p02_canonical_bytes_stable_and_id_embeds_hash(self):
+        a, b = finalize(base()), finalize(copy.deepcopy(base()))
+        self.assertEqual(V.canonical_bytes(a), V.canonical_bytes(b))
+        self.assertEqual(a["report_id"], "PRESSROOM-" + a["content_sha256"][:16])
+
+    def test_p02_tamper_detected(self):
+        report = finalize(base())
+        report["vehicles"][0]["engine_total_cents"] += 1
+        errors = V.validate_report(report)
+        self.assertIn("content_sha256 does not match the canonical bytes", errors)
+        report = finalize(base())
+        report["inputs"][0]["value"] = 20000
+        report["content_sha256"] = V.content_hash(report)
+        report["report_id"] = V.report_id_for(report["content_sha256"])
+        self.assertIn("input_sha256 does not match the inputs", V.validate_report(report))
+
+
+class MoneyTests(unittest.TestCase):
+    def test_p03_float_to_cents_once(self):
+        self.assertEqual(euros_to_cents(749.1), 74910)
+        self.assertEqual(euros_to_cents(0.3), 30)
+        self.assertEqual(euros_to_cents(9408.63), 940863)
+        for bad in (1.005, float("nan"), float("inf"), True, "x", [1]):
+            with self.assertRaises(ValueError, msg=bad):
+                euros_to_cents(bad)
+
+    def test_p03_rounding_source_recorded_and_total_not_rederived(self):
+        vehicle = finalize(base())["vehicles"][0]
+        self.assertEqual(vehicle["rounding_source"], "engine_float_2dp")
+        self.assertEqual(vehicle["engine_total_cents"], 940863)
+        self.assertIsNone(vehicle["totals"]["cash_flow_cents"])
+        self.assertIsNone(vehicle["totals"]["economic_cost_cents"])
+
+    def test_p04_zero_distance_gives_null(self):
+        self.assertIsNone(cost_per_100km_cents(940863, 0))
+        report = finalize(base(km=0))
+        self.assertIsNone(report["vehicles"][0]["cost_per_100km_cents"])
+        report["vehicles"][0]["cost_per_100km_cents"] = 0
+        self.assertTrue(any("null at zero km" in e for e in V.validate_report(rehash(report))))
+
+    def test_p04_missing_input_listed_not_defaulted(self):
+        report = base(mode="BLOCKED")
+        report["inputs"].append(_input("energy_tariff", None))
+        with self.assertRaises(ReportRejected) as ctx:
+            finalize(report)
+        self.assertTrue(any("not in missing_inputs" in e for e in ctx.exception.errors))
+        report["missing_inputs"] = ["energy_tariff"]
+        self.assertEqual(V.validate_report(finalize(report)), [])
+
+    def test_missing_required_input_forces_blocked(self):
+        report = base()
+        report["inputs"].append(_input("energy_tariff", None))
+        report["missing_inputs"] = ["energy_tariff"]
+        with self.assertRaises(ReportRejected) as ctx:
+            finalize(report)
+        self.assertTrue(any("mode must be BLOCKED" in e for e in ctx.exception.errors))
+
+
+class ModeTests(unittest.TestCase):
+    def test_source_benchmark(self):
+        report = finalize(base(mode="SOURCE_BENCHMARK", benchmark=BENCH))
+        self.assertEqual(report["ignition_mode"], "SOURCE_BENCHMARK")
+        with self.assertRaises(ReportRejected):
+            finalize(base(mode="SOURCE_BENCHMARK"))  # benchmark block required
+
+    def test_conditional_scenario(self):
+        report = base(mode="CONDITIONAL_SCENARIO")
+        report["inputs"] = [_input("annual_km", 15000, cls="USER_ASSUMPTION", origin="user")]
+        report["labels"] = [LABEL]
+        self.assertEqual(finalize(report)["ignition_mode"], "CONDITIONAL")
+
+    def test_blocked_has_no_figures(self):
+        report = finalize(base(mode="BLOCKED"))
+        self.assertIsNone(report["ignition_mode"])
+        report["vehicles"] = [vehicle_from_tco(TCO_RESULT, vehicle_id="v1", mode="SYNTHETIC_SCENARIO",
+                                               horizon_km=75000)]
+        self.assertTrue(any("must not contain vehicle figures" in e
+                            for e in V.validate_report(rehash(report))))
+        report = base(mode="BLOCKED")
+        report["verdict"]["actual_cents"] = 1
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+
+    def test_p07_retracted_required_input_blocks(self):
+        report = base(mode="CONDITIONAL_SCENARIO")
+        report["inputs"] = [_input("list_price", 3000000, cls="MARKET_ESTIMATE", status="RETRACTED",
+                                   origin="catalogue")]
+        with self.assertRaises(ReportRejected) as ctx:
+            finalize(report)
+        self.assertTrue(any("RETRACTED" in e for e in ctx.exception.errors))
+
+    def test_p09_report_mode_is_weakest_vehicle_mode(self):
+        report = base(mode="SOURCE_BENCHMARK", benchmark=BENCH)
+        report["vehicles"].append(vehicle_from_tco(TCO_RESULT, vehicle_id="v2",
+                                                   mode="SYNTHETIC_SCENARIO", horizon_km=75000))
+        with self.assertRaises(ReportRejected) as ctx:
+            finalize(report)
+        self.assertTrue(any("weakest" in e for e in ctx.exception.errors))
+        report["mode"] = "SYNTHETIC_SCENARIO"
+        self.assertEqual(finalize(report)["mode"], "SYNTHETIC_SCENARIO")
+
+    def test_ignition_mode_cannot_be_overridden(self):
+        report = finalize(base())
+        report["ignition_mode"] = "VERIFIED"
+        self.assertIn("ignition_mode does not follow the #282 mapping", V.validate_report(rehash(report)))
+
+
+class VerifiedGateTests(unittest.TestCase):
+    """VERIFIED_ANALYSIS is unreachable on current main (P05, P08)."""
+
+    def verified(self):
+        report = base(mode="VERIFIED_ANALYSIS")
+        report["gates"] = {"field_provenance_gate": "PASSED", "country_pack_status": "verified",
+                           "engine_readiness": "PASSED"}
+        report["inputs"] = [_input("annual_km", 15000, cls="STATUTORY", status="ACCEPTED",
+                                   origin="country_pack")]
+        report["labels"] = []
+        return report
+
+    def test_p05_verified_refused_on_current_main(self):
+        with self.assertRaises(ReportRejected) as ctx:
+            finalize(self.verified())
+        text = " ".join(ctx.exception.errors)
+        self.assertIn("verified path disabled", text)
+        self.assertIn("field_provenance_gate_absent", text)
+        self.assertIn("country pack AT is not verified", text)
+
+    def test_current_packs_are_draft(self):
+        self.assertEqual(V.pack_status(V.ROOT, "AT"), "draft")
+        self.assertEqual(V.pack_status(V.ROOT, "DE"), "draft")
+        self.assertEqual(V.pack_status(V.ROOT, "../x"), "unknown")
+
+    def test_each_gate_is_checked_even_if_path_enabled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "engine").mkdir()
+            (root / "engine" / "field_provenance.py").write_text("", encoding="utf-8")
+            (root / "country-packs" / "AT").mkdir(parents=True)
+            (root / "country-packs" / "AT" / "manifest.yaml").write_text("status: verified\n", encoding="utf-8")
+            good = rehash(self.verified())
+            with mock.patch.object(V, "VERIFIED_PATH_ENABLED", True):
+                self.assertEqual(V.verified_blockers(good, root), [])
+                for path, value in ((("gates", "field_provenance_gate"), "ABSENT"),
+                                    (("gates", "country_pack_status"), "draft"),
+                                    (("gates", "engine_readiness"), "NOT_RUN")):
+                    bad = copy.deepcopy(good)
+                    bad[path[0]][path[1]] = value
+                    self.assertTrue(V.verified_blockers(bad, root), path)
+                for cls in sorted(V.NON_VERIFIABLE_CLASSES):
+                    bad = copy.deepcopy(good)
+                    bad["inputs"][0]["provenance_class"] = cls
+                    self.assertTrue(V.verified_blockers(bad, root), cls)
+                bad = copy.deepcopy(good)
+                bad["inputs"][0]["evidence_status"] = "UNVERIFIED"
+                self.assertTrue(V.verified_blockers(bad, root))
+                (root / "engine" / "field_provenance.py").unlink()
+                self.assertTrue(V.verified_blockers(good, root))
+
+    def test_verified_vehicle_inside_weaker_report_refused(self):
+        report = base(mode="SYNTHETIC_SCENARIO")
+        report["vehicles"][0]["mode"] = "VERIFIED_ANALYSIS"
+        with self.assertRaises(ReportRejected) as ctx:
+            finalize(report)
+        self.assertTrue(any("VERIFIED_ANALYSIS refused" in e for e in ctx.exception.errors))
+
+    def test_p08_validator_fault_fails_closed(self):
+        report = finalize(base())
+        with mock.patch.object(V, "rule_errors", side_effect=RuntimeError("boom")):
+            self.assertEqual(V.validate_report(report)[0][:16], "validator error:")
+            with self.assertRaises(ReportRejected):
+                finalize(base())
+
+
+class LabelTests(unittest.TestCase):
+    def test_illustrative_label_required_for_every_unverified_mode(self):
+        for mode in ("SYNTHETIC_SCENARIO", "SOURCE_BENCHMARK", "CONDITIONAL_SCENARIO", "BLOCKED"):
+            report = base(mode=mode, **({"benchmark": BENCH} if mode == "SOURCE_BENCHMARK" else {}))
+            report["labels"] = ["SYNTHETIC", "NOT_FOR_PUBLICATION"]
+            with self.assertRaises(ReportRejected, msg=mode) as ctx:
+                finalize(report)
+            self.assertTrue(any("NOT A BINDING QUOTATION" in e for e in ctx.exception.errors))
+
+    def test_label_text_is_exact(self):
+        self.assertEqual(LABEL, "ILLUSTRATIVE — NOT A BINDING QUOTATION")
+        report = finalize(base())
+        report["labels"] = ["ILLUSTRATIVE - NOT A BINDING QUOTATION", "SYNTHETIC", "NOT_FOR_PUBLICATION"]
+        self.assertTrue(V.validate_report(rehash(report)))
+
+    def test_synthetic_needs_synthetic_labels(self):
+        report = base()
+        report["labels"] = [LABEL]
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+
+
+class CliTests(unittest.TestCase):
+    def test_cli_ok_and_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            good = Path(tmp) / "good.json"
+            good.write_text(json.dumps(finalize(base()), ensure_ascii=False), encoding="utf-8")
+            bad = Path(tmp) / "bad.json"
+            bad.write_text("{}", encoding="utf-8")
+            with mock.patch("sys.stdout"):
+                self.assertEqual(V.main([str(good)]), 0)
+                self.assertEqual(V.main([str(bad)]), 1)
+                with mock.patch("sys.stderr"):
+                    self.assertEqual(V.main([]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

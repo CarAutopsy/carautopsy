@@ -1,0 +1,348 @@
+"""Stdlib-only validator for the PRESSROOM report-result JSON (PRESSROOM-A).
+
+Two layers, both fail closed:
+
+1. ``schema_errors`` checks the payload against ``schemas/report-result.schema.json``
+   with a small JSON Schema subset (type, enum, const, required,
+   additionalProperties, properties, items, pattern, minimum, maximum,
+   minItems, minLength, maxLength, anyOf, $ref). An unsupported keyword is an
+   error, so the schema cannot silently grow rules this validator ignores.
+2. ``rule_errors`` checks the cross-field rules from the PRESSROOM
+   architecture (#286) and the #282/#284 contracts.
+
+VERIFIED_ANALYSIS is never accepted by this module. It needs the #280
+field-level acceptance gate, which PRESSROOM-B will call once #280 is merged.
+Until then ``VERIFIED_PATH_ENABLED`` is False, and every gate condition below
+is checked as well so that enabling the path later cannot skip them.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMA_PATH = ROOT / "schemas" / "report-result.schema.json"
+_SCRIPTS = ROOT / "scripts"
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+
+from tco_publication import canonical_bytes  # noqa: E402  (reused, #286 rule 2)
+
+ILLUSTRATIVE_LABEL = "ILLUSTRATIVE — NOT A BINDING QUOTATION"
+VERIFIED = "VERIFIED_ANALYSIS"
+BLOCKED = "BLOCKED"
+
+# Owner switch, not data: no payload field can turn this on (#286 section 3).
+VERIFIED_PATH_ENABLED = False
+FIELD_PROVENANCE_MODULE = Path("engine") / "field_provenance.py"  # #280
+
+# Weakness rank: the report mode is the weakest vehicle mode (#286 section 3).
+MODE_RANK = {
+    VERIFIED: 0,
+    "SOURCE_BENCHMARK": 1,
+    "CONDITIONAL_SCENARIO": 2,
+    "SYNTHETIC_SCENARIO": 3,
+    BLOCKED: 4,
+}
+
+# Explicit mapping to the #282 IGNITION vocabulary (OD-1 still open).
+IGNITION_MODE = {
+    "SYNTHETIC_SCENARIO": "SYNTHETIC",
+    "SOURCE_BENCHMARK": "SOURCE_BENCHMARK",
+    "CONDITIONAL_SCENARIO": "CONDITIONAL",
+    VERIFIED: "VERIFIED",
+    BLOCKED: None,  # #282 expresses this as verdict BLOCKED, not a mode
+}
+
+# Provenance classes that cap a report at CONDITIONAL_SCENARIO or weaker.
+NON_VERIFIABLE_CLASSES = frozenset({
+    "MARKET_ESTIMATE", "USER_ASSUMPTION", "UNSOURCED_DEFAULT", "RESEARCH_UNVERIFIED",
+    "SCENARIO", "LOCAL_ONLY", "SYNTHETIC", "SOURCE_PUBLISHED",
+})
+# Evidence states that block a required input outright (#280 manifest).
+BLOCKING_EVIDENCE = frozenset({"RETRACTED", "HELD", "QUARANTINED"})
+
+HASH_EXCLUDED_KEYS = ("report_id", "content_sha256")
+
+_SUPPORTED = {
+    "$schema", "$id", "$defs", "$ref", "title", "description", "type", "enum", "const",
+    "required", "additionalProperties", "properties", "items", "pattern", "minimum",
+    "maximum", "minItems", "minLength", "maxLength", "anyOf",
+}
+
+
+def load_schema(path: Path = SCHEMA_PATH) -> dict[str, Any]:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def _type_ok(value: Any, name: str) -> bool:
+    if name == "null":
+        return value is None
+    if name == "boolean":
+        return isinstance(value, bool)
+    if name == "integer":
+        return isinstance(value, int) and not isinstance(value, bool)
+    if name == "number":
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+    if name == "string":
+        return isinstance(value, str)
+    if name == "array":
+        return isinstance(value, list)
+    if name == "object":
+        return isinstance(value, dict)
+    raise ValueError(f"unsupported schema type {name!r}")
+
+
+def _same(a: Any, b: Any) -> bool:
+    """Equality without Python's bool/int coercion (True != 1)."""
+    return type(a) is type(b) and a == b
+
+
+def schema_errors(value: Any, schema: dict[str, Any] | None = None) -> list[str]:
+    root = schema if schema is not None else load_schema()
+    errors: list[str] = []
+    _check(value, root, root, "$", errors)
+    return errors
+
+
+def _check(value: Any, node: dict[str, Any], root: dict[str, Any], path: str, errors: list[str]) -> None:
+    unknown = set(node) - _SUPPORTED
+    if unknown:
+        errors.append(f"{path}: schema uses unsupported keywords {sorted(unknown)}")
+        return
+    if "$ref" in node:
+        ref = node["$ref"]
+        if not ref.startswith("#/$defs/"):
+            errors.append(f"{path}: unsupported $ref {ref}")
+            return
+        _check(value, root["$defs"][ref[len("#/$defs/"):]], root, path, errors)
+        return
+    if "anyOf" in node:
+        if not any(not _sub_errors(value, alt, root, path) for alt in node["anyOf"]):
+            errors.append(f"{path}: matches no allowed alternative")
+        return
+    if "const" in node and not _same(value, node["const"]):
+        errors.append(f"{path}: must be {node['const']!r}")
+        return
+    if "enum" in node and not any(_same(value, item) for item in node["enum"]):
+        errors.append(f"{path}: {value!r} not in {node['enum']!r}")
+        return
+    if "type" in node:
+        types = node["type"] if isinstance(node["type"], list) else [node["type"]]
+        if not any(_type_ok(value, t) for t in types):
+            errors.append(f"{path}: expected {'/'.join(types)}")
+            return
+    if isinstance(value, str):
+        if "minLength" in node and len(value) < node["minLength"]:
+            errors.append(f"{path}: shorter than {node['minLength']}")
+        if "maxLength" in node and len(value) > node["maxLength"]:
+            errors.append(f"{path}: longer than {node['maxLength']}")
+        if "pattern" in node and not re.search(node["pattern"], value):
+            errors.append(f"{path}: does not match {node['pattern']}")
+    if isinstance(value, int) and not isinstance(value, bool):
+        if "minimum" in node and value < node["minimum"]:
+            errors.append(f"{path}: below {node['minimum']}")
+        if "maximum" in node and value > node["maximum"]:
+            errors.append(f"{path}: above {node['maximum']}")
+    if isinstance(value, list):
+        if "minItems" in node and len(value) < node["minItems"]:
+            errors.append(f"{path}: fewer than {node['minItems']} items")
+        if "items" in node:
+            for index, item in enumerate(value):
+                _check(item, node["items"], root, f"{path}[{index}]", errors)
+    if isinstance(value, dict):
+        for key in node.get("required", []):
+            if key not in value:
+                errors.append(f"{path}: missing required key {key!r}")
+        props = node.get("properties", {})
+        if node.get("additionalProperties") is False:
+            for key in value:
+                if key not in props:
+                    errors.append(f"{path}: unknown key {key!r}")
+        for key, sub in props.items():
+            if key in value:
+                _check(value[key], sub, root, f"{path}.{key}", errors)
+
+
+def _sub_errors(value: Any, node: dict[str, Any], root: dict[str, Any], path: str) -> list[str]:
+    errors: list[str] = []
+    _check(value, node, root, path, errors)
+    return errors
+
+
+def content_hash(report: dict[str, Any]) -> str:
+    body = {k: v for k, v in report.items() if k not in HASH_EXCLUDED_KEYS}
+    return hashlib.sha256(canonical_bytes(body)).hexdigest()
+
+
+def input_hash(inputs: list[Any]) -> str:
+    return hashlib.sha256(canonical_bytes(inputs)).hexdigest()
+
+
+def report_id_for(digest: str) -> str:
+    return f"PRESSROOM-{digest[:16]}"
+
+
+def pack_status(root: Path, country: str) -> str:
+    """Read ``status:`` from the pack manifest; anything unreadable is 'unknown'."""
+    if not re.fullmatch(r"[A-Z]{2}", country or ""):
+        return "unknown"
+    manifest = Path(root) / "country-packs" / country / "manifest.yaml"
+    try:
+        text = manifest.read_text(encoding="utf-8")
+    except OSError:
+        return "unknown"
+    match = re.search(r"^status:\s*['\"]?([A-Za-z_-]+)", text, re.MULTILINE)
+    return match.group(1).lower() if match else "unknown"
+
+
+def verified_blockers(report: dict[str, Any], root: Path = ROOT) -> list[str]:
+    """Every reason VERIFIED_ANALYSIS is not allowed. Empty only if all gates pass."""
+    reasons: list[str] = []
+    if not VERIFIED_PATH_ENABLED:
+        reasons.append("verified path disabled until PRESSROOM-B wires the #280 gate")
+    if not (Path(root) / FIELD_PROVENANCE_MODULE).is_file():
+        reasons.append("field_provenance_gate_absent: #280 is not in this checkout")
+    country = (report.get("geography") or {}).get("country")
+    if pack_status(root, country) != "verified":
+        reasons.append(f"country pack {country} is not verified in this checkout")
+    gates = report.get("gates") or {}
+    if gates.get("field_provenance_gate") != "PASSED":
+        reasons.append("field provenance gate did not pass")
+    if gates.get("country_pack_status") != "verified":
+        reasons.append("report records a non-verified country pack")
+    if gates.get("engine_readiness") != "PASSED":
+        reasons.append("engine readiness did not pass")
+    for item in report.get("inputs") or []:
+        if not isinstance(item, dict):
+            continue
+        if item.get("provenance_class") in NON_VERIFIABLE_CLASSES:
+            reasons.append(f"input {item.get('name')} is {item.get('provenance_class')}")
+        if item.get("evidence_status") != "ACCEPTED":
+            reasons.append(f"input {item.get('name')} evidence is {item.get('evidence_status')}")
+    return reasons
+
+
+def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    mode = report.get("mode")
+    vehicles = report.get("vehicles") or []
+    inputs = report.get("inputs") or []
+    labels = report.get("labels") or []
+
+    # Hashes and report ID (P02).
+    digest = content_hash(report)
+    if report.get("content_sha256") != digest:
+        errors.append("content_sha256 does not match the canonical bytes")
+    if report.get("report_id") != report_id_for(digest):
+        errors.append("report_id does not embed the content hash")
+    if report.get("input_sha256") != input_hash(inputs):
+        errors.append("input_sha256 does not match the inputs")
+
+    # Mode vocabulary and inheritance (P09).
+    if report.get("ignition_mode", "missing") != IGNITION_MODE.get(mode, "missing"):
+        errors.append("ignition_mode does not follow the #282 mapping")
+    if vehicles:
+        weakest = max((v.get("mode") for v in vehicles), key=lambda m: MODE_RANK.get(m, 99))
+        if mode != weakest:
+            errors.append(f"report mode {mode} is not the weakest vehicle mode {weakest}")
+
+    # VERIFIED_ANALYSIS is granted by gates, never by data (P05, P08).
+    modes_used = {mode} | {v.get("mode") for v in vehicles}
+    if VERIFIED in modes_used:
+        for reason in verified_blockers(report, root):
+            errors.append(f"VERIFIED_ANALYSIS refused: {reason}")
+
+    # Illustrative label unless verified.
+    if mode != VERIFIED and ILLUSTRATIVE_LABEL not in labels:
+        errors.append(f"label {ILLUSTRATIVE_LABEL!r} is required unless the report is verified")
+    if mode == "SYNTHETIC_SCENARIO" and not {"SYNTHETIC", "NOT_FOR_PUBLICATION"} <= set(labels):
+        errors.append("synthetic reports must carry SYNTHETIC and NOT_FOR_PUBLICATION")
+
+    # Missing inputs are listed, never defaulted (P04); a missing or retracted
+    # required input blocks the report (P07).
+    missing = set(report.get("missing_inputs") or [])
+    for item in inputs:
+        name = item.get("name")
+        if item.get("value") is None and name not in missing:
+            errors.append(f"input {name} has no value but is not in missing_inputs")
+        if item.get("required") and mode != BLOCKED:
+            if item.get("value") is None:
+                errors.append(f"required input {name} is missing; mode must be BLOCKED")
+            if item.get("evidence_status") in BLOCKING_EVIDENCE:
+                errors.append(f"required input {name} is {item.get('evidence_status')}; mode must be BLOCKED")
+    known = {item.get("name") for item in inputs}
+    for name in missing - known:
+        errors.append(f"missing_inputs lists unknown input {name}")
+
+    # BLOCKED carries reasons only, never figures.
+    verdict = report.get("verdict") or {}
+    if mode == BLOCKED:
+        if vehicles:
+            errors.append("BLOCKED reports must not contain vehicle figures")
+        if verdict.get("status") != "BLOCKED":
+            errors.append("BLOCKED reports must have verdict BLOCKED")
+        if verdict.get("expected_cents") is not None or verdict.get("actual_cents") is not None:
+            errors.append("BLOCKED verdict must not carry figures")
+    elif not vehicles:
+        errors.append("a non-BLOCKED report needs at least one vehicle")
+    elif verdict.get("status") == "BLOCKED":
+        errors.append("verdict BLOCKED requires mode BLOCKED")
+
+    # Per-vehicle money rules.
+    km = (report.get("horizon") or {}).get("km")
+    for index, vehicle in enumerate(vehicles):
+        where = f"vehicles[{index}]"
+        if vehicle.get("mode") == BLOCKED:
+            errors.append(f"{where}: blocked vehicles are omitted, not reported with figures")
+        if km == 0 and vehicle.get("cost_per_100km_cents") is not None:
+            errors.append(f"{where}: cost per distance must be null at zero km")
+        names = [c.get("name") for c in vehicle.get("components") or []]
+        if len(names) != len(set(names)):
+            errors.append(f"{where}: duplicate component names")
+        is_benchmark = vehicle.get("mode") == "SOURCE_BENCHMARK"
+        if is_benchmark != (vehicle.get("benchmark") is not None):
+            errors.append(f"{where}: benchmark block is required for, and only for, SOURCE_BENCHMARK")
+    return errors
+
+
+def validate_report(report: Any, root: Path = ROOT, schema: dict[str, Any] | None = None) -> list[str]:
+    """Return all errors; an empty list means the report is valid."""
+    try:
+        errors = schema_errors(report, schema)
+        if errors:
+            return errors
+        return rule_errors(report, root)
+    except Exception as exc:  # fail closed: a validator fault is never a pass
+        return [f"validator error: {type(exc).__name__}: {exc}"]
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if not args:
+        print("usage: python -m engine.report.validate REPORT.json [...]", file=sys.stderr)
+        return 2
+    status = 0
+    for name in args:
+        try:
+            report = json.loads(Path(name).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            print(f"{name}: unreadable: {exc}")
+            status = 1
+            continue
+        errors = validate_report(report)
+        for error in errors:
+            print(f"{name}: {error}")
+        if errors:
+            status = 1
+        else:
+            print(f"{name}: OK")
+    return status
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
