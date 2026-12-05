@@ -62,7 +62,18 @@ INPUT_REGISTRY = {
 }
 # Figures in BLOCKED free text: currency signs/codes, the word cents, or a
 # number with a decimal or thousands separator.
-FIGURE_TEXT = re.compile(r"[€$£¥]|\b(EUR|CHF|USD|GBP|cents?)\b|\d[.,]\d", re.IGNORECASE)
+FIGURE_TEXT = re.compile(r"[€$£¥]|\b(EUR|CHF|USD|GBP|cents?)\b|\d[.,]\d|\d{4,}|\d\s\d{3}\b",
+                         re.IGNORECASE)
+# Issue references (#280) and ISO dates are allowed in BLOCKED reasons.
+REFERENCE_TEXT = re.compile(r"#\d+|\b\d{4}-\d{2}-\d{2}\b")
+
+
+def per_100km_cents(total_cents: int, km: int) -> int:
+    """Exact integer half-even of total_cents * 100 / km (km > 0)."""
+    quotient, remainder = divmod(abs(total_cents) * 100, km)
+    if remainder * 2 > km or (remainder * 2 == km and quotient % 2 == 1):
+        quotient += 1
+    return -quotient if total_cents < 0 else quotient
 
 ILLUSTRATIVE_LABEL = "ILLUSTRATIVE — NOT A BINDING QUOTATION"
 VERIFIED = "VERIFIED_ANALYSIS"
@@ -545,7 +556,9 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
     if mode == BLOCKED:
         texts = [verdict.get("reason")] + list(report.get("mode_reasons") or [])
         texts += list(report.get("limitations") or [])
-        if any(isinstance(t, str) and FIGURE_TEXT.search(t) for t in texts):
+        texts += [s.get("ref") for s in report.get("source_snapshots") or []]
+        texts += [e.get("ref") for e in report.get("evidence") or []]
+        if any(isinstance(t, str) and FIGURE_TEXT.search(REFERENCE_TEXT.sub("", t)) for t in texts):
             errors.append("BLOCKED reasons and limitations must not contain money figures")
         if vehicles:
             errors.append("BLOCKED reports must not contain vehicle figures")
@@ -571,6 +584,11 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
             errors.append(f"{where}: money must be integer cents")
         if km == 0 and vehicle.get("cost_per_100km_cents") is not None:
             errors.append(f"{where}: cost per distance must be null at zero km")
+        total = vehicle.get("engine_total_cents")
+        if vehicle.get("rounding_source") == "engine_float_2dp" and isinstance(km, int) and km > 0:
+            expected = per_100km_cents(total, km) if isinstance(total, int) and not isinstance(total, bool) else None
+            if vehicle.get("cost_per_100km_cents") != expected:
+                errors.append(f"{where}: cost per distance does not match engine total and horizon km")
         names = [c.get("name") for c in vehicle.get("components") or []]
         if len(names) != len(set(names)):
             errors.append(f"{where}: duplicate component names")

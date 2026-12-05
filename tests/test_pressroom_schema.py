@@ -571,14 +571,23 @@ class FinalReviewTests(unittest.TestCase):
         report["inputs"][0].update(value=15000, value_status="present")
         with self.assertRaises(ReportRejected):
             finalize(report)
-        for text in ("Total: \u20ac9,408.63", "9408.63", "940863 cents", "EUR 12"):
+        for text in ("Total: \u20ac9,408.63", "9408.63", "940863 cents", "EUR 12", "total 940863", "12 000"):
             report = base(mode="BLOCKED")
             report["verdict"]["reason"] = text
             with self.assertRaises(ReportRejected, msg=text):
                 finalize(report)
         report = base(mode="BLOCKED")
-        report["verdict"]["reason"] = "required input retracted under #280"
+        report["verdict"]["reason"] = "required input retracted under #280 on 2026-12-05"
         self.assertEqual(V.validate_report(finalize(report)), [])
+        report = base(mode="BLOCKED")
+        report["source_snapshots"] = [{"ref": "price list 940863", "snapshot_date": "2026-12-05"}]
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+
+    def test_cost_per_distance_cross_checked(self):
+        report = finalize(base())
+        report["vehicles"][0]["cost_per_100km_cents"] += 1
+        self.assertTrue(any("does not match engine total" in e for e in V.validate_report(rehash(report))))
 
     def test_unregistered_or_mistyped_names_rejected(self):
         for item in (_input("msrp", "12.50", kind="text", required=False),
