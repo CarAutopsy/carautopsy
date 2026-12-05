@@ -1119,9 +1119,9 @@
       "pinned_commit": "8faed6e8f38c7e872a42eaf669816577b495d3c0",
       "payload_verified": true,
       "period": "OLD",
-      "in_ledger": false,
-      "digested": false,
-      "reason": "outside FIRST100 family-ledger scope (ledger consolidates #135 onward); earlier ATLAS/MOTOR-ATLAS/PICKERL/engine-room material is not mapped to ledger families here"
+      "in_ledger": true,
+      "digested": true,
+      "reason": "Registered as a separate FY2024 ranking source; no target or published rank changed."
     },
     {
       "issue": 66,
@@ -1513,9 +1513,9 @@
       "pinned_commit": "4f41776ed9bfe22c04b32a44595800583b76f501",
       "payload_verified": true,
       "period": "OLD",
-      "in_ledger": false,
-      "digested": false,
-      "reason": "outside FIRST100 family-ledger scope (ledger consolidates #135 onward); earlier ATLAS/MOTOR-ATLAS/PICKERL/engine-room material is not mapped to ledger families here"
+      "in_ledger": true,
+      "digested": true,
+      "reason": "Enriched Peugeot 3008 with variant-level peak system power; continuous power remains unknown."
     },
     {
       "issue": 94,
@@ -3199,8 +3199,10 @@
   "digestion_summary": {
     "intake_issues": 152,
     "payloads_verified": 150,
-    "digested": 50,
+    "digested": 52,
     "digested_issues": [
+      65,
+      93,
       135,
       136,
       137,
@@ -9279,7 +9281,7 @@
     "g18_held_local_only": "PASS (#208 LOCAL_ONLY: payload not read; locator + SHA-256 only; no rank data ingested)",
     "backlog_ranking_source": "PASS (#65 FY2024 top-10 registered under ranking_sources; no target_rank or published rank modified; counts unchanged)",
     "backlog_enrichment_93": "PASS (Peugeot 3008: 1 enrichment source + note appended; family status researched unchanged; counts unchanged)",
-    "backlog_triage": "PASS (105/105 range rows classified; every fetchable payload verified at its pinned commit; DIGEST observations limited to #65 + #93; no target_rank or published rank modified)"
+    "backlog_triage": "PASS (105/105 range rows classified; every fetchable payload verified at its pinned commit; DIGEST observations limited to #65 + #93; no target_rank or published rank modified) The v3 register and summary include the two research digests."
   },
   "non_roster_observations": {
     "rule": "N1 commercial vehicles observed in intake payloads are recorded here with provenance; they are not FIRST100 passenger-roster families",

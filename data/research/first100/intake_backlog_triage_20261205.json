@@ -407,8 +407,9 @@
       "verify_method": "fence_rule",
       "pinned_commit": "https://github.com/FareGraph/nexus/blob/67795f122f355a6be5bcaf6963834699",
       "class": "HELD",
-      "reason": "External audit scope LOCAL_ONLY; payload not read per privacy rule; recorded by locator + payload SHA-256 only; payload header self-marks Acquisition status LOCAL_ONLY (body said PUBLIC_ONLY)",
-      "ledger_reference": "local_only_handling: locator + payload SHA-256 only (payload not used)"
+      "reason": "Receipt declares PUBLIC_ONLY; the payload scope marker was read during intake and required a LOCAL_ONLY hold. Bytes were hashed; substantive observations were excluded.",
+      "ledger_reference": "local_only_handling: locator + payload SHA-256 only; no observations used",
+      "effective_scope": "LOCAL_ONLY"
     },
     {
       "issue": 60,
@@ -610,9 +611,9 @@
       "payload_verified": true,
       "verify_method": "fence_rule",
       "pinned_commit": "https://github.com/FareGraph/nexus/blob/d3777e86cf43c7c561d5f0c9c0f6241d",
-      "class": "DUPLICATE",
-      "reason": "second submission of batch MOTOR-ATLAS-W01-B003 (12-record variant of #70's 17-record delivery)",
-      "ledger_reference": "canonical: #70"
+      "class": "SUPERSEDED",
+      "reason": "Distinct 12-record variant of #70's 17-record W01-B003 submission; #70 is canonical for this family-level triage.",
+      "ledger_reference": "superseded by canonical #70; distinct payload retained"
     },
     {
       "issue": 77,
@@ -862,9 +863,9 @@
       "payload_verified": true,
       "verify_method": "fence_rule",
       "pinned_commit": "https://github.com/FareGraph/nexus/blob/ddeb68b8d4b54ed778e0b7812c9c4aa5",
-      "class": "SUPERSEDED",
-      "reason": "Motor-Atlas batch research; family-level coverage consolidated into the FIRST100 ledger via later issues #135+ (v2 digestion_register period OLD); no target_rank and no published value changed; DS001 Toyota hybrid database part 1 (Yaris/Corolla/Yaris Cross)",
-      "ledger_reference": "families: Toyota Yaris, Toyota Corolla, Toyota Yaris Cross"
+      "class": "DUPLICATE",
+      "reason": "Identical verified payload SHA-256 as #95; retain both original receipts and unresolved provider attribution.",
+      "ledger_reference": "canonical: #95; no additive family credit"
     },
     {
       "issue": 98,
@@ -1286,5 +1287,22 @@
       "reason": "Kia EV4 hatchback AT pricing (Z002-P05); EV4 not in FIRST100 roster",
       "ledger_reference": "no ledger entry (model outside FIRST100 roster)"
     }
-  ]
+  ],
+  "excluded_pull_request_numbers": [
+    17,
+    22,
+    24,
+    25,
+    35,
+    44,
+    45,
+    52,
+    54,
+    55,
+    56,
+    57,
+    115,
+    121
+  ],
+  "duplicate_policy": "DUPLICATE requires matching verified payload SHA-256; a distinct superseded variant retains its original receipt."
 }
