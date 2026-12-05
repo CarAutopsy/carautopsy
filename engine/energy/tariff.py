@@ -57,7 +57,7 @@ def build_tariff(tariff_id: str, energy: Observation, fees: Iterable[Mapping] = 
             raise ObservationError("CURRENCY_MISMATCH", f"fee {f['fee_id']}")
         out.append(Fee(f["fee_id"], f["kind"], amt, energy.currency))
     return Tariff(tariff_id, energy.country, region if region is not None else energy.region, energy.currency,
-                  energy.tax_basis, valid_from, valid_to, price, tuple(out), (energy.artifact_sha256,), product_scope)
+                  energy.tax_basis, valid_from, valid_to, price, tuple(out), (f"{energy.dataset_id}@{energy.artifact_sha256}",), product_scope)
 
 
 def validate_tariff_set(tariffs: Sequence[Tariff]) -> None:

@@ -40,13 +40,19 @@ def no_network(*a, **k):
     raise AssertionError("network access attempted")
 
 
-class ObservationTests(unittest.TestCase):
+class NoNetworkCase(unittest.TestCase):
+    """Base class: every test in this module runs with outbound sockets disabled."""
+
     def setUp(self):
-        self._c = socket.socket.connect
+        self._c, self._gai = socket.socket.connect, socket.getaddrinfo
         socket.socket.connect = no_network
+        socket.getaddrinfo = no_network
 
     def tearDown(self):
-        socket.socket.connect = self._c
+        socket.socket.connect, socket.getaddrinfo = self._c, self._gai
+
+
+class ObservationTests(NoNetworkCase):
 
     def rej(self, code, **kw):
         with self.assertRaises(ObservationError) as cx:
@@ -148,8 +154,9 @@ def scenario(**kw):
     return s
 
 
-class ModelTests(unittest.TestCase):
+class ModelTests(NoNetworkCase):
     def setUp(self):
+        super().setUp()
         self.t, self.o = tariffs_fixture()
 
     def err(self, code, **kw):
@@ -214,6 +221,26 @@ class ModelTests(unittest.TestCase):
                      sessions_per_month={})
         c = model.build_canonical(s, self.t, self.o)["monthly_energy_expenditure"][0]["components"]
         self.assertEqual(c["fixed"], "5.00")
+
+    def test_hand_built_tariff_from_wholesale_is_rejected(self):
+        from engine.energy.tariff import Tariff
+        w = normalize_observation(raw(price_layer="WHOLESALE", original_unit="EUR/MWh", value="85.5"), as_of=AS_OF)
+        mk = lambda tid, sc: Tariff(tid, "AT", "AT-9", "EUR", "GROSS", date(2027, 1, 1), date(2027, 12, 31), w.value, (),
+                                   (f"{w.dataset_id}@{w.artifact_sha256}",), sc)
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(), [mk("W1", "HOME"), mk("W2", "PUBLIC")], [w])
+        self.assertEqual(cx.exception.code, "WHOLESALE_AS_RETAIL")
+
+    def test_tariff_without_supplied_observation_rejected(self):
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(), self.t, [self.o[0]])  # public tariff source missing
+        self.assertEqual(cx.exception.code, "TARIFF_SOURCE_MISSING")
+
+    def test_foreign_currency_observation_rejected(self):
+        chf = normalize_observation(raw(currency="CHF", original_unit="CHF/kWh", value="0.30", dataset_id="CHF-SRC"), as_of=AS_OF)
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(), self.t, self.o + [chf])
+        self.assertEqual(cx.exception.code, "CURRENCY_MISMATCH")
 
     def test_fee_kinds_separate(self):
         o = self.o
@@ -287,12 +314,13 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(cx.exception.code, "NEGATIVE_DEMAND")
 
 
-class ReportOutputTests(unittest.TestCase):
-    FUEL = {"annual_km": "12000", "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.50"}
+class ReportOutputTests(NoNetworkCase):
+    FUEL = {"currency": "EUR", "annual_km": "12000", "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.50"}
     STRATS = {"MOSTLY_HOME": {"HOME": "0.8", "PUBLIC": "0.2"}, "ALL_PUBLIC": {"HOME": "0", "PUBLIC": "1"},
               "ALL_HOME": {"HOME": "1", "PUBLIC": "0"}}
 
     def setUp(self):
+        super().setUp()
         self.t, self.o = tariffs_fixture()
         self.p = model.build_canonical(scenario(), self.t, self.o, strategies=self.STRATS, fuel=self.FUEL, report_id="R-1")
 
@@ -315,17 +343,18 @@ class ReportOutputTests(unittest.TestCase):
     def test_break_even(self):
         be = self.p["break_even_electricity_price"]
         self.assertEqual((be["status"], be["price_per_kwh"]), ("OK", "0.9133"))
-        # round trip: scale prices by k and compare with fuel cost (to the cent)
+        # independent hand algebra: non-energy cost 93.60, grid kWh 1080, fuel 1080.00 => (1080.00-93.60)/1080
+        self.assertEqual(str(((D("1080.00") - D("93.60")) / D("1080")).quantize(D("0.0001"))), "0.9133")
+        # round trip to the cent: pricing every grid kWh at the break-even price reproduces the fuel cost
         k = D(be["scale_factor"])
-        res = model.monthly_exact_total(scenario(), self.t, k)
-        self.assertLess(abs(res - D("1080.00")), D("0.10"))
+        self.assertLess(abs(model.monthly_exact_total(scenario(), self.t, k) - D("1080.00")), D("0.01"))
 
     def test_break_even_not_achievable(self):
-        p = model.build_canonical(scenario(), self.t, self.o, fuel={"annual_km": "0", "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.5"})
+        p = model.build_canonical(scenario(), self.t, self.o, fuel={"currency": "EUR", "annual_km": "0", "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.5"})
         self.assertEqual(p["break_even_electricity_price"]["status"], "NOT_ACHIEVABLE")
 
     def test_zero_distance_fuel(self):
-        p = model.build_canonical(scenario(), self.t, self.o, fuel={"annual_km": "0", "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.5"})
+        p = model.build_canonical(scenario(), self.t, self.o, fuel={"currency": "EUR", "annual_km": "0", "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.5"})
         self.assertEqual(p["fuel_comparator"]["annual_fuel_cost"], "0.00")
 
     def test_source_completeness_and_verified_block(self):
@@ -348,6 +377,17 @@ class ReportOutputTests(unittest.TestCase):
         p = model.build_canonical(scenario(), t, obs)
         model.require_verified(p)
 
+    def test_license_expiring_inside_period_blocks_verified(self):
+        obs = [normalize_observation(raw(data_kind="OBSERVATION", license_valid_until="2027-06-30"), as_of=AS_OF),
+               normalize_observation(raw(dataset_id="P", value="0.50", data_kind="OBSERVATION"), as_of=AS_OF)]
+        v = dict(valid_from=date(2027, 1, 1), valid_to=date(2027, 12, 31), region="AT-9")
+        t = [build_tariff("HOME-T", obs[0], [], product_scope="HOME", **v), build_tariff("PUBLIC-T", obs[1], [], product_scope="PUBLIC", **v)]
+        p = model.build_canonical(scenario(), t, obs)
+        self.assertFalse(p["source_completeness"]["verified_eligible"])
+        self.assertTrue(any(m.startswith("LICENSE_EXPIRES_BEFORE_PERIOD") for m in p["source_completeness"]["missing"]))
+        with self.assertRaises(ObservationError):
+            model.require_verified(p)
+
     def test_attribution_in_payload_and_exports(self):
         self.assertEqual(self.p["attribution"], ["Synthetic Fixture Data"])
         self.assertIn("Synthetic Fixture Data", report.render_text(self.p))
@@ -361,6 +401,13 @@ class ReportOutputTests(unittest.TestCase):
         self.assertNotIn("from .model", src)
         self.assertNotIn("import model", src)
         self.assertNotIn("Decimal", src)
+        import ast
+        tree = ast.parse(src)
+        arith = [n for n in ast.walk(tree) if isinstance(n, (ast.BinOp, ast.AugAssign)) and not isinstance(getattr(n, "op", None), ast.Mod)]
+        # f-string/str concatenation only: no numeric operators other than '+' on strings
+        self.assertTrue(all(isinstance(n.op, ast.Add) for n in arith), "renderer contains non-concatenation arithmetic")
+        calls = {n.func.id for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
+        self.assertFalse(calls & {"float", "int", "round", "sum", "min", "max", "abs"}, calls)
         # tampering is detected; the renderer never repairs numbers
         bad = copy.deepcopy(self.p)
         bad["annual_energy_expenditure"]["total"] = "1.00"
@@ -386,10 +433,52 @@ class ReportOutputTests(unittest.TestCase):
         self.assertEqual(model.canonical_hash(self.p), self.p["integrity"]["sha256"])
 
     def test_no_live_endpoints_or_keys_in_package(self):
+        import ast
+        allowed = {"__future__", "re", "json", "hashlib", "calendar", "dataclasses", "datetime", "decimal", "typing",
+                   "zoneinfo", "html", "engine"}
         for f in (ROOT / "engine" / "energy").glob("*.py"):
-            s = f.read_text(encoding="utf-8")
-            for bad in ("import requests", "urllib", "http.client", "socket", "apikey", "api_key"):
-                self.assertNotIn(bad, s, f"{f.name} contains {bad}")
+            tree = ast.parse(f.read_text(encoding="utf-8"))
+            for n in ast.walk(tree):
+                mods = []
+                if isinstance(n, ast.Import):
+                    mods = [a.name.split(".")[0] for a in n.names]
+                elif isinstance(n, ast.ImportFrom) and n.level == 0:
+                    mods = [n.module.split(".")[0]]
+                for m in mods:
+                    self.assertIn(m, allowed, f"{f.name} imports {m}")
+                if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
+                    self.assertNotIn(n.func.id, {"__import__", "eval", "exec"}, f.name)
+            low = f.read_text(encoding="utf-8").lower()
+            for bad in ("apikey", "api_key", "http://", "https://"):
+                self.assertNotIn(bad, low, f"{f.name} contains {bad}")
+
+    def test_kwh_rows_reconcile(self):
+        for r in self.p["monthly_energy_expenditure"]:
+            self.assertEqual(D(r["grid_kwh"]) + D(r["solar_kwh"]), D(r["mains_kwh"]))
+
+    def test_fuel_currency_enforced(self):
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(), self.t, self.o, fuel=dict(self.FUEL, currency="CHF"))
+        self.assertEqual(cx.exception.code, "CURRENCY_MISMATCH")
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(), self.t, self.o, fuel={k: v for k, v in self.FUEL.items() if k != "currency"})
+        self.assertEqual(cx.exception.code, "CURRENCY_MISMATCH")  # absent currency never defaults to the scenario's
+
+    def test_purpose_enforced_and_propagated(self):
+        self.assertTrue(all("allowed_purpose" in s for s in self.p["source_completeness"]["sources"]))
+        res = normalize_observation(raw(allowed_purpose="RESEARCH_ONLY", data_kind="OBSERVATION"), as_of=AS_OF)
+        pub = normalize_observation(raw(dataset_id="P", value="0.50", data_kind="OBSERVATION"), as_of=AS_OF)
+        v = dict(valid_from=date(2027, 1, 1), valid_to=date(2027, 12, 31), region="AT-9")
+        t = [build_tariff("H", res, [], product_scope="HOME", **v), build_tariff("P", pub, [], product_scope="PUBLIC", **v)]
+        p = model.build_canonical(scenario(), t, [res, pub])
+        self.assertTrue(any(m.startswith("PURPOSE_NOT_COMMERCIAL_REPORT") for m in p["source_completeness"]["missing"]))
+        with self.assertRaises(ObservationError):
+            normalize_observation(raw(allowed_purpose="WHATEVER"), as_of=AS_OF)
+
+    def test_future_retrieval_rejected(self):
+        with self.assertRaises(ObservationError) as cx:
+            normalize_observation(raw(retrieved_utc="2027-06-01T00:00:00Z"), as_of=AS_OF)
+        self.assertEqual(cx.exception.code, "FUTURE_RETRIEVAL")
 
 
 if __name__ == "__main__":

@@ -137,9 +137,9 @@ def _exact(sc: Mapping[str, Any], tariffs: Sequence[Tariff], price_scale: Decima
             kwh["grid"] += grid
             for f in t.fees:
                 if f.kind in ("FIXED_MONTHLY", "SUBSCRIPTION_MONTHLY"):
-                    if f.fee_id in seen_fees:
-                        continue  # shared fee allocated once
-                    seen_fees.add(f.fee_id)
+                    if (t.tariff_id, f.fee_id) in seen_fees:
+                        continue  # shared fee allocated once per tariff
+                    seen_fees.add((t.tariff_id, f.fee_id))
                     comp["fixed" if f.kind == "FIXED_MONTHLY" else "subscription"] += f.amount
                 elif f.kind == "SESSION":
                     comp["session"] += f.amount * to_decimal(sessions.get(loc, 0), "sessions")
@@ -161,7 +161,8 @@ def monthly_expenditure(sc, tariffs, price_scale: Decimal = ONE) -> dict:
         rows.append({
             "month": r["month"],
             "mains_kwh": kq(r["kwh"]["total_mains"]), "solar_kwh": kq(r["kwh"]["solar"]),
-            "grid_kwh": kq(r["kwh"]["grid"]),
+            # displayed grid = displayed mains - displayed solar so each row reconciles exactly
+            "grid_kwh": str(Decimal(kq(r["kwh"]["total_mains"])) - Decimal(kq(r["kwh"]["solar"]))),
             "components": {c: str(v) for c, v in comp.items()}, "total": str(total),
             "_total": total, "_comp": comp,
         })
@@ -190,6 +191,8 @@ def _seasonal(rows) -> dict:
 
 
 def fuel_annual_cost(cmp: Mapping[str, Any], price_scale: Decimal = ONE) -> Decimal:
+    if not cmp.get("currency"):
+        raise ObservationError("CURRENCY_MISSING", "fuel comparator needs an explicit currency")
     km = to_decimal(cmp["annual_km"], "annual_km")
     l100 = to_decimal(cmp["fuel_l_per_100km"], "fuel_l_per_100km")
     price = to_decimal(cmp["fuel_price_per_litre"], "fuel_price_per_litre")
@@ -198,10 +201,34 @@ def fuel_annual_cost(cmp: Mapping[str, Any], price_scale: Decimal = ONE) -> Deci
     return q(km / Decimal(100) * l100 * price * price_scale)
 
 
+def check_sources(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observations: Sequence[Observation]) -> None:
+    """Every tariff must trace to a supplied retail-capable observation bound to the scenario's geography/currency."""
+    index = {f"{o.dataset_id}@{o.artifact_sha256}": o for o in observations}
+    for o in observations:
+        if o.currency != sc["currency"]:
+            raise ObservationError("CURRENCY_MISMATCH", f"observation {o.dataset_id} is {o.currency}, scenario {sc['currency']}")
+        if o.country != sc["country"] or (o.region is not None and o.region != sc.get("region")):
+            raise ObservationError("GEOGRAPHY_MISMATCH", f"observation {o.dataset_id} bound to {o.country}/{o.region}")
+    for t in tariffs:
+        if not t.observation_ids:
+            raise ObservationError("TARIFF_SOURCE_MISSING", f"{t.tariff_id} has no source observation")
+        for oid in t.observation_ids:
+            o = index.get(oid)
+            if o is None:
+                raise ObservationError("TARIFF_SOURCE_MISSING", f"{t.tariff_id}: {oid} not among supplied observations")
+            if o.price_layer in ("WHOLESALE", "STATISTICAL_AVERAGE"):
+                raise ObservationError("WHOLESALE_AS_RETAIL", f"{t.tariff_id} derives from {o.price_layer} {o.dataset_id}")
+            if o.value != t.energy_price or o.tax_basis != t.tax_basis or o.currency != t.currency:
+                raise ObservationError("TARIFF_SOURCE_MISMATCH", f"{t.tariff_id} differs from {oid}")
+
+
 def build_canonical(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observations: Sequence[Observation],
                     *, strategies: Optional[Mapping[str, Mapping]] = None,
                     fuel: Optional[Mapping[str, Any]] = None, report_id: str = "UNSET") -> dict:
     """Produce the canonical calculation payload consumed (not recalculated) by the report renderer."""
+    check_sources(sc, tariffs, observations)
+    if fuel is not None and fuel.get("currency") != sc["currency"]:
+        raise ObservationError("CURRENCY_MISMATCH", f"fuel comparator {fuel.get('currency')!r} vs scenario {sc['currency']}")
     base = monthly_expenditure(sc, tariffs)
     rows = base["rows"]
 
@@ -248,7 +275,7 @@ def build_canonical(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observatio
                              "scale_factor": str(k.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)),
                              "definition": "uniform average grid price per kWh at which EV annual energy cost equals fuel annual cost"}
         fuel_block = {"annual_km": str(fuel["annual_km"]), "fuel_l_per_100km": str(fuel["fuel_l_per_100km"]),
-                      "fuel_price_per_litre": str(fuel["fuel_price_per_litre"]), "annual_fuel_cost": str(fuel_cost)}
+                      "fuel_price_per_litre": str(fuel["fuel_price_per_litre"]), "currency": fuel["currency"], "annual_fuel_cost": str(fuel_cost)}
     else:
         fuel_block = None
 
@@ -256,7 +283,8 @@ def build_canonical(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observatio
     src = []
     for o in observations:
         src.append({"provider_id": o.provider_id, "dataset_id": o.dataset_id, "artifact_sha256": o.artifact_sha256,
-                    "price_layer": o.price_layer, "data_kind": o.data_kind, "license_evidence_id": o.license_evidence_id,
+                    "price_layer": o.price_layer, "data_kind": o.data_kind, "currency": o.currency,
+                    "allowed_purpose": o.allowed_purpose, "tax_basis": o.tax_basis, "license_evidence_id": o.license_evidence_id,
                     "license_valid_until": o.license_valid_until.isoformat() if o.license_valid_until else None,
                     "attribution": o.attribution, "geography": {"country": o.country, "region": o.region}})
     kinds = {o.data_kind for o in observations}
@@ -267,6 +295,11 @@ def build_canonical(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observatio
         missing.append("SYNTHETIC_INPUT")
     if "FORECAST" in kinds:
         missing.append("FORECAST_INPUT")
+    for o in observations:
+        if o.allowed_purpose != "COMMERCIAL_REPORT":
+            missing.append(f"PURPOSE_NOT_COMMERCIAL_REPORT:{o.dataset_id}")
+        if o.license_valid_until is None or o.license_valid_until < date(sc["year"], 12, 31):
+            missing.append(f"LICENSE_EXPIRES_BEFORE_PERIOD:{o.dataset_id}")
     completeness = {
         "observation_count": len(src), "sources": src, "data_kinds": sorted(kinds),
         "missing": missing, "verified_eligible": not missing,

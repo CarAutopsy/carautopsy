@@ -15,6 +15,7 @@ from typing import Any, Mapping, Optional
 SCHEMA_VERSION = 1
 
 PRICE_LAYERS = ("WHOLESALE", "RETAIL_OFFER", "STATISTICAL_AVERAGE", "CUSTOMER_INPUT")
+PERMITTED_PURPOSES = ("COMMERCIAL_REPORT", "INTERNAL_ANALYSIS", "RESEARCH_ONLY")
 DATA_KINDS = ("OBSERVATION", "FORECAST", "SYNTHETIC")
 TAX_BASES = ("GROSS", "NET")
 SUPPORTED_CURRENCIES = ("EUR", "CHF")
@@ -173,6 +174,8 @@ def normalize_observation(raw: Mapping[str, Any], *, as_of: date) -> Observation
         raise ObservationError("PRICE_LAYER_INVALID", f"{raw['price_layer']!r}")
     if raw["tax_basis"] not in TAX_BASES:
         raise ObservationError("TAX_BASIS_INVALID", f"{raw['tax_basis']!r}")
+    if raw["allowed_purpose"] not in PERMITTED_PURPOSES:
+        raise ObservationError("PURPOSE_INVALID", f"{raw['allowed_purpose']!r}")
     if raw["data_kind"] not in DATA_KINDS:
         raise ObservationError("DATA_KIND_INVALID", f"{raw['data_kind']!r}")
     if not re.fullmatch(r"[0-9a-f]{64}", str(raw["artifact_sha256"])):
@@ -195,6 +198,8 @@ def normalize_observation(raw: Mapping[str, Any], *, as_of: date) -> Observation
     max_age = raw["freshness_max_age_days"]
     if not isinstance(max_age, int) or isinstance(max_age, bool) or max_age < 0:
         raise ObservationError("FRESHNESS_INVALID", f"{max_age!r}")
+    if age_days < 0:
+        raise ObservationError("FUTURE_RETRIEVAL", f"retrieved_utc is {-age_days} d after as_of")
     if age_days > max_age:
         raise ObservationError("STALE_PRICE", f"retrieved {age_days} d before as_of, max {max_age}")
 
