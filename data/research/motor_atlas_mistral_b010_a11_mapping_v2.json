@@ -1,0 +1,82 @@
+{
+  "task": "MOTOR-ATLAS-MISTRAL-B010",
+  "mapping_version": "2.0.0 (supersedes 1.0.0)",
+  "generated_at": "2026-12-04",
+  "source_dataset": {
+    "file": "motor_atlas_mistral_b010_20261204.json",
+    "records": 51
+  },
+  "target_schema": "automotive_research_intake (A11)",
+  "intake_gates_observed": {
+    "MAX_INPUT_BYTES": 262144,
+    "MAX_RECORDS": 100,
+    "MAX_TEXT_LENGTH": 256,
+    "note": "Grenzen unveraendert; Datensatz als nicht-RECORD_SCHEMA-validierte Rohforschungsdatei abgelegt."
+  },
+  "licence_gate": {
+    "status": "BLOCKED_FOR_CATALOGUE",
+    "reason": "VW-AT-Preislisten (Porsche Austria) urheberrechtlich geschuetzt, keine A11-Enum-Passung; keine Lizenz erfunden."
+  },
+  "field_mapping": {
+    "verification_note_full": "VNOTE pro Record; Status UNVERIFIED / RESEARCH_ONLY.",
+    "granularity": "Ein Record je Markt/Modell/Antrieb (AT); Ausstattungslinien als pricing.price_points[] mit is_starting_price=true / is_exact_price=false ('ab'-Startpreise, kein Bestellcode). identity.trim=null; model_year=null (Dokumentmarker ist kein Modelljahr).",
+    "identity": "identity.make/model/market AT; vehicle_class=passenger; seats=null (nicht dokumentiert).",
+    "powertrain": "Spalte 'Motorleistung' als dokumentierte Antriebsleistung; hybrid_system_type: eTSI->MHEV, 'TSI Hybrid'->HEV, eHybrid->PHEV, BEV, TSI/TDI->ICE. Systemleistung nur direkt dokumentiert (BEV-Motorleistung; eHybrid wenn Variantenname-kW und Spalte konsistent: Tiguan 200, Tayron 150/200, Passat 150/200); sonst null (B010-C03); Tiguan eHybrid 150 kW Widerspruch offen (B010-C01). Keine Addition. 30-min-Leistung nirgends ausgewiesen -> null. 4MOTION -> AWD; ID.3/ID.7 Heckantrieb -> RWD.; KORREKTUR B010-CORR-01: eHybrid-Records (Tiguan 272, Tayron 204/272, Passat 204/272): die generische Spalte 'Motorleistung' belegt die Antriebsleistung, nicht die Verbrennungsmotorleistung -> combustion_engine.power_kW/power_ps als null gelesen; dokumentierte Antriebs/Systemleistung bleibt unter system_power_kW mit Spaltenbindung.",
+    "mass_measurements": "AT-Preisliste ohne Massen -> null; fp_section UNKNOWN.",
+    "wltp": "VO (EG) 715/2007 geltende Fassung; Verbrauch/Reichweite als dokumentierte Bereiche je Ausstattungslinie erhalten; Passat eHybrid-Reichweiten-Notation wortgetreu (B010-C02).",
+    "pricing": "AT-Rechtsgrundlage: 'unverbindl., nicht kart. Richtpreise inkl. NoVA, 20% MwSt., Frachtkosten und NoVA-Zu-/Abschlag lt. § 6 NoVAG'; alle price_points is_starting_price=true/is_exact_price=false; Promotions (Tankbonus/Eintauschbonus, 06.11.2025-30.11.2026) mit binding UNKNOWN erhalten.",
+    "production_status": "listing_status (AT-Angebot, Stand-Marker) getrennt von verified_production_status=null.",
+    "duplicate_check": "dup_key 'AT|Volkswagen|<model>||<powertrain_name>'."
+  },
+  "conflicts_mapping": {
+    "OPEN_conflicts": [
+      "B010-C01",
+      "B010-C02",
+      "B010-C03",
+      "B010-C04"
+    ],
+    "collisions": [
+      "B010-COLL-01",
+      "B010-COLL-02"
+    ],
+    "blockers": [
+      "B010-BLOCK-01",
+      "B010-BLOCK-02",
+      "B010-BLOCK-03",
+      "B010-BLOCK-04",
+      "B010-BLOCK-05",
+      "B010-BLOCK-06",
+      "B010-BLOCK-07",
+      "B010-BLOCK-08"
+    ],
+    "integrity": "PASS (Referenzen beidseitig skriptgeprueft)",
+    "downstream_blockers": [
+      "B010-BLOCK-08"
+    ]
+  },
+  "validation_results": {
+    "self_checks": "PASS (51 Records; unique IDs/dup_keys; Konflikt-/Kollisionsreferenzen; Status/vehicle_class/Market; Source-Subset; Startpreis-Semantik)",
+    "unit_tests": "python3 -m unittest tests.test_automotive_research_intake (Ergebnis im Receipt)",
+    "dataset_bytes_below_intake_limit": true,
+    "dataset_bytes": 243057,
+    "max_allowed_bytes": 262144,
+    "note": "B010-CORR-03: neu berechnet und mit dem Report konsistent gesetzt.",
+    "evidence_retention": {
+      "retention_status": "URL_METADATA_ONLY_NO_PAGE_CAPTURES",
+      "affected_values": "116 Preisdatenpunkte (price_points) und 74 WLTP-Datenwerte (in 51 Records); Summe 190 Werte",
+      "value_treated_as": "NOT_INDEPENDENTLY_AUDITABLE",
+      "note": "B010-CORR-02: Ohne Retention von Seiten-/PDF-Snapshots oder Hashes sind die Werte nicht unabhaengig reproduzierbar. Nachtraegliche Snapshots sind offline nicht beschaffbar; statt Quelle zu erfinden, wird die Limitierung deklariert und ein Blocker gesetzt. Verwendung der Werte erst nach Retention von Seiten-/Zeilen-Evidenz.",
+      "new_blocker": {
+        "blocker_id": "B010-BLOCK-08",
+        "title": "Keine retained Seiten-/PDF-Snapshots oder Hashes; 190 Preis-/WLTP-Werte nicht unabhaengig auditierbar",
+        "resolution": "Seiten-/Zeilen-Evidenz retention (Snapshots/Hashes) beschaffen, bevor die Werte als auditaufbare Beobachtungen verwendet werden. Keine Quellen erfunden."
+      }
+    }
+  },
+  "downstream_blockers": [
+    "A11-Lizenzgate: BLOCKED_FOR_CATALOGUE (B010-BLOCK-05)",
+    "Rohforschungsdatei ist kein RECORD_SCHEMA-Input; keine Aufnahme in Produktion",
+    "Alle Preise nur Startpreise (B010-BLOCK-07); exakte Variantenpreise fehlen"
+  ],
+  "correction_addendum": "motor_atlas_mistral_b010_review_corrections_20261204.json"
+}
