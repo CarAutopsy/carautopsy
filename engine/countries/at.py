@@ -5,6 +5,7 @@ rounds fractional kW, kg and g/km up (VersStG § 6 Abs. 10). Rates live in ``cou
 """
 import math
 from calendar import monthrange
+from collections.abc import Mapping
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 import re
@@ -239,6 +240,47 @@ def nova(v, t):
     return _nova_and_offer(v, t)[0]
 
 
+def _nova_tariff_date(offer, registration_date):
+    """Return the NoVA tariff date for an offer, validating any requested election."""
+    if "nova_transaction" not in offer:
+        return registration_date
+    transaction = offer["nova_transaction"]
+    if not isinstance(transaction, Mapping):
+        raise ValueError("nova_transaction must be a mapping")
+
+    kind = transaction.get("kind")
+    if not isinstance(kind, str) or kind not in {
+        "domestic_delivery",
+        "intra_eu_acquisition",
+    }:
+        raise ValueError("Invalid NoVA transaction kind")
+
+    event_date = s.parse_iso_date(transaction.get("taxable_event_date"))
+    if event_date is None:
+        raise ValueError("nova_transaction requires a valid taxable_event_date")
+
+    elect_prior_year = transaction.get("elect_prior_year", False)
+    if not isinstance(elect_prior_year, bool):
+        raise ValueError("elect_prior_year must be a bool")
+    if not elect_prior_year:
+        return event_date
+
+    contract_date = s.parse_iso_date(transaction.get("contract_date"))
+    if contract_date is None:
+        raise ValueError("Prior-year NoVA election requires a valid contract_date")
+    prior_year = event_date.year - 1
+    if (
+        transaction.get("contract_written") is not True
+        or transaction.get("contract_irrevocable") is not True
+        or contract_date.year != prior_year
+        or contract_date >= date(prior_year, 12, 1)
+        or event_date >= date(event_date.year, 4, 1)
+    ):
+        raise ValueError("Prior-year NoVA election requires an irrevocable written contract before December 1 "
+                         "of the prior year and a taxable event before April 1")
+    return date(prior_year, 12, 31)
+
+
 def _nova_and_offer(v, t):
     pt = _required(v, "identity.powertrain", "identity.powertrain")
     rules = t.get("nova", {})
@@ -247,15 +289,19 @@ def _nova_and_offer(v, t):
     vehicle_class = _required(v, "identity.vehicle_class", "identity.vehicle_class")
     if vehicle_class != "M1":
         raise ValueError(f"NoVA calculation unsupported for vehicle class {vehicle_class}")
-    year, _ = _first_registration_year(v)
-    if year == 2025 and _first_registration_year(v)[1] < date(2025, 7, 1):
+    _, registration_date = _first_registration_year(v)
+    offer = select_at_offer(v, required=True)
+    tariff_date = _nova_tariff_date(offer, registration_date)
+    year = tariff_date.year
+    if year == 2025 and tariff_date < date(2025, 7, 1):
         raise ValueError("NoVA rules unavailable before 2025-07-01")
     schedule = rules.get("annual_rules", {}).get(year)
     if not schedule:
+        if "nova_transaction" in offer:
+            raise ValueError(f"NoVA rules unavailable for tariff year {year}")
         raise ValueError(f"NoVA rules unavailable for first-registration year {year}")
     co2_path = "emissions.co2_wltp_weighted_combined_gpkm" if pt == "phev" else "emissions.co2_wltp_gpkm"
     co2 = _required_number(v, co2_path, co2_path)
-    offer = select_at_offer(v, required=True)
     base = _nova_price_base(offer)
     rate = s.round_half_up((co2 - float(schedule["co2_deduction_gkm"])) / float(schedule["divisor"]))
     rate = max(int(schedule.get("min_percentage", 0)), min(int(schedule["max_percentage"]), rate))
