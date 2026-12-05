@@ -15,7 +15,7 @@ V2_MD = FIRST100 / "first100_family_ledger_20261205_v2.md"
 TRIAL = FIRST100 / "trial_input_candidates_20261205.json"
 
 V1_SHA = "de6d9d4a1a260cedd66f5420684cf0d788a2c606aee7a74e775784969842a8c4"
-V2_SHA = "7728b8dbf855ecdac86f5b806a065625bcc582894c0eb06fa508701302a18e59"
+V2_SHA = "9b4357f78b745038eb6ad9067b8e0043475541acae2bca5d26c168e11b53af10"
 TRIAL_SHA = "c66102f11a038e3ea3967043ea2371ac95cebdc8e5bc52f94c145a6af828ab4c"
 
 
@@ -51,9 +51,25 @@ class First100LedgerHashTests(unittest.TestCase):
         intake = [s for s in sources if "payload_sha256" in s]
         staged = [s for s in sources if "nexus_pr" in s]
         pairs = {(s["nexus_issue"], s["payload_sha256"]) for s in intake}
+        main = [s for s in sources if "payload_sha256" not in s and "nexus_pr" not in s]
+        counts = (len(sources), len(intake), len(staged), len(main), len(pairs))
+        self.assertEqual(counts, (351, 297, 35, 19, 50))
+        provenance = v2["evidence_policy"]["intake_payload_provenance"]
+        missing = sorted({i for i, _ in pairs} - set(provenance["issue_enumeration_exact"]))
+        self.assertEqual(missing, [176, 177, 179, 182, 189, 190, 191, 193])
+        recount = provenance["family_source_recount"]
+        self.assertEqual(recount["distinct_nexus_issue_payload_sha256_pairs_in_families"], 50)
+        self.assertEqual(recount["issues_in_family_sources_missing_from_issue_enumeration_exact"], missing)
+        classes = v2["evidence_policy"]["source_provenance_classes"]["family_source_recount"]
         self.assertEqual(
-            (len(sources), len(intake), len(staged), len(pairs)), (351, 297, 35, 50)
+            (classes["total"], classes["intake_payload_entries"], classes["staged_pr_entries"],
+             classes["carautopsy_main_entries"]),
+            (351, 297, 35, 19),
         )
+        md = V2_MD.read_text(encoding="utf-8")
+        for figure in ("351 family source entries", "297 with nexus locator", "35 staged",
+                       "19 CarAutopsy-main", "50 distinct", "#176, #177, #179, #182, #189, #190, #191 and #193"):
+            self.assertIn(figure, md)
 
 
 if __name__ == "__main__":
