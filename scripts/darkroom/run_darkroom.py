@@ -288,6 +288,32 @@ def cmd_discover(a) -> None:
     print(len(prev["links"]), "discovered links from", len(prev["seeds"]), "seed pages")
 
 
+def cmd_reconcile(a) -> None:
+    """Rebuild checkpoint records for originals already on disk (e.g. after a corrupt checkpoint was reset).
+    Only files whose name matches DR-<id>__<sha16> and whose bytes re-hash and re-validate are restored."""
+    P = ws_paths(a.workspace)
+    plan = {g["asset_id"]: g for g in json.loads((P["m"] / "CANDIDATE_PLAN.json").read_text(encoding="utf-8"))}
+    from .fetch import Checkpoint
+    cp = Checkpoint(P["m"] / "DOWNLOAD_CHECKPOINT.json")
+    n = 0
+    for f in sorted(P["orig"].iterdir()):
+        m = re.fullmatch(r"(DR-[0-9A-F]{12})__([0-9a-f]{16})\.(\w+)", f.name)
+        if not m or cp.data.get(m.group(1), {}).get("status") == "DOWNLOADED" or m.group(1) not in plan:
+            continue
+        data = f.read_bytes()
+        sha = core.sha256_bytes(data)
+        v = core.validate_image(data)
+        if not sha.startswith(m.group(2)) or not v.ok:
+            continue
+        cp.put(m.group(1), {"key": m.group(1), "url": plan[m.group(1)]["download_url"], "status": "DOWNLOADED",
+                            "sha256": sha, "bytes": len(data), "mime": v.mime, "width": v.width, "height": v.height,
+                            "local_path": str(f), "final": True, "decoder": v.decoder, "attempts": None,
+                            "retrieved_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(f.stat().st_mtime)),
+                            "reason": "reconstructed_from_disk (checkpoint reset); bytes re-hashed and re-validated"})
+        n += 1
+    print("restored", n, "records")
+
+
 def family_key(x: dict) -> str:
     """Folder-safe family label from claimed manufacturer/model, else the filename (never invented)."""
     make = x.get("manufacturer") or "UnknownMake"
@@ -591,13 +617,14 @@ def main(argv=None) -> None:
     d.add_argument("--pilot-first", action="store_true", help="plan order already puts pilot matches first")
     sp.add_parser("register")
     sp.add_parser("targets")
+    sp.add_parser("reconcile")
     dc = sp.add_parser("discover")
     dc.add_argument("--delay", type=float, default=2.0)
     z = sp.add_parser("sanitize")
     z.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     {"intake": cmd_intake, "plan": cmd_plan, "download": cmd_download, "register": cmd_register,
-     "sanitize": cmd_sanitize, "targets": cmd_targets, "discover": cmd_discover}[a.cmd](a)
+     "sanitize": cmd_sanitize, "targets": cmd_targets, "reconcile": cmd_reconcile, "discover": cmd_discover}[a.cmd](a)
 
 
 if __name__ == "__main__":
