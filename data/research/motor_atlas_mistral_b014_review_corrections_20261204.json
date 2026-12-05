@@ -76,7 +76,7 @@
     },
     {
       "correction_id": "B014-CORR-03",
-      "title": "B014-COLL-02-Referenz aufloesbar gemacht: 6 B013-COLL-02-Audi-Records mit Markt-/Spezifik-Schluesseln inline (Q6 225/315 kW, Q4 150/210/220/250 kW)",
+      "title": "B014-COLL-02-Referenz aufloesbar gemacht: 6 B013-Audi-Records mit Markt-/Spezifik-Schluesseln inline: 4 B013-COLL-02-Mitglieder (Q6 225/315 kW, Q4 150/250 kW) + 2 B013-Rohdaten-Records (Q4 210/220 kW)",
       "review_point": "gpt-6-luna Finding 3: B014-COLL-02 zitiert data/research/motor_atlas_mistral_b013_collision_report.json (B013-COLL-02); diese Datei existiert nicht im HEAD dieses Branches (git cat-file -e -> fatal), sodass die zitierte Cross-Batch-Kollision und ihr Marktkontext nicht pruefbar sind.",
       "applies_to_artifact": "data/research/motor_atlas_mistral_b014_collision_report.json (collisions overlay)",
       "applies_to": [
@@ -225,7 +225,7 @@
   "self_check": {
     "supporting_excerpt_recount": "PASS (44/44 null skriptgeprueft gegen die Rohdatei)",
     "register_recount": "PASS (Quellregister PDF-only mit 6 Eintraegen; keine Modellseiten-Quelle registriert)",
-    "inlined_records_resolve": "PASS (4/4 Referenz-Records gegen die Rohdatei des B013-Branches geprueft)",
+    "inlined_records_resolve": "PASS (6/6 Referenz-Records gegen die Rohdatei des B013-Branches geprueft)",
     "raw_files_unchanged": "PASS (SHA-256 der 3 unveraenderlichen Artefakte unveraendert)",
     "no_value_transfer": "PASS (Overlay enthaelt nur Referenz-/Statusdaten; keine B013-Werte in B014-Records geschrieben)"
   }
