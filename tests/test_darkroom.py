@@ -153,6 +153,8 @@ class Darkroom(unittest.TestCase):
         self.assertEqual(len(plan), 1)
         self.assertEqual(plan[0]["scope"], "PUBLIC")
         self.assertEqual(plan[0]["submissions"], [1, 2])
+        # the LOCAL_ONLY URL variant is not recorded as public provenance
+        self.assertEqual(plan[0]["public_urls"], ["https://commons.wikimedia.org/wiki/File:Example.jpg"])
 
     # ---- validation
     def test_11_magic_bytes(self):
@@ -166,6 +168,7 @@ class Darkroom(unittest.TestCase):
         self.assertFalse(v.ok)
         self.assertEqual(v.reason, "HTML_NOT_IMAGE")
         self.assertFalse(core.validate_image(jpeg(), "text/html").ok)
+        self.assertEqual(core.validate_image(jpeg(), "image/png").reason, "MIME_MISMATCH:image/png")
 
     def test_13_truncated_or_corrupt_rejected(self):
         data = jpeg(400, 300)
@@ -239,6 +242,14 @@ class Darkroom(unittest.TestCase):
         ROUTES["/robots.txt"] = (403, {}, b"")
         r = self.dl().fetch("DR-000000000016", self.base + "/ok.jpg")
         self.assertEqual(r["status"], "RESTRICTED")
+        ROUTES["/robots.txt"] = (503, {}, b"")
+        r = self.dl().fetch("DR-000000000017", self.base + "/ok.jpg")
+        self.assertEqual(r["status"], "RESTRICTED")
+        ROUTES["/robots.txt"] = (200, {}, b"User-agent: *\nDisallow: /private/\n")
+        ROUTES["/redir.jpg"] = (302, {"Location": "/private/y.jpg"}, b"")
+        r = self.dl().fetch("DR-000000000018", self.base + "/redir.jpg")
+        self.assertEqual(r["status"], "RESTRICTED")  # redirect hop is robots-checked
+        self.assertNotIn("/private/y.jpg", HITS)
 
     def test_23_checkpoint_resume_skips_completed(self):
         ROUTES["/c.jpg"] = (200, {"Content-Type": "image/jpeg"}, jpeg())
@@ -288,36 +299,46 @@ class Darkroom(unittest.TestCase):
         long_car = cal.Dimensions(4800, 1900, 1600, "excluding_mirrors")
         short_car = cal.Dimensions(4000, 1800, 1500, "excluding_mirrors")
         s = cal.common_px_per_mm([long_car, short_car], "LEFT", 2200, 1400)
+        with self.assertRaisesRegex(cal.CalibrationError, "MIRROR_CONVENTION_MISMATCH"):
+            cal.common_px_per_mm([long_car, cal.Dimensions(4000, 2000, 1500, "including_mirrors")], "FRONT", 2200, 1400,
+                                 "excluding_mirrors")
+        with self.assertRaisesRegex(cal.CalibrationError, "NON_POSITIVE"):
+            cal.Dimensions(0, 1, 1)
         self.assertAlmostEqual(s, min(2200 / 4800, 1400 / 1600))
-        # synthetic side photo: car 960x320 px in a 1200x500 image => 5 mm/px; height 1600 mm => 320 px
-        b = cal.Bounds(100, 100, 1060, 420)
-        c = cal.calibrate("LEFT", long_car, b, 1200, 500, s)
+        # synthetic side photo: car 2400x800 px in a 3000x1100 image => 2 mm/px; height 1600 mm => 800 px
+        b = cal.Bounds(100, 100, 2500, 900)
+        c = cal.calibrate("LEFT", long_car, b, 3000, 1100, s)
         self.assertAlmostEqual(b.w * c["factor"], 4800 * s)
         self.assertAlmostEqual(c["secondary_relative_error"], 0.0, places=6)
-        img = Image.new("RGB", (1200, 500), "white")
+        img = Image.new("RGB", (3000, 1100), "white")
         out, info = cal.place_on_canvas(img, c, b)
         w, h = info["scaled_size"]
-        self.assertAlmostEqual(w / h, 1200 / 500, places=2)  # uniform scaling only
-        cf = cal.calibrate("FRONT", long_car, cal.Bounds(0, 0, 380, 320), 400, 400, s, mirror_convention="excluding_mirrors")
+        self.assertAlmostEqual(w / h, 3000 / 1100, places=2)  # uniform scaling only
+        cf = cal.calibrate("FRONT", long_car, cal.Bounds(0, 0, 1900, 1600), 2000, 2000, s, mirror_convention="excluding_mirrors")
         self.assertEqual(cf["axis"], "width")
         for kw, err in (({"view": "FRONT_LEFT"}, "DISPLAY_ONLY"), ({"view": "LEFT", "mirrored": True}, "MIRRORED"),
                         ({"view": "FRONT"}, "MIRROR_CONVENTION_REQUIRED")):
             view = kw.pop("view")
             with self.assertRaisesRegex(cal.CalibrationError, err):
-                cal.calibrate(view, long_car, b, 1200, 500, s, **kw)
+                cal.calibrate(view, long_car, b, 3000, 1100, s, **kw)
         with self.assertRaisesRegex(cal.CalibrationError, "SECONDARY_TOLERANCE"):
-            cal.calibrate("LEFT", long_car, cal.Bounds(100, 100, 1060, 450), 1200, 500, s)
+            cal.calibrate("LEFT", long_car, cal.Bounds(100, 100, 2500, 950), 3000, 1100, s)
         with self.assertRaisesRegex(cal.CalibrationError, "INVALID_BOUNDS"):
-            cal.calibrate("LEFT", long_car, cal.Bounds(0, 0, 2000, 10), 1200, 500, s)
+            cal.calibrate("LEFT", long_car, cal.Bounds(0, 0, 4000, 10), 3000, 1100, s)
         with self.assertRaisesRegex(cal.CalibrationError, "MISSING_DIMENSION"):
-            cal.calibrate("LEFT", cal.Dimensions(None, 1, 1), b, 1200, 500, s)
+            cal.calibrate("LEFT", cal.Dimensions(None, 1, 1), b, 3000, 1100, s)
         f = cal.fit_uniform(1000, 500, 2400, 1600)
         self.assertTrue(f["limited_resolution"])
         self.assertEqual(f["scale"], 1.0)
+        with self.assertRaisesRegex(cal.CalibrationError, "UPSCALE_REQUIRED"):
+            cal.calibrate("LEFT", long_car, cal.Bounds(0, 0, 100, 33), 100, 40, s)
+        raw = jpeg(600, 300)
+        sha = hashlib.sha256(raw).hexdigest()
         with self.assertRaises(PermissionError):
-            cal.normalize_image(img, asset_sha256="a" * 64, decisions={})
-        ok, _ = cal.normalize_image(img, asset_sha256="a" * 64,
-                                    decisions={"a" * 64: {"decision": "APPROVE", "sha256": "a" * 64}})
+            cal.normalize_image(raw, decisions={})
+        with self.assertRaises(PermissionError):  # approval bound to other bytes does not transfer
+            cal.normalize_image(jpeg(600, 301), decisions={sha: {"decision": "APPROVE", "sha256": sha}})
+        ok, _ = cal.normalize_image(raw, decisions={sha: {"decision": "APPROVE", "sha256": sha}})
         self.assertEqual(ok.size, cal.MASTER)
         self.assertEqual(cal.composite_white(ok).getpixel((0, 0)), (255, 255, 255))
 

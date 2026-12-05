@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import datetime
 import email.utils
 import json
 import threading
@@ -34,7 +35,11 @@ class Checkpoint:
         self.lock = threading.Lock()
         self.data: dict[str, dict] = {}
         if self.path.exists():
-            self.data = json.loads(self.path.read_text(encoding="utf-8"))
+            try:
+                self.data = json.loads(self.path.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+                self.path.replace(self.path.with_suffix(f".corrupt-{int(time.time())}"))
+                self.data = {}  # items are refetchable; one writer per checkpoint is assumed
 
     def done(self, key: str) -> bool:
         return self.data.get(key, {}).get("final", False)
@@ -53,28 +58,40 @@ def _retry_after(value: str | None, default: float) -> float:
     try:
         return max(0.0, float(value))
     except ValueError:
+        pass
+    try:
         dt = email.utils.parsedate_to_datetime(value)
-        return max(0.0, dt.timestamp() - time.time()) if dt else default
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return max(0.0, dt.timestamp() - time.time())
+    except (TypeError, ValueError, IndexError):
+        return default
 
 
 class Downloader:
     def __init__(self, originals: Path, quarantine: Path, checkpoint: Path, *, host_delay: float = 1.0,
                  timeout: float = 30.0, retries: int = 3, backoff: float = 2.0, max_bytes: int = core.MAX_BYTES_DEFAULT,
-                 max_workers: int = MAX_WORKERS, respect_robots: bool = True, sleep: Callable[[float], None] = time.sleep,
+                 max_workers: int = MAX_WORKERS, sleep: Callable[[float], None] = time.sleep,
                  max_retry_after: float = 120.0):
-        if max_workers > MAX_WORKERS:
-            raise ValueError("concurrency is capped at 4")
+        if not 1 <= max_workers <= MAX_WORKERS:
+            raise ValueError("concurrency must be 1..4")
+        if not 0 <= retries <= 3:
+            raise ValueError("retries must be 0..3")
+        if host_delay < 0:
+            raise ValueError("host_delay must be >= 0")
         self.originals, self.quarantine = Path(originals), Path(quarantine)
         self.originals.mkdir(parents=True, exist_ok=True)
         self.quarantine.mkdir(parents=True, exist_ok=True)
         self.cp = Checkpoint(checkpoint)
         self.host_delay, self.timeout, self.retries, self.backoff = host_delay, timeout, retries, backoff
-        self.max_bytes, self.max_workers, self.respect_robots = max_bytes, max_workers, respect_robots
+        self.max_bytes, self.max_workers = max_bytes, max_workers
         self.sleep, self.max_retry_after = sleep, max_retry_after
         self._host_locks: dict[str, threading.Lock] = {}
         self._host_last: dict[str, float] = {}
         self._robots: dict[str, urllib.robotparser.RobotFileParser | str] = {}
         self._meta = threading.Lock()
+        self._crawl_delay: dict[str, float] = {}
+        self._opener = urllib.request.build_opener(_CheckedRedirect(self))
         self._host_block: dict[str, float] = {}
         self.active = 0
         self.peak_active = 0
@@ -87,14 +104,12 @@ class Downloader:
     def _wait_host(self, host: str) -> None:
         last = self._host_last.get(host)
         if last is not None:
-            gap = self.host_delay - (time.monotonic() - last)
+            gap = max(self.host_delay, self._crawl_delay.get(host, 0.0)) - (time.monotonic() - last)
             if gap > 0:
                 self.sleep(gap)
         self._host_last[host] = time.monotonic()
 
     def robots_allows(self, url: str) -> tuple[bool, str]:
-        if not self.respect_robots:
-            return True, "robots-not-checked"
         p = urllib.parse.urlsplit(url)
         base = f"{p.scheme}://{p.netloc}"
         if base not in self._robots:
@@ -105,22 +120,34 @@ class Downloader:
                     rp.parse(r.read(512 * 1024).decode("utf-8", "replace").splitlines())
                     self._robots[base] = rp
             except urllib.error.HTTPError as e:
-                self._robots[base] = "DENY" if e.code in (401, 403) else "ALLOW"
-            except Exception:  # noqa: BLE001 - unreachable robots => treat host as unreachable
-                self._robots[base] = "UNREACHABLE"
+                e.close()
+                if e.code in (401, 403):
+                    self._robots[base] = "DENY"
+                elif 400 <= e.code < 500 and e.code != 429:
+                    self._robots[base] = "ALLOW"  # RFC 9309: 4xx => no restrictions
+                else:  # 429/5xx => unavailable => disallow now, not cached
+                    return False, f"robots.txt unavailable (HTTP {e.code})"
+            except Exception:  # noqa: BLE001
+                return False, "robots.txt unreachable"
         rp = self._robots[base]
         if rp == "DENY":
             return False, "robots.txt access denied (401/403) - treated as access control"
-        if rp == "UNREACHABLE":
-            return False, "robots.txt unreachable"
         if rp == "ALLOW":
             return True, "robots.txt absent"
+        cd = rp.crawl_delay(USER_AGENT)
+        if cd:
+            self._crawl_delay[p.netloc] = float(cd)
         return (rp.can_fetch(USER_AGENT, url), "robots.txt rule")
 
     # -- one URL
     def fetch(self, key: str, url: str) -> dict:
         if self.cp.done(key):
-            return self.cp.data[key]
+            prev = self.cp.data[key]
+            lp = prev.get("local_path")
+            if prev.get("status") != "DOWNLOADED" or (
+                    lp and Path(lp).is_file() and core.sha256_bytes(Path(lp).read_bytes()) == prev.get("sha256")):
+                return prev
+            # original missing or altered since the last run: fetch again
         prev = self.cp.data.get(key, {})
         if prev.get("status") == "DEFERRED" and prev.get("not_before", 0) > time.time():
             return prev
@@ -138,6 +165,9 @@ class Downloader:
 
     def _fetch(self, key: str, url: str) -> dict:
         rec: dict = {"key": key, "url": url, "attempts": 0, "retrieved_utc": None}
+        if urllib.parse.urlsplit(url).scheme not in ("http", "https"):
+            rec.update(status="BROKEN", reason="UNSUPPORTED_SCHEME")
+            return rec
         host = urllib.parse.urlsplit(url).netloc
         with self._host_lock(host):
             blocked = self._host_block.get(host, 0)
@@ -153,11 +183,8 @@ class Downloader:
                 self._wait_host(host)
                 try:
                     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "image/*"})
-                    with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                        final = r.geturl()
-                        if final != url and any(h in final.lower() for h in LOGIN_HINTS):
-                            rec.update(status="RESTRICTED", reason=f"redirected to access-controlled page")
-                            return rec
+                    with self._opener.open(req, timeout=self.timeout) as r:
+                        rec["final_url"] = r.geturl()
                         clen = r.headers.get("Content-Length")
                         if clen and clen.isdigit() and int(clen) > self.max_bytes:
                             rec.update(status="BROKEN", reason="SIZE_CAP_EXCEEDED")
@@ -167,14 +194,18 @@ class Downloader:
                         rec["http_status"] = r.status
                         if clen and clen.isdigit() and len(data) < int(clen):
                             raise _Retryable("short read")
+                except _Restricted as e:
+                    rec.update(status="RESTRICTED", reason=str(e))
+                    return rec
                 except urllib.error.HTTPError as e:
                     rec["http_status"] = e.code
+                    e.close()
                     if e.code in (401, 403, 407, 451):
                         rec.update(status="RESTRICTED", reason=f"HTTP {e.code}")
                         return rec
-                    if e.code in (429, 503) and attempt < self.retries:
+                    if e.code in (429, 503):
                         wait = _retry_after(e.headers.get("Retry-After"), self.backoff * 2 ** attempt)
-                        if wait > self.max_retry_after:
+                        if wait > self.max_retry_after or attempt >= self.retries:
                             rec.update(status="DEFERRED", reason=f"HTTP {e.code} Retry-After {wait:.0f}s",
                                        not_before=time.time() + wait)
                             self._host_block[host] = time.time() + wait
@@ -233,3 +264,27 @@ class Downloader:
 
 class _Retryable(Exception):
     pass
+
+
+class _Restricted(Exception):
+    pass
+
+
+class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
+    """Each redirect hop must be http(s), not a login/paywall URL, and allowed by that host's robots.txt."""
+
+    max_redirections = 5
+
+    def __init__(self, dl):
+        self.dl = dl
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        p = urllib.parse.urlsplit(newurl)
+        if p.scheme not in ("http", "https"):
+            raise _Restricted(f"redirect to non-http scheme {p.scheme}")
+        if any(h in newurl.lower() for h in LOGIN_HINTS):
+            raise _Restricted("redirected to access-controlled page")
+        ok, why = self.dl.robots_allows(newurl)
+        if not ok:
+            raise _Restricted(f"redirect target disallowed: {why}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)

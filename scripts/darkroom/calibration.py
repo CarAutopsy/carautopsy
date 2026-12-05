@@ -37,6 +37,12 @@ class Dimensions:
     width_convention: str | None = None
     source: str = "unknown"
 
+    def __post_init__(self):
+        for name in ("length_mm", "width_mm", "height_mm"):
+            v = getattr(self, name)
+            if v is not None and not v > 0:
+                raise CalibrationError(f"NON_POSITIVE_DIMENSION:{name}")
+
 
 @dataclass(frozen=True)
 class Bounds:
@@ -75,13 +81,13 @@ def metric_axis(view: str, dims: Dimensions, mirror_convention: str | None = Non
     if view in THREE_QUARTER:
         raise CalibrationError("DISPLAY_ONLY_THREE_QUARTER")
     if view in SIDE_VIEWS:
-        if not dims.length_mm:
+        if dims.length_mm is None:
             raise CalibrationError("MISSING_DIMENSION:length")
         return "length", float(dims.length_mm)
     if view in END_VIEWS:
         if mirror_convention not in MIRROR_CONVENTIONS:
             raise CalibrationError("MIRROR_CONVENTION_REQUIRED")
-        if not dims.width_mm:
+        if dims.width_mm is None:
             raise CalibrationError("MISSING_DIMENSION:width")
         if dims.width_convention != mirror_convention:
             raise CalibrationError("MIRROR_CONVENTION_MISMATCH")
@@ -89,11 +95,16 @@ def metric_axis(view: str, dims: Dimensions, mirror_convention: str | None = Non
     raise CalibrationError(f"UNSUPPORTED_VIEW:{view}")
 
 
-def common_px_per_mm(vehicles: list[Dimensions], view: str, avail_w: int, avail_h: int) -> float:
-    """One scale for all compared vehicles: s = min(avail_w/max horizontal mm, avail_h/max height mm)."""
+def common_px_per_mm(vehicles: list[Dimensions], view: str, avail_w: int, avail_h: int,
+                     mirror_convention: str | None = None) -> float:
+    """One scale for all compared vehicles: s = min(avail_w/max horizontal mm, avail_h/max height mm).
+
+    FRONT/REAR comparisons need one explicit mirror convention shared by every vehicle."""
     if not vehicles:
         raise CalibrationError("NO_VEHICLES")
-    horiz = [metric_axis(view, d, d.width_convention)[1] for d in vehicles]
+    if avail_w <= 0 or avail_h <= 0:
+        raise CalibrationError("INVALID_SIZE")
+    horiz = [metric_axis(view, d, mirror_convention)[1] for d in vehicles]
     heights = [d.height_mm for d in vehicles]
     if any(h is None for h in heights):
         raise CalibrationError("MISSING_DIMENSION:height")
@@ -108,17 +119,19 @@ def calibrate(view: str, dims: Dimensions, bounds: Bounds, img_w: int, img_h: in
     bounds.validate(img_w, img_h)
     axis, mm = metric_axis(view, dims, mirror_convention)
     k = px_per_mm * mm / bounds.w  # uniform factor applied to both axes
+    if k > 1.0:
+        raise CalibrationError(f"UPSCALE_REQUIRED:{k:.3f} (source resolution too low for this common scale)")
     out = {"view": view, "axis": axis, "axis_mm": mm, "factor": k, "target_extent_px": px_per_mm * mm,
            "label": "calibrated approximate scale"}
-    if dims.height_mm:
+    if dims.height_mm is None:
+        raise CalibrationError("MISSING_DIMENSION:height (secondary 2% check is mandatory)")
+    if True:
         expected_h = px_per_mm * dims.height_mm
         observed_h = bounds.h * k
         err = abs(observed_h - expected_h) / expected_h
         out["secondary_relative_error"] = round(err, 5)
         if err > TOLERANCE:
             raise CalibrationError(f"SECONDARY_TOLERANCE_EXCEEDED:{err:.4f}")
-    else:
-        out["secondary_relative_error"] = None
     return out
 
 
@@ -132,19 +145,28 @@ def place_on_canvas(img, cal: dict, bounds: Bounds, canvas=MASTER, baseline_px: 
     baseline = baseline_px if baseline_px is not None else ch - 40
     x = round(cw / 2 - (bounds.left + bounds.w / 2) * k)
     y = round(baseline - bounds.bottom * k)
+    if x + bounds.left * k < 0 or x + bounds.right * k > cw or y + bounds.top * k < 0 or baseline > ch:
+        raise CalibrationError("VEHICLE_DOES_NOT_FIT_CANVAS")
     out = Image.new("RGBA", canvas, (0, 0, 0, 0))
     out.paste(new.convert("RGBA"), (x, y))
     return out, {"offset": (x, y), "scaled_size": new.size}
 
 
-def normalize_image(img, *, asset_sha256: str, decisions: dict, canvas=MASTER):
-    """Fit an approved image into the master canvas with transparent padding (uniform scale)."""
+def normalize_image(data: bytes, *, decisions: dict, canvas=MASTER):
+    """Fit an approved image into the master canvas with transparent padding (uniform scale).
+
+    The SHA-256 is computed here from the actual bytes, so an approval cannot be applied to other bytes."""
+    import hashlib
+    import io
+
+    asset_sha256 = hashlib.sha256(data).hexdigest()
     d = decisions.get(asset_sha256)
     if not d or d.get("decision") not in {"APPROVE", "APPROVE_DISPLAY_ONLY", "APPROVE_CALIBRATION_CANDIDATE"} \
             or d.get("sha256") != asset_sha256:
         raise PermissionError("OWNER_APPROVAL_REQUIRED")
     from PIL import Image
 
+    img = Image.open(io.BytesIO(data))
     f = fit_uniform(img.width, img.height, *canvas)
     out = Image.new("RGBA", canvas, (0, 0, 0, 0))
     out.paste(img.convert("RGBA").resize((f["width"], f["height"]), Image.LANCZOS), (f["pad_x"], f["pad_y"]))

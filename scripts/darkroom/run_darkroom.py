@@ -38,8 +38,15 @@ DOWNLOADABLE = {"DIRECT_ORIGINAL", "RESIZED_DERIVATIVE", "THUMBNAIL", "CGI"}
 NEAR_DUP_BITS = 6
 
 
+def _inside_git_worktree(path: Path) -> bool:
+    p = Path(path).resolve()
+    return any((q / ".git").exists() for q in [p, *p.parents])
+
+
 def ws_paths(ws: Path) -> dict[str, Path]:
     ws = Path(ws)
+    if _inside_git_worktree(ws):
+        raise SystemExit(f"refusing workspace inside a git repository: {ws}")
     for s in SUBDIRS:
         (ws / s).mkdir(parents=True, exist_ok=True)
     m = ws / "00_Manifests"
@@ -106,9 +113,14 @@ def build_plan(subs: list[dict], payload_dir: Path) -> list[dict]:
             key = core.canonical_url(dl)
             g = groups.setdefault(key, {"asset_id": core.asset_id_for(dl), "download_url": dl, "classification": cls,
                                         "candidate_urls": [], "submissions": [], "scopes": set(), "hints": {},
-                                        "hint_sources": {}, "keys": set()})
+                                        "hint_sources": {}, "keys": set(), "public_urls": [], "public_hints": {}})
             if url not in g["candidate_urls"]:
                 g["candidate_urls"].append(url)
+            if s["label"] == "PUBLIC":
+                if url not in g["public_urls"]:
+                    g["public_urls"].append(url)
+                for hk, hv in c["hints"].items():
+                    g["public_hints"].setdefault(hk, hv)
             if resolved_from:
                 g["resolved_from_commons_page"] = resolved_from
             if s["issue"] not in g["submissions"]:
@@ -153,7 +165,8 @@ def cmd_download(a) -> None:
     items = [(g["asset_id"], g["download_url"]) for g in plan if g["download_eligible"]]
     if a.limit:
         items = items[: a.limit]
-    d = Downloader(P["orig"], P["quar"], P["m"] / "DOWNLOAD_CHECKPOINT.json", host_delay=a.delay, max_workers=a.workers)
+    d = Downloader(P["orig"], P["quar"], P["m"] / "DOWNLOAD_CHECKPOINT.json", host_delay=max(1.0, a.delay),
+                   max_workers=a.workers)
     t0 = time.time()
     res = d.run(items)
     by = defaultdict(int)
@@ -183,7 +196,8 @@ def cmd_register(a) -> None:
             "colour": h.get("colour"), "creator": h.get("creator"), "license_claimed": h.get("license"),
             "rights_status": "UNVERIFIED_PRIVATE_REVIEW_ONLY", "identity_claim_sources": g["hint_sources"],
             "source_url": g.get("resolved_from_commons_page") or g["candidate_urls"][0], "download_url": g["download_url"],
-            "candidate_urls": g["candidate_urls"], "classification": g["classification"], "scope": g["scope"],
+            "candidate_urls": g["candidate_urls"], "public_urls": g["public_urls"],
+            "public_hints": g["public_hints"], "classification": g["classification"], "scope": g["scope"],
             "submissions": g["submissions"], "pilot_slot": g["pilot_slot"], "pilot_reason": g["pilot_reason"],
             "status": status, "reason": (r or {}).get("reason"), "retrieved_on": (r or {}).get("retrieved_utc"),
             "original_sha256": (r or {}).get("sha256"), "sha256": (r or {}).get("sha256"), "derivative_sha256": None,
@@ -282,11 +296,24 @@ def cmd_register(a) -> None:
 
 
 def sanitize(manifest: dict, stats: dict, subs: list[dict]) -> dict:
-    """Repository-safe summary: PUBLIC-scope entries in full, LOCAL_ONLY only as aggregate counts."""
-    pub_keys = ("asset_id", "classification", "status", "reason", "sha256", "native_width_px", "native_height_px",
-                "bytes", "mime", "view", "view_source", "manufacturer", "model", "trim", "pilot_slot", "pilot_reason",
-                "source_url", "download_url", "submissions")
-    pub = [{k: x.get(k) for k in pub_keys} for x in manifest["assets"] if x["scope"] == "PUBLIC"]
+    """Repository-safe summary.
+
+    Only material observed in PUBLIC submissions is exported: URLs and claims that appeared in a PUBLIC
+    payload, plus observed download facts (hash, size, dimensions). Anything that came only from a
+    LOCAL_ONLY payload (other URL variants, hints, submission numbers) is dropped; LOCAL_ONLY-only assets
+    appear as aggregate counts."""
+    public_issues = {s["issue"] for s in subs if s.get("label") == "PUBLIC"}
+    observed = ("asset_id", "classification", "status", "reason", "sha256", "native_width_px", "native_height_px",
+                "bytes", "mime", "download_url")
+    pub = []
+    for x in manifest["assets"]:
+        if x["scope"] != "PUBLIC":
+            continue
+        e = {k: x.get(k) for k in observed}
+        e["public_source_urls"] = x.get("public_urls", [])
+        e["public_claims"] = x.get("public_hints", {})
+        e["public_submissions"] = [n for n in x["submissions"] if n in public_issues]
+        pub.append(e)
     local = [x for x in manifest["assets"] if x["scope"] != "PUBLIC"]
     by = defaultdict(int)
     for x in local:
@@ -321,7 +348,7 @@ def main(argv=None) -> None:
     sp.add_parser("plan")
     d = sp.add_parser("download")
     d.add_argument("--limit", type=int, default=0)
-    d.add_argument("--delay", type=float, default=1.5)
+    d.add_argument("--delay", type=float, default=1.5, help="per-host delay in seconds (minimum 1.0)")
     d.add_argument("--workers", type=int, default=4)
     d.add_argument("--pilot-first", action="store_true", help="plan order already puts pilot matches first")
     sp.add_parser("register")

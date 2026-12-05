@@ -39,6 +39,7 @@ CLASSES = (
 )
 MAX_BYTES_DEFAULT = 60 * 1024 * 1024
 THUMBNAIL_MAX_EDGE = 800
+MAX_PIXELS = 120_000_000
 URL_RE = re.compile(r"https?://[^\s)\]>\"'`|<]+")
 IMAGE_EXT_RE = re.compile(r"\.(jpe?g|png|webp|gif|tiff?|avif)(\?|$)", re.I)
 
@@ -248,7 +249,8 @@ def validate_image(data: bytes, declared_mime: str | None = None, max_bytes: int
     if mime is None:
         return Validation(False, reason="HTML_NOT_IMAGE" if looks_like_html(data) else "UNKNOWN_MAGIC")
     dm = (declared_mime or "").split(";")[0].strip().lower()
-    if dm and not dm.startswith("image/") and dm not in ("application/octet-stream", "binary/octet-stream"):
+    dm = {"image/jpg": "image/jpeg", "image/pjpeg": "image/jpeg"}.get(dm, dm)
+    if dm and dm not in ("application/octet-stream", "binary/octet-stream") and dm != mime:
         return Validation(False, mime=mime, reason=f"MIME_MISMATCH:{dm}")
     if mime == "image/jpeg" and not _jpeg_complete(data):
         return Validation(False, mime=mime, reason="TRUNCATED_JPEG")
@@ -256,6 +258,9 @@ def validate_image(data: bytes, declared_mime: str | None = None, max_bytes: int
         import io
         try:
             with Image.open(io.BytesIO(data)) as im:
+                if im.size[0] * im.size[1] > MAX_PIXELS:
+                    return Validation(False, mime=mime, width=im.size[0], height=im.size[1],
+                                      reason="PIXEL_BUDGET_EXCEEDED")
                 im.verify()
             with Image.open(io.BytesIO(data)) as im:
                 im.load()  # full decode catches truncated scanlines
@@ -263,7 +268,7 @@ def validate_image(data: bytes, declared_mime: str | None = None, max_bytes: int
         except Exception as e:  # noqa: BLE001
             return Validation(False, mime=mime, reason=f"DECODE_FAILED:{type(e).__name__}")
     else:
-        dims = _png_dims(data) if mime == "image/png" else None
+        dims = _png_dims(data) if mime == "image/png" and data[-8:-4] == b"IEND" else None
         if not dims:
             return Validation(False, mime=mime, reason="DECODE_UNAVAILABLE")
         w, h = dims

@@ -70,3 +70,8 @@ scripts/darkroom/**/*.webp
 *.heic
 *.bmp
 *.quarantine
+**/00_Manifests/
+**/PHOTO_ASSET_MANIFEST.json
+**/DOWNLOAD_RECEIPT.json
+**/DOWNLOAD_CHECKPOINT.json
+**/Review_Gallery.html
