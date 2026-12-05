@@ -348,6 +348,62 @@ class ModelTests(NoNetworkCase):
         self.assertEqual(by["MOSTLY_PUBLIC"]["annual_total"], ref["annual_energy_expenditure"]["total"])
         self.assertEqual(by["BASELINE"]["annual_total"], p["annual_energy_expenditure"]["total"])
 
+    def test_fee_currency_and_sign_checked_on_hand_built_tariffs(self):
+        from engine.energy.tariff import Fee, Tariff
+        mk = lambda fee: Tariff("HOME-T", "AT", "AT-9", "EUR", "GROSS", date(2027, 1, 1), date(2027, 12, 31),
+                                self.o[0].value, (fee,), self.t[0].observation_ids, "HOME")
+        for fee, code in ((Fee("F", "FIXED_MONTHLY", D("1"), "CHF"), "CURRENCY_MISMATCH"),
+                          (Fee("F", "FIXED_MONTHLY", D("-1"), "EUR"), "NEGATIVE_FEE")):
+            with self.assertRaises(ObservationError) as cx:
+                model.build_canonical(scenario(), [mk(fee), self.t[1]], self.o)
+            self.assertEqual(cx.exception.code, code)
+        neg = Tariff("HOME-T", "AT", "AT-9", "EUR", "GROSS", date(2027, 1, 1), date(2027, 12, 31), D("-0.10"), (),
+                     self.t[0].observation_ids, "HOME")
+        with self.assertRaises(ObservationError) as cx:
+            model._monthly(scenario(), [neg, self.t[1]])
+        self.assertEqual(cx.exception.code, "NEGATIVE_PRICE")
+
+    def test_usage_fee_id_conflict(self):
+        t = self._two([{"fee_id": "S", "kind": "SESSION", "amount": "1.00"}],
+                      [{"fee_id": "S", "kind": "SESSION", "amount": "2.00"}])
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(sessions_per_month={"HOME": 1, "PUBLIC": 2}), t, self.o)
+        self.assertEqual(cx.exception.code, "FEE_ID_CONFLICT")
+
+    def test_unknown_solar_location_rejected(self):
+        self.err("SOLAR_LOCATION_UNKNOWN", solar_location="HOMEE")
+
+    def test_strategies_ranked_on_one_solar_basis(self):
+        claim = ["0"] * 5 + ["20"] * 3 + ["0"] * 4  # below the 40 kWh bound
+        p = model.build_canonical(scenario(claimed_solar_kwh=claim), self.t, self.o)
+        unclaimed = model.build_canonical(scenario(), self.t, self.o)
+        base = p["charging_strategy_comparison"][0]
+        self.assertEqual(base["solar_basis"], "MODELLED_BOUND")
+        self.assertEqual(base["annual_total"], unclaimed["annual_energy_expenditure"]["total"])
+        self.assertNotEqual(p["annual_energy_expenditure"]["total"], unclaimed["annual_energy_expenditure"]["total"])
+        self.assertEqual(p["inputs"]["headline_solar_basis"], "CLAIMED")
+
+    def test_untraced_fees_block_verified(self):
+        obs = [normalize_observation(raw(data_kind="OBSERVATION"), as_of=AS_OF),
+               normalize_observation(raw(dataset_id="P", value="0.50", data_kind="OBSERVATION"), as_of=AS_OF)]
+        v = dict(valid_from=date(2027, 1, 1), valid_to=date(2027, 12, 31), region="AT-9")
+        t = [build_tariff("HOME-T", obs[0], [{"fee_id": "F", "kind": "FIXED_MONTHLY", "amount": "5"}], product_scope="HOME", **v),
+             build_tariff("PUBLIC-T", obs[1], [], product_scope="PUBLIC", **v)]
+        p = model.build_canonical(scenario(sessions_per_month={}), t, obs)
+        self.assertIn("UNTRACED_FEES:HOME-T", p["source_completeness"]["missing"])
+        self.assertNotEqual(p["report_status"], "VERIFIED_ELIGIBLE")
+        with self.assertRaises(ObservationError):
+            model.require_verified(p)
+
+    def test_payload_inputs_and_order_independent_hash(self):
+        p = model.build_canonical(scenario(), self.t, self.o)
+        self.assertEqual(p["inputs"]["distribution"], {"HOME": "0.8", "PUBLIC": "0.2"})
+        self.assertEqual(p["inputs"]["location_tariffs"]["PUBLIC"], "PUBLIC")
+        self.assertEqual(p["inputs"]["solar_location"], "HOME")
+        self.assertEqual(p["monthly_energy_expenditure"][0]["applied_tariffs"], {"HOME": "HOME-T", "PUBLIC": "PUBLIC-T"})
+        rev = model.build_canonical(scenario(), list(reversed(self.t)), list(reversed(self.o)))
+        self.assertEqual(rev["integrity"]["sha256"], p["integrity"]["sha256"])
+
     def test_exact_total_is_private(self):
         self.assertFalse(hasattr(model, "monthly_exact_total"))
 
