@@ -156,7 +156,7 @@ def _results(report: dict[str, Any]) -> str:
         parts.append("<section><h3>Break-even</h3>" + _table(
             ["Baseline", "Option", "Break-even month"],
             [[names[b["baseline_vehicle_id"]], names[b["vehicle_id"]],
-              "none within the horizon" if b["month"] is None else str(b["month"])] for b in breaks])
+              "not recorded for this horizon" if b["month"] is None else str(b["month"])] for b in breaks])
             + "</section>")
     for i, chart in enumerate(C.charts_for(report)):
         parts.append(

@@ -93,16 +93,25 @@ def _axis_labels(scale: _Scale, values: list[int], currency: str) -> list[str]:
     return out
 
 
+LEGEND_ROW = 18
+
+
 def _legend(names: list[str], y: int) -> list[str]:
+    """One legend entry per row, so long labels never overlap or leave the viewBox."""
     out, x = [], LEFT
     for i, name in enumerate(names):
         colour, dash = PALETTE[i % len(PALETTE)], DASHES[i % len(DASHES)]
         dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
-        out.append(f'<line x1="{x}" x2="{x + 24}" y1="{y}" y2="{y}" stroke="{colour}" '
+        row = y + i * LEGEND_ROW
+        out.append(f'<line x1="{x}" x2="{x + 24}" y1="{row}" y2="{row}" stroke="{colour}" '
                    f'stroke-width="3"{dash_attr}/>')
-        out.append(f'<text x="{x + 30}" y="{y + 4}" fill="#222222">{escape(name)}</text>')
-        x += 40 + 7 * len(name)
+        out.append(f'<text x="{x + 30}" y="{row + 4}" fill="#222222">{escape(name)}</text>')
     return out
+
+
+def _with_legend(names: list[str]) -> tuple[list[str], int]:
+    """Legend below the plot; returns the marks and the total SVG height."""
+    return _legend(names, HEIGHT - 12), HEIGHT + LEGEND_ROW * (len(names) - 1)
 
 
 def cash_vs_economic(report: dict[str, Any]) -> Chart:
@@ -130,8 +139,9 @@ def cash_vs_economic(report: dict[str, Any]) -> Chart:
             body.append(f'<text x="{_n(x + w / 2)}" y="{_n(y1 - 4)}" text-anchor="middle" '
                         f'font-size="10" fill="#222222">{escape(format_cents(value, cur))}</text>')
         body.append(f'<text x="{_n(x0 + slot / 2)}" y="{HEIGHT - BOTTOM + 18}" text-anchor="middle" '
-                    f'fill="#222222">{escape(vehicle_label(v))}</text>')
-    body += _legend(["Cash flow", "Economic cost"], HEIGHT - 12)
+                    f'fill="#222222">{escape(v["acquisition"].replace("_", " "))}</text>')
+    legend, height = _with_legend(["Cash flow", "Economic cost"])
+    body += legend
     title = "Cash flow vs economic cost"
     desc = ("Bars compare, for each option, the net cash paid over the horizon with the "
             "economic cost, which adds the opportunity cost of paying earlier. ") + " ".join(
@@ -139,7 +149,7 @@ def cash_vs_economic(report: dict[str, Any]) -> Chart:
         f"economic cost {format_cents(b, cur) if b is not None else 'not available'}." for v, a, b in rows)
     table = [[vehicle_label(v), format_cents(a, cur) if a is not None else "not available",
               format_cents(b, cur) if b is not None else "not available"] for v, a, b in rows]
-    return Chart("chart-cash-economic", title, desc, _frame("chart-cash-economic", title, desc, body),
+    return Chart("chart-cash-economic", title, desc, _frame("chart-cash-economic", title, desc, body, height),
                  ["Option", "Cash flow", "Economic cost"], table)
 
 
@@ -173,8 +183,8 @@ def cumulative(report: dict[str, Any]) -> Chart | None:
     marks = []
     for entry in (report.get("comparisons") or {}).get("break_even", []):
         if entry["month"] is None:
-            marks.append(f"{names[entry['vehicle_id']]} never breaks even with "
-                         f"{names[entry['baseline_vehicle_id']]} within the horizon.")
+            marks.append(f"No break-even point between {names[entry['vehicle_id']]} and "
+                         f"{names[entry['baseline_vehicle_id']]} is recorded for this horizon.")
             continue
         mx = x(entry["month"])
         body.append(f'<line x1="{_n(mx)}" x2="{_n(mx)}" y1="{TOP}" y2="{HEIGHT - BOTTOM}" '
@@ -183,7 +193,8 @@ def cumulative(report: dict[str, Any]) -> Chart | None:
                     f'{entry["month"]}</text>')
         marks.append(f"{names[entry['vehicle_id']]} and {names[entry['baseline_vehicle_id']]} "
                      f"break even in month {entry['month']}.")
-    body += _legend([names[v["vehicle_id"]] for v in vehicles], HEIGHT - 12)
+    legend, height = _with_legend([names[v["vehicle_id"]] for v in vehicles])
+    body += legend
     title = "Cumulative cash flow and break-even"
     desc = ("Lines show the running total of net cash paid for each option, month by month. "
             + " ".join(f"{names[v['vehicle_id']]} ends at "
@@ -192,7 +203,7 @@ def cumulative(report: dict[str, Any]) -> Chart | None:
     head = ["Month"] + [names[v["vehicle_id"]] for v in vehicles]
     table = [[str(m)] + [format_cents(v["series"]["monthly"][k]["cumulative_cents"], cur)
                          for v in vehicles] for k, m in enumerate(months)]
-    return Chart("chart-cumulative", title, desc, _frame("chart-cumulative", title, desc, body),
+    return Chart("chart-cumulative", title, desc, _frame("chart-cumulative", title, desc, body, height),
                  head, table)
 
 
@@ -221,8 +232,8 @@ def monthly_bars(report: dict[str, Any], vehicle: dict[str, Any], index: int) ->
     chart_id = f"chart-monthly-{index}"
     title = f"Monthly cash flow: {name}"
     desc = (f"Bars show net cash paid in each month for {name}; bars below the line are money "
-            f"returned, such as resale proceeds or a deposit refund. The largest monthly payment is "
-            f"{format_cents(max(values), cur)} and the smallest is {format_cents(min(values), cur)}.")
+            f"returned, such as resale proceeds or a deposit refund. Every month with a flow is "
+            f"listed in the table equivalent.")
     table = [[str(r["month"]), format_cents(r["cash_flow_cents"], cur)] for r in rows
              if r["cash_flow_cents"]]
     return Chart(chart_id, title, desc, _frame(chart_id, title, desc, body),

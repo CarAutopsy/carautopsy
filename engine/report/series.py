@@ -20,7 +20,10 @@ def vehicle_series(finance_result: dict[str, Any]) -> dict[str, Any]:
     horizon = finance_result["horizon_months"]
     by_month = [0] * (horizon + 1)
     for flow in finance_result["flows"]:
-        by_month[flow["month"]] += flow["amount_cents"]
+        month = flow["month"]
+        if isinstance(month, bool) or not isinstance(month, int) or not 0 <= month <= horizon:
+            raise ValueError(f"flow month {month!r} is outside 0..{horizon}")
+        by_month[month] += flow["amount_cents"]
     monthly, running = [], 0
     for month, amount in enumerate(by_month):
         running += amount
