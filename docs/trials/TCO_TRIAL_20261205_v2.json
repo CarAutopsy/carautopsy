@@ -8,7 +8,7 @@
   ],
   "spec_file": "data/trials/pilot_set_v2_20261205.json",
   "spec_blob_sha256": "00394a37ab6a855863a330fdb0d3eba29178e44580666c2e64e0fe2cb61f5091",
-  "harness_git_sha": "c5be626be8e3189e7b66bf300ef5d73d7f583abf",
+  "harness_git_sha": "1ab988781da5675faddfc7147a9280113f10a1fb",
   "scenario": {
     "first_registration_date": "2026-12-05",
     "first_registration_date_status": "SCENARIO",
@@ -129,6 +129,8 @@
               "passenger": "M1"
             }
           },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}",
           "value": "M1"
         },
         {
@@ -154,6 +156,7 @@
           "json_path": "[13].mass_measurements.curb_weight_kg",
           "source_value": 2045,
           "transform": null,
+          "caveat": "definition caveat: document does not state it is the AT Eigengewicht; definition text: 'Leergewicht (wortgetreu, Norm nicht ausgewiesen)'",
           "value": 2045
         },
         {
@@ -215,6 +218,8 @@
               "passenger": "M1"
             }
           },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}",
           "value": "M1"
         },
         {
@@ -240,6 +245,7 @@
           "json_path": "[17].mass_measurements.curb_weight_kg",
           "source_value": 2145,
           "transform": null,
+          "caveat": "definition caveat: document does not state it is the AT Eigengewicht; definition text: 'Leergewicht (wortgetreu, Norm nicht ausgewiesen)'",
           "value": 2145
         },
         {
@@ -301,6 +307,8 @@
               "passenger": "M1"
             }
           },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}",
           "value": "M1"
         },
         {
@@ -326,6 +334,7 @@
           "json_path": "[47].mass_measurements.curb_weight_kg",
           "source_value": 2370,
           "transform": null,
+          "caveat": "definition caveat: document does not state it is the AT Eigengewicht; definition text: 'Leergewicht (wortgetreu, Norm nicht ausgewiesen)'",
           "value": 2370
         },
         {
@@ -387,6 +396,8 @@
               "passenger": "M1"
             }
           },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}",
           "value": "M1"
         },
         {
@@ -412,6 +423,7 @@
           "json_path": "[50].mass_measurements.curb_weight_kg",
           "source_value": 2550,
           "transform": null,
+          "caveat": "definition caveat: document does not state it is the AT Eigengewicht; definition text: 'Leergewicht (wortgetreu, Norm nicht ausgewiesen)'",
           "value": 2550
         },
         {
@@ -473,6 +485,8 @@
               "passenger": "M1"
             }
           },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}",
           "value": "M1"
         },
         {
@@ -568,6 +582,8 @@
               "passenger": "M1"
             }
           },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}",
           "value": "M1"
         },
         {
