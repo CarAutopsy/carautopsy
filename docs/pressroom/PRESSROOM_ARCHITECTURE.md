@@ -1,12 +1,14 @@
 # PRESSROOM architecture (Phase 1)
 
-Status: design only. Base: `origin/main` at `e4447f3de98ba43d3fe40074d1ed34bae2e687dd` (2026-12-05).
+Status: design record. Base: `origin/main` at `e4447f3de98ba43d3fe40074d1ed34bae2e687dd` (2026-12-05).
+
+> **Status update (main `52ff7b0`, 2026-12-05).** This document and its inventory are a snapshot taken at `e4447f3`. Since then, main has merged #288 (PRESSROOM-A: `schemas/report-result.schema.json`, `engine/report/assemble.py`, `engine/report/validate.py`), #293 (PRESSROOM-B and C: `engine/report/modes.py`, `engine/finance/`), #291 (energy E1/E2 offline: `engine/energy/`, module D) and #279 (intake digest). For modules A to D, the merged code and its tests are now the source of truth, and the outlines below are historical. Modules E to H remain open. #280 was still unmerged at this update, so VERIFIED_ANALYSIS is still unreachable. The inventory's `open_prs` list is the snapshot at `e4447f3` and is not current.
 The facts behind this document are in `PRESSROOM_EXISTING_COMPONENTS_INVENTORY.json`. Anything not measured is marked UNKNOWN.
 This document changes no runtime, publication path, gate, country pack or catalogue record.
 
 ## 1. Scope and existing work
 
-PRESSROOM is a report factory. It produces personal, business and fleet TCO reports, with finance/leasing, energy and seasonal analysis, charts, and HTML/PDF/CSV/JSON output from one canonical result. Most of it is already designed in owner design PRs. None of it exists as code yet. PRESSROOM implements those designs and does not write competing specs.
+PRESSROOM is a report factory. It produces personal, business and fleet TCO reports, with finance/leasing, energy and seasonal analysis, charts, and HTML/PDF/CSV/JSON output from one canonical result. Most of it is already designed in owner design PRs. None of it existed as code at the snapshot (see the status update above). PRESSROOM implements those designs and does not write competing specs.
 
 | Existing item | What it is | PRESSROOM relation |
 |---|---|---|
@@ -79,10 +81,10 @@ Rules:
 
 | ID | Module | Extends | New code location | Must not touch |
 |---|---|---|---|---|
-| A | Report-result schema and assembler | #284 contract, #282 fields, `tco_publication.canonical_bytes` | `schemas/report-result.schema.json`, `engine/report/assemble.py` | `tco_engine` totals |
-| B | Mode classifier and evidence binding | #280 `field_provenance`, `engine/provenance.py`, #282 vocabulary | `engine/report/modes.py` | #280 gate logic (call it only) |
-| C | Finance/leasing engine | #284 (design only, no code exists) | `engine/finance/` | Statutory tax logic |
-| D | Energy and seasonal (offline E2) | issue #281 (design only) | `engine/energy/` | Live tariff endpoints (E1 licences open) |
+| A (merged #288) | Report-result schema and assembler | #284 contract, #282 fields, `tco_publication.canonical_bytes` | `schemas/report-result.schema.json`, `engine/report/assemble.py` | `tco_engine` totals |
+| B (merged #293) | Mode classifier and evidence binding | #280 `field_provenance`, `engine/provenance.py`, #282 vocabulary | `engine/report/modes.py` | #280 gate logic (call it only) |
+| C (merged #293) | Finance/leasing engine | #284 (design only at the snapshot) | `engine/finance/` | Statutory tax logic |
+| D (merged #291) | Energy and seasonal (offline E2) | issue #281 (design only at the snapshot) | `engine/energy/` | Live tariff endpoints (E1 licences open) |
 | E | Charts (SVG from JSON series) | #283 chart list | `engine/report/charts.py` (pure Python SVG) | Any recalculation |
 | F | Renderers: JSON/CSV/HTML/PDF | #284 report contract | `scripts/pressroom_render.py`, `engine/report/render_*.py`, `templates/pressroom/` | Publication path and gates |
 | G | Website workflow | #283, `apps/web/src/app/estimate` | `apps/web/src/app/report/` (new route), fixture-backed | Engine logic in TS (no statutory or finance math in the frontend) |
@@ -100,7 +102,7 @@ A (schema) ─┬─► B (modes; needs #280 merged for VERIFIED path, else BLOC
                                                      └─► G (web; consumes F's JSON/HTML via fixtures)
 ```
 
-Recommended build order: **A → B → C ∥ D → E → F → H → G.**
+Recommended build order: **A → B → C ∥ D → E → F → H → G.** A to D are merged (see the status update); E, F, H and G remain.
 - A comes first because every other module writes or reads its schema.
 - B can ship before #280 merges. In that case the VERIFIED path is permanently disabled and returns BLOCKED with reason `field_provenance_gate_absent`. After #280 merges, a small follow-up turns that path on.
 - C and D are independent and can run in parallel lanes.
