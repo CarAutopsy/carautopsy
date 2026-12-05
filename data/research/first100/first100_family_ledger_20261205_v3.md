@@ -16,7 +16,8 @@ Whether #208 contains a ranked list with a stated basis is not assessable extern
 
 ## Roster rank state (unchanged)
 
-- rank 1 and ranks 3–23: published (`europe_fy2025_sales_rank_s017` basis)
+- rank 1 and ranks 3–23: published as FIRST100 `priority_rank` anchors (JSON `evidence_policy.roster_provenance.published_rank_anchors`): rank 1 nexus #143 (S007); 3–10 nexus #137 (S003); 11–13 nexus #139 (S004); 14–18 nexus #141 (S005); 19–23 nexus #142 (S006)
+- `europe_fy2025_sales_rank_s017` (nexus #191, 12 families) is a separate Europe FY2025 sales-rank field, not the roster rank basis
 - rank 2 and ranks 24–100: UNKNOWN
 - no `target_rank` value and no published rank was modified by this ledger version.
 
