@@ -799,14 +799,29 @@
         "expanded_conflict_007": "new_conflict_007 in B013-CORR-03 wurde 2026-12-05 zur Edition-Offset-Tabelle (24 Preispunkte, 20 Records, je stored + PDF-Wert + Seite/Zeile) erweitert"
       },
       "rationale": "Beide Review-Findings werden adressiert, ohne Werte oder Roheartefakte zu aendern: (1) pdf_lines je Record nachgetragen, sodass alle PDF-Treffer und alle Gegenzeilen aus dem Commit re-derivierbar sind; (2) die Einzelfall-Deklaration von C07 durch die vollstaendige, skriptgenerierte Edition-Offset-Tabelle ersetzt. Ergebnis der Nachzaehlung bestaetigt die Reviews: 23 web-gebundene Differenzen (Q3 7, A6 5, A3 4, A5 3, Q5 2, Q7 2) zuzueglich des dataset-only Basis-Punkts."
+    },
+    {
+      "correction_id": "B013-CORR-05",
+      "title": "HTML capture reduced to locator + SHA-256; verbatim HTML row excerpts removed",
+      "review_point": "minimax-m4 at 677e5e7 (CHANGES_REQUESTED): HTML raw bytes are not reproducible, so HTML-derived verbatim row excerpts must not be retained; keep locator and hash.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b013_source_captures_20261204.json",
+      "applies_to": [
+        "all_records"
+      ],
+      "overlay": {
+        "removed": "53 matched_rows[].excerpt strings (HTML-derived)",
+        "added": "matched_rows[].html_locator = page_url + trim row + html_sha256 + access date 2026-12-04; pdf_lines[].trim_attribution = PROVISIONAL for the 24 edition_offset_counterpart lines",
+        "values_unchanged": "web_price_eur, web_nova, stored_price_eur and all raw artifacts unchanged"
+      },
+      "rationale": "Provenance for the HTML capture now rests on locator + hash only, stated as non-reproducible. Price values remain UNVERIFIED; 30/53 are corroborated by the committed, hash-verified PDFs and the other 24 points stay blocked (B013-BLOCK-09). The 28 vs 30 PDF-match counts are explained in summary.pdf_price_matches_note."
     }
   ],
   "self_check": {
-    "supporting_excerpt_recount": "PASS (39/39 initial null skriptgeprueft gegen die Rohdatei; Nachcapture 2026-12-04 haelt die Exzerpte im separaten Evidence-Artefakt, Rohdatei unveraendert)",
+    "supporting_excerpt_recount": "PASS (39/39 initial null skriptgeprueft gegen die Rohdatei; Nachcapture 2026-12-04 haelt die Exzerpte im separaten Evidence-Artefakt, Rohdatei unveraendert); HTML-derived excerpts removed per B013-CORR-05",
     "inlined_records_resolve": "PASS (17/17 Referenz-Records gegen die Rohdateien der B011-/B012-Branches geprueft: 12 B011-BEV-Leiter + 4 B011-TSI + 1 B012-Tavascan)",
     "raw_files_unchanged": "PASS (SHA-256 der 3 unveraenderlichen Artefakte unveraendert)",
     "no_value_transfer": "PASS (Overlay enthaelt nur Referenz-/Statusdaten; keine B011-/B012-Werte in B013-Records geschrieben)",
-    "evidence_recapture": "PASS (9/9 HTML-Snapshots + 9/9 PDF-Snapshots mit SHA-256; 39/39 Record-Bindungen skriptgeneriert aus HTML-Rohbytes; 53/54 Preisdatenpunkte an Live-Zeilen gebunden; 28 PDF-Preis-Übereinstimmungen); 2026-12-05 (B013-CORR-04): pdf_lines je Binding nachgetragen (54 Preispunkt-Lokatoren = 30 Uebereinstimmungen + 24 Edition-Offset-Gegenzeilen), 9/9 PDFs vor Re-Extraktion SHA-256-verifiziert",
+    "evidence_recapture": "PASS (9/9 HTML-Snapshots + 9/9 PDF-Snapshots mit SHA-256; 39/39 Record-Bindungen skriptgeneriert aus HTML-Rohbytes; 53/54 Preisdatenpunkte an Live-Zeilen gebunden; 28 PDF-Preis-Übereinstimmungen); 2026-12-05 (B013-CORR-04): pdf_lines je Binding nachgetragen (54 Preispunkt-Lokatoren = 30 Uebereinstimmungen + 24 Edition-Offset-Gegenzeilen), 9/9 PDFs vor Re-Extraktion SHA-256-verifiziert; 2026-12-05 (B013-CORR-05): HTML row excerpts removed, HTML capture recorded by locator + html_sha256 only (raw bytes not reproducible live)",
     "wltp_divergence_recount": "B013-C06 (3/39 Records mit WLTP-/CO2-Divergenz gegen Live-Capture 2026-12-04: a3-sportback-at-mhev-85, a3-sportback-at-tsi-85, a3-sportback-at-mhev-160; plus 1 ungebundener Preispunkt)",
     "price_divergence_recount": "B013-C07 (erweitert 2026-12-05 per B013-CORR-04): 24/54 Stored-Preispunkte mit PDF-vs-Stored-Differenz (23 web-gebunden + 1 dataset-only Basis); 30/53 web-gebundene Zeilen wertgleich in der PDF-Edition 17.11.2026; Verteilung Q3 7, A6 5, A3 4(+1 Basis), A5 3, Q5 2, Q7 2; PDF-Gegenwerte durchgaengig 0,69-0,79 % niedriger (Edition-Offset-Lesart, Maintainer-Entscheid offen)",
     "pdf_lines_recount": "PASS (39/39 Bindungen mit pdf_lines; je Preispunkt Seite + physische Zeile aus pdftotext -layout des committeten PDFs plus capture-time-Zeile; 9/9 PDFs vor Re-Extraktion SHA-256-verifiziert)"
