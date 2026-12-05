@@ -99,7 +99,42 @@
       "unmatched_trims": [
         "Basis"
       ],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Entry",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 29790,
+          "pdf_price_eur": 29790,
+          "page": 16,
+          "line_no": 5,
+          "line": "Entry                                S tronic 7 Gang  1     85 (116)   125  7   23.732,28  29.790,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A3 Sportback TFSI 85kW Entry S tronic 7 Gang 1 85 (116) 125 7 23.732,28 29.790,00"
+        },
+        {
+          "trim": "S line",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 38518,
+          "pdf_price_eur": 38215.0,
+          "page": 16,
+          "line_no": 20,
+          "line": "A3 Sportback TDI 85kW S line                                                               38.215,00",
+          "capture_time_line": "A3 Sportback TFSI 85kW S line S tronic 7 Gang 1 85 (116) 127 7 30.366,00 38.215,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        },
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 35510,
+          "pdf_price_eur": 35230,
+          "page": 16,
+          "line_no": 8,
+          "line": "35.230,00",
+          "capture_time_line": "A3 Sportback TFSI 85kW S tronic 7 Gang 1 85 (116) 126 7 28.016,00 35.230,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "note": "Dataset-only Preispunkt (unmatched_trim)"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "5,5-7,4",
@@ -158,7 +193,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 34170,
+          "pdf_price_eur": 33901.0,
+          "page": 16,
+          "line_no": 9,
+          "line": "Basis                                S tronic 7 Gang  1     85 (116)   126  7   28.016,00  33.901,00",
+          "capture_time_line": "A3 Sportback TFSI 85kW 6 Gang 1498 85 (116) 127 7 26.969,00 33.901,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        },
+        {
+          "trim": "S line",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 37178,
+          "pdf_price_eur": 37178,
+          "page": 16,
+          "line_no": 21,
+          "line": "A3 Sportback TFSI 85kW S line        S tronic 7 Gang  1     85 (116)   127  7   30.366,00  37.178,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A3 Sportback TFSI 85kW S line 6 Gang 1498 85 (116) 129 8 29.319,00 37.178,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "5,6-6,7",
@@ -221,7 +279,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 35900,
+          "pdf_price_eur": 35900,
+          "page": 16,
+          "line_no": 7,
+          "line": "A3 Sportback TFSI 85kW Entry         6 Gang           1968  85 (116)   119  6   28.770,00  35.900,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A3 Sportback TDI 85kW 6 Gang 1968 85 (116) 119 6 28.770,00 35.900,00"
+        },
+        {
+          "trim": "S line",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 38861,
+          "pdf_price_eur": 38861,
+          "page": 16,
+          "line_no": 19,
+          "line": "6 Gang           1968  85 (116)   120  6   31.120,00  38.861,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A3 Sportback TDI 85kW S line 6 Gang 1968 85 (116) 120 6 31.120,00 38.861,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "4,5-5,3",
@@ -290,7 +371,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 35921,
+          "pdf_price_eur": 35638.0,
+          "page": 16,
+          "line_no": 12,
+          "line": "A3 Sportback TFSI 85kW                                                                     35.638,00",
+          "capture_time_line": "A3 Sportback TFSI 110kW 6 Gang 1498 110 (150) 128 7 28.337,00 35.638,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        },
+        {
+          "trim": "S line",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 38929,
+          "pdf_price_eur": 38929,
+          "page": 16,
+          "line_no": 24,
+          "line": "A3 Sportback TFSI 118kW S line                                                             38.929,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A3 Sportback TFSI 110kW S line 6 Gang 1498 110 (150) 130 8 30.687,00 38.929,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "5,6-6,7",
@@ -345,7 +449,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 38203,
+          "pdf_price_eur": 38203,
+          "page": 16,
+          "line_no": 11,
+          "line": "A3 Sportback TDI 85kW                6 Gang           1498  85 (116)   127  7   26.969,00  38.203,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A3 Sportback TFSI 118kW S tronic 7 Gang 1 118 (160) 124 7 30.357,00 38.203,00"
+        },
+        {
+          "trim": "S line",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 41188,
+          "pdf_price_eur": 41188,
+          "page": 16,
+          "line_no": 23,
+          "line": "A3 Sportback TDI 110kW S line        6 Gang           1498  85 (116)   129  8   29.319,00  41.188,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A3 Sportback TFSI 118kW S line S tronic 7 Gang 1 118 (160) 125 7 32.707,00 41.188,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "5,4-7,2",
@@ -406,7 +533,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 40821,
+          "pdf_price_eur": 40500.0,
+          "page": 16,
+          "line_no": 10,
+          "line": "40.500,00",
+          "capture_time_line": "A3 Sportback TDI 110kW S tronic 7 Gang 1968 110 (150) 128 7 32.165,00 40.500,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        },
+        {
+          "trim": "S line",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 43829,
+          "pdf_price_eur": 43829,
+          "page": 16,
+          "line_no": 22,
+          "line": "A3 Sportback TFSI 85kW S line                                                              43.829,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A3 Sportback TDI 110kW S line S tronic 7 Gang 1968 110 (150) 129 8 34.515,00 43.829,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "4,9-5,7",
@@ -469,7 +619,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "e-hybrid",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 45500,
+          "pdf_price_eur": 45500,
+          "page": 16,
+          "line_no": 31,
+          "line": "e-hybrid S line                      S tronic 6 Gang  1498  110 (150)  26   0   37.917,00  45.500,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A3 Sportback e-hybrid 150kW S tronic 6 Gang 1498 110 (150) 26 0 37.917,00 45.500,00"
+        },
+        {
+          "trim": "e-hybrid S line",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 48320,
+          "pdf_price_eur": 48320,
+          "page": 16,
+          "line_no": 33,
+          "line": "A3 Sportback e-hybrid 150 kW S line  S tronic 7 Gang  1498  110 (150)  27   0   40.267,00  48.320,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A3 Sportback e-hybrid 150 kW S line S tronic 7 Gang 1498 110 (150) 27 0 40.267,00 48.320,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "1,1-1,3",
@@ -540,7 +713,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "e-hybrid S line",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 48800,
+          "pdf_price_eur": 48800,
+          "page": 16,
+          "line_no": 34,
+          "line": "A3 Sportback e-hybrid 200kW S line                                                         48.800,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A3 Sportback e-hybrid 200kW S line S tronic 7 Gang 1498 130 (177) 28 0 40.667,00 48.800,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "1,2-1,4",
@@ -593,7 +778,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "S3",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 64651,
+          "pdf_price_eur": 64651,
+          "page": 16,
+          "line_no": 37,
+          "line": "S tronic 7 Gang  1984  245 (333)  190  20  44.429,00  64.651,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "S3 Sportback TFSI 245kW S tronic 7 Gang 1984 245 (333) 190 20 44.429,00 64.651,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "8,3-9,0",
@@ -644,7 +841,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Austria",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 45224,
+          "pdf_price_eur": 45224,
+          "page": 22,
+          "line_no": 5,
+          "line": "Austria                           S tronic 7 Gang  1     110 (150)  154  13                                                   34.266,19                      45.224,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A5 Avant TFSI Austria S tronic 7 Gang 1 110 (150) 154 13 34.266,19 45.224,00"
+        },
+        {
+          "trim": "Basis",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 54376,
+          "pdf_price_eur": 54376,
+          "page": 22,
+          "line_no": 7,
+          "line": "A5 Avant TFSI Austria             S tronic 7 Gang  1984  110 (150)  154  13                                                   41.147,06                      54.376,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A5 Avant TFSI S tronic 7 Gang 1984 110 (150) 154 13 41.147,06 54.376,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "6,8-8,1",
@@ -697,7 +917,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 60582,
+          "pdf_price_eur": 60582,
+          "page": 22,
+          "line_no": 10,
+          "line": "60.582,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "A5 Avant TFSI S tronic 7 Gang 1984 150 (204) 154 13 45.813,57 60.582,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "6,8-8,0",
@@ -752,7 +984,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 61475,
+          "pdf_price_eur": 60992.0,
+          "page": 22,
+          "line_no": 8,
+          "line": "60.992,00",
+          "capture_time_line": "A5 Avant TDI S tronic 7 Gang 1968 150 (204) 128 7 48.300,83 60.992,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "4,9-6,0",
@@ -800,7 +1044,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 65053,
+          "pdf_price_eur": 64573.0,
+          "page": 22,
+          "line_no": 11,
+          "line": "A5 Avant TFSI                     S tronic 7 Gang  1968  150 (204)  138  9                                                    50.519,43                      64.573,00",
+          "capture_time_line": "A5 Avant TFSI quattro S tronic 7 Gang 1984 150 (204) 162 14 48.032,16 64.573,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "7,1-8,4",
@@ -848,7 +1104,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 65325,
+          "pdf_price_eur": 64820.0,
+          "page": 22,
+          "line_no": 9,
+          "line": "Basis                             S tronic 7 Gang  1968  150 (204)  128  7                                                    48.300,83                      64.820,00",
+          "capture_time_line": "A5 Avant TDI quattro S tronic 7 Gang 1968 150 (204) 138 9 50.519,43 64.820,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "5,3-6,0",
@@ -896,7 +1164,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 68819,
+          "pdf_price_eur": 68312.0,
+          "page": 19,
+          "line_no": 9,
+          "line": "A6 Avant TDI 150 kW               S tronic 7 Gang  1968  150 (204)  132  8   56.702,57  68.312,00",
+          "capture_time_line": "A6 Avant TFSI 150 kW S tronic 7 Gang 1984 150 (204) 163 14 50.762,48 68.312,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "7,2-8,5",
@@ -940,7 +1220,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 72796,
+          "pdf_price_eur": 72229.0,
+          "page": 19,
+          "line_no": 7,
+          "line": "A6 Avant quattro TFSI 270 kW      S tronic 7 Gang  2967  220 (299)  146  11  63.548,29  72.229,00",
+          "capture_time_line": "A6 Avant TDI 150 kW S tronic 7 Gang 1968 150 (204) 132 8 56.702,57 72.229,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "5,1-6,1",
@@ -984,7 +1276,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 76943,
+          "pdf_price_eur": 76349.0,
+          "page": 19,
+          "line_no": 8,
+          "line": "A6 Avant quattro TDI 220 kW                                                             76.349,00",
+          "capture_time_line": "A6 Avant quattro TDI 150 kW S tronic 7 Gang 1968 150 (204) 138 9 59.456,41 76.349,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "5,3-6,2",
@@ -1028,7 +1332,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 83534,
+          "pdf_price_eur": 82898.0,
+          "page": 19,
+          "line_no": 6,
+          "line": "82.898,00",
+          "capture_time_line": "A6 Avant quattro TDI 220 kW S tronic 7 Gang 2967 220 (299) 146 11 63.548,29 82.898,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "5,6-7,0",
@@ -1064,7 +1380,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 95179,
+          "pdf_price_eur": 94467.0,
+          "page": 19,
+          "line_no": 5,
+          "line": "Basis                             S tronic 7 Gang  2995  270 (367)  157  13  71.170,90  94.467,00",
+          "capture_time_line": "A6 Avant quattro TFSI 270 kW S tronic 7 Gang 2995 270 (367) 157 13 71.170,90 94.467,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "6,9-8,4",
@@ -1108,7 +1436,32 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 50115,
+          "pdf_price_eur": 49730.0,
+          "page": 14,
+          "line_no": 8,
+          "line": "Q3 TDI 110 kW                                                                                                                                                              49.730,00",
+          "capture_time_line": "Q3 TFSI 118 kW S tronic 7 Gang 1 110 (150) 142 10 38.523,00 49.730,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "note": "Keine capture-time Kandidaten fuer dieses Binding; Gegenzeile aus den capture-time-Kandidaten von q3-at-tdi-150 (dieselbe committete PDF, Seite 14); CO2-Minimum des Web-Exzerpts stimmt mit der Kandidatenzeile ueberein"
+        },
+        {
+          "trim": "intense",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 50887,
+          "pdf_price_eur": 50496.0,
+          "page": 14,
+          "line_no": 19,
+          "line": "Q3 e-hybrid 200 kW              S tronic 6 Gang  1               130 (177)            37                       0               43.572,00                                   50.496,00",
+          "capture_time_line": "Q3 TFSI 118 kW intense S tronic 7 Gang 1 110 (150) 142 10 39.112,00 50.496,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "note": "Keine capture-time Kandidaten fuer dieses Binding; Gegenzeile aus den capture-time-Kandidaten von q3-at-tdi-150 (dieselbe committete PDF, Seite 14); CO2-Minimum des Web-Exzerpts stimmt mit der Kandidatenzeile ueberein"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "6,2-8,0",
@@ -1147,7 +1500,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 53185,
+          "pdf_price_eur": 52773.0,
+          "page": 14,
+          "line_no": 6,
+          "line": "52.773,00",
+          "capture_time_line": "Q3 TDI 110 kW S tronic 7 Gang 1968 110 (150) 138 9 41.181,00 52.773,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        },
+        {
+          "trim": "intense",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 53822,
+          "pdf_price_eur": 53406.0,
+          "page": 14,
+          "line_no": 17,
+          "line": "S tronic 6 Gang  1               130 (177)            36                       0               43.156,00                                   53.406,00",
+          "capture_time_line": "Q3 TDI 110 kW intense S tronic 7 Gang 1968 110 (150) 138 9 41.671,00 53.406,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "5,3-6,1",
@@ -1203,7 +1579,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 53380,
+          "pdf_price_eur": 52998.0,
+          "page": 14,
+          "line_no": 7,
+          "line": "Q3 TDI quattro 142 kW           S tronic 7 Gang  1968            110 (150)            138                      9               41.181,00                                    52.998,00",
+          "capture_time_line": "Q3 TFSI quattro 150 kW S tronic 7 Gang 1 150 (204) 171 16 38.285,00 52.998,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        },
+        {
+          "trim": "intense",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 54280,
+          "pdf_price_eur": 53891.0,
+          "page": 14,
+          "line_no": 18,
+          "line": "Q3 e-hybrid 150 kW                                                                                                                                                          53.891,00",
+          "capture_time_line": "Q3 TFSI quattro 150 kW intense S tronic 7 Gang 1 150 (204) 172 16 38.883,00 53.891,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "7,5-10,4",
@@ -1259,7 +1658,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 54485,
+          "pdf_price_eur": 54485,
+          "page": 14,
+          "line_no": 5,
+          "line": "Basis                           S tronic 7 Gang  1968            142 (193)            160                      14              40.623,00                                   54.485,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q3 TDI quattro 142 kW S tronic 7 Gang 1968 142 (193) 160 14 40.623,00 54.485,00"
+        },
+        {
+          "trim": "intense",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 55661,
+          "pdf_price_eur": 55250.0,
+          "page": 14,
+          "line_no": 16,
+          "line": "e-hybrid                                                                                                                                                                    55.250,00",
+          "capture_time_line": "Q3 TDI quattro 142 kW intense S tronic 7 Gang 1968 142 (193) 161 14 41.134,00 55.250,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "6,1-6,9",
@@ -1306,7 +1728,18 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "intense",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 52286,
+          "pdf_price_eur": 52286,
+          "page": 14,
+          "line_no": 15,
+          "line": "S tronic 6 Gang  1               150 (204)            36                       0               41.159,00                                    52.286,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "1,6-6,3",
@@ -1347,7 +1780,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "S line",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 66452,
+          "pdf_price_eur": 66452,
+          "page": 14,
+          "line_no": 10,
+          "line": "Q3 TFSI 118 kW                                                                                                                                                              66.452,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q3 TFSI quattro 200 kW S tronic 7 Gang 1 200 (272) 179 18 47.016,00 66.452,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "7,9-10,9",
@@ -1390,7 +1835,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 64829,
+          "pdf_price_eur": 64829,
+          "page": 22,
+          "line_no": 7,
+          "line": "Q5 SUV TDI quattro 220KW    S tronic 7 Gang  1984                  150 (204)                    150               12                     49.378,00                     64.829,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q5 SUV TFSI 150 kW S tronic 7 Gang 1984 150 (204) 150 12 49.378,00 64.829,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "6,6-8,1",
@@ -1441,7 +1898,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 67874,
+          "pdf_price_eur": 67366.0,
+          "page": 22,
+          "line_no": 8,
+          "line": "Q5 SUV TDI quattro 150 kW   S tronic 7 Gang  1984                  150 (204)                    158               13                     50.734,00                      67.366,00",
+          "capture_time_line": "Q5 SUV TFSI quattro 150 kW S tronic 7 Gang 1984 150 (204) 158 13 50.734,00 67.366,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "7,0-8,5",
@@ -1485,7 +1954,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 68836,
+          "pdf_price_eur": 68321.0,
+          "page": 22,
+          "line_no": 6,
+          "line": "S tronic 7 Gang  1968                  150 (204)                    157               13                      51.512,00                     68.321,00",
+          "capture_time_line": "Q5 SUV TDI quattro 150 kW S tronic 7 Gang 1968 150 (204) 157 13 51.512,00 68.321,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "6,0-7,4",
@@ -1529,7 +2010,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 78273,
+          "pdf_price_eur": 78273,
+          "page": 22,
+          "line_no": 5,
+          "line": "Basis                       S tronic 7 Gang  2967                  220 (299)                    155               13                      59.115,00                     78.273,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q5 SUV TDI quattro 220KW S tronic 7 Gang 2967 220 (299) 155 13 59.115,00 78.273,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "5,9-6,8",
@@ -1572,7 +2065,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Austria",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 59365,
+          "pdf_price_eur": 59365,
+          "page": 16,
+          "line_no": 5,
+          "line": "Austria                Automatik              185 (252)       537,0             0                             49.470,44                      59.365,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q6 e-tron Automatik 185 (252) 537,0 0 49.470,44 59.365,00"
+        }
+      ],
       "comparisons": {
         "co2_range": {
           "stored": "0",
@@ -1620,7 +2125,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 66973,
+          "pdf_price_eur": 66973,
+          "page": 16,
+          "line_no": 7,
+          "line": "Q6 e-tron              Automatik              225 (306)       641,0             0                              55.811,00                     66.973,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q6 e-tron performance Automatik 225 (306) 641,0 0 55.811,00 66.973,00"
+        }
+      ],
       "comparisons": {
         "co2_range": {
           "stored": "0",
@@ -1668,7 +2185,18 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 69963,
+          "pdf_price_eur": 69963,
+          "page": 16,
+          "line_no": 8,
+          "line": "Automatik             285 (428)                                                        58.302,80                      69.963,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "co2_range": {
           "stored": "0",
@@ -1704,7 +2232,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Audi Q4 e-tron",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 48676,
+          "pdf_price_eur": 48676,
+          "page": 10,
+          "line_no": 6,
+          "line": "Automatik  150 (204)                                                                  40.563,00                     48.676,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q4 e-tron Automatik 150 (204) 430,0 0 40.563,00 48.676,00"
+        }
+      ],
       "comparisons": {
         "co2_range": {
           "stored": "0",
@@ -1752,7 +2292,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Audi Q4 e-tron",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 55200,
+          "pdf_price_eur": 55200,
+          "page": 10,
+          "line_no": 5,
+          "line": "Audi Q4 e-tron                 Automatik  210 (286)                  550,0             0                             46.000,00                      55.200,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q4 e-tron performance Automatik 210 (286) 550,0 0 46.000,00 55.200,00"
+        }
+      ],
       "comparisons": {
         "co2_range": {
           "stored": "0",
@@ -1800,7 +2352,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Audi Q4 e-tron",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 58650,
+          "pdf_price_eur": 58650,
+          "page": 10,
+          "line_no": 7,
+          "line": "Q4 e-tron performance          Automatik  220 (299)                  430,0             0                             48.875,00                      58.650,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q4 e-tron quattro Automatik 220 (299) 544,0 0 48.875,00 58.650,00"
+        }
+      ],
       "comparisons": {
         "co2_range": {
           "stored": "0",
@@ -1848,7 +2412,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Audi Q4 e-tron",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 62900,
+          "pdf_price_eur": 62900,
+          "page": 10,
+          "line_no": 8,
+          "line": "Q4 e-tron                      Automatik  250 (340)                                                                   52.417,00                    62.900,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q4 e-tron quattro performance Automatik 250 (340) 529,0 0 52.417,00 62.900,00"
+        }
+      ],
       "comparisons": {
         "co2_range": {
           "stored": "0",
@@ -1904,7 +2480,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 107552,
+          "pdf_price_eur": 106800.0,
+          "page": 10,
+          "line_no": 5,
+          "line": "Basis                                    Tiptronic 8 Gang         2967           180 (245)                    188               19                      75.187,00                    106.800,00",
+          "capture_time_line": "Q7 TDI quattro 180 kW Tiptronic 8 Gang 2967 180 (245) 188 19 75.187,00 106.800,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        },
+        {
+          "trim": "Signature Edition",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 113576,
+          "pdf_price_eur": 113576,
+          "page": 10,
+          "line_no": 8,
+          "line": "Q7 TDI quattro 220 kW                    Tiptronic 8 Gang         2967           180 (245)                    195               21                     78.529,00                      113.576,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q7 TDI quattro 180 kW Signature Edition Tiptronic 8 Gang 2967 180 (245) 195 21 78.529,00 113.576,00"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "7,2-8,1",
@@ -1959,7 +2558,30 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "Basis",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 110600,
+          "pdf_price_eur": 110600,
+          "page": 10,
+          "line_no": 6,
+          "line": "Tiptronic 8 Gang         2967           220 (299)                    190               20                     77.250,00                     110.600,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Q7 TDI quattro 220 kW Tiptronic 8 Gang 2967 220 (299) 190 20 77.250,00 110.600,00"
+        },
+        {
+          "trim": "Signature Edition",
+          "kind": "edition_offset_counterpart",
+          "stored_price_eur": 117414,
+          "pdf_price_eur": 116609.0,
+          "page": 10,
+          "line_no": 9,
+          "line": "Tiptronic 8 Gang         2967           220 (299)                    198               21                     80.510,00                     116.609,00",
+          "capture_time_line": "Q7 TDI quattro 220 kW Signature Edition Tiptronic 8 Gang 2967 220 (299) 198 21 80.510,00 116.609,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF"
+        }
+      ],
       "comparisons": {
         "consumption_range": {
           "stored": "7,3-8,3",
@@ -2006,7 +2628,19 @@
         }
       ],
       "unmatched_trims": [],
-      "pdf_lines": [],
+      "pdf_lines": [
+        {
+          "trim": "e-tron GT",
+          "kind": "pdf_price_match",
+          "stored_price_eur": 110348,
+          "pdf_price_eur": 110348,
+          "page": 16,
+          "line_no": 4,
+          "line": "Automatik             370 (503)                                                         91.957,00                    110.348,00",
+          "extractor": "pdftotext -layout (poppler), Re-Extraktion 2026-12-05 aus dem committeten, SHA-256-verifizierten PDF",
+          "capture_time_line": "Audi e-tron GT quattro Automatik 370 (503) 601,0 0 91.957,00 110.348,00"
+        }
+      ],
       "comparisons": {
         "co2_range": {
           "stored": "0",
@@ -2091,7 +2725,16 @@
       }
     },
     "pdf_snapshots_committed": "data/research/captures/b013/ (9/9, SHA-256 verifiziert 2026-12-05)",
-    "html_raw_bytes_status": "NOT_REPRODUCIBLE_LIVE (2026-12-05): Capture-Zustand nur via html_sha256 + record_bindings-Exzerpte belegt"
+    "html_raw_bytes_status": "NOT_REPRODUCIBLE_LIVE (2026-12-05): Capture-Zustand nur via html_sha256 + record_bindings-Exzerpte belegt",
+    "pdf_lines_recount_20261205": {
+      "bindings_with_pdf_lines": 39,
+      "price_point_locators": 54,
+      "pdf_price_match": 30,
+      "edition_offset_counterpart_web_bound": 23,
+      "edition_offset_counterpart_dataset_only": 1,
+      "web_rows_byte_value_equal_in_pdf_edition": "30/53",
+      "pdfs_sha256_verified_before_reextraction": "9/9"
+    }
   },
   "task": "MOTOR-ATLAS-MISTRAL-B013",
   "artifact_type": "source_capture_evidence",
@@ -2106,5 +2749,6 @@
   "blocker_updates": {
     "B013-BLOCK-06": "BEHOBEN: 9/9 PDF-Preislisten-Links aus den HTML-Snapshots extrahiert (siehe page_captures.pdf_url)",
     "B013-BLOCK-09": "Evidenz retiniert (Snapshots+Hashes+Record-Exzerpte); Usage-Gate verbleibt fuer die 3 divergenten A3-Sportback-WLTP-Werte und 1 ungebundenen Preispunkt bis Aufloesung von B013-C06"
-  }
+  },
+  "pdf_lines_method": "pdf_lines 2026-12-05 (B013-CORR-04): je Preispunkt Seite + physische Zeile (1-basiert) aus pdftotext -layout (poppler) ueber die 9 committeten PDFs (vor Re-Extraktion 9/9 SHA-256-verifiziert gegen pdf_sha256), plus die capture-time-Zeile (koordinatenbasierte Extraktion vom 2026-12-04, Feld pdf_candidates) fuer die Zeilenattribuierung. Hinweis: In den Pivot-Preislisten vertauscht pdftotext -layout teilweise Spaltenbeschriftungen (z.B. Modell-/Motorlabel); die Preis-Token der gelisteten Seite/Zeile sind dennoch direkt im committeten PDF pruefbar, die Zeilenattribuierung folgt der capture-time-Zeile (CO2-Minimum stimmt jeweils mit dem Web-Exzerpt ueberein)."
 }

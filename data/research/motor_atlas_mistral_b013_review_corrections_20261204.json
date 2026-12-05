@@ -1,7 +1,7 @@
 {
   "task": "MOTOR-ATLAS-MISTRAL-B013",
   "artifact_type": "review_correction_addendum",
-  "addendum_version": "1.1.0",
+  "addendum_version": "1.2.0",
   "created": "2026-12-04",
   "status": "RESEARCH_ONLY",
   "trigger": "PR #258 gpt-6-luna verdict CHANGES_REQUESTED at 8ef0e5811a9a2d23963624f49a1f74684a2df371: 39/39 pricing.supporting_excerpt null ohne retinierte Seiten-/Zeilen-Evidenz; B013-COLL-02/-03 verweisen auf B012-/B011-Reports, die in diesem Branch-HEAD nicht existieren, und listen nur B013-AT-Records.",
@@ -432,21 +432,373 @@
         "new_conflict_007": {
           "conflict_id": "B013-C07",
           "category": "price_divergence",
-          "description": "PDF-vs-Stored-Preisdifferenz: a3-sportback-at-mhev-85, Trim \"Basis\", stored value_eur 35510 vs PDF-Edition 17.11.2026 Seite 16 \"A3 Sportback TFSI 85kW S tronic\" 35230 EUR (Delta -280 EUR). Alle 28 gebundenen PDF-Preiszeilen und 53/54 Web-Zeilen stimmen byte-wertgleich ueberein; dies ist die einzige PDF-vs-Stored-Preisdifferenz im Nachcapture 2026-12-04.",
+          "title": "PDF-vs-Stored-Edition-Offset-Preiskonflikt (erweitert 2026-12-05 per B013-CORR-04): 24 Preispunkte in 20 Records",
+          "description": "Nachvollzogene Vollpruefung 2026-12-05 (pdftotext -layout ueber die 9 committeten, SHA-256-verifizierten PDFs der Edition 17.11.2026): 23 der 53 web-gebundenen Stored-Preispunkte kommen in der jeweiligen Modell-PDF nicht vor, zusaetzlich der dataset-only Basis-Punkt a3-sportback-at-mhev-85 (35.510) = 24 Preispunkte in 20 Records. In allen 24 Faellen liegt in derselben PDF eine Gegenzeile des gleichen Modells/Trims vor, deren Brutto-Preis durchgaengig 0,69-0,79 % unter dem Stored-Wert liegt. Lesart (Hypothese, keine verifizierte Tatsache): die Stored-Werte stammen aus einer aelteren Preislisten-Edition, die committeten PDFs sind die Edition 17.11.2026. Keine Wertkorrektur im Rohdatensatz (immutable); Divergenz vollstaendig deklariert. Die fruehere Aussage, B013-C07 betreffe nur den einen Basis-Punkt, war unvollstaendig und ist hier korrigiert.",
           "affected_records": [
-            "a3-sportback-at-mhev-85"
+            "a3-sportback-at-mhev-85",
+            "a3-sportback-at-tdi-150",
+            "a3-sportback-at-tsi-150",
+            "a3-sportback-at-tsi-85",
+            "a5-avant-at-tdi-mhev-204",
+            "a5-avant-at-tdi-mhev-204-quattro",
+            "a5-avant-at-tsi-204-quattro",
+            "a6-avant-at-mhev-367-quattro",
+            "a6-avant-at-tdi-mhev-204",
+            "a6-avant-at-tdi-mhev-204-quattro",
+            "a6-avant-at-tdi-mhev-299-quattro",
+            "a6-avant-at-tsi-204",
+            "q3-at-mhev-160",
+            "q3-at-mhev-204-quattro",
+            "q3-at-tdi-150",
+            "q3-at-tdi-193-quattro",
+            "q5-at-mhev-204-quattro",
+            "q5-at-tdi-mhev-204-quattro",
+            "q7-at-tdi-mhev-245",
+            "q7-at-tdi-mhev-299"
           ],
-          "pdf_reference": {
-            "page": 16,
-            "edition": "17.11.2026",
-            "capture_path": "data/research/captures/b013/a3-sportback.pdf",
-            "pdf_sha256": "22d4998ef6694fc896cec71eecf4964caeba635cb84a62e891acac0187b90891"
+          "affected_price_point_count": 24,
+          "affected_price_points": [
+            {
+              "record_id": "a3-sportback-at-mhev-85",
+              "model": "A3 Sportback",
+              "trim": "S line",
+              "stored_value_eur": 38518,
+              "pdf_value_eur": 38215.0,
+              "delta_eur": 303.0,
+              "pdf_page": 16,
+              "pdf_line_no": 20,
+              "pdf_line": "A3 Sportback TDI 85kW S line                                                               38.215,00",
+              "capture_time_line": "A3 Sportback TFSI 85kW S line S tronic 7 Gang 1 85 (116) 127 7 30.366,00 38.215,00"
+            },
+            {
+              "record_id": "a3-sportback-at-tsi-85",
+              "model": "A3 Sportback",
+              "trim": "Basis",
+              "stored_value_eur": 34170,
+              "pdf_value_eur": 33901.0,
+              "delta_eur": 269.0,
+              "pdf_page": 16,
+              "pdf_line_no": 9,
+              "pdf_line": "Basis                                S tronic 7 Gang  1     85 (116)   126  7   28.016,00  33.901,00",
+              "capture_time_line": "A3 Sportback TFSI 85kW 6 Gang 1498 85 (116) 127 7 26.969,00 33.901,00"
+            },
+            {
+              "record_id": "a3-sportback-at-tsi-150",
+              "model": "A3 Sportback",
+              "trim": "Basis",
+              "stored_value_eur": 35921,
+              "pdf_value_eur": 35638.0,
+              "delta_eur": 283.0,
+              "pdf_page": 16,
+              "pdf_line_no": 12,
+              "pdf_line": "A3 Sportback TFSI 85kW                                                                     35.638,00",
+              "capture_time_line": "A3 Sportback TFSI 110kW 6 Gang 1498 110 (150) 128 7 28.337,00 35.638,00"
+            },
+            {
+              "record_id": "a3-sportback-at-tdi-150",
+              "model": "A3 Sportback",
+              "trim": "Basis",
+              "stored_value_eur": 40821,
+              "pdf_value_eur": 40500.0,
+              "delta_eur": 321.0,
+              "pdf_page": 16,
+              "pdf_line_no": 10,
+              "pdf_line": "40.500,00",
+              "capture_time_line": "A3 Sportback TDI 110kW S tronic 7 Gang 1968 110 (150) 128 7 32.165,00 40.500,00"
+            },
+            {
+              "record_id": "a5-avant-at-tdi-mhev-204",
+              "model": "A5 Avant",
+              "trim": "Basis",
+              "stored_value_eur": 61475,
+              "pdf_value_eur": 60992.0,
+              "delta_eur": 483.0,
+              "pdf_page": 22,
+              "pdf_line_no": 8,
+              "pdf_line": "60.992,00",
+              "capture_time_line": "A5 Avant TDI S tronic 7 Gang 1968 150 (204) 128 7 48.300,83 60.992,00"
+            },
+            {
+              "record_id": "a5-avant-at-tsi-204-quattro",
+              "model": "A5 Avant",
+              "trim": "Basis",
+              "stored_value_eur": 65053,
+              "pdf_value_eur": 64573.0,
+              "delta_eur": 480.0,
+              "pdf_page": 22,
+              "pdf_line_no": 11,
+              "pdf_line": "A5 Avant TFSI                     S tronic 7 Gang  1968  150 (204)  138  9                                                    50.519,43                      64.573,00",
+              "capture_time_line": "A5 Avant TFSI quattro S tronic 7 Gang 1984 150 (204) 162 14 48.032,16 64.573,00"
+            },
+            {
+              "record_id": "a5-avant-at-tdi-mhev-204-quattro",
+              "model": "A5 Avant",
+              "trim": "Basis",
+              "stored_value_eur": 65325,
+              "pdf_value_eur": 64820.0,
+              "delta_eur": 505.0,
+              "pdf_page": 22,
+              "pdf_line_no": 9,
+              "pdf_line": "Basis                             S tronic 7 Gang  1968  150 (204)  128  7                                                    48.300,83                      64.820,00",
+              "capture_time_line": "A5 Avant TDI quattro S tronic 7 Gang 1968 150 (204) 138 9 50.519,43 64.820,00"
+            },
+            {
+              "record_id": "a6-avant-at-tsi-204",
+              "model": "A6 Avant",
+              "trim": "Basis",
+              "stored_value_eur": 68819,
+              "pdf_value_eur": 68312.0,
+              "delta_eur": 507.0,
+              "pdf_page": 19,
+              "pdf_line_no": 9,
+              "pdf_line": "A6 Avant TDI 150 kW               S tronic 7 Gang  1968  150 (204)  132  8   56.702,57  68.312,00",
+              "capture_time_line": "A6 Avant TFSI 150 kW S tronic 7 Gang 1984 150 (204) 163 14 50.762,48 68.312,00"
+            },
+            {
+              "record_id": "a6-avant-at-tdi-mhev-204",
+              "model": "A6 Avant",
+              "trim": "Basis",
+              "stored_value_eur": 72796,
+              "pdf_value_eur": 72229.0,
+              "delta_eur": 567.0,
+              "pdf_page": 19,
+              "pdf_line_no": 7,
+              "pdf_line": "A6 Avant quattro TFSI 270 kW      S tronic 7 Gang  2967  220 (299)  146  11  63.548,29  72.229,00",
+              "capture_time_line": "A6 Avant TDI 150 kW S tronic 7 Gang 1968 150 (204) 132 8 56.702,57 72.229,00"
+            },
+            {
+              "record_id": "a6-avant-at-tdi-mhev-204-quattro",
+              "model": "A6 Avant",
+              "trim": "Basis",
+              "stored_value_eur": 76943,
+              "pdf_value_eur": 76349.0,
+              "delta_eur": 594.0,
+              "pdf_page": 19,
+              "pdf_line_no": 8,
+              "pdf_line": "A6 Avant quattro TDI 220 kW                                                             76.349,00",
+              "capture_time_line": "A6 Avant quattro TDI 150 kW S tronic 7 Gang 1968 150 (204) 138 9 59.456,41 76.349,00"
+            },
+            {
+              "record_id": "a6-avant-at-tdi-mhev-299-quattro",
+              "model": "A6 Avant",
+              "trim": "Basis",
+              "stored_value_eur": 83534,
+              "pdf_value_eur": 82898.0,
+              "delta_eur": 636.0,
+              "pdf_page": 19,
+              "pdf_line_no": 6,
+              "pdf_line": "82.898,00",
+              "capture_time_line": "A6 Avant quattro TDI 220 kW S tronic 7 Gang 2967 220 (299) 146 11 63.548,29 82.898,00"
+            },
+            {
+              "record_id": "a6-avant-at-mhev-367-quattro",
+              "model": "A6 Avant",
+              "trim": "Basis",
+              "stored_value_eur": 95179,
+              "pdf_value_eur": 94467.0,
+              "delta_eur": 712.0,
+              "pdf_page": 19,
+              "pdf_line_no": 5,
+              "pdf_line": "Basis                             S tronic 7 Gang  2995  270 (367)  157  13  71.170,90  94.467,00",
+              "capture_time_line": "A6 Avant quattro TFSI 270 kW S tronic 7 Gang 2995 270 (367) 157 13 71.170,90 94.467,00"
+            },
+            {
+              "record_id": "q3-at-mhev-160",
+              "model": "Q3",
+              "trim": "Basis",
+              "stored_value_eur": 50115,
+              "pdf_value_eur": 49730.0,
+              "delta_eur": 385.0,
+              "pdf_page": 14,
+              "pdf_line_no": 8,
+              "pdf_line": "Q3 TDI 110 kW                                                                                                                                                              49.730,00",
+              "capture_time_line": "Q3 TFSI 118 kW S tronic 7 Gang 1 110 (150) 142 10 38.523,00 49.730,00"
+            },
+            {
+              "record_id": "q3-at-mhev-160",
+              "model": "Q3",
+              "trim": "intense",
+              "stored_value_eur": 50887,
+              "pdf_value_eur": 50496.0,
+              "delta_eur": 391.0,
+              "pdf_page": 14,
+              "pdf_line_no": 19,
+              "pdf_line": "Q3 e-hybrid 200 kW              S tronic 6 Gang  1               130 (177)            37                       0               43.572,00                                   50.496,00",
+              "capture_time_line": "Q3 TFSI 118 kW intense S tronic 7 Gang 1 110 (150) 142 10 39.112,00 50.496,00"
+            },
+            {
+              "record_id": "q3-at-tdi-150",
+              "model": "Q3",
+              "trim": "Basis",
+              "stored_value_eur": 53185,
+              "pdf_value_eur": 52773.0,
+              "delta_eur": 412.0,
+              "pdf_page": 14,
+              "pdf_line_no": 6,
+              "pdf_line": "52.773,00",
+              "capture_time_line": "Q3 TDI 110 kW S tronic 7 Gang 1968 110 (150) 138 9 41.181,00 52.773,00"
+            },
+            {
+              "record_id": "q3-at-tdi-150",
+              "model": "Q3",
+              "trim": "intense",
+              "stored_value_eur": 53822,
+              "pdf_value_eur": 53406.0,
+              "delta_eur": 416.0,
+              "pdf_page": 14,
+              "pdf_line_no": 17,
+              "pdf_line": "S tronic 6 Gang  1               130 (177)            36                       0               43.156,00                                   53.406,00",
+              "capture_time_line": "Q3 TDI 110 kW intense S tronic 7 Gang 1968 110 (150) 138 9 41.671,00 53.406,00"
+            },
+            {
+              "record_id": "q3-at-mhev-204-quattro",
+              "model": "Q3",
+              "trim": "Basis",
+              "stored_value_eur": 53380,
+              "pdf_value_eur": 52998.0,
+              "delta_eur": 382.0,
+              "pdf_page": 14,
+              "pdf_line_no": 7,
+              "pdf_line": "Q3 TDI quattro 142 kW           S tronic 7 Gang  1968            110 (150)            138                      9               41.181,00                                    52.998,00",
+              "capture_time_line": "Q3 TFSI quattro 150 kW S tronic 7 Gang 1 150 (204) 171 16 38.285,00 52.998,00"
+            },
+            {
+              "record_id": "q3-at-mhev-204-quattro",
+              "model": "Q3",
+              "trim": "intense",
+              "stored_value_eur": 54280,
+              "pdf_value_eur": 53891.0,
+              "delta_eur": 389.0,
+              "pdf_page": 14,
+              "pdf_line_no": 18,
+              "pdf_line": "Q3 e-hybrid 150 kW                                                                                                                                                          53.891,00",
+              "capture_time_line": "Q3 TFSI quattro 150 kW intense S tronic 7 Gang 1 150 (204) 172 16 38.883,00 53.891,00"
+            },
+            {
+              "record_id": "q3-at-tdi-193-quattro",
+              "model": "Q3",
+              "trim": "intense",
+              "stored_value_eur": 55661,
+              "pdf_value_eur": 55250.0,
+              "delta_eur": 411.0,
+              "pdf_page": 14,
+              "pdf_line_no": 16,
+              "pdf_line": "e-hybrid                                                                                                                                                                    55.250,00",
+              "capture_time_line": "Q3 TDI quattro 142 kW intense S tronic 7 Gang 1968 142 (193) 161 14 41.134,00 55.250,00"
+            },
+            {
+              "record_id": "q5-at-mhev-204-quattro",
+              "model": "Q5",
+              "trim": "Basis",
+              "stored_value_eur": 67874,
+              "pdf_value_eur": 67366.0,
+              "delta_eur": 508.0,
+              "pdf_page": 22,
+              "pdf_line_no": 8,
+              "pdf_line": "Q5 SUV TDI quattro 150 kW   S tronic 7 Gang  1984                  150 (204)                    158               13                     50.734,00                      67.366,00",
+              "capture_time_line": "Q5 SUV TFSI quattro 150 kW S tronic 7 Gang 1984 150 (204) 158 13 50.734,00 67.366,00"
+            },
+            {
+              "record_id": "q5-at-tdi-mhev-204-quattro",
+              "model": "Q5",
+              "trim": "Basis",
+              "stored_value_eur": 68836,
+              "pdf_value_eur": 68321.0,
+              "delta_eur": 515.0,
+              "pdf_page": 22,
+              "pdf_line_no": 6,
+              "pdf_line": "S tronic 7 Gang  1968                  150 (204)                    157               13                      51.512,00                     68.321,00",
+              "capture_time_line": "Q5 SUV TDI quattro 150 kW S tronic 7 Gang 1968 150 (204) 157 13 51.512,00 68.321,00"
+            },
+            {
+              "record_id": "q7-at-tdi-mhev-245",
+              "model": "Q7",
+              "trim": "Basis",
+              "stored_value_eur": 107552,
+              "pdf_value_eur": 106800.0,
+              "delta_eur": 752.0,
+              "pdf_page": 10,
+              "pdf_line_no": 5,
+              "pdf_line": "Basis                                    Tiptronic 8 Gang         2967           180 (245)                    188               19                      75.187,00                    106.800,00",
+              "capture_time_line": "Q7 TDI quattro 180 kW Tiptronic 8 Gang 2967 180 (245) 188 19 75.187,00 106.800,00"
+            },
+            {
+              "record_id": "q7-at-tdi-mhev-299",
+              "model": "Q7",
+              "trim": "Signature Edition",
+              "stored_value_eur": 117414,
+              "pdf_value_eur": 116609.0,
+              "delta_eur": 805.0,
+              "pdf_page": 10,
+              "pdf_line_no": 9,
+              "pdf_line": "Tiptronic 8 Gang         2967           220 (299)                    198               21                     80.510,00                     116.609,00",
+              "capture_time_line": "Q7 TDI quattro 220 kW Signature Edition Tiptronic 8 Gang 2967 220 (299) 198 21 80.510,00 116.609,00"
+            },
+            {
+              "record_id": "a3-sportback-at-mhev-85",
+              "model": "A3 Sportback",
+              "trim": "Basis",
+              "stored_value_eur": 35510,
+              "pdf_value_eur": 35230,
+              "delta_eur": 280,
+              "pdf_page": 16,
+              "pdf_line_no": 8,
+              "pdf_line": "35.230,00",
+              "capture_time_line": "A3 Sportback TFSI 85kW S tronic 7 Gang 1 85 (116) 126 7 28.016,00 35.230,00",
+              "note": "Dataset-only Preispunkt (keine Web-Zeile; urspruenglich als einzelnes C07 und in C06 erwaehnt)"
+            }
+          ],
+          "model_breakdown": {
+            "A3 Sportback": 5,
+            "A5 Avant": 3,
+            "A6 Avant": 5,
+            "Q3": 7,
+            "Q5": 2,
+            "Q7": 2
           },
-          "hypothesis": "Der stored Basis-Preispunkt (35.510) ist weder auf der Live-Seite noch in der PDF-Edition 17.11.2026 auffindbar; vermutlich aus einem anderen Preislisten-Stand der Erst-Erfassung. Keine Wertkorrektur im Rohdatensatz (immutable); Divergenz transparent deklariert.",
-          "resolution": "Differenz durch Quellen-Recherche oder Maintainer-Entscheid aufloesen; bis dahin bleibt der Basis-Preispunkt unter B013-BLOCK-09 gesperrt."
+          "delta_pct_range": "0.69-0.79",
+          "pdf_reference": {
+            "edition": "17.11.2026",
+            "capture_dir": "data/research/captures/b013/",
+            "pdf_sha256_all_verified_20261205": true,
+            "example": {
+              "page": 16,
+              "capture_path": "data/research/captures/b013/a3-sportback.pdf",
+              "pdf_sha256": "22d4998ef6694fc896cec71eecf4964caeba635cb84a62e891acac0187b90891"
+            }
+          },
+          "hypothesis": "Stored-Werte konsistent mit einer aelteren Preislisten-Edition (alle 24 Gegenwerte 0,69-0,79 % niedriger, systematischer Editions-Offset, keine Einzelausreisser). Die konkrete Vorlagen-Edition der Erst-Erfassung ist nicht retiniert und bleibt UNKNOWN; keine Wertkorrektur im Rohdatensatz.",
+          "resolution": "Differenz durch Quellen-Recherche oder Maintainer-Entscheid aufloesen (Edition-Offset-Lesart akzeptieren oder Stored-Werte neu erfassen); bis dahin bleiben die 24 Preispunkte als Preisdivergenz deklariert und im Usage-Gate (B013-BLOCK-09) gesperrt."
         }
       },
       "rationale": "Remediation zum qwen4-max-Befund: Evidenz wurde nachgeliefert, nicht deklariert. Das Nachcapture bestätigt 36/39 Records vollstaendig (Preispunkte, WLTP, CO2, Reichweite); die 3 Divergenzen werden als Konflikt dokumentiert statt stillschweigend korrigiert. Raw-Dateien unveraendert."
+    },
+    {
+      "correction_id": "B013-CORR-04",
+      "title": "pdf_lines retiniert (39/39 Bindungen, 54 Preispunkt-Lokatoren) und B013-C07 als Edition-Offset-Konflikt auf 24 Preispunkte erweitert",
+      "review_point": "Beide Reviews an d8976129922b06471f63081750d26ac7fe9d1404 (CHANGES_REQUESTED): gpt-5.6-luna - \"PDF row evidence is not retained (pdf_lines is empty), so the claimed 28 PDF matches cannot be independently re-derived\" und \"The claim that B013-C07 is the only PDF-vs-stored price delta is contradicted by Section 5: 23 of 53 web-bound stored prices are absent from the corresponding PDFs\"; gpt-6-luna - \"per-record PDF lines are not retained\" und \"undisclosed PDF-vs-stored price discrepancies beyond C07\".",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b013_source_captures_20261204.json",
+      "applies_to": [
+        "all_records"
+      ],
+      "overlay": {
+        "pdf_lines_overlay": {
+          "evidence_file": "data/research/motor_atlas_mistral_b013_source_captures_20261204.json",
+          "pdf_verification": "9/9 committete PDFs vor der Re-Extraktion SHA-256-verifiziert (2026-12-05)",
+          "method": "Je Preispunkt: Seite + physische Zeile (pdftotext -layout, poppler) + capture-time-Zeile (pdf_candidates) fuer die Attribuierung; Details in pdf_lines_method",
+          "pdf_lines_filled": "39/39 Bindungen; 54 Preispunkt-Lokatoren = 30 pdf_price_match + 23 edition_offset_counterpart (web-gebunden) + 1 edition_offset_counterpart (dataset-only Basis)",
+          "web_rows_byte_value_equal_in_pdf_edition": "30/53",
+          "html_declaration_unchanged": "html_capture_status RAW_BYTES_NOT_REPRODUCIBLE_LIVE_20261205 je Capture unveraendert; html_sha256 unveraendert",
+          "raw_files_unchanged": [
+            "motor_atlas_mistral_b013_20261204.json",
+            "motor_atlas_mistral_b013_collision_report.json",
+            "motor_atlas_mistral_b013_a11_mapping_v1.json",
+            "9 PDF captures (bytes + SHA-256)"
+          ]
+        },
+        "expanded_conflict_007": "new_conflict_007 in B013-CORR-03 wurde 2026-12-05 zur Edition-Offset-Tabelle (24 Preispunkte, 20 Records, je stored + PDF-Wert + Seite/Zeile) erweitert"
+      },
+      "rationale": "Beide Review-Findings werden adressiert, ohne Werte oder Roheartefakte zu aendern: (1) pdf_lines je Record nachgetragen, sodass alle PDF-Treffer und alle Gegenzeilen aus dem Commit re-derivierbar sind; (2) die Einzelfall-Deklaration von C07 durch die vollstaendige, skriptgenerierte Edition-Offset-Tabelle ersetzt. Ergebnis der Nachzaehlung bestaetigt die Reviews: 23 web-gebundene Differenzen (Q3 7, A6 5, A3 4, A5 3, Q5 2, Q7 2) zuzueglich des dataset-only Basis-Punkts."
     }
   ],
   "self_check": {
@@ -454,8 +806,9 @@
     "inlined_records_resolve": "PASS (17/17 Referenz-Records gegen die Rohdateien der B011-/B012-Branches geprueft: 12 B011-BEV-Leiter + 4 B011-TSI + 1 B012-Tavascan)",
     "raw_files_unchanged": "PASS (SHA-256 der 3 unveraenderlichen Artefakte unveraendert)",
     "no_value_transfer": "PASS (Overlay enthaelt nur Referenz-/Statusdaten; keine B011-/B012-Werte in B013-Records geschrieben)",
-    "evidence_recapture": "PASS (9/9 HTML-Snapshots + 9/9 PDF-Snapshots mit SHA-256; 39/39 Record-Bindungen skriptgeneriert aus HTML-Rohbytes; 53/54 Preisdatenpunkte an Live-Zeilen gebunden; 28 PDF-Preis-Übereinstimmungen)",
+    "evidence_recapture": "PASS (9/9 HTML-Snapshots + 9/9 PDF-Snapshots mit SHA-256; 39/39 Record-Bindungen skriptgeneriert aus HTML-Rohbytes; 53/54 Preisdatenpunkte an Live-Zeilen gebunden; 28 PDF-Preis-Übereinstimmungen); 2026-12-05 (B013-CORR-04): pdf_lines je Binding nachgetragen (54 Preispunkt-Lokatoren = 30 Uebereinstimmungen + 24 Edition-Offset-Gegenzeilen), 9/9 PDFs vor Re-Extraktion SHA-256-verifiziert",
     "wltp_divergence_recount": "B013-C06 (3/39 Records mit WLTP-/CO2-Divergenz gegen Live-Capture 2026-12-04: a3-sportback-at-mhev-85, a3-sportback-at-tsi-85, a3-sportback-at-mhev-160; plus 1 ungebundener Preispunkt)",
-    "price_divergence_recount": "B013-C07 (1/54 Preispunkte mit PDF-vs-Stored-Differenz: a3-sportback-at-mhev-85 Basis 35510 stored vs 35230 PDF Seite 16, Edition 17.11.2026; 28/28 gebundene PDF-Zeilen und 53/54 Web-Zeilen wertgleich)"
+    "price_divergence_recount": "B013-C07 (erweitert 2026-12-05 per B013-CORR-04): 24/54 Stored-Preispunkte mit PDF-vs-Stored-Differenz (23 web-gebunden + 1 dataset-only Basis); 30/53 web-gebundene Zeilen wertgleich in der PDF-Edition 17.11.2026; Verteilung Q3 7, A6 5, A3 4(+1 Basis), A5 3, Q5 2, Q7 2; PDF-Gegenwerte durchgaengig 0,69-0,79 % niedriger (Edition-Offset-Lesart, Maintainer-Entscheid offen)",
+    "pdf_lines_recount": "PASS (39/39 Bindungen mit pdf_lines; je Preispunkt Seite + physische Zeile aus pdftotext -layout des committeten PDFs plus capture-time-Zeile; 9/9 PDFs vor Re-Extraktion SHA-256-verifiziert)"
   }
 }

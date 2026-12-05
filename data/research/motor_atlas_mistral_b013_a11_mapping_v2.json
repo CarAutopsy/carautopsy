@@ -53,7 +53,7 @@
       "B013-BLOCK-08",
       "B013-BLOCK-09"
     ],
-    "integrity": "PASS (Referenzen beidseitig skriptgeprueft); B013-BLOCK-09 neu per B013-CORR-01; COLL-02/-03-Referenz-Records inline per B013-CORR-02; B013-BLOCK-06 entfernt (behoben per B013-CORR-03); B013-C07 (PDF-vs-Stored-Preisdifferenz) neu in OPEN_conflicts"
+    "integrity": "PASS (Referenzen beidseitig skriptgeprueft); B013-BLOCK-09 neu per B013-CORR-01; COLL-02/-03-Referenz-Records inline per B013-CORR-02; B013-BLOCK-06 entfernt (behoben per B013-CORR-03); B013-C07 (PDF-vs-Stored-Edition-Offset-Preiskonflikt, 24 Preispunkte in 20 Records, erweitert per B013-CORR-04) in OPEN_conflicts"
   },
   "validation_results": {
     "self_checks": "PASS (39 Records; unique IDs/dup_keys; Konflikt-/Kollisionsreferenzen; Status/vehicle_class/Market/Make; Source-Subset; Preis-Semantik AT; BEV-Systemleistung ohne Batterie-Fabrikat konsistent null; keine Addition bei MHEV/PHEV)",
@@ -75,16 +75,17 @@
     "Rohforschungsdatei ist kein RECORD_SCHEMA-Input; keine Aufnahme in Produktion",
     "A1/A7/A8/Q2 und DE-Quellen nicht erfasst (B013-BLOCK-01/02)",
     "Massen/Batterien/Ladung/Hubraum/CO2-Klassen auf Web-Preislisten nicht vorhanden (B013-BLOCK-04/05)",
-    "B013-BLOCK-09: Usage-Gate fuer die 3 divergenten A3-Sportback-WLTP-/CO2-Wertpaare und den ungebundenen Basis-Preispunkt (a3-sportback-at-mhev-85) bis Aufloesung von B013-C06; uebrige Werte per-Record auditiert (B013-CORR-03)"
+    "B013-BLOCK-09: Usage-Gate fuer die 3 divergenten A3-Sportback-WLTP-/CO2-Wertpaare und den ungebundenen Basis-Preispunkt (a3-sportback-at-mhev-85) bis Aufloesung von B013-C06; die 24 PDF-vs-Stored-Edition-Offset-Preispunkte (B013-C07, erweitert per B013-CORR-04) bleiben als Preisdivergenz deklariert und ebenso gesperrt, bis der Maintainer die Edition-Offset-Lesart akzeptiert oder die Differenz geklaert ist"
   ],
   "correction_addendum": {
     "file": "data/research/motor_atlas_mistral_b013_review_corrections_20261204.json",
-    "addendum_version": "1.1.0",
+    "addendum_version": "1.2.0",
     "corrections": [
       "B013-CORR-01",
       "B013-CORR-02",
-      "B013-CORR-03"
+      "B013-CORR-03",
+      "B013-CORR-04"
     ],
-    "note": "Overlay-Addendum zum gpt-6-luna-Verdict (PR #258, CHANGES_REQUESTED at 8ef0e58). Roheartefakte unveraendert; Overlay ist massgeblich. Pointer und Korrekturliste auf Addendum 1.1.0 (inkl. B013-CORR-03) aktualisiert (2026-12-05)."
+    "note": "Overlay-Addendum zum gpt-6-luna-Verdict (PR #258, CHANGES_REQUESTED at 8ef0e58). Roheartefakte unveraendert; Overlay ist massgeblich. Pointer und Korrekturliste auf Addendum 1.1.0 (inkl. B013-CORR-03) aktualisiert (2026-12-05); auf 1.2.0 (inkl. B013-CORR-04: pdf_lines-Retention, B013-C07 als Edition-Offset-Konflikt mit 24 Preispunkten) erweitert (2026-12-05)."
   }
 }
