@@ -1,0 +1,704 @@
+{
+  "trial_id": "TCO_TRIAL_20261205_v2",
+  "trial_date": "2026-12-05",
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "spec_file": "data/trials/pilot_set_v2_20261205.json",
+  "spec_blob_sha256": "d87287f0fc1b3833ce5127e343aa2c25b3a3339fc51775ac1cdbb7caa2ce7a53",
+  "harness_git_sha": "b694a48146147ef1c2b13f3c03dbe64016661107",
+  "scenario": {
+    "first_registration_date": "2026-12-05",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "horizon": "horizon_years_default and annual_km_default from country-packs/AT/defaults.yaml"
+  },
+  "sources": {
+    "b015": {
+      "file": "data/research/motor_atlas_mistral_b015_20261204.json",
+      "blob_sha256": "90f96ae72523b904f54cc5884eaf34ba5db072998c36d9b5bdb067683086df33"
+    }
+  },
+  "engines": {
+    "engine050": {
+      "engine_version": "0.5.0",
+      "tax_pack_version": "1.2.0-draft",
+      "tax_pack_status": "draft",
+      "defaults_version": "1.0.0",
+      "horizon_years_default": 5,
+      "annual_km_default": 15000,
+      "git_sha": "e4447f3de98ba43d3fe40074d1ed34bae2e687dd",
+      "git_dirty": false,
+      "cars": {
+        "cla-e-at-200-224-bev": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w"
+        },
+        "gla-e-at-200-224-bev": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w"
+        },
+        "glc-e-at-250-354-bev": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w"
+        },
+        "eqs-at-450p-408-bev": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w"
+        },
+        "a-at-180d-116": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: expected exactly one AT/EUR offer, found 0"
+        },
+        "a-at-220d-190": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: expected exactly one AT/EUR offer, found 0"
+        }
+      }
+    },
+    "engine051": {
+      "engine_version": "0.5.1",
+      "tax_pack_version": "1.2.0-draft",
+      "tax_pack_status": "draft",
+      "defaults_version": "1.0.0",
+      "horizon_years_default": 5,
+      "annual_km_default": 15000,
+      "git_sha": "83926139c7c8aa79c2055290f843772931a4c9e9",
+      "git_dirty": false,
+      "cars": {
+        "cla-e-at-200-224-bev": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w"
+        },
+        "gla-e-at-200-224-bev": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w"
+        },
+        "glc-e-at-250-354-bev": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w"
+        },
+        "eqs-at-450p-408-bev": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w"
+        },
+        "a-at-180d-116": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: expected exactly one AT/EUR offer, found 0"
+        },
+        "a-at-220d-190": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: expected exactly one AT/EUR offer, found 0"
+        }
+      }
+    }
+  },
+  "cars": [
+    {
+      "car_id": "cla-e-at-200-224-bev",
+      "display_name": "Mercedes-Benz CLA elektrisch CLA 200 elektrisch",
+      "trim": "CLA 200 elektrisch (AT, record cla-e-at-200-224-bev)",
+      "trim_rationale": "AT trim-level atlas record cla-e-at-200-224-bev in data/research/motor_atlas_mistral_b015_20261204.json [13]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 5/6.",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[13].powertrain.fuel",
+          "source_value": "Strom",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Strom": "bev"
+            }
+          },
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[13].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "value": "M1"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[13].powertrain.electric_motor.power_30min_kW",
+            "source_value": null
+          },
+          "reason": "no continuous (30-min) power in the record"
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[13].mass_measurements.curb_weight_kg",
+          "source_value": 2045,
+          "transform": null,
+          "value": 2045
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[13].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 2500,
+          "transform": null,
+          "value": 2500
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[13].wltp.consumption_combined_kwh_100km",
+          "source_value": 12.3,
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          },
+          "value": 123.0
+        }
+      ],
+      "missing_inputs": [
+        "performance.electric_motor_continuous_power_w"
+      ]
+    },
+    {
+      "car_id": "gla-e-at-200-224-bev",
+      "display_name": "Mercedes-Benz GLA elektrisch GLA 200 elektrisch",
+      "trim": "GLA 200 elektrisch (AT, record gla-e-at-200-224-bev)",
+      "trim_rationale": "AT trim-level atlas record gla-e-at-200-224-bev in data/research/motor_atlas_mistral_b015_20261204.json [17]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 5/6.",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[17].powertrain.fuel",
+          "source_value": "Strom",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Strom": "bev"
+            }
+          },
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[17].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "value": "M1"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[17].powertrain.electric_motor.power_30min_kW",
+            "source_value": null
+          },
+          "reason": "no continuous (30-min) power in the record"
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[17].mass_measurements.curb_weight_kg",
+          "source_value": 2145,
+          "transform": null,
+          "value": 2145
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[17].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 2625,
+          "transform": null,
+          "value": 2625
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[17].wltp.consumption_combined_kwh_100km",
+          "source_value": 14.8,
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          },
+          "value": 148.0
+        }
+      ],
+      "missing_inputs": [
+        "performance.electric_motor_continuous_power_w"
+      ]
+    },
+    {
+      "car_id": "glc-e-at-250-354-bev",
+      "display_name": "Mercedes-Benz GLC elektrisch GLC 250 elektrisch (mit EQ Technologie)",
+      "trim": "GLC 250 elektrisch (mit EQ Technologie) (AT, record glc-e-at-250-354-bev)",
+      "trim_rationale": "AT trim-level atlas record glc-e-at-250-354-bev in data/research/motor_atlas_mistral_b015_20261204.json [47]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 5/6.",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[47].powertrain.fuel",
+          "source_value": "Strom",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Strom": "bev"
+            }
+          },
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[47].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "value": "M1"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[47].powertrain.electric_motor.power_30min_kW",
+            "source_value": null
+          },
+          "reason": "no continuous (30-min) power in the record"
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[47].mass_measurements.curb_weight_kg",
+          "source_value": 2370,
+          "transform": null,
+          "value": 2370
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[47].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 2915,
+          "transform": null,
+          "value": 2915
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[47].wltp.consumption_combined_kwh_100km",
+          "source_value": 15.1,
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          },
+          "value": 151.0
+        }
+      ],
+      "missing_inputs": [
+        "performance.electric_motor_continuous_power_w"
+      ]
+    },
+    {
+      "car_id": "eqs-at-450p-408-bev",
+      "display_name": "Mercedes-Benz EQS Limousine EQS 450+",
+      "trim": "EQS 450+ (AT, record eqs-at-450p-408-bev)",
+      "trim_rationale": "AT trim-level atlas record eqs-at-450p-408-bev in data/research/motor_atlas_mistral_b015_20261204.json [50]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 5/6.",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[50].powertrain.fuel",
+          "source_value": "Strom",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Strom": "bev"
+            }
+          },
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[50].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "value": "M1"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[50].powertrain.electric_motor.power_30min_kW",
+            "source_value": null
+          },
+          "reason": "no continuous (30-min) power in the record"
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[50].mass_measurements.curb_weight_kg",
+          "source_value": 2550,
+          "transform": null,
+          "value": 2550
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[50].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 3120,
+          "transform": null,
+          "value": 3120
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[50].wltp.consumption_combined_kwh_100km",
+          "source_value": 15.5,
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          },
+          "value": 155.0
+        }
+      ],
+      "missing_inputs": [
+        "performance.electric_motor_continuous_power_w"
+      ]
+    },
+    {
+      "car_id": "a-at-180d-116",
+      "display_name": "Mercedes-Benz A-Klasse A 180 d",
+      "trim": "A 180 d (AT, record a-at-180d-116)",
+      "trim_rationale": "AT trim-level atlas record a-at-180d-116 in data/research/motor_atlas_mistral_b015_20261204.json [4]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 6/7.",
+      "powertrain_family": "ice",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].powertrain.fuel",
+          "source_value": "Diesel",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Diesel": "ice_diesel"
+            }
+          },
+          "value": "ice_diesel"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "value": "M1"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.combustion_engine_power_w",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].powertrain.combustion_engine.power_kW",
+          "source_value": 85,
+          "transform": {
+            "op": "scale",
+            "factor": 1000
+          },
+          "value": 85000
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 2010,
+          "transform": null,
+          "value": 2010
+        },
+        {
+          "input": "emissions.co2_wltp_gpkm",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].wltp.co2_combined_g_km",
+          "source_value": 132,
+          "transform": null,
+          "value": 132
+        },
+        {
+          "input": "extensions.fuel_consumption_l_100km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].wltp.consumption_combined_l_100km",
+          "source_value": 5.1,
+          "transform": null,
+          "value": 5.1
+        },
+        {
+          "input": "offer.purchase_price_excl_vat_eur",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[4].pricing.value_eur",
+            "source_value": null
+          },
+          "reason": "no printed net price (gross-only or starting price); never derived"
+        }
+      ],
+      "missing_inputs": [
+        "offer.purchase_price_excl_vat_eur"
+      ]
+    },
+    {
+      "car_id": "a-at-220d-190",
+      "display_name": "Mercedes-Benz A-Klasse A 220 d",
+      "trim": "A 220 d (AT, record a-at-220d-190)",
+      "trim_rationale": "AT trim-level atlas record a-at-220d-190 in data/research/motor_atlas_mistral_b015_20261204.json [6]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 6/7.",
+      "powertrain_family": "ice",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].powertrain.fuel",
+          "source_value": "Diesel",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Diesel": "ice_diesel"
+            }
+          },
+          "value": "ice_diesel"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "value": "M1"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.combustion_engine_power_w",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].powertrain.combustion_engine.power_kW",
+          "source_value": 140,
+          "transform": {
+            "op": "scale",
+            "factor": 1000
+          },
+          "value": 140000
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 2040,
+          "transform": null,
+          "value": 2040
+        },
+        {
+          "input": "emissions.co2_wltp_gpkm",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].wltp.co2_combined_g_km",
+          "source_value": 131,
+          "transform": null,
+          "value": 131
+        },
+        {
+          "input": "extensions.fuel_consumption_l_100km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].wltp.consumption_combined_l_100km",
+          "source_value": 5.0,
+          "transform": null,
+          "value": 5.0
+        },
+        {
+          "input": "offer.purchase_price_excl_vat_eur",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[6].pricing.value_eur",
+            "source_value": null
+          },
+          "reason": "no printed net price (gross-only or starting price); never derived"
+        }
+      ],
+      "missing_inputs": [
+        "offer.purchase_price_excl_vat_eur"
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "car_id": "cla-e-at-200-224-bev",
+      "base": "engine050",
+      "other": "engine051",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w",
+      "other_error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    },
+    {
+      "car_id": "gla-e-at-200-224-bev",
+      "base": "engine050",
+      "other": "engine051",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w",
+      "other_error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    },
+    {
+      "car_id": "glc-e-at-250-354-bev",
+      "base": "engine050",
+      "other": "engine051",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w",
+      "other_error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    },
+    {
+      "car_id": "eqs-at-450p-408-bev",
+      "base": "engine050",
+      "other": "engine051",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w",
+      "other_error": "ValueError: Cannot calculate Austrian tax: missing performance.electric_motor_continuous_power_w",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    },
+    {
+      "car_id": "a-at-180d-116",
+      "base": "engine050",
+      "other": "engine051",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: expected exactly one AT/EUR offer, found 0",
+      "other_error": "ValueError: Cannot calculate Austrian tax: expected exactly one AT/EUR offer, found 0",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    },
+    {
+      "car_id": "a-at-220d-190",
+      "base": "engine050",
+      "other": "engine051",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: expected exactly one AT/EUR offer, found 0",
+      "other_error": "ValueError: Cannot calculate Austrian tax: expected exactly one AT/EUR offer, found 0",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    }
+  ],
+  "engine_change_notes": [],
+  "findings": []
+}

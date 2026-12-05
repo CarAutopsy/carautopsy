@@ -486,5 +486,11 @@
         }
       }
     }
-  ]
+  ],
+  "worker_matching": {
+    "model": "opencode-go/gpt-6-luna#low",
+    "proposals": 9,
+    "accepted": 0,
+    "note": "8 NONE; 1 proposal (VW Tiguan TDI 150 -> tiguan-at-tdi-150) discarded: label not exactly verifiable and the candidate row carries no values. No worker match is used in this spec or in the coverage table."
+  }
 }
