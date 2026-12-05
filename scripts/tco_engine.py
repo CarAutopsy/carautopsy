@@ -204,12 +204,18 @@ def calculate_tco(
     scenario_registration_date=None,
     *,
     tyre_size=None,
+    insurance_includes_motor_tax=False,
+    maintenance_includes_tyres=False,
 ):
     """Horizon TCO for one vehicle.
 
     ``ownership_start`` (ISO date or ``date``) defaults to the first-registration
     date, i.e. the new-car case. The ownership period is ``[start, start + years)``.
+    A premium that bundles motor tax is reported net of tax alongside the
+    separate tax line. A workshop bundle carries tyre costs in maintenance.
     """
+    if not isinstance(insurance_includes_motor_tax, bool) or not isinstance(maintenance_includes_tyres, bool):
+        raise ValueError("Cannot calculate TCO: cost bundle flags must be booleans")
     adapter = get_adapter(country)
     adapter.validate_market_config(t, d, i)
     if t.get("status") == "draft" and not allow_draft:
@@ -251,7 +257,14 @@ def calculate_tco(
     maint = d["maintenance"][key] * years
     insurance = d["insurance_proxy"][key] * years
     tyre = d["tyres"]
-    tyres = km * years / tyre["replacement_interval_km"] * tyre["average_cost_eur"]
+    if insurance_includes_motor_tax:
+        if round(insurance, 2) < round(mt, 2):
+            raise ValueError("Cannot calculate TCO: bundled premium is below the motor tax")
+        insurance = max(0.0, insurance - mt)
+    tyres = (
+        0.0 if maintenance_includes_tyres
+        else km * years / tyre["replacement_interval_km"] * tyre["average_cost_eur"]
+    )
     due_dates = adapter.inspection_due_dates(calc_v, i, start, period_end)
     inspection = i["defaults"]["average_cost_eur"] * len(due_dates)
     schedule_path = "rules.intervals_years" if "intervals_years" in i["rules"] else "rules.intervals_months"
@@ -267,6 +280,8 @@ def calculate_tco(
         "inspection": prov.weakest(prov.class_of(i, schedule_path),
                                    prov.class_of(i, "defaults.average_cost_eur")),
     }
+    if maintenance_includes_tyres:
+        cost_provenance["tyres"] = cost_provenance["maintenance"]
     total = n + mt + energy + maint + insurance + tyres + inspection
     for label, value in (("nova", n), ("motor_tax", mt), ("energy", energy), ("maintenance", maint),
                          ("insurance", insurance), ("tyres", tyres), ("inspection", inspection), ("total", total)):
