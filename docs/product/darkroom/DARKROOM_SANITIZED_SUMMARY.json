@@ -1,0 +1,811 @@
+{
+ "operation": "DARKROOM",
+ "issue": 296,
+ "privacy": "sanitized: no LOCAL_ONLY-derived URLs, ids or filenames",
+ "submissions": [
+  {
+   "issue": 256,
+   "label": "PUBLIC",
+   "sha256_verified": true,
+   "title": "Deliverable 1: G43-01-TESLA-PHOTO-REGISTER.md"
+  },
+  {
+   "issue": 257,
+   "label": "PUBLIC",
+   "sha256_verified": true,
+   "title": "DS-OPTICS-01-LICENCE-AUDIT.md"
+  },
+  {
+   "issue": 258,
+   "label": "PUBLIC",
+   "sha256_verified": true,
+   "title": "Deliverable 1: G44-01-VW-GROUP-PHOTO-REGISTER.md"
+  },
+  {
+   "issue": 259,
+   "label": "LOCAL_ONLY",
+   "sha256_verified": true,
+   "title": "OPERATION OPTICS - QWEN S034"
+  },
+  {
+   "issue": 260,
+   "label": "LOCAL_ONLY",
+   "sha256_verified": true,
+   "title": "Deliverable 1: G45-01-VOLKSWAGEN.md"
+  },
+  {
+   "issue": 261,
+   "label": "LOCAL_ONLY",
+   "sha256_verified": true,
+   "title": "D01-01-MODEL-Y.md"
+  },
+  {
+   "issue": 262,
+   "label": "LOCAL_ONLY",
+   "sha256_verified": true,
+   "title": "D02-01-VW-GROUP.md"
+  },
+  {
+   "issue": 263,
+   "label": "LOCAL_ONLY",
+   "sha256_verified": true,
+   "title": "Deliverable 1: G46-01-TOYOTA.md"
+  },
+  {
+   "issue": 264,
+   "label": "PUBLIC",
+   "sha256_verified": true,
+   "title": "Execution & Constraints Notice"
+  },
+  {
+   "issue": 265,
+   "label": "LOCAL_ONLY",
+   "sha256_verified": true,
+   "title": "OPERATION OPTICS - QWEN S035"
+  },
+  {
+   "issue": 266,
+   "label": "LOCAL_ONLY",
+   "sha256_verified": true,
+   "title": "G47-01-FORD.md"
+  }
+ ],
+ "totals": {
+  "candidate_targets": 2814,
+  "attempted": 378,
+  "downloaded": 8,
+  "quarantined": 0,
+  "restricted": 5,
+  "broken": 3,
+  "exact_duplicate_files": 0,
+  "near_duplicate_pairs": 0,
+  "unique_photos": 8,
+  "pilot_filled": 0
+ },
+ "local_only_status_counts": {
+  "NOT_DOWNLOADED_THUMBNAIL": 730,
+  "DOWNLOADED": 6,
+  "NOT_DOWNLOADED_GALLERY_PAGE": 25,
+  "DEFERRED": 344,
+  "NOT_DOWNLOADED_DIRECT_ORIGINAL": 132,
+  "NOT_DOWNLOADED_RESIZED_DERIVATIVE": 12,
+  "BROKEN": 3
+ },
+ "public_not_attempted_counts": {
+  "NOT_DOWNLOADED_DIRECT_ORIGINAL": 877,
+  "NOT_DOWNLOADED_GALLERY_PAGE": 144,
+  "NOT_DOWNLOADED_RESIZED_DERIVATIVE": 506,
+  "NOT_DOWNLOADED_THUMBNAIL": 10
+ },
+ "public_assets": [
+  {
+   "asset_id": "DR-0BA58C5CB4A1",
+   "classification": "DIRECT_ORIGINAL",
+   "status": "DEFERRED",
+   "reason": "host rate-limited (earlier Retry-After)",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": null,
+   "background_type": null,
+   "view_straightness": "THREE_QUARTER",
+   "public_source_urls": [
+    "https://commons.wikimedia.org/wiki/File:2025_Ford_Puma_Gen-E.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "Ford",
+    "model": "Puma Gen-E",
+    "generation": "BX726 Facelift (BEV)",
+    "trim": "Gen-E",
+    "view": "FRONT_LEFT",
+    "model_year": "2025",
+    "market": "EU / UK",
+    "colour": "Blue",
+    "creator": "Calreyn88",
+    "license": "CC BY-SA 4.0",
+    "claimed_asset_id": "CA-G47-FORD-PUMAGENE-003"
+   },
+   "public_submissions": [
+    264
+   ]
+  },
+  {
+   "asset_id": "DR-1DE27CEDFE94",
+   "classification": "THUMBNAIL",
+   "status": "HELD_POLICY_WITHDRAWN",
+   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
+   "sha256": "fbeee0be022a9f6fd75cc6044ba3bd8342d7d4ebb490c7fc9faf9f06f399c4ed",
+   "native_width_px": 300,
+   "native_height_px": 240,
+   "bytes": 97696,
+   "mime": "image/png",
+   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_03_Heckansicht-Fahrerseite_20240523.jpg.crop.300.240.high.png",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_03_Heckansicht-Fahrerseite_20240523.jpg.crop.300.240.high.png"
+   ],
+   "public_claims": {},
+   "public_submissions": [
+    256
+   ]
+  },
+  {
+   "asset_id": "DR-264D3B3DAE63",
+   "classification": "DIRECT_ORIGINAL",
+   "status": "DEFERRED",
+   "reason": "host rate-limited (earlier Retry-After)",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/2025_Ford_Puma_Gen-E.jpg",
+   "background_type": null,
+   "view_straightness": "THREE_QUARTER",
+   "public_source_urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/3/3c/2025_Ford_Puma_Gen-E.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "Ford",
+    "model": "Puma Gen-E",
+    "generation": "BX726 Facelift (BEV)",
+    "trim": "Gen-E",
+    "view": "FRONT_LEFT",
+    "model_year": "2025",
+    "market": "EU / UK",
+    "colour": "Blue",
+    "creator": "Calreyn88",
+    "license": "CC BY-SA 4.0",
+    "claimed_asset_id": "CA-G47-FORD-PUMAGENE-003"
+   },
+   "public_submissions": [
+    264
+   ]
+  },
+  {
+   "asset_id": "DR-2E0F7D4AC863",
+   "classification": "THUMBNAIL",
+   "status": "HELD_POLICY_WITHDRAWN",
+   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
+   "sha256": "20e43470f62c3e55110ca068b7e220af9c2e9cd497165759ec402153ed4c64d5",
+   "native_width_px": 300,
+   "native_height_px": 240,
+   "bytes": 91728,
+   "mime": "image/png",
+   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_06_Innenansicht-Cockpit_20240523.jpg.crop.300.240.high.png",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_06_Innenansicht-Cockpit_20240523.jpg.crop.300.240.high.png"
+   ],
+   "public_claims": {},
+   "public_submissions": [
+    256
+   ]
+  },
+  {
+   "asset_id": "DR-30AC1E147546",
+   "classification": "DIRECT_ORIGINAL",
+   "status": "DEFERRED",
+   "reason": "host rate-limited (earlier Retry-After)",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": null,
+   "background_type": null,
+   "view_straightness": "THREE_QUARTER",
+   "public_source_urls": [
+    "https://commons.wikimedia.org/wiki/File:Polestar_4_SUV_Auto_Zuerich_2026_IMG_8560.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "Polestar",
+    "model": "Polestar 4",
+    "generation": "1st Gen Coupe-SUV (Pre-2026 Estate Variant)",
+    "trim": "Polestar 4 Coupe-SUV",
+    "view": "FRONT_LEFT",
+    "model_year": "2026",
+    "market": "EU (Switzerland)",
+    "colour": "Storm / Dark Grey",
+    "creator": "Alexander Migl (Alexander-93)",
+    "license": "CC BY-SA 4.0",
+    "claimed_asset_id": "CA-G47-POLESTAR-4-001"
+   },
+   "public_submissions": [
+    264
+   ]
+  },
+  {
+   "asset_id": "DR-312BBBA1485D",
+   "classification": "THUMBNAIL",
+   "status": "HELD_POLICY_WITHDRAWN",
+   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
+   "sha256": "d65b0f450f7d8d9fdf538c82ebf896f8bb93defaeb0135c7798881ba3d8fea13",
+   "native_width_px": 300,
+   "native_height_px": 240,
+   "bytes": 107837,
+   "mime": "image/png",
+   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_04_Seitenansicht-Fahrerseite-vorne_20240523.jpg.crop.300.240.high.png",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_04_Seitenansicht-Fahrerseite-vorne_20240523.jpg.crop.300.240.high.png"
+   ],
+   "public_claims": {},
+   "public_submissions": [
+    256
+   ]
+  },
+  {
+   "asset_id": "DR-317DA18027BC",
+   "classification": "DIRECT_ORIGINAL",
+   "status": "DEFERRED",
+   "reason": "host rate-limited (earlier Retry-After)",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": null,
+   "background_type": null,
+   "view_straightness": "THREE_QUARTER",
+   "public_source_urls": [
+    "https://commons.wikimedia.org/wiki/File:2024_BYD_Dolphin_Design_EV.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "BYD",
+    "model": "Dolphin",
+    "generation": "EA1 EU-Spec (Extended Front Bumper)",
+    "trim": "Design (BEV)",
+    "view": "FRONT_LEFT",
+    "model_year": "2024",
+    "market": "EU / UK",
+    "colour": "Skiing White / Urban Grey",
+    "creator": "Calreyn88",
+    "license": "CC BY-SA 4.0",
+    "claimed_asset_id": "CA-G47-BYD-DOLPHIN-001"
+   },
+   "public_submissions": [
+    264
+   ]
+  },
+  {
+   "asset_id": "DR-39F92B247287",
+   "classification": "RESTRICTED",
+   "status": "RESTRICTED",
+   "reason": "robots.txt access denied (401/403) - treated as access control",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": "https://cdn.skoda-storyboard.com/2024/11/01_Skoda_Elroq_bda5f960-768x512.jpg",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://cdn.skoda-storyboard.com/2024/11/01_Skoda_Elroq_bda5f960-768x512.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "Skoda",
+    "model": "Elroq",
+    "generation": "1. Generation (2024-2026)",
+    "trim": "Elroq 50, 60, 85, 85x, Sportline",
+    "model_year": "2025-2026",
+    "market": "EU / AT / DE",
+    "creator": "Škoda Auto a.s.",
+    "claimed_asset_id": "G43-SKO-ELQ-001"
+   },
+   "public_submissions": [
+    256
+   ]
+  },
+  {
+   "asset_id": "DR-4FA0EE010925",
+   "classification": "THUMBNAIL",
+   "status": "HELD_POLICY_WITHDRAWN",
+   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
+   "sha256": "6ba72c42a705062895c041de09a8c22ce8210b773138e0015517346bb14ff81d",
+   "native_width_px": 300,
+   "native_height_px": 240,
+   "bytes": 102642,
+   "mime": "image/png",
+   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_06_Innenansicht-Cockpit_20240523.jpg.crop.300.240.high.png",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_06_Innenansicht-Cockpit_20240523.jpg.crop.300.240.high.png"
+   ],
+   "public_claims": {},
+   "public_submissions": [
+    256
+   ]
+  },
+  {
+   "asset_id": "DR-5B03BF06BBC7",
+   "classification": "RESIZED_DERIVATIVE",
+   "status": "DOWNLOADED",
+   "reason": null,
+   "sha256": "02161639d6b25b36db525016149dbb8b471aa8ca6b42b75a075bafb49602248d",
+   "native_width_px": 2000,
+   "native_height_px": 1125,
+   "bytes": 151114,
+   "mime": "image/webp",
+   "download_url": "https://media.dacia.com/wp-content/uploads/2026/09/52593531764703bb16efeb2aaa08ec14-l.jpg.webp",
+   "background_type": "ENVIRONMENT",
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://media.dacia.com/wp-content/uploads/2026/09/52593531764703bb16efeb2aaa08ec14-l.jpg.webp"
+   ],
+   "public_claims": {
+    "manufacturer": "Dacia",
+    "model": "Spring",
+    "generation": "2. Generation Made in Europe (Novo Mesto, unveiled 2026-09-08)",
+    "trim": "Expression / Journey (distinct from 2021-2025 China-built Gen 1)",
+    "model_year": "2026-2027",
+    "market": "EU / AT / DE / CH",
+    "creator": "Renault Group / Dacia",
+    "claimed_asset_id": "G44-DAC-SPR-001"
+   },
+   "public_submissions": [
+    258
+   ]
+  },
+  {
+   "asset_id": "DR-67706B5200DE",
+   "classification": "RESTRICTED",
+   "status": "RESTRICTED",
+   "reason": "HTTP 403",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": "https://wizz.volvocars.com/images/2027/246/exterior/studioProportional/left/transparent_exterior-studioProportional-left_C5DD297D7882E5D7A59B07FD44999F955948FD90.png?client=car-configurator&w=1920",
+   "background_type": null,
+   "view_straightness": "ORTHOGONAL",
+   "public_source_urls": [
+    "https://wizz.volvocars.com/images/2027/246/exterior/studioProportional/left/transparent_exterior-studioProportional-left_C5DD297D7882E5D7A59B07FD44999F955948FD90.png?client=car-configurator&w=1920"
+   ],
+   "public_claims": {
+    "manufacturer": "Volvo",
+    "model": "EX30",
+    "generation": "1. Generation (MY2024-MY2027)",
+    "trim": "EX30 Standard / Cross Country",
+    "view": "LEFT",
+    "model_year": "2027",
+    "market": "EU / AT / DE / CH",
+    "creator": "Volvo Car Corporation",
+    "claimed_asset_id": "G44-VOL-EX30-001"
+   },
+   "public_submissions": [
+    258
+   ]
+  },
+  {
+   "asset_id": "DR-7C63AF39BFC7",
+   "classification": "RESTRICTED",
+   "status": "RESTRICTED",
+   "reason": "robots.txt access denied (401/403) - treated as access control",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": "https://cdn.skoda-storyboard.com/2025/06/DSC_0691_f463bf28-768x512.jpg",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://cdn.skoda-storyboard.com/2025/06/DSC_0691_f463bf28-768x512.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "Skoda",
+    "model": "Elroq",
+    "generation": "1. Generation (2025-2026)",
+    "trim": "Elroq RS",
+    "model_year": "2025-2026",
+    "market": "EU / AT / DE",
+    "creator": "Škoda Auto a.s.",
+    "claimed_asset_id": "G43-SKO-ELQ-002"
+   },
+   "public_submissions": [
+    256
+   ]
+  },
+  {
+   "asset_id": "DR-8174D2F3F6F5",
+   "classification": "THUMBNAIL",
+   "status": "HELD_POLICY_WITHDRAWN",
+   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
+   "sha256": "f838b201e62eaa73c5db7dc263f1bdeb470a27162820cebd9735d86e78b8469d",
+   "native_width_px": 300,
+   "native_height_px": 240,
+   "bytes": 107796,
+   "mime": "image/png",
+   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_09_Innenansicht-Armlehne-vorne_20240523.jpg.crop.300.240.high.png",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_09_Innenansicht-Armlehne-vorne_20240523.jpg.crop.300.240.high.png"
+   ],
+   "public_claims": {},
+   "public_submissions": [
+    256
+   ]
+  },
+  {
+   "asset_id": "DR-861A1854A74D",
+   "classification": "RESTRICTED",
+   "status": "RESTRICTED",
+   "reason": "HTTP 403",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": "https://www.media.stellantis.com/cache/0/f/6/4/b/0f64b75ddf5e8e19de973bebc7f32df38e7518e1.jpeg",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://www.media.stellantis.com/cache/0/f/6/4/b/0f64b75ddf5e8e19de973bebc7f32df38e7518e1.jpeg"
+   ],
+   "public_claims": {
+    "manufacturer": "Peugeot",
+    "model": "e-208",
+    "generation": "P21 Facelift (2024-2026)",
+    "trim": "Style / Allure / GT / E-208 GTi (207 kW, Dec 2026)",
+    "model_year": "2025-2026",
+    "market": "AT / EU",
+    "creator": "Automobiles Peugeot / Stellantis",
+    "claimed_asset_id": "G44-PEU-208-001"
+   },
+   "public_submissions": [
+    258
+   ]
+  },
+  {
+   "asset_id": "DR-BFFEBAAC5E17",
+   "classification": "RESTRICTED",
+   "status": "RESTRICTED",
+   "reason": "robots.txt access denied (401/403) - treated as access control",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": "https://cdn.skoda-storyboard.com/2020/08/ENYAQ_iV_041-768x512.jpg",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://cdn.skoda-storyboard.com/2020/08/ENYAQ_iV_041-768x512.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "Skoda",
+    "model": "Enyaq",
+    "generation": "5A / Facelift (2025-2026)",
+    "trim": "Enyaq SUV & Coupe (Selection / Sportline / RS)",
+    "model_year": "2025-2026",
+    "market": "EU / AT / DE",
+    "creator": "Škoda Auto a.s.",
+    "claimed_asset_id": "G44-VWG-ENY-001"
+   },
+   "public_submissions": [
+    258
+   ]
+  },
+  {
+   "asset_id": "DR-C2B6C67AE204",
+   "classification": "THUMBNAIL",
+   "status": "HELD_POLICY_WITHDRAWN",
+   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
+   "sha256": "1fb049df13873224ce9cac3eb50c3aadda772de91f8c0d54eaeac313007748d9",
+   "native_width_px": 300,
+   "native_height_px": 240,
+   "bytes": 114134,
+   "mime": "image/png",
+   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_01_Seitenansicht-Fahrerseite-vorne_20240523.jpg.crop.300.240.high.png",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_01_Seitenansicht-Fahrerseite-vorne_20240523.jpg.crop.300.240.high.png"
+   ],
+   "public_claims": {},
+   "public_submissions": [
+    256
+   ]
+  },
+  {
+   "asset_id": "DR-CAB7E9C8C03C",
+   "classification": "THUMBNAIL",
+   "status": "HELD_POLICY_WITHDRAWN",
+   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
+   "sha256": "10fd8aaa26389a0aca1d27ae5d559f98cc6bad400a77738ad0e97b4216543f6e",
+   "native_width_px": 300,
+   "native_height_px": 240,
+   "bytes": 99339,
+   "mime": "image/png",
+   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_02_Seitenansicht-Fahrerseite_20240523.jpg.crop.300.240.high.png",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_02_Seitenansicht-Fahrerseite_20240523.jpg.crop.300.240.high.png"
+   ],
+   "public_claims": {},
+   "public_submissions": [
+    256
+   ]
+  },
+  {
+   "asset_id": "DR-D158F4289640",
+   "classification": "RESIZED_DERIVATIVE",
+   "status": "DOWNLOADED",
+   "reason": null,
+   "sha256": "0e52a1a6a46e5a0eebaf2f3251ac483199e3d2d3172e21358af6d5038b3542ef",
+   "native_width_px": 2000,
+   "native_height_px": 1124,
+   "bytes": 132116,
+   "mime": "image/webp",
+   "download_url": "https://media.renault.com/wp-content/uploads/2026/08/d85d6418fc1af3b3f15330ed086b2e30-l.jpg.webp",
+   "background_type": "ENVIRONMENT",
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://media.renault.com/wp-content/uploads/2026/08/d85d6418fc1af3b3f15330ed086b2e30-l.jpg.webp"
+   ],
+   "public_claims": {
+    "manufacturer": "Renault",
+    "model": "Renault 5 E-Tech Electric",
+    "generation": "MY2026-MY2027 (Aug 2026 Range Update)",
+    "trim": "Five (36.5/40 kWh), Evolution (40/52 kWh), Techno (40/52 kWh), Iconic Cinq (52 kWh), Roland-Garros (52 kWh)",
+    "model_year": "2026-2027",
+    "market": "EU / AT / DE / CH",
+    "creator": "Renault Group",
+    "claimed_asset_id": "G43-REN-R5-001"
+   },
+   "public_submissions": [
+    256
+   ]
+  },
+  {
+   "asset_id": "DR-D8F2B77AA22E",
+   "classification": "DIRECT_ORIGINAL",
+   "status": "DEFERRED",
+   "reason": "host rate-limited (earlier Retry-After)",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Polestar_4_SUV_Auto_Zuerich_2026_IMG_8560.jpg",
+   "background_type": null,
+   "view_straightness": "THREE_QUARTER",
+   "public_source_urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/e/e5/Polestar_4_SUV_Auto_Zuerich_2026_IMG_8560.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "Polestar",
+    "model": "Polestar 4",
+    "generation": "1st Gen Coupe-SUV (Pre-2026 Estate Variant)",
+    "trim": "Polestar 4 Coupe-SUV",
+    "view": "FRONT_LEFT",
+    "model_year": "2026",
+    "market": "EU (Switzerland)",
+    "colour": "Storm / Dark Grey",
+    "creator": "Alexander Migl (Alexander-93)",
+    "license": "CC BY-SA 4.0",
+    "claimed_asset_id": "CA-G47-POLESTAR-4-001"
+   },
+   "public_submissions": [
+    264
+   ]
+  },
+  {
+   "asset_id": "DR-D8FF2648751C",
+   "classification": "THUMBNAIL",
+   "status": "HELD_POLICY_WITHDRAWN",
+   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
+   "sha256": "2573ae4ade549e366cb08438131b757de7f7f809422aca8b3cd7e06adc9b18b9",
+   "native_width_px": 300,
+   "native_height_px": 240,
+   "bytes": 95266,
+   "mime": "image/png",
+   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_05_Seitenansicht-Fahrerseite-hinten_20240523.jpg.crop.300.240.high.png",
+   "background_type": null,
+   "view_straightness": "UNKNOWN",
+   "public_source_urls": [
+    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_05_Seitenansicht-Fahrerseite-hinten_20240523.jpg.crop.300.240.high.png"
+   ],
+   "public_claims": {},
+   "public_submissions": [
+    256
+   ]
+  },
+  {
+   "asset_id": "DR-E523AC04C975",
+   "classification": "DIRECT_ORIGINAL",
+   "status": "DEFERRED",
+   "reason": "host rate-limited (earlier Retry-After)",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Ford_Puma_Gen-E_Autofr%C3%BChling_Ulm_2025_DSC_8726.jpg",
+   "background_type": null,
+   "view_straightness": "THREE_QUARTER",
+   "public_source_urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/d/d8/Ford_Puma_Gen-E_Autofr%C3%BChling_Ulm_2025_DSC_8726.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "Ford",
+    "model": "Puma Gen-E",
+    "generation": "BX726 Facelift (BEV)",
+    "trim": "Gen-E (All European Trims)",
+    "view": "REAR_LEFT",
+    "model_year": "2025",
+    "market": "EU (Germany)",
+    "colour": "Electric Yellow",
+    "creator": "Alexander Migl (Alexander-93)",
+    "license": "CC BY-SA 4.0",
+    "claimed_asset_id": "CA-G47-FORD-PUMAGENE-002"
+   },
+   "public_submissions": [
+    264
+   ]
+  },
+  {
+   "asset_id": "DR-E56B3FD9292E",
+   "classification": "DIRECT_ORIGINAL",
+   "status": "DEFERRED",
+   "reason": "host rate-limited (earlier Retry-After)",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/2024_BYD_Dolphin_Design_EV.jpg",
+   "background_type": null,
+   "view_straightness": "THREE_QUARTER",
+   "public_source_urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/9/9e/2024_BYD_Dolphin_Design_EV.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "BYD",
+    "model": "Dolphin",
+    "generation": "EA1 EU-Spec (Extended Front Bumper)",
+    "trim": "Design (BEV)",
+    "view": "FRONT_LEFT",
+    "model_year": "2024",
+    "market": "EU / UK",
+    "colour": "Skiing White / Urban Grey",
+    "creator": "Calreyn88",
+    "license": "CC BY-SA 4.0",
+    "claimed_asset_id": "CA-G47-BYD-DOLPHIN-001"
+   },
+   "public_submissions": [
+    264
+   ]
+  },
+  {
+   "asset_id": "DR-EAB1A931E794",
+   "classification": "DIRECT_ORIGINAL",
+   "status": "DEFERRED",
+   "reason": "host rate-limited (earlier Retry-After)",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Ford_Puma_Gen-E_Autofr%C3%BChling_Ulm_2025_DSC_8720.jpg",
+   "background_type": null,
+   "view_straightness": "THREE_QUARTER",
+   "public_source_urls": [
+    "https://upload.wikimedia.org/wikipedia/commons/6/64/Ford_Puma_Gen-E_Autofr%C3%BChling_Ulm_2025_DSC_8720.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "Ford",
+    "model": "Puma Gen-E",
+    "generation": "BX726 Facelift (BEV)",
+    "trim": "Gen-E (All European Trims)",
+    "view": "FRONT_LEFT",
+    "model_year": "2025",
+    "market": "EU (Germany)",
+    "colour": "Electric Yellow",
+    "creator": "Alexander Migl (Alexander-93)",
+    "license": "CC BY-SA 4.0",
+    "claimed_asset_id": "CA-G47-FORD-PUMAGENE-001"
+   },
+   "public_submissions": [
+    264
+   ]
+  },
+  {
+   "asset_id": "DR-EF242C747EF9",
+   "classification": "DIRECT_ORIGINAL",
+   "status": "DEFERRED",
+   "reason": "host rate-limited (earlier Retry-After)",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": null,
+   "background_type": null,
+   "view_straightness": "THREE_QUARTER",
+   "public_source_urls": [
+    "https://commons.wikimedia.org/wiki/File:Ford_Puma_Gen-E_Autofr%C3%BChling_Ulm_2025_DSC_8720.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "Ford",
+    "model": "Puma Gen-E",
+    "generation": "BX726 Facelift (BEV)",
+    "trim": "Gen-E (All European Trims)",
+    "view": "FRONT_LEFT",
+    "model_year": "2025",
+    "market": "EU (Germany)",
+    "colour": "Electric Yellow",
+    "creator": "Alexander Migl (Alexander-93)",
+    "license": "CC BY-SA 4.0",
+    "claimed_asset_id": "CA-G47-FORD-PUMAGENE-001"
+   },
+   "public_submissions": [
+    264
+   ]
+  },
+  {
+   "asset_id": "DR-F82E856795FD",
+   "classification": "DIRECT_ORIGINAL",
+   "status": "DEFERRED",
+   "reason": "host rate-limited (earlier Retry-After)",
+   "sha256": null,
+   "native_width_px": null,
+   "native_height_px": null,
+   "bytes": null,
+   "mime": null,
+   "download_url": null,
+   "background_type": null,
+   "view_straightness": "THREE_QUARTER",
+   "public_source_urls": [
+    "https://commons.wikimedia.org/wiki/File:Ford_Puma_Gen-E_Autofr%C3%BChling_Ulm_2025_DSC_8726.jpg"
+   ],
+   "public_claims": {
+    "manufacturer": "Ford",
+    "model": "Puma Gen-E",
+    "generation": "BX726 Facelift (BEV)",
+    "trim": "Gen-E (All European Trims)",
+    "view": "REAR_LEFT",
+    "model_year": "2025",
+    "market": "EU (Germany)",
+    "colour": "Electric Yellow",
+    "creator": "Alexander Migl (Alexander-93)",
+    "license": "CC BY-SA 4.0",
+    "claimed_asset_id": "CA-G47-FORD-PUMAGENE-002"
+   },
+   "public_submissions": [
+    264
+   ]
+  }
+ ]
+}
