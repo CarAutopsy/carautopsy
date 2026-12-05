@@ -2,7 +2,7 @@
 
 Supersedes by pointer `first100_family_ledger_20261205.json` (JSON SHA-256 over LF bytes `de6d9d4a1a260cedd66f5420684cf0d788a2c606aee7a74e775784969842a8c4`); the old files are retained unchanged. This ledger is named `_v2` because the plain `20261205` name is already taken by the ledger merged earlier the same day via PR #268; the generation date 2026-12-05 is kept truthful. Digests nexus intake #195-#206 (10 PUBLIC_ONLY payloads digest-verified, #201 S020 held LOCAL_ONLY, #202 is the Z09 staging pull request and not an intake submission). Research-only; no catalog write; no activation.
 
-This ledger JSON SHA-256 over LF bytes: `7728b8dbf855ecdac86f5b806a065625bcc582894c0eb06fa508701302a18e59`
+This ledger JSON SHA-256 over LF bytes: `9b4357f78b745038eb6ad9067b8e0043475541acae2bca5d26c168e11b53af10`
 
 All 10 PUBLIC_ONLY payloads were fetched at their pinned commits and SHA-256 verified. Plain bytes mismatch for all 10 (the inbox files wrap the payload in a 4-backtick fence plus header); the repo rule was applied: inline payload from the fence line to the end of the file minus the final byte - all 10 match. #201 (S020, LOCAL_ONLY) was NOT read: it is recorded by nexus locator + SHA-256 only, per the privacy rule.
 
@@ -30,7 +30,7 @@ The `supersedes` block in the v2 JSON is informational provenance. No code, inde
 
 ## Hash verification
 
-`tests/test_first100_ledger_hashes.py` recomputes the SHA-256 over LF-normalized bytes and asserts the declared values: the superseded v1 ledger JSON (`de6d9d4a...`, declared in the v2 JSON `supersedes` block and above), this v2 ledger JSON (`7728b8db...`, declared above), and `trial_input_candidates_20261205.json` (LF SHA-256 `c66102f11a038e3ea3967043ea2371ac95cebdc8e5bc52f94c145a6af828ab4c`; the earlier `ac612ca4...` in the PR body predates the review fixes). Nexus `payload_sha256` values are NOT re-verified by that test: the nexus payloads are not in this repository; they were verified at digest time only.
+`tests/test_first100_ledger_hashes.py` recomputes the SHA-256 over LF-normalized bytes and asserts the declared values: the superseded v1 ledger JSON (`de6d9d4a...`, declared in the v2 JSON `supersedes` block and above), this v2 ledger JSON (`9b4357f7...`, declared above; it was `7728b8db...` before the review fix added the `family_source_recount` blocks), and `trial_input_candidates_20261205.json` (LF SHA-256 `c66102f11a038e3ea3967043ea2371ac95cebdc8e5bc52f94c145a6af828ab4c`; the earlier `ac612ca4...` in the PR body predates the review fixes). Nexus `payload_sha256` values are NOT re-verified by that test: the nexus payloads are not in this repository; they were verified at digest time only.
 
 ## Count scopes
 
@@ -45,7 +45,7 @@ The counts in this ledger measure different things:
 | 42 | issues listed in `evidence_policy.intake_payload_provenance.issue_enumeration_exact` (the 32 from v1 plus the 10 of this delta) | JSON `digest_verified_intake_payload_count` |
 | 173 | 130 + 19 + 24 in `evidence_policy.source_provenance_classes`; these per-class source-entry counts are carried over from v1 and were NOT recomputed for v2 | JSON `source_provenance_classes` |
 
-Recomputed from the committed v2 `families` array (asserted by the same test): 351 family source entries (297 with nexus locator + payload SHA-256, 35 staged nexus PR entries, 19 CarAutopsy-main entries), covering 50 distinct (nexus_issue, payload_sha256) pairs. The 42-issue enumeration omits #176, #177, #179, #182, #189, #190, #191 and #193, which do appear in family sources; and the 173 class total does not match 351. Both stated values are therefore stale or narrower than the family data, and the family-derived figures above should be used.
+Recomputed from the committed v2 `families` array (asserted by the same test): 351 family source entries (297 with nexus locator + payload SHA-256, 35 staged nexus PR entries, 19 CarAutopsy-main entries), covering 50 distinct (nexus_issue, payload_sha256) pairs. The 42-issue enumeration omits #176, #177, #179, #182, #189, #190, #191 and #193, which do appear in family sources; and the 173 class total does not match 351. Both stated values are therefore stale or narrower than the family data. The JSON keeps them as originally stated and records the recount in-file under `evidence_policy.intake_payload_provenance.family_source_recount` and `evidence_policy.source_provenance_classes.family_source_recount` (same `correction` pattern as the earlier 33->42 fix); use the recount.
 
 Verified = 0 and TCO-ready = 0 remain (fail-closed; unchanged reasons; the #195-#206 payloads carry evidence grade UNVERIFIED and their trial fixtures are explicitly NOT_EXECUTED).
 
