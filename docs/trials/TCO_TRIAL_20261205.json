@@ -1,0 +1,673 @@
+{
+  "trial_id": "TCO_TRIAL_20261205",
+  "trial_date": "2026-12-05",
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "spec_file": "data/trials/pilot_set_20261205.json",
+  "spec_blob_sha256": "c17de20526205935415d7e62230ef28174db52f79cf61b2f361826e1df40a961",
+  "harness_git_sha": "917d94716765fdd5d62738fac81c2a114ee848e2",
+  "scenario": {
+    "first_registration_date": "2026-12-05",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "horizon": "horizon_years_default and annual_km_default from country-packs/AT/defaults.yaml"
+  },
+  "sources": {
+    "b003": {
+      "file": "data/research/motor_atlas_mistral_b003_20261203.json",
+      "blob_sha256": "2934639e3cd50e424951426fb9fba8c893592c90f07f07b2b15ec910e45ebaee"
+    },
+    "b010": {
+      "file": "data/research/motor_atlas_mistral_b010_20261204.json",
+      "blob_sha256": "9f1bcb1a3892af9f39e85022b8e655a81624bc585f7d81e6900942f46b7974c0"
+    },
+    "b011": {
+      "file": "data/research/motor_atlas_mistral_b011_20261204.json",
+      "blob_sha256": "bebe701ac48f6f9baa8d77b7fc3a1d3caa5690244d50e5eda5026e3cd8947d70"
+    },
+    "ledger": {
+      "file": "data/research/first100/first100_family_ledger_20261205.json",
+      "blob_sha256": "de6d9d4a1a260cedd66f5420684cf0d788a2c606aee7a74e775784969842a8c4"
+    },
+    "price_candidates": {
+      "file": "docs/research/pilot-batch-001-price-candidates.json",
+      "blob_sha256": "43612faa9de04639826afc9251230acc0bb5fb8d8c348e9cb78435b2c4b225b2"
+    }
+  },
+  "engines": {
+    "main-0.5.0": {
+      "engine_version": "0.5.0",
+      "tax_pack_version": "1.2.0-draft",
+      "tax_pack_status": "draft",
+      "defaults_version": "1.0.0",
+      "horizon_years_default": 5,
+      "annual_km_default": 15000,
+      "git_sha": "917d94716765fdd5d62738fac81c2a114ee848e2",
+      "git_dirty": false,
+      "cars": {
+        "tesla-model-y": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        },
+        "skoda-elroq": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        },
+        "kia-ev3": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        },
+        "renault-5": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        },
+        "vw-golf": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        },
+        "vw-tiguan": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        }
+      }
+    },
+    "pr272-0.5.1": {
+      "engine_version": "0.5.1",
+      "tax_pack_version": "1.2.0-draft",
+      "tax_pack_status": "draft",
+      "defaults_version": "1.0.0",
+      "horizon_years_default": 5,
+      "annual_km_default": 15000,
+      "git_sha": "6527306152d96bc21536e368fff7187811279295",
+      "git_dirty": false,
+      "cars": {
+        "tesla-model-y": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        },
+        "skoda-elroq": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        },
+        "kia-ev3": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        },
+        "renault-5": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        },
+        "vw-golf": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        },
+        "vw-tiguan": {
+          "status": "REFUSED",
+          "error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class"
+        }
+      }
+    }
+  },
+  "cars": [
+    {
+      "car_id": "tesla-model-y",
+      "display_name": "Tesla Model Y",
+      "trim": "UNRESOLVED",
+      "trim_rationale": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**; family is only listed in the FIRST100 ledger (status researched, values held in external nexus payloads, not committed).",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "ledger",
+          "json_path": "families[4].notes[0]",
+          "source_value": "BEV pilot candidate; provider attribution: deepseek content under qwen-labeled issue #165 (mismatch recorded, not resolved by guessing)",
+          "transform": {
+            "op": "startswith",
+            "prefix": "BEV pilot candidate",
+            "value": "bev"
+          },
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "MISSING",
+          "reason": "no committed research states the EU vehicle category M1; not inferred"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "MISSING",
+          "reason": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**"
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "MISSING",
+          "evidence": {
+            "source": "ledger",
+            "json_path": "families[4].missing_mandatory_fields[0]",
+            "source_value": "at_homologated_eigengewicht_kg (COC/Typenschein basis)"
+          },
+          "reason": "ledger lists the AT homologated Eigengewicht as a missing mandatory field"
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "MISSING",
+          "reason": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**"
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "MISSING",
+          "reason": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**"
+        }
+      ],
+      "missing_inputs": [
+        "identity.vehicle_class",
+        "performance.electric_motor_continuous_power_w",
+        "dimensions.own_weight_kg",
+        "dimensions.max_permissible_mass_kg",
+        "energy.consumption_wh_km.wltp_combined"
+      ]
+    },
+    {
+      "car_id": "skoda-elroq",
+      "display_name": "Skoda Elroq",
+      "trim": "UNRESOLVED",
+      "trim_rationale": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**; family is only listed in the FIRST100 ledger (status researched, values held in external nexus payloads, not committed). The only Elroq atlas records are DE (b011 elroq-de-bev-*); foreign-market values are excluded from AT inputs and that record has no continuous power or own weight anyway.",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "ledger",
+          "json_path": "families[100].notes[0]",
+          "source_value": "BEV pilot candidate",
+          "transform": {
+            "op": "startswith",
+            "prefix": "BEV pilot candidate",
+            "value": "bev"
+          },
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "MISSING",
+          "reason": "no committed research states the EU vehicle category M1; not inferred"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "MISSING",
+          "reason": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**"
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "MISSING",
+          "evidence": {
+            "source": "ledger",
+            "json_path": "families[100].missing_mandatory_fields[0]",
+            "source_value": "at_homologated_eigengewicht_kg (COC/Typenschein basis)"
+          },
+          "reason": "ledger lists the AT homologated Eigengewicht as a missing mandatory field"
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "MISSING",
+          "reason": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**"
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "MISSING",
+          "reason": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**"
+        }
+      ],
+      "missing_inputs": [
+        "identity.vehicle_class",
+        "performance.electric_motor_continuous_power_w",
+        "dimensions.own_weight_kg",
+        "dimensions.max_permissible_mass_kg",
+        "energy.consumption_wh_km.wltp_combined"
+      ]
+    },
+    {
+      "car_id": "kia-ev3",
+      "display_name": "Kia EV3",
+      "trim": "UNRESOLVED",
+      "trim_rationale": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**; family is only listed in the FIRST100 ledger (status researched, values held in external nexus payloads, not committed).",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "ledger",
+          "json_path": "families[68].notes[0]",
+          "source_value": "BEV pilot candidate; qwen lane surrendered EV3 to z.ai per #153",
+          "transform": {
+            "op": "startswith",
+            "prefix": "BEV pilot candidate",
+            "value": "bev"
+          },
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "MISSING",
+          "reason": "no committed research states the EU vehicle category M1; not inferred"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "MISSING",
+          "reason": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**"
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "MISSING",
+          "evidence": {
+            "source": "ledger",
+            "json_path": "families[68].missing_mandatory_fields[0]",
+            "source_value": "at_homologated_eigengewicht_kg (COC/Typenschein basis)"
+          },
+          "reason": "ledger lists the AT homologated Eigengewicht as a missing mandatory field"
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "MISSING",
+          "reason": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**"
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "MISSING",
+          "reason": "no AT trim-level research record exists for this family in data/research/**, docs/research/** or docs/evidence/**"
+        }
+      ],
+      "missing_inputs": [
+        "identity.vehicle_class",
+        "performance.electric_motor_continuous_power_w",
+        "dimensions.own_weight_kg",
+        "dimensions.max_permissible_mass_kg",
+        "energy.consumption_wh_km.wltp_combined"
+      ]
+    },
+    {
+      "car_id": "renault-5",
+      "display_name": "Renault 5 E-Tech",
+      "trim": "Evolution E-Tech elektrisch 120 Urban Range (AT, order code E2 A3 P 6)",
+      "trim_rationale": "AT base trim in B003 (r5-at-evolution-electric-120) with an exact AT price-list row; no B003 correction round changes its values. Every AT R5 trim documents the own weight only as a range.",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[8].powertrain.fuel",
+          "source_value": "Elektrisch (BEV)",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Elektrisch (BEV)": "bev"
+            }
+          },
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b003",
+            "json_path": "[8].identity.vehicle_class",
+            "source_value": null
+          },
+          "reason": "no committed research states the EU vehicle category M1; not inferred"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[8].powertrain.electric_motor.continuous_power_30min_kW",
+          "source_value": 78,
+          "transform": {
+            "op": "scale",
+            "factor": 1000
+          },
+          "value": 78000
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b003",
+            "json_path": "[8].mass_measurements.missing_data_note",
+            "source_value": "Leergewicht nur als Bereich (1.372-1.412 kg) dokumentiert -> kein Einzelwert; A11-Mapping auf null."
+          },
+          "reason": "own weight documented only as a range (1,372-1,412 kg); no single value, not picked"
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[8].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 1865,
+          "transform": null,
+          "value": 1865
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[8].wltp.consumption_combined_kwh_100km",
+          "source_value": 14.1,
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          },
+          "value": 141.0
+        }
+      ],
+      "missing_inputs": [
+        "identity.vehicle_class",
+        "dimensions.own_weight_kg"
+      ]
+    },
+    {
+      "car_id": "vw-golf",
+      "display_name": "VW Golf",
+      "trim": "TSI 85 kW (115 PS), AT",
+      "trim_rationale": "B010 record golf-at-tsi-115 is the only AT record of this powertrain; B010 keeps one record per market/model/powertrain (trims only as price points) and no B010 correction touches it.",
+      "powertrain_family": "ice",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b010",
+          "json_path": "[13].powertrain.fuel",
+          "source_value": "Benzin",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Benzin": "ice_petrol"
+            }
+          },
+          "value": "ice_petrol"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b010",
+            "json_path": "[13].identity.vehicle_class",
+            "source_value": "passenger"
+          },
+          "reason": "research says 'passenger', not the EU category M1; not mapped"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.combustion_engine_power_w",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b010",
+          "json_path": "[13].powertrain.combustion_engine.power_kW",
+          "source_value": 85,
+          "transform": {
+            "op": "scale",
+            "factor": 1000
+          },
+          "value": 85000
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b010",
+            "json_path": "[13].mass_measurements.missing_data_note",
+            "source_value": "Massen in AT-Preisliste nicht ausgewiesen."
+          },
+          "reason": "masses not in the AT price list"
+        },
+        {
+          "input": "emissions.co2_wltp_gpkm",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b010",
+            "json_path": "[13].wltp.co2_combined_g_km",
+            "source_value": null
+          },
+          "reason": "no WLTP CO2 value"
+        },
+        {
+          "input": "extensions.fuel_consumption_l_100km.wltp_combined",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b010",
+            "json_path": "[13].wltp.consumption_range_l_100km",
+            "source_value": "5,3-6,5"
+          },
+          "reason": "only a range (5,3-6,5 l/100 km) per equipment line; not picked"
+        },
+        {
+          "input": "offer.purchase_price_excl_vat_eur",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b010",
+            "json_path": "[13].pricing.value_eur",
+            "source_value": null
+          },
+          "reason": "no exact variant price (B010-BLOCK-07)"
+        }
+      ],
+      "missing_inputs": [
+        "identity.vehicle_class",
+        "dimensions.max_permissible_mass_kg",
+        "emissions.co2_wltp_gpkm",
+        "extensions.fuel_consumption_l_100km.wltp_combined",
+        "offer.purchase_price_excl_vat_eur"
+      ]
+    },
+    {
+      "car_id": "vw-tiguan",
+      "display_name": "VW Tiguan TDI",
+      "trim": "TDI DSG 110 kW (150 PS), AT",
+      "trim_rationale": "B010 record tiguan-at-tdi-150 is the only AT record of this powertrain; B010 keeps one record per market/model/powertrain (trims only as price points) and no B010 correction touches it.",
+      "powertrain_family": "ice",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b010",
+          "json_path": "[4].powertrain.fuel",
+          "source_value": "Diesel",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Diesel": "ice_diesel"
+            }
+          },
+          "value": "ice_diesel"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b010",
+            "json_path": "[4].identity.vehicle_class",
+            "source_value": "passenger"
+          },
+          "reason": "research says 'passenger', not the EU category M1; not mapped"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-05"
+        },
+        {
+          "input": "performance.combustion_engine_power_w",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b010",
+          "json_path": "[4].powertrain.combustion_engine.power_kW",
+          "source_value": 110,
+          "transform": {
+            "op": "scale",
+            "factor": 1000
+          },
+          "value": 110000
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b010",
+            "json_path": "[4].mass_measurements.missing_data_note",
+            "source_value": "Massen in AT-Preisliste nicht ausgewiesen."
+          },
+          "reason": "masses not in the AT price list"
+        },
+        {
+          "input": "emissions.co2_wltp_gpkm",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b010",
+            "json_path": "[4].wltp.co2_combined_g_km",
+            "source_value": null
+          },
+          "reason": "no WLTP CO2 value"
+        },
+        {
+          "input": "extensions.fuel_consumption_l_100km.wltp_combined",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b010",
+            "json_path": "[4].wltp.consumption_range_l_100km",
+            "source_value": "5,3-6,5"
+          },
+          "reason": "only a range (5,3-6,5 l/100 km) per equipment line; not picked"
+        },
+        {
+          "input": "offer.purchase_price_excl_vat_eur",
+          "status": "MISSING",
+          "evidence": {
+            "source": "b010",
+            "json_path": "[4].pricing.value_eur",
+            "source_value": null
+          },
+          "reason": "no exact variant price (B010-BLOCK-07)"
+        }
+      ],
+      "missing_inputs": [
+        "identity.vehicle_class",
+        "dimensions.max_permissible_mass_kg",
+        "emissions.co2_wltp_gpkm",
+        "extensions.fuel_consumption_l_100km.wltp_combined",
+        "offer.purchase_price_excl_vat_eur"
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "car_id": "tesla-model-y",
+      "base": "main-0.5.0",
+      "other": "pr272-0.5.1",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "other_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    },
+    {
+      "car_id": "skoda-elroq",
+      "base": "main-0.5.0",
+      "other": "pr272-0.5.1",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "other_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    },
+    {
+      "car_id": "kia-ev3",
+      "base": "main-0.5.0",
+      "other": "pr272-0.5.1",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "other_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    },
+    {
+      "car_id": "renault-5",
+      "base": "main-0.5.0",
+      "other": "pr272-0.5.1",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "other_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    },
+    {
+      "car_id": "vw-golf",
+      "base": "main-0.5.0",
+      "other": "pr272-0.5.1",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "other_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    },
+    {
+      "car_id": "vw-tiguan",
+      "base": "main-0.5.0",
+      "other": "pr272-0.5.1",
+      "base_status": "REFUSED",
+      "other_status": "REFUSED",
+      "line_deltas": [],
+      "base_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "other_error": "ValueError: Cannot calculate Austrian tax: missing identity.vehicle_class",
+      "explanation": "both engines refuse with the identical error; no cost line exists to compare"
+    }
+  ],
+  "engine_change_notes": [
+    "0.5.1 (PR #272) selects the NoVA tariff date from an optional offer.nova_transaction (prior-year election), so the AT offer is now looked up before CO2.",
+    "0.5.1 computes motor-tax tiers in Decimal and assesses the horizon by covered days (BMF 30-day month convention) instead of monthly x 12 x years.",
+    "0.5.1 makes BEV motor tax zero before 2025-04-01 and adds a grid/battery consumption boundary with an optional charging-loss fraction.",
+    "None of these paths is reached when an input checked earlier (identity.vehicle_class) is missing."
+  ],
+  "findings": [
+    "All six cars refuse on both engines at the first statutory check, identity.vehicle_class. No committed research states the EU category M1 (B010 says 'passenger'; B003 and the ledger say nothing). Mapping 'passenger' to M1 needs an owner decision; it was not inferred.",
+    "The coverage tables show that the cars would still refuse after M1: the R5 has its own weight only as a range; Model Y, Elroq and EV3 have no committed AT trim record (values sit in external nexus payloads); Golf and Tiguan lack WLTP CO2, an exact fuel consumption, max mass and an exact AT price.",
+    "Engine observation (not fixed here): calculate_tco returns None instead of raising when identity.powertrain is missing (scripts/tco_engine.py, `if not pt: return None`). The harness reports that as REFUSED, but other callers could treat None as a silent skip.",
+    "No engine bug blocked a trial: every refusal is the engine's intended fail-closed path."
+  ]
+}
