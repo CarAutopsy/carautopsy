@@ -76,14 +76,24 @@ bypass a guard, alter a freshness limit, modify a validator, publish directly to
      `409cf365f3edca2b3d6b353f1724846165be4f35c51e551a4658e4f550e43e75`,
      Vienna 2026 sample). The range must stay tagged `UNSOURCED_DEFAULT` and must
      not be labelled verified or market price.
-   - Not covered by this amendment: `reinspection_cost_eur: 15.00` (also
-     `UNSOURCED_DEFAULT`). The owner has not said whether it is accepted the
-     same way; it stays an open owner confirmation.
+   - **OWNER-DECISION AMENDMENT 2026-12-04 (second amendment):**
+     `reinspection_cost_eur: 15.00` is accepted by the owner as
+     `UNSOURCED_DEFAULT` in **both AT and DE**, in the same way as the
+     inspection range above. It stays tagged `UNSOURCED_DEFAULT` in
+     `country-packs/AT/inspections.yaml` and
+     `country-packs/DE/inspections.yaml`, must never be labelled verified or
+     market price, and no further owner confirmation is pending. A guard test
+     (`tests/test_reinspection_cost_default_guard.py`) fails if either file
+     loses the `UNSOURCED_DEFAULT` tag or changes the `15.00` value.
+     ~~Superseded: "Not covered by this amendment: `reinspection_cost_eur:
+     15.00` (also `UNSOURCED_DEFAULT`). The owner has not said whether it is
+     accepted the same way; it stays an open owner confirmation."~~
    - ~~Superseded: `average_cost_eur: 35.00`; owner-provided official
      ÖAMTC/ARBÖ §57a information with URL, retrieval date and licence/terms
      status; source pointers `at-oeamtc-57a`, `at-arboe-57a`.~~ (Those pointers
-     were dropped from the pack in #261.) `reinspection_cost_eur: 15.00` is NOT
-     superseded: its confirmation stays open, as stated above.
+     were dropped from the pack in #261.) `reinspection_cost_eur: 15.00` is
+     **superseded by the 2026-12-04 owner decision above** and no longer an
+     open confirmation.
 
 4. **Defaults and assumptions**
    - Confirm in `country-packs/AT/defaults.yaml`: horizon 5 years, 15,000 km/y,
