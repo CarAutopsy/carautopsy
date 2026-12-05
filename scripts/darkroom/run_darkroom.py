@@ -333,6 +333,10 @@ def cmd_register(a) -> None:
         if rec["status"] == "DOWNLOADED" and max(rec["width"], rec["height"]) < core.THUMBNAIL_MAX_EDGE:
             rec["classification"] = "THUMBNAIL"
         rec["url_classification"] = g["classification"]
+        if rec["status"] == "DOWNLOADED" and g.get("discovery_policy", "DISCOVERED_ELIGIBLE") != "DISCOVERED_ELIGIBLE":
+            # fetched under a host policy that was later withdrawn: kept on disk, excluded from review/export
+            rec["status"] = "HELD_POLICY_WITHDRAWN"
+            rec["reason"] = f"downloaded before policy change; now {g.get('discovery_policy')}; owner decides"
         if rec["status"] in ("RESTRICTED", "BROKEN"):
             rec["classification"] = rec["status"]
         if rec["status"] == "RESTRICTED":
@@ -345,7 +349,10 @@ def cmd_register(a) -> None:
     ok = [x for x in assets if x["status"] == "DOWNLOADED"]
     # owner-assigned view tags exported from the gallery (05_Review/OWNER_DECISIONS.json), bound to asset_id:sha256
     tags_file = P["ws"] / "05_Review" / "OWNER_DECISIONS.json"
-    tags = json.loads(tags_file.read_text(encoding="utf-8")).get("view_tags", {}) if tags_file.exists() else {}
+    try:
+        tags = json.loads(tags_file.read_text(encoding="utf-8")).get("view_tags", {}) if tags_file.exists() else {}
+    except (json.JSONDecodeError, OSError, AttributeError):
+        tags = {}
     for x in ok:
         t = tags.get(f"{x['asset_id']}:{x['sha256']}")
         if t in core.VIEWS:

@@ -68,6 +68,8 @@ def _retry_after(value: str | None, default: float) -> float:
         pass
     try:
         dt = email.utils.parsedate_to_datetime(value)
+        if dt is None:
+            return default
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=datetime.timezone.utc)
         return max(0.0, dt.timestamp() - time.time())
