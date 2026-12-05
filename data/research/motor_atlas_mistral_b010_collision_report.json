@@ -1,0 +1,829 @@
+{
+ "task": "MOTOR-ATLAS-MISTRAL-B010",
+ "generated_at": "2026-12-04",
+ "dataset_file": "motor_atlas_mistral_b010_20261204.json",
+ "conflicts": [
+  {
+   "conflict_id": "B010-C01",
+   "status": "OPEN",
+   "subject": "Tiguan eHybrid 150 kW: Variantenname (150 kW) vs. Spalte 'Motorleistung' 110 kW (150 PS)",
+   "detail": "Die AT-Preisliste nennt die Variante 'eHybrid DSG 150 kW', die Spalte 'Motorleistung' zeigt aber 110 kW (150 PS). Widerspruch dokumentiert; Systemleistung bewusst null gelassen (kein direkter, widerspruchsfreier Beleg; keine Addition).",
+   "records": [
+    "tiguan-at-ehybrid-150"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B010-C02",
+   "status": "OPEN",
+   "subject": "Passat Variant eHybrid: absteigende Reichweiten-Notation '127-126' bzw. '127-124' km",
+   "detail": "Die AT-Quelle druckt fuer R-Line eHybrid 150 kW '127-126' und fuer R-Line eHybrid 200 kW '127-124' elektrische Reichweite (km) - absteigende Bereiche, Quelle-Anomalie. Werte wortgetreu als Quellennotation erhalten; keine Korrektur.",
+   "records": [
+    "passat-at-ehybrid-204",
+    "passat-at-ehybrid-272"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B010-C03",
+   "status": "OPEN",
+   "subject": "Semantik der Spalte 'Motorleistung' nicht als kombinierte Systemleistung gelabelt",
+   "detail": "Fuer eTSI ('Benzin(mild) Hybrid'), 'TSI Hybrid', TSI, TDI und eHybrid ohne konsistente kW-Nennung im Variantennamen ist die Spalte 'Motorleistung' nicht als kombinierte Systemleistung ausgewiesen. Werte ausschliesslich als dokumentierte Antriebsleistung uebernommen; Systemleistung null; keine Addition von Verbrenner- und Elektroleistung.",
+   "records": [
+    "tiguan-at-etsi-130",
+    "tiguan-at-etsi-160",
+    "tiguan-at-etsi-204-4motion",
+    "tiguan-at-etsi-272-4motion",
+    "tiguan-at-tdi-150",
+    "tiguan-at-tdi-193-4motion",
+    "tiguan-at-ehybrid-150",
+    "troc-at-etsi-115",
+    "troc-at-etsi-150",
+    "troc-at-hybrid-130",
+    "troc-at-hybrid-150",
+    "troc-at-etsi-204-4motion",
+    "golf-at-tsi-115",
+    "golf-at-tsi-150",
+    "golf-at-tsi-204-4motion",
+    "golf-at-gti-265",
+    "golf-at-gti-clubsport-300",
+    "golf-at-r-333-4motion",
+    "golf-at-tdi-115",
+    "golf-at-tdi-150",
+    "golf-at-etsi-115",
+    "golf-at-etsi-160",
+    "golf-at-hybrid-130",
+    "golf-at-hybrid-150",
+    "golf-at-ehybrid-150",
+    "golf-at-gte-177",
+    "polo-at-80",
+    "polo-at-tsi-95",
+    "tcross-at-tsi-95",
+    "tcross-at-tsi-115",
+    "tcross-at-tsi-150",
+    "taigo-at-tsi-95",
+    "taigo-at-tsi-115",
+    "taigo-at-tsi-150",
+    "tayron-at-tdi-150",
+    "tayron-at-tdi-193-4motion",
+    "passat-at-tdi-122",
+    "passat-at-tdi-150",
+    "passat-at-tdi-193-4motion"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B010-C04",
+   "status": "OPEN",
+   "subject": "Batteriekapazitaeten ID.3/ID.7 nur im Variantennamen, Brutto/Netto nicht gelabelt",
+   "detail": "ID.3 ('50/58/79 kWh') und ID.7 ('59/77/86 kWh') nennen kWh-Werte nur im Variantennamen; eine Kennzeichnung als Brutto- oder Nutzkapazitaet fehlt. Werte als unbezeichnete Kapazitaet erhalten; gross/usable null.",
+   "records": [
+    "id3-at-125-50",
+    "id3-at-140-58",
+    "id3-at-170-79",
+    "id7-at-150-59",
+    "id7-at-210-77",
+    "id7-at-210-86",
+    "id7-at-gtx-250-86-4motion"
+   ],
+   "resolution": null
+  }
+ ],
+ "collisions": [
+  {
+   "collision_id": "B010-COLL-01",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "AT-Forschungsrecord tiguan-at-tdi-193-4motion (TDI 142 kW 4MOTION, AT-Preisliste) vs. Katalog-EEA-Typgenehmigungsrecord vw.tiguan.2026.tdi-150 (2.0 TDI 110 kW FWD, 2026): gleiches Modell, unterschiedliche Leistungsstufe/Antrieb; keine Identitaetsverknuepfung.",
+   "records": [
+    "tiguan-at-tdi-193-4motion"
+   ],
+   "catalog_reference": "catalog/variants/vw.tiguan.2026.tdi-150.json",
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B010-COLL-02",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Gleiche Antriebsbezeichnung 'TSI Hybrid (96 kW)' in Golf- und T-Roc-AT-Preisliste: technische Bezeichnungs-Aehnlichkeit innerhalb einer Marke; keine Identitaetsverknuepfung zwischen Modellen.",
+   "records": [
+    "golf-at-hybrid-130",
+    "troc-at-hybrid-130"
+   ],
+   "candidate_identity_link": false
+  }
+ ],
+ "blockers": [
+  {
+   "blocker_id": "B010-BLOCK-01",
+   "severity": "medium",
+   "category": "source_access_blocked",
+   "description": "volkswagen.at ID.4-Preisliste (/id4/id4/preisliste) blockiert (Zugriffsbeschraenkung); keine Umgehung versucht; ID.4-AT-Records nicht fabriziert."
+  },
+  {
+   "blocker_id": "B010-BLOCK-02",
+   "severity": "medium",
+   "category": "source_access_blocked",
+   "description": "volkswagen.at ID. Buzz-Preisliste (/id-buzz/id-buzz/preisliste) blockiert; keine Umgehung versucht; ID. Buzz-AT-Records nicht fabriziert."
+  },
+  {
+   "blocker_id": "B010-BLOCK-03",
+   "severity": "low",
+   "category": "source_not_captured",
+   "description": "ID.5, Touareg und Golf Variant AT-Preislisten im Rahmen dieser Lieferrunde nicht abgerufen; keine Records."
+  },
+  {
+   "blocker_id": "B010-BLOCK-04",
+   "severity": "medium",
+   "category": "market_coverage",
+   "description": "DE-Quellen (volkswagen.de) fuer B010 nicht erfasst; AT-first-Kontrolle erfuellt, DE-Erweiterung offenen."
+  },
+  {
+   "blocker_id": "B010-BLOCK-05",
+   "severity": "high",
+   "category": "licence_gate",
+   "description": "VW-AT-Quellenbedingungen entsprechen keiner A11-Lizenz-Enum {synthetic, cc_by_4_0, owner_curated} -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden; Gate unveraendert."
+  },
+  {
+   "blocker_id": "B010-BLOCK-06",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "Batteriekapazitaeten (Brutto/Nutz) und Ladedaten in AT-Preislisten nicht ausgewiesen; nur Variantennamen-kWh (ID.3/ID.7, B010-C04)."
+  },
+  {
+   "blocker_id": "B010-BLOCK-07",
+   "severity": "low",
+   "category": "price_semantics",
+   "description": "Alle erfassten Preise sind 'ab'-Startpreise je Ausstattungslinie ohne Bestellcode -> is_exact_price=false; keine exakten Variantenpreise dokumentiert."
+  }
+ ],
+ "source_register": [
+  {
+   "source_id": "S-VW-AT-GOLF",
+   "publisher": "Volkswagen AG (Porsche Austria GmbH & Co OG, Oesterreich-Importeur)",
+   "title": "VW Golf Preisliste (volkswagen.at)",
+   "url": "https://www.volkswagen.at/golf/golf/preisliste",
+   "document_type": "official_manufacturer_price_list_webpage",
+   "document_edition": "AT-Preisliste-Webseite; Seitenmarker 'Symbolbild. 12/2026' bzw. Angebots-Stand 11/2026 (Tiguan)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Volkswagen AG; Preisinformationen Porsche Austria GmbH & Co OG (Importeur Oesterreich). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preisdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE."
+  },
+  {
+   "source_id": "S-VW-AT-ID3",
+   "publisher": "Volkswagen AG (Porsche Austria GmbH & Co OG, Oesterreich-Importeur)",
+   "title": "VW ID.3 Preisliste (volkswagen.at)",
+   "url": "https://www.volkswagen.at/id3/id3/preisliste",
+   "document_type": "official_manufacturer_price_list_webpage",
+   "document_edition": "AT-Preisliste-Webseite; Seitenmarker 'Symbolbild. 12/2026' bzw. Angebots-Stand 11/2026 (Tiguan)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Volkswagen AG; Preisinformationen Porsche Austria GmbH & Co OG (Importeur Oesterreich). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preisdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE."
+  },
+  {
+   "source_id": "S-VW-AT-ID7",
+   "publisher": "Volkswagen AG (Porsche Austria GmbH & Co OG, Oesterreich-Importeur)",
+   "title": "VW ID.7 Preisliste (volkswagen.at)",
+   "url": "https://www.volkswagen.at/id7/id7/preisliste",
+   "document_type": "official_manufacturer_price_list_webpage",
+   "document_edition": "AT-Preisliste-Webseite; Seitenmarker 'Symbolbild. 12/2026' bzw. Angebots-Stand 11/2026 (Tiguan)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Volkswagen AG; Preisinformationen Porsche Austria GmbH & Co OG (Importeur Oesterreich). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preisdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE."
+  },
+  {
+   "source_id": "S-VW-AT-PASSAT",
+   "publisher": "Volkswagen AG (Porsche Austria GmbH & Co OG, Oesterreich-Importeur)",
+   "title": "VW Passat Preisliste (volkswagen.at)",
+   "url": "https://www.volkswagen.at/passat/passat/preisliste",
+   "document_type": "official_manufacturer_price_list_webpage",
+   "document_edition": "AT-Preisliste-Webseite; Seitenmarker 'Symbolbild. 12/2026' bzw. Angebots-Stand 11/2026 (Tiguan)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Volkswagen AG; Preisinformationen Porsche Austria GmbH & Co OG (Importeur Oesterreich). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preisdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE."
+  },
+  {
+   "source_id": "S-VW-AT-POLO",
+   "publisher": "Volkswagen AG (Porsche Austria GmbH & Co OG, Oesterreich-Importeur)",
+   "title": "VW Polo Preisliste (volkswagen.at)",
+   "url": "https://www.volkswagen.at/polo/polo/preisliste",
+   "document_type": "official_manufacturer_price_list_webpage",
+   "document_edition": "AT-Preisliste-Webseite; Seitenmarker 'Symbolbild. 12/2026' bzw. Angebots-Stand 11/2026 (Tiguan)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Volkswagen AG; Preisinformationen Porsche Austria GmbH & Co OG (Importeur Oesterreich). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preisdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE."
+  },
+  {
+   "source_id": "S-VW-AT-TAIGO",
+   "publisher": "Volkswagen AG (Porsche Austria GmbH & Co OG, Oesterreich-Importeur)",
+   "title": "VW Taigo Preisliste (volkswagen.at)",
+   "url": "https://www.volkswagen.at/taigo/taigo/preisliste",
+   "document_type": "official_manufacturer_price_list_webpage",
+   "document_edition": "AT-Preisliste-Webseite; Seitenmarker 'Symbolbild. 12/2026' bzw. Angebots-Stand 11/2026 (Tiguan)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Volkswagen AG; Preisinformationen Porsche Austria GmbH & Co OG (Importeur Oesterreich). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preisdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE."
+  },
+  {
+   "source_id": "S-VW-AT-TAYRON",
+   "publisher": "Volkswagen AG (Porsche Austria GmbH & Co OG, Oesterreich-Importeur)",
+   "title": "VW Tayron Preisliste (volkswagen.at)",
+   "url": "https://www.volkswagen.at/tayron/tayron/preisliste",
+   "document_type": "official_manufacturer_price_list_webpage",
+   "document_edition": "AT-Preisliste-Webseite; Seitenmarker 'Symbolbild. 12/2026' bzw. Angebots-Stand 11/2026 (Tiguan)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Volkswagen AG; Preisinformationen Porsche Austria GmbH & Co OG (Importeur Oesterreich). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preisdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE."
+  },
+  {
+   "source_id": "S-VW-AT-TCROSS",
+   "publisher": "Volkswagen AG (Porsche Austria GmbH & Co OG, Oesterreich-Importeur)",
+   "title": "VW T-Cross Preisliste (volkswagen.at)",
+   "url": "https://www.volkswagen.at/t-cross/t-cross/preisliste",
+   "document_type": "official_manufacturer_price_list_webpage",
+   "document_edition": "AT-Preisliste-Webseite; Seitenmarker 'Symbolbild. 12/2026' bzw. Angebots-Stand 11/2026 (Tiguan)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Volkswagen AG; Preisinformationen Porsche Austria GmbH & Co OG (Importeur Oesterreich). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preisdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE."
+  },
+  {
+   "source_id": "S-VW-AT-TIGUAN",
+   "publisher": "Volkswagen AG (Porsche Austria GmbH & Co OG, Oesterreich-Importeur)",
+   "title": "VW Tiguan Preisliste (volkswagen.at)",
+   "url": "https://www.volkswagen.at/tiguan/tiguan/preisliste",
+   "document_type": "official_manufacturer_price_list_webpage",
+   "document_edition": "AT-Preisliste-Webseite; Seitenmarker 'Symbolbild. 12/2026' bzw. Angebots-Stand 11/2026 (Tiguan)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Volkswagen AG; Preisinformationen Porsche Austria GmbH & Co OG (Importeur Oesterreich). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preisdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE."
+  },
+  {
+   "source_id": "S-VW-AT-TROC",
+   "publisher": "Volkswagen AG (Porsche Austria GmbH & Co OG, Oesterreich-Importeur)",
+   "title": "VW T-Roc Preisliste (volkswagen.at)",
+   "url": "https://www.volkswagen.at/t-roc/t-roc/preisliste",
+   "document_type": "official_manufacturer_price_list_webpage",
+   "document_edition": "AT-Preisliste-Webseite; Seitenmarker 'Symbolbild. 12/2026' bzw. Angebots-Stand 11/2026 (Tiguan)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Volkswagen AG; Preisinformationen Porsche Austria GmbH & Co OG (Importeur Oesterreich). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht erlaubt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preisdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE."
+  }
+ ],
+ "missing_field_summary": {
+  "by_frequency": {
+   "mass_measurements.*": "51/51 (AT-Preisliste ohne Massen)",
+   "powertrain.battery_gross_kwh/battery_usable_kwh": "51/51 (nur Variantennamen-kWh bei ID.3/ID.7, B010-C04)",
+   "powertrain.charging": "51/51",
+   "powertrain.electric_motor.power_30min_kW": "51/51 (nicht ausgewiesen)",
+   "wltp.*": "als Bereiche je Ausstattungslinie erhalten; CO2-Klassen/absolute kWerte teils nicht gelabelt",
+   "pricing.exact_prices": "51/51 (nur 'ab'-Startpreise, B010-BLOCK-07)",
+   "identity.model_year/generation/order_code": "51/51 (nicht ausgewiesen; Dokumentmarker 12/2026 ist kein Modelljahr)"
+  },
+  "policy": "Unbekannte Werte null; keine Uebertragung zwischen Modellen/Maerkten; Listenstatus nicht als Produktionsstatus."
+ },
+ "readiness": {
+  "records_total": 51,
+  "unique_record_ids": 51,
+  "unique_duplicate_keys": 51,
+  "market_distribution": {
+   "AT": 51
+  },
+  "vehicle_class_distribution": {
+   "passenger": 51
+  },
+  "model_distribution": {
+   "Tiguan": 8,
+   "T-Roc": 5,
+   "Golf": 14,
+   "ID.3": 3,
+   "Polo": 2,
+   "T-Cross": 3,
+   "Taigo": 3,
+   "Tayron": 4,
+   "ID.7": 4,
+   "Passat": 5
+  },
+  "conflict_reference_integrity": "PASS (skriptgeprueft: alle Konflikt-/Kollisionsreferenzen loesen zu definierten IDs und existierenden Records auf)",
+  "intake_size_gates": "Eingehalten (siehe validation_results im A11-Mapping)",
+  "model_year_evidence": "Alle model_year=null; Seitenmarker 'Symbolbild. 12/2026' / 'Stand 11/2026' sind keine Modelljahre",
+  "system_power_evidence": "Systemleistung nur direkt dokumentiert: BEV-Motorleistung (A11-Konvention), eHybrid 200 kW Tiguan/Tayron/Passat (Name+Spalte konsistent); nie additiv abgeleitet; Tiguan eHybrid 150 kW Widerspruch offen (B010-C01)",
+  "gaps": [
+   "volkswagen.at ID.4-Preisliste (/id4/id4/preisliste) blockiert (Zugriffsbeschraenkung); keine Umgehung versucht; ID.4-AT-Records nicht fabriziert.",
+   "volkswagen.at ID. Buzz-Preisliste (/id-buzz/id-buzz/preisliste) blockiert; keine Umgehung versucht; ID. Buzz-AT-Records nicht fabriziert.",
+   "ID.5, Touareg und Golf Variant AT-Preislisten im Rahmen dieser Lieferrunde nicht abgerufen; keine Records.",
+   "DE-Quellen (volkswagen.de) fuer B010 nicht erfasst; AT-first-Kontrolle erfuellt, DE-Erweiterung offenen.",
+   "VW-AT-Quellenbedingungen entsprechen keiner A11-Lizenz-Enum {synthetic, cc_by_4_0, owner_curated} -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden; Gate unveraendert.",
+   "Batteriekapazitaeten (Brutto/Nutz) und Ladedaten in AT-Preislisten nicht ausgewiesen; nur Variantennamen-kWh (ID.3/ID.7, B010-C04).",
+   "Alle erfassten Preise sind 'ab'-Startpreise je Ausstattungslinie ohne Bestellcode -> is_exact_price=false; keine exakten Variantenpreise dokumentiert."
+  ]
+ },
+ "records_index": [
+  {
+   "record_id": "tiguan-at-etsi-130",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tiguan",
+   "powertrain_name": "eTSI DSG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tiguan-at-etsi-160",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tiguan",
+   "powertrain_name": "eTSI DSG 118 kW",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tiguan-at-etsi-204-4motion",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tiguan",
+   "powertrain_name": "eTSI 4MOTION DSG 150 kW",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tiguan-at-etsi-272-4motion",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tiguan",
+   "powertrain_name": "eTSI DSG 4MOTION 200 kW",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tiguan-at-tdi-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tiguan",
+   "powertrain_name": "TDI DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tiguan-at-tdi-193-4motion",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tiguan",
+   "powertrain_name": "TDI 4MOTION DSG 142 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tiguan-at-ehybrid-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tiguan",
+   "powertrain_name": "eHybrid DSG 150 kW",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tiguan-at-ehybrid-272",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tiguan",
+   "powertrain_name": "eHybrid DSG 200 kW",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 200
+  },
+  {
+   "record_id": "troc-at-etsi-115",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "T-Roc",
+   "powertrain_name": "eTSI DSG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "troc-at-etsi-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "T-Roc",
+   "powertrain_name": "eTSI DSG 110 kW",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "troc-at-hybrid-130",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "T-Roc",
+   "powertrain_name": "TSI Hybrid",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "troc-at-hybrid-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "T-Roc",
+   "powertrain_name": "TSI Hybrid 110 kW",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "troc-at-etsi-204-4motion",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "T-Roc",
+   "powertrain_name": "eTSI 4MOTION DSG 150 kW",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-tsi-115",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "TSI",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-tsi-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "TSI 110 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-tsi-204-4motion",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "TSI 4MOTION DSG 150 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-gti-265",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "GTI DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-gti-clubsport-300",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "GTI Clubsport DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-r-333-4motion",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "R TSI 4MOTION DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-tdi-115",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "TDI",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-tdi-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "TDI DSG 110 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-etsi-115",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "mHEV eTSI DSG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-etsi-160",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "mHEV eTSI DSG 118 kW",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-hybrid-130",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "Hybrid TSI",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-hybrid-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "Hybrid TSI 110 kW",
+   "hybrid_system_type": "HEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-ehybrid-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "eHybrid DSG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "golf-at-gte-177",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Golf",
+   "powertrain_name": "GTE",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "id3-at-125-50",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "ID.3",
+   "powertrain_name": "Neo 125 kW - 50 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 125
+  },
+  {
+   "record_id": "id3-at-140-58",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "ID.3",
+   "powertrain_name": "Neo 140 kW - 58 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 140
+  },
+  {
+   "record_id": "id3-at-170-79",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "ID.3",
+   "powertrain_name": "Neo 170 kW - 79 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 170
+  },
+  {
+   "record_id": "polo-at-80",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Polo",
+   "powertrain_name": "Basis 59 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "polo-at-tsi-95",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Polo",
+   "powertrain_name": "TSI 70 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tcross-at-tsi-95",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "T-Cross",
+   "powertrain_name": "TSI 70 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tcross-at-tsi-115",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "T-Cross",
+   "powertrain_name": "TSI 85 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tcross-at-tsi-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "T-Cross",
+   "powertrain_name": "TSI DSG 110 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "taigo-at-tsi-95",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Taigo",
+   "powertrain_name": "TSI 70 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "taigo-at-tsi-115",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Taigo",
+   "powertrain_name": "TSI 85 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "taigo-at-tsi-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Taigo",
+   "powertrain_name": "TSI DSG 110 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tayron-at-tdi-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tayron",
+   "powertrain_name": "TDI DSG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tayron-at-tdi-193-4motion",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tayron",
+   "powertrain_name": "TDI 4MOTION DSG 142 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "tayron-at-ehybrid-204",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tayron",
+   "powertrain_name": "eHybrid DSG 150kW",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 150
+  },
+  {
+   "record_id": "tayron-at-ehybrid-272",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Tayron",
+   "powertrain_name": "eHybrid DSG 200kW",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 200
+  },
+  {
+   "record_id": "id7-at-150-59",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "ID.7",
+   "powertrain_name": "Pure 150 kW - 59 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 150
+  },
+  {
+   "record_id": "id7-at-210-77",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "ID.7",
+   "powertrain_name": "Pro 210 kW - 77 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 210
+  },
+  {
+   "record_id": "id7-at-210-86",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "ID.7",
+   "powertrain_name": "Pro S 210 kW - 86 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 210
+  },
+  {
+   "record_id": "id7-at-gtx-250-86-4motion",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "ID.7",
+   "powertrain_name": "GTX 4MOTION 250 kW - 86 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 250
+  },
+  {
+   "record_id": "passat-at-tdi-122",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Passat",
+   "powertrain_name": "Variant TDI DSG 90 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "passat-at-tdi-150",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Passat",
+   "powertrain_name": "Variant TDI DSG 110 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "passat-at-tdi-193-4motion",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Passat",
+   "powertrain_name": "Variant TDI 4MOTION DSG 142 kW",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "passat-at-ehybrid-204",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Passat",
+   "powertrain_name": "Variant eHybrid 150 kW",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 150
+  },
+  {
+   "record_id": "passat-at-ehybrid-272",
+   "market": "AT",
+   "make": "Volkswagen",
+   "model": "Passat",
+   "powertrain_name": "Variant eHybrid 200 kW",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 200
+  }
+ ]
+}

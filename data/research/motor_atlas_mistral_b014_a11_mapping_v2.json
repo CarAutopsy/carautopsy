@@ -1,0 +1,91 @@
+{
+  "task": "MOTOR-ATLAS-MISTRAL-B014",
+  "mapping_version": "2.0.0 (supersedes 1.0.0)",
+  "generated_at": "2026-12-04",
+  "source_dataset": {
+    "file": "motor_atlas_mistral_b014_20261204.json",
+    "records": 44
+  },
+  "target_schema": "automotive_research_intake (A11)",
+  "intake_gates_observed": {
+    "MAX_INPUT_BYTES": 262144,
+    "MAX_RECORDS": 100,
+    "MAX_TEXT_LENGTH": 256,
+    "note": "Grenzen unveraendert; Datensatz als nicht-RECORD_SCHEMA-validierte Rohforschungsdatei abgelegt."
+  },
+  "licence_gate": {
+    "status": "BLOCKED_FOR_CATALOGUE",
+    "reason": "bmw.at PDF-Preislisten (BMW AG / BMW Group Austria, BMW Austria GmbH Salzburg) urheberrechtlich geschuetzt, keine A11-Enum-Passung; keine Lizenz erfunden (B014-BLOCK-03)."
+  },
+  "field_mapping": {
+    "verification_note_full": "VNOTE pro Record; Status UNVERIFIED / RESEARCH_ONLY.",
+    "granularity": "Ein Record je Markt/Modell/Antrieb; Preislisten-Zeile (Modell) als pricing.price_points[]; identity.trim=null; model_year=null (Preisstand, kein Modelljahr).",
+    "identity": "identity.make='BMW' (auch i-Modelle); market='AT' (Oesterreich); vehicle_class=passenger; order_code=Modellcode-Spalte wortgetreu (z. B. 61HG, 21EF).",
+    "powertrain": "powertrain_name aus Modellzeile+kW(PS)+Getriebe. hybrid_system_type: 48-V-Spalte mit Wert -> MHEV (B014-C01), Plug-In-Hybrid-Abschnitt -> PHEV (B014-C02), E-Motor -> BEV, Abschnitt ohne 48-V-Ausweis -> ICE (1er: B014-C04). BEV/PHEV: Systemleistung direkt dokumentiert; MHEV/ICE: system_power=null; keine Addition; 48-V-Notation wortgetreu ('15 (20)', '13 / 18', '8 / 11'). 'xDrive'->'Allrad (xDrive)'; 'sDrive' wortgetreu; ohne Antriebs-Token -> null.",
+    "mass_measurements": "Keine Massen im erfassten Tabellenteil -> alle Massenfelder null, fp_section UNKNOWN (B014-BLOCK-04); keine Definitionen erfunden.",
+    "wltp": "Verbrauch/CO2/Reichweite als dokumentierte Einzelwerte (deutsche Dezimalnotation wortgetreu); PHEV-Verbrauch ohne 'gewichtet'-Label (B014-C02); X3-PHEV 'Werte mit Serienraedern'; WLTP-/CO2-Fussnoten wortgetreu gekuerzt in wltp_note.",
+    "pricing": "Exakte Varianten-Listenpreise: is_exact_price=true, is_starting_price=false, precision=exact_variant_list_price_pdf; Bruttolistenpreis inkl. MwSt., NoVA und Bonus/Malus als price_points-Wert; Listenpreis exkl. MwSt./NoVA + Sachbezug-NoVA-% + Bonus/Malus-% wortgetreu in price_note; price_date=null, observation_date=accessed 2026-12-04; Preisstand (11/2026 bzw. 12/2026) je document_edition.",
+    "production_status": "listing_status (AT-Angebot, accessed-Datum) getrennt von verified_production_status=null; kein Rückschluss von Verfügbarkeit auf Produktion.",
+    "duplicate_check": "dup_key 'AT|BMW|<model>||<powertrain_name>'."
+  },
+  "conflicts_mapping": {
+    "OPEN_conflicts": [
+      "B014-C01",
+      "B014-C02",
+      "B014-C03",
+      "B014-C04",
+      "B014-C05"
+    ],
+    "collisions": [
+      "B014-COLL-01",
+      "B014-COLL-02",
+      "B014-COLL-03"
+    ],
+    "blockers": [
+      "B014-BLOCK-01",
+      "B014-BLOCK-02",
+      "B014-BLOCK-03",
+      "B014-BLOCK-04",
+      "B014-BLOCK-05",
+      "B014-BLOCK-06",
+      "B014-BLOCK-07",
+      "B014-BLOCK-08",
+      "B014-BLOCK-09"
+    ],
+    "integrity": "PASS (Referenzen beidseitig skriptgeprueft); B014-BLOCK-09 neu per B014-CORR-01; C02/C03-Modellseiten-Claims UNREGISTERED_COMPANION_DOCUMENT per B014-CORR-02; COLL-02-Referenz-Records inline per B014-CORR-03"
+  },
+  "validation_results": {
+    "self_checks": "PASS (44 Records; unique IDs/dup_keys; Konflikt-/Kollisionsreferenzen; Status/vehicle_class/Market/Make/Modellcode; Source-Subset; Preis-Semantik exakte Listenpreise; BEV-Systemleistung=Motorleistung ohne Batterie-Fabrikat; PHEV-Systemleistung direkt dokumentiert; keine Addition bei MHEV/ICE)",
+    "unit_tests": "python3 -m unittest tests.test_automotive_research_intake (Ergebnis im Receipt)",
+    "dataset_bytes_below_intake_limit": null,
+    "evidence_retention": {
+      "retention_status": "URL_METADATA_ONLY_NO_PAGE_CAPTURES_NO_RECORD_EXCERPTS",
+      "supporting_excerpt": "44/44 null; Preis-/Spezifik-Werte NOT_INDEPENDENTLY_AUDITABLE (B014-CORR-01, B014-BLOCK-09)",
+      "note": "Verwendung erst nach Retention von Seiten-/Zeilen-Evidenz; keine Exzerpte erfunden."
+    },
+    "unregistered_companion_documents": {
+      "status": "UNREGISTERED_COMPANION_DOCUMENT (B014-CORR-02)",
+      "note": "BMW-Modellseiten (Basis von B014-C02/-C03-Claims) sind im 6-Eintraege-PDF-Register nicht registriert; Claims NOT_INDEPENDENTLY_AUDITABLE; keine URLs erfunden."
+    },
+    "cross_batch_references": {
+      "status": "REFERENCED_RECORDS_INLINED (B014-CORR-03)",
+      "note": "B013-Report liegt nicht in diesem HEAD; die 6 referenzierten Audi-Records (Q6 225/315 kW, Q4 150/210/220/250 kW) sind mit Markt-/Spezifik-Schluesseln im Addendum inline."
+    }
+  },
+  "downstream_blockers": [
+    "A11-Lizenzgate: BLOCKED_FOR_CATALOGUE (B014-BLOCK-03)",
+    "Rohforschungsdatei ist kein RECORD_SCHEMA-Input; keine Aufnahme in Produktion",
+    "2er/4er/8er/X2/X4/X5/X6/X7/iX2/iX3/iX/M/Z4 und DE-Quellen nicht erfasst (B014-BLOCK-01/02)",
+    "Massen/Batterien/Ladung/Hubraum/CO2-Klassen im erfassten Tabellenteil nicht vorhanden (B014-BLOCK-04)"
+  ],
+  "correction_addendum": {
+    "file": "data/research/motor_atlas_mistral_b014_review_corrections_20261204.json",
+    "addendum_version": "1.1.0",
+    "corrections": [
+      "B014-CORR-01",
+      "B014-CORR-02",
+      "B014-CORR-03"
+    ],
+    "note": "Overlay-Addendum zum gpt-6-luna-Verdict (PR #259, CHANGES_REQUESTED at 9cbd52e). Roheartefakte unveraendert; Overlay ist massgeblich."
+  }
+}
