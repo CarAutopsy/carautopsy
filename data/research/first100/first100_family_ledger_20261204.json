@@ -1,0 +1,3518 @@
+{
+  "schema_version": 1,
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "production_promotion": false,
+  "network_calls": "none",
+  "privacy_scope": "references LOCAL_ONLY nexus payloads by locator + SHA-256 only; no LOCAL_ONLY content is reproduced",
+  "ledger_id": "first100_family_ledger_20261204",
+  "authority": {
+    "directive": "NEXUS FareGraph/nexus issue #173 (OPERATION CONVERGENCE, PRIORITY P1)",
+    "generated_utc": "2026-12-04T20:31:24Z",
+    "generated_by": "local engineering agent (Codex/OpenCode/Kilo assignment)"
+  },
+  "evidence_policy": {
+    "status_definitions": {
+      "unattempted": "no observation-backed, non-report-only source retained",
+      "researched": ">=1 observation-backed source (intake payload or staged PR file); evidence grade remains UNVERIFIED",
+      "verified": "independently reviewed by a second agent with source excerpt retained; none yet",
+      "tco_ready": "verified AND all mandatory TCO fields populated fail-closed; none yet"
+    },
+    "counting_rules": [
+      "report-only artifacts (nexus #161 receipt, #167 G01 progress report) do not create family coverage",
+      "enrichment records (QWEN S012 #166 E01-E05; QWEN S013 #171, LOCAL_ONLY, record count not reproduced) enrich existing observations and are NOT new vehicles",
+      "retracted observations (nexus #153: 3 S006 value-identity promotions retracted, 5 CONVENTION_SUPPORTED gradations withdrawn) do not count",
+      "duplicate submissions (#144/#145 Enyaq revisions; #163/#164 lane-a/lane-b) are counted once per family and flagged",
+      "historical/discontinued variants flagged in family notes: Ford Focus, Hyundai i10, MG ZS (ZS EV), Nissan Leaf ZE1; historical-only mentions in intake material that produced no ledger family (Tesla Model S/X in D01/D05 conflict records; MINI Cooper-adjacent entries in #136) are not ledger rows and create no coverage",
+      "LOCAL_ONLY payload contents are referenced by nexus locator + SHA-256 only and are never copied into CarAutopsy"
+    ],
+    "roster_provenance": {
+      "published_rank_anchors": {
+        "1": "VW Golf - nexus #143 (FIRST100-S007) priority_rank=1",
+        "3-10": "nexus #137 (FIRST100-S003) priority_rank=3..10",
+        "11-13": "nexus #139 (FIRST100-S004) priority_rank=11..13",
+        "14-18": "nexus #141 (FIRST100-S005) priority_rank=14..18",
+        "19-23": "nexus #142 (FIRST100-S006) priority_rank=19..23"
+      },
+      "rank_2": "NOT PUBLISHED in any retained accessible source; recorded as unknown, not guessed",
+      "ranks_24_100": "NOT PUBLISHED in any retained accessible source; observed families beyond rank 23 are recorded with target_rank=null; they are NOT assigned invented positions",
+      "conflicting_roster": "CarAutopsy data/research/model_priority_inventory_20261129.json (30 entries, ranks 1-30: BYD Atto 3=1, Tesla Model 3=7, Model Y=8) uses a DIFFERENT ordering than the FIRST100 roster anchors (S007: Golf=1, Model Y=6, Yaris Cross=7, Polo=8, Model 3=23). Both orderings are retained as-is; the FIRST100 S-batch anchors are authoritative for this ledger because they carry explicit priority_rank fields tied to the 100-family program."
+    },
+    "intake_payload_provenance": {
+      "digest_verified_intake_payload_count": 32,
+      "issue_enumeration_exact": [
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        159,
+        160,
+        162,
+        163,
+        164,
+        165,
+        166,
+        168,
+        169,
+        171
+      ],
+      "per_issue_payloads": "one payload per issue; 32 distinct (nexus_issue, payload_sha256) pairs recomputed from the family sources in this ledger",
+      "excluded_issues": {
+        "149": "no FIRST100 intake payload retained; nexus #149 is the GPT independence stage0 register PR and contributed no observation payload; recorded as excluded, not silently dropped",
+        "161": "report-only ZAI bulk receipt (18 files/88 observations; original bytes not on GitHub); no digest-verifiable payload; per counting rule it creates no family coverage",
+        "167": "G01 progress report, LOCAL_ONLY; report-only, no payload"
+      },
+      "correction": "the previously claimed '33 payloads, issues #135-#157, #159-#166, #168, #169, #171' was wrong: the range notation included #149 (34 issues) and the count did not match the sources (32); fixed in the qwen4-max remediation commit"
+    },
+    "source_provenance_classes": {
+      "intake_payload_entries": {
+        "count": 130,
+        "shape": "nexus_issue + inbox locator + payload SHA-256 (LF-normalized bytes)"
+      },
+      "carautopsy_main_entries": {
+        "count": 19,
+        "shape": "pinned main commit caa2b0f + batch IDs; no nexus locator/payload SHA (repo-pinned provenance)"
+      },
+      "staged_pr_entries": {
+        "count": 24,
+        "shape": "nexus PR number + pinned head SHA + file manifest; no payload SHA (commit-pinned provenance)"
+      },
+      "correction": "the blanket claim 'every source entry carries locator and payload SHA-256' held only for the intake class and is superseded by this three-class statement"
+    }
+  },
+  "counts": {
+    "roster_size": 100,
+    "roster_positions_with_published_rank": 22,
+    "roster_positions_rank_unknown": 78,
+    "families_researched": 88,
+    "families_verified": 0,
+    "families_tco_ready": 0,
+    "distinct_families_observed": 90,
+    "ranked_families_researched": 22,
+    "unranked_families_researched": 66,
+    "families_touching_local_only_sources": 9,
+    "verified_note": "all 32 digest-verified intake payloads and both staged PRs carry evidence grade UNVERIFIED / UNVERIFIED_PENDING_*; no family can be verified until independent Kilo review and OpenCode TCO regression pass",
+    "tco_ready_note": "fail-closed: mandatory fields (at_homologated_eigengewicht_kg with COC basis, exact-configuration consumption, dated AT list price with NoVA basis, statutory maintenance/insurance/depreciation inputs) are incomplete or null for every family; the ICE/HEV net-price NoVA-basis owner ruling (#135/#138) remains open"
+  },
+  "dedup_totals": {
+    "duplicate_submission_groups": [
+      {
+        "family": "Skoda Enyaq",
+        "issues": [
+          144,
+          145
+        ],
+        "resolution": "overlapping revision; family counted once; both payloads retained"
+      },
+      {
+        "family": "VW T-Roc / VW Tiguan lane",
+        "issues": [
+          163,
+          164
+        ],
+        "resolution": "lane-a (LOCAL_ONLY) and lane-b (PUBLIC_ONLY) both carry 5 observations; family coverage counted once; LOCAL_ONLY content not forwarded"
+      },
+      {
+        "family": "Dacia Sandero / Duster / Renault Clio / Captur / Opel Corsa / Astra / Mokka / Renault 5 / Spring",
+        "resolution": "FIRST100 observations and MOTOR-ATLAS main batches (B001-B003, B006) cover the same families; counted once per family, both source sets listed"
+      }
+    ],
+    "enrichment_records_not_counted_as_vehicles": [
+      {
+        "issue": 166,
+        "batch": "QWEN S012",
+        "records": 5,
+        "enriches": "Golf Q01, T-Roc Q01 lane observations"
+      },
+      {
+        "issue": 171,
+        "batch": "QWEN S013 (LOCAL_ONLY)",
+        "enriches": "existing family lane observations (family level only: VW T-Roc, VW Polo, VW T-Cross); LOCAL_ONLY record count not reproduced in public metadata",
+        "note": "record count trimmed from public ledger in the qwen4-max remediation commit (beyond locator+SHA scope for a LOCAL_ONLY payload)"
+      }
+    ],
+    "retractions": [
+      {
+        "issue": 153,
+        "retracted": 3,
+        "gradations_withdrawn": 5,
+        "targets": [
+          "FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+          "FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
+          "FIRST100-QWEN-A-SKODA-ELROQ-RS-AWD"
+        ],
+        "field": "performance.electric_motor_continuous_power_w = 77000 value-identity promotions"
+      }
+    ],
+    "report_only_not_counted": [
+      {
+        "issue": 161,
+        "note": "ZAI bulk receipt: 18 files / 88 observations; original bytes (ZIP in owner's off-platform conversation) are NOT on GitHub; only the 15 staged Z07 family files in PR #172 are verifiable"
+      },
+      {
+        "issue": 167,
+        "note": "G01 progress report (LOCAL_ONLY): report-only, no new observations"
+      }
+    ]
+  },
+  "attribution_mismatches": [
+    {
+      "nexus_issue": 165,
+      "labeled_provider": "qwen",
+      "content_identity": "DEEPSEEK-D01-TESLA",
+      "resolution": "recorded as-is; corrected lineage provided by #169 (DEEPSEEK-D05-Tesla corrections); not re-attributed by inference"
+    },
+    {
+      "nexus_issue": 153,
+      "note": "Qwen lane Q explicitly surrendered Asian manufacturers and Tesla (Atto 3, EV3, Model 3) to z.ai; ID scheme switched to FIRST100-QWEN-Q01-*"
+    },
+    {
+      "nexus_issue": 166,
+      "labeled_provider": "qwen (QWEN S012)",
+      "content_identity": "deepseek lane (sources carry provider=deepseek, inbox/deepseek/ locators)",
+      "resolution": "recorded as-is per the #165 pattern; not re-attributed by inference"
+    },
+    {
+      "nexus_issue": 171,
+      "labeled_provider": "qwen (QWEN S013, LOCAL_ONLY)",
+      "content_identity": "deepseek lane (sources carry provider=deepseek, inbox/deepseek/ locators)",
+      "resolution": "recorded as-is per the #165 pattern; not re-attributed by inference"
+    }
+  ],
+  "local_only_handling": {
+    "issues": [
+      150,
+      157,
+      163,
+      167,
+      168,
+      171
+    ],
+    "rule": "contents stay local; CarAutopsy integration PRs reference nexus issue + locator + payload SHA-256 only",
+    "families_touching_local_only": [
+      "VW Tiguan",
+      "VW Polo",
+      "Skoda Fabia",
+      "VW T-Roc",
+      "VW T-Cross",
+      "Citroen e-C3",
+      "Ford Explorer EV",
+      "Nissan Leaf",
+      "VW ID.Buzz"
+    ]
+  },
+  "carautopsy_main_cross_reference": {
+    "main_head": "caa2b0f",
+    "motor_atlas_batches_on_main": [
+      {
+        "batch": "B001",
+        "records": 10,
+        "families": [
+          "Dacia Bigster",
+          "Dacia Duster",
+          "Dacia Jogger",
+          "Dacia Sandero Stepway"
+        ],
+        "markets": [
+          "AT",
+          "DE"
+        ]
+      },
+      {
+        "batch": "B002",
+        "records": 25,
+        "families": [
+          "Dacia Sandero",
+          "Dacia Spring",
+          "Renault Captur",
+          "Renault Clio",
+          "Renault Symbioz"
+        ],
+        "markets": [
+          "AT",
+          "DE"
+        ]
+      },
+      {
+        "batch": "B003",
+        "records": 25,
+        "families": [
+          "Renault Austral",
+          "Renault Megane",
+          "Renault Rafale",
+          "Renault R4",
+          "Renault R5",
+          "Renault Scenic"
+        ],
+        "markets": [
+          "AT",
+          "DE"
+        ]
+      },
+      {
+        "batch": "B006",
+        "records": 44,
+        "families": [
+          "Opel Astra",
+          "Opel Astra ST",
+          "Opel Corsa",
+          "Opel Frontera",
+          "Opel Grandland",
+          "Opel Mokka"
+        ],
+        "markets": [
+          "DE"
+        ]
+      }
+    ],
+    "motor_atlas_batches_on_open_prs_only": [
+      "B004 (#238)",
+      "B005 (#250)",
+      "B007 (#252)",
+      "B008 (#253)",
+      "B009 (#254)",
+      "B010 (#255)",
+      "B011 (#256)",
+      "B012 (#257)",
+      "B013 (#258)",
+      "B014 (#259)",
+      "B015 (#260)"
+    ],
+    "first100_files_on_main": 0,
+    "note": "no FIRST100 family data exists on CarAutopsy main; model_priority_inventory_20261129.json is a 30-entry wave-1 gap inventory, not the 100-family roster; no FOUNDRY data batch exists (FOUNDRY = CarAutopsy issue #211 operations topic)",
+    "catalog_note": "catalog/ contains eea-* Skoda EEA records plus fiat/kia/renault/tesla make files; no FIRST100 integration yet"
+  },
+  "families": [
+    {
+      "canonical_family": "VW Golf",
+      "target_rank": 1,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 143,
+          "locator": "inbox/other/2026-12-04/NX-20261204-ea73326c-b52f-4697-a025-4c3b129c8ddf.md",
+          "payload_sha256": "5ac39d581f06d6b3afc6c264026242d3a06806432ce96719ef248f1f85c00c41",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 151,
+          "locator": "inbox/other/2026-12-04/NX-20261204-6dc0ef0a-d5e2-4d32-9cdb-69badbf50b89.md",
+          "payload_sha256": "69ea85fff82fa44a9a19c6909c134ade00f476eea774d8ec01a5c9b5781806cc",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 160,
+          "locator": "inbox/other/2026-12-04/NX-20261204-e9f68488-372d-4a8f-86c6-4c2d596cce4d.md",
+          "payload_sha256": "629292ace9a02748bb366f5459761ca0a265a0ad51e5f84b3ccfe3bbf6709c05",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 166,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-81f9860f-d1c6-4241-9bad-a2e2403289df.md",
+          "payload_sha256": "f1f9bd8fdc3b4a6e2e8a8afb1776c0c434121d68587cf8f35ef3bc18d89cb616",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "enrichment"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "rank 1 evidenced by S007 (#143) priority_rank=1"
+      ],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 4
+    },
+    {
+      "canonical_family": "Dacia Sandero",
+      "target_rank": 3,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B001 Sandero Stepway",
+            "B002 Sandero"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 137,
+          "locator": "inbox/other/2026-12-04/NX-20261204-b00f9af1-451b-4e0d-9061-23cb473c5f23.md",
+          "payload_sha256": "0a31cca8b417ffa5544932d3c9f50672df5f4b19779751bb4b6f646de6d2aebb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Renault Clio",
+      "target_rank": 4,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B002"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 137,
+          "locator": "inbox/other/2026-12-04/NX-20261204-b00f9af1-451b-4e0d-9061-23cb473c5f23.md",
+          "payload_sha256": "0a31cca8b417ffa5544932d3c9f50672df5f4b19779751bb4b6f646de6d2aebb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 139,
+          "locator": "inbox/other/2026-12-04/NX-20261204-d79fd8c6-5251-4f98-ab10-ca65a282bb49.md",
+          "payload_sha256": "76891355d7968d0a72c4a3cc687f45cc36a91651fdb2743ea88165d78f315fc9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 3
+    },
+    {
+      "canonical_family": "VW Tiguan",
+      "target_rank": 5,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 137,
+          "locator": "inbox/other/2026-12-04/NX-20261204-b00f9af1-451b-4e0d-9061-23cb473c5f23.md",
+          "payload_sha256": "0a31cca8b417ffa5544932d3c9f50672df5f4b19779751bb4b6f646de6d2aebb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 139,
+          "locator": "inbox/other/2026-12-04/NX-20261204-d79fd8c6-5251-4f98-ab10-ca65a282bb49.md",
+          "payload_sha256": "76891355d7968d0a72c4a3cc687f45cc36a91651fdb2743ea88165d78f315fc9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 143,
+          "locator": "inbox/other/2026-12-04/NX-20261204-ea73326c-b52f-4697-a025-4c3b129c8ddf.md",
+          "payload_sha256": "5ac39d581f06d6b3afc6c264026242d3a06806432ce96719ef248f1f85c00c41",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 151,
+          "locator": "inbox/other/2026-12-04/NX-20261204-6dc0ef0a-d5e2-4d32-9cdb-69badbf50b89.md",
+          "payload_sha256": "69ea85fff82fa44a9a19c6909c134ade00f476eea774d8ec01a5c9b5781806cc",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 163,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-2e68242d-7681-4c1d-b14f-64c3ff3180b9.md",
+          "payload_sha256": "629a439f71ae5cf0c53d3107d5f416448c916dba5034c773456af56a4127bace",
+          "scope": "LOCAL_ONLY",
+          "provider": "qwen",
+          "kind": "local_only_duplicate_lane"
+        },
+        {
+          "nexus_issue": 164,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-9305a3f3-6044-4502-84c5-ca32c18a7c7b.md",
+          "payload_sha256": "611ebfd7c56dfc3c0670368ee37f3fe8beed8c55bfc355bb1b7c3d8507b56ea2",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [
+        "#163 (LOCAL_ONLY) and #164 both contain 5 T-Roc/Tiguan-lane observations; lane-a/lane-b duplication recorded, counted once"
+      ],
+      "notes": [],
+      "privacy_scope": [
+        "LOCAL_ONLY",
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 6
+    },
+    {
+      "canonical_family": "Tesla Model Y",
+      "target_rank": 6,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 137,
+          "locator": "inbox/other/2026-12-04/NX-20261204-b00f9af1-451b-4e0d-9061-23cb473c5f23.md",
+          "payload_sha256": "0a31cca8b417ffa5544932d3c9f50672df5f4b19779751bb4b6f646de6d2aebb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 143,
+          "locator": "inbox/other/2026-12-04/NX-20261204-ea73326c-b52f-4697-a025-4c3b129c8ddf.md",
+          "payload_sha256": "5ac39d581f06d6b3afc6c264026242d3a06806432ce96719ef248f1f85c00c41",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 147,
+          "locator": "inbox/other/2026-12-04/NX-20261204-adbcb361-4080-403e-befc-18decf9b4484.md",
+          "payload_sha256": "7b2cbd159daa576dd17ae3731a28d1633a2592de56d360e553fcc20c520ef6e3",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 165,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-c570c8b6-268c-42b4-a544-24bfb4ff1813.md",
+          "payload_sha256": "35884b0acd584c894fed82a70636d23525814376355413b744393a77e198dc4e",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 169,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-4ecd66bd-e809-4ade-82f4-d7ff26b59ecd.md",
+          "payload_sha256": "0c614e47f556bc130173e75a19340dd8f314e1e55eccc0c2c4b99db7758d1f4b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "BEV pilot candidate; provider attribution: deepseek content under qwen-labeled issue #165 (mismatch recorded, not resolved by guessing)"
+      ],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 5
+    },
+    {
+      "canonical_family": "Toyota Yaris Cross",
+      "target_rank": 7,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 137,
+          "locator": "inbox/other/2026-12-04/NX-20261204-b00f9af1-451b-4e0d-9061-23cb473c5f23.md",
+          "payload_sha256": "0a31cca8b417ffa5544932d3c9f50672df5f4b19779751bb4b6f646de6d2aebb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 143,
+          "locator": "inbox/other/2026-12-04/NX-20261204-ea73326c-b52f-4697-a025-4c3b129c8ddf.md",
+          "payload_sha256": "5ac39d581f06d6b3afc6c264026242d3a06806432ce96719ef248f1f85c00c41",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 169,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-4ecd66bd-e809-4ade-82f4-d7ff26b59ecd.md",
+          "payload_sha256": "0c614e47f556bc130173e75a19340dd8f314e1e55eccc0c2c4b99db7758d1f4b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 3
+    },
+    {
+      "canonical_family": "VW Polo",
+      "target_rank": 8,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 137,
+          "locator": "inbox/other/2026-12-04/NX-20261204-b00f9af1-451b-4e0d-9061-23cb473c5f23.md",
+          "payload_sha256": "0a31cca8b417ffa5544932d3c9f50672df5f4b19779751bb4b6f646de6d2aebb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 143,
+          "locator": "inbox/other/2026-12-04/NX-20261204-ea73326c-b52f-4697-a025-4c3b129c8ddf.md",
+          "payload_sha256": "5ac39d581f06d6b3afc6c264026242d3a06806432ce96719ef248f1f85c00c41",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 151,
+          "locator": "inbox/other/2026-12-04/NX-20261204-6dc0ef0a-d5e2-4d32-9cdb-69badbf50b89.md",
+          "payload_sha256": "69ea85fff82fa44a9a19c6909c134ade00f476eea774d8ec01a5c9b5781806cc",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 171,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-0f85cf74-d903-4873-8fb9-7ff7637bc3b8.md",
+          "payload_sha256": "4f8f18a5bf03d307ea90fb448873de854cdc19bc083c6cc1950b71e8b7f5e3d9",
+          "scope": "LOCAL_ONLY",
+          "provider": "deepseek",
+          "kind": "enrichment_local_only"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "#171 enrichment is LOCAL_ONLY; referenced by nexus locator only, not copied to CarAutopsy"
+      ],
+      "privacy_scope": [
+        "LOCAL_ONLY",
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 4
+    },
+    {
+      "canonical_family": "Dacia Duster",
+      "target_rank": 9,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B001"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 137,
+          "locator": "inbox/other/2026-12-04/NX-20261204-b00f9af1-451b-4e0d-9061-23cb473c5f23.md",
+          "payload_sha256": "0a31cca8b417ffa5544932d3c9f50672df5f4b19779751bb4b6f646de6d2aebb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 139,
+          "locator": "inbox/other/2026-12-04/NX-20261204-d79fd8c6-5251-4f98-ab10-ca65a282bb49.md",
+          "payload_sha256": "76891355d7968d0a72c4a3cc687f45cc36a91651fdb2743ea88165d78f315fc9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 3
+    },
+    {
+      "canonical_family": "Peugeot 208",
+      "target_rank": 10,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-PEUGEOT-208.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 136,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-6d781b3c-611f-4b18-92c7-d7a4450d0f2e.md",
+          "payload_sha256": "6c7d8620a4d81d55a82b3d6bc728557dae1676f291d5ef7d03b41180e137f834",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 137,
+          "locator": "inbox/other/2026-12-04/NX-20261204-b00f9af1-451b-4e0d-9061-23cb473c5f23.md",
+          "payload_sha256": "0a31cca8b417ffa5544932d3c9f50672df5f4b19779751bb4b6f646de6d2aebb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 3
+    },
+    {
+      "canonical_family": "Skoda Fabia",
+      "target_rank": 11,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 139,
+          "locator": "inbox/other/2026-12-04/NX-20261204-d79fd8c6-5251-4f98-ab10-ca65a282bb49.md",
+          "payload_sha256": "76891355d7968d0a72c4a3cc687f45cc36a91651fdb2743ea88165d78f315fc9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 148,
+          "locator": "inbox/other/2026-12-04/NX-20261204-1f175dbb-27c7-4a20-b26d-722e62ce0837.md",
+          "payload_sha256": "1ce304f95a75a678c7d148dbebccdb88f3f7c4f13e0a3a1e6bde352d87a22ac9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 152,
+          "locator": "inbox/other/2026-12-04/NX-20261204-0f8e9619-55bb-4808-bcad-2ccd16b83e15.md",
+          "payload_sha256": "ec55d75cab3a0b8fc26dd2081f5852de0c5cb9c667f055e0ef46fb21a2c9c5b2",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 157,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-a38aa851-0517-44ee-a13f-fe65604de2ff.md",
+          "payload_sha256": "8f05f1e148bdcf4a4f475709cc912f47c96d9a46300ebc15ab27ea0f797757e5",
+          "scope": "LOCAL_ONLY",
+          "provider": "qwen",
+          "kind": "local_only"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "#157 (LOCAL_ONLY) Fabia submission referenced by locator only"
+      ],
+      "privacy_scope": [
+        "LOCAL_ONLY",
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 4
+    },
+    {
+      "canonical_family": "Hyundai Tucson",
+      "target_rank": 12,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 139,
+          "locator": "inbox/other/2026-12-04/NX-20261204-d79fd8c6-5251-4f98-ab10-ca65a282bb49.md",
+          "payload_sha256": "76891355d7968d0a72c4a3cc687f45cc36a91651fdb2743ea88165d78f315fc9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Toyota Corolla",
+      "target_rank": 13,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 139,
+          "locator": "inbox/other/2026-12-04/NX-20261204-d79fd8c6-5251-4f98-ab10-ca65a282bb49.md",
+          "payload_sha256": "76891355d7968d0a72c4a3cc687f45cc36a91651fdb2743ea88165d78f315fc9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 152,
+          "locator": "inbox/other/2026-12-04/NX-20261204-0f8e9619-55bb-4808-bcad-2ccd16b83e15.md",
+          "payload_sha256": "ec55d75cab3a0b8fc26dd2081f5852de0c5cb9c667f055e0ef46fb21a2c9c5b2",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Skoda Kamiq",
+      "target_rank": 14,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 141,
+          "locator": "inbox/other/2026-12-04/NX-20261204-7b1966b4-ffd3-4c31-82e8-86d9fbdf9e1f.md",
+          "payload_sha256": "997b301796c8f6f234eebefc4c3ec825145c73b91958d5ae69e4acd030815baf",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "VW T-Roc",
+      "target_rank": 15,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 141,
+          "locator": "inbox/other/2026-12-04/NX-20261204-7b1966b4-ffd3-4c31-82e8-86d9fbdf9e1f.md",
+          "payload_sha256": "997b301796c8f6f234eebefc4c3ec825145c73b91958d5ae69e4acd030815baf",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 163,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-2e68242d-7681-4c1d-b14f-64c3ff3180b9.md",
+          "payload_sha256": "629a439f71ae5cf0c53d3107d5f416448c916dba5034c773456af56a4127bace",
+          "scope": "LOCAL_ONLY",
+          "provider": "qwen",
+          "kind": "local_only_duplicate_lane"
+        },
+        {
+          "nexus_issue": 164,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-9305a3f3-6044-4502-84c5-ca32c18a7c7b.md",
+          "payload_sha256": "611ebfd7c56dfc3c0670368ee37f3fe8beed8c55bfc355bb1b7c3d8507b56ea2",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 171,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-0f85cf74-d903-4873-8fb9-7ff7637bc3b8.md",
+          "payload_sha256": "4f8f18a5bf03d307ea90fb448873de854cdc19bc083c6cc1950b71e8b7f5e3d9",
+          "scope": "LOCAL_ONLY",
+          "provider": "deepseek",
+          "kind": "enrichment_local_only"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [
+        "#163 (LOCAL_ONLY) and #164 both contain 5 T-Roc-lane observations; lane-a/lane-b duplication recorded, counted once"
+      ],
+      "notes": [],
+      "privacy_scope": [
+        "LOCAL_ONLY",
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 4
+    },
+    {
+      "canonical_family": "Opel Corsa",
+      "target_rank": 16,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B006"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 136,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-6d781b3c-611f-4b18-92c7-d7a4450d0f2e.md",
+          "payload_sha256": "6c7d8620a4d81d55a82b3d6bc728557dae1676f291d5ef7d03b41180e137f834",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 141,
+          "locator": "inbox/other/2026-12-04/NX-20261204-7b1966b4-ffd3-4c31-82e8-86d9fbdf9e1f.md",
+          "payload_sha256": "997b301796c8f6f234eebefc4c3ec825145c73b91958d5ae69e4acd030815baf",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 3
+    },
+    {
+      "canonical_family": "Hyundai i30",
+      "target_rank": 17,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 141,
+          "locator": "inbox/other/2026-12-04/NX-20261204-7b1966b4-ffd3-4c31-82e8-86d9fbdf9e1f.md",
+          "payload_sha256": "997b301796c8f6f234eebefc4c3ec825145c73b91958d5ae69e4acd030815baf",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Hyundai i20",
+      "target_rank": 18,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 141,
+          "locator": "inbox/other/2026-12-04/NX-20261204-7b1966b4-ffd3-4c31-82e8-86d9fbdf9e1f.md",
+          "payload_sha256": "997b301796c8f6f234eebefc4c3ec825145c73b91958d5ae69e4acd030815baf",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "VW T-Cross",
+      "target_rank": 19,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 142,
+          "locator": "inbox/other/2026-12-04/NX-20261204-773027e0-b9bd-4468-831b-f5352e0fcf10.md",
+          "payload_sha256": "b87702086dac7648ff250109163debede873548802acd34704ea9bd44ad3c58d",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 171,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-0f85cf74-d903-4873-8fb9-7ff7637bc3b8.md",
+          "payload_sha256": "4f8f18a5bf03d307ea90fb448873de854cdc19bc083c6cc1950b71e8b7f5e3d9",
+          "scope": "LOCAL_ONLY",
+          "provider": "deepseek",
+          "kind": "enrichment_local_only"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "LOCAL_ONLY",
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "SEAT Ibiza",
+      "target_rank": 20,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 142,
+          "locator": "inbox/other/2026-12-04/NX-20261204-773027e0-b9bd-4468-831b-f5352e0fcf10.md",
+          "payload_sha256": "b87702086dac7648ff250109163debede873548802acd34704ea9bd44ad3c58d",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Skoda Karoq",
+      "target_rank": 21,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 142,
+          "locator": "inbox/other/2026-12-04/NX-20261204-773027e0-b9bd-4468-831b-f5352e0fcf10.md",
+          "payload_sha256": "b87702086dac7648ff250109163debede873548802acd34704ea9bd44ad3c58d",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "BMW X1",
+      "target_rank": 22,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 142,
+          "locator": "inbox/other/2026-12-04/NX-20261204-773027e0-b9bd-4468-831b-f5352e0fcf10.md",
+          "payload_sha256": "b87702086dac7648ff250109163debede873548802acd34704ea9bd44ad3c58d",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Tesla Model 3",
+      "target_rank": 23,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 136,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-6d781b3c-611f-4b18-92c7-d7a4450d0f2e.md",
+          "payload_sha256": "6c7d8620a4d81d55a82b3d6bc728557dae1676f291d5ef7d03b41180e137f834",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 142,
+          "locator": "inbox/other/2026-12-04/NX-20261204-773027e0-b9bd-4468-831b-f5352e0fcf10.md",
+          "payload_sha256": "b87702086dac7648ff250109163debede873548802acd34704ea9bd44ad3c58d",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 147,
+          "locator": "inbox/other/2026-12-04/NX-20261204-adbcb361-4080-403e-befc-18decf9b4484.md",
+          "payload_sha256": "7b2cbd159daa576dd17ae3731a28d1633a2592de56d360e553fcc20c520ef6e3",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 165,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-c570c8b6-268c-42b4-a544-24bfb4ff1813.md",
+          "payload_sha256": "35884b0acd584c894fed82a70636d23525814376355413b744393a77e198dc4e",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 169,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-4ecd66bd-e809-4ade-82f4-d7ff26b59ecd.md",
+          "payload_sha256": "0c614e47f556bc130173e75a19340dd8f314e1e55eccc0c2c4b99db7758d1f4b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 5
+    },
+    {
+      "canonical_family": "Audi A6",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 138,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-8ff94ca7-c2d3-4029-9f9a-84e4d44eed0f.md",
+          "payload_sha256": "08436cae04eb9635f7b2a2dcfd670739c1d723c71bdeea4d3053da9bb38559fd",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "BYD Atto 2",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 148,
+          "locator": "inbox/other/2026-12-04/NX-20261204-1f175dbb-27c7-4a20-b26d-722e62ce0837.md",
+          "payload_sha256": "1ce304f95a75a678c7d148dbebccdb88f3f7c4f13e0a3a1e6bde352d87a22ac9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "BYD Atto 3",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#170",
+          "head": "2225a9c4206fccfa82b5fefd315fcbc8d03980c5",
+          "files": [
+            "first100_gemini_g02_byd_atto_3.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "gemini",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 136,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-6d781b3c-611f-4b18-92c7-d7a4450d0f2e.md",
+          "payload_sha256": "6c7d8620a4d81d55a82b3d6bc728557dae1676f291d5ef7d03b41180e137f834",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "qwen lane surrendered Atto 3 to z.ai per #153"
+      ],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "BYD Seal U / Seal U DM-i",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#170",
+          "head": "2225a9c4206fccfa82b5fefd315fcbc8d03980c5",
+          "files": [
+            "first100_gemini_g02_byd_seal_u.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "gemini",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Citroen C3",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 135,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-64c5882f-f9cf-413f-9708-1d9d8d0fe8c0.md",
+          "payload_sha256": "1f4bcbf8468628979af0aacb2605f98b4d6ddafdc9401c4beef22bdbb1bdf539",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 136,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-6d781b3c-611f-4b18-92c7-d7a4450d0f2e.md",
+          "payload_sha256": "6c7d8620a4d81d55a82b3d6bc728557dae1676f291d5ef7d03b41180e137f834",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Citroen C3 Aircross",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-CITROEN-C3-AIRCROSS.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 135,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-64c5882f-f9cf-413f-9708-1d9d8d0fe8c0.md",
+          "payload_sha256": "1f4bcbf8468628979af0aacb2605f98b4d6ddafdc9401c4beef22bdbb1bdf539",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Citroen C4 / e-C4",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-CITROEN-C4.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Citroen C5 Aircross",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 135,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-64c5882f-f9cf-413f-9708-1d9d8d0fe8c0.md",
+          "payload_sha256": "1f4bcbf8468628979af0aacb2605f98b4d6ddafdc9401c4beef22bdbb1bdf539",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Citroen e-C3",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 150,
+          "locator": "inbox/other/2026-12-04/NX-20261204-c3aac025-7d75-4bed-a30d-31fa8f854d41.md",
+          "payload_sha256": "9a67b13743daadb95b5c07201b1b56e84b45b7a500cfc4f188a355cb0209343d",
+          "scope": "LOCAL_ONLY",
+          "provider": "other",
+          "kind": "local_only"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "#150 LOCAL_ONLY; referenced by nexus locator only"
+      ],
+      "privacy_scope": [
+        "LOCAL_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Cupra Born",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 138,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-8ff94ca7-c2d3-4029-9f9a-84e4d44eed0f.md",
+          "payload_sha256": "08436cae04eb9635f7b2a2dcfd670739c1d723c71bdeea4d3053da9bb38559fd",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 148,
+          "locator": "inbox/other/2026-12-04/NX-20261204-1f175dbb-27c7-4a20-b26d-722e62ce0837.md",
+          "payload_sha256": "1ce304f95a75a678c7d148dbebccdb88f3f7c4f13e0a3a1e6bde352d87a22ac9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Dacia Bigster",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B001"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 154,
+          "locator": "inbox/other/2026-12-04/NX-20261204-3adc1712-4c59-4666-8cfe-759269210f1c.md",
+          "payload_sha256": "c711e66056e2281f6dd28ea33bd03bf5d72bc61193064421bf946df09342340b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Dacia Jogger",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B001"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 154,
+          "locator": "inbox/other/2026-12-04/NX-20261204-3adc1712-4c59-4666-8cfe-759269210f1c.md",
+          "payload_sha256": "c711e66056e2281f6dd28ea33bd03bf5d72bc61193064421bf946df09342340b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Dacia Spring",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B002"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 148,
+          "locator": "inbox/other/2026-12-04/NX-20261204-1f175dbb-27c7-4a20-b26d-722e62ce0837.md",
+          "payload_sha256": "1ce304f95a75a678c7d148dbebccdb88f3f7c4f13e0a3a1e6bde352d87a22ac9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Fiat 600e",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 148,
+          "locator": "inbox/other/2026-12-04/NX-20261204-1f175dbb-27c7-4a20-b26d-722e62ce0837.md",
+          "payload_sha256": "1ce304f95a75a678c7d148dbebccdb88f3f7c4f13e0a3a1e6bde352d87a22ac9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Fiat Grande Panda",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 135,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-64c5882f-f9cf-413f-9708-1d9d8d0fe8c0.md",
+          "payload_sha256": "1f4bcbf8468628979af0aacb2605f98b4d6ddafdc9401c4beef22bdbb1bdf539",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Ford Explorer EV",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 147,
+          "locator": "inbox/other/2026-12-04/NX-20261204-adbcb361-4080-403e-befc-18decf9b4484.md",
+          "payload_sha256": "7b2cbd159daa576dd17ae3731a28d1633a2592de56d360e553fcc20c520ef6e3",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 150,
+          "locator": "inbox/other/2026-12-04/NX-20261204-c3aac025-7d75-4bed-a30d-31fa8f854d41.md",
+          "payload_sha256": "9a67b13743daadb95b5c07201b1b56e84b45b7a500cfc4f188a355cb0209343d",
+          "scope": "LOCAL_ONLY",
+          "provider": "other",
+          "kind": "local_only"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "LOCAL_ONLY",
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Ford Focus",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-FORD-FOCUS.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "discontinued; historical scope"
+      ],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Ford Kuga",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-FORD-KUGA.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Ford Puma",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 159,
+          "locator": "inbox/other/2026-12-04/NX-20261204-fad9a3e7-68a6-4141-a5a5-d195662c3e82.md",
+          "payload_sha256": "241ca79049d499e70ae6d638525d6fe1b097e8eb0ef51b5ed1b5cbb765608ea3",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Ford Tourneo Courier / E-Tourneo Courier",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-FORD-TOURNEO-COURIER.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "LCV-derived; scope check pending owner ruling"
+      ],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Honda CR-V",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-HONDA-CR-V.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Honda Civic",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-HONDA-CIVIC.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Honda HR-V",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-HONDA-HR-V.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Honda Jazz",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-HONDA-JAZZ.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Hyundai Kona",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 156,
+          "locator": "inbox/other/2026-12-04/NX-20261204-6a7ed099-4b0f-4c0e-a13b-a5d0af4cb025.md",
+          "payload_sha256": "07bec16e860c415e4c9edf50c70341547ddbeebd5fc61e94bc8f6803f4db6cb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Hyundai i10",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#170",
+          "head": "2225a9c4206fccfa82b5fefd315fcbc8d03980c5",
+          "files": [
+            "first100_gemini_g02_hyundai_i10.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "gemini",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "discontinued in 2026 per G02 file; historical scope"
+      ],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Kia EV3",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 136,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-6d781b3c-611f-4b18-92c7-d7a4450d0f2e.md",
+          "payload_sha256": "6c7d8620a4d81d55a82b3d6bc728557dae1676f291d5ef7d03b41180e137f834",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 147,
+          "locator": "inbox/other/2026-12-04/NX-20261204-adbcb361-4080-403e-befc-18decf9b4484.md",
+          "payload_sha256": "7b2cbd159daa576dd17ae3731a28d1633a2592de56d360e553fcc20c520ef6e3",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 148,
+          "locator": "inbox/other/2026-12-04/NX-20261204-1f175dbb-27c7-4a20-b26d-722e62ce0837.md",
+          "payload_sha256": "1ce304f95a75a678c7d148dbebccdb88f3f7c4f13e0a3a1e6bde352d87a22ac9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 165,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-c570c8b6-268c-42b4-a544-24bfb4ff1813.md",
+          "payload_sha256": "35884b0acd584c894fed82a70636d23525814376355413b744393a77e198dc4e",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 169,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-4ecd66bd-e809-4ade-82f4-d7ff26b59ecd.md",
+          "payload_sha256": "0c614e47f556bc130173e75a19340dd8f314e1e55eccc0c2c4b99db7758d1f4b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "BEV pilot candidate; qwen lane surrendered EV3 to z.ai per #153"
+      ],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 5
+    },
+    {
+      "canonical_family": "Kia EV6",
+      "target_rank": null,
+      "status": "unattempted",
+      "sources": [
+        {
+          "nexus_issue": 165,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-c570c8b6-268c-42b4-a544-24bfb4ff1813.md",
+          "payload_sha256": "35884b0acd584c894fed82a70636d23525814376355413b744393a77e198dc4e",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "conflict_reference"
+        },
+        {
+          "nexus_issue": 169,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-4ecd66bd-e809-4ade-82f4-d7ff26b59ecd.md",
+          "payload_sha256": "0c614e47f556bc130173e75a19340dd8f314e1e55eccc0c2c4b99db7758d1f4b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "conflict_reference"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "appears only in D01/D05 conflict records (CONFLICT-03 / CONFLICT-03-CORR); no observation-backed source retained, therefore unattempted"
+      ],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Kia Niro",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#170",
+          "head": "2225a9c4206fccfa82b5fefd315fcbc8d03980c5",
+          "files": [
+            "first100_gemini_g01_kia_niro.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "gemini",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 162,
+          "locator": "inbox/other/2026-12-04/NX-20261204-f6550bcd-b298-412a-b8aa-b9598027eb81.md",
+          "payload_sha256": "f9db264bcbb521665bd923c92b7acc9d9eea3ae0d8a3feb6b39d3ca79aa847b2",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Kia Sportage",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 156,
+          "locator": "inbox/other/2026-12-04/NX-20261204-6a7ed099-4b0f-4c0e-a13b-a5d0af4cb025.md",
+          "payload_sha256": "07bec16e860c415e4c9edf50c70341547ddbeebd5fc61e94bc8f6803f4db6cb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 165,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-c570c8b6-268c-42b4-a544-24bfb4ff1813.md",
+          "payload_sha256": "35884b0acd584c894fed82a70636d23525814376355413b744393a77e198dc4e",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "conflict_reference"
+        },
+        {
+          "nexus_issue": 169,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-4ecd66bd-e809-4ade-82f4-d7ff26b59ecd.md",
+          "payload_sha256": "0c614e47f556bc130173e75a19340dd8f314e1e55eccc0c2c4b99db7758d1f4b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "conflict_reference"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 3
+    },
+    {
+      "canonical_family": "MG HS",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#170",
+          "head": "2225a9c4206fccfa82b5fefd315fcbc8d03980c5",
+          "files": [
+            "first100_gemini_g02_mg_hs.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "gemini",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "MG ZS",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#170",
+          "head": "2225a9c4206fccfa82b5fefd315fcbc8d03980c5",
+          "files": [
+            "first100_gemini_g02_mg_zs.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "gemini",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "includes discontinued ZS EV; historical scope separated"
+      ],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "MINI Cooper",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 136,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-6d781b3c-611f-4b18-92c7-d7a4450d0f2e.md",
+          "payload_sha256": "6c7d8620a4d81d55a82b3d6bc728557dae1676f291d5ef7d03b41180e137f834",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Mazda 3",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-MAZDA-3.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Mazda CX-30",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 159,
+          "locator": "inbox/other/2026-12-04/NX-20261204-fad9a3e7-68a6-4141-a5a5-d195662c3e82.md",
+          "payload_sha256": "241ca79049d499e70ae6d638525d6fe1b097e8eb0ef51b5ed1b5cbb765608ea3",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Mazda CX-5",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-MAZDA-CX-5.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Mitsubishi ASX",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-MITSUBISHI-ASX.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Nissan Leaf",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#170",
+          "head": "2225a9c4206fccfa82b5fefd315fcbc8d03980c5",
+          "files": [
+            "first100_gemini_g02_nissan_leaf.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "gemini",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 168,
+          "locator": "inbox/other/2026-12-04/NX-20261204-9d453eb8-0705-4d5d-a07e-e36a29d81ec6.md",
+          "payload_sha256": "9b2161d29e220a1ef7cc7a08e643b0ee2cb17b34367e29817342cb316609e6ea",
+          "scope": "LOCAL_ONLY",
+          "provider": "other",
+          "kind": "local_only"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "#168 LOCAL_ONLY; Gen 3 ZE2A current vs Gen 2 ZE1 discontinued"
+      ],
+      "privacy_scope": [
+        "LOCAL_ONLY",
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Nissan X-Trail",
+      "target_rank": null,
+      "status": "unattempted",
+      "sources": [
+        {
+          "nexus_issue": 165,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-c570c8b6-268c-42b4-a544-24bfb4ff1813.md",
+          "payload_sha256": "35884b0acd584c894fed82a70636d23525814376355413b744393a77e198dc4e",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "conflict_reference"
+        },
+        {
+          "nexus_issue": 169,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-4ecd66bd-e809-4ade-82f4-d7ff26b59ecd.md",
+          "payload_sha256": "0c614e47f556bc130173e75a19340dd8f314e1e55eccc0c2c4b99db7758d1f4b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "conflict_reference"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Opel Astra / Astra ST",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B006"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 138,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-8ff94ca7-c2d3-4029-9f9a-84e4d44eed0f.md",
+          "payload_sha256": "08436cae04eb9635f7b2a2dcfd670739c1d723c71bdeea4d3053da9bb38559fd",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Opel Frontera",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B006"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Opel Grandland",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B006"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 138,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-8ff94ca7-c2d3-4029-9f9a-84e4d44eed0f.md",
+          "payload_sha256": "08436cae04eb9635f7b2a2dcfd670739c1d723c71bdeea4d3053da9bb38559fd",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Opel Mokka",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B006"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 159,
+          "locator": "inbox/other/2026-12-04/NX-20261204-fad9a3e7-68a6-4141-a5a5-d195662c3e82.md",
+          "payload_sha256": "241ca79049d499e70ae6d638525d6fe1b097e8eb0ef51b5ed1b5cbb765608ea3",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Peugeot 2008",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 156,
+          "locator": "inbox/other/2026-12-04/NX-20261204-6a7ed099-4b0f-4c0e-a13b-a5d0af4cb025.md",
+          "payload_sha256": "07bec16e860c415e4c9edf50c70341547ddbeebd5fc61e94bc8f6803f4db6cb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Peugeot 3008",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-PEUGEOT-3008.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 138,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-8ff94ca7-c2d3-4029-9f9a-84e4d44eed0f.md",
+          "payload_sha256": "08436cae04eb9635f7b2a2dcfd670739c1d723c71bdeea4d3053da9bb38559fd",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Peugeot 308 / 308 SW / e-308",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#170",
+          "head": "2225a9c4206fccfa82b5fefd315fcbc8d03980c5",
+          "files": [
+            "first100_gemini_g01_peugeot_308_308_sw_e_308.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "gemini",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 162,
+          "locator": "inbox/other/2026-12-04/NX-20261204-f6550bcd-b298-412a-b8aa-b9598027eb81.md",
+          "payload_sha256": "f9db264bcbb521665bd923c92b7acc9d9eea3ae0d8a3feb6b39d3ca79aa847b2",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Peugeot 5008",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#172",
+          "head": "66290780d8f59934d4ab676575151d992f4f1003",
+          "files": [
+            "FIRST100-ZAI-Z07-PEUGEOT-5008.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "zai",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 138,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-8ff94ca7-c2d3-4029-9f9a-84e4d44eed0f.md",
+          "payload_sha256": "08436cae04eb9635f7b2a2dcfd670739c1d723c71bdeea4d3053da9bb38559fd",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Renault 5 E-Tech",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B003 Renault 5"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 136,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-6d781b3c-611f-4b18-92c7-d7a4450d0f2e.md",
+          "payload_sha256": "6c7d8620a4d81d55a82b3d6bc728557dae1676f291d5ef7d03b41180e137f834",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 152,
+          "locator": "inbox/other/2026-12-04/NX-20261204-0f8e9619-55bb-4808-bcad-2ccd16b83e15.md",
+          "payload_sha256": "ec55d75cab3a0b8fc26dd2081f5852de0c5cb9c667f055e0ef46fb21a2c9c5b2",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 154,
+          "locator": "inbox/other/2026-12-04/NX-20261204-3adc1712-4c59-4666-8cfe-759269210f1c.md",
+          "payload_sha256": "c711e66056e2281f6dd28ea33bd03bf5d72bc61193064421bf946df09342340b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 4
+    },
+    {
+      "canonical_family": "Renault Austral",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B003"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Renault Captur",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B002"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 154,
+          "locator": "inbox/other/2026-12-04/NX-20261204-3adc1712-4c59-4666-8cfe-759269210f1c.md",
+          "payload_sha256": "c711e66056e2281f6dd28ea33bd03bf5d72bc61193064421bf946df09342340b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Renault Megane",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B003"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Renault R4",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B003"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Renault Rafale",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B003"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Renault Scenic",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B003"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Renault Symbioz",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "carautopsy_main": "CarAutopsy/carautopsy main @ caa2b0f",
+          "batches": [
+            "B002"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "motor-atlas",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Skoda Elroq",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 140,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-7d040535-89b2-4389-9a1b-7d3d948df89a.md",
+          "payload_sha256": "5ca44a8b33fc1a9d1741e7c1afe6f33b60912a4afe9ce54e90d4a3c5dff582c4",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 146,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-944994d7-0722-412f-96d0-fb4590e2c723.md",
+          "payload_sha256": "d8905e599d59a093b93a14538931f10e91ce4376aee43f7aad726a7edfe45597",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 147,
+          "locator": "inbox/other/2026-12-04/NX-20261204-adbcb361-4080-403e-befc-18decf9b4484.md",
+          "payload_sha256": "7b2cbd159daa576dd17ae3731a28d1633a2592de56d360e553fcc20c520ef6e3",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 148,
+          "locator": "inbox/other/2026-12-04/NX-20261204-1f175dbb-27c7-4a20-b26d-722e62ce0837.md",
+          "payload_sha256": "1ce304f95a75a678c7d148dbebccdb88f3f7c4f13e0a3a1e6bde352d87a22ac9",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 153,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-9bf437bd-8c0d-4015-bd1b-c586a3e80a1f.md",
+          "payload_sha256": "a0363c4fc58503929b2b3c27a210a3d2c289365baafd81dec2aaa60481271bba",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 165,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-c570c8b6-268c-42b4-a544-24bfb4ff1813.md",
+          "payload_sha256": "35884b0acd584c894fed82a70636d23525814376355413b744393a77e198dc4e",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 169,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-4ecd66bd-e809-4ade-82f4-d7ff26b59ecd.md",
+          "payload_sha256": "0c614e47f556bc130173e75a19340dd8f314e1e55eccc0c2c4b99db7758d1f4b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [
+        "#153 retracts 3 S006 value-identity promotions (Enyaq 85x AWD, Elroq 85x AWD, Elroq RS AWD continuous power 77 kW) and withdraws 5 CONVENTION_SUPPORTED gradations; only Enyaq RS 77 kW named-variant basis retained"
+      ],
+      "notes": [
+        "BEV pilot candidate"
+      ],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 7
+    },
+    {
+      "canonical_family": "Skoda Enyaq",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 144,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-0eaf9342-26b2-4ba5-ae5c-b8530db39a17.md",
+          "payload_sha256": "35acdc3e1f4914a379bb33bef3c398540d77fcf1d3ffd20d1b059364aa84abd4",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 145,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-479d0846-d1b5-49e2-b88e-8d1be9145079.md",
+          "payload_sha256": "48c1b934322ee1d4bbeb999cf5d821bc7041b69623d06fa9bba8e1d3d813dd09",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 146,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-944994d7-0722-412f-96d0-fb4590e2c723.md",
+          "payload_sha256": "d8905e599d59a093b93a14538931f10e91ce4376aee43f7aad726a7edfe45597",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 153,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-9bf437bd-8c0d-4015-bd1b-c586a3e80a1f.md",
+          "payload_sha256": "a0363c4fc58503929b2b3c27a210a3d2c289365baafd81dec2aaa60481271bba",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 165,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-c570c8b6-268c-42b4-a544-24bfb4ff1813.md",
+          "payload_sha256": "35884b0acd584c894fed82a70636d23525814376355413b744393a77e198dc4e",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 169,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-4ecd66bd-e809-4ade-82f4-d7ff26b59ecd.md",
+          "payload_sha256": "0c614e47f556bc130173e75a19340dd8f314e1e55eccc0c2c4b99db7758d1f4b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [
+        "#144 (S005-A) and #145 (S005-B) are overlapping Enyaq revisions; both retained, counted once for family coverage",
+        "#153 retracts Enyaq 85x continuous-power promotion to UNCONFIRMED"
+      ],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 6
+    },
+    {
+      "canonical_family": "Skoda Octavia",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 151,
+          "locator": "inbox/other/2026-12-04/NX-20261204-6dc0ef0a-d5e2-4d32-9cdb-69badbf50b89.md",
+          "payload_sha256": "69ea85fff82fa44a9a19c6909c134ade00f476eea774d8ec01a5c9b5781806cc",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 155,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-465c60a3-c7fa-4a8c-96cc-a559607da9e8.md",
+          "payload_sha256": "b2fe75840ed3fbcec7c9d9b016a841b670c3b5970748137cf631f185526ee54f",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Suzuki Swift",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 156,
+          "locator": "inbox/other/2026-12-04/NX-20261204-6a7ed099-4b0f-4c0e-a13b-a5d0af4cb025.md",
+          "payload_sha256": "07bec16e860c415e4c9edf50c70341547ddbeebd5fc61e94bc8f6803f4db6cb",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 159,
+          "locator": "inbox/other/2026-12-04/NX-20261204-fad9a3e7-68a6-4141-a5a5-d195662c3e82.md",
+          "payload_sha256": "241ca79049d499e70ae6d638525d6fe1b097e8eb0ef51b5ed1b5cbb765608ea3",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Suzuki Vitara / e Vitara",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 159,
+          "locator": "inbox/other/2026-12-04/NX-20261204-fad9a3e7-68a6-4141-a5a5-d195662c3e82.md",
+          "payload_sha256": "241ca79049d499e70ae6d638525d6fe1b097e8eb0ef51b5ed1b5cbb765608ea3",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Toyota C-HR",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_pr": "FareGraph/nexus#170",
+          "head": "2225a9c4206fccfa82b5fefd315fcbc8d03980c5",
+          "files": [
+            "first100_gemini_g01_toyota_c_hr.md"
+          ],
+          "scope": "PUBLIC_ONLY",
+          "provider": "gemini",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 162,
+          "locator": "inbox/other/2026-12-04/NX-20261204-f6550bcd-b298-412a-b8aa-b9598027eb81.md",
+          "payload_sha256": "f9db264bcbb521665bd923c92b7acc9d9eea3ae0d8a3feb6b39d3ca79aa847b2",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "C-HR (X20 Gen 2) strictly separated from C-HR+ BEV per G01 file"
+      ],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Toyota Corolla Cross",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 152,
+          "locator": "inbox/other/2026-12-04/NX-20261204-0f8e9619-55bb-4808-bcad-2ccd16b83e15.md",
+          "payload_sha256": "ec55d75cab3a0b8fc26dd2081f5852de0c5cb9c667f055e0ef46fb21a2c9c5b2",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Toyota Yaris",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 154,
+          "locator": "inbox/other/2026-12-04/NX-20261204-3adc1712-4c59-4666-8cfe-759269210f1c.md",
+          "payload_sha256": "c711e66056e2281f6dd28ea33bd03bf5d72bc61193064421bf946df09342340b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 165,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-c570c8b6-268c-42b4-a544-24bfb4ff1813.md",
+          "payload_sha256": "35884b0acd584c894fed82a70636d23525814376355413b744393a77e198dc4e",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "conflict_reference"
+        },
+        {
+          "nexus_issue": 169,
+          "locator": "inbox/deepseek/2026-12-04/NX-20261204-4ecd66bd-e809-4ade-82f4-d7ff26b59ecd.md",
+          "payload_sha256": "0c614e47f556bc130173e75a19340dd8f314e1e55eccc0c2c4b99db7758d1f4b",
+          "scope": "PUBLIC_ONLY",
+          "provider": "deepseek",
+          "kind": "conflict_reference"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 3
+    },
+    {
+      "canonical_family": "VW ID. Polo",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 151,
+          "locator": "inbox/other/2026-12-04/NX-20261204-6dc0ef0a-d5e2-4d32-9cdb-69badbf50b89.md",
+          "payload_sha256": "69ea85fff82fa44a9a19c6909c134ade00f476eea774d8ec01a5c9b5781806cc",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "VW ID.3",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 136,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-6d781b3c-611f-4b18-92c7-d7a4450d0f2e.md",
+          "payload_sha256": "6c7d8620a4d81d55a82b3d6bc728557dae1676f291d5ef7d03b41180e137f834",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "VW ID.4 / ID. Tiguan",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 138,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-8ff94ca7-c2d3-4029-9f9a-84e4d44eed0f.md",
+          "payload_sha256": "08436cae04eb9635f7b2a2dcfd670739c1d723c71bdeea4d3053da9bb38559fd",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        },
+        {
+          "nexus_issue": 162,
+          "locator": "inbox/other/2026-12-04/NX-20261204-f6550bcd-b298-412a-b8aa-b9598027eb81.md",
+          "payload_sha256": "f9db264bcbb521665bd923c92b7acc9d9eea3ae0d8a3feb6b39d3ca79aa847b2",
+          "scope": "PUBLIC_ONLY",
+          "provider": "other",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "VW ID.7",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 138,
+          "locator": "inbox/qwen/2026-12-04/NX-20261204-8ff94ca7-c2d3-4029-9f9a-84e4d44eed0f.md",
+          "payload_sha256": "08436cae04eb9635f7b2a2dcfd670739c1d723c71bdeea4d3053da9bb38559fd",
+          "scope": "PUBLIC_ONLY",
+          "provider": "qwen",
+          "kind": "obs"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [],
+      "privacy_scope": [
+        "PUBLIC_ONLY"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "VW ID.Buzz",
+      "target_rank": null,
+      "status": "researched",
+      "sources": [
+        {
+          "nexus_issue": 150,
+          "locator": "inbox/other/2026-12-04/NX-20261204-c3aac025-7d75-4bed-a30d-31fa8f854d41.md",
+          "payload_sha256": "9a67b13743daadb95b5c07201b1b56e84b45b7a500cfc4f188a355cb0209343d",
+          "scope": "LOCAL_ONLY",
+          "provider": "other",
+          "kind": "local_only"
+        }
+      ],
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "evidence_conflicts": [],
+      "notes": [
+        "#150 LOCAL_ONLY; referenced by nexus locator only"
+      ],
+      "privacy_scope": [
+        "LOCAL_ONLY"
+      ],
+      "source_count": 1
+    }
+  ],
+  "self_checks": {
+    "source_count_per_family": "PASS: source_count == len(sources) recomputed for 90/90 families in the remediation commit"
+  }
+}
