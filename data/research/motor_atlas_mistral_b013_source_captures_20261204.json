@@ -87,9 +87,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=Entry",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Entry",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -100,9 +101,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=S line",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=S line",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -195,9 +197,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -208,9 +211,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=S line",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=S line",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -292,9 +296,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -305,9 +310,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=S line",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=S line",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -394,9 +400,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -407,9 +414,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=S line",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=S line",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -483,9 +491,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -496,9 +505,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=S line",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=S line",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -577,9 +587,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -590,9 +601,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=S line",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=S line",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -674,9 +686,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=e-hybrid",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=e-hybrid",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -687,9 +700,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=e-hybrid S line",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=e-hybrid S line",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -786,9 +800,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=e-hybrid S line",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=e-hybrid S line",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -856,9 +871,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a3/a3-sportback/preisliste",
-            "row": "trim=S3",
             "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=S3",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -916,9 +932,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a5/a5-avant/preisliste",
-            "row": "trim=Austria",
             "html_sha256": "414b9da7fd665cfd3af6c4c59df86a3b91ebdd0dc07d4711cbe2ece07a69755a",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Austria",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -929,9 +946,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a5/a5-avant/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "414b9da7fd665cfd3af6c4c59df86a3b91ebdd0dc07d4711cbe2ece07a69755a",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1010,9 +1028,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a5/a5-avant/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "414b9da7fd665cfd3af6c4c59df86a3b91ebdd0dc07d4711cbe2ece07a69755a",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1082,9 +1101,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a5/a5-avant/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "414b9da7fd665cfd3af6c4c59df86a3b91ebdd0dc07d4711cbe2ece07a69755a",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1148,9 +1168,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a5/a5-avant/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "414b9da7fd665cfd3af6c4c59df86a3b91ebdd0dc07d4711cbe2ece07a69755a",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1214,9 +1235,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a5/a5-avant/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "414b9da7fd665cfd3af6c4c59df86a3b91ebdd0dc07d4711cbe2ece07a69755a",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1280,9 +1302,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a6/a6-avant/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "0a67b6fcf9b566630984021b66db3519cee9e9dd818e04206b15d3a329de2d32",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1342,9 +1365,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a6/a6-avant/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "0a67b6fcf9b566630984021b66db3519cee9e9dd818e04206b15d3a329de2d32",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1404,9 +1428,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a6/a6-avant/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "0a67b6fcf9b566630984021b66db3519cee9e9dd818e04206b15d3a329de2d32",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1466,9 +1491,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a6/a6-avant/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "0a67b6fcf9b566630984021b66db3519cee9e9dd818e04206b15d3a329de2d32",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1520,9 +1546,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/a6/a6-avant/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "0a67b6fcf9b566630984021b66db3519cee9e9dd818e04206b15d3a329de2d32",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1574,9 +1601,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q3/q3/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "8e45eda5d59b0eeaba0aa9d96110006dd9370e452ce094d4f5c70a78b0254e89",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -1587,9 +1615,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q3/q3/preisliste",
-            "row": "trim=intense",
             "html_sha256": "8e45eda5d59b0eeaba0aa9d96110006dd9370e452ce094d4f5c70a78b0254e89",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=intense",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1650,9 +1679,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q3/q3/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "8e45eda5d59b0eeaba0aa9d96110006dd9370e452ce094d4f5c70a78b0254e89",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -1663,9 +1693,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q3/q3/preisliste",
-            "row": "trim=intense",
             "html_sha256": "8e45eda5d59b0eeaba0aa9d96110006dd9370e452ce094d4f5c70a78b0254e89",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=intense",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1741,9 +1772,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q3/q3/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "8e45eda5d59b0eeaba0aa9d96110006dd9370e452ce094d4f5c70a78b0254e89",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -1754,9 +1786,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q3/q3/preisliste",
-            "row": "trim=intense",
             "html_sha256": "8e45eda5d59b0eeaba0aa9d96110006dd9370e452ce094d4f5c70a78b0254e89",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=intense",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1832,9 +1865,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q3/q3/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "8e45eda5d59b0eeaba0aa9d96110006dd9370e452ce094d4f5c70a78b0254e89",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -1845,9 +1879,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q3/q3/preisliste",
-            "row": "trim=intense",
             "html_sha256": "8e45eda5d59b0eeaba0aa9d96110006dd9370e452ce094d4f5c70a78b0254e89",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=intense",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1921,9 +1956,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q3/q3/preisliste",
-            "row": "trim=intense",
             "html_sha256": "8e45eda5d59b0eeaba0aa9d96110006dd9370e452ce094d4f5c70a78b0254e89",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=intense",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -1978,9 +2014,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q3/q3/preisliste",
-            "row": "trim=S line",
             "html_sha256": "8e45eda5d59b0eeaba0aa9d96110006dd9370e452ce094d4f5c70a78b0254e89",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=S line",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2038,9 +2075,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q5/q5-suv/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "2d4bb320d6099ef8e4dae329f239aa9ff8139dabc46c5861a740477ff5a09c27",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2106,9 +2144,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q5/q5-suv/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "2d4bb320d6099ef8e4dae329f239aa9ff8139dabc46c5861a740477ff5a09c27",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2168,9 +2207,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q5/q5-suv/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "2d4bb320d6099ef8e4dae329f239aa9ff8139dabc46c5861a740477ff5a09c27",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2230,9 +2270,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q5/q5-suv/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "2d4bb320d6099ef8e4dae329f239aa9ff8139dabc46c5861a740477ff5a09c27",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2290,9 +2331,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q6-e-tron/q6-suv-e-tron/preisliste",
-            "row": "trim=Austria",
             "html_sha256": "52592c4e8a72aad8a3f329562de5bf4861f0b2fa7be118aaebb7ebb1dc3d74ae",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Austria",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2355,9 +2397,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q6-e-tron/q6-suv-e-tron/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "52592c4e8a72aad8a3f329562de5bf4861f0b2fa7be118aaebb7ebb1dc3d74ae",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2420,9 +2463,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q6-e-tron/q6-suv-e-tron/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "52592c4e8a72aad8a3f329562de5bf4861f0b2fa7be118aaebb7ebb1dc3d74ae",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2472,9 +2516,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
-            "row": "trim=Audi Q4 e-tron",
             "html_sha256": "72ccbae3f0981c5ae4edc00914d2977f8adaa7d6a1edc18fbadc33dd98ef51c8",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Audi Q4 e-tron",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2537,9 +2582,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
-            "row": "trim=Audi Q4 e-tron",
             "html_sha256": "72ccbae3f0981c5ae4edc00914d2977f8adaa7d6a1edc18fbadc33dd98ef51c8",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Audi Q4 e-tron",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2602,9 +2648,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
-            "row": "trim=Audi Q4 e-tron",
             "html_sha256": "72ccbae3f0981c5ae4edc00914d2977f8adaa7d6a1edc18fbadc33dd98ef51c8",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Audi Q4 e-tron",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2667,9 +2714,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
-            "row": "trim=Audi Q4 e-tron",
             "html_sha256": "72ccbae3f0981c5ae4edc00914d2977f8adaa7d6a1edc18fbadc33dd98ef51c8",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Audi Q4 e-tron",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2732,9 +2780,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q7/q7-suv/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "c5075cfb684dca20d1840ac279fc266e5cc727552c5a0c6ac2138ed62c80ab65",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -2745,9 +2794,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q7/q7-suv/preisliste",
-            "row": "trim=Signature Edition",
             "html_sha256": "c5075cfb684dca20d1840ac279fc266e5cc727552c5a0c6ac2138ed62c80ab65",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Signature Edition",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2821,9 +2871,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q7/q7-suv/preisliste",
-            "row": "trim=Basis",
             "html_sha256": "c5075cfb684dca20d1840ac279fc266e5cc727552c5a0c6ac2138ed62c80ab65",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Basis",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         },
         {
@@ -2834,9 +2885,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/q7/q7-suv/preisliste",
-            "row": "trim=Signature Edition",
             "html_sha256": "c5075cfb684dca20d1840ac279fc266e5cc727552c5a0c6ac2138ed62c80ab65",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=Signature Edition",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
@@ -2910,9 +2962,10 @@
           "price_match": true,
           "html_locator": {
             "page_url": "https://www.audi.at/e-tron-gt/e-tron-gt-quattro/preisliste",
-            "row": "trim=e-tron GT",
             "html_sha256": "061a03a04dfe7deba3e69a4765b313bc4a8d895663aa73c0b1e0edc075e4f455",
-            "accessed": "2026-12-04"
+            "accessed": "2026-12-04",
+            "row_label": "trim=e-tron GT",
+            "precision": "page-level only: page_url + html_sha256 + access date; row_label names the trim row and carries no byte offset or DOM path, because the raw HTML is not retained"
           }
         }
       ],
