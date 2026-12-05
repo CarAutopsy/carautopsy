@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "mapping_version": "1.0.0",
+  "task": "MOTOR-ATLAS-MISTRAL-B001",
+  "category": "research_intake_schema_mapping",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "title": "Explicit versioned mapping: MOTOR-ATLAS-MISTRAL-B001 research records -> A11 research-intake contract",
+  "source_contract": {
+    "name": "A11 deterministic automotive research intake",
+    "implementation": "scripts/automotive_research_intake.py",
+    "tests": "tests/test_automotive_research_intake.py",
+    "introduced_by": "PR #217 (feat(autobahn): deterministic automotive research intake (A11))",
+    "record_schema": "RECORD_SCHEMA (jsonschema Draft-07, additionalProperties: false)",
+    "adapter_modified": false,
+    "note": "Mapping only. No production adapter, script, schema, workflow or catalog file changed."
+  },
+  "mapped_artifact": {
+    "file": "data/research/motor_atlas_mistral_b001_20261203.json",
+    "sha256": "68f401342895f7b84d580470aecf8b8916e3a1c86168934fc984250e999ca9e0",
+    "record_count": 10,
+    "raw_immutability": "The raw research file is the source of truth and stays byte-identical. This document defines how a future, owner-approved conversion would map its fields onto A11; no converted file is emitted."
+  },
+  "field_mapping": [
+    {
+      "a11_field": "record_id",
+      "b001_path": "record_id",
+      "transform": "identity; pattern ^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$ already satisfied by all 10 B001 record_ids",
+      "example": "duster-de-hybrid-155-journey"
+    },
+    {
+      "a11_field": "market",
+      "b001_path": "identity.market",
+      "transform": "identity; AT/DE already match A11 MARKET_CURRENCIES",
+      "example": "DE"
+    },
+    {
+      "a11_field": "identity.make.value",
+      "b001_path": "identity.make",
+      "transform": "wrap into A11 field envelope with provenance from provenance.field_provenance.identity",
+      "example": "Dacia"
+    },
+    {
+      "a11_field": "identity.model.value",
+      "b001_path": "identity.model",
+      "transform": "wrap into A11 field envelope",
+      "example": "Duster"
+    },
+    {
+      "a11_field": "identity.generation.value",
+      "b001_path": "identity.generation",
+      "transform": "wrap; nullable in A11; B001 strings like 'III (Neuer Duster)' would map verbatim (A11 UNKNOWN sentinel reserved for absent)",
+      "example": "III (Neuer Duster)"
+    },
+    {
+      "a11_field": "identity.trim.value",
+      "b001_path": "identity.trim",
+      "transform": "wrap; A11 nullable",
+      "example": "Journey"
+    },
+    {
+      "a11_field": "identity.variant.value",
+      "b001_path": "no direct counterpart",
+      "transform": "MUST be synthesized as trim + powertrain_name (+ body/seat configuration) because A11 dedup key is make|model|generation|variant|model_year and excludes powertrain; e.g. 'journey-hybrid-155' vs 'journey-mild-hybrid-140' stay distinct identities",
+      "example": "journey-hybrid-155"
+    },
+    {
+      "a11_field": "identity.model_year.value",
+      "b001_path": "identity.model_year",
+      "transform": "integer wrap; A11 nullable",
+      "example": 2026
+    },
+    {
+      "a11_field": "identity.powertrain.value",
+      "b001_path": "identity.powertrain_name",
+      "transform": "wrap; A11 nullable, not part of dedup key",
+      "example": "Hybrid 155"
+    },
+    {
+      "a11_field": "specifications.peak_power (unit kW)",
+      "b001_path": "powertrain.system_power_kW",
+      "transform": "wrap with unit kW; only the directly documented combined system output is eligible (manufacturer's own '=' notation per corrections B001-C01/C02); no addition of combustion + electric power is permitted during conversion; electric 30-minute continuous rating (24 kW) is NOT peak_power",
+      "example": 116
+    },
+    {
+      "a11_field": "specifications.curb_mass (unit kg)",
+      "b001_path": "mass_measurements.curb_weight_kg",
+      "transform": "wrap with unit kg; only when a single numeric value exists (range-valued records map to null; the AT-vs-DE definition difference RL 2007/46/EG vs RL 92/21/EWG must be carried in the raw file, A11 has no definition field)",
+      "example": 1463
+    },
+    {
+      "a11_field": "specifications.length (unit mm)",
+      "b001_path": "not collected",
+      "transform": "null; B001 did not collect exterior length; no fabrication"
+    },
+    {
+      "a11_field": "specifications.price_minor (unit EUR-cent)",
+      "b001_path": "pricing.value_eur",
+      "transform": "value_eur * 100 as integer; null when value_eur is null (e.g. ambiguous DE Sandero Extreme); candidate_values and ranges do NOT convert",
+      "example": 2729000
+    },
+    {
+      "a11_field": "price.price_tier",
+      "b001_path": "pricing.precision / is_starting_price",
+      "transform": {
+        "precision=exact + is_starting_price=false": "derived",
+        "precision=starting_price + is_starting_price=true": "approximate",
+        "precision=null (ambiguous grid)": "unavailable",
+        "note": "A11 tiers (verified, derived, approximate, approximate_cross_market, range, unavailable) do not contain an explicit 'starting price' tier; approximate is the closest and the distinction is preserved in the raw file. No cross-market conversion exists in B001, so approximate_cross_market is never used."
+      }
+    },
+    {
+      "a11_field": "price.currency",
+      "b001_path": "pricing.currency",
+      "transform": "identity; EUR",
+      "example": "EUR"
+    },
+    {
+      "a11_field": "price.vat_basis",
+      "b001_path": "pricing.vat_status",
+      "transform": "all B001 prices are brutto -> incl_vat; AT net/NoVA components stay in the raw file only",
+      "example": "incl_vat"
+    },
+    {
+      "a11_field": "price.review_required",
+      "b001_path": "status",
+      "transform": "const true (A11 requires true); consistent with status UNVERIFIED"
+    },
+    {
+      "a11_field": "price.provenance.review_status",
+      "b001_path": "status UNVERIFIED",
+      "transform": "unverified -> A11 quarantines the record (never counted as accepted; UNVERIFIED_COUNTED_AS_ACCEPTED stays 0). This is intentional: B001 records must not enter acceptance without owner review."
+    },
+    {
+      "a11_field": "price.provenance.licence",
+      "b001_path": "provenance.sources[].license_terms",
+      "transform": {
+        "problem": "A11 LICENCES enum = {synthetic, cc_by_4_0, owner_curated}. OEM price-list copyright terms (unverbindliche Preisempfehlung / nicht kartellierte Richtpreise, no redistribution right) match NONE of them.",
+        "resolution": "No licence value may be asserted. A licence enum extension (e.g. oem_price_list_research_only) would be a production-adapter change and is out of scope. Conversion therefore requires an owner decision first; until then no A11 file is emitted.",
+        "source_of_truth": "raw file license_terms strings"
+      }
+    },
+    {
+      "a11_field": "price.provenance.source_id / source_url / captured_at",
+      "b001_path": "provenance.field_provenance.<group>.source_ids / provenance.sources[].url / provenance.retrieved_at",
+      "transform": "field-level provenance maps 1:1 to A11 per-field provenance; captured_at = provenance.retrieved_at (YYYY-MM-DD)",
+      "example": "AT-DUSTER-PL / 2026-12-03"
+    },
+    {
+      "a11_field": "price.source_market / price.market",
+      "b001_path": "identity.market",
+      "transform": "identity; no FX conversion exists (both markets EUR), fx_date/fx_rate stay null",
+      "example": "AT"
+    },
+    {
+      "a11_field": "price.derivation_method",
+      "b001_path": "pricing.price_note / supporting_excerpt",
+      "transform": "short text; must state that system power is directly documented and prices are manufacturer list prices observed on the document date (observation date, not legal effective date)"
+    }
+  ],
+  "not_representable_in_a11": {
+    "fields_with_no_counterpart": [
+      "powertrain.* (beyond peak_power): fuel, hybrid_system_type, displacement, torque, transmission, gears, drivetrain, battery, emission_standard, acceleration, top_speed",
+      "wltp.* (consumption, CO2, CO2 class, measurement regulation)",
+      "mass_measurements.* (beyond curb_mass): GVW, payload, trailer, definitions",
+      "pricing.future_price, supersedes, candidate_values, vat detail (net/USt/NoVA)",
+      "conflicts[], missing_fields[], duplicate_check, cross_market_reference annotations",
+      "identity.order_code, seats, market_label"
+    ],
+    "policy": "These remain in the immutable raw research file; they are intentionally dropped in any A11-shaped view. A11 is an intake subset, not a replacement."
+  },
+  "duplicate_check_mapping": {
+    "a11_dedup_key": "make_slug|model_slug|generation_slug|variant_slug|model_year_from (powertrain deliberately excluded per scripts/catalog_quality.py normalize_identity)",
+    "b001_keys": "market|model|generation|trim|powertrain (all 10 unique)",
+    "consequence": "B001 trim+powertrain pairs collapse into A11 identity.variant as trim-powertrain slugs so that no two records collide under the A11 key (e.g. AT Duster Expression Mild Hybrid 140 vs Expression Hybrid 150 4x4)."
+  },
+  "ingestion_gates": {
+    "expected_outcome_if_converted_today": "All 10 records quarantine with reason UNVERIFIED/missing owner review; zero accepted; UNVERIFIED_COUNTED_AS_ACCEPTED = 0.",
+    "preconditions_for_any_conversion": [
+      "owner decision on licence enum representation for OEM price-list terms",
+      "owner review raising review_status to owner_reviewed or review_required",
+      "NEXUS transfer/acceptance rules followed; direct PR intake does not bypass them"
+    ]
+  },
+  "intake_policy_note": "Research-only; no catalog writes, no activation, no publication. All underlying records remain UNVERIFIED."
+}

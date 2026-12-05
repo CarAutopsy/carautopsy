@@ -28,7 +28,7 @@ def vehicle(pt):
         "performance": {"combustion_engine_power_w": 140000, "electric_motor_continuous_power_w": 60000},
         "dimensions": {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000},
         "emissions": {"co2_wltp_gpkm": 180, "co2_wltp_weighted_combined_gpkm": 30},
-        "offers": [{"purchase_price_excl_vat_eur": 20000}],
+        "offers": [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": 20000}],
     }
     if pt == "bev":
         v["energy"] = {"consumption_wh_km": {"real_world": 180}}

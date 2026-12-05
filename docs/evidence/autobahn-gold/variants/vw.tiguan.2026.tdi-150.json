@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "variant_id": "vw.tiguan.2026.tdi-150",
+  "status": "current",
+  "identity": {
+    "make": "Volkswagen",
+    "make_slug": "vw",
+    "model": "Tiguan",
+    "model_slug": "tiguan",
+    "generation": "Tiguan III (CT1)",
+    "generation_slug": "ct1",
+    "variant_name": "4Me 2.0 TDI 110 kW DSG",
+    "variant_slug": "tdi-150",
+    "trim": "4Me",
+    "oem_model_code": "CT1B4ZM1",
+    "model_year_from": 2026,
+    "model_year_to": null,
+    "body_style": "suv",
+    "segment_euro_ncap": "C",
+    "doors": 5,
+    "seats": 5,
+    "powertrain": "ice_diesel",
+    "vehicle_class": "M1"
+  },
+  "performance": {
+    "power_w": 110000,
+    "combustion_engine_power_w": 110000,
+    "torque_nm": 360,
+    "accel_0_100_s": 9.4,
+    "top_speed_kmh": 210,
+    "drive": "fwd",
+    "transmission": "DQ381-7F / 7-Gang-DSG"
+  },
+  "energy": {
+    "battery_usable_wh": null,
+    "battery_gross_wh": null,
+    "battery_chemistry": null,
+    "battery_form_factor": null,
+    "voltage_architecture_v": null,
+    "consumption_wh_km": { "wltp_combined": null, "real_world": null },
+    "range_m": { "wltp": null, "real_world": null },
+    "ac_max_w": null,
+    "dc_peak_w": null,
+    "v2l": null,
+    "v2g": null
+  },
+  "dimensions": {
+    "length_mm": 4539,
+    "width_mm": 1842,
+    "height_mm": 1658,
+    "wheelbase_mm": 2676,
+    "mass_in_running_order_kg": 1691,
+    "own_weight_kg": null,
+    "max_permissible_mass_kg": 2160,
+    "curb_mass_kg": 1691,
+    "cargo_l": 652,
+    "tow_braked_kg": 2000
+  },
+  "emissions": {
+    "co2_wltp_gpkm": 139,
+    "co2_wltp_range_gpkm": [139, 170],
+    "euro_class": null
+  },
+  "offers": [
+    {
+      "offer_id": "vw.tiguan.2026.tdi-150@AT-4Me-2026",
+      "country": "AT",
+      "currency": "EUR",
+      "trim": "4Me",
+      "oem_model_code": "CT1B4ZM1",
+      "list_price_minor": 4359000,
+      "price_excl_vat_incl_nova_eur": 36830.0,
+      "purchase_price_excl_vat_eur": 33800.0,
+      "price_tier": "derived",
+      "vat_basis": "excl_vat",
+      "price_as_of": "2026-12-03",
+      "availability": "available_to_order",
+      "note": "Gross incl. VAT (43590 EUR) and VW AT net excl. VAT (36830 EUR, keeps NoVA) are directly observed (raw/vw-at-tiguan-preisliste-web-20261204.txt). They are consistent only under VW AT's presentation gross = 1.2*B + NoVA, net = B + NoVA (VAT on the pre-NoVA base), not net*1.2: 1.2*33800+3030=43590, 33800+3030=36830, NoVA=0.10*33800-350. B=33800 is derived, not observed."
+    }
+  ],
+  "price_tier": "derived",
+  "vat_basis": "excl_vat",
+  "price_source_date": "2026-12-03",
+  "warranty": {
+    "vehicle_years": 2,
+    "vehicle_km": null,
+    "battery_years": null,
+    "battery_km": null,
+    "battery_soh_threshold_pct": null
+  },
+  "extensions": {
+    "engine_displacement_cm3": 1968,
+    "ignition_type": "compression",
+    "ignition_type_derivation": {
+      "derived": true,
+      "measured": false,
+      "derived_from": "TDI / Diesel powertrain",
+      "rule": "petrol fuel types: spark ignition; diesel fuel types: compression ignition"
+    },
+    "fuel_consumption_l_100km": {
+      "wltp_combined": 5.3,
+      "wltp_range": [5.3, 6.5],
+      "real_world": null
+    },
+    "de_counterpart_variant_id": "vw.tiguan.2027.tdi-150.de-trend",
+    "evidence_package": "docs/evidence/autobahn-gold/vw.tiguan.2026.tdi-150.evidence.json"
+  },
+  "provenance": {
+    "confidence": "official",
+    "reviewed_by": null,
+    "sources": [
+      {
+        "field_glob": "identity.*,performance.*,dimensions.length_mm,dimensions.width_mm,dimensions.height_mm,dimensions.wheelbase_mm,dimensions.mass_in_running_order_kg,dimensions.max_permissible_mass_kg,dimensions.cargo_l,dimensions.tow_braked_kg,extensions.engine_displacement_cm3,warranty.*",
+        "name": "Volkswagen Austria Der Tiguan Verkaufsunterlage (Ausgabe Dezember 2026, YVW00000105024, pp. 2, 20, 22, 26, 28)",
+        "url": "https://www.volkswagen.at/dam/files/d1e7c85031023e539e19bcc6ba3a7c442eafc402/4740f4c88bd128592a4a9045eff39790/f4e2c506-51ef-4083-b19e-c815be4e44d0/Tiguan_Verkaufsunterlage.pdf",
+        "retrieved": "2026-12-03T15:23:22Z",
+        "sha256": "0d4b27e8d338e04b6344f9b5d184994abf4df5c16875f42213b6016bb3be482b",
+        "licence": "official-public-metadata-and-extracts",
+        "role": "primary_official",
+        "confidence": "official"
+      },
+      {
+        "field_glob": "offers[0].*,emissions.co2_wltp_gpkm,extensions.fuel_consumption_l_100km.*",
+        "name": "Volkswagen Austria Tiguan Preisliste JSON (Tiguan 4Me TDI DSG CT1B4ZM1)",
+        "url": "https://www.volkswagen.at/tiguan/tiguan/preisliste",
+        "retrieved": "2026-12-03T15:26:16Z",
+        "sha256": "5df49f30bfe3bdcbe640c9209657b2b28c73163f010a5f6c76e78f9fecca3d23",
+        "licence": "official-public-metadata-and-extracts",
+        "role": "primary_official",
+        "confidence": "official"
+      }
+    ]
+  }
+}

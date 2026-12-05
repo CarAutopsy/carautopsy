@@ -42,6 +42,18 @@ function isNullableString(value: unknown): value is string | null {
   return value === null || typeof value === "string";
 }
 
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+
+function isPositiveIntegerArray(value: unknown): value is number[] {
+  return Array.isArray(value) && value.length > 0 && value.every((item) => Number.isSafeInteger(item) && item > 0);
+}
+
+function isStringRecord(value: unknown): value is Record<string, string> {
+  return isRecord(value) && Object.values(value).every((item) => typeof item === "string");
+}
+
 function isResult(value: unknown): value is Result {
   if (!isRecord(value)) return false;
   return (
@@ -64,7 +76,17 @@ function isResult(value: unknown): value is Result {
     isFiniteNumber(value.inspection_5y_eur) &&
     isFiniteNumber(value.total_5y_eur) &&
     isFiniteNumber(value.monthly_eur) &&
-    isNullableString(value.data_confidence)
+    isNullableString(value.data_confidence) &&
+    // #209 optional schedule and provenance keys: absent on older artifacts.
+    (value.inspection_count === undefined || (Number.isSafeInteger(value.inspection_count) && Number(value.inspection_count) >= 0)) &&
+    (value.inspection_due_dates === undefined || isStringArray(value.inspection_due_dates)) &&
+    (value.first_registration_date === undefined || typeof value.first_registration_date === "string") &&
+    (value.inspection_intervals_years === undefined || isPositiveIntegerArray(value.inspection_intervals_years)) &&
+    (value.inspection_unit_cost_eur === undefined || isFiniteNumber(value.inspection_unit_cost_eur)) &&
+    (value.inspection_unit_cost_min_eur == null || isFiniteNumber(value.inspection_unit_cost_min_eur)) &&
+    (value.inspection_unit_cost_max_eur == null || isFiniteNumber(value.inspection_unit_cost_max_eur)) &&
+    (value.cost_provenance === undefined || isStringRecord(value.cost_provenance)) &&
+    (value.contains_unsourced === undefined || typeof value.contains_unsourced === "boolean")
   );
 }
 

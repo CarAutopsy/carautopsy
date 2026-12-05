@@ -1,0 +1,378 @@
+{
+  "mapping_id": "MOTOR-ATLAS-MISTRAL-B004-A11-MAPPING",
+  "version": "1.0.0",
+  "task": "MOTOR-ATLAS-MISTRAL-B004",
+  "created": "2026-12-03",
+  "supersedes": null,
+  "base_semantics": {
+    "description": "Uebernimmt die durch GPT-Reviews (PR #234/#236/#237, Runden 1-3) verbindlich gemachten A11-Semantikregeln aus motor_atlas_mistral_b001_a11_mapping_v3.json (3.0.0), motor_atlas_mistral_b002_a11_mapping_v3.json (3.0.0) und motor_atlas_mistral_b003_a11_mapping_v2.json (2.0.0) und wendet sie ab dem ersten B004-Record an.",
+    "target_schema": "A11 research-intake (scripts/automotive_research_intake.py; jsonschema Draft-07, additionalProperties false; measures peak_power/curb_mass/length/price_minor; price_tier enum {verified,derived,approximate,approximate_cross_market,range,unavailable}; REVIEW_STATUSES={owner_reviewed,review_required,unverified}; dedup key make|model|generation|variant|model_year, Powertrain EXCLUDED per normalize_identity in scripts/catalog_quality.py)",
+    "licence_gate": "Die Lizenz-Begriffe der Peugeot-Quellen (Stellantis-Marktdokumente) matchen KEINEN Wert des A11-Lizenz-Enums {synthetic, cc_by_4_0, owner_curated}. Gemaess der in Mapping v3 (B001/B002) und v2 (B003) verbindlich gemachten Regel verhindert eine nicht unterstuetzte Lizenz die schema-konforme A11-Konversion VOLLSTAENDIG (nicht nur eine Quarantaene nachgelagerter Felder). Alle 23 B004-Records bleiben daher ausserhalb des A11-Schemas (RESEARCH_ONLY, UNVERIFIED); kein Konversionsversuch, keine Lizenz-Erfindung."
+  },
+  "evidence_reporting_status": "AUTHOR_REPORTED_NOT_INDEPENDENTLY_VERIFIED",
+  "field_mapping": [
+    {
+      "research_field": "identity.make/model/generation",
+      "a11_target": "identity.make/model/generation",
+      "rule": "Direkt uebernommen. Generation aus Modellhistorie (Dokument weist keine Generationsbezeichnung aus) -> in der A11-Sicht als Modellhistorie-Feld gekennzeichnet, nicht als Dokumentbeleg.",
+      "a11_value": "pass_through"
+    },
+    {
+      "research_field": "identity.trim",
+      "a11_target": "identity.variant",
+      "rule": "Trim-Labels direkt aus den Preistabellen-Spaltenkoepfen; fuer die beiden AT-2008-Motorisierungs-Records (trim null) -> A11 variant null; Preis nur als Startpreis der Motorisierung. Trim- und Marktunterschiede sind KEINE automatisch eigenen technischen Konfigurationen.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "identity.market",
+      "a11_target": "market observation",
+      "rule": "AT/DE-Marktbeobachtung; nicht modellimmanent. Markt-freie Identitaetsschluessel nur als CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE (siehe collision_report).",
+      "a11_value": "market_observation"
+    },
+    {
+      "research_field": "identity.model_year",
+      "a11_target": "identity.model_year",
+      "rule": "In keinem B004-Dokument ausgewiesen -> null; nur Dokumentdatenstand 01.12.2026 als Beobachtungsdatum.",
+      "a11_value": "null"
+    },
+    {
+      "research_field": "identity.seats",
+      "a11_target": "identity.seats",
+      "rule": "Nur fuer 5008 dokumentiert (7 Sitzplaetze: 2 Zusatzsitze Reihe 3 Serie; 5-Sitzer Option AN00); uebrige Modelle null.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "identity.order_code",
+      "a11_target": "identity.order_code",
+      "rule": "Nur wo im Extrakt je Trim dokumentiert (3008/5008-Spaltenzuordnung, AT-2008-STYLE-Code); uebrige null (nur Code-Praefixe dokumentiert).",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "powertrain.combustion_engine.power_*",
+      "a11_target": "identity.peak_power (ICE/MHEV-Anteil)",
+      "rule": "Bedingte Zuordnung (1/4): ICE ohne Elektrifizierung (TURBO 100) -> dokumentierte Motorleistung (74 kW/100 PS) als System-/Peakleistung. MHEV mit nur Systemleistungsausweis (DE HYBRID-Zeilen) -> dokumentierte Systemleistung (81/107 kW).",
+      "a11_value": "conditional_mapping"
+    },
+    {
+      "research_field": "powertrain.system_power_*",
+      "a11_target": "identity.peak_power (HEV/PHEV)",
+      "rule": "Bedingte Zuordnung (2/4): HEV/PHEV -> AUSSCHLIESSLICH direkt dokumentierte kombinierte Systemleistung (DE-Fussnote 'Systemleistung': 81, 107, 165 kW). Keine Addition von Verbrenner + Elektromotor; der AT-2008-Hybrid-145-Record dokumentiert nur SEPARATE Leistungen (107+21 kW) -> dort system_power null und A11 peak_power null (keine Berechnung).",
+      "a11_value": "conditional_mapping_strict"
+    },
+    {
+      "research_field": "powertrain.electric_motor.power_*",
+      "a11_target": "identity.peak_power (BEV)",
+      "rule": "Bedingte Zuordnung (3/4): BEV Einmotor -> dokumentierte Motorleistung als Systemleistung (100/115/157/170 kW). Dual-Motor (239 kW) -> dokumentierte Gesamt-Systemleistung; Achsaufteilung nicht dokumentiert -> null. Spitzen- vs. Dauerleistung in keinem B004-Dokument unterschieden -> continuous_power_30min_* null.",
+      "a11_value": "conditional_mapping"
+    },
+    {
+      "research_field": "powertrain.system_power_ps (AT-Belege ohne kW)",
+      "a11_target": "identity.peak_power",
+      "rule": "Bedingte Zuordnung (4/4): AT-Dokumente weisen fuer BEV nur 'ELEKTRO 136/156' (PS) aus, kein kW -> A11 peak_power null (kW-Pflichtfeld), PS-Rohwert nur im Research-JSON erhalten. Keine kW/PS-Umrechnung, keine Uebertrag aus DE-Dokumenten.",
+      "a11_value": "null_keep_raw"
+    },
+    {
+      "research_field": "powertrain.battery_kWh/battery_usable_kwh/battery_gross_kwh",
+      "a11_target": "battery capacity",
+      "rule": "Basis wird je Record mit der Dokumentbasis uebernommen: (a) 208 DE '46-kWh(netto)'/48-kWh(netto) und 208/2008 AT '(46/51 kWh)' mit Fussnote 'Nutzbare Batteriekapazitaet' -> Nettokapazitaet (battery_usable_kwh gesetzt, gross null). (b) 2008 DE '51-kWh-Batterie' und 3008/5008 '74/97/73-kWh-Batterie' ohne Basis-Ausweis -> Basis unbezeichnet: battery_kWh gesetzt, usable UND gross null (keine Brutto/Netto-Umrechnung).",
+      "a11_value": "basis_per_record"
+    },
+    {
+      "research_field": "powertrain.charging.ac_onboard_kw",
+      "a11_target": "charging.ac",
+      "rule": "Direkt dokumentierte Bordlader-Leistung (7,4/11 kW); PHEV ALLURE Plus ohne eindeutigen Charger-Ausweis -> null.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "powertrain.charging.dc_max_kw",
+      "a11_target": "charging.dc",
+      "rule": "In keinem B004-Extrakt mit kW-Betrag erfasst (CCS nur als Anschluss) -> null ueberall; keine Schaetzungen.",
+      "a11_value": "null"
+    },
+    {
+      "research_field": "powertrain.transmission/gears/drivetrain",
+      "a11_target": "transmission fields",
+      "rule": "Direkt dokumentiert (6-Gang-Schaltgetriebe, 6-Gang-e-DSC6, elektrifiziertes 7-Gang-e-DSC7, Automatik-Elektroantrieb mit fester Getriebeuebersetzung; FWD/AWD). AT-ELEKTRO-Zeilen ohne Getriebeausweis im Extrakt -> null.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "wltp.consumption_*",
+      "a11_target": "consumption",
+      "rule": "Punktwerte nur wo dokumentiert (2008 DE TURBO 100: 5,7 l/100 km); Bereichsangaben ('5,1-5,3') bleiben Bereiche -> A11 price_tier-analog 'range'; keine Mittelwertbildung aus Bereichen.",
+      "a11_value": "range_aware"
+    },
+    {
+      "research_field": "wltp.co2_combined_g_km(_range)",
+      "a11_target": "co2",
+      "rule": "Punktwert nur wo dokumentiert (BEV 0); Bereiche bleiben Bereiche; gewichtete PHEV-Werte als gewichtet gekennzeichnet ('54-58 (gewichtet)').",
+      "a11_value": "range_aware"
+    },
+    {
+      "research_field": "wltp.co2_class",
+      "a11_target": "co2_class",
+      "rule": "Direkt dokumentiert (A/D/C/B/E, PHEV 'B/E' bzw. 'B-E'); wo nicht erfasst -> null.",
+      "a11_value": "pass_through_or_null"
+    },
+    {
+      "research_field": "wltp.range_km",
+      "a11_target": "range",
+      "rule": "In keinem B004-Extrakt erfasst -> null ueberall.",
+      "a11_value": "null"
+    },
+    {
+      "research_field": "mass_measurements.curb_weight_kg",
+      "a11_target": "measures.curb_mass",
+      "rule": "Nur die AT-2008-Technische-Daten weisen Leergewichte aus (1.222/1.297 kg) ABER ohne Normreferenz ('Leergewichtide (kg)' ohne EU-Norm-/Fahrbereit-Ausweis) -> gemaess der verbindlichen Regel mehrdeutiger Massdefinition: A11 curb_mass NULL, Rohwerte nur im Research-JSON erhalten. DE-Dokumente: keine Gewichtsangaben im Extrakt -> null.",
+      "a11_value": "null_keep_raw"
+    },
+    {
+      "research_field": "mass_measurements.gross_vehicle_weight_kg",
+      "a11_target": "gvw",
+      "rule": "zGM 1.715/1.790 kg (nur AT 2008, ohne Zusatznormausweis) -> gleiche Behandlung wie curb_mass: A11 null, Rohwerte erhalten.",
+      "a11_value": "null_keep_raw"
+    },
+    {
+      "research_field": "pricing.value_eur (DE)",
+      "a11_target": "measures.price_minor",
+      "rule": "DE: 'UPE inkl. 19 % MwSt.' je Trim (Spaltenkopf-Zuordnung) = exakter Listenpreis (is_exact_price true, is_starting_price false), price_date = Dokumentstand 2026-12-01; Ueberfuehrungskosten im Dokument nicht als Betrag ausgewiesen.",
+      "a11_value": "exact_list_price"
+    },
+    {
+      "research_field": "pricing.value_eur (AT BEV)",
+      "a11_target": "measures.price_minor",
+      "rule": "AT: Bruttopreis (inkl. 20 % MwSt. und NoVA 0 %) mit arithmetisch verifizierter netto x 1,2 = brutto-Paarung (auf ganze EUR gerundet) -> exakter Listenpreis je dokumentierter Trim-Bindung (positionsbasiert oder via Bestellcode); price_date 2026-12-01.",
+      "a11_value": "verified_pair"
+    },
+    {
+      "research_field": "pricing.value_eur (AT Verbrenner/Hybrid)",
+      "a11_target": "measures.price_minor",
+      "rule": "AT: netto/brutto-Paarung im Flattext-Extrakt arithmetisch NICHT verifizierbar (NoVA 3-8 %) -> nur der niedrigste dokumentierte Nettopreis der Motorisierung als Startpreis (is_starting_price true, is_exact_price false); KEIN berechneter brutto-Wert; Bruttopreis-Spalte separat als dokumentierter Wert im conflict EXTRACTION_UNPAIRED erhalten.",
+      "a11_value": "starting_price_unpaired"
+    },
+    {
+      "research_field": "pricing.future_price",
+      "a11_target": "future observations",
+      "rule": "In den B004-Peugeot-Dokumenten sind keine Zukunftsspalten (z. B. NoVA-2027) dokumentiert -> future_price leer; keine Ableitung.",
+      "a11_value": "empty"
+    },
+    {
+      "research_field": "maintenance_intervals",
+      "a11_target": "maintenance intervals (neues Feld)",
+      "rule": "NEU in B004: Nur die AT-2008-Technische-Daten dokumentieren Wartungsintervalle je Motorisierung (TURBO 100: 20.000 km / 1 Jahr; HYBRID 110/145: 25.000 km / 1 Jahr) -> maintenance_intervals gesetzt; alle uebrigen Records null mit missing_fields-Eintrag. In A11 als Zusatzfeld nur aufnehmbares, nicht schema-pflichtiges Attribut; kein Zugriff auf Produktion/TCO.",
+      "a11_value": "documented_only"
+    },
+    {
+      "research_field": "production_status",
+      "a11_target": "production status (neues Feld)",
+      "rule": "NEU in B004: status 'current' NUR abgeleitet aus der Listung im Marktdokument (Preisliste, Stand 01.12.2026) mit ausdruecklichem Basis-Hinweis, dass das Dokument kein Produktionsende ausweist; 'discontinued' wird nie ohne Beleg behauptet. Keine Trim-/Marktdifferenz als technische Konfigurationsdifferenz gewertet.",
+      "a11_value": "documented_basis"
+    }
+  ],
+  "conditional_peak_power_table": [
+    {
+      "powertrain_class": "ICE (kein Elektrifizierungsausweis)",
+      "rule": "dokumentierte Verbrennerleistung als peak/system",
+      "examples": [
+        "2008 TURBO 100: 74 kW/100 PS"
+      ]
+    },
+    {
+      "powertrain_class": "Hybrid 48 V (MHEV)",
+      "rule": "direkt dokumentierte Systemleistung; wenn nur separate Leistungen dokumentiert (AT) -> null (keine Addition)",
+      "examples": [
+        "DE HYBRID 110: 81 kW Systemleistung",
+        "DE HYBRID 145: 107 kW Systemleistung",
+        "AT HYBRID 145: system null (107+21 kW NICHT addiert)"
+      ]
+    },
+    {
+      "powertrain_class": "PHEV",
+      "rule": "direkt dokumentierte Systemleistung",
+      "examples": [
+        "3008/5008 PLUG-IN HYBRID 225: 165 kW Systemleistung"
+      ]
+    },
+    {
+      "powertrain_class": "BEV single motor",
+      "rule": "dokumentierte Motorleistung als Systemleistung (Vorgehen gemaess B003-Mapping); peak/continuous nicht unterschieden im Dokument -> continuous null",
+      "examples": [
+        "e-208 136: 100 kW",
+        "e-208 156: 115 kW",
+        "e-2008 156: 115 kW",
+        "e-3008 210: 157 kW",
+        "e-3008/e-5008 230 LR: 170 kW"
+      ]
+    },
+    {
+      "powertrain_class": "BEV dual motor",
+      "rule": "dokumentierte Gesamt-Systemleistung; Achsaufteilung null",
+      "examples": [
+        "e-3008 Dual 325 AWD: 239 kW"
+      ]
+    }
+  ],
+  "collision_report": {
+    "note": "Gemaess Review-Regel (Runde 2/3) werden marktuebergreifende Identitaetsverknuepfungen als KANDIDATEN gefuehrt, bis sie durch Bestellcode-/Dokumentbelege verifiziert sind; keine Kollisionsfreiheit behauptet. Dedup-Schluessel im Research-JSON ist market|model|generation|trim|powertrain (mit Markt); der A11-Dedup-Schluessel (make|model|generation|variant|model_year, ohne Powertrain) wuerde die folgenden Paare zusammenfallen lassen.",
+    "groups": [
+      {
+        "group_id": "B004-COLL-01",
+        "market_independent_key": "Peugeot|208|II (seit 2019)|STYLE",
+        "record_ids": [
+          "peugeot-208-de-electromotor-136-style",
+          "peugeot-208-at-electromotor-136-style"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "AT-Record ohne dokumentierten Bestellcode je Trim (nur Prefix 1PP2A5); DE-Record ohne je-Trim-Code im Extrakt. Verwandter Kandidat: peugeot-208-at-electromotor-156-gt-exclusive (AT GT EXCLUSIVE) vs. peugeot-208-de-electromotor-156-gt-plus (DE GT PLUS) - unterschiedliche Trim-Labels, bewusst KEIN Link. Marktungebundene Leistungsspalte wuerde zusammenfallen; peak_power beider Records ist durch fehlende kW-Ausweise null (AT) bzw. 100 kW (DE) -> A11-Sicht wuerde die Gruppe nicht kollisionsfrei machen. Keine Aequivalenz behauptet."
+      },
+      {
+        "group_id": "B004-COLL-02",
+        "market_independent_key": "Peugeot|2008|II (seit 2020)|STYLE",
+        "record_ids": [
+          "peugeot-2008-de-electromotor-156-style",
+          "peugeot-2008-at-electromotor-156-style"
+        ],
+        "status": "CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE",
+        "note": "AT-Record mit dokumentiertem Bestellcode 1PP1SYJZIFC02PJ0 (STYLE), DE-Record ohne je-Trim-Code im Extrakt. Bestellcode-Prefix 1PP1SY ist in beiden Dokumenten praesent -> stuetzt die Kandidatur, beweist aber keine marktuebergreifende Identitaet (Kein Cross-Market-Aequivalenzanspruch). A11 peak_power wuerde kollidieren (DE 115 kW vs. AT null kW/156 PS) -> vor Verifikation kein Merge."
+      }
+    ],
+    "resolved_groups": []
+  },
+  "source_rights_assessment": {
+    "sources": [
+      {
+        "source_id": "DE-208-PL",
+        "url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_208.pdf",
+        "document_date": "2026-12-01",
+        "publisher": "PEUGEOT DEUTSCHLAND (peugeot.de)",
+        "rights": "(c) PEUGEOT DEUTSCHLAND / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt."
+      },
+      {
+        "source_id": "DE-2008-PL",
+        "url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_2008.pdf",
+        "document_date": "2026-12-01",
+        "publisher": "PEUGEOT DEUTSCHLAND (peugeot.de)",
+        "rights": "wie DE-208-PL"
+      },
+      {
+        "source_id": "DE-3008-PL",
+        "url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_3008.pdf",
+        "document_date": "2026-12-01",
+        "publisher": "PEUGEOT DEUTSCHLAND (peugeot.de)",
+        "rights": "wie DE-208-PL"
+      },
+      {
+        "source_id": "DE-5008-PL",
+        "url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_5008.pdf",
+        "document_date": "2026-12-01",
+        "publisher": "PEUGEOT DEUTSCHLAND (peugeot.de)",
+        "rights": "wie DE-208-PL; Dokument enthaelt franzoesischen Template-Kopf ('Tarif VP applicable au 20 novembre 2023'), massgeblich ist der Datenstand 01.12.2026"
+      },
+      {
+        "source_id": "AT-208-PL",
+        "url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+        "document_date": "2026-12-01",
+        "publisher": "Peugeot Austria GmbH (peugeot.at)",
+        "rights": "(c) Peugeot Austria GmbH / Stellantis; urheberrechtlich geschuetzt; keine Open-Content-Lizenz. Impressum-Zeile im Extrakt nicht vollstaendig erfasst; Publisher-Zuordnung ueber Dokument-/Domainkontext peugeot.at."
+      },
+      {
+        "source_id": "AT-2008-PL",
+        "url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
+        "document_date": "2026-12-01",
+        "publisher": "Peugeot Austria GmbH (peugeot.at)",
+        "rights": "wie AT-208-PL"
+      }
+    ],
+    "licence_gate_impact": "Kein Quellwerk faellt unter eine A11-Enum-Lizenz (synthetic/cc_by_4_0/owner_curated). Owner review gemaess docs/data-rights-policy.md erteilt KEINE Weiternutzungsrechte. Konsequenz: keine schema-konforme A11-Konversion, keine Quelle aktiviert, keine Publikation; alle Records UNVERIFIED + RESEARCH_ONLY."
+  },
+  "missing_field_report": [
+    {
+      "topic": "Peugeot 308 / 308 SW / e-308",
+      "detail": "Beide DE-Dateinamen-Varianten (Preisliste_308.pdf, Preisliste_Der_neue_308.pdf) und der AT-Pfad (Preisliste_308.pdf) lieferten beim Abruf 2026-12-03 'site does not allow automated access'. Keine Records aus Gedaechtnis/Vorwissen erstellt; 308/308 SW in B004 NICHT abgedeckt; die blockierten URLs wurden gemaess Tool-Regel nicht erneut abgerufen.",
+      "records_created": 0
+    },
+    {
+      "topic": "AT 3008 / AT 5008 Preislisten",
+      "detail": "Nicht abgerufen (Kontextbudget-Entscheidung); Modellfamilien sind durch DE-3008-PL und DE-5008-PL abgedeckt. Keine AT-3008/5008-Records.",
+      "records_created": 0
+    },
+    {
+      "topic": "Diesel-Konfigurationen",
+      "detail": "Kein Diesel-Aggregat in den abgerufenen Peugeot-Preislisten (Stand 01.12.2026) belegt -> keine Diesel-Records; Abdeckung entspricht dem Belegumfang (Benzin, Hybrid 48 V, PHEV, BEV).",
+      "records_created": 0
+    },
+    {
+      "topic": "WLTP-Reichweite und DC-Ladeleistung",
+      "detail": "In keinem B004-Extrakt mit kW-/km-Betrag erfasst -> wltp.range_km und powertrain.charging.dc_max_kw ueberall null.",
+      "records_created": null
+    },
+    {
+      "topic": "BEV-Massen",
+      "detail": "BEV-Gewichtswerte liegen im abgeschnittenen Technikdaten-Teil der AT-Dokumente bzw. ausserhalb der DE-Extrakte -> null.",
+      "records_created": null
+    },
+    {
+      "topic": "Batteriechemie und Bruttokapazitaeten",
+      "detail": "In keinem B004-Dokument ausgewiesen -> null; keine Umrechnung.",
+      "records_created": null
+    },
+    {
+      "topic": "Spitzen- vs. Dauerleistung (BEV)",
+      "detail": "Dokumente unterscheiden die Spitzen- von der Dauerleistung im Extrakt nicht -> continuous_power_30min_* null; dokumentierte Motorleistung als Systemleistung gefuehrt.",
+      "records_created": null
+    }
+  ],
+  "coverage_and_omissions": {
+    "records": 23,
+    "by_market": {
+      "DE": 18,
+      "AT": 5
+    },
+    "by_model": {
+      "208": 7,
+      "2008": 7,
+      "3008": 5,
+      "5008": 4
+    },
+    "by_powertrain_class": {
+      "BEV": 10,
+      "Hybrid_48V": 7,
+      "PHEV": 2,
+      "ICE_petrol": 4
+    },
+    "models_not_covered": [
+      "308",
+      "308 SW",
+      "e-308 (Quellenzugriff blockiert)"
+    ],
+    "price_observations": "Alle Preise: Dokumentstand 01.12.2026 (Beobachtungsdatum); keine Marktdaten aus laufenden Verkaufsprozessen."
+  },
+  "review_context": {
+    "kimi_reference": {
+      "external_issue": "FareGraph/nexus issue #74",
+      "carautopsy_issue": null,
+      "status": "OPEN",
+      "note": "Externer KI-Verweis bleibt dem FareGraph/nexus-Repo zugeordnet; kein Zugriff auf restriktives Material, keine Uebertragung, keine CarAutopsy-Issue-Referenz erfunden."
+    },
+    "carries_forward": [
+      "B001-C06 remains OPEN (DE Sandero Stepway Hybrid 155 Extreme price null)",
+      "B003 DE R5 'Techno' trim remains INFERRED CANDIDATE"
+    ],
+    "raw_file_integrity": "Research-JSON ist eine neue, unabhaengige B004-Datei; keine raw files frueherer Batches veraendert."
+  },
+  "validation_results": {
+    "record_count": 23,
+    "max_allowed": 25,
+    "json_bytes": 216906,
+    "max_allowed_bytes": 262144,
+    "sha256": "a81e96d5e0694d3009fdc923fbe28597b31c7183b9d96674ad04a8ff95876d30",
+    "unique_record_ids": true,
+    "unique_dedup_keys": true,
+    "cross_batch_overlap": "NONE (identitaetsschluessel gegen B001/B002/B003 via git show geprueft, 2026-12-03)",
+    "catalog_overlap": "NONE (kein Peugeot-Eintrag in catalog/variants/, geprueft 2026-12-03)",
+    "statuses": [
+      "UNVERIFIED"
+    ],
+    "all_records_research_only": true,
+    "at_bev_price_pair_verification": "4 von 4 AT-BEV-Preispaaren bestehen netto x 1,2 = brutto (Rundung ganze EUR): 26.883->32.260, 27.717->33.260 (nicht als Record, Dokumentwert), 28.750->34.500, 32.600->39.120"
+  }
+}

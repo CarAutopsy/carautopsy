@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "variant_id": "vw.tiguan.2026.tdi-150",
+  "de_variant_id": "vw.tiguan.2027.tdi-150.de-trend",
+  "defect_id": "D-03",
+  "generated_utc": "2026-12-03T15:30:23Z",
+  "redistribution_policy": "metadata_and_factual_extracts_only (raw OEM PDFs/HTMLs retained locally outside git)",
+  "market_separation": {
+    "policy": "Strict AT vs DE variant and trim isolation until full CoC / trim-equipment equivalence is independently verified",
+    "at_variant_id": "vw.tiguan.2026.tdi-150",
+    "at_trim_and_code": "4Me (CT1B4ZM1, MY2026)",
+    "de_variant_id": "vw.tiguan.2027.tdi-150.de-trend",
+    "de_trim_and_code": "Trend (CT1B4Z, MY2027)"
+  },
+  "sources": [
+    {
+      "source_id": "vw-at-tiguan-pdf-2026-12",
+      "url": "https://www.volkswagen.at/dam/files/d1e7c85031023e539e19bcc6ba3a7c442eafc402/4740f4c88bd128592a4a9045eff39790/f4e2c506-51ef-4083-b19e-c815be4e44d0/Tiguan_Verkaufsunterlage.pdf",
+      "retrieved_utc": "2026-12-03T15:23:22Z",
+      "sha256": "0d4b27e8d338e04b6344f9b5d184994abf4df5c16875f42213b6016bb3be482b",
+      "document_version": "Ausgabe Dezember 2026 (YVW00000105024)",
+      "effective_date": "2026-12",
+      "pages": "2, 20, 22, 26, 28"
+    },
+    {
+      "source_id": "vw-at-tiguan-abmessungen-2026-12",
+      "url": "https://www.volkswagen.at/dam/files/2153cc59c13d5a50319a23b8fa54d7a6a0cdd995/2b08ea7a374f8194470197932ea58b01/452ac842-1188-4230-b1ca-593b8e286b0d/Tiguan-Abmessungen.pdf",
+      "retrieved_utc": "2026-12-03T15:23:23Z",
+      "sha256": "b6c36f21d3d386cbe8dcdf3e92b9e3ac7f3c289d431cf8a53b2a7d2a998e80fe",
+      "document_version": "Tiguan Abmessungen (1 p.)",
+      "pages": "1"
+    },
+    {
+      "source_id": "vw-at-tiguan-preisliste-web",
+      "url": "https://www.volkswagen.at/tiguan/tiguan/preisliste",
+      "retrieved_utc": "2026-12-03T15:26:16Z",
+      "sha256": "5df49f30bfe3bdcbe640c9209657b2b28c73163f010a5f6c76e78f9fecca3d23",
+      "section": "Tiguan 4Me TDI DSG (CT1B4ZM1)"
+    },
+    {
+      "source_id": "vw-de-tiguan-configurator",
+      "url": "https://www.volkswagen.de/de/konfigurator.html/__app/tiguan.app",
+      "retrieved_utc": "2026-12-03T15:30:23Z",
+      "sha256": "3dba88b87ef1c4679b5f9a9351ea77c8b9417915903b1420b337931d3aa7272b",
+      "section": "CT1B4Z Tiguan Trend 2,0 l TDI 110 kW (150 PS) 7-DSG MY2027"
+    }
+  ],
+  "field_classifications": {
+    "identity.generation": {"value": "Tiguan III (CT1)", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-preisliste-web"},
+    "identity.trim_at": {"value": "4Me (CT1B4ZM1)", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-preisliste-web"},
+    "identity.trim_de": {"value": "Trend (CT1B4Z, isolated in vw.tiguan.2027.tdi-150.de-trend)", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-de-tiguan-configurator"},
+    "identity.vehicle_class": {"value": "M1", "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-pdf-2026-12"},
+    "performance.combustion_engine_power_w": {"value": 110000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-pdf-2026-12"},
+    "extensions.engine_displacement_cm3": {"value": 1968, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "source_id": "vw-at-tiguan-pdf-2026-12"},
+    "extensions.ignition_type": {"value": "compression", "classification": "DERIVED", "repo_contract": {"confidence": "high", "derived": true, "measured": false}, "derived_from": ["fuel_type"], "derivation_method": "diesel fuel type => compression ignition (#227/#223 rule)", "note": "Derived from Diesel / TDI fuel type per #227/#223 rule; not an observed market figure (relabelled from MARKET_ESTIMATE, #233 B1)", "source_id": "vw-at-tiguan-pdf-2026-12"},
+    "dimensions.mass_in_running_order_kg": {"value": 1691, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "AT CT1B4ZM1 RL 92/21/EWG (68kg driver + 7kg luggage + 90% fuel); not copied to DE CT1B4Z", "source_id": "vw-at-tiguan-pdf-2026-12"},
+    "dimensions.own_weight_kg": {"value": null, "classification": "UNKNOWN", "repo_contract": {"tco_adapter": "unavailable"}, "note": "AT statutory Eigengewicht not substituted with RL 92/21/EWG mass_in_running_order_kg; ICE motor tax uses power+CO2 and M1 <=3500kg"},
+    "dimensions.max_permissible_mass_kg": {"value": 2160, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "AT CT1B4ZM1 only; kept null on DE CT1B4Z pending DE CoC/data", "source_id": "vw-at-tiguan-pdf-2026-12"},
+    "emissions.co2_wltp_gpkm": {"value": 139, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "AT CT1B4ZM1 (139..170 range min); DE CT1B4Z independently observed 139 g/km", "source_id": "vw-at-tiguan-preisliste-web"},
+    "emissions.euro_class": {"value": null, "classification": "UNKNOWN", "repo_contract": {"tco_adapter": "unavailable"}, "note": "Exact Euro 6e / 6e-bis sub-class awaits CoC/EEA/ASTRA corroboration"},
+    "extensions.fuel_consumption_l_100km.wltp_combined": {"value": 5.3, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "role": "primary_official"}, "note": "AT CT1B4ZM1 (5.3..6.5) and DE CT1B4Z (5.3) independently observed", "source_id": "vw-at-tiguan-preisliste-web"},
+    "at.offers[0].list_price_minor": {"value": 4359000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "price_tier": "verified", "vat_basis": "incl_vat"}, "source_id": "vw-at-tiguan-preisliste-web"},
+    "at.offers[0].price_excl_vat_incl_nova_eur": {"value": 36830.0, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "price_tier": "verified", "vat_basis": "excl_vat"}, "note": "As served by VW AT (label 'exkl. MwSt.'), retained in raw/vw-at-tiguan-preisliste-web-20261204.txt (records 47-49). It is NOT gross/1.2 (43590/1.2=36325): VW AT net keeps NoVA and VAT 20% is levied on the pre-NoVA base only, i.e. gross = 1.2*B + NoVA and net = B + NoVA. Verified on all 18 retained trims (#233 B1).", "source_id": "vw-at-tiguan-preisliste-web"},
+    "at.offers[0].purchase_price_excl_vat_eur": {"value": 33800.0, "classification": "UNSOURCED_DEFAULT", "repo_contract": {"confidence": "low", "price_tier": "derived", "vat_basis": "excl_vat"}, "note": "Not an observed market price and not printed by the OEM; no retained live source states it. Relabelled from MARKET_ESTIMATE (#233 review F3). Arithmetic from the two PRIMARY_VERIFIED prices only: VAT=43590-36830=6760=0.20*B so B=33800 (pre-NoVA base); NoVA=36830-33800=3030; cross-check NoVA=rate*B-350=0.10*33800-350=3030 with the page rate 'ab 10' (matches to the cent on 11 retained trims). VAT is levied on B only: 1.2*33800+3030=43590", "derived_from": ["at.offers[0].list_price_minor", "at.offers[0].price_excl_vat_incl_nova_eur"], "source_id": null},
+    "de.offers[0].list_price_minor": {"value": 4431000, "classification": "PRIMARY_VERIFIED", "repo_contract": {"confidence": "official", "price_tier": "verified", "vat_basis": "incl_vat"}, "source_id": "vw-de-tiguan-configurator"},
+    "registration.first_registration_date": {"value": null, "classification": "UNKNOWN", "repo_contract": {"tco_adapter": "unavailable"}, "note": "Scenario/user parameter only (D-04); never fabricated in static JSON."}
+  }
+}

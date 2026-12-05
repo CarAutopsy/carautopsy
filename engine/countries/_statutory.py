@@ -3,9 +3,36 @@
 Every helper takes the refusal-message prefix from the calling country adapter,
 so each country keeps its own exact error wording.
 """
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, ROUND_HALF_UP
 import math
+import re
+
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def validate_market_config(country, currency, *documents):
+    """Refuse explicit market metadata that conflicts with the selected adapter."""
+    for document in documents:
+        if (document.get("country", country) != country
+                or document.get("currency", currency) != currency):
+            raise ValueError(f"TCO requires {country}/{currency} configuration")
+
+
+def parse_iso_date(raw):
+    """Parse a date (not datetime/bool) or strict YYYY-MM-DD string, else None."""
+    if isinstance(raw, bool):
+        return None
+    if isinstance(raw, date) and not isinstance(raw, datetime):
+        return raw
+    if isinstance(raw, str):
+        text = raw.strip()
+        if _ISO_DATE_RE.fullmatch(text):
+            try:
+                return date.fromisoformat(text)
+            except ValueError:
+                return None
+    return None
 
 
 def is_finite_number(value):
@@ -54,11 +81,24 @@ def required_number(mapping, path, label, prefix):
     return float(value)
 
 
+_ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
 def first_registration_date(v, prefix):
     raw = required(v, "registration.first_registration_date",
                    "registration.first_registration_date", prefix)
     try:
-        parsed = date.fromisoformat(str(raw)[:10])
+        # Only a string: a plain YYYY-MM-DD date, or an ISO datetime with a
+        # "T" separator. Junk after a valid date prefix, other separators and
+        # numbers are refused rather than silently truncated or coerced.
+        if not isinstance(raw, str) or not _ISO_DATE_RE.fullmatch(raw[:10]):
+            raise ValueError
+        if len(raw) == 10:
+            parsed = date.fromisoformat(raw)
+        elif raw[10] == "T":
+            parsed = datetime.fromisoformat(raw.replace("Z", "+00:00")).date()
+        else:
+            raise ValueError
     except (TypeError, ValueError):
         raise ValueError(f"{prefix}: invalid registration.first_registration_date") from None
     return parsed.year, parsed
@@ -87,3 +127,53 @@ def tiered(amount, tiers, upper_key, rate_key):
     if remaining > 0:
         raise ValueError("Tax tier schedule does not cover the taxable amount")
     return total
+
+
+def anniversary(start, years):
+    """Calendar anniversary; a 29 February anchor falls on 28 February in common years.
+
+    This is a stated modelling assumption, not statute text (#209 case A6).
+    """
+    try:
+        return start.replace(year=start.year + years)
+    except ValueError:
+        return start.replace(year=start.year + years, day=28)
+
+
+def add_months(start, months):
+    """Calendar month offset; a day missing in the target month clamps to its last day.
+
+    Like ``anniversary``, a stated modelling assumption rather than statute text.
+    """
+    total = start.month - 1 + months
+    year, month = start.year + total // 12, total % 12 + 1
+    for day in (start.day, 30, 29, 28):
+        try:
+            return start.replace(year=year, month=month, day=min(start.day, day))
+        except ValueError:
+            continue
+    raise ValueError(f"Cannot add {months} months to {start}")
+
+
+def periodic_due_dates(anchor, start, end, intervals, add, prefix):
+    """Modelled due dates of a periodic inspection in the half-open period ``[start, end)``.
+
+    Due points are ``anchor`` advanced by the cumulative ``intervals`` with
+    ``add(anchor, offset)``; the last interval repeats. Half-open counting is a
+    modelling convention that attributes each due date to exactly one period;
+    it does not say who is legally obliged or when the inspection takes place.
+    """
+    if start < anchor:
+        raise ValueError(f"{prefix}: ownership starts before first registration")
+    if end <= start:
+        raise ValueError(f"{prefix}: empty ownership period")
+    dates, offset, k = [], 0, 0
+    while True:
+        offset += intervals[min(k, len(intervals) - 1)]
+        k += 1
+        due = add(anchor, offset)
+        if due >= end:
+            return dates
+        if due >= start:
+            dates.append(due)
+

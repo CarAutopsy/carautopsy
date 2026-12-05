@@ -2,7 +2,7 @@
 
 ## Status
 
-PENDING_OWNER
+ACCEPTED_OWNER — 2026-12-02. The owner accepted, in chat ("Yes, accept it"), the statute's stated rule (NoVAG 1991 § 6 Abs. 2 + Abs. 7, CA-ATTAX-D/NOVAG-1991-P6-2026-08-01.txt) plus its mechanical derivation in tests/test_at_statute_reconciliation.py as the evidence for this item. The derived values equal the pack. See docs/operations/AT_TAX_PACK_STATUTE_RECONCILIATION_2026-12-02.md.
 
 ## Current pack value
 

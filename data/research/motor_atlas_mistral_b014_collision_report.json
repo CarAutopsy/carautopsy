@@ -1,0 +1,757 @@
+{
+ "task": "MOTOR-ATLAS-MISTRAL-B014",
+ "generated_at": "2026-12-04",
+ "dataset_file": "motor_atlas_mistral_b014_20261204.json",
+ "conflicts": [
+  {
+   "conflict_id": "B014-C01",
+   "status": "OPEN",
+   "subject": "MHEV: 48-V-Spaltennotation '15 (20)' / '13 / 18' / '8 / 11' semantisch nicht definiert",
+   "detail": "BMW-Preislisten weisen die 48-V-elektrische Antriebsleistung als Klammer- ('15 (20)') bzw. Slash-Notation ('13 / 18', '8 / 11') aus; Spitze/Dauer bzw. Bedeutung der Werte nicht gelabelt; wortgetreu im electric_motor.note erhalten, keine Einzelwerte, keine Addition.",
+   "records": [
+    "x1-at-20i-170-mhev",
+    "x1-at-23i-218-mhev",
+    "x1-at-20d-163-mhev",
+    "x1-at-20d-163-mhev-xdrive",
+    "x1-at-23d-211-mhev",
+    "5er-at-520i-208-mhev",
+    "5er-at-520d-197-mhev",
+    "5er-at-520d-197-mhev-xdrive",
+    "5er-at-540d-303-mhev-xdrive",
+    "7er-at-740-xdrive-400-mhev",
+    "7er-at-740d-xdrive-313-mhev",
+    "x3-at-20-211-xdrive-mhev",
+    "x3-at-m50-443-xdrive-mhev",
+    "x3-at-20d-197-xdrive-mhev",
+    "x3-at-40d-303-xdrive-mhev"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B014-C02",
+   "status": "OPEN",
+   "subject": "PHEV: kW/PS-Spalte als Systemleistung ohne SoC-Fussnote im PDF",
+   "detail": "PHEV-Zeilen dokumentieren Systemleistung direkt (z. B. X1 30e 240/326, 530e 220/299, M5 535/727, X3 30e 220/299); BMW-Modellseite: 'Leistung abhaengig vom Ladezustand der Batterie'; PDF-Spalte ohne Bedingungs-Fussnote -> bedingter Charakter als OPEN erhalten; PHEV-Verbrauch ohne 'gewichtet'-Label wortgetreu.",
+   "records": [
+    "x1-at-phev-245",
+    "x1-at-phev-326",
+    "5er-at-530e-299",
+    "5er-at-530e-299-xdrive",
+    "5er-at-550e-489-xdrive",
+    "5er-at-m5-727",
+    "7er-at-750e-489-xdrive",
+    "7er-at-m760e-612-xdrive",
+    "x3-at-30e-299-xdrive"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B014-C03",
+   "status": "OPEN",
+   "subject": "X1-Modellseite: Fussnoten-Inkonsistenz bei PHEV-326-PS-Claim",
+   "detail": "bmw.at X1-Modellseite: Fussnote 4) dupliziert den Fussnote-1-Text (xDrive23i: 160 kW = 150 kW Verbrenner + 15 kW elektrisch) am 326-PS-Claim des xDrive30e; widerspricht 240 kW Systemleistung; PDF-Spalten bleiben massgeblich; keine Korrektur, keine Uebertragung.",
+   "records": [
+    "x1-at-phev-326",
+    "x1-at-23i-218-mhev"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B014-C04",
+   "status": "OPEN",
+   "subject": "1er-Preisliste ohne 48-V-Mild-Hybrid-Spalte",
+   "detail": "Die 1er-Tabelle (Nov 2026) enthaelt keine 48-V-Spalte; kein MHEV-Ausweis -> hybrid_system_type=ICE ohne Elektro-Anteil; keine Rueckschliessung auf technisch moegliche MHEV-Varianten anderer Reihen.",
+   "records": [
+    "1er-at-116-122",
+    "1er-at-120-170",
+    "1er-at-123-218-xdrive",
+    "1er-at-m135-300-xdrive",
+    "1er-at-118d-150",
+    "1er-at-120d-163"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B014-C05",
+   "status": "OPEN",
+   "subject": "EU6e vs. EU7 innerhalb gleichzeitiger BMW-AT-Preislisten (Nov/Dez 2026)",
+   "detail": "3er (alle), 7er-ICE/PHEV und X3 20/M50/40d: EU7; X1/iX1/1er/5er und X3 30e/20d: EU6e; je Record wortgetreu erhalten, nicht normalisiert; keine Norm-Harmonisierung zwischen den PDFs vorgenommen.",
+   "records": [
+    "3er-at-318-156",
+    "3er-at-320-211",
+    "3er-at-m350-443-xdrive",
+    "7er-at-750e-489-xdrive",
+    "7er-at-m760e-612-xdrive",
+    "7er-at-740-xdrive-400-mhev",
+    "7er-at-740d-xdrive-313-mhev",
+    "x3-at-20-211-xdrive-mhev",
+    "x3-at-m50-443-xdrive-mhev",
+    "x3-at-40d-303-xdrive-mhev"
+   ],
+   "resolution": null
+  }
+ ],
+ "collisions": [
+  {
+   "collision_id": "B014-COLL-01",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Geteilte 48-V-MHEV-Notationen ('15 (20)', '13 / 18', '8 / 11') ueber X1/5er/7er/X3 hinweg: Bezeichnungs-Aehnlichkeit innerhalb BMW; keine Identitaetsverknuepfung, keine Wertuebertragung zwischen den Modellen.",
+   "records": [
+    "x1-at-20i-170-mhev",
+    "x1-at-23i-218-mhev",
+    "x1-at-20d-163-mhev",
+    "x1-at-20d-163-mhev-xdrive",
+    "x1-at-23d-211-mhev",
+    "5er-at-520i-208-mhev",
+    "5er-at-520d-197-mhev",
+    "5er-at-520d-197-mhev-xdrive",
+    "5er-at-540d-303-mhev-xdrive",
+    "7er-at-740-xdrive-400-mhev",
+    "7er-at-740d-xdrive-313-mhev",
+    "x3-at-20-211-xdrive-mhev",
+    "x3-at-m50-443-xdrive-mhev",
+    "x3-at-20d-197-xdrive-mhev",
+    "x3-at-40d-303-xdrive-mhev"
+   ],
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B014-COLL-02",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "BEV-Leitern i5 250/290/442 kW, i7 335/400/500 kW, iX1 150/225 kW: Leistungsstufen passend zu BEV-Layern der B013-Records (z. B. Q6 225/315 kW, Q4 150/210/220/250 kW): technische Aehnlichkeit ueber Marken hinweg; keine Identitaetsverknuepfung, keine Wertuebertragung.",
+   "records": [
+    "ix1-at-bev-204",
+    "ix1-at-bev-306",
+    "i5-at-bev-340",
+    "i5-at-bev-394-xdrive",
+    "i5-at-bev-601-m60-xdrive",
+    "i7-at-bev-455-xdrive",
+    "i7-at-bev-544-xdrive",
+    "i7-at-bev-680-m70-xdrive"
+   ],
+   "catalog_reference": "data/research/motor_atlas_mistral_b013_collision_report.json#collisions (B013-COLL-02)",
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B014-COLL-03",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Identische Leistungsstufen innerhalb BMW ueber Modellreihen: 155 kW Benzin (320/X3 20), 145 kW Diesel (520d/X3 20d), 223 kW Diesel (540d/X3 40d), 220 kW PHEV (530e/X3 30e), 326 kW Benzin (M350/X3 M50): Aehnlichkeit; keine Identitaetsverknuepfung, keine Wertuebertragung.",
+   "records": [
+    "3er-at-320-211",
+    "x3-at-20-211-xdrive-mhev",
+    "5er-at-520d-197-mhev",
+    "5er-at-520d-197-mhev-xdrive",
+    "x3-at-20d-197-xdrive-mhev",
+    "5er-at-540d-303-mhev-xdrive",
+    "x3-at-40d-303-xdrive-mhev",
+    "5er-at-530e-299",
+    "x3-at-30e-299-xdrive",
+    "3er-at-m350-443-xdrive",
+    "x3-at-m50-443-xdrive-mhev"
+   ],
+   "candidate_identity_link": false
+  }
+ ],
+ "blockers": [
+  {
+   "blocker_id": "B014-BLOCK-01",
+   "severity": "medium",
+   "category": "source_not_captured",
+   "description": "2er, 4er, 8er, X2, X4, X5, X6, X7, iX2, iX3, iX, M-Modelle und Z4 in diesem Durchlauf nicht erfasst; iX3 nicht in der X3-Preisliste enthalten (eigene Preisliste, BLOCK-07)."
+  },
+  {
+   "blocker_id": "B014-BLOCK-02",
+   "severity": "medium",
+   "category": "source_not_captured",
+   "description": "DE-Quellen (bmw.de) in diesem Durchlauf nicht erfasst (AT-First-Schritt); keine DE-Records."
+  },
+  {
+   "blocker_id": "B014-BLOCK-03",
+   "severity": "high",
+   "category": "licence_gate",
+   "description": "Alle 6 Quellen (BMW AG / BMW Group Austria, BMW Austria GmbH Salzburg): Rechte nicht ausgewiesen, Weiterverbreitung nicht belegt, keine A11-Enum-Passung -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden."
+  },
+  {
+   "blocker_id": "B014-BLOCK-04",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "Keine Massen, keine Batterie-kWh (Brutto/Nutz), keine Ladeangaben, keine CO2-Klassen, keine vmax/Beschleunigung, keine Hubraeume im erfassten Tabellenteil -> null + missing_fields (Technische-Daten-Abschnitte hinter Truncation)."
+  },
+  {
+   "blocker_id": "B014-BLOCK-05",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "3er-Preisliste (Nov 2026): Diesel- und PHEV-Abschnitte im erfassten Tabellenteil nicht enthalten -> keine 3er-Diesel/PHEV-Records, keine Rueckschliessung."
+  },
+  {
+   "blocker_id": "B014-BLOCK-06",
+   "severity": "low",
+   "category": "evidence_gap",
+   "description": "M5-PHEV-Bedingungsfussnoten (Boost/System) nur teilweise im Textextrakt erfasst; bedingte Notizen unvollstaendig -> wortgetreu erhaltene Restwerte, keine Ergaenzung."
+  },
+  {
+   "blocker_id": "B014-BLOCK-07",
+   "severity": "low",
+   "category": "source_access_blocked",
+   "description": "iX3 nicht in der X3-Preisliste (Dez 2026); eigene iX3-Preisliste in diesem Durchlauf nicht abgerufen."
+  },
+  {
+   "blocker_id": "B014-BLOCK-08",
+   "severity": "low",
+   "category": "binding_unknown",
+   "description": "Seitenzahlen der Fahrzeugpreise-Tabellen im Textextrakt nicht verlaesslich zuordenbar; Spaltenbindung laut Tabellenkopf erfasst, Seiten-/Zeilenbindung UNKNOWN."
+  }
+ ],
+ "source_register": [
+  {
+   "source_id": "FIVE",
+   "publisher": "BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg)",
+   "title": "BMW 5er Limousine / i5 Preisliste Oesterreich (bmw.at PDF-Preisliste)",
+   "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf",
+   "document_type": "official_manufacturer_pdf_price_list",
+   "document_edition": "Preisliste NOVEMBER 2026, Preisstand 11/2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B014-BLOCK-03)."
+  },
+  {
+   "source_id": "ONE",
+   "publisher": "BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg)",
+   "title": "BMW 1er Preisliste Oesterreich (bmw.at PDF-Preisliste)",
+   "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_1er.pdf",
+   "document_type": "official_manufacturer_pdf_price_list",
+   "document_edition": "Preisliste NOVEMBER 2026, Preisstand 11/2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B014-BLOCK-03)."
+  },
+  {
+   "source_id": "SEVEN",
+   "publisher": "BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg)",
+   "title": "BMW 7er Limousine / i7 Preisliste Oesterreich (bmw.at PDF-Preisliste)",
+   "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf",
+   "document_type": "official_manufacturer_pdf_price_list",
+   "document_edition": "Preisliste NOVEMBER 2026, Preisstand 11/2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B014-BLOCK-03)."
+  },
+  {
+   "source_id": "THREE",
+   "publisher": "BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg)",
+   "title": "BMW 3er Limousine Preisliste Oesterreich (bmw.at PDF-Preisliste)",
+   "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_3er_Limousine.pdf",
+   "document_type": "official_manufacturer_pdf_price_list",
+   "document_edition": "Preisliste NOVEMBER 2026, Preisstand 11/2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B014-BLOCK-03)."
+  },
+  {
+   "source_id": "X1",
+   "publisher": "BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg)",
+   "title": "BMW X1 / iX1 Preisliste Oesterreich (bmw.at PDF-Preisliste)",
+   "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf",
+   "document_type": "official_manufacturer_pdf_price_list",
+   "document_edition": "Preisliste NOVEMBER 2026, Preisstand 11/2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B014-BLOCK-03)."
+  },
+  {
+   "source_id": "X3",
+   "publisher": "BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg)",
+   "title": "BMW X3 Preisliste Oesterreich (bmw.at PDF-Preisliste)",
+   "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X3.pdf",
+   "document_type": "official_manufacturer_pdf_price_list",
+   "document_edition": "Preisliste DEZEMBER 2026, Preisstand 12/2026",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright BMW AG / BMW Group Austria (BMW Austria GmbH, Salzburg). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B014-BLOCK-03)."
+  }
+ ],
+ "missing_field_summary": {
+  "by_frequency": {
+   "mass_measurements.*": "44/44 ohne Massen (Preislisten-Tabellenteil ohne Massenangaben, B014-BLOCK-04)",
+   "powertrain.battery_gross_kwh/battery_usable_kwh": "BEV 8/8 und PHEV 9/9 nicht ausgewiesen (B014-BLOCK-04); 48-V-kWh nicht ausgewiesen",
+   "powertrain.charging": "BEV/PHEV 17/17 nicht ausgewiesen",
+   "powertrain.electric_motor.power_30min_kW": "44/44 (nicht ausgewiesen)",
+   "powertrain.displacement_cm3": "36/36 ICE/MHEV/PHEV ohne Hubraum (Motor-Spalte nur Zylinderangabe)",
+   "identity.model_year/generation/seats": "44/44 (nicht ausgewiesen; Preisstand, kein Modelljahr)",
+   "identity.trim": "44/44 (Modellzeilen als price_points, trim=null)",
+   "co2_class": "44/44 (keine CO2-Klassen-Spalte im erfassten Tabellenteil)"
+  },
+  "policy": "Unbekannte Werte null; keine Uebertragung zwischen Modellen/Marken; Listenstatus nicht als Produktionsstatus; 48-V- und PHEV-Notationen wortgetreu (B014-C01/C02)."
+ },
+ "readiness": {
+  "records_total": 44,
+  "unique_record_ids": 44,
+  "unique_duplicate_keys": 44,
+  "market_distribution": {
+   "AT": 44
+  },
+  "vehicle_class_distribution": {
+   "passenger": 44
+  },
+  "model_distribution": {
+   "X1": 10,
+   "iX1": 2,
+   "1er": 6,
+   "3er": 3,
+   "i5": 3,
+   "5er": 8,
+   "i7": 3,
+   "7er": 4,
+   "X3": 5
+  },
+  "powertrain_distribution": {
+   "BEV": 8,
+   "PHEV": 9,
+   "MHEV": 15,
+   "ICE": 12
+  },
+  "conflict_reference_integrity": "PASS (skriptgeprueft: alle Konflikt-/Kollisionsreferenzen loesen zu definierten IDs und existierenden Records auf)",
+  "intake_size_gates": "Eingehalten (siehe validation_results im A11-Mapping)",
+  "model_year_evidence": "Alle model_year=null; Preisstand 11/2026 bzw. 12/2026 je document_edition, keine Editions-Mischung je Record",
+  "system_power_evidence": "BEV: Systemleistung = dokumentierte Motorleistung; PHEV: direkt dokumentierte Systemleistung (kW/PS-Spalte) mit SoC-Vorbehalt (B014-C02); MHEV/ICE: system_power=null, keine Addition (B014-C01); 48-V-Notation wortgetreu",
+  "price_semantics": "Exakte Varianten-Listenpreise (is_exact_price=true, is_starting_price=false, precision=exact_variant_list_price_pdf); Bruttolistenpreis inkl. MwSt./NoVA/Bonus-Malus als Preispunkt; Nettopreis + NoVA-%-Spalten wortgetreu in price_note; price_date=null (kein Kalendertag gedruckt); Preisstand je document_edition (11/2026 bzw. 12/2026)",
+  "gaps": [
+   "2er, 4er, 8er, X2, X4, X5, X6, X7, iX2, iX3, iX, M-Modelle und Z4 in diesem Durchlauf nicht erfasst; iX3 nicht in der X3-Preisliste enthalten (eigene Preisliste, BLOCK-07).",
+   "DE-Quellen (bmw.de) in diesem Durchlauf nicht erfasst (AT-First-Schritt); keine DE-Records.",
+   "Alle 6 Quellen (BMW AG / BMW Group Austria, BMW Austria GmbH Salzburg): Rechte nicht ausgewiesen, Weiterverbreitung nicht belegt, keine A11-Enum-Passung -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden.",
+   "Keine Massen, keine Batterie-kWh (Brutto/Nutz), keine Ladeangaben, keine CO2-Klassen, keine vmax/Beschleunigung, keine Hubraeume im erfassten Tabellenteil -> null + missing_fields (Technische-Daten-Abschnitte hinter Truncation).",
+   "3er-Preisliste (Nov 2026): Diesel- und PHEV-Abschnitte im erfassten Tabellenteil nicht enthalten -> keine 3er-Diesel/PHEV-Records, keine Rueckschliessung.",
+   "M5-PHEV-Bedingungsfussnoten (Boost/System) nur teilweise im Textextrakt erfasst; bedingte Notizen unvollstaendig -> wortgetreu erhaltene Restwerte, keine Ergaenzung.",
+   "iX3 nicht in der X3-Preisliste (Dez 2026); eigene iX3-Preisliste in diesem Durchlauf nicht abgerufen.",
+   "Seitenzahlen der Fahrzeugpreise-Tabellen im Textextrakt nicht verlaesslich zuordenbar; Spaltenbindung laut Tabellenkopf erfasst, Seiten-/Zeilenbindung UNKNOWN."
+  ]
+ },
+ "records_index": [
+  {
+   "record_id": "x1-at-phev-245",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X1",
+   "powertrain_name": "xDrive25e 180 kW (245 PS) 7-Gang Steptronic DKG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 180
+  },
+  {
+   "record_id": "x1-at-phev-326",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X1",
+   "powertrain_name": "xDrive30e 240 kW (326 PS) 7-Gang Steptronic DKG",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 240
+  },
+  {
+   "record_id": "x1-at-18i-136",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X1",
+   "powertrain_name": "sDrive18i 100 kW (136 PS) 7-Gang Steptronic DKG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "x1-at-20i-170-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X1",
+   "powertrain_name": "sDrive20i 125 kW (170 PS) 7-Gang Steptronic DKG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "x1-at-23i-218-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X1",
+   "powertrain_name": "xDrive23i 160 kW (218 PS) 7-Gang Steptronic DKG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "x1-at-m35i-300",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X1",
+   "powertrain_name": "M35i xDrive 221 kW (300 PS) 7-Gang Steptronic DKG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "x1-at-18d-150",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X1",
+   "powertrain_name": "sDrive18d 110 kW (150 PS) 7-Gang Steptronic DKG",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "x1-at-20d-163-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X1",
+   "powertrain_name": "sDrive20d 120 kW (163 PS) 7-Gang Steptronic DKG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "x1-at-20d-163-mhev-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X1",
+   "powertrain_name": "xDrive20d 120 kW (163 PS) 7-Gang Steptronic DKG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "x1-at-23d-211-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X1",
+   "powertrain_name": "xDrive23d 155 kW (211 PS) 7-Gang Steptronic DKG",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ix1-at-bev-204",
+   "market": "AT",
+   "make": "BMW",
+   "model": "iX1",
+   "powertrain_name": "eDrive20 150 kW (204 PS) 1-Stufen Getriebe",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 150
+  },
+  {
+   "record_id": "ix1-at-bev-306",
+   "market": "AT",
+   "make": "BMW",
+   "model": "iX1",
+   "powertrain_name": "xDrive30 225 kW (306 PS) 1-Stufen Getriebe",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 225
+  },
+  {
+   "record_id": "1er-at-116-122",
+   "market": "AT",
+   "make": "BMW",
+   "model": "1er",
+   "powertrain_name": "116 90 kW (122 PS) 7-Gang Steptronic",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "1er-at-120-170",
+   "market": "AT",
+   "make": "BMW",
+   "model": "1er",
+   "powertrain_name": "120 125 kW (170 PS) 7-Gang Steptronic",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "1er-at-123-218-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "1er",
+   "powertrain_name": "123 xDrive 160 kW (218 PS) 7-Gang Steptronic",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "1er-at-m135-300-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "1er",
+   "powertrain_name": "M135 xDrive 221 kW (300 PS) 7-Gang Steptronic",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "1er-at-118d-150",
+   "market": "AT",
+   "make": "BMW",
+   "model": "1er",
+   "powertrain_name": "118d 110 kW (150 PS) 7-Gang Steptronic",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "1er-at-120d-163",
+   "market": "AT",
+   "make": "BMW",
+   "model": "1er",
+   "powertrain_name": "120d 120 kW (163 PS) 7-Gang Steptronic",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "3er-at-318-156",
+   "market": "AT",
+   "make": "BMW",
+   "model": "3er",
+   "powertrain_name": "318 115 kW (156 PS) 8-Gang Steptronic",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "3er-at-320-211",
+   "market": "AT",
+   "make": "BMW",
+   "model": "3er",
+   "powertrain_name": "320 155 kW (211 PS) 8-Gang Steptronic",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "3er-at-m350-443-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "3er",
+   "powertrain_name": "M350 xDrive 326 kW (443 PS) 8-Gang Steptronic",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "i5-at-bev-340",
+   "market": "AT",
+   "make": "BMW",
+   "model": "i5",
+   "powertrain_name": "eDrive40 250 kW (340 PS) AT",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 250
+  },
+  {
+   "record_id": "i5-at-bev-394-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "i5",
+   "powertrain_name": "xDrive40 290 kW (394 PS) AT",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 290
+  },
+  {
+   "record_id": "i5-at-bev-601-m60-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "i5",
+   "powertrain_name": "M60 xDrive 442 kW (601 PS) AT",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 442
+  },
+  {
+   "record_id": "5er-at-530e-299",
+   "market": "AT",
+   "make": "BMW",
+   "model": "5er",
+   "powertrain_name": "530e 220 kW (299 PS) Steptronic",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 220
+  },
+  {
+   "record_id": "5er-at-530e-299-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "5er",
+   "powertrain_name": "530e xDrive 220 kW (299 PS) Steptronic",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 220
+  },
+  {
+   "record_id": "5er-at-550e-489-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "5er",
+   "powertrain_name": "550e xDrive 360 kW (489 PS) Steptronic",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 360
+  },
+  {
+   "record_id": "5er-at-m5-727",
+   "market": "AT",
+   "make": "BMW",
+   "model": "5er",
+   "powertrain_name": "M5 535 kW (727 PS) Sport Steptronic",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 535
+  },
+  {
+   "record_id": "5er-at-520i-208-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "5er",
+   "powertrain_name": "520i 153 kW (208 PS) 8-Gang Steptronic",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "5er-at-520d-197-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "5er",
+   "powertrain_name": "520d 145 kW (197 PS) 8-Gang Steptronic",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "5er-at-520d-197-mhev-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "5er",
+   "powertrain_name": "520d xDrive 145 kW (197 PS) 8-Gang Steptronic",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "5er-at-540d-303-mhev-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "5er",
+   "powertrain_name": "540d xDrive 223 kW (303 PS) 8-Gang Steptronic",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "i7-at-bev-455-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "i7",
+   "powertrain_name": "50 xDrive 335 kW (455 PS) AT",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 335
+  },
+  {
+   "record_id": "i7-at-bev-544-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "i7",
+   "powertrain_name": "60 xDrive 400 kW (544 PS) AT",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 400
+  },
+  {
+   "record_id": "i7-at-bev-680-m70-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "i7",
+   "powertrain_name": "M70 xDrive 500 kW (680 PS) AT",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 500
+  },
+  {
+   "record_id": "7er-at-750e-489-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "7er",
+   "powertrain_name": "750e xDrive 360 kW (489 PS) 8-Gang automatisch",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 360
+  },
+  {
+   "record_id": "7er-at-m760e-612-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "7er",
+   "powertrain_name": "M760e xDrive 450 kW (612 PS) 8-Gang automatisch",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 450
+  },
+  {
+   "record_id": "7er-at-740-xdrive-400-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "7er",
+   "powertrain_name": "740 xDrive 294 kW (400 PS) 8-Gang automatisch",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "7er-at-740d-xdrive-313-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "7er",
+   "powertrain_name": "740d xDrive 230 kW (313 PS) 8-Gang automatisch",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "x3-at-30e-299-xdrive",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X3",
+   "powertrain_name": "30e xDrive 220 kW (299 PS) 8-Gang Steptronic mit Schaltwippen",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 220
+  },
+  {
+   "record_id": "x3-at-20-211-xdrive-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X3",
+   "powertrain_name": "20 xDrive 155 kW (211 PS) 8-Gang Steptronic mit Schaltwippen",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "x3-at-m50-443-xdrive-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X3",
+   "powertrain_name": "M50 xDrive 326 kW (443 PS) 8-Gang Steptronic mit Schaltwippen",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "x3-at-20d-197-xdrive-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X3",
+   "powertrain_name": "20d xDrive 145 kW (197 PS) 8-Gang Steptronic mit Schaltwippen",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "x3-at-40d-303-xdrive-mhev",
+   "market": "AT",
+   "make": "BMW",
+   "model": "X3",
+   "powertrain_name": "40d xDrive 223 kW (303 PS) 8-Gang Steptronic mit Schaltwippen",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  }
+ ]
+}

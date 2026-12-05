@@ -58,8 +58,18 @@ payload = {
         "currency": "EUR",
         "horizon_years": defaults.get("horizon_years_default", 5),
         "annual_km": defaults.get("annual_km_default", 15000),
-        "sources": ["AT-BMF-tax-2025-2029", "AT-OEAMTC-57a", "AT-defaults-assumptions-1.0.0"],
+        "sources": ["AT-BMF-tax-2025-2029", "AT-defaults-assumptions-1.0.0"],
         "note": "Operating + statutory costs only; excludes depreciation and financing.",
+        # #209: per-result `cost_provenance` carries one of these classes per cost line.
+        # No total is verified while any line is not STATUTORY on a verified pack.
+        "labels": {
+            "provenance_classes": ["STATUTORY", "MARKET_ESTIMATE", "UNSOURCED_DEFAULT", "USER_ASSUMPTION"],
+            "results_contain_unsourced": any(r.get("contains_unsourced") for r in results),
+            "inspection_semantics": (
+                "Modelled KFG § 57a due dates in the half-open period [start, start + horizon); "
+                "a modelling convention, not a statement of legal obligation or actual inspection timing."
+            ),
+        },
     },
 }
 

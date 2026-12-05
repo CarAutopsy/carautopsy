@@ -1,0 +1,37 @@
+# Retained raw excerpt: volkswagen.at Tiguan Preisliste web page (#233 B1)
+source_id: vw-at-tiguan-preisliste-web
+url: https://www.volkswagen.at/tiguan/tiguan/preisliste
+re-retrieved_utc: 2026-12-04
+full-page sha256 at re-retrieval: 4bc9fb23142d6eb70d0712c575170356af234a100860dda0a031eef538058a39 (page is dynamic; the 2026-12-03 retrieval recorded 5df49f30...; only the price records below are retained)
+
+Page label strings (verbatim): modelItem.price.exclusiveVat = 'Ab {value} exkl. MwSt.'; modelItem.price.inclusiveVat = 'Ab {value} inkl. MwSt.'
+The page does not state whether the 'net' value includes NoVA.
+
+Verbatim records for the Tiguan 4Me TDI DSG (CT1B4ZM1):
+48:{"value":43590}
+49:{"value":36830}
+47:{"gross":"$48","net":"$49"}
+46:{"id":"1b6eef2c-f1a1-4366-82ae-a9dca0085ae1","code":"CT1B4ZM1","name":"Tiguan 4Me TDI DSG","novaPercentage":"ab 10","prices":"$47",...}
+
+All trims as served (code | name | novaPercentage | gross | net | gross/net):
+CT1BAMM1 | Tiguan 4Me eTSI DSG | ab 9 | 37490 | 31623.33 | 1.1855
+CT1B4ZM1 | Tiguan 4Me TDI DSG | ab 10 | 43590 | 36830 | 1.1835
+CT1C4Z14 | Tiguan Life TDI DSG | ab 10 | 50590 | 42753.08 | 1.1833
+CT1CDM04 | Tiguan Life eTSI DSG | ab 10 | 47890 | 40468.46 | 1.1834
+CT1CLH04 | Tiguan Life eTSI 4MOTION DSG | ab 16 | 57090 | 48819.41 | 1.1694
+CT1CAM14 | Tiguan Life eTSI DSG | ab 9 | 44290 | 37369.07 | 1.1852
+CT1C7T14 | Tiguan Life TDI 4MOTION DSG | ab 15 | 58890 | 50184.82 | 1.1735
+CT1CXY04 | Tiguan Life eHybrid DSG 150 kW | ab 0 | 52490 | 43741.67 | 1.2000
+CT1DDM04 | Tiguan Style eTSI DSG | ab 11 | 53390 | 45185.42 | 1.1816
+CT1DXY04 | Tiguan Style eHybrid DSG 150 kW | ab 0 | 58090 | 48408.33 | 1.2000
+CT1DLH04 | Tiguan Style eTSI 4MOTION DSG | ab 17 | 63090 | 54027.23 | 1.1677
+CT1EDM04 | Tiguan R-Line eTSI DSG | ab 11 | 54690 | 46286.95 | 1.1815
+CT1ELH04 | Tiguan R-Line eTSI 4MOTION DSG | ab 17 | 65190 | 55844.02 | 1.1674
+CT1E4Z14 | Tiguan R-Line TDI DSG | ab 11 | 57790 | 48913.66 | 1.1815
+CT1EXY04 | Tiguan R-Line eHybrid DSG 150 kW | ab 0 | 59290 | 49408.33 | 1.2000
+CT1E7T14 | Tiguan R-Line TDI 4MOTION DSG | ab 16 | 65490 | 55937.06 | 1.1708
+CT1ETH04 | Tiguan R-Line eTSI DSG 4MOTION | ab 18 | 72890 | 62565.36 | 1.1650
+CT1EWY04 | Tiguan R-Line eHybrid DSG 200 kW | ab 0 | 63290 | 52741.67 | 1.2000
+
+Observation: gross/net is exactly 1.2000 only for the NoVA-0 eHybrid trims and falls below 1.2 as NoVA rises (4Me TDI: 43590/36830 = 1.1835).
+So net = gross/1.2 does not hold on this page; VW's net definition (whether it is net of NoVA) is not stated.

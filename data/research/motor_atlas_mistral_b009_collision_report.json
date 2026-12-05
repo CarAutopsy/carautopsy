@@ -1,0 +1,463 @@
+{
+ "task": "MOTOR-ATLAS-MISTRAL-B009",
+ "generated_at": "2026-12-04",
+ "dataset_file": "motor_atlas_mistral_b009_20261204.json",
+ "conflicts": [
+  {
+   "conflict_id": "B009-C01",
+   "status": "OPEN",
+   "subject": "DS 7 DE: Trim-Preise PALLAS/Etoile auf zwei Versionsseiten widerspruechlich",
+   "detail": "Variante A: PALLAS ab 49.460 EUR / Etoile ab 54.360 EUR; Variante B: PALLAS ab 48.910 EUR / Etoile ab 53.810 EUR (FEBRUAR 2026). Moegliche Ursache (unterschiedliche Motorverfuegbarkeit je Seite) NICHT verifiziert; Seiten-/Motorbindung UNKNOWN. Beide Werte als price_points mit is_exact_price=false erhalten; keine Selektion, keine Korrektur.",
+   "records": [
+    "ds7-de-bluehdi-130"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B009-C02",
+   "status": "OPEN",
+   "subject": "DS 3: Reichweite AT (ZEV 397 km) vs. DE (bis zu 404 km WLTP kombiniert)",
+   "detail": "Unterschiedliche Werte fuer die gleiche Modellfamilie; Ausstattungs-/Rad-/Variantenbindung UNKNOWN; kein Identitaetsverbund (COLL-01); beide Werte in ihren Records erhalten.",
+   "records": [
+    "ds3-at-e-tense",
+    "ds3-de-e-tense"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B009-C03",
+   "status": "OPEN",
+   "subject": "DS N°8: Reichweite AT (ZEV bis 757 km, 'FWD Standard Range') vs. DE (max. 749 km, 'FWD LONG RANGE')",
+   "detail": "Variantennomenklatur und Reichweite weichen ab; Variantengleichheit nicht verifiziert; kein Identitaetsverbund (COLL-02); beide Werte erhalten.",
+   "records": [
+    "ds-n8-at-e-tense",
+    "ds-n8-de-e-tense-fwd-long-range",
+    "ds-n8-de-e-tense-fwd",
+    "ds-n8-de-e-tense-awd-long-range"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B009-C04",
+   "subject": "DS 3 E-TENSE: 54 kWh ohne Gesamt-/nutzbar-Kennzeichnung",
+   "status": "OPEN",
+   "detail": "DE-Dokument nennt '54 kWh-Batterie' ohne bruto/netto-Kennzeichnung; Einordnung UNKNOWN. Lancia Ypsilon Elettrica (NL) dokumentiert dieselbe Groesse explizit als bruto/netto 54/51; technische Aehnlichkeit, KEIN Werttransfer.",
+   "records": [
+    "ds3-de-e-tense",
+    "lancia-ypsilon-nl-elettrica-156"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B009-C05",
+   "subject": "48V-eDCT-Architektur mit 107 kW (DS) bzw. 81 kW (Lancia) Systemleistung plattformuebergreifend",
+   "status": "OPEN",
+   "detail": "DS 3 HYBRID 107 kW (145 PS), DS N°7 HYBRID 107 kW (145 PS), Lancia Ypsilon Ibrida 81 kW (110 pk) - jede Systemleistung nur im jeweiligen Marktdokument direkt dokumentiert und nur dort uebernommen; keine Uebertragung zwischen Stellantis-Geschwistern (B008-Konvention fortgefuehrt).",
+   "records": [
+    "ds3-de-hybrid",
+    "ds-n7-de-hybrid",
+    "ds-n7-at-hybrid-145",
+    "lancia-ypsilon-nl-ibrida-110"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B009-C06",
+   "subject": "DS 7 DE: JULES VERNE 52.060 / DS PERFORMANCE Line 50.260 ohne 'ab'-Praefix",
+   "status": "OPEN",
+   "detail": "Klassifizierung exact vs. starting ohne visuelle Tabellenpruefung unmoeglich -> is_exact_price=false, Werte unveraendert erhalten (BLOCK-06).",
+   "records": [
+    "ds7-de-bluehdi-130"
+   ],
+   "resolution": null
+  }
+ ],
+ "collisions": [
+  {
+   "collision_id": "B009-COLL-01",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "DS 3 AT-Startpreis-Beobachtung (E-TENSE) vs. DS 3 DE-Preisliste: gleiche Modellfamilie, keine Identitaetsverknuepfung; Reichweitenabweichung 397 vs. 404 km bleibt B009-C02.",
+   "records": [
+    "ds3-at-e-tense",
+    "ds3-de-e-tense"
+   ],
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B009-COLL-02",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "DS N°8 AT ('FWD Standard Range', ZEV bis 757 km) vs. DE ('FWD'/'FWD LONG RANGE', 527-749 km): Variantengleichheit unverified; keine Identitaetsverknuepfung; Werttransfer ausgeschlossen.",
+   "records": [
+    "ds-n8-at-e-tense",
+    "ds-n8-de-e-tense-fwd",
+    "ds-n8-de-e-tense-fwd-long-range"
+   ],
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B009-COLL-03",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Lancia Ypsilon Elettrica (NL) und DS 3 E-TENSE (DE) nutzen beide einen 54-kWh-Akku mit 115 kW (156 PS)-Motor; nur technische Aehnlichkeit; keine Identitaetsverknuepfung; Werte nicht transferiert.",
+   "records": [
+    "lancia-ypsilon-nl-elettrica-156",
+    "ds3-de-e-tense"
+   ],
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B009-COLL-04",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "DS N°7 und DS N°8 teilen E-TENSE-Leistungsstufen (FWD 169/230, FWD LR 180/245, AWD LR 257/350) in ihren jeweiligen Dokumenten; lediglich Namensgleichheit der Leistungsstufen; keine Identitaetsverknuepfung und kein Werttransfer zwischen den Modellen.",
+   "records": [
+    "ds-n7-de-e-tense-fwd",
+    "ds-n7-de-e-tense-fwd-long-range",
+    "ds-n7-de-e-tense-awd-long-range",
+    "ds-n8-de-e-tense-fwd",
+    "ds-n8-de-e-tense-fwd-long-range",
+    "ds-n8-de-e-tense-awd-long-range"
+   ],
+   "candidate_identity_link": false
+  }
+ ],
+ "blockers": [
+  {
+   "blocker_id": "B009-BLOCK-01",
+   "severity": "medium",
+   "category": "source_capture_truncation",
+   "description": "Die von web_fetch gelieferten PDF-Textextrakte der DS-Preislisten wurden bei ca. 41.000 Zeichen abgeschnitten. Nicht erfasst: DS 7 Hybrid-/PHEV-Motorabschnitte und Rest der Tech-Table; DS 3 WLTP-/Massenzeilen; N°4 Tech-Data/WLTP; N°7 MODELLPREISE-Tabelle; N°8 Massenzeilen. Keine Umgehung von Zugangsbeschraenkungen versucht; Werte nicht raten bzw. aus Drittquellen ergaenzt."
+  },
+  {
+   "blocker_id": "B009-BLOCK-02",
+   "severity": "medium",
+   "category": "source_availability_lancia_at_de",
+   "description": "Keine offizielle Lancia-Preisliste fuer AT oder DE auffindbar (lancia.de bietet Modellseiten, aber keine Preislisten-PDF; Lancia-DE-Verfuegbarkeit berichtet Mitte 2025 ueber limitiertes Haendlernetz). Lancia daher nur als klar gekennzeichneter NL-Markt (offizielle Stellantis-Consumentenprijslijst) erfasst; Lancia-AT/DE nicht fabriziert."
+  },
+  {
+   "blocker_id": "B009-BLOCK-03",
+   "severity": "medium",
+   "category": "source_availability_ds_at",
+   "description": "Offizielle AT-Preislisten (dsautomobiles.at/infocenter/prospekt.html) nicht erfasst; AT-Records enthalten daher nur Marketing-Startpreise (is_exact_price=false)."
+  },
+  {
+   "blocker_id": "B009-BLOCK-04",
+   "severity": "low",
+   "category": "table_binding",
+   "description": "Seiten-/Spaltenbindung aller PDF-Tabellen im Textextrakt nicht visuell verifiziert; Bindung bleibt UNKNOWN."
+  },
+  {
+   "blocker_id": "B009-BLOCK-05",
+   "severity": "info",
+   "category": "external_reference",
+   "description": "NEXUS #94/#96/#99 sind externe FareGraph/nexus-Referenzen, nicht im Repo vorhanden; Abgleich nur gegen Repo-Artefakte (grep ds|lancia in data/research, catalog, docs: keine Treffer). DS3-Preiskorrektur-Bedingung (keine Erhoehung eindeutiger Konfigurationszahlen): keine DS3-Records im Repo vorhanden -> keine Korrekturhistorie; Bedingung trivial erfuellt, explizit dokumentiert."
+  },
+  {
+   "blocker_id": "B009-BLOCK-06",
+   "severity": "low",
+   "category": "price_classification",
+   "description": "DS 7 DE: JULES VERNE 52.060 und DS PERFORMANCE Line 50.260 ohne 'ab'-Praefix gedruckt; ohne visuelle Tabellenpruefung keine exakte Preis-Klassifizierung -> is_exact_price=false (B009-C06)."
+  },
+  {
+   "blocker_id": "B009-BLOCK-07",
+   "severity": "info",
+   "category": "downstream_integration",
+   "description": "A11-Lizenz-Gate: DS-/Lancia-Quellenbedingungen entsprechen keiner A11-Enum {synthetic, cc_by_4_0, owner_curated} -> BLOCKED_FOR_CATALOGUE. Rohe Forschungsdateien sind nicht RECORD_SCHEMA-validiert; Aufnahmegrenzen (MAX_INPUT_BYTES 262144, MAX_RECORDS 100, MAX_TEXT_LENGTH 256) unveraendert."
+  }
+ ],
+ "source_register": [
+  {
+   "source_id": "S-DS7-DE",
+   "publisher": "DS Automobiles Deutschland (dsautomobiles.de CDN)",
+   "title": "DS 7 - PREISE - AUSSTATTUNGSLINIEN - TECHNISCHE DATEN, Ausgabe FEBRUAR 2026",
+   "url": "https://www.dsautomobiles.de/content/dam/ds/germany/pricelists/Preisliste_DS7.pdf",
+   "document_date": "2026-02-10",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) DS Automobiles (Stellantis Europe / Citroen Deutschland GmbH) / Stellantis Europa Economic Office (Lancia). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-DS3-DE",
+   "publisher": "DS Automobiles Deutschland (dsautomobiles.de CDN)",
+   "title": "DS 3 - PREISE - AUSSTATTUNGSLINIEN - TECHNISCHE DATEN, Ausgabe NOVEMBER 2026",
+   "url": "https://www.dsautomobiles.de/content/dam/ds/germany/pricelists/Preisliste_DS3.pdf",
+   "document_date": "2026-10-19",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) DS Automobiles (Stellantis Europe / Citroen Deutschland GmbH) / Stellantis Europa Economic Office (Lancia). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-N4-DE",
+   "publisher": "DS Automobiles Deutschland (dsautomobiles.de CDN)",
+   "title": "DS No4 - PREISE - AUSSTATTUNGSLINIEN - TECHNISCHE DATEN, Ausgabe SEPTEMBER 2026",
+   "url": "https://www.dsautomobiles.de/content/dam/ds/germany/pricelists/Preisliste_N4.pdf",
+   "document_date": "2026-10-04",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) DS Automobiles (Stellantis Europe / Citroen Deutschland GmbH) / Stellantis Europa Economic Office (Lancia). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-N7-DE",
+   "publisher": "DS Automobiles Deutschland (dsautomobiles.de CDN)",
+   "title": "DS No7 - PREISE - AUSSTATTUNGSLINIEN - TECHNISCHE DATEN, Ausgabe SEPTEMBER 2026",
+   "url": "https://www.dsautomobiles.de/content/dam/ds/germany/pricelists/Preisliste_N7.pdf",
+   "document_date": "2026-09-16",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) DS Automobiles (Stellantis Europe / Citroen Deutschland GmbH) / Stellantis Europa Economic Office (Lancia). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-N8-DE",
+   "publisher": "DS Automobiles Deutschland (dsautomobiles.de CDN; Preisempfehlungen Citroen Deutschland GmbH)",
+   "title": "DS No8 - PREISE - AUSSTATTUNGSLINIEN - TECHNISCHE DATEN, Ausgabe SEPTEMBER 2026",
+   "url": "https://www.dsautomobiles.de/content/dam/ds/germany/pricelists/Preisliste_N8.pdf",
+   "document_date": "2026-10-04",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) DS Automobiles (Stellantis Europe / Citroen Deutschland GmbH) / Stellantis Europa Economic Office (Lancia). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-DS-AT-WEB",
+   "publisher": "DS Automobiles Austria (dsautomobiles.at)",
+   "title": "Startpreise/Aktionspreise dsautomobiles.at: N8 Pallas E-TENSE FWD Standard Range ab EUR 47.850; N7 Hybrid 145 ab EUR 34.340; DS 3 Pallas E-TENSE ab EUR 31.530; DS 3 Maison Sarah Lavoine HYBRID 27.990 (Stand 01.11.2026)",
+   "url": "https://www.dsautomobiles.at/",
+   "document_date": null,
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) DS Automobiles (Stellantis Europe / Citroen Deutschland GmbH) / Stellantis Europa Economic Office (Lancia). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-DS7-AT-WEB",
+   "publisher": "DS Automobiles Austria (dsautomobiles.at)",
+   "title": "DS 7 Angebotsseite (PHEV-Verbrauch 2,8-2,9 l/100 km, 21,1-22,2 kWh/100 km, CO2 58-59; Stand 01.11.2026); Modellzuordnung im Marketingtext als PHEV-Angabe ohne vollstaendige Variante",
+   "url": "https://www.dsautomobiles.at/modelle/ds7/angebote.html",
+   "document_date": null,
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) DS Automobiles (Stellantis Europe / Citroen Deutschland GmbH) / Stellantis Europa Economic Office (Lancia). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-LAN-NL",
+   "publisher": "Stellantis Europa Economic Office / Lancia Nederland (offizielle Consumentenprijslijst)",
+   "title": "Lancia Ypsilon Prijslijst 14 mei 2026, Modeljaar 2026 (V3)",
+   "url": "https://s3.eu-central-1.amazonaws.com/datamotive-sulu-assets/nefkens/07/consumentenprijslijst-lancia-ypsilon-my26-v3.pdf",
+   "document_date": "2026-05-13",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) DS Automobiles (Stellantis Europe / Citroen Deutschland GmbH) / Stellantis Europa Economic Office (Lancia). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  }
+ ],
+ "missing_field_summary": {
+  "by_frequency": {
+   "provenance.field_provenance.page_column_binding": "Alle PDF-Tabellen nur als Textextraktion; Seiten-/Spaltenbindung UNKNOWN (BLOCK-04).",
+   "powertrain.system_power_kW": "Nur direkt dokumentiert gesetzt (DS 3 HYBRID 107, DS 7 BlueHDi 96, N°4 PHEV 240 -> 177, N°7 HYBRID 107, Lancia Ibrida 81, BEV-Leistungen); bewusst null bei N°4 HYBRID, N°4 E-TENSE und AT-Marketingrecords (keine Ableitung, kein Werttransfer).",
+   "powertrain.electric_motor.power_30min_kW": "Keine Nennleistung/30-Minuten-Angabe in DS-/Lancia-Dokumenten erfasst; nie aus Spitzenleistung gefolgert.",
+   "powertrain.battery_gross_kwh": "N°8 DE: MODELLPREISE-Spalte explizit '(netto)' -> nur usable gesetzt; DS 3 DE: 54 kWh ohne Kennzeichnung -> beide null (B009-C04); Lancia NL: bruto/netto 54/51 bzw. 0,89/0,432 gesetzt.",
+   "wltp.*": "DS 3/N°4/N°7/N°8-Massen- und WLTP-Zeilen bzw. DS 7 Hybrid-/PHEV-Abschnitte im abgeschnittenen Textextrakt nicht enthalten (BLOCK-01).",
+   "mass_measurements.curb_weight_kg": "Nur DS 7 BlueHDi (Eigengewicht 1.651) und Lancia NL (massa rijklaar 1.282/1.561/1.631) dokumentiert erfasst."
+  },
+  "policy": "Unbekannte Werte bleiben null; keine Uebertragung zwischen Modellen/Maerkten/Marken; widerspruechliche Angaben bleiben als OPEN-Konflikte erhalten."
+ },
+ "readiness": {
+  "records_total": 20,
+  "unique_record_ids": 20,
+  "unique_duplicate_keys": 20,
+  "market_distribution": {
+   "DE": 13,
+   "AT": 4,
+   "NL": 3
+  },
+  "vehicle_class_distribution": {
+   "passenger": 20
+  },
+  "model_year_distribution": {
+   "None": 17,
+   "2026": 3
+  },
+  "conflict_reference_integrity": "PASS (skriptgeprueft: alle Konflikt-/Kollisionsreferenzen loesen zu definierten IDs und existierenden Records auf)",
+  "intake_size_gates": "Eingehalten (siehe validation_results im A11-Mapping)",
+  "model_year_evidence": "Nur Lancia NL mit explizitem 'Modeljaar 2026' (Dokumenttitel); alle DS-Records model_year=null",
+  "nexus_reconciliation": "NEXUS #94/#96/#99 extern (FareGraph/nexus); kein Repo-Abgleich moeglich; DS3-Korrekturbedingung trivial erfuellt (keine DS3-Records im Repo) - BLOCK-05.",
+  "gaps": [
+   "Die von web_fetch gelieferten PDF-Textextrakte der DS-Preislisten wurden bei ca. 41.000 Zeichen abgeschnitten. Nicht erfasst: DS 7 Hybrid-/PHEV-Motorabschnitte und Rest der Tech-Table; DS 3 WLTP-/Massenzeilen; N°4 Tech-Data/WLTP; N°7 MODELLPREISE-Tabelle; N°8 Massenzeilen. Keine Umgehung von Zugangsbeschraenkungen versucht; Werte nicht raten bzw. aus Drittquellen ergaenzt.",
+   "Keine offizielle Lancia-Preisliste fuer AT oder DE auffindbar (lancia.de bietet Modellseiten, aber keine Preislisten-PDF; Lancia-DE-Verfuegbarkeit berichtet Mitte 2025 ueber limitiertes Haendlernetz). Lancia daher nur als klar gekennzeichneter NL-Markt (offizielle Stellantis-Consumentenprijslijst) erfasst; Lancia-AT/DE nicht fabriziert.",
+   "Offizielle AT-Preislisten (dsautomobiles.at/infocenter/prospekt.html) nicht erfasst; AT-Records enthalten daher nur Marketing-Startpreise (is_exact_price=false).",
+   "Seiten-/Spaltenbindung aller PDF-Tabellen im Textextrakt nicht visuell verifiziert; Bindung bleibt UNKNOWN.",
+   "NEXUS #94/#96/#99 sind externe FareGraph/nexus-Referenzen, nicht im Repo vorhanden; Abgleich nur gegen Repo-Artefakte (grep ds|lancia in data/research, catalog, docs: keine Treffer). DS3-Preiskorrektur-Bedingung (keine Erhoehung eindeutiger Konfigurationszahlen): keine DS3-Records im Repo vorhanden -> keine Korrekturhistorie; Bedingung trivial erfuellt, explizit dokumentiert.",
+   "DS 7 DE: JULES VERNE 52.060 und DS PERFORMANCE Line 50.260 ohne 'ab'-Praefix gedruckt; ohne visuelle Tabellenpruefung keine exakte Preis-Klassifizierung -> is_exact_price=false (B009-C06).",
+   "A11-Lizenz-Gate: DS-/Lancia-Quellenbedingungen entsprechen keiner A11-Enum {synthetic, cc_by_4_0, owner_curated} -> BLOCKED_FOR_CATALOGUE. Rohe Forschungsdateien sind nicht RECORD_SCHEMA-validiert; Aufnahmegrenzen (MAX_INPUT_BYTES 262144, MAX_RECORDS 100, MAX_TEXT_LENGTH 256) unveraendert."
+  ]
+ },
+ "records_index": [
+  {
+   "record_id": "ds3-de-hybrid",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS 3",
+   "powertrain_name": "HYBRID 107 kW (145 PS)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": 107
+  },
+  {
+   "record_id": "ds3-de-e-tense",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS 3",
+   "powertrain_name": "E-TENSE 115 kW (156 PS) 54 kWh",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 115
+  },
+  {
+   "record_id": "ds7-de-bluehdi-130",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS 7",
+   "powertrain_name": "BlueHDi 130 EAT8 96 kW (130 PS)",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": 96
+  },
+  {
+   "record_id": "ds-n4-de-hybrid",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS N°4",
+   "powertrain_name": "HYBRID Automatik (48V, Systemleistung nicht ausgewiesen)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ds-n4-de-phev-240",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS N°4",
+   "powertrain_name": "PLUG-IN-HYBRID 240 177 kW (240 PS)",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": 177
+  },
+  {
+   "record_id": "ds-n4-de-e-tense",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS N°4",
+   "powertrain_name": "E-TENSE (Motorleistung nicht ausgewiesen)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ds-n7-de-hybrid",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS N°7",
+   "powertrain_name": "HYBRID 107 kW (145 PS)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": 107
+  },
+  {
+   "record_id": "ds-n7-de-e-tense-fwd",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS N°7",
+   "powertrain_name": "E-TENSE FWD 169 kW (230 PS)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 169
+  },
+  {
+   "record_id": "ds-n7-de-e-tense-fwd-long-range",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS N°7",
+   "powertrain_name": "E-TENSE FWD LONG RANGE 180 kW (245 PS)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 180
+  },
+  {
+   "record_id": "ds-n7-de-e-tense-awd-long-range",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS N°7",
+   "powertrain_name": "E-TENSE AWD LONG RANGE 257 kW (350 PS)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 257
+  },
+  {
+   "record_id": "ds-n8-de-e-tense-fwd",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS N°8",
+   "powertrain_name": "E-TENSE FWD 169 kW (230 PS) 73,7 kWh (netto)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 169
+  },
+  {
+   "record_id": "ds-n8-de-e-tense-fwd-long-range",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS N°8",
+   "powertrain_name": "E-TENSE FWD LONG RANGE 180 kW (245 PS) 97,2 kWh (netto)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 180
+  },
+  {
+   "record_id": "ds-n8-de-e-tense-awd-long-range",
+   "market": "DE",
+   "make": "DS Automobiles",
+   "model": "DS N°8",
+   "powertrain_name": "E-TENSE AWD LONG RANGE 257 kW (350 PS) 97,2 kWh (netto)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 257
+  },
+  {
+   "record_id": "ds3-at-e-tense",
+   "market": "AT",
+   "make": "DS Automobiles",
+   "model": "DS 3",
+   "powertrain_name": "E-TENSE (Pallas, Startpreis)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ds3-at-hybrid-maison-sarah-lavoine",
+   "market": "AT",
+   "make": "DS Automobiles",
+   "model": "DS 3",
+   "powertrain_name": "HYBRID (Maison Sarah Lavoine, Startpreis)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "ds-n7-at-hybrid-145",
+   "market": "AT",
+   "make": "DS Automobiles",
+   "model": "DS N°7",
+   "powertrain_name": "HYBRID 145 (Startpreis)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": 107
+  },
+  {
+   "record_id": "ds-n8-at-e-tense",
+   "market": "AT",
+   "make": "DS Automobiles",
+   "model": "DS N°8",
+   "powertrain_name": "E-TENSE FWD Standard Range (Pallas, Aktionspreis)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "lancia-ypsilon-nl-ibrida-110",
+   "market": "NL",
+   "make": "Lancia",
+   "model": "Ypsilon",
+   "powertrain_name": "1.2 Ibrida 110pk eDCT 6 81 kW (110 pk)",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": 81
+  },
+  {
+   "record_id": "lancia-ypsilon-nl-elettrica-156",
+   "market": "NL",
+   "make": "Lancia",
+   "model": "Ypsilon",
+   "powertrain_name": "Elettrica 156pk 54 kWh 115 kW (156 pk)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 115
+  },
+  {
+   "record_id": "lancia-ypsilon-nl-elettrica-hf",
+   "market": "NL",
+   "make": "Lancia",
+   "model": "Ypsilon",
+   "powertrain_name": "Elettrica HF 280pk 54 kWh 207 kW (280 pk)",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 207
+  }
+ ]
+}

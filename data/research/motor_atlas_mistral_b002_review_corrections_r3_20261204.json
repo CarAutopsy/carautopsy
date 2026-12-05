@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "task": "MOTOR-ATLAS-MISTRAL-B002",
+  "category": "research_review_corrections",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "title": "B002 review corrections addendum round 3 (PR #236)",
+  "reviewed_artifact": {
+    "file": "data/research/motor_atlas_mistral_b002_20261203.json",
+    "review_head_sha": "921b7ec5083a969dd2f913116b025fc501d84a80",
+    "review_blob_sha": "3d686bb0edc16f811431db6fd365d2aa020080d0",
+    "raw_file_policy": "IMMUTABLE"
+  },
+  "retrieved_at": "2026-12-03",
+  "all_records_remain": "UNVERIFIED",
+  "corrected_mapping": "data/research/motor_atlas_mistral_b002_a11_mapping_v4.json",
+  "corrections": [
+    {
+      "correction_id": "B002-C09",
+      "review_finding": "F1",
+      "supersedes": "B002-C03 collision count and affected record list",
+      "record_ids": [
+        "spring-at-expression-electric-80",
+        "spring-de-expression-electric-80",
+        "spring-at-journey-electric-80",
+        "spring-de-journey-electric-80",
+        "clio-at-evolution-tce-115",
+        "clio-de-evolution-tce-115",
+        "captur-at-evolution-tce-115",
+        "captur-de-evolution-tce-115",
+        "symbioz-at-evolution-mild-hybrid-140",
+        "symbioz-de-evolution-mild-hybrid-140",
+        "sandero-stepway-at-extreme-tce-110",
+        "sandero-stepway-de-extreme-tce-110"
+      ],
+      "finding": "Variant synthesis yields six market-free A11 collision groups affecting 12 records. B002-COLL-06 is the AT/DE Sandero Stepway Extreme TCe 110 pair. Both raw identities have make Dacia, model Sandero Stepway, generation III (Neuer Sandero), trim Extreme, powertrain TCe 110 and model year 2026.",
+      "action": "Mapping v4 lists all six groups as CANDIDATE_IDENTITY_LINK_PENDING_EVIDENCE. Market records retain separate provenance and stay unmerged."
+    },
+    {
+      "correction_id": "B002-C10",
+      "review_finding": "F3",
+      "record_ids": ["__dataset__"],
+      "finding": "The mapping v1-v3 count of 19 describes all raw make|model|generation|trim|market groups, of which five contain multiple powertrains. The market-free make|model|generation|trim grouping yields 12 groups, of which four contain multiple powertrains.",
+      "action": "Mapping v4 gives the grouping bases and counts. Its synthesis fills A11 variant and omits the optional trim envelope because canonical_tuple gives trim precedence. This clarification supersedes the shared raw duplicate_check.check_note statement about which records collide. The 25 raw market-scoped keys that include powertrain are unique."
+    },
+    {
+      "correction_id": "B002-C11",
+      "review_finding": "F4",
+      "record_ids": ["spring-de-journey-electric-80"],
+      "finding": "Both Journey Electric 80 records report 250 km combined WLTP range. The 246 km DE and 245 km AT figures belong to the Expression trim.",
+      "record_id_evidence": [
+        "spring-de-journey-electric-80",
+        "spring-at-journey-electric-80",
+        "spring-de-expression-electric-80",
+        "spring-at-expression-electric-80"
+      ],
+      "field": "conflicts[0]",
+      "replacement": {
+        "topic": "0–50 km/h Spring Journey Electric 80",
+        "value_a": "DE: 3.85 s (DE-SPRING-PL)",
+        "value_b": "AT: 3.9 s (AT-SPRING-PL)",
+        "resolution_status": "DOCUMENTED_DIFFERENCE",
+        "note": "The market records report the elapsed times separately."
+      }
+    },
+    {
+      "correction_id": "B002-C12",
+      "review_finding": "F5",
+      "record_ids": ["clio-at-esprit-alpine-full-hybrid-160"],
+      "source_id": "AT-CLIO-PL",
+      "finding": "The raw future-price note attributes the 1% rate to a dedicated NoVA 2027 table. The packet identifies the source as the AT Clio price list and the pricing section as the price table dated 02.11.2026. A dedicated 2027 table has no independently verified locator. Both future price amounts are null, and the missing_fields list records only the gross amount.",
+      "future_price_note": "The author-reported extraction from AT-CLIO-PL (dated 02.11.2026) records a 1% NoVA rate for 2027. The net and gross amounts were not captured and remain null.",
+      "missing_fields_add": [
+        {
+          "field": "pricing.future_price.price_net_eur",
+          "missing_reason": "No net amount for 2027 was captured in the extraction"
+        }
+      ]
+    },
+    {
+      "correction_id": "B002-C13",
+      "review_finding": "F5",
+      "record_ids": ["captur-at-evolution-tce-115"],
+      "source_id": "AT-CAPTUR-PL",
+      "finding": "The Evolution TCe 115 extraction contains the current price only. The same source has an author-reported 2027 extraction for Techno Mild Hybrid 140 EDC.",
+      "field": "provenance.field_provenance.pricing.section",
+      "replacement": "Preistabelle NoVA 2026, Datenstand 02.11.2026"
+    }
+  ]
+}

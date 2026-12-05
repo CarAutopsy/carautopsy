@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "task": "MOTOR-ATLAS-MISTRAL-B001",
+  "category": "research_review_corrections",
+  "status": "RESEARCH_ONLY",
+  "activation": "FORBIDDEN",
+  "network_calls": 0,
+  "title": "B001 review corrections addendum (GPT static review on PR #234)",
+  "reviewed_artifact": {
+    "file": "data/research/motor_atlas_mistral_b001_20261203.json",
+    "review_head_sha": "eafc88d0cf232bf7e4c6d626cb6f51674aae63c1",
+    "review_blob_sha": "3f582f4b5064a7c2d63a206ef356832493bdf116",
+    "raw_file_policy": "IMMUTABLE - original research file unchanged by this addendum; all corrections documented here."
+  },
+  "retrieved_at": "2026-12-03",
+  "all_records_remain": "UNVERIFIED",
+  "corrections": [
+    {
+      "correction_id": "B001-C01",
+      "record_ids": [
+        "duster-de-hybrid-155-journey",
+        "bigster-at-hybrid-155-journey",
+        "sandero-stepway-de-hybrid-155-extreme",
+        "sandero-at-hybrid-155-stepway-extreme",
+        "jogger-de-hybrid-155-expression-7-sitzer"
+      ],
+      "topic": "combined hybrid system output provenance",
+      "review_point": "Several system power values equal sum of component outputs (116=80+36, 113=103+10); confirm directly stated combined output, never calculate by addition.",
+      "finding": "The combined system output IS directly stated in the manufacturer document itself. AT-DUSTER-PL 'Technische Daten' table (Datenstand 01.12.2026) prints, in the manufacturer's own notation: Hybrid 155 'Leistung kW (PS) bei U/min.: 80 (109) + 36 (49) = 116 (158)' and Hybrid 150 4x4 '103 (140) + 10 (14) = 113 (154)'. The values in B001 (116 kW / 158 PS; 113 kW / 154 PS) reproduce the directly documented combined output, not a researcher-calculated sum. The same document also directly states the electric motor's 30-Minuten-Leistung (continuous rating) as 24 kW (33 PS) for the full-hybrid columns.",
+      "action": "NO_VALUE_CHANGE",
+      "classification_change": "powertrain.system_power_kW/PS reclassified from research-sum to directly_documented_combined_output (manufacturer's own '=' notation)",
+      "evidence": {
+        "source_id": "AT-DUSTER-PL",
+        "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-duster/preisliste-neuer-duster.pdf",
+        "section": "Technische Daten, row 'Leistung kW (PS) bei U/min.' and row '30-Minuten-Leistung kW (PS)'",
+        "document_date": "2026-12-01",
+        "retrieved_at": "2026-12-03"
+      },
+      "caveats": [
+        "The '30-Minuten-Leistung 24 (33)' row appears once for the full-hybrid columns; its exact column assignment (Hybrid 155 vs Hybrid 150 4x4 vs both) is not unambiguously reattributable from the flattened table extraction and remains flagged.",
+        "Peak vs continuous distinction now preserved: system/ICE values are peak ratings; 24 kW (33 PS) is the directly stated 30-minute rating of the electric side."
+      ]
+    },
+    {
+      "correction_id": "B001-C02",
+      "record_ids": [
+        "duster-at-hybrid-150-4x4-expression",
+        "bigster-at-hybrid-150-4x4-extreme",
+        "duster-at-mild-hybrid-140-expression"
+      ],
+      "topic": "combined output for Hybrid 150 4x4 and Mild Hybrid 140",
+      "review_point": "Never derive system output by adding combustion and electric motor power.",
+      "finding": "Hybrid 150 4x4: 113 kW (154 PS) directly documented as shown in B001-C01. Mild Hybrid 140: the document states a single combined rating '103 (140) / 4.500-6.000' with no separate electro-motor power column; the B001 system value 103 kW (140 PS) reproduces this directly stated single rating.",
+      "action": "NO_VALUE_CHANGE",
+      "classification_change": "system output values reclassified as directly documented; single-column mild-hybrid rating explicitly not treated as an addition",
+      "evidence": {
+        "source_id": "AT-DUSTER-PL",
+        "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-duster/preisliste-neuer-duster.pdf",
+        "section": "Technische Daten, Spalten Mild Hybrid 140 / Hybrid 150 4x4",
+        "document_date": "2026-12-01",
+        "retrieved_at": "2026-12-03"
+      }
+    },
+    {
+      "correction_id": "B001-C03",
+      "record_ids": ["duster-de-hybrid-155-journey"],
+      "topic": "electric motor power AT vs DE for Hybrid 155",
+      "review_point": "Verify price-grid row/column and market applicability; different markets are not conflicts by themselves.",
+      "finding": "AT-DUSTER-PL lists the Hybrid 155 electro motor as 35 kW (48 PS); the DE documents transcribed in B001 list 36 kW (49 PS). This is a documented difference between two market documents, retained per market and NOT merged. It is reclassified from the generic conflict list to a cross-market reference annotation.",
+      "action": "NO_VALUE_CHANGE",
+      "classification_change": "reclassified from 'conflicts' to 'cross_market_reference'",
+      "evidence": {
+        "source_id": "AT-DUSTER-PL",
+        "url": "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-duster/preisliste-neuer-duster.pdf",
+        "section": "Preistabelle Spalte 'Elektro kW/PS' (35/48) vs DE-DUSTER-PL Motorisierungstabelle (36/49)",
+        "document_date": "2026-12-01",
+        "retrieved_at": "2026-12-03"
+      }
+    },
+    {
+      "correction_id": "B001-C04",
+      "record_ids": [
+        "duster-de-hybrid-155-journey",
+        "bigster-de-mild-hybrid-140-essential",
+        "jogger-de-hybrid-155-expression-7-sitzer",
+        "jogger-at-tce-110-expression-7-sitzer",
+        "sandero-stepway-de-hybrid-155-extreme",
+        "sandero-at-hybrid-155-stepway-extreme",
+        "duster-at-hybrid-150-4x4-expression"
+      ],
+      "topic": "cross-market comparisons reclassified as non-conflicts",
+      "review_point": "Different markets are not conflicts by themselves.",
+      "finding": "All conflicts entries whose value_a/value_b pair consists of one AT value and one DE value (UPE 27.290 vs 27.490; curb weights 1425/1426/1439/1463/1341/1258; WLTP CO2 136 vs 138-134; Sandero/Stepway weight split) are cross-market references with differing national definitions (Leergewicht RL 92/21/EWG vs RL 2007/46/EG; USt 19% vs USt 20% + NoVA). They never required a resolution and are reclassified as cross_market_reference.",
+      "action": "RECLASSIFICATION_ONLY",
+      "conflicts_removed_as_conflicts": [
+        "UPE Duster Hybrid 155 Journey DE 27.290 vs AT 27.490",
+        "Leergewicht Bigster Mild Hybrid 140 AT 1439 vs DE 1425",
+        "WLTP CO2 Jogger TCe 110 AT 138-134 vs DE 136",
+        "Leergewicht Sandero/Stepway Hybrid 155 AT 1258 vs DE 1341"
+      ],
+      "remaining_conflicts": [
+        "DE Sandero Stepway Hybrid 155 Extreme price-grid column ambiguity (within one document, unresolved)",
+        "NoVA 2026 vs NoVA 2027 price rows (within one document, both documented, future prices separated)",
+        "Multi-Mode gear labeling 2+4 vs 4+2 (same market family, document labeling variance)"
+      ]
+    },
+    {
+      "correction_id": "B001-C05",
+      "record_ids": [
+        "duster-at-hybrid-150-4x4-expression",
+        "duster-at-mild-hybrid-140-expression",
+        "bigster-at-hybrid-155-journey",
+        "bigster-at-hybrid-150-4x4-extreme",
+        "jogger-at-tce-110-expression-7-sitzer",
+        "sandero-at-hybrid-155-stepway-extreme"
+      ],
+      "topic": "price-grid verification and effective-date applicability (AT)",
+      "review_point": "Verify price-grid row/column and MY/date applicability, separate future prices; source document dates are not necessarily effective dates.",
+      "finding": "AT-DUSTER-PL re-read confirms the price grid rows/columns used in B001: Expression Mild Hybrid 140 21.490,00 (Netto 17.333,33, 6%); Expression Hybrid 150 4x4 27.790,00 (Netto 21.984,38, 8%); Journey Hybrid 155 27.490,00 (Netto 22.634,15, 3%). AT prices apply to Fahrzeugbestellungen ab dem angegebenen Stand (Datenstand 01.12.2026) and are 'unverbindliche, nicht kartellierte Richtpreise in EUR zzgl. EUR 250,- netto Auslieferungspauschale' - the delivery fee is NOT included in the recorded values. NoVA 2027 tables are separate future price rows (gueltig fuer Erstzulassungen ab 01.01.2027) and were already recorded as future_price, never as the effective price. Document date (Datenstand) is retained as observation date, not as legal effective date.",
+      "action": "NO_VALUE_CHANGE_ANNOTATION_ADDED",
+      "price_note_addition": "AT recorded values exclude the EUR 250,- netto Auslieferungspauschale; brutto NoVA-example prices in options tables are version-agnostic examples, not variant prices."
+    },
+    {
+      "correction_id": "B001-C06",
+      "record_ids": ["sandero-stepway-de-hybrid-155-extreme"],
+      "topic": "DE Sandero price-grid ambiguity remains unresolved",
+      "review_point": "Verify price-grid row/column.",
+      "finding": "Re-verification of the DE grid was not completed within this review pass; the Extreme price stays null with candidate values 20.790/21.990 and the ambiguity flag. No guess was made.",
+      "action": "OPEN_ITEM",
+      "open_item_reason": "DE price-list table structure requires page-level re-extraction; scheduled for a later research pass."
+    },
+    {
+      "correction_id": "B001-C07",
+      "record_ids": ["ALL"],
+      "topic": "Kimi overlap cross-check (referenced as #74)",
+      "review_point": "Cross-check #74 Kimi overlap using authorized provenance, not market/trim key alone.",
+      "finding": "The referenced Kimi deliverable could not be located with authorized provenance. In CarAutopsy/carautopsy, PR #74 and issue #74 are 'fix(hive): cap outstanding policy and DNS workers' (merged, no research data). No Kimi-authored Dacia/Renault research dataset exists in this repository: catalog/variants/ contains only Skoda/Nissan/Tesla/Kia/Fiat/VW/Renault-5 variant records (no Dacia, no Sandero/Duster/Jogger/Bigster); data/research/ files mention Dacia/Sandero only in planning inventories (model_priority_inventory_20261129.json, first_wave_acquisition_plan_20261129.json, model_generation_relationships_20261129.json), not as variant records. Identity overlap against all repo-local variant records: NONE for the 10 B001 records. The external Kimi dataset is not accessible from this sandbox and was not fetched.",
+      "action": "BLOCKED_EXTERNAL_REFERENCE",
+      "open_item_reason": "Reviewer must supply the authorized location of the Kimi deliverable (repo/PR/path) before a provenance-based overlap check can be executed."
+    },
+    {
+      "correction_id": "B001-C08",
+      "record_ids": ["ALL"],
+      "topic": "A11 research-intake contract",
+      "review_point": "Map alternate schema to existing A11 research-intake contract or provide explicit versioned mapping without changing production adapter.",
+      "finding": "An explicit versioned mapping was added as data/research/motor_atlas_mistral_b001_a11_mapping_v1.json, targeting scripts/automotive_research_intake.py (A11, PR #217). No production adapter, script, schema or workflow was modified. The raw B001 file is kept immutable as the source of truth; no converted A11 file is emitted because OEM price-list licence terms cannot be expressed in the A11 licence enum and all records carry review_status unverified (quarantine by design).",
+      "action": "MAPPING_FILE_ADDED"
+    }
+  ],
+  "additional_verified_observations": [
+    {
+      "record_id": "NEW-OBSERVATION-duster-at-hybrid-155-journey",
+      "status": "UNVERIFIED",
+      "note": "AT Duster Hybrid 155 tech data directly documented (not yet a full B001-style record; candidate for a later batch): Leistung 80 (109) + 36 (49) = 116 (158) kW(PS); 30-Minuten-Leistung 24 (33); Drehmoment 172/3.000 (E-Motor 205); Getriebe 2+4 Multi-Mode; Antrieb FWD; 0-100 9,4 s; Top speed 174 km/h; WLTP 4,6-4,7 L, CO2 105-109 g/km, Euro6e-BIS; Leergewicht fahrbereit ohne Optionen 1.454 kg; Zul. Gesamtgewicht 1.905 kg; Nutzlast 451 kg; Dachlast 80 kg; Anhaengelast gebremst 1.000 / ungebremst 725 kg; Tank 50 l; Batterie-Nennwert 1,4 kWh; Journey UPE-Richtpreis 27.490,00 ab (Netto 22.634,15, NoVA 3%).",
+      "provenance": {
+        "source_ids": ["AT-DUSTER-PL"],
+        "section": "Technische Daten (Spalte Hybrid 155) + Preistabelle Journey/HYBRID 155",
+        "document_date": "2026-12-01",
+        "retrieved_at": "2026-12-03"
+      }
+    }
+  ],
+  "intake_policy_note": "Research-only; no catalog writes, no NEXUS transfer, no activation. Direct PR intake does not bypass NEXUS transfer/acceptance rules; records remain UNVERIFIED and require owner review before any acceptance."
+}
