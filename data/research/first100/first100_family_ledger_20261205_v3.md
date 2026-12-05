@@ -1,6 +1,6 @@
 # first100_family_ledger_20261205_v3
 
-Supersedes `first100_family_ledger_20261205_v2.json` **by pointer only** (v2 file retained unchanged; v2 LF SHA-256 `7728b8dbf855ecdac86f5b806a065625bcc582894c0eb06fa508701302a18e59`).
+Supersedes `first100_family_ledger_20261205_v2.json` **by pointer only** (v2 file retained unchanged; v2 LF SHA-256 `9b4357f78b745038eb6ad9067b8e0043475541acae2bca5d26c168e11b53af10`).
 
 ## Why v3 exists — G18 Top-100 European BEVs roster fill (nexus #208)
 

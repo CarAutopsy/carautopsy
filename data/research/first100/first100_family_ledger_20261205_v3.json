@@ -9,7 +9,7 @@
   "supersedes": {
     "ledger_id": "first100_family_ledger_20261205_v2",
     "file": "data/research/first100/first100_family_ledger_20261205_v2.json",
-    "json_sha256_lf": "7728b8dbf855ecdac86f5b806a065625bcc582894c0eb06fa508701302a18e59",
+    "json_sha256_lf": "9b4357f78b745038eb6ad9067b8e0043475541acae2bca5d26c168e11b53af10",
     "note": "superseded by pointer only; the v2 file is retained unchanged. Named _v3 continuing the _v2 suffix convention (plain 20261205 and _v2 both exist)."
   },
   "authority": {
@@ -9149,7 +9149,7 @@
     "digest_verification": "PASS (10/10 PUBLIC_ONLY payloads of #195-#206 verified via fence_line_to_eof_minus_final_byte at pinned commits; #201 held LOCAL_ONLY unread; #202 not an intake payload)",
     "counts_recomputed": "PASS (families_researched=144, distinct=152, unranked_researched=122)",
     "register_append_only": "PASS (147 prior entries retained unchanged, 12 appended)",
-    "supersedes_pointer": "PASS (v2 LF sha256 7728b8dbf855ecdac86f5b806a065625bcc582894c0eb06fa508701302a18e59 recorded; v2 file retained unchanged on disk)",
+    "supersedes_pointer": "PASS (v2 LF sha256 9b4357f78b745038eb6ad9067b8e0043475541acae2bca5d26c168e11b53af10 recorded; v2 file retained unchanged on disk)",
     "ranking_sources_isolation": "PASS (ranking_sources added as a separate block; no target_rank and no published roster rank modified)",
     "g18_held_local_only": "PASS (#208 LOCAL_ONLY: payload not read; locator + SHA-256 only; no rank data ingested)"
   },
