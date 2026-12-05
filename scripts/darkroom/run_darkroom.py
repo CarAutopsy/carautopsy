@@ -1,0 +1,336 @@
+"""OPERATION DARKROOM CLI (private internal prototype, issue #296).
+
+    python -m scripts.darkroom.run_darkroom intake   --nexus PATH --issues 256-266
+    python -m scripts.darkroom.run_darkroom plan
+    python -m scripts.darkroom.run_darkroom download --limit 10        # bounded trial
+    python -m scripts.darkroom.run_darkroom download --pilot-first     # FIRST LIGHT then the rest
+    python -m scripts.darkroom.run_darkroom register                   # manifests + gallery
+
+Workspace defaults to %USERPROFILE%\\Documents\\CarAutopsy-OPTICS (outside every repository).
+LOCAL_ONLY payload content never leaves this machine: this tool calls no model of any kind.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.parse
+from collections import defaultdict
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.darkroom"
+
+from . import core  # noqa: E402
+from .fetch import Downloader  # noqa: E402
+from .gallery import build_gallery  # noqa: E402
+
+DEFAULT_WS = Path(os.environ.get("DARKROOM_WORKSPACE", Path.home() / "Documents" / "CarAutopsy-OPTICS"))
+SUBDIRS = ["00_Manifests", "01_Originals", "02_Quarantine", "03_Restricted", "04_Normalized/master_2400x1600",
+           "04_Normalized/webp_1600x1067", "04_Normalized/webp_1200x800", "04_Normalized/webp_600x400",
+           "05_Review", "06_Calibration", "07_Audit_Reports", "08_Missing_Assets"]
+DOWNLOADABLE = {"DIRECT_ORIGINAL", "RESIZED_DERIVATIVE", "THUMBNAIL", "CGI"}
+NEAR_DUP_BITS = 6
+
+
+def ws_paths(ws: Path) -> dict[str, Path]:
+    ws = Path(ws)
+    for s in SUBDIRS:
+        (ws / s).mkdir(parents=True, exist_ok=True)
+    m = ws / "00_Manifests"
+    return {"ws": ws, "m": m, "orig": ws / "01_Originals", "quar": ws / "02_Quarantine", "aud": ws / "07_Audit_Reports",
+            "miss": ws / "08_Missing_Assets", "payloads": m / "payloads"}
+
+
+def dump(path: Path, obj) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=False), encoding="utf-8")
+    tmp.replace(path)
+
+
+# ------------------------------------------------------------------ intake
+def cmd_intake(a) -> None:
+    P = ws_paths(a.workspace)
+    P["payloads"].mkdir(exist_ok=True)
+    lo, hi = (int(x) for x in a.issues.split("-"))
+    subs = []
+    for n in range(lo, hi + 1):
+        if n in (101, 105, 110):
+            continue  # never touched
+        body = json.loads(subprocess.run(["gh", "issue", "view", str(n), "-R", "FareGraph/nexus", "--json", "body,title"],
+                                         capture_output=True, check=True).stdout)["body"]
+        meta = core.parse_issue_body(body)
+        m = re.match(r"https://github.com/FareGraph/nexus/blob/([0-9a-f]{40})/(\S+)$", meta["locator"] or "")
+        rec = {"issue": n, **{k: meta[k] for k in ("submission_id", "provider", "title", "scope", "declared_sha256")},
+               "label": core.scope_label(meta["scope"]), "commit": m.group(1) if m else None,
+               "path": m.group(2) if m else None}
+        try:
+            raw = subprocess.run(["git", "-C", str(a.nexus), "show", f"{rec['commit']}:{rec['path']}"],
+                                 capture_output=True, check=True).stdout
+            (P["payloads"] / f"{n}.md").write_bytes(raw)
+            rec["sha256_verified"] = core.verify_nexus_sha(raw, meta["declared_sha256"] or "")
+            rec["file_bytes"] = len(raw)
+        except Exception as e:  # noqa: BLE001
+            rec["sha256_verified"] = False
+            rec["error"] = f"{type(e).__name__}"
+        subs.append(rec)
+        print(n, rec["label"], "sha_ok" if rec["sha256_verified"] else "SHA_FAIL", rec["title"])
+    dump(P["m"] / "SUBMISSIONS.json", subs)
+
+
+# ------------------------------------------------------------------ plan
+def build_plan(subs: list[dict], payload_dir: Path) -> list[dict]:
+    groups: dict[str, dict] = {}
+    for s in subs:
+        if not s.get("sha256_verified"):
+            continue  # unverified payloads are not used
+        text = core.nexus_payload((payload_dir / f"{s['issue']}.md").read_bytes()).decode("utf-8")
+        for c in core.extract_candidates(text):
+            url = c["url"]
+            cls = core.classify_url(url)
+            dl = url
+            if cls == "GALLERY_PAGE":
+                resolved = core.commons_original_url(url)
+                if resolved:
+                    dl, cls = resolved, "DIRECT_ORIGINAL"
+                    resolved_from = url
+                else:
+                    resolved_from = None
+            else:
+                resolved_from = None
+            key = core.canonical_url(dl)
+            g = groups.setdefault(key, {"asset_id": core.asset_id_for(dl), "download_url": dl, "classification": cls,
+                                        "candidate_urls": [], "submissions": [], "scopes": set(), "hints": {},
+                                        "hint_sources": {}, "keys": set()})
+            if url not in g["candidate_urls"]:
+                g["candidate_urls"].append(url)
+            if resolved_from:
+                g["resolved_from_commons_page"] = resolved_from
+            if s["issue"] not in g["submissions"]:
+                g["submissions"].append(s["issue"])
+            g["scopes"].add(s["label"])
+            g["keys"].update(c["keys"])
+            for hk, hv in c["hints"].items():
+                if hk not in g["hints"]:
+                    g["hints"][hk] = hv
+                    g["hint_sources"][hk] = f"nexus#{s['issue']} (claimed, unverified)"
+    plan = []
+    for g in groups.values():
+        g["scope"] = "PUBLIC" if "PUBLIC" in g["scopes"] else "LOCAL_ONLY"
+        g["scopes"] = sorted(g["scopes"])
+        g["keys"] = sorted(g["keys"])
+        fname = urllib.parse.unquote(urllib.parse.urlsplit(g["download_url"]).path.rsplit("/", 1)[-1])
+        g["filename_hint"] = fname
+        text = " ".join([fname, g["hints"].get("model", ""), g["hints"].get("trim", "")])
+        g["pilot_slot"], g["pilot_reason"] = core.pilot_match(text)
+        g["download_eligible"] = g["classification"] in DOWNLOADABLE and bool(core.IMAGE_EXT_RE.search(
+            urllib.parse.urlsplit(g["download_url"]).path) or g["classification"] in ("CGI", "RESIZED_DERIVATIVE"))
+        plan.append(g)
+    plan.sort(key=lambda g: (g["pilot_slot"] is None, g["asset_id"]))
+    return plan
+
+
+def cmd_plan(a) -> None:
+    P = ws_paths(a.workspace)
+    subs = json.loads((P["m"] / "SUBMISSIONS.json").read_text(encoding="utf-8"))
+    plan = build_plan(subs, P["payloads"])
+    dump(P["m"] / "CANDIDATE_PLAN.json", plan)
+    by = defaultdict(int)
+    for g in plan:
+        by[g["classification"]] += 1
+    print(len(plan), "unique candidate targets;", dict(by), "eligible:", sum(g["download_eligible"] for g in plan))
+
+
+# ------------------------------------------------------------------ download
+def cmd_download(a) -> None:
+    P = ws_paths(a.workspace)
+    plan = json.loads((P["m"] / "CANDIDATE_PLAN.json").read_text(encoding="utf-8"))
+    items = [(g["asset_id"], g["download_url"]) for g in plan if g["download_eligible"]]
+    if a.limit:
+        items = items[: a.limit]
+    d = Downloader(P["orig"], P["quar"], P["m"] / "DOWNLOAD_CHECKPOINT.json", host_delay=a.delay, max_workers=a.workers)
+    t0 = time.time()
+    res = d.run(items)
+    by = defaultdict(int)
+    for r in res:
+        by[r["status"]] += 1
+    print(f"{len(items)} attempted in {time.time() - t0:.1f}s peak_concurrency={d.peak_active}", dict(by))
+
+
+# ------------------------------------------------------------------ register
+def cmd_register(a) -> None:
+    P = ws_paths(a.workspace)
+    plan = json.loads((P["m"] / "CANDIDATE_PLAN.json").read_text(encoding="utf-8"))
+    cp = json.loads((P["m"] / "DOWNLOAD_CHECKPOINT.json").read_text(encoding="utf-8")) \
+        if (P["m"] / "DOWNLOAD_CHECKPOINT.json").exists() else {}
+    assets, receipt, restricted = [], [], []
+    for g in plan:
+        r = cp.get(g["asset_id"])
+        status = r["status"] if r else ("NOT_DOWNLOADED_" + g["classification"] if not g["download_eligible"] else "PENDING")
+        h = g["hints"]
+        rec = {
+            "asset_id": g["asset_id"], "manufacturer": h.get("manufacturer") or core.make_from_text(g["filename_hint"]),
+            "manufacturer_source": "claimed" if h.get("manufacturer") else "filename_token",
+            "model": h.get("model"), "family": h.get("model"), "generation": h.get("generation"),
+            "market": h.get("market"), "model_year": h.get("model_year"), "trim": h.get("trim"),
+            "trim_applicability": h.get("trim"), "view": core.normalize_view(h.get("view")) or core.normalize_view(g["filename_hint"]),
+            "view_source": "claimed" if core.normalize_view(h.get("view")) else ("filename_token" if core.normalize_view(g["filename_hint"]) else None),
+            "colour": h.get("colour"), "creator": h.get("creator"), "license_claimed": h.get("license"),
+            "rights_status": "UNVERIFIED_PRIVATE_REVIEW_ONLY", "identity_claim_sources": g["hint_sources"],
+            "source_url": g.get("resolved_from_commons_page") or g["candidate_urls"][0], "download_url": g["download_url"],
+            "candidate_urls": g["candidate_urls"], "classification": g["classification"], "scope": g["scope"],
+            "submissions": g["submissions"], "pilot_slot": g["pilot_slot"], "pilot_reason": g["pilot_reason"],
+            "status": status, "reason": (r or {}).get("reason"), "retrieved_on": (r or {}).get("retrieved_utc"),
+            "original_sha256": (r or {}).get("sha256"), "sha256": (r or {}).get("sha256"), "derivative_sha256": None,
+            "native_width_px": (r or {}).get("width"), "native_height_px": (r or {}).get("height"),
+            "width": (r or {}).get("width"), "height": (r or {}).get("height"), "bytes": (r or {}).get("bytes"),
+            "mime": (r or {}).get("mime"), "local_path": (r or {}).get("local_path"), "http_status": (r or {}).get("http_status"),
+            "attempts": (r or {}).get("attempts"), "calibration": None, "owner_decision": None,
+            "evidence_grade": "OBSERVED" if r and r["status"] == "DOWNLOADED" else "CLAIMED_ONLY",
+        }
+        if rec["status"] == "DOWNLOADED" and max(rec["width"], rec["height"]) < core.THUMBNAIL_MAX_EDGE:
+            rec["classification"] = "THUMBNAIL"
+        if rec["status"] == "RESTRICTED":
+            restricted.append({"asset_id": rec["asset_id"], "url": rec["download_url"], "reason": rec["reason"], "scope": rec["scope"]})
+        if r:
+            receipt.append({k: r.get(k) for k in ("key", "url", "status", "reason", "http_status", "attempts", "sha256",
+                                                    "bytes", "mime", "width", "height", "retrieved_utc", "local_path")})
+        assets.append(rec)
+
+    ok = [x for x in assets if x["status"] == "DOWNLOADED"]
+    # exact duplicates by sha256
+    by_sha = defaultdict(list)
+    for x in ok:
+        by_sha[x["sha256"]].append(x["asset_id"])
+    exact = [{"sha256": s, "assets": ids} for s, ids in by_sha.items() if len(ids) > 1]
+    for grp in exact:
+        for aid in grp["assets"][1:]:
+            nxt = next(x for x in ok if x["asset_id"] == aid)
+            nxt["duplicate_of"] = grp["assets"][0]
+            nxt["classification"] = "DUPLICATE_CANDIDATE"
+    # near duplicates by dHash
+    for x in ok:
+        x["dhash"] = core.dhash(x["local_path"]) if core.PIL_AVAILABLE else None
+        x["near_duplicates"] = []
+    near = []
+    for i, x in enumerate(ok):
+        for y in ok[i + 1:]:
+            if x["dhash"] and y["dhash"] and x["sha256"] != y["sha256"]:
+                dist = core.hamming(x["dhash"], y["dhash"])
+                if dist <= NEAR_DUP_BITS:
+                    near.append({"a": x["asset_id"], "b": y["asset_id"], "hamming": dist})
+                    x["near_duplicates"].append(y["asset_id"])
+                    y["near_duplicates"].append(x["asset_id"])
+    dup_reg = {"method": {"exact": "sha256 of original bytes",
+                          "near": f"dHash 64-bit, hamming <= {NEAR_DUP_BITS}" if core.PIL_AVAILABLE else "UNAVAILABLE (Pillow missing)"},
+               "exact_duplicates": exact, "near_duplicates": near, "policy": "no file deleted; owner decides"}
+
+    # pilot slot coverage (candidate only; never approval)
+    pilot_views = {k: {v: [] for v in core.VIEWS} for k in core.PILOT}
+    for x in ok:
+        if x["pilot_slot"] and x["view"] in core.VIEWS:
+            pilot_views[x["pilot_slot"]][x["view"]].append(x["asset_id"])
+    missing = {core.PILOT[k]["label"]: [v for v, ids in vs.items() if not ids] for k, vs in pilot_views.items()}
+    filled = sum(1 for vs in pilot_views.values() for ids in vs.values() if ids)
+    family_near = defaultdict(list)
+    for x in assets:
+        if x["pilot_reason"] and x["pilot_reason"] != "NOT_PILOT_FAMILY":
+            family_near[x["pilot_reason"].split(":")[0]].append(
+                {"asset_id": x["asset_id"], "reason": x["pilot_reason"], "status": x["status"], "view": x["view"]})
+    miss_reg = {"pilot_total_slots": 40, "pilot_candidate_filled": filled, "slots": pilot_views, "missing": missing,
+                "family_candidates_rejected_for_identity": family_near,
+                "note": "A filled slot means an identity-evidenced candidate exists; nothing is approved."}
+
+    # gallery
+    review = [x for x in ok]
+    for x in review:
+        x["local_href"] = Path(os.path.relpath(x["local_path"], P["ws"])).as_posix()
+    (P["ws"] / "Review_Gallery.html").write_text(
+        build_gallery([{k: v for k, v in x.items() if k != "owner_decision"} for x in review], missing, filled, 40),
+        encoding="utf-8")
+    queue = [{"asset_id": x["asset_id"], "sha256": x["sha256"], "local_path": x["local_path"], "pilot_slot": x["pilot_slot"],
+              "view": x["view"], "classification": x["classification"], "decision": None} for x in review]
+    quarantined = [x for x in assets if x["status"] == "QUARANTINED"]
+
+    dump(P["m"] / "PHOTO_ASSET_MANIFEST.json", {"generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                                 "privacy": "PRIVATE INTERNAL - contains LOCAL_ONLY derived URLs; never commit",
+                                                 "assets": assets})
+    dump(P["m"] / "DOWNLOAD_RECEIPT.json", {"items": receipt, "restricted": restricted})
+    dump(P["m"] / "DUPLICATE_REGISTER.json", dup_reg)
+    dump(P["m"] / "OWNER_REVIEW_QUEUE.json", {"pre_approved": 0, "queue": queue})
+    dump(P["m"] / "MISSING_VIEWS_REGISTER.json", miss_reg)
+    dump(P["miss"] / "MISSING_VIEWS_REGISTER.json", miss_reg)
+    stats = {
+        "candidate_targets": len(assets), "candidate_urls": sum(len(x["candidate_urls"]) for x in assets),
+        "attempted": len(receipt), "downloaded": len(ok), "quarantined": len(quarantined), "restricted": len(restricted),
+        "broken": sum(x["status"] == "BROKEN" for x in assets),
+        "not_downloaded_gallery_pages": sum(x["status"].startswith("NOT_DOWNLOADED") for x in assets),
+        "exact_duplicate_groups": len(exact), "exact_duplicate_files": sum(len(g["assets"]) - 1 for g in exact),
+        "near_duplicate_pairs": len(near), "unique_photos": len(by_sha),
+        "bytes_originals": sum(x["bytes"] for x in ok), "pilot_filled": filled,
+        "families": sorted({f"{x['manufacturer']} | {x['model']}" for x in ok}),
+        "views": dict(sorted(defaultdict(int, {v: sum(1 for x in ok if x["view"] == v) for v in list(core.VIEWS) + [None]}).items(), key=str)),
+        "classes": {c: sum(1 for x in assets if x["classification"] == c) for c in core.CLASSES},
+    }
+    dump(P["m"] / "RUN_STATS.json", stats)
+    print(json.dumps({k: v for k, v in stats.items() if k != "families"}, indent=1, default=str))
+
+
+def sanitize(manifest: dict, stats: dict, subs: list[dict]) -> dict:
+    """Repository-safe summary: PUBLIC-scope entries in full, LOCAL_ONLY only as aggregate counts."""
+    pub_keys = ("asset_id", "classification", "status", "reason", "sha256", "native_width_px", "native_height_px",
+                "bytes", "mime", "view", "view_source", "manufacturer", "model", "trim", "pilot_slot", "pilot_reason",
+                "source_url", "download_url", "submissions")
+    pub = [{k: x.get(k) for k in pub_keys} for x in manifest["assets"] if x["scope"] == "PUBLIC"]
+    local = [x for x in manifest["assets"] if x["scope"] != "PUBLIC"]
+    by = defaultdict(int)
+    for x in local:
+        by[x["status"]] += 1
+    return {
+        "operation": "DARKROOM", "issue": 296, "privacy": "sanitized: no LOCAL_ONLY-derived URLs, ids or filenames",
+        "submissions": [{k: s.get(k) for k in ("issue", "label", "sha256_verified", "title")} for s in subs],
+        "totals": {k: stats[k] for k in ("candidate_targets", "attempted", "downloaded", "quarantined", "restricted",
+                                         "broken", "exact_duplicate_files", "near_duplicate_pairs", "unique_photos",
+                                         "pilot_filled")},
+        "local_only_status_counts": dict(by), "public_assets": pub,
+    }
+
+
+def cmd_sanitize(a) -> None:
+    P = ws_paths(a.workspace)
+    man = json.loads((P["m"] / "PHOTO_ASSET_MANIFEST.json").read_text(encoding="utf-8"))
+    stats = json.loads((P["m"] / "RUN_STATS.json").read_text(encoding="utf-8"))
+    subs = json.loads((P["m"] / "SUBMISSIONS.json").read_text(encoding="utf-8"))
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    dump(a.out, sanitize(man, stats, subs))
+    print("wrote", a.out)
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--workspace", type=Path, default=DEFAULT_WS)
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    i = sp.add_parser("intake")
+    i.add_argument("--nexus", type=Path, required=True)
+    i.add_argument("--issues", default="256-266")
+    sp.add_parser("plan")
+    d = sp.add_parser("download")
+    d.add_argument("--limit", type=int, default=0)
+    d.add_argument("--delay", type=float, default=1.5)
+    d.add_argument("--workers", type=int, default=4)
+    d.add_argument("--pilot-first", action="store_true", help="plan order already puts pilot matches first")
+    sp.add_parser("register")
+    z = sp.add_parser("sanitize")
+    z.add_argument("--out", type=Path, required=True)
+    a = ap.parse_args(argv)
+    {"intake": cmd_intake, "plan": cmd_plan, "download": cmd_download, "register": cmd_register,
+     "sanitize": cmd_sanitize}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()
