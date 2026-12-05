@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "ledger_id": "FIRST100-IGNITION-20261205",
+  "status": "RESEARCH_ONLY",
+  "baseline_head": "e4447f3de98ba43d3fe40074d1ed34bae2e687dd",
+  "engine_version": "0.5.0",
+  "draft_tax_pack": "1.2.0-draft",
+  "production_eligible": false,
+  "added_family_count": 0,
+  "added_verified_configuration_count": 0,
+  "added_tco_ready_configuration_count": 0,
+  "related_work": {
+    "carautopsy": [
+      267,
+      274,
+      279,
+      280,
+      282
+    ]
+  },
+  "source_benchmark": {
+    "license_use": "Owner-authorized public research; historical scope",
+    "nexus_pr": 207,
+    "nexus_head": "cb0a09ef5ba6e02d697c0960cd3a6f82716fe67f",
+    "z10_payload_sha256": "03fafb57e9386e5320953d52eb2a7303c4a80dbd3a80c33a341288923ddad82d",
+    "source_pdf": "https://www.oeamtc.at/TCO+Berechnung.pdf/86.399.418",
+    "source_pdf_sha256": "2ca18487679505b7c2f81f6d43799b43fc6a04f2b060249970bedc83d1efdbf9",
+    "limits": [
+      "The original eight comparison rows were checked by column in the publisher PDF.",
+      "The source combines insurance and motor tax; do not split or add tax a second time.",
+      "Workshop and tyre estimates are source inputs; no independent forecast was calculated."
+    ]
+  },
+  "comparisons": [
+    {
+      "benchmark_id": "OEAMTC-2026-03-ROW-01",
+      "configuration_label": "BMW X1 sDrive20i 48V Aut.",
+      "source_table_column": 1,
+      "disposition": "SOURCE_BENCHMARK",
+      "published": {
+        "energy_eur": "6416.25",
+        "total_eur": "46322.21",
+        "monthly_eur": "772.04"
+      },
+      "engine": {
+        "energy_eur": "6416.25",
+        "total_eur": "46322.21",
+        "monthly_eur": "772.04"
+      },
+      "published_costs_carried_forward": {
+        "versicherung_inkl_motorsteuer_5yr_eur": "6142.90",
+        "reparatur_service_5yr_eur": "2322.78",
+        "reifen_5yr_eur": "749.00"
+      },
+      "independent_statutory_reconstruction": "CONTRACT_GAP"
+    },
+    {
+      "benchmark_id": "OEAMTC-2026-03-ROW-02",
+      "configuration_label": "BMW iX1 eDrive20 66,5 kWh",
+      "source_table_column": 2,
+      "disposition": "SOURCE_BENCHMARK",
+      "published": {
+        "energy_eur": "3557.25",
+        "total_eur": "41253.12",
+        "monthly_eur": "687.55"
+      },
+      "engine": {
+        "energy_eur": "3557.25",
+        "total_eur": "41253.12",
+        "monthly_eur": "687.55"
+      },
+      "published_costs_carried_forward": {
+        "versicherung_inkl_motorsteuer_5yr_eur": "3229.95",
+        "reparatur_service_5yr_eur": "1872.33",
+        "reifen_5yr_eur": "1198.84"
+      },
+      "independent_statutory_reconstruction": "CONTRACT_GAP"
+    },
+    {
+      "benchmark_id": "OEAMTC-2026-03-ROW-03",
+      "configuration_label": "Hyundai Kona 1,0 T-GDi 2WD Smart Line",
+      "source_table_column": 3,
+      "disposition": "SOURCE_BENCHMARK",
+      "published": {
+        "energy_eur": "6307.50",
+        "total_eur": "28716.06",
+        "monthly_eur": "478.60"
+      },
+      "engine": {
+        "energy_eur": "6307.50",
+        "total_eur": "28716.06",
+        "monthly_eur": "478.60"
+      },
+      "published_costs_carried_forward": {
+        "versicherung_inkl_motorsteuer_5yr_eur": "4022.90",
+        "reparatur_service_5yr_eur": "2098.41",
+        "reifen_5yr_eur": "714.16"
+      },
+      "independent_statutory_reconstruction": "CONTRACT_GAP"
+    },
+    {
+      "benchmark_id": "OEAMTC-2026-03-ROW-04",
+      "configuration_label": "Hyundai Kona Elektro 48,6 kWh Smart Line",
+      "source_table_column": 4,
+      "disposition": "SOURCE_BENCHMARK",
+      "published": {
+        "energy_eur": "3350.70",
+        "total_eur": "28672.75",
+        "monthly_eur": "477.88"
+      },
+      "engine": {
+        "energy_eur": "3350.70",
+        "total_eur": "28672.75",
+        "monthly_eur": "477.88"
+      },
+      "published_costs_carried_forward": {
+        "versicherung_inkl_motorsteuer_5yr_eur": "2194.30",
+        "reparatur_service_5yr_eur": "1480.84",
+        "reifen_5yr_eur": "827.32"
+      },
+      "independent_statutory_reconstruction": "CONTRACT_GAP"
+    },
+    {
+      "benchmark_id": "OEAMTC-2026-03-ROW-05",
+      "configuration_label": "Peugeot 208 Hybrid 110 e-DCS6 Allure",
+      "source_table_column": 5,
+      "disposition": "SOURCE_BENCHMARK",
+      "published": {
+        "energy_eur": "4893.75",
+        "total_eur": "27300.11",
+        "monthly_eur": "455.00"
+      },
+      "engine": {
+        "energy_eur": "4893.75",
+        "total_eur": "27300.11",
+        "monthly_eur": "455.00"
+      },
+      "published_costs_carried_forward": {
+        "versicherung_inkl_motorsteuer_5yr_eur": "2454.20",
+        "reparatur_service_5yr_eur": "1848.13",
+        "reifen_5yr_eur": "664.32"
+      },
+      "independent_statutory_reconstruction": "CONTRACT_GAP"
+    },
+    {
+      "benchmark_id": "OEAMTC-2026-03-ROW-06",
+      "configuration_label": "Peugeot e-208 136PS 50kWh Allure",
+      "source_table_column": 6,
+      "disposition": "SOURCE_BENCHMARK",
+      "published": {
+        "energy_eur": "3534.30",
+        "total_eur": "32663.08",
+        "monthly_eur": "544.38"
+      },
+      "engine": {
+        "energy_eur": "3534.30",
+        "total_eur": "32663.08",
+        "monthly_eur": "544.38"
+      },
+      "published_costs_carried_forward": {
+        "versicherung_inkl_motorsteuer_5yr_eur": "1913.45",
+        "reparatur_service_5yr_eur": "1121.81",
+        "reifen_5yr_eur": "664.32"
+      },
+      "independent_statutory_reconstruction": "CONTRACT_GAP"
+    },
+    {
+      "benchmark_id": "OEAMTC-2026-03-ROW-07",
+      "configuration_label": "VW Golf VIII Life 1,5 TSI ACT",
+      "source_table_column": 7,
+      "disposition": "SOURCE_BENCHMARK",
+      "published": {
+        "energy_eur": "5872.50",
+        "total_eur": "31528.40",
+        "monthly_eur": "525.47"
+      },
+      "engine": {
+        "energy_eur": "5872.50",
+        "total_eur": "31528.40",
+        "monthly_eur": "525.47"
+      },
+      "published_costs_carried_forward": {
+        "versicherung_inkl_motorsteuer_5yr_eur": "5062.90",
+        "reparatur_service_5yr_eur": "1737.47",
+        "reifen_5yr_eur": "472.16"
+      },
+      "independent_statutory_reconstruction": "CONTRACT_GAP"
+    },
+    {
+      "benchmark_id": "OEAMTC-2026-03-ROW-08",
+      "configuration_label": "VW ID.3 Pure 52kWh",
+      "source_table_column": 8,
+      "disposition": "SOURCE_BENCHMARK",
+      "published": {
+        "energy_eur": "3511.35",
+        "total_eur": "32066.07",
+        "monthly_eur": "534.43"
+      },
+      "engine": {
+        "energy_eur": "3511.35",
+        "total_eur": "32066.07",
+        "monthly_eur": "534.43"
+      },
+      "published_costs_carried_forward": {
+        "versicherung_inkl_motorsteuer_5yr_eur": "2856.75",
+        "reparatur_service_5yr_eur": "1209.22",
+        "reifen_5yr_eur": "800.92"
+      },
+      "independent_statutory_reconstruction": "CONTRACT_GAP"
+    }
+  ],
+  "conditional_trials": [
+    {
+      "configuration_label": "Elroq 50",
+      "source_fixture": "Z10-D-ELROQ50-001",
+      "source_url": "https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743",
+      "disposition": "CONDITIONAL_SCENARIO",
+      "verified_tco_status": "BLOCKED_FOR_VERIFIED_TCO",
+      "monthly": {
+        "calculated_eur": "568.61",
+        "published_eur": "568.61",
+        "difference_eur": "0.00"
+      },
+      "five_year_calculated_eur": "34116.60",
+      "assumptions": {
+        "years": 5,
+        "annual_km": 15000,
+        "acquisition_eur": "43980.00",
+        "resale_eur_derived_from_published_depreciation": "20055.00",
+        "published_component_costs_eur_monthly": {
+          "werkstatt": "36.33",
+          "versicherung": "27.70",
+          "steuer": "31.75",
+          "strom": "65.18",
+          "vignette": "8.90"
+        },
+        "reported_running_total_eur_monthly": "169.86"
+      },
+      "verified_evidence_gaps": [
+        "Exact Austrian registration-grade 30-minute power and statutory/permissible mass",
+        "Accepted configuration-bound evidence and independently accepted numerical provenance"
+      ],
+      "evidence_only_engine_refusal": "Cannot calculate Austrian tax: missing dimensions.max_permissible_mass_kg"
+    },
+    {
+      "configuration_label": "Elroq 85",
+      "source_fixture": "Z10-D-ELROQ50-001",
+      "source_url": "https://www.oeamtc.at/tests/autotest/skoda-elroq-85-im-test-daten-kosten-87962743",
+      "disposition": "CONDITIONAL_SCENARIO",
+      "verified_tco_status": "BLOCKED_FOR_VERIFIED_TCO",
+      "monthly": {
+        "calculated_eur": "666.21",
+        "published_eur": "666.22",
+        "difference_eur": "-0.01"
+      },
+      "five_year_calculated_eur": "39972.60",
+      "assumptions": {
+        "years": 5,
+        "annual_km": 15000,
+        "acquisition_eur": "53850.00",
+        "resale_eur_derived_from_published_depreciation": "24776.40",
+        "published_component_costs_eur_monthly": {
+          "werkstatt": "37.38",
+          "versicherung": "29.91",
+          "steuer": "42.35",
+          "strom": "63.11",
+          "vignette": "8.90"
+        },
+        "reported_running_total_eur_monthly": "181.66"
+      },
+      "verified_evidence_gaps": [
+        "Exact Austrian registration-grade 30-minute power and statutory/permissible mass",
+        "Accepted configuration-bound evidence and independently accepted numerical provenance"
+      ],
+      "evidence_only_engine_refusal": "Cannot calculate Austrian tax: missing dimensions.max_permissible_mass_kg"
+    },
+    {
+      "configuration_label": "EV3 (58,3 kWh) Air",
+      "source_fixture": "Z10-D-EV3-81-001",
+      "source_url": "https://www.oeamtc.at/tests/autotest/kia-ev3-58-3-kwh-earth-im-test-daten-und-kosten-87962941",
+      "disposition": "CONDITIONAL_SCENARIO",
+      "verified_tco_status": "BLOCKED_FOR_VERIFIED_TCO",
+      "monthly": {
+        "calculated_eur": "524.29",
+        "published_eur": "524.29",
+        "difference_eur": "0.00"
+      },
+      "five_year_calculated_eur": "31457.40",
+      "assumptions": {
+        "years": 5,
+        "annual_km": 15000,
+        "acquisition_eur": "37490",
+        "resale_eur_derived_from_published_depreciation": "15173.00",
+        "published_component_costs_eur_monthly": {
+          "werkstatt": "36.75",
+          "versicherung": "25.48",
+          "steuer": "19.75",
+          "strom": "61.46",
+          "vignette": "8.90"
+        },
+        "reported_running_total_eur_monthly": "152.34"
+      },
+      "verified_evidence_gaps": [
+        "Exact Austrian registration-grade 30-minute power and statutory/permissible mass",
+        "Accepted configuration-bound evidence and independently accepted numerical provenance"
+      ],
+      "evidence_only_engine_refusal": "Cannot calculate Austrian tax: missing dimensions.max_permissible_mass_kg"
+    },
+    {
+      "configuration_label": "Model Y Standard",
+      "source_fixture": "Z10-D-MODELY-PREM-001",
+      "source_url": "https://www.oeamtc.at/tests/autotest/tesla-model-y-maximum-range-im-test-daten-und-kosten-87962977",
+      "disposition": "CONDITIONAL_SCENARIO",
+      "verified_tco_status": "BLOCKED_FOR_VERIFIED_TCO",
+      "monthly": {
+        "calculated_eur": "567.33",
+        "published_eur": "567.33",
+        "difference_eur": "0.00"
+      },
+      "five_year_calculated_eur": "34039.80",
+      "assumptions": {
+        "years": 5,
+        "annual_km": 15000,
+        "acquisition_eur": "40990",
+        "resale_eur_derived_from_published_depreciation": "17968.00",
+        "published_component_costs_eur_monthly": {
+          "werkstatt": "47.58",
+          "versicherung": "26.63",
+          "steuer": "46.48",
+          "strom": "54.04",
+          "vignette": "8.90"
+        },
+        "reported_running_total_eur_monthly": "183.63"
+      },
+      "verified_evidence_gaps": [
+        "Exact Austrian registration-grade 30-minute power and statutory/permissible mass",
+        "Accepted configuration-bound evidence and independently accepted numerical provenance"
+      ],
+      "evidence_only_engine_refusal": "Cannot calculate Austrian tax: missing dimensions.max_permissible_mass_kg"
+    }
+  ],
+  "baseline_validation": {
+    "python_tests_passed": 1329,
+    "python_tests_skipped": 14,
+    "catalogue_records_validated": 120,
+    "strict_tco_readiness_blocked": 120,
+    "manual_estimator_tests_passed": 10,
+    "loopback_browser_checks_passed": 7,
+    "loopback_server_closed": true
+  },
+  "intake_inventory_summary": {
+    "nexus_index_through": 228,
+    "intake_receipts": 181,
+    "separate_research_prs": 1,
+    "current_status_counts": {
+      "RECEIVED": 57,
+      "DIGEST_VERIFIED": 51,
+      "DUPLICATE": 1,
+      "RETRACTED": 1,
+      "LOCAL_ONLY_HELD": 34,
+      "PARSED": 35,
+      "SOURCE_VERIFIED": 0,
+      "NORMALIZED": 1,
+      "INTEGRATED": 0,
+      "TCO_READY": 0,
+      "BLOCKED": 2
+    }
+  },
+  "local_receipt_sha256": {
+    "IGNITION_EXECUTION_REPORT.md": "917a4a895edaf67713df5b16d7df804fcf646fafbd524a8de27d2d49858e2766",
+    "IGNITION_BENCHMARK_RESULTS.json": "a45a4aceba2b8aef665fd4aef2f7edb3021884a97273a2bf92eb84dddbf7628d",
+    "IGNITION_TCO_READINESS.json": "fbe6f99e8615f6ab52d1e504d3cd2ac8f6f2a793592c0aaddb2faf600934d65e",
+    "IGNITION_INPUT_PROCESSING_LEDGER.json": "abcb7462a9b86da1ed53ac5c3b6e5f96e540154614517cd7980bccb9b5f5db76",
+    "IGNITION_UI_SMOKE_TEST.md": "fd7d488d3590cf2c1aaad7e28b06290f5cf12295e131bde48f0e9f186a3f3aca"
+  }
+}
