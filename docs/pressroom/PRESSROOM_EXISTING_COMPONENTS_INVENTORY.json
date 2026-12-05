@@ -1,0 +1,409 @@
+{
+  "schema": "pressroom-inventory/1",
+  "generated": "2026-12-05",
+  "open_prs": [
+    {
+      "draft": true,
+      "files": [
+        ".gitattributes",
+        "data/research/captures/b013/a3-sportback.pdf",
+        "data/research/captures/b013/a5-avant.pdf",
+        "data/research/captures/b013/a6-avant.pdf",
+        "data/research/captures/b013/e-tron-gt.pdf",
+        "data/research/captures/b013/q3.pdf",
+        "data/research/captures/b013/q4-e-tron.pdf",
+        "data/research/captures/b013/q5.pdf",
+        "data/research/captures/b013/q6-e-tron.pdf",
+        "data/research/captures/b013/q7.pdf",
+        "data/research/motor_atlas_mistral_b013_20261204.json",
+        "data/research/motor_atlas_mistral_b013_a11_mapping_v1.json",
+        "data/research/motor_atlas_mistral_b013_a11_mapping_v2.json",
+        "data/research/motor_atlas_mistral_b013_collision_report.json",
+        "data/research/motor_atlas_mistral_b013_review_corrections_20261204.json",
+        "data/research/motor_atlas_mistral_b013_source_captures_20261204.json"
+      ],
+      "head_branch": "vibe/motor-atlas-mistral-b013-d294a4",
+      "head_sha": "677e5e7bb2a78a73d807ad598d940a2c3eb2876e",
+      "number": 258,
+      "title": "MOTOR-ATLAS-MISTRAL-B013",
+      "lane": "Mistral Vibe lane (MOTOR-ATLAS)",
+      "summary": "Audi AT price-list research capture: 39 UNVERIFIED/RESEARCH_ONLY records, collision report, A11 mapping. Data only; no engine or report code.",
+      "test_status": "GitHub check rollup at head: validate:SUCCESS",
+      "review_status": "in review/merge queue; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "country-packs/AT/taxes.yaml",
+        "docs/research/first100_bev_pilot_test_plan_20261204.md",
+        "docs/research/first_drive_statutory_regression.md",
+        "engine/countries/_statutory.py",
+        "engine/countries/at.py",
+        "engine/countries/base.py",
+        "engine/tco/calculator.py",
+        "engine/tyres.py",
+        "scripts/tco_engine.py",
+        "tco-contract.json",
+        "tests/test_first_drive_statutory.py"
+      ],
+      "head_branch": "vibe/first100-bev-pilot-20261204",
+      "head_sha": "e6c3bf90db0c5818509cd93c3e7d7f33dfbb7477",
+      "number": 267,
+      "title": "FIRST100: BEV pilot TCO test plan — Model Y / Elroq / EV3 (statutory vs scenario, fail-closed)",
+      "lane": "Codex/Vibe lane (FIRST DRIVE)",
+      "summary": "FIRST100 BEV pilot TCO test plan (Model Y, Elroq, EV3) separating statutory truth from SCENARIO_BENCHMARK; branch also carries Codex engine commits (NoVA cutoffs, statutory helper, tyres) that were split into #272.",
+      "test_status": "GitHub check rollup at head: validate:FAILURE, validate:FAILURE, audit:SUCCESS, audit:SUCCESS, build:SUCCESS",
+      "review_status": "Codex lane; do not touch; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "docs/evidence/at-tax-pack/retained-2026-12-05/RETRIEVAL_LOG.json",
+        "docs/evidence/at-tax-pack/retained-2026-12-05/bmf-motorbezogene-versicherungsteuer.html",
+        "docs/evidence/at-tax-pack/retained-2026-12-05/bmf-nova-steuersatz.html",
+        "docs/evidence/at-tax-pack/retained-2026-12-05/econtrol-preismonitor.html",
+        "docs/evidence/at-tax-pack/retained-2026-12-05/econtrol-strom-gas-preise.html",
+        "docs/evidence/at-tax-pack/retained-2026-12-05/econtrol-tarifkalkulator.html",
+        "docs/evidence/at-tax-pack/retained-2026-12-05/econtrol-was-kostet-eine-kwh.html",
+        "docs/evidence/at-tax-pack/retained-2026-12-05/ris-kfg-57a.html",
+        "docs/evidence/at-tax-pack/retained-2026-12-05/statistik-energiepreise.html",
+        "docs/operations/AT_TAX_PACK_GAP_REGISTER_2026-12-05.json",
+        "docs/operations/AT_TAX_PACK_GAP_REGISTER_2026-12-05.md"
+      ],
+      "head_branch": "docs/at-tax-pack-gap-register",
+      "head_sha": "f0e371ac520df05e88f835ebe0688f001d9a9368",
+      "number": 269,
+      "title": "docs: AT tax-pack gap register (items blocking VERIFIED)",
+      "lane": "Claude lane",
+      "summary": "AT tax-pack gap register plus retained BMF/E-Control/RIS/Statistik evidence snapshots listing items that block VERIFIED for the AT pack.",
+      "test_status": "GitHub check rollup at head: audit:SUCCESS, audit:SUCCESS, validate:SUCCESS, validate:SUCCESS",
+      "review_status": "in review/merge queue; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "docs/operations/ROADMAP.md"
+      ],
+      "head_branch": "docs/roadmap-reconciliation-20261205",
+      "head_sha": "b00ee5d2ea63762b257146a1952444e060f40ed0",
+      "number": 271,
+      "title": "docs: reconcile ROADMAP.md with main at 4104d82 (2026-12-05)",
+      "lane": "Claude lane",
+      "summary": "ROADMAP.md reconciliation with main at 4104d82.",
+      "test_status": "GitHub check rollup at head: audit:SUCCESS, audit:SUCCESS, validate:SUCCESS, validate:SUCCESS",
+      "review_status": "in review/merge queue; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "country-packs/AT/taxes.yaml",
+        "docs/evidence/autobahn-gold/gold-readiness-matrix.json",
+        "docs/research/first_drive_statutory_regression.md",
+        "engine/countries/_statutory.py",
+        "engine/countries/at.py",
+        "engine/countries/base.py",
+        "engine/tco/calculator.py",
+        "engine/tyres.py",
+        "scripts/tco_engine.py",
+        "tco-contract.json",
+        "tests/test_first_drive_statutory.py",
+        "tests/test_gold_readiness_matrix.py"
+      ],
+      "head_branch": "feat/engine-0.5.1-nova-cutoffs",
+      "head_sha": "83926139c7c8aa79c2055290f843772931a4c9e9",
+      "number": 272,
+      "title": "feat(engine): bump TCO engine to 0.5.1 (split from #267)",
+      "lane": "Codex lane",
+      "summary": "Engine 0.5.1: NoVA cutoffs, _statutory helpers, AT adapter, tyres, tco_engine and tco-contract bump, gold readiness matrix, first-drive statutory tests.",
+      "test_status": "GitHub check rollup at head: audit:SUCCESS, audit:SUCCESS, validate:SUCCESS, validate:SUCCESS, build:SUCCESS",
+      "review_status": "Codex lane; do not touch; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "data/trials/pilot_set_20261205.json",
+        "docs/trials/TCO_TRIAL_20261205.json",
+        "docs/trials/TCO_TRIAL_20261205.md",
+        "scripts/tco_trial.py",
+        "tests/test_tco_trial.py"
+      ],
+      "head_branch": "feat/tco-trial-harness-20261205",
+      "head_sha": "b78cb8d7274eb331eb38afa84cd85b1c30cf53cd",
+      "number": 273,
+      "title": "feat(trial): first offline TCO engine trials on 6 pilot cars (research-unverified, not for publication)",
+      "lane": "Claude lane (TCO trial)",
+      "summary": "Offline trial harness scripts/tco_trial.py: hash-verified research citations to in-memory vehicles to calculate_tco per engine ref in a subprocess; writes docs/trials only; labels TRIAL/RESEARCH_UNVERIFIED/NOT_FOR_PUBLICATION.",
+      "test_status": "GitHub check rollup at head: audit:SUCCESS, audit:SUCCESS, validate:SUCCESS, validate:SUCCESS",
+      "review_status": "in review/merge queue; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "docs/research/grand-ledger.md",
+        "scripts/grand_ledger.py",
+        "tests/test_grand_ledger.py"
+      ],
+      "head_branch": "research/grand-ledger-274",
+      "head_sha": "bcc264ddf27f36a681f61bbcf48f701f507ce4f2",
+      "number": 275,
+      "title": "Add the European BEV Grand Ledger research projection",
+      "lane": "research lane (GRAND LEDGER issue #274)",
+      "summary": "Research-only European BEV Grand Ledger projection script and tests (family/config/market/edition keys, held/quarantined identities).",
+      "test_status": "GitHub check rollup at head: audit:SUCCESS, audit:SUCCESS, validate:SUCCESS, validate:SUCCESS",
+      "review_status": "no review decision; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "data/research/first100/first100_family_ledger_20261205_v2.json",
+        "data/research/first100/first100_family_ledger_20261205_v2.md",
+        "data/research/first100/trial_input_candidates_20261205.json"
+      ],
+      "head_branch": "docs/first100-digest-intake-195-206",
+      "head_sha": "2bc5cf203786313c62c1618a2621ae942d7e6869",
+      "number": 276,
+      "title": "first100: digest nexus intake #195-#206 (ledger v2 + TCO trial input candidates)",
+      "lane": "Mistral Vibe lane (FIRST100)",
+      "summary": "FIRST100 family ledger v2 and TCO trial input candidates (data only).",
+      "test_status": "GitHub check rollup at head: audit:SUCCESS, validate:SUCCESS, validate:SUCCESS",
+      "review_status": "in review/merge queue; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "data/research/first100/first100_family_ledger_20261205_v3.json",
+        "data/research/first100/first100_family_ledger_20261205_v3.md"
+      ],
+      "head_branch": "docs/first100-g18-ranking-source",
+      "head_sha": "c6b283e6cae4db2a31f779ed0d40e4eb6b531683",
+      "number": 277,
+      "title": "first100: G18 ranking-source registration (nexus #208, held LOCAL_ONLY) — ledger v3",
+      "lane": "Mistral Vibe lane (FIRST100)",
+      "summary": "G18 ranking-source registration, ledger v3 (data only).",
+      "test_status": "GitHub check rollup at head: audit:SUCCESS, validate:SUCCESS, validate:SUCCESS",
+      "review_status": "in review/merge queue; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "data/research/first100/first100_family_ledger_20261205_v3.json",
+        "data/research/first100/intake_backlog_triage_20261205.json",
+        "data/research/first100/intake_backlog_triage_20261205.md"
+      ],
+      "head_branch": "docs/first100-intake-triage-16-134",
+      "head_sha": "8ce7624009f0ec245fe274c050131881cbe9f2f6",
+      "number": 278,
+      "title": "first100: intake backlog triage nexus #16-#134 (105 rows) + 2 digests into ledger v3",
+      "lane": "Mistral Vibe lane (FIRST100)",
+      "summary": "Intake backlog triage #16-#134 into ledger v3 (data only).",
+      "test_status": "GitHub check rollup at head: audit:SUCCESS, validate:SUCCESS, validate:SUCCESS",
+      "review_status": "in review/merge queue; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "data/research/first100/intake_digest_209_219_20261205.json",
+        "data/research/first100/intake_digest_209_219_20261205.md"
+      ],
+      "head_branch": "docs/first100-intake-digest-209-219",
+      "head_sha": "8bce45239c462b0bb6917166ac1f085f2f04eb39",
+      "number": 279,
+      "title": "first100: standalone intake digest nexus #209-#219 (fold-in section + TCO addendum)",
+      "lane": "Mistral Vibe lane (FIRST100)",
+      "summary": "Intake digest #209-#219 with TCO addendum (data only); HOLD per #282/#280.",
+      "test_status": "GitHub check rollup at head: audit:SUCCESS, validate:SUCCESS, validate:SUCCESS",
+      "review_status": "in review/merge queue; on hold; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        ".github/workflows/tco-engine.yml",
+        "data/research/NORDIC_RECONCILIATION_LEDGER.json",
+        "data/research/RETRACTED_EVIDENCE_MANIFEST.json",
+        "docs/research/DOWNSTREAM_IMPACT_REPORT.md",
+        "docs/research/GRAND_LEDGER_INTEGRITY_INCIDENT.md",
+        "engine/field_provenance.py",
+        "scripts/autonomous_pipeline.py",
+        "scripts/eu_coverage_manifest.py",
+        "scripts/publish_tco.py",
+        "scripts/tco_adapter.py",
+        "scripts/tco_engine.py",
+        "scripts/validate_catalog.py",
+        "scripts/validate_tco_readiness.py",
+        "tests/test_field_provenance_acceptance.py"
+      ],
+      "head_branch": "fix/grand-ledger-integrity-224",
+      "head_sha": "8d17c7903c23d0aeac72ceecb48670d0ac812d90",
+      "number": 280,
+      "title": "Quarantine retracted S024 evidence and gate verified numerical claims",
+      "lane": "integrity lane (GRAND LEDGER containment)",
+      "summary": "P0: quarantines retracted S024 evidence (RETRACTED_EVIDENCE_MANIFEST.json); adds engine/field_provenance.py field-level independent-acceptance gate wired into validate_catalog, tco_adapter, tco_engine, publish_tco, validate_tco_readiness, eu_coverage_manifest and autonomous_pipeline; 8 regressions.",
+      "test_status": "GitHub check rollup at head: audit:SUCCESS, validate:SUCCESS, validate:SUCCESS",
+      "review_status": "awaiting Kilo exact-head P0 audit; owner-only merge; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "data/research/first100/ignition_execution_receipt_20261205.json",
+        "docs/operations/IGNITION_EXECUTION_REPORT_CONTRACT.md"
+      ],
+      "head_branch": "docs/ignition-execution-report-contract",
+      "head_sha": "88adafc2595e2a6a29a570c08f1da1eefd09dbf7",
+      "number": 282,
+      "title": "IGNITION — execution and evidence reporting contract",
+      "lane": "owner design (IGNITION)",
+      "summary": "Docs+data: execution/report contract (case ID, mode SYNTHETIC/SOURCE_BENCHMARK/CONDITIONAL/VERIFIED, input hashes, expected/actual cents, verdict PASS/FAIL/BLOCKED/NOT_RUN, cost/km null at zero distance) and an execution receipt: 8 OeAMTC benchmark rows reconciled to the cent, 4 conditional trials BLOCKED_FOR_VERIFIED_TCO. No code.",
+      "test_status": "GitHub check rollup at head: audit:, audit:, validate:, validate:",
+      "review_status": "Kilo audit and OpenCode Go second opinion requested; reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "docs/product/SHOWROOM_WEB_EXPERIENCE.md"
+      ],
+      "head_branch": "docs/professional-web-experience",
+      "head_sha": "038faf311c8b5195a00879ecf5051566fdfb9818",
+      "number": 283,
+      "title": "SHOWROOM — customer-facing analysis interface",
+      "lane": "owner design (SHOWROOM)",
+      "summary": "Docs only: customer web journey (private/business/fleet, postcode-level location, charging/tariff/solar and finance inputs), dashboard (cash flow vs economic cost, cost/km, break-even, seasonal, sensitivity, fleet view), report workflow (free synthetic preview, no payments), lanes (OpenCode UI, Codex engine), test list. No code.",
+      "test_status": "GitHub check rollup at head: audit:SUCCESS, audit:SUCCESS, validate:SUCCESS, validate:SUCCESS",
+      "review_status": "no review yet (draft); reviewDecision="
+    },
+    {
+      "draft": true,
+      "files": [
+        "docs/product/TREASURY_FINANCE_REPORT_CONTRACT.md"
+      ],
+      "head_branch": "docs/finance-and-report-engine",
+      "head_sha": "b18bae3a9899dcfea0071be247f85d3ef0f1618a",
+      "number": 284,
+      "title": "TREASURY — finance, leasing and reproducible reports",
+      "lane": "owner design (TREASURY)",
+      "summary": "Docs only: financial offer schema; cash/loan/balloon/operating lease/finance lease/fleet cash-flow and economic-cost rules; business VAT and depreciation separation; professional report contract (canonical JSON first, HTML/PDF from same payload, renderer never recomputes); synthetic acceptance list. No code. PR comment: S028 audit found zero complete loan/lease offers, so synthetic fixtures only.",
+      "test_status": "GitHub check rollup at head: audit:, validate:, audit:SUCCESS, validate:SUCCESS",
+      "review_status": "no review yet (draft); reviewDecision="
+    }
+  ],
+  "not_prs": {
+    "274": "issue: OPERATION GRAND LEDGER",
+    "281": "issue: OPERATION ENERGY INTELLIGENCE (design brief, no PR)"
+  },
+  "other_open_prs_out_of_scope": [
+    "#196, #197 dependabot GitHub Actions bumps"
+  ],
+  "pressroom_coverage_by_existing_work": {
+    "PRESSROOM-A report-result schema": [
+      "#284 contract text (extend: implement)",
+      "#282 case/mode/verdict fields (reuse vocabulary)"
+    ],
+    "PRESSROOM-B calculation modes and evidence binding": [
+      "#282 mode vocabulary",
+      "#280 field-level acceptance gate (consume, never bypass)",
+      "engine/provenance.py on main"
+    ],
+    "PRESSROOM-C finance/leasing engine": [
+      "#284 design only; no code anywhere"
+    ],
+    "PRESSROOM-D energy/seasonal": [
+      "issue #281 design brief only; no PR, no code"
+    ],
+    "PRESSROOM-E charts": [
+      "none; #283 lists chart types only"
+    ],
+    "PRESSROOM-F renderers HTML/PDF/CSV/JSON": [
+      "#284 requirement only; no renderer code"
+    ],
+    "PRESSROOM-G website workflow": [
+      "#283 design only",
+      "apps/web /estimate on main (manual estimator)"
+    ],
+    "PRESSROOM-H synthetic samples and P01-P30 harness": [
+      "#273 trial-harness pattern",
+      "#282 benchmark receipt (8 rows to the cent)"
+    ]
+  },
+  "origin_main": {
+    "base_sha": "e4447f3de98ba43d3fe40074d1ed34bae2e687dd",
+    "apps_web": {
+      "stack": "Next.js ^16, React ^19.2, Tailwind ^4.1, Biome 2.6.7, TypeScript ^5.9 (apps/web/package.json)",
+      "routes": [
+        "/ : src/app/page.tsx + explorer.tsx (vehicle explorer over public/data/autopsies.json)",
+        "/estimate : client-only manual estimator, src/app/estimate/ownership.mjs, integer-cent arithmetic, nominal, nothing saved"
+      ],
+      "api_routes": [],
+      "components_dir": null,
+      "lib": [
+        "src/lib/inspections.ts"
+      ],
+      "chart_library": null,
+      "pdf_library": null,
+      "tests": [
+        "tests/ownership.test.mjs",
+        "tests/inspections.test.ts (node --test --experimental-strip-types)"
+      ],
+      "package_lock": false,
+      "node_modules_present": false,
+      "local_npm": "npm 12.2.2 and node v26.14.0 present; node_modules absent in main checkout and worktree; no lockfile; remote-setup.yml records the owner decision not to use local npm on the office PC. npm install not attempted. Offline install capability: UNKNOWN (npm cache state not inspected).",
+      "ci": ".github/workflows/web-build.yml runs npm install, typecheck, lint, build on the self-hosted runner; node --test files are not wired into CI"
+    },
+    "engine": {
+      "engine/tco/calculator.py": "legacy TCOEngine adapter delegating to scripts/tco_engine.calculate_tco; stamps engine_version 0.5.0",
+      "engine/countries/": "base.py, at.py, de.py, _statutory.py adapters (AT, DE)",
+      "engine/valuation/depreciation.py": "depreciation model (169 lines)",
+      "engine/provenance.py": "STATUTORY / MARKET_ESTIMATE / UNSOURCED_DEFAULT / USER_ASSUMPTION; weakest() inheritance; packs cannot self-declare verified",
+      "engine/currency": "ABSENT on main",
+      "finance_module": "ABSENT",
+      "energy_seasonal_module": "ABSENT (one annual energy figure from pack defaults)",
+      "money_representation": "scripts/tco_engine.py uses float euros with round(x, 2); web estimator uses integer cents"
+    },
+    "scripts": {
+      "tco_engine.py": "290 lines; calculate_tco, publication metadata, tax-pack publishable gate, cost_provenance, contains_unsourced",
+      "tco_publication.py": "398 lines; canonical_bytes, stable_payload, attestation, assert_publication_gate (audit failures, path allowlist apps/web/public/data/autopsies.json, payload sha256)",
+      "publish_tco.py": "104 lines; publication entry point",
+      "validate_tco_readiness.py": "273 lines; per-variant readiness checks",
+      "tco_trial.py": "only on #273 branch, not on main"
+    },
+    "country_packs": {
+      "AT": "manifest status: draft",
+      "DE": "manifest status: draft (publication refused while draft)"
+    },
+    "tco_contract": {
+      "engine_version": "0.5.0",
+      "keys": [
+        "engine_version",
+        "max_artifact_age_days",
+        "max_future_skew_minutes"
+      ]
+    },
+    "python": {
+      "version": "3.14.10",
+      "requirements_txt": [
+        "pyyaml",
+        "jsonschema",
+        "requests",
+        "pdfplumber",
+        "apscheduler",
+        "beautifulsoup4",
+        "lxml"
+      ],
+      "render_libs_installed": {
+        "weasyprint": false,
+        "reportlab": false,
+        "fpdf": false,
+        "matplotlib": false,
+        "jinja2": false,
+        "playwright": false,
+        "pdfplumber (reader only)": true
+      }
+    },
+    "system_tools": {
+      "msedge_workstation": "present (headless --print-to-pdf capable)",
+      "runner_vm_browser": "UNKNOWN"
+    },
+    "tests": {
+      "python": "python -m unittest discover -s tests",
+      "node": "node --test, 2 files, not in CI"
+    }
+  }
+}
