@@ -282,6 +282,29 @@ class Darkroom(unittest.TestCase):
         self.assertLessEqual(core.hamming(core.dhash(big), core.dhash(small)), 6)
         self.assertGreater(core.hamming(core.dhash(big), core.dhash(other)), 6)
 
+    def test_26b_background_and_straightness(self):
+        white = Image.new("RGB", (300, 200), (250, 250, 250))
+        ImageDraw.Draw(white).rectangle((60, 60, 240, 160), fill=(20, 20, 120))
+        b = io.BytesIO(); white.save(b, "PNG")
+        self.assertEqual(core.background_type(b.getvalue()), "WHITE_STUDIO")
+        t = Image.new("RGBA", (300, 200), (0, 0, 0, 0))
+        ImageDraw.Draw(t).rectangle((60, 60, 240, 160), fill=(200, 0, 0, 255))
+        b = io.BytesIO(); t.save(b, "PNG")
+        self.assertEqual(core.background_type(b.getvalue()), "TRANSPARENT")
+        grey = Image.new("RGB", (300, 200), (200, 200, 200))
+        b = io.BytesIO(); grey.save(b, "PNG")
+        self.assertEqual(core.background_type(b.getvalue()), "PLAIN_GREY")
+        env = Image.linear_gradient("L").resize((300, 200)).convert("RGB")
+        b = io.BytesIO(); env.save(b, "PNG")
+        self.assertEqual(core.background_type(b.getvalue()), "ENVIRONMENT")
+        self.assertEqual(core.background_type(b"<html>"), "UNKNOWN")
+        self.assertEqual(core.view_straightness("LEFT"), "ORTHOGONAL")
+        self.assertEqual(core.view_straightness("FRONT_LEFT"), "THREE_QUARTER")
+        self.assertEqual(core.view_straightness(None), "UNKNOWN")
+        self.assertTrue(core.background_removal_terms("CC BY-SA 4.0", "x").startswith("APPEARS_PERMITTED"))
+        self.assertEqual(core.background_removal_terms("CC BY-ND 4.0", "x"), "NOT_PERMITTED_BY_CLAIMED_TERMS")
+        self.assertEqual(core.background_removal_terms(None, "x"), "UNKNOWN")
+
     # ---- identity
     def test_27_pilot_identity_never_substitutes(self):
         self.assertEqual(core.pilot_match("Kia_EV3_Air_front.jpg")[0], "KIA_EV3_AIR")

@@ -230,10 +230,19 @@ def cmd_register(a) -> None:
             nxt = next(x for x in ok if x["asset_id"] == aid)
             nxt["duplicate_of"] = grp["assets"][0]
             nxt["classification"] = "DUPLICATE_CANDIDATE"
-    # near duplicates by dHash
+    # near duplicates by dHash; background and straightness (deterministic, read-only)
     for x in ok:
         x["dhash"] = core.dhash(x["local_path"]) if core.PIL_AVAILABLE else None
         x["near_duplicates"] = []
+        x["background_type"] = core.background_type(x["local_path"])
+        x["background_method"] = "border-pixel sampling (3% band, 92% share) on a 400px proxy"
+    for x in assets:
+        x["view_straightness"] = core.view_straightness(x["view"])
+        x["background_removal_terms"] = core.background_removal_terms(
+            x["license_claimed"], urllib.parse.urlsplit(x["download_url"]).netloc)
+        x.setdefault("background_type", None)
+        x["uniform_look_candidate"] = x["background_type"] in ("TRANSPARENT", "WHITE_STUDIO") \
+            and x["view_straightness"] == "ORTHOGONAL"
     near = []
     for i, x in enumerate(ok):
         for y in ok[i + 1:]:
@@ -252,19 +261,32 @@ def cmd_register(a) -> None:
     for x in ok:
         if x["pilot_slot"] and x["view"] in core.VIEWS:
             pilot_views[x["pilot_slot"]][x["view"]].append(x["asset_id"])
+    clean = {}
+    for k, vs in pilot_views.items():
+        for v, ids in vs.items():
+            ids.sort(key=lambda i: next(y["background_type"] not in ("TRANSPARENT", "WHITE_STUDIO") for y in ok
+                                        if y["asset_id"] == i))  # white/transparent first; others kept as alternatives
+            clean[f"{k}:{v}"] = any(y["asset_id"] in ids and y["background_type"] in ("TRANSPARENT", "WHITE_STUDIO")
+                                    for y in ok)
     missing = {core.PILOT[k]["label"]: [v for v, ids in vs.items() if not ids] for k, vs in pilot_views.items()}
     filled = sum(1 for vs in pilot_views.values() for ids in vs.values() if ids)
+    clean_filled = sum(clean.values())
     family_near = defaultdict(list)
     for x in assets:
         if x["pilot_reason"] and x["pilot_reason"] != "NOT_PILOT_FAMILY":
             family_near[x["pilot_reason"].split(":")[0]].append(
                 {"asset_id": x["asset_id"], "reason": x["pilot_reason"], "status": x["status"], "view": x["view"]})
-    miss_reg = {"pilot_total_slots": 40, "pilot_candidate_filled": filled, "slots": pilot_views, "missing": missing,
+    miss_reg = {"pilot_total_slots": 40, "pilot_candidate_filled": filled,
+                "pilot_slots_with_white_or_transparent_original": clean_filled,
+                "pilot_slots_filled_only_by_environment_shots_would_need_background_removal": filled - clean_filled,
+                "pilot_slots_with_no_candidate": 40 - filled, "slots": pilot_views, "missing": missing,
                 "family_candidates_rejected_for_identity": family_near,
                 "note": "A filled slot means an identity-evidenced candidate exists; nothing is approved."}
 
     # gallery
-    review = [x for x in ok]
+    review = sorted(ok, key=lambda x: (not x["uniform_look_candidate"],
+                                       x["background_type"] not in ("TRANSPARENT", "WHITE_STUDIO"),
+                                       x["view_straightness"] != "ORTHOGONAL", x["asset_id"]))
     for x in review:
         x["local_href"] = Path(os.path.relpath(x["local_path"], P["ws"])).as_posix()
     (P["ws"] / "Review_Gallery.html").write_text(
@@ -289,7 +311,11 @@ def cmd_register(a) -> None:
         "not_downloaded_gallery_pages": sum(x["status"].startswith("NOT_DOWNLOADED") for x in assets),
         "exact_duplicate_groups": len(exact), "exact_duplicate_files": sum(len(g["assets"]) - 1 for g in exact),
         "near_duplicate_pairs": len(near), "unique_photos": len(by_sha),
-        "bytes_originals": sum(x["bytes"] for x in ok), "pilot_filled": filled,
+        "bytes_originals": sum(x["bytes"] for x in ok), "pilot_filled": filled, "pilot_clean_filled": clean_filled,
+        "background_types": {b: sum(1 for x in ok if x["background_type"] == b) for b in core.BACKGROUND_TYPES},
+        "straightness": {s: sum(1 for x in ok if x["view_straightness"] == s)
+                         for s in ("ORTHOGONAL", "THREE_QUARTER", "UNKNOWN")},
+        "uniform_look_candidates": sum(1 for x in ok if x["uniform_look_candidate"]),
         "families": sorted({f"{x['manufacturer']} | {x['model']}" for x in ok}),
         "views": dict(sorted(defaultdict(int, {v: sum(1 for x in ok if x["view"] == v) for v in list(core.VIEWS) + [None]}).items(), key=str)),
         "classes": {c: sum(1 for x in assets if x["classification"] == c) for c in core.CLASSES},
@@ -307,7 +333,7 @@ def sanitize(manifest: dict, stats: dict, subs: list[dict]) -> dict:
     appear as aggregate counts."""
     public_issues = {s["issue"] for s in subs if s.get("label") == "PUBLIC"}
     observed = ("asset_id", "classification", "status", "reason", "sha256", "native_width_px", "native_height_px",
-                "bytes", "mime", "download_url")
+                "bytes", "mime", "download_url", "background_type", "view_straightness")
     pub = []
     for x in manifest["assets"]:
         if x["scope"] != "PUBLIC":

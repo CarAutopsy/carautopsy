@@ -403,3 +403,61 @@ def make_from_text(text: str) -> str | None:
         if re.search(rf"(^|[\s/(]){re.escape(m.lower())}([\s,)]|$)", low):
             return {"Škoda": "Skoda", "VW": "Volkswagen"}.get(m, m)
     return None
+
+
+# ---------------------------------------------------------------- background / straightness
+BACKGROUND_TYPES = ("TRANSPARENT", "WHITE_STUDIO", "PLAIN_GREY", "ENVIRONMENT", "UNKNOWN")
+
+
+def background_type(src, band: float = 0.03, share: float = 0.92) -> str:
+    """Deterministic border-pixel classification. Reads only; never alters the image."""
+    if not PIL_AVAILABLE:
+        return "UNKNOWN"
+    import io
+    try:
+        fh = io.BytesIO(src) if isinstance(src, (bytes, bytearray)) else src
+        with Image.open(fh) as im:
+            im.thumbnail((400, 400))
+            rgba = im.convert("RGBA")
+    except Exception:  # noqa: BLE001
+        return "UNKNOWN"
+    w, h = rgba.size
+    bw, bh = max(1, int(w * band)), max(1, int(h * band))
+    px = rgba.load()
+    border = [px[x, y] for y in range(h) for x in range(w) if x < bw or x >= w - bw or y < bh or y >= h - bh]
+    n = len(border)
+    if sum(1 for p in border if p[3] < 16) / n >= share:
+        return "TRANSPARENT"
+    opaque = [p for p in border if p[3] >= 16]
+    if sum(1 for r, g, b, _ in opaque if min(r, g, b) >= 235 and max(r, g, b) - min(r, g, b) <= 12) / n >= share:
+        return "WHITE_STUDIO"
+    lum = [(r + g + b) / 3 for r, g, b, _ in opaque]
+    if lum:
+        mean = sum(lum) / len(lum)
+        sd = (sum((v - mean) ** 2 for v in lum) / len(lum)) ** 0.5
+        neutral = sum(1 for r, g, b, _ in opaque if max(r, g, b) - min(r, g, b) <= 14) / n
+        if neutral >= share and sd <= 10 and mean >= 150:
+            return "PLAIN_GREY"
+    return "ENVIRONMENT"
+
+
+def view_straightness(view: str | None) -> str:
+    """From the view label (claimed or filename token), not a geometric measurement."""
+    if view in ("FRONT", "REAR", "LEFT", "RIGHT"):
+        return "ORTHOGONAL"
+    if view in ("FRONT_LEFT", "FRONT_RIGHT", "REAR_LEFT", "REAR_RIGHT"):
+        return "THREE_QUARTER"
+    return "UNKNOWN"
+
+
+def background_removal_terms(license_text: str | None, host: str) -> str:
+    """Whether the claimed source terms APPEAR to permit derivatives such as background removal.
+    Advisory only; removal itself still requires separate owner approval."""
+    t = (license_text or "").lower()
+    if re.search(r"cc[\s-]*by(?![\s-]*nd)|cc0|public domain|creative commons attribution(?!.*no ?deriv)", t):
+        return "APPEARS_PERMITTED_UNDER_CLAIMED_LICENCE_UNVERIFIED"
+    if re.search(r"\bnd\b|no ?deriv|media use only|editorial|all rights reserved|prohibited", t):
+        return "NOT_PERMITTED_BY_CLAIMED_TERMS"
+    if host == "upload.wikimedia.org":
+        return "UNKNOWN_CHECK_COMMONS_FILE_PAGE_LICENCE"
+    return "UNKNOWN"

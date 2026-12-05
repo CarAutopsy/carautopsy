@@ -35,9 +35,9 @@ header select,header input,header button{margin:2px 4px 2px 0;font-size:13px}
 #cmp .pane{width:50%;height:92%;float:left;overflow:auto}#cmp img{max-width:100%}
 </style></head><body>
 <header>
-<b>DARKROOM - PRIVATE INTERNAL REVIEW</b> (nothing is pre-approved; local files only)<br>
+<b>DARKROOM - PRIVATE INTERNAL REVIEW</b> (nothing is pre-approved; local files only; uniform-look candidates = white/transparent + orthogonal, listed first; no background was removed)<br>
 <select id="f_make"></select><select id="f_model"></select><select id="f_gen"></select><select id="f_trim"></select>
-<select id="f_view"></select><select id="f_status"></select><input id="q" placeholder="search" size="18">
+<select id="f_view"></select><select id="f_bg"></select><select id="f_status"></select><input id="q" placeholder="search" size="18">
 <button id="exp">Export decisions JSON</button><label>Import <input type="file" id="imp" accept=".json"></label>
 <button id="cmpbtn">Compare selected (c)</button>
 <div id="counters"></div>
@@ -65,13 +65,13 @@ function opts(id,label,vals){const s=document.getElementById(id);s.innerHTML='<o
 const val=(a,f)=>a[f]==null?'unknown':String(a[f]);
 opts('f_make','manufacturer',A.map(a=>val(a,'manufacturer')));opts('f_model','model',A.map(a=>val(a,'model')));
 opts('f_gen','generation',A.map(a=>val(a,'generation')));opts('f_trim','trim',A.map(a=>val(a,'trim')));
-opts('f_view','view',A.map(a=>val(a,'view')));opts('f_status','decision',['UNDECIDED','HASH_MISMATCH'].concat(ACTS));
+opts('f_view','view',A.map(a=>val(a,'view')));opts('f_bg','background',A.map(a=>val(a,'background_type')));opts('f_status','decision',['UNDECIDED','HASH_MISMATCH'].concat(ACTS));
 document.getElementById('q').oninput=render;
 function visible(){const g=id=>document.getElementById(id).value,q=document.getElementById('q').value.toLowerCase();
   return A.filter(a=>{const L=lookup(a),st=L.mismatch?'HASH_MISMATCH':(L.d?L.d.decision:'UNDECIDED');
     return (!g('f_make')||val(a,'manufacturer')==g('f_make'))&&(!g('f_model')||val(a,'model')==g('f_model'))&&
     (!g('f_gen')||val(a,'generation')==g('f_gen'))&&(!g('f_trim')||val(a,'trim')==g('f_trim'))&&
-    (!g('f_view')||val(a,'view')==g('f_view'))&&(!g('f_status')||st==g('f_status'))&&
+    (!g('f_view')||val(a,'view')==g('f_view'))&&(!g('f_bg')||val(a,'background_type')==g('f_bg'))&&(!g('f_status')||st==g('f_status'))&&
     (!q||JSON.stringify(a).toLowerCase().includes(q));});}
 function fmt(n){return n>1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(0)+' KB';}
 function render(){const V=visible();if(cur>=V.length)cur=Math.max(0,V.length-1);
@@ -80,7 +80,9 @@ function render(){const V=visible();if(cur>=V.length)cur=Math.max(0,V.length-1);
    return '<div class="card '+cls+'" data-i="'+i+'"><img loading="lazy" src="'+esc(a.local_href)+'" alt="'+esc(a.asset_id)+'">'+
    '<div class="meta"><b>'+esc(a.asset_id)+'</b> '+(marks.includes(a.asset_id)?'[compare]':'')+'<br>'+
    U(a.manufacturer)+' / '+U(a.model)+' / gen '+U(a.generation)+' / trim '+U(a.trim)+'<br>view '+U(a.view)+
-   ' ('+esc(a.view_source||'none')+') &middot; class '+esc(a.classification)+'<br>'+
+   ' ('+esc(a.view_source||'none')+', '+esc(a.view_straightness||'UNKNOWN')+') &middot; class '+esc(a.classification)+'<br>'+
+   'background '+esc(a.background_type||'UNKNOWN')+(a.uniform_look_candidate?' <b>UNIFORM-LOOK CANDIDATE</b>':'')+
+   ' &middot; bg-removal terms: '+esc(a.background_removal_terms||'UNKNOWN')+'<br>'+
    'native '+a.width+'x'+a.height+' &middot; '+fmt(a.bytes)+' &middot; '+esc(a.mime)+(a.width<2000&&a.height<2000?' <span class="warn">LIMITED_RESOLUTION</span>':'')+'<br>'+
    'sha256 '+esc(a.sha256.slice(0,16))+'&hellip; '+(a.duplicate_of?'<span class="warn">EXACT DUP of '+esc(a.duplicate_of)+'</span>':'')+
    (a.near_duplicates&&a.near_duplicates.length?' <span class="warn">near-dup: '+esc(a.near_duplicates.join(', '))+'</span>':'')+'<br>'+
