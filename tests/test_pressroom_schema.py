@@ -463,9 +463,11 @@ class UnitVocabularyTests(unittest.TestCase):
         with self.assertRaises(ReportRejected):
             finalize(report)
         report = base()
-        report["inputs"].append(_input("rental_rate", 39900, unit="km", required=False))
-        with self.assertRaises(ReportRejected):
-            finalize(report)
+        for name, unit in (("rental_rate", "km"), ("rental_rate", "count"), ("list_price_cents_count", "count")):
+            report = base()
+            report["inputs"].append(_input(name, 39900, unit=unit, required=False))
+            with self.assertRaises(ReportRejected, msg=(name, unit)):
+                finalize(report)
 
     def test_nested_schema_resources_rejected(self):
         nested = {"$id": "inner", "$defs": {"n": {"type": "integer"}}, "$ref": "#/$defs/n"}

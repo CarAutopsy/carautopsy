@@ -71,8 +71,8 @@ CONDITIONAL_CAP_CLASSES = frozenset({
 BLOCKING_EVIDENCE = frozenset({"RETRACTED", "HELD", "QUARANTINED"})
 
 MONEY_UNIT = "cents"  # monetary inputs carry this unit (with the report currency)
-RATE_UNITS = frozenset({"basis_points", "count"})  # the only units a rate exemption may use
-RATE_NAME = re.compile(r"_(rate|rates|ratio|share|percent|bp|basis_points|count)$")
+RATE_UNITS = frozenset({"basis_points"})  # the only unit a rate exemption may use
+RATE_NAME = re.compile(r"_(rate|rates|ratio|share|percent|bp|basis_points)$")
 MONEY_NAME = re.compile(
     r"(^|[._])(price|cost|costs|fee|fees|tax|taxes|amount|rent|rental|payment|deposit|balloon|"
     r"residual|value|tariff|premium|discount|rebate|cents|eur|chf|usd)([._]|$)"
