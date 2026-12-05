@@ -298,8 +298,14 @@ def cmd_reconcile(a) -> None:
     n = 0
     for f in sorted(P["orig"].iterdir()):
         m = re.fullmatch(r"(DR-[0-9A-F]{12})__([0-9a-f]{16})\.(\w+)", f.name)
-        if not m or cp.data.get(m.group(1), {}).get("status") == "DOWNLOADED" or m.group(1) not in plan:
+        if not m or m.group(1) not in plan:
             continue
+        prev = cp.data.get(m.group(1), {}).get("status")
+        if prev not in (None, "DEFERRED", "PENDING"):
+            continue  # only fill records that were lost; never override DOWNLOADED/RESTRICTED/BROKEN/HELD
+        g = plan[m.group(1)]
+        if not g["download_eligible"]:
+            continue  # host policy no longer allows this file; register shows it as HELD_POLICY_WITHDRAWN
         data = f.read_bytes()
         sha = core.sha256_bytes(data)
         v = core.validate_image(data)
@@ -308,7 +314,8 @@ def cmd_reconcile(a) -> None:
         cp.put(m.group(1), {"key": m.group(1), "url": plan[m.group(1)]["download_url"], "status": "DOWNLOADED",
                             "sha256": sha, "bytes": len(data), "mime": v.mime, "width": v.width, "height": v.height,
                             "local_path": str(f), "final": True, "decoder": v.decoder, "attempts": None,
-                            "retrieved_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(f.stat().st_mtime)),
+                            "retrieved_utc": None,
+                            "reconstructed_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                             "reason": "reconstructed_from_disk (checkpoint reset); bytes re-hashed and re-validated"})
         n += 1
     print("restored", n, "records")
@@ -378,6 +385,9 @@ def cmd_register(a) -> None:
     try:
         tags = json.loads(tags_file.read_text(encoding="utf-8")).get("view_tags", {}) if tags_file.exists() else {}
     except (json.JSONDecodeError, OSError, AttributeError):
+        print("WARNING: 05_Review/OWNER_DECISIONS.json unreadable; owner view tags ignored", file=sys.stderr)
+        tags = {}
+    if not isinstance(tags, dict):
         tags = {}
     for x in ok:
         t = tags.get(f"{x['asset_id']}:{x['sha256']}")
@@ -569,10 +579,13 @@ def sanitize(manifest: dict, stats: dict, subs: list[dict]) -> dict:
                 "bytes", "mime", "download_url", "background_type", "view_straightness")
     pub = []
     for x in manifest["assets"]:
-        if x["scope"] != "PUBLIC" or x["status"].startswith("NOT_DOWNLOADED"):
-            continue  # not-attempted candidates are summarised as counts only
+        if x["scope"] != "PUBLIC" or x["status"].startswith("NOT_DOWNLOADED") or x["status"] == "HELD_POLICY_WITHDRAWN":
+            continue  # not-attempted and held assets are summarised as counts only
         e = {k: x.get(k) for k in observed}
-        if x.get("download_url") not in x.get("public_urls", []):
+        public_urls = list(x.get("public_urls") or [])
+        if e.get("reason"):
+            e["reason"] = re.sub(r"https?://\S+", "<url>", str(e["reason"]))[:160]
+        if x.get("download_url") not in public_urls:
             e["download_url"] = None  # first URL of the group may come from a LOCAL_ONLY payload
         e["public_source_urls"] = x.get("public_urls", [])
         e["public_claims"] = x.get("public_hints", {})
@@ -589,6 +602,8 @@ def sanitize(manifest: dict, stats: dict, subs: list[dict]) -> dict:
                                          "broken", "exact_duplicate_files", "near_duplicate_pairs", "unique_photos",
                                          "pilot_filled")},
         "local_only_status_counts": dict(by),
+        "public_held_policy_withdrawn": sum(1 for x in manifest["assets"]
+                                            if x["scope"] == "PUBLIC" and x["status"] == "HELD_POLICY_WITHDRAWN"),
         "public_not_attempted_counts": {s: sum(1 for x in manifest["assets"] if x["scope"] == "PUBLIC" and x["status"] == s)
                                         for s in sorted({x["status"] for x in manifest["assets"]}) if s.startswith("NOT_DOWNLOADED")},
         "public_assets": pub,

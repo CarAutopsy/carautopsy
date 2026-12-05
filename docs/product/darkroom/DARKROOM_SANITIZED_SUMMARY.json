@@ -76,7 +76,7 @@
   "downloaded": 8,
   "quarantined": 0,
   "restricted": 5,
-  "broken": 3,
+  "broken": 0,
   "exact_duplicate_files": 0,
   "near_duplicate_pairs": 0,
   "unique_photos": 8,
@@ -86,11 +86,11 @@
   "NOT_DOWNLOADED_THUMBNAIL": 730,
   "DOWNLOADED": 6,
   "NOT_DOWNLOADED_GALLERY_PAGE": 25,
-  "DEFERRED": 344,
+  "DEFERRED": 347,
   "NOT_DOWNLOADED_DIRECT_ORIGINAL": 132,
-  "NOT_DOWNLOADED_RESIZED_DERIVATIVE": 12,
-  "BROKEN": 3
+  "NOT_DOWNLOADED_RESIZED_DERIVATIVE": 12
  },
+ "public_held_policy_withdrawn": 8,
  "public_not_attempted_counts": {
   "NOT_DOWNLOADED_DIRECT_ORIGINAL": 877,
   "NOT_DOWNLOADED_GALLERY_PAGE": 144,
@@ -132,27 +132,6 @@
    ]
   },
   {
-   "asset_id": "DR-1DE27CEDFE94",
-   "classification": "THUMBNAIL",
-   "status": "HELD_POLICY_WITHDRAWN",
-   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
-   "sha256": "fbeee0be022a9f6fd75cc6044ba3bd8342d7d4ebb490c7fc9faf9f06f399c4ed",
-   "native_width_px": 300,
-   "native_height_px": 240,
-   "bytes": 97696,
-   "mime": "image/png",
-   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_03_Heckansicht-Fahrerseite_20240523.jpg.crop.300.240.high.png",
-   "background_type": null,
-   "view_straightness": "UNKNOWN",
-   "public_source_urls": [
-    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_03_Heckansicht-Fahrerseite_20240523.jpg.crop.300.240.high.png"
-   ],
-   "public_claims": {},
-   "public_submissions": [
-    256
-   ]
-  },
-  {
    "asset_id": "DR-264D3B3DAE63",
    "classification": "DIRECT_ORIGINAL",
    "status": "DEFERRED",
@@ -186,27 +165,6 @@
    ]
   },
   {
-   "asset_id": "DR-2E0F7D4AC863",
-   "classification": "THUMBNAIL",
-   "status": "HELD_POLICY_WITHDRAWN",
-   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
-   "sha256": "20e43470f62c3e55110ca068b7e220af9c2e9cd497165759ec402153ed4c64d5",
-   "native_width_px": 300,
-   "native_height_px": 240,
-   "bytes": 91728,
-   "mime": "image/png",
-   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_06_Innenansicht-Cockpit_20240523.jpg.crop.300.240.high.png",
-   "background_type": null,
-   "view_straightness": "UNKNOWN",
-   "public_source_urls": [
-    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_06_Innenansicht-Cockpit_20240523.jpg.crop.300.240.high.png"
-   ],
-   "public_claims": {},
-   "public_submissions": [
-    256
-   ]
-  },
-  {
    "asset_id": "DR-30AC1E147546",
    "classification": "DIRECT_ORIGINAL",
    "status": "DEFERRED",
@@ -237,27 +195,6 @@
    },
    "public_submissions": [
     264
-   ]
-  },
-  {
-   "asset_id": "DR-312BBBA1485D",
-   "classification": "THUMBNAIL",
-   "status": "HELD_POLICY_WITHDRAWN",
-   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
-   "sha256": "d65b0f450f7d8d9fdf538c82ebf896f8bb93defaeb0135c7798881ba3d8fea13",
-   "native_width_px": 300,
-   "native_height_px": 240,
-   "bytes": 107837,
-   "mime": "image/png",
-   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_04_Seitenansicht-Fahrerseite-vorne_20240523.jpg.crop.300.240.high.png",
-   "background_type": null,
-   "view_straightness": "UNKNOWN",
-   "public_source_urls": [
-    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_04_Seitenansicht-Fahrerseite-vorne_20240523.jpg.crop.300.240.high.png"
-   ],
-   "public_claims": {},
-   "public_submissions": [
-    256
    ]
   },
   {
@@ -319,27 +256,6 @@
     "creator": "Škoda Auto a.s.",
     "claimed_asset_id": "G43-SKO-ELQ-001"
    },
-   "public_submissions": [
-    256
-   ]
-  },
-  {
-   "asset_id": "DR-4FA0EE010925",
-   "classification": "THUMBNAIL",
-   "status": "HELD_POLICY_WITHDRAWN",
-   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
-   "sha256": "6ba72c42a705062895c041de09a8c22ce8210b773138e0015517346bb14ff81d",
-   "native_width_px": 300,
-   "native_height_px": 240,
-   "bytes": 102642,
-   "mime": "image/png",
-   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_06_Innenansicht-Cockpit_20240523.jpg.crop.300.240.high.png",
-   "background_type": null,
-   "view_straightness": "UNKNOWN",
-   "public_source_urls": [
-    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_06_Innenansicht-Cockpit_20240523.jpg.crop.300.240.high.png"
-   ],
-   "public_claims": {},
    "public_submissions": [
     256
    ]
@@ -436,27 +352,6 @@
    ]
   },
   {
-   "asset_id": "DR-8174D2F3F6F5",
-   "classification": "THUMBNAIL",
-   "status": "HELD_POLICY_WITHDRAWN",
-   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
-   "sha256": "f838b201e62eaa73c5db7dc263f1bdeb470a27162820cebd9735d86e78b8469d",
-   "native_width_px": 300,
-   "native_height_px": 240,
-   "bytes": 107796,
-   "mime": "image/png",
-   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_09_Innenansicht-Armlehne-vorne_20240523.jpg.crop.300.240.high.png",
-   "background_type": null,
-   "view_straightness": "UNKNOWN",
-   "public_source_urls": [
-    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_09_Innenansicht-Armlehne-vorne_20240523.jpg.crop.300.240.high.png"
-   ],
-   "public_claims": {},
-   "public_submissions": [
-    256
-   ]
-  },
-  {
    "asset_id": "DR-861A1854A74D",
    "classification": "RESTRICTED",
    "status": "RESTRICTED",
@@ -514,48 +409,6 @@
    },
    "public_submissions": [
     258
-   ]
-  },
-  {
-   "asset_id": "DR-C2B6C67AE204",
-   "classification": "THUMBNAIL",
-   "status": "HELD_POLICY_WITHDRAWN",
-   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
-   "sha256": "1fb049df13873224ce9cac3eb50c3aadda772de91f8c0d54eaeac313007748d9",
-   "native_width_px": 300,
-   "native_height_px": 240,
-   "bytes": 114134,
-   "mime": "image/png",
-   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_01_Seitenansicht-Fahrerseite-vorne_20240523.jpg.crop.300.240.high.png",
-   "background_type": null,
-   "view_straightness": "UNKNOWN",
-   "public_source_urls": [
-    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_01_Seitenansicht-Fahrerseite-vorne_20240523.jpg.crop.300.240.high.png"
-   ],
-   "public_claims": {},
-   "public_submissions": [
-    256
-   ]
-  },
-  {
-   "asset_id": "DR-CAB7E9C8C03C",
-   "classification": "THUMBNAIL",
-   "status": "HELD_POLICY_WITHDRAWN",
-   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
-   "sha256": "10fd8aaa26389a0aca1d27ae5d559f98cc6bad400a77738ad0e97b4216543f6e",
-   "native_width_px": 300,
-   "native_height_px": 240,
-   "bytes": 99339,
-   "mime": "image/png",
-   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_02_Seitenansicht-Fahrerseite_20240523.jpg.crop.300.240.high.png",
-   "background_type": null,
-   "view_straightness": "UNKNOWN",
-   "public_source_urls": [
-    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_GT-line_02_Seitenansicht-Fahrerseite_20240523.jpg.crop.300.240.high.png"
-   ],
-   "public_claims": {},
-   "public_submissions": [
-    256
    ]
   },
   {
@@ -619,27 +472,6 @@
    },
    "public_submissions": [
     264
-   ]
-  },
-  {
-   "asset_id": "DR-D8FF2648751C",
-   "classification": "THUMBNAIL",
-   "status": "HELD_POLICY_WITHDRAWN",
-   "reason": "downloaded before policy change; now DISCOVERED_TERMS_NOT_VERIFIED; owner decides",
-   "sha256": "2573ae4ade549e366cb08438131b757de7f7f809422aca8b3cd7e06adc9b18b9",
-   "native_width_px": 300,
-   "native_height_px": 240,
-   "bytes": 95266,
-   "mime": "image/png",
-   "download_url": "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_05_Seitenansicht-Fahrerseite-hinten_20240523.jpg.crop.300.240.high.png",
-   "background_type": null,
-   "view_straightness": "UNKNOWN",
-   "public_source_urls": [
-    "https://press.kia.com/content/dam/kiapress/AT/Bildergalerien/2024/Kia-Presseinformation_EV3_05_Seitenansicht-Fahrerseite-hinten_20240523.jpg.crop.300.240.high.png"
-   ],
-   "public_claims": {},
-   "public_submissions": [
-    256
    ]
   },
   {

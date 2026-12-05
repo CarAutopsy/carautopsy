@@ -156,6 +156,10 @@ class Darkroom(unittest.TestCase):
                              "exact_duplicate_files", "near_duplicate_pairs", "unique_photos", "pilot_filled")}
         out = json.dumps(sanitize(man, st, subs))
         self.assertNotIn("upload.wikimedia.org/wikipedia/commons/a/a9", out)  # LOCAL_ONLY-first URL not exported
+        held = {"assets": [{**plan[0], "scope": "PUBLIC", "status": "HELD_POLICY_WITHDRAWN"}]}
+        res = sanitize(held, st, subs)
+        self.assertEqual(res["public_assets"], [])
+        self.assertEqual(res["public_held_policy_withdrawn"], 1)
         self.assertEqual(len(plan), 1)
         self.assertEqual(plan[0]["scope"], "PUBLIC")
         self.assertEqual(plan[0]["submissions"], [1, 2])
