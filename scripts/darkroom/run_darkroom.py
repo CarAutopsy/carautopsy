@@ -209,6 +209,9 @@ def cmd_register(a) -> None:
         }
         if rec["status"] == "DOWNLOADED" and max(rec["width"], rec["height"]) < core.THUMBNAIL_MAX_EDGE:
             rec["classification"] = "THUMBNAIL"
+        rec["url_classification"] = g["classification"]
+        if rec["status"] in ("RESTRICTED", "BROKEN"):
+            rec["classification"] = rec["status"]
         if rec["status"] == "RESTRICTED":
             restricted.append({"asset_id": rec["asset_id"], "url": rec["download_url"], "reason": rec["reason"], "scope": rec["scope"]})
         if r:

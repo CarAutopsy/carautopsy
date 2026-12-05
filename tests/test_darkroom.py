@@ -173,6 +173,7 @@ class Darkroom(unittest.TestCase):
     def test_13_truncated_or_corrupt_rejected(self):
         data = jpeg(400, 300)
         self.assertFalse(core.validate_image(data[: len(data) // 2]).ok)
+        self.assertTrue(core.validate_image(data + b"SEFH\x00\x00SEFT").ok)  # vendor trailer after EOI is legal
         p = bytearray(png(400, 300))
         p[60:80] = b"\xff" * 20  # corrupt IDAT stream / CRC
         self.assertFalse(core.validate_image(bytes(p)).ok)

@@ -227,7 +227,9 @@ def _png_dims(d: bytes):
 
 
 def _jpeg_complete(d: bytes) -> bool:
-    return d.rstrip(b"\x00")[-2:] == b"\xff\xd9"
+    """An EOI marker must exist; vendor trailers after EOI (e.g. Samsung SEFT) are legal.
+    Truncation inside the scan data is caught by the full Pillow decode."""
+    return d.rfind(b"\xff\xd9") > 2
 
 
 @dataclass
