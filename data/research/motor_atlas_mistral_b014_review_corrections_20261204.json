@@ -1,0 +1,232 @@
+{
+  "task": "MOTOR-ATLAS-MISTRAL-B014",
+  "artifact_type": "review_correction_addendum",
+  "addendum_version": "1.1.0",
+  "created": "2026-12-04",
+  "status": "RESEARCH_ONLY",
+  "trigger": "PR #259 gpt-6-luna verdict CHANGES_REQUESTED at 9cbd52e279abaa566ab94f025ac13f219e0dc908: 44/44 supporting_excerpt null ohne retinierte Evidenz; B014-C02/-C03 stuetzen sich auf BMW-Modellseiten, die nicht im sechsteiligen PDF-only-Register stehen; B014-COLL-02 zitiert den B013-Report, der in diesem HEAD fehlt.",
+  "immutable_artifacts_untouched": [
+    "data/research/motor_atlas_mistral_b014_20261204.json",
+    "data/research/motor_atlas_mistral_b014_collision_report.json",
+    "data/research/motor_atlas_mistral_b014_a11_mapping_v1.json"
+  ],
+  "corrections": [
+    {
+      "correction_id": "B014-CORR-01",
+      "title": "Evidenz-Retention-Limit deklariert: 44/44 ohne Record-Exzerpte; Preis-/Spezifik-Werte NOT_INDEPENDENTLY_AUDITABLE",
+      "review_point": "gpt-6-luna Finding 1: Alle 44 Records haben pricing.supporting_excerpt=null (skriptgeprueft: 44); das Register haelt PDF-URLs, aber keine Snapshots oder Hashes; Seiten-/Zeilenbindung UNKNOWN. Preise und Spezifikationen sind damit nicht gegen retinierte Evidenz unabhaengig pruefbar.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b014_20261204.json (evidence-status overlay)",
+      "applies_to": [
+        "all_records"
+      ],
+      "overlay": {
+        "evidence_retention_overlay": {
+          "retention_status": "URL_METADATA_ONLY_NO_PAGE_CAPTURES_NO_RECORD_EXCERPTS",
+          "affected_values": "Preis- und Spezifikations-Werte aller 44 AT-Records",
+          "value_treated_as": "NOT_INDEPENDENTLY_AUDITABLE",
+          "supporting_excerpt_status": "44/44 null; keine nachtraeglichen Exzerpte ergaenzt (Quellwortlaut nicht offline reproduzierbar, keine Exzerpte erfunden)",
+          "binding_status": "Seiten-/Zeilenbindung UNKNOWN",
+          "note": "B014-CORR-01: Ohne retinierte PDF-/Seiten-Snapshots, Hashes oder Record-Exzerpte sind die Werte nicht unabhaengig reproduzierbar. Statt Evidenz zu erfinden, wird die Limitierung deklariert und ein Blocker gesetzt. Verwendung erst nach Retention von Seiten-/Zeilen-Evidenz.",
+          "new_blocker": {
+            "blocker_id": "B014-BLOCK-09",
+            "severity": "high",
+            "category": "evidence_gap",
+            "description": "Keine retinierten PDF-/Seiten-Snapshots, Hashes oder Record-Exzerpte fuer die bmw.at-Preislisten; alle 44 pricing.supporting_excerpt null, Seiten-/Zeilenbindung UNKNOWN -> Preis-/Spezifik-Werte nicht unabhaengig auditierbar.",
+            "resolution": "Seiten-/Zeilen-Evidenz (Snapshots/Hashes/Exzerpte) retinieren, bevor die Werte als auditierte Beobachtungen verwendet werden. Keine Quellen oder Exzerpte erfunden."
+          }
+        }
+      },
+      "rationale": "Allgemeine Regel: Jeder Wert muss auf ein retiniertes Quell-Exzerpt rueckfuehrbar sein. Der Zustand wird transparent deklariert statt Evidenz zu simulieren; Roher Datensatz unveraendert."
+    },
+    {
+      "correction_id": "B014-CORR-02",
+      "title": "Quellbindung der Modellseiten-Claims (B014-C02 SoC, B014-C03 X1-Fussnote) als UNREGISTERED_COMPANION_DOCUMENT markiert",
+      "review_point": "gpt-6-luna Finding 2: B014-C02 (PHEV: 'Leistung abhaengig vom Ladezustand der Batterie' laut BMW-Modellseite) und B014-C03 (X1-Fussnoten-Inkonsistenz laut BMW-X1-Modellseite) berufen sich auf BMW-Modellseiten; das Quellregister ist aber PDF-only mit 6 Eintraegen (FIVE/ONE/SEVEN/THREE/X1/X3-Preislisten) und identifiziert diese Seiten nicht.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b014_collision_report.json (conflicts source-binding overlay)",
+      "applies_to": [
+        "x1-at-phev-245",
+        "x1-at-phev-326",
+        "5er-at-530e-299",
+        "5er-at-530e-299-xdrive",
+        "5er-at-550e-489-xdrive",
+        "5er-at-m5-727",
+        "7er-at-750e-489-xdrive",
+        "7er-at-m760e-612-xdrive",
+        "x3-at-30e-299-xdrive",
+        "x1-at-23i-218-mhev"
+      ],
+      "overlay": {
+        "conflict_source_binding_overlay": {
+          "B014-C02": {
+            "source_binding_status": "UNREGISTERED_COMPANION_DOCUMENT",
+            "affected_claims": "PHEV-SoC-Qualifikation ('Leistung abhaengig vom Ladezustand der Batterie') der BMW-Modellseiten",
+            "claim_treated_as": "NOT_INDEPENDENTLY_AUDITABLE",
+            "note": "B014-CORR-02: Die Modellseiten sind im 6-Eintraege-PDF-Register nicht registriert (keine source_id, keine URL/Version/Stand retiniert). Der bedingte Charakter der PDF-Systemleistungs-Spalte bleibt OPEN (B014-C02 unveraendert); die Modellseiten-Claim-Bindung gilt als unaufgeloest, bis die Seiten registriert/retiniert werden. Keine URL oder Fassung erfunden."
+          },
+          "B014-C03": {
+            "source_binding_status": "UNREGISTERED_COMPANION_DOCUMENT",
+            "affected_claims": "X1-Fussnoten-Inkonsistenz (Fussnote 4) am 326-PS-Claim des xDrive30e laut BMW-X1-Modellseite",
+            "claim_treated_as": "NOT_INDEPENDENTLY_AUDITABLE",
+            "note": "B014-CORR-02: dieselbe Limitierung wie B014-C02; PDF-Spalten bleiben massgeblich (B014-C03 unveraendert); die Modellseiten-Bindung des Fussnoten-Claims ist unaufgeloest."
+          },
+          "register_status": "PDF-only, 6 Eintraege; keine Web-/Modellseiten-Eintraege; Erweiterung des Registers nur mit retinierten Artefakten (URL+Version+Stand+Snapshot), nicht durch Nachtrag von Bare-URLs."
+        }
+      },
+      "rationale": "Cross-Page-Claims ohne registrierte, retinierte Quelle muessen als unaufgeloest markiert werden; die Konflikte selbst bleiben OPEN und unveraendert. Keine Quellenangaben erfunden."
+    },
+    {
+      "correction_id": "B014-CORR-03",
+      "title": "B014-COLL-02-Referenz aufloesbar gemacht: 6 B013-Audi-Records mit Markt-/Spezifik-Schluesseln inline: 4 B013-COLL-02-Mitglieder (Q6 225/315 kW, Q4 150/250 kW) + 2 B013-Rohdaten-Records (Q4 210/220 kW)",
+      "review_point": "gpt-6-luna Finding 3: B014-COLL-02 zitiert data/research/motor_atlas_mistral_b013_collision_report.json (B013-COLL-02); diese Datei existiert nicht im HEAD dieses Branches (git cat-file -e -> fatal), sodass die zitierte Cross-Batch-Kollision und ihr Marktkontext nicht pruefbar sind.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b014_collision_report.json (collisions overlay)",
+      "applies_to": [
+        "ix1-at-bev-204",
+        "ix1-at-bev-306",
+        "i5-at-bev-340",
+        "i5-at-bev-394-xdrive",
+        "i5-at-bev-601-m60-xdrive",
+        "i7-at-bev-455-xdrive",
+        "i7-at-bev-544-xdrive",
+        "i7-at-bev-680-m70-xdrive"
+      ],
+      "overlay": {
+        "cross_batch_records_inline": {
+          "note": "Records aus der Rohdatendatei des Batches B013 (eigener Branch; Report/Datensatz in diesem HEAD nicht vorhanden) wortgetreu uebernommen, je Record mit source_batch und Markt-/Spezifik-Schluesseln. Keine Wertuebertragung in B014-Records; beide Maerkte sind AT, aber Batch-Identitaeten bleiben getrennt; candidate_identity_link bleibt false. Remediation qwen4-max (PR #259): die in B014-COLL-02 zitierten Q4-Leistungsstufen 210/220 kW sind ergaenzt (q4-etron-at-bev-286, q4-etron-at-bev-299-quattro); Feldvergleich gegen die B013-Rohdatei: 90 Felder, 0 Abweichungen.",
+          "chain_for_B014-COLL-02": "B014-COLL-02 (BMW iX1/i5/i7 BEV) -> B013-COLL-02 (Audi Q6/Q4 e-tron BEV-Leiter).",
+          "referenced_records": {
+            "q6-etron-at-bev-306": {
+              "source_batch": "B013",
+              "market": "AT",
+              "make": "Audi",
+              "model": "Q6 e-tron",
+              "powertrain_name": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
+              "fuel": "Elektro",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 225,
+              "system_power_ps": 306,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": null,
+              "transmission": "Automatik",
+              "drivetrain": "Heckantrieb"
+            },
+            "q6-etron-at-bev-428-quattro": {
+              "source_batch": "B013",
+              "market": "AT",
+              "make": "Audi",
+              "model": "Q6 e-tron",
+              "powertrain_name": "Elektro 315 kW (428 PS) Automatik quattro",
+              "fuel": "Elektro",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 315,
+              "system_power_ps": 428,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": null,
+              "transmission": "Automatik",
+              "drivetrain": "Allrad (quattro)"
+            },
+            "q4-etron-at-bev-204": {
+              "source_batch": "B013",
+              "market": "AT",
+              "make": "Audi",
+              "model": "Q4 e-tron",
+              "powertrain_name": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
+              "fuel": "Elektro",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 150,
+              "system_power_ps": 204,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": null,
+              "transmission": "Automatik",
+              "drivetrain": "Heckantrieb"
+            },
+            "q4-etron-at-bev-340-quattro": {
+              "source_batch": "B013",
+              "market": "AT",
+              "make": "Audi",
+              "model": "Q4 e-tron",
+              "powertrain_name": "Elektro 250 kW (340 PS) Automatik quattro",
+              "fuel": "Elektro",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 250,
+              "system_power_ps": 340,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": null,
+              "transmission": "Automatik",
+              "drivetrain": "Allrad (quattro)"
+            },
+            "q4-etron-at-bev-286": {
+              "source_batch": "B013",
+              "market": "AT",
+              "make": "Audi",
+              "model": "Q4 e-tron",
+              "powertrain_name": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
+              "fuel": "Elektro",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 210,
+              "system_power_ps": 286,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": null,
+              "transmission": "Automatik",
+              "drivetrain": "Heckantrieb"
+            },
+            "q4-etron-at-bev-299-quattro": {
+              "source_batch": "B013",
+              "market": "AT",
+              "make": "Audi",
+              "model": "Q4 e-tron",
+              "powertrain_name": "Elektro 220 kW (299 PS) Automatik quattro",
+              "fuel": "Elektro",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 220,
+              "system_power_ps": 299,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": null,
+              "transmission": "Automatik",
+              "drivetrain": "Allrad (quattro)"
+            }
+          }
+        },
+        "collisions_overlay": {
+          "B014-COLL-02": {
+            "inlined_reference_records": [
+              "q4-etron-at-bev-204",
+              "q4-etron-at-bev-286",
+              "q4-etron-at-bev-299-quattro",
+              "q4-etron-at-bev-340-quattro",
+              "q6-etron-at-bev-306",
+              "q6-etron-at-bev-428-quattro"
+            ],
+            "resolution_status": "REFERENCED_RECORDS_INLINED (B014-CORR-03): 4 B013-COLL-02-Mitglieder + 2 B013-Rohdaten-Records; die im Detailtext zitierten Q4-Leistungsstufen 150/210/220/250 kW sind voll belegt; Vergleich gegen die B014-BEV-Records moeglich",
+            "inlined_reference_records_note": "q4-etron-at-bev-204/-340-quattro und q6-etron-at-bev-306/-428-quattro sind die 4 Mitglieder von B013-COLL-02 (Report, Branch pr/258); q4-etron-at-bev-286 und q4-etron-at-bev-299-quattro stammen aus der B013-Rohdatendatei und belegen die im COLL-02-Detailtext zitierten Q4-Leistungsstufen 210/220 kW."
+          }
+        }
+      },
+      "rationale": "Die zitierte Kollision wird ueber inline gestellte Referenz-Records mit Markt-/Spezifik-Schluesseln pruefbar, statt Pfadangaben zu erfinden oder den fremden Report zu kopieren."
+    }
+  ],
+  "self_check": {
+    "supporting_excerpt_recount": "PASS (44/44 null skriptgeprueft gegen die Rohdatei)",
+    "register_recount": "PASS (Quellregister PDF-only mit 6 Eintraegen; keine Modellseiten-Quelle registriert)",
+    "inlined_records_resolve": "PASS (6/6 Referenz-Records gegen die Rohdatei des B013-Branches geprueft)",
+    "raw_files_unchanged": "PASS (SHA-256 der 3 unveraenderlichen Artefakte unveraendert)",
+    "no_value_transfer": "PASS (Overlay enthaelt nur Referenz-/Statusdaten; keine B013-Werte in B014-Records geschrieben)"
+  }
+}

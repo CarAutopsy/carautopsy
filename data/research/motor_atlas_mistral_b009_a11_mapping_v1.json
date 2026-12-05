@@ -1,0 +1,67 @@
+{
+ "task": "MOTOR-ATLAS-MISTRAL-B009",
+ "mapping_version": "1.0.0",
+ "generated_at": "2026-12-04",
+ "source_dataset": {
+  "file": "motor_atlas_mistral_b009_20261204.json",
+  "records": 20
+ },
+ "target_schema": "A11 automotive research intake (scripts/automotive_research_intake.py)",
+ "intake_gates_observed": {
+  "MAX_INPUT_BYTES": 262144,
+  "MAX_RECORDS": 100,
+  "MAX_TEXT_LENGTH": 256,
+  "note": "Limits unveraendert; Rohdatensatz deterministisch kompakt serialisiert, damit die Datei sicher unter MAX_INPUT_BYTES bleibt. Keine Adapter-/Parser-Aenderungen."
+ },
+ "licence_gate": {
+  "status": "BLOCKED_FOR_CATALOGUE",
+  "reason": "Quellenbedingungen (DS Automobiles / Citroen Deutschland GmbH / Stellantis Copyright) entsprechen keiner A11-Enum {synthetic, cc_by_4_0, owner_curated}; keine Lizenzklassifikation erfunden. Research-only."
+ },
+ "field_mapping": {
+  "verification_note_full": "Alle Werte aus offiziellen DS-Automobiles-Quellen (DE-Preislisten des dsautomobiles.de-CDN, AT-Marketingseiten) bzw. der offiziellen NL-Consumentenprijslijst Lancia (Stellantis). Systemleistung nur direkt dokumentiert (kombinierte Systemleistung / MODELLPREISE-Leistungsspalte / Motorisierungslisten); nie per Addition von Verbrennungs- und Elektromotorleistung abgeleitet. BEV: dokumentierte Maximalleistung des Elektroantriebs als Systemleistung (A11-Konvention); dokumentierte Nennleistung (30-min) nicht ausgewiesen -> nie gefolgert. Batteriekapazitaeten bruto/netto wie dokumentiert (N8: Spalte explizit '(netto)'); keine Umrechnung. DE: UPE inkl. 19% MwSt.; AT: Startpreise aus Marketingseiten immer is_starting_price=true / is_exact_price=false; NL: Consumentenprijs (rijklaarprijs inkl. BPM/Afleverkosten) und netto catalogusprijs getrennt. Ein Record je Markt/Modell/Antrieb; Trim-Preise als price_points; 'ab'-Trim-Preise der Versionsseiten mit is_exact_price=false erfasst (Trim-/Motorbindung nicht gebunden). Modelljahr nur bei expliziter Ausweisung (Lancia NL 'Modeljaar 2026'); Listenstatus ist nicht der verifizierte Produktionsstatus; keine Uebertragung technischer Werte zwischen DS-/Lancia-Modellen, Maerkten oder Stellantis-Marken. Lancia nur als klar gekennzeichneter NL-Markt (keine AT/DE-Preisliste gefunden); NEXUS #94/#96/#99 (FareGraph/nexus) sind extern, Abgleich nur gegen Repo-Artefakte. UNVERIFIED / RESEARCH_ONLY; 'Kimi'-Referenz = FareGraph/nexus issue #74 (nicht CarAutopsy #74).",
+  "granularity": "B009 uebernimmt B008-Granularitaet: ein Record je Markt/Modell/Antrieb (20 Records); Trim-Preise als pricing.price_points[]; identity.trim=null ausser echten Trim-Records (DS 3 AT Maison Sarah Lavoine, DS 3 AT Pallas, DS N°8 AT Pallas, Lancia Ypsilon HF). 'ab'-Trim-Preise der Versionsseiten: price_points mit is_starting_price=true / is_exact_price=false (Trim-/Motorbindung nicht gebunden). Exakte UPE (N°8 MODELLPREISE mit LCDV-Codes; Lancia Consumentenpreise mit Bestellcodes) mit is_exact_price=true. AT-Marketing-Startpreise in pricing.promotional[].",
+  "identity": "identity.* (make, model, generation=null wenn nicht dokumentiert, trim, powertrain_name, market, market_label, model_year nur bei expliziter Ausweisung (Lancia NL 2026), seats, vehicle_class=passenger)",
+  "powertrain": "powertrain.* (fuel, hybrid_system_type {ICE,MHEV,HEV,PHEV,BEV}, combustion_engine, electric_motor inkl. power_30min_kW, system_power_kW/ps nur direkt dokumentiert, battery_gross/usable getrennt, charging, transmission, drivetrain, emission_standard, acceleration, top_speed)",
+  "mass_measurements": "Originalterminologie (DS: Eigengewicht min./Hoechstzul. Gesamtgewicht; Lancia NL: massa rijklaar/massa ledig voertuig) in curb_weight_definition; keine Umrechnung",
+  "wltp": "Bereiche als Bereiche erhalten; gewichteter BEV-Verbrauch (N°8) und PRE-HOMOLOGATION-Werte (Lancia HF) explizit markiert; kein Punktwert abgeleitet",
+  "pricing": "DE: UPE inkl. 19% MwSt.; AT: Startpreise is_starting_price=true/is_exact_price=false; NL: Consumentenprijs (rijklaarprijs inkl. BPM/Afleverkosten) + netto catalogusprijs getrennt (VAT_NL); Preis-/Beobachtungsdaten wie dokumentiert",
+  "production_status": "listed_in_market_document=true mit document_date; verified_production_status=null; Listenstatus ist nicht der verifizierte Produktionsstatus",
+  "duplicate_check": "key = market|model|generation|trim|powertrain_name (str(None) -> 'None'); skriptgeprueft eindeutig"
+ },
+ "conflicts_mapping": {
+  "OPEN_conflicts": [
+   "B009-C01",
+   "B009-C02",
+   "B009-C03",
+   "B009-C04",
+   "B009-C05",
+   "B009-C06"
+  ],
+  "collisions": [
+   "B009-COLL-01",
+   "B009-COLL-02",
+   "B009-COLL-03",
+   "B009-COLL-04"
+  ],
+  "blockers": [
+   "B009-BLOCK-01",
+   "B009-BLOCK-02",
+   "B009-BLOCK-03",
+   "B009-BLOCK-04",
+   "B009-BLOCK-05",
+   "B009-BLOCK-06",
+   "B009-BLOCK-07"
+  ],
+  "integrity": "Alle Konflikt-/Kollisionsreferenzen loesen zu definierten IDs und existierenden Record-IDs auf (skriptgeprueft)."
+ },
+ "validation_results": {
+  "self_checks": "PASS (Anzahl, eindeutige IDs/Keys, Konfliktreferenzen, Status, vehicle_class, Quellenbindung)",
+  "unit_tests": "python3 -m unittest tests.test_automotive_research_intake (Ergebnis im Receipt)",
+  "dataset_bytes_below_intake_limit": true
+ },
+ "downstream_blockers": [
+  "A11-Lizenz-Enum-Erweiterung erforderlich (BLOCK-07); keine Lizenzklasse erfunden",
+  "Seiten-/Spaltenbindung requires visuelle Tabellenpruefung (BLOCK-04)",
+  "DS-Hybrid-/PHEV- und Lancia-AT/DE-Evidenz nicht erfasst/verfuegbar (BLOCK-01/02/03)"
+ ]
+}
