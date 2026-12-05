@@ -22,8 +22,11 @@ Totals:
   engine checks that identity and refuses to return otherwise.
 - ``opportunity_cost_cents``: sum of flow_t * ((1+i)^(h-t) - 1) at an explicit
   monthly-compounded nominal discount rate ``i`` (0 by default), i.e. what the
-  net flows would have earned by the horizon. Interest is a real flow and is
-  not part of this figure, so nothing is counted twice.
+  net flows would have earned by the horizon. It prices only the timing of
+  each flow, never its amount: the interest component is the interest paid,
+  and this figure is the forgone return on paying it (and every other flow)
+  before the horizon. The two measure different things, so neither is counted
+  twice. With a zero discount rate the opportunity cost is zero.
 """
 from __future__ import annotations
 
@@ -208,7 +211,7 @@ def loan(*, cash_price_cents: int, down_payment_cents: int, nominal_rate_bp: int
 
 def lease(*, down_payment_cents: int, monthly_rental_cents: int, term_months: int,
           horizon_months: int, nonrefundable_fees_cents: int = 0, refundable_deposit_cents: int = 0,
-          km_allowance: int = 0, km_driven: int = 0, excess_km_charge_cents: int = 0,
+          km_allowance: int = 0, km_driven: int = 0, excess_km_charge_cents: int = 0,  # per km over the allowance
           wear_charge_cents: int = 0, payment_timing: str = "advance",
           ownership_transfers: bool = False, purchase_option_cents: int = 0,
           resale_cents: int | None = None, discount_rate_bp: int = 0, operating_cents: int = 0,

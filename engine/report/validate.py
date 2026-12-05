@@ -71,7 +71,7 @@ INPUT_REGISTRY = {
     "monthly_rental": ("money", {"cents"}),
     "refundable_deposit": ("money", {"cents"}),
     "km_allowance": ("quantity", {"km"}),
-    "excess_km_charge": ("money", {"cents"}),
+    "excess_km_charge_per_km": ("money", {"cents"}),  # cents per km over the allowance
     "wear_charge": ("money", {"cents"}),
     "purchase_option": ("money", {"cents"}),
     "resale_value": ("money", {"cents"}),
@@ -371,7 +371,7 @@ def report_id_for(digest: str) -> str:
 
 def pack_status(root: Path, country: str) -> str:
     """Read ``status:`` from the pack manifest; anything unreadable is 'unknown'."""
-    if not re.fullmatch(r"[A-Z]{2}", country or ""):
+    if not isinstance(country, str) or not re.fullmatch(r"[A-Z]{2}", country):
         return "unknown"
     manifest = Path(root) / "country-packs" / country / "manifest.yaml"
     try:
@@ -388,7 +388,7 @@ def pack_status(root: Path, country: str) -> str:
 
 def pack_digest(root: Path, country: str) -> str | None:
     """SHA-256 over the country pack files in this checkout (sorted relative path, NUL, bytes, NUL)."""
-    if not re.fullmatch(r"[A-Z]{2}", country or ""):
+    if not isinstance(country, str) or not re.fullmatch(r"[A-Z]{2}", country):
         return None
     pack = Path(root) / "country-packs" / country
     try:

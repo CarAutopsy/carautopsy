@@ -113,6 +113,11 @@ class ModeTests(unittest.TestCase):
         self.assertEqual(mode, "BLOCKED")
         self.assertIn("field_provenance_gate_absent", reasons[0])
 
+    def test_non_string_country_fails_closed(self):
+        self.assertIsNone(V.pack_digest(V.ROOT, 42))
+        self.assertEqual(V.pack_status(V.ROOT, 42), "unknown")
+        self.assertTrue(V.verified_blockers(dict(draft(SYN_INPUTS), geography={"country": 42})))
+
     def test_p09_report_mode_is_weakest_and_no_flag_sets_it(self):
         self.assertEqual(M.weakest(["VERIFIED_ANALYSIS", "SOURCE_BENCHMARK", "CONDITIONAL_SCENARIO"]),
                          "CONDITIONAL_SCENARIO")
@@ -203,6 +208,17 @@ class FinanceTests(unittest.TestCase):
         self.assertEqual(r["components"]["opportunity_cost"], round_half_even(3000000 * (Fraction(101, 100) ** 12 - 1)))
         self.assertEqual(r["totals"]["cash_flow_cents"], 1500000)
         self.assertEqual(r["totals"]["economic_cost_cents"], 1500000 + r["components"]["opportunity_cost"])
+
+    def test_loan_opportunity_cost_is_timing_only(self):
+        args = dict(cash_price_cents=1200000, down_payment_cents=0, nominal_rate_bp=600, term_months=12,
+                    horizon_months=12, resale_cents=600000)
+        base_r, opp = loan(**args), loan(**args, discount_rate_bp=600)
+        self.assertEqual(base_r["components"]["interest"], opp["components"]["interest"])
+        expected = round_half_even(sum(Fraction(f["amount_cents"]) * ((1 + Fraction(600, 120000))
+                                       ** (12 - f["month"]) - 1) for f in opp["flows"]))
+        self.assertEqual(opp["components"]["opportunity_cost"], expected)
+        self.assertEqual(opp["totals"]["economic_cost_cents"],
+                         base_r["totals"]["economic_cost_cents"] + expected)
 
     def test_effective_rate_includes_fees(self):
         plain = loan(cash_price_cents=2000000, down_payment_cents=0, nominal_rate_bp=500, term_months=48,
