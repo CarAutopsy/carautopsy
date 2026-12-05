@@ -122,8 +122,8 @@
     },
     {
       "correction_id": "B008-CORR-04",
-      "title": "Preisindex: 26 duplizierte top-level value_eur-Eintraege aus der Zaehlung entfernt (82 gespeicherte Punkte statt 108)",
-      "review_point": "gpt-6-luna Finding 4: Alle 26 Records wiederholen pricing.value_eur als ersten price_points-Eintrag; der Index totalisiert 108, gespeichert sind aber 82 unterschiedliche Punkt-/Promotion-Eintraege.",
+      "title": "Preisindex: 26 duplizierte top-level value_eur-Eintraege aus der Zaehlung entfernt (56 distinkte Eintraege statt 108; 82 gespeichert inkl. 26 Duplikate)",
+      "review_point": "gpt-6-luna Finding 4: Alle 26 Records wiederholen pricing.value_eur als ersten price_points-Eintrag; der Index totalisiert 108, gespeichert sind 82 Eintraege inkl. der 26 Duplikate, also 56 distinkte Punkt-/Promotion-Eintraege.",
       "applies_to": [
         "motor_atlas_mistral_b008_a11_mapping_v2"
       ],
@@ -133,13 +133,14 @@
           "counts": {
             "stored_price_points_total": 76,
             "stored_promotional_total": 6,
-            "distinct_stored_point_promotion_entries": 82,
+            "distinct_stored_point_promotion_entries": 56,
+            "total_stored_including_duplicates": 82,
             "duplicated_first_entries_of_value_eur": 26,
             "incorrect_v1_index_total": 108
           }
         }
       },
-      "rationale": "Index-Zahlen werden auf die tatsaechlich gespeicherten 82 Eintraege korrigiert; die Raw-Duplikate bleiben in der Raw-Datei, werden aber in mapping v2 nicht doppelt gezaehlt."
+      "rationale": "Index-Zahlen werden auf die 56 distinkten Eintraege (82 gespeichert inkl. 26 Duplikate) korrigiert; die Raw-Duplikate bleiben in der Raw-Datei, werden aber in mapping v2 nicht doppelt gezaehlt."
     },
     {
       "correction_id": "B008-CORR-05",
