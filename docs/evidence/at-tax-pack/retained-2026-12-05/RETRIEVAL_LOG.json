@@ -18,8 +18,13 @@
   {
     "file": "ris-kfg-57a.html",
     "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011384&Paragraf=57a",
-    "sha256": "b36ef6f75720b0fb42ec2903f81607568d6aba9a3988e779158aa33415c3a93d",
-    "bytes": 80949,
+    "sha256": "NOT_REPRODUCIBLE",
+    "bytes": "NOT_REPRODUCIBLE",
+    "recorded_sha256": "b36ef6f75720b0fb42ec2903f81607568d6aba9a3988e779158aa33415c3a93d",
+    "recorded_bytes": 80949,
+    "blob_sha256": "608594b4a28bb23188a8f0438c5169dc1133a561efab36efb367dab682f6ae2d",
+    "blob_bytes": 80212,
+    "note": "Recorded hash/bytes do not match the committed blob. Not a CRLF/LF artifact (blob has no CR; LF->CRLF does not reproduce the record). Original retrieved bytes unrecoverable; re-retrieve before relying on this copy.",
     "retrieved_utc": "2026-12-05T07:05:26+00:00",
     "status": "OK"
   },
@@ -50,8 +55,13 @@
   {
     "file": "statistik-energiepreise.html",
     "url": "https://www.statistik.at/statistiken/energie-und-umwelt/energie/energiepreise-steuern",
-    "sha256": "848b2c4f3ced679a52110eed3e392f569170481308e709cddbc5ef944eaa86bf",
-    "bytes": 151514,
+    "sha256": "NOT_REPRODUCIBLE",
+    "bytes": "NOT_REPRODUCIBLE",
+    "recorded_sha256": "848b2c4f3ced679a52110eed3e392f569170481308e709cddbc5ef944eaa86bf",
+    "recorded_bytes": 151514,
+    "blob_sha256": "1398a7fecd5d724d7b258b06805c7991587a26bf6832f6520d518202b626b8bc",
+    "blob_bytes": 151504,
+    "note": "Recorded hash/bytes do not match the committed blob. Not a CRLF/LF artifact (blob has no CR; LF->CRLF does not reproduce the record). Original retrieved bytes unrecoverable; re-retrieve before relying on this copy.",
     "retrieved_utc": "2026-12-05T07:06:28+00:00",
     "status": "OK"
   },

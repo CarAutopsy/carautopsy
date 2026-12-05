@@ -11,11 +11,11 @@
 
 | # | Item | Current value | Location | Tag | Official source that would close it | Public? | Effort |
 |---|------|---------------|----------|-----|--------------------------------------|---------|--------|
-| G-01 | `electricity.default_tariff_eur_kwh` | `0.35` €/kWh | country-packs/AT/defaults.yaml:15 (provenance :29) | `UNSOURCED_DEFAULT` | E-Control (Regulierungsbehörde): Preisportal "Strom- & Gaspreise" (https://www2.e-control.at/preismonitor), Tarifkalkulator (https://www.e-control.at/tarifkalkulator) and the explainer "Was kostet eine Kilowattstunde Strom?" (https://www.e-control.at/konsumenten/strom/strompreis/was-kostet-eine-kwh). Retrieved copies retained (§6, items 4, 5, 8). The retained E-Control page states current total household costs of 22–28 ct/kWh for the cheapest provider incl. switching bonuses, ~36 ct/kWh for a 2,500-kWh single household and ~30 ct/kWh at 6,000 kWh — the 0.35 default is plausible against this band but has no recorded observed value. | Yes | **MEDIUM** — define methodology (which household profile / network area the default represents), record the observed value from the retained page, update provenance `observed` + `source_id`, owner sign-off. |
+| G-01 | `electricity.default_tariff_eur_kwh` | `0.35` €/kWh | country-packs/AT/defaults.yaml:15 (provenance :29) | `UNSOURCED_DEFAULT` | E-Control (Regulierungsbehörde): Preisportal "Strom- & Gaspreise" (https://www2.e-control.at/preismonitor), Tarifkalkulator (https://www.e-control.at/tarifkalkulator) and the explainer "Was kostet eine Kilowattstunde Strom?" (https://www.e-control.at/konsumenten/strom/strompreis/was-kostet-eine-kwh). Retrieved copies retained (§6, items 4, 5, 8). The retained E-Control page `econtrol-was-kostet-eine-kwh.html` states total household costs of 22–28 ct/kWh for the cheapest provider incl. switching bonuses (line 1214; line 1216 gives 22 ct Vorarlberg / 28 ct Kärnten without switching bonuses), ~36 ct/kWh for a ~2,000-kWh single household in Vienna with the long-established supplier and ~30 ct/kWh at 6,000 kWh with the same supplier (line 1216) — the 0.35 default is plausible against this band but has no recorded observed value. | Yes | **MEDIUM** — define methodology (which household profile / network area the default represents), record the observed value from the retained page, update provenance `observed` + `source_id`, owner sign-off. |
 
-## 2. The 9 `UNSOURCED_DEFAULT` values in `country-packs/AT/defaults.yaml`
+## 2. The `UNSOURCED_DEFAULT` values in `country-packs/AT/defaults.yaml` (8 distinct fields G-02–G-09; G-10 is the provenance row of the G-01 electricity field)
 
-All nine have `class: UNSOURCED_DEFAULT, source_id: null, observed: null` (defaults.yaml:23–31). None has an official public source in the allowed authority set (RIS, BMF, E-Control, Statistik Austria) today; per the data-rights policy they must stay tagged until closed and must never be labelled verified. [CLAIM_FACT]
+All nine defaults.yaml fields (the 8 below plus the electricity tariff G-01) have `class: UNSOURCED_DEFAULT, source_id: null, observed: null` (defaults.yaml:23–31). They split by closure path: G-02–G-07 have no official public source in the allowed authority set (RIS, BMF, E-Control, Statistik Austria); G-01/G-10 (electricity) and G-08/G-09 (fuel) have a public official source that could close them (E-Control, Statistik Austria) but no observed value is recorded yet. Per the data-rights policy all stay tagged until closed and must never be labelled verified. [CLAIM_FACT]
 
 | # | Field | Current value | Location | Tag | Official source that would close it | Public? | Effort |
 |---|-------|---------------|----------|-----|--------------------------------------|---------|--------|
@@ -25,17 +25,17 @@ All nine have `class: UNSOURCED_DEFAULT, source_id: null, observed: null` (defau
 | G-05 | `maintenance.ice_annual_eur` | `450` | country-packs/AT/defaults.yaml:10 (provenance :26) | `UNSOURCED_DEFAULT` | **None in the allowed authority set** (same as G-04). | n/a | LOW (owner decision only) |
 | G-06 | `insurance_proxy.bev_annual_eur` | `900` | country-packs/AT/defaults.yaml:12 (provenance :27) | `UNSOURCED_DEFAULT` | **No premium statistic in the allowed set.** BMF publishes the motorbezogene Versicherungssteuer rates (retained copy §6 item 2), which is a component of the premium, not the proxy value itself. | Partial (tax component only) | MEDIUM if the owner accepts a BMF-anchored component decomposition; otherwise LOW (owner decision) |
 | G-07 | `insurance_proxy.ice_annual_eur` | `1100` | country-packs/AT/defaults.yaml:13 (provenance :28) | `UNSOURCED_DEFAULT` | Same as G-06. | Partial | as G-06 |
-| G-08 | `fuel.petrol_eur_l` | `1.65` | country-packs/AT/defaults.yaml:18 (provenance :30) | `UNSOURCED_DEFAULT` | Statistik Austria: monthly fuel-price data under "Energiepreise, -steuern" (https://www.statistik.at/statistiken/energie-und-umwelt/energie/energiepreise-steuern) and the monthly CPI fuel-price announcements. Retrieved landing-page copy retained (§6 item 7). | Yes | **MEDIUM** — retrieve the current monthly average (Super 95 / Diesel), define the averaging window, record observed value, update provenance, owner sign-off. |
-| G-09 | `fuel.diesel_eur_l` | `1.55` | country-packs/AT/defaults.yaml:19 (provenance :31) | `UNSOURCED_DEFAULT` | Same official source as G-08. | Yes | **MEDIUM** (same closure path) |
+| G-08 | `fuel.petrol_eur_l` | `1.65` | country-packs/AT/defaults.yaml:17 (provenance :30) | `UNSOURCED_DEFAULT` | Statistik Austria: monthly fuel-price data under "Energiepreise, -steuern" (https://www.statistik.at/statistiken/energie-und-umwelt/energie/energiepreise-steuern) and the monthly CPI fuel-price announcements. Retrieved landing-page copy retained (§6 item 7). | Yes | **MEDIUM** — retrieve the current monthly average (Super 95 / Diesel), define the averaging window, record observed value, update provenance, owner sign-off. |
+| G-09 | `fuel.diesel_eur_l` | `1.55` | country-packs/AT/defaults.yaml:18 (provenance :31) | `UNSOURCED_DEFAULT` | Same official source as G-08. | Yes | **MEDIUM** (same closure path) |
 | G-10 | `electricity.default_tariff_eur_kwh` provenance | `0.35` / no source | country-packs/AT/defaults.yaml:15, :29 | `UNSOURCED_DEFAULT` | See G-01 (E-Control). | Yes | as G-01 |
 
 ## 3. § 57a inspection-cost items in `country-packs/AT/inspections.yaml`
 
 | # | Field | Current value | Location | Tag | Official source that would close it | Public? | Effort |
 |---|-------|---------------|----------|-----|--------------------------------------|---------|--------|
-| G-11 | `defaults.average_cost_eur` | `94.00` | country-packs/AT/inspections.yaml:55 | `UNSOURCED_DEFAULT` | **None in the allowed authority set.** Inspection fees are charged by ÖAMTC/ARBÖ/workshops; no RIS/BMF/E-Control/Statistik-Austria publication sets them. Owner-accepted as `UNSOURCED_DEFAULT`. | n/a | LOW (owner decision only) |
-| G-12 | `defaults.average_cost_min_eur` | `60.30` | country-packs/AT/inspections.yaml:56 | `UNSOURCED_DEFAULT` | Same as G-11. | n/a | LOW (owner decision only) |
-| G-13 | `defaults.average_cost_max_eur` | `157.32` | country-packs/AT/inspections.yaml:57 | `UNSOURCED_DEFAULT` | Same as G-11. | n/a | LOW (owner decision only) |
+| G-11 | `defaults.average_cost_eur` | `94.00` | country-packs/AT/inspections.yaml:34 (provenance :55) | `UNSOURCED_DEFAULT` | **None in the allowed authority set.** Inspection fees are charged by ÖAMTC/ARBÖ/workshops; no RIS/BMF/E-Control/Statistik-Austria publication sets them. Owner-accepted as `UNSOURCED_DEFAULT`. | n/a | LOW (owner decision only) |
+| G-12 | `defaults.average_cost_min_eur` | `60.30` | country-packs/AT/inspections.yaml:36 (provenance :56) | `UNSOURCED_DEFAULT` | Same as G-11. | n/a | LOW (owner decision only) |
+| G-13 | `defaults.average_cost_max_eur` | `157.32` | country-packs/AT/inspections.yaml:38 (provenance :57) | `UNSOURCED_DEFAULT` | Same as G-11. | n/a | LOW (owner decision only) |
 | G-14 | `defaults.reinspection_cost_eur` | `15.00` | country-packs/AT/inspections.yaml:42 (provenance :58) | `UNSOURCED_DEFAULT` | **Settled owner decision (2026-12-04): accepted as `UNSOURCED_DEFAULT` in AT and DE** (see AT_TAX_PACK_VERIFICATION_DECISION_2026-11-29.md amendment). No further sourcing action required; item remains tagged. | n/a | CLOSED by owner decision — register entry kept for traceability |
 
 Also settled (do not re-argue): AT § 57a range treated as `UNSOURCED_DEFAULT`; DE floor-once rounding; NoVA M1 under § 6 Abs. 2. The legal text for § 57a itself (statutory intervals, exempt vehicle classes) is already sourced: `at-kfg-57a` (inspections.yaml:46–51, RIS).
@@ -69,20 +69,29 @@ Note: the two records with pack status `current` (`tesla.model-3.highland.rwd-60
 
 All copies retrieved 2026-12-05 (UTC timestamps and full SHA-256 in `RETRIEVAL_LOG.json`). All are public official sources. [CLAIM_FACT]
 
+**Integrity status.** Six of the eight committed files hash exactly to the recorded SHA-256 and byte count. Two do not, and the mismatch is **not** explained by Windows CRLF conversion (tested [TRACE_EXECUTION]: the committed blobs contain no CR; converting LF to CRLF gives 80,961/153,274 bytes against the recorded 80,949/151,514, and no hash matches). The original retrieved bytes could not be recovered, so the recorded values are marked `NOT_REPRODUCIBLE` and the actual blob values are recorded alongside; the two files are retained as reference copies of the page content only, not as hash-authenticated retrievals:
+
+| File | Recorded SHA-256 / bytes (retrieval log) | Committed blob SHA-256 / bytes | Status |
+|------|------------------------------------------|--------------------------------|--------|
+| ris-kfg-57a.html | `b36ef6f75720b0fb42ec2903f81607568d6aba9a3988e779158aa33415c3a93d` / 80949 | `608594b4a28bb23188a8f0438c5169dc1133a561efab36efb367dab682f6ae2d` / 80212 | `NOT_REPRODUCIBLE` |
+| statistik-energiepreise.html | `848b2c4f3ced679a52110eed3e392f569170481308e709cddbc5ef944eaa86bf` / 151514 | `1398a7fecd5d724d7b258b06805c7991587a26bf6832f6520d518202b626b8bc` / 151504 | `NOT_REPRODUCIBLE` |
+
+Closing G-08/G-09 or the RIS § 57a reading must re-retrieve these two pages and re-hash before relying on them.
+
 | File | Authority | URL | SHA-256 (first 16) |
 |------|-----------|-----|--------------------|
 | econtrol-tarifkalkulator.html | E-Control | https://www.e-control.at/tarifkalkulator | `be97fbe59c5957c9` |
 | bmf-motorbezogene-versicherungsteuer.html | BMF | https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html | `47d681e023ee127f` |
-| ris-kfg-57a.html | RIS | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011384&Paragraf=57a | `b36ef6f75720b0fb` |
+| ris-kfg-57a.html | RIS | https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011384&Paragraf=57a | `b36ef6f75720b0fb` (recorded; NOT_REPRODUCIBLE, see below) |
 | econtrol-strom-gas-preise.html | E-Control | https://www.e-control.at/konsumenten/strom-gas-preise | `4d0e504b0203db2e` |
 | econtrol-preismonitor.html | E-Control | https://www2.e-control.at/preismonitor | `de2efa6293d54402` |
 | bmf-nova-steuersatz.html | BMF | https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz.html | `5781b66f177e8bfd` |
-| statistik-energiepreise.html | Statistik Austria | https://www.statistik.at/statistiken/energie-und-umwelt/energie/energiepreise-steuern | `848b2c4f3ced679a` |
+| statistik-energiepreise.html | Statistik Austria | https://www.statistik.at/statistiken/energie-und-umwelt/energie/energiepreise-steuern | `848b2c4f3ced679a` (recorded; NOT_REPRODUCIBLE, see below) |
 | econtrol-was-kostet-eine-kwh.html | E-Control | https://www.e-control.at/konsumenten/strom/strompreis/was-kostet-eine-kwh | `bc3110892d9f942a` |
 
 ## 7. Summary
 
-- `VERIFIED` is blocked by 25 registered items: 1 electricity-tariff sourcing gap (G-01/G-10), 8 defaults with no allowed-authority source (G-02–G-09), 4 §57a cost items (G-11–G-14, one closed by owner decision), 9 catalog-readiness field groups (G-15–G-23), and 2 owner decisions on tax-pack rules (G-24–G-25).
+- `VERIFIED` is blocked by 25 register IDs (G-01…G-25), which are 24 deduplicated gaps because G-10 is the provenance row of G-01 (one electricity-tariff gap): 1 electricity-tariff sourcing gap (G-01/G-10), 6 defaults with no allowed-authority source (G-02–G-07), 2 fuel defaults closable from Statistik Austria (G-08–G-09), 4 §57a cost items (G-11–G-14, one closed by owner decision), 9 catalog-readiness field groups (G-15–G-23), and 2 owner decisions on tax-pack rules (G-24–G-25).
 - Items closable **today** from official public sources: G-01/G-10 (E-Control observed value), G-08/G-09 (Statistik Austria fuel prices), G-25 (BMF URL specificity).
 - Items that **cannot** be closed from the allowed authorities (RIS, BMF, E-Control, Statistik Austria) and need owner decisions instead: G-02–G-07, G-11–G-13, G-15–G-23, G-24.
 - Nothing in this register changes a pack value; all `UNSOURCED_DEFAULT` tags remain in force. [TRACE_EXECUTION]

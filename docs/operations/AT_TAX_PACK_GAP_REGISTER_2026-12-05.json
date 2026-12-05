@@ -25,7 +25,7 @@
         ],
         "is_public": true
       },
-      "notes": "Retained E-Control page states 22-28 ct/kWh cheapest provider incl. switching bonuses, ~36 ct/kWh for a 2,500 kWh single household, ~30 ct/kWh at 6,000 kWh.",
+      "notes": "Retained econtrol-was-kostet-eine-kwh.html states 22-28 ct/kWh cheapest provider incl. switching bonuses (line 1214), ~36 ct/kWh for a ~2,000 kWh single household in Vienna with the long-established supplier and ~30 ct/kWh at 6,000 kWh (line 1216).",
       "effort": "MEDIUM"
     },
     {
@@ -108,7 +108,7 @@
       "id": "G-08",
       "field": "fuel.petrol_eur_l",
       "current_value": 1.65,
-      "location": "country-packs/AT/defaults.yaml:18",
+      "location": "country-packs/AT/defaults.yaml:17",
       "provenance_location": "country-packs/AT/defaults.yaml:30",
       "tag": "UNSOURCED_DEFAULT",
       "official_source": {
@@ -123,7 +123,7 @@
       "id": "G-09",
       "field": "fuel.diesel_eur_l",
       "current_value": 1.55,
-      "location": "country-packs/AT/defaults.yaml:19",
+      "location": "country-packs/AT/defaults.yaml:18",
       "provenance_location": "country-packs/AT/defaults.yaml:31",
       "tag": "UNSOURCED_DEFAULT",
       "official_source": {
@@ -146,7 +146,8 @@
       "id": "G-11",
       "field": "defaults.average_cost_eur",
       "current_value": 94.0,
-      "location": "country-packs/AT/inspections.yaml:55",
+      "location": "country-packs/AT/inspections.yaml:34",
+      "provenance_location": "country-packs/AT/inspections.yaml:55",
       "tag": "UNSOURCED_DEFAULT",
       "official_source": null,
       "no_source_reason": "Inspection fees are set by \u00d6AMTC/ARB\u00d6/workshops; no allowed authority publishes them. Owner-accepted as UNSOURCED_DEFAULT.",
@@ -156,7 +157,8 @@
       "id": "G-12",
       "field": "defaults.average_cost_min_eur",
       "current_value": 60.3,
-      "location": "country-packs/AT/inspections.yaml:56",
+      "location": "country-packs/AT/inspections.yaml:36",
+      "provenance_location": "country-packs/AT/inspections.yaml:56",
       "tag": "UNSOURCED_DEFAULT",
       "official_source": null,
       "no_source_reason": "Same as G-11.",
@@ -166,7 +168,8 @@
       "id": "G-13",
       "field": "defaults.average_cost_max_eur",
       "current_value": 157.32,
-      "location": "country-packs/AT/inspections.yaml:57",
+      "location": "country-packs/AT/inspections.yaml:38",
+      "provenance_location": "country-packs/AT/inspections.yaml:57",
       "tag": "UNSOURCED_DEFAULT",
       "official_source": null,
       "no_source_reason": "Same as G-11.",
@@ -279,16 +282,17 @@
     "files": [
       { "file": "econtrol-tarifkalkulator.html", "authority": "E-Control", "url": "https://www.e-control.at/tarifkalkulator", "sha256": "be97fbe59c5957c9821d0a1299aa683a30bc117d02048c537d5d1eaee3e9628a", "retrieved_utc": "2026-12-05T07:05:26+00:00" },
       { "file": "bmf-motorbezogene-versicherungsteuer.html", "authority": "BMF", "url": "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html", "sha256": "47d681e023ee127f741bcc58939dd7a4b9c43b252cea0a7a1f9728d52347fc55", "retrieved_utc": "2026-12-05T07:05:26+00:00" },
-      { "file": "ris-kfg-57a.html", "authority": "RIS", "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011384&Paragraf=57a", "sha256": "b36ef6f75720b0fb42ec2903f81607568d6aba9a3988e779158aa33415c3a93d", "retrieved_utc": "2026-12-05T07:05:26+00:00" },
+      { "file": "ris-kfg-57a.html", "authority": "RIS", "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011384&Paragraf=57a", "sha256": "NOT_REPRODUCIBLE", "recorded_sha256": "b36ef6f75720b0fb42ec2903f81607568d6aba9a3988e779158aa33415c3a93d", "recorded_bytes": 80949, "blob_sha256": "608594b4a28bb23188a8f0438c5169dc1133a561efab36efb367dab682f6ae2d", "blob_bytes": 80212, "note": "recorded hash does not match committed blob; not a CRLF artifact; original bytes unrecoverable", "retrieved_utc": "2026-12-05T07:05:26+00:00" },
       { "file": "econtrol-strom-gas-preise.html", "authority": "E-Control", "url": "https://www.e-control.at/konsumenten/strom-gas-preise", "sha256": "4d0e504b0203db2e2ddad77e7a51dfb36519c3a253a5b592aeea5dda545e7fb8", "retrieved_utc": "2026-12-05T07:06:27+00:00" },
       { "file": "econtrol-preismonitor.html", "authority": "E-Control", "url": "https://www2.e-control.at/preismonitor", "sha256": "de2efa6293d5440293ad590c502419a3a3cd364b86221c8e7bfc9cdc6ee011b9", "retrieved_utc": "2026-12-05T07:06:27+00:00" },
       { "file": "bmf-nova-steuersatz.html", "authority": "BMF", "url": "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz.html", "sha256": "5781b66f177e8bfd122d95c662c2d857c0a1f9c10537677be3ad60941c8ede7d", "retrieved_utc": "2026-12-05T07:06:28+00:00" },
-      { "file": "statistik-energiepreise.html", "authority": "Statistik Austria", "url": "https://www.statistik.at/statistiken/energie-und-umwelt/energie/energiepreise-steuern", "sha256": "848b2c4f3ced679a52110eed3e392f569170481308e709cddbc5ef944eaa86bf", "retrieved_utc": "2026-12-05T07:06:28+00:00" },
+      { "file": "statistik-energiepreise.html", "authority": "Statistik Austria", "url": "https://www.statistik.at/statistiken/energie-und-umwelt/energie/energiepreise-steuern", "sha256": "NOT_REPRODUCIBLE", "recorded_sha256": "848b2c4f3ced679a52110eed3e392f569170481308e709cddbc5ef944eaa86bf", "recorded_bytes": 151514, "blob_sha256": "1398a7fecd5d724d7b258b06805c7991587a26bf6832f6520d518202b626b8bc", "blob_bytes": 151504, "note": "recorded hash does not match committed blob; not a CRLF artifact; original bytes unrecoverable", "retrieved_utc": "2026-12-05T07:06:28+00:00" },
       { "file": "econtrol-was-kostet-eine-kwh.html", "authority": "E-Control", "url": "https://www.e-control.at/konsumenten/strom/strompreis/was-kostet-eine-kwh", "sha256": "bc3110892d9f942a0866a2b8fa9c33b391c1cd57b0021d97a492986993f129d4", "retrieved_utc": "2026-12-05T07:06:41+00:00" }
     ]
   },
   "summary": {
     "total_items": 25,
+    "total_items_note": "25 register IDs; 24 deduplicated gaps because G-10 is the provenance row of G-01",
     "closable_from_official_public_sources": ["G-01", "G-08", "G-09", "G-25"],
     "closed_by_owner_decision": ["G-14"],
     "require_owner_decision_no_allowed_authority_source": ["G-02", "G-03", "G-04", "G-05", "G-06", "G-07", "G-11", "G-12", "G-13", "G-15", "G-16", "G-17", "G-18", "G-19", "G-20", "G-21", "G-22", "G-23", "G-24"]
