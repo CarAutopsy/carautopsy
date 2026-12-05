@@ -25,14 +25,14 @@ def render_text(payload) -> str:
     _check(payload)
     cur = payload["currency"]
     lines = [f"Report {payload['report_id']} [{payload['report_status']}]",
-             f"Geography: {payload['geography']['country']}/{payload['geography']['region']}  Year: {payload['year']}  Currency: {cur}",
+             f"Geography: {payload['geography']['country']}/{payload['geography']['region'] or '-'}  Year: {payload['year']}  Currency: {cur}",
              "", "Month | kWh (mains) | Grid kWh | Solar kWh | Total"]
     for r in payload["monthly_energy_expenditure"]:
         lines.append(f"{r['month']:02d} | {r['mains_kwh']} | {r['grid_kwh']} | {r['solar_kwh']} | {r['total']} {cur}")
     lines.append(f"Annual total: {payload['annual_energy_expenditure']['total']} {cur}")
     be = payload["break_even_electricity_price"]
     if be:
-        lines.append(f"Break-even electricity price: {be['price_per_kwh']} {cur}/kWh [{be['status']}]")
+        lines.append(f"Break-even electricity price: {be['price_per_kwh'] or 'n/a'} {cur}/kWh [{be['status']}]")
     lines.append("Sources: " + ("; ".join(payload["attribution"]) or "none"))
     return "\n".join(lines)
 

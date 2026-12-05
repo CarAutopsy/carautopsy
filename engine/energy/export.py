@@ -8,9 +8,6 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any, Mapping
 
-_MONEY_FIELDS = ("total",)
-
-
 def cents(text: str) -> int:
     d = Decimal(text) * 100
     if d != d.to_integral_value():

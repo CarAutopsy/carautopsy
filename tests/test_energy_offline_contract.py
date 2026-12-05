@@ -313,6 +313,57 @@ class ModelTests(NoNetworkCase):
                                  build_tariff("Y", self.o[0], [dict(b, amount="3.00"), a], **v)])
         self.assertEqual(cx.exception.code, "OVERLAPPING_TARIFF")
 
+    def test_mid_month_change_with_reused_tariff_id_rejected(self):
+        v = dict(region="AT-9", product_scope="HOME")
+        cheap = normalize_observation(raw(value="0.20", dataset_id="H2"), as_of=AS_OF)
+        a = build_tariff("HOME-T", self.o[0], [], valid_from=date(2027, 1, 1), valid_to=date(2027, 3, 15), **v)
+        b = build_tariff("HOME-T", cheap, [], valid_from=date(2027, 3, 16), valid_to=date(2027, 12, 31), **v)
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(distribution={"HOME": "1"}, sessions_per_month={}), [a, b, self.t[1]],
+                                  self.o + [cheap])
+        self.assertEqual(cx.exception.code, "TARIFF_CHANGE_IN_MONTH")
+        # a coverage gap inside a month is also rejected, not priced at the first-day tariff
+        a = build_tariff("HOME-T", self.o[0], [], valid_from=date(2027, 1, 1), valid_to=date(2027, 3, 10), **v)
+        b = build_tariff("HOME-T", self.o[0], [], valid_from=date(2027, 3, 20), valid_to=date(2027, 12, 31), **v)
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(distribution={"HOME": "1"}, sessions_per_month={}), [a, b, self.t[1]], self.o)
+        self.assertEqual(cx.exception.code, "TARIFF_CHANGE_IN_MONTH")
+        # month-aligned change is fine
+        cheap2 = normalize_observation(raw(value="0.20", dataset_id="H3"), as_of=AS_OF)
+        a = build_tariff("HOME-T", self.o[0], [], valid_from=date(2027, 1, 1), valid_to=date(2027, 6, 30), **v)
+        b = build_tariff("HOME-T2", cheap2, [], valid_from=date(2027, 7, 1), valid_to=date(2027, 12, 31), **v)
+        p = model.build_canonical(scenario(distribution={"HOME": "1"}, sessions_per_month={}, pv_generation_kwh=["0"] * 12),
+                                  [a, b, self.t[1]], self.o + [cheap2])
+        self.assertEqual(p["monthly_energy_expenditure"][6]["components"]["grid_energy"], "20.00")
+
+    def test_claimed_solar_not_carried_into_strategies(self):
+        claim = ["0"] * 5 + ["40"] * 3 + ["0"] * 4
+        strats = {"BASELINE": {"HOME": "0.8", "PUBLIC": "0.2"}, "MOSTLY_PUBLIC": {"HOME": "0.1", "PUBLIC": "0.9"},
+                  "PUBLIC_ONLY": {"PUBLIC": "1"}}
+        p = model.build_canonical(scenario(claimed_solar_kwh=claim), self.t, self.o, strategies=strats)
+        by = {s["strategy_id"]: s for s in p["charging_strategy_comparison"]}
+        self.assertEqual(set(by), set(strats))
+        # MOSTLY_PUBLIC: home share 10 kWh/month bounds solar to 10, not the baseline's claimed 40
+        ref = model.build_canonical(scenario(distribution=strats["MOSTLY_PUBLIC"]), self.t, self.o)
+        self.assertEqual(by["MOSTLY_PUBLIC"]["annual_total"], ref["annual_energy_expenditure"]["total"])
+        self.assertEqual(by["BASELINE"]["annual_total"], p["annual_energy_expenditure"]["total"])
+
+    def test_exact_total_is_private(self):
+        self.assertFalse(hasattr(model, "monthly_exact_total"))
+
+    def test_fee_kind_and_id_conflicts(self):
+        from engine.energy.tariff import Fee, Tariff
+        bad = Tariff("HOME-T", "AT", "AT-9", "EUR", "GROSS", date(2027, 1, 1), date(2027, 12, 31), self.o[0].value,
+                     (Fee("X", "BOGUS", D("1"), "EUR"),), self.t[0].observation_ids, "HOME")
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(), [bad, self.t[1]], self.o)
+        self.assertEqual(cx.exception.code, "FEE_KIND_INVALID")
+        t = self._two([{"fee_id": "SAME", "kind": "FIXED_MONTHLY", "amount": "1.00"}],
+                      [{"fee_id": "SAME", "kind": "SESSION", "amount": "1.00"}])
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(), t, self.o)
+        self.assertEqual(cx.exception.code, "FEE_ID_CONFLICT")
+
     def test_hand_built_tariff_from_wholesale_is_rejected(self):
         from engine.energy.tariff import Tariff
         w = normalize_observation(raw(price_layer="WHOLESALE", original_unit="EUR/MWh", value="85.5"), as_of=AS_OF)
@@ -438,7 +489,7 @@ class ReportOutputTests(NoNetworkCase):
         self.assertEqual(str(((D("1080.00") - D("93.60")) / D("1080")).quantize(D("0.000001"))), "0.913333")
         # round trip of the REPORTED uniform price: non-energy cost + price * grid kWh reproduces fuel cost to the cent
         grid = sum(D(r["grid_kwh"]) for r in self.p["monthly_energy_expenditure"])
-        a0 = model.monthly_exact_total(scenario(), self.t, D(0))
+        a0 = model._monthly_exact_total(scenario(), self.t, D(0))
         self.assertEqual((a0 + D(be["price_per_kwh"]) * grid).quantize(D("0.01")), D("1080.00"))
 
     def test_break_even_not_achievable(self):
@@ -459,6 +510,13 @@ class ReportOutputTests(NoNetworkCase):
         self.assertEqual((src["freshness_max_age_days"], src["original_unit"], src["geography"]["granularity"]),
                          (30, "EUR/kWh", "MUNICIPALITY"))
         self.assertIn("normalized_unit", src)
+
+    def test_render_text_never_prints_none(self):
+        p = model.build_canonical(scenario(), self.t, self.o,
+                                  fuel={"currency": "EUR", "annual_km": "0", "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.5"})
+        txt = report.render_text(p)
+        self.assertNotIn("None", txt)
+        self.assertIn("n/a EUR/kWh [NOT_ACHIEVABLE]", txt)
 
     def test_zero_distance_fuel(self):
         p = model.build_canonical(scenario(), self.t, self.o, fuel={"currency": "EUR", "annual_km": "0", "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.5"})

@@ -17,7 +17,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from typing import Any, Mapping, Optional, Sequence
 
 from .observation import Observation, ObservationError, SCHEMA_VERSION, to_decimal
-from .tariff import Tariff, select_tariff, validate_tariff_set
+from .tariff import FEE_KINDS, Tariff, select_tariff, validate_tariff_set
 from datetime import date
 import calendar
 
@@ -31,7 +31,7 @@ SENSITIVITY_STEPS = (Decimal("-0.20"), Decimal("-0.10"), Decimal(0), Decimal("0.
 
 
 KWH = Decimal("0.001")
-BE_PRICE = Decimal("0.000001")  # break-even precision: round-trips to the cent for any realistic annual grid kWh
+BE_PRICE = Decimal("0.000001")  # break-even precision; reproduces fuel cost within rounding tolerance
 
 
 def kq(x: Decimal) -> str:
@@ -83,8 +83,9 @@ def _month_tariff(tariffs, year, month, country, region, scope) -> Tariff:
     first, last = date(year, month, 1), date(year, month, calendar.monthrange(year, month)[1])
     a = select_tariff(tariffs, day=first, country=country, region=region, product_scope=scope)
     b = select_tariff(tariffs, day=last, country=country, region=region, product_scope=scope)
-    if a.tariff_id != b.tariff_id:
-        raise ObservationError("TARIFF_CHANGE_IN_MONTH", f"{year}-{month:02d}: {a.tariff_id} -> {b.tariff_id}")
+    if a is not b or not (a.valid_from <= first and last <= a.valid_to):
+        # a single tariff must cover the whole month (catches mid-month changes even when tariff_id is reused)
+        raise ObservationError("TARIFF_CHANGE_IN_MONTH", f"{year}-{month:02d}: {a.tariff_id} does not cover the whole month")
     return a
 
 
@@ -134,6 +135,7 @@ def _exact(sc: Mapping[str, Any], tariffs: Sequence[Tariff], price_scale: Decima
         comp = {c: ZERO for c in COMPONENTS}
         kwh = {"total_mains": need[i], "solar": ZERO, "grid": ZERO}
         seen_fees = {}  # fee_id -> (kind, amount): a shared fee is charged once per month across tariffs
+        fee_kind = {}  # fee_id -> kind across all fees this month: one id must not mean two fee kinds
         for loc, share in dist.items():
             if share == 0:
                 continue
@@ -156,6 +158,10 @@ def _exact(sc: Mapping[str, Any], tariffs: Sequence[Tariff], price_scale: Decima
             kwh["solar"] += solar
             kwh["grid"] += grid
             for f in t.fees:
+                if f.kind not in FEE_KINDS:
+                    raise ObservationError("FEE_KIND_INVALID", f"{f.fee_id}: {f.kind!r}")
+                if fee_kind.setdefault(f.fee_id, f.kind) != f.kind:
+                    raise ObservationError("FEE_ID_CONFLICT", f"fee {f.fee_id} used as {fee_kind[f.fee_id]} and {f.kind}")
                 if f.kind in ("FIXED_MONTHLY", "SUBSCRIPTION_MONTHLY"):
                     prev = seen_fees.get(f.fee_id)
                     if prev is not None:
@@ -279,7 +285,12 @@ def build_canonical(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observatio
     # charging strategy comparison
     strat_out = []
     for sid, dist in (strategies or {"BASELINE": sc["distribution"]}).items():
-        s2 = dict(sc, distribution=dist)
+        # claimed solar is baseline behaviour: alternative distributions use the physical solar bound instead
+        if dist == sc["distribution"]:
+            s2 = dict(sc)
+        else:
+            s2 = {k: v for k, v in sc.items() if k != "claimed_solar_kwh"}
+            s2["distribution"] = dist
         res = _monthly(s2, tariffs)
         strat_out.append({"strategy_id": sid, "distribution": {k: str(v) for k, v in validate_distribution(dist).items()},
                           "annual_total": str(res["annual_total"]),
@@ -302,8 +313,8 @@ def build_canonical(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observatio
                               "annual_difference_fuel_minus_electric": str(fc - base["annual_total"])})
         fuel_cost = fuel_annual_cost(fuel)
         # annual cost is linear in the energy price scale k: A + k*B
-        a0 = monthly_exact_total(sc, tariffs, ZERO)
-        b = monthly_exact_total(sc, tariffs, ONE) - a0
+        a0 = _monthly_exact_total(sc, tariffs, ZERO)
+        b = _monthly_exact_total(sc, tariffs, ONE) - a0
         grid_kwh = sum((r["kwh"]["grid"] for r in base["exact"]["months"]), ZERO)
         if b == 0 or grid_kwh == 0:
             breakeven = {"status": "NOT_APPLICABLE", "reason": "no grid energy cost to scale",
@@ -317,7 +328,7 @@ def build_canonical(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observatio
                 breakeven = {"status": "OK", "reason": None,
                              "price_per_kwh": str((k * b / grid_kwh).quantize(BE_PRICE, rounding=ROUND_HALF_UP)),
                              "scale_factor": str(k.quantize(BE_PRICE, rounding=ROUND_HALF_UP)),
-                             "definition": "uniform average grid price per kWh at which EV annual energy cost equals fuel annual cost"}
+                             "definition": "uniform average grid price per kWh at which EV annual energy cost equals fuel annual cost, within rounding tolerance"}
         fuel_block = {"annual_km": str(fuel["annual_km"]), "fuel_l_per_100km": str(fuel["fuel_l_per_100km"]),
                       "fuel_price_per_litre": str(fuel["fuel_price_per_litre"]), "currency": fuel["currency"], "annual_fuel_cost": str(fuel_cost)}
     else:
@@ -381,7 +392,7 @@ def build_canonical(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observatio
     return payload
 
 
-def monthly_exact_total(sc, tariffs, price_scale: Decimal) -> Decimal:
+def _monthly_exact_total(sc, tariffs, price_scale: Decimal) -> Decimal:
     ex = _exact(sc, tariffs, price_scale)
     return sum((sum(r["components"].values(), ZERO) for r in ex["months"]), ZERO)
 
