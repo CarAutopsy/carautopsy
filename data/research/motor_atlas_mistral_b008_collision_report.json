@@ -1,0 +1,620 @@
+{
+ "task": "MOTOR-ATLAS-MISTRAL-B008",
+ "generated_at": "2026-12-04",
+ "dataset_file": "motor_atlas_mistral_b008_20261204.json",
+ "conflicts": [
+  {
+   "conflict_id": "B008-CONFLICT-001",
+   "status": "OPEN",
+   "description": "Jeep Compass e-Hybrid (AT): Preistabelle 'Leistung 107 (145)' vs. Tech-Table 'KOMBINIERTE SYSTEMLEISTUNG 106/145'. Beide Wortlaeute erhalten; Systemleistung bewusst null; keine stillschweigende Korrektur, keine Addition.",
+   "values_in_conflict": [
+    "107 kW (145 PS) (Preistabelle, Datenstand 2026-10)",
+    "106 kW / 145 PS (Tech-Table 'KOMBINIERTE SYSTEMLEISTUNG', Datenstand 2026-10)"
+   ],
+   "resolution": null,
+   "related_record_ids": [
+    "jeep-compass-at-e-hybrid"
+   ]
+  },
+  {
+   "conflict_id": "B008-CONFLICT-002",
+   "status": "OPEN",
+   "description": "Jeep Compass BEV (AT): Preistabellen-Batterielabels '743 kWh' / '963 kWh' vs. Tech-Table '74 KWH' / '96 KWH'. Druckfehler vermutet, aber nicht verifiziert; beide Wortlaeute erhalten; Tech-Table-Werte (80/74 bzw. 103/96 kWh) als Batteriekapazitaet erfasst.",
+   "values_in_conflict": [
+    "'743 kWh' / '963 kWh' (Preistabelle)",
+    "'74 KWH' / '96 KWH' (Tech-Table)"
+   ],
+   "resolution": null,
+   "related_record_ids": [
+    "jeep-compass-at-e-74",
+    "jeep-compass-at-e-96-fwd",
+    "jeep-compass-at-e-96-awd"
+   ]
+  },
+  {
+   "conflict_id": "B008-CONFLICT-003",
+   "status": "OPEN",
+   "description": "Jeep Compass Elektro 96 kWh Summit, Code 434.1QB (AT): brutto 54.300 EUR vs. netto 42.250,00 EUR wie gedruckt. Bei 20% MwSt. impliziert das Netto 50.700 EUR brutto; aus dem Brutto berechnet 45.250,00 EUR netto. Unklar, welcher Wert fehlerhaft; beide erhalten.",
+   "values_in_conflict": [
+    "brutto 54.300 EUR (gedruckt)",
+    "netto 42.250,00 EUR (gedruckt; impliziert 50.700 brutto)",
+    "netto 45.250,00 EUR (aus brutto 54.300/1,2 berechnet)"
+   ],
+   "resolution": null,
+   "related_record_ids": [
+    "jeep-compass-at-e-96-fwd"
+   ]
+  },
+  {
+   "conflict_id": "B008-CONFLICT-004",
+   "status": "OPEN",
+   "description": "Alfa Romeo Tonale Ibrida (AT): Preislisten-Header '118+15 (175)' vs. Tech-Table 'Max Systemleistung 128/175 kW/PS'. Komponentensumme (133 kW) entspricht weder 128 kW noch ist 175 PS eindeutig zugeordnet; beide Wortlaeute erhalten; Systemleistung null; keine Addition.",
+   "values_in_conflict": [
+    "118+15 (175) (Preislisten-Header, Stand Januar 2026)",
+    "128/175 kW/PS (Tech-Table 'Max Systemleistung', Stand Januar 2026)"
+   ],
+   "resolution": null,
+   "related_record_ids": [
+    "alfa-tonale-at-ibrida"
+   ]
+  },
+  {
+   "conflict_id": "B008-CONFLICT-005",
+   "status": "OPEN",
+   "description": "Alfa Romeo Tonale PHEV (AT): Preislisten-Header '110+94 (270)' vs. Tech-Table 'Max Systemleistung 198/270 kW/PS'. Komponentensumme (204 kW) entspricht nicht 198 kW; beide Wortlaeute erhalten; Systemleistung null; keine Addition.",
+   "values_in_conflict": [
+    "110+94 (270) (Preislisten-Header, Stand Januar 2026)",
+    "198/270 kW/PS (Tech-Table 'Max Systemleistung', Stand Januar 2026)"
+   ],
+   "resolution": null,
+   "related_record_ids": [
+    "alfa-tonale-at-phev"
+   ]
+  },
+  {
+   "conflict_id": "B008-CONFLICT-006",
+   "status": "OPEN",
+   "description": "Alfa Romeo Tonale DE (MY27-Liste Oktober 2026) vs. AT (Liste Januar 2026): DE-Header '1.5 VGT Hybrid 128 kW (174 PS)' und '1.3 VGT MultiAir 197 kW (268 PS)' vs. AT-Tech-Table '128/175' und '198/270'. kW identisch; PS-Differenzen (174/175 bzw. 268/270) moegliche Rundungs- oder Editionsdifferenz - nicht verifiziert. Marktgetrennte Records; keine Wertuebernahme.",
+   "values_in_conflict": [
+    "DE MY27: 128 kW (174 PS) bzw. 197 kW (268 PS)",
+    "AT: 128/175 bzw. 198/270 kW/PS (Tech-Table)"
+   ],
+   "resolution": null,
+   "related_record_ids": [
+    "alfa-tonale-de-ibrida",
+    "alfa-tonale-at-ibrida",
+    "alfa-tonale-de-phev",
+    "alfa-tonale-at-phev"
+   ]
+  },
+  {
+   "conflict_id": "B008-CONFLICT-007",
+   "status": "OPEN",
+   "description": "Jeep Compass Elektro 74 kWh (AT): Stromverbrauch Preistabelle '17,5-18,6' vs. Tech-Table '17,4-18,6 kWh/100km'. Beide Wortlaeute erhalten; Tech-Wert als wltp-Wert erfasst.",
+   "values_in_conflict": [
+    "17,5-18,6 kWh/100km (Preistabelle)",
+    "17,4-18,6 kWh/100km (Tech-Table)"
+   ],
+   "resolution": null,
+   "related_record_ids": [
+    "jeep-compass-at-e-74"
+   ]
+  }
+ ],
+ "collisions": [
+  {
+   "collision_id": "B008-COLL-01",
+   "status": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "description": "54-kWh-BEV-Familiennotiz: Jeep Avenger Elektro (54/51 kWh, 115 kW), Jeep Compass Elektro 74 kWh (74 kWh nutzbar, 157 kW) und Alfa Romeo Junior Elettrica (54 kWh, 115 kW) aehnliche Batterie-/Leistungsparameter; Plattform- bzw. Komponentengleichheit nicht dokumentiert; alle Werte marktspezifisch aus den jeweiligen Dokumenten; keine Wertuebernahme.",
+   "related_artifacts": [],
+   "related_record_ids": [
+    "jeep-avenger-at-elektro",
+    "jeep-compass-at-e-74",
+    "alfa-junior-at-elettrica",
+    "alfa-junior-de-elettrica"
+   ]
+  },
+  {
+   "collision_id": "B008-COLL-02",
+   "status": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "description": "Alfa Romeo Tonale PHEV (1.3 T4, 15,5/12,0 kWh, e-AWD) vs. Jeep Compass PHEV (1.6, 21/18 kWh, FWD): Kandidat-Plattformfamilie im Stellantis-Umfeld; unterschiedliche dokumentierte Antriebe/Batterien; keine Wertuebernahme; Identitaetslink unverifiziert.",
+   "related_artifacts": [],
+   "related_record_ids": [
+    "alfa-tonale-at-phev",
+    "alfa-tonale-de-phev",
+    "jeep-compass-at-phev"
+   ]
+  },
+  {
+   "collision_id": "B008-COLL-03",
+   "status": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "description": "Alfa Romeo Junior Elettrica (54 kWh, 115 kW) vs. Fiat 600e (B007-Datensatz, PR #252): Kandidat-technische Aehnlichkeit; Plattformgleichheit nicht dokumentiert; keine Wertuebernahme.",
+   "related_artifacts": [
+    "B007 dataset (PR #252)"
+   ],
+   "related_record_ids": [
+    "alfa-junior-at-elettrica",
+    "alfa-junior-de-elettrica"
+   ]
+  },
+  {
+   "collision_id": "B008-COLL-04",
+   "status": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "description": "Alfa Romeo Junior vs. Jeep Avenger: Kompaktsegment-Familiennotiz (beide Stellantis, aehnliche Groesse); keine dokumentierte Plattform-/Identitaetsgleichheit; keine Wertuebernahme.",
+   "related_artifacts": [],
+   "related_record_ids": [
+    "alfa-junior-at-ibrida",
+    "jeep-avenger-at-benzin"
+   ]
+  }
+ ],
+ "blockers": [
+  {
+   "blocker_id": "B008-BLOCK-01",
+   "severity": "access_refused",
+   "description": "jeep.de verweigert automatisierten Zugriff (kein Umgehungversuch). DE-Records fuer Jeep Avenger/Compass daher nicht erstellt; keine Inferenz von Werten ueber Maerkte."
+  },
+  {
+   "blocker_id": "B008-BLOCK-02",
+   "severity": "evidence_gap",
+   "description": "Jeep Renegade, Wrangler, Grand Cherokee und Recon: in den eingesetzten AT/DE-Quelldokumenten nicht belegt bzw. keine amtliche Dokumentation gefunden (Recon nur als Zukunftsankuendigung ohne Preis-/Tech-Dokument). Keine Records erstellt; Luecke dokumentiert statt gefuellt."
+  },
+  {
+   "blocker_id": "B008-BLOCK-03",
+   "severity": "licence_gate",
+   "description": "Stellantis-/FCA-Quellenbedingungen entsprechen keiner A11-Lizenzkategorie {synthetic, cc_by_4_0, owner_curated}; Katalogkonvertierung blockiert. Keine Lizenz-Interpretation erfunden."
+  },
+  {
+   "blocker_id": "B008-BLOCK-04",
+   "severity": "provenance_binding",
+   "description": "Alle Preis-/Tech-Tabellen liegen nur als Textextraktion vor (keine visuelle Verifikation der PDF-Seiten-/Spaltenbindung). is_exact_price nur bei explizit identifizierbarer Zeile (Versionscode) und Trim-Spalte; unbekannte Bindungen bleiben UNKNOWN (inkl. Tonale-Anhaengelast-Bindung und Compass-Reichweiten-Zuordnung)."
+  },
+  {
+   "blocker_id": "B008-BLOCK-05",
+   "severity": "evidence_gap",
+   "description": "Alfa Romeo Junior: AT-Tech-Table (Massen/WLTP) im Extrakt abgeschnitten; AT-Leistungsangaben Ibrida/Q4 nicht erfasst; DE-MY27-Junior-Liste nicht abgerufen. Keine Ableitungen; Luecken als MISSING dokumentiert."
+  },
+  {
+   "blocker_id": "B008-BLOCK-06",
+   "severity": "evidence_gap",
+   "description": "jeep.at listet 'PREISLISTE AVENGER MY27' und 'Neuer Avenger 85th Anniversary' (S-JEEP-AT-WEB); MY27-Liste nicht abgerufen. Keine MY27-Records erstellt; Avenger-Records dokumentieren MY2026 (explizit)."
+  }
+ ],
+ "source_register": [
+  {
+   "source_id": "S-AV-AT",
+   "publisher": "FCA Austria GmbH (jeep.at)",
+   "title": "JEEP(R) AVENGER Spezifikationen & Preise Modelljahr 2026. Gueltig ab 05/2026.",
+   "url": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Avenger_MY25.pdf",
+   "document_date": "2026-05-18",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) FCA Austria GmbH / FCA Germany AG / Stellantis Europe (Jeep, Alfa Romeo). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-AV-AT-WEB",
+   "publisher": "Jeep Austria (jeep.at)",
+   "title": "Jeep Avenger Angebotsseite mit Startpreisen (abgerufen 2026-12-04)",
+   "url": "https://www.jeep.at/angebote/avenger/",
+   "document_date": null,
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) FCA Austria GmbH / FCA Germany AG / Stellantis Europe (Jeep, Alfa Romeo). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-CO-AT",
+   "publisher": "FCA Austria GmbH (jeep.at)",
+   "title": "JEEP(R) NEUER COMPASS Spezifikationen & Preise Modelljahr 2026. Gueltig ab 10/2026.",
+   "url": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Compass_MY26.pdf",
+   "document_date": "2026-10-01",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) FCA Austria GmbH / FCA Germany AG / Stellantis Europe (Jeep, Alfa Romeo). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-JEEP-AT-WEB",
+   "publisher": "Jeep Austria (jeep.at)",
+   "title": "jeep.at Modellnavigation: 'Neuer Avenger 85th Anniversary' und 'PREISLISTE AVENGER MY27' gelistet; 'Neuer Compass 4xe Elektro' / 'Plug-In-Hybrid Version bereits bestellbar' (abgerufen 2026-12-04)",
+   "url": "https://www.jeep.at/",
+   "document_date": null,
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) FCA Austria GmbH / FCA Germany AG / Stellantis Europe (Jeep, Alfa Romeo). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-JUN-AT",
+   "publisher": "Alfa Romeo Handel Oesterreich; autorisiertes Handelsnetz Vogl+CO (vogl-auto.at)",
+   "title": "Preisliste und technische Daten - Alfa Romeo Junior, Stand Dezember 2025 (NoVA-2026- und NoVA-2025-Edition)",
+   "url": "https://www.vogl-auto.at/app/uploads/2026/01/alfa-romeo-junior-preisliste-at-nova-2026-vogl-auto.pdf",
+   "document_date": "2025-12-02",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) FCA Austria GmbH / FCA Germany AG / Stellantis Europe (Jeep, Alfa Romeo). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-JUN-AT-WEB",
+   "publisher": "Alfa Romeo Austria (alfaromeo.at)",
+   "title": "alfaromeo.at Modellseiten Junior Elettrica ('ab EUR 39.900', Stand Okt 2026) und Junior Ibrida ('ab EUR 30.950', Stand Nov 2026, MY27); Deeplinks nicht protokolliert",
+   "url": "https://www.alfaromeo.at/",
+   "document_date": null,
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) FCA Austria GmbH / FCA Germany AG / Stellantis Europe (Jeep, Alfa Romeo). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-JUN-DE",
+   "publisher": "Stellantis Europe / Alfa Romeo Deutschland (media.stellantis.com)",
+   "title": "ALFA ROMEO JUNIOR - PREISLISTE HERBST 2025, MODELLJAHR 2026",
+   "url": "https://www.media.stellantis.com/uploads/de/model-document/alfaromeojuniormodelljahr2026preislistebeta-68da3c7cd1c46.pdf",
+   "document_date": "2025-09-25",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) FCA Austria GmbH / FCA Germany AG / Stellantis Europe (Jeep, Alfa Romeo). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-QF-DE",
+   "publisher": "Stellantis Europe / Alfa Romeo Deutschland (media.stellantis.com)",
+   "title": "ALFA ROMEO GIULIA / STELVIO QUADRIFOGLIO - PREISLISTE APRIL 2026",
+   "url": "https://www.media.stellantis.com/uploads/de/model-document/preislistemy25quadrifoglio_apr_26-69dc941320bb1.pdf",
+   "document_date": "2026-04-01",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) FCA Austria GmbH / FCA Germany AG / Stellantis Europe (Jeep, Alfa Romeo). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-TON-AT",
+   "publisher": "Alfa Romeo Handel Oesterreich; autorisiertes Handelsnetz Vogl+CO (vogl-auto.at)",
+   "title": "Preisliste und technische Daten - Tonale, Stand Januar 2026",
+   "url": "https://www.vogl-auto.at/app/uploads/2026/01/Preisliste-Tonale-4.pdf",
+   "document_date": "2026-01-11",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) FCA Austria GmbH / FCA Germany AG / Stellantis Europe (Jeep, Alfa Romeo). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  },
+  {
+   "source_id": "S-TON-DE",
+   "publisher": "Stellantis Europe / Alfa Romeo Deutschland (media.stellantis.com)",
+   "title": "ALFA ROMEO TONALE - PREISLISTE OKTOBER 2026 (MY27)",
+   "url": "https://www.media.stellantis.com/uploads/de/model-document/preislistemy27tonaleokt_26-6ace244c6f2a8.pdf",
+   "document_date": "2026-10-02",
+   "retrieved_at": "2026-12-04",
+   "license_terms": "(c) FCA Austria GmbH / FCA Germany AG / Stellantis Europe (Jeep, Alfa Romeo). Urheberrechtlich geschuetzt; keine Open-Content-Lizenz; keine Weiterverbreitungs- oder kommerziellen Nutzungsrechte eingeraeumt. Research-only (RESEARCH_ONLY); Katalogaktivierung gemaess docs/data-rights-policy.md verboten."
+  }
+ ],
+ "missing_field_summary": {
+  "by_frequency": {
+   "provenance.field_provenance.page_column_binding": "Alle PDF-Tabellen nur als Textextraktion; Seiten-/Spaltenbindung UNKNOWN (BLOCK-04).",
+   "mass_measurements.gross_vehicle_weight_kg": "Compass AT: keine zGM-Zeile im Dokument; Junior/Tonale-DE/Quadrifoglio: Massenzeilen im Extrakt nicht erfasst.",
+   "mass_measurements.trailer_braked_kg": "Tonale AT: gebremst/ungebremst-Bindung der Anhaengelastzeile ('700 / 1.025|1.500|1.250') im Extrakt nicht eindeutig; Werte in measurement_note erhalten.",
+   "powertrain.system_power_kW": "Nur bei direkt dokumentierter Systemleistung gesetzt; bei Widerspruch (Compass e-Hybrid 107 vs. 106; Tonale AT 118+15(175) vs. 128/175 bzw. 110+94(270) vs. 198/270) und bei fehlender Angabe (Junior AT/AT-Q4, Junior DE-Q4) bewusst null.",
+   "powertrain.electric_motor.power_30min_kW": "Nur dokumentierte Nennleistung erfasst (Avenger Elektro 62; Compass 105/143, PHEV 36/50); keine gesetzliche 30-Minuten-Angabe in Jeep-/Alfa-Dokumenten ausgewiesen -> nie gefolgert.",
+   "wltp.consumption_combined_kwh_100km": "Compass PHEV: Stromverbrauch im Dokument 'TBD'."
+  },
+  "policy": "Unbekannte Werte bleiben null; keine Uebertragung zwischen Modellen/Maerkten/Marken; widerspruechliche Angaben bleiben als OPEN-Konflikte erhalten."
+ },
+ "readiness": {
+  "records_total": 26,
+  "unique_record_ids": 26,
+  "unique_duplicate_keys": 26,
+  "market_distribution": {
+   "AT": 16,
+   "DE": 10
+  },
+  "vehicle_class_distribution": {
+   "passenger": 26
+  },
+  "model_year_distribution": {
+   "2026": 13,
+   "None": 10,
+   "2027": 3
+  },
+  "conflict_reference_integrity": "PASS (skriptgeprueft: alle Referenzen loesen zu definierten Konflikt-IDs auf)",
+  "intake_size_gates": "Eingehalten (siehe validation_results im A11-Mapping)",
+  "model_year_evidence": "MY2026 explizit (Avenger/Compass AT, Junior DE); MY2027 explizit (Tonale DE); alle anderen model_year=null",
+  "gaps": [
+   "jeep.de verweigert automatisierten Zugriff (kein Umgehungversuch). DE-Records fuer Jeep Avenger/Compass daher nicht erstellt; keine Inferenz von Werten ueber Maerkte.",
+   "Jeep Renegade, Wrangler, Grand Cherokee und Recon: in den eingesetzten AT/DE-Quelldokumenten nicht belegt bzw. keine amtliche Dokumentation gefunden (Recon nur als Zukunftsankuendigung ohne Preis-/Tech-Dokument). Keine Records erstellt; Luecke dokumentiert statt gefuellt.",
+   "Stellantis-/FCA-Quellenbedingungen entsprechen keiner A11-Lizenzkategorie {synthetic, cc_by_4_0, owner_curated}; Katalogkonvertierung blockiert. Keine Lizenz-Interpretation erfunden.",
+   "Alle Preis-/Tech-Tabellen liegen nur als Textextraktion vor (keine visuelle Verifikation der PDF-Seiten-/Spaltenbindung). is_exact_price nur bei explizit identifizierbarer Zeile (Versionscode) und Trim-Spalte; unbekannte Bindungen bleiben UNKNOWN (inkl. Tonale-Anhaengelast-Bindung und Compass-Reichweiten-Zuordnung).",
+   "Alfa Romeo Junior: AT-Tech-Table (Massen/WLTP) im Extrakt abgeschnitten; AT-Leistungsangaben Ibrida/Q4 nicht erfasst; DE-MY27-Junior-Liste nicht abgerufen. Keine Ableitungen; Luecken als MISSING dokumentiert.",
+   "jeep.at listet 'PREISLISTE AVENGER MY27' und 'Neuer Avenger 85th Anniversary' (S-JEEP-AT-WEB); MY27-Liste nicht abgerufen. Keine MY27-Records erstellt; Avenger-Records dokumentieren MY2026 (explizit)."
+  ]
+ },
+ "records_index": [
+  {
+   "record_id": "jeep-avenger-at-benzin",
+   "duplicate_check_key": "AT|Avenger|None|None|1.2 GSE T3 Turbo 74 kW (100 PS)",
+   "market": "AT",
+   "model": "Avenger",
+   "trim": null,
+   "powertrain_name": "1.2 GSE T3 Turbo 74 kW (100 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 5,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "jeep-avenger-at-e-hybrid",
+   "duplicate_check_key": "AT|Avenger|None|None|1.2 e-Hybrid 81 kW (110 PS)",
+   "market": "AT",
+   "model": "Avenger",
+   "trim": null,
+   "powertrain_name": "1.2 e-Hybrid 81 kW (110 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "jeep-avenger-at-4xe",
+   "duplicate_check_key": "AT|Avenger|None|None|1.2 T3 4xe 107 kW (145 PS) eAWD",
+   "market": "AT",
+   "model": "Avenger",
+   "trim": null,
+   "powertrain_name": "1.2 T3 4xe 107 kW (145 PS) eAWD",
+   "vehicle_class": "passenger",
+   "price_observation_count": 5,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "jeep-avenger-at-elektro",
+   "duplicate_check_key": "AT|Avenger|None|None|Elektro 54 kWh 115 kW (156 PS)",
+   "market": "AT",
+   "model": "Avenger",
+   "trim": null,
+   "powertrain_name": "Elektro 54 kWh 115 kW (156 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "jeep-compass-at-e-hybrid",
+   "duplicate_check_key": "AT|Compass|None|None|1.2 e-Hybrid 107 (145)",
+   "market": "AT",
+   "model": "Compass",
+   "trim": null,
+   "powertrain_name": "1.2 e-Hybrid 107 (145)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": [
+    "B008-CONFLICT-001"
+   ]
+  },
+  {
+   "record_id": "jeep-compass-at-phev",
+   "duplicate_check_key": "AT|Compass|None|None|1.6 Plug-In-Hybrid 165 kW (225 PS)",
+   "market": "AT",
+   "model": "Compass",
+   "trim": null,
+   "powertrain_name": "1.6 Plug-In-Hybrid 165 kW (225 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "jeep-compass-at-e-74",
+   "duplicate_check_key": "AT|Compass|None|None|Elektro 74 kWh 157 kW (213 PS)",
+   "market": "AT",
+   "model": "Compass",
+   "trim": null,
+   "powertrain_name": "Elektro 74 kWh 157 kW (213 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": [
+    "B008-CONFLICT-002",
+    "B008-CONFLICT-007"
+   ]
+  },
+  {
+   "record_id": "jeep-compass-at-e-96-fwd",
+   "duplicate_check_key": "AT|Compass|None|None|Elektro 96 kWh 170 kW (231 PS) FWD",
+   "market": "AT",
+   "model": "Compass",
+   "trim": null,
+   "powertrain_name": "Elektro 96 kWh 170 kW (231 PS) FWD",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": [
+    "B008-CONFLICT-002",
+    "B008-CONFLICT-003"
+   ]
+  },
+  {
+   "record_id": "jeep-compass-at-e-96-awd",
+   "duplicate_check_key": "AT|Compass|None|None|Elektro 96 kWh AWD 276 kW (375 PS)",
+   "market": "AT",
+   "model": "Compass",
+   "trim": null,
+   "powertrain_name": "Elektro 96 kWh AWD 276 kW (375 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": [
+    "B008-CONFLICT-002"
+   ]
+  },
+  {
+   "record_id": "alfa-junior-at-ibrida",
+   "duplicate_check_key": "AT|Junior|None|None|Ibrida 1.2 (FWD, e-DCT6)",
+   "market": "AT",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Ibrida 1.2 (FWD, e-DCT6)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 7,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-at-ibrida-q4",
+   "duplicate_check_key": "AT|Junior|None|None|Ibrida Q4 (eAWD)",
+   "market": "AT",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Ibrida Q4 (eAWD)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 4,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-at-elettrica",
+   "duplicate_check_key": "AT|Junior|None|None|Elettrica 54 kWh 115 kW (156 PS)",
+   "market": "AT",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Elettrica 54 kWh 115 kW (156 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-at-elettrica-veloce",
+   "duplicate_check_key": "AT|Junior|None|None|Elettrica Veloce 207 kW (280 PS)",
+   "market": "AT",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Elettrica Veloce 207 kW (280 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 2,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-de-ibrida",
+   "duplicate_check_key": "DE|Junior|None|None|Ibrida 107 kW (145 PS) FWD",
+   "market": "DE",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Ibrida 107 kW (145 PS) FWD",
+   "vehicle_class": "passenger",
+   "price_observation_count": 4,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-de-ibrida-q4",
+   "duplicate_check_key": "DE|Junior|None|None|Ibrida Q4 (+21 kW Heckmotor)",
+   "market": "DE",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Ibrida Q4 (+21 kW Heckmotor)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 3,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-de-elettrica",
+   "duplicate_check_key": "DE|Junior|None|None|Elettrica 115 kW (156 PS)",
+   "market": "DE",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Elettrica 115 kW (156 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 4,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-junior-de-elettrica-veloce",
+   "duplicate_check_key": "DE|Junior|None|None|Elettrica 280 Veloce 207 kW (280 PS)",
+   "market": "DE",
+   "model": "Junior",
+   "trim": null,
+   "powertrain_name": "Elettrica 280 Veloce 207 kW (280 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 2,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-tonale-at-diesel",
+   "duplicate_check_key": "AT|Tonale|None|None|Diesel 1.6 Multijet 96 kW (130 PS)",
+   "market": "AT",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Diesel 1.6 Multijet 96 kW (130 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-tonale-at-ibrida",
+   "duplicate_check_key": "AT|Tonale|None|None|Ibrida 1.5 T4 Hybrid (Header 118+15 (175))",
+   "market": "AT",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Ibrida 1.5 T4 Hybrid (Header 118+15 (175))",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": [
+    "B008-CONFLICT-004"
+   ]
+  },
+  {
+   "record_id": "alfa-tonale-at-phev",
+   "duplicate_check_key": "AT|Tonale|None|None|Ibrida Plug-In 1.3 T4 PHEV (Header 110+94 (270))",
+   "market": "AT",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Ibrida Plug-In 1.3 T4 PHEV (Header 110+94 (270))",
+   "vehicle_class": "passenger",
+   "price_observation_count": 6,
+   "open_conflict_refs": [
+    "B008-CONFLICT-005"
+   ]
+  },
+  {
+   "record_id": "alfa-tonale-de-ibrida",
+   "duplicate_check_key": "DE|Tonale|None|None|Ibrida 128 kW (174 PS)",
+   "market": "DE",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Ibrida 128 kW (174 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 5,
+   "open_conflict_refs": [
+    "B008-CONFLICT-006"
+   ]
+  },
+  {
+   "record_id": "alfa-tonale-de-phev",
+   "duplicate_check_key": "DE|Tonale|None|None|Ibrida Plug-In 197 kW (268 PS) Q4",
+   "market": "DE",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Ibrida Plug-In 197 kW (268 PS) Q4",
+   "vehicle_class": "passenger",
+   "price_observation_count": 5,
+   "open_conflict_refs": [
+    "B008-CONFLICT-006"
+   ]
+  },
+  {
+   "record_id": "alfa-tonale-de-diesel",
+   "duplicate_check_key": "DE|Tonale|None|None|Diesel 96 kW (130 PS)",
+   "market": "DE",
+   "model": "Tonale",
+   "trim": null,
+   "powertrain_name": "Diesel 96 kW (130 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 5,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-giulia-quadrifoglio-de",
+   "duplicate_check_key": "DE|Giulia|None|Quadrifoglio|Quadrifoglio 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "market": "DE",
+   "model": "Giulia",
+   "trim": "Quadrifoglio",
+   "powertrain_name": "Quadrifoglio 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 2,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-giulia-quadrifoglio-oro-de",
+   "duplicate_check_key": "DE|Giulia|None|Quadrifoglio ORO|Quadrifoglio ORO 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "market": "DE",
+   "model": "Giulia",
+   "trim": "Quadrifoglio ORO",
+   "powertrain_name": "Quadrifoglio ORO 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 2,
+   "open_conflict_refs": []
+  },
+  {
+   "record_id": "alfa-stelvio-quadrifoglio-de",
+   "duplicate_check_key": "DE|Stelvio|None|Quadrifoglio|Quadrifoglio Q4 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "market": "DE",
+   "model": "Stelvio",
+   "trim": "Quadrifoglio",
+   "powertrain_name": "Quadrifoglio Q4 2.9 V6 Bi-Turbo 382 kW (520 PS)",
+   "vehicle_class": "passenger",
+   "price_observation_count": 2,
+   "open_conflict_refs": []
+  }
+ ]
+}
