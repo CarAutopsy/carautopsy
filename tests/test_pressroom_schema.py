@@ -265,12 +265,23 @@ class VerifiedGateTests(unittest.TestCase):
             (root / "engine" / "field_provenance.py").write_text("", encoding="utf-8")
             (root / "country-packs" / "AT").mkdir(parents=True)
             (root / "country-packs" / "AT" / "manifest.yaml").write_text("status: verified\n", encoding="utf-8")
-            good = rehash(self.verified())
+            good = self.verified()
+            good["country_pack_digest"] = V.pack_digest(root, "AT")
+            good = rehash(good)
             with mock.patch.object(V, "VERIFIED_PATH_ENABLED", True):
                 self.assertTrue(V.verified_blockers(good, root))  # flag alone is not enough
             with mock.patch.object(V, "VERIFIED_PATH_ENABLED", True), \
-                    mock.patch.object(V, "FIELD_PROVENANCE_GATE", lambda *a: True):
+                    mock.patch.object(V, "FIELD_PROVENANCE_GATE", lambda *a: True), \
+                    mock.patch.object(V, "checkout_commit", lambda *a: COMMIT):
                 self.assertEqual(V.verified_blockers(good, root), [])
+                for key, value in (("country_pack_digest", "f" * 64), ("country_pack_digest", None),
+                                   ("inputs", [])):
+                    bad = copy.deepcopy(good)
+                    bad[key] = value
+                    self.assertTrue(V.verified_blockers(bad, root), key)
+                bad = copy.deepcopy(good)
+                bad["engine"]["commit"] = "1" * 40
+                self.assertTrue(V.verified_blockers(bad, root))
                 for path, value in ((("gates", "field_provenance_gate"), "ABSENT"),
                                     (("gates", "country_pack_status"), "draft"),
                                     (("gates", "engine_readiness"), "NOT_RUN")):
