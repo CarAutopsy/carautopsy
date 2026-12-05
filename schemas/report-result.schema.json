@@ -104,15 +104,80 @@
       }
     },
     "input": {
+      "anyOf": [
+        {"$ref": "#/$defs/input_money"},
+        {"$ref": "#/$defs/input_quantity"},
+        {"$ref": "#/$defs/input_text"},
+        {"$ref": "#/$defs/input_flag"}
+      ]
+    },
+    "input_money": {
       "type": "object", "additionalProperties": false,
       "required": ["name", "kind", "value", "value_status", "unit", "required", "origin", "provenance_class", "evidence_ref", "evidence_status"],
       "properties": {
+        "kind": {"const": "money"},
+        "value": {"type": ["integer", "null"]},
+        "unit": {"const": "cents"},
         "name": {"type": "string", "pattern": "^[a-z][a-z0-9_.]{0,127}$"},
-        "kind": {"enum": ["money", "quantity", "text", "flag"]},
-        "value": {"type": ["integer", "string", "boolean", "null"]},
         "value_status": {"enum": ["present", "missing", "withheld"]},
-        "unit": {"enum": [null, "cents", "km", "km_per_year", "months", "years", "days", "wh_per_km",
-                          "kwh", "l_per_100km", "kw", "g_per_km", "basis_points", "count"]},
+        "required": {"type": "boolean"},
+        "origin": {"enum": ["catalogue", "country_pack", "user", "synthetic", "source_benchmark"]},
+        "provenance_class": {"enum": [
+          "STATUTORY", "MARKET_ESTIMATE", "USER_ASSUMPTION", "UNSOURCED_DEFAULT",
+          "RESEARCH_UNVERIFIED", "SCENARIO", "LOCAL_ONLY", "SYNTHETIC", "SOURCE_PUBLISHED"
+        ]},
+        "evidence_ref": {"type": ["string", "null"], "minLength": 1},
+        "evidence_status": {"$ref": "#/$defs/evidence_status"}
+      }
+    },
+    "input_quantity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "kind", "value", "value_status", "unit", "required", "origin", "provenance_class", "evidence_ref", "evidence_status"],
+      "properties": {
+        "kind": {"const": "quantity"},
+        "value": {"type": ["integer", "null"]},
+        "unit": {"enum": ["km", "km_per_year", "months", "years", "days", "wh_per_km", "kwh",
+                          "l_per_100km", "kw", "g_per_km", "basis_points", "count"]},
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_.]{0,127}$"},
+        "value_status": {"enum": ["present", "missing", "withheld"]},
+        "required": {"type": "boolean"},
+        "origin": {"enum": ["catalogue", "country_pack", "user", "synthetic", "source_benchmark"]},
+        "provenance_class": {"enum": [
+          "STATUTORY", "MARKET_ESTIMATE", "USER_ASSUMPTION", "UNSOURCED_DEFAULT",
+          "RESEARCH_UNVERIFIED", "SCENARIO", "LOCAL_ONLY", "SYNTHETIC", "SOURCE_PUBLISHED"
+        ]},
+        "evidence_ref": {"type": ["string", "null"], "minLength": 1},
+        "evidence_status": {"$ref": "#/$defs/evidence_status"}
+      }
+    },
+    "input_text": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "kind", "value", "value_status", "unit", "required", "origin", "provenance_class", "evidence_ref", "evidence_status"],
+      "properties": {
+        "kind": {"const": "text"},
+        "value": {"type": ["string", "null"], "minLength": 1, "maxLength": 2000},
+        "unit": {"const": null},
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_.]{0,127}$"},
+        "value_status": {"enum": ["present", "missing", "withheld"]},
+        "required": {"type": "boolean"},
+        "origin": {"enum": ["catalogue", "country_pack", "user", "synthetic", "source_benchmark"]},
+        "provenance_class": {"enum": [
+          "STATUTORY", "MARKET_ESTIMATE", "USER_ASSUMPTION", "UNSOURCED_DEFAULT",
+          "RESEARCH_UNVERIFIED", "SCENARIO", "LOCAL_ONLY", "SYNTHETIC", "SOURCE_PUBLISHED"
+        ]},
+        "evidence_ref": {"type": ["string", "null"], "minLength": 1},
+        "evidence_status": {"$ref": "#/$defs/evidence_status"}
+      }
+    },
+    "input_flag": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "kind", "value", "value_status", "unit", "required", "origin", "provenance_class", "evidence_ref", "evidence_status"],
+      "properties": {
+        "kind": {"const": "flag"},
+        "value": {"type": ["boolean", "null"]},
+        "unit": {"const": null},
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_.]{0,127}$"},
+        "value_status": {"enum": ["present", "missing", "withheld"]},
         "required": {"type": "boolean"},
         "origin": {"enum": ["catalogue", "country_pack", "user", "synthetic", "source_benchmark"]},
         "provenance_class": {"enum": [

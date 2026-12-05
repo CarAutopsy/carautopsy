@@ -411,7 +411,7 @@ class CodexFollowUpTests(unittest.TestCase):
         self.assertTrue(V.schema_errors([], schema))
         schema = {"anyOf": [{"type": "string"}, {"type": "object", "additionalProperties": {}}]}
         self.assertTrue(V.schema_errors("x", schema))
-        for ref in ("https://example.invalid/schema", "#/$defs/nonexistent"):
+        for ref in ("https://example.invalid/schema", "#/$defs/nonexistent", None):
             schema = {"anyOf": [{"type": "string"}, {"$ref": ref}], "$defs": {}}
             self.assertTrue(V.schema_errors("x", schema), ref)
         self.assertEqual(V.schema_keyword_errors(V.load_schema()), [])
@@ -426,7 +426,9 @@ class CodexFollowUpTests(unittest.TestCase):
         self.assertEqual(euros_to_cents("-12.30"), -1230)
         self.assertEqual(euros_to_cents("1." + "0" * 30), 100)
         self.assertEqual(euros_to_cents("0"), 0)
-        for huge in ("1" * 1001, "1e1000000", "1" + "0" * 29):
+        self.assertEqual(euros_to_cents("0E+31"), 0)
+        self.assertEqual(euros_to_cents("0." + "0" * 31), 0)
+        for huge in ("1" * 1001, "1e1000000", "1" + "0" * 29, "1" + "0" * 40000):
             with self.assertRaises(ValueError, msg=huge[:12]):
                 euros_to_cents(huge)
 
@@ -439,6 +441,21 @@ class UnitVocabularyTests(unittest.TestCase):
                              _input("home_charging", True, kind="flag", required=False),
                              _input("region_label", "Wien", kind="text", required=False)]
         self.assertEqual(V.validate_report(finalize(report)), [])
+
+    def test_rate_names_may_be_quantities(self):
+        report = base()
+        report["inputs"] += [_input("tax_rate", 2000, unit="basis_points", required=False),
+                             _input("discount_rate", 300, unit="basis_points", required=False)]
+        self.assertEqual(V.validate_report(finalize(report)), [])
+
+    def test_schema_alone_types_money(self):
+        schema = V.load_schema()
+        for bad in (True, "12.50", 12.5):
+            item = _input("list_price", bad, kind="money")
+            node = {"$ref": "#/$defs/input", "$defs": schema["$defs"]}
+            self.assertTrue(V.schema_errors(item, node), bad)
+        item = _input("list_price", 1250, kind="money")
+        self.assertEqual(V.schema_errors(item, {"$ref": "#/$defs/input", "$defs": schema["$defs"]}), [])
 
     def test_free_text_unit_rejected(self):
         report = base()

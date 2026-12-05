@@ -43,6 +43,7 @@ ENGINE_TOTAL_LIMITATION = (
 
 
 MAX_MONEY_DIGITS = 30  # far beyond any vehicle cost; bounds the integer arithmetic
+MAX_MONEY_TEXT = 64  # longest accepted textual spelling of an amount
 
 
 class ReportRejected(ValueError):
@@ -59,17 +60,24 @@ def euros_to_cents(value: Any) -> int | None:
         return None
     if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
         raise ValueError(f"not a money amount: {value!r}")
+    text = str(value)
+    if len(text) > MAX_MONEY_TEXT:
+        raise ValueError(f"money amount out of range: {text[:20]}...")
     try:
-        amount = Decimal(str(value))
+        amount = Decimal(text)
     except InvalidOperation as exc:
         raise ValueError(f"not a money amount: {value!r}") from exc
     if not amount.is_finite():
         raise ValueError(f"money amount is not finite: {value!r}")
     # Exact integer arithmetic on the decimal digits: no Decimal context is used.
     sign, digits, exponent = amount.as_tuple()
-    # Drop trailing zeros first so the bound depends on the value, not its spelling.
-    while len(digits) > 1 and digits[-1] == 0:
-        digits, exponent = digits[:-1], exponent + 1
+    if not any(digits):
+        return 0  # zero in any spelling, e.g. 0E+31
+    # Drop trailing zeros (linear) so the bound depends on the value, not its spelling.
+    text_digits = "".join(map(str, digits))
+    stripped = text_digits.rstrip("0")
+    exponent += len(text_digits) - len(stripped)
+    digits = tuple(int(c) for c in stripped)
     if len(digits) > MAX_MONEY_DIGITS or not -MAX_MONEY_DIGITS <= exponent <= MAX_MONEY_DIGITS:
         raise ValueError(f"money amount out of range: {value!r}")
     coefficient = int("".join(map(str, digits)) or "0")

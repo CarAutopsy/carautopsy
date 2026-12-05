@@ -71,6 +71,7 @@ CONDITIONAL_CAP_CLASSES = frozenset({
 BLOCKING_EVIDENCE = frozenset({"RETRACTED", "HELD", "QUARANTINED"})
 
 MONEY_UNIT = "cents"  # monetary inputs carry this unit (with the report currency)
+RATE_NAME = re.compile(r"_(rate|rates|ratio|share|percent|bp|basis_points|count)$")
 MONEY_NAME = re.compile(
     r"(^|[._])(price|cost|costs|fee|fees|tax|taxes|amount|rent|rental|payment|deposit|balloon|"
     r"residual|value|tariff|premium|discount|rebate|cents|eur|chf|usd)([._]|$)"
@@ -78,6 +79,7 @@ MONEY_NAME = re.compile(
 
 HASH_EXCLUDED_KEYS = ("report_id", "content_sha256")
 
+_ANNOTATIONS = frozenset({"$schema", "$id", "$defs", "title", "description"})
 _SUPPORTED = {
     "$schema", "$id", "$defs", "$ref", "title", "description", "type", "enum", "const",
     "required", "additionalProperties", "properties", "items", "pattern", "minimum",
@@ -118,14 +120,13 @@ def schema_keyword_errors(node: Any, path: str = "#", root: dict[str, Any] | Non
         return [f"{path}: schema node is not an object"]
     root = node if root is None else root
     errors = [f"{path}: unsupported keywords {sorted(set(node) - _SUPPORTED)}"] if set(node) - _SUPPORTED else []
-    annotations = {"$schema", "$id", "$defs", "title", "description"}
     for keyword in ("$ref", "anyOf"):
-        if keyword in node and set(node) - annotations - {keyword}:
+        if keyword in node and set(node) - _ANNOTATIONS - {keyword}:
             errors.append(f"{path}: {keyword} with sibling keywords is unsupported")
     if "additionalProperties" in node and node["additionalProperties"] is not False:
         errors.append(f"{path}: only additionalProperties: false is supported")
-    ref = node.get("$ref")
-    if ref is not None:
+    if "$ref" in node:
+        ref = node["$ref"]
         target = ref[len("#/$defs/"):] if isinstance(ref, str) and ref.startswith("#/$defs/") else None
         if target is None:
             errors.append(f"{path}: only local #/$defs/ references are supported")
@@ -175,12 +176,10 @@ def _check(value: Any, node: dict[str, Any], root: dict[str, Any], path: str, er
     if unknown:
         errors.append(f"{path}: schema uses unsupported keywords {sorted(unknown)}")
         return
-    if "$ref" in node and len(node) > 1:
-        errors.append(f"{path}: $ref with sibling keywords is unsupported")
-        return
-    if "anyOf" in node and len(node) > 1:
-        errors.append(f"{path}: anyOf with sibling keywords is unsupported")
-        return
+    for keyword in ("$ref", "anyOf"):
+        if keyword in node and set(node) - _ANNOTATIONS - {keyword}:
+            errors.append(f"{path}: {keyword} with sibling keywords is unsupported")
+            return
     if "additionalProperties" in node and node["additionalProperties"] is not False:
         errors.append(f"{path}: only additionalProperties: false is supported")
         return
@@ -362,7 +361,7 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
             errors.append(f"input {name}: quantity inputs need a unit")
         if kind in ("text", "flag") and unit is not None:
             errors.append(f"input {name}: {kind} inputs carry no unit")
-        if MONEY_NAME.search(str(name)) and kind != "money":
+        if MONEY_NAME.search(str(name)) and not RATE_NAME.search(str(name)) and kind != "money":
             errors.append(f"input {name}: money-like input names must be declared kind money")
         if kind in ("money", "quantity") and value is not None and (
                 isinstance(value, bool) or not isinstance(value, int)):
