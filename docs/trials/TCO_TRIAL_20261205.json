@@ -8,7 +8,7 @@
   ],
   "spec_file": "data/trials/pilot_set_20261205.json",
   "spec_blob_sha256": "c17de20526205935415d7e62230ef28174db52f79cf61b2f361826e1df40a961",
-  "harness_git_sha": "917d94716765fdd5d62738fac81c2a114ee848e2",
+  "harness_git_sha": "8f3068b438e2f87fb8531f95b887f4a89e12d7be",
   "scenario": {
     "first_registration_date": "2026-12-05",
     "first_registration_date_status": "SCENARIO",
@@ -45,7 +45,7 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "917d94716765fdd5d62738fac81c2a114ee848e2",
+      "git_sha": "8f3068b438e2f87fb8531f95b887f4a89e12d7be",
       "git_dirty": false,
       "cars": {
         "tesla-model-y": {
