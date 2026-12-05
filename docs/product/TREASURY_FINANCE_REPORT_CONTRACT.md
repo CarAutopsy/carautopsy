@@ -1,5 +1,7 @@
 # TREASURY finance and report engine
 Proposed design; no financial advice, provider activation or report publication. Related #281 energy, #267 execution, #280 provenance.
+
+**Status (main `52ff7b0`, 2026-12-05):** this is the design record. The finance and leasing engine landed in #293 (`engine/finance/`, `engine/report/modes.py`), and the report-result schema and validator landed in #288 (`schemas/report-result.schema.json`, `engine/report/validate.py`). Energy E1/E2 landed in #291. Where this text and the merged schema or engine differ, the merged code and its tests are authoritative. The report ID and reproducibility rules are fixed there, not here. Business/fleet tax, NPV and the other items not yet in the merged code remain proposals. The implementation-branch plan under Acceptance is historical.
 ## Financial offer schema
 Country, currency, customer type private/business, exact vehicle/offer identity, dated source artifact/hash, validity, credit eligibility, gross/net and tax basis, cash price, discount dependencies, trade-in equity, down payment, financed principal, nominal rate and fixed/variable basis, APR as disclosed, term, payment timing, mandatory fees, balloon, optional purchase, mileage limit and excess rate, wear/return fees, deposit refund, service/insurance bundles, early termination, residual guarantee and ownership at end. Preserve finance-linked discount separately; no assumption of eligibility. APR is not nominal rate. Central bank rates are contextual, not customer quotes.
 ## Cash flow and economic cost
