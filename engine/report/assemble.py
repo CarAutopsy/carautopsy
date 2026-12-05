@@ -12,7 +12,7 @@ this module.
 """
 from __future__ import annotations
 
-from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN, localcontext
 from typing import Any
 
 from .validate import (
@@ -42,6 +42,9 @@ ENGINE_TOTAL_LIMITATION = (
 )
 
 
+_EXACT = __import__("decimal").Context(prec=1000, traps=[InvalidOperation])
+
+
 class ReportRejected(ValueError):
     """The assembled payload failed validation; nothing is emitted."""
 
@@ -62,7 +65,11 @@ def euros_to_cents(value: Any) -> int | None:
         raise ValueError(f"not a money amount: {value!r}") from exc
     if not amount.is_finite():
         raise ValueError(f"money amount is not finite: {value!r}")
-    cents = amount * 100
+    # Exact check, independent of the active Decimal context precision.
+    if amount.as_tuple().exponent < -2 and amount != amount.quantize(Decimal("0.01"), context=_EXACT):
+        raise ValueError(f"engine amount has more than 2 decimals: {value!r}")
+    with localcontext(_EXACT):
+        cents = amount * 100
     if cents != cents.to_integral_value():
         raise ValueError(f"engine amount has more than 2 decimals: {value!r}")
     return int(cents)

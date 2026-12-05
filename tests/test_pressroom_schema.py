@@ -87,7 +87,7 @@ class SchemaTests(unittest.TestCase):
     def test_schema_file_is_valid_json_and_closed(self):
         schema = V.load_schema()
         self.assertFalse(schema["additionalProperties"])
-        self.assertEqual(V.schema_errors({}, {"type": "object", "foo": 1})[0][:2], "$:")
+        self.assertIn("unsupported keywords", V.schema_errors({}, {"type": "object", "foo": 1})[0])
 
     def test_p01_synthetic_report_validates(self):
         report = finalize(base())
@@ -335,6 +335,55 @@ class ReviewFollowUpTests(unittest.TestCase):
         report["vehicles"].append(copy.deepcopy(report["vehicles"][0]))
         with self.assertRaises(ReportRejected):
             finalize(report)
+
+
+class CodexFollowUpTests(unittest.TestCase):
+    def test_duplicate_json_keys_rejected(self):
+        with self.assertRaises(ValueError):
+            V.loads_strict('{"mode": "VERIFIED_ANALYSIS", "mode": "BLOCKED"}')
+        with self.assertRaises(ValueError):
+            V.loads_strict('{"a": {"b": 1, "b": 2}}')
+        with self.assertRaises(ValueError):
+            V.loads_strict('{"a": NaN}')
+
+    def test_blocked_report_carries_no_monetary_inputs(self):
+        report = base(mode="BLOCKED")
+        report["inputs"].append({**_input("list_price", 3000000), "unit": "cents"})
+        with self.assertRaises(ReportRejected) as ctx:
+            finalize(report)
+        self.assertTrue(any("monetary input" in e for e in ctx.exception.errors))
+        report["inputs"][-1]["value"] = None
+        self.assertEqual(V.validate_report(finalize(report)), [])
+
+    def test_monetary_inputs_are_integer_cents(self):
+        for bad in (True, "12.50"):
+            report = base()
+            report["inputs"].append({**_input("list_price", bad, required=False), "unit": "cents"})
+            with self.assertRaises(ReportRejected, msg=bad):
+                finalize(report)
+
+    def test_missing_inputs_must_be_null_valued(self):
+        report = base()
+        report["missing_inputs"] = ["annual_km"]
+        with self.assertRaises(ReportRejected) as ctx:
+            finalize(report)
+        self.assertTrue(any("has a value" in e for e in ctx.exception.errors))
+
+    def test_unsupported_keyword_anywhere_in_schema_rejected(self):
+        schema = {"anyOf": [{"type": "string"}, {"type": "integer", "multipleOf": 2}]}
+        self.assertTrue(V.schema_errors("x", schema))
+        schema = {"type": "object", "properties": {"absent": {"format": "date"}}}
+        self.assertTrue(V.schema_errors({}, schema))
+        schema = {"type": "array", "items": {"uniqueItems": True}}
+        self.assertTrue(V.schema_errors([], schema))
+        self.assertEqual(V.schema_keyword_errors(V.load_schema()), [])
+
+    def test_cents_conversion_exact_under_low_precision(self):
+        import decimal
+        with decimal.localcontext(decimal.Context(prec=3)):
+            self.assertEqual(euros_to_cents("123456.78"), 12345678)
+            with self.assertRaises(ValueError):
+                euros_to_cents("123456.785")
 
 
 class CliTests(unittest.TestCase):

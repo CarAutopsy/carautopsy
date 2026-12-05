@@ -70,6 +70,8 @@ CONDITIONAL_CAP_CLASSES = frozenset({
 # Evidence states that block a required input outright (#280 manifest).
 BLOCKING_EVIDENCE = frozenset({"RETRACTED", "HELD", "QUARANTINED"})
 
+MONEY_UNIT = "cents"  # monetary inputs carry this unit (with the report currency)
+
 HASH_EXCLUDED_KEYS = ("report_id", "content_sha256")
 
 _SUPPORTED = {
@@ -106,11 +108,44 @@ def _same(a: Any, b: Any) -> bool:
     return type(a) is type(b) and a == b
 
 
+def schema_keyword_errors(node: Any, path: str = "#") -> list[str]:
+    """Walk the whole schema once; any unsupported keyword anywhere is an error."""
+    if not isinstance(node, dict):
+        return [f"{path}: schema node is not an object"]
+    errors = [f"{path}: unsupported keywords {sorted(set(node) - _SUPPORTED)}"] if set(node) - _SUPPORTED else []
+    for key in ("$defs", "properties"):
+        for name, sub in (node.get(key) or {}).items():
+            errors += schema_keyword_errors(sub, f"{path}/{key}/{name}")
+    if "items" in node:
+        errors += schema_keyword_errors(node["items"], f"{path}/items")
+    for index, sub in enumerate(node.get("anyOf") or []):
+        errors += schema_keyword_errors(sub, f"{path}/anyOf/{index}")
+    return errors
+
+
 def schema_errors(value: Any, schema: dict[str, Any] | None = None) -> list[str]:
     root = schema if schema is not None else load_schema()
-    errors: list[str] = []
+    errors = schema_keyword_errors(root)
+    if errors:
+        return errors
     _check(value, root, root, "$", errors)
     return errors
+
+
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        out[key] = value
+    return out
+
+
+def loads_strict(text: str) -> Any:
+    """Parse JSON, rejecting duplicate keys at every level and NaN/Infinity."""
+    def _no_constant(name: str) -> Any:
+        raise ValueError(f"non-finite JSON number {name}")
+    return json.loads(text, object_pairs_hook=_reject_duplicate_keys, parse_constant=_no_constant)
 
 
 def _check(value: Any, node: dict[str, Any], root: dict[str, Any], path: str, errors: list[str]) -> None:
@@ -293,7 +328,17 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
     missing = set(report.get("missing_inputs") or [])
     for item in inputs:
         name = item.get("name")
-        if item.get("value") is None and name not in missing:
+        value = item.get("value")
+        # Monetary inputs are integer cents or null, never bool/str/float.
+        if item.get("unit") == MONEY_UNIT:
+            if value is not None and (isinstance(value, bool) or not isinstance(value, int)):
+                errors.append(f"monetary input {name} must be integer cents or null")
+            if mode == BLOCKED and value is not None:
+                errors.append(f"BLOCKED reports must not carry monetary input {name}")
+        if value is not None and name in missing:
+            errors.append(f"input {name} has a value but is listed in missing_inputs")
+        redacted = mode == BLOCKED and item.get("unit") == MONEY_UNIT
+        if value is None and name not in missing and not redacted:
             errors.append(f"input {name} has no value but is not in missing_inputs")
         if item.get("required") and mode != BLOCKED:
             if item.get("value") is None:
@@ -354,7 +399,7 @@ def main(argv: list[str] | None = None) -> int:
     status = 0
     for name in args:
         try:
-            report = json.loads(Path(name).read_text(encoding="utf-8"))
+            report = loads_strict(Path(name).read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
             print(f"{name}: unreadable: {exc}")
             status = 1
