@@ -322,6 +322,46 @@
     "s017_unverified_claim": "#191 reports OAMTC Eigengewicht and ADAC Leergewicht (EU) are the same number: recorded as an unverified claim, not adopted.",
     "staged_pr_register": [
       {
+        "nexus_pr": "FareGraph/nexus#170",
+        "head": "2225a9c4206fccfa82b5fefd315fcbc8d03980c5",
+        "files": [
+          "AUDIT.md",
+          "first100_gemini_g01_kia_niro.md",
+          "first100_gemini_g01_peugeot_308_308_sw_e_308.md",
+          "first100_gemini_g01_toyota_c_hr.md",
+          "first100_gemini_g02_byd_atto_3.md",
+          "first100_gemini_g02_byd_seal_u.md",
+          "first100_gemini_g02_hyundai_i10.md",
+          "first100_gemini_g02_mg_hs.md",
+          "first100_gemini_g02_mg_zs.md",
+          "first100_gemini_g02_nissan_leaf.md"
+        ]
+      },
+      {
+        "nexus_pr": "FareGraph/nexus#172",
+        "head": "66290780d8f59934d4ab676575151d992f4f1003",
+        "files": [
+          "AUDIT-COMPLETION.md",
+          "AUDIT.md",
+          "FIRST100-ZAI-Z07-CITROEN-C3-AIRCROSS.md",
+          "FIRST100-ZAI-Z07-CITROEN-C4.md",
+          "FIRST100-ZAI-Z07-FORD-FOCUS.md",
+          "FIRST100-ZAI-Z07-FORD-KUGA.md",
+          "FIRST100-ZAI-Z07-FORD-TOURNEO-COURIER.md",
+          "FIRST100-ZAI-Z07-HONDA-CIVIC.md",
+          "FIRST100-ZAI-Z07-HONDA-CR-V.md",
+          "FIRST100-ZAI-Z07-HONDA-HR-V.md",
+          "FIRST100-ZAI-Z07-HONDA-JAZZ.md",
+          "FIRST100-ZAI-Z07-MAZDA-3.md",
+          "FIRST100-ZAI-Z07-MAZDA-CX-5.md",
+          "FIRST100-ZAI-Z07-MITSUBISHI-ASX.md",
+          "FIRST100-ZAI-Z07-PEUGEOT-208.md",
+          "FIRST100-ZAI-Z07-PEUGEOT-3008.md",
+          "FIRST100-ZAI-Z07-PEUGEOT-5008.md",
+          "FIRST100-ZAI-Z07-PROGRESS-REPORT.md"
+        ]
+      },
+      {
         "nexus_pr": "FareGraph/nexus#174",
         "head": "3257c5b959458b3030cee1c7e2831803918fbeec",
         "files": [

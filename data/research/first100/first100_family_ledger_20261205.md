@@ -1,6 +1,6 @@
 # FIRST100 family ledger - delta consolidation (2026-12-05)
 
-Supersedes by pointer `first100_family_ledger_20261204.json` (JSON SHA-256 over LF bytes `0235422c49ec4bac79302b57d563088e203d7e05183e86db093a00876922f0e3`); the old files are retained unchanged. Adds nexus intake #176, #177, #179, #181, #182, #189, #190, #191, #193, #194 and staged PRs #174, #175, #178, #180, #183, #184, #188, #192. Research-only; no catalog write; no activation.
+Supersedes by pointer `first100_family_ledger_20261204.json` (JSON SHA-256 over LF bytes `0235422c49ec4bac79302b57d563088e203d7e05183e86db093a00876922f0e3`); the old files are retained unchanged. Adds nexus intake #176, #177, #179, #181, #182, #189, #190, #191, #193, #194 and registers staged PRs #174, #175, #178, #180, #183, #184, #188, #192 (staged #170 and #172 stay as credited in the base ledger and are also listed in the staged PR register). Research-only; no catalog write; no activation.
 
 All 140 open nexus intake payloads (excluding the three owner-excluded issues) were fetched at their pinned commits and SHA-256 verified (convention: stripped section after `## Raw sanitized response`, equivalent to fence-to-EOF minus the final byte). LOCAL_ONLY entries carry locator + SHA-256 only; their content is not reproduced.
 
@@ -33,7 +33,21 @@ Verified = 0 and TCO-ready = 0 remain (fail-closed; unchanged reasons).
 - #181 (LOCAL_ONLY, Audi wave lane a) and #182 (PUBLIC_ONLY lane b) overlap in title; family credit is taken from #182 only, #181 is locator + SHA only, counted once.
 - #193 non-current models (upcoming, historical, unavailable) create no family: XPENG L05, XPENG P7 (Gen 1), BYD Han, BYD Seal 5 DM-i / Seal 6 DM-i Sedan / Sealion 5 DM-i, OMODA 4.
 
-## Digestion register (every open nexus intake issue)
+## Conventions
+
+- Status rule (applied uniformly): `researched` = at least one extracted observation (list price, configuration/trim, or technical value) in a non-report-only, non-retracted source; a located price-list document/portal, promo-only price, URL resolution, or accounting/discontinuation mention without extracted values = `unattempted`. Staged-PR observations count the same way (BYD Atto 3 and BYD Seal U are `researched` through the base ledger's nexus#170 staged observations; Dolphin/Dolphin Surf/Dolphin G DM-i have only a located price-list document and stay `unattempted`).
+- Grouping rule: variants sharing one nameplate in a source are one family (e.g. C4/e-C4, 308/308 SW/e-308, Seal U/Seal U DM-i, Atto 2 incl. DM-i, Atto 3 incl. EVO); base-ledger rows are retained as published and not re-litigated here (e.g. Citroen C3 and e-C3 stay separate as in the base ledger).
+- Non-current rule: models marked upcoming/historical/unavailable by #193 create no family. Base-ledger rows for discontinued models (Ford Focus, Hyundai i10, MG ZS EV scope, Nissan Leaf ZE1) are flagged historical in their notes and kept as published; Audi A4 is `unattempted` (0 observations).
+- `BEV pilot candidate` in notes is an annotation inherited from the base ledger, not a status.
+- `families_touching_local_only_sources` counts families credited from a LOCAL_ONLY source (9). #181 and #194 are LOCAL_ONLY but credited to no family.
+- `main:` entries cite CarAutopsy main batch ids (B001-B003, B006) pinned at the base ledger's main commit; B004/B005 and later batches exist only on open CarAutopsy PRs and are not credited.
+- Report-only artifacts: #167 is payload-verified and counted among the 140 verified payloads but excluded from family coverage; #161 has no payload. Notes citing staged G01/G02 files are sourced from the staged PRs, not from #167.
+- This Markdown carries issue numbers only; locators and payload SHA-256 values (including LOCAL_ONLY entries) live in the companion JSON `digestion_register` and `families[].sources`.
+- Staged-PR family credit for nexus#174 and nexus#184 comes from file names and `model_family` headers of the staged files and is not independently content-verified. #175/#178/#180/#183/#188/#192 are cross-cutting packages with no attribution.
+- Excluded from the digestion register: the three owner-excluded issues (identity withheld by owner instruction) and open nexus pull requests #55, #115, #121, #149, #185, #186, #187 (docs/reconciliation/CI/tooling PRs, not intake issues, no payload). Arithmetic: 140 intake payloads + 7 non-payload issues (#3, #14, #39, #53, #158, #161, #173) = 147 listed issues.
+- PR #174 VW row count was resolved locally by a structured walk of the staged JSON; the dispatcher's 104/83 was a naive key count (no repo artifact; reproducible from the staged file).
+
+## Digestion register (every open nexus issue except the owner-excluded three)
 
 DIGESTED = every payload SHA-256 verified AND represented in a ledger family source. This is not a statement of correctness (evidence stays UNVERIFIED).
 
@@ -191,6 +205,8 @@ DIGESTED = every payload SHA-256 verified AND represented in a ledger family sou
 
 | PR | Head | Files | Family credit |
 |---|---|---|---|
+| #170 | 2225a9c4206fccfa82b5fefd315fcbc8d03980c5 | AUDIT.md; first100_gemini_g01_kia_niro.md; first100_gemini_g01_peugeot_308_308_sw_e_308.md; first100_gemini_g01_toyota_c_hr.md; first100_gemini_g02_byd_atto_3.md; first100_gemini_g02_byd_seal_u.md; first100_gemini_g02_hyundai_i10.md; first100_gemini_g02_mg_hs.md; first100_gemini_g02_mg_zs.md; first100_gemini_g02_nissan_leaf.md | credited in the base ledger (see family rows citing nexus#170); unchanged by this delta |
+| #172 | 66290780d8f59934d4ab676575151d992f4f1003 | AUDIT-COMPLETION.md; AUDIT.md; FIRST100-ZAI-Z07-CITROEN-C3-AIRCROSS.md; FIRST100-ZAI-Z07-CITROEN-C4.md; FIRST100-ZAI-Z07-FORD-FOCUS.md; FIRST100-ZAI-Z07-FORD-KUGA.md; FIRST100-ZAI-Z07-FORD-TOURNEO-COURIER.md; FIRST100-ZAI-Z07-HONDA-CIVIC.md; FIRST100-ZAI-Z07-HONDA-CR-V.md; FIRST100-ZAI-Z07-HONDA-HR-V.md; FIRST100-ZAI-Z07-HONDA-JAZZ.md; FIRST100-ZAI-Z07-MAZDA-3.md; FIRST100-ZAI-Z07-MAZDA-CX-5.md; FIRST100-ZAI-Z07-MITSUBISHI-ASX.md; FIRST100-ZAI-Z07-PEUGEOT-208.md; FIRST100-ZAI-Z07-PEUGEOT-3008.md; FIRST100-ZAI-Z07-PEUGEOT-5008.md; FIRST100-ZAI-Z07-PROGRESS-REPORT.md | credited in the base ledger (see family rows citing nexus#172); unchanged by this delta |
 | #174 | 3257c5b959458b3030cee1c7e2831803918fbeec | AUDIT.md; final_mile_gemini_g03_asian_manufacturers_blocker_register.md; final_mile_gemini_g03_citro_n.md; final_mile_gemini_g03_ford_kuga.md; final_mile_gemini_g03_peugeot.md; final_mile_gemini_g03_volkswagen.md | Citroen C3 Aircross, C4/e-C4, Ford Kuga, Peugeot 208/3008/5008, VW T-Roc/Golf/Polo/T-Cross (per file names) |
 | #175 | bd2d93dfafe5644b63394963485c9b9eb4812269 | AUDIT.md; FIRST100-ZAI-Z08-LANE-A-MAINTENANCE-P1.md; FIRST100-ZAI-Z08-LANE-A-MAINTENANCE-P2.md; FIRST100-ZAI-Z08-LANE-B-TYRES-P1.md; FIRST100-ZAI-Z08-LANE-B-TYRES-P2.md; FIRST100-ZAI-Z08-LANE-C-OVERHEAD-P1.md; FIRST100-ZAI-Z08-LANE-C-OVERHEAD-P2.md; FIRST100-ZAI-Z08-LANE-D-BENCHMARKS-P1.md; FIRST100-ZAI-Z08-LANE-D-BENCHMARKS-P2.md; FIRST100-ZAI-Z08-LANE-D-BENCHMARKS-P3.md; FIRST100-ZAI-Z08-PROGRESS-REPORT.md | none - cross-cutting package, no per-family attribution extracted, no coverage claimed |
 | #178 | ac133da9e7a661d808f4a9b56d9ac2b52478261e | AUDIT.md; finish_line_gemini_g04_mission_a_final_price_recovery.md; finish_line_gemini_g04_mission_b_volkswagen_cross_reference.md; finish_line_gemini_g04_mission_c_maintenance_gap_closure.md; finish_line_gemini_g04_mission_d_austrian_workshop_costs.md | none - cross-cutting package, no per-family attribution extracted, no coverage claimed |
@@ -207,20 +223,20 @@ Rank column: numeric = FIRST100 priority_rank anchor; '-' = no published roster 
 
 | Rank | Family | Status | Sources | Notes |
 |---|---|---|---|---|
-| 1 | VW Golf | researched | #143, #151, #160, #166 ·enrichment, #177 ·benchmark, #190, #191 ·ranking, nexus#174 (staged) | rank 1 evidenced by S007 (#143) priority_rank=1; #174: Golf Variant PDF is not Golf hatchback evidence (per dispatcher audit) S017 sales rank 5. |
-| 3 | Dacia Sandero | researched | main:B001,B002, #137, #177 ·benchmark, #190, #191 ·ranking |  S017 sales rank 1. |
-| 4 | Renault Clio | researched | main:B002, #137, #139, #191 ·ranking |  S017 sales rank 2. |
-| 5 | VW Tiguan | researched | #137, #139, #143, #151, #163 ·local_only_duplicate_lane ·LOCAL, #164, #176, #191 ·ranking | #176: eHybrid name-kW vs field-kW conflict unresolved (per owner audit comment); do not assume typo S017 sales rank 4. |
-| 6 | Tesla Model Y | researched | #137, #143, #147, #165, #169, #177 ·benchmark, #190, #191 ·ranking | BEV pilot candidate; provider attribution: deepseek content under qwen-labeled issue #165 (mismatch recorded, not resolved by guessing) S017 sales rank 15. |
-| 7 | Toyota Yaris Cross | researched | #137, #143, #169, #191 ·ranking |  S017 sales rank 6. |
+| 1 | VW Golf | researched | #143, #151, #160, #166 ·enrichment, #177 ·benchmark, #190, #191 ·ranking, nexus#174 (staged) | rank 1 evidenced by S007 (#143) priority_rank=1; #174: Golf Variant PDF is not Golf hatchback evidence (per dispatcher audit); S017 sales rank 5 (different basis from Rank column) |
+| 3 | Dacia Sandero | researched | main:B001,B002, #137, #177 ·benchmark, #190, #191 ·ranking | S017 sales rank 1 (different basis from Rank column) |
+| 4 | Renault Clio | researched | main:B002, #137, #139, #191 ·ranking | S017 sales rank 2 (different basis from Rank column) |
+| 5 | VW Tiguan | researched | #137, #139, #143, #151, #163 ·local_only_duplicate_lane ·LOCAL, #164, #176, #191 ·ranking | #176: eHybrid name-kW vs field-kW conflict unresolved (per owner audit comment); do not assume typo; S017 sales rank 4 (different basis from Rank column) |
+| 6 | Tesla Model Y | researched | #137, #143, #147, #165, #169, #177 ·benchmark, #190, #191 ·ranking | BEV pilot candidate; provider attribution: deepseek content under qwen-labeled issue #165 (mismatch recorded, not resolved by guessing); S017 sales rank 15 (different basis from Rank column) |
+| 7 | Toyota Yaris Cross | researched | #137, #143, #169, #191 ·ranking | S017 sales rank 6 (different basis from Rank column) |
 | 8 | VW Polo | researched | #137, #143, #151, #171 ·enrichment_local_only ·LOCAL, #189, nexus#174 (staged) | #171 enrichment is LOCAL_ONLY; referenced by nexus locator only, not copied to CarAutopsy; #189: no historical Austrian VW Polo PDF pricelist recovered (gap flagged by source) |
-| 9 | Dacia Duster | researched | main:B001, #137, #139, #191 ·ranking |  S017 sales rank 9. |
-| 10 | Peugeot 208 | researched | nexus#172 (staged), #136, #137, #191 ·ranking, nexus#174 (staged) |  S017 sales rank 7. |
+| 9 | Dacia Duster | researched | main:B001, #137, #139, #191 ·ranking | S017 sales rank 9 (different basis from Rank column) |
+| 10 | Peugeot 208 | researched | nexus#172 (staged), #136, #137, #191 ·ranking, nexus#174 (staged) | S017 sales rank 7 (different basis from Rank column) |
 | 11 | Skoda Fabia | researched | #139, #148, #152, #157 ·local_only ·LOCAL | #157 (LOCAL_ONLY) Fabia submission referenced by locator only |
 | 12 | Hyundai Tucson | researched | #139 |  |
 | 13 | Toyota Corolla | researched | #139, #152, #177 ·benchmark, #189, #190 |  |
 | 14 | Skoda Kamiq | researched | #141, #176 |  |
-| 15 | VW T-Roc | researched | #141, #163 ·local_only_duplicate_lane ·LOCAL, #164, #171 ·enrichment_local_only ·LOCAL, #191 ·ranking, nexus#174 (staged) |  S017 sales rank 3. |
+| 15 | VW T-Roc | researched | #141, #163 ·local_only_duplicate_lane ·LOCAL, #164, #171 ·enrichment_local_only ·LOCAL, #191 ·ranking, nexus#174 (staged) | S017 sales rank 3 (different basis from Rank column) |
 | 16 | Opel Corsa | researched | main:B006, #136, #141 |  |
 | 17 | Hyundai i30 | researched | #141 |  |
 | 18 | Hyundai i20 | researched | #141 |  |
@@ -295,7 +311,7 @@ Rank column: numeric = FIRST100 priority_rank anchor; '-' = no published roster 
 | - | Opel Frontera | researched | main:B006 |  |
 | - | Opel Grandland | researched | main:B006, #138 |  |
 | - | Opel Mokka | researched | main:B006, #159 |  |
-| - | Peugeot 2008 | researched | #156, #191 ·ranking |  S017 sales rank 8. |
+| - | Peugeot 2008 | researched | #156, #191 ·ranking | S017 sales rank 8 (different basis from Rank column) |
 | - | Peugeot 3008 | researched | nexus#172 (staged), #138, nexus#174 (staged) |  |
 | - | Peugeot 308 / 308 SW / e-308 | researched | nexus#170 (staged), #162 |  |
 | - | Peugeot 5008 | researched | nexus#172 (staged), #138, nexus#174 (staged) |  |
@@ -309,13 +325,13 @@ Rank column: numeric = FIRST100 priority_rank anchor; '-' = no published roster 
 | - | Renault Symbioz | researched | main:B002 |  |
 | - | Skoda Elroq | researched | #140, #146, #147, #148, #153, #165, #169, #190, nexus#184 (staged) | BEV pilot candidate |
 | - | Skoda Enyaq | researched | #144, #145, #146, #153, #165, #169 |  |
-| - | Skoda Octavia | researched | #151, #155, #177 ·benchmark, #190, #191 ·ranking |  S017 sales rank 13. |
+| - | Skoda Octavia | researched | #151, #155, #177 ·benchmark, #190, #191 ·ranking | S017 sales rank 13 (different basis from Rank column) |
 | - | Skoda Superb | researched | #179 | new in #179 (S015, 5 observations) |
 | - | Suzuki Swift | researched | #156, #159 |  |
 | - | Suzuki Vitara / e Vitara | researched | #159 |  |
 | - | Toyota C-HR | researched | nexus#170 (staged), #162, #177 ·benchmark | C-HR (X20 Gen 2) strictly separated from C-HR+ BEV per G01 file |
 | - | Toyota Corolla Cross | researched | #152 |  |
-| - | Toyota Yaris | researched | #154, #165 ·conflict_reference, #169 ·conflict_reference, #177 ·benchmark, #190, #191 ·ranking |  S017 sales rank 10. |
+| - | Toyota Yaris | researched | #154, #165 ·conflict_reference, #169 ·conflict_reference, #177 ·benchmark, #190, #191 ·ranking | S017 sales rank 10 (different basis from Rank column) |
 | - | VW ID. Polo | researched | #151 |  |
 | - | VW ID.3 | researched | #136 |  |
 | - | VW ID.4 / ID. Tiguan | researched | #138, #162 |  |
@@ -330,4 +346,4 @@ Rank column: numeric = FIRST100 priority_rank anchor; '-' = no published roster 
 | - | XPENG P7+ | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
 | - | XPENG X9 | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
 
-*Machine-readable ledger:* `data/research/first100/first100_family_ledger_20261205.json`. Ledger JSON SHA-256: `1988c8d628009e3a11ff73365dec274c2268c35a8d791ca1bef8c106b1585244` - digest over LF-normalized file bytes.
+*Machine-readable ledger:* `data/research/first100/first100_family_ledger_20261205.json`. Ledger JSON SHA-256: `de6d9d4a1a260cedd66f5420684cf0d788a2c606aee7a74e775784969842a8c4` - digest over LF-normalized file bytes.
