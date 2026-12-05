@@ -1,0 +1,327 @@
+{
+  "file": "data/research/first100/intake_backlog_triage_20261205.json",
+  "generated_utc": "2026-12-05",
+  "generated_by": "Mistral lane local engineering agent (intake backlog triage #16-#134)",
+  "authority": "chore: old intake triage nexus #16-#134 (claim-first; nexus read-only; never merge; #101/#105/#110 excluded by owner instruction)",
+  "method": "each payload fetched at its pinned commit via the nexus contents API; SHA-256 checked plain-bytes first, then the repo fence rule (inline payload from fence line to EOF minus final byte); 87/87 fetchable payloads verified; 13 LOCAL_ONLY held unread; #59 held (payload self-marks LOCAL_ONLY); #39/#53 have no payload",
+  "ledger": {
+    "digests_into": "first100_family_ledger_20261205_v3.json (supersedes v2 by pointer; see stacked PRs)",
+    "digested_this_triage": [
+      {
+        "issue": 65,
+        "as": "ranking source autobahn_a01_europe_fy2024_top10"
+      },
+      {
+        "issue": 93,
+        "as": "Peugeot 3008 E-3008 peak-power enrichment"
+      }
+    ]
+  },
+  "class_counts": {
+    "HELD": 2,
+    "OUT_OF_SCOPE": 23
+  },
+  "row_count": 25,
+  "rows": [
+    {
+      "issue": 16,
+      "title": "ATLAS Wave II - Scalable Timetable Engineering and Falsifiable Correctness: Revised Architecture, Algorithm Comparison,",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "d22f1476a065bef9e4b4ff58c98a52448d2f520094dcc1c835bdcf60a1516f87",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/dea8961c2a67ef0c0f0b29ae75c4b4e1",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport/timetable-era research (ATLAS Wave II); predates CarAutopsy FIRST100/TCO scope; no model-family observations",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 18,
+      "title": "ATLAS Wave II - Global Transport Data Inventory & Audit",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "c33108fe4448f3c1c70e72976146ce7c3b201a3fca158c5015f0297b3df8013b",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/7d075bc44268552289000c02f74129a5",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (ATLAS Wave II global transport data inventory); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 19,
+      "title": "ATLAS Wave III - Falsifiable Routing and Immutable-Generation Correctness: Implementation-Ready Specification",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "45a91f84c60b4187268a4e1b5bc3fe6cf778e1841c37b05e2af8ae5f3ae9c1cc",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/7af2eb3bfe908aad628ddd27027a8485",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (ATLAS Wave III routing); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 20,
+      "title": "ATLAS Wave III - Global Feed-Level Coverage Expansion",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "2c5b29e138604f349290f6960fcc8d6560ddfdb51fb7c6db8f31439aa95d8f94",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/eb0463bdde168f4d7db261886c9c151c",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (ATLAS Wave III feed coverage); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 21,
+      "title": "ATLAS Wave IV - Fare Intelligence & Multimodal Commercial Architecture",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "dd58b5f1bee439d82af258a80dc0040a6a8cab1d3ee5cf59f4b76e0676bbea10",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/7a2f993b7d01f4802fd434f56daab75c",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (ATLAS Wave IV fare intelligence); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 23,
+      "title": "ATLAS Wave IV - International Gateway Corridors & Stopover Explorer",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "16564b7d609150591df12ac33305ba4eb96114ba9280fc8ab95ae5df353fbb36",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/9be031d34d8ffd91081e1d9aa89b8254",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (ATLAS Wave IV gateway corridors); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 26,
+      "title": "SENTINEL PRIME - Independent Adversarial Verification of Commercial Travel API and Transport Data Rights Claims",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "5de4b671e7161beedeb847f43c08de3f796677100f8b5b87b2b6cdb19ec142b2",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/69cbaaabfd2911c45a45e46302b8ef7f",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (SENTINEL PRIME adversarial verification of travel APIs); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 27,
+      "title": "OPERATION ATLAS V - ALTERNATIVE ROUTING INTELLIGENCE",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "5fdcaa5d2961ffb24426c26e04e58cae0e359abf3c87e34ce6e2c11372d3a161",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/989924230386bddc032450673c02ba37",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (ATLAS V alternative routing); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 28,
+      "title": "OPERATION ATLAS VI - ALGORITHMIC GAP HUNTER",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "7432469bb86dc9246e05a71147e442fe67b7eda2bcd3bbf431804a0fc490fc02",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/e1edbb547572baa9c39465c7099f0209",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (ATLAS VI gap hunter); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 29,
+      "title": "ATLAS VI - Evidence Closure & Audit Engineering: Dataset Rights, Commercial API Closures, and a Minimal Secure Audit Pro",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "a9148d0859815c70063baa4dd6ebfcebfc4b514d4b245674711e2156835a0001",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/74c6751fcea76dfbb7c1142f1cae5033",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (ATLAS VI evidence closure); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 30,
+      "title": "OPERATION CITADEL - Audit Extension, Executable Fixtures, and Honest Scope Statement",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "c1b55fc76d543a7f7c229be2a6bef3e8350ba5b16ff7879f9da6bbe1713a3d96",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/e4bdf6db834fc2af9117a21d5783e608",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (CITADEL audit extension); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 31,
+      "title": "OPERATION COMPASS - Spatial Discovery & Routing Correctness",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "a3a3e75f617eb4abb418f539ced03ee6232bbe83daf2caee1e43f71537ea98f3",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/fb28d1fda035dcc13083b60a97a46d21",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (COMPASS spatial discovery/routing); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 32,
+      "title": "EL DORADO - Mathematical Travel Optimization Engine: Reusable Research Packets",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "96355de6b79946bb9ab30a304f24f593b64b91844133b4278f3f49bacf2305b7",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/9aa8a5b59d7203b1737c7884e8166047",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (EL DORADO travel optimization); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 33,
+      "title": "PACKET 1 - GLOBAL_DATASET_INVENTORY (1/5)",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "2742a72386aeadbd9d0ed3a69de6d43ed2b6562c2e338064034b619ecdaac484",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/f59504aa99ae7dacdfaf2e927b80e12e",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (global dataset inventory packet); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 34,
+      "title": "PACKET SILK-01 - DATASET & TIMETABLE SOURCE LEADS (1/4)",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "819780527855cb7b113ceaf7aedafed9e3661d3ca12ffbefc5b1fbe2f41d3315",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/4c4ea9b2f816ee981bb297fb8569fe3d",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (timetable source leads packet); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 36,
+      "title": "OPERATION SILK - ENGINEERING TRANSFER",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "5abfef411b7fefc0d8d65c56e58a1eadcce89cfc664e9edc30f22de1e805caeb",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/2604c1433e98b3d41072b5e26ca0606b",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (SILK engineering transfer); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 37,
+      "title": "OPERATION SILK - ENGINEERING TRANSFER 2",
+      "scope": "LOCAL_ONLY",
+      "payload_sha256": "cbeb2e084ed517d43d8dd1bc7d40b9d2b16033210bffacb6ff9f9813661987e0",
+      "payload_verified": false,
+      "verify_method": "held_local_only",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/31ff7e86ede234280afe9c9ba8e12434",
+      "class": "HELD",
+      "reason": "External audit scope LOCAL_ONLY; payload not read per privacy rule; recorded by locator + payload SHA-256 only",
+      "ledger_reference": "local_only_handling: locator + payload SHA-256 only (payload not read)"
+    },
+    {
+      "issue": 38,
+      "title": "OPERATION SILK - ENGINEERING TRANSFER 2",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "0313880377b3af4e81e03edd0eed7c4fec831649385b4c0fd32560d4c3a75f4d",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/633700c74b711e8d304229cf7c960604",
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus transport-era research (SILK engineering transfer 2); not FIRST100/TCO",
+      "ledger_reference": "no ledger entry (outside FIRST100/TCO scope)"
+    },
+    {
+      "issue": 39,
+      "title": null,
+      "scope": "UNKNOWN",
+      "payload_sha256": null,
+      "payload_verified": false,
+      "verify_method": "no_payload",
+      "pinned_commit": null,
+      "class": "OUT_OF_SCOPE",
+      "reason": "nexus intake-tooling work order (project selector for the capture extension); no research payload (no locator/SHA on the issue)",
+      "ledger_reference": "no ledger entry (nexus ops, no payload)"
+    },
+    {
+      "issue": 40,
+      "title": "E01 - Total Cost of Ownership: Mathematical Framework",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "b6ef974e9fd99851e296e2e60ac8e49182c2afcb4d09267efe3a55570b91d1e2",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/6777ce7a517e348560fe78375feec22b",
+      "class": "OUT_OF_SCOPE",
+      "reason": "generic TCO mathematical framework (Engine Room E01); methodology only, no FIRST100 family observations; TCO implementation lives in CarAutopsy src/",
+      "ledger_reference": "no ledger entry (TCO methodology, not family data)"
+    },
+    {
+      "issue": 41,
+      "title": "Operation: MOTOR ATLAS - Packet ID: MA-M01-A",
+      "scope": "LOCAL_ONLY",
+      "payload_sha256": "53197643077850306aeef3a8653c6ea17ee8b0c01fd5b5fd34d0b058899015f4",
+      "payload_verified": false,
+      "verify_method": "held_local_only",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/3a21c586a347e9af4dcab3c97b3b7e48",
+      "class": "HELD",
+      "reason": "External audit scope LOCAL_ONLY; payload not read per privacy rule; recorded by locator + payload SHA-256 only",
+      "ledger_reference": "local_only_handling: locator + payload SHA-256 only (payload not read)"
+    },
+    {
+      "issue": 42,
+      "title": "Wave II manifest",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "cb6dec4148957da70d5cdc8649b3ccf183c55507dcf9ecee36a15d52f1e87433",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/c41955afb5b6d76e277678127e7b100b",
+      "class": "OUT_OF_SCOPE",
+      "reason": "packet manifest and sandbox size validation for Motor-Atlas M03-M06 packets; process metadata, no vehicle observations",
+      "ledger_reference": "no ledger entry (process metadata)"
+    },
+    {
+      "issue": 43,
+      "title": "ENGINE ROOM - Wave II - E01 E02 E03",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "8ee42d3237a80ebfcf0d7da71cb549c0ed8a66c12a623bf1385383a3df6643d2",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/f96750c163fbba06c6fdca5c926afdd4",
+      "class": "OUT_OF_SCOPE",
+      "reason": "Engine Room Wave II corrected TCO math (E01); methodology only, no family observations",
+      "ledger_reference": "no ledger entry (TCO methodology, not family data)"
+    },
+    {
+      "issue": 46,
+      "title": "Mission 1 Wave II corrections (identity, IDs, permissions, gates)",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "c9a250baea048460b67b5e987e69c050284a29db50348f8251610f06610ce0d6",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/b5cf30a50c803910ac83f2cb9efe33e6",
+      "class": "OUT_OF_SCOPE",
+      "reason": "MA-M06-E DESIGN_PROPOSAL (identity, IDs, permissions, gates); process design, no vehicle observations",
+      "ledger_reference": "no ledger entry (process design)"
+    },
+    {
+      "issue": 47,
+      "title": "Mission 1 Wave II corrections",
+      "scope": "PUBLIC_ONLY",
+      "payload_sha256": "2f2e4586356be8b057b826c1626c210a8b458a5e91c023e5211fa4de28167d74",
+      "payload_verified": true,
+      "verify_method": "fence_rule",
+      "pinned_commit": "https://github.com/FareGraph/nexus/blob/22b4dfdc638d7f3d93f25ebb2762eb45",
+      "class": "OUT_OF_SCOPE",
+      "reason": "Engine Room Wave III corrections to E01-E03 TCO math; methodology only, no family observations",
+      "ledger_reference": "no ledger entry (TCO methodology, not family data)"
+    }
+  ]
+}
