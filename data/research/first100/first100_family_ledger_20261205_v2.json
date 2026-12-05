@@ -104,7 +104,21 @@
         "201": "LOCAL_ONLY S020 held per chore privacy rule: payload not read, not hash-verified locally; recorded by nexus locator + SHA-256 only; content digest is reserved to the authorized local lanes",
         "202": "nexus #202 is the Z09 staging pull request, not an intake submission with a payload; registered as not eligible for digestion"
       },
-      "correction": "the previously claimed '33 payloads, issues #135-#157, #159-#166, #168, #169, #171' was wrong: the range notation included #149 (34 issues) and the count did not match the sources (32); fixed in the qwen4-max remediation commit"
+      "correction": "the previously claimed '33 payloads, issues #135-#157, #159-#166, #168, #169, #171' was wrong: the range notation included #149 (34 issues) and the count did not match the sources (32); fixed in the qwen4-max remediation commit",
+      "family_source_recount": {
+        "distinct_nexus_issue_payload_sha256_pairs_in_families": 50,
+        "issues_in_family_sources_missing_from_issue_enumeration_exact": [
+          176,
+          177,
+          179,
+          182,
+          189,
+          190,
+          191,
+          193
+        ],
+        "correction": "review fix (PR #276): digest_verified_intake_payload_count=42 and per_issue_payloads ('42 distinct pairs') count only issue_enumeration_exact; the committed families array carries 50 distinct (nexus_issue, payload_sha256) pairs. The 42-issue enumeration is retained unchanged as originally stated but is NOT exhaustive; use this recount for the family-source scope"
+      }
     },
     "source_provenance_classes": {
       "intake_payload_entries": {
@@ -119,7 +133,14 @@
         "count": 24,
         "shape": "nexus PR number + pinned head SHA + file manifest; no payload SHA (commit-pinned provenance)"
       },
-      "correction": "the blanket claim 'every source entry carries locator and payload SHA-256' held only for the intake class and is superseded by this three-class statement"
+      "correction": "the blanket claim 'every source entry carries locator and payload SHA-256' held only for the intake class and is superseded by this three-class statement",
+      "family_source_recount": {
+        "intake_payload_entries": 297,
+        "staged_pr_entries": 35,
+        "carautopsy_main_entries": 19,
+        "total": 351,
+        "correction": "review fix (PR #276): the per-class counts above (130/24/19, total 173) were carried over from v1 and were not recomputed for v2; recomputed from the committed v2 families array they are the values in this block"
+      }
     }
   },
   "counts": {
