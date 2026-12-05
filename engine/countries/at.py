@@ -241,9 +241,9 @@ def nova(v, t):
 
 
 def _nova_tariff_date(offer, registration_date):
-    """Return the NoVA tariff date for an offer, validating any requested election."""
+    """Return the tariff date and whether it was selected by the midyear election."""
     if "nova_transaction" not in offer:
-        return registration_date
+        return registration_date, False
     transaction = offer["nova_transaction"]
     if not isinstance(transaction, Mapping):
         raise ValueError("nova_transaction must be a mapping")
@@ -260,25 +260,45 @@ def _nova_tariff_date(offer, registration_date):
         raise ValueError("nova_transaction requires a valid taxable_event_date")
 
     elect_prior_year = transaction.get("elect_prior_year", False)
+    elect_midyear_2025 = transaction.get("elect_midyear_2025", False)
     if not isinstance(elect_prior_year, bool):
         raise ValueError("elect_prior_year must be a bool")
-    if not elect_prior_year:
-        return event_date
+    if not isinstance(elect_midyear_2025, bool):
+        raise ValueError("elect_midyear_2025 must be a bool")
+    if elect_prior_year and elect_midyear_2025:
+        raise ValueError("NoVA elections are mutually exclusive")
+    if not (elect_prior_year or elect_midyear_2025):
+        return event_date, False
 
     contract_date = s.parse_iso_date(transaction.get("contract_date"))
-    if contract_date is None:
-        raise ValueError("Prior-year NoVA election requires a valid contract_date")
+    qualifying_contract = (
+        contract_date is not None
+        and transaction.get("contract_written") is True
+        and transaction.get("contract_irrevocable") is True
+    )
+    if elect_midyear_2025:
+        if (
+            not qualifying_contract
+            or contract_date >= date(2025, 7, 1)
+            or not date(2025, 7, 1) <= event_date < date(2025, 12, 31)
+        ):
+            raise ValueError(
+                "Midyear 2025 NoVA election requires an irrevocable written contract "
+                "before July 1, 2025 and a qualifying taxable event from July 1 "
+                "through December 30, 2025"
+            )
+        return date(2025, 6, 30), True
+
     prior_year = event_date.year - 1
     if (
-        transaction.get("contract_written") is not True
-        or transaction.get("contract_irrevocable") is not True
+        not qualifying_contract
         or contract_date.year != prior_year
         or contract_date >= date(prior_year, 12, 1)
         or event_date >= date(event_date.year, 4, 1)
     ):
         raise ValueError("Prior-year NoVA election requires an irrevocable written contract before December 1 "
                          "of the prior year and a taxable event before April 1")
-    return date(prior_year, 12, 31)
+    return date(prior_year, 12, 31), False
 
 
 def _nova_and_offer(v, t):
@@ -291,15 +311,20 @@ def _nova_and_offer(v, t):
         raise ValueError(f"NoVA calculation unsupported for vehicle class {vehicle_class}")
     _, registration_date = _first_registration_year(v)
     offer = select_at_offer(v, required=True)
-    tariff_date = _nova_tariff_date(offer, registration_date)
+    tariff_date, is_midyear_election = _nova_tariff_date(offer, registration_date)
     year = tariff_date.year
-    if year == 2025 and tariff_date < date(2025, 7, 1):
-        raise ValueError("NoVA rules unavailable before 2025-07-01")
-    schedule = rules.get("annual_rules", {}).get(year)
-    if not schedule:
-        if "nova_transaction" in offer:
-            raise ValueError(f"NoVA rules unavailable for tariff year {year}")
-        raise ValueError(f"NoVA rules unavailable for first-registration year {year}")
+    if is_midyear_election:
+        schedule = rules.get("midyear_2025_prior_rules")
+        if not schedule:
+            raise ValueError("Midyear 2025 NoVA rules unavailable")
+    else:
+        if year == 2025 and tariff_date < date(2025, 7, 1):
+            raise ValueError("NoVA rules unavailable before 2025-07-01")
+        schedule = rules.get("annual_rules", {}).get(year)
+        if not schedule:
+            if "nova_transaction" in offer:
+                raise ValueError(f"NoVA rules unavailable for tariff year {year}")
+            raise ValueError(f"NoVA rules unavailable for first-registration year {year}")
     co2_path = "emissions.co2_wltp_weighted_combined_gpkm" if pt == "phev" else "emissions.co2_wltp_gpkm"
     co2 = _required_number(v, co2_path, co2_path)
     base = _nova_price_base(offer)
