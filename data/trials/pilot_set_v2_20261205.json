@@ -1,0 +1,490 @@
+{
+  "schema_version": "1",
+  "trial_id": "TCO_TRIAL_20261205_v2",
+  "trial_date": "2026-12-05",
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "scenario": {
+    "first_registration_date": "2026-12-05",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "horizon": "horizon_years_default and annual_km_default from country-packs/AT/defaults.yaml"
+  },
+  "sources": {
+    "b015": {
+      "file": "data/research/motor_atlas_mistral_b015_20261204.json",
+      "blob_sha256": "90f96ae72523b904f54cc5884eaf34ba5db072998c36d9b5bdb067683086df33"
+    }
+  },
+  "cars": [
+    {
+      "car_id": "cla-e-at-200-224-bev",
+      "display_name": "Mercedes-Benz CLA elektrisch CLA 200 elektrisch",
+      "make": "Mercedes-Benz",
+      "model": "CLA elektrisch",
+      "trim": "CLA 200 elektrisch (AT, record cla-e-at-200-224-bev)",
+      "powertrain_family": "bev",
+      "trim_rationale": "AT trim-level atlas record cla-e-at-200-224-bev in data/research/motor_atlas_mistral_b015_20261204.json [13]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 5/6.",
+      "missing_inputs_and_closing_ruling": {
+        "performance.electric_motor_continuous_power_w": "none exists: needs a research row printing the statutory 30-min continuous power"
+      },
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[13].powertrain.fuel",
+          "source_value": "Strom",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Strom": "bev"
+            }
+          }
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[13].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-05"
+        },
+        "performance.electric_motor_continuous_power_w": {
+          "status": "MISSING",
+          "reason": "no continuous (30-min) power in the record",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[13].powertrain.electric_motor.power_30min_kW",
+            "source_value": null
+          }
+        },
+        "dimensions.own_weight_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[13].mass_measurements.curb_weight_kg",
+          "source_value": 2045,
+          "caveat": "definition caveat: document does not state it is the AT Eigengewicht; definition text: 'Leergewicht (wortgetreu, Norm nicht ausgewiesen)'"
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[13].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 2500
+        },
+        "energy.consumption_wh_km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[13].wltp.consumption_combined_kwh_100km",
+          "source_value": 12.3,
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          }
+        }
+      }
+    },
+    {
+      "car_id": "gla-e-at-200-224-bev",
+      "display_name": "Mercedes-Benz GLA elektrisch GLA 200 elektrisch",
+      "make": "Mercedes-Benz",
+      "model": "GLA elektrisch",
+      "trim": "GLA 200 elektrisch (AT, record gla-e-at-200-224-bev)",
+      "powertrain_family": "bev",
+      "trim_rationale": "AT trim-level atlas record gla-e-at-200-224-bev in data/research/motor_atlas_mistral_b015_20261204.json [17]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 5/6.",
+      "missing_inputs_and_closing_ruling": {
+        "performance.electric_motor_continuous_power_w": "none exists: needs a research row printing the statutory 30-min continuous power"
+      },
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[17].powertrain.fuel",
+          "source_value": "Strom",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Strom": "bev"
+            }
+          }
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[17].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-05"
+        },
+        "performance.electric_motor_continuous_power_w": {
+          "status": "MISSING",
+          "reason": "no continuous (30-min) power in the record",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[17].powertrain.electric_motor.power_30min_kW",
+            "source_value": null
+          }
+        },
+        "dimensions.own_weight_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[17].mass_measurements.curb_weight_kg",
+          "source_value": 2145,
+          "caveat": "definition caveat: document does not state it is the AT Eigengewicht; definition text: 'Leergewicht (wortgetreu, Norm nicht ausgewiesen)'"
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[17].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 2625
+        },
+        "energy.consumption_wh_km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[17].wltp.consumption_combined_kwh_100km",
+          "source_value": 14.8,
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          }
+        }
+      }
+    },
+    {
+      "car_id": "glc-e-at-250-354-bev",
+      "display_name": "Mercedes-Benz GLC elektrisch GLC 250 elektrisch (mit EQ Technologie)",
+      "make": "Mercedes-Benz",
+      "model": "GLC elektrisch",
+      "trim": "GLC 250 elektrisch (mit EQ Technologie) (AT, record glc-e-at-250-354-bev)",
+      "powertrain_family": "bev",
+      "trim_rationale": "AT trim-level atlas record glc-e-at-250-354-bev in data/research/motor_atlas_mistral_b015_20261204.json [47]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 5/6.",
+      "missing_inputs_and_closing_ruling": {
+        "performance.electric_motor_continuous_power_w": "none exists: needs a research row printing the statutory 30-min continuous power"
+      },
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[47].powertrain.fuel",
+          "source_value": "Strom",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Strom": "bev"
+            }
+          }
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[47].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-05"
+        },
+        "performance.electric_motor_continuous_power_w": {
+          "status": "MISSING",
+          "reason": "no continuous (30-min) power in the record",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[47].powertrain.electric_motor.power_30min_kW",
+            "source_value": null
+          }
+        },
+        "dimensions.own_weight_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[47].mass_measurements.curb_weight_kg",
+          "source_value": 2370,
+          "caveat": "definition caveat: document does not state it is the AT Eigengewicht; definition text: 'Leergewicht (wortgetreu, Norm nicht ausgewiesen)'"
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[47].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 2915
+        },
+        "energy.consumption_wh_km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[47].wltp.consumption_combined_kwh_100km",
+          "source_value": 15.1,
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          }
+        }
+      }
+    },
+    {
+      "car_id": "eqs-at-450p-408-bev",
+      "display_name": "Mercedes-Benz EQS Limousine EQS 450+",
+      "make": "Mercedes-Benz",
+      "model": "EQS Limousine",
+      "trim": "EQS 450+ (AT, record eqs-at-450p-408-bev)",
+      "powertrain_family": "bev",
+      "trim_rationale": "AT trim-level atlas record eqs-at-450p-408-bev in data/research/motor_atlas_mistral_b015_20261204.json [50]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 5/6.",
+      "missing_inputs_and_closing_ruling": {
+        "performance.electric_motor_continuous_power_w": "none exists: needs a research row printing the statutory 30-min continuous power"
+      },
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[50].powertrain.fuel",
+          "source_value": "Strom",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Strom": "bev"
+            }
+          }
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[50].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-05"
+        },
+        "performance.electric_motor_continuous_power_w": {
+          "status": "MISSING",
+          "reason": "no continuous (30-min) power in the record",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[50].powertrain.electric_motor.power_30min_kW",
+            "source_value": null
+          }
+        },
+        "dimensions.own_weight_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[50].mass_measurements.curb_weight_kg",
+          "source_value": 2550,
+          "caveat": "definition caveat: document does not state it is the AT Eigengewicht; definition text: 'Leergewicht (wortgetreu, Norm nicht ausgewiesen)'"
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[50].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 3120
+        },
+        "energy.consumption_wh_km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[50].wltp.consumption_combined_kwh_100km",
+          "source_value": 15.5,
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          }
+        }
+      }
+    },
+    {
+      "car_id": "a-at-180d-116",
+      "display_name": "Mercedes-Benz A-Klasse A 180 d",
+      "make": "Mercedes-Benz",
+      "model": "A-Klasse",
+      "trim": "A 180 d (AT, record a-at-180d-116)",
+      "powertrain_family": "ice",
+      "trim_rationale": "AT trim-level atlas record a-at-180d-116 in data/research/motor_atlas_mistral_b015_20261204.json [4]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 6/7.",
+      "missing_inputs_and_closing_ruling": {
+        "offer.purchase_price_excl_vat_eur": "none exists: needs a research row printing the AT net (ex-VAT, ex-NoVA) list price for this exact trim; never derived from gross"
+      },
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].powertrain.fuel",
+          "source_value": "Diesel",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Diesel": "ice_diesel"
+            }
+          }
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-05"
+        },
+        "performance.combustion_engine_power_w": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].powertrain.combustion_engine.power_kW",
+          "source_value": 85,
+          "transform": {
+            "op": "scale",
+            "factor": 1000
+          }
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 2010
+        },
+        "emissions.co2_wltp_gpkm": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].wltp.co2_combined_g_km",
+          "source_value": 132
+        },
+        "extensions.fuel_consumption_l_100km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[4].wltp.consumption_combined_l_100km",
+          "source_value": 5.1
+        },
+        "offer.purchase_price_excl_vat_eur": {
+          "status": "MISSING",
+          "reason": "no printed net price (gross-only or starting price); never derived",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[4].pricing.value_eur",
+            "source_value": null
+          }
+        }
+      }
+    },
+    {
+      "car_id": "a-at-220d-190",
+      "display_name": "Mercedes-Benz A-Klasse A 220 d",
+      "make": "Mercedes-Benz",
+      "model": "A-Klasse",
+      "trim": "A 220 d (AT, record a-at-220d-190)",
+      "powertrain_family": "ice",
+      "trim_rationale": "AT trim-level atlas record a-at-220d-190 in data/research/motor_atlas_mistral_b015_20261204.json [6]; selected from the deterministic coverage table (data/trials/pilot_candidates_v2_20261205.json) at 6/7.",
+      "missing_inputs_and_closing_ruling": {
+        "offer.purchase_price_excl_vat_eur": "none exists: needs a research row printing the AT net (ex-VAT, ex-NoVA) list price for this exact trim; never derived from gross"
+      },
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].powertrain.fuel",
+          "source_value": "Diesel",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Diesel": "ice_diesel"
+            }
+          }
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].identity.vehicle_class",
+          "source_value": "passenger",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "passenger": "M1"
+            }
+          },
+          "owner_ruling": "OWNER_RULING_M1",
+          "excerpt": "{\"vehicle_class\": \"passenger\"}"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-05"
+        },
+        "performance.combustion_engine_power_w": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].powertrain.combustion_engine.power_kW",
+          "source_value": 140,
+          "transform": {
+            "op": "scale",
+            "factor": 1000
+          }
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 2040
+        },
+        "emissions.co2_wltp_gpkm": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].wltp.co2_combined_g_km",
+          "source_value": 131
+        },
+        "extensions.fuel_consumption_l_100km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b015",
+          "json_path": "[6].wltp.consumption_combined_l_100km",
+          "source_value": 5.0
+        },
+        "offer.purchase_price_excl_vat_eur": {
+          "status": "MISSING",
+          "reason": "no printed net price (gross-only or starting price); never derived",
+          "evidence": {
+            "source": "b015",
+            "json_path": "[6].pricing.value_eur",
+            "source_value": null
+          }
+        }
+      }
+    }
+  ]
+}
