@@ -13,6 +13,11 @@ from jsonschema.exceptions import SchemaError
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from engine.field_provenance import claims_verified, evidence_findings  # noqa: E402
+
 DEFAULT_SCHEMA = ROOT / "schemas" / "vehicle-variant.schema.json"
 DEFAULT_CATALOG = ROOT / "catalog" / "variants"
 MIN_PASSENGER_EV_BATTERY_WH = 500
@@ -89,6 +94,7 @@ def validate_catalog(
             errors.append(f"{path}: {location}: {error.message}")
 
         errors.extend(_validate_battery_capacities(record, path))
+        errors.extend(f"{path}: {finding}" for finding in evidence_findings(record, verified=claims_verified(record)))
 
         variant_id = record.get("variant_id")
         if isinstance(variant_id, str) and variant_id:
