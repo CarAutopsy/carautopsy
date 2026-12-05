@@ -1,6 +1,8 @@
 {
   "schema": "pressroom-inventory/1",
   "generated": "2026-12-05",
+  "snapshot_base": "e4447f3de98ba43d3fe40074d1ed34bae2e687dd",
+  "snapshot_note": "point-in-time inventory at snapshot_base; open_prs and check states are not current (see PRESSROOM_ARCHITECTURE.md status update)",
   "open_prs": [
     {
       "draft": true,

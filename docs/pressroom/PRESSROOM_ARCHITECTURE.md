@@ -1,6 +1,6 @@
 # PRESSROOM architecture (Phase 1)
 
-Status: design record. Base: `origin/main` at `e4447f3de98ba43d3fe40074d1ed34bae2e687dd` (2026-12-05).
+Status: design record. Snapshot base (the facts measured): `origin/main` at `e4447f3de98ba43d3fe40074d1ed34bae2e687dd` (2026-12-05). This is not the merge base.
 
 > **Status update (main `52ff7b0`, 2026-12-05).** This document and its inventory are a snapshot taken at `e4447f3`. Since then, main has merged #288 (PRESSROOM-A: `schemas/report-result.schema.json`, `engine/report/assemble.py`, `engine/report/validate.py`), #293 (PRESSROOM-B and C: `engine/report/modes.py`, `engine/finance/`), #291 (energy E1/E2 offline: `engine/energy/`, module D) and #279 (intake digest). For modules A to D, the merged code and its tests are now the source of truth, and the outlines below are historical. Modules E to H remain open. #280 was still unmerged at this update, so VERIFIED_ANALYSIS is still unreachable. The inventory's `open_prs` list is the snapshot at `e4447f3` and is not current.
 The facts behind this document are in `PRESSROOM_EXISTING_COMPONENTS_INVENTORY.json`. Anything not measured is marked UNKNOWN.
@@ -15,7 +15,7 @@ PRESSROOM is a report factory. It produces personal, business and fleet TCO repo
 | #284 TREASURY | Design: offer schema, finance/lease cash-flow and economic-cost rules, report contract ("canonical JSON first, HTML/PDF from same payload, no renderer recomputation") | **Normative spec** for PRESSROOM-A, C and F. Implement it; do not restate it. |
 | #283 SHOWROOM | Design: customer journey, dashboard, report workflow, lanes, tests | **Normative spec** for PRESSROOM-E (chart list) and G (web). |
 | #282 IGNITION | Execution/report contract (mode, verdict, expected/actual cents) and receipt: 8 ÖAMTC rows reconciled to the cent; 4 conditional trials BLOCKED_FOR_VERIFIED_TCO | Mode and verdict vocabulary for PRESSROOM-B. Benchmark fixtures for PRESSROOM-H. |
-| issue #281 ENERGY INTELLIGENCE | Design brief only (E1 tariff schema, E2 monthly mix, E3 hourly schedule). No PR. | **Normative spec** for PRESSROOM-D. Scope is limited to E2, offline and synthetic. |
+| issue #281 ENERGY INTELLIGENCE | Design brief only (E1 tariff schema, E2 monthly mix, E3 hourly schedule). No PR. | **Normative spec** for PRESSROOM-D. Scope is limited to E2, offline and synthetic. (Since then, #291 has merged the offline E1 observation/tariff contract and the E2 monthly model; live tariff endpoints remain unlicensed.) |
 | #280 integrity containment | `engine/field_provenance.py` field-level acceptance gate plus retraction manifest, wired into the catalogue, adapter, engine and publication | **Hard dependency** for VERIFIED_ANALYSIS. Consume it; never reimplement or bypass it. |
 | #272 engine 0.5.1 (Codex) | NoVA cutoffs and statutory helpers | PRESSROOM-A records `engine_version`. Engine changes stay in the Codex lane. |
 | #273 trial harness | Hash-verified offline runs through `calculate_tco` | Pattern for the PRESSROOM-H sample generator. Reuse its citation verification. |
@@ -84,7 +84,7 @@ Rules:
 | A (merged #288) | Report-result schema and assembler | #284 contract, #282 fields, `tco_publication.canonical_bytes` | `schemas/report-result.schema.json`, `engine/report/assemble.py` | `tco_engine` totals |
 | B (merged #293) | Mode classifier and evidence binding | #280 `field_provenance`, `engine/provenance.py`, #282 vocabulary | `engine/report/modes.py` | #280 gate logic (call it only) |
 | C (merged #293) | Finance/leasing engine | #284 (design only at the snapshot) | `engine/finance/` | Statutory tax logic |
-| D (merged #291) | Energy and seasonal (offline E2) | issue #281 (design only at the snapshot) | `engine/energy/` | Live tariff endpoints (E1 licences open) |
+| D (merged #291) | Energy and seasonal (offline E1 observation/tariff contract + E2 monthly model; no live endpoints) | issue #281 (design only at the snapshot) | `engine/energy/` | Live tariff endpoints (E1 licences open) |
 | E | Charts (SVG from JSON series) | #283 chart list | `engine/report/charts.py` (pure Python SVG) | Any recalculation |
 | F | Renderers: JSON/CSV/HTML/PDF | #284 report contract | `scripts/pressroom_render.py`, `engine/report/render_*.py`, `templates/pressroom/` | Publication path and gates |
 | G | Website workflow | #283, `apps/web/src/app/estimate` | `apps/web/src/app/report/` (new route), fixture-backed | Engine logic in TS (no statutory or finance math in the frontend) |
