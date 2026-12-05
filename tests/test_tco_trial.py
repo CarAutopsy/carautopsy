@@ -132,6 +132,24 @@ class MissingInputTest(unittest.TestCase):
             tt.assemble_vehicle(car, {"synth": RESEARCH})
 
 
+class ProvenanceRenderTest(unittest.TestCase):
+    def test_owner_ruling_excerpt_and_caveat_reach_the_report(self):
+        car = _car()
+        car["inputs"]["identity.vehicle_class"].update(
+            owner_ruling="OWNER_RULING_M1", excerpt='{"category": "M1"}')
+        car["inputs"]["dimensions.own_weight_kg"]["caveat"] = "definition caveat: Norm nicht ausgewiesen"
+        _, coverage = tt.assemble_vehicle(car, {"synth": RESEARCH})
+        rows = {r["input"]: r for r in coverage}
+        self.assertEqual(rows["identity.vehicle_class"]["owner_ruling"], "OWNER_RULING_M1")
+        self.assertEqual(rows["identity.vehicle_class"]["excerpt"], '{"category": "M1"}')
+        self.assertIn("Norm nicht ausgewiesen", rows["dimensions.own_weight_kg"]["caveat"])
+        line = tt._provenance(rows["identity.vehicle_class"])
+        self.assertIn("`OWNER_RULING_M1`", line)
+        self.assertIn('excerpt `{"category": "M1"}`', line)
+        self.assertIn("caveat: definition caveat", tt._provenance(rows["dimensions.own_weight_kg"]))
+        self.assertEqual(tt._provenance({"input": "x"}), "")
+
+
 class OutputBoundaryTest(unittest.TestCase):
     def test_paths_outside_trial_dirs_are_refused(self):
         for bad in ("catalog/x.json", "country-packs/AT/taxes.yaml", "tco-contract.json",
