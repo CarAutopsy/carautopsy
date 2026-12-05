@@ -109,10 +109,20 @@ def _same(a: Any, b: Any) -> bool:
 
 
 def schema_keyword_errors(node: Any, path: str = "#") -> list[str]:
-    """Walk the whole schema once; any unsupported keyword anywhere is an error."""
+    """Walk the whole schema once; any unsupported keyword or form anywhere is an error."""
     if not isinstance(node, dict):
         return [f"{path}: schema node is not an object"]
     errors = [f"{path}: unsupported keywords {sorted(set(node) - _SUPPORTED)}"] if set(node) - _SUPPORTED else []
+    annotations = {"$schema", "$id", "$defs", "title", "description"}
+    for keyword in ("$ref", "anyOf"):
+        if keyword in node and set(node) - annotations - {keyword}:
+            errors.append(f"{path}: {keyword} with sibling keywords is unsupported")
+    if "additionalProperties" in node and node["additionalProperties"] is not False:
+        errors.append(f"{path}: only additionalProperties: false is supported")
+    types = node.get("type", [])
+    for name in types if isinstance(types, list) else [types]:
+        if name not in {"null", "boolean", "integer", "number", "string", "array", "object"}:
+            errors.append(f"{path}: unsupported type {name!r}")
     for key in ("$defs", "properties"):
         for name, sub in (node.get(key) or {}).items():
             errors += schema_keyword_errors(sub, f"{path}/{key}/{name}")
@@ -329,17 +339,28 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
     for item in inputs:
         name = item.get("name")
         value = item.get("value")
-        # Monetary inputs are integer cents or null, never bool/str/float.
-        if item.get("unit") == MONEY_UNIT:
-            if value is not None and (isinstance(value, bool) or not isinstance(value, int)):
-                errors.append(f"monetary input {name} must be integer cents or null")
-            if mode == BLOCKED and value is not None:
-                errors.append(f"BLOCKED reports must not carry monetary input {name}")
-        if value is not None and name in missing:
-            errors.append(f"input {name} has a value but is listed in missing_inputs")
-        redacted = mode == BLOCKED and item.get("unit") == MONEY_UNIT
-        if value is None and name not in missing and not redacted:
-            errors.append(f"input {name} has no value but is not in missing_inputs")
+        kind, status, unit = item.get("kind"), item.get("value_status"), item.get("unit")
+        # Money is declared by kind, never inferred: integer cents, unit "cents".
+        if (kind == "money") != (unit == MONEY_UNIT):
+            errors.append(f"input {name}: kind money and unit {MONEY_UNIT!r} must go together")
+        if isinstance(unit, str) and re.fullmatch(r"[A-Z]{3}", unit):
+            errors.append(f"input {name}: currency units are not allowed; declare kind money in cents")
+        if kind in ("money", "quantity") and value is not None and (
+                isinstance(value, bool) or not isinstance(value, int)):
+            errors.append(f"{kind} input {name} must be an integer or null")
+        if kind == "flag" and value is not None and not isinstance(value, bool):
+            errors.append(f"flag input {name} must be boolean or null")
+        if kind == "text" and value is not None and not isinstance(value, str):
+            errors.append(f"text input {name} must be a string or null")
+        # value_status gives every null an explicit reason (P04).
+        if (value is None) == (status == "present"):
+            errors.append(f"input {name}: value_status {status} does not match its value")
+        if (status == "missing") != (name in missing):
+            errors.append(f"input {name}: missing_inputs must list exactly the missing inputs")
+        if status == "withheld" and not (mode == BLOCKED and kind == "money"):
+            errors.append(f"input {name}: only money in a BLOCKED report may be withheld")
+        if mode == BLOCKED and kind == "money" and value is not None:
+            errors.append(f"BLOCKED reports must not carry monetary input {name}")
         if item.get("required") and mode != BLOCKED:
             if item.get("value") is None:
                 errors.append(f"required input {name} is missing; mode must be BLOCKED")

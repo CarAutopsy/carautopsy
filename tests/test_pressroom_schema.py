@@ -36,8 +36,13 @@ TCO_RESULT = {  # synthetic calculate_tco-shaped output (float euros, 2 dp)
 }
 
 
-def _input(name, value=1, *, required=True, cls="SYNTHETIC", status="NOT_APPLICABLE", origin="synthetic"):
-    return {"name": name, "value": value, "unit": "km" if name == "annual_km" else None,
+def _input(name, value=1, *, required=True, cls="SYNTHETIC", status="NOT_APPLICABLE", origin="synthetic",
+           kind="quantity", unit=None, value_status=None):
+    if unit is None:
+        unit = "cents" if kind == "money" else ("km" if name == "annual_km" else None)
+    if value_status is None:
+        value_status = "present" if value is not None else "missing"
+    return {"name": name, "kind": kind, "value": value, "value_status": value_status, "unit": unit,
             "required": required, "origin": origin, "provenance_class": cls,
             "evidence_ref": None, "evidence_status": status}
 
@@ -160,7 +165,7 @@ class MoneyTests(unittest.TestCase):
         report["inputs"].append(_input("energy_tariff", None))
         with self.assertRaises(ReportRejected) as ctx:
             finalize(report)
-        self.assertTrue(any("not in missing_inputs" in e for e in ctx.exception.errors))
+        self.assertTrue(any("missing_inputs must list" in e for e in ctx.exception.errors))
         report["missing_inputs"] = ["energy_tariff"]
         self.assertEqual(V.validate_report(finalize(report)), [])
 
@@ -201,7 +206,7 @@ class ModeTests(unittest.TestCase):
     def test_p07_retracted_required_input_blocks(self):
         report = base(mode="CONDITIONAL_SCENARIO")
         report["inputs"] = [_input("list_price", 3000000, cls="MARKET_ESTIMATE", status="RETRACTED",
-                                   origin="catalogue")]
+                                   origin="catalogue", kind="money")]
         with self.assertRaises(ReportRejected) as ctx:
             finalize(report)
         self.assertTrue(any("RETRACTED" in e for e in ctx.exception.errors))
@@ -348,17 +353,41 @@ class CodexFollowUpTests(unittest.TestCase):
 
     def test_blocked_report_carries_no_monetary_inputs(self):
         report = base(mode="BLOCKED")
-        report["inputs"].append({**_input("list_price", 3000000), "unit": "cents"})
+        report["inputs"].append(_input("list_price", 3000000, kind="money"))
         with self.assertRaises(ReportRejected) as ctx:
             finalize(report)
         self.assertTrue(any("monetary input" in e for e in ctx.exception.errors))
-        report["inputs"][-1]["value"] = None
+        report["inputs"][-1].update(value=None, value_status="withheld")
         self.assertEqual(V.validate_report(finalize(report)), [])
+        # A price disguised behind a currency unit is refused.
+        for disguise in ({"kind": "quantity", "unit": "EUR", "value": 3000000, "value_status": "present"},
+                         {"kind": "text", "unit": "EUR", "value": "12.50", "value_status": "present"},
+                         {"kind": "money", "unit": "EUR", "value": None, "value_status": "withheld"}):
+            bad = copy.deepcopy(report)
+            bad["inputs"][-1].update(disguise)
+            with self.assertRaises(ReportRejected, msg=disguise):
+                finalize(bad)
+
+    def test_genuinely_missing_money_must_be_listed_even_when_blocked(self):
+        report = base(mode="BLOCKED")
+        report["inputs"].append(_input("list_price", None, kind="money"))
+        with self.assertRaises(ReportRejected) as ctx:
+            finalize(report)
+        self.assertTrue(any("missing_inputs must list" in e for e in ctx.exception.errors))
+        report["missing_inputs"] = ["list_price"]
+        self.assertEqual(V.validate_report(finalize(report)), [])
+
+    def test_withheld_only_for_money_in_blocked(self):
+        report = base()
+        report["inputs"].append(_input("list_price", None, kind="money", value_status="withheld",
+                                       required=False))
+        with self.assertRaises(ReportRejected):
+            finalize(report)
 
     def test_monetary_inputs_are_integer_cents(self):
         for bad in (True, "12.50"):
             report = base()
-            report["inputs"].append({**_input("list_price", bad, required=False), "unit": "cents"})
+            report["inputs"].append(_input("list_price", bad, required=False, kind="money"))
             with self.assertRaises(ReportRejected, msg=bad):
                 finalize(report)
 
@@ -367,7 +396,7 @@ class CodexFollowUpTests(unittest.TestCase):
         report["missing_inputs"] = ["annual_km"]
         with self.assertRaises(ReportRejected) as ctx:
             finalize(report)
-        self.assertTrue(any("has a value" in e for e in ctx.exception.errors))
+        self.assertTrue(any("missing_inputs must list" in e for e in ctx.exception.errors))
 
     def test_unsupported_keyword_anywhere_in_schema_rejected(self):
         schema = {"anyOf": [{"type": "string"}, {"type": "integer", "multipleOf": 2}]}
@@ -376,6 +405,8 @@ class CodexFollowUpTests(unittest.TestCase):
         self.assertTrue(V.schema_errors({}, schema))
         schema = {"type": "array", "items": {"uniqueItems": True}}
         self.assertTrue(V.schema_errors([], schema))
+        schema = {"anyOf": [{"type": "string"}, {"type": "object", "additionalProperties": {}}]}
+        self.assertTrue(V.schema_errors("x", schema))
         self.assertEqual(V.schema_keyword_errors(V.load_schema()), [])
 
     def test_cents_conversion_exact_under_low_precision(self):
@@ -384,6 +415,11 @@ class CodexFollowUpTests(unittest.TestCase):
             self.assertEqual(euros_to_cents("123456.78"), 12345678)
             with self.assertRaises(ValueError):
                 euros_to_cents("123456.785")
+        self.assertEqual(euros_to_cents("1" + "0" * 26), 10 ** 28)
+        self.assertEqual(euros_to_cents("-12.30"), -1230)
+        for huge in ("1" * 1001, "1e1000000", "1" + "0" * 29):
+            with self.assertRaises(ValueError, msg=huge[:12]):
+                euros_to_cents(huge)
 
 
 class CliTests(unittest.TestCase):

@@ -12,7 +12,7 @@ this module.
 """
 from __future__ import annotations
 
-from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN, localcontext
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
 from typing import Any
 
 from .validate import (
@@ -42,7 +42,7 @@ ENGINE_TOTAL_LIMITATION = (
 )
 
 
-_EXACT = __import__("decimal").Context(prec=1000, traps=[InvalidOperation])
+MAX_MONEY_DIGITS = 30  # far beyond any vehicle cost; bounds the integer arithmetic
 
 
 class ReportRejected(ValueError):
@@ -65,14 +65,21 @@ def euros_to_cents(value: Any) -> int | None:
         raise ValueError(f"not a money amount: {value!r}") from exc
     if not amount.is_finite():
         raise ValueError(f"money amount is not finite: {value!r}")
-    # Exact check, independent of the active Decimal context precision.
-    if amount.as_tuple().exponent < -2 and amount != amount.quantize(Decimal("0.01"), context=_EXACT):
-        raise ValueError(f"engine amount has more than 2 decimals: {value!r}")
-    with localcontext(_EXACT):
-        cents = amount * 100
-    if cents != cents.to_integral_value():
-        raise ValueError(f"engine amount has more than 2 decimals: {value!r}")
-    return int(cents)
+    # Exact integer arithmetic on the decimal digits: no Decimal context is used.
+    sign, digits, exponent = amount.as_tuple()
+    if len(digits) > MAX_MONEY_DIGITS or not -MAX_MONEY_DIGITS <= exponent <= MAX_MONEY_DIGITS:
+        raise ValueError(f"money amount out of range: {value!r}")
+    coefficient = int("".join(map(str, digits)) or "0")
+    shift = exponent + 2
+    if shift >= 0:
+        cents = coefficient * 10 ** shift
+    else:
+        cents, rest = divmod(coefficient, 10 ** -shift)
+        if rest:
+            raise ValueError(f"engine amount has more than 2 decimals: {value!r}")
+    if len(str(cents)) > MAX_MONEY_DIGITS:
+        raise ValueError(f"money amount out of range: {value!r}")
+    return -cents if sign else cents
 
 
 def cost_per_100km_cents(total_cents: int | None, km: int) -> int | None:

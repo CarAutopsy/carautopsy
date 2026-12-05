@@ -105,10 +105,12 @@
     },
     "input": {
       "type": "object", "additionalProperties": false,
-      "required": ["name", "value", "unit", "required", "origin", "provenance_class", "evidence_ref", "evidence_status"],
+      "required": ["name", "kind", "value", "value_status", "unit", "required", "origin", "provenance_class", "evidence_ref", "evidence_status"],
       "properties": {
         "name": {"type": "string", "pattern": "^[a-z][a-z0-9_.]{0,127}$"},
+        "kind": {"enum": ["money", "quantity", "text", "flag"]},
         "value": {"type": ["integer", "string", "boolean", "null"]},
+        "value_status": {"enum": ["present", "missing", "withheld"]},
         "unit": {"type": ["string", "null"], "minLength": 1},
         "required": {"type": "boolean"},
         "origin": {"enum": ["catalogue", "country_pack", "user", "synthetic", "source_benchmark"]},
