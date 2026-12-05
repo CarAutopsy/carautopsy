@@ -167,11 +167,11 @@
       "overlay": {
         "production_status_overlay": {
           "fiat-tipo-at-tipo": {
-            "basis": "AT-Preisliste Serie 4 (01.12.2024, S-TIPO-AT) und AT-Haendlerseite (2026-12-04, Arbeitskennung S-TIPO-AT-WEB; NICHT im Nexus-Quellenregister registriert, wird als UNREGISTERED_SOURCE_LABEL gelesen) belegen Listenstatus in Oesterreich; verifizierter Produktionsstatus bleibt null.",
+            "basis": "AT-Preisliste Serie 4 (01.12.2024, S-TIPO-AT) und AT-Haendlerseite (2026-12-04, Quellen-ID S-TIPO-AT-WEB, registriert im Quellenregister von motor_atlas_mistral_b007_collision_report.json, https://www.vogl-auto.at/fiat-tipo/) belegen Listenstatus in Oesterreich; verifizierter Produktionsstatus bleibt null.",
             "market_scope": "AT"
           },
           "fiat-tipo-at-city": {
-            "basis": "AT-Preisliste Serie 4 (01.12.2024, S-TIPO-AT) und AT-Haendlerseite (2026-12-04, Arbeitskennung S-TIPO-AT-WEB; NICHT im Nexus-Quellenregister registriert, wird als UNREGISTERED_SOURCE_LABEL gelesen) belegen Listenstatus in Oesterreich; verifizierter Produktionsstatus bleibt null.",
+            "basis": "AT-Preisliste Serie 4 (01.12.2024, S-TIPO-AT) und AT-Haendlerseite (2026-12-04, Quellen-ID S-TIPO-AT-WEB, registriert im Quellenregister von motor_atlas_mistral_b007_collision_report.json, https://www.vogl-auto.at/fiat-tipo/) belegen Listenstatus in Oesterreich; verifizierter Produktionsstatus bleibt null.",
             "market_scope": "AT"
           }
         },
