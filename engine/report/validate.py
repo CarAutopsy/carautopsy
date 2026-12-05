@@ -71,6 +71,7 @@ CONDITIONAL_CAP_CLASSES = frozenset({
 BLOCKING_EVIDENCE = frozenset({"RETRACTED", "HELD", "QUARANTINED"})
 
 MONEY_UNIT = "cents"  # monetary inputs carry this unit (with the report currency)
+RATE_UNITS = frozenset({"basis_points", "count"})  # the only units a rate exemption may use
 RATE_NAME = re.compile(r"_(rate|rates|ratio|share|percent|bp|basis_points|count)$")
 MONEY_NAME = re.compile(
     r"(^|[._])(price|cost|costs|fee|fees|tax|taxes|amount|rent|rental|payment|deposit|balloon|"
@@ -79,6 +80,8 @@ MONEY_NAME = re.compile(
 
 HASH_EXCLUDED_KEYS = ("report_id", "content_sha256")
 
+# $schema/$id/$defs are only allowed on the root node (checked in the preflight walk),
+# so every $ref resolves against the one document root.
 _ANNOTATIONS = frozenset({"$schema", "$id", "$defs", "title", "description"})
 _SUPPORTED = {
     "$schema", "$id", "$defs", "$ref", "title", "description", "type", "enum", "const",
@@ -118,8 +121,11 @@ def schema_keyword_errors(node: Any, path: str = "#", root: dict[str, Any] | Non
     """Walk the whole schema once; any unsupported keyword or form anywhere is an error."""
     if not isinstance(node, dict):
         return [f"{path}: schema node is not an object"]
+    is_root = root is None
     root = node if root is None else root
-    errors = [f"{path}: unsupported keywords {sorted(set(node) - _SUPPORTED)}"] if set(node) - _SUPPORTED else []
+    errors = [f"{path}: {key} is only supported on the root schema"
+              for key in ("$schema", "$id", "$defs") if key in node and not is_root]
+    errors += [f"{path}: unsupported keywords {sorted(set(node) - _SUPPORTED)}"] if set(node) - _SUPPORTED else []
     for keyword in ("$ref", "anyOf"):
         if keyword in node and set(node) - _ANNOTATIONS - {keyword}:
             errors.append(f"{path}: {keyword} with sibling keywords is unsupported")
@@ -361,7 +367,8 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
             errors.append(f"input {name}: quantity inputs need a unit")
         if kind in ("text", "flag") and unit is not None:
             errors.append(f"input {name}: {kind} inputs carry no unit")
-        if MONEY_NAME.search(str(name)) and not RATE_NAME.search(str(name)) and kind != "money":
+        is_rate = bool(RATE_NAME.search(str(name))) and kind == "quantity" and unit in RATE_UNITS
+        if MONEY_NAME.search(str(name)) and not is_rate and kind != "money":
             errors.append(f"input {name}: money-like input names must be declared kind money")
         if kind in ("money", "quantity") and value is not None and (
                 isinstance(value, bool) or not isinstance(value, int)):

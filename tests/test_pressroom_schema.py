@@ -457,6 +457,23 @@ class UnitVocabularyTests(unittest.TestCase):
         item = _input("list_price", 1250, kind="money")
         self.assertEqual(V.schema_errors(item, {"$ref": "#/$defs/input", "$defs": schema["$defs"]}), [])
 
+    def test_rate_exemption_needs_quantity_in_rate_units(self):
+        report = base(mode="BLOCKED")
+        report["inputs"].append(_input("rental_rate", "399 EUR/month", kind="text", required=False))
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+        report = base()
+        report["inputs"].append(_input("rental_rate", 39900, unit="km", required=False))
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+
+    def test_nested_schema_resources_rejected(self):
+        nested = {"$id": "inner", "$defs": {"n": {"type": "integer"}}, "$ref": "#/$defs/n"}
+        schema = {"$defs": {"n": {"type": "string"}}, "type": "object",
+                  "properties": {"x": nested}}
+        self.assertTrue(V.schema_errors({"x": "s"}, schema))
+        self.assertEqual(V.schema_keyword_errors(V.load_schema()), [])
+
     def test_free_text_unit_rejected(self):
         report = base()
         report["inputs"].append(_input("engine_speed", 1500, unit="RPM", required=False))
