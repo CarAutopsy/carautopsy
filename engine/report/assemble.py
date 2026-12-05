@@ -67,6 +67,9 @@ def euros_to_cents(value: Any) -> int | None:
         raise ValueError(f"money amount is not finite: {value!r}")
     # Exact integer arithmetic on the decimal digits: no Decimal context is used.
     sign, digits, exponent = amount.as_tuple()
+    # Drop trailing zeros first so the bound depends on the value, not its spelling.
+    while len(digits) > 1 and digits[-1] == 0:
+        digits, exponent = digits[:-1], exponent + 1
     if len(digits) > MAX_MONEY_DIGITS or not -MAX_MONEY_DIGITS <= exponent <= MAX_MONEY_DIGITS:
         raise ValueError(f"money amount out of range: {value!r}")
     coefficient = int("".join(map(str, digits)) or "0")

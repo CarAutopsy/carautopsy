@@ -71,6 +71,10 @@ CONDITIONAL_CAP_CLASSES = frozenset({
 BLOCKING_EVIDENCE = frozenset({"RETRACTED", "HELD", "QUARANTINED"})
 
 MONEY_UNIT = "cents"  # monetary inputs carry this unit (with the report currency)
+MONEY_NAME = re.compile(
+    r"(^|[._])(price|cost|costs|fee|fees|tax|taxes|amount|rent|rental|payment|deposit|balloon|"
+    r"residual|value|tariff|premium|discount|rebate|cents|eur|chf|usd)([._]|$)"
+)
 
 HASH_EXCLUDED_KEYS = ("report_id", "content_sha256")
 
@@ -108,10 +112,11 @@ def _same(a: Any, b: Any) -> bool:
     return type(a) is type(b) and a == b
 
 
-def schema_keyword_errors(node: Any, path: str = "#") -> list[str]:
+def schema_keyword_errors(node: Any, path: str = "#", root: dict[str, Any] | None = None) -> list[str]:
     """Walk the whole schema once; any unsupported keyword or form anywhere is an error."""
     if not isinstance(node, dict):
         return [f"{path}: schema node is not an object"]
+    root = node if root is None else root
     errors = [f"{path}: unsupported keywords {sorted(set(node) - _SUPPORTED)}"] if set(node) - _SUPPORTED else []
     annotations = {"$schema", "$id", "$defs", "title", "description"}
     for keyword in ("$ref", "anyOf"):
@@ -119,17 +124,24 @@ def schema_keyword_errors(node: Any, path: str = "#") -> list[str]:
             errors.append(f"{path}: {keyword} with sibling keywords is unsupported")
     if "additionalProperties" in node and node["additionalProperties"] is not False:
         errors.append(f"{path}: only additionalProperties: false is supported")
+    ref = node.get("$ref")
+    if ref is not None:
+        target = ref[len("#/$defs/"):] if isinstance(ref, str) and ref.startswith("#/$defs/") else None
+        if target is None:
+            errors.append(f"{path}: only local #/$defs/ references are supported")
+        elif root is not None and target not in (root.get("$defs") or {}):
+            errors.append(f"{path}: $ref target {ref} does not exist")
     types = node.get("type", [])
     for name in types if isinstance(types, list) else [types]:
         if name not in {"null", "boolean", "integer", "number", "string", "array", "object"}:
             errors.append(f"{path}: unsupported type {name!r}")
     for key in ("$defs", "properties"):
         for name, sub in (node.get(key) or {}).items():
-            errors += schema_keyword_errors(sub, f"{path}/{key}/{name}")
+            errors += schema_keyword_errors(sub, f"{path}/{key}/{name}", root)
     if "items" in node:
-        errors += schema_keyword_errors(node["items"], f"{path}/items")
+        errors += schema_keyword_errors(node["items"], f"{path}/items", root)
     for index, sub in enumerate(node.get("anyOf") or []):
-        errors += schema_keyword_errors(sub, f"{path}/anyOf/{index}")
+        errors += schema_keyword_errors(sub, f"{path}/anyOf/{index}", root)
     return errors
 
 
@@ -340,11 +352,18 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
         name = item.get("name")
         value = item.get("value")
         kind, status, unit = item.get("kind"), item.get("value_status"), item.get("unit")
-        # Money is declared by kind, never inferred: integer cents, unit "cents".
+        # Money is declared by kind: integer cents, unit "cents". Units are a closed
+        # vocabulary (schema), quantities need one, text and flags have none, and
+        # money-like names must be declared as money, so a price cannot hide as a
+        # unitless quantity or as text.
         if (kind == "money") != (unit == MONEY_UNIT):
             errors.append(f"input {name}: kind money and unit {MONEY_UNIT!r} must go together")
-        if isinstance(unit, str) and re.fullmatch(r"[A-Z]{3}", unit):
-            errors.append(f"input {name}: currency units are not allowed; declare kind money in cents")
+        if kind == "quantity" and unit is None:
+            errors.append(f"input {name}: quantity inputs need a unit")
+        if kind in ("text", "flag") and unit is not None:
+            errors.append(f"input {name}: {kind} inputs carry no unit")
+        if MONEY_NAME.search(str(name)) and kind != "money":
+            errors.append(f"input {name}: money-like input names must be declared kind money")
         if kind in ("money", "quantity") and value is not None and (
                 isinstance(value, bool) or not isinstance(value, int)):
             errors.append(f"{kind} input {name} must be an integer or null")

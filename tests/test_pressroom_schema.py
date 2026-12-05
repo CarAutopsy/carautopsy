@@ -39,7 +39,7 @@ TCO_RESULT = {  # synthetic calculate_tco-shaped output (float euros, 2 dp)
 def _input(name, value=1, *, required=True, cls="SYNTHETIC", status="NOT_APPLICABLE", origin="synthetic",
            kind="quantity", unit=None, value_status=None):
     if unit is None:
-        unit = "cents" if kind == "money" else ("km" if name == "annual_km" else None)
+        unit = {"money": "cents", "quantity": "km"}.get(kind)
     if value_status is None:
         value_status = "present" if value is not None else "missing"
     return {"name": name, "kind": kind, "value": value, "value_status": value_status, "unit": unit,
@@ -162,7 +162,7 @@ class MoneyTests(unittest.TestCase):
 
     def test_p04_missing_input_listed_not_defaulted(self):
         report = base(mode="BLOCKED")
-        report["inputs"].append(_input("energy_tariff", None))
+        report["inputs"].append(_input("energy_tariff", None, kind="money"))
         with self.assertRaises(ReportRejected) as ctx:
             finalize(report)
         self.assertTrue(any("missing_inputs must list" in e for e in ctx.exception.errors))
@@ -171,7 +171,7 @@ class MoneyTests(unittest.TestCase):
 
     def test_missing_required_input_forces_blocked(self):
         report = base()
-        report["inputs"].append(_input("energy_tariff", None))
+        report["inputs"].append(_input("energy_tariff", None, kind="money"))
         report["missing_inputs"] = ["energy_tariff"]
         with self.assertRaises(ReportRejected) as ctx:
             finalize(report)
@@ -361,7 +361,11 @@ class CodexFollowUpTests(unittest.TestCase):
         self.assertEqual(V.validate_report(finalize(report)), [])
         # A price disguised behind a currency unit is refused.
         for disguise in ({"kind": "quantity", "unit": "EUR", "value": 3000000, "value_status": "present"},
+                         {"kind": "quantity", "unit": None, "value": 3000000, "value_status": "present"},
+                         {"kind": "quantity", "unit": "km", "value": 3000000, "value_status": "present"},
                          {"kind": "text", "unit": "EUR", "value": "12.50", "value_status": "present"},
+                         {"kind": "text", "unit": "eur", "value": "12.50", "value_status": "present"},
+                         {"kind": "text", "unit": None, "value": "12.50", "value_status": "present"},
                          {"kind": "money", "unit": "EUR", "value": None, "value_status": "withheld"}):
             bad = copy.deepcopy(report)
             bad["inputs"][-1].update(disguise)
@@ -407,6 +411,9 @@ class CodexFollowUpTests(unittest.TestCase):
         self.assertTrue(V.schema_errors([], schema))
         schema = {"anyOf": [{"type": "string"}, {"type": "object", "additionalProperties": {}}]}
         self.assertTrue(V.schema_errors("x", schema))
+        for ref in ("https://example.invalid/schema", "#/$defs/nonexistent"):
+            schema = {"anyOf": [{"type": "string"}, {"$ref": ref}], "$defs": {}}
+            self.assertTrue(V.schema_errors("x", schema), ref)
         self.assertEqual(V.schema_keyword_errors(V.load_schema()), [])
 
     def test_cents_conversion_exact_under_low_precision(self):
@@ -417,9 +424,27 @@ class CodexFollowUpTests(unittest.TestCase):
                 euros_to_cents("123456.785")
         self.assertEqual(euros_to_cents("1" + "0" * 26), 10 ** 28)
         self.assertEqual(euros_to_cents("-12.30"), -1230)
+        self.assertEqual(euros_to_cents("1." + "0" * 30), 100)
+        self.assertEqual(euros_to_cents("0"), 0)
         for huge in ("1" * 1001, "1e1000000", "1" + "0" * 29):
             with self.assertRaises(ValueError, msg=huge[:12]):
                 euros_to_cents(huge)
+
+
+class UnitVocabularyTests(unittest.TestCase):
+    def test_legitimate_units_accepted(self):
+        report = base()
+        report["inputs"] += [_input("engine_speed", 1500, unit="count", required=False),
+                             _input("horizon_months", 60, unit="months", required=False),
+                             _input("home_charging", True, kind="flag", required=False),
+                             _input("region_label", "Wien", kind="text", required=False)]
+        self.assertEqual(V.validate_report(finalize(report)), [])
+
+    def test_free_text_unit_rejected(self):
+        report = base()
+        report["inputs"].append(_input("engine_speed", 1500, unit="RPM", required=False))
+        with self.assertRaises(ReportRejected):
+            finalize(report)
 
 
 class CliTests(unittest.TestCase):

@@ -111,7 +111,8 @@
         "kind": {"enum": ["money", "quantity", "text", "flag"]},
         "value": {"type": ["integer", "string", "boolean", "null"]},
         "value_status": {"enum": ["present", "missing", "withheld"]},
-        "unit": {"type": ["string", "null"], "minLength": 1},
+        "unit": {"enum": [null, "cents", "km", "km_per_year", "months", "years", "days", "wh_per_km",
+                          "kwh", "l_per_100km", "kw", "g_per_km", "basis_points", "count"]},
         "required": {"type": "boolean"},
         "origin": {"enum": ["catalogue", "country_pack", "user", "synthetic", "source_benchmark"]},
         "provenance_class": {"enum": [
