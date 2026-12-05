@@ -14,7 +14,7 @@ FEE_KINDS = ("FIXED_MONTHLY", "SESSION", "SUBSCRIPTION_MONTHLY", "DEMAND_PER_KW_
 
 @dataclass(frozen=True)
 class Fee:
-    fee_id: str  # shared fees are keyed by id and charged once
+    fee_id: str  # a fixed/subscription fee_id shared by tariffs is charged once per month; amounts must agree
     kind: str
     amount: Decimal  # currency units per `kind` basis
     currency: str
@@ -60,6 +60,11 @@ def build_tariff(tariff_id: str, energy: Observation, fees: Iterable[Mapping] = 
                   energy.tax_basis, valid_from, valid_to, price, tuple(out), (f"{energy.dataset_id}@{energy.artifact_sha256}",), product_scope)
 
 
+def _fee_set(t: Tariff) -> frozenset:
+    """Order-independent fee identity used for overlap comparison."""
+    return frozenset((f.fee_id, f.kind, f.amount, f.currency) for f in t.fees)
+
+
 def validate_tariff_set(tariffs: Sequence[Tariff]) -> None:
     """Reject mixed VAT basis / currency and overlapping conflicting validity in one scope."""
     if len({t.tax_basis for t in tariffs}) > 1:
@@ -70,7 +75,7 @@ def validate_tariff_set(tariffs: Sequence[Tariff]) -> None:
         for b in tariffs[i + 1:]:
             same_scope = a.country == b.country and a.region == b.region and a.product_scope == b.product_scope
             if same_scope and a.valid_from <= b.valid_to and b.valid_from <= a.valid_to \
-                    and (a.energy_price != b.energy_price or a.fees != b.fees):
+                    and (a.energy_price != b.energy_price or _fee_set(a) != _fee_set(b)):
                 raise ObservationError("OVERLAPPING_TARIFF", f"{a.tariff_id} conflicts with {b.tariff_id}")
 
 

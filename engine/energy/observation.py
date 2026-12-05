@@ -194,7 +194,7 @@ def normalize_observation(raw: Mapping[str, Any], *, as_of: date) -> Observation
     if not start < end:
         raise ObservationError("INVALID_INTERVAL", "start must be before end")
     retrieved = _utc(raw["retrieved_utc"], "retrieved_utc")
-    age_days = (datetime(as_of.year, as_of.month, as_of.day, tzinfo=timezone.utc) - retrieved).days
+    age_days = (as_of - retrieved.astimezone(timezone.utc).date()).days  # calendar days; same UTC day = 0
     max_age = raw["freshness_max_age_days"]
     if not isinstance(max_age, int) or isinstance(max_age, bool) or max_age < 0:
         raise ObservationError("FRESHNESS_INVALID", f"{max_age!r}")

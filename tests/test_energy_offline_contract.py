@@ -222,6 +222,97 @@ class ModelTests(NoNetworkCase):
         c = model.build_canonical(s, self.t, self.o)["monthly_energy_expenditure"][0]["components"]
         self.assertEqual(c["fixed"], "5.00")
 
+    def _two(self, home_fees, pub_fees, **kw):
+        v = dict(valid_from=date(2027, 1, 1), valid_to=date(2027, 12, 31), region="AT-9")
+        return [build_tariff("HOME-T", self.o[0], home_fees, product_scope="HOME", **v),
+                build_tariff("PUBLIC-T", self.o[1], pub_fees, product_scope="PUBLIC", **v)]
+
+    def test_same_fee_id_on_two_tariffs_charged_once(self):
+        sub = {"fee_id": "EMSP-SUB", "kind": "SUBSCRIPTION_MONTHLY", "amount": "10.00"}
+        t = self._two([sub], [sub])
+        c = model.build_canonical(scenario(sessions_per_month={}), t, self.o)["monthly_energy_expenditure"][0]["components"]
+        self.assertEqual(c["subscription"], "10.00")
+        t = self._two([sub], [dict(sub, amount="12.00")])
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(sessions_per_month={}), t, self.o)
+        self.assertEqual(cx.exception.code, "FEE_ID_CONFLICT")
+        # distinct fee ids on two tariffs are both charged
+        t = self._two([sub], [dict(sub, fee_id="OTHER")])
+        c = model.build_canonical(scenario(sessions_per_month={}), t, self.o)["monthly_energy_expenditure"][0]["components"]
+        self.assertEqual(c["subscription"], "20.00")
+
+    def test_tariff_validity_bound_to_source_effective_window(self):
+        half = normalize_observation(raw(effective_to="2027-06-30"), as_of=AS_OF)
+        v = dict(valid_from=date(2027, 1, 1), valid_to=date(2027, 12, 31), region="AT-9")
+        t = [build_tariff("HOME-T", half, [], product_scope="HOME", **v), self.t[1]]
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(), t, [half, self.o[1]])
+        self.assertEqual(cx.exception.code, "TARIFF_OUTSIDE_SOURCE_WINDOW")
+        open_ended = normalize_observation(raw(effective_to=None), as_of=AS_OF)
+        t = [build_tariff("HOME-T", open_ended, [], product_scope="HOME", **v), self.t[1]]
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(), t, [open_ended, self.o[1]])
+        self.assertEqual(cx.exception.code, "TARIFF_OUTSIDE_SOURCE_WINDOW")
+
+    def test_public_monthly_expenditure_enforces_sources(self):
+        from engine.energy.tariff import Tariff
+        w = normalize_observation(raw(price_layer="WHOLESALE", original_unit="EUR/MWh", value="85.5"), as_of=AS_OF)
+        mk = lambda tid, sc: Tariff(tid, "AT", "AT-9", "EUR", "GROSS", date(2027, 1, 1), date(2027, 12, 31), w.value, (),
+                                   (f"{w.dataset_id}@{w.artifact_sha256}",), sc)
+        with self.assertRaises(ObservationError) as cx:
+            model.monthly_expenditure(scenario(), [mk("W1", "HOME"), mk("W2", "PUBLIC")], [w])
+        self.assertEqual(cx.exception.code, "WHOLESALE_AS_RETAIL")
+        with self.assertRaises(ObservationError) as cx:
+            model.monthly_expenditure(scenario(), self.t, [self.o[0]])
+        self.assertEqual(cx.exception.code, "TARIFF_SOURCE_MISSING")
+        self.assertEqual(model.monthly_expenditure(scenario(), self.t, self.o)["annual_total"], D("423.60"))
+
+    def test_solar_claim_without_home_share_rejected(self):
+        self.err("SOLAR_OVER_ALLOCATION", distribution={"HOME": "0", "PUBLIC": "1"},
+                 claimed_solar_kwh=["0"] * 5 + ["10"] * 3 + ["0"] * 4)
+        self.err("SOLAR_OVER_ALLOCATION", distribution={"PUBLIC": "1"}, claimed_solar_kwh=["1"] * 12)
+        p = model.build_canonical(scenario(distribution={"PUBLIC": "1"}, claimed_solar_kwh=["0"] * 12), self.t, self.o)
+        self.assertEqual(p["monthly_energy_expenditure"][5]["solar_kwh"], "0.000")
+
+    def test_missing_scenario_fields_typed(self):
+        for f in ("currency", "country", "year", "location_tariffs"):
+            s = scenario()
+            del s[f]
+            with self.assertRaises(ObservationError) as cx:
+                model.build_canonical(s, self.t, self.o)
+            self.assertEqual(cx.exception.code, "SCENARIO_FIELD_MISSING", f)
+            with self.assertRaises(ObservationError) as cx:
+                model.monthly_expenditure(s, self.t, self.o)
+            self.assertEqual(cx.exception.code, "SCENARIO_FIELD_MISSING", f)
+
+    def test_missing_billing_quantity_refused(self):
+        self.err("BILLING_QUANTITY_MISSING", sessions_per_month={})  # PUBLIC tariff has a SESSION fee
+        s = scenario()
+        del s["sessions_per_month"]
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(s, self.t, self.o)
+        self.assertEqual(cx.exception.code, "BILLING_QUANTITY_MISSING")
+        # zero is a declared quantity, not a missing one
+        p = model.build_canonical(scenario(sessions_per_month={"PUBLIC": 0}), self.t, self.o)
+        self.assertEqual(p["monthly_energy_expenditure"][0]["components"]["session"], "0.00")
+        self.err("NEGATIVE_DEMAND", sessions_per_month={"PUBLIC": -1})
+
+    def test_duplicate_observation_key_rejected(self):
+        dup = normalize_observation(raw(value="0.99"), as_of=AS_OF)  # same dataset_id@sha as self.o[0]
+        with self.assertRaises(ObservationError) as cx:
+            model.build_canonical(scenario(), self.t, self.o + [dup])
+        self.assertEqual(cx.exception.code, "DUPLICATE_OBSERVATION")
+
+    def test_fee_overlap_check_order_independent(self):
+        a = {"fee_id": "A", "kind": "FIXED_MONTHLY", "amount": "1.00"}
+        b = {"fee_id": "B", "kind": "SUBSCRIPTION_MONTHLY", "amount": "2.00"}
+        v = dict(valid_from=date(2027, 1, 1), valid_to=date(2027, 12, 31), region="AT-9", product_scope="HOME")
+        validate_tariff_set([build_tariff("X", self.o[0], [a, b], **v), build_tariff("Y", self.o[0], [b, a], **v)])
+        with self.assertRaises(ObservationError) as cx:
+            validate_tariff_set([build_tariff("X", self.o[0], [a, b], **v),
+                                 build_tariff("Y", self.o[0], [dict(b, amount="3.00"), a], **v)])
+        self.assertEqual(cx.exception.code, "OVERLAPPING_TARIFF")
+
     def test_hand_built_tariff_from_wholesale_is_rejected(self):
         from engine.energy.tariff import Tariff
         w = normalize_observation(raw(price_layer="WHOLESALE", original_unit="EUR/MWh", value="85.5"), as_of=AS_OF)
@@ -342,16 +433,32 @@ class ReportOutputTests(NoNetworkCase):
 
     def test_break_even(self):
         be = self.p["break_even_electricity_price"]
-        self.assertEqual((be["status"], be["price_per_kwh"]), ("OK", "0.9133"))
+        self.assertEqual((be["status"], be["price_per_kwh"]), ("OK", "0.913333"))
         # independent hand algebra: non-energy cost 93.60, grid kWh 1080, fuel 1080.00 => (1080.00-93.60)/1080
-        self.assertEqual(str(((D("1080.00") - D("93.60")) / D("1080")).quantize(D("0.0001"))), "0.9133")
-        # round trip to the cent: pricing every grid kWh at the break-even price reproduces the fuel cost
-        k = D(be["scale_factor"])
-        self.assertLess(abs(model.monthly_exact_total(scenario(), self.t, k) - D("1080.00")), D("0.01"))
+        self.assertEqual(str(((D("1080.00") - D("93.60")) / D("1080")).quantize(D("0.000001"))), "0.913333")
+        # round trip of the REPORTED uniform price: non-energy cost + price * grid kWh reproduces fuel cost to the cent
+        grid = sum(D(r["grid_kwh"]) for r in self.p["monthly_energy_expenditure"])
+        a0 = model.monthly_exact_total(scenario(), self.t, D(0))
+        self.assertEqual((a0 + D(be["price_per_kwh"]) * grid).quantize(D("0.01")), D("1080.00"))
 
     def test_break_even_not_achievable(self):
         p = model.build_canonical(scenario(), self.t, self.o, fuel={"currency": "EUR", "annual_km": "0", "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.5"})
         self.assertEqual(p["break_even_electricity_price"]["status"], "NOT_ACHIEVABLE")
+
+    def test_break_even_zero_price_is_achievable(self):
+        # fuel cost equals the non-energy cost exactly (93.60): break-even price is 0, not NOT_ACHIEVABLE
+        fuel = {"currency": "EUR", "annual_km": "1040", "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.5"}
+        be = model.build_canonical(scenario(), self.t, self.o, fuel=fuel)["break_even_electricity_price"]
+        self.assertEqual((be["status"], be["price_per_kwh"]), ("OK", "0.000000"))
+
+    def test_sources_carry_freshness_and_unit_metadata(self):
+        src = self.p["source_completeness"]["sources"][0]
+        self.assertEqual(src["retrieved_utc"], "2026-12-01T00:00:00+00:00")
+        self.assertEqual(src["interval"], {"start_utc": "2027-01-01T00:00:00+00:00", "end_utc": "2028-01-01T00:00:00+00:00"})
+        self.assertEqual(src["effective"], {"from": "2027-01-01", "to": "2027-12-31"})
+        self.assertEqual((src["freshness_max_age_days"], src["original_unit"], src["geography"]["granularity"]),
+                         (30, "EUR/kWh", "MUNICIPALITY"))
+        self.assertIn("normalized_unit", src)
 
     def test_zero_distance_fuel(self):
         p = model.build_canonical(scenario(), self.t, self.o, fuel={"currency": "EUR", "annual_km": "0", "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.5"})
@@ -396,16 +503,20 @@ class ReportOutputTests(NoNetworkCase):
     def test_renderer_does_not_recalculate(self):
         txt = report.render_text(self.p)
         self.assertIn("Annual total: 423.60 EUR", txt)
-        self.assertIn("0.9133 EUR/kWh", txt)
+        self.assertIn("0.913333 EUR/kWh", txt)
         src = (ROOT / "engine" / "energy" / "report.py").read_text(encoding="utf-8")
         self.assertNotIn("from .model", src)
         self.assertNotIn("import model", src)
         self.assertNotIn("Decimal", src)
         import ast
         tree = ast.parse(src)
-        arith = [n for n in ast.walk(tree) if isinstance(n, (ast.BinOp, ast.AugAssign)) and not isinstance(getattr(n, "op", None), ast.Mod)]
-        # f-string/str concatenation only: no numeric operators other than '+' on strings
-        self.assertTrue(all(isinstance(n.op, ast.Add) for n in arith), "renderer contains non-concatenation arithmetic")
+        is_str = lambda e: isinstance(e, ast.JoinedStr) or (isinstance(e, ast.Constant) and isinstance(e.value, str))
+        self.assertFalse([n for n in ast.walk(tree) if isinstance(n, ast.AugAssign)], "renderer uses augmented assignment")
+        for n in ast.walk(tree):
+            if isinstance(n, ast.BinOp):
+                # only string concatenation with a literal string operand; no numeric '+', no '%' formatting
+                self.assertTrue(isinstance(n.op, ast.Add) and (is_str(n.left) or is_str(n.right)),
+                                f"renderer arithmetic at line {n.lineno}")
         calls = {n.func.id for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
         self.assertFalse(calls & {"float", "int", "round", "sum", "min", "max", "abs"}, calls)
         # tampering is detected; the renderer never repairs numbers
@@ -421,7 +532,7 @@ class ReportOutputTests(NoNetworkCase):
         self.assertEqual(sum(b["monthly_total_cents"]), b["annual_total_cents"])
         self.assertEqual(sum(b["annual_components_cents"].values()), b["annual_total_cents"])
         self.assertEqual(b["strategy_annual_cents"]["MOSTLY_HOME"], 42360)
-        self.assertEqual(b["break_even_price_per_kwh"], "0.9133")
+        self.assertEqual(b["break_even_price_per_kwh"], "0.913333")
         bad = copy.deepcopy(self.p)
         bad["annual_energy_expenditure"]["total"] = "1.00"
         with self.assertRaises(ValueError):
@@ -453,8 +564,20 @@ class ReportOutputTests(NoNetworkCase):
                 self.assertNotIn(bad, low, f"{f.name} contains {bad}")
 
     def test_kwh_rows_reconcile(self):
-        for r in self.p["monthly_energy_expenditure"]:
-            self.assertEqual(D(r["grid_kwh"]) + D(r["solar_kwh"]), D(r["mains_kwh"]))
+        ex = model.monthly_expenditure(scenario(), self.t, self.o)["exact"]["months"]
+        for r, e in zip(self.p["monthly_energy_expenditure"], ex):
+            self.assertEqual(r["grid_kwh"], model.kq(e["kwh"]["grid"]))  # cost basis, rounded once
+            self.assertLessEqual(abs(D(r["grid_kwh"]) + D(r["solar_kwh"]) - D(r["mains_kwh"])), D("0.001"))
+
+    def test_kwh_rounded_once_from_exact(self):
+        # 0.0004 kWh/month: rounding each month first would show 0.000 per season; summing exact gives 0.001
+        s = scenario(monthly_vehicle_kwh=["0.0004"] * 12, pv_generation_kwh=["0"] * 12, distribution={"HOME": "1"},
+                     sessions_per_month={})
+        p = model.build_canonical(s, self.t, self.o)
+        self.assertEqual(p["monthly_energy_expenditure"][0]["grid_kwh"], "0.000")
+        self.assertEqual(p["seasonal_consumption"]["WINTER"]["grid_kwh"], "0.001")
+        self.assertEqual(p["seasonal_consumption"]["WINTER"]["mains_kwh"], "0.001")
+        self.assertEqual(p["charging_strategy_comparison"][0]["annual_grid_kwh"], "0.005")
 
     def test_fuel_currency_enforced(self):
         with self.assertRaises(ObservationError) as cx:
@@ -470,10 +593,25 @@ class ReportOutputTests(NoNetworkCase):
         pub = normalize_observation(raw(dataset_id="P", value="0.50", data_kind="OBSERVATION"), as_of=AS_OF)
         v = dict(valid_from=date(2027, 1, 1), valid_to=date(2027, 12, 31), region="AT-9")
         t = [build_tariff("H", res, [], product_scope="HOME", **v), build_tariff("P", pub, [], product_scope="PUBLIC", **v)]
-        p = model.build_canonical(scenario(), t, [res, pub])
-        self.assertTrue(any(m.startswith("PURPOSE_NOT_COMMERCIAL_REPORT") for m in p["source_completeness"]["missing"]))
+        with self.assertRaises(ObservationError) as cx:  # fail closed: no figures are produced at all
+            model.build_canonical(scenario(), t, [res, pub])
+        self.assertEqual(cx.exception.code, "PURPOSE_NOT_PERMITTED")
+        with self.assertRaises(ObservationError) as cx:
+            model.monthly_expenditure(scenario(), t, [res, pub])
+        self.assertEqual(cx.exception.code, "PURPOSE_NOT_PERMITTED")
         with self.assertRaises(ObservationError):
             normalize_observation(raw(allowed_purpose="WHATEVER"), as_of=AS_OF)
+
+    def test_same_utc_day_retrieval_accepted(self):
+        o = normalize_observation(raw(retrieved_utc="2026-12-05T23:30:00Z"), as_of=AS_OF)
+        self.assertEqual(o.retrieved_utc.day, 5)
+        with self.assertRaises(ObservationError) as cx:
+            normalize_observation(raw(retrieved_utc="2026-12-06T00:00:00Z"), as_of=AS_OF)
+        self.assertEqual(cx.exception.code, "FUTURE_RETRIEVAL")
+        with self.assertRaises(ObservationError) as cx:  # staleness counts calendar days
+            normalize_observation(raw(retrieved_utc="2026-11-04T23:59:00Z"), as_of=AS_OF)
+        self.assertEqual(cx.exception.code, "STALE_PRICE")
+        normalize_observation(raw(retrieved_utc="2026-11-05T00:00:00Z"), as_of=AS_OF)
 
     def test_future_retrieval_rejected(self):
         with self.assertRaises(ObservationError) as cx:
