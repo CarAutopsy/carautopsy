@@ -66,6 +66,96 @@ class FirstDriveStatutoryTests(unittest.TestCase):
         self.assertEqual(self.run_engine(vehicle("phev", co2=55))["nova_eur"], 0)
         self.assertEqual(self.run_engine(vehicle())["nova_eur"], 0)
 
+    def test_nova_prior_year_election_boundaries_and_transaction_kinds(self):
+        for kind in ("domestic_delivery", "intra_eu_acquisition"):
+            with self.subTest(kind=kind):
+                v = vehicle("ice_petrol", registered="2026-01-01", co2=130, net=30000)
+                v["offers"][0]["nova_transaction"] = {
+                    "kind": kind,
+                    "taxable_event_date": "2026-03-31",
+                    "elect_prior_year": True,
+                    "contract_date": "2025-11-30",
+                    "contract_written": True,
+                    "contract_irrevocable": True,
+                }
+                self.assertEqual(self.run_engine(v)["nova_eur"], 1750)
+
+
+    def test_nova_prior_year_election_rejects_invalid_requests(self):
+        base = {
+            "kind": "domestic_delivery",
+            "taxable_event_date": "2026-03-31",
+            "elect_prior_year": True,
+            "contract_date": "2025-11-30",
+            "contract_written": True,
+            "contract_irrevocable": True,
+        }
+        invalid = []
+        for field, value in (
+            ("contract_date", "2025-12-01"),
+            ("taxable_event_date", "2026-04-01"),
+            ("contract_date", None),
+            ("contract_date", "not-a-date"),
+            ("contract_date", "2024-11-30"),
+            ("contract_written", False),
+            ("contract_irrevocable", False),
+            ("elect_prior_year", "true"),
+            ("elect_prior_year", 1),
+            ("kind", "import"),
+            ("kind", []),
+            ("taxable_event_date", "not-a-date"),
+        ):
+            item = dict(base)
+            if value is None:
+                item.pop(field)
+            else:
+                item[field] = value
+            invalid.append(item)
+        invalid.extend(({}, None, [], "invalid"))
+        for transaction in invalid:
+            with self.subTest(transaction=transaction):
+                v = vehicle("ice_petrol", registered="2026-01-01", co2=130, net=30000)
+                v["offers"][0]["nova_transaction"] = transaction
+                with self.assertRaisesRegex(ValueError, "NoVA|nova_transaction|elect_prior_year"):
+                    self.run_engine(v)
+
+    def test_nova_explicit_event_date_and_legacy_fallback(self):
+        for transaction, expected in (
+            (
+                {
+                    "kind": "domestic_delivery",
+                    "taxable_event_date": "2025-12-31",
+                },
+                1750,
+            ),
+            (
+                {
+                    "kind": "domestic_delivery",
+                    "taxable_event_date": "2026-01-01",
+                },
+                2050,
+            ),
+            (None, 2050),
+        ):
+            with self.subTest(transaction=transaction):
+                v = vehicle("ice_petrol", registered="2026-01-01", co2=130, net=30000)
+                if transaction is not None:
+                    v["offers"][0]["nova_transaction"] = transaction
+                self.assertEqual(self.run_engine(v)["nova_eur"], expected)
+
+    def test_nova_default_event_date_does_not_elect_prior_year(self):
+        v = vehicle("ice_petrol", registered="2026-01-01", co2=130, net=30000)
+        v["offers"][0]["nova_transaction"] = {
+            "kind": "domestic_delivery",
+            "taxable_event_date": "2026-03-31",
+            "contract_date": "2025-11-30",
+            "contract_written": True,
+            "contract_irrevocable": True,
+        }
+        self.assertEqual(self.run_engine(v)["nova_eur"], 2050)
+        v["offers"][0]["nova_transaction"]["elect_prior_year"] = False
+        self.assertEqual(self.run_engine(v)["nova_eur"], 2050)
+
     def test_fd_ice_hev_minima_and_cohort(self):
         for powertrain in ("ice_petrol", "ice_diesel", "hev"):
             for kw, co2, expected in [(0, 0, 7.20), (68, 95, 10.08), (40, 121, 20.88),
