@@ -20,6 +20,7 @@ from engine import provenance as prov  # noqa: E402
 from engine.countries import _statutory, get_adapter  # noqa: E402
 from engine.countries._statutory import anniversary  # noqa: E402
 from engine.countries.at import motor_monthly, nova, select_at_offer  # noqa: E402,F401  (tax functions re-exported)
+from engine.tyres import parse_tyre_size  # noqa: E402
 
 DEFAULT_COUNTRY = "AT"
 
@@ -168,6 +169,30 @@ def _with_scenario_registration_date(v, scenario_registration_date):
     return {**v, "registration": registration}, None, iso_date
 
 
+def _bev_grid_consumption(energy):
+    consumption = energy.get("consumption_wh_km") or {}
+    source = "real_world" if consumption.get("real_world") is not None else "wltp_combined"
+    wh = consumption.get(source)
+    if isinstance(wh, bool) or not isinstance(wh, (int, float)) or not _is_finite_number(wh) or wh <= 0:
+        raise ValueError("Cannot calculate TCO: finite positive BEV consumption is required")
+    # Legacy real-world values continue to be priced as supplied. Any loss
+    # adjustment requires an explicit battery-side measurement.
+    boundary = energy.get("consumption_boundary", "grid" if source == "wltp_combined" else None)
+    loss = energy.get("charging_loss_fraction")
+    if boundary is None and "consumption_boundary" not in energy and loss is None:
+        return wh
+    if boundary == "grid":
+        if loss is not None:
+            raise ValueError("Cannot calculate TCO: grid-side consumption already includes charging losses")
+        return wh
+    if boundary != "battery" or source == "wltp_combined":
+        raise ValueError("Cannot calculate TCO: invalid BEV consumption measurement boundary")
+    if (isinstance(loss, bool) or not isinstance(loss, (int, float))
+            or not _is_finite_number(loss) or not 0 <= loss < 1):
+        raise ValueError("Cannot calculate TCO: battery-side consumption requires a charging loss fraction in [0, 1)")
+    return wh / (1 - loss)
+
+
 def calculate_tco(
     v,
     t,
@@ -177,6 +202,8 @@ def calculate_tco(
     country=DEFAULT_COUNTRY,
     ownership_start=None,
     scenario_registration_date=None,
+    *,
+    tyre_size=None,
 ):
     """Horizon TCO for one vehicle.
 
@@ -188,6 +215,9 @@ def calculate_tco(
     if t.get("status") == "draft" and not allow_draft:
         raise ValueError(f"{adapter.name} tax pack is draft; TCO publication is disabled pending legal verification")
     calc_v, observed_iso, scenario_iso = _with_scenario_registration_date(v, scenario_registration_date)
+    if tyre_size is not None:
+        # Size describes the scenario, while the pack still supplies the cost.
+        parse_tyre_size(tyre_size)
     # Same gate as load(): a direct call may not emit provenance labels for
     # entries the validator would refuse (#222 Codex finding 2).
     adapter.validate_config(d, i)
@@ -200,19 +230,13 @@ def calculate_tco(
         raise ValueError("Cannot calculate TCO: horizon_years_default must be a whole number of years")
     years, km = int(raw_years), d["annual_km_default"]
     n, list_price_minor = adapter.purchase_costs(calc_v, t)
-    monthly_tax = adapter.recurring_tax_monthly(calc_v, t)
     start = _parse_ownership_start(ownership_start) or adapter.first_registration(calc_v)
+    monthly_tax = adapter.recurring_tax_at(calc_v, t, start)
     period_end = anniversary(start, years)
     period_tax = adapter.recurring_tax_for_period(calc_v, t, start, period_end)
     mt = monthly_tax * 12 * years if period_tax is None else period_tax
     if pt == "bev":
-        cons = (calc_v.get("energy") or {}).get("consumption_wh_km") or {}
-        raw_consumption = cons.get("real_world") or cons.get("wltp_combined")
-        if (isinstance(raw_consumption, bool) or
-                not isinstance(raw_consumption, (int, float)) or
-                not _is_finite_number(raw_consumption) or raw_consumption <= 0):
-            raise ValueError("Cannot calculate TCO: finite positive BEV consumption is required")
-        wh = float(raw_consumption)
+        wh = _bev_grid_consumption(calc_v.get("energy") or {})
         energy = wh / 1000 * km * d["electricity"]["default_tariff_eur_kwh"] * years
     else:
         cons = ((calc_v.get("extensions") or {}).get("fuel_consumption_l_100km") or {})

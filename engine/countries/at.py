@@ -4,7 +4,9 @@ Moved from ``scripts/tco_engine.py``; refusal messages are identical. Motor tax
 rounds fractional kW, kg and g/km up (VersStG § 6 Abs. 10). Rates live in ``country-packs/AT/taxes.yaml``.
 """
 import math
-from datetime import date
+from calendar import monthrange
+from datetime import date, datetime, timedelta
+from decimal import Decimal
 import re
 from urllib.parse import parse_qs, urlsplit
 
@@ -15,6 +17,7 @@ from ._statutory import anniversary  # noqa: F401  (re-exported for tests)
 from .base import CountryAdapter
 
 _PREFIX = "Cannot calculate Austrian tax"
+_BEV_MOTOR_TAX_START = date(2025, 4, 1)
 
 
 def _round_up_units(value):
@@ -261,18 +264,26 @@ def _nova_and_offer(v, t):
     return tax, offer
 
 
-def motor_monthly(v, t):
-    """M1 monthly motorbezogene Versicherungssteuer, selected by first-registration date."""
+def motor_monthly(v, t, *, as_of=None):
+    """Monthly rate on the coverage date, or the tariff rate if undated."""
+    if as_of is not None and (not isinstance(as_of, date) or isinstance(as_of, datetime)):
+        raise ValueError("Motor-tax coverage requires a date")
+    return s.round_half_up(_motor_monthly_rate(v, t, as_of) * 100) / 100
+
+
+def _motor_monthly_rate(v, t, as_of):
     pt = _required(v, "identity.powertrain", "identity.powertrain")
     vehicle_class = _required(v, "identity.vehicle_class", "identity.vehicle_class")
     if vehicle_class != "M1":
         raise ValueError(f"Motorbezogene Versicherungssteuer unsupported for vehicle class {vehicle_class}")
-    year, first_date = _first_registration_year(v)
+    year, _ = _first_registration_year(v)
     max_mass = _required_number(v, "dimensions.max_permissible_mass_kg", "dimensions.max_permissible_mass_kg")
     if max_mass > 3500:
         raise ValueError("Motorbezogene Versicherungssteuer M1 calculation supports only vehicles up to 3,500 kg")
     rules = t.get("motorbezogene_versicherungssteuer", {})
     if pt == "bev":
+        if as_of is not None and as_of < _BEV_MOTOR_TAX_START:
+            return Decimal(0)
         spec = rules["bev_m1"]
         power_kw = _required_number(v, "performance.electric_motor_continuous_power_w", "performance.electric_motor_continuous_power_w") / 1000
         weight_kg = _required_number(v, "dimensions.own_weight_kg", "dimensions.own_weight_kg")
@@ -281,9 +292,9 @@ def motor_monthly(v, t):
         power_kw, weight_kg = _round_up_units(power_kw), _round_up_units(weight_kg)
         power_taxable = max(float(spec["power"]["minimum_taxable_kw"]), power_kw - float(spec["power"]["deduction_kw"]))
         weight_taxable = max(float(spec["weight"]["minimum_taxable_kg"]), weight_kg - float(spec["weight"]["deduction_kg"]))
-        return round(
+        return (
             s.tiered(power_taxable, spec["power"]["tiers"], "up_to_kw", "rate_eur_per_kw") +
-            s.tiered(weight_taxable, spec["weight"]["tiers"], "up_to_kg", "rate_eur_per_kg"), 2
+            s.tiered(weight_taxable, spec["weight"]["tiers"], "up_to_kg", "rate_eur_per_kg")
         )
     if pt in ("ice_petrol", "ice_diesel", "hev", "phev"):
         kind = "phev" if pt == "phev" else "ice"
@@ -296,8 +307,37 @@ def motor_monthly(v, t):
         power_kw, co2 = _round_up_units(power_kw), _round_up_units(co2)
         taxable_kw = max(float(schedule["minimum_taxable_kw"]), power_kw - float(schedule["power_deduction_kw"]))
         taxable_co2 = max(float(schedule["minimum_taxable_gpkm"]), co2 - float(schedule["co2_deduction_gpkm"]))
-        return round((taxable_kw + taxable_co2) * float(schedule["rate_eur"]), 2)
+        return Decimal(str(taxable_kw + taxable_co2)) * Decimal(str(schedule["rate_eur"]))
     raise ValueError(f"Motor-tax rules unsupported for powertrain {pt!r}; refusing zero-tax fallback")
+
+
+def motor_tax_for_period(v, taxes, start, end):
+    """Assess motor tax for continuous coverage in [start, end).
+
+    The last covered day is inclusive. Full calendar months are 30 units,
+    and boundary months use the BMF registration/deregistration convention.
+    """
+    if any(not isinstance(day, date) or isinstance(day, datetime) for day in (start, end)):
+        raise ValueError("Motor-tax coverage requires date boundaries")
+    _, registered = _first_registration_year(v)
+    if end <= start or start < registered:
+        raise ValueError("Invalid motor-tax coverage period")
+    if _required(v, "identity.powertrain", "identity.powertrain") == "bev":
+        if end <= _BEV_MOTOR_TAX_START:
+            return motor_monthly(v, taxes, as_of=start)
+        start = max(start, _BEV_MOTOR_TAX_START)
+    rate = _motor_monthly_rate(v, taxes, start)
+    last = end - timedelta(days=1)
+    first_day = min(start.day, 30)
+    last_day = min(last.day, 30)
+    months = (last.year - start.year) * 12 + last.month - start.month
+    if months == 0:
+        covered = (30 if last.day == monthrange(last.year, last.month)[1] else last_day) - first_day + 1
+    else:
+        covered = (31 - first_day) + 30 * (months - 1)
+        covered += 30 if last.day == monthrange(last.year, last.month)[1] else last_day
+    cents = s.round_half_up(rate * covered * 100 / 30)
+    return cents / 100
 
 
 def assert_tax_pack_publishable(taxes):
@@ -330,6 +370,12 @@ class AustriaAdapter(CountryAdapter):
 
     def recurring_tax_monthly(self, vehicle, taxes):
         return motor_monthly(vehicle, taxes)
+
+    def recurring_tax_at(self, vehicle, taxes, start):
+        return motor_monthly(vehicle, taxes, as_of=start)
+
+    def recurring_tax_for_period(self, vehicle, taxes, start, end):
+        return motor_tax_for_period(vehicle, taxes, start, end)
 
     def assert_publishable(self, taxes):
         assert_tax_pack_publishable(taxes)
