@@ -71,6 +71,8 @@ CONDITIONAL_CAP_CLASSES = frozenset({
 BLOCKING_EVIDENCE = frozenset({"RETRACTED", "HELD", "QUARANTINED"})
 
 MONEY_UNIT = "cents"  # monetary inputs carry this unit (with the report currency)
+# Explicit money markers: a name carrying one is always money, rate suffix or not.
+HARD_MONEY_NAME = re.compile(r"(^|[._])(price|cents|eur|chf|usd|amount|payment)([._]|$)")
 RATE_UNITS = frozenset({"basis_points"})  # the only unit a rate exemption may use
 RATE_NAME = re.compile(r"_(rate|rates|ratio|share|percent|bp|basis_points)$")
 MONEY_NAME = re.compile(
@@ -367,7 +369,8 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
             errors.append(f"input {name}: quantity inputs need a unit")
         if kind in ("text", "flag") and unit is not None:
             errors.append(f"input {name}: {kind} inputs carry no unit")
-        is_rate = bool(RATE_NAME.search(str(name))) and kind == "quantity" and unit in RATE_UNITS
+        is_rate = (bool(RATE_NAME.search(str(name))) and not HARD_MONEY_NAME.search(str(name))
+                   and kind == "quantity" and unit in RATE_UNITS)
         if MONEY_NAME.search(str(name)) and not is_rate and kind != "money":
             errors.append(f"input {name}: money-like input names must be declared kind money")
         if kind in ("money", "quantity") and value is not None and (

@@ -463,7 +463,8 @@ class UnitVocabularyTests(unittest.TestCase):
         with self.assertRaises(ReportRejected):
             finalize(report)
         report = base()
-        for name, unit in (("rental_rate", "km"), ("rental_rate", "count"), ("list_price_cents_count", "count")):
+        for name, unit in (("rental_rate", "km"), ("rental_rate", "count"), ("list_price_cents_count", "count"),
+                           ("list_price_cents_rate", "basis_points"), ("payment_eur_rate", "basis_points")):
             report = base()
             report["inputs"].append(_input(name, 39900, unit=unit, required=False))
             with self.assertRaises(ReportRejected, msg=(name, unit)):
