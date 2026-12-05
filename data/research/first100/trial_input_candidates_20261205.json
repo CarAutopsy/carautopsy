@@ -194,10 +194,10 @@
           "unit": "kWh/100km",
           "nexus_issue": 205,
           "payload_sha256": "e79ad89feab8ed111c293e7656a536f49774a6da7926db01e517383cc2ada663",
-          "source_url": null,
-          "classification": null,
-          "audit_caveat": null,
-          "verbatim_excerpt": "{ \"wltp_kwh_100km\": 13.1, \"measured_standard_rwd_kwh_100km\": null }"
+          "source_url": "https://www.oeamtc.at/Skoda_Elroq_85.pdf/87.901.300",
+          "classification": "SOURCE_BENCHMARK",
+          "audit_caveat": "NEXUS #205 G17-EE-001 cites page 11 and lists document dates 2025-04 / 2026-01. The 18.2 kWh/100 km observation includes AC charging losses. It is not a verified TCO input or a separate charging-loss allowance.",
+          "verbatim_excerpt": "\"value\": { \"wltp_kwh_100km\": \"15.2 (ÖAMTC PDF) / 15.3 (Skoda AT)\", \"measured_ecotest_kwh_100km\": 18.2, \"ecotest_range_km\": 475, \"includes_ac_charging_losses\": true }"
         },
         {
           "field": "AT list price (gross, named vehicle: Skoda Elroq 85 MY2026, OeAMTC benchmark edition)",

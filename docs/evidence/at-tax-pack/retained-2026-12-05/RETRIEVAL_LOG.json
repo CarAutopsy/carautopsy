@@ -1,0 +1,76 @@
+[
+  {
+    "file": "econtrol-tarifkalkulator.html",
+    "url": "https://www.e-control.at/tarifkalkulator",
+    "sha256": "be97fbe59c5957c9821d0a1299aa683a30bc117d02048c537d5d1eaee3e9628a",
+    "bytes": 570892,
+    "retrieved_utc": "2026-12-05T07:05:26+00:00",
+    "status": "OK"
+  },
+  {
+    "file": "bmf-motorbezogene-versicherungsteuer.html",
+    "url": "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/motorbezogene-versicherungsteuer/steuersatz-motorbezogene-vers.html",
+    "sha256": "47d681e023ee127f741bcc58939dd7a4b9c43b252cea0a7a1f9728d52347fc55",
+    "bytes": 105189,
+    "retrieved_utc": "2026-12-05T07:05:26+00:00",
+    "status": "OK"
+  },
+  {
+    "file": "ris-kfg-57a.html",
+    "url": "https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011384&Paragraf=57a",
+    "sha256": "NOT_REPRODUCIBLE",
+    "bytes": "NOT_REPRODUCIBLE",
+    "recorded_sha256": "b36ef6f75720b0fb42ec2903f81607568d6aba9a3988e779158aa33415c3a93d",
+    "recorded_bytes": 80949,
+    "blob_sha256": "608594b4a28bb23188a8f0438c5169dc1133a561efab36efb367dab682f6ae2d",
+    "blob_bytes": 80212,
+    "note": "Recorded hash/bytes do not match the committed blob. Not a CRLF/LF artifact (blob has no CR; LF->CRLF does not reproduce the record). Original retrieved bytes unrecoverable; re-retrieve before relying on this copy.",
+    "retrieved_utc": "2026-12-05T07:05:26+00:00",
+    "status": "OK"
+  },
+  {
+    "file": "econtrol-strom-gas-preise.html",
+    "url": "https://www.e-control.at/konsumenten/strom-gas-preise",
+    "sha256": "4d0e504b0203db2e2ddad77e7a51dfb36519c3a253a5b592aeea5dda545e7fb8",
+    "bytes": 512935,
+    "retrieved_utc": "2026-12-05T07:06:27+00:00",
+    "status": "OK"
+  },
+  {
+    "file": "econtrol-preismonitor.html",
+    "url": "https://www2.e-control.at/preismonitor",
+    "sha256": "de2efa6293d5440293ad590c502419a3a3cd364b86221c8e7bfc9cdc6ee011b9",
+    "bytes": 68075,
+    "retrieved_utc": "2026-12-05T07:06:27+00:00",
+    "status": "OK"
+  },
+  {
+    "file": "bmf-nova-steuersatz.html",
+    "url": "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz.html",
+    "sha256": "5781b66f177e8bfd122d95c662c2d857c0a1f9c10537677be3ad60941c8ede7d",
+    "bytes": 71614,
+    "retrieved_utc": "2026-12-05T07:06:28+00:00",
+    "status": "OK"
+  },
+  {
+    "file": "statistik-energiepreise.html",
+    "url": "https://www.statistik.at/statistiken/energie-und-umwelt/energie/energiepreise-steuern",
+    "sha256": "NOT_REPRODUCIBLE",
+    "bytes": "NOT_REPRODUCIBLE",
+    "recorded_sha256": "848b2c4f3ced679a52110eed3e392f569170481308e709cddbc5ef944eaa86bf",
+    "recorded_bytes": 151514,
+    "blob_sha256": "1398a7fecd5d724d7b258b06805c7991587a26bf6832f6520d518202b626b8bc",
+    "blob_bytes": 151504,
+    "note": "Recorded hash/bytes do not match the committed blob. Not a CRLF/LF artifact (blob has no CR; LF->CRLF does not reproduce the record). Original retrieved bytes unrecoverable; re-retrieve before relying on this copy.",
+    "retrieved_utc": "2026-12-05T07:06:28+00:00",
+    "status": "OK"
+  },
+  {
+    "file": "econtrol-was-kostet-eine-kwh.html",
+    "url": "https://www.e-control.at/konsumenten/strom/strompreis/was-kostet-eine-kwh",
+    "sha256": "bc3110892d9f942a0866a2b8fa9c33b391c1cd57b0021d97a492986993f129d4",
+    "bytes": 506363,
+    "retrieved_utc": "2026-12-05T07:06:41+00:00",
+    "status": "OK"
+  }
+]
