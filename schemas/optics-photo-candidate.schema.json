@@ -1,0 +1,251 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OPTICS discovery asset record v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_id",
+    "family",
+    "generation",
+    "market",
+    "model_year",
+    "trim_applicability",
+    "view",
+    "source_url",
+    "retrieved_on",
+    "rights",
+    "status"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "market": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_year": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1900
+    },
+    "trim_applicability": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "view": {
+      "enum": [
+        "FRONT",
+        "FRONT_LEFT",
+        "LEFT",
+        "REAR_LEFT",
+        "REAR",
+        "REAR_RIGHT",
+        "RIGHT",
+        "FRONT_RIGHT",
+        "TOP"
+      ]
+    },
+    "source_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "retrieved_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "creator": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "colour": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "original_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "derivative_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "native_width_px": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "native_height_px": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_url",
+        "commercial_web",
+        "downloadable_pdf",
+        "hosting",
+        "derivatives"
+      ],
+      "properties": {
+        "evidence_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commercial_web": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "downloadable_pdf": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "hosting": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "derivatives": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "attribution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expires_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "territory": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "DISCOVERED",
+        "LINK_ONLY",
+        "HOLD",
+        "REVIEW_CANDIDATE"
+      ]
+    },
+    "calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "projection": {
+          "enum": [
+            "ORTHOGRAPHIC",
+            "NEAR_ORTHOGRAPHIC",
+            "PERSPECTIVE",
+            "UNKNOWN"
+          ]
+        },
+        "length_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width_basis": {
+          "enum": [
+            "WITH_MIRRORS",
+            "WITHOUT_MIRRORS",
+            "UNKNOWN"
+          ]
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wheelbase_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "dimension_source_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "dimension_edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bounds_px": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "ground_y_px": {
+          "type": "number",
+          "minimum": 0
+        },
+        "front_axle_x_px": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rear_axle_x_px": {
+          "type": "number",
+          "minimum": 0
+        },
+        "secondary_relative_error": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
