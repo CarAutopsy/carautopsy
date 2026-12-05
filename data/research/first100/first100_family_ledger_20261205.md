@@ -187,25 +187,41 @@ DIGESTED = every payload SHA-256 verified AND represented in a ledger family sou
 | #193 | intake submission | NEW | yes | DIGESTED | payload digest verified and represented in ledger family sources |
 | #194 | intake submission | NEW | yes | no | LOCAL_ONLY DRAGON-G11: recorded by locator + SHA-256 only; content not digested into any family |
 
+## Staged nexus PR register
+
+| PR | Head | Files | Family credit |
+|---|---|---|---|
+| #174 | 3257c5b959458b3030cee1c7e2831803918fbeec | AUDIT.md; final_mile_gemini_g03_asian_manufacturers_blocker_register.md; final_mile_gemini_g03_citro_n.md; final_mile_gemini_g03_ford_kuga.md; final_mile_gemini_g03_peugeot.md; final_mile_gemini_g03_volkswagen.md | Citroen C3 Aircross, C4/e-C4, Ford Kuga, Peugeot 208/3008/5008, VW T-Roc/Golf/Polo/T-Cross (per file names) |
+| #175 | bd2d93dfafe5644b63394963485c9b9eb4812269 | AUDIT.md; FIRST100-ZAI-Z08-LANE-A-MAINTENANCE-P1.md; FIRST100-ZAI-Z08-LANE-A-MAINTENANCE-P2.md; FIRST100-ZAI-Z08-LANE-B-TYRES-P1.md; FIRST100-ZAI-Z08-LANE-B-TYRES-P2.md; FIRST100-ZAI-Z08-LANE-C-OVERHEAD-P1.md; FIRST100-ZAI-Z08-LANE-C-OVERHEAD-P2.md; FIRST100-ZAI-Z08-LANE-D-BENCHMARKS-P1.md; FIRST100-ZAI-Z08-LANE-D-BENCHMARKS-P2.md; FIRST100-ZAI-Z08-LANE-D-BENCHMARKS-P3.md; FIRST100-ZAI-Z08-PROGRESS-REPORT.md | none - cross-cutting package, no per-family attribution extracted, no coverage claimed |
+| #178 | ac133da9e7a661d808f4a9b56d9ac2b52478261e | AUDIT.md; finish_line_gemini_g04_mission_a_final_price_recovery.md; finish_line_gemini_g04_mission_b_volkswagen_cross_reference.md; finish_line_gemini_g04_mission_c_maintenance_gap_closure.md; finish_line_gemini_g04_mission_d_austrian_workshop_costs.md | none - cross-cutting package, no per-family attribution extracted, no coverage claimed |
+| #180 | aebf0a1553581efce553ed93e86c471aea2ba503 | AUDIT.md; g05_bev_residual_values_austria.md; g05_depreciation_methodology_published_studies.md; g05_hybrid_residual_values_austria.md; g05_ice_residual_values_austria.md; g05_phev_ownership_cost_benchmarks.md | none - cross-cutting package, no per-family attribution extracted, no coverage claimed |
+| #183 | 74179a173d2d21c06c0ed3113904d7fc97b99198 | AUDIT.md; g06_austrian_motor_insurance_costs.md; g06_direct_amtc_eurotax_residual_validation.md; g06_phev_energy_model_synthetic_scenarios.md; g06_residual_value_completion_austria.md | none - cross-cutting package, no per-family attribution extracted, no coverage claimed |
+| #184 | d63c0f11630a2452661332a4cedfd1a7e581e955 | AUDIT.md; g07_mission_a_elroq_tax_discrepancy.md; g07_mission_b_charging_loss_battery_verification.md; g07_mission_c_complete_residual_value_sample.md; g07_mission_d_ice_hev_energy_benchmarks.md | Skoda Elroq (per file name) |
+| #188 | f8d53392d5c08da65660bc0b2a7ec922272309bb | AUDIT.md; D08-CORRECTED-REGRESSION.md; D08-PHEV-BENCHMARK.md; D08-STATUTORY-CORRECTIONS.md | none - cross-cutting package, no per-family attribution extracted, no coverage claimed |
+| #192 | 9e9e2b9d0c3bb7f97ffd6bea5960dae40f8d3f58 | AUDIT.md; D09-ACCEPTANCE-REGISTER.md; D09-CALCULATION-SCRIPT.md; D09-REGRESSION-FIXTURES.md; D09-STATUTORY-REPAIRS.md | none - cross-cutting package, no per-family attribution extracted, no coverage claimed |
+
+Rank column: numeric = FIRST100 priority_rank anchor; '-' = no published roster rank (the 78 unpublished roster slots are not family-attributable, and off-roster families also show '-').
+
+
 ## Family ledger
 
 | Rank | Family | Status | Sources | Notes |
 |---|---|---|---|---|
 | 1 | VW Golf | researched | #143, #151, #160, #166 ·enrichment, #177 ·benchmark, #190, #191 ·ranking, nexus#174 (staged) | rank 1 evidenced by S007 (#143) priority_rank=1; #174: Golf Variant PDF is not Golf hatchback evidence (per dispatcher audit) S017 sales rank 5. |
-| 3 | Dacia Sandero | researched | main:?, #137, #177 ·benchmark, #190, #191 ·ranking |  S017 sales rank 1. |
-| 4 | Renault Clio | researched | main:?, #137, #139, #191 ·ranking |  S017 sales rank 2. |
+| 3 | Dacia Sandero | researched | main:B001,B002, #137, #177 ·benchmark, #190, #191 ·ranking |  S017 sales rank 1. |
+| 4 | Renault Clio | researched | main:B002, #137, #139, #191 ·ranking |  S017 sales rank 2. |
 | 5 | VW Tiguan | researched | #137, #139, #143, #151, #163 ·local_only_duplicate_lane ·LOCAL, #164, #176, #191 ·ranking | #176: eHybrid name-kW vs field-kW conflict unresolved (per owner audit comment); do not assume typo S017 sales rank 4. |
 | 6 | Tesla Model Y | researched | #137, #143, #147, #165, #169, #177 ·benchmark, #190, #191 ·ranking | BEV pilot candidate; provider attribution: deepseek content under qwen-labeled issue #165 (mismatch recorded, not resolved by guessing) S017 sales rank 15. |
 | 7 | Toyota Yaris Cross | researched | #137, #143, #169, #191 ·ranking |  S017 sales rank 6. |
 | 8 | VW Polo | researched | #137, #143, #151, #171 ·enrichment_local_only ·LOCAL, #189, nexus#174 (staged) | #171 enrichment is LOCAL_ONLY; referenced by nexus locator only, not copied to CarAutopsy; #189: no historical Austrian VW Polo PDF pricelist recovered (gap flagged by source) |
-| 9 | Dacia Duster | researched | main:?, #137, #139, #191 ·ranking |  S017 sales rank 9. |
+| 9 | Dacia Duster | researched | main:B001, #137, #139, #191 ·ranking |  S017 sales rank 9. |
 | 10 | Peugeot 208 | researched | nexus#172 (staged), #136, #137, #191 ·ranking, nexus#174 (staged) |  S017 sales rank 7. |
 | 11 | Skoda Fabia | researched | #139, #148, #152, #157 ·local_only ·LOCAL | #157 (LOCAL_ONLY) Fabia submission referenced by locator only |
 | 12 | Hyundai Tucson | researched | #139 |  |
 | 13 | Toyota Corolla | researched | #139, #152, #177 ·benchmark, #189, #190 |  |
 | 14 | Skoda Kamiq | researched | #141, #176 |  |
 | 15 | VW T-Roc | researched | #141, #163 ·local_only_duplicate_lane ·LOCAL, #164, #171 ·enrichment_local_only ·LOCAL, #191 ·ranking, nexus#174 (staged) |  S017 sales rank 3. |
-| 16 | Opel Corsa | researched | main:?, #136, #141 |  |
+| 16 | Opel Corsa | researched | main:B006, #136, #141 |  |
 | 17 | Hyundai i30 | researched | #141 |  |
 | 18 | Hyundai i20 | researched | #141 |  |
 | 19 | VW T-Cross | researched | #142, #171 ·enrichment_local_only ·LOCAL, nexus#174 (staged) |  |
@@ -226,7 +242,7 @@ DIGESTED = every payload SHA-256 verified AND represented in a ledger family sou
 | - | BYD Dolphin Surf | unattempted | #193 ·listing_only | #193: pricelist document/portal located or promo-only price; no list-price or technical observation extracted |
 | - | BYD Seal | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
 | - | BYD Seal 6 DM-i Touring | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
-| - | BYD Seal U / Seal U DM-i | researched | nexus#170 (staged), #193 ·listing_only, #193 | #193: pricelist document/portal located or promo-only price; no list-price or technical observation extracted |
+| - | BYD Seal U / Seal U DM-i | researched | nexus#170 (staged), #193 | #193: pricelist document/portal located or promo-only price; no list-price or technical observation extracted |
 | - | BYD Sealion 7 | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
 | - | BYD Shark | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
 | - | BYD Tang | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
@@ -240,9 +256,9 @@ DIGESTED = every payload SHA-256 verified AND represented in a ledger family sou
 | - | Citroen C5 Aircross | researched | #135 |  |
 | - | Citroen e-C3 | researched | #150 ·local_only ·LOCAL | #150 LOCAL_ONLY; referenced by nexus locator only |
 | - | Cupra Born | researched | #138, #148 |  |
-| - | Dacia Bigster | researched | main:?, #154 |  |
-| - | Dacia Jogger | researched | main:?, #154 |  |
-| - | Dacia Spring | researched | main:?, #148 |  |
+| - | Dacia Bigster | researched | main:B001, #154 |  |
+| - | Dacia Jogger | researched | main:B001, #154 |  |
+| - | Dacia Spring | researched | main:B002, #148 |  |
 | - | Fiat 600e | researched | #148 |  |
 | - | Fiat Grande Panda | researched | #135 |  |
 | - | Ford Explorer EV | researched | #147, #150 ·local_only ·LOCAL |  |
@@ -270,27 +286,27 @@ DIGESTED = every payload SHA-256 verified AND represented in a ledger family sou
 | - | Mazda CX-30 | researched | #159 |  |
 | - | Mazda CX-5 | researched | nexus#172 (staged) |  |
 | - | Mitsubishi ASX | researched | nexus#172 (staged) |  |
-| - | Nissan Leaf | researched | nexus#170 (staged), #168 ·local_only ·LOCAL | #168 LOCAL_ONLY; Gen 3 ZE2A current vs Gen 2 ZE1 discontinued |
+| - | Nissan Leaf | researched | nexus#170 (staged), #168 ·local_only ·LOCAL | #168 LOCAL_ONLY; referenced by locator only |
 | - | Nissan X-Trail | unattempted | #165 ·conflict_reference, #169 ·conflict_reference |  |
 | - | OMODA 5 | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
 | - | OMODA 7 | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
 | - | OMODA 9 | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
-| - | Opel Astra / Astra ST | researched | main:?, #138 |  |
-| - | Opel Frontera | researched | main:? |  |
-| - | Opel Grandland | researched | main:?, #138 |  |
-| - | Opel Mokka | researched | main:?, #159 |  |
+| - | Opel Astra / Astra ST | researched | main:B006, #138 |  |
+| - | Opel Frontera | researched | main:B006 |  |
+| - | Opel Grandland | researched | main:B006, #138 |  |
+| - | Opel Mokka | researched | main:B006, #159 |  |
 | - | Peugeot 2008 | researched | #156, #191 ·ranking |  S017 sales rank 8. |
 | - | Peugeot 3008 | researched | nexus#172 (staged), #138, nexus#174 (staged) |  |
 | - | Peugeot 308 / 308 SW / e-308 | researched | nexus#170 (staged), #162 |  |
 | - | Peugeot 5008 | researched | nexus#172 (staged), #138, nexus#174 (staged) |  |
-| - | Renault 5 E-Tech | researched | main:?, #136, #152, #154 |  |
-| - | Renault Austral | researched | main:? |  |
-| - | Renault Captur | researched | main:?, #154 |  |
-| - | Renault Megane | researched | main:? |  |
-| - | Renault R4 | researched | main:? |  |
-| - | Renault Rafale | researched | main:? |  |
-| - | Renault Scenic | researched | main:? |  |
-| - | Renault Symbioz | researched | main:? |  |
+| - | Renault 5 E-Tech | researched | main:B003, #136, #152, #154 |  |
+| - | Renault Austral | researched | main:B003 |  |
+| - | Renault Captur | researched | main:B002, #154 |  |
+| - | Renault Megane | researched | main:B003 |  |
+| - | Renault R4 | researched | main:B003 |  |
+| - | Renault Rafale | researched | main:B003 |  |
+| - | Renault Scenic | researched | main:B003 |  |
+| - | Renault Symbioz | researched | main:B002 |  |
 | - | Skoda Elroq | researched | #140, #146, #147, #148, #153, #165, #169, #190, nexus#184 (staged) | BEV pilot candidate |
 | - | Skoda Enyaq | researched | #144, #145, #146, #153, #165, #169 |  |
 | - | Skoda Octavia | researched | #151, #155, #177 ·benchmark, #190, #191 ·ranking |  S017 sales rank 13. |
@@ -314,4 +330,4 @@ DIGESTED = every payload SHA-256 verified AND represented in a ledger family sou
 | - | XPENG P7+ | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
 | - | XPENG X9 | researched | #193 | #193 listing-level evidence only; statutory fields null per source |
 
-*Machine-readable ledger:* `data/research/first100/first100_family_ledger_20261205.json`. Ledger JSON SHA-256: `0de45be00acc7af1ef78b15a8debeb8a997a8199f5657f15e15d59165487eb4b` - digest over LF-normalized file bytes.
+*Machine-readable ledger:* `data/research/first100/first100_family_ledger_20261205.json`. Ledger JSON SHA-256: `1988c8d628009e3a11ff73365dec274c2268c35a8d791ca1bef8c106b1585244` - digest over LF-normalized file bytes.

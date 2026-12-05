@@ -136,7 +136,7 @@
           163,
           164
         ],
-        "resolution": "lane-a (LOCAL_ONLY) and lane-b (PUBLIC_ONLY) both carry 5 observations; family coverage counted once; LOCAL_ONLY content not forwarded"
+        "resolution": "lane-a (LOCAL_ONLY, locator only) and lane-b (PUBLIC_ONLY) duplicate lane; family coverage counted once; LOCAL_ONLY content not forwarded"
       },
       {
         "family": "Dacia Sandero / Duster / Renault Clio / Captur / Opel Corsa / Astra / Mokka / Renault 5 / Spring",
@@ -4451,14 +4451,6 @@
           "payload_sha256": "be4529b8e42778f39fb25ca28b6987ee072012d38aabfea098feb322bc541adb",
           "scope": "PUBLIC_ONLY",
           "provider": "other",
-          "kind": "listing_only"
-        },
-        {
-          "nexus_issue": 193,
-          "locator": "inbox/other/2026-12-05/NX-20261205-5d36fe5c-baa3-4804-abfb-2292957ad202.md",
-          "payload_sha256": "be4529b8e42778f39fb25ca28b6987ee072012d38aabfea098feb322bc541adb",
-          "scope": "PUBLIC_ONLY",
-          "provider": "other",
           "kind": "obs"
         }
       ],
@@ -4475,7 +4467,7 @@
       "privacy_scope": [
         "PUBLIC_ONLY"
       ],
-      "source_count": 3
+      "source_count": 2
     },
     {
       "canonical_family": "BYD Sealion 7",
@@ -5946,7 +5938,7 @@
       ],
       "evidence_conflicts": [],
       "notes": [
-        "#168 LOCAL_ONLY; Gen 3 ZE2A current vs Gen 2 ZE1 discontinued"
+        "#168 LOCAL_ONLY; referenced by locator only"
       ],
       "privacy_scope": [
         "LOCAL_ONLY",
