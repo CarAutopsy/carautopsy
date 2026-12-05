@@ -128,8 +128,10 @@ class SampleTests(unittest.TestCase):
     def test_p26_sample_regenerates_byte_identical_and_is_labelled(self):
         with tempfile.TemporaryDirectory() as tmp:
             json_path, html_path = SA.write(Path(tmp))
-            self.assertEqual(json_path.read_bytes(), SAMPLE_JSON.read_bytes())
-            self.assertEqual(html_path.read_bytes(), SAMPLE_HTML.read_bytes())
+            # Committed copies may be checked out with CRLF (core.autocrlf); compare LF bytes.
+            lf = lambda p: p.read_bytes().replace(bytes([13, 10]), bytes([10]))  # noqa: E731
+            self.assertEqual(json_path.read_bytes(), lf(SAMPLE_JSON))
+            self.assertEqual(html_path.read_bytes(), lf(SAMPLE_HTML))
         report = json.loads(SAMPLE_JSON.read_text(encoding="utf-8"))
         self.assertEqual(V.validate_report(report), [])
         self.assertEqual(report["mode"], "SYNTHETIC_SCENARIO")
