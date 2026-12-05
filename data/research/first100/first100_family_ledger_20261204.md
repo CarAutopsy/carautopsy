@@ -31,7 +31,7 @@ Why TCO-ready = 0 (fail-closed): mandatory fields are incomplete or null for eve
 
 ## Deduplication and counting decisions
 
-- **Enrichments are not vehicles:** #166 (QWEN S012, 5 records) and #171 (QWEN S013, LOCAL_ONLY — record count not reproduced in public metadata) only enrich existing lane observations (Golf, T-Roc, Polo, T-Cross).
+- **Enrichments are not vehicles:** #166 (QWEN S012, 5 records) and #171 (QWEN S013, LOCAL_ONLY — record count not reproduced in public metadata) only enrich existing families (family level only: VW Golf, VW T-Roc, VW Polo, VW T-Cross); no target-level detail of #171 is recorded.
 - **Retractions honored:** #153 retracts 3 S006 value-identity promotions (Enyaq 85x, Elroq 85x AWD, Elroq RS AWD; 77 kW continuous-power) and withdraws 5 CONVENTION_SUPPORTED gradations; only the Enyaq RS 77 kW named-variant basis survives.
 - **Duplicate submissions counted once:** #144/#145 (Enyaq revisions); #163/#164 (T-Roc/Tiguan lane-a/lane-b; lane-a is LOCAL_ONLY and is not forwarded).
 - **Report-only artifacts excluded:** #161 (ZAI bulk receipt — 18 files/88 observations whose original bytes are NOT on GitHub; only the 15 Z07 files staged in PR #172 are verifiable) and #167 (G01 progress report, LOCAL_ONLY).
@@ -144,4 +144,4 @@ LOCAL_ONLY intakes: #150, #157, #163, #167, #168, #171. Their contents stay loca
 
 *Status definitions:* `researched` = at least one observation-backed, non-report-only, non-retracted source; evidence grade remains UNVERIFIED. `verified` requires independent second-agent review with retained source excerpts (none yet). `tco_ready` additionally requires all mandatory TCO fields populated under fail-closed rules (none yet).
 
-*Machine-readable ledger:* `data/research/first100/first100_family_ledger_20261204.json` (this file's companion). Ledger JSON SHA-256: `e30357de2a3f5a7d1d3e8f7bff32f11fc08177e01add78c3b0262bbae1a3c495` — digest over LF-normalized file bytes (as stored in git with `eol=lf` pinned for `data/research/first100/` via `.gitattributes`); a CRLF working-tree checkout hashes differently.
+*Machine-readable ledger:* `data/research/first100/first100_family_ledger_20261204.json` (this file's companion). Ledger JSON SHA-256: `0235422c49ec4bac79302b57d563088e203d7e05183e86db093a00876922f0e3` — digest over LF-normalized file bytes (as stored in git with `eol=lf` pinned for `data/research/first100/` via `.gitattributes`); a CRLF working-tree checkout hashes differently.

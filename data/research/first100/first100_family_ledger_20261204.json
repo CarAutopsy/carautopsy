@@ -145,7 +145,7 @@
       {
         "issue": 171,
         "batch": "QWEN S013 (LOCAL_ONLY)",
-        "enriches": "existing family lane observations (T-Roc Q01, Polo, T-Cross); LOCAL_ONLY record count not reproduced in public metadata",
+        "enriches": "existing family lane observations (family level only: VW T-Roc, VW Polo, VW T-Cross); LOCAL_ONLY record count not reproduced in public metadata",
         "note": "record count trimmed from public ledger in the qwen4-max remediation commit (beyond locator+SHA scope for a LOCAL_ONLY payload)"
       }
     ],
