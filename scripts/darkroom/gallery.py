@@ -28,7 +28,9 @@ header select,header input,header button{margin:2px 4px 2px 0;font-size:13px}
 .card img{width:100%;height:190px;object-fit:contain;background:#ddd;cursor:zoom-in}
 .meta{font-size:12px;line-height:1.35;word-break:break-all}.warn{color:#b00;font-weight:bold}
 .unk{color:#888;font-style:italic}.acts button{font-size:11px;margin:2px}
-#missing{padding:6px 12px;background:#fff;border-bottom:1px solid #ccc;font-size:12px}
+#missing{padding:8px 12px;background:#fff3f3;border-bottom:3px solid #b00;font-size:13px}
+#missing table{border-collapse:collapse;margin-top:4px}#missing td,#missing th{border:1px solid #ccc;padding:2px 5px;font-size:11px;text-align:center}
+#missing .no{background:#d22;color:#fff;font-weight:bold}#missing .yes{background:#2a2;color:#fff}
 #zoom{display:none;position:fixed;inset:0;background:#000d;z-index:9;overflow:auto}
 #zoom img{display:block;margin:auto;max-width:none}#zoom .cap{color:#fff;padding:6px}
 #cmp{display:none;position:fixed;inset:0;background:#111;z-index:8;color:#fff}
@@ -52,7 +54,9 @@ header select,header input,header button{margin:2px 4px 2px 0;font-size:13px}
 "use strict";
 const D=JSON.parse(document.getElementById('data').textContent);
 const A=D.assets, ACTS=__ACTS__, LS='darkroom.decisions.v1';
+const VIEWS=['FRONT','FRONT_LEFT','LEFT','REAR_LEFT','REAR','REAR_RIGHT','RIGHT','FRONT_RIGHT'];
 let dec=JSON.parse(localStorage.getItem(LS)||'{}'), cur=0, marks=[];
+let viewTags=JSON.parse(localStorage.getItem(LS+'.views')||'{}');
 const key=a=>a.asset_id+':'+a.sha256;
 function save(){localStorage.setItem(LS,JSON.stringify(dec));}
 function lookup(a){ // exact key first; then any approval for this asset with a different sha => mismatch
@@ -90,15 +94,23 @@ function render(){const V=visible();if(cur>=V.length)cur=Math.max(0,V.length-1);
    '<a href="'+esc(a.source_url)+'" target="_blank" rel="noopener noreferrer">source link</a>'+
    (L.mismatch?'<br><span class="warn">HASH_MISMATCH: approval recorded for sha '+esc(d.sha256.slice(0,16))+'</span>':'')+
    (d&&!L.mismatch?'<br><b>'+esc(d.decision)+'</b> '+esc(d.comment||'')+' <small>'+esc(d.at)+'</small>':'')+
-   '</div><div class="acts">'+ACTS.map((x,k)=>'<button data-a="'+x+'">'+(k+1)+' '+x+'</button>').join('')+'</div></div>';}).join('');
+   '</div><div class="acts">'+
+   '<select data-v="1"><option value="">owner view tag: '+esc((viewTags[key(a)]||'none'))+'</option>'+VIEWS.map(v=>'<option>'+v+'</option>').join('')+'</select><br>'+
+   ACTS.map((x,k)=>'<button data-a="'+x+'">'+(k+1)+' '+x+'</button>').join('')+'</div></div>';}).join('');
+  g.querySelectorAll('select[data-v]').forEach(s=>{s.onclick=e=>e.stopPropagation();s.onchange=e=>{
+    const a=visible()[+s.closest('.card').dataset.i];if(s.value){viewTags[key(a)]=s.value;}else{delete viewTags[key(a)];}
+    localStorage.setItem(LS+'.views',JSON.stringify(viewTags));render();};});
   g.querySelectorAll('.card').forEach(c=>{const i=+c.dataset.i;c.querySelector('img').onclick=()=>{cur=i;zoom();};
     c.onclick=e=>{if(e.target.dataset.a){cur=i;act(e.target.dataset.a);}else{cur=i;render();}};});
   counters(V);missing();}
 function counters(V){const c={UNDECIDED:0,HASH_MISMATCH:0};ACTS.forEach(x=>c[x]=0);
   A.forEach(a=>{const L=lookup(a);c[L.mismatch?'HASH_MISMATCH':(L.d?L.d.decision:'UNDECIDED')]++;});
   document.getElementById('counters').innerHTML='<span>shown '+V.length+'/'+A.length+'</span>'+Object.entries(c).map(([k,v])=>'<span>'+k+': '+v+'</span>').join('');}
-function missing(){const m=D.missing_views;document.getElementById('missing').innerHTML='<b>Pilot slots ('+D.pilot_filled+'/'+D.pilot_total+' candidate-filled, none approved):</b> '+
-  Object.entries(m).map(([k,v])=>esc(k)+': missing '+(v.length?esc(v.join(' ')):'none')).join(' &middot; ');}
+function grid(title,m){return '<b>'+title+'</b><table><tr><th>family</th>'+VIEWS.map(v=>'<th>'+v+'</th>').join('')+'<th>missing</th></tr>'+
+  Object.entries(m).map(([k,v])=>'<tr><td style="text-align:left">'+esc(k)+'</td>'+VIEWS.map(x=>v.includes(x)?'<td class="no">MISSING</td>':'<td class="yes">ok</td>').join('')+'<td><b>'+v.length+'/8</b></td></tr>').join('')+'</table>';}
+function missing(){document.getElementById('missing').innerHTML='<div style="font-size:15px;color:#b00"><b>MISSING VIEWS</b> - pilot '+D.pilot_filled+'/'+D.pilot_total+
+  ' slots candidate-filled (none approved). Downloads without a known view count as missing.</div>'+grid('FIRST LIGHT pilot (identity-evidenced only)',D.missing_views)+
+  (Object.keys(D.family_missing).length?grid('All downloaded families',D.family_missing):'');}
 function act(x){const V=visible(),a=V[cur];if(!a)return;const c=prompt(x+' '+a.asset_id+' - optional comment:','');if(c===null)return;
   dec[key(a)]={asset_id:a.asset_id,sha256:a.sha256,decision:x,comment:c,at:new Date().toISOString()};save();render();}
 function zoom(){const a=visible()[cur];if(!a)return;const z=document.getElementById('zoom');z.querySelector('img').src=a.local_href;
@@ -109,10 +121,12 @@ function compare(){const sel=A.filter(a=>marks.includes(a.asset_id));if(sel.leng
 document.getElementById('cmpbtn').onclick=compare;
 document.getElementById('zoom').onclick=()=>document.getElementById('zoom').style.display='none';
 document.getElementById('cmp').onclick=()=>document.getElementById('cmp').style.display='none';
-document.getElementById('exp').onclick=()=>{const b=new Blob([JSON.stringify({schema:'darkroom-owner-decisions-v1',exported:new Date().toISOString(),decisions:dec},null,1)],{type:'application/json'});
+document.getElementById('exp').onclick=()=>{const b=new Blob([JSON.stringify({schema:'darkroom-owner-decisions-v1',exported:new Date().toISOString(),decisions:dec,view_tags:viewTags},null,1)],{type:'application/json'});
   const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='OWNER_DECISIONS.json';l.click();};
 document.getElementById('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);
-  for(const [k,v] of Object.entries(j.decisions||{})){if(v&&ACTS.includes(v.decision)&&k==v.asset_id+':'+v.sha256)dec[k]=v;}save();render();});};
+  for(const [k,v] of Object.entries(j.decisions||{})){if(v&&ACTS.includes(v.decision)&&k==v.asset_id+':'+v.sha256)dec[k]=v;}
+  for(const [k,v] of Object.entries(j.view_tags||{})){if(VIEWS.includes(v))viewTags[k]=v;}
+  localStorage.setItem(LS+'.views',JSON.stringify(viewTags));save();render();});};
 document.onkeydown=e=>{if(e.target.tagName=='INPUT')return;const n=visible().length,cols=Math.max(1,Math.floor(document.getElementById('grid').clientWidth/310));
   if(e.key=='Escape'){document.getElementById('zoom').style.display='none';document.getElementById('cmp').style.display='none';return;}
   if(e.key=='ArrowRight')cur=Math.min(n-1,cur+1);else if(e.key=='ArrowLeft')cur=Math.max(0,cur-1);
@@ -126,11 +140,13 @@ render();
 """
 
 
-def build_gallery(assets: list[dict], missing_views: dict, pilot_filled: int, pilot_total: int) -> str:
+def build_gallery(assets: list[dict], missing_views: dict, pilot_filled: int, pilot_total: int,
+                  family_missing: dict | None = None) -> str:
     for a in assets:
         if a.get("decision") or a.get("approved"):
             raise ValueError("gallery input must not carry pre-approved decisions")
-    data = {"assets": assets, "missing_views": missing_views, "pilot_filled": pilot_filled, "pilot_total": pilot_total}
+    data = {"assets": assets, "missing_views": missing_views, "pilot_filled": pilot_filled, "pilot_total": pilot_total,
+            "family_missing": family_missing or {}}
     blob = json.dumps(data, ensure_ascii=True).replace("</", "<\\/")
     return TEMPLATE.replace("__DATA__", blob).replace("__ACTS__", json.dumps(list(DECISIONS)))
 

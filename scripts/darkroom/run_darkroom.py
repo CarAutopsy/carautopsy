@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -33,7 +34,7 @@ from .gallery import build_gallery  # noqa: E402
 DEFAULT_WS = Path(os.environ.get("DARKROOM_WORKSPACE", Path.home() / "Documents" / "CarAutopsy-OPTICS"))
 SUBDIRS = ["00_Manifests", "01_Originals", "02_Quarantine", "03_Restricted", "04_Normalized/master_2400x1600",
            "04_Normalized/webp_1600x1067", "04_Normalized/webp_1200x800", "04_Normalized/webp_600x400",
-           "05_Review", "06_Calibration", "07_Audit_Reports", "08_Missing_Assets"]
+           "05_Review", "06_Calibration", "07_Audit_Reports", "08_Missing_Assets", "09_For_Adobe", "10_Adobe_Returns"]
 DOWNLOADABLE = {"DIRECT_ORIGINAL", "RESIZED_DERIVATIVE", "THUMBNAIL", "CGI"}
 NEAR_DUP_BITS = 6
 
@@ -176,6 +177,17 @@ def cmd_download(a) -> None:
 
 
 # ------------------------------------------------------------------ register
+def family_key(x: dict) -> str:
+    """Folder-safe family label from claimed manufacturer/model, else the filename (never invented)."""
+    make = x.get("manufacturer") or "UnknownMake"
+    model = x.get("model")
+    if not model:
+        stem = re.sub(r"\.[a-z]+$", "", urllib.parse.unquote(x["download_url"].rsplit("/", 1)[-1]), flags=re.I)
+        model = "UNVERIFIED-" + stem[:40]
+    s = f"{make}_{model}"
+    return re.sub(r"[^A-Za-z0-9.-]+", "-", s).strip("-")[:80]
+
+
 def cmd_register(a) -> None:
     P = ws_paths(a.workspace)
     plan = json.loads((P["m"] / "CANDIDATE_PLAN.json").read_text(encoding="utf-8"))
@@ -220,6 +232,13 @@ def cmd_register(a) -> None:
         assets.append(rec)
 
     ok = [x for x in assets if x["status"] == "DOWNLOADED"]
+    # owner-assigned view tags exported from the gallery (05_Review/OWNER_DECISIONS.json), bound to asset_id:sha256
+    tags_file = P["ws"] / "05_Review" / "OWNER_DECISIONS.json"
+    tags = json.loads(tags_file.read_text(encoding="utf-8")).get("view_tags", {}) if tags_file.exists() else {}
+    for x in ok:
+        t = tags.get(f"{x['asset_id']}:{x['sha256']}")
+        if t in core.VIEWS:
+            x["view"], x["view_source"] = t, "owner_tag"
     # exact duplicates by sha256
     by_sha = defaultdict(list)
     for x in ok:
@@ -283,6 +302,41 @@ def cmd_register(a) -> None:
                 "family_candidates_rejected_for_identity": family_near,
                 "note": "A filled slot means an identity-evidenced candidate exists; nothing is approved."}
 
+    # family x view coverage and the Adobe hand-off (copies only; originals untouched)
+    fam_views: dict[str, dict[str, list]] = defaultdict(lambda: {v: [] for v in core.VIEWS})
+    for x in ok:
+        if x.get("duplicate_of"):
+            continue
+        fam = family_key(x)
+        if x["view"] in core.VIEWS:
+            fam_views[fam][x["view"]].append(x)
+        else:
+            fam_views[fam]  # register the family even with no known view
+    adobe = []
+    for fam, vs in sorted(fam_views.items()):
+        for v, xs in vs.items():
+            if not xs:
+                continue
+            best = max(xs, key=lambda y: ((y["width"] or 0) * (y["height"] or 0),
+                                         y["background_type"] in ("TRANSPARENT", "WHITE_STUDIO"), y["asset_id"]))
+            src = Path(best["local_path"])
+            dst = core.safe_join(P["ws"] / "09_For_Adobe", fam, f"{v}_{best['asset_id']}{src.suffix}")
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if not dst.exists() or core.sha256_bytes(dst.read_bytes()) != best["sha256"]:
+                shutil.copyfile(src, dst)
+            if core.sha256_bytes(dst.read_bytes()) != best["sha256"]:
+                raise RuntimeError(f"copy hash mismatch {dst}")
+            adobe.append({"family": fam, "view": v, "asset_id": best["asset_id"], "sha256": best["sha256"],
+                          "native": f"{best['width']}x{best['height']}", "copy": str(dst),
+                          "alternatives": [y["asset_id"] for y in xs if y is not best]})
+    family_missing = {fam: [v for v, xs in vs.items() if not xs] for fam, vs in sorted(fam_views.items())}
+    dump(P["m"] / "ADOBE_EXPORT_MANIFEST.json", {
+        "note": "Copies of the best original per family/view (highest native pixels; white/transparent as tie-break). "
+                "Originals in 01_Originals are untouched. Owner removes backgrounds manually in Adobe.",
+        "returns": "Save cut-out PNGs to 10_Adobe_Returns/<family>/<VIEW>_<asset_id>.png; a later ingest hashes "
+                   "them and links each to its asset_id as an owner-made derivative (derivative_sha256).",
+        "items": adobe, "family_missing_views": family_missing})
+
     # gallery
     review = sorted(ok, key=lambda x: (not x["uniform_look_candidate"],
                                        x["background_type"] not in ("TRANSPARENT", "WHITE_STUDIO"),
@@ -290,7 +344,8 @@ def cmd_register(a) -> None:
     for x in review:
         x["local_href"] = Path(os.path.relpath(x["local_path"], P["ws"])).as_posix()
     (P["ws"] / "Review_Gallery.html").write_text(
-        build_gallery([{k: v for k, v in x.items() if k != "owner_decision"} for x in review], missing, filled, 40),
+        build_gallery([{k: v for k, v in x.items() if k != "owner_decision"} for x in review], missing, filled, 40,
+                      family_missing),
         encoding="utf-8")
     queue = [{"asset_id": x["asset_id"], "sha256": x["sha256"], "local_path": x["local_path"], "pilot_slot": x["pilot_slot"],
               "view": x["view"], "classification": x["classification"], "decision": None} for x in review]
@@ -302,6 +357,8 @@ def cmd_register(a) -> None:
     dump(P["m"] / "DOWNLOAD_RECEIPT.json", {"items": receipt, "restricted": restricted})
     dump(P["m"] / "DUPLICATE_REGISTER.json", dup_reg)
     dump(P["m"] / "OWNER_REVIEW_QUEUE.json", {"pre_approved": 0, "queue": queue})
+    dump(P["m"] / "MISSING_VIEWS_REGISTER.json", miss_reg)
+    miss_reg["families"] = family_missing
     dump(P["m"] / "MISSING_VIEWS_REGISTER.json", miss_reg)
     dump(P["miss"] / "MISSING_VIEWS_REGISTER.json", miss_reg)
     stats = {
@@ -316,6 +373,8 @@ def cmd_register(a) -> None:
         "straightness": {s: sum(1 for x in ok if x["view_straightness"] == s)
                          for s in ("ORTHOGONAL", "THREE_QUARTER", "UNKNOWN")},
         "uniform_look_candidates": sum(1 for x in ok if x["uniform_look_candidate"]),
+        "adobe_copies": len(adobe), "families_with_downloads": len(fam_views),
+        "family_view_slots_covered": sum(1 for vs in fam_views.values() for xs in vs.values() if xs),
         "families": sorted({f"{x['manufacturer']} | {x['model']}" for x in ok}),
         "views": dict(sorted(defaultdict(int, {v: sum(1 for x in ok if x["view"] == v) for v in list(core.VIEWS) + [None]}).items(), key=str)),
         "classes": {c: sum(1 for x in assets if x["classification"] == c) for c in core.CLASSES},
