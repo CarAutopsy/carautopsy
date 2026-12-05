@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://carautopsy.example/schemas/report-result.schema.json",
+  "title": "PRESSROOM report result",
+  "description": "Canonical report-result JSON (PRESSROOM-A). Implements the #284 TREASURY report contract and the #282 IGNITION case fields. Every renderer formats this payload and never recomputes it. Money is integer minor units (cents) with an ISO 4217 code. Cross-field rules (mode inheritance, the VERIFIED_ANALYSIS gate, the illustrative label, BLOCKED without figures, null cost per distance at zero km, content hash) are enforced by engine/report/validate.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "report_id", "content_sha256", "generated_at", "mode", "mode_reasons",
+    "ignition_mode", "verdict", "audience", "engine", "currency", "geography", "horizon",
+    "gates", "inputs", "input_sha256", "country_pack_digest", "source_snapshots", "vehicles",
+    "limitations", "missing_inputs", "evidence", "labels"
+  ],
+  "properties": {
+    "schema_version": {"const": "pressroom-report-result/1"},
+    "report_id": {"type": "string", "pattern": "^PRESSROOM-[0-9a-f]{16}$"},
+    "content_sha256": {"$ref": "#/$defs/sha256"},
+    "generated_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "mode": {"$ref": "#/$defs/mode"},
+    "mode_reasons": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+    "ignition_mode": {"enum": ["SYNTHETIC", "SOURCE_BENCHMARK", "CONDITIONAL", "VERIFIED", null]},
+    "verdict": {"$ref": "#/$defs/verdict"},
+    "audience": {"enum": ["personal", "business", "fleet"]},
+    "engine": {
+      "type": "object", "additionalProperties": false, "required": ["commit", "version"],
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "version": {"$ref": "#/$defs/text"}
+      }
+    },
+    "currency": {"$ref": "#/$defs/currency"},
+    "geography": {
+      "type": "object", "additionalProperties": false, "required": ["country", "region_code"],
+      "properties": {
+        "country": {"type": "string", "pattern": "^[A-Z]{2}$"},
+        "region_code": {"type": ["string", "null"], "minLength": 1}
+      }
+    },
+    "horizon": {
+      "type": "object", "additionalProperties": false, "required": ["months", "km"],
+      "properties": {
+        "months": {"type": "integer", "minimum": 1, "maximum": 600},
+        "km": {"type": "integer", "minimum": 0}
+      }
+    },
+    "gates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["field_provenance_gate", "country_pack_status", "engine_readiness"],
+      "properties": {
+        "field_provenance_gate": {"enum": ["ABSENT", "PASSED", "FAILED", "ERROR"]},
+        "country_pack_status": {"enum": ["draft", "verified", "unknown"]},
+        "engine_readiness": {"enum": ["PASSED", "FAILED", "NOT_RUN"]}
+      }
+    },
+    "inputs": {"type": "array", "items": {"$ref": "#/$defs/input"}},
+    "input_sha256": {"$ref": "#/$defs/sha256"},
+    "country_pack_digest": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "source_snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["ref", "snapshot_date"],
+        "properties": {
+          "ref": {"$ref": "#/$defs/text"},
+          "snapshot_date": {"$ref": "#/$defs/date"}
+        }
+      }
+    },
+    "vehicles": {"type": "array", "items": {"$ref": "#/$defs/vehicle"}},
+    "limitations": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "missing_inputs": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["ref", "digest", "status"],
+        "properties": {
+          "ref": {"$ref": "#/$defs/text"},
+          "digest": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+          "status": {"$ref": "#/$defs/evidence_status"}
+        }
+      }
+    },
+    "labels": {
+      "type": "array", "minItems": 0,
+      "items": {"enum": ["ILLUSTRATIVE — NOT A BINDING QUOTATION", "SYNTHETIC", "NOT_FOR_PUBLICATION"]}
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "cents": {"type": "integer"},
+    "cents_or_null": {"type": ["integer", "null"]},
+    "mode": {"enum": ["SYNTHETIC_SCENARIO", "SOURCE_BENCHMARK", "CONDITIONAL_SCENARIO", "VERIFIED_ANALYSIS", "BLOCKED"]},
+    "evidence_status": {"enum": ["ACCEPTED", "UNVERIFIED", "RETRACTED", "HELD", "QUARANTINED", "NOT_APPLICABLE"]},
+    "verdict": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "reason", "expected_cents", "actual_cents"],
+      "properties": {
+        "status": {"enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN"]},
+        "reason": {"$ref": "#/$defs/text"},
+        "expected_cents": {"$ref": "#/$defs/cents_or_null"},
+        "actual_cents": {"$ref": "#/$defs/cents_or_null"}
+      }
+    },
+    "input": {
+      "anyOf": [
+        {"$ref": "#/$defs/input_money"},
+        {"$ref": "#/$defs/input_quantity"},
+        {"$ref": "#/$defs/input_text"},
+        {"$ref": "#/$defs/input_flag"}
+      ]
+    },
+    "input_money": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "kind", "value", "value_status", "unit", "required", "origin", "provenance_class", "evidence_ref", "evidence_status"],
+      "properties": {
+        "kind": {"const": "money"},
+        "value": {"type": ["integer", "null"]},
+        "unit": {"const": "cents"},
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_.]{0,127}$"},
+        "value_status": {"enum": ["present", "missing", "withheld"]},
+        "required": {"type": "boolean"},
+        "origin": {"enum": ["catalogue", "country_pack", "user", "synthetic", "source_benchmark"]},
+        "provenance_class": {"enum": [
+          "STATUTORY", "MARKET_ESTIMATE", "USER_ASSUMPTION", "UNSOURCED_DEFAULT",
+          "RESEARCH_UNVERIFIED", "SCENARIO", "LOCAL_ONLY", "SYNTHETIC", "SOURCE_PUBLISHED"
+        ]},
+        "evidence_ref": {"type": ["string", "null"], "minLength": 1},
+        "evidence_status": {"$ref": "#/$defs/evidence_status"}
+      }
+    },
+    "input_quantity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "kind", "value", "value_status", "unit", "required", "origin", "provenance_class", "evidence_ref", "evidence_status"],
+      "properties": {
+        "kind": {"const": "quantity"},
+        "value": {"type": ["integer", "null"]},
+        "unit": {"enum": ["km", "km_per_year", "months", "years", "days", "wh_per_km", "kwh",
+                          "l_per_100km", "kw", "g_per_km", "basis_points", "count"]},
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_.]{0,127}$"},
+        "value_status": {"enum": ["present", "missing", "withheld"]},
+        "required": {"type": "boolean"},
+        "origin": {"enum": ["catalogue", "country_pack", "user", "synthetic", "source_benchmark"]},
+        "provenance_class": {"enum": [
+          "STATUTORY", "MARKET_ESTIMATE", "USER_ASSUMPTION", "UNSOURCED_DEFAULT",
+          "RESEARCH_UNVERIFIED", "SCENARIO", "LOCAL_ONLY", "SYNTHETIC", "SOURCE_PUBLISHED"
+        ]},
+        "evidence_ref": {"type": ["string", "null"], "minLength": 1},
+        "evidence_status": {"$ref": "#/$defs/evidence_status"}
+      }
+    },
+    "input_text": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "kind", "value", "value_status", "unit", "required", "origin", "provenance_class", "evidence_ref", "evidence_status"],
+      "properties": {
+        "kind": {"const": "text"},
+        "value": {"type": ["string", "null"], "minLength": 1, "maxLength": 2000},
+        "unit": {"const": null},
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_.]{0,127}$"},
+        "value_status": {"enum": ["present", "missing", "withheld"]},
+        "required": {"type": "boolean"},
+        "origin": {"enum": ["catalogue", "country_pack", "user", "synthetic", "source_benchmark"]},
+        "provenance_class": {"enum": [
+          "STATUTORY", "MARKET_ESTIMATE", "USER_ASSUMPTION", "UNSOURCED_DEFAULT",
+          "RESEARCH_UNVERIFIED", "SCENARIO", "LOCAL_ONLY", "SYNTHETIC", "SOURCE_PUBLISHED"
+        ]},
+        "evidence_ref": {"type": ["string", "null"], "minLength": 1},
+        "evidence_status": {"$ref": "#/$defs/evidence_status"}
+      }
+    },
+    "input_flag": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "kind", "value", "value_status", "unit", "required", "origin", "provenance_class", "evidence_ref", "evidence_status"],
+      "properties": {
+        "kind": {"const": "flag"},
+        "value": {"type": ["boolean", "null"]},
+        "unit": {"const": null},
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_.]{0,127}$"},
+        "value_status": {"enum": ["present", "missing", "withheld"]},
+        "required": {"type": "boolean"},
+        "origin": {"enum": ["catalogue", "country_pack", "user", "synthetic", "source_benchmark"]},
+        "provenance_class": {"enum": [
+          "STATUTORY", "MARKET_ESTIMATE", "USER_ASSUMPTION", "UNSOURCED_DEFAULT",
+          "RESEARCH_UNVERIFIED", "SCENARIO", "LOCAL_ONLY", "SYNTHETIC", "SOURCE_PUBLISHED"
+        ]},
+        "evidence_ref": {"type": ["string", "null"], "minLength": 1},
+        "evidence_status": {"$ref": "#/$defs/evidence_status"}
+      }
+    },
+    "component": {
+      "type": "object", "additionalProperties": false, "required": ["name", "amount_cents"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+        "amount_cents": {"$ref": "#/$defs/cents"}
+      }
+    },
+    "vehicle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["vehicle_id", "identity", "mode", "acquisition", "rounding_source", "components",
+                   "engine_total_cents", "totals", "cost_per_100km_cents", "residual", "benchmark"],
+      "properties": {
+        "vehicle_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"},
+        "identity": {
+          "type": "object", "additionalProperties": false,
+          "required": ["make", "model", "variant_name", "variant_id"],
+          "properties": {
+            "make": {"$ref": "#/$defs/text"},
+            "model": {"$ref": "#/$defs/text"},
+            "variant_name": {"type": ["string", "null"], "minLength": 1},
+            "variant_id": {"type": ["string", "null"], "minLength": 1}
+          }
+        },
+        "mode": {"$ref": "#/$defs/mode"},
+        "acquisition": {"enum": ["cash", "loan", "balloon", "operating_lease", "finance_lease", "fleet_contract", "not_modelled"]},
+        "rounding_source": {"enum": ["engine_float_2dp", "decimal_half_even", "source_published"]},
+        "components": {"type": "array", "items": {"$ref": "#/$defs/component"}},
+        "engine_total_cents": {"$ref": "#/$defs/cents_or_null"},
+        "totals": {
+          "type": "object", "additionalProperties": false, "required": ["cash_flow_cents", "economic_cost_cents"],
+          "properties": {
+            "cash_flow_cents": {"$ref": "#/$defs/cents_or_null"},
+            "economic_cost_cents": {"$ref": "#/$defs/cents_or_null"}
+          }
+        },
+        "cost_per_100km_cents": {"$ref": "#/$defs/cents_or_null"},
+        "residual": {
+          "type": "object", "additionalProperties": false, "required": ["value_cents", "low_cents", "high_cents"],
+          "properties": {
+            "value_cents": {"$ref": "#/$defs/cents_or_null"},
+            "low_cents": {"$ref": "#/$defs/cents_or_null"},
+            "high_cents": {"$ref": "#/$defs/cents_or_null"}
+          }
+        },
+        "benchmark": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object", "additionalProperties": false,
+              "required": ["source_ref", "source_date", "verdict"],
+              "properties": {
+                "source_ref": {"$ref": "#/$defs/text"},
+                "source_date": {"$ref": "#/$defs/date"},
+                "verdict": {"$ref": "#/$defs/verdict"}
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
