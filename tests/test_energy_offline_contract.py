@@ -227,6 +227,19 @@ class ModelTests(NoNetworkCase):
         return [build_tariff("HOME-T", self.o[0], home_fees, product_scope="HOME", **v),
                 build_tariff("PUBLIC-T", self.o[1], pub_fees, product_scope="PUBLIC", **v)]
 
+    def test_fee_id_conflict_across_months(self):
+        # one fee_id must mean one fee for the whole year, not just within a month
+        f1 = [{"fee_id": "F", "kind": "FIXED_MONTHLY", "amount": "10.00"}]
+        f2 = [{"fee_id": "F", "kind": "FIXED_MONTHLY", "amount": "15.00"}]
+        h1 = build_tariff("HOME-H1", self.o[0], f1, product_scope="HOME", region="AT-9",
+                          valid_from=date(2027, 1, 1), valid_to=date(2027, 6, 30))
+        h2 = build_tariff("HOME-H2", self.o[0], f2, product_scope="HOME", region="AT-9",
+                          valid_from=date(2027, 7, 1), valid_to=date(2027, 12, 31))
+        pub = self._two([], [])[1]
+        with self.assertRaises(ObservationError) as cx:
+            model._monthly(scenario(sessions_per_month={}), [h1, h2, pub])
+        self.assertEqual(cx.exception.code, "FEE_ID_CONFLICT")
+
     def test_same_fee_id_on_two_tariffs_charged_once(self):
         sub = {"fee_id": "EMSP-SUB", "kind": "SUBSCRIPTION_MONTHLY", "amount": "10.00"}
         t = self._two([sub], [sub])
@@ -398,7 +411,7 @@ class ModelTests(NoNetworkCase):
     def test_payload_inputs_and_order_independent_hash(self):
         p = model.build_canonical(scenario(), self.t, self.o)
         self.assertEqual(p["inputs"]["distribution"], {"HOME": "0.8", "PUBLIC": "0.2"})
-        self.assertEqual(p["inputs"]["location_tariffs"]["PUBLIC"], "PUBLIC")
+        self.assertEqual(p["inputs"]["location_product_scopes"]["PUBLIC"], "PUBLIC")
         self.assertEqual(p["inputs"]["solar_location"], "HOME")
         self.assertEqual(p["monthly_energy_expenditure"][0]["applied_tariffs"], {"HOME": "HOME-T", "PUBLIC": "PUBLIC-T"})
         rev = model.build_canonical(scenario(), list(reversed(self.t)), list(reversed(self.o)))
@@ -595,8 +608,16 @@ class ReportOutputTests(NoNetworkCase):
                normalize_observation(raw(dataset_id="P", value="0.50", data_kind="OBSERVATION"), as_of=AS_OF)]
         v = dict(valid_from=date(2027, 1, 1), valid_to=date(2027, 12, 31), region="AT-9")
         t = [build_tariff("HOME-T", obs[0], [], product_scope="HOME", **v), build_tariff("PUBLIC-T", obs[1], [], product_scope="PUBLIC", **v)]
-        p = model.build_canonical(scenario(), t, obs)
+        p = model.build_canonical(scenario(pv_export_opportunity_price="0"), t, obs)
         model.require_verified(p)
+        # an untraced PV export price or fuel comparator is a money input with no observation: never verified
+        p2 = model.build_canonical(scenario(), t, obs)
+        self.assertIn("UNTRACED_EXPORT_PRICE", p2["source_completeness"]["missing"])
+        fuel = {"annual_km": 15000, "fuel_l_per_100km": "6", "fuel_price_per_litre": "1.6", "currency": "EUR"}
+        p3 = model.build_canonical(scenario(pv_export_opportunity_price="0"), t, obs, fuel=fuel)
+        self.assertIn("UNTRACED_FUEL_COMPARATOR", p3["source_completeness"]["missing"])
+        self.assertNotEqual(p3["report_status"], "VERIFIED_ELIGIBLE")
+        self.assertTrue(all(s["matches_headline_basis"] for s in p["charging_strategy_comparison"]))
 
     def test_license_expiring_inside_period_blocks_verified(self):
         obs = [normalize_observation(raw(data_kind="OBSERVATION", license_valid_until="2027-06-30"), as_of=AS_OF),

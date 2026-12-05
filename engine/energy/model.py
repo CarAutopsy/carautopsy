@@ -119,7 +119,8 @@ def _exact(sc: Mapping[str, Any], tariffs: Sequence[Tariff], price_scale: Decima
         raise ObservationError("NEGATIVE_PRICE", "pv_export_opportunity_price")
     claimed = sc.get("claimed_solar_kwh")
     claimed = _dec12(claimed, "claimed_solar_kwh") if claimed is not None else None
-    loc_tariff = sc["location_tariffs"]  # location -> tariff_id
+    # location -> tariff product_scope (not a tariff_id; the applied tariff_id is resolved per month)
+    loc_tariff = sc["location_tariffs"]
     sessions = sc.get("sessions_per_month", {})
     demand_kw = sc.get("demand_kw", {})
     idle_min = sc.get("idle_minutes_per_month", {})
@@ -143,11 +144,11 @@ def _exact(sc: Mapping[str, Any], tariffs: Sequence[Tariff], price_scale: Decima
         raise ObservationError("CURRENCY_MISMATCH", "tariff currency differs from scenario currency")
 
     months = []
+    fee_sig = {}  # fee_id -> (kind, amount, currency): one id means one fee across all tariffs and all months
     for i, m in enumerate(MONTHS):
         comp = {c: ZERO for c in COMPONENTS}
         kwh = {"total_mains": need[i], "solar": ZERO, "grid": ZERO}
         charged = set()  # fixed/subscription fee_ids already charged this month (shared fee charged once)
-        fee_sig = {}  # fee_id -> (kind, amount, currency): one id must mean one fee, usage or fixed
         applied = {}  # location -> tariff_id applied this month
         for loc, share in dist.items():
             if share == 0:
@@ -301,6 +302,7 @@ def build_canonical(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observatio
         s2["distribution"] = dist
         res = _monthly(s2, tariffs)
         strat_out.append({"strategy_id": sid, "solar_basis": "MODELLED_BOUND",
+                          "matches_headline_basis": sc.get("claimed_solar_kwh") is None,
                           "distribution": {k: str(v) for k, v in validate_distribution(dist).items()},
                           "annual_total": str(res["annual_total"]),
                           "annual_grid_kwh": kq(sum((r["kwh"]["grid"] for r in res["exact"]["months"]), ZERO))})
@@ -372,6 +374,10 @@ def build_canonical(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observatio
     for t in sorted(tariffs, key=lambda t: t.tariff_id):
         if t.fees:  # fee amounts are contract inputs with no source observation behind them
             missing.append(f"UNTRACED_FEES:{t.tariff_id}")
+    if to_decimal(sc["pv_export_opportunity_price"], "pv_export_opportunity_price") > 0:
+        missing.append("UNTRACED_EXPORT_PRICE")  # money input with no source observation behind it
+    if fuel is not None:
+        missing.append("UNTRACED_FUEL_COMPARATOR")  # km, consumption and fuel price are caller inputs
     missing = sorted(set(missing))
     completeness = {
         "observation_count": len(src), "sources": src, "data_kinds": sorted(kinds),
@@ -386,7 +392,7 @@ def build_canonical(sc: Mapping[str, Any], tariffs: Sequence[Tariff], observatio
         "currency": sc["currency"], "tax_basis": sorted({t.tax_basis for t in tariffs}),
         "geography": {"country": sc["country"], "region": sc.get("region")}, "year": sc["year"],
         "inputs": {"distribution": {k: str(v) for k, v in sorted(validate_distribution(sc["distribution"]).items())},
-                   "location_tariffs": {k: str(v) for k, v in sorted(sc["location_tariffs"].items())},
+                   "location_product_scopes": {k: str(v) for k, v in sorted(sc["location_tariffs"].items())},
                    "solar_location": sc.get("solar_location", "HOME"),
                    "headline_solar_basis": "CLAIMED" if sc.get("claimed_solar_kwh") is not None else "MODELLED_BOUND",
                    "strategy_solar_basis": "MODELLED_BOUND"},
