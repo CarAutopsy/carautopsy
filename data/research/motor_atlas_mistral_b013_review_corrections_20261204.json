@@ -1,0 +1,461 @@
+{
+  "task": "MOTOR-ATLAS-MISTRAL-B013",
+  "artifact_type": "review_correction_addendum",
+  "addendum_version": "1.1.0",
+  "created": "2026-12-04",
+  "status": "RESEARCH_ONLY",
+  "trigger": "PR #258 gpt-6-luna verdict CHANGES_REQUESTED at 8ef0e5811a9a2d23963624f49a1f74684a2df371: 39/39 pricing.supporting_excerpt null ohne retinierte Seiten-/Zeilen-Evidenz; B013-COLL-02/-03 verweisen auf B012-/B011-Reports, die in diesem Branch-HEAD nicht existieren, und listen nur B013-AT-Records.",
+  "immutable_artifacts_untouched": [
+    "data/research/motor_atlas_mistral_b013_20261204.json",
+    "data/research/motor_atlas_mistral_b013_collision_report.json",
+    "data/research/motor_atlas_mistral_b013_a11_mapping_v1.json"
+  ],
+  "corrections": [
+    {
+      "correction_id": "B013-CORR-01",
+      "title": "Evidenz-Retention: initial 39/39 ohne Exzerpte deklariert (B013-CORR-01); Nachcapture 2026-12-04 retiniert Snapshots/Hashes/Record-Exzerpte (B013-CORR-03)",
+      "review_point": "gpt-6-luna Finding 1: Alle 39 Records haben pricing.supporting_excerpt=null (skriptgeprueft: 0 mit Exzerpt); das Register haelt URLs/Metadaten, aber keine Seiten-/PDF-Snapshots oder Hashes; Seiten-/Spaltenbindung UNKNOWN (B013-C04/B013-BLOCK-06). Werte sind damit nicht per-Record reproduzierbar.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b013_20261204.json (evidence-status overlay)",
+      "applies_to": [
+        "all_records"
+      ],
+      "overlay": {
+        "evidence_retention_overlay": {
+          "retention_status": "RETAINED_20261204_RECAPTURE (superseded by B013-CORR-03; initial: URL_METADATA_ONLY_NO_PAGE_CAPTURES_NO_RECORD_EXCERPTS)",
+          "affected_values": "Preis- und WLTP-Werte aller 39 AT-Records",
+          "value_treated_as": "NOT_INDEPENDENTLY_AUDITABLE",
+          "supporting_excerpt_status": "initial 39/39 null; Nachcapture 2026-12-04: 53/54 Preisdatenpunkte an verbatim Web-Zeilen gebunden (motor_atlas_mistral_b013_source_captures_20261204.json), WLTP-Zeilenbindungen je Record; keine Exzerpte erfunden (skriptgeneriert aus HTML-Rohbytes)",
+          "binding_status": "Nachcapture 2026-12-04: HTML-SHA-256 + PDF-SHA-256 + PDF-MOTORISIERUNG-Seitenzeilen je Record; 1 Preispunkt (a3-sportback-at-mhev-85 Basis 35.510) ungebunden (Zeile auf Live-Seite nicht vorhanden, siehe B013-C06)",
+          "note": "B013-CORR-01: Ohne retinierte Seiten-/PDF-Snapshots, Hashes oder Record-Exzerpte sind die Werte nicht unabhaengig reproduzierbar. Statt Exzerpte zu erfinden, wird die Limitierung deklariert und ein Blocker gesetzt. Verwendung erst nach Retention von Seiten-/Zeilen-Evidenz.",
+          "new_blocker": {
+            "blocker_id": "B013-BLOCK-09",
+            "severity": "high",
+            "category": "evidence_gap",
+            "description": "Initial keine retinierten Seiten-/PDF-Snapshots, Hashes oder Record-Exzerpte (39/39 supporting_excerpt null). Nachcapture 2026-12-04 (B013-CORR-03) retiniert 9 HTML- + 9 PDF-Snapshots mit SHA-256 und Record-Exzerpte; Usage-Gate verbleibt fuer die 3 divergenten A3-Sportback-WLTP-/CO2-Wertpaare und 1 ungebundenen Preispunkt bis Aufloesung von B013-C06.",
+            "resolution": "B013-CORR-03 umgesetzt (Snapshots/Hashes/Exzerpte retiniert). Verbleibende Gate-Bestandteile: B013-C06-Divergenzen aufloesen oder vom Maintainer als Limitierung akzeptieren lassen, bevor die betroffenen 3 Records als auditierte Beobachtungen verwendet werden."
+          }
+        }
+      },
+      "rationale": "Allgemeine Regel: Jeder Wert muss auf ein retiniertes Quell-Exzerpt rueckfuehrbar sein. Initial war offline keine Capture-Infrastruktur angebunden, daher transparente Deklaration statt simulierter Evidenz. Im qwen4-max-Remediation-Commit (PR #258) wurde das Nachcapture nachgeholt: B013-CORR-03. Roher Datensatz unveraendert."
+    },
+    {
+      "correction_id": "B013-CORR-02",
+      "title": "Cross-Batch-Kollisionsreferenzen aufloesbar gemacht: 17 B011-/B012-Referenz-Records mit Markt-/Spezifik-Schluesseln inline",
+      "review_point": "gpt-6-luna Finding 2: B013-COLL-02 (catalog_reference B012-COLL-04) und B013-COLL-03 (catalog_reference B011-COLL-03) zitieren Reports, die im HEAD dieses Branches nicht existieren; die gelisteten Records sind nur B013-AT-Records, sodass die Cross-Market-Vergleiche nicht pruefbar sind.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b013_collision_report.json (collisions overlay)",
+      "applies_to": [
+        "q6-etron-at-bev-306",
+        "q6-etron-at-bev-428-quattro",
+        "q4-etron-at-bev-204",
+        "q4-etron-at-bev-340-quattro",
+        "a3-sportback-at-tsi-85",
+        "a3-sportback-at-tsi-150",
+        "a3-sportback-at-mhev-85",
+        "a3-sportback-at-mhev-160"
+      ],
+      "overlay": {
+        "cross_batch_records_inline": {
+          "note": "Records aus den Rohdatendateien der Batches B011/B012 (eigene Branches; Reports/Datensätze in diesem HEAD nicht vorhanden) wortgetreu uebernommen, je Record mit source_batch und Markt-/Spezifik-Schluesseln. Keine Wertuebertragung in B013-Records; AT/DE nicht vermischt; candidate_identity_link bleibt false.",
+          "chain_for_B013-COLL-02": "B013-COLL-02 -> B012-COLL-04 (Records: tavascan-de-bev-250) -> B012-COLL-04 catalog_reference B011-COLL-02 (BEV-Leiter Elroq/Enyaq/Enyaq Coupe, 140/210/220/250 kW).",
+          "chain_for_B013-COLL-03": "B013-COLL-03 -> B011-COLL-03 (Records: fabia-de-tsi-70, scala-de-tsi-70, kamiq-de-tsi-70, karoq-de-tsi-85).",
+          "referenced_records": {
+            "fabia-de-tsi-70": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Fabia",
+              "powertrain_name": "1,0 l TSI 70 kW (95 PS) 5-Gang-Schaltgetriebe",
+              "fuel": "Benzin",
+              "hybrid_system_type": "ICE",
+              "combustion_engine.power_kW": 70,
+              "combustion_engine.power_ps": 95,
+              "system_power_kW": null,
+              "system_power_ps": null,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": null,
+              "transmission": "5-Gang-Schaltgetriebe",
+              "drivetrain": "Frontantrieb"
+            },
+            "scala-de-tsi-70": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Scala",
+              "powertrain_name": "1,0 l TSI 70 kW (95 PS) 5-Gang",
+              "fuel": "Benzin",
+              "hybrid_system_type": "ICE",
+              "combustion_engine.power_kW": 70,
+              "combustion_engine.power_ps": 95,
+              "system_power_kW": null,
+              "system_power_ps": null,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": null,
+              "transmission": "5-Gang",
+              "drivetrain": null
+            },
+            "kamiq-de-tsi-70": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Kamiq",
+              "powertrain_name": "1,0 l TSI 70 kW (95 PS) 5-Gang",
+              "fuel": "Benzin",
+              "hybrid_system_type": "ICE",
+              "combustion_engine.power_kW": 70,
+              "combustion_engine.power_ps": 95,
+              "system_power_kW": null,
+              "system_power_ps": null,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": null,
+              "transmission": "5-Gang",
+              "drivetrain": null
+            },
+            "karoq-de-tsi-85": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Karoq",
+              "powertrain_name": "1,0 l TSI 85 kW (115 PS) 6-Gang",
+              "fuel": "Benzin",
+              "hybrid_system_type": "ICE",
+              "combustion_engine.power_kW": 85,
+              "combustion_engine.power_ps": 115,
+              "system_power_kW": null,
+              "system_power_ps": null,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": null,
+              "transmission": "6-Gang",
+              "drivetrain": null
+            },
+            "elroq-de-bev-60": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Elroq",
+              "powertrain_name": "BEV 140 kW (190 PS) Heck (Elroq 60)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 140,
+              "system_power_ps": 190,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "Automatik",
+              "drivetrain": "Heckantrieb"
+            },
+            "elroq-de-bev-85": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Elroq",
+              "powertrain_name": "BEV 210 kW (286 PS) Heck (Elroq 85)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 210,
+              "system_power_ps": 286,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "Automatik",
+              "drivetrain": "Heckantrieb"
+            },
+            "elroq-de-bev-85x": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Elroq",
+              "powertrain_name": "BEV 220 kW (299 PS) Allrad (Elroq 85x)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 220,
+              "system_power_ps": 299,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "Automatik",
+              "drivetrain": "Allrad (4x4)"
+            },
+            "elroq-de-bev-rs": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Elroq",
+              "powertrain_name": "BEV 250 kW (340 PS) Allrad (Elroq RS)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 250,
+              "system_power_ps": 340,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "Automatik",
+              "drivetrain": "Allrad (4x4)"
+            },
+            "enyaq-de-bev-60": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Enyaq",
+              "powertrain_name": "BEV 140 kW (190 PS) 1 Elektromotor (Enyaq 60)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 140,
+              "system_power_ps": 190,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "1-Gang (EV)",
+              "drivetrain": null
+            },
+            "enyaq-de-bev-85": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Enyaq",
+              "powertrain_name": "BEV 210 kW (286 PS) 1 Elektromotor (Enyaq 85)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 210,
+              "system_power_ps": 286,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "1-Gang (EV)",
+              "drivetrain": null
+            },
+            "enyaq-de-bev-85x": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Enyaq",
+              "powertrain_name": "BEV 220 kW (299 PS) 2 Elektromotoren (Enyaq 85x)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 220,
+              "system_power_ps": 299,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "2x 1-Gang (EV)",
+              "drivetrain": null
+            },
+            "enyaq-de-bev-rs": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Enyaq",
+              "powertrain_name": "BEV 250 kW (340 PS) 2 Elektromotoren (Enyaq RS)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 250,
+              "system_power_ps": 340,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "2x 1-Gang (EV)",
+              "drivetrain": null
+            },
+            "enyaq-coupe-de-bev-60": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Enyaq Coupe",
+              "powertrain_name": "BEV 140 kW (190 PS) 1 Elektromotor (Enyaq Coupe 60)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 140,
+              "system_power_ps": 190,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "1-Gang (EV)",
+              "drivetrain": null
+            },
+            "enyaq-coupe-de-bev-85": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Enyaq Coupe",
+              "powertrain_name": "BEV 210 kW (286 PS) 1 Elektromotor (Enyaq Coupe 85)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 210,
+              "system_power_ps": 286,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "1-Gang (EV)",
+              "drivetrain": null
+            },
+            "enyaq-coupe-de-bev-85x": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Enyaq Coupe",
+              "powertrain_name": "BEV 220 kW (299 PS) 2 Elektromotoren (Enyaq Coupe 85x)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 220,
+              "system_power_ps": 299,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "2x 1-Gang (EV)",
+              "drivetrain": null
+            },
+            "enyaq-coupe-de-bev-rs": {
+              "source_batch": "B011",
+              "market": "DE",
+              "make": "Skoda",
+              "model": "Enyaq Coupe",
+              "powertrain_name": "BEV 250 kW (340 PS) 2 Elektromotoren (Enyaq Coupe RS)",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 250,
+              "system_power_ps": 340,
+              "battery_usable_kwh": null,
+              "battery_gross_kwh": null,
+              "charging": "CCS + AC Mode 3; kW nicht angegeben (B011-C08).",
+              "transmission": "2x 1-Gang (EV)",
+              "drivetrain": null
+            },
+            "tavascan-de-bev-250": {
+              "source_batch": "B012",
+              "market": "DE",
+              "make": "CUPRA",
+              "model": "Tavascan",
+              "powertrain_name": "Elektromotor 4Drive 250 kW (340 PS), 77/82 kWh",
+              "fuel": "Strom",
+              "hybrid_system_type": "BEV",
+              "combustion_engine.power_kW": null,
+              "combustion_engine.power_ps": null,
+              "system_power_kW": 250,
+              "system_power_ps": 340,
+              "battery_usable_kwh": 77,
+              "battery_gross_kwh": 82,
+              "charging": "CCS-Ladedose (AC+DC); max. AC 11 kW / max. DC 135 kW; Ladekabel Mode 3 Typ 2/16A Serie; HV-Batteriegarantie 8 Jahre/160.000 km (70 % Akkuleistung).",
+              "transmission": "1-Gang-Automatik",
+              "drivetrain": "Allrad (4Drive)"
+            }
+          }
+        },
+        "collisions_overlay": {
+          "B013-COLL-02": {
+            "inlined_reference_records": [
+              "tavascan-de-bev-250",
+              "elroq-de-bev-60",
+              "elroq-de-bev-85",
+              "elroq-de-bev-85x",
+              "elroq-de-bev-rs",
+              "enyaq-de-bev-60",
+              "enyaq-de-bev-85",
+              "enyaq-de-bev-85x",
+              "enyaq-de-bev-rs",
+              "enyaq-coupe-de-bev-60",
+              "enyaq-coupe-de-bev-85",
+              "enyaq-coupe-de-bev-85x",
+              "enyaq-coupe-de-bev-rs"
+            ],
+            "resolution_status": "REFERENCED_RECORDS_INLINED (B013-CORR-02); Vergleich gegen die AT-Records des B013-Datensatzes moeglich"
+          },
+          "B013-COLL-03": {
+            "inlined_reference_records": [
+              "fabia-de-tsi-70",
+              "scala-de-tsi-70",
+              "kamiq-de-tsi-70",
+              "karoq-de-tsi-85"
+            ],
+            "resolution_status": "REFERENCED_RECORDS_INLINED (B013-CORR-02); Vergleich gegen die AT-Records des B013-Datensatzes moeglich"
+          }
+        }
+      },
+      "rationale": "Alle Cross-Market-Kollisionen muessen pruefbar sein. Da die zitierten Reports nicht in diesem HEAD liegen, werden die referenzierten Records mit Markt-/Spezifik-Schluesseln inline gestellt statt Pfad-/Quellenangaben zu erfinden."
+    },
+    {
+      "correction_id": "B013-CORR-03",
+      "title": "Nachcapture 2026-12-04: 9 HTML- + 9 PDF-Snapshots (SHA-256) und 39 Record-Bindungen retiniert; 3 WLTP-Divergenzen als B013-C06 deklariert; B013-BLOCK-06 behoben",
+      "review_point": "qwen4-max re-review PR #258 Finding F1 (PARTIAL): Deklaration allein genuegt nicht; gefordert war Retention von Seiten-/Zeilen-Evidenz (Snapshots + Hashes oder verbatim Record-Exzerpte mit Seiten-/Spaltenbindung) fuer die 39 Records.",
+      "applies_to_artifact": "data/research/motor_atlas_mistral_b013_source_captures_20261204.json (neu, skriptgeneriert)",
+      "applies_to": [
+        "all_records"
+      ],
+      "overlay": {
+        "capture_evidence_overlay": {
+          "evidence_file": "data/research/motor_atlas_mistral_b013_source_captures_20261204.json",
+          "html_snapshots": "9/9 (SHA-256 ueber Rohbytes je Seite, siehe page_captures)",
+          "pdf_snapshots": "9/9 (Preislisten-PDF Edition 17.11.2026, URLs aus den HTML-Snapshots extrahiert -> B013-BLOCK-06 behoben)",
+          "record_bindings": "39/39 Records mit verbatim Web-Zeilen-Exzerpten (trim caption + row header + Spalten label=value)",
+          "price_points_bound": "53/54 an Live-Zeilen gebunden; ungebunden: a3-sportback-at-mhev-85 Basis 35.510 (Zeile auf Live-Seite/PDF-Edition nicht vorhanden)",
+          "pdf_price_matches": "28 PDF-Zeilen mit Brutto-Preis-Übereinstimmung zum Stored-Wert",
+          "value_divergences_declared_as": "B013-C06"
+        },
+        "new_conflict_006": {
+          "conflict_id": "B013-C06",
+          "category": "capture_divergence",
+          "description": "WLTP-/CO2-Angaben von 3 A3-Sportback-Records divergieren vom Live-Capture 2026-12-04 (Web und PDF-Edition 17.11.2026): a3-sportback-at-mhev-85 stored 5,5-7,4 l/125-168 g vs captured 5,5-6,3 l/125-143 g; a3-sportback-at-tsi-85 stored 5,6-6,7/127-152 vs captured 5,6-6,6/127-151; a3-sportback-at-mhev-160 stored 5,4-7,2/124-164 vs captured 5,4-6,3/124-143. Zusaetzlich: Basis-Preispunkt 35.510 (a3-sportback-at-mhev-85) auf Live-Seite/PDF nicht auffindbar (PDF Basis TFSI 85kW S tronic: 35.230).",
+          "affected_records": [
+            "a3-sportback-at-mhev-85",
+            "a3-sportback-at-tsi-85",
+            "a3-sportback-at-mhev-160"
+          ],
+          "hypothesis": "Beobachtungsstand der Erst-Erfassung (observation_date 2026-12-04) nicht reproduzierbar; Seiten-/PDF-Stand kann sich geaendert haben oder Erst-Erfassung teilweise aus anderem Render. Keine Wertkorrektur im Rohdatensatz (immutable); Divergenz transparent deklariert.",
+          "resolution": "Divergenz durch Quellen-Recherche oder Maintainer-Entscheid aufloesen; bis dahin bleiben die 3 WLTP-Wertpaare und der ungebundene Preispunkt unter B013-BLOCK-09 gesperrt."
+        },
+        "new_conflict_007": {
+          "conflict_id": "B013-C07",
+          "category": "price_divergence",
+          "description": "PDF-vs-Stored-Preisdifferenz: a3-sportback-at-mhev-85, Trim \"Basis\", stored value_eur 35510 vs PDF-Edition 17.11.2026 Seite 16 \"A3 Sportback TFSI 85kW S tronic\" 35230 EUR (Delta -280 EUR). Alle 28 gebundenen PDF-Preiszeilen und 53/54 Web-Zeilen stimmen byte-wertgleich ueberein; dies ist die einzige PDF-vs-Stored-Preisdifferenz im Nachcapture 2026-12-04.",
+          "affected_records": [
+            "a3-sportback-at-mhev-85"
+          ],
+          "pdf_reference": {
+            "page": 16,
+            "edition": "17.11.2026",
+            "capture_path": "data/research/captures/b013/a3-sportback.pdf",
+            "pdf_sha256": "22d4998ef6694fc896cec71eecf4964caeba635cb84a62e891acac0187b90891"
+          },
+          "hypothesis": "Der stored Basis-Preispunkt (35.510) ist weder auf der Live-Seite noch in der PDF-Edition 17.11.2026 auffindbar; vermutlich aus einem anderen Preislisten-Stand der Erst-Erfassung. Keine Wertkorrektur im Rohdatensatz (immutable); Divergenz transparent deklariert.",
+          "resolution": "Differenz durch Quellen-Recherche oder Maintainer-Entscheid aufloesen; bis dahin bleibt der Basis-Preispunkt unter B013-BLOCK-09 gesperrt."
+        }
+      },
+      "rationale": "Remediation zum qwen4-max-Befund: Evidenz wurde nachgeliefert, nicht deklariert. Das Nachcapture bestätigt 36/39 Records vollstaendig (Preispunkte, WLTP, CO2, Reichweite); die 3 Divergenzen werden als Konflikt dokumentiert statt stillschweigend korrigiert. Raw-Dateien unveraendert."
+    }
+  ],
+  "self_check": {
+    "supporting_excerpt_recount": "PASS (39/39 initial null skriptgeprueft gegen die Rohdatei; Nachcapture 2026-12-04 haelt die Exzerpte im separaten Evidence-Artefakt, Rohdatei unveraendert)",
+    "inlined_records_resolve": "PASS (17/17 Referenz-Records gegen die Rohdateien der B011-/B012-Branches geprueft: 12 B011-BEV-Leiter + 4 B011-TSI + 1 B012-Tavascan)",
+    "raw_files_unchanged": "PASS (SHA-256 der 3 unveraenderlichen Artefakte unveraendert)",
+    "no_value_transfer": "PASS (Overlay enthaelt nur Referenz-/Statusdaten; keine B011-/B012-Werte in B013-Records geschrieben)",
+    "evidence_recapture": "PASS (9/9 HTML-Snapshots + 9/9 PDF-Snapshots mit SHA-256; 39/39 Record-Bindungen skriptgeneriert aus HTML-Rohbytes; 53/54 Preisdatenpunkte an Live-Zeilen gebunden; 28 PDF-Preis-Übereinstimmungen)",
+    "wltp_divergence_recount": "B013-C06 (3/39 Records mit WLTP-/CO2-Divergenz gegen Live-Capture 2026-12-04: a3-sportback-at-mhev-85, a3-sportback-at-tsi-85, a3-sportback-at-mhev-160; plus 1 ungebundener Preispunkt)",
+    "price_divergence_recount": "B013-C07 (1/54 Preispunkte mit PDF-vs-Stored-Differenz: a3-sportback-at-mhev-85 Basis 35510 stored vs 35230 PDF Seite 16, Edition 17.11.2026; 28/28 gebundene PDF-Zeilen und 53/54 Web-Zeilen wertgleich)"
+  }
+}
