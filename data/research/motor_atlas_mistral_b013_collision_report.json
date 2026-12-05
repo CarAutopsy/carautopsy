@@ -1,0 +1,762 @@
+{
+ "task": "MOTOR-ATLAS-MISTRAL-B013",
+ "generated_at": "2026-12-04",
+ "dataset_file": "motor_atlas_mistral_b013_20261204.json",
+ "conflicts": [
+  {
+   "conflict_id": "B013-C01",
+   "status": "OPEN",
+   "subject": "Mildhybrid ('Benzin/Diesel (mild) Hybrid'): 48-V-BSG-/Systemleistung nicht ausgewiesen",
+   "detail": "audi.at Web-Preislisten nennen nur 'Benzin (mild) Hybrid' bzw. 'Diesel (mild) Hybrid' mit Verbrenner-Leistung; keine 48-V-kW, keine Systemleistung; hybrid_system_type=MHEV; keine Schaetzung (vgl. B011-C03/B012-C05).",
+   "records": [
+    "a3-sportback-at-mhev-85",
+    "a3-sportback-at-mhev-160",
+    "a5-avant-at-tdi-mhev-204",
+    "a5-avant-at-tdi-mhev-204-quattro",
+    "a6-avant-at-tdi-mhev-204",
+    "a6-avant-at-tdi-mhev-204-quattro",
+    "a6-avant-at-tdi-mhev-299-quattro",
+    "a6-avant-at-mhev-367-quattro",
+    "q3-at-mhev-160",
+    "q3-at-mhev-204-quattro",
+    "q3-at-mhev-272-quattro",
+    "q5-at-mhev-204",
+    "q5-at-mhev-204-quattro",
+    "q5-at-tdi-mhev-204-quattro",
+    "q5-at-tdi-mhev-299-quattro",
+    "q7-at-tdi-mhev-245",
+    "q7-at-tdi-mhev-299"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B013-C02",
+   "status": "OPEN",
+   "subject": "PHEV: Spalte 'Motorleistung' nicht als Systemleistung gelabelt",
+   "detail": "A3 Sportback e-hybrid 110/130 kW und Q3 e-hybrid 200 kW: 'Motorleistung' ohne Systemleistungs-Label; Verbrenner-/Elektro-Split und Batteriekapazitaet nicht erfasst; system_power null; keine Addition (vgl. B011-C02/B012-C04).",
+   "records": [
+    "a3-sportback-at-ehybrid-150",
+    "a3-sportback-at-ehybrid-177",
+    "q3-at-ehybrid-272"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B013-C03",
+   "status": "OPEN",
+   "subject": "BEV: Batteriekapazitaet, Ladung und UN-GTR.21-Fussnote auf den AT-Web-Preislisten nicht ausgewiesen",
+   "detail": "Q4/Q6 e-tron und e-tron GT: 'Motorleistung' als Systemleistung uebernommen; keine UN-GTR.21-Bedingungsleistung-Fussnote, keine kWh-, Chemie- oder Ladeangaben erfasst -> Batterie null (B013-BLOCK-05).",
+   "records": [
+    "q6-etron-at-bev-252",
+    "q6-etron-at-bev-306",
+    "q6-etron-at-bev-428-quattro",
+    "q4-etron-at-bev-204",
+    "q4-etron-at-bev-286",
+    "q4-etron-at-bev-299-quattro",
+    "q4-etron-at-bev-340-quattro",
+    "etron-gt-at-bev-503-quattro"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B013-C04",
+   "status": "OPEN",
+   "subject": "Dokumentedition: kein gedrucktes Stand-Datum auf den audi.at Web-Preislisten",
+   "detail": "Keine Publikations-/Stand-Angabe im HTML; nur accessed_date 2026-12-04; document_edition='Web-Preisliste ohne Stand-Datum'; observation_date=accessed date; price_date=null (B013-BLOCK-06).",
+   "records": [
+    "a3-sportback-at-mhev-85",
+    "a3-sportback-at-tsi-85",
+    "a3-sportback-at-tdi-85",
+    "a3-sportback-at-tsi-150",
+    "a3-sportback-at-mhev-160",
+    "a3-sportback-at-tdi-150",
+    "a3-sportback-at-ehybrid-150",
+    "a3-sportback-at-ehybrid-177",
+    "a3-sportback-at-s3-333",
+    "a5-avant-at-tsi-150",
+    "a5-avant-at-tsi-204",
+    "a5-avant-at-tdi-mhev-204",
+    "a5-avant-at-tsi-204-quattro",
+    "a5-avant-at-tdi-mhev-204-quattro",
+    "a6-avant-at-tsi-204",
+    "a6-avant-at-tdi-mhev-204",
+    "a6-avant-at-tdi-mhev-204-quattro",
+    "a6-avant-at-tdi-mhev-299-quattro",
+    "a6-avant-at-mhev-367-quattro",
+    "q3-at-mhev-160",
+    "q3-at-tdi-150",
+    "q3-at-mhev-204-quattro",
+    "q3-at-tdi-193-quattro",
+    "q3-at-ehybrid-272",
+    "q3-at-mhev-272-quattro",
+    "q5-at-mhev-204",
+    "q5-at-mhev-204-quattro",
+    "q5-at-tdi-mhev-204-quattro",
+    "q5-at-tdi-mhev-299-quattro",
+    "q6-etron-at-bev-252",
+    "q6-etron-at-bev-306",
+    "q6-etron-at-bev-428-quattro",
+    "q4-etron-at-bev-204",
+    "q4-etron-at-bev-286",
+    "q4-etron-at-bev-299-quattro",
+    "q4-etron-at-bev-340-quattro",
+    "q7-at-tdi-mhev-245",
+    "q7-at-tdi-mhev-299",
+    "etron-gt-at-bev-503-quattro"
+   ],
+   "resolution": null
+  },
+  {
+   "conflict_id": "B013-C05",
+   "status": "OPEN",
+   "subject": "A5 Avant Sondermodell 'Austria': ab-Preis 45.224 EUR deutlich unter Basis 54.376 EUR bei identischer WLTP-Zeile",
+   "detail": "Beide Preise wortgetreu als ab-Preise erhalten (Austria/Basis je price_point); keine Interpretation als Aktions-/Fehlerpreis; NoVA der Austria-Linie nicht erfasst.",
+   "records": [
+    "a5-avant-at-tsi-150"
+   ],
+   "resolution": null
+  }
+ ],
+ "collisions": [
+  {
+   "collision_id": "B013-COLL-01",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Gleiche MHEV-Leistungsstufen 150 kW (204 PS) und 220 kW (299 PS) Diesel(mild) in A5/A6/Q5/Q7: Bezeichnungs-Aehnlichkeit innerhalb Audi; keine Identitaetsverknuepfung, keine Wertuebertragung zwischen den Modellen.",
+   "records": [
+    "a5-avant-at-tdi-mhev-204",
+    "a5-avant-at-tdi-mhev-204-quattro",
+    "a6-avant-at-tdi-mhev-204",
+    "a6-avant-at-tdi-mhev-204-quattro",
+    "a6-avant-at-tdi-mhev-299-quattro",
+    "q5-at-tdi-mhev-204-quattro",
+    "q5-at-tdi-mhev-299-quattro",
+    "q7-at-tdi-mhev-299"
+   ],
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B013-COLL-02",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "Q6 e-tron 225/315 kW und Q4 e-tron 150/210/220/250 kW: BEV-Leiter passt in BEV-Leitern der B010/B011/B012-Records (z. B. 150/204-PS- und 250/340-PS-Stufen): technische Aehnlichkeit ueber Marken hinweg; keine Identitaetsverknuepfung, keine Wertuebertragung.",
+   "records": [
+    "q6-etron-at-bev-306",
+    "q6-etron-at-bev-428-quattro",
+    "q4-etron-at-bev-204",
+    "q4-etron-at-bev-340-quattro"
+   ],
+   "catalog_reference": "data/research/motor_atlas_mistral_b012_collision_report.json#collisions (B012-COLL-04)",
+   "candidate_identity_link": false
+  },
+  {
+   "collision_id": "B013-COLL-03",
+   "type": "TECHNICAL_SIMILARITY_UNVERIFIED",
+   "detail": "A3 Sportback 85/110 kW Benzin/MHEV-Stufen entsprechen den Leistungslayern der B011 Fabia/Scala-Records (VW-Group-Kontext): technische Aehnlichkeit ueber Marken hinweg; keine Identitaetsverknuepfung, keine Wertuebertragung.",
+   "records": [
+    "a3-sportback-at-tsi-85",
+    "a3-sportback-at-tsi-150",
+    "a3-sportback-at-mhev-85",
+    "a3-sportback-at-mhev-160"
+   ],
+   "catalog_reference": "data/research/motor_atlas_mistral_b011_collision_report.json#collisions (B011-COLL-03)",
+   "candidate_identity_link": false
+  }
+ ],
+ "blockers": [
+  {
+   "blocker_id": "B013-BLOCK-01",
+   "severity": "medium",
+   "category": "source_not_captured",
+   "description": "A1, A7, A8 und Q2 nicht im audi.at-Infomaterial-PDF-Index enthalten; keine Web-Preislisten erfasst -> Familien nicht vertreten."
+  },
+  {
+   "blocker_id": "B013-BLOCK-02",
+   "severity": "medium",
+   "category": "source_not_captured",
+   "description": "DE-Quellen (audi.de) in diesem Durchlauf nicht erfasst (AT-First-Schritt); keine DE-Records."
+  },
+  {
+   "blocker_id": "B013-BLOCK-03",
+   "severity": "high",
+   "category": "licence_gate",
+   "description": "Alle 9 Quellen (Audi AG / Audi Oesterreich, Porsche Inter Auto GmbH & Co KG-Kontext): Rechte nicht ausgewiesen, Weiterverbreitung nicht belegt, keine A11-Enum-Passung -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden."
+  },
+  {
+   "blocker_id": "B013-BLOCK-04",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "Keine Massen, keine CO2-Klassen, keine vmax/Beschleunigung, keine Hubraeume/Motorkennungen auf den audi.at Web-Preislisten -> null + missing_fields."
+  },
+  {
+   "blocker_id": "B013-BLOCK-05",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "Keine Batterie-kWh (Brutto/Nutz), Chemie- oder Ladeangaben fuer BEV/PHEV auf den Web-Preislisten -> null (B013-C03)."
+  },
+  {
+   "blocker_id": "B013-BLOCK-06",
+   "severity": "medium",
+   "category": "evidence_gap",
+   "description": "PDF-URLs im Index nicht textextrahierbar; Web-Preislisten ohne gedrucktes Stand-Datum verwendet; Seiten-/Spaltenbindung UNKNOWN (B013-C04)."
+  },
+  {
+   "blocker_id": "B013-BLOCK-07",
+   "severity": "low",
+   "category": "source_access_blocked",
+   "description": "audi.at-Slugs /q5/q5/preisliste, /q7/q7/preisliste und nicht-e-tron-Alternativen blockiert; nur alternativ-Slugs erfasst (q5-suv, q7-suv)."
+  },
+  {
+   "blocker_id": "B013-BLOCK-08",
+   "severity": "low",
+   "category": "scope",
+   "description": "A6 Avant e-hybrid/allroad/S/RS, Q3 Sportback, Q5 Sportback, Q8, weitere Trimgruppen und A3 Limousine nicht erfasst (eigene Preislisten, ausserhalb dieses Durchlaufs)."
+  }
+ ],
+ "source_register": [
+  {
+   "source_id": "A3SB",
+   "publisher": "Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext)",
+   "title": "Audi A3 Sportback Preisliste (audi.at Web-Preisliste)",
+   "url": "https://www.audi.at/a3/a3-sportback/preisliste",
+   "document_type": "official_manufacturer_web_price_list",
+   "document_edition": "Web-Preisliste ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B013-BLOCK-03)."
+  },
+  {
+   "source_id": "A5AV",
+   "publisher": "Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext)",
+   "title": "Audi A5 Avant Preisliste (audi.at Web-Preisliste)",
+   "url": "https://www.audi.at/a5/a5-avant/preisliste",
+   "document_type": "official_manufacturer_web_price_list",
+   "document_edition": "Web-Preisliste ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B013-BLOCK-03)."
+  },
+  {
+   "source_id": "A6AV",
+   "publisher": "Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext)",
+   "title": "Audi A6 Avant Preisliste (audi.at Web-Preisliste)",
+   "url": "https://www.audi.at/a6/a6-avant/preisliste",
+   "document_type": "official_manufacturer_web_price_list",
+   "document_edition": "Web-Preisliste ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B013-BLOCK-03)."
+  },
+  {
+   "source_id": "ETGT",
+   "publisher": "Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext)",
+   "title": "Audi e-tron GT quattro Preisliste (audi.at Web-Preisliste)",
+   "url": "https://www.audi.at/e-tron-gt/e-tron-gt-quattro/preisliste",
+   "document_type": "official_manufacturer_web_price_list",
+   "document_edition": "Web-Preisliste ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B013-BLOCK-03)."
+  },
+  {
+   "source_id": "Q3",
+   "publisher": "Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext)",
+   "title": "Audi Q3 SUV Preisliste (audi.at Web-Preisliste)",
+   "url": "https://www.audi.at/q3/q3/preisliste",
+   "document_type": "official_manufacturer_web_price_list",
+   "document_edition": "Web-Preisliste ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B013-BLOCK-03)."
+  },
+  {
+   "source_id": "Q4E",
+   "publisher": "Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext)",
+   "title": "Audi Q4 SUV e-tron Preisliste (audi.at Web-Preisliste)",
+   "url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+   "document_type": "official_manufacturer_web_price_list",
+   "document_edition": "Web-Preisliste ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B013-BLOCK-03)."
+  },
+  {
+   "source_id": "Q5",
+   "publisher": "Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext)",
+   "title": "Audi Q5 SUV Preisliste (audi.at Web-Preisliste)",
+   "url": "https://www.audi.at/q5/q5-suv/preisliste",
+   "document_type": "official_manufacturer_web_price_list",
+   "document_edition": "Web-Preisliste ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B013-BLOCK-03)."
+  },
+  {
+   "source_id": "Q6E",
+   "publisher": "Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext)",
+   "title": "Audi Q6 SUV e-tron Preisliste (audi.at Web-Preisliste)",
+   "url": "https://www.audi.at/q6-e-tron/q6-suv-e-tron/preisliste",
+   "document_type": "official_manufacturer_web_price_list",
+   "document_edition": "Web-Preisliste ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B013-BLOCK-03)."
+  },
+  {
+   "source_id": "Q7",
+   "publisher": "Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext)",
+   "title": "Audi Q7 SUV Preisliste (audi.at Web-Preisliste)",
+   "url": "https://www.audi.at/q7/q7-suv/preisliste",
+   "document_type": "official_manufacturer_web_price_list",
+   "document_edition": "Web-Preisliste ohne Stand-Datum (accessed 2026-12-04)",
+   "publication_date": null,
+   "accessed_date": "2026-12-04",
+   "market": "AT",
+   "language": "de-AT",
+   "license_terms": "Copyright Audi AG / Audi Oesterreich (Porsche Inter Auto GmbH & Co KG, Importeur-Kontext). Keine Open-Data-/CC-Lizenz; Weiterverbreitung nicht belegt; research-only.",
+   "commercial_reuse_allowed": false,
+   "redistribution_restrictions": "Keine Weiterverbreitung der Preis-/Technikdaten ausserhalb research-only; kein Open-Content.",
+   "rights_uncertainty": "Keine explizite Forschungs-/Zitierausnahme dokumentiert -> A11-Lizenzgate BLOCKED_FOR_CATALOGUE (B013-BLOCK-03)."
+  }
+ ],
+ "missing_field_summary": {
+  "by_frequency": {
+   "mass_measurements.*": "39/39 ohne Massen (audi.at Web-Preislisten enthalten keine Massenangaben, B013-BLOCK-04)",
+   "powertrain.battery_gross_kwh/battery_usable_kwh": "BEV 8/8 und PHEV 3/3 nicht ausgewiesen (B013-BLOCK-05); ICE/MHEV nicht anwendbar bzw. 48-V-kWh nicht ausgewiesen",
+   "powertrain.charging": "BEV/PHEV 11/11 nicht ausgewiesen",
+   "powertrain.electric_motor.power_30min_kW": "39/39 (nicht ausgewiesen)",
+   "identity.model_year/generation/order_code/seats": "39/39 (nicht ausgewiesen; kein Stand-Datum -> kein Modelljahr)",
+   "identity.trim": "39/39 (Ausstattungslinien als price_points, trim=null)",
+   "powertrain.displacement_cm3": "31/31 ICE/MHEV/PHEV ohne Hubraum (keine Motorkennungen auf den Seiten)"
+  },
+  "policy": "Unbekannte Werte null; keine Uebertragung zwischen Modellen/Marken; Listenstatus nicht als Produktionsstatus; je-Linien-Abweichungen wortgetreu in wltp_note."
+ },
+ "readiness": {
+  "records_total": 39,
+  "unique_record_ids": 39,
+  "unique_duplicate_keys": 39,
+  "market_distribution": {
+   "AT": 39
+  },
+  "vehicle_class_distribution": {
+   "passenger": 39
+  },
+  "model_distribution": {
+   "A3 Sportback": 9,
+   "A5 Avant": 5,
+   "A6 Avant": 5,
+   "Q3": 6,
+   "Q5": 4,
+   "Q6 e-tron": 3,
+   "Q4 e-tron": 4,
+   "Q7": 2,
+   "e-tron GT": 1
+  },
+  "conflict_reference_integrity": "PASS (skriptgeprueft: alle Konflikt-/Kollisionsreferenzen loesen zu definierten IDs und existierenden Records auf)",
+  "intake_size_gates": "Eingehalten (siehe validation_results im A11-Mapping)",
+  "model_year_evidence": "Alle model_year=null; kein gedrucktes Stand-Datum -> keine Modelljahr- oder Editions-Mischung",
+  "system_power_evidence": "Systemleistung nur bei BEV = dokumentierte Motorleistung (ohne UN-GTR.21-Fussnote, B013-C03); PHEV/MHEV system_power=null (B013-C01/C02); keine Addition",
+  "price_semantics": "Ausschliesslich ab-Preise (is_starting_price=true, is_exact_price=false, precision=starting_price_web); NoVA-Spalten wortgetreu; keine Exaktpreise verfuegbar",
+  "gaps": [
+   "A1, A7, A8 und Q2 nicht im audi.at-Infomaterial-PDF-Index enthalten; keine Web-Preislisten erfasst -> Familien nicht vertreten.",
+   "DE-Quellen (audi.de) in diesem Durchlauf nicht erfasst (AT-First-Schritt); keine DE-Records.",
+   "Alle 9 Quellen (Audi AG / Audi Oesterreich, Porsche Inter Auto GmbH & Co KG-Kontext): Rechte nicht ausgewiesen, Weiterverbreitung nicht belegt, keine A11-Enum-Passung -> BLOCKED_FOR_CATALOGUE; keine Lizenz erfunden.",
+   "Keine Massen, keine CO2-Klassen, keine vmax/Beschleunigung, keine Hubraeume/Motorkennungen auf den audi.at Web-Preislisten -> null + missing_fields.",
+   "Keine Batterie-kWh (Brutto/Nutz), Chemie- oder Ladeangaben fuer BEV/PHEV auf den Web-Preislisten -> null (B013-C03).",
+   "PDF-URLs im Index nicht textextrahierbar; Web-Preislisten ohne gedrucktes Stand-Datum verwendet; Seiten-/Spaltenbindung UNKNOWN (B013-C04).",
+   "audi.at-Slugs /q5/q5/preisliste, /q7/q7/preisliste und nicht-e-tron-Alternativen blockiert; nur alternativ-Slugs erfasst (q5-suv, q7-suv).",
+   "A6 Avant e-hybrid/allroad/S/RS, Q3 Sportback, Q5 Sportback, Q8, weitere Trimgruppen und A3 Limousine nicht erfasst (eigene Preislisten, ausserhalb dieses Durchlaufs)."
+  ]
+ },
+ "records_index": [
+  {
+   "record_id": "a3-sportback-at-mhev-85",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A3 Sportback",
+   "powertrain_name": "Benzin (mild) Hybrid 85 kW (116 PS) Automatik",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a3-sportback-at-tsi-85",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A3 Sportback",
+   "powertrain_name": "Benzin 85 kW (116 PS) Schaltgetriebe",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a3-sportback-at-tdi-85",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A3 Sportback",
+   "powertrain_name": "Diesel 85 kW (116 PS) Schaltgetriebe",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a3-sportback-at-tsi-150",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A3 Sportback",
+   "powertrain_name": "Benzin 110 kW (150 PS) Schaltgetriebe",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a3-sportback-at-mhev-160",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A3 Sportback",
+   "powertrain_name": "Benzin (mild) Hybrid 118 kW (160 PS) Automatik",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a3-sportback-at-tdi-150",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A3 Sportback",
+   "powertrain_name": "Diesel 110 kW (150 PS) Automatik",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a3-sportback-at-ehybrid-150",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A3 Sportback",
+   "powertrain_name": "Plug-In-Hybrid Benzin 110 kW (150 PS) Automatik",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a3-sportback-at-ehybrid-177",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A3 Sportback",
+   "powertrain_name": "Plug-In-Hybrid Benzin 130 kW (177 PS) Automatik",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a3-sportback-at-s3-333",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A3 Sportback",
+   "powertrain_name": "Benzin 245 kW (333 PS) Automatik quattro",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a5-avant-at-tsi-150",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A5 Avant",
+   "powertrain_name": "Benzin 110 kW (150 PS) Automatik",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a5-avant-at-tsi-204",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A5 Avant",
+   "powertrain_name": "Benzin 150 kW (204 PS) Automatik",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a5-avant-at-tdi-mhev-204",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A5 Avant",
+   "powertrain_name": "Diesel (mild) Hybrid 150 kW (204 PS) Automatik",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a5-avant-at-tsi-204-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A5 Avant",
+   "powertrain_name": "Benzin 150 kW (204 PS) Automatik quattro",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a5-avant-at-tdi-mhev-204-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A5 Avant",
+   "powertrain_name": "Diesel (mild) Hybrid 150 kW (204 PS) Automatik quattro",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a6-avant-at-tsi-204",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A6 Avant",
+   "powertrain_name": "Benzin 150 kW (204 PS) Automatik",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a6-avant-at-tdi-mhev-204",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A6 Avant",
+   "powertrain_name": "Diesel (mild) Hybrid 150 kW (204 PS) Automatik",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a6-avant-at-tdi-mhev-204-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A6 Avant",
+   "powertrain_name": "Diesel (mild) Hybrid 150 kW (204 PS) Automatik quattro",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a6-avant-at-tdi-mhev-299-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A6 Avant",
+   "powertrain_name": "Diesel (mild) Hybrid 220 kW (299 PS) Automatik quattro",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "a6-avant-at-mhev-367-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "A6 Avant",
+   "powertrain_name": "Benzin (mild) Hybrid 270 kW (367 PS) Automatik quattro",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q3-at-mhev-160",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q3",
+   "powertrain_name": "Benzin (mild) Hybrid 118 kW (160 PS) Automatik",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q3-at-tdi-150",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q3",
+   "powertrain_name": "Diesel 110 kW (150 PS) Automatik",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q3-at-mhev-204-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q3",
+   "powertrain_name": "Benzin (mild) Hybrid 150 kW (204 PS) Automatik quattro",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q3-at-tdi-193-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q3",
+   "powertrain_name": "Diesel 142 kW (193 PS) Automatik quattro",
+   "hybrid_system_type": "ICE",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q3-at-ehybrid-272",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q3",
+   "powertrain_name": "Plug-In-Hybrid Benzin 200 kW (272 PS) Automatik",
+   "hybrid_system_type": "PHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q3-at-mhev-272-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q3",
+   "powertrain_name": "Benzin (mild) Hybrid 200 kW (272 PS) Automatik quattro",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q5-at-mhev-204",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q5",
+   "powertrain_name": "Benzin (mild) Hybrid 150 kW (204 PS) Automatik",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q5-at-mhev-204-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q5",
+   "powertrain_name": "Benzin (mild) Hybrid 150 kW (204 PS) Automatik quattro",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q5-at-tdi-mhev-204-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q5",
+   "powertrain_name": "Diesel (mild) Hybrid 150 kW (204 PS) Automatik quattro",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q5-at-tdi-mhev-299-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q5",
+   "powertrain_name": "Diesel (mild) Hybrid 220 kW (299 PS) Automatik quattro",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q6-etron-at-bev-252",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q6 e-tron",
+   "powertrain_name": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 185
+  },
+  {
+   "record_id": "q6-etron-at-bev-306",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q6 e-tron",
+   "powertrain_name": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 225
+  },
+  {
+   "record_id": "q6-etron-at-bev-428-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q6 e-tron",
+   "powertrain_name": "Elektro 315 kW (428 PS) Automatik quattro",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 315
+  },
+  {
+   "record_id": "q4-etron-at-bev-204",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q4 e-tron",
+   "powertrain_name": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 150
+  },
+  {
+   "record_id": "q4-etron-at-bev-286",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q4 e-tron",
+   "powertrain_name": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 210
+  },
+  {
+   "record_id": "q4-etron-at-bev-299-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q4 e-tron",
+   "powertrain_name": "Elektro 220 kW (299 PS) Automatik quattro",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 220
+  },
+  {
+   "record_id": "q4-etron-at-bev-340-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q4 e-tron",
+   "powertrain_name": "Elektro 250 kW (340 PS) Automatik quattro",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 250
+  },
+  {
+   "record_id": "q7-at-tdi-mhev-245",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q7",
+   "powertrain_name": "Diesel (mild) Hybrid 180 kW (245 PS) Automatik quattro",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "q7-at-tdi-mhev-299",
+   "market": "AT",
+   "make": "Audi",
+   "model": "Q7",
+   "powertrain_name": "Diesel (mild) Hybrid 220 kW (299 PS) Automatik quattro",
+   "hybrid_system_type": "MHEV",
+   "system_power_kW": null
+  },
+  {
+   "record_id": "etron-gt-at-bev-503-quattro",
+   "market": "AT",
+   "make": "Audi",
+   "model": "e-tron GT",
+   "powertrain_name": "Elektro 370 kW (503 PS) Automatik quattro",
+   "hybrid_system_type": "BEV",
+   "system_power_kW": 370
+  }
+ ]
+}

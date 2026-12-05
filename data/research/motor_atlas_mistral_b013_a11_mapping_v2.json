@@ -1,0 +1,91 @@
+{
+  "task": "MOTOR-ATLAS-MISTRAL-B013",
+  "mapping_version": "2.0.0 (supersedes 1.0.0)",
+  "generated_at": "2026-12-04",
+  "source_dataset": {
+    "file": "motor_atlas_mistral_b013_20261204.json",
+    "records": 39
+  },
+  "target_schema": "automotive_research_intake (A11)",
+  "intake_gates_observed": {
+    "MAX_INPUT_BYTES": 262144,
+    "MAX_RECORDS": 100,
+    "MAX_TEXT_LENGTH": 256,
+    "note": "Grenzen unveraendert; Datensatz als nicht-RECORD_SCHEMA-validierte Rohforschungsdatei abgelegt."
+  },
+  "licence_gate": {
+    "status": "BLOCKED_FOR_CATALOGUE",
+    "reason": "audi.at Web-Preislisten (Audi AG / Audi Oesterreich, Porsche Inter Auto GmbH & Co KG-Kontext) urheberrechtlich geschuetzt, keine A11-Enum-Passung; keine Lizenz erfunden (B013-BLOCK-03)."
+  },
+  "field_mapping": {
+    "verification_note_full": "VNOTE pro Record; Status UNVERIFIED / RESEARCH_ONLY.",
+    "granularity": "Ein Record je Markt/Modell/Antrieb; Ausstattungslinien als pricing.price_points[]; identity.trim=null; model_year=null (kein Stand-Datum).",
+    "identity": "identity.make='Audi' (ASCII); market='AT' (Oesterreich); vehicle_class=passenger; seats=null.",
+    "powertrain": "powertrain_name wortgetreu aus Treibstoff+kW(PS)+Getriebeart(+Antriebsart). hybrid_system_type: 'Benzin/Diesel (mild) Hybrid'->MHEV (B013-C01), 'Plug-In-Hyb. Benzin'->PHEV (B013-C02), Elektro->BEV, Benzin/Diesel->ICE. Systemleistung nur bei BEV = dokumentierte Motorleistung; sonst null; keine Addition. 'quattro'->'Allrad (quattro)'; Heckantrieb/Frontantrieb wortgetreu.",
+    "mass_measurements": "Keine Massen auf den Web-Preislisten -> alle Massenfelder null, fp_section UNKNOWN (B013-BLOCK-04); keine Definitionen erfunden.",
+    "wltp": "Verbrauch/CO2/Reichweite als dokumentierte Bereiche (deutsche Dezimalnotation); je-Linien-Abweichungen wortgetreu in wltp_note; PHEV-Verbrauch ohne 'gewichtet'-Label erfasst und nicht interpretiert; BEV-Verbrauch im kWh-Bereich.",
+    "pricing": "Ausschliesslich 'Preis ab EUR' -> is_starting_price=true, is_exact_price=false, precision=starting_price_web; NoVA-Spalte wortgetreu je Linie in price_note; price_date=null, observation_date=accessed 2026-12-04; Q4 e-tron BEV-Bonus als promotional mit binding UNKNOWN.",
+    "production_status": "listing_status (AT-Angebot, accessed-Datum) getrennt von verified_production_status=null; kein Rückschluss von Verfügbarkeit auf Produktion.",
+    "duplicate_check": "dup_key 'AT|Audi|<model>||<powertrain_name>'."
+  },
+  "conflicts_mapping": {
+    "OPEN_conflicts": [
+      "B013-C01",
+      "B013-C02",
+      "B013-C03",
+      "B013-C04",
+      "B013-C05",
+      "B013-C06",
+      "B013-C07"
+    ],
+    "collisions": [
+      "B013-COLL-01",
+      "B013-COLL-02",
+      "B013-COLL-03"
+    ],
+    "blockers": [
+      "B013-BLOCK-01",
+      "B013-BLOCK-02",
+      "B013-BLOCK-03",
+      "B013-BLOCK-04",
+      "B013-BLOCK-05",
+      "B013-BLOCK-07",
+      "B013-BLOCK-08",
+      "B013-BLOCK-09"
+    ],
+    "integrity": "PASS (Referenzen beidseitig skriptgeprueft); B013-BLOCK-09 neu per B013-CORR-01; COLL-02/-03-Referenz-Records inline per B013-CORR-02; B013-BLOCK-06 entfernt (behoben per B013-CORR-03); B013-C07 (PDF-vs-Stored-Edition-Offset-Preiskonflikt, 24 Preispunkte in 20 Records, erweitert per B013-CORR-04) in OPEN_conflicts"
+  },
+  "validation_results": {
+    "self_checks": "PASS (39 Records; unique IDs/dup_keys; Konflikt-/Kollisionsreferenzen; Status/vehicle_class/Market/Make; Source-Subset; Preis-Semantik AT; BEV-Systemleistung ohne Batterie-Fabrikat konsistent null; keine Addition bei MHEV/PHEV)",
+    "unit_tests": "python3 -m unittest tests.test_automotive_research_intake (Ergebnis im Receipt)",
+    "dataset_bytes_below_intake_limit": null,
+    "evidence_retention": {
+      "retention_status": "FULL_SNAPSHOT_AND_RECORD_EXCERPTS_RETAINED_20261204 (B013-CORR-03; initial: URL_METADATA_ONLY, B013-CORR-01)",
+      "supporting_excerpt": "39/39 Records mit verbatim Web-Zeilen-Exzerpten im Evidence-Artefakt motor_atlas_mistral_b013_source_captures_20261204.json gebunden; 53/54 Preisdatenpunkte an Live-Zeilen gebunden; 3 A3-Sportback-Records mit WLTP-/CO2-Divergenz (B013-C06)",
+      "snapshot_hashes": "9 HTML-SHA-256 + 9 PDF-SHA-256 (Edition 17.11.2026) im Evidence-Artefakt",
+      "note": "Verwendung der 3 divergenten WLTP-Wertpaare und des ungebundenen Basis-Preispunkts erst nach Aufloesung von B013-C06 (B013-BLOCK-09); alle uebrigen Werte sind per-Record reproduzierbar."
+    },
+    "cross_batch_references": {
+      "status": "REFERENCED_RECORDS_INLINED (B013-CORR-02)",
+      "note": "B011-/B012-Reports liegen nicht in diesem HEAD; die 17 referenzierten Records sind mit Markt-/Spezifik-Schluesseln im Addendum inline (12 B011-BEV + 4 B011-TSI + 1 B012-Tavascan)."
+    }
+  },
+  "downstream_blockers": [
+    "A11-Lizenzgate: BLOCKED_FOR_CATALOGUE (B013-BLOCK-03)",
+    "Rohforschungsdatei ist kein RECORD_SCHEMA-Input; keine Aufnahme in Produktion",
+    "A1/A7/A8/Q2 und DE-Quellen nicht erfasst (B013-BLOCK-01/02)",
+    "Massen/Batterien/Ladung/Hubraum/CO2-Klassen auf Web-Preislisten nicht vorhanden (B013-BLOCK-04/05)",
+    "B013-BLOCK-09: Usage-Gate fuer die 3 divergenten A3-Sportback-WLTP-/CO2-Wertpaare und den ungebundenen Basis-Preispunkt (a3-sportback-at-mhev-85) bis Aufloesung von B013-C06; die 24 PDF-vs-Stored-Edition-Offset-Preispunkte (B013-C07, erweitert per B013-CORR-04) bleiben als Preisdivergenz deklariert und ebenso gesperrt, bis der Maintainer die Edition-Offset-Lesart akzeptiert oder die Differenz geklaert ist"
+  ],
+  "correction_addendum": {
+    "file": "data/research/motor_atlas_mistral_b013_review_corrections_20261204.json",
+    "addendum_version": "1.2.0",
+    "corrections": [
+      "B013-CORR-01",
+      "B013-CORR-02",
+      "B013-CORR-03",
+      "B013-CORR-04"
+    ],
+    "note": "Overlay-Addendum zum gpt-6-luna-Verdict (PR #258, CHANGES_REQUESTED at 8ef0e58). Roheartefakte unveraendert; Overlay ist massgeblich. Pointer und Korrekturliste auf Addendum 1.1.0 (inkl. B013-CORR-03) aktualisiert (2026-12-05); auf 1.2.0 (inkl. B013-CORR-04: pdf_lines-Retention, B013-C07 als Edition-Offset-Konflikt mit 24 Preispunkten) erweitert (2026-12-05)."
+  }
+}
