@@ -54,7 +54,7 @@ motorbezogene_versicherungssteuer:
 sources:
   - id: at-bmf-nova-2025-first-half
     name: "BMF - NoVA passenger-car tariff for January to June 2025"
-    url: "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_von_1_juli_2021_bis_30_juni_2025.html"
+    url: "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_von_1_juli_2021_bis_30_Juni_2025.html"
     retrieved: "2026-12-05"
     licence: "Public / Statutory"
   - id: at-bmf-nova
