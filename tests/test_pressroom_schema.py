@@ -310,6 +310,33 @@ class LabelTests(unittest.TestCase):
             finalize(report)
 
 
+class ReviewFollowUpTests(unittest.TestCase):
+    def test_unsupported_schema_combinations_fail_closed(self):
+        for node in ({"$ref": "#/$defs/x", "minimum": 0}, {"anyOf": [{}], "type": "string"},
+                     {"type": "object", "additionalProperties": {"type": "string"}}):
+            self.assertTrue(V.schema_errors({}, {**node, "$defs": {"x": {}}} if "$ref" in node else node))
+
+    def test_float_bounds_checked(self):
+        self.assertTrue(V.schema_errors(-0.5, {"type": "number", "minimum": 0}))
+
+    def test_assumed_input_caps_source_benchmark(self):
+        report = base(mode="SOURCE_BENCHMARK", benchmark=BENCH)
+        report["inputs"] = [_input("annual_km", 15000, cls="USER_ASSUMPTION", origin="user")]
+        with self.assertRaises(ReportRejected) as ctx:
+            finalize(report)
+        self.assertTrue(any("cap the report" in e for e in ctx.exception.errors))
+
+    def test_duplicate_names_rejected(self):
+        report = base()
+        report["inputs"].append(_input("annual_km", 15000))
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+        report = base()
+        report["vehicles"].append(copy.deepcopy(report["vehicles"][0]))
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+
+
 class CliTests(unittest.TestCase):
     def test_cli_ok_and_fail(self):
         with tempfile.TemporaryDirectory() as tmp:

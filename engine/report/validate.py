@@ -58,10 +58,14 @@ IGNITION_MODE = {
     BLOCKED: None,  # #282 expresses this as verdict BLOCKED, not a mode
 }
 
-# Provenance classes that cap a report at CONDITIONAL_SCENARIO or weaker.
+# Provenance classes that rule out VERIFIED_ANALYSIS.
 NON_VERIFIABLE_CLASSES = frozenset({
     "MARKET_ESTIMATE", "USER_ASSUMPTION", "UNSOURCED_DEFAULT", "RESEARCH_UNVERIFIED",
     "SCENARIO", "LOCAL_ONLY", "SYNTHETIC", "SOURCE_PUBLISHED",
+})
+# Classes that cap a report at CONDITIONAL_SCENARIO or weaker (#286 section 3).
+CONDITIONAL_CAP_CLASSES = frozenset({
+    "USER_ASSUMPTION", "UNSOURCED_DEFAULT", "RESEARCH_UNVERIFIED", "SCENARIO", "LOCAL_ONLY",
 })
 # Evidence states that block a required input outright (#280 manifest).
 BLOCKING_EVIDENCE = frozenset({"RETRACTED", "HELD", "QUARANTINED"})
@@ -114,6 +118,15 @@ def _check(value: Any, node: dict[str, Any], root: dict[str, Any], path: str, er
     if unknown:
         errors.append(f"{path}: schema uses unsupported keywords {sorted(unknown)}")
         return
+    if "$ref" in node and len(node) > 1:
+        errors.append(f"{path}: $ref with sibling keywords is unsupported")
+        return
+    if "anyOf" in node and len(node) > 1:
+        errors.append(f"{path}: anyOf with sibling keywords is unsupported")
+        return
+    if "additionalProperties" in node and node["additionalProperties"] is not False:
+        errors.append(f"{path}: only additionalProperties: false is supported")
+        return
     if "$ref" in node:
         ref = node["$ref"]
         if not ref.startswith("#/$defs/"):
@@ -143,7 +156,7 @@ def _check(value: Any, node: dict[str, Any], root: dict[str, Any], path: str, er
             errors.append(f"{path}: longer than {node['maxLength']}")
         if "pattern" in node and not re.search(node["pattern"], value):
             errors.append(f"{path}: does not match {node['pattern']}")
-    if isinstance(value, int) and not isinstance(value, bool):
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
         if "minimum" in node and value < node["minimum"]:
             errors.append(f"{path}: below {node['minimum']}")
         if "maximum" in node and value > node["maximum"]:
@@ -262,6 +275,18 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
         errors.append(f"label {ILLUSTRATIVE_LABEL!r} is required unless the report is verified")
     if mode == "SYNTHETIC_SCENARIO" and not {"SYNTHETIC", "NOT_FOR_PUBLICATION"} <= set(labels):
         errors.append("synthetic reports must carry SYNTHETIC and NOT_FOR_PUBLICATION")
+
+    # Research-only, scenario, local-only or assumed inputs cap the mode (P06).
+    capped = sorted({str(i.get("name")) for i in inputs if i.get("provenance_class") in CONDITIONAL_CAP_CLASSES})
+    if capped and MODE_RANK.get(mode, 99) < MODE_RANK["CONDITIONAL_SCENARIO"]:
+        errors.append(f"inputs {capped} cap the report at CONDITIONAL_SCENARIO")
+
+    names = [i.get("name") for i in inputs]
+    if len(names) != len(set(names)):
+        errors.append("duplicate input names")
+    ids = [v.get("vehicle_id") for v in vehicles]
+    if len(ids) != len(set(ids)):
+        errors.append("duplicate vehicle_id values")
 
     # Missing inputs are listed, never defaulted (P04); a missing or retracted
     # required input blocks the report (P07).
