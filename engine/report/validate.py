@@ -668,7 +668,41 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
         is_benchmark = vehicle.get("mode") == "SOURCE_BENCHMARK"
         if is_benchmark != (vehicle.get("benchmark") is not None):
             errors.append(f"{where}: benchmark block is required for, and only for, SOURCE_BENCHMARK")
+        errors += _series_errors(vehicle, report, where)
+    errors += _comparison_errors(report)
     return errors
+
+
+def _series_errors(vehicle: dict[str, Any], report: dict[str, Any], where: str) -> list[str]:
+    """Chart series (PRESSROOM-E) must agree with the vehicle totals exactly."""
+    series = vehicle.get("series")
+    if series is None:
+        return []
+    rows = series.get("monthly") or []
+    months = (report.get("horizon") or {}).get("months")
+    if [r.get("month") for r in rows] != list(range(0, (months or 0) + 1)):
+        return [f"{where}: series must cover every month from 0 to the horizon"]
+    running = 0
+    for row in rows:
+        running += row.get("cash_flow_cents")
+        if row.get("cumulative_cents") != running:
+            return [f"{where}: series cumulative_cents is not the running sum at month {row.get('month')}"]
+    operating = sum(c.get("amount_cents") for c in vehicle.get("components") or []
+                    if c.get("name") == "operating")
+    if running + operating != (vehicle.get("totals") or {}).get("cash_flow_cents"):
+        return [f"{where}: series does not sum to totals.cash_flow_cents"]
+    return []
+
+
+def _comparison_errors(report: dict[str, Any]) -> list[str]:
+    if "comparisons" not in report:
+        return []
+    if report.get("mode") == BLOCKED:
+        return ["BLOCKED reports must not carry comparisons"]
+    from .series import comparisons as expected_comparisons  # local: series has no engine imports
+    if report["comparisons"] != expected_comparisons(report.get("vehicles") or []):
+        return ["comparisons do not match the vehicle series"]
+    return []
 
 
 def validate_report(report: Any, root: Path = ROOT) -> list[str]:

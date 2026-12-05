@@ -82,6 +82,24 @@
     "labels": {
       "type": "array", "minItems": 0,
       "items": {"enum": ["ILLUSTRATIVE — NOT A BINDING QUOTATION", "SYNTHETIC", "NOT_FOR_PUBLICATION"]}
+    },
+    "comparisons": {
+      "description": "Optional (PRESSROOM-E). Break-even months between vehicles' cumulative cash flows, filled by engine/report/series.py and re-checked by the validator. Absent in BLOCKED reports.",
+      "type": "object", "additionalProperties": false, "required": ["break_even"],
+      "properties": {
+        "break_even": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["baseline_vehicle_id", "vehicle_id", "month"],
+            "properties": {
+              "baseline_vehicle_id": {"type": "string", "minLength": 1},
+              "vehicle_id": {"type": "string", "minLength": 1},
+              "month": {"type": ["integer", "null"], "minimum": 0}
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -245,6 +263,24 @@
               }
             }
           ]
+        },
+        "series": {
+          "description": "Optional (PRESSROOM-E). Dense monthly cash flow from month 0 to the horizon, copied from engine/finance flows; cumulative is the running sum. Checked against totals by the validator.",
+          "type": "object", "additionalProperties": false, "required": ["monthly"],
+          "properties": {
+            "monthly": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["month", "cash_flow_cents", "cumulative_cents"],
+                "properties": {
+                  "month": {"type": "integer", "minimum": 0},
+                  "cash_flow_cents": {"$ref": "#/$defs/cents"},
+                  "cumulative_cents": {"$ref": "#/$defs/cents"}
+                }
+              }
+            }
+          }
         }
       }
     }
