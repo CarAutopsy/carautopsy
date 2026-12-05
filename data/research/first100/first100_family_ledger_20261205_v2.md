@@ -24,6 +24,29 @@ All 10 PUBLIC_ONLY payloads were fetched at their pinned commits and SHA-256 ver
 | families_with_europe_fy2025_sales_rank_s017 | 12 |
 | non_roster_n1_observations (Maxus N1, registered separately) | 7 |
 
+## Supersede pointer (informational only)
+
+The `supersedes` block in the v2 JSON is informational provenance. No code, index or registry in this repository reads it, and nothing resolves "the current ledger" automatically. Resolution rule for human and tool readers: among `first100_family_ledger_20261205*.json`, the file with the highest `_vN` suffix is the current one (no suffix = v1); earlier files are retained unchanged for audit.
+
+## Hash verification
+
+`tests/test_first100_ledger_hashes.py` recomputes the SHA-256 over LF-normalized bytes and asserts the declared values: the superseded v1 ledger JSON (`de6d9d4a...`, declared in the v2 JSON `supersedes` block and above), this v2 ledger JSON (`7728b8db...`, declared above), and `trial_input_candidates_20261205.json` (LF SHA-256 `c66102f11a038e3ea3967043ea2371ac95cebdc8e5bc52f94c145a6af828ab4c`; the earlier `ac612ca4...` in the PR body predates the review fixes). Nexus `payload_sha256` values are NOT re-verified by that test: the nexus payloads are not in this repository; they were verified at digest time only.
+
+## Count scopes
+
+The counts in this ledger measure different things:
+
+| Count | Scope | Where |
+|---|---|---|
+| 159 | entries in `digestion_register` (every nexus issue registered so far, intake or not) | JSON `digestion_register` |
+| 152 | value stated in `digestion_summary.intake_issues`; the register itself classes 151 entries as `intake submission`, and the data does not break the 152 down further | JSON `digestion_summary.intake_issues` |
+| 150 | register entries with `payload_verified: true` (payload SHA-256 checked at digest time); the other 9 are `null` (work orders/epics/meta #3, #14, #39, #53, #158, #173; report-only #161; LOCAL_ONLY held #201; staging PR #202) | JSON `digestion_register` |
+| 50 | register entries with `digested: true` (payload content folded into families) | JSON `digestion_summary.digested` |
+| 42 | issues listed in `evidence_policy.intake_payload_provenance.issue_enumeration_exact` (the 32 from v1 plus the 10 of this delta) | JSON `digest_verified_intake_payload_count` |
+| 173 | 130 + 19 + 24 in `evidence_policy.source_provenance_classes`; these per-class source-entry counts are carried over from v1 and were NOT recomputed for v2 | JSON `source_provenance_classes` |
+
+Recomputed from the committed v2 `families` array (asserted by the same test): 351 family source entries (297 with nexus locator + payload SHA-256, 35 staged nexus PR entries, 19 CarAutopsy-main entries), covering 50 distinct (nexus_issue, payload_sha256) pairs. The 42-issue enumeration omits #176, #177, #179, #182, #189, #190, #191 and #193, which do appear in family sources; and the 173 class total does not match 351. Both stated values are therefore stale or narrower than the family data, and the family-derived figures above should be used.
+
 Verified = 0 and TCO-ready = 0 remain (fail-closed; unchanged reasons; the #195-#206 payloads carry evidence grade UNVERIFIED and their trial fixtures are explicitly NOT_EXECUTED).
 
 ## DIGESTED / NOT-DIGESTED per issue (#195-#206)
@@ -50,7 +73,7 @@ Verified = 0 and TCO-ready = 0 remain (fail-closed; unchanged reasons; the #195-
 - #197 G13-COR-01..08 correct #195 G12 records (price basis, dealer vs OEM separation, MG HS power, Seal U DM-i CO2/battery mapping, Tiggo 9 depleted WLTP note, OMODA 5 ICE power unresolved, C10 REEV classification, Dongfeng Box GVW vs Eigengewicht); both source entries retained.
 - #199/#200 verification verdicts: CONTRADICTED verdicts (Peugeot 2008 #199, Dacia Sandero #199, VW ID.3 #199) recorded in family evidence_conflicts; nothing re-attributed by inference. #200 provider corrected qwen->gemini by the owner; recorded as-is.
 - #206 repairs/retractions: S021 energy arithmetic corrected (Elroq85 2475.00->3786.75 WLTP, 2945.25->4504.50 measured; Model Y 1965.00->3242.25, proxy 2445.75->4059.00); corrected subtotals Elroq85 39972.75, Model Y 34039.65; NoVA rounding established HALF-UP empirically (BMW/Audi pairs), legal acceptance separate.
-- TCO trial (#273) inputs: see `trial_input_candidates_20261205.json` - exact values for Model Y Standard (114 kW 30-min, 1981 kg, WLTP 13.1, 40990 gross), Elroq 50 (70 kW, 1949 kg, WLTP 15.8, 43980), Elroq 85 (89 kW, 2125 kg, WLTP 15.3, measured 18.2, 53850 with edition conflict), EV3 Air (50 kW, 1725 kg, 37490; consumption NOT substitutable from Earth trim), Golf (ICE 110 kW; CO2 123-150 range only; AT list price absent). Renault 5 and Tiguan: no exact values in #195-#206. No payload states an explicit M1 class or a zuluessiges Gesamtgewicht for any of the 6 cars.
+- TCO trial (#273) inputs: see `trial_input_candidates_20261205.json` - exact values for Model Y Standard (114 kW 30-min, 1981 kg, WLTP 13.1, 40990 gross), Elroq 50 (70 kW, 1949 kg, WLTP 15.8, 43980), Elroq 85 (89 kW, 2125 kg, WLTP 15.3, measured 18.2, 53850 with edition conflict), EV3 Air (50 kW, 1725 kg, 37490; consumption NOT substitutable from Earth trim), Golf (ICE 110 kW = the 1.5 TSI ACT 110 kW (150 PS); CO2 123-150 range only; AT list price absent). Note: #273 refused the Golf TSI 85 kW (115 PS) (record golf-at-tsi-115); the 110 kW values are a different powertrain and do not fill the refused car. Renault 5 and Tiguan: no exact values in #195-#206. No payload states an explicit M1 class or a zuluessiges Gesamtgewicht for any of the 6 cars.
 - No new target_rank published in #195-#206; rank 2 and 24-100 stay unpublished. No new europe_fy2025_sales_rank_s017 entries.
 
 ## Conventions
