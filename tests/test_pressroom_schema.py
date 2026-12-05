@@ -65,9 +65,14 @@ def base(mode="SYNTHETIC_SCENARIO", km=75000, **vehicle_kw):
         "gates": {"field_provenance_gate": "ABSENT", "country_pack_status": "draft",
                   "engine_readiness": "NOT_RUN"},
         "inputs": [_input("annual_km", None if mode == "BLOCKED" else 15000,
-                          value_status="withheld" if mode == "BLOCKED" else None)],
+                          value_status="withheld" if mode == "BLOCKED" else None,
+                          **({"cls": "SOURCE_PUBLISHED", "origin": "source_benchmark"}
+                             if mode == "SOURCE_BENCHMARK" else
+                             {"cls": "USER_ASSUMPTION", "origin": "user"}
+                             if mode == "CONDITIONAL_SCENARIO" else {}))],
         "country_pack_digest": None,
-        "source_snapshots": [],
+        "source_snapshots": [{"ref": "OEAMTC-2026-03-ROW-02", "snapshot_date": "2026-03-01"}]
+        if mode == "SOURCE_BENCHMARK" else [],
         "vehicles": vehicles,
         "limitations": ["synthetic"],
         "missing_inputs": [],
@@ -333,7 +338,7 @@ class ReviewFollowUpTests(unittest.TestCase):
         report["inputs"] = [_input("annual_km", 15000, cls="USER_ASSUMPTION", origin="user")]
         with self.assertRaises(ReportRejected) as ctx:
             finalize(report)
-        self.assertTrue(any("cap the report" in e for e in ctx.exception.errors))
+        self.assertTrue(any("caps the report at CONDITIONAL_SCENARIO" in e for e in ctx.exception.errors))
 
     def test_duplicate_names_rejected(self):
         report = base()
@@ -495,11 +500,14 @@ class QwenFollowUpTests(unittest.TestCase):
         with self.assertRaises(ReportRejected):
             finalize(report)  # ACCEPTED without a reference
         report["inputs"][0]["evidence_ref"] = "ev1"
-        report["evidence"] = [{"ref": "ev1", "digest": None, "status": "RETRACTED"}]
+        report["evidence"] = [{"ref": "ev1", "digest": "a" * 64, "status": "RETRACTED"}]
         with self.assertRaises(ReportRejected):
             finalize(report)  # claim contradicts evidence[]
         report["evidence"][0]["status"] = "ACCEPTED"
         self.assertEqual(V.validate_report(finalize(report)), [])
+        report["evidence"][0]["digest"] = None
+        with self.assertRaises(ReportRejected):
+            finalize(report)  # ACCEPTED evidence needs a digest
         report = base()
         report["inputs"][0].update(evidence_ref="missing", evidence_status="UNVERIFIED")
         with self.assertRaises(ReportRejected):
@@ -632,6 +640,61 @@ class FinalReviewTests(unittest.TestCase):
     def test_overflow_float_literal_rejected(self):
         with self.assertRaises(ValueError):
             V.loads_strict('{"a": 1e999}')
+
+
+class SecondReviewerTests(unittest.TestCase):
+    def test_blocked_text_has_no_digits(self):
+        for text in ("budget is 900 euros", "total 500", "12 euros"):
+            report = base(mode="BLOCKED")
+            report["verdict"]["reason"] = text
+            with self.assertRaises(ReportRejected, msg=text):
+                finalize(report)
+
+    def test_cost_check_not_opt_out(self):
+        report = finalize(base())
+        report["vehicles"][0]["rounding_source"] = "decimal_half_even"
+        report["vehicles"][0]["cost_per_100km_cents"] = 1
+        self.assertTrue(any("does not match" in e for e in V.validate_report(rehash(report))))
+        report["vehicles"][0]["rounding_source"] = "source_published"
+        self.assertTrue(any("benchmark citation" in e for e in V.validate_report(rehash(report))))
+
+    def test_retracted_optional_value_dropped(self):
+        report = base()
+        report["inputs"].append({**_input("list_price", 3000000, kind="money", required=False,
+                                          status="RETRACTED"), "evidence_ref": "ev9"})
+        report["evidence"] = [{"ref": "ev9", "digest": None, "status": "RETRACTED"}]
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+        report["inputs"][-1].update(value=None, value_status="missing")
+        report["missing_inputs"] = ["list_price"]
+        self.assertEqual(V.validate_report(finalize(report)), [])
+
+    def test_synthetic_inputs_cap_benchmark(self):
+        report = base(mode="SOURCE_BENCHMARK", benchmark=BENCH)
+        report["inputs"][0].update(provenance_class="SYNTHETIC", origin="synthetic")
+        with self.assertRaises(ReportRejected) as ctx:
+            finalize(report)
+        self.assertTrue(any("caps the report at SYNTHETIC_SCENARIO" in e for e in ctx.exception.errors))
+
+    def test_statutory_needs_authoritative_origin(self):
+        report = base()
+        report["inputs"][0].update(provenance_class="STATUTORY", origin="user")
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+
+    def test_benchmark_ref_must_be_snapshot(self):
+        report = base(mode="SOURCE_BENCHMARK", benchmark=BENCH)
+        report["source_snapshots"] = []
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+
+    def test_finalize_deep_copies_and_records_limitation(self):
+        src = base()
+        out = finalize(src)
+        src["inputs"][0]["value"] = 1
+        self.assertEqual(V.validate_report(out), [])
+        from engine.report.assemble import ENGINE_TOTAL_LIMITATION
+        self.assertIn(ENGINE_TOTAL_LIMITATION, out["limitations"])
 
 
 class CliTests(unittest.TestCase):

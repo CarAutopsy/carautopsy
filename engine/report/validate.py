@@ -36,6 +36,8 @@ def _load_tco_publication():
     if name in sys.modules:
         return sys.modules[name]
     spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / "tco_publication.py")
+    if spec is None or spec.loader is None:
+        raise ImportError("scripts/tco_publication.py is not loadable")
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
     spec.loader.exec_module(module)
@@ -443,10 +445,18 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
     if mode == "SYNTHETIC_SCENARIO" and not {"SYNTHETIC", "NOT_FOR_PUBLICATION"} <= set(labels):
         errors.append("synthetic reports must carry SYNTHETIC and NOT_FOR_PUBLICATION")
 
-    # Research-only, scenario, local-only or assumed inputs cap the mode (P06).
-    capped = sorted({str(i.get("name")) for i in inputs if i.get("provenance_class") in CONDITIONAL_CAP_CLASSES})
-    if capped and MODE_RANK.get(mode, 99) < MODE_RANK["CONDITIONAL_SCENARIO"]:
-        errors.append(f"inputs {capped} cap the report at CONDITIONAL_SCENARIO")
+    # Input classes cap the mode (P06): research-only, scenario, local-only or
+    # assumed inputs at CONDITIONAL_SCENARIO, synthetic inputs at SYNTHETIC_SCENARIO.
+    for item in inputs:
+        cls = item.get("provenance_class")
+        cap = "SYNTHETIC_SCENARIO" if cls == "SYNTHETIC" else (
+            "CONDITIONAL_SCENARIO" if cls in CONDITIONAL_CAP_CLASSES else None)
+        if cap and mode != BLOCKED and MODE_RANK.get(mode, 99) < MODE_RANK[cap]:
+            errors.append(f"input {item.get('name')} ({cls}) caps the report at {cap}")
+        # 5: authoritative classes need an authoritative origin.
+        if cls in ("STATUTORY", "SOURCE_PUBLISHED") and item.get("origin") not in (
+                "catalogue", "country_pack", "source_benchmark"):
+            errors.append(f"input {item.get('name')}: {cls} cannot come from origin {item.get('origin')}")
 
     names = [i.get("name") for i in inputs]
     if len(names) != len(set(names)):
@@ -463,6 +473,8 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
         if entry.get("ref") in evidence_status:
             errors.append(f"duplicate evidence ref {entry.get('ref')}")
         evidence_status[entry.get("ref")] = entry.get("status")
+        if entry.get("status") == "ACCEPTED" and entry.get("digest") is None:
+            errors.append(f"evidence {entry.get('ref')}: ACCEPTED evidence needs a digest")
     for key in ("missing_inputs", "labels", "mode_reasons"):
         values = report.get(key) or []
         if len(values) != len(set(values)):
@@ -529,6 +541,8 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
             errors.append(f"input {name}: evidence_ref {ref} is not in evidence[]")
         elif evidence_status[ref] != claimed:
             errors.append(f"input {name}: evidence status {claimed} contradicts evidence[] ({evidence_status[ref]})")
+        if claimed in BLOCKING_EVIDENCE and (value is not None or status != "missing"):
+            errors.append(f"input {name} is {claimed}: its value must be dropped and listed as missing")
         if item.get("required") and mode != BLOCKED:
             if item.get("value") is None:
                 errors.append(f"required input {name} is missing; mode must be BLOCKED")
@@ -558,7 +572,7 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
         texts += list(report.get("limitations") or [])
         texts += [s.get("ref") for s in report.get("source_snapshots") or []]
         texts += [e.get("ref") for e in report.get("evidence") or []]
-        if any(isinstance(t, str) and FIGURE_TEXT.search(REFERENCE_TEXT.sub("", t)) for t in texts):
+        if any(isinstance(t, str) and re.search(r"\d", REFERENCE_TEXT.sub("", t)) for t in texts):
             errors.append("BLOCKED reasons and limitations must not contain money figures")
         if vehicles:
             errors.append("BLOCKED reports must not contain vehicle figures")
@@ -585,13 +599,18 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
         if km == 0 and vehicle.get("cost_per_100km_cents") is not None:
             errors.append(f"{where}: cost per distance must be null at zero km")
         total = vehicle.get("engine_total_cents")
-        if vehicle.get("rounding_source") == "engine_float_2dp" and isinstance(km, int) and km > 0:
+        if vehicle.get("rounding_source") == "source_published" and vehicle.get("benchmark") is None:
+            errors.append(f"{where}: source_published figures need a benchmark citation")
+        if vehicle.get("rounding_source") != "source_published" and isinstance(km, int) and km > 0:
             expected = per_100km_cents(total, km) if isinstance(total, int) and not isinstance(total, bool) else None
             if vehicle.get("cost_per_100km_cents") != expected:
                 errors.append(f"{where}: cost per distance does not match engine total and horizon km")
         names = [c.get("name") for c in vehicle.get("components") or []]
         if len(names) != len(set(names)):
             errors.append(f"{where}: duplicate component names")
+        snapshot_refs = {s.get("ref") for s in report.get("source_snapshots") or []}
+        if vehicle.get("benchmark") and vehicle["benchmark"].get("source_ref") not in snapshot_refs:
+            errors.append(f"{where}: benchmark source_ref is not in source_snapshots")
         is_benchmark = vehicle.get("mode") == "SOURCE_BENCHMARK"
         if is_benchmark != (vehicle.get("benchmark") is not None):
             errors.append(f"{where}: benchmark block is required for, and only for, SOURCE_BENCHMARK")

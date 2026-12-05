@@ -12,6 +12,7 @@ this module.
 """
 from __future__ import annotations
 
+import copy
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
@@ -131,7 +132,12 @@ def vehicle_from_tco(result: dict[str, Any], *, vehicle_id: str, mode: str, hori
 
 def finalize(report: dict[str, Any]) -> dict[str, Any]:
     """Fill the derived fields (hashes, ID, #282 mode), then validate or raise."""
-    out = dict(report)
+    out = copy.deepcopy(report)
+    if any(v.get("rounding_source") == "engine_float_2dp" for v in out.get("vehicles") or []):
+        limitations = list(out.get("limitations") or [])
+        if ENGINE_TOTAL_LIMITATION not in limitations:
+            limitations.append(ENGINE_TOTAL_LIMITATION)
+        out["limitations"] = limitations
     out["schema_version"] = SCHEMA_VERSION
     out["ignition_mode"] = IGNITION_MODE.get(out.get("mode"))
     out["input_sha256"] = input_hash(out.get("inputs") or [])
