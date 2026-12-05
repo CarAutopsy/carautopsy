@@ -1,7 +1,7 @@
 # CarAutopsy engineering roadmap
 
 **Last reconciled:** 2026-12-05  
-**Default branch:** `main` at `4104d82` (read 2026-12-05 ~08:20 CET). The tables below were last fully reconciled at `22a3c01`; merged since then: #205, #247, #242, #240, #243, #244, #241, #246, #245, #249, #248, plus everything in the "merged since" tables for 2026-12-04 and 2026-12-05 below. [TRACE_EXECUTION]  
+**Default branch:** `main` at `e4447f3` (read 2026-12-05 ~10:10 CET, after #270). The tables below were last fully reconciled at `22a3c01`; merged since then: #205, #247, #242, #240, #243, #244, #241, #246, #245, #249, #248, plus everything in the "merged since" tables for 2026-12-04 and 2026-12-05 below. [TRACE_EXECUTION]  
 **Operating model:** one-person, zero-budget project; owner-led human review with cross-review from designated independent review services. [STATIC_READ]
 
 This is the project engineering roadmap for CarAutopsy, not an operational roadmap for the Hive workstream. GitHub issues remain the source of truth for discussion and acceptance; this document provides dependency order and project-level status. [OWNER_DECISION]
@@ -98,7 +98,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 
 ### Merged on 2026-12-05
 
-[TRACE_EXECUTION] Source: `gh pr list --state merged`, read 2026-12-05. Listed by PR number.
+[TRACE_EXECUTION] Source: `gh pr list --state merged`, read 2026-12-05 ~10:10 CET (merge dates in UTC). Listed by PR number.
 
 | PR | Title | Merge SHA |
 |---|---|---|
@@ -108,6 +108,8 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 | #255 | MOTOR-ATLAS-MISTRAL-B010 | `dd9be30` |
 | #259 | MOTOR-ATLAS-MISTRAL-B014 — BMW Austria research dataset (44 records, UNVERIFIED/RESEARCH_ONLY) | `4104d82` |
 | #266 | FIRST100: deterministic 90-family consolidation ledger (research-only, nexus #173) | `fac1293` |
+| #268 | FIRST100: ledger delta 20261205 - nexus #176-#194 + intake digestion register (research-only) | `1f8cfdb` |
+| #270 | docs: record 2026-12-04 owner decision on EUR 15 reinspection (UNSOURCED_DEFAULT, AT+DE) | `e4447f3` |
 
 ### Coverage terms and counts (recomputed on `main` `22a3c01`)
 
@@ -152,16 +154,16 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 | Order | Workstream | GitHub issue / PR | Status | Depends on |
 |---:|---|---|---|---|
 | 1 | Austrian tax-pack verification evidence | `AT@1.2.0-draft`; #203 merged 2026-12-04 (`abf1bf2`) | Critical path; TCO withheld | Owner evidence decision [OWNER_DECISION] |
-| 2 | Inspection schedule and cost provenance | #222 (#209) merged 2026-12-04 (`f865563`); follow-up tracked on issue #209 | Closed as PR; issue #209 remains open for the owner's acceptance sign-off | — |
+| 2 | Inspection schedule and cost provenance | #222 (#209) merged 2026-12-04 (`f865563`); follow-up tracked on issue #209 | Closed as PR; issue #209 remains open for the owner's acceptance sign-off (issue state read with `gh issue view`, 2026-12-05) | — |
 | 3 | Germany country adapter stack | #223 → #224 → #235 (#211, #226 G6) all merged 2026-12-04 (`88326d8`, `8b7cae8`, `8109c96`) | Merged; DE pack stays `draft` | — |
 | 4 | Scenario registration date (D-04) | #228 (contains #223) merged 2026-12-04 (`5303b04`) | Merged | — |
 | 5 | Gold evidence: evidence register, Kia EV3 M1, VW Tiguan D-03 | #231 (`ed6852a`), #232 (`29a0e0c`), #265 (`b40690b`) merged 2026-12-04; #233 closed unmerged | #231/#232/#265 merged; #233 closed without merge | — |
 | 6 | Offline ASTRA/TARGA, ADEME and UK VCA adapters | #219 (`c630417`), #220 (`6f67d42`) merged 2026-12-04 | Merged | — |
 | 7 | AUTOBAHN catalog expansion (A05/A06/A07) | #212 | Planning lane: 112 canonical configurations in 11 model families (8 populated + 3 make-only, recomputed from catalog identities) against the A05 target of 1,000 / 100 (see "Coverage terms and counts") | Owner acquisition decisions; no activation |
-| 8 | DACH completion decision packs (P2–P4) | #226 | Issue still open; G6 part 1 (#235) and G7 (#227) merged; owner acceptance of the readings recorded in the DE evidence register is pending | Owner decision |
+| 8 | DACH completion decision packs (P2–P4) | #226 | Issue still open; G6 part 1 (#235, `8109c96`, 2026-12-04) and G7 (#227, `50651c9`, 2026-12-03) merged; owner acceptance of the readings recorded in the DE evidence register is pending | Owner decision |
 | 9 | FIRST DRIVE manual estimator and depreciation | #200 (issue, open), #201 (`7547608`), #204 (`31c44f3`) merged 2026-12-04 | #201/#204 merged; #200 issue open | AT critical path for any published figure |
 | 10 | Governance: retire CURRENT_STATE/NEXT_ACTIONS | #208 (#206) merged 2026-12-04 (`7195330`) | Merged | — |
-| 11 | MOTOR ATLAS research batches | #234, #236–#238, #250, #251, #256, #257, #260 merged 2026-12-04; #252–#255, #259 merged 2026-12-05; #266 (FIRST100 ledger) merged 2026-12-05 | Research datasets merged to `main`, UNVERIFIED/RESEARCH_ONLY — not catalog records. [OWNER_REPORTED] 306 submitted, plus 25 held for ID correction | Owner review; no promotion |
+| 11 | MOTOR ATLAS research batches | #234, #236–#238, #250, #251, #256, #257, #260 merged 2026-12-04; #252–#255, #259 merged 2026-12-05; #266 and #268 (FIRST100 ledger and delta) merged 2026-12-05 | Research datasets merged to `main`, UNVERIFIED/RESEARCH_ONLY — not catalog records. [OWNER_REPORTED] 306 submitted, plus 25 held for ID correction | Owner review; no promotion |
 | 12 | Retrieval/provenance hardening | #37 | PARKED [OWNER_DECISION] | Owner un-park decision |
 | 13 | Reuse of proven CivLab automation patterns | #114 | PARKED [OWNER_DECISION] | Owner un-park decision |
 
@@ -174,7 +176,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 - [TRACE_EXECUTION] A throwaway simulation of the remaining sequence on `main` `bef7d5b` merged without conflicts. That simulation was recorded on #226 and claims no CI result for future merge commits.
 - [OWNER_DECISION] Wave 3 (#222 → #223) awaits a separate owner GO.
 - [TRACE_EXECUTION] Status update 2026-12-05: every PR in the sequence through #220 is merged (Wave 3 #222 `f865563` and #223 `88326d8` merged 2026-12-04), except #233, which was closed unmerged and was superseded by #265 (D-03 VW Tiguan evidence, `b40690b`).
-- [STATIC_READ] The documentation PR #239 merged 2026-12-04 (`894b43c`); #208 merged the same day (`7195330`), as #239 preceded it.
+- [TRACE_EXECUTION] The documentation PR #239 merged 2026-12-04T02:18Z (`894b43c`); #208 merged the same day at 13:30Z (`7195330`), after #239 (merge timestamps from `gh pr view`).
 
 [STATIC_READ] Issues #44 and #45 are closed; their guarantees remain mandatory regression requirements.
 
