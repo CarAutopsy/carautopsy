@@ -156,6 +156,82 @@ class FirstDriveStatutoryTests(unittest.TestCase):
         v["offers"][0]["nova_transaction"]["elect_prior_year"] = False
         self.assertEqual(self.run_engine(v)["nova_eur"], 2050)
 
+    def test_midyear_2025_election_boundaries_and_evidence(self):
+        for kind in ("domestic_delivery", "intra_eu_acquisition"):
+            for event_date, contract_date, should_pass in (
+                ("2025-06-30", "2025-06-30", False),
+                ("2025-07-01", "2025-06-30", True),
+                ("2025-12-30", "2025-06-30", True),
+                ("2025-12-31", "2025-06-30", False),
+                ("2025-07-01", "2025-07-01", False),
+                ("2026-01-01", "2025-06-30", False),
+            ):
+                with self.subTest(
+                    kind=kind, event_date=event_date, contract_date=contract_date
+                ):
+                    v = vehicle("ice_petrol", registered="2025-12-30")
+                    v["offers"][0]["nova_transaction"] = {
+                        "kind": kind,
+                        "taxable_event_date": event_date,
+                        "contract_date": contract_date,
+                        "contract_written": True,
+                        "contract_irrevocable": True,
+                        "elect_midyear_2025": True,
+                    }
+                    if should_pass:
+                        self.assertEqual(self.run_engine(v)["nova_eur"], 1750)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "Midyear 2025 NoVA election"):
+                            self.run_engine(v)
+
+            for evidence in (
+                {},
+                {"contract_written": True},
+                {"contract_written": True, "contract_irrevocable": False},
+                {"contract_written": 1, "contract_irrevocable": True},
+            ):
+                with self.subTest(kind=kind, evidence=evidence):
+                    v = vehicle("ice_petrol", registered="2025-12-30")
+                    v["offers"][0]["nova_transaction"] = {
+                        "kind": kind,
+                        "taxable_event_date": "2025-07-01",
+                        "contract_date": "2025-06-30",
+                        "elect_midyear_2025": True,
+                        **evidence,
+                    }
+                    with self.assertRaisesRegex(ValueError, "Midyear 2025 NoVA election"):
+                        self.run_engine(v)
+
+    def test_midyear_election_flag_and_schedule_are_explicit(self):
+        v = vehicle("ice_petrol", registered="2025-12-30")
+        transaction = {
+            "kind": "domestic_delivery",
+            "taxable_event_date": "2025-07-01",
+            "contract_date": "2025-06-30",
+            "contract_written": True,
+            "contract_irrevocable": True,
+            "elect_midyear_2025": 1,
+        }
+        v["offers"][0]["nova_transaction"] = transaction
+        with self.assertRaisesRegex(ValueError, "elect_midyear_2025 must be a bool"):
+            self.run_engine(v)
+
+        transaction["elect_midyear_2025"] = True
+        transaction["elect_prior_year"] = True
+        with self.assertRaisesRegex(ValueError, "NoVA elections are mutually exclusive"):
+            self.run_engine(v)
+
+        transaction.pop("elect_prior_year")
+        taxes_without_midyear = copy.deepcopy(self.taxes)
+        del taxes_without_midyear["nova"]["midyear_2025_prior_rules"]
+        with self.assertRaisesRegex(ValueError, "Midyear 2025 NoVA rules unavailable"):
+            calculate_tco(v, taxes_without_midyear, self.defaults, self.inspections, allow_draft=True)
+
+        # The same eligible contract uses the ordinary tariff when the election is absent.
+        del transaction["elect_midyear_2025"]
+        result = calculate_tco(v, taxes_without_midyear, self.defaults, self.inspections, allow_draft=True)
+        self.assertEqual(result["nova_eur"], 1750)
+
     def test_fd_ice_hev_minima_and_cohort(self):
         for powertrain in ("ice_petrol", "ice_diesel", "hev"):
             for kw, co2, expected in [(0, 0, 7.20), (68, 95, 10.08), (40, 121, 20.88),
