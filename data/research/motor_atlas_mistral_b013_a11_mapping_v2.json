@@ -35,7 +35,8 @@
       "B013-C03",
       "B013-C04",
       "B013-C05",
-      "B013-C06"
+      "B013-C06",
+      "B013-C07"
     ],
     "collisions": [
       "B013-COLL-01",
@@ -48,12 +49,11 @@
       "B013-BLOCK-03",
       "B013-BLOCK-04",
       "B013-BLOCK-05",
-      "B013-BLOCK-06",
       "B013-BLOCK-07",
       "B013-BLOCK-08",
       "B013-BLOCK-09"
     ],
-    "integrity": "PASS (Referenzen beidseitig skriptgeprueft); B013-BLOCK-09 neu per B013-CORR-01; COLL-02/-03-Referenz-Records inline per B013-CORR-02"
+    "integrity": "PASS (Referenzen beidseitig skriptgeprueft); B013-BLOCK-09 neu per B013-CORR-01; COLL-02/-03-Referenz-Records inline per B013-CORR-02; B013-BLOCK-06 entfernt (behoben per B013-CORR-03); B013-C07 (PDF-vs-Stored-Preisdifferenz) neu in OPEN_conflicts"
   },
   "validation_results": {
     "self_checks": "PASS (39 Records; unique IDs/dup_keys; Konflikt-/Kollisionsreferenzen; Status/vehicle_class/Market/Make; Source-Subset; Preis-Semantik AT; BEV-Systemleistung ohne Batterie-Fabrikat konsistent null; keine Addition bei MHEV/PHEV)",
@@ -79,11 +79,12 @@
   ],
   "correction_addendum": {
     "file": "data/research/motor_atlas_mistral_b013_review_corrections_20261204.json",
-    "addendum_version": "1.0.0",
+    "addendum_version": "1.1.0",
     "corrections": [
       "B013-CORR-01",
-      "B013-CORR-02"
+      "B013-CORR-02",
+      "B013-CORR-03"
     ],
-    "note": "Overlay-Addendum zum gpt-6-luna-Verdict (PR #258, CHANGES_REQUESTED at 8ef0e58). Roheartefakte unveraendert; Overlay ist massgeblich."
+    "note": "Overlay-Addendum zum gpt-6-luna-Verdict (PR #258, CHANGES_REQUESTED at 8ef0e58). Roheartefakte unveraendert; Overlay ist massgeblich. Pointer und Korrekturliste auf Addendum 1.1.0 (inkl. B013-CORR-03) aktualisiert (2026-12-05)."
   }
 }

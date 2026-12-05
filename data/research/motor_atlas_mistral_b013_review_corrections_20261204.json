@@ -428,6 +428,22 @@
           ],
           "hypothesis": "Beobachtungsstand der Erst-Erfassung (observation_date 2026-12-04) nicht reproduzierbar; Seiten-/PDF-Stand kann sich geaendert haben oder Erst-Erfassung teilweise aus anderem Render. Keine Wertkorrektur im Rohdatensatz (immutable); Divergenz transparent deklariert.",
           "resolution": "Divergenz durch Quellen-Recherche oder Maintainer-Entscheid aufloesen; bis dahin bleiben die 3 WLTP-Wertpaare und der ungebundene Preispunkt unter B013-BLOCK-09 gesperrt."
+        },
+        "new_conflict_007": {
+          "conflict_id": "B013-C07",
+          "category": "price_divergence",
+          "description": "PDF-vs-Stored-Preisdifferenz: a3-sportback-at-mhev-85, Trim \"Basis\", stored value_eur 35510 vs PDF-Edition 17.11.2026 Seite 16 \"A3 Sportback TFSI 85kW S tronic\" 35230 EUR (Delta -280 EUR). Alle 28 gebundenen PDF-Preiszeilen und 53/54 Web-Zeilen stimmen byte-wertgleich ueberein; dies ist die einzige PDF-vs-Stored-Preisdifferenz im Nachcapture 2026-12-04.",
+          "affected_records": [
+            "a3-sportback-at-mhev-85"
+          ],
+          "pdf_reference": {
+            "page": 16,
+            "edition": "17.11.2026",
+            "capture_path": "data/research/captures/b013/a3-sportback.pdf",
+            "pdf_sha256": "22d4998ef6694fc896cec71eecf4964caeba635cb84a62e891acac0187b90891"
+          },
+          "hypothesis": "Der stored Basis-Preispunkt (35.510) ist weder auf der Live-Seite noch in der PDF-Edition 17.11.2026 auffindbar; vermutlich aus einem anderen Preislisten-Stand der Erst-Erfassung. Keine Wertkorrektur im Rohdatensatz (immutable); Divergenz transparent deklariert.",
+          "resolution": "Differenz durch Quellen-Recherche oder Maintainer-Entscheid aufloesen; bis dahin bleibt der Basis-Preispunkt unter B013-BLOCK-09 gesperrt."
         }
       },
       "rationale": "Remediation zum qwen4-max-Befund: Evidenz wurde nachgeliefert, nicht deklariert. Das Nachcapture bestätigt 36/39 Records vollstaendig (Preispunkte, WLTP, CO2, Reichweite); die 3 Divergenzen werden als Konflikt dokumentiert statt stillschweigend korrigiert. Raw-Dateien unveraendert."
@@ -439,6 +455,7 @@
     "raw_files_unchanged": "PASS (SHA-256 der 3 unveraenderlichen Artefakte unveraendert)",
     "no_value_transfer": "PASS (Overlay enthaelt nur Referenz-/Statusdaten; keine B011-/B012-Werte in B013-Records geschrieben)",
     "evidence_recapture": "PASS (9/9 HTML-Snapshots + 9/9 PDF-Snapshots mit SHA-256; 39/39 Record-Bindungen skriptgeneriert aus HTML-Rohbytes; 53/54 Preisdatenpunkte an Live-Zeilen gebunden; 28 PDF-Preis-Übereinstimmungen)",
-    "wltp_divergence_recount": "B013-C06 (3/39 Records mit WLTP-/CO2-Divergenz gegen Live-Capture 2026-12-04: a3-sportback-at-mhev-85, a3-sportback-at-tsi-85, a3-sportback-at-mhev-160; plus 1 ungebundener Preispunkt)"
+    "wltp_divergence_recount": "B013-C06 (3/39 Records mit WLTP-/CO2-Divergenz gegen Live-Capture 2026-12-04: a3-sportback-at-mhev-85, a3-sportback-at-tsi-85, a3-sportback-at-mhev-160; plus 1 ungebundener Preispunkt)",
+    "price_divergence_recount": "B013-C07 (1/54 Preispunkte mit PDF-vs-Stored-Differenz: a3-sportback-at-mhev-85 Basis 35510 stored vs 35230 PDF Seite 16, Edition 17.11.2026; 28/28 gebundene PDF-Zeilen und 53/54 Web-Zeilen wertgleich)"
   }
 }

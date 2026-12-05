@@ -5,63 +5,72 @@
       "html_sha256": "68b1ba0a1b75df281746643dc438844a349af92a06cbf1901aaaf286f4b56adf",
       "pdf_url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/faebace5-bbda-43e3-ae4c-2483333a1637.pdf",
       "pdf_sha256": "22d4998ef6694fc896cec71eecf4964caeba635cb84a62e891acac0187b90891",
-      "pdf_edition_date": "17.11.2026"
+      "pdf_edition_date": "17.11.2026",
+      "html_capture_status": "RAW_BYTES_NOT_REPRODUCIBLE_LIVE_20261205: Live-Re-Fetch am 2026-12-05 liefert andere Bytes (dynamische Seite, plain-urllib HTTP 403); kein Web-Archiv-Snapshot vorhanden. Der erfasste html_sha256 dokumentiert den Capture-Zustand vom 2026-12-04; die Zeilen-Evidenz bleibt vollstaendig in record_bindings (verbatim Exzerpte) retiniert."
     },
     "A5 Avant": {
       "page_url": "https://www.audi.at/a5/a5-avant/preisliste",
       "html_sha256": "414b9da7fd665cfd3af6c4c59df86a3b91ebdd0dc07d4711cbe2ece07a69755a",
       "pdf_url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/19c51081-9c3a-4ed8-a657-19bd81982eaa.pdf",
       "pdf_sha256": "144f4dfec4949440977b972a4d3a1d72b396cb467f7d457f92ba1320a49afff1",
-      "pdf_edition_date": "17.11.2026"
+      "pdf_edition_date": "17.11.2026",
+      "html_capture_status": "RAW_BYTES_NOT_REPRODUCIBLE_LIVE_20261205: Live-Re-Fetch am 2026-12-05 liefert andere Bytes (dynamische Seite, plain-urllib HTTP 403); kein Web-Archiv-Snapshot vorhanden. Der erfasste html_sha256 dokumentiert den Capture-Zustand vom 2026-12-04; die Zeilen-Evidenz bleibt vollstaendig in record_bindings (verbatim Exzerpte) retiniert."
     },
     "A6 Avant": {
       "page_url": "https://www.audi.at/a6/a6-avant/preisliste",
       "html_sha256": "0a67b6fcf9b566630984021b66db3519cee9e9dd818e04206b15d3a329de2d32",
       "pdf_url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/76331457-bc38-43fe-86bb-68cb68aed83f.pdf",
       "pdf_sha256": "0795efef3b974e0aedcc77a110dd52f16306c751d1045995424b256c694dc207",
-      "pdf_edition_date": "17.11.2026"
+      "pdf_edition_date": "17.11.2026",
+      "html_capture_status": "RAW_BYTES_NOT_REPRODUCIBLE_LIVE_20261205: Live-Re-Fetch am 2026-12-05 liefert andere Bytes (dynamische Seite, plain-urllib HTTP 403); kein Web-Archiv-Snapshot vorhanden. Der erfasste html_sha256 dokumentiert den Capture-Zustand vom 2026-12-04; die Zeilen-Evidenz bleibt vollstaendig in record_bindings (verbatim Exzerpte) retiniert."
     },
     "e-tron GT": {
       "page_url": "https://www.audi.at/e-tron-gt/e-tron-gt-quattro/preisliste",
       "html_sha256": "061a03a04dfe7deba3e69a4765b313bc4a8d895663aa73c0b1e0edc075e4f455",
       "pdf_url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/82bb25df-b2cf-4738-b369-557acb073218.pdf",
       "pdf_sha256": "d66214aac993568cf0d15d561c761f1a2f744fb3bbcdc86ea5c36e4c35679431",
-      "pdf_edition_date": "17.11.2026"
+      "pdf_edition_date": "17.11.2026",
+      "html_capture_status": "RAW_BYTES_NOT_REPRODUCIBLE_LIVE_20261205: Live-Re-Fetch am 2026-12-05 liefert andere Bytes (dynamische Seite, plain-urllib HTTP 403); kein Web-Archiv-Snapshot vorhanden. Der erfasste html_sha256 dokumentiert den Capture-Zustand vom 2026-12-04; die Zeilen-Evidenz bleibt vollstaendig in record_bindings (verbatim Exzerpte) retiniert."
     },
     "Q3": {
       "page_url": "https://www.audi.at/q3/q3/preisliste",
       "html_sha256": "8e45eda5d59b0eeaba0aa9d96110006dd9370e452ce094d4f5c70a78b0254e89",
       "pdf_url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/42162c9e-d1ca-4542-ac81-8e95737b1b7c.pdf",
       "pdf_sha256": "3940872751eb0a6e28127511ff2558a39ba37837f9b2b97a629f983ef159a5a8",
-      "pdf_edition_date": "17.11.2026"
+      "pdf_edition_date": "17.11.2026",
+      "html_capture_status": "RAW_BYTES_NOT_REPRODUCIBLE_LIVE_20261205: Live-Re-Fetch am 2026-12-05 liefert andere Bytes (dynamische Seite, plain-urllib HTTP 403); kein Web-Archiv-Snapshot vorhanden. Der erfasste html_sha256 dokumentiert den Capture-Zustand vom 2026-12-04; die Zeilen-Evidenz bleibt vollstaendig in record_bindings (verbatim Exzerpte) retiniert."
     },
     "Q4 e-tron": {
       "page_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
       "html_sha256": "72ccbae3f0981c5ae4edc00914d2977f8adaa7d6a1edc18fbadc33dd98ef51c8",
       "pdf_url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/a74dea57-7402-4117-977c-597f9c530e3e.pdf",
       "pdf_sha256": "e4f84c60ea634875f5236988d40442522ffd09977bd4d0c197f4904c6720cecd",
-      "pdf_edition_date": "17.11.2026"
+      "pdf_edition_date": "17.11.2026",
+      "html_capture_status": "RAW_BYTES_NOT_REPRODUCIBLE_LIVE_20261205: Live-Re-Fetch am 2026-12-05 liefert andere Bytes (dynamische Seite, plain-urllib HTTP 403); kein Web-Archiv-Snapshot vorhanden. Der erfasste html_sha256 dokumentiert den Capture-Zustand vom 2026-12-04; die Zeilen-Evidenz bleibt vollstaendig in record_bindings (verbatim Exzerpte) retiniert."
     },
     "Q5": {
       "page_url": "https://www.audi.at/q5/q5-suv/preisliste",
       "html_sha256": "2d4bb320d6099ef8e4dae329f239aa9ff8139dabc46c5861a740477ff5a09c27",
       "pdf_url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/7b7805d4-7af1-4da8-9d4f-175895bb410f.pdf",
       "pdf_sha256": "3af9c8fbc6e71ba2392242688a60c98caaa521d76c9c8133e07d4ebf38a75c63",
-      "pdf_edition_date": "17.11.2026"
+      "pdf_edition_date": "17.11.2026",
+      "html_capture_status": "RAW_BYTES_NOT_REPRODUCIBLE_LIVE_20261205: Live-Re-Fetch am 2026-12-05 liefert andere Bytes (dynamische Seite, plain-urllib HTTP 403); kein Web-Archiv-Snapshot vorhanden. Der erfasste html_sha256 dokumentiert den Capture-Zustand vom 2026-12-04; die Zeilen-Evidenz bleibt vollstaendig in record_bindings (verbatim Exzerpte) retiniert."
     },
     "Q6 e-tron": {
       "page_url": "https://www.audi.at/q6-e-tron/q6-suv-e-tron/preisliste",
       "html_sha256": "52592c4e8a72aad8a3f329562de5bf4861f0b2fa7be118aaebb7ebb1dc3d74ae",
       "pdf_url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/a3d6fef0-518d-4312-867b-8d4cb9a429b0.pdf",
       "pdf_sha256": "fd9c52d70c94df6ed089f57eee75f44ed965584912c26a249b96e308a09a5d5e",
-      "pdf_edition_date": "17.11.2026"
+      "pdf_edition_date": "17.11.2026",
+      "html_capture_status": "RAW_BYTES_NOT_REPRODUCIBLE_LIVE_20261205: Live-Re-Fetch am 2026-12-05 liefert andere Bytes (dynamische Seite, plain-urllib HTTP 403); kein Web-Archiv-Snapshot vorhanden. Der erfasste html_sha256 dokumentiert den Capture-Zustand vom 2026-12-04; die Zeilen-Evidenz bleibt vollstaendig in record_bindings (verbatim Exzerpte) retiniert."
     },
     "Q7": {
       "page_url": "https://www.audi.at/q7/q7-suv/preisliste",
       "html_sha256": "c5075cfb684dca20d1840ac279fc266e5cc727552c5a0c6ac2138ed62c80ab65",
       "pdf_url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/04a72b4e-9859-4e15-8679-9ee73c3f6c78.pdf",
       "pdf_sha256": "f1958ba5237bbe915474a8c68225468bb7773ef5c7c57e86d73ab6b995679c68",
-      "pdf_edition_date": "17.11.2026"
+      "pdf_edition_date": "17.11.2026",
+      "html_capture_status": "RAW_BYTES_NOT_REPRODUCIBLE_LIVE_20261205: Live-Re-Fetch am 2026-12-05 liefert andere Bytes (dynamische Seite, plain-urllib HTTP 403); kein Web-Archiv-Snapshot vorhanden. Der erfasste html_sha256 dokumentiert den Capture-Zustand vom 2026-12-04; die Zeilen-Evidenz bleibt vollstaendig in record_bindings (verbatim Exzerpte) retiniert."
     }
   },
   "record_bindings": [
@@ -2080,7 +2089,9 @@
           "match": false
         }
       }
-    }
+    },
+    "pdf_snapshots_committed": "data/research/captures/b013/ (9/9, SHA-256 verifiziert 2026-12-05)",
+    "html_raw_bytes_status": "NOT_REPRODUCIBLE_LIVE (2026-12-05): Capture-Zustand nur via html_sha256 + record_bindings-Exzerpte belegt"
   },
   "task": "MOTOR-ATLAS-MISTRAL-B013",
   "artifact_type": "source_capture_evidence",
