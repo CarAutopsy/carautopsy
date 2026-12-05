@@ -64,7 +64,8 @@ def base(mode="SYNTHETIC_SCENARIO", km=75000, **vehicle_kw):
         "horizon": {"months": 60, "km": km},
         "gates": {"field_provenance_gate": "ABSENT", "country_pack_status": "draft",
                   "engine_readiness": "NOT_RUN"},
-        "inputs": [_input("annual_km", 15000)],
+        "inputs": [_input("annual_km", None if mode == "BLOCKED" else 15000,
+                          value_status="withheld" if mode == "BLOCKED" else None)],
         "country_pack_digest": None,
         "source_snapshots": [],
         "vehicles": vehicles,
@@ -105,7 +106,7 @@ class SchemaTests(unittest.TestCase):
         self.assertTrue(any("unknown key 'extra'" in e for e in V.validate_report(report)))
         report = finalize(base())
         report["vehicles"][0]["totals"]["sneaky"] = 1
-        self.assertTrue(V.validate_report(report))
+        self.assertTrue(any("unknown key 'sneaky'" in e for e in V.validate_report(rehash(report))))
 
     def test_money_must_be_integer_cents(self):
         for bad in (12.5, "1250", True):
@@ -439,7 +440,7 @@ class CodexFollowUpTests(unittest.TestCase):
 class UnitVocabularyTests(unittest.TestCase):
     def test_legitimate_units_accepted(self):
         report = base()
-        report["inputs"] += [_input("engine_speed", 1500, unit="count", required=False),
+        report["inputs"] += [_input("vehicle_count", 3, unit="count", required=False),
                              _input("horizon_months", 60, unit="months", required=False),
                              _input("home_charging", True, kind="flag", required=False),
                              _input("region_label", "Wien", kind="text", required=False)]
@@ -482,7 +483,7 @@ class UnitVocabularyTests(unittest.TestCase):
 
     def test_free_text_unit_rejected(self):
         report = base()
-        report["inputs"].append(_input("engine_speed", 1500, unit="RPM", required=False))
+        report["inputs"].append(_input("vehicle_count", 3, unit="RPM", required=False))
         with self.assertRaises(ReportRejected):
             finalize(report)
 
@@ -559,7 +560,69 @@ class QwenFollowUpTests(unittest.TestCase):
     def test_rule_layer_rejects_float_cents_even_with_permissive_schema(self):
         report = finalize(base())
         report["vehicles"][0]["engine_total_cents"] = 12.5
-        self.assertTrue(V.validate_report(rehash(report), schema={"type": "object"}))
+        self.assertTrue(V.rule_errors(rehash(report)))
+        with self.assertRaises(TypeError):
+            V.validate_report(report, schema={"type": "object"})  # no schema override exists
+
+
+class FinalReviewTests(unittest.TestCase):
+    def test_blocked_is_reasons_only(self):
+        report = base(mode="BLOCKED")
+        report["inputs"][0].update(value=15000, value_status="present")
+        with self.assertRaises(ReportRejected):
+            finalize(report)
+        for text in ("Total: \u20ac9,408.63", "9408.63", "940863 cents", "EUR 12"):
+            report = base(mode="BLOCKED")
+            report["verdict"]["reason"] = text
+            with self.assertRaises(ReportRejected, msg=text):
+                finalize(report)
+        report = base(mode="BLOCKED")
+        report["verdict"]["reason"] = "required input retracted under #280"
+        self.assertEqual(V.validate_report(finalize(report)), [])
+
+    def test_unregistered_or_mistyped_names_rejected(self):
+        for item in (_input("msrp", "12.50", kind="text", required=False),
+                     _input("msrp", True, kind="flag", required=False),
+                     _input("list_price", 1250, unit="count", required=False),
+                     _input("widget", 940863, unit="count", required=False)):
+            report = base()
+            report["inputs"].append(item)
+            with self.assertRaises(ReportRejected, msg=item["name"]):
+                finalize(report)
+
+    def test_gate_is_invoked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "engine").mkdir()
+            (root / "engine" / "field_provenance.py").write_text("", encoding="utf-8")
+            (root / "country-packs" / "AT").mkdir(parents=True)
+            (root / "country-packs" / "AT" / "manifest.yaml").write_text("status: verified\n", encoding="utf-8")
+            good = rehash(VerifiedGateTests.verified(None))
+            def boom(_report):
+                raise RuntimeError("x")
+            for gate in (lambda r: False, lambda r: 1, boom):
+                with mock.patch.object(V, "VERIFIED_PATH_ENABLED", True), \
+                        mock.patch.object(V, "FIELD_PROVENANCE_GATE", gate):
+                    self.assertTrue(V.verified_blockers(good, root))
+            (root / "country-packs" / "AT" / "manifest.yaml").write_text("status: verified.draft\n", encoding="utf-8")
+            self.assertEqual(V.pack_status(root, "AT"), "unknown")
+
+    def test_keyword_shapes_checked(self):
+        for schema in ({"required": ""}, {"enum": []}, {"minLength": -1}, {"pattern": "("},
+                       {"type": 3}, {"minimum": True}):
+            self.assertTrue(V.schema_errors({}, schema), schema)
+
+    def test_cost_per_distance_exact_under_low_precision(self):
+        import decimal
+        with decimal.localcontext(decimal.Context(prec=2)):
+            self.assertEqual(cost_per_100km_cents(149, 10000), 1)
+            self.assertEqual(cost_per_100km_cents(10 ** 29, 7), (10 ** 31 * 2 + 7) // 14)
+        self.assertEqual(cost_per_100km_cents(150, 10000), 2)  # 1.5 -> 2 (half-even)
+        self.assertEqual(cost_per_100km_cents(250, 10000), 2)  # 2.5 -> 2 (half-even)
+
+    def test_overflow_float_literal_rejected(self):
+        with self.assertRaises(ValueError):
+            V.loads_strict('{"a": 1e999}')
 
 
 class CliTests(unittest.TestCase):

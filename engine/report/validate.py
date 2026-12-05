@@ -18,7 +18,9 @@ is checked as well so that enabling the path later cannot skip them.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -26,11 +28,41 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "schemas" / "report-result.schema.json"
-_SCRIPTS = ROOT / "scripts"
-if str(_SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(_SCRIPTS))
 
-from tco_publication import canonical_bytes  # noqa: E402  (reused, #286 rule 2)
+
+def _load_tco_publication():
+    """Load scripts/tco_publication.py by path, without touching sys.path."""
+    name = "carautopsy_tco_publication_for_pressroom"
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / "tco_publication.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+canonical_bytes = _load_tco_publication().canonical_bytes  # reused, #286 rule 2
+
+# Closed input registry: every input name has a fixed kind and allowed units, so
+# money cannot be declared as a quantity, text or flag under another name.
+# Later PRESSROOM modules extend this table; unknown names are rejected.
+INPUT_REGISTRY = {
+    "annual_km": ("quantity", {"km", "km_per_year"}),
+    "horizon_months": ("quantity", {"months"}),
+    "vehicle_count": ("quantity", {"count"}),
+    "consumption_wh_km": ("quantity", {"wh_per_km"}),
+    "list_price": ("money", {"cents"}),
+    "energy_tariff": ("money", {"cents"}),
+    "tax_rate": ("quantity", {"basis_points"}),
+    "discount_rate": ("quantity", {"basis_points"}),
+    "home_charging": ("flag", {None}),
+    "region_label": ("text", {None}),
+    "note": ("text", {None}),
+}
+# Figures in BLOCKED free text: currency signs/codes, the word cents, or a
+# number with a decimal or thousands separator.
+FIGURE_TEXT = re.compile(r"[€$£¥]|\b(EUR|CHF|USD|GBP|cents?)\b|\d[.,]\d", re.IGNORECASE)
 
 ILLUSTRATIVE_LABEL = "ILLUSTRATIVE — NOT A BINDING QUOTATION"
 VERIFIED = "VERIFIED_ANALYSIS"
@@ -125,6 +157,39 @@ def _same(a: Any, b: Any) -> bool:
     return type(a) is type(b) and a == b
 
 
+def _is_count(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def _keyword_shape_errors(node: dict[str, Any], path: str) -> list[str]:
+    """Each keyword value must have the shape this validator expects."""
+    errors = []
+    checks = {
+        "type": lambda v: isinstance(v, str) or (isinstance(v, list) and v and all(isinstance(t, str) for t in v)),
+        "enum": lambda v: isinstance(v, list) and len(v) > 0,
+        "required": lambda v: isinstance(v, list) and all(isinstance(k, str) for k in v),
+        "properties": lambda v: isinstance(v, dict),
+        "$defs": lambda v: isinstance(v, dict),
+        "items": lambda v: isinstance(v, dict),
+        "anyOf": lambda v: isinstance(v, list) and len(v) > 0,
+        "$ref": lambda v: isinstance(v, str),
+        "pattern": lambda v: isinstance(v, str),
+        "minimum": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
+        "maximum": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
+        "minItems": _is_count, "minLength": _is_count, "maxLength": _is_count,
+        "title": lambda v: isinstance(v, str), "description": lambda v: isinstance(v, str),
+    }
+    for keyword, ok in checks.items():
+        if keyword in node and not ok(node[keyword]):
+            errors.append(f"{path}: invalid value for {keyword}")
+    if isinstance(node.get("pattern"), str):
+        try:
+            re.compile(node["pattern"])
+        except re.error:
+            errors.append(f"{path}: pattern does not compile")
+    return errors
+
+
 def schema_keyword_errors(node: Any, path: str = "#", root: dict[str, Any] | None = None) -> list[str]:
     """Walk the whole schema once; any unsupported keyword or form anywhere is an error."""
     if not isinstance(node, dict):
@@ -146,8 +211,9 @@ def schema_keyword_errors(node: Any, path: str = "#", root: dict[str, Any] | Non
             errors.append(f"{path}: only local #/$defs/ references are supported")
         elif root is not None and target not in (root.get("$defs") or {}):
             errors.append(f"{path}: $ref target {ref} does not exist")
+    errors += _keyword_shape_errors(node, path)
     types = node.get("type", [])
-    for name in types if isinstance(types, list) else [types]:
+    for name in (types if isinstance(types, list) else [types]) if isinstance(types, (list, str)) else []:
         if name not in {"null", "boolean", "integer", "number", "string", "array", "object"}:
             errors.append(f"{path}: unsupported type {name!r}")
     for key in ("$defs", "properties"):
@@ -182,7 +248,13 @@ def loads_strict(text: str) -> Any:
     """Parse JSON, rejecting duplicate keys at every level and NaN/Infinity."""
     def _no_constant(name: str) -> Any:
         raise ValueError(f"non-finite JSON number {name}")
-    return json.loads(text, object_pairs_hook=_reject_duplicate_keys, parse_constant=_no_constant)
+    def _finite_float(literal: str) -> float:
+        value = float(literal)
+        if not math.isfinite(value):
+            raise ValueError(f"non-finite JSON number {literal}")
+        return value
+    return json.loads(text, object_pairs_hook=_reject_duplicate_keys, parse_constant=_no_constant,
+                      parse_float=_finite_float)
 
 
 def _check(value: Any, node: dict[str, Any], root: dict[str, Any], path: str, errors: list[str]) -> None:
@@ -279,7 +351,11 @@ def pack_status(root: Path, country: str) -> str:
         text = manifest.read_text(encoding="utf-8")
     except OSError:
         return "unknown"
-    found = re.findall(r"^status:\s*['\"]?([A-Za-z_-]+)", text, re.MULTILINE)
+    found = re.findall(r"^status:\s*(?:'([a-z_-]+)'|\"([a-z_-]+)\"|([a-z_-]+))\s*(?:#.*)?$",
+                       text, re.MULTILINE)
+    found = [next(part for part in groups if part) for groups in found]
+    if len(re.findall(r"^status:", text, re.MULTILINE)) != len(found):
+        return "unknown"
     return found[0].lower() if len(found) == 1 else "unknown"
 
 
@@ -290,6 +366,14 @@ def verified_blockers(report: dict[str, Any], root: Path = ROOT) -> list[str]:
         reasons.append("verified path disabled until PRESSROOM-B wires the #280 gate")
     if not callable(FIELD_PROVENANCE_GATE):
         reasons.append("the #280 acceptance gate is not wired into this module")
+    else:
+        try:
+            accepted = FIELD_PROVENANCE_GATE(report)
+        except Exception as exc:  # fail closed
+            accepted = False
+            reasons.append(f"the #280 acceptance gate raised {type(exc).__name__}")
+        if accepted is not True:
+            reasons.append("the #280 acceptance gate did not accept every input")
     if not (Path(root) / FIELD_PROVENANCE_MODULE).is_file():
         reasons.append("field_provenance_gate_absent: #280 is not in this checkout")
     country = (report.get("geography") or {}).get("country")
@@ -409,11 +493,18 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
             errors.append(f"input {name}: value_status {status} does not match its value")
         if (status == "missing") != (name in missing):
             errors.append(f"input {name}: missing_inputs must list exactly the missing inputs")
-        if status == "withheld" and not (mode == BLOCKED and kind == "money"):
-            errors.append(f"input {name}: only money in a BLOCKED report may be withheld")
+        if status == "withheld" and mode != BLOCKED:
+            errors.append(f"input {name}: only BLOCKED reports may withhold values")
         if mode == BLOCKED and kind == "money" and value is not None:
             errors.append(f"BLOCKED reports must not carry monetary input {name}")
-        if mode == BLOCKED and kind == "text" and isinstance(value, str) and re.search(r"[0-9]", value):
+        registered = INPUT_REGISTRY.get(name)
+        if registered is None:
+            errors.append(f"input {name} is not in the input registry")
+        elif kind != registered[0] or unit not in registered[1]:
+            errors.append(f"input {name} must be kind {registered[0]} with unit in {sorted(map(str, registered[1]))}")
+        if mode == BLOCKED and kind != "money" and value is not None:
+            errors.append(f"BLOCKED reports must not carry input values ({kind} input {name})")
+        if mode == BLOCKED and kind == "text" and isinstance(value, str) and re.search(r"\d", value):
             errors.append(f"BLOCKED reports must not carry figures in text input {name}")
         if kind == "quantity" and isinstance(value, int) and not isinstance(value, bool) and value < 0 \
                 and unit != "basis_points":
@@ -452,6 +543,10 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
     # BLOCKED carries reasons only, never figures.
     verdict = report.get("verdict") or {}
     if mode == BLOCKED:
+        texts = [verdict.get("reason")] + list(report.get("mode_reasons") or [])
+        texts += list(report.get("limitations") or [])
+        if any(isinstance(t, str) and FIGURE_TEXT.search(t) for t in texts):
+            errors.append("BLOCKED reasons and limitations must not contain money figures")
         if vehicles:
             errors.append("BLOCKED reports must not contain vehicle figures")
         if verdict.get("status") != "BLOCKED":
@@ -485,10 +580,13 @@ def rule_errors(report: dict[str, Any], root: Path = ROOT) -> list[str]:
     return errors
 
 
-def validate_report(report: Any, root: Path = ROOT, schema: dict[str, Any] | None = None) -> list[str]:
-    """Return all errors; an empty list means the report is valid."""
+def validate_report(report: Any, root: Path = ROOT) -> list[str]:
+    """Return all errors; an empty list means the report is valid.
+
+    The canonical schema is always enforced; there is no schema override.
+    """
     try:
-        errors = schema_errors(report, schema)
+        errors = schema_errors(report)
         if errors:
             return errors
         return rule_errors(report, root)

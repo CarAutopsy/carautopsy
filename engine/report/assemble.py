@@ -12,7 +12,7 @@ this module.
 """
 from __future__ import annotations
 
-from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
+from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from .validate import (
@@ -97,8 +97,11 @@ def cost_per_100km_cents(total_cents: int | None, km: int) -> int | None:
     """Null, not zero, when there is no distance (#282, #284)."""
     if total_cents is None or km <= 0:
         return None
-    per = (Decimal(total_cents) * 100 / Decimal(km)).quantize(Decimal(1), rounding=ROUND_HALF_EVEN)
-    return int(per)
+    # Exact integer half-even division; no Decimal context involved.
+    quotient, remainder = divmod(abs(total_cents) * 100, km)
+    if remainder * 2 > km or (remainder * 2 == km and quotient % 2 == 1):
+        quotient += 1
+    return -quotient if total_cents < 0 else quotient
 
 
 def vehicle_from_tco(result: dict[str, Any], *, vehicle_id: str, mode: str, horizon_km: int,
