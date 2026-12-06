@@ -22,8 +22,8 @@ def test_nexus_counts_entries_not_files():
 def test_first100_researched_vs_unattempted():
     led = json.loads((ROOT / "data/research/first100/first100_family_ledger_20261205_v3.json").read_text(encoding="utf-8"))
     counts = led.get("counts", {})
-    assert counts.get("researched", 0) > 0 and counts.get("unattempted", 0) >= 0, counts
-    assert counts.get("verified", 0) == 0, "ledger v3 must remain fail-closed"
+    assert counts.get("families_researched", 0) == 144 and counts.get("families_unattempted", 0) >= 0, counts
+    assert counts.get("families_verified", 0) == 0, "ledger v3 must remain fail-closed"
 
 
 def test_grand_ledger_and_foundry_inventoried():

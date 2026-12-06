@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SOVEREIGN II â€” executable database reconciliation (Tasks 1-5).
+"""SOVEREIGN II Ã¢â‚¬â€ executable database reconciliation (Tasks 1-5).
 
 Content-level corpus discovery, field-level extraction (no manual retyping),
 acceptance classification, engine-input utilization counts computed from
@@ -76,7 +76,7 @@ def extract_record_observations(vid: str, rec: dict, ev: dict, corpus_meta: dict
             "field": field, "value": value, "unit": unit_of(field),
             "measurement_basis": meta.get("limitation") or meta.get("source_url", ""),
             "evidence_status": meta.get("status", "unknown"),
-            "acceptance_receipt": "ADAPTER_COMPATIBLE (tco_adapter) + CONDITIONAL_SCENARIO extension â€” NOT independent acceptance",
+            "acceptance_receipt": "ADAPTER_COMPATIBLE (tco_adapter) + CONDITIONAL_SCENARIO extension Ã¢â‚¬â€ NOT independent acceptance",
             "permitted_use": "conditional scenario calculation only; publication blocked (SENTINEL HOLD, DATA-RIGHTS)",
             "mapped_by_adapter": field in adapted.get("mapped_fields", []),
         })
@@ -84,7 +84,7 @@ def extract_record_observations(vid: str, rec: dict, ev: dict, corpus_meta: dict
 
 
 def resolve_input(field: str, rec: dict, pack: dict) -> dict:
-    """Task 5: engine input contract â€” accepted observation | approved pack rule |
+    """Task 5: engine input contract Ã¢â‚¬â€ accepted observation | approved pack rule |
     explicit user assumption | DATA_GAP. Unapproved defaults never enter."""
     if field.startswith("offers.0."):
         k = "purchase_price_excl_vat_eur" if "excl" in field else "list_price_minor"
@@ -110,7 +110,7 @@ def resolve_input(field: str, rec: dict, pack: dict) -> dict:
                  "costs.tyres_eur_year", "costs.inspection_eur_year"):
         return {"field": field, "value": None, "source_class": "DATA_GAP",
                 "locator": f"country-packs/AT/defaults.yaml#{field}",
-                "note": "pack line is UNSOURCED_DEFAULT â€” unapproved default must not enter calculations"}
+                "note": "pack line is UNSOURCED_DEFAULT Ã¢â‚¬â€ unapproved default must not enter calculations"}
     return {"field": field, "value": None, "source_class": "DATA_GAP", "locator": None}
 
 
@@ -163,9 +163,9 @@ def main() -> int:
     researched = [f for f in fams if isinstance(f, dict) and f.get("researched")] if fams else []
     report["corpora"]["FIRST100"] = {
         "location": Path(ledger_files[-1]).name if ledger_files else None,
-        "entries": len(fams), "researched_families": counts.get("researched", len(researched)),
-        "unattempted_families": counts.get("unattempted", max(0, len(fams) - len(researched))),
-        "distinct_observed": counts.get("distinct_observed"), "verified": counts.get("verified", 0)}
+        "entries": len(fams), "researched_families": counts.get("families_researched", len(researched)),
+        "unattempted_families": counts.get("families_unattempted", max(0, len(fams) - len(researched))),
+        "distinct_observed": counts.get("distinct_families_observed"), "verified": counts.get("families_verified", 0)}
     intake = json.loads((ROOT / "data/research/intake/NEXUS_INTAKE_REGISTER_20261205.json").read_text(encoding="utf-8"))
     items = intake if isinstance(intake, list) else intake.get("items", intake.get("register", []))
     cls_counts = {}
@@ -209,7 +209,7 @@ def main() -> int:
     report["classification"] = cls
     report["utilization"] = {"field_map_universe": len(FIELD_UNIVERSE), "per_variant": field_counts,
                              "total_utilized": sum(v["utilized"] for v in field_counts.values()),
-                             "note": "computed from tco_adapter.FIELD_MAP x adapt_record(mapped_fields) â€” not hardcoded"}
+                             "note": "computed from tco_adapter.FIELD_MAP x adapt_record(mapped_fields) Ã¢â‚¬â€ not hardcoded"}
     demo = next((v for v in variants if json.loads(Path(v).read_text(encoding="utf-8")).get("variant_id") == "renault.5.etech.52kwh-150"), None)
     if demo:
         rec = json.loads(Path(demo).read_text(encoding="utf-8"))
