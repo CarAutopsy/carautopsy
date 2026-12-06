@@ -7,11 +7,11 @@
 | Item | Value |
 |---|---|
 | Trial date | 2026-12-06 |
-| Pilot spec | `data/trials/roadworthy_r5_techno150_20261206.json` (blob SHA-256 `de1d15c5abb57e383af488fd937ccfc2b3a210c9cf20bac66521332a0a93d455`) |
-| Harness repo git SHA | `ed609972ada17915c07872a457a7d58ffe1710f6` |
+| Pilot spec | `data/trials/roadworthy_r5_techno150_20261206.json` (blob SHA-256 `4c02f9f37ae45065c1f84e17f9f3204e064a06de8ba8d5f0924d4d19334b6cf8`) |
+| Harness repo git SHA | `cecd05eccfaebc6b3f7d072590a29b08cf622cc3` |
 | Scenario | first registration 2026-12-06 (SCENARIO), market AT, horizon from defaults pack |
 | Boundary labels | TRIAL / RESEARCH_UNVERIFIED / NOT_FOR_PUBLICATION |
-| Engine `roadworthy` | version 0.5.0, git `ed609972ada17915c07872a457a7d58ffe1710f6` (dirty), AT tax pack 1.2.0-draft (status draft), defaults 1.0.0 (5 y x 15000 km/y) |
+| Engine `roadworthy` | version 0.5.0, git `cecd05eccfaebc6b3f7d072590a29b08cf622cc3`, AT tax pack 1.2.0-draft (status draft), defaults 1.0.0 (5 y x 15000 km/y) |
 
 Settled owner decisions in force (from the packs, not changed here): DE floor-once rounding; AT § 57a cost range UNSOURCED_DEFAULT 60.30/94/157.32; NoVA M1 under § 6 Abs. 2; EUR 15 re-inspection UNSOURCED_DEFAULT.
 
@@ -60,6 +60,6 @@ Coverage:
 | Alias | File | Blob SHA-256 |
 |---|---|---|
 | `b003` | `data/research/motor_atlas_mistral_b003_20261203.json` | `2934639e3cd50e424951426fb9fba8c893592c90f07f07b2b15ec910e45ebaee` |
-| `rw_r5_evidence` | `data/research/roadworthy/renault5_e_tech_at_evidence_20261206.json` | `1b77351a17c5e5ba9cb8b37f379871cfb651b53ae66e1b727f416c8195480057` |
+| `rw_r5_evidence` | `data/research/roadworthy/renault5_e_tech_at_evidence_20261206.json` | `ba42733c9674f9d4ce1676e6a2154702776b4c2b71882fea1952cc8451fd6c8b` |
 
 _TRIAL / RESEARCH_UNVERIFIED / NOT_FOR_PUBLICATION_

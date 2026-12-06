@@ -21,7 +21,7 @@
   "sources": {
     "rw_modely_evidence": {
       "file": "data/research/roadworthy/tesla_model_y_at_evidence_20261206.json",
-      "blob_sha256": "d6a7e6479e9bb96d62b5d09b896c4b19c4414ffea8d615fecf0d053e15c8fc78"
+      "blob_sha256": "e2c8c2d22721e9b1d7dda60fdd430277cd6630f149ab9f7b438db35201726d88"
     }
   },
   "cars": [

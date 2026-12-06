@@ -21,7 +21,7 @@
   "sources": {
     "rw_ev3_evidence": {
       "file": "data/research/roadworthy/kia_ev3_at_evidence_20261206.json",
-      "blob_sha256": "4d8c3492510311b52848e82272d902ace62cb8dbd82e9a38a6a6846fe57334db"
+      "blob_sha256": "83b77e92ad397ce7615bcc102dfb5ca2c9b633ccc55f39c1090679e5aa889fdf"
     }
   },
   "cars": [

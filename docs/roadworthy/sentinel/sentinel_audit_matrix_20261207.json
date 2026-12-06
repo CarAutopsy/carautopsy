@@ -1,0 +1,3352 @@
+{
+  "schema_version": 1,
+  "operation": "OPERATION SENTINEL field-level audit",
+  "tariff_eur_kwh": 0.35,
+  "defaults": {
+    "maintenance": 150.0,
+    "insurance": 900.0,
+    "tyres": 400.0,
+    "inspection": 0.0
+  },
+  "variants": {
+    "renault.5.etech.52kwh-150": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 110000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "capture_line": 582,
+          "capture_excerpt": "maximale Leistung 110 kW (150 PS) Warnbeginn bei leerer Batterie 15–45 % (SoC wählbar)",
+          "source_value": "maximale Leistung 110 kW (150 PS) Warnbeginn bei leerer Batterie 15–45 % (SoC wählbar)",
+          "transformation": "110 kW x 1.35962 = 150 PS (printed 150)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 78000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "capture_line": 583,
+          "capture_excerpt": "Dauerleistung nach Fahrzeugschein 78 kW Leistungsreduzierung ja",
+          "source_value": "Dauerleistung nach Fahrzeugschein 78 kW Leistungsreduzierung ja",
+          "transformation": "78 kW -> 78000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "fwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "capture_line": 362,
+          "capture_excerpt": "zeigt sich mal wieder, dass bei E-Autos der Heck- dem Frontantrieb um die Hochachse, beim Zurücklenken muss man das",
+          "source_value": "zeigt sich mal wieder, dass bei E-Autos der Heck- dem Frontantrieb um die Hochachse, beim Zurücklenken muss man das",
+          "transformation": "-> fwd",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 52000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 55200,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 142,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "capture_line": 551,
+          "capture_excerpt": "Verbrauch pro 100 km lt. Hersteller (WLTP) 14,8 kWh E 15,2 kWh E",
+          "source_value": "Verbrauch pro 100 km lt. Hersteller (WLTP) 14,8 kWh E 15,2 kWh E",
+          "transformation": "1400.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 173,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "capture_line": 585,
+          "capture_excerpt": "Ecotest Verbrauch/Reichweite 17,3 kWh/100km / 345 km",
+          "source_value": "Ecotest Verbrauch/Reichweite 17,3 kWh/100km / 345 km",
+          "transformation": "1700.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1524,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "capture_line": 639,
+          "capture_excerpt": "Leergewicht/Zuladung 1.524/396 kg",
+          "source_value": "Leergewicht/Zuladung 1.524/396 kg",
+          "transformation": "1524 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 1920,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 1524+396=1920",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "CO2 [g/km] lt. Hersteller (WLTP) 0 0",
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 27241.67,
+          "source_kind": "AT-PL",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "netto x 1.2 = 32690.0 vs brutto 32690.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 3269000,
+          "source_kind": "AT-PL",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.battery_years/battery_km",
+          "current_value": [
+            8,
+            160000
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "capture_line": 589,
+          "capture_excerpt": "Garantie/garantierte Kapazität 8 Jahre bzw. 160.000 km/70 % Position der Ladeklappe Fahrerseite Kotflügel",
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre bzw. 160.000 km/70 % Position der Ladeklappe Fahrerseite Kotflügel",
+          "transformation": "Noney/Nonekm",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "warranty.vehicle_years/vehicle_km",
+          "current_value": [
+            null,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre bzw. 160.000 km/70 % Position der Ladeklappe Fahrerseite Kotflügel",
+          "transformation": "battery guarantee only — vehicle terms NOT in the cited source",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": null,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 31.35 EUR/month x 60",
+          "transformation": "continuous 78.0 kW (ded 45.0, min 10.0), GVW 1920 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": null,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 173x75000x0.35=4.54; fixed 1450.0; +tax None -> 1454.54",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "renault.scenic.etech.220-long-range-iconic": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 160000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+          "capture_line": 584,
+          "capture_excerpt": "Maximale Leistung 160 kW (218 PS) Typ 2 / dreiphasig, 230 V, Serie Begrenzbare Ladeleistung AC/DC n.b./n.b.",
+          "source_value": "Maximale Leistung 160 kW (218 PS) Typ 2 / dreiphasig, 230 V, Serie Begrenzbare Ladeleistung AC/DC n.b./n.b.",
+          "transformation": "160 kW x 1.35962 = 218 PS (printed 218)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 55000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+          "capture_line": 585,
+          "capture_excerpt": "Dauerleistung laut 55 kW Schuko / einphasig, 230 V, Option Ladeklappe verriegelt n.b.",
+          "source_value": "Dauerleistung laut 55 kW Schuko / einphasig, 230 V, Option Ladeklappe verriegelt n.b.",
+          "transformation": "55 kW -> 55000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "fwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+          "capture_line": 660,
+          "capture_excerpt": "Kraftübertragung Vorderrad",
+          "source_value": "Kraftübertragung Vorderrad",
+          "transformation": "-> fwd",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 89000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": null,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 176,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+          "capture_line": 664,
+          "capture_excerpt": "Verbrauch pro 100 km (WLTP) 17,6 kWh",
+          "source_value": "Verbrauch pro 100 km (WLTP) 17,6 kWh",
+          "transformation": "1700.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 206,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+          "capture_line": 705,
+          "capture_excerpt": "Autotest-Verbrauch 20,7 kWh/100 km Bedienung 2,5",
+          "source_value": "Autotest-Verbrauch 20,7 kWh/100 km Bedienung 2,5",
+          "transformation": "2000.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1927,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+          "capture_line": 672,
+          "capture_excerpt": "Leergewicht/Zuladung 1.927/514 kg",
+          "source_value": "Leergewicht/Zuladung 1.927/514 kg",
+          "transformation": "1927 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 2340,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 1927+514=2441",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "CO2 [g/km] lt. Hersteller",
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 42075.0,
+          "source_kind": "AT-PL",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "netto x 1.2 = 50490.0 vs brutto 50490.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 5049000,
+          "source_kind": "AT-PL",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.*",
+          "current_value": [
+            8,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": null,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 41.80 EUR/month x 60",
+          "transformation": "continuous 55.0 kW (ded 45.0, min 10.0), GVW 2340 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": null,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 206x75000x0.35=5.41; fixed 1450.0; +tax None -> 1455.41",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "kia.ev3.standard-range-air": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 150000,
+          "source_kind": "ADAC",
+          "source_ref": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 50000,
+          "source_kind": "ADAC",
+          "source_ref": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "fwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "capture_line": 46,
+          "capture_excerpt": "e-Motor Long Range 195/265 81,4 AWD - Allradantrieb 0 0% bis zu 572 € 49.040,-",
+          "source_value": "e-Motor Long Range 195/265 81,4 AWD - Allradantrieb 0 0% bis zu 572 € 49.040,-",
+          "transformation": "-> awd",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 58300,
+          "source_kind": "ADAC",
+          "source_ref": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": null,
+          "source_kind": "ADAC",
+          "source_ref": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 149,
+          "source_kind": "ADAC",
+          "source_ref": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 171,
+          "source_kind": "ADAC",
+          "source_ref": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1754,
+          "source_kind": "ADAC",
+          "source_ref": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 31241.67,
+          "source_kind": "AT-PL",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "netto x 1.2 = 37490.0 vs brutto 37490.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 3749000,
+          "source_kind": "AT-PL",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.*",
+          "current_value": [
+            7,
+            7
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": null,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 38.65 EUR/month x 60",
+          "transformation": "continuous 50.0 kW (ded 45.0, min 10.0), GVW 2270 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": null,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 171x75000x0.35=4.49; fixed 1450.0; +tax None -> 1454.49",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "tesla.model-y.hinterradantrieb.rwd": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 220000,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 114000,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "rwd",
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 60000,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": null,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 131,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 164,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1906,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 33325.0,
+          "source_kind": "AT-PL",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "netto x 1.2 = 39990.0 vs brutto 39990.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 3999000,
+          "source_kind": "AT-PL",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.*",
+          "current_value": [
+            8,
+            4
+          ],
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": null,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 64.27 EUR/month x 60",
+          "transformation": "continuous 114.0 kW (ded 45.0, min 10.0), GVW 2416 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": null,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 164x75000x0.35=4.3; fixed 1450.0; +tax None -> 1454.3",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "volkswagen.id3.neo.79-style": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 170000,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 70000,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "rwd",
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 79000,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 84000,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 143,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 180,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1966,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 40408.33,
+          "source_kind": "AT-PL",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "netto x 1.2 = 48490.0 vs brutto 48490.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 4849000,
+          "source_kind": "AT-PL",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.*",
+          "current_value": [
+            8,
+            2
+          ],
+          "source_kind": "ADAC",
+          "source_ref": null,
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": null,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 49.60 EUR/month x 60",
+          "transformation": "continuous 70.0 kW (ded 45.0, min 10.0), GVW 2430 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": null,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 180x75000x0.35=4.72; fixed 1450.0; +tax None -> 1454.72",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "MISSING",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": null,
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "renault.megane.etech.220-long-range-techno": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 160000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+          "capture_line": 515,
+          "capture_excerpt": "maximale Leistung 160 kW (218 PS) Warnbeginn bei leerer Batterie 7% Batt gelb; 4% in rot, Batt gelb, RRW \"---\"",
+          "source_value": "maximale Leistung 160 kW (218 PS) Warnbeginn bei leerer Batterie 7% Batt gelb; 4% in rot, Batt gelb, RRW \"---\"",
+          "transformation": "160 kW x 1.35962 = 218 PS (printed 218)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 55000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+          "capture_line": 516,
+          "capture_excerpt": "Dauerleistung nach Fahrzeugschein 55 kW Leistungsreduzierung n.b.",
+          "source_value": "Dauerleistung nach Fahrzeugschein 55 kW Leistungsreduzierung n.b.",
+          "transformation": "55 kW -> 55000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "fwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+          "capture_line": 36,
+          "capture_excerpt": "Frontantrieb äußerst agil unterwegs. Und die nahezu volle Ausstattung ist beim hier getes-",
+          "source_value": "Frontantrieb äußerst agil unterwegs. Und die nahezu volle Ausstattung ist beim hier getes-",
+          "transformation": "-> fwd",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 60000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 62700,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 157,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+          "capture_line": 568,
+          "capture_excerpt": "Verbrauch pro 100 km (WLTP) 16,1 kWh Einparkhilfe vorn/hinten Serie",
+          "source_value": "Verbrauch pro 100 km (WLTP) 16,1 kWh Einparkhilfe vorn/hinten Serie",
+          "transformation": "1600.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 192,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+          "capture_line": 518,
+          "capture_excerpt": "Ecotest Verbrauch/Reichweite 19,2 kWh/100km/367 km",
+          "source_value": "Ecotest Verbrauch/Reichweite 19,2 kWh/100km/367 km",
+          "transformation": "1900.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1783,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+          "capture_line": 575,
+          "capture_excerpt": "Leergewicht/Zuladung 1.783/375 kg SICHERHEIT",
+          "source_value": "Leergewicht/Zuladung 1.783/375 kg SICHERHEIT",
+          "transformation": "1783 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 2265,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 1783+375=2158",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "CO2 [g/km] lt. Hersteller (NEFZ/WLTP) 0/0 0/0",
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 32075.0,
+          "source_kind": "AT-PL",
+          "source_ref": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+          "transformation": "netto x 1.2 = 38490.0 vs brutto 38490.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 3849000,
+          "source_kind": "AT-PL",
+          "source_ref": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.battery_years/battery_km",
+          "current_value": [
+            8,
+            160000
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+          "capture_line": 522,
+          "capture_excerpt": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70% Position der Ladeklappe vorn rechts",
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70% Position der Ladeklappe vorn rechts",
+          "transformation": "8y/160000km",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.vehicle_years/vehicle_km",
+          "current_value": [
+            null,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70% Position der Ladeklappe vorn rechts",
+          "transformation": "battery guarantee only — vehicle terms NOT in the cited source",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": 1.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 38.42 EUR/month x 60",
+          "transformation": "continuous 55.0 kW (ded 45.0, min 10.0), GVW 2265 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": 13.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 192x75000x0.35=5.04; fixed 1450.0; +tax 1.0 -> 1456.04",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_cash_renault.megane.etech.220-long-range-techno.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_loan_renault.megane.etech.220-long-range-techno.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_lease_renault.megane.etech.220-long-range-techno.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "renault.r4.etech.150-techno": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 110000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+          "capture_line": 714,
+          "capture_excerpt": "maximale Leistung 110 kW (150 PS) Warnbeginn bei leerer Batterie 15 %",
+          "source_value": "maximale Leistung 110 kW (150 PS) Warnbeginn bei leerer Batterie 15 %",
+          "transformation": "110 kW x 1.35962 = 150 PS (printed 150)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 78000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+          "capture_line": 716,
+          "capture_excerpt": "Dauerleistung nach Fahrzeugschein 78 kW",
+          "source_value": "Dauerleistung nach Fahrzeugschein 78 kW",
+          "transformation": "78 kW -> 78000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "fwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+          "capture_line": 485,
+          "capture_excerpt": "Franzose kräftig um die Hochachse, sodass man beim Zurück- dem Frontantrieb vorzuziehen ist.",
+          "source_value": "Franzose kräftig um die Hochachse, sodass man beim Zurück- dem Frontantrieb vorzuziehen ist.",
+          "transformation": "-> fwd",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 52000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 55200,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 151,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+          "capture_line": 683,
+          "capture_excerpt": "Verbrauch pro 100 km lt. Hersteller (WLTP) 14,2 kWh E 15,1 kWh E",
+          "source_value": "Verbrauch pro 100 km lt. Hersteller (WLTP) 14,2 kWh E 15,1 kWh E",
+          "transformation": "1400.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 170,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+          "capture_line": 720,
+          "capture_excerpt": "Ecotest Verbrauch/Reichweite 17,0 kWh/100 km / 349 km",
+          "source_value": "Ecotest Verbrauch/Reichweite 17,0 kWh/100 km / 349 km",
+          "transformation": "1700.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1537,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+          "capture_line": 785,
+          "capture_excerpt": "Leergewicht/Zuladung 1.537/443 kg SICHERHEIT",
+          "source_value": "Leergewicht/Zuladung 1.537/443 kg SICHERHEIT",
+          "transformation": "1537 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 1980,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 1537+443=1980",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "CO2 [g/km] lt. Hersteller (WLTP) 0 0",
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 28991.67,
+          "source_kind": "AT-PL",
+          "source_ref": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+          "transformation": "netto x 1.2 = 34790.0 vs brutto 34790.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 3479000,
+          "source_kind": "AT-PL",
+          "source_ref": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.battery_years/battery_km",
+          "current_value": [
+            8,
+            160000
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+          "capture_line": 728,
+          "capture_excerpt": "Garantie/garantierte Kapazität 8 Jahre, 160.00 km, 70 %",
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.00 km, 70 %",
+          "transformation": "8y/16000km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "warranty.vehicle_years/vehicle_km",
+          "current_value": [
+            null,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.00 km, 70 %",
+          "transformation": "battery guarantee only — vehicle terms NOT in the cited source",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": 1.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 33.15 EUR/month x 60",
+          "transformation": "continuous 78.0 kW (ded 45.0, min 10.0), GVW 1980 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": 12.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 170x75000x0.35=4.46; fixed 1450.0; +tax 1.0 -> 1455.46",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_cash_renault.r4.etech.150-techno.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_loan_renault.r4.etech.150-techno.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_lease_renault.r4.etech.150-techno.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "citroen.c3.etank.113-standard-you": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 83000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+          "capture_line": 648,
+          "capture_excerpt": "maximale Leistung 83 kW(113 PS) Warnbeginn bei leerer Batterie 24 % SoC",
+          "source_value": "maximale Leistung 83 kW(113 PS) Warnbeginn bei leerer Batterie 24 % SoC",
+          "transformation": "83 kW x 1.35962 = 113 PS (printed 113)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 53000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+          "capture_line": 649,
+          "capture_excerpt": "Dauerleistung nach Fahrzeugschein 53 kW Leistungsreduzierung ja",
+          "source_value": "Dauerleistung nach Fahrzeugschein 53 kW Leistungsreduzierung ja",
+          "transformation": "53 kW -> 53000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "fwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+          "capture_line": 566,
+          "capture_excerpt": "Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht -",
+          "source_value": "Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht -",
+          "transformation": "-> fwd",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 43800,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 44000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 168,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+          "capture_line": 533,
+          "capture_excerpt": "Verbrauch pro 100 km lt. Hersteller (WLTP) 16,7 kWh E 16,8 kWh E",
+          "source_value": "Verbrauch pro 100 km lt. Hersteller (WLTP) 16,7 kWh E 16,8 kWh E",
+          "transformation": "1600.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 199,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+          "capture_line": 651,
+          "capture_excerpt": "Ecotest Verbrauch/Reichweite 19,9 kWh/100km/255 km",
+          "source_value": "Ecotest Verbrauch/Reichweite 19,9 kWh/100km/255 km",
+          "transformation": "1900.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1491,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+          "capture_line": 576,
+          "capture_excerpt": "Leergewicht/Zuladung 1.491/419 kg SICHERHEIT",
+          "source_value": "Leergewicht/Zuladung 1.491/419 kg SICHERHEIT",
+          "transformation": "1491 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 1910,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/08-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 1491+419=1910",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "CO2 [g/km] lt. Hersteller (WLTP) 0 0",
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 21466.67,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/08-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/08-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+          "transformation": "netto x 1.2 = 25760.0 vs brutto 25760.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 2576000,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/08-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/08-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.battery_years/battery_km",
+          "current_value": [
+            8,
+            106000
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+          "capture_line": 659,
+          "capture_excerpt": "Garantie/garantierte Kapazität 8 Jahre, 106.000 km/70 % SoC",
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 106.000 km/70 % SoC",
+          "transformation": "8y/106000km",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.vehicle_years/vehicle_km",
+          "current_value": [
+            null,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 106.000 km/70 % SoC",
+          "transformation": "battery guarantee only — vehicle terms NOT in the cited source",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": 76380.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 25.30 EUR/month x 60",
+          "transformation": "continuous 53.0 kW (ded 45.0, min 10.0), GVW 1910 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": 13.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 199x75000x0.35=5.22; fixed 1450.0; +tax 76380.0 -> 77835.22",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_cash_citroen.c3.etank.113-standard-you.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_loan_citroen.c3.etank.113-standard-you.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_lease_citroen.c3.etank.113-standard-you.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "fiat.grande-panda.electro.la-prima": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 83000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+          "capture_line": 521,
+          "capture_excerpt": "maximale Leistung 83 kW(113 PS) Warnbeginn bei leerer Batterie 24 % SoC",
+          "source_value": "maximale Leistung 83 kW(113 PS) Warnbeginn bei leerer Batterie 24 % SoC",
+          "transformation": "83 kW x 1.35962 = 113 PS (printed 113)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 53000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+          "capture_line": 522,
+          "capture_excerpt": "Dauerleistung nach Fahrzeugschein 53 kW Leistungsreduzierung ja",
+          "source_value": "Dauerleistung nach Fahrzeugschein 53 kW Leistungsreduzierung ja",
+          "transformation": "53 kW -> 53000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "fwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+          "capture_line": 578,
+          "capture_excerpt": "Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht -",
+          "source_value": "Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht -",
+          "transformation": "-> fwd",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 43800,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 44000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 168,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+          "capture_line": 489,
+          "capture_excerpt": "Verbrauch pro 100 km lt. Hersteller (WLTP) 16,8 kWh E 16,8 kWh E",
+          "source_value": "Verbrauch pro 100 km lt. Hersteller (WLTP) 16,8 kWh E 16,8 kWh E",
+          "transformation": "1600.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 198,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+          "capture_line": 524,
+          "capture_excerpt": "Ecotest Verbrauch/Reichweite 19,8 kWh/100km/253 km",
+          "source_value": "Ecotest Verbrauch/Reichweite 19,8 kWh/100km/253 km",
+          "transformation": "1900.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1554,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+          "capture_line": 589,
+          "capture_excerpt": "Leergewicht/Zuladung 1.554/431 kg SICHERHEIT",
+          "source_value": "Leergewicht/Zuladung 1.554/431 kg SICHERHEIT",
+          "transformation": "1554 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 1985,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 1554+431=1985",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "CO2 [g/km] lt. Hersteller (WLTP) 0 0",
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 23666.67,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+          "transformation": "netto x 1.2 = 28400.0 vs brutto 28400.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 2840000,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.battery_years/battery_km",
+          "current_value": [
+            8,
+            160000
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+          "capture_line": 532,
+          "capture_excerpt": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km/70 %",
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km/70 %",
+          "transformation": "8y/160000km",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.vehicle_years/vehicle_km",
+          "current_value": [
+            null,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km/70 %",
+          "transformation": "battery guarantee only — vehicle terms NOT in the cited source",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": 87720.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 27.55 EUR/month x 60",
+          "transformation": "continuous 53.0 kW (ded 45.0, min 10.0), GVW 1985 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": 13.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 198x75000x0.35=5.2; fixed 1450.0; +tax 87720.0 -> 89175.2",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_cash_fiat.grande-panda.electro.la-prima.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_loan_fiat.grande-panda.electro.la-prima.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_lease_fiat.grande-panda.electro.la-prima.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "peugeot.208.etank.156-gt-exclusive": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 115000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+          "capture_line": 536,
+          "capture_excerpt": "maximale Leistung 115 kW (156 PS) Warnbeginn bei leerer Batterie 12% \"Batterieladestand niedrig\", 10% Akusti-",
+          "source_value": "maximale Leistung 115 kW (156 PS) Warnbeginn bei leerer Batterie 12% \"Batterieladestand niedrig\", 10% Akusti-",
+          "transformation": "115 kW x 1.35962 = 156 PS (printed 156)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 62000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+          "capture_line": 537,
+          "capture_excerpt": "Dauerleistung nach Fahrzeugschein 62 kW sches Signal + Batterie gelb, 2% \"Batterieladezustand kritisch: Leistung redu-",
+          "source_value": "Dauerleistung nach Fahrzeugschein 62 kW sches Signal + Batterie gelb, 2% \"Batterieladezustand kritisch: Leistung redu-",
+          "transformation": "62 kW -> 62000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "fwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+          "capture_line": 584,
+          "capture_excerpt": "Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht -",
+          "source_value": "Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht -",
+          "transformation": "-> fwd",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 51000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 54000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 145,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+          "capture_line": 506,
+          "capture_excerpt": "Verbrauch pro 100 km lt. Hersteller (WLTP) 16,1 kWh E 14,5 kWh E",
+          "source_value": "Verbrauch pro 100 km lt. Hersteller (WLTP) 16,1 kWh E 14,5 kWh E",
+          "transformation": "1600.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 160,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+          "capture_line": 540,
+          "capture_excerpt": "Ecotest Verbrauch/Reichweite 16,0 kWh/100km / 362 km",
+          "source_value": "Ecotest Verbrauch/Reichweite 16,0 kWh/100km / 362 km",
+          "transformation": "1600.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1530,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+          "capture_line": 595,
+          "capture_excerpt": "Leergewicht/Zuladung 1.530/380 kg SICHERHEIT",
+          "source_value": "Leergewicht/Zuladung 1.530/380 kg SICHERHEIT",
+          "transformation": "1530 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 1910,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 1530+380=1910",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "CO2 [g/km] lt. Hersteller (WLTP) 0 0",
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 32600.0,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+          "transformation": "netto x 1.2 = 39120.0 vs brutto 39120.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 3912000,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.battery_years/battery_km",
+          "current_value": [
+            8,
+            160000
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+          "capture_line": 544,
+          "capture_excerpt": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 % Position der Ladeklappe Fahrerseitehinten",
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 % Position der Ladeklappe Fahrerseitehinten",
+          "transformation": "8y/160000km",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.vehicle_years/vehicle_km",
+          "current_value": [
+            null,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 % Position der Ladeklappe Fahrerseitehinten",
+          "transformation": "battery guarantee only — vehicle terms NOT in the cited source",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": 93900.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 27.05 EUR/month x 60",
+          "transformation": "continuous 62.0 kW (ded 45.0, min 10.0), GVW 1910 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": 12.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 160x75000x0.35=4.2; fixed 1450.0; +tax 93900.0 -> 95354.2",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_cash_peugeot.208.etank.156-gt-exclusive.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_loan_peugeot.208.etank.156-gt-exclusive.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_lease_peugeot.208.etank.156-gt-exclusive.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "jeep.avenger.elettrica.longitude": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 115000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+          "capture_line": 561,
+          "capture_excerpt": "maximale Leistung 115 kW (156 PS) Warnbeginn bei leerer Batterie 12% \"Batterieladezustand gering\",",
+          "source_value": "maximale Leistung 115 kW (156 PS) Warnbeginn bei leerer Batterie 12% \"Batterieladezustand gering\",",
+          "transformation": "115 kW x 1.35962 = 156 PS (printed 156)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 62000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+          "capture_line": 562,
+          "capture_excerpt": "Dauerleistung nach Fahrzeugschein 62 kW 10% Akustisches Signal, 2% \"Batterieladezustand kritisch\", Schildkröte",
+          "source_value": "Dauerleistung nach Fahrzeugschein 62 kW 10% Akustisches Signal, 2% \"Batterieladezustand kritisch\", Schildkröte",
+          "transformation": "62 kW -> 62000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "fwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+          "capture_line": 609,
+          "capture_excerpt": "Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht Serie/-",
+          "source_value": "Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht Serie/-",
+          "transformation": "-> fwd",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 51000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 54000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 158,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+          "capture_line": 613,
+          "capture_excerpt": "Verbrauch pro 100 km (WLTP) 15,8 kWh Einparkhilfe vorn/hinten Serie",
+          "source_value": "Verbrauch pro 100 km (WLTP) 15,8 kWh Einparkhilfe vorn/hinten Serie",
+          "transformation": "1500.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 184,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+          "capture_line": 564,
+          "capture_excerpt": "Ecotest Verbrauch/Reichweite 18,4 kWh/100km/314 km Notfallstrecke bei Neustart n.b.",
+          "source_value": "Ecotest Verbrauch/Reichweite 18,4 kWh/100km/314 km Notfallstrecke bei Neustart n.b.",
+          "transformation": "1800.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1536,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+          "capture_line": 620,
+          "capture_excerpt": "Leergewicht/Zuladung 1.536/479 kg SICHERHEIT",
+          "source_value": "Leergewicht/Zuladung 1.536/479 kg SICHERHEIT",
+          "transformation": "1536 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 2015,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Avenger_MY25.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 1536+479=2015",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "CO2 [g/km] lt. Hersteller (NEFZ/WLTP) 0/0",
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 30500.0,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Avenger_MY25.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Avenger_MY25.pdf",
+          "transformation": "netto x 1.2 = 36600.0 vs brutto 36600.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 3660000,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Avenger_MY25.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Avenger_MY25.pdf",
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.battery_years/battery_km",
+          "current_value": [
+            8,
+            160000
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+          "capture_line": 568,
+          "capture_excerpt": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km Position der Ladeklappe Fahrerseite hinten",
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km Position der Ladeklappe Fahrerseite hinten",
+          "transformation": "8y/160000km",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.vehicle_years/vehicle_km",
+          "current_value": [
+            null,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km Position der Ladeklappe Fahrerseite hinten",
+          "transformation": "battery guarantee only — vehicle terms NOT in the cited source",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": 94980.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 30.20 EUR/month x 60",
+          "transformation": "continuous 62.0 kW (ded 45.0, min 10.0), GVW 2015 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": 13.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 184x75000x0.35=4.83; fixed 1450.0; +tax 94980.0 -> 96434.83",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_cash_jeep.avenger.elettrica.longitude.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_loan_jeep.avenger.elettrica.longitude.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_lease_jeep.avenger.elettrica.longitude.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "alfa-romeo.junior.elettrica": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 115000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+          "capture_line": 853,
+          "capture_excerpt": "maximale Leistung 115 kW(156 PS) Warnbeginn bei leerer Batterie 12 % SoC",
+          "source_value": "maximale Leistung 115 kW(156 PS) Warnbeginn bei leerer Batterie 12 % SoC",
+          "transformation": "115 kW x 1.35962 = 156 PS (printed 156)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 62000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+          "capture_line": 854,
+          "capture_excerpt": "Dauerleistung nach Fahrzeugschein 62 kW Leistungsreduzierung ja",
+          "source_value": "Dauerleistung nach Fahrzeugschein 62 kW Leistungsreduzierung ja",
+          "transformation": "62 kW -> 62000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "fwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+          "capture_line": 505,
+          "capture_excerpt": "wird insbesondere nach Richtungswechseln leicht – das ESP renzial, welches für eine bessere Kraftübertragung sorgen",
+          "source_value": "wird insbesondere nach Richtungswechseln leicht – das ESP renzial, welches für eine bessere Kraftübertragung sorgen",
+          "transformation": "-> awd",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 51000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 54000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 151,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+          "capture_line": 736,
+          "capture_excerpt": "Verbrauch pro 100 km lt. Hersteller (WLTP) 15,1 kWh E 17,5 kWh E",
+          "source_value": "Verbrauch pro 100 km lt. Hersteller (WLTP) 15,1 kWh E 17,5 kWh E",
+          "transformation": "1500.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 165,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+          "capture_line": 856,
+          "capture_excerpt": "Ecotest Verbrauch/Reichweite 16,5 kWh/100km/335 km",
+          "source_value": "Ecotest Verbrauch/Reichweite 16,5 kWh/100km/335 km",
+          "transformation": "1600.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1620,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+          "capture_line": 780,
+          "capture_excerpt": "Leergewicht/Zuladung 1.620/420 kg SICHERHEIT",
+          "source_value": "Leergewicht/Zuladung 1.620/420 kg SICHERHEIT",
+          "transformation": "1620 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 2040,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": "https://www.vogl-auto.at/app/uploads/2026/01/alfa-romeo-junior-preisliste-at-nova-2026-vogl-auto.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 1620+420=2040",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "CO2 [g/km] lt. Hersteller (WLTP) 0 0",
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 33250.0,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.vogl-auto.at/app/uploads/2026/01/alfa-romeo-junior-preisliste-at-nova-2026-vogl-auto.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.vogl-auto.at/app/uploads/2026/01/alfa-romeo-junior-preisliste-at-nova-2026-vogl-auto.pdf",
+          "transformation": "netto x 1.2 = 39900.0 vs brutto 39900.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 3990000,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.vogl-auto.at/app/uploads/2026/01/alfa-romeo-junior-preisliste-at-nova-2026-vogl-auto.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.vogl-auto.at/app/uploads/2026/01/alfa-romeo-junior-preisliste-at-nova-2026-vogl-auto.pdf",
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.battery_years/battery_km",
+          "current_value": [
+            8,
+            160000
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+          "capture_line": 860,
+          "capture_excerpt": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 % Position der Ladeklappe Fahrerseite hinten",
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 % Position der Ladeklappe Fahrerseite hinten",
+          "transformation": "8y/160000km",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.vehicle_years/vehicle_km",
+          "current_value": [
+            null,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 % Position der Ladeklappe Fahrerseite hinten",
+          "transformation": "battery guarantee only — vehicle terms NOT in the cited source",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": 1.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 30.95 EUR/month x 60",
+          "transformation": "continuous 62.0 kW (ded 45.0, min 10.0), GVW 2040 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": 12.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 165x75000x0.35=4.33; fixed 1450.0; +tax 1.0 -> 1455.33",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_cash_alfa-romeo.junior.elettrica.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_loan_alfa-romeo.junior.elettrica.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_lease_alfa-romeo.junior.elettrica.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "audi.q4-etron.40-advanced": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 150000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+          "capture_line": 647,
+          "capture_excerpt": "Maximale Leistung 150 kW (204 PS) Typ 2 / dreiphasig, 230 V, 32 A Serie Maximaler Ladestand wählbar Ja",
+          "source_value": "Maximale Leistung 150 kW (204 PS) Typ 2 / dreiphasig, 230 V, 32 A Serie Maximaler Ladestand wählbar Ja",
+          "transformation": "150 kW x 1.35962 = 204 PS (printed 204)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 70000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+          "capture_line": 648,
+          "capture_excerpt": "Dauerleistung laut 70 kW Schuko / einphasig, 230 V, 10 A Option Begrenzbare Ladeleistung AC/DC Nein/Nein",
+          "source_value": "Dauerleistung laut 70 kW Schuko / einphasig, 230 V, 10 A Option Begrenzbare Ladeleistung AC/DC Nein/Nein",
+          "transformation": "70 kW -> 70000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "rwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+          "capture_line": 722,
+          "capture_excerpt": "Kraftübertragung Hinterrad",
+          "source_value": "Kraftübertragung Hinterrad",
+          "transformation": "-> rwd",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 59000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 63000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 166,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+          "capture_line": 726,
+          "capture_excerpt": "Verbrauch pro 100 km (WLTP) 16,6 kWh 3 6 8",
+          "source_value": "Verbrauch pro 100 km (WLTP) 16,6 kWh 3 6 8",
+          "transformation": "1600.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 212,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+          "capture_line": 767,
+          "capture_excerpt": "Autotest-Verbrauch 21,2 kWh/100 km",
+          "source_value": "Autotest-Verbrauch 21,2 kWh/100 km",
+          "transformation": "2100.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 2035,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+          "capture_line": 735,
+          "capture_excerpt": "Leergewicht/Zuladung 2.035/505 kg",
+          "source_value": "Leergewicht/Zuladung 2.035/505 kg",
+          "transformation": "2035 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 2540,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 2035+505=2540",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "CO2 [g/km] lt. Hersteller",
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 40563.33,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+          "transformation": "netto x 1.2 = 48676.0 vs brutto 48676.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 4867600,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.*",
+          "current_value": [
+            8,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": 1.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 54.55 EUR/month x 60",
+          "transformation": "continuous 70.0 kW (ded 45.0, min 10.0), GVW 2540 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": 14.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 212x75000x0.35=5.56; fixed 1450.0; +tax 1.0 -> 1456.56",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_cash_audi.q4-etron.40-advanced.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_loan_audi.q4-etron.40-advanced.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_lease_audi.q4-etron.40-advanced.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "bmw.ix1.xdrive30": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 230000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+          "capture_line": 629,
+          "capture_excerpt": "maximale Leistung 230 kW (313 PS) Warnbeginn bei leerer Batterie 15% \"Reichweite gering/Laden?\", 10% Batt.",
+          "source_value": "maximale Leistung 230 kW (313 PS) Warnbeginn bei leerer Batterie 15% \"Reichweite gering/Laden?\", 10% Batt.",
+          "transformation": "230 kW x 1.35962 = 313 PS (printed 313)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 94000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+          "capture_line": 631,
+          "capture_excerpt": "Dauerleistung nach Fahrzeugschein 94 kW",
+          "source_value": "Dauerleistung nach Fahrzeugschein 94 kW",
+          "transformation": "94 kW -> 94000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "awd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+          "capture_line": 12,
+          "capture_excerpt": "30 km/h geht es in nur 0,6 s. Dank Allradantrieb kommt die Leistung in allen Lebenslagen best-",
+          "source_value": "30 km/h geht es in nur 0,6 s. Dank Allradantrieb kommt die Leistung in allen Lebenslagen best-",
+          "transformation": "-> awd",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 64700,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 66400,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 171,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+          "capture_line": 685,
+          "capture_excerpt": "Verbrauch pro 100 km (WLTP) 17,1 kWh Einparkhilfe vorn/hinten Serie",
+          "source_value": "Verbrauch pro 100 km (WLTP) 17,1 kWh Einparkhilfe vorn/hinten Serie",
+          "transformation": "1700.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 199,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+          "capture_line": 635,
+          "capture_excerpt": "Ecotest Verbrauch/Reichweite 19,9 kWh/100km/377 km",
+          "source_value": "Ecotest Verbrauch/Reichweite 19,9 kWh/100km/377 km",
+          "transformation": "1900.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 2085,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+          "capture_line": 692,
+          "capture_excerpt": "Leergewicht/Zuladung 2.085/495 kg SICHERHEIT",
+          "source_value": "Leergewicht/Zuladung 2.085/495 kg SICHERHEIT",
+          "transformation": "2085 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 2580,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": "atlas://b014/ix1-at-bev-306#pricing (BMW AT PDF-Preisliste, source X1 Fahrzeugpreise-Tabelle)",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 2085+495=2580",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 47330.0,
+          "source_kind": "AT-PL",
+          "source_ref": "atlas://b014/ix1-at-bev-306#pricing (BMW AT PDF-Preisliste, source X1 Fahrzeugpreise-Tabelle)",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "atlas://b014/ix1-at-bev-306#pricing (BMW AT PDF-Preisliste, source X1 Fahrzeugpreise-Tabelle)",
+          "transformation": "netto x 1.2 = 56796.0 vs brutto 56796.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 5679600,
+          "source_kind": "AT-PL",
+          "source_ref": "atlas://b014/ix1-at-bev-306#pricing (BMW AT PDF-Preisliste, source X1 Fahrzeugpreise-Tabelle)",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "atlas://b014/ix1-at-bev-306#pricing (BMW AT PDF-Preisliste, source X1 Fahrzeugpreise-Tabelle)",
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.battery_years/battery_km",
+          "current_value": [
+            8,
+            160000
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+          "capture_line": 639,
+          "capture_excerpt": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km Position der Ladeklappe hinten rechts",
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km Position der Ladeklappe hinten rechts",
+          "transformation": "8y/160000km",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.vehicle_years/vehicle_km",
+          "current_value": [
+            null,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km Position der Ladeklappe hinten rechts",
+          "transformation": "battery guarantee only — vehicle terms NOT in the cited source",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": 2.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 63.75 EUR/month x 60",
+          "transformation": "continuous 94.0 kW (ded 45.0, min 10.0), GVW 2580 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": 15.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 199x75000x0.35=5.22; fixed 1450.0; +tax 2.0 -> 1457.22",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_cash_bmw.ix1.xdrive30.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_loan_bmw.ix1.xdrive30.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_lease_bmw.ix1.xdrive30.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    },
+    "peugeot.2008.etank.156-style": {
+      "fields": [
+        {
+          "field": "performance.electric_motor_peak_power_w",
+          "current_value": 115000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+          "capture_line": 553,
+          "capture_excerpt": "maximale Leistung 115 kW (156 PS) Warnbeginn bei leerer Batterie: 12 % \"Batterieladestand niedrig\"; 2 % \"Batte-",
+          "source_value": "maximale Leistung 115 kW (156 PS) Warnbeginn bei leerer Batterie: 12 % \"Batterieladestand niedrig\"; 2 % \"Batte-",
+          "transformation": "115 kW x 1.35962 = 156 PS (printed 156)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.electric_motor_continuous_power_w",
+          "current_value": 62000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+          "capture_line": 554,
+          "capture_excerpt": "Dauerleistung nach Fahrzeugschein 62 kW rieladezustand kritisch: Leistung reduziert\", Schildkröte",
+          "source_value": "Dauerleistung nach Fahrzeugschein 62 kW rieladezustand kritisch: Leistung reduziert\", Schildkröte",
+          "transformation": "62 kW -> 62000 W",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "performance.drive",
+          "current_value": "fwd",
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+          "capture_line": 600,
+          "capture_excerpt": "Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht -",
+          "source_value": "Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht -",
+          "transformation": "-> fwd",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "energy.battery_usable_wh",
+          "current_value": 51000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.battery_gross_wh",
+          "current_value": 54000,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": null,
+          "transformation": null,
+          "verdict": "UNKNOWN_UNDOCUMENTED"
+        },
+        {
+          "field": "energy.consumption_wh_km.wltp_combined",
+          "current_value": 155,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+          "capture_line": 522,
+          "capture_excerpt": "Verbrauch pro 100 km lt. Hersteller (WLTP) 16,0 kWh E 15,5 kWh E",
+          "source_value": "Verbrauch pro 100 km lt. Hersteller (WLTP) 16,0 kWh E 15,5 kWh E",
+          "transformation": "1600.0 Wh/km",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "energy.consumption_wh_km.real_world",
+          "current_value": 179,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+          "capture_line": 556,
+          "capture_excerpt": "Ecotest Verbrauch/Reichweite 17,9 kWh/100km / 321 km Notfallstrecke bei Neustart n.b.",
+          "source_value": "Ecotest Verbrauch/Reichweite 17,9 kWh/100km / 321 km Notfallstrecke bei Neustart n.b.",
+          "transformation": "1700.0 Wh/km (incl. charging losses)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "dimensions.own_weight_kg",
+          "current_value": 1623,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+          "capture_line": 611,
+          "capture_excerpt": "Leergewicht/Zuladung 1.623/407 kg SICHERHEIT",
+          "source_value": "Leergewicht/Zuladung 1.623/407 kg SICHERHEIT",
+          "transformation": "1623 kg (test car Leergewicht)",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "dimensions.max_permissible_mass_kg",
+          "current_value": 2030,
+          "source_kind": "AT-doc/atlas GVW",
+          "source_ref": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "documented sum 1623+407=2030",
+          "transformation": "GVW from AT document; ADAC sum cross-check",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "emissions.co2_wltp_gpkm",
+          "current_value": 0,
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "CO2 [g/km] lt. Hersteller (WLTP) 0 0",
+          "transformation": "0 g/km BEV convention",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.purchase_price_excl_vat_eur",
+          "current_value": 28750.0,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
+          "transformation": "netto x 1.2 = 34500.0 vs brutto 34500.0",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "offers.0.list_price_minor",
+          "current_value": 3450000,
+          "source_kind": "AT-PL",
+          "source_ref": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
+          "transformation": "brutto minor units",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.battery_years/battery_km",
+          "current_value": [
+            8,
+            160000
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+          "capture_line": 560,
+          "capture_excerpt": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 % Position der Ladeklappe Fahrerseitehinten",
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 % Position der Ladeklappe Fahrerseitehinten",
+          "transformation": "8y/160000km",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "warranty.vehicle_years/vehicle_km",
+          "current_value": [
+            null,
+            null
+          ],
+          "source_kind": "ADAC",
+          "source_ref": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+          "capture_line": null,
+          "capture_excerpt": null,
+          "source_value": "Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 % Position der Ladeklappe Fahrerseitehinten",
+          "transformation": "battery guarantee only — vehicle terms NOT in the cited source",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.motor_tax_5y",
+          "current_value": 1.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "progressive taxes.yaml bev_m1: 30.65 EUR/month x 60",
+          "transformation": "continuous 62.0 kW (ded 45.0, min 10.0), GVW 2030 kg (ded 900.0, min 200.0)",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.tco_total_5y",
+          "current_value": 13.0,
+          "source_kind": "INDEPENDENT-RECOMPUTE",
+          "source_ref": "country-packs/AT",
+          "source_value": "energy 179x75000x0.35=4.7; fixed 1450.0; +tax 1.0 -> 1455.7",
+          "transformation": "operating-cost sum",
+          "verdict": "DISCREPANCY"
+        },
+        {
+          "field": "engine.finance_cash",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_cash_peugeot.2008.etank.156-style.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_loan",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_loan_peugeot.2008.etank.156-style.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "engine.finance_lease",
+          "current_value": "present",
+          "source_kind": "ENGINE",
+          "source_ref": "country-packs/AT",
+          "source_value": "finance_lease_peugeot.2008.etank.156-style.json",
+          "transformation": "scenario payload x acquisition mode",
+          "verdict": "CONFIRMED"
+        },
+        {
+          "field": "adapter.accepted",
+          "current_value": true,
+          "source_kind": "ADAPTER",
+          "source_ref": "country-packs/AT",
+          "source_value": [],
+          "transformation": "mandatory-input gate",
+          "verdict": "CONFIRMED"
+        }
+      ],
+      "plausibility": []
+    }
+  },
+  "discrepancies": {
+    "renault.5.etech.52kwh-150": [
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=52000, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=55200, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=142, source=Verbrauch pro 100 km lt. Hersteller (WLTP) 14,8 kWh E 15,2 kWh E)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=173, source=Ecotest Verbrauch/Reichweite 17,3 kWh/100km / 345 km)",
+      "warranty.battery_years/battery_km: DISCREPANCY (current=[8, 160000], source=Garantie/garantierte Kapazität 8 Jahre bzw. 160.000 km/70 % Position der Ladeklappe Fahrerseite Kotflügel)",
+      "engine.motor_tax_5y: DISCREPANCY (current=None, source=progressive taxes.yaml bev_m1: 31.35 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=None, source=energy 173x75000x0.35=4.54; fixed 1450.0; +tax None -> 1454.54)",
+      "engine.finance_cash: DISCREPANCY (current=MISSING, source=None)",
+      "engine.finance_loan: DISCREPANCY (current=MISSING, source=None)",
+      "engine.finance_lease: DISCREPANCY (current=MISSING, source=None)"
+    ],
+    "renault.scenic.etech.220-long-range-iconic": [
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=89000, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=None, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=176, source=Verbrauch pro 100 km (WLTP) 17,6 kWh)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=206, source=Autotest-Verbrauch 20,7 kWh/100 km Bedienung 2,5)",
+      "warranty.*: UNKNOWN_UNDOCUMENTED (current=[8, None], source=None)",
+      "engine.motor_tax_5y: DISCREPANCY (current=None, source=progressive taxes.yaml bev_m1: 41.80 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=None, source=energy 206x75000x0.35=5.41; fixed 1450.0; +tax None -> 1455.41)",
+      "engine.finance_cash: DISCREPANCY (current=MISSING, source=None)",
+      "engine.finance_loan: DISCREPANCY (current=MISSING, source=None)",
+      "engine.finance_lease: DISCREPANCY (current=MISSING, source=None)"
+    ],
+    "kia.ev3.standard-range-air": [
+      "performance.electric_motor_peak_power_w: UNKNOWN_UNDOCUMENTED (current=150000, source=None)",
+      "performance.electric_motor_continuous_power_w: UNKNOWN_UNDOCUMENTED (current=50000, source=None)",
+      "performance.drive: DISCREPANCY (current=fwd, source=e-Motor Long Range 195/265 81,4 AWD - Allradantrieb 0 0% bis zu 572 € 49.040,-)",
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=58300, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=None, source=None)",
+      "energy.consumption_wh_km.wltp_combined: UNKNOWN_UNDOCUMENTED (current=149, source=None)",
+      "energy.consumption_wh_km.real_world: UNKNOWN_UNDOCUMENTED (current=171, source=None)",
+      "dimensions.own_weight_kg: UNKNOWN_UNDOCUMENTED (current=1754, source=None)",
+      "warranty.*: UNKNOWN_UNDOCUMENTED (current=[7, 7], source=None)",
+      "engine.motor_tax_5y: DISCREPANCY (current=None, source=progressive taxes.yaml bev_m1: 38.65 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=None, source=energy 171x75000x0.35=4.49; fixed 1450.0; +tax None -> 1454.49)",
+      "engine.finance_cash: DISCREPANCY (current=MISSING, source=None)",
+      "engine.finance_loan: DISCREPANCY (current=MISSING, source=None)",
+      "engine.finance_lease: DISCREPANCY (current=MISSING, source=None)"
+    ],
+    "tesla.model-y.hinterradantrieb.rwd": [
+      "performance.electric_motor_peak_power_w: UNKNOWN_UNDOCUMENTED (current=220000, source=None)",
+      "performance.electric_motor_continuous_power_w: UNKNOWN_UNDOCUMENTED (current=114000, source=None)",
+      "performance.drive: UNKNOWN_UNDOCUMENTED (current=rwd, source=None)",
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=60000, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=None, source=None)",
+      "energy.consumption_wh_km.wltp_combined: UNKNOWN_UNDOCUMENTED (current=131, source=None)",
+      "energy.consumption_wh_km.real_world: UNKNOWN_UNDOCUMENTED (current=164, source=None)",
+      "dimensions.own_weight_kg: UNKNOWN_UNDOCUMENTED (current=1906, source=None)",
+      "warranty.*: UNKNOWN_UNDOCUMENTED (current=[8, 4], source=None)",
+      "engine.motor_tax_5y: DISCREPANCY (current=None, source=progressive taxes.yaml bev_m1: 64.27 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=None, source=energy 164x75000x0.35=4.3; fixed 1450.0; +tax None -> 1454.3)",
+      "engine.finance_cash: DISCREPANCY (current=MISSING, source=None)",
+      "engine.finance_loan: DISCREPANCY (current=MISSING, source=None)",
+      "engine.finance_lease: DISCREPANCY (current=MISSING, source=None)"
+    ],
+    "volkswagen.id3.neo.79-style": [
+      "performance.electric_motor_peak_power_w: UNKNOWN_UNDOCUMENTED (current=170000, source=None)",
+      "performance.electric_motor_continuous_power_w: UNKNOWN_UNDOCUMENTED (current=70000, source=None)",
+      "performance.drive: UNKNOWN_UNDOCUMENTED (current=rwd, source=None)",
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=79000, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=84000, source=None)",
+      "energy.consumption_wh_km.wltp_combined: UNKNOWN_UNDOCUMENTED (current=143, source=None)",
+      "energy.consumption_wh_km.real_world: UNKNOWN_UNDOCUMENTED (current=180, source=None)",
+      "dimensions.own_weight_kg: UNKNOWN_UNDOCUMENTED (current=1966, source=None)",
+      "warranty.*: UNKNOWN_UNDOCUMENTED (current=[8, 2], source=None)",
+      "engine.motor_tax_5y: DISCREPANCY (current=None, source=progressive taxes.yaml bev_m1: 49.60 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=None, source=energy 180x75000x0.35=4.72; fixed 1450.0; +tax None -> 1454.72)",
+      "engine.finance_cash: DISCREPANCY (current=MISSING, source=None)",
+      "engine.finance_loan: DISCREPANCY (current=MISSING, source=None)",
+      "engine.finance_lease: DISCREPANCY (current=MISSING, source=None)"
+    ],
+    "renault.megane.etech.220-long-range-techno": [
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=60000, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=62700, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=157, source=Verbrauch pro 100 km (WLTP) 16,1 kWh Einparkhilfe vorn/hinten Serie)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=192, source=Ecotest Verbrauch/Reichweite 19,2 kWh/100km/367 km)",
+      "engine.motor_tax_5y: DISCREPANCY (current=1.0, source=progressive taxes.yaml bev_m1: 38.42 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=13.0, source=energy 192x75000x0.35=5.04; fixed 1450.0; +tax 1.0 -> 1456.04)"
+    ],
+    "renault.r4.etech.150-techno": [
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=52000, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=55200, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=151, source=Verbrauch pro 100 km lt. Hersteller (WLTP) 14,2 kWh E 15,1 kWh E)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=170, source=Ecotest Verbrauch/Reichweite 17,0 kWh/100 km / 349 km)",
+      "warranty.battery_years/battery_km: DISCREPANCY (current=[8, 160000], source=Garantie/garantierte Kapazität 8 Jahre, 160.00 km, 70 %)",
+      "engine.motor_tax_5y: DISCREPANCY (current=1.0, source=progressive taxes.yaml bev_m1: 33.15 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=12.0, source=energy 170x75000x0.35=4.46; fixed 1450.0; +tax 1.0 -> 1455.46)"
+    ],
+    "citroen.c3.etank.113-standard-you": [
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=43800, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=44000, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=168, source=Verbrauch pro 100 km lt. Hersteller (WLTP) 16,7 kWh E 16,8 kWh E)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=199, source=Ecotest Verbrauch/Reichweite 19,9 kWh/100km/255 km)",
+      "engine.motor_tax_5y: DISCREPANCY (current=76380.0, source=progressive taxes.yaml bev_m1: 25.30 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=13.0, source=energy 199x75000x0.35=5.22; fixed 1450.0; +tax 76380.0 -> 77835.22)"
+    ],
+    "fiat.grande-panda.electro.la-prima": [
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=43800, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=44000, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=168, source=Verbrauch pro 100 km lt. Hersteller (WLTP) 16,8 kWh E 16,8 kWh E)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=198, source=Ecotest Verbrauch/Reichweite 19,8 kWh/100km/253 km)",
+      "engine.motor_tax_5y: DISCREPANCY (current=87720.0, source=progressive taxes.yaml bev_m1: 27.55 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=13.0, source=energy 198x75000x0.35=5.2; fixed 1450.0; +tax 87720.0 -> 89175.2)"
+    ],
+    "peugeot.208.etank.156-gt-exclusive": [
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=51000, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=54000, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=145, source=Verbrauch pro 100 km lt. Hersteller (WLTP) 16,1 kWh E 14,5 kWh E)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=160, source=Ecotest Verbrauch/Reichweite 16,0 kWh/100km / 362 km)",
+      "engine.motor_tax_5y: DISCREPANCY (current=93900.0, source=progressive taxes.yaml bev_m1: 27.05 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=12.0, source=energy 160x75000x0.35=4.2; fixed 1450.0; +tax 93900.0 -> 95354.2)"
+    ],
+    "jeep.avenger.elettrica.longitude": [
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=51000, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=54000, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=158, source=Verbrauch pro 100 km (WLTP) 15,8 kWh Einparkhilfe vorn/hinten Serie)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=184, source=Ecotest Verbrauch/Reichweite 18,4 kWh/100km/314 km Notfallstrecke bei Neustart n.b.)",
+      "engine.motor_tax_5y: DISCREPANCY (current=94980.0, source=progressive taxes.yaml bev_m1: 30.20 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=13.0, source=energy 184x75000x0.35=4.83; fixed 1450.0; +tax 94980.0 -> 96434.83)"
+    ],
+    "alfa-romeo.junior.elettrica": [
+      "performance.drive: DISCREPANCY (current=fwd, source=wird insbesondere nach Richtungswechseln leicht – das ESP renzial, welches für eine bessere Kraftübertragung sorgen)",
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=51000, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=54000, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=151, source=Verbrauch pro 100 km lt. Hersteller (WLTP) 15,1 kWh E 17,5 kWh E)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=165, source=Ecotest Verbrauch/Reichweite 16,5 kWh/100km/335 km)",
+      "engine.motor_tax_5y: DISCREPANCY (current=1.0, source=progressive taxes.yaml bev_m1: 30.95 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=12.0, source=energy 165x75000x0.35=4.33; fixed 1450.0; +tax 1.0 -> 1455.33)"
+    ],
+    "audi.q4-etron.40-advanced": [
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=59000, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=63000, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=166, source=Verbrauch pro 100 km (WLTP) 16,6 kWh 3 6 8)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=212, source=Autotest-Verbrauch 21,2 kWh/100 km)",
+      "warranty.*: UNKNOWN_UNDOCUMENTED (current=[8, None], source=None)",
+      "engine.motor_tax_5y: DISCREPANCY (current=1.0, source=progressive taxes.yaml bev_m1: 54.55 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=14.0, source=energy 212x75000x0.35=5.56; fixed 1450.0; +tax 1.0 -> 1456.56)"
+    ],
+    "bmw.ix1.xdrive30": [
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=64700, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=66400, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=171, source=Verbrauch pro 100 km (WLTP) 17,1 kWh Einparkhilfe vorn/hinten Serie)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=199, source=Ecotest Verbrauch/Reichweite 19,9 kWh/100km/377 km)",
+      "engine.motor_tax_5y: DISCREPANCY (current=2.0, source=progressive taxes.yaml bev_m1: 63.75 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=15.0, source=energy 199x75000x0.35=5.22; fixed 1450.0; +tax 2.0 -> 1457.22)"
+    ],
+    "peugeot.2008.etank.156-style": [
+      "energy.battery_usable_wh: UNKNOWN_UNDOCUMENTED (current=51000, source=None)",
+      "energy.battery_gross_wh: UNKNOWN_UNDOCUMENTED (current=54000, source=None)",
+      "energy.consumption_wh_km.wltp_combined: DISCREPANCY (current=155, source=Verbrauch pro 100 km lt. Hersteller (WLTP) 16,0 kWh E 15,5 kWh E)",
+      "energy.consumption_wh_km.real_world: DISCREPANCY (current=179, source=Ecotest Verbrauch/Reichweite 17,9 kWh/100km / 321 km Notfallstrecke bei Neustart n.b.)",
+      "engine.motor_tax_5y: DISCREPANCY (current=1.0, source=progressive taxes.yaml bev_m1: 30.65 EUR/month x 60)",
+      "engine.tco_total_5y: DISCREPANCY (current=13.0, source=energy 179x75000x0.35=4.7; fixed 1450.0; +tax 1.0 -> 1455.7)"
+    ]
+  }
+}

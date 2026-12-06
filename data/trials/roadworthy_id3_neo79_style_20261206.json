@@ -25,7 +25,7 @@
     },
     "rw_id3_evidence": {
       "file": "data/research/roadworthy/vw_id3_neo_at_evidence_20261206.json",
-      "blob_sha256": "d54dfe664343b91600823c7814a72c642de02ce0807861f003ec9eddf67dbff3"
+      "blob_sha256": "e9be5979106f38b99dbb8659a7d116b7e1ce8b5700150d15b4710dd5949ec024"
     }
   },
   "cars": [

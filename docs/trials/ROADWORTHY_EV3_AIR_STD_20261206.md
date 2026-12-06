@@ -7,11 +7,11 @@
 | Item | Value |
 |---|---|
 | Trial date | 2026-12-06 |
-| Pilot spec | `data/trials/roadworthy_ev3_air_std_20261206.json` (blob SHA-256 `3a0022099af0f91522a24207f5dfc017107c664f4c1d96576f57adf0087d2b57`) |
-| Harness repo git SHA | `ed609972ada17915c07872a457a7d58ffe1710f6` |
+| Pilot spec | `data/trials/roadworthy_ev3_air_std_20261206.json` (blob SHA-256 `8825cb217e264db45e5c62a693d6de92da529ab440f93e0628b1591263439654`) |
+| Harness repo git SHA | `cecd05eccfaebc6b3f7d072590a29b08cf622cc3` |
 | Scenario | first registration 2026-12-06 (SCENARIO), market AT, horizon from defaults pack |
 | Boundary labels | TRIAL / RESEARCH_UNVERIFIED / NOT_FOR_PUBLICATION |
-| Engine `roadworthy` | version 0.5.0, git `ed609972ada17915c07872a457a7d58ffe1710f6` (dirty), AT tax pack 1.2.0-draft (status draft), defaults 1.0.0 (5 y x 15000 km/y) |
+| Engine `roadworthy` | version 0.5.0, git `cecd05eccfaebc6b3f7d072590a29b08cf622cc3` (dirty), AT tax pack 1.2.0-draft (status draft), defaults 1.0.0 (5 y x 15000 km/y) |
 
 Settled owner decisions in force (from the packs, not changed here): DE floor-once rounding; AT § 57a cost range UNSOURCED_DEFAULT 60.30/94/157.32; NoVA M1 under § 6 Abs. 2; EUR 15 re-inspection UNSOURCED_DEFAULT.
 
@@ -59,6 +59,6 @@ Coverage:
 
 | Alias | File | Blob SHA-256 |
 |---|---|---|
-| `rw_ev3_evidence` | `data/research/roadworthy/kia_ev3_at_evidence_20261206.json` | `4d8c3492510311b52848e82272d902ace62cb8dbd82e9a38a6a6846fe57334db` |
+| `rw_ev3_evidence` | `data/research/roadworthy/kia_ev3_at_evidence_20261206.json` | `83b77e92ad397ce7615bcc102dfb5ca2c9b633ccc55f39c1090679e5aa889fdf` |
 
 _TRIAL / RESEARCH_UNVERIFIED / NOT_FOR_PUBLICATION_

@@ -7,8 +7,8 @@
     "NOT_FOR_PUBLICATION"
   ],
   "spec_file": "data/trials/roadworthy_r5_techno150_20261206.json",
-  "spec_blob_sha256": "de1d15c5abb57e383af488fd937ccfc2b3a210c9cf20bac66521332a0a93d455",
-  "harness_git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
+  "spec_blob_sha256": "4c02f9f37ae45065c1f84e17f9f3204e064a06de8ba8d5f0924d4d19334b6cf8",
+  "harness_git_sha": "cecd05eccfaebc6b3f7d072590a29b08cf622cc3",
   "scenario": {
     "first_registration_date": "2026-12-06",
     "first_registration_date_status": "SCENARIO",
@@ -26,7 +26,7 @@
     },
     "rw_r5_evidence": {
       "file": "data/research/roadworthy/renault5_e_tech_at_evidence_20261206.json",
-      "blob_sha256": "1b77351a17c5e5ba9cb8b37f379871cfb651b53ae66e1b727f416c8195480057"
+      "blob_sha256": "ba42733c9674f9d4ce1676e6a2154702776b4c2b71882fea1952cc8451fd6c8b"
     }
   },
   "engines": {
@@ -37,8 +37,8 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
-      "git_dirty": true,
+      "git_sha": "cecd05eccfaebc6b3f7d072590a29b08cf622cc3",
+      "git_dirty": false,
       "cars": {
         "r5-at-techno-150-comfort-range-bev": {
           "status": "RAN",

@@ -316,8 +316,6 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
 
 
 
@@ -371,3 +369,7 @@ def progressive(value, deduction, minimum, tiers):
         if taxable <= up_to:
             break
     return total
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -7,8 +7,8 @@
     "NOT_FOR_PUBLICATION"
   ],
   "spec_file": "data/trials/roadworthy_scenic_iconic_lr_20261206.json",
-  "spec_blob_sha256": "5b811812e7b820380c46f9ecb94f8e0877327a0be32ff8779661b95ee9cb3969",
-  "harness_git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
+  "spec_blob_sha256": "260e8cbbef9dcb100143ce6da6e56a32038f1872988f0a6fcf3664cef323c51b",
+  "harness_git_sha": "cecd05eccfaebc6b3f7d072590a29b08cf622cc3",
   "scenario": {
     "first_registration_date": "2026-12-06",
     "first_registration_date_status": "SCENARIO",
@@ -26,7 +26,7 @@
     },
     "rw_scenic_evidence": {
       "file": "data/research/roadworthy/renault_scenic_e_tech_at_evidence_20261206.json",
-      "blob_sha256": "7796420dcf3e0f78e9cfd9c7fa45e7492d245bde8b0a58c1d0cc884b339874cd"
+      "blob_sha256": "75e1465d8266aea7cb3202584dd948ffb5d8b0772436dfd36ab3eef911a67d36"
     }
   },
   "engines": {
@@ -37,7 +37,7 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
+      "git_sha": "cecd05eccfaebc6b3f7d072590a29b08cf622cc3",
       "git_dirty": true,
       "cars": {
         "scenic-at-iconic-220-lr-bev": {
