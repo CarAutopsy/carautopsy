@@ -113,3 +113,60 @@ engine_inputs:
     - A real vehicle with accepted adapter output can run a conditional TCO scenario today.
     - All cost inputs remain UNSOURCED_DEFAULT or USER_ASSUMPTION; no verified publication is possible.
     - Financing and depreciation require explicit user assumptions.
+  scenarios:
+    low:
+      electricity_eur_kwh: UNKNOWN
+      petrol_eur_l: UNKNOWN
+      diesel_eur_l: UNKNOWN
+      maintenance_bev_annual_eur: UNKNOWN
+      maintenance_ice_annual_eur: UNKNOWN
+      insurance_proxy_bev_annual_eur: UNKNOWN
+      insurance_proxy_ice_annual_eur: UNKNOWN
+      tyre_average_cost_eur: 60.30
+      inspection_average_cost_eur: 60.30
+      notes: Only tyre and inspection lower bounds are sourced; all other inputs remain UNKNOWN.
+    central:
+      electricity_eur_kwh: 0.35
+      petrol_eur_l: 1.65
+      diesel_eur_l: 1.55
+      maintenance_bev_annual_eur: 150
+      maintenance_ice_annual_eur: 450
+      insurance_proxy_bev_annual_eur: 900
+      insurance_proxy_ice_annual_eur: 1100
+      tyre_average_cost_eur: 800
+      inspection_average_cost_eur: 94.00
+      notes: Central values are the current UNSOURCED_DEFAULT defaults.
+    high:
+      electricity_eur_kwh: UNKNOWN
+      petrol_eur_l: UNKNOWN
+      diesel_eur_l: UNKNOWN
+      maintenance_bev_annual_eur: UNKNOWN
+      maintenance_ice_annual_eur: UNKNOWN
+      insurance_proxy_bev_annual_eur: UNKNOWN
+      insurance_proxy_ice_annual_eur: UNKNOWN
+      tyre_average_cost_eur: 157.32
+      inspection_average_cost_eur: 157.32
+      notes: Only tyre and inspection upper bounds are sourced; all other inputs remain UNKNOWN.
+  power_semantics:
+    - Continuous power is used for vehicle identity and tax-relevant power where applicable.
+    - Peak power is never substituted for continuous power.
+    - Missing power remains UNKNOWN and is never converted to zero.
+  energy_engine:
+    module: engine.energy
+    supported: false_for_verified_tariffs
+    required_inputs:
+      - validated tariff observations
+      - home, workplace and public charging split
+      - regional network area
+      - effective date
+    notes: Energy module remains offline and requires licensed tariff data; no verified Austrian charging scenario exists yet.
+  finance_engine:
+    module: engine.finance
+    supported: true_for_explicit_assumptions
+    required_inputs:
+      - cash price cents
+      - residual value cents
+      - nominal rate basis points
+      - term months
+      - operating cents
+    notes: Financing and leasing outputs are illustrative unless real offers are accepted.
