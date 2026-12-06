@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "evidence_id": "ROADWORTHY-EV3-AT-001",
+  "operation": "ROADWORTHY-II work package EV3 (Kia EV3 Standard Range Air, Austria)",
+  "collected_utc": "2026-12-06T22:15:00Z",
+  "collector": "Cline (agent); Kia AT price-list + ADAC PDF extraction via pdfplumber on architekt-vm-01",
+  "subject": "Kia EV3 Standard Range Air, 58,3 kWh, FWD 150 kW, Austria (EV3MY27/2701)",
+  "primary_sources": [
+    {
+      "source_id": "AT-KIA-EV3-PL",
+      "publisher": "Kia Austria GmbH",
+      "title": "Kia EV3 Preisliste und technische Daten (EV3MY27/2701)",
+      "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "retrieved_utc": "2026-12-06T22:05:00Z",
+      "sha256_of_pdf": "f06b0fcd2256c27c5bf4b88421199f330f3ea96609f4c1be44d88a3619c43801",
+      "extraction_capture": "data/research/captures/roadworthy_kia_ev3_at_pricelist_extract.txt",
+      "rights": "OEM price list; RESEARCH_ONLY terms; use via OPERATION ROADWORTHY owner directive; sha256 matches the sha already recorded in catalog record kia.ev3.my25.long-range-fwd provenance (byte-identical retrieval)",
+      "note": "prices are 'Unverbindliche, nicht kartellierte Richtpreise inkl. MwSt.' — gross only, no netto printed; no Leergewicht; no Dauerleistung in this document"
+    },
+    {
+      "source_id": "ADAC-AT6480",
+      "publisher": "ADAC e.V.",
+      "title": "ADAC Autotest: Kia EV3 (58,3 kWh) Earth (at6480)",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf",
+      "retrieved_utc": "2026-12-06T22:05:00Z",
+      "sha256_of_pdf": "f3c9785b2517145dc2912b6deff66dc8a7bcd4ef5edb27789b3a39389ccc0f31",
+      "extraction_capture": "data/research/captures/roadworthy_adac_at6480_kia_ev3_extract.txt",
+      "rights": "factual technical-data quotation from a published club test"
+    }
+  ],
+  "fields": {
+    "identity.powertrain": {
+      "value": "bev",
+      "source": "AT-KIA-EV3-PL: e-Motor FWD, Batterie 58,3 kWh",
+      "transform": "enum -> bev",
+      "evidence_status": "verified"
+    },
+    "identity.vehicle_class": {
+      "value": "M1",
+      "basis": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+      "evidence_status": "verified"
+    },
+    "registration.first_registration_date": {
+      "value": "SCENARIO",
+      "scenario_value": "2026-12-06",
+      "basis": "operation scenario: new vehicle (list is Modelljahr 2027)",
+      "evidence_status": "scenario"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "value": 2270,
+      "source": "AT-KIA-EV3-PL 'Höchstzulässiges Gesamtgewicht kg 2.270' (58,3 kWh column)",
+      "corroboration": "ADAC-AT6480 Motorvarianten: 1.754 + 516 = 2.270 kg (exact)",
+      "evidence_status": "verified"
+    },
+    "dimensions.own_weight_kg": {
+      "value": 1754,
+      "source": "ADAC-AT6480 Motorvarianten 'Leergewicht/Zuladung 1.754/516 kg' (58,3 kWh Air column)",
+      "evidence_status": "approximate",
+      "limitation": "Kia AT doc prints no Leergewicht; ADAC Motorvarianten value for the 58,3 kWh Air column (main test car 'Earth' shows 1.800/470). KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "value": 50000,
+      "source": "ADAC-AT6480 'Dauerleistung nach Fahrzeugschein 50 kW' (58,3 kWh configuration)",
+      "evidence_status": "verified",
+      "limitation": "Kia does not publish 30-min power; ADAC documents it per registration document; the 58,3 kWh e-Motor (150 kW/204 PS FWD) is identical to the Long Range FWD per the Kia AT list",
+      "note": "peak 150 kW separate per retraction #153 rule"
+    },
+    "performance.electric_motor_peak_power_w": {
+      "value": 150000,
+      "source": "AT-KIA-EV3-PL 'e-Motor Standard Range 150/204'",
+      "evidence_status": "verified",
+      "note": "documentation only; not an adapter or engine input"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "value": 149,
+      "source": "AT-KIA-EV3-PL 'Stromverbrauch 14,9 ~ 15,8' (58,3 kWh column, range start); ADAC-AT6480 'lt. Hersteller (WLTP) 14,9 kWh'",
+      "transform": "scale x10",
+      "evidence_status": "verified",
+      "limitation": "Kia documents a trim/wheel-dependent range (14,9–15,8); single value = documented range start, matching the ADAC Hersteller value for the Air 58,3"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "value": 171,
+      "source": "ADAC-AT6480 Ecotest '17,1 kWh pro 100 km' (Ecotest-Reichweite 384 km)",
+      "transform": "scale x10",
+      "evidence_status": "approximate",
+      "limitation": "single ADAC Ecotest vehicle (Earth trim, 58,3 kWh — exact battery/motor configuration), includes charging losses"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "value": 0,
+      "basis": "BEV tailpipe CO2 = 0; ADAC 'CO2 lt. Hersteller (WLTP) 0'; convention per eea-2887803",
+      "evidence_status": "verified"
+    },
+    "purchase_price_excl_vat_eur": {
+      "value": 31241.67,
+      "source": "AT-KIA-EV3-PL price table: 'AIR ... e-Motor Standard Range 150/204 58,3 FWD ... € 37.490,-'",
+      "evidence_status": "approximate",
+      "vat_basis": "AT Richtpreis brutto inkl. 20% MwSt; netto NOT printed by the source",
+      "limitation": "DERIVED value per approximate-price-protocol tier 'derived': 37.490,00 / 1,2 = 31.241,67 EUR (AT 20% MwSt statutory arithmetic; NoVA 0% BEV). Formula brutto/1.2, input 37.490,00 brutto (EV3MY27/2701), derivation date 2026-12-06. Not source-printed netto — approximate, never verified."
+    },
+    "list_price_minor": {
+      "value": 3749000,
+      "source": "AT-KIA-EV3-PL price table AIR Standard Range € 37.490,-",
+      "evidence_status": "verified"
+    },
+    "energy.battery_usable_wh": {
+      "value": 58300,
+      "source": "AT-KIA-EV3-PL '369V / 158,2Ah / 58,3 kWh'; ADAC-AT6480 'Batteriegröße gesamt/nutzbar 58,3/58,3'",
+      "evidence_status": "verified",
+      "limitation": "ADAC lists gesamt=nutzbar=58,3 (no separate gross documented)"
+    },
+    "warranty": {
+      "vehicle_years": 7,
+      "vehicle_km": 150000,
+      "battery_years": 7,
+      "battery_km": 150000,
+      "battery_soh_threshold_pct": 70,
+      "source": "AT-KIA-EV3-PL '7 Jahre/150.000 km Werksgarantie'; ADAC '7 Jahre, 150.000km/70%'",
+      "evidence_status": "verified"
+    }
+  },
+  "open_items": [
+    "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight approximate)",
+    "price is DERIVED from brutto (no netto printed) — approximate tier; replace when a netto figure or owner ruling exists",
+    "81,4 kWh Long Range configurations (incl. the existing kia.ev3.my25.long-range-fwd stub) need their own Ecotest + continuous-power evidence",
+    "MY27 first-registration convention (2027-01-01) vs scenario date — scenario governs"
+  ]
+}
+

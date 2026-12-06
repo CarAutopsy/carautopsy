@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "evidence_id": "ROADWORTHY-SCENIC-AT-001",
+  "operation": "ROADWORTHY-II work package SCENIC (Renault Scenic E-Tech 220 Long Range Iconic, Austria)",
+  "collected_utc": "2026-12-06T22:20:00Z",
+  "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01",
+  "subject": "Renault Scenic E-Tech elektrisch 220 Long Range, trim Iconic, Austria, order code EA4 V3J1 J",
+  "primary_sources": [
+    {
+      "source_id": "AT-SCENIC-PL",
+      "publisher": "Renault Oesterreich GmbH",
+      "title": "Renault Scenic E-Tech Preisliste und technische Daten (Oesterreich)",
+      "document_date": "2026-11-02",
+      "retrieved_at": "2026-12-03",
+      "rights": "RESEARCH_ONLY per docs/data-rights-policy.md; use via OPERATION ROADWORTHY owner directive for conditional scenarios",
+      "downstream_record": "data/research/motor_atlas_mistral_b003_20261203.json record_id scenic-at-iconic-electric-220-long-range"
+    },
+    {
+      "source_id": "ADAC-AT6440",
+      "publisher": "ADAC e.V.",
+      "title": "ADAC Autotest: Renault Scenic E-Tech Electric 220 Long Range Iconic (at6440)",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+      "retrieved_utc": "2026-12-06T22:05:00Z",
+      "sha256_of_pdf": "93317c044ac382223b1b956fedc27935b8e358d9259127ce589b4f628dad17ed",
+      "extraction_capture": "data/research/captures/roadworthy_adac_at6440_renault_scenic_extract.txt",
+      "rights": "factual technical-data quotation from a published club test"
+    }
+  ],
+  "fields": {
+    "identity.powertrain": {
+      "value": "bev",
+      "source": "AT-SCENIC-PL via b003 powertrain.fuel 'Elektrisch (BEV)'",
+      "transform": "enum map Elektrisch (BEV) -> bev (pilot_set_v2 convention)",
+      "evidence_status": "verified"
+    },
+    "identity.vehicle_class": {
+      "value": "M1",
+      "basis": "KFG M1; documented transform per pilot_set_v2 and eea-2887803",
+      "evidence_status": "verified"
+    },
+    "registration.first_registration_date": {
+      "value": "SCENARIO",
+      "scenario_value": "2026-12-06",
+      "basis": "operation scenario: new vehicle",
+      "evidence_status": "scenario"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "value": 2340,
+      "source": "AT-SCENIC-PL via b003 mass_measurements.gross_vehicle_weight_kg = 2340 (Long Range trims)",
+      "evidence_status": "verified",
+      "limitation": "CONFLICT_PRESERVED: ADAC-AT6440 test car 1.927 + 514 = 2.441 kg exceeds AT-doc GVW by ~100 kg (measurement-basis/generation difference); AT-market manufacturer document primary; conflict preserved per cross-source-reconciliation-design.md"
+    },
+    "dimensions.own_weight_kg": {
+      "value": 1927,
+      "source": "ADAC-AT6440 'Leergewicht/Zuladung 1.927/514 kg' (test car = 220 Long Range Iconic — exact configuration match)",
+      "evidence_status": "approximate",
+      "limitation": "AT-SCENIC-PL documents Leergewicht only as range; ADAC single value for the exact configuration. KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "value": 55000,
+      "source": "AT-SCENIC-PL via b003 powertrain.electric_motor.continuous_power_30min_kW = 55 ('Dauerleistung')",
+      "corroboration": "ADAC-AT6440 'Dauerleistung laut Fahrzeugschein 55 kW' (also 55 kW for the Evolution 125 kW variant)",
+      "transform": "scale x1000",
+      "evidence_status": "verified",
+      "note": "peak 160 kW separate per retraction #153 rule"
+    },
+    "performance.electric_motor_peak_power_w": {
+      "value": 160000,
+      "source": "AT-SCENIC-PL via b003 powertrain.system_power_kW = 160",
+      "evidence_status": "verified",
+      "note": "documentation only; not an adapter or engine input"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "value": 176,
+      "source": "AT-SCENIC-PL via b003 wltp.consumption_combined_kwh_100km = 17.6 (Long Range)",
+      "corroboration": "ADAC-AT6440 'Verbrauch pro 100 km lt. Hersteller (WLTP) 17,6 kWh'",
+      "transform": "scale x10",
+      "evidence_status": "verified"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "value": 206,
+      "source": "ADAC-AT6440 Ecotest 'Stromverbrauch von 20,6 kWh pro 100 km ermittelt' (Ecotest-Reichweite 490 km)",
+      "transform": "scale x10",
+      "evidence_status": "approximate",
+      "limitation": "ADAC Ecotest measured on the MY24 Long Range Iconic (87 kWh usable); AT MY26/27 Long Range uses the 89 kWh battery (same generation/motor) — configuration deviation documented; single test vehicle; includes charging losses"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "value": 0,
+      "basis": "BEV tailpipe CO2 = 0; convention per eea-2887803; BMF NoVA BEV exemption",
+      "evidence_status": "verified"
+    },
+    "purchase_price_excl_vat_eur": {
+      "value": 42075.0,
+      "source": "AT-SCENIC-PL via b003 pricing.price_note: 'Netto 42.075,00 EUR, NoVA-Satz 0% laut Dokument, brutto 50.490,00 EUR' (order code EA4 V3J1 J)",
+      "evidence_status": "verified",
+      "vat_basis": "AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto documented by the source",
+      "price_date": "2026-11-02",
+      "limitation": "UPE non-binding; Datenstand 2026-11-02 = observation date"
+    },
+    "list_price_minor": {
+      "value": 5049000,
+      "source": "AT-SCENIC-PL via b003 pricing.value_eur = 50490.0 (brutto, is_exact_price true)",
+      "evidence_status": "verified"
+    },
+    "energy.battery_usable_wh": {
+      "value": 89000,
+      "source": "AT-SCENIC-PL via b003 identity_note: Long Range (89 kWh Lithium-Ionen) — current AT configuration",
+      "evidence_status": "verified",
+      "limitation": "ADAC-AT6440 tested the MY24 generation (87,0 kWh usable / 90,0 kWh gross); gross capacity for the 89 kWh generation undocumented -> null"
+    },
+    "warranty": {
+      "vehicle_years": 8,
+      "vehicle_km": 160000,
+      "battery_years": 8,
+      "battery_km": 160000,
+      "battery_soh_threshold_pct": 70,
+      "source": "ADAC-AT6440 'Garantie / garantierte Kapazität 8 Jahre, 160.000 km, 70 %'",
+      "evidence_status": "verified"
+    }
+  },
+  "open_items": [
+    "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight approximate)",
+    "GVW conflict AT-doc 2.340 vs ADAC sum 2.441 preserved",
+    "battery gross capacity for the MY26/27 89 kWh generation undocumented",
+    "WLTP range field tension check (as R5) applies at publication review"
+  ]
+}
+
