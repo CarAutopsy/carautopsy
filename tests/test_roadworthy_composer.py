@@ -107,9 +107,54 @@ def test_missing_measurement_url_fails():
     assert "--measurement-source-url" in proc.stderr
 
 
+def test_missing_battery_stays_unknown():
+    tmp = Path(tempfile.mkdtemp())
+    ev = {
+        "schema_version": 1, "collected_utc": "2026-12-07T00:00:00Z",
+        "primary_sources": [{"publisher": "t", "title": "t", "url": "https://example.org/pl", "retrieved_at": "2026-12-06", "rights": "research"}],
+        "fields": {
+            "identity.powertrain": {"value": "bev", "evidence_status": "verified"},
+            "identity.vehicle_class": {"value": "M1", "evidence_status": "verified"},
+            "performance.drive": {"value": "unknown", "source": "undocumented", "note": "not documented", "evidence_status": "approximate"},
+            "performance.electric_motor_continuous_power_w": {"value": 55000, "evidence_status": "verified"},
+            "dimensions.own_weight_kg": {"value": 1800, "evidence_status": "approximate"},
+            "dimensions.max_permissible_mass_kg": {"value": 2300, "evidence_status": "verified"},
+            "energy.consumption_wh_km.wltp_combined": {"value": 160, "evidence_status": "verified"},
+            "energy.consumption_wh_km.real_world": {"value": 190, "evidence_status": "approximate"},
+            "emissions.co2_wltp_gpkm": {"value": 0, "evidence_status": "verified"},
+            "purchase_price_excl_vat_eur": {"value": 30000.0, "evidence_status": "verified", "vat_basis": "test"},
+            "list_price_minor": {"value": 3600000, "evidence_status": "verified"},
+            "warranty": {"vehicle_years": None, "vehicle_km": None, "battery_years": None, "battery_km": None, "battery_soh_threshold_pct": None},
+        },
+    }  # battery deliberately absent
+    evp = tmp / "ev_nobatt.json"
+    evp.write_text(json.dumps(ev), encoding="utf-8")
+    out = tmp / "rec_nobatt.json"
+    cmd = [
+        sys.executable, str(SCRIPT), "--evidence", str(evp),
+        "--variant-id", "test.vehicle.nobattery", "--make", "Test", "--make-slug", "test",
+        "--model", "Vehicle", "--model-slug", "vehicle", "--generation", "I", "--generation-slug", "i",
+        "--variant-name", "X", "--variant-slug", "x", "--trim", "T", "--model-year-from", "2026",
+        "--body-style", "suv", "--drive", "unknown", "--evidence-rel", "data/research/roadworthy/test_evidence.json",
+        "--atlas-record", "test:record", "--price-source-url", "https://example.org/pl",
+        "--price-date", "2026-12-06", "--price-license", "test licence",
+        "--measurement-source-url", "https://example.org/test.pdf", "--out", str(out),
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr
+    rec = json.loads(out.read_text(encoding="utf-8"))
+    assert rec["energy"]["battery_usable_wh"] is None, "missing battery must stay null, never zero"
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    from tco_adapter import adapt_record
+    r = adapt_record(rec)
+    assert not r["accepted"] and "energy.battery_usable_wh" in r["missing_mandatory_inputs"], r
+    assert rec["performance"]["drive"] == "unknown", "unknown drive must be carried, never defaulted"
+
+
 if __name__ == "__main__":
     test_drive_fwd_rwd_awd_unknown()
     test_missing_drive_arg_fails()
     test_missing_body_style_fails()
     test_missing_measurement_url_fails()
+    test_missing_battery_stays_unknown()
     print("ALL COMPOSER REGRESSION TESTS PASSED")
