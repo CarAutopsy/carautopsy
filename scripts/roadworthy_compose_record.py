@@ -57,13 +57,14 @@ def main() -> int:
     ap.add_argument("--variant-slug", required=True)
     ap.add_argument("--trim", required=True)
     ap.add_argument("--model-year-from", required=True, type=int)
-    ap.add_argument("--body-style", default="suv")
+    ap.add_argument("--body-style", required=True)  # no silent default (ROADWORTHY III audit F-fix)
+    ap.add_argument("--drive", required=True, choices=["fwd", "rwd", "awd", "unknown"])  # evidence-backed; no default
     ap.add_argument("--evidence-rel", required=True)
     ap.add_argument("--atlas-record", required=True)
     ap.add_argument("--price-source-url", required=True)
     ap.add_argument("--price-date", required=True)
     ap.add_argument("--price-license", required=True)
-    ap.add_argument("--measurement-source-url", default=None)
+    ap.add_argument("--measurement-source-url", required=True)  # no silent fallback to the price URL
     ap.add_argument("--out", required=True, type=Path)
     args = ap.parse_args()
 
@@ -105,7 +106,7 @@ def _build_record(ev, f, price_status, args) -> dict:
         "performance": {
             "electric_motor_continuous_power_w": val(f, "performance.electric_motor_continuous_power_w"),
             "electric_motor_peak_power_w": val(f, "performance.electric_motor_peak_power_w"),
-            "drive": "fwd",
+            "drive": args.drive,
         },
         "energy": {
             "battery_usable_wh": val(f, "energy.battery_usable_wh"),
@@ -180,6 +181,7 @@ def _build_and_write(ev, f, price_status, my, args):
         "dimensions.max_permissible_mass_kg": (status_of(f, "dimensions.max_permissible_mass_kg"), pl, limit_of(f, "dimensions.max_permissible_mass_kg")),
         "dimensions.own_weight_kg": (status_of(f, "dimensions.own_weight_kg"), mu, limit_of(f, "dimensions.own_weight_kg")),
         "performance.electric_motor_continuous_power_w": (status_of(f, "performance.electric_motor_continuous_power_w"), mu, limit_of(f, "performance.electric_motor_continuous_power_w")),
+        "performance.drive": (status_of(f, "performance.drive"), mu, limit_of(f, "performance.drive")),
         "emissions.co2_wltp_gpkm": ("verified", None, limit_of(f, "emissions.co2_wltp_gpkm")),
         "energy.consumption_wh_km.real_world": (status_of(f, "energy.consumption_wh_km.real_world"), mu, limit_of(f, "energy.consumption_wh_km.real_world")),
         "energy.consumption_wh_km.wltp_combined": (status_of(f, "energy.consumption_wh_km.wltp_combined"), pl, limit_of(f, "energy.consumption_wh_km.wltp_combined")),
@@ -191,7 +193,7 @@ def _build_and_write(ev, f, price_status, my, args):
         entry = {"status": st}
         if url:
             entry["source_url"] = url
-        entry["source_date"] = args.price_date if url == pl else "2026-12-06"
+        entry["source_date"] = args.price_date if url == pl else (ev.get("collected_utc") or "2026-12-06")[:10]
         entry["confidence"] = "official" if st == "verified" else "medium"
         entry["market"] = "AT"
         if lim:

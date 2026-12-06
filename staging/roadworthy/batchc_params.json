@@ -1,140 +1,297 @@
 {
-  "batch": "ROADWORTHY-III-BATCH-C",
-  "vehicles": [
-    {
-      "variant_id": "jeep.avenger.elettrica.longitude",
-      "identity": {"make": "Jeep", "make_slug": "jeep", "model": "Avenger", "model_slug": "avenger", "generation": "I", "generation_slug": "i", "variant_name": "Longitude Elektro", "variant_slug": "elektro-longitude", "trim": "Longitude", "model_year_from": 2026, "body_style": "suv"},
-      "atlas": {"record_id": "jeep-avenger-at-elektro", "file": "data/research/motor_atlas_mistral_b004_20261203.json"},
-      "price": {"excl_vat": 30500.00, "list_minor": 3660000, "vat_basis": "AT Richtpreis ab Werk inkl. NoVA 2026 + 20% MwSt., Frachtkosten; netto 30.500,00 EUR wie gedruckt uebernommen (Preispunkt Longitude, order code 420.M2E.2.000); Hinweis des Dokuments: Preise mit NoVA 2026, Neubestellung nicht mehr moeglich", "date": "2026-05-01", "source_url": "https://www.jeep.at/content/dam/jeep/at/models/pdf/Avenger_MY25.pdf", "license": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive", "netto_documented": true},
-      "adac": {"pdf_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf", "sha256": "1d74f5c9d252206efc92cd9d5dbf7e663a622f3e99750b3785fbbce9e299c6e9", "capture": "data/research/captures/roadworthy_adac_at6362_jeep_avenger_extract.txt", "title": "ADAC Autotest: Jeep Avenger Elektro Summitplus (at6362)"},
-      "fields": {
-        "own_weight_kg": 1536,
-        "max_permissible_mass_kg": 2015,
-        "max_mass_source": "atlas",
-        "max_mass_limitation": "EXACT cross-check: ADAC test car (Summitplus, mehr Ausstattung) 1.536+479 = 2.015 kg = AT-doc GVW 2.015 kg; AT-market document primary",
-        "continuous_w": 62000,
-        "continuous_note": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6362) for the 115 kW (156 PS)/54 kWh configuration — the T2 atlas gap filled from the registration-document lane",
-        "peak_w": 115000,
-        "wltp_wh_km": 158,
-        "wltp_source": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 15,8 kWh' for the tested 115 kW configuration; atlas WLTP empty",
-        "real_world_wh_km": 184,
-        "real_world_source": "ADAC Ecotest 18,4 kWh/100 km incl. charging losses (Reichweite 314 km)",
-        "battery_usable_wh": 51000,
-        "battery_gross_wh": 54000,
-        "battery_limitation": "ADAC 'Batteriegröße gesamt/nutzbar 54 kWh/51 kWh'; atlas battery empty — no conflict",
-        "warranty_vehicle_years": null, "warranty_vehicle_km": null,
-        "warranty_battery_years": 8, "warranty_battery_km": 160000, "warranty_battery_soh": null,
-        "warranty_source": "ADAC 'Garantie/garantierte Kapazität 8 Jahre, 160.000 km' — battery warranty without printed SoH threshold (Jeep publishes none in the ADAC table); vehicle warranty undocumented -> null"
-      },
-      "txt_key": "avenger"
-    },
-    {
-      "variant_id": "alfa-romeo.junior.elettrica",
-      "identity": {"make": "Alfa Romeo", "make_slug": "alfa-romeo", "model": "Junior", "model_slug": "junior", "generation": "I", "generation_slug": "i", "variant_name": "Elettrica", "variant_slug": "elettrica", "trim": "Elettrica (Basis)", "model_year_from": 2026, "body_style": "hatchback"},
-      "atlas": {"record_id": "alfa-junior-at-elettrica", "file": "data/research/motor_atlas_mistral_b004_20261203.json"},
-      "price": {"excl_vat": 33250.00, "list_minor": 3990000, "vat_basis": "AT Richtpreis ab Werk inkl. NoVA 0% + 20% MwSt.; netto = brutto/1,2 wie im Dokument ausgewiesen (39.900/1,2 = 33.250,00)", "date": "2025-12-01", "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/alfa-romeo-junior-preisliste-at-nova-2026-vogl-auto.pdf", "license": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive", "netto_documented": true},
-      "adac": {"pdf_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf", "sha256": "304eea90680375268481e86a484c9032526ebdd0574cf3980e95fb293ab76f4d", "capture": "data/research/captures/roadworthy_adac_at6501_alfa_junior_extract.txt", "title": "ADAC Autotest: Alfa Romeo Junior Elettrica 156 Speciale (AT6501)"},
-      "fields": {
-        "own_weight_kg": 1620,
-        "max_permissible_mass_kg": 2040,
-        "max_mass_source": "derived",
-        "max_mass_limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Speciale 1.620+420 = 2.040 kg); atlas GVW empty; single source — derived tier; AT atlas trim is the base Elettrica (less equipment than the tested Speciale)",
-        "continuous_w": 62000,
-        "continuous_note": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (AT6501) for the 115 kW (156 PS)/54 kWh configuration — the T2 atlas gap filled from the registration-document lane",
-        "peak_w": 115000,
-        "wltp_wh_km": 151,
-        "wltp_source": "ADAC Motorvarianten header-verified: columns Elettrica 156 (115 kW, 15,1) vs Elettrica Veloce (207 kW, 17,5); tested 156 column = 15,1",
-        "real_world_wh_km": 165,
-        "real_world_source": "ADAC Ecotest 16,5 kWh/100 km incl. charging losses (Reichweite 335 km)",
-        "battery_usable_wh": 51000,
-        "battery_gross_wh": 54000,
-        "battery_limitation": "ADAC 'Batteriegröße gesamt/nutzbar 54 kWh/51 kWh'; atlas battery empty — no conflict",
-        "warranty_vehicle_years": null, "warranty_vehicle_km": null,
-        "warranty_battery_years": 8, "warranty_battery_km": 160000, "warranty_battery_soh": 70,
-        "warranty_source": "ADAC 'Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70%' — battery warranty; vehicle warranty undocumented -> null"
-      },
-      "txt_key": "junior"
-    },
-    {
-      "variant_id": "audi.q4-etron.40-advanced",
-      "identity": {"make": "Audi", "make_slug": "audi", "model": "Q4 e-tron", "model_slug": "q4-etron", "generation": "FZ", "generation_slug": "fz-facelift", "variant_name": "40 Advanced", "variant_slug": "40-advanced", "trim": "40 Advanced", "model_year_from": 2026, "body_style": "suv"},
-      "atlas": {"record_id": "q4-etron-at-bev-204", "file": "data/research/motor_atlas_mistral_b013_20261204.json"},
-      "price": {"excl_vat": 40563.33, "list_minor": 4867600, "vat_basis": "audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed — derived/approximate tier", "date": "2026-12-04", "source_url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)", "license": "OEM web price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive", "netto_documented": false},
-      "adac": {"pdf_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf", "sha256": "e62eece6c9c467f5a7a6281aa0a06fa4ad9036a28c90eb5c9c84e96a77c6a9af", "capture": "data/research/captures/roadworthy_adac_at6591_audi_q4_extract.txt", "title": "ADAC Autotest: Audi Q4 40 e-tron Advanced (AT6591)"},
-      "fields": {
-        "own_weight_kg": 2035,
-        "max_permissible_mass_kg": 2540,
-        "max_mass_source": "derived",
-        "max_mass_limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Advanced 2.035+505 = 2.540 kg); atlas GVW empty; single source — derived tier",
-        "continuous_w": 70000,
-        "continuous_note": "ADAC 'Dauerleistung laut 70 kW' (AT6591) for the 150 kW (204 PS) configuration — the T2 atlas gap filled from the registration-document lane",
-        "peak_w": 150000,
-        "wltp_wh_km": 166,
-        "wltp_source": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 16,6 kWh' for the tested Q4 40; atlas WLTP empty",
-        "real_world_wh_km": 212,
-        "real_world_source": "ADAC 'Autotest-Verbrauch 21,2 kWh/100 km inklusive der Ladeverluste' (AT6591) — heavy real-world consumer, disclosed",
-        "battery_usable_wh": 59000,
-        "battery_gross_wh": 63000,
-        "battery_limitation": "ADAC 'Batteriegröße 63,0 kWh / 59,0 kWh' (Facelift Q4 40); atlas battery empty — no conflict",
-        "warranty_vehicle_years": null, "warranty_vehicle_km": null,
-        "warranty_battery_years": 8, "warranty_battery_km": 160000, "warranty_battery_soh": null,
-        "warranty_source": "ADAC Garantie table — battery 8 Jahre/160.000 km; SoH threshold not printed in the ADAC table; vehicle warranty undocumented -> null"
-      },
-      "txt_key": "q4"
-    },
-    {
-      "variant_id": "bmw.ix1.xdrive30",
-      "identity": {"make": "BMW", "make_slug": "bmw", "model": "iX1", "model_slug": "ix1", "generation": "U10", "generation_slug": "u10", "variant_name": "xDrive30", "variant_slug": "xdrive30", "trim": "xDrive30", "model_year_from": 2026, "body_style": "suv"},
-      "atlas": {"record_id": "ix1-at-bev-306", "file": "data/research/motor_atlas_mistral_b014_20261204.json"},
-      "price": {"excl_vat": 47330.00, "list_minor": 5679600, "vat_basis": "BMW AT PDF-Preisliste: Listenpreis exkl. MwSt. und NoVA 47.330,00 EUR (netto documented by the source); brutto derived (47.330 x 1,2 = 56.796, NoVA-Spalte wortgetreu 0%)", "date": "2026-12-04", "source_url": "atlas://b014/ix1-at-bev-306#pricing (BMW AT PDF-Preisliste, source X1 Fahrzeugpreise-Tabelle)", "license": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive", "netto_documented": true},
-      "adac": {"pdf_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf", "sha256": "4eaf9ed46f1d51c14807edc79252732dc9dee52ff1020e3e0ca618d6ea8ebc5a", "capture": "data/research/captures/roadworthy_adac_at6312_bmw_ix1_extract.txt", "title": "ADAC Autotest: BMW iX1 xDrive30 (at6312)"},
-      "fields": {
-        "own_weight_kg": 2085,
-        "max_permissible_mass_kg": 2580,
-        "max_mass_source": "derived",
-        "max_mass_limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source — derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) — exact configuration match",
-        "continuous_w": 94000,
-        "continuous_note": "ADAC 'Dauerleistung nach Fahrzeugschein 94 kW' (at6312) for the xDrive30 — the T2 atlas gap filled from the registration-document lane",
-        "peak_w": 230000,
-        "wltp_wh_km": 171,
-        "wltp_source": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 17,1 kWh' for the tested xDrive30; atlas wltp 15,6 deviates — CONFLICT_PRESERVED (atlas value likely a different-spec extraction; ADAC main sheet is the tested configuration)",
-        "real_world_wh_km": 199,
-        "real_world_source": "ADAC Ecotest 19,9 kWh/100 km incl. charging losses (Reichweite 377 km)",
-        "battery_usable_wh": 64700,
-        "battery_gross_wh": 66400,
-        "battery_limitation": "ADAC 'Batteriegröße gesamt/nutzbar 66,4 kWh/64,7 kWh'; atlas battery empty — no conflict",
-        "warranty_vehicle_years": null, "warranty_vehicle_km": null,
-        "warranty_battery_years": 8, "warranty_battery_km": 160000, "warranty_battery_soh": null,
-        "warranty_source": "ADAC 'Garantie/garantierte Kapazität 8 Jahre, 160.000 km' — battery warranty without printed SoH threshold (BMW publishes none in the ADAC table); vehicle warranty undocumented -> null"
-      },
-      "txt_key": "ix1"
-    },
-    {
-      "variant_id": "peugeot.2008.etank.156-style",
-      "identity": {"make": "Peugeot", "make_slug": "peugeot", "model": "2008", "model_slug": "2008", "generation": "II", "generation_slug": "p24", "variant_name": "STYLE Elektro 156", "variant_slug": "electromotor-156-style", "trim": "STYLE", "model_year_from": 2026, "body_style": "suv"},
-      "atlas": {"record_id": "peugeot-2008-at-electromotor-156-style", "file": "data/research/motor_atlas_mistral_b004_20261203.json"},
-      "price": {"excl_vat": 28750.00, "list_minor": 3450000, "vat_basis": "AT UPE brutto inkl. 20% MwSt und NoVA; zugehoeriger Nettopreis 28.750 EUR documented; arithmetische Pruefung netto x 1,2 = brutto bei NoVA 0% bestanden", "date": "2026-12-01", "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf", "license": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive", "netto_documented": true},
-      "adac": {"pdf_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf", "sha256": "872df0b7b4819e11364080f8f8aaf9febd9f9489dde4af4868ee360196d6be0b", "capture": "data/research/captures/roadworthy_adac_at6412_peugeot_e2008_extract.txt", "title": "ADAC Autotest: Peugeot e-2008 156 GT (at6412)"},
-      "fields": {
-        "own_weight_kg": 1623,
-        "max_permissible_mass_kg": 2030,
-        "max_mass_source": "derived",
-        "max_mass_limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car GT 1.623+407 = 2.030 kg); atlas GVW empty; single source — derived tier; AT atlas trim STYLE vs tested GT (same 115 kW/51 kWh powertrain; equipment delta documented)",
-        "continuous_w": 62000,
-        "continuous_note": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6412) for the 115 kW (156 PS) configuration — the T2 atlas gap filled from the registration-document lane",
-        "peak_w": 115000,
-        "wltp_wh_km": 155,
-        "wltp_source": "ADAC Motorvarianten header-verified: columns 136 (100 kW, 16,0) vs 156 (115 kW, 15,5); tested 156 column = 15,5; atlas WLTP empty",
-        "real_world_wh_km": 179,
-        "real_world_source": "ADAC Ecotest 17,9 kWh/100 km incl. charging losses (Reichweite 321 km)",
-        "battery_usable_wh": 51000,
-        "battery_gross_wh": 54000,
-        "battery_limitation": "ADAC 'Batteriegröße gesamt/nutzbar 54 kWh/51 kWh'; atlas battery 51 — consistent",
-        "warranty_vehicle_years": null, "warranty_vehicle_km": null,
-        "warranty_battery_years": 8, "warranty_battery_km": 160000, "warranty_battery_soh": 70,
-        "warranty_source": "ADAC 'Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70%' — battery warranty; vehicle warranty undocumented -> null"
-      },
-      "txt_key": "e2008"
-    }
-  ]
+    "batch":  "ROADWORTHY-III-BATCH-C",
+    "vehicles":  [
+                     {
+                         "variant_id":  "jeep.avenger.elettrica.longitude",
+                         "identity":  {
+                                          "make":  "Jeep",
+                                          "make_slug":  "jeep",
+                                          "model":  "Avenger",
+                                          "model_slug":  "avenger",
+                                          "generation":  "I",
+                                          "generation_slug":  "i",
+                                          "variant_name":  "Longitude Elektro",
+                                          "variant_slug":  "elektro-longitude",
+                                          "trim":  "Longitude",
+                                          "model_year_from":  2026,
+                                          "body_style":  "suv"
+                                      },
+                         "atlas":  {
+                                       "record_id":  "jeep-avenger-at-elektro",
+                                       "file":  "data/research/motor_atlas_mistral_b004_20261203.json"
+                                   },
+                         "price":  {
+                                       "excl_vat":  30500.00,
+                                       "list_minor":  3660000,
+                                       "vat_basis":  "AT Richtpreis ab Werk inkl. NoVA 2026 + 20% MwSt., Frachtkosten; netto 30.500,00 EUR wie gedruckt uebernommen (Preispunkt Longitude, order code 420.M2E.2.000); Hinweis des Dokuments: Preise mit NoVA 2026, Neubestellung nicht mehr moeglich",
+                                       "date":  "2026-05-01",
+                                       "source_url":  "https://www.jeep.at/content/dam/jeep/at/models/pdf/Avenger_MY25.pdf",
+                                       "license":  "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+                                       "netto_documented":  true
+                                   },
+                         "adac":  {
+                                      "pdf_url":  "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6362-jeep-avenger-elektro-summitplus/jeep-avenger-elektro-summitplus.pdf",
+                                      "sha256":  "1d74f5c9d252206efc92cd9d5dbf7e663a622f3e99750b3785fbbce9e299c6e9",
+                                      "capture":  "data/research/captures/roadworthy_adac_at6362_jeep_avenger_extract.txt",
+                                      "title":  "ADAC Autotest: Jeep Avenger Elektro Summitplus (at6362)"
+                                  },
+                         "fields":  {
+                                        "own_weight_kg":  1536,
+                                        "max_permissible_mass_kg":  2015,
+                                        "max_mass_source":  "atlas",
+                                        "max_mass_limitation":  "EXACT cross-check: ADAC test car (Summitplus, mehr Ausstattung) 1.536+479 = 2.015 kg = AT-doc GVW 2.015 kg; AT-market document primary",
+                                        "continuous_w":  62000,
+                                        "continuous_note":  "ADAC \u0027Dauerleistung nach Fahrzeugschein 62 kW\u0027 (at6362) for the 115 kW (156 PS)/54 kWh configuration â€” the T2 atlas gap filled from the registration-document lane",
+                                        "peak_w":  115000,
+                                        "wltp_wh_km":  158,
+                                        "wltp_source":  "ADAC main sheet \u0027Verbrauch pro 100 km (WLTP) 15,8 kWh\u0027 for the tested 115 kW configuration; atlas WLTP empty",
+                                        "real_world_wh_km":  184,
+                                        "real_world_source":  "ADAC Ecotest 18,4 kWh/100 km incl. charging losses (Reichweite 314 km)",
+                                        "battery_usable_wh":  51000,
+                                        "battery_gross_wh":  54000,
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃ¶ÃŸe gesamt/nutzbar 54 kWh/51 kWh\u0027; atlas battery empty â€” no conflict",
+                                        "warranty_vehicle_years":  null,
+                                        "warranty_vehicle_km":  null,
+                                        "warranty_battery_years":  8,
+                                        "warranty_battery_km":  160000,
+                                        "warranty_battery_soh":  null,
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃ¤t 8 Jahre, 160.000 km\u0027 â€” battery warranty without printed SoH threshold (Jeep publishes none in the ADAC table); vehicle warranty undocumented -\u003e null"
+                                    },
+                         "txt_key":  "avenger"
+                     },
+                     {
+                         "variant_id":  "alfa-romeo.junior.elettrica",
+                         "identity":  {
+                                          "make":  "Alfa Romeo",
+                                          "make_slug":  "alfa-romeo",
+                                          "model":  "Junior",
+                                          "model_slug":  "junior",
+                                          "generation":  "I",
+                                          "generation_slug":  "i",
+                                          "variant_name":  "Elettrica",
+                                          "variant_slug":  "elettrica",
+                                          "trim":  "Elettrica (Basis)",
+                                          "model_year_from":  2026,
+                                          "body_style":  "hatchback"
+                                      },
+                         "atlas":  {
+                                       "record_id":  "alfa-junior-at-elettrica",
+                                       "file":  "data/research/motor_atlas_mistral_b004_20261203.json"
+                                   },
+                         "price":  {
+                                       "excl_vat":  33250.00,
+                                       "list_minor":  3990000,
+                                       "vat_basis":  "AT Richtpreis ab Werk inkl. NoVA 0% + 20% MwSt.; netto = brutto/1,2 wie im Dokument ausgewiesen (39.900/1,2 = 33.250,00)",
+                                       "date":  "2025-12-01",
+                                       "source_url":  "https://www.vogl-auto.at/app/uploads/2026/01/alfa-romeo-junior-preisliste-at-nova-2026-vogl-auto.pdf",
+                                       "license":  "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+                                       "netto_documented":  true
+                                   },
+                         "adac":  {
+                                      "pdf_url":  "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+                                      "sha256":  "304eea90680375268481e86a484c9032526ebdd0574cf3980e95fb293ab76f4d",
+                                      "capture":  "data/research/captures/roadworthy_adac_at6501_alfa_junior_extract.txt",
+                                      "title":  "ADAC Autotest: Alfa Romeo Junior Elettrica 156 Speciale (AT6501)"
+                                  },
+                         "fields":  {
+                                        "own_weight_kg":  1620,
+                                        "max_permissible_mass_kg":  2040,
+                                        "max_mass_source":  "derived",
+                                        "max_mass_limitation":  "Documented Leergewicht+Zuladung arithmetic (ADAC test car Speciale 1.620+420 = 2.040 kg); atlas GVW empty; single source â€” derived tier; AT atlas trim is the base Elettrica (less equipment than the tested Speciale)",
+                                        "continuous_w":  62000,
+                                        "continuous_note":  "ADAC \u0027Dauerleistung nach Fahrzeugschein 62 kW\u0027 (AT6501) for the 115 kW (156 PS)/54 kWh configuration â€” the T2 atlas gap filled from the registration-document lane",
+                                        "peak_w":  115000,
+                                        "wltp_wh_km":  151,
+                                        "wltp_source":  "ADAC Motorvarianten header-verified: columns Elettrica 156 (115 kW, 15,1) vs Elettrica Veloce (207 kW, 17,5); tested 156 column = 15,1",
+                                        "real_world_wh_km":  165,
+                                        "real_world_source":  "ADAC Ecotest 16,5 kWh/100 km incl. charging losses (Reichweite 335 km)",
+                                        "battery_usable_wh":  51000,
+                                        "battery_gross_wh":  54000,
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃ¶ÃŸe gesamt/nutzbar 54 kWh/51 kWh\u0027; atlas battery empty â€” no conflict",
+                                        "warranty_vehicle_years":  null,
+                                        "warranty_vehicle_km":  null,
+                                        "warranty_battery_years":  8,
+                                        "warranty_battery_km":  160000,
+                                        "warranty_battery_soh":  70,
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃ¤t 8 Jahre, 160.000 km, 70%\u0027 â€” battery warranty; vehicle warranty undocumented -\u003e null"
+                                    },
+                         "txt_key":  "junior"
+                     },
+                     {
+                         "variant_id":  "audi.q4-etron.40-advanced",
+                         "identity":  {
+                                          "make":  "Audi",
+                                          "make_slug":  "audi",
+                                          "model":  "Q4 e-tron",
+                                          "model_slug":  "q4-etron",
+                                          "generation":  "FZ",
+                                          "generation_slug":  "fz-facelift",
+                                          "variant_name":  "40 Advanced",
+                                          "variant_slug":  "40-advanced",
+                                          "trim":  "40 Advanced",
+                                          "model_year_from":  2026,
+                                          "body_style":  "suv"
+                                      },
+                         "atlas":  {
+                                       "record_id":  "q4-etron-at-bev-204",
+                                       "file":  "data/research/motor_atlas_mistral_b013_20261204.json"
+                                   },
+                         "price":  {
+                                       "excl_vat":  40563.33,
+                                       "list_minor":  4867600,
+                                       "vat_basis":  "audi.at Web-Preisliste \u0027Preis ab EUR 48.676,00\u0027 brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu \u0027Audi Q4 e-tron ab 0%\u0027); netto NOT printed â€” derived/approximate tier",
+                                       "date":  "2026-12-04",
+                                       "source_url":  "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+                                       "license":  "OEM web price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+                                       "netto_documented":  false,
+                                       "capture_file":  "data/research/captures/roadworthy_audi_at_q4_pricelist_20261206.html",
+                                       "capture_sha256":  "e577d6173c642ba389c4353b58fe686a7c3fcfe9550f96c13aa568cff3c850ac"
+                                   },
+                         "adac":  {
+                                      "pdf_url":  "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+                                      "sha256":  "e62eece6c9c467f5a7a6281aa0a06fa4ad9036a28c90eb5c9c84e96a77c6a9af",
+                                      "capture":  "data/research/captures/roadworthy_adac_at6591_audi_q4_extract.txt",
+                                      "title":  "ADAC Autotest: Audi Q4 40 e-tron Advanced (AT6591)"
+                                  },
+                         "fields":  {
+                                        "own_weight_kg":  2035,
+                                        "max_permissible_mass_kg":  2540,
+                                        "max_mass_source":  "derived",
+                                        "max_mass_limitation":  "Documented Leergewicht+Zuladung arithmetic (ADAC test car Advanced 2.035+505 = 2.540 kg); atlas GVW empty; single source â€” derived tier",
+                                        "continuous_w":  70000,
+                                        "continuous_note":  "ADAC \u0027Dauerleistung laut 70 kW\u0027 (AT6591) for the 150 kW (204 PS) configuration â€” the T2 atlas gap filled from the registration-document lane",
+                                        "peak_w":  150000,
+                                        "wltp_wh_km":  166,
+                                        "wltp_source":  "ADAC main sheet \u0027Verbrauch pro 100 km (WLTP) 16,6 kWh\u0027 for the tested Q4 40; atlas WLTP empty",
+                                        "real_world_wh_km":  212,
+                                        "real_world_source":  "ADAC \u0027Autotest-Verbrauch 21,2 kWh/100 km inklusive der Ladeverluste\u0027 (AT6591) â€” heavy real-world consumer, disclosed",
+                                        "battery_usable_wh":  59000,
+                                        "battery_gross_wh":  63000,
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃ¶ÃŸe 63,0 kWh / 59,0 kWh\u0027 (Facelift Q4 40); atlas battery empty â€” no conflict",
+                                        "warranty_vehicle_years":  null,
+                                        "warranty_vehicle_km":  null,
+                                        "warranty_battery_years":  8,
+                                        "warranty_battery_km":  160000,
+                                        "warranty_battery_soh":  null,
+                                        "warranty_source":  "ADAC Garantie table â€” battery 8 Jahre/160.000 km; SoH threshold not printed in the ADAC table; vehicle warranty undocumented -\u003e null"
+                                    },
+                         "txt_key":  "q4"
+                     },
+                     {
+                         "variant_id":  "bmw.ix1.xdrive30",
+                         "identity":  {
+                                          "make":  "BMW",
+                                          "make_slug":  "bmw",
+                                          "model":  "iX1",
+                                          "model_slug":  "ix1",
+                                          "generation":  "U10",
+                                          "generation_slug":  "u10",
+                                          "variant_name":  "xDrive30",
+                                          "variant_slug":  "xdrive30",
+                                          "trim":  "xDrive30",
+                                          "model_year_from":  2026,
+                                          "body_style":  "suv"
+                                      },
+                         "atlas":  {
+                                       "record_id":  "ix1-at-bev-306",
+                                       "file":  "data/research/motor_atlas_mistral_b014_20261204.json"
+                                   },
+                         "price":  {
+                                       "excl_vat":  47330.00,
+                                       "list_minor":  5679600,
+                                       "vat_basis":  "BMW AT PDF-Preisliste: Listenpreis exkl. MwSt. und NoVA 47.330,00 EUR (netto documented by the source); brutto derived (47.330 x 1,2 = 56.796, NoVA-Spalte wortgetreu 0%)",
+                                       "date":  "2026-12-04",
+                                       "source_url":  "atlas://b014/ix1-at-bev-306#pricing (BMW AT PDF-Preisliste, source X1 Fahrzeugpreise-Tabelle)",
+                                       "license":  "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+                                       "netto_documented":  true
+                                   },
+                         "adac":  {
+                                      "pdf_url":  "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+                                      "sha256":  "4eaf9ed46f1d51c14807edc79252732dc9dee52ff1020e3e0ca618d6ea8ebc5a",
+                                      "capture":  "data/research/captures/roadworthy_adac_at6312_bmw_ix1_extract.txt",
+                                      "title":  "ADAC Autotest: BMW iX1 xDrive30 (at6312)"
+                                  },
+                         "fields":  {
+                                        "own_weight_kg":  2085,
+                                        "max_permissible_mass_kg":  2580,
+                                        "max_mass_source":  "derived",
+                                        "max_mass_limitation":  "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source â€” derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) â€” exact configuration match",
+                                        "continuous_w":  94000,
+                                        "continuous_note":  "ADAC \u0027Dauerleistung nach Fahrzeugschein 94 kW\u0027 (at6312) for the xDrive30 â€” the T2 atlas gap filled from the registration-document lane",
+                                        "peak_w":  230000,
+                                        "wltp_wh_km":  171,
+                                        "wltp_source":  "ADAC main sheet \u0027Verbrauch pro 100 km (WLTP) 17,1 kWh\u0027 for the tested xDrive30; atlas wltp 15,6 deviates â€” CONFLICT_PRESERVED (atlas value likely a different-spec extraction; ADAC main sheet is the tested configuration)",
+                                        "real_world_wh_km":  199,
+                                        "real_world_source":  "ADAC Ecotest 19,9 kWh/100 km incl. charging losses (Reichweite 377 km)",
+                                        "battery_usable_wh":  64700,
+                                        "battery_gross_wh":  66400,
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃ¶ÃŸe gesamt/nutzbar 66,4 kWh/64,7 kWh\u0027; atlas battery empty â€” no conflict",
+                                        "warranty_vehicle_years":  null,
+                                        "warranty_vehicle_km":  null,
+                                        "warranty_battery_years":  8,
+                                        "warranty_battery_km":  160000,
+                                        "warranty_battery_soh":  null,
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃ¤t 8 Jahre, 160.000 km\u0027 â€” battery warranty without printed SoH threshold (BMW publishes none in the ADAC table); vehicle warranty undocumented -\u003e null"
+                                    },
+                         "txt_key":  "ix1"
+                     },
+                     {
+                         "variant_id":  "peugeot.2008.etank.156-style",
+                         "identity":  {
+                                          "make":  "Peugeot",
+                                          "make_slug":  "peugeot",
+                                          "model":  "2008",
+                                          "model_slug":  "2008",
+                                          "generation":  "II",
+                                          "generation_slug":  "p24",
+                                          "variant_name":  "STYLE Elektro 156",
+                                          "variant_slug":  "electromotor-156-style",
+                                          "trim":  "STYLE",
+                                          "model_year_from":  2026,
+                                          "body_style":  "suv"
+                                      },
+                         "atlas":  {
+                                       "record_id":  "peugeot-2008-at-electromotor-156-style",
+                                       "file":  "data/research/motor_atlas_mistral_b004_20261203.json"
+                                   },
+                         "price":  {
+                                       "excl_vat":  28750.00,
+                                       "list_minor":  3450000,
+                                       "vat_basis":  "AT UPE brutto inkl. 20% MwSt und NoVA; zugehoeriger Nettopreis 28.750 EUR documented; arithmetische Pruefung netto x 1,2 = brutto bei NoVA 0% bestanden",
+                                       "date":  "2026-12-01",
+                                       "source_url":  "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
+                                       "license":  "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+                                       "netto_documented":  true
+                                   },
+                         "adac":  {
+                                      "pdf_url":  "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+                                      "sha256":  "872df0b7b4819e11364080f8f8aaf9febd9f9489dde4af4868ee360196d6be0b",
+                                      "capture":  "data/research/captures/roadworthy_adac_at6412_peugeot_e2008_extract.txt",
+                                      "title":  "ADAC Autotest: Peugeot e-2008 156 GT (at6412)"
+                                  },
+                         "fields":  {
+                                        "own_weight_kg":  1623,
+                                        "max_permissible_mass_kg":  2030,
+                                        "max_mass_source":  "derived",
+                                        "max_mass_limitation":  "Documented Leergewicht+Zuladung arithmetic (ADAC test car GT 1.623+407 = 2.030 kg); atlas GVW empty; single source â€” derived tier; AT atlas trim STYLE vs tested GT (same 115 kW/51 kWh powertrain; equipment delta documented)",
+                                        "continuous_w":  62000,
+                                        "continuous_note":  "ADAC \u0027Dauerleistung nach Fahrzeugschein 62 kW\u0027 (at6412) for the 115 kW (156 PS) configuration â€” the T2 atlas gap filled from the registration-document lane",
+                                        "peak_w":  115000,
+                                        "wltp_wh_km":  155,
+                                        "wltp_source":  "ADAC Motorvarianten header-verified: columns 136 (100 kW, 16,0) vs 156 (115 kW, 15,5); tested 156 column = 15,5; atlas WLTP empty",
+                                        "real_world_wh_km":  179,
+                                        "real_world_source":  "ADAC Ecotest 17,9 kWh/100 km incl. charging losses (Reichweite 321 km)",
+                                        "battery_usable_wh":  51000,
+                                        "battery_gross_wh":  54000,
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃ¶ÃŸe gesamt/nutzbar 54 kWh/51 kWh\u0027; atlas battery 51 â€” consistent",
+                                        "warranty_vehicle_years":  null,
+                                        "warranty_vehicle_km":  null,
+                                        "warranty_battery_years":  8,
+                                        "warranty_battery_km":  160000,
+                                        "warranty_battery_soh":  70,
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃ¤t 8 Jahre, 160.000 km, 70%\u0027 â€” battery warranty; vehicle warranty undocumented -\u003e null"
+                                    },
+                         "txt_key":  "e2008"
+                     }
+                 ]
 }

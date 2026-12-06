@@ -44,6 +44,7 @@ def write_evidence(v: dict, ev_path: Path) -> None:
                 "rights": price["license"],
                 "downstream_record": f"{atlas['file']} record_id {atlas['record_id']}",
                 "note": "prices documented by the atlas extraction; the atlas batch blob sha256 is recorded in the trial spec",
+                **({"sha256_of_capture": price["capture_sha256"], "capture_file": price["capture_file"]} if price.get("capture_sha256") else {}),
             },
             {
                 "source_id": "ADAC-TEST",
@@ -62,6 +63,7 @@ def write_evidence(v: dict, ev_path: Path) -> None:
             "dimensions.max_permissible_mass_kg": {"value": f["max_permissible_mass_kg"], "source": "atlas GVW" if f["max_mass_source"] == "atlas" else "documented Leergewicht+Zuladung sum (ADAC)", "evidence_status": "verified" if f["max_mass_source"] == "atlas" else "approximate", "limitation": f["max_mass_limitation"]},
             "dimensions.own_weight_kg": {"value": f["own_weight_kg"], "source": f"{a['title']} Leergewicht/Zuladung (test car)", "evidence_status": "approximate", "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."},
             "performance.electric_motor_continuous_power_w": {"value": f["continuous_w"], "source": f["continuous_note"], "evidence_status": "verified", "note": "peak separate per retraction #153 rule"},
+            "performance.drive": {"value": f["drive"], "source": f["drive_note"], "evidence_status": "verified", "note": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"},
             "performance.electric_motor_peak_power_w": {"value": f["peak_w"], "source": "ADAC 'Maximale Leistung' / atlas", "evidence_status": "verified", "note": "documentation only; not an adapter or engine input"},
             "energy.consumption_wh_km.wltp_combined": {"value": f["wltp_wh_km"], "source": f["wltp_source"], "evidence_status": "verified"},
             "energy.consumption_wh_km.real_world": {"value": f["real_world_wh_km"], "source": f["real_world_source"], "evidence_status": "approximate", "limitation": "single ADAC Ecotest vehicle; includes charging losses"},
@@ -111,6 +113,7 @@ def mode_compose(params: dict) -> int:
             "--variant-name", ident["variant_name"], "--variant-slug", ident["variant_slug"],
             "--trim", ident["trim"], "--model-year-from", str(ident["model_year_from"]),
             "--body-style", ident.get("body_style", "suv"),
+            "--drive", v["fields"]["drive"],
             "--evidence-rel", ev_rel,
             "--atlas-record", f"{v['atlas']['file']}:{v['atlas']['record_id']}",
             "--price-source-url", v["price"]["source_url"],

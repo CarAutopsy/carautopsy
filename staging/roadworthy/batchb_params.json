@@ -41,7 +41,7 @@
                                         "max_mass_source":  "atlas",
                                         "max_mass_limitation":  "CONFLICT_PRESERVED: ADAC test car 1.783+375=2.158 kg vs AT-doc GVW 2.265 kg (~107 kg, measurement basis/generation); AT-market manufacturer document primary",
                                         "continuous_w":  55000,
-                                        "continuous_note":  "AT price list Dauerleistung 55 kW (b003) = ADAC \u0027Dauerleistung nach Fahrzeugschein 55 kW\u0027 (at6222) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â double-sourced",
+                                        "continuous_note":  "AT price list Dauerleistung 55 kW (b003) = ADAC \u0027Dauerleistung nach Fahrzeugschein 55 kW\u0027 (at6222) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â double-sourced",
                                         "peak_w":  160000,
                                         "wltp_wh_km":  157,
                                         "wltp_source":  "atlas b003 wltp 15,7 kWh/100 km (AT document)",
@@ -49,13 +49,13 @@
                                         "real_world_source":  "ADAC Ecotest 19,2 kWh/100 km incl. charging losses (Reichweite 367 km)",
                                         "battery_usable_wh":  60000,
                                         "battery_gross_wh":  62700,
-                                        "battery_limitation":  "ADAC \u0027BatteriegrÃƒÆ’Ã‚Â¶ÃƒÆ’Ã…Â¸e gesamt/nutzbar 62,7 kWh/60 kWh\u0027; atlas battery_kWh=67 deviates from ADAC gross ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â conflict preserved (atlas field not an adapter input); usable 60 kWh consistent",
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã†â€™Ãƒâ€¦Ã‚Â¸e gesamt/nutzbar 62,7 kWh/60 kWh\u0027; atlas battery_kWh=67 deviates from ADAC gross ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â conflict preserved (atlas field not an adapter input); usable 60 kWh consistent",
                                         "warranty_vehicle_years":  null,
                                         "warranty_vehicle_km":  null,
                                         "warranty_battery_years":  8,
                                         "warranty_battery_km":  160000,
                                         "warranty_battery_soh":  70,
-                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃƒÆ’Ã‚Â¤t 8 Jahre, 160.000 km, 70%\u0027 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â battery warranty; vehicle warranty undocumented -\u003e null"
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤t 8 Jahre, 160.000 km, 70%\u0027 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â battery warranty; vehicle warranty undocumented -\u003e null"
                                     },
                          "txt_key":  "megane"
                      },
@@ -97,9 +97,9 @@
                                         "own_weight_kg":  1537,
                                         "max_permissible_mass_kg":  1980,
                                         "max_mass_source":  "atlas",
-                                        "max_mass_limitation":  "EXACT cross-check: ADAC test car 1.537+443 = 1.980 kg = AT-doc GVW 1.980 kg (same powertrain configuration; ADAC test trim is the German-market Iconic ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â equipment equivalent)",
+                                        "max_mass_limitation":  "EXACT cross-check: ADAC test car 1.537+443 = 1.980 kg = AT-doc GVW 1.980 kg (same powertrain configuration; ADAC test trim is the German-market Iconic ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â equipment equivalent)",
                                         "continuous_w":  78000,
-                                        "continuous_note":  "AT price list Dauerleistung 78 kW (b003) = ADAC \u0027Dauerleistung nach Fahrzeugschein 78 kW\u0027 (at6541) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â double-sourced",
+                                        "continuous_note":  "AT price list Dauerleistung 78 kW (b003) = ADAC \u0027Dauerleistung nach Fahrzeugschein 78 kW\u0027 (at6541) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â double-sourced",
                                         "peak_w":  110000,
                                         "wltp_wh_km":  151,
                                         "wltp_source":  "atlas b003 wltp 15,1 = ADAC Motorvarianten 52-kWh column 15,1 (consistent)",
@@ -107,13 +107,13 @@
                                         "real_world_source":  "ADAC Ecotest 17,0 kWh/100 km incl. charging losses (Reichweite 349 km)",
                                         "battery_usable_wh":  52000,
                                         "battery_gross_wh":  55200,
-                                        "battery_limitation":  "ADAC \u0027BatteriegrÃƒÆ’Ã‚Â¶ÃƒÆ’Ã…Â¸e gesamt/nutzbar 55,2 kWh/52 kWh\u0027 = atlas battery 52 (usable) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â consistent",
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã†â€™Ãƒâ€¦Ã‚Â¸e gesamt/nutzbar 55,2 kWh/52 kWh\u0027 = atlas battery 52 (usable) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â consistent",
                                         "warranty_vehicle_years":  null,
                                         "warranty_vehicle_km":  null,
                                         "warranty_battery_years":  8,
                                         "warranty_battery_km":  160000,
                                         "warranty_battery_soh":  70,
-                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃƒÆ’Ã‚Â¤t 8 Jahre, 160.00 km, 70 %\u0027 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â battery warranty; vehicle warranty undocumented -\u003e null"
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤t 8 Jahre, 160.00 km, 70 %\u0027 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â battery warranty; vehicle warranty undocumented -\u003e null"
                                     },
                          "txt_key":  "r4"
                      },
@@ -157,7 +157,7 @@
                                         "max_mass_source":  "atlas",
                                         "max_mass_limitation":  "EXACT cross-check: ADAC test car 1.491+419 = 1.910 kg = AT-doc GVW 1.910 kg (same YOU configuration)",
                                         "continuous_w":  53000,
-                                        "continuous_note":  "AT price list Dauerleistung 53 kW (atlas) = ADAC \u0027Dauerleistung nach Fahrzeugschein 53 kW\u0027 (AT6525) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â double-sourced",
+                                        "continuous_note":  "AT price list Dauerleistung 53 kW (atlas) = ADAC \u0027Dauerleistung nach Fahrzeugschein 53 kW\u0027 (AT6525) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â double-sourced",
                                         "peak_w":  83000,
                                         "wltp_wh_km":  168,
                                         "wltp_source":  "ADAC main sheet \u0027Verbrauch pro 100 km (WLTP) 16,8 kWh\u0027 for the tested YOU (Motorvarianten columns 16,7/16,8; atlas WLTP empty)",
@@ -165,13 +165,13 @@
                                         "real_world_source":  "ADAC Ecotest 19,9 kWh/100 km incl. charging losses (Reichweite 255 km)",
                                         "battery_usable_wh":  43800,
                                         "battery_gross_wh":  44000,
-                                        "battery_limitation":  "ADAC \u0027BatteriegrÃƒÆ’Ã‚Â¶ÃƒÆ’Ã…Â¸e gesamt/nutzbar 44 kWh/43,8 kWh\u0027 = atlas 43,8 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â consistent",
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã†â€™Ãƒâ€¦Ã‚Â¸e gesamt/nutzbar 44 kWh/43,8 kWh\u0027 = atlas 43,8 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â consistent",
                                         "warranty_vehicle_years":  null,
                                         "warranty_vehicle_km":  null,
                                         "warranty_battery_years":  8,
                                         "warranty_battery_km":  106000,
                                         "warranty_battery_soh":  70,
-                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃƒÆ’Ã‚Â¤t 8 Jahre, 106.000 km/70% SoC\u0027 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â battery warranty; vehicle warranty undocumented -\u003e null"
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤t 8 Jahre, 106.000 km/70% SoC\u0027 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â battery warranty; vehicle warranty undocumented -\u003e null"
                                     },
                          "txt_key":  "ec3"
                      },
@@ -213,9 +213,9 @@
                                         "own_weight_kg":  1554,
                                         "max_permissible_mass_kg":  1985,
                                         "max_mass_source":  "derived",
-                                        "max_mass_limitation":  "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â derived tier",
+                                        "max_mass_limitation":  "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â derived tier",
                                         "continuous_w":  53000,
-                                        "continuous_note":  "ADAC \u0027Dauerleistung nach Fahrzeugschein 53 kW\u0027 (at6526) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â the T2 atlas gap filled from the registration-document lane",
+                                        "continuous_note":  "ADAC \u0027Dauerleistung nach Fahrzeugschein 53 kW\u0027 (at6526) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â the T2 atlas gap filled from the registration-document lane",
                                         "peak_w":  83000,
                                         "wltp_wh_km":  168,
                                         "wltp_source":  "ADAC Motorvarianten \u0027lt. Hersteller (WLTP) 16,8 kWh\u0027 (both columns); atlas WLTP empty",
@@ -223,13 +223,13 @@
                                         "real_world_source":  "ADAC Ecotest 19,8 kWh/100 km incl. charging losses (Reichweite 253 km)",
                                         "battery_usable_wh":  43800,
                                         "battery_gross_wh":  44000,
-                                        "battery_limitation":  "ADAC \u0027BatteriegrÃƒÆ’Ã‚Â¶ÃƒÆ’Ã…Â¸e gesamt/nutzbar 44 kWh/43,8 kWh\u0027; atlas battery 44 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â consistent",
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã†â€™Ãƒâ€¦Ã‚Â¸e gesamt/nutzbar 44 kWh/43,8 kWh\u0027; atlas battery 44 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â consistent",
                                         "warranty_vehicle_years":  null,
                                         "warranty_vehicle_km":  null,
                                         "warranty_battery_years":  8,
                                         "warranty_battery_km":  160000,
                                         "warranty_battery_soh":  70,
-                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃƒÆ’Ã‚Â¤t 8 Jahre, 160.000 km/70%\u0027 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â battery warranty; vehicle warranty undocumented -\u003e null"
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤t 8 Jahre, 160.000 km/70%\u0027 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â battery warranty; vehicle warranty undocumented -\u003e null"
                                     },
                          "txt_key":  "gpanda"
                      },
@@ -271,9 +271,9 @@
                                         "own_weight_kg":  1530,
                                         "max_permissible_mass_kg":  1910,
                                         "max_mass_source":  "derived",
-                                        "max_mass_limitation":  "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â derived tier",
+                                        "max_mass_limitation":  "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â derived tier",
                                         "continuous_w":  62000,
-                                        "continuous_note":  "ADAC \u0027Dauerleistung nach Fahrzeugschein 62 kW\u0027 (at6392) for the 115 kW (156 PS) configuration ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â the T2 atlas gap filled from the registration-document lane",
+                                        "continuous_note":  "ADAC \u0027Dauerleistung nach Fahrzeugschein 62 kW\u0027 (at6392) for the 115 kW (156 PS) configuration ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â the T2 atlas gap filled from the registration-document lane",
                                         "peak_w":  115000,
                                         "wltp_wh_km":  145,
                                         "wltp_source":  "ADAC Motorvarianten header-verified: columns 136 (100 kW, 16,1) vs 156 (115 kW, 14,5); tested 156 GT column = 14,5 (header verification post-compose corrected the initial column-order reading)",
@@ -281,13 +281,13 @@
                                         "real_world_source":  "ADAC Ecotest 16,0 kWh/100 km incl. charging losses (Reichweite 362 km)",
                                         "battery_usable_wh":  51000,
                                         "battery_gross_wh":  54000,
-                                        "battery_limitation":  "ADAC \u0027BatteriegrÃƒÆ’Ã‚Â¶ÃƒÆ’Ã…Â¸e gesamt/nutzbar 54 kWh/51 kWh\u0027; atlas battery 51 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â consistent",
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã†â€™Ãƒâ€¦Ã‚Â¸e gesamt/nutzbar 54 kWh/51 kWh\u0027; atlas battery 51 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â consistent",
                                         "warranty_vehicle_years":  null,
                                         "warranty_vehicle_km":  null,
                                         "warranty_battery_years":  8,
                                         "warranty_battery_km":  160000,
                                         "warranty_battery_soh":  70,
-                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃƒÆ’Ã‚Â¤t 8 Jahre, 160.000 km, 70%\u0027 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â battery warranty; vehicle warranty undocumented -\u003e null"
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤t 8 Jahre, 160.000 km, 70%\u0027 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â battery warranty; vehicle warranty undocumented -\u003e null"
                                     },
                          "txt_key":  "e208"
                      }
