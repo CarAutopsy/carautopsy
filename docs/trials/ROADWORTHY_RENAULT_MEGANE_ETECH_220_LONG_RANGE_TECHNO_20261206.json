@@ -1,0 +1,249 @@
+{
+  "trial_id": "ROADWORTHY_RENAULT_MEGANE_ETECH_220_LONG_RANGE_TECHNO_20261206",
+  "trial_date": "2026-12-06",
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "spec_file": "data/trials/roadworthy_renault_megane_etech_220_long_range_techno_20261206.json",
+  "spec_blob_sha256": "c721e5e0d34cd705b9b4afd1653685b636c11e4c9e229f4a58abd5ee4d1fc7ab",
+  "harness_git_sha": "92aa7d5f8ce4613b2bc490ce896bef45f5fe5a79",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario equals engine defaults (country-packs/AT/defaults.yaml)."
+  },
+  "sources": {
+    "atlas": {
+      "file": "data/research/motor_atlas_mistral_b003_20261203.json",
+      "blob_sha256": "2934639e3cd50e424951426fb9fba8c893592c90f07f07b2b15ec910e45ebaee"
+    },
+    "rw_evidence": {
+      "file": "data/research/roadworthy/renault.megane.etech.220-long-range-techno_evidence_20261206.json",
+      "blob_sha256": "fba0eed0bc6a281d8bdcfab917d4520139b11f74273ee9afa0e543b971fa7a28"
+    }
+  },
+  "engines": {
+    "roadworthy": {
+      "engine_version": "0.5.0",
+      "tax_pack_version": "1.2.0-draft",
+      "tax_pack_status": "draft",
+      "defaults_version": "1.0.0",
+      "horizon_years_default": 5,
+      "annual_km_default": 15000,
+      "git_sha": "92aa7d5f8ce4613b2bc490ce896bef45f5fe5a79",
+      "git_dirty": false,
+      "cars": {
+        "renault-megane-etech-220-long-range-techno": {
+          "status": "RAN",
+          "lines": [
+            {
+              "line": "nova",
+              "eur": 0.0,
+              "engine_provenance": "STATUTORY",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "motor_tax",
+              "eur": 1289.4,
+              "engine_provenance": "STATUTORY",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "energy",
+              "eur": 5040.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "maintenance",
+              "eur": 750.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "insurance",
+              "eur": 4500.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "tyres",
+              "eur": 2000.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "inspection",
+              "eur": 94.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            }
+          ],
+          "total_eur": 13673.4,
+          "monthly_eur": 227.89,
+          "per_km_eur": 0.1823,
+          "years": 5,
+          "annual_km": 15000,
+          "first_registration_date": "2026-12-06",
+          "first_registration_date_source": "scenario",
+          "inspection_due_dates": [
+            "2029-12-06"
+          ],
+          "contains_unsourced": true,
+          "labels": [
+            "TRIAL",
+            "RESEARCH_UNVERIFIED",
+            "NOT_FOR_PUBLICATION"
+          ]
+        }
+      }
+    }
+  },
+  "cars": [
+    {
+      "car_id": "renault-megane-etech-220-long-range-techno",
+      "display_name": "Techno 220 (Renault Megane)",
+      "trim": "Techno (catalogue record renault.megane.etech.220-long-range-techno)",
+      "trim_rationale": "ADAC Autotest: Renault Megane E-Tech Electric EV60 220hp Techno (at6222) provides exact/near-exact configuration data; AT price documented via megane-at-techno-electric-220; price tier per evidence artifact.",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.powertrain.value",
+          "source_value": "bev",
+          "transform": null,
+          "excerpt": "BEV; enum resolved in the evidence artifact",
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "transform": null,
+          "excerpt": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+          "value": "M1"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-06"
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.max_permissible_mass_kg.value",
+          "source_value": 2265,
+          "transform": null,
+          "caveat": "CONFLICT_PRESERVED: ADAC test car 1.783+375=2.158 kg vs AT-doc GVW 2.265 kg (~107 kg, measurement basis/generation); AT-market manufacturer document primary",
+          "value": 2265
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 1783,
+          "transform": null,
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked",
+          "caveat": "ADAC Leergewicht for the tested configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input — amounts are scenario values.",
+          "value": 1783
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.performance.electric_motor_continuous_power_w.value",
+          "source_value": 55000,
+          "transform": null,
+          "excerpt": "AT price list Dauerleistung 55 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 55 kW' (at6222) â€” double-sourced",
+          "value": 55000
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
+          "source_value": 157,
+          "transform": null,
+          "excerpt": "atlas b003 wltp 15,7 kWh/100 km (AT document)",
+          "value": 157
+        },
+        {
+          "input": "energy.consumption_wh_km.real_world",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 192,
+          "transform": null,
+          "caveat": "ADAC Ecotest 19,2 kWh/100 km incl. charging losses (Reichweite 367 km); single test vehicle",
+          "value": 192
+        },
+        {
+          "input": "offer.purchase_price_excl_vat_eur",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.purchase_price_excl_vat_eur.value",
+          "source_value": 32075.0,
+          "transform": null,
+          "caveat": "AT price via megane-at-techno-electric-220; AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto documented by the source",
+          "value": 32075.0
+        },
+        {
+          "input": "emissions.co2_wltp_gpkm",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "transform": null,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km; convention per eea-2887803",
+          "value": 0
+        }
+      ],
+      "missing_inputs": []
+    }
+  ],
+  "comparison": [],
+  "engine_change_notes": [],
+  "findings": []
+}

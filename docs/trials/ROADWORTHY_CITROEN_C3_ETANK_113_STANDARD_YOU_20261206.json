@@ -1,0 +1,249 @@
+{
+  "trial_id": "ROADWORTHY_CITROEN_C3_ETANK_113_STANDARD_YOU_20261206",
+  "trial_date": "2026-12-06",
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "spec_file": "data/trials/roadworthy_citroen_c3_etank_113_standard_you_20261206.json",
+  "spec_blob_sha256": "ee8d81fa051cb9e80d125bec05b543033075dd35364d4ff186dca9638d6ae277",
+  "harness_git_sha": "92aa7d5f8ce4613b2bc490ce896bef45f5fe5a79",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario equals engine defaults (country-packs/AT/defaults.yaml)."
+  },
+  "sources": {
+    "atlas": {
+      "file": "data/research/motor_atlas_mistral_b005_20261203.json",
+      "blob_sha256": "14507f0262a0d733f48d47bf28e9fd04f0963bf7e1a99a2faaa0430ebf7057f0"
+    },
+    "rw_evidence": {
+      "file": "data/research/roadworthy/citroen.c3.etank.113-standard-you_evidence_20261206.json",
+      "blob_sha256": "1bd0cc367f353f111e48a6de236d0992776270ae1953e884e41b687557ff92cb"
+    }
+  },
+  "engines": {
+    "roadworthy": {
+      "engine_version": "0.5.0",
+      "tax_pack_version": "1.2.0-draft",
+      "tax_pack_status": "draft",
+      "defaults_version": "1.0.0",
+      "horizon_years_default": 5,
+      "annual_km_default": 15000,
+      "git_sha": "92aa7d5f8ce4613b2bc490ce896bef45f5fe5a79",
+      "git_dirty": true,
+      "cars": {
+        "citroen-c3-etank-113-standard-you": {
+          "status": "RAN",
+          "lines": [
+            {
+              "line": "nova",
+              "eur": 0.0,
+              "engine_provenance": "STATUTORY",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "motor_tax",
+              "eur": 763.8,
+              "engine_provenance": "STATUTORY",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "energy",
+              "eur": 5223.75,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "maintenance",
+              "eur": 750.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "insurance",
+              "eur": 4500.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "tyres",
+              "eur": 2000.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "inspection",
+              "eur": 94.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            }
+          ],
+          "total_eur": 13331.55,
+          "monthly_eur": 222.19,
+          "per_km_eur": 0.1778,
+          "years": 5,
+          "annual_km": 15000,
+          "first_registration_date": "2026-12-06",
+          "first_registration_date_source": "scenario",
+          "inspection_due_dates": [
+            "2029-12-06"
+          ],
+          "contains_unsourced": true,
+          "labels": [
+            "TRIAL",
+            "RESEARCH_UNVERIFIED",
+            "NOT_FOR_PUBLICATION"
+          ]
+        }
+      }
+    }
+  },
+  "cars": [
+    {
+      "car_id": "citroen-c3-etank-113-standard-you",
+      "display_name": "YOU Elektro 113 Standard Range (Citroen C3)",
+      "trim": "YOU (catalogue record citroen.c3.etank.113-standard-you)",
+      "trim_rationale": "ADAC Autotest: Citroen e-C3 YOU (AT6525) provides exact/near-exact configuration data; AT price documented via citroen-c3-at-electromotor-113-standard-you; price tier per evidence artifact.",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.powertrain.value",
+          "source_value": "bev",
+          "transform": null,
+          "excerpt": "BEV; enum resolved in the evidence artifact",
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "transform": null,
+          "excerpt": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+          "value": "M1"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-06"
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.max_permissible_mass_kg.value",
+          "source_value": 1910,
+          "transform": null,
+          "caveat": "EXACT cross-check: ADAC test car 1.491+419 = 1.910 kg = AT-doc GVW 1.910 kg (same YOU configuration)",
+          "value": 1910
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 1491,
+          "transform": null,
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked",
+          "caveat": "ADAC Leergewicht for the tested configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input — amounts are scenario values.",
+          "value": 1491
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.performance.electric_motor_continuous_power_w.value",
+          "source_value": 53000,
+          "transform": null,
+          "excerpt": "AT price list Dauerleistung 53 kW (atlas) = ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (AT6525) â€” double-sourced",
+          "value": 53000
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
+          "source_value": 168,
+          "transform": null,
+          "excerpt": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 16,8 kWh' for the tested YOU (Motorvarianten columns 16,7/16,8; atlas WLTP empty)",
+          "value": 168
+        },
+        {
+          "input": "energy.consumption_wh_km.real_world",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 199,
+          "transform": null,
+          "caveat": "ADAC Ecotest 19,9 kWh/100 km incl. charging losses (Reichweite 255 km); single test vehicle",
+          "value": 199
+        },
+        {
+          "input": "offer.purchase_price_excl_vat_eur",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.purchase_price_excl_vat_eur.value",
+          "source_value": 21466.67,
+          "transform": null,
+          "caveat": "AT price via citroen-c3-at-electromotor-113-standard-you; AT Listenpreis inkl. NoVA und 20% USt; netto as separate documented column (21.466,67 EUR); Paarbildung arithmetisch verifiziert",
+          "value": 21466.67
+        },
+        {
+          "input": "emissions.co2_wltp_gpkm",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "transform": null,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km; convention per eea-2887803",
+          "value": 0
+        }
+      ],
+      "missing_inputs": []
+    }
+  ],
+  "comparison": [],
+  "engine_change_notes": [],
+  "findings": []
+}
