@@ -122,9 +122,9 @@ engine_inputs:
       maintenance_ice_annual_eur: UNKNOWN
       insurance_proxy_bev_annual_eur: UNKNOWN
       insurance_proxy_ice_annual_eur: UNKNOWN
-      tyre_average_cost_eur: 60.30
+      tyre_average_cost_eur: UNKNOWN
       inspection_average_cost_eur: 60.30
-      notes: Only tyre and inspection lower bounds are sourced; all other inputs remain UNKNOWN.
+      notes: Only the inspection lower bound is sourced; tyre bounds remain UNKNOWN.
     central:
       electricity_eur_kwh: 0.35
       petrol_eur_l: 1.65
@@ -144,9 +144,9 @@ engine_inputs:
       maintenance_ice_annual_eur: UNKNOWN
       insurance_proxy_bev_annual_eur: UNKNOWN
       insurance_proxy_ice_annual_eur: UNKNOWN
-      tyre_average_cost_eur: 157.32
+      tyre_average_cost_eur: UNKNOWN
       inspection_average_cost_eur: 157.32
-      notes: Only tyre and inspection upper bounds are sourced; all other inputs remain UNKNOWN.
+      notes: Only the inspection upper bound is sourced; tyre bounds remain UNKNOWN.
   power_semantics:
     - Continuous power is used for vehicle identity and tax-relevant power where applicable.
     - Peak power is never substituted for continuous power.
