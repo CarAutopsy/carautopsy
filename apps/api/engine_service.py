@@ -505,7 +505,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                     total_cents = int(round(float(tco_result["total_5y_eur"]) * 100))
                 except (TypeError, ValueError):
                     total_cents = None
-            vehicle["series"] = None
+            vehicle.pop("series", None)
             vehicle["totals"] = {"cash_flow_cents": None, "economic_cost_cents": total_cents}
             report["vehicles"] = [vehicle]
     report = finalize(report)
