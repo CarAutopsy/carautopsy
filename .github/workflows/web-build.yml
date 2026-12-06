@@ -4,6 +4,11 @@ on:
   pull_request:
     paths:
       - "apps/web/**"
+      - "apps/api/**"
+      - "engine/**"
+      - "scripts/tco_engine.py"
+      - "scripts/tco_adapter.py"
+      - "tests/test_engine_service_convergence.py"
       - "tco-contract.json"
       - "country-packs/AT/manifest.yaml"
       - ".github/workflows/web-build.yml"
@@ -11,6 +16,11 @@ on:
     branches: [main]
     paths:
       - "apps/web/**"
+      - "apps/api/**"
+      - "engine/**"
+      - "scripts/tco_engine.py"
+      - "scripts/tco_adapter.py"
+      - "tests/test_engine_service_convergence.py"
       - "tco-contract.json"
       - "country-packs/AT/manifest.yaml"
       - ".github/workflows/web-build.yml"
@@ -38,6 +48,11 @@ jobs:
         run: |
           python3 apps/api/engine_service.py --host 127.0.0.1 --port 8000 >/tmp/engine_service.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health >/dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:8000/health >/dev/null
+          echo "Engine commit: $(curl -s http://127.0.0.1:8000/health)"
+      - name: Python engine regression tests
+        working-directory: .
+        run: python3 tests/test_engine_service_convergence.py
       - name: Type-check
         run: npm run typecheck
       - name: Lint
