@@ -279,6 +279,8 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
         defaults["annual_km_default"] = int(payload["annual_km"])
     if payload.get("years") is not None:
         defaults["horizon_years_default"] = int(payload["years"])
+    if payload.get("electricity_tariff") is not None:
+        defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
     ownership_start = payload.get("ownership_start")
     scenario_registration_date = payload.get("scenario_registration_date")
     result = calculate_tco(
@@ -312,13 +314,77 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
     discount = int(payload.get("discount_rate_bp") or 0)
     if "tco_horizon_months" in payload and int(payload["tco_horizon_months"]) != horizon:
         raise ValueError("finance horizon conflicts with the TCO scenario")
-    if payload.get("tco_vehicle_id") is not None and payload.get("vehicle_id") is not None:
-        if str(payload["tco_vehicle_id"]) != str(payload.get("vehicle_id")):
+    variant_id = payload.get("variant_id")
+    record = _variant_by_id(variant_id) if variant_id else None
+    if variant_id is not None and record is None:
+        raise ValueError(f"unknown variant_id: {variant_id}")
+    if payload.get("tco_vehicle_id") is not None and variant_id is not None:
+        if str(payload["tco_vehicle_id"]) != str(variant_id):
             raise ValueError("finance vehicle identity conflicts with the TCO scenario")
+    # Bind operating costs to the independently calculated TCO result when a variant is present.
+    computed_operating_cents = None
+    if record is not None:
+        try:
+            taxes, defaults0, inspections = country_config(payload.get("country") or COUNTRY_DEFAULT)
+            annual_km = int(payload.get("annual_km") or defaults0.get("annual_km_default") or 15000)
+            years = int(payload.get("years") or defaults0.get("horizon_years_default") or 5)
+            defaults = dict(defaults0)
+            defaults["annual_km_default"] = annual_km
+            defaults["horizon_years_default"] = years
+            adapted = _adapted(record)
+            if not adapted["accepted"]:
+                raise ValueError("vehicle is not calculation-ready")
+            tco_result = calculate_tco(adapted["tco_input"], taxes, defaults, inspections, allow_draft=True, country=str(payload.get("country") or COUNTRY_DEFAULT).upper())
+            operating_values = [
+                tco_result.get("energy_5y_eur"),
+                tco_result.get("maintenance_5y_eur"),
+                tco_result.get("insurance_5y_eur"),
+                tco_result.get("tyres_5y_eur"),
+                tco_result.get("inspection_5y_eur"),
+            ]
+            if any(value is None for value in operating_values):
+                raise ValueError("required operating costs are missing")
+            operating = sum(float(value) for value in operating_values)
+            computed_operating_cents = int(round(operating * 100))
+        except Exception as exc:
+            raise ValueError(f"could not calculate operating costs: {exc}") from exc
+    if computed_operating_cents is not None:
+        if payload.get("operating_cents") is not None and int(payload["operating_cents"]) != computed_operating_cents:
+            raise ValueError("finance operating costs conflict with the TCO scenario")
+        payload = dict(payload, operating_cents=computed_operating_cents)
+    # Derive acquisition price from the variant instead of trusting caller input.
+    if record is not None:
+        offer = None
+        offers = record.get("offers") if isinstance(record.get("offers"), list) else []
+        for candidate in offers:
+            if isinstance(candidate, dict) and candidate.get("country") == "AT":
+                offer = candidate
+                break
+        if offer is None and offers:
+            offer = offers[0]
+        if offer is not None:
+            gross_cents = offer.get("list_price_minor")
+            net_cents = int(round(float(offer.get("purchase_price_excl_vat_eur") or 0) * 100))
+            basis = str(payload.get("acquisition_basis") or "gross").lower()
+            if basis in ("net", "net_vat_eligible", "business_vat_eligible"):
+                payload = dict(payload, cash_price_cents=net_cents)
+            else:
+                if gross_cents is None:
+                    raise ValueError("gross list price is required for private acquisition")
+                payload = dict(payload, cash_price_cents=int(gross_cents))
     if payload.get("tco_operating_cents") is not None and payload.get("operating_cents") is not None:
         if int(payload["tco_operating_cents"]) != int(payload.get("operating_cents")):
             raise ValueError("finance operating costs conflict with the TCO scenario")
     identity = payload.get("identity") or {"make": "Scenario", "model": "Scenario", "variant_name": None, "variant_id": None}
+    if record is not None:
+        identity = {
+            "make": (record.get("identity") or {}).get("make"),
+            "model": (record.get("identity") or {}).get("model"),
+            "variant_name": (record.get("identity") or {}).get("variant_name") or (record.get("identity") or {}).get("variant"),
+            "variant_id": record.get("variant_id"),
+        }
+    if payload.get("cash_price_cents") is None:
+        raise ValueError("cash_price_cents is required")
     if kind == "cash":
         result = cash_purchase(
             cash_price_cents=int(payload["cash_price_cents"]),
@@ -380,6 +446,8 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
     defaults = dict(defaults0)
     defaults["annual_km_default"] = annual_km
     defaults["horizon_years_default"] = years
+    if payload.get("electricity_tariff") is not None:
+        defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
     ownership_start = payload.get("ownership_start")
     scenario_registration_date = payload.get("scenario_registration_date")
     tco_result = calculate_tco(
