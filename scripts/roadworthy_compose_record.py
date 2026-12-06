@@ -57,7 +57,7 @@ def main() -> int:
     ap.add_argument("--variant-slug", required=True)
     ap.add_argument("--trim", required=True)
     ap.add_argument("--model-year-from", required=True, type=int)
-    ap.add_argument("--body-style", required=True)  # no silent default (ROADWORTHY III audit F-fix)
+    ap.add_argument("--body-style", required=True)  # no silent default (ROADWORTHY III audit F-fix; SENTINEL F07: lowercase enum enforced below)
     ap.add_argument("--drive", required=True, choices=["fwd", "rwd", "awd", "unknown"])  # evidence-backed; no default
     ap.add_argument("--evidence-rel", required=True)
     ap.add_argument("--atlas-record", required=True)
@@ -68,7 +68,7 @@ def main() -> int:
     ap.add_argument("--out", required=True, type=Path)
     args = ap.parse_args()
 
-    ev = json.loads(args.evidence.read_text(encoding="utf-8"))
+    args.body_style = args.body_style.strip().lower()`n    if args.body_style not in {"hatchback", "suv", "sedan", "combi", "cabriolet", "van", "pickup", "roadster"}:`n        raise SystemExit(f"body_style not in the documented enum: {args.body_style}")`n    ev = json.loads(args.evidence.read_text(encoding="utf-8"))
     f = ev["fields"]
     price_status = status_of(f, "purchase_price_excl_vat_eur")
     my = args.model_year_from
@@ -121,7 +121,7 @@ def _build_record(ev, f, price_status, args) -> dict:
             "max_permissible_mass_kg": val(f, "dimensions.max_permissible_mass_kg"),
         },
         "emissions": {"co2_wltp_gpkm": val(f, "emissions.co2_wltp_gpkm")},
-        "registration": {"first_registration_date": f"{my}-01-01"},
+        "registration": {"first_registration_date": None, "registration_status": "SCENARIO_NOT_OBSERVED", "registration_note": "No observed registration exists; the engine scenario carries first_registration_date=2026-12-06 as a labeled SCENARIO input (trial spec), equal to the engine-default mission scenario. SENTINEL F05."},
         "offers": [{
             "currency": "EUR",
             "market": "AT",
@@ -187,7 +187,7 @@ def _build_and_write(ev, f, price_status, my, args):
         "identity.variant_name": ("verified", pl, None),
         "identity.powertrain": ("verified", pl, limit_of(f, "identity.powertrain") or "enum transform documented in the evidence artifact"),
         "identity.vehicle_class": ("verified", None, limit_of(f, "identity.vehicle_class")),
-        "registration.first_registration_date": ("approximate", None, "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"),
+        "registration.first_registration_date": ("approximate", None, "No observed registration date; the composed value is null by design (SENTINEL F05). The engine scenario carries first_registration_date as a labeled SCENARIO input equal to the engine-default mission scenario (2026-12-06); the historical Jan-1 model-year convention (eea-2887803) is NOT applied as observed data."),
         "dimensions.max_permissible_mass_kg": (status_of(f, "dimensions.max_permissible_mass_kg"), _gvw_url(f, pl, mu), limit_of(f, "dimensions.max_permissible_mass_kg")),
         "dimensions.own_weight_kg": (status_of(f, "dimensions.own_weight_kg"), mu, limit_of(f, "dimensions.own_weight_kg")),
         "performance.electric_motor_continuous_power_w": (status_of(f, "performance.electric_motor_continuous_power_w"), mu, limit_of(f, "performance.electric_motor_continuous_power_w")),
@@ -213,7 +213,7 @@ def _build_and_write(ev, f, price_status, my, args):
     s1 = ev["primary_sources"][0]
     src1 = {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
-        "name": f"{s1['publisher']} â€” {s1['title']}",
+        "name": f"{s1['publisher']} Ã¢â‚¬â€ {s1['title']}",
         "url": pl,
         "retrieved": s1.get("retrieved_at") or s1.get("retrieved_utc"),
         "licence": args.price_license,
@@ -227,7 +227,7 @@ def _build_and_write(ev, f, price_status, my, args):
         s2 = ev["primary_sources"][1]
         src2 = {
             "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
-            "name": f"{s2['publisher']} â€” {s2['title']}",
+            "name": f"{s2['publisher']} Ã¢â‚¬â€ {s2['title']}",
             "url": s2.get("url", ""),
             "retrieved": s2.get("retrieved_utc"),
             "sha256": s2.get("sha256_of_pdf"),

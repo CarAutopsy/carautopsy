@@ -2,15 +2,15 @@
 """ROADWORTHY-III batch pipeline: params -> evidence artifacts -> records (+ specs).
 
 Modes:
-  compose  — write evidence artifacts + catalogue records, validate with the adapter
-  specs    — (after evidence blobs are committed) write trial specs from a shas map
+  compose  â€” write evidence artifacts + catalogue records, validate with the adapter
+  specs    â€” (after evidence blobs are committed) write trial specs from a shas map
 Never invents values: every field comes from the committed params file, which
 carries per-field sources/limitations reviewed by the operator.
 """
 from __future__ import annotations
 
 import argparse
-import json
+import json`nfrom datetime import datetime, timezone
 import shutil
 import subprocess
 import sys
@@ -31,7 +31,7 @@ def write_evidence(v: dict, ev_path: Path) -> None:
         "schema_version": 1,
         "evidence_id": f"ROADWORTHY-III-{v['variant_id']}",
         "operation": "OPERATION ROADWORTHY III batch (deterministic composer pipeline)",
-        "collected_utc": "2026-12-06T23:30:00Z",
+        "collected_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01; AT price from committed atlas batch",
         "subject": v["variant_id"],
         "primary_sources": [
@@ -61,7 +61,7 @@ def write_evidence(v: dict, ev_path: Path) -> None:
             "identity.vehicle_class": {"value": "M1", "basis": "KFG M1; convention per pilot_set_v2 and eea-2887803", "evidence_status": "verified"},
             "registration.first_registration_date": {"value": "SCENARIO", "scenario_value": "2026-12-06", "basis": "operation scenario: new vehicle", "evidence_status": "scenario"},
             "dimensions.max_permissible_mass_kg": {"value": f["max_permissible_mass_kg"], "source": "atlas GVW" if f["max_mass_source"] == "atlas" else "documented Leergewicht+Zuladung sum (ADAC)", "evidence_status": "verified" if f["max_mass_source"] == "atlas" else "approximate", "limitation": f["max_mass_limitation"]},
-            "dimensions.own_weight_kg": {"value": f["own_weight_kg"], "source": f"{a['title']} Leergewicht/Zuladung (test car)", "evidence_status": "approximate", "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."},
+            "dimensions.own_weight_kg": {"value": f["own_weight_kg"], "source": f"{a['title']} Leergewicht/Zuladung (test car)", "evidence_status": "approximate", "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input â€” amounts are scenario values."},
             "performance.electric_motor_continuous_power_w": {"value": f["continuous_w"], "source": f["continuous_note"], "evidence_status": "verified", "note": "peak separate per retraction #153 rule"},
             "performance.drive": {"value": f["drive"], "source": f["drive_note"], "evidence_status": "verified", "note": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"},
             "performance.electric_motor_peak_power_w": {"value": f["peak_w"], "source": "ADAC 'Maximale Leistung' / atlas", "evidence_status": "verified", "note": "documentation only; not an adapter or engine input"},
@@ -70,8 +70,8 @@ def write_evidence(v: dict, ev_path: Path) -> None:
             "emissions.co2_wltp_gpkm": {"value": 0, "basis": "BEV tailpipe CO2 = 0; convention per eea-2887803", "evidence_status": "verified"},
             "purchase_price_excl_vat_eur": {"value": price["excl_vat"], "source": f"AT-PL via {atlas['record_id']} (netto documented)", "evidence_status": "verified" if price.get("netto_documented") else "approximate", "vat_basis": price["vat_basis"], "price_date": price["date"]},
             "list_price_minor": {"value": price["list_minor"], "source": "AT-PL brutto via atlas", "evidence_status": "verified"},
-            "energy.battery_usable_wh": {"value": f["battery_usable_wh"], "source": "ADAC Batteriegröße nutzbar", "evidence_status": "verified", "limitation": f.get("battery_limitation")},
-            "energy.battery_gross_wh": {"value": f.get("battery_gross_wh"), "source": "ADAC Batteriegröße gesamt", "evidence_status": "verified", "limitation": f.get("battery_limitation")},
+            "energy.battery_usable_wh": {"value": f["battery_usable_wh"], "source": "ADAC BatteriegrÃ¶ÃŸe nutzbar", "evidence_status": "verified", "limitation": f.get("battery_limitation")},
+            "energy.battery_gross_wh": {"value": f.get("battery_gross_wh"), "source": "ADAC BatteriegrÃ¶ÃŸe gesamt", "evidence_status": "verified", "limitation": f.get("battery_limitation")},
             "warranty": {"vehicle_years": f["warranty_vehicle_years"], "vehicle_km": f["warranty_vehicle_km"], "battery_years": f["warranty_battery_years"], "battery_km": f["warranty_battery_km"], "battery_soh_threshold_pct": f["warranty_battery_soh"], "source": f["warranty_source"], "evidence_status": "verified", "limitation": "battery warranty only where vehicle terms undocumented"},
         },
         "open_items": [
@@ -164,7 +164,7 @@ def mode_specs(params: dict, shas: dict) -> int:
                     "identity.vehicle_class": {"status": "RESEARCH_UNVERIFIED", "source": "rw_evidence", "json_path": "fields.identity.vehicle_class.value", "source_value": "M1", "excerpt": "KFG M1; convention per pilot_set_v2 and eea-2887803"},
                     "registration.first_registration_date": {"status": "SCENARIO", "value": "2026-12-06"},
                     "dimensions.max_permissible_mass_kg": {"status": "RESEARCH_UNVERIFIED", "source": "rw_evidence", "json_path": "fields.dimensions.max_permissible_mass_kg.value", "source_value": v["fields"]["max_permissible_mass_kg"], "caveat": v["fields"]["max_mass_limitation"]},
-                    "dimensions.own_weight_kg": {"status": "RESEARCH_UNVERIFIED", "source": "rw_evidence", "json_path": "fields.dimensions.own_weight_kg.value", "source_value": v["fields"]["own_weight_kg"], "caveat": "ADAC Leergewicht for the tested configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input — amounts are scenario values.", "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked"},
+                    "dimensions.own_weight_kg": {"status": "RESEARCH_UNVERIFIED", "source": "rw_evidence", "json_path": "fields.dimensions.own_weight_kg.value", "source_value": v["fields"]["own_weight_kg"], "caveat": "ADAC Leergewicht for the tested configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input â€” amounts are scenario values.", "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked"},
                     "performance.electric_motor_continuous_power_w": {"status": "RESEARCH_UNVERIFIED", "source": "rw_evidence", "json_path": "fields.performance.electric_motor_continuous_power_w.value", "source_value": v["fields"]["continuous_w"], "excerpt": v["fields"]["continuous_note"]},
                     "energy.consumption_wh_km.wltp_combined": {"status": "RESEARCH_UNVERIFIED", "source": "rw_evidence", "json_path": "fields.energy.consumption_wh_km.wltp_combined.value", "source_value": v["fields"]["wltp_wh_km"], "excerpt": v["fields"]["wltp_source"]},
                     "energy.consumption_wh_km.real_world": {"status": "RESEARCH_UNVERIFIED", "source": "rw_evidence", "json_path": "fields.energy.consumption_wh_km.real_world.value", "source_value": v["fields"]["real_world_wh_km"], "caveat": v["fields"]["real_world_source"] + "; single test vehicle"},
