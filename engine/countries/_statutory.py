@@ -109,21 +109,21 @@ def round_half_up(value):
 
 
 def tiered(amount, tiers, upper_key, rate_key):
-    remaining = max(0.0, float(amount))
-    total = 0.0
-    lower = 0.0
+    remaining = max(Decimal(0), Decimal(str(amount)))
+    total = lower = Decimal(0)
     for tier in tiers:
         upper = tier.get(upper_key)
-        rate = float(tier[rate_key])
+        rate = Decimal(str(tier[rate_key]))
         if upper is None:
             total += remaining * rate
             remaining = 0
             break
-        width = max(0.0, float(upper) - lower)
+        upper = Decimal(str(upper))
+        width = max(Decimal(0), upper - lower)
         applied = min(remaining, width)
         total += applied * rate
         remaining -= applied
-        lower = float(upper)
+        lower = upper
     if remaining > 0:
         raise ValueError("Tax tier schedule does not cover the taxable amount")
     return total
