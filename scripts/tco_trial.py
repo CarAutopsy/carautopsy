@@ -117,6 +117,22 @@ def resolve_json_path(doc, path):
             value = value[i] if isinstance(value, list) and i < len(value) else None
         else:
             value = value.get(key) if isinstance(value, dict) else None
+    if value is None and isinstance(doc, dict):
+        # flat dotted-key fallback: ROADWORTHY evidence artifacts store one key
+        # per dotted field path (e.g. "fields.identity.vehicle_class" holding
+        # {"value": ...}); the nested walk cannot traverse those.
+        if path in doc:
+            return doc[path]
+        fields = doc.get("fields")
+        if isinstance(fields, dict) and path.startswith("fields."):
+            rest = path[len("fields."):]
+            direct = fields.get(rest)
+            if direct is not None:
+                return direct
+            head, _, tail = rest.rpartition(".")
+            node = fields.get(head)
+            if isinstance(node, dict):
+                return node.get(tail)
     return value
 
 
