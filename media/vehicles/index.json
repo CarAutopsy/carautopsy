@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-06",
+  "provenance": "media/vehicles/PROVENANCE.md",
+  "licence_status_default": "UNVERIFIED",
+  "photosets": [
+    {
+      "dir": "media/vehicles/fiat_500e_2026/",
+      "file_count": 15,
+      "variant_ids": [
+        "fiat.500e.hatch.42kwh"
+      ],
+      "match": "by-model"
+    },
+    {
+      "dir": "media/vehicles/tesla_model_3_2026/",
+      "file_count": 26,
+      "variant_ids": [
+        "tesla.model-3.highland.rwd-60"
+      ],
+      "match": "by-model-generation"
+    },
+    {
+      "dir": "media/vehicles/tesla_model_y_2027/",
+      "file_count": 19,
+      "variant_ids": [
+        "tesla.model-y.juniper.rwd-60"
+      ],
+      "match": "by-model-generation"
+    },
+    {
+      "dir": "media/vehicles/tesla_model_3_2020/",
+      "file_count": 17,
+      "variant_ids": [],
+      "match": "unresolved",
+      "note": "pre-Highland Model 3; no variant on main yet"
+    },
+    {
+      "dir": "media/vehicles/tesla_model_3_2023/",
+      "file_count": 10,
+      "variant_ids": [],
+      "match": "unresolved",
+      "note": "pre-Highland Model 3; no variant on main yet"
+    },
+    {
+      "dir": "media/vehicles/tesla_model_y_2026/",
+      "file_count": 1,
+      "variant_ids": [],
+      "match": "unresolved",
+      "note": "single loose file; model-year folder created from filename"
+    },
+    {
+      "dir": "media/vehicles/vw_ID4_2026/",
+      "file_count": 7,
+      "variant_ids": [],
+      "match": "unresolved",
+      "note": "no VW ID.4 variant on main yet"
+    }
+  ]
+}

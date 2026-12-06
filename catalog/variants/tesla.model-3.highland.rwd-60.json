@@ -95,6 +95,14 @@
           "availability": "available_to_order"
         }
       }
+    },
+    "media": {
+      "photoset_dir": "media/vehicles/tesla_model_3_2026/",
+      "file_count": 26,
+      "licence_status": "UNVERIFIED",
+      "provenance": "media/vehicles/PROVENANCE.md",
+      "match": "by-model-generation",
+      "added_utc": "2026-12-06"
     }
   },
   "provenance": {

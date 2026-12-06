@@ -5,6 +5,16 @@
   "identity": {
     "make": "Fiat"
   },
+  "extensions": {
+    "media": {
+      "photoset_dir": "media/vehicles/fiat_500e_2026/",
+      "file_count": 15,
+      "licence_status": "UNVERIFIED",
+      "provenance": "media/vehicles/PROVENANCE.md",
+      "match": "by-model",
+      "added_utc": "2026-12-06"
+    }
+  },
   "provenance": {
     "confidence": "low"
   }
