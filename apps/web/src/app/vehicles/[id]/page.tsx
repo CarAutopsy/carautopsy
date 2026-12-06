@@ -3,6 +3,19 @@ import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
+function value(value: unknown) {
+  if (value === null || value === undefined) return "Unavailable";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  return String(value);
+}
+
+function money(value: unknown) {
+  if (value === null || value === undefined) return "Unavailable";
+  const n = Number(value);
+  if (!Number.isFinite(n)) return "Unavailable";
+  return new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR" }).format(n);
+}
+
 export default async function VehicleDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   let data: { record?: Record<string, unknown>; adapter?: { accepted?: boolean; missing_mandatory_inputs?: string[]; approximate_fields?: string[] } } | null = null;
@@ -14,14 +27,23 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
   }
   const record = (data?.record || {}) as Record<string, unknown>;
   const identity = (record.identity || {}) as Record<string, unknown>;
+  const performance = (record.performance || {}) as Record<string, unknown>;
+  const energy = (record.energy || {}) as Record<string, unknown>;
+  const dimensions = (record.dimensions || {}) as Record<string, unknown>;
+  const emissions = (record.emissions || {}) as Record<string, unknown>;
   const offers = Array.isArray(record.offers) ? record.offers : [];
   const offer = offers[0] as Record<string, unknown> | undefined;
+  const warranty = (record.warranty || {}) as Record<string, unknown>;
+  const consumption = (energy.consumption_wh_km || {}) as Record<string, unknown>;
+  const range = (energy.range_m || {}) as Record<string, unknown>;
+  const quarantine = (record.extensions as Record<string, unknown> | undefined)?.quarantine;
 
   return (
     <main id="main-content" className="container page-stack">
       <header className="page-heading">
         <p className="eyebrow">Vehicle specification</p>
-        <h1>{String(identity.make || "")} {String(identity.model || "")} {String(identity.variant_name || identity.variant || "")}</h1>
+        <h1>{String(identity.make || "Unavailable")} {String(identity.model || "")} {String(identity.variant_name || identity.variant || "")}</h1>
+        <p className="muted">{String(identity.generation || "")} · {String(identity.powertrain || "Unavailable")} · {String(identity.body_style || "Unavailable")}</p>
       </header>
       {!data && <p className="notice warning">Vehicle not found or engine unavailable.</p>}
       {data && (
@@ -29,31 +51,110 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
           <section className="card">
             <h2>Identity</h2>
             <dl className="report-grid">
-              <div><dt>Powertrain</dt><dd>{String(identity.powertrain || "UNKNOWN")}</dd></div>
-              <div><dt>Vehicle class</dt><dd>{String(identity.vehicle_class || "UNKNOWN")}</dd></div>
-              <div><dt>Body style</dt><dd>{String(identity.body_style || "UNKNOWN")}</dd></div>
-              <div><dt>Model years</dt><dd>{String(identity.model_year_from || "UNKNOWN")}{identity.model_year_to ? `-${identity.model_year_to}` : ""}</dd></div>
-              <div><dt>Calculation status</dt><dd>{data.adapter?.accepted ? "READY" : "MISSING FIELDS"}</dd></div>
+              <div><dt>Manufacturer</dt><dd>{value(identity.make)}</dd></div>
+              <div><dt>Model</dt><dd>{value(identity.model)}</dd></div>
+              <div><dt>Generation</dt><dd>{value(identity.generation)}</dd></div>
+              <div><dt>Trim</dt><dd>{value(identity.trim)}</dd></div>
+              <div><dt>Variant</dt><dd>{value(identity.variant_name || identity.variant)}</dd></div>
+              <div><dt>Model year</dt><dd>{value(identity.model_year_from)}{identity.model_year_to ? `-${identity.model_year_to}` : ""}</dd></div>
+              <div><dt>Body style</dt><dd>{value(identity.body_style)}</dd></div>
+              <div><dt>Powertrain</dt><dd>{value(identity.powertrain)}</dd></div>
+              <div><dt>Vehicle class</dt><dd>{value(identity.vehicle_class)}</dd></div>
+              <div><dt>Doors</dt><dd>{value(identity.doors)}</dd></div>
+              <div><dt>Seats</dt><dd>{value(identity.seats)}</dd></div>
+              <div><dt>Calculation status</dt><dd>{data.adapter?.accepted ? "Calculation-ready" : "Research only"}</dd></div>
             </dl>
-            {!data.adapter?.accepted && (
-              <p className="muted small">Missing: {(data.adapter?.missing_mandatory_inputs || []).join(", ")}</p>
-            )}
           </section>
+
+          <section className="card">
+            <h2>Performance</h2>
+            <dl className="report-grid">
+              <div><dt>Continuous power (W)</dt><dd>{value(performance.electric_motor_continuous_power_w ?? performance.combustion_engine_power_w ?? performance.power_w)}</dd></div>
+              <div><dt>Peak power (W)</dt><dd>{value(performance.electric_motor_peak_power_w ?? performance.power_w)}</dd></div>
+              <div><dt>Torque (Nm)</dt><dd>{value(performance.torque_nm)}</dd></div>
+              <div><dt>0-100 km/h (s)</dt><dd>{value(performance.accel_0_100_s)}</dd></div>
+              <div><dt>Top speed (km/h)</dt><dd>{value(performance.top_speed_kmh)}</dd></div>
+              <div><dt>Drive</dt><dd>{value(performance.drive)}</dd></div>
+            </dl>
+          </section>
+
+          <section className="card">
+            <h2>Energy</h2>
+            <dl className="report-grid">
+              <div><dt>Battery usable (Wh)</dt><dd>{value(energy.battery_usable_wh)}</dd></div>
+              <div><dt>Battery gross (Wh)</dt><dd>{value(energy.battery_gross_wh)}</dd></div>
+              <div><dt>Battery chemistry</dt><dd>{value(energy.battery_chemistry)}</dd></div>
+              <div><dt>Voltage (V)</dt><dd>{value(energy.voltage_architecture_v)}</dd></div>
+              <div><dt>WLTP consumption (Wh/km)</dt><dd>{value(consumption.wltp_combined)}</dd></div>
+              <div><dt>Real-world consumption (Wh/km)</dt><dd>{value(consumption.real_world)}</dd></div>
+              <div><dt>WLTP range (m)</dt><dd>{value(range.wltp)}</dd></div>
+              <div><dt>Real-world range (m)</dt><dd>{value(range.real_world)}</dd></div>
+              <div><dt>AC max (W)</dt><dd>{value(energy.ac_max_w)}</dd></div>
+              <div><dt>DC peak (W)</dt><dd>{value(energy.dc_peak_w)}</dd></div>
+              <div><dt>V2L</dt><dd>{value(energy.v2l)}</dd></div>
+              <div><dt>V2G</dt><dd>{value(energy.v2g)}</dd></div>
+            </dl>
+          </section>
+
+          <section className="card">
+            <h2>Dimensions and weight</h2>
+            <dl className="report-grid">
+              <div><dt>Length (mm)</dt><dd>{value(dimensions.length_mm)}</dd></div>
+              <div><dt>Width (mm)</dt><dd>{value(dimensions.width_mm)}</dd></div>
+              <div><dt>Height (mm)</dt><dd>{value(dimensions.height_mm)}</dd></div>
+              <div><dt>Wheelbase (mm)</dt><dd>{value(dimensions.wheelbase_mm)}</dd></div>
+              <div><dt>Curb weight (kg)</dt><dd>{value(dimensions.own_weight_kg ?? dimensions.curb_mass_kg)}</dd></div>
+              <div><dt>Max permissible mass (kg)</dt><dd>{value(dimensions.max_permissible_mass_kg)}</dd></div>
+              <div><dt>Cargo (L)</dt><dd>{value(dimensions.cargo_l)}</dd></div>
+              <div><dt>Towing (kg)</dt><dd>{value(dimensions.tow_braked_kg)}</dd></div>
+            </dl>
+          </section>
+
+          <section className="card">
+            <h2>Emissions</h2>
+            <dl className="report-grid">
+              <div><dt>CO2 (g/km)</dt><dd>{value(emissions.co2_wltp_gpkm)}</dd></div>
+              <div><dt>Euro class</dt><dd>{value(emissions.euro_class)}</dd></div>
+            </dl>
+          </section>
+
           <section className="card">
             <h2>Price evidence</h2>
             {offer ? (
               <dl className="report-grid">
-                <div><dt>Purchase price excl. VAT</dt><dd>{String(offer.purchase_price_excl_vat_eur ?? "UNKNOWN")} EUR</dd></div>
-                <div><dt>List price</dt><dd>{offer.list_price_minor ? `${Number(offer.list_price_minor) / 100} EUR` : "UNKNOWN"}</dd></div>
-                <div><dt>Price tier</dt><dd>{String(offer.price_tier || record.price_tier || "UNKNOWN")}</dd></div>
-                <div><dt>Source</dt><dd>{String(offer.source_url || "UNKNOWN")}</dd></div>
+                <div><dt>Gross purchase price</dt><dd>{offer.list_price_minor ? money(Number(offer.list_price_minor) / 100) : "Unavailable"}</dd></div>
+                <div><dt>Net purchase price</dt><dd>{money(offer.purchase_price_excl_vat_eur)}</dd></div>
+                <div><dt>Price tier</dt><dd>{value(offer.price_tier || record.price_tier)}</dd></div>
+                <div><dt>Price date</dt><dd>{value(offer.price_date || offer.price_as_of)}</dd></div>
+                <div><dt>Market</dt><dd>{value(offer.market || offer.country)}</dd></div>
+                <div><dt>VAT basis</dt><dd>{value(offer.vat_basis)}</dd></div>
+                <div><dt>Source</dt><dd>{value(offer.source_url)}</dd></div>
               </dl>
             ) : (
               <p className="muted">No offer available.</p>
             )}
           </section>
+
+          <section className="card">
+            <h2>Warranty</h2>
+            <dl className="report-grid">
+              <div><dt>Vehicle warranty (years)</dt><dd>{value(warranty.vehicle_years)}</dd></div>
+              <div><dt>Vehicle warranty (km)</dt><dd>{value(warranty.vehicle_km)}</dd></div>
+              <div><dt>Battery warranty (years)</dt><dd>{value(warranty.battery_years)}</dd></div>
+              <div><dt>Battery warranty (km)</dt><dd>{value(warranty.battery_km)}</dd></div>
+              <div><dt>Battery SOH threshold (%)</dt><dd>{value(warranty.battery_soh_threshold_pct)}</dd></div>
+            </dl>
+          </section>
+
+          {quarantine && (
+            <details className="card">
+              <summary>Restricted data details</summary>
+              <pre className="muted small">{JSON.stringify(quarantine, null, 2)}</pre>
+            </details>
+          )}
+
           <div className="actions">
-            <Link className="button button-primary" href={`/calculator/personal`}>Calculate ownership</Link>
+            <Link className="button button-primary" href="/calculator/personal">Calculate ownership</Link>
             <Link className="button button-secondary" href={`/compare?v=${encodeURIComponent(id)}`}>Compare</Link>
             <Link className="button button-secondary" href={`/reports?v=${encodeURIComponent(id)}`}>Report</Link>
           </div>

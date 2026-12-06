@@ -155,7 +155,7 @@ export default function CatalogueClient() {
               <th scope="col">Variant</th>
               <th scope="col">Powertrain</th>
               <th scope="col">Years</th>
-              <th scope="col">Price tier</th>
+              <th scope="col">Price</th>
               <th scope="col">Status</th>
               <th scope="col">Compare</th>
             </tr>
@@ -168,7 +168,7 @@ export default function CatalogueClient() {
                 </th>
                 <td>{item.powertrain || "UNKNOWN"}</td>
                 <td>{item.model_year_from || "UNKNOWN"}{item.model_year_to ? `-${item.model_year_to}` : ""}</td>
-                <td>{item.price_tier || "UNKNOWN"}</td>
+                <td>{(() => { const offer = (item.offers?.[0] || {}) as Record<string, unknown>; if (offer.list_price_minor) return `${(Number(offer.list_price_minor) / 100).toLocaleString("de-AT")} EUR`; if (offer.purchase_price_excl_vat_eur) return `${Number(offer.purchase_price_excl_vat_eur).toLocaleString("de-AT")} EUR net`; return "Unavailable"; })()}</td>
                 <td>{item.accepted ? "Calculation-ready" : "Research only"}</td>
                 <td>
                   <button
