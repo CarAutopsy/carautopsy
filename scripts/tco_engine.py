@@ -17,6 +17,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from engine import provenance as prov  # noqa: E402
+from engine.field_provenance import claims_verified, evidence_findings  # noqa: E402
 from engine.countries import _statutory, get_adapter  # noqa: E402
 from engine.countries._statutory import anniversary  # noqa: E402
 from engine.countries.at import motor_monthly, nova, select_at_offer  # noqa: E402,F401  (tax functions re-exported)
@@ -177,12 +178,18 @@ def calculate_tco(
     country=DEFAULT_COUNTRY,
     ownership_start=None,
     scenario_registration_date=None,
+    require_verified_fields=False,
 ):
     """Horizon TCO for one vehicle.
 
     ``ownership_start`` (ISO date or ``date``) defaults to the first-registration
     date, i.e. the new-car case. The ownership period is ``[start, start + years)``.
     """
+    findings = evidence_findings(
+        v, verified=require_verified_fields or claims_verified(v) or "field_provenance" in v, market=country,
+    )
+    if findings:
+        raise ValueError("TCO input rejected: " + "; ".join(findings))
     adapter = get_adapter(country)
     adapter.validate_market_config(t, d, i)
     if t.get("status") == "draft" and not allow_draft:

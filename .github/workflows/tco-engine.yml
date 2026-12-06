@@ -115,8 +115,16 @@ jobs:
                   "monthly_eur": round(total / (yrs * 12), 2),
               }
 
-          bev = tco(load("catalog/variants/tesla.model-3.highland.rwd-60.json"))
-          ice = tco(load("catalog/variants/vw.tiguan.2026.tdi-150.json"))
+          from engine.field_provenance import evidence_findings
+
+          def checked_tco(vehicle):
+              findings = evidence_findings(vehicle, verified=True)
+              if findings:
+                  raise ValueError("TCO input rejected: " + "; ".join(findings))
+              return tco(vehicle)
+
+          bev = checked_tco(load("catalog/variants/tesla.model-3.highland.rwd-60.json"))
+          ice = checked_tco(load("catalog/variants/vw.tiguan.2026.tdi-150.json"))
 
           print("\n🚗 CarAutopsy TCO Engine v0.2.2 — BEV vs ICE Autopsy (Austria, 5y / 15,000 km/yr)")
           print("=" * 78)
