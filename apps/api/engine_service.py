@@ -49,15 +49,27 @@ for path in sorted(VARIANT_DIR.glob("*.json")):
     except (OSError, json.JSONDecodeError):
         continue
 
-# Resolve the latest FIRST100 ledger dynamically through its own supersession chain.
+# Resolve the latest FIRST100 ledger through its own supersession metadata.
 RESEARCH_COVERAGE: dict[str, Any] = {}
-ledger_candidates = sorted((ROOT / "data/research/first100").glob("first100_family_ledger_*.json"))
-for candidate in reversed(ledger_candidates):
+RESEARCH_LEDGER_PATH: Path | None = None
+ledger_files = list((ROOT / "data/research/first100").glob("first100_family_ledger_*.json"))
+ledgers: list[tuple[Path, dict[str, Any]]] = []
+for candidate in ledger_files:
     try:
-        RESEARCH_COVERAGE = json.loads(candidate.read_text(encoding="utf-8")).get("counts", {})
+        ledgers.append((candidate, json.loads(candidate.read_text(encoding="utf-8"))))
+    except (OSError, json.JSONDecodeError):
+        continue
+superseded_ids = {str(item[1].get("supersedes", {}).get("ledger_id")) for item in ledgers if isinstance(item[1].get("supersedes"), dict)}
+latest = None
+for path, data in ledgers:
+    if str(data.get("ledger_id")) not in superseded_ids:
+        latest = (path, data)
         break
-    except (OSError, json.JSONDecodeError, AttributeError):
-        RESEARCH_COVERAGE = {}
+if latest is None and ledgers:
+    latest = ledgers[-1]
+if latest is not None:
+    RESEARCH_LEDGER_PATH = latest[0]
+    RESEARCH_COVERAGE = latest[1].get("counts", {}) if isinstance(latest[1], dict) else {}
 
 ENGINE_COMMIT = subprocess.check_output(
     ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
@@ -280,6 +292,14 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
     kind = str(payload.get("type") or "cash").lower()
     horizon = int(payload.get("horizon_months") or 48)
     discount = int(payload.get("discount_rate_bp") or 0)
+    if "tco_horizon_months" in payload and int(payload["tco_horizon_months"]) != horizon:
+        raise ValueError("finance horizon conflicts with the TCO scenario")
+    if payload.get("tco_vehicle_id") is not None and payload.get("vehicle_id") is not None:
+        if str(payload["tco_vehicle_id"]) != str(payload.get("vehicle_id")):
+            raise ValueError("finance vehicle identity conflicts with the TCO scenario")
+    if payload.get("tco_operating_cents") is not None and payload.get("operating_cents") is not None:
+        if int(payload["tco_operating_cents"]) != int(payload.get("operating_cents")):
+            raise ValueError("finance operating costs conflict with the TCO scenario")
     identity = payload.get("identity") or {"make": "Scenario", "model": "Scenario", "variant_name": None, "variant_id": None}
     if kind == "cash":
         result = cash_purchase(
@@ -288,7 +308,7 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             horizon_months=horizon,
             fees_cents=int(payload.get("fees_cents") or 0),
             discount_rate_bp=discount,
-            operating_cents=int(payload.get("operating_cents") or 0),
+            operating_cents=int(payload.get("operating_cents") if payload.get("operating_cents") is not None else 0),
         )
     elif kind == "loan":
         result = loan(
@@ -300,7 +320,7 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             upfront_fees_cents=int(payload.get("upfront_fees_cents") or 0),
             horizon_months=horizon,
             discount_rate_bp=discount,
-            operating_cents=int(payload.get("operating_cents") or 0),
+            operating_cents=int(payload.get("operating_cents") if payload.get("operating_cents") is not None else 0),
         )
     elif kind == "lease":
         result = lease(
@@ -315,7 +335,7 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             wear_charge_cents=int(payload.get("wear_charge_cents") or 0),
             horizon_months=horizon,
             discount_rate_bp=discount,
-            operating_cents=int(payload.get("operating_cents") or 0),
+            operating_cents=int(payload.get("operating_cents") if payload.get("operating_cents") is not None else 0),
         )
     else:
         raise ValueError(f"unknown finance type: {kind}")
@@ -438,6 +458,9 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                     + float(tco_result.get("inspection_5y_eur") or 0)
                 )
                 finance_payload["operating_cents"] = int(round(operating * 100))
+            finance_payload["tco_horizon_months"] = years * 12
+            finance_payload["tco_operating_cents"] = finance_payload["operating_cents"]
+            finance_payload["tco_vehicle_id"] = tco_result.get("variant_id")
             if "identity" not in finance_payload:
                 finance_payload["identity"] = {
                     "make": tco_result.get("make"),
@@ -445,6 +468,8 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                     "variant_name": tco_result.get("variant_name"),
                     "variant_id": tco_result.get("variant_id"),
                 }
+            if finance_payload.get("vehicle_id") is None:
+                finance_payload["vehicle_id"] = tco_result.get("variant_id")
             fresult = _finance(finance_payload)
             vehicle = fresult["vehicle"]
             vehicle["mode"] = mode
