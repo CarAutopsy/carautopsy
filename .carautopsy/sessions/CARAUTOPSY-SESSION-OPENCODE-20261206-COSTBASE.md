@@ -5,7 +5,7 @@ Agent: OpenCode
 Work order: OPERATION COSTBASE
 Repository: CarAutopsy/carautopsy
 Branch: feat/costbase-at-operating-costs
-Exact head: d499c17ca8ebaecaea038cf88f0a248f63a2d1d9
+Exact head: 443a982f6002f69dba38574f02dc8fd7bf2a6a82
 
 ## Deliverable
 
@@ -34,3 +34,4 @@ support conditional real-vehicle calculations.
 - No Python on Windows; VM tests only.
 - PR #305 remains frozen and on HOLD.
 EOF
+
