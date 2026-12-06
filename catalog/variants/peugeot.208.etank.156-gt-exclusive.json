@@ -134,12 +134,12 @@
       "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"
     },
     "dimensions.max_permissible_mass_kg": {
       "status": "approximate",
-      "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
-      "source_date": "2026-12-01",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+      "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
       "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â derived tier"
@@ -157,14 +157,16 @@
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "peak separate per retraction #153 rule"
     },
     "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
@@ -183,8 +185,8 @@
     },
     "energy.consumption_wh_km.wltp_combined": {
       "status": "verified",
-      "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
-      "source_date": "2026-12-01",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+      "source_date": "2026-12-06",
       "confidence": "official",
       "market": "AT"
     },
@@ -215,7 +217,7 @@
     "sources": [
       {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
-        "name": "manufacturer Austria (via committed atlas batch record) — AT price document for peugeot-208-at-electromotor-156-gt-exclusive",
+        "name": "manufacturer Austria (via committed atlas batch record) â€” AT price document for peugeot-208-at-electromotor-156-gt-exclusive",
         "url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
         "retrieved": "2026-12-01",
         "licence": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
@@ -224,7 +226,7 @@
       },
       {
         "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
-        "name": "ADAC e.V. — ADAC Autotest: Peugeot e-208 156 GT (at6392)",
+        "name": "ADAC e.V. â€” ADAC Autotest: Peugeot e-208 156 GT (at6392)",
         "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
         "retrieved": null,
         "sha256": "c49b10dc287ff4aae469e5629ce1beea4e531f306ed48b2c5dcf8c810f988308",

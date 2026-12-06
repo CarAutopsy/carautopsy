@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "evidence_id": "ROADWORTHY-SCENIC-AT-001",
-  "operation": "ROADWORTHY-II work package SCENIC (Renault Scenic E-Tech 220 Long Range Iconic, Austria) + ROADWORTHY III checkpoint audit: drivetrain evidence fielded",
+  "operation": "ROADWORTHY-II work package SCENIC (Renault Scenic E-Tech 220 Long Range Iconic, Austria) + ROADWORTHY III checkpoint audit: drivetrain evidence fielded + ROADWORTHY III checkpoint audit: drivetrain evidence fielded",
   "collected_utc": "2026-12-06T22:20:00Z",
   "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01",
   "subject": "Renault Scenic E-Tech elektrisch 220 Long Range, trim Iconic, Austria, order code EA4 V3J1 J",

@@ -134,7 +134,7 @@
       "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"
     },
     "dimensions.max_permissible_mass_kg": {
       "status": "verified",
@@ -157,14 +157,16 @@
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "peak separate per retraction #153 rule"
     },
     "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
@@ -215,7 +217,7 @@
     "sources": [
       {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
-        "name": "manufacturer Austria (via committed atlas batch record) — AT price document for citroen-c3-at-electromotor-113-standard-you",
+        "name": "manufacturer Austria (via committed atlas batch record) â€” AT price document for citroen-c3-at-electromotor-113-standard-you",
         "url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/08-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
         "retrieved": "2026-07-01",
         "licence": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
@@ -224,7 +226,7 @@
       },
       {
         "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
-        "name": "ADAC e.V. — ADAC Autotest: Citroen e-C3 YOU (AT6525)",
+        "name": "ADAC e.V. â€” ADAC Autotest: Citroen e-C3 YOU (AT6525)",
         "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
         "retrieved": null,
         "sha256": "7c460a56038ede9f5529d31b6e0731e53d5c2274f5b7ce248693f9733abbe5a5",

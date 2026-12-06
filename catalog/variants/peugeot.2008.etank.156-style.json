@@ -134,12 +134,12 @@
       "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"
     },
     "dimensions.max_permissible_mass_kg": {
       "status": "approximate",
-      "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
-      "source_date": "2026-12-01",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+      "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
       "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car GT 1.623+407 = 2.030 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier; AT atlas trim STYLE vs tested GT (same 115 kW/51 kWh powertrain; equipment delta documented)"
@@ -157,14 +157,16 @@
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "peak separate per retraction #153 rule"
     },
     "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
@@ -215,7 +217,7 @@
     "sources": [
       {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
-        "name": "manufacturer Austria (via committed atlas batch record) — AT price document for peugeot-2008-at-electromotor-156-style",
+        "name": "manufacturer Austria (via committed atlas batch record) â€” AT price document for peugeot-2008-at-electromotor-156-style",
         "url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
         "retrieved": "2026-12-01",
         "licence": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
@@ -224,7 +226,7 @@
       },
       {
         "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
-        "name": "ADAC e.V. — ADAC Autotest: Peugeot e-2008 156 GT (at6412)",
+        "name": "ADAC e.V. â€” ADAC Autotest: Peugeot e-2008 156 GT (at6412)",
         "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
         "retrieved": null,
         "sha256": "872df0b7b4819e11364080f8f8aaf9febd9f9489dde4af4868ee360196d6be0b",

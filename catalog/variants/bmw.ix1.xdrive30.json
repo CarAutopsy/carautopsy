@@ -134,12 +134,12 @@
       "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"
     },
     "dimensions.max_permissible_mass_kg": {
       "status": "approximate",
-      "source_url": "atlas://b014/ix1-at-bev-306#pricing (BMW AT PDF-Preisliste, source X1 Fahrzeugpreise-Tabelle)",
-      "source_date": "2026-12-04",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+      "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
       "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) Ã¢â‚¬â€ exact configuration match"
@@ -157,14 +157,16 @@
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "peak separate per retraction #153 rule"
     },
     "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
@@ -215,7 +217,7 @@
     "sources": [
       {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
-        "name": "manufacturer Austria (via committed atlas batch record) — AT price document for ix1-at-bev-306",
+        "name": "manufacturer Austria (via committed atlas batch record) â€” AT price document for ix1-at-bev-306",
         "url": "atlas://b014/ix1-at-bev-306#pricing (BMW AT PDF-Preisliste, source X1 Fahrzeugpreise-Tabelle)",
         "retrieved": "2026-12-04",
         "licence": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
@@ -224,7 +226,7 @@
       },
       {
         "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
-        "name": "ADAC e.V. — ADAC Autotest: BMW iX1 xDrive30 (at6312)",
+        "name": "ADAC e.V. â€” ADAC Autotest: BMW iX1 xDrive30 (at6312)",
         "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
         "retrieved": null,
         "sha256": "4eaf9ed46f1d51c14807edc79252732dc9dee52ff1020e3e0ca618d6ea8ebc5a",

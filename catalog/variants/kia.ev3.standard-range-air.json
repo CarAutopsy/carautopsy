@@ -134,11 +134,11 @@
       "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"
     },
     "dimensions.max_permissible_mass_kg": {
       "status": "verified",
-      "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
       "market": "AT"
@@ -164,7 +164,8 @@
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
@@ -183,7 +184,7 @@
     },
     "energy.consumption_wh_km.wltp_combined": {
       "status": "verified",
-      "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
       "market": "AT",
@@ -217,7 +218,7 @@
     "sources": [
       {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
-        "name": "Kia Austria GmbH — Kia EV3 Preisliste und technische Daten (EV3MY27/2701)",
+        "name": "Kia Austria GmbH â€” Kia EV3 Preisliste und technische Daten (EV3MY27/2701)",
         "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
         "retrieved": "2026-12-06T22:05:00Z",
         "licence": "OEM price list; RESEARCH_ONLY terms; use via OPERATION ROADWORTHY owner directive",
@@ -227,7 +228,7 @@
       },
       {
         "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
-        "name": "ADAC e.V. — ADAC Autotest: Kia EV3 (58,3 kWh) Earth (at6480)",
+        "name": "ADAC e.V. â€” ADAC Autotest: Kia EV3 (58,3 kWh) Earth (at6480)",
         "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf",
         "retrieved": "2026-12-06T22:05:00Z",
         "sha256": "f3c9785b2517145dc2912b6deff66dc8a7bcd4ef5edb27789b3a39389ccc0f31",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "evidence_id": "ROADWORTHY-ID3-AT-001",
-  "operation": "ROADWORTHY-II work package ID3 (VW ID.3 Neo 79 kWh Style, Austria) + ROADWORTHY III checkpoint audit: drivetrain evidence fielded",
+  "operation": "ROADWORTHY-II work package ID3 (VW ID.3 Neo 79 kWh Style, Austria) + ROADWORTHY III checkpoint audit: drivetrain evidence fielded + ROADWORTHY III checkpoint audit: drivetrain evidence fielded",
   "collected_utc": "2026-12-06T22:40:00Z",
   "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01; AT price from committed atlas B010",
   "subject": "VW ID.3 Neo 79 kWh Style (170 kW), Austria",

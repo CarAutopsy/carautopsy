@@ -134,12 +134,12 @@
       "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"
     },
     "dimensions.max_permissible_mass_kg": {
       "status": "verified",
-      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
-      "source_date": "2026-11-04",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+      "source_date": "2026-12-06",
       "confidence": "official",
       "market": "AT"
     },
@@ -156,14 +156,16 @@
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "peak 110 kW kept strictly separate per FIRST100 retraction #153"
     },
     "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
@@ -182,8 +184,8 @@
     },
     "energy.consumption_wh_km.wltp_combined": {
       "status": "verified",
-      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
-      "source_date": "2026-11-04",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+      "source_date": "2026-12-06",
       "confidence": "official",
       "market": "AT"
     },
@@ -215,7 +217,7 @@
     "sources": [
       {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
-        "name": "Renault Oesterreich GmbH, Laaer-Berg-Strasse 64, 1100 Wien — Renault 5 E-Tech elektrisch Preisliste und technische Daten (Oesterreich)",
+        "name": "Renault Oesterreich GmbH, Laaer-Berg-Strasse 64, 1100 Wien â€” Renault 5 E-Tech elektrisch Preisliste und technische Daten (Oesterreich)",
         "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
         "retrieved": "2026-12-03",
         "licence": "OEM price list; RESEARCH_ONLY terms; use via OPERATION ROADWORTHY owner directive",
@@ -224,7 +226,7 @@
       },
       {
         "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
-        "name": "ADAC e.V. — ADAC Autotest: Renault R5 E-Tech Electric 150 Comfort Range 52 kWh Techno (at6481)",
+        "name": "ADAC e.V. â€” ADAC Autotest: Renault R5 E-Tech Electric 150 Comfort Range 52 kWh Techno (at6481)",
         "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
         "retrieved": "2026-12-06T21:46:00Z",
         "sha256": "c613c68dda02acc2f14192271c5638cd042635581aa02d77dc845c336a4f5603",

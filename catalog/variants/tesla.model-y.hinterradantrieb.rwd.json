@@ -134,7 +134,7 @@
       "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"
     },
     "dimensions.max_permissible_mass_kg": {
       "status": "approximate",
@@ -165,7 +165,8 @@
       "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
       "source_date": "2026-02-19",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
@@ -217,7 +218,7 @@
     "sources": [
       {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
-        "name": "ADAC e.V. — ADAC Autotest: Tesla Model Y (at6613) — test configuration 220 kW RWD (Juniper)",
+        "name": "ADAC e.V. â€” ADAC Autotest: Tesla Model Y (at6613) — test configuration 220 kW RWD (Juniper)",
         "url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
         "retrieved": "2026-12-06T22:05:00Z",
         "licence": "published club test; factual price quotation (Tesla AT list price)",
@@ -227,7 +228,7 @@
       },
       {
         "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
-        "name": "OeAMTC (auto touring) — Tesla Model Y Hinterradantrieb: Einstiegsmodell im Test (19.02.2026)",
+        "name": "OeAMTC (auto touring) â€” Tesla Model Y Hinterradantrieb: Einstiegsmodell im Test (19.02.2026)",
         "url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
         "retrieved": "2026-12-06T22:30:00Z",
         "sha256": null,

@@ -134,7 +134,7 @@
       "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"
     },
     "dimensions.max_permissible_mass_kg": {
       "status": "verified",
@@ -157,14 +157,16 @@
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "peak separate per retraction #153 rule"
     },
     "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
@@ -215,7 +217,7 @@
     "sources": [
       {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
-        "name": "manufacturer Austria (via committed atlas batch record) — AT price document for megane-at-techno-electric-220",
+        "name": "manufacturer Austria (via committed atlas batch record) â€” AT price document for megane-at-techno-electric-220",
         "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
         "retrieved": "2026-11-02",
         "licence": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
@@ -224,7 +226,7 @@
       },
       {
         "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
-        "name": "ADAC e.V. — ADAC Autotest: Renault Megane E-Tech Electric EV60 220hp Techno (at6222)",
+        "name": "ADAC e.V. â€” ADAC Autotest: Renault Megane E-Tech Electric EV60 220hp Techno (at6222)",
         "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
         "retrieved": null,
         "sha256": "d6431cd3d8309c135234f2999ce8a83af47e3ccc2ca257f08bd578b5954e145f",

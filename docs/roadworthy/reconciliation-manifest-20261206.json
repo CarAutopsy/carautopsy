@@ -6,7 +6,7 @@
     "service": "apps/api/engine_service.py",
     "bridge_port": 8001,
     "legacy_website_port": 8000,
-    "engine_commit": "0bf1728a17eb7a81e430da4e596210291e65304e",
+    "engine_commit": "f3b05dbe29f62fae9b1ef0f2c4d19765dbbfc145",
     "coordination": "OpenCode MUST consume the 15-vehicle engine instance on :8001 (bridge) and verify its catalogue revision; :8000 is restarted from the same head for the legacy website path"
   },
   "accepted_count": 15,
@@ -20,15 +20,15 @@
         "trim": "Techno",
         "body_style": "hatchback",
         "drive": "fwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/renault5_e_tech_at_evidence_20261206.json",
-        "sha256": "1b77351a17c5e5ba9cb8b37f379871cfb651b53ae66e1b727f416c8195480057"
+        "sha256": "6074fabadb5fe488048dacdde7a31f255a3c8b0ac404d83acf8f8e9998298f90"
       },
       "catalogue_record": {
         "file": "catalog/variants/renault.5.etech.52kwh-150.json",
-        "sha256": "dc58a796aa7ddb107630aed7f8be458e6e73222bccc729e2234b8ea20d3cb474"
+        "sha256": "3a2e2e4aa127eccec5f86894fd0d5085534e7feab0dcfd229b0af1bd9d5aa87f"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -59,15 +59,15 @@
         "trim": "Iconic",
         "body_style": "suv",
         "drive": "fwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/renault_scenic_e_tech_at_evidence_20261206.json",
-        "sha256": "7796420dcf3e0f78e9cfd9c7fa45e7492d245bde8b0a58c1d0cc884b339874cd"
+        "sha256": "a692e1a7a7aa9b9be7e17610b624d256e0c1679da74ead9662ee79b3a917e0ea"
       },
       "catalogue_record": {
         "file": "catalog/variants/renault.scenic.etech.220-long-range-iconic.json",
-        "sha256": "e2f71ab0717af888d0597f667e50a34355815efb9a11c0084c90d1985e4bff0e"
+        "sha256": "5b32667f17bf02b634dcb11dda71e31171cb5ec02529ca8090290fb45e96255b"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -98,15 +98,15 @@
         "trim": "Air",
         "body_style": "suv",
         "drive": "fwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/kia_ev3_at_evidence_20261206.json",
-        "sha256": "4d8c3492510311b52848e82272d902ace62cb8dbd82e9a38a6a6846fe57334db"
+        "sha256": "c7f36272de28345492ecf58d962fd8091bc280259c7f1b7884f86b63df21de68"
       },
       "catalogue_record": {
         "file": "catalog/variants/kia.ev3.standard-range-air.json",
-        "sha256": "be61806e4644924193e42e4d51e3a28ad0a90ba81e6ea5d42506325aa1668999"
+        "sha256": "f9b516daa0ecbc15db6152ea01877caed09092a974b459d22f5f47b08cc08fae"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -138,15 +138,15 @@
         "trim": "Hinterradantrieb",
         "body_style": "suv",
         "drive": "rwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/tesla_model_y_at_evidence_20261206.json",
-        "sha256": "d6a7e6479e9bb96d62b5d09b896c4b19c4414ffea8d615fecf0d053e15c8fc78"
+        "sha256": "6e6c11b2a9e6f5e1aac1306e287c42599f584d3b906927d24610c8b292557316"
       },
       "catalogue_record": {
         "file": "catalog/variants/tesla.model-y.hinterradantrieb.rwd.json",
-        "sha256": "6e363807b5068ff1c7347c065d6f3038ecf76313719d6d631950dd099355307a"
+        "sha256": "6c24c950faebb69146f8a9f50fd9e8079e0d9febeb96f57aff13b58a6841a6fc"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -179,15 +179,15 @@
         "trim": "Style",
         "body_style": "hatchback",
         "drive": "rwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/vw_id3_neo_at_evidence_20261206.json",
-        "sha256": "d54dfe664343b91600823c7814a72c642de02ce0807861f003ec9eddf67dbff3"
+        "sha256": "28982581d96096708c2417c966c82e392ab1c03c165c7bb3b78776345213e1b2"
       },
       "catalogue_record": {
         "file": "catalog/variants/volkswagen.id3.neo.79-style.json",
-        "sha256": "c5264b93d16255f7ea44986ff856cbe5911c5adb4d8f3cb3d222682cdd386153"
+        "sha256": "fe64a1e35f12a66e344f96a66a1aa79ef91b648cb752055ea9a3f18085e02428"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -220,7 +220,7 @@
         "trim": "Techno",
         "body_style": "hatchback",
         "drive": "fwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/renault.megane.etech.220-long-range-techno_evidence_20261206.json",
@@ -228,7 +228,7 @@
       },
       "catalogue_record": {
         "file": "catalog/variants/renault.megane.etech.220-long-range-techno.json",
-        "sha256": "32560891c8c175ca73f5e1d6c80985ba794ba43659695f32060abe117f13e1f9"
+        "sha256": "4f64cc15a618e4f7c8b7da16fcb766e25bacf134a2bc5d813efd7c52a3d1a0bf"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -259,7 +259,7 @@
         "trim": "Techno",
         "body_style": "suv",
         "drive": "fwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/renault.r4.etech.150-techno_evidence_20261206.json",
@@ -267,7 +267,7 @@
       },
       "catalogue_record": {
         "file": "catalog/variants/renault.r4.etech.150-techno.json",
-        "sha256": "758315b5527f4048eac4c6bfd16baa6daf0ffc37c19a96acd85d3a6fbb323b7a"
+        "sha256": "222a2433ea570c39ba1bf92c0299605920a99a46ae267646a1a0749a47f2e497"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -298,7 +298,7 @@
         "trim": "YOU",
         "body_style": "hatchback",
         "drive": "fwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/citroen.c3.etank.113-standard-you_evidence_20261206.json",
@@ -306,7 +306,7 @@
       },
       "catalogue_record": {
         "file": "catalog/variants/citroen.c3.etank.113-standard-you.json",
-        "sha256": "fc3e629f0506ff339f96597fe7efedad516c9215476ac8437b64d512f49ecbae"
+        "sha256": "280ffe3c8672305658d16322d62f0ce22bca04e05f8b3c7546abb6e1eb01e6e6"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -337,7 +337,7 @@
         "trim": "LA PRIMA",
         "body_style": "hatchback",
         "drive": "fwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/fiat.grande-panda.electro.la-prima_evidence_20261206.json",
@@ -345,7 +345,7 @@
       },
       "catalogue_record": {
         "file": "catalog/variants/fiat.grande-panda.electro.la-prima.json",
-        "sha256": "5a2cd739fb42416ce036ab107b6d2abc72a9cc4c435a65e6a536a74838e52b1e"
+        "sha256": "744caf6ba277f2c855acb2d09aeb0ea3d055e5de3702b0883ffd84b8fb4f930f"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -377,7 +377,7 @@
         "trim": "GT EXCLUSIVE",
         "body_style": "hatchback",
         "drive": "fwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/peugeot.208.etank.156-gt-exclusive_evidence_20261206.json",
@@ -385,7 +385,7 @@
       },
       "catalogue_record": {
         "file": "catalog/variants/peugeot.208.etank.156-gt-exclusive.json",
-        "sha256": "a77c761e619b3f24aefdecd36a34e014c74f60f6334ceb58e5bcec2e8d3b3bab"
+        "sha256": "3cb23faf7380a74bc4d7f1aaea10e7e47b7fd7509ce0c66ef96a936ee9b5e94b"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -417,7 +417,7 @@
         "trim": "Longitude",
         "body_style": "suv",
         "drive": "fwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/jeep.avenger.elettrica.longitude_evidence_20261206.json",
@@ -425,7 +425,7 @@
       },
       "catalogue_record": {
         "file": "catalog/variants/jeep.avenger.elettrica.longitude.json",
-        "sha256": "55fb9aab10a55ecbc5588aa50ff0630dd98ca49a18b115014dbaf21b8ff40156"
+        "sha256": "4bbcef41e8aae51a2a464546fca4cab42c3275c8025ceb35e4bc7e9c16d174db"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -456,7 +456,7 @@
         "trim": "Elettrica (Basis)",
         "body_style": "hatchback",
         "drive": "fwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/alfa-romeo.junior.elettrica_evidence_20261206.json",
@@ -464,7 +464,7 @@
       },
       "catalogue_record": {
         "file": "catalog/variants/alfa-romeo.junior.elettrica.json",
-        "sha256": "4b46fbd5bcfc7ef1e3080f91546ca35a085e55b66ee242c9df2cf32b4d946442"
+        "sha256": "909af466dabb9bbe04613a26e5659b070c3d36bfa46ea5681fb04ea5dc0a9e6c"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -496,7 +496,7 @@
         "trim": "40 Advanced",
         "body_style": "suv",
         "drive": "rwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/audi.q4-etron.40-advanced_evidence_20261206.json",
@@ -504,7 +504,7 @@
       },
       "catalogue_record": {
         "file": "catalog/variants/audi.q4-etron.40-advanced.json",
-        "sha256": "a0feece7abbc4b2cc810375623f5597303fdd8fc9df5dcc8ca196dbc10731e37"
+        "sha256": "79bcdf2c707475878c7ff19a0ffadc1ecb95f0b96f8e366d2debc7366b98acb9"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -537,7 +537,7 @@
         "trim": "xDrive30",
         "body_style": "suv",
         "drive": "awd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/bmw.ix1.xdrive30_evidence_20261206.json",
@@ -545,7 +545,7 @@
       },
       "catalogue_record": {
         "file": "catalog/variants/bmw.ix1.xdrive30.json",
-        "sha256": "dcc545d1217ce26344d1e149fe56213955b451fe37df0b33c7527004fe0baa74"
+        "sha256": "5aef241654dec476e928e5ffebaddea187867d3e1365e97af1b6555388b38152"
       },
       "adapter_verdict": {
         "accepted": true,
@@ -577,7 +577,7 @@
         "trim": "STYLE",
         "body_style": "suv",
         "drive": "fwd",
-        "drive_source": null
+        "drive_source": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
       },
       "evidence_artifact": {
         "file": "data/research/roadworthy/peugeot.2008.etank.156-style_evidence_20261206.json",
@@ -585,7 +585,7 @@
       },
       "catalogue_record": {
         "file": "catalog/variants/peugeot.2008.etank.156-style.json",
-        "sha256": "4453b1d600d5cce4b273fc4e154bb103dd865c327ca899454b6d8837737dba52"
+        "sha256": "e402395bc44b65b413c6d3fdcbcbb79ac360fa611c1263c43425fbbda16424f6"
       },
       "adapter_verdict": {
         "accepted": true,

@@ -134,12 +134,12 @@
       "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"
     },
     "dimensions.max_permissible_mass_kg": {
       "status": "verified",
-      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
-      "source_date": "2026-11-02",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+      "source_date": "2026-12-06",
       "confidence": "official",
       "market": "AT",
       "limitation": "CONFLICT_PRESERVED per cross-source-reconciliation-design.md: ADAC-AT6440 test car Leergewicht 1.927 + Zuladung 514 = 2.441 kg exceeds the AT-doc GVW 2.340 kg by ~101 kg. Implied payload inconsistency: 2.340 - 1.927 = 413 kg vs ADAC Zuladung 514 kg — downstream consumers must NOT pair the AT GVW with the ADAC own_weight as one consistent set. Direction anomaly (older MY24 test car sums heavier than the newer generation's AT GVW) suggests a measurement-basis/generation difference — that is a hypothesis, not an explanation of record. AT-market manufacturer document used as primary."
@@ -157,14 +157,16 @@
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "peak 160 kW separate per retraction #153 rule"
     },
     "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
       "source_date": "2026-12-06",
       "confidence": "official",
-      "market": "AT"
+      "market": "AT",
+      "limitation": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
@@ -183,8 +185,8 @@
     },
     "energy.consumption_wh_km.wltp_combined": {
       "status": "verified",
-      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
-      "source_date": "2026-11-02",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+      "source_date": "2026-12-06",
       "confidence": "official",
       "market": "AT"
     },
@@ -216,7 +218,7 @@
     "sources": [
       {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
-        "name": "Renault Oesterreich GmbH — Renault Scenic E-Tech Preisliste und technische Daten (Oesterreich)",
+        "name": "Renault Oesterreich GmbH â€” Renault Scenic E-Tech Preisliste und technische Daten (Oesterreich)",
         "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
         "retrieved": "2026-12-03",
         "licence": "OEM price list; RESEARCH_ONLY; no redistribution rights; use via OPERATION ROADWORTHY owner directive",
@@ -225,7 +227,7 @@
       },
       {
         "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
-        "name": "ADAC e.V. — ADAC Autotest: Renault Scenic E-Tech Electric 220 Long Range Iconic (at6440)",
+        "name": "ADAC e.V. â€” ADAC Autotest: Renault Scenic E-Tech Electric 220 Long Range Iconic (at6440)",
         "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
         "retrieved": "2026-12-06T22:05:00Z",
         "sha256": "93317c044ac382223b1b956fedc27935b8e358d9259127ce589b4f628dad17ed",
