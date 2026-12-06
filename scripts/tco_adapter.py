@@ -114,6 +114,14 @@ def _valid_value(kind: str, value: Any) -> bool:
     if kind == "date":
         if not isinstance(value, str):
             return False
+        if value.startswith("SCENARIO:"):
+            # SENTINEL F05: an explicitly labeled scenario marker is acceptable;
+            # it can never be mistaken for an observed registration date.
+            try:
+                date.fromisoformat(value.split(":", 1)[1][:10])
+                return True
+            except ValueError:
+                return False
         try:
             date.fromisoformat(value[:10])
         except ValueError:
