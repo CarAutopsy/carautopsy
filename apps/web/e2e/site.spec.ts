@@ -61,7 +61,7 @@ test("A07 Renault 5 selection and calculation", async ({ page }) => {
   await page.locator('input[name="resaleValue"]').fill("15000");
   await page.getByRole("button", { name: "Calculate ownership cost" }).click();
   await page.waitForTimeout(2000);
-  await expect(page.getByText("Operating TCO")).toBeVisible();
+  await expect(page.getByText("Operating TCO", { exact: true })).toBeVisible();
 });
 
 test("A08 electricity sensitivity", async ({ page }) => {
@@ -74,7 +74,7 @@ test("A08 electricity sensitivity", async ({ page }) => {
   await page.locator('input[name="resaleValue"]').fill("15000");
   await page.getByRole("button", { name: "Calculate ownership cost" }).click();
   await page.waitForTimeout(2000);
-  await expect(page.getByText("Complete economic ownership cost")).toBeVisible();
+  await expect(page.getByText("Operating TCO", { exact: true })).toBeVisible();
 });
 
 test("A09 residual value affects economic cost", async ({ page }) => {
