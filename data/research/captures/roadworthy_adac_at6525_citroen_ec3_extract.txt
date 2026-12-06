@@ -1,0 +1,700 @@
+autotest
+Citroen e-C3 Standard Range You
+ADAC-Urteil
+Fünftüriges SUV der Kleinwagenklasse (83 kW/113 PS)
+D
+ie vierte Generation des Citroen C3 ist erstmals auch mit E-Antrieb erhältlich. AUTOTEST 2,6
+Zum Test tritt der vier Meter lange Kleinwagen in der Basisausführung You mit
+dem größeren 44-kWh-Akku an - inzwischen haben die Franzosen das Modell Urban AUTOKOSTEN 2,1
+You mit einer lediglich 30 kWh fassenden Batterie nachgeschoben. Die Reichweite be-
+trägt im ADAC Autotest 255 km, womit wohl die meisten Pendler gut klarkommen, zu-
+Zielgruppencheck
+mal im Stadtverkehr auch deutlich über 300 km möglich sind. Wer mit dem Stromer
+allerdings ganzjährig auf der Autobahn unterwegs ist und sich im Bereich der Höchst-
+Familie 3,4
+geschwindigkeit von lediglich 132 km/h aufhält, kommt besonders bei tieferen Tempe-
+raturen nur rund 150 km weit. Für längere Etappen ist der e-C3 daher nicht gemacht, Stadtverkehr 3,1
+zumal der Ladehub von 10 auf 80 Prozent selbst unter idealen Bedingungen bereits
+Senioren 2,8
+rund 35 Minuten dauert. Bei tiefen Temperaturen kann sich der Ladestopp deutlich
+verlängern. Das ist bedauerlich, da der Fünftürer für einen Kleinwagen nicht nur er-
+Langstrecke 3,0
+staunlich viel Platz für vier Insassen samt deren Gepäck bietet, sondern auch der gebo-
+tene Federungskomfort überdurchschnittlich gut ausfällt. Zudem packt der 83 kW/113 Transport 3,4
+PS starke E-Motor an der Vorderachse energisch zu und sorgt für gute Fahrleistungen.
+Der Grundpreis von 23.300 Euro, womit er den technisch eng verwandten Fiat Grande Fahrspaß 3,1
+Panda Electric um knapp 1.700 Euro unterbietet, wird mit einer ungewöhnlich kargen
+Preis/Leistung 2,3
+Serienausstattung erkauft - Radio, Touchscreen, höhenverstellbare oder gar beheizte
+Sitze sowie ein Lederlenkrad sind nicht einmal gegen Aufpreis zu haben. Konkurren-
+ten: u. a. BYD Dolphin Surf, Fiat Grande Panda Electric, Hyundai Inster, Leapmotor T03.
+Ecotest
++
+ordentliches Platzangebot für Insassen und Gepäck, komfortable und sichere
+Fahreigenschaften, gute Bremswirkung, kraftvoller E-Antrieb, attraktiver
+Preis
+-
+karge Ausstattung (weder Radio noch Touchscreen), Rückbank nur einteilig
+umklappbar, erhöhter Verbrauch und mäßige Reichweite
+Citroen e-C3 Standard Range You
+3,5 KAROSSERIE / KOFFERRAUM
+3,5 Verarbeitung
+Der Citroen e-C3 ist insgesamt ordentlich verarbeitet und erfüllt für Beschädigungen. Der hintere Bereich ist zerklüftet, hier
+hier die Erwartungen an einen Kleinwagen weitgehend. Die liegt das blanke Unterbodenblech im Freien. Zudem wurde nur
+Karosserie ist sauber gefertigt, die Spaltmaße verlaufen schmal wenig Unterbodenschutz aufgetragen. Der Innenraum präsen-
+und gleichmäßig. Im Kofferraum lassen die Franzosen zudem tiert sich sorgfältig verarbeitet, hier gibt es wenig zu kritisieren.
+mehr Sorgfalt walten als Fiat im technisch eng verwandten Das Interieur überzeugt mit passgenauen Fugen im Sichtbe-
+Grande Panda Electric. Beim Citroen ist nicht nur der Bereich reich, selbst auf schlechten Straßen sind dem Kleinwagen
+unterhalb der Ladekante mit Teppich verkleidet, auch das keine Knarz- oder gar Klappergeräusch zu entlocken. Die Mate-
+Blech unter dem Ladeboden ist zumindest mit einer schwarze rialqualität ist wie in dieser Fahrzeug- und Preisklasse üblich
+Lackschicht überzogen - im Fiat kommt an beiden Stellen das sehr einfach gehalten. Sämtliche Kunststoffe sind hart und
+blanke Blech zum Vorschein. Der Ladeboden wirkt allerdings kratzempfindlich, in der Basisausführung besteht zudem der
+auch im e-C3 sehr billig und wenig haltbar. Bei genauer Be- Lenkradkranz aus - zumindest weichem - Kunststoff. Gerade
+trachtung entpuppt er sich lediglich als ein mit einer Einlage das billige Plastiklenkrad, das der ständige Berührungspunkt
+verstärkter Teppich. Auch beim Unterboden besteht noch Op- mit dem Auto während der Fahrt ist, trübt den Qualitätsein-
+timierungspotential: Zwar ist der Motorraum verkleidet und druck doch nachhaltig. Die schwarze Kunststoffverkleidung an
+der mittlere Bereich durch den Akku glattflächig, allerdings be- Radläufen und Stoßfängern sorgt dafür, dass kleinere Parkrem-
+sitzt die Batterie keine Schutzverkleidung und damit anfällig pler nicht gleich ins Blech und damit auch ins Geld gehen.
+3,5 Alltagstauglichkeit
+Die 44-kWh-Batterie (brutto) kann serienmäßig mit Wechsel- Franzose deutlich hinter der Herstellerangabe von rund 320
+strom (AC, Steckertyp 2) oder Gleichstrom (DC, Steckertyp CCS) km zurück. Innerorts sind auch Reichweiten von deutlich über
+geladen werden. Ein AC-Ladekabel mit Typ 2 Stecker ist serien- 300 km möglich. Bei Autobahnfahrten nahe der Höchstge-
+mäßig, leider findet das Kabel weder unter der Fronthaube schwindigkeit von 132 km/h und niedrigen Temperaturen
+noch unter dem Ladeboden Platz, weshalb es im Kofferraum kommt man allerdings nur um die 150 km weit.
+untergebracht werden muss und dort unnötig Stauraum kos- Um die Transportqualitäten ist es - wie bei einem elektrischen
+tet. Ab Werk leistet das einphasige Ladegerät 7,4 kW, gegen Kleinwagen zu erwarten - nur mäßig bestellt. Die maximale Zu-
+400 Euro Aufpreis kann der e-C3 auch dreiphasig mit bis zu 11 ladung beträgt im Falle des Testwagens 470 kg, was für vier
+kW laden. Für eine Vollladung benötigt der Stromer knapp acht Personen samt deren Gepäck vollkommen ausreichend ist. Da-
+beziehungsweise rund viereinhalb Stunden. Deutlich schneller von dürfen auf dem Dach bis zu 70 kg transportiert werden.
+geht es mit Gleichstrom via CCS. Der Ladehub von 10 auf 80 Pro- Eine Anhängerkupplung ist über das Zubehörangebot des Her-
+zent dauert unter idealen Bedingungen rund 35 Minuten - da- stellers zu haben. Die Stützlast beträgt 61 kg, die Anhängelast
+mit befindet sich der Elektro-C3 auf Klassenniveau. Die maxi- für gebremste wie ungebremste Hänger ist allerdings auf ledig-
+male Ladeleistung liegt bei bis zu 88 kW und damit unter der lich 550 kg begrenzt. Die Außenlänge von vier Metern ist für die
+Herstellerangabe von 100 kW. Bei höherem Ladestand fällt die Stadt sehr praktisch, der Wendekreis von 11,2 m angenehm
+Ladeleistung stark ab und beträgt bei 80 Prozent nur noch klein. Im Falle eines Reifenschadens steht lediglich ein Reifen-
+knapp 25 kW. Eine Akkukonditionierung gibt es nicht. pannenset zur Verfügung, ein Notrad oder Reifen mit Not-
+Eine volle Batterie erlaubt auf Basis des Verbrauchs im ADAC laufeigenschaften sind nicht erhältlich.
+Ecotest eine Reichweite von rund 250 km. Damit bleibt der
+Autotest © ADAC e.V. | Seite 2
+Citroen e-C3 Standard Range You
+4,1 Licht und Sicht
+Bereits ab Werk stattet Citroen den e-C3 mit LED-
+Scheinwerfern aus. Das Reflektorsystem sorgt für eine für
+Kleinwagenverhältnisse gute Fahrbahnausleuchtung, auch
+wenn der Lichtteppich etwas inhomogen ist und störendes
+Streulicht oberhalb der Hell-Dunkel-Grenze erzeugt wird. Bei
+den Lichtfunktionen schneidet der Stromer schlecht ab: Er bie-
+tet lediglich eine Fahrlichtautomatik, eine Fernlichtautomatik
+gibt es trotz der verbauten Frontkamera nicht. Auch eine
+Scheinwerferreinigungsanlage ist wie inzwischen leider üblich
+nicht vorhanden. Da der Lichtstrom des Abblendlichts den ge-
+setzlichen Grenzwert unterschreitet, ist zudem keine automa-
+tische Leuchtweitenregulierung verbaut. Immerhin gibt es
+hierfür einen separaten, gut erreichbaren Drehregler links vom
+Lenkrad. Die Rundumsicht wird vor allem durch die sehr breiten C-Säu-
+len eingeschränkt. Gut: Die Kopfstützen lassen sich versenken.
++ Die Fahrzeugenden der kantig gezeichneten Karosserie
+lassen sich gut einschätzen, selbst wenn die Vorderkante der
+Motorhaube nicht sichtbar ist. Auch die Übersicht über den Rundumsicht
+umliegenden Verkehr ist sehr gut – die leicht erhöhte Die Rundumsichtnote informiert über die Sichtbehinderung
+Sitzposition trägt hier zur besseren Rundumsicht bei. des Fahrers durch Fensterpfosten und Kopfstützen
+- Bei der Rundumsichtmessung schneidet der Kleinwagen
+3,9
+lediglich mit der Note ausreichend ab. Vorn schränkt das
+Gehäuse der Frontkamera die Sicht durch die
+4,3 4,3 4,2
+Windschutzscheibe ein, während hinten die sehr breiten C-
+Säulen die Sicht nach außen stark behindern. Positiv ist, dass
+sich die Fondkopfstützen versenken lassen und dadurch kaum
+4,5
+stören. Durch den hohen Heckabschluss sind Objekte hinter
+dem Fahrzeug erst aus größerer Entfernung zu erkennen,
+Vorderes und hinteres Nahfeld
+zudem rüstet Citroen den e-C3 in der Basisausführung lediglich
+Die Noten des vorderen und hinteren Nahfeldes zeigen, wie
+mit Parksensoren hinten aus. Vordere Parkpiepser, gut der Fahrer Hindernisse unmittelbar vor und hinter dem
+Rückfahrkamera oder gar ein Parkassistent sind nicht zu Fahrzeug erkennt.
+haben. Der Heckwischer ist klein und kann bei Regen nur
+eingeschränkt für freie Sicht nach hinten sorgen.
+Sowohl der Innen- als auch die Außenspiegel blenden nicht 3,2 5,3
+automatisch ab. Lediglich in der Topausführung "Max" blendet
+zumindest der Innenspiegel automatisch ab. Ein asphärischer
+Bereich, der den toten Winkel verringern könnte, gibt es für die
+Außenspiegel nicht. Bei eingeschaltetem Warnblinker lässt
+sich zudem die Fahrtrichtung über den Blinker nicht mehr LEDs und verursacht bei nachfolgenden Verkehrsteilnehmern
+anzeigen. Die Nebelschlussleuchte besteht aus drei einzelnen eine starke Blendwirkung.
+2,5 Ein-/Ausstieg
+Das Ein- und Aussteigen gelingt vorn recht bequem, auch Fußbereich etwas hinderlich, insgesamt steigt man aber auch
+wenn der Schweller recht hoch und breit baut. Die Sitzfläche hier problemlos ein und aus. Der Mitteltunnel im Fond fällt
+befindet sich mit 55 cm über der Straße in angenehmer Höhe. sehr flach aus und stört somit kaum. Ab Werk ist der Citroen
+Die Türen öffnen weit und geben für Kleinwagenverhältnisse mit einer Zentralverriegelung samt Fernbedienung ausgestat-
+recht große Türausschnitte frei. Selbst an Steigungen werden tet. Ein schlüsselloses Zugangssystem ist für den Franzosen
+die Türen dabei sicher offengehalten. Im Fond ist der beengte selbst in den höheren Ausstattungslinien nicht zu haben.
+Autotest © ADAC e.V. | Seite 3
+Citroen e-C3 Standard Range You
+- Am Dachhimmel finden sich keine Haltegriffe, die
+besonders beim Aussteigen hilfreich sein können.
+3,2 Kofferraum-Volumen
+Der Kofferraum fällt für einen Kleinwagen bemerkenswert
+groß aus. Unter der Laderaumabdeckung passen 290 l hinein.
+Entfernt man die Abdeckung und nutzt den Stauraum bis zum
+Dach hoch, erweitert sich das Volumen auf 390 l. Alternativ
+kann man im Kofferraum auch bis zu sechs Getränkekisten un-
+terbringen. Klappt man die Rückbank um und beschränkt sich
+auf den Stauraum bis zur Fensterunterkante (aus Sicherheits-
+gründen empfohlen), lassen sich bis zu 675 l verstauen. Unter
+Ausnutzung des verfügbaren Raums hinter den Vordersitzen
+sind bis zu 1.115 l Volumen vorhanden.
+4,0 Kofferraum-Nutzbarkeit
+Das Ladevolumen beträgt zwischen 290 Litern (unter Abde-
+Die Kofferraumklappe lässt sich manuell leicht öffnen und ckung) und maximal 1.115 Litern bei umgeklappter Rückbank
+schließen, die Griffmulde an der Unterseite der Klappe erleich- und Beladung bis zum Dach.
+tert das Schließen. Die Klappe schwingt mit einer Öffnungs-
+höhe von 1,85 m ausreichend weit auf. Im Gegensatz zur Basis-
+ausführung des Fiat Grande Panda Electric besitzt der Basis-e-
+C3 eine Kofferraumbeleuchtung.
+- Die Ladekante liegt mit 82 cm ziemlich hoch über der
+Straße, zudem muss man beim Ausladen eine 25 cm hohe Stufe
+zwischen Ladeboden und Ladekante überwinden. Klappt man
+die Rücksitzlehne um, entsteht eine unpraktische Stufe
+zwischen Ladeboden und der Lehne. Ein 12-V-Anschluss, mit
+dem man beispielsweise eine Kühlbox betreiben könnte, ist für
+den Citroen nicht erhältlich.
+4,1 Kofferraum-Variabilität
+Die manuell bedienbare Heckklappe öffnet mit 1,85 m ausrei-
+Die Rücksitzlehne lässt sich lediglich im Ganzen umklappen. chend hoch. Das Be- und Entladen wird durch die hohe Lade-
+kante und die große innere Stufe erschwert.
+Das Entriegeln und Umklappen gestalten sich umständlich, da
+man die beiden Laschen links und rechts oben an der Lehne
+Styroporeinsatzes in der Reserveradmulde, in der beispiels-
+gleichzeitig ziehen muss. Das Aufstellen der einteiligen und da-
+weise das Reifenpannenset oder die Verbandtasche Platz fin-
+mit recht schweren Lehne erfordert vergleichsweise viel Kraft.
+den, gibt es keine weiteren Staumöglichkeiten im Kofferraum.
+Dabei sollte man die äußeren Gurte im Auge habe, da sie bei
+Auch einen Frunk (Stauraum unter der Fronthaube) gibt es für
+Unachtsamkeit eingeklemmt werden können. Selbst wenn die
+den Stromer nicht, das mitgeführten Ladekabel muss man da-
+Vordersitze ganz zurückgefahren sind, müssen die Kopfstützen
+her im Kofferraum verstauen.
+vor dem Umklappen nicht ausgebaut werden.
+Mit Ausnahme der beiden Taschenhaken und des
+Autotest © ADAC e.V. | Seite 4
+Citroen e-C3 Standard Range You
+3,1 INNENRAUM
+2,8 Bedienung
+Der e-C3 wartet mit einer ungewöhnlichen Cockpitgestaltung
+auf. Um den Verkaufspreis zu drücken, verzichten die Franzo-
+sen in der Basisausführung auf einen heutzutage selbst in der
+Kleinwagenklasse obligatorischen Touchscreen - an dessen
+Stelle befindet sich eine Halterung für das Smartphone. Über
+letzteres werden die Multimediafunktionen gesteuert. Dies
+wirft unter dem Aspekt der Ablenkung vom Verkehrsgesche-
+hen jedoch große Fragen auf, da die Bedienung des Smartpho-
+nes nicht zuletzt aufgrund des kleinen Bildschirms wenig ziel-
+sicher und damit einhergehend stark ablenkend ist. Rechtlich
+ist die Smartphone-Bedienung zulässig, solange es sich wäh-
+renddessen in einer Halterung befindet. Dass sich per Tasten-
+druck auf dem Multifunktionslenkrad auch das Sprachbedien- Citroen verzichtet in der Basisversion auf ein Infotainmentsys-
+system des Smartphones nutzen lässt, ist nur bedingt eine tem. Stattdessen gibt es lediglich eine Halterung für das ei-
+gene Smartphone. Die Fahrinformationen werden auf eine
+Hilfe. Bei der Anordnung des Kombiinstruments gehen die
+Projektionsfläche am Armaturenbrett in das Blickfeld des Fah-
+Franzosen einen neuen Weg, den wir in ähnlicher Weise auch
+rers gespiegelt.
+vom neuen BMW iX3 kennen (Panoramic iDrive) - wobei die
+Franzosen für sich verbuchen können, dass sie damit vor den Taste für die Warnblinkanlage. Dank des in Höhe und Längs-
+Bayern auf dem Markt waren. Citroen spricht in der Presse- richtung verstellbaren Lenkrads und der konventionellen Be-
+mappe gar vollmundig von einem Head-up-Display, allerdings dienelemente für die Einstellung der Außenspiegel sowie des
+erfolgt die Projektion der wesentlichen Fahrinformationen Sitzes lässt sich der Fahrerplatz schnell und mühelos einstel-
+nicht wie üblich in die Windschutzscheibe, sondern auf eine len. In der Basisausführung You bringt der e-C3 zumindest
+schwarz glänzende Fläche zwischen dem oberen Rand des Ar- elektrische Fensterheber vorn und eine Fahrlichtautomatik
+maturenbretts und dem unteren Rand der Windschutzscheibe. mit, ein Regensensor ist den höheren Ausstattungsvarianten
+Der Vorteil: Die Anzeige liegt besser im Sichtfeld des Fahrers, vorbehalten. Auch hier zeigt sich der Citroen erfreulich altmo-
+der den Blick nicht weniger stark von der Fahrbahn abwenden disch und besitzt für die Betätigung der Fenster, des Fahrlichts
+muss. Die Fahrinformationen lassen sich tadellos ablesen, be- sowie der Scheibenwischer separate und zudem haptische Be-
+schränken sich allerdings auf das Wesentliche. Das Multifunk- dienelemente. Links vom Lenkrad befindet sich zudem eine
+tionslenkrad ist dank der haptischen Tasten und Regler sowie mäßig einsehbare, aber dennoch ungemein praktische Schal-
+der übersichtlichen Gestaltung problemlos zu bedienen. Glei- terleiste, mit deren Hilfe sich mit einem Tastendruck der Ge-
+ches gilt für die separate Klimabedieneinheit, die im Wesentli- schwindigkeitswarner sowie der Spurhalteassistent deaktivie-
+chen aus drei - etwas antiquiert anmutenden - Drehreglern be- ren lassen.
+steht. Oberhalb davon findet sich die gut sicht- und erreichbare
+4,2 Multimedia/Konnektivität
+- Die Multimediaausstattung fällt für einen Kleinwagen des eine Bluetooth-Freisprecheinrichtung. Auch das Audiosystem
+Jahres 2025 spärlich aus. Um den vergleichsweise günstigen erfüllt mit seinen zwei Lautsprechern lediglich die
+Fahrzeugreis möglich zu machen, haben die Franzosen nicht Minimalanforderungen. Wer sich damit nicht zufrieden geben
+davor gescheut, selbst auf ein DAB-Radio sowie einen kann, muss zur nächsthöheren Ausstattungsvariante greifen,
+Touchscreen zu verzichten. Stattdessen gibt es ab Werk die u. a. einen Touchscreen samt Apple CarPlay und Android
+lediglich eine Halterung für das Smartphone, das die Auto (beides kabellos), DAB-Empfang und sechs Lautsprecher
+Infotainment-Funktionen wie Web-Radio und Navigation bietet.
+übernimmt. Immerhin gibt es einen USB-C-Anschluss sowie
+2,8 Raumangebot vorn
+Auf den Vordersitzen findet man ein ordentliches Platzanage- Körpergröße von 1,85 m zurückschieben, die üppige Kopffrei-
+bot vor. Der Fahrersitz lässt sich für Personen bis zu einer heit würde theoretisch sogar für Menschen bis zu einer
+Autotest © ADAC e.V. | Seite 5
+Citroen e-C3 Standard Range You
+Körpergröße von 2,05 m ausreichen. Das gute Raumgefühl wird
+lediglich durch die hohe Seitenlinie und den geringen Abstand
+zur Windschutzscheibe beeinträchtigt.
+2,9 Raumangebot hinten
+Auch im Fond bietet der e-C3 für einen Kleinwagen ordentliche
+Platzverhältnisse. Sind die Vordersitze für 1,85 m große Men-
+schen eingestellt, finden auf den Rücksitzen 1,85 m große Mit-
+fahrer Platz, wobei die Beinfreiheit die Grenzen setzt. Für den
+Kopf würde es ab einer Größe von 1,95 m eng werden. Zwei In-
+sassen finden auf der Rückbank trotz der bescheidenen Innen-
+breite problemlos Platz, zu dritt geht es jedoch recht beengt zu.
+Das subjektive Raumgefühl geht in Ordnung und wird vorran-
+gig durch die nahe am Kopf befindliche C-Säule und die hohe
+Seitenlinie geschmälert.
+4,2 Innenraum-Variabilität
+Der e-C3 bietet für einen Kleinwagen ordentliche Platzverhält-
+- Die Variabilität beschränkt sich in der Basisausführung nisse im Fond.
+You auf das einteilige Umklappen der Rückbank. Erst ab die
+Ablagefach. Letzteres ist nur in den höheren Ausstattungsinien
+höheren Aussattungsvarianten besitzen eine asymmetrisch
+serienmäßig, die über eine Mittelarmlehne samt darunter
+geteilt umlegbare Rücksitzlehne. Eine Längsverstellung oder
+befindlichem Staufach verfügen. Die offene Ablagemöglichkeit
+gar neigungsverstellbare Lehnen sind in keiner Ausführung
+oberhalb des Handschuhfachs hat dabei nur bedingt Nutzen.
+erhältlich. Der Kleinwagen bietet in der ersten Reihe
+Hinten gibt es nur wenig Verstaumöglichkeiten: Die Türfächer
+ausreichend Ablagemöglichkeiten, darunter eine gut
+sind klein und Becherhalter sucht man ebenso wie
+erreichbare Smartphone-Ablage sowie große Türfächer.
+Lehnentaschen vergebens.
+Allerdings vermissen wir ein praktisches Brillenfach sowie
+neben dem Handschuhfach ein weiteres geschlossenen
+3,5 KOMFORT
+2,7 Federung
+Bereits in der Vergangenheit hat Citroen beim Fahrwerk eigene Federungskomfort. Gerade innerorts spricht das soft abge-
+Lösungen gefunden, um den Federungskomfort zu verbessern. stimmte Fahrwerk erstaunlich feinfühlig an und lässt Fahr-
+Erinnert sei hier an die Citroen-exklusive Hydropneumatik, die bahnunebenheiten gut gedämpft zu den Insassen durchdrin-
+erstmals bei der legendären DS 1955 an Vorder- und Hinter- gen. Die Räder mit hoher Reifenflanke (55er-Querschnitt) tra-
+achse verbaut wurde. 2017 gaben die Franzosen das System je- gen ebenfalls zum guten Abrollkomfort bei. Auch grobe Un-
+doch auf und präsentierten 2018 mit der Advanced Comfort Fe- ebenheiten wie Geschwindigkeitshügel werden dank der ver-
+derung ein neues, technisch aber deutlich einfacheres System. gleichsweise langen Federwege gut geschluckt. Auf der Land-
+Anstelle von zwei mechanischen Anschlägen ist der Dämpfer straße sorgt die recht weiche Abstimmung auf ausgeprägten
+mit zwei zusätzlichen hydraulischen Dämpfern ausgerüstet. Bodenwellen für etwas stärkere Aufbaubewegungen, während
+Das hat einen größeren Federweg zur Folge und soll für ein bes- auf der Autobahn kurzwellige Anregungen für eine unruhige
+seres Ansprechverhalten sorgen. In der Tat bietet der Franzose Karosserie sorgen. Insgesamt stellt sich jedoch ein angeneh-
+für einen Kleinwagen einen bemerkenswert guten mer Langstreckenkomfort ein.
+4,0 Sitze
+Auch auf den Sitzkomfort haben die Entwickler besonders gro- der für eine komfortablere Polsterung und damit einen besse-
+ßen Wert gelegt. Die "Advanced Comfort Sitze" der höheren ren Sitzkomfort sorgen soll. Der Komfort der Standardsitze geht
+Ausstattungslinien besitzen einen zusätzlichen Schaumstoff, in Ordnung, allerdings mangelt es ihnen an Seitenhalt und die
+Autotest © ADAC e.V. | Seite 6
+Citroen e-C3 Standard Range You
+Einstellmöglichkeiten fallen sehr überschaubar aus. In der ge- lassen sich die Kopfstützen nicht verstellen und die Armaufla-
+testeten Basisausführung ist nicht einmal der Fahrersitz in der gen in der Tür kommen ohne jegliche Polsterung aus - zumin-
+Höhe verstellbar. Die Anpassungsmöglichkeiten beschränken dest im Basismodell You. Auf der dreisitzigen Rückbank sind
+sich auf die Längsverstellung sowie die stufenweise justierbare die Fondinsassen passabel untergebracht. Die Rückbank ist
+Lehnenneigung. Überflüssig zu erwähnen, dass eine Lordosen- recht weich gepolstert und kaum konturiert. Zudem ist die
+stütze ebenfalls nicht erhältlich ist. Dass der Sitzkomfort trotz Lehne recht steil, was eine ziemlich aufrechte Sitzposition zur
+der vollmundigen Versprechen in der Pressemappe überschau- Folge hat, und der Kniewinkel ist etwas zu spitz. Die Armaufla-
+bar ausfällt, liegt auch daran, dass der e-C3 weder eine Gurthö- gen in den Türen sind ungepolstert und somit unbequem, zu-
+henverstellung noch eine Mittelarmlehne besitzt. Zudem dem vermissen wir auch hier eine Mittelarmlehne.
+3,0 Innengeräusch
+Besonders innerorts geht es E-Auto typisch im Innenraum an- Windgeräusche deutlich vernehmbar an, doch selbst bei
+genehm leise zu, antriebseitig ist bis auf ein dezentes Surren Tempo 130 bleibt der Geräuschpegel im Innenraum mit 68,6
+beim Rekuperieren kaum etwas zu vernehmen. Mit zuneh- dB(A) auf einem erträglichen Niveau.
+mender Geschwindigkeit steigen die Abroll- und
+4,0 Klimatisierung
+- Im Kapitel Klimatisierung schneidet der e-C3 You nur sind beim You-Modell weder Sitz-, Lenkrad- noch
+ausreichend ab. Er verfügt lediglich über eine manuelle Frontscheibenheizung verfügbar. Eine unabhängige
+Klimaanlage und die Option, das Auto im Stand Regulierung der Luftmenge in Abhängigkeit von der Richtung
+vorzuklimatisieren. Allerdings ist lässt sich der Innenraum ist nicht möglich, da die Lüftungsdüsen diese Möglichkeit nicht
+lediglich auf den vordefinierten und unveränderlichen Wert bieten. Es gibt keine separaten Luftausströmer für die
+von 21 °C klimatisieren, sofern der Stromer am Ladekabel Fondinsassen, was dazu führt, dass der Fondgastraum nur
+angeschlossen ist oder der Akkustand mehr als 30 Prozent langsam und teilweise unzureichend erwärmt oder gekühlt
+beträgt. Im Unterschied zu den höheren Ausstattungslinien wird.
+1,5 MOTOR/ANTRIEB
+2,3 Fahrleistungen
++ Der permanenterregte Synchronmotor an der Vorderachse geht der Stromer engagiert zu Werke: Den simulierten
+leistet 83 kW/113 PS. Trotz des stattlichen Leergewichts von Überholvorgang von 60 auf 100 km/h erledigt er in 6,0 s, von
+rund 1,4 t realisiert der Kleinwagen damit gute Fahrleistungen, 80 auf 120 km/h vergehen 8,2 s. Die Beschleunigung von 0 auf
+die für das bevorzugte Einsatzgebiet (innerorts und über Land) 100 km/h geben die Franzosen mit 11,0 s an. Die
+vollkommen ausreichend sind. Der Sprint von 15 auf 30 km/h Höchstgeschwindigkeit wird zugunsten der Reichweite bereits
+gelingt in rund einer Sekunde - das ist flott. Auch außerorts bei 132 km/h elektronisch abgeregelt.
+1,3 Laufkultur/Leistungsentfaltung
++ Der Elektromotor ist in Bezug auf Laufkultur und der Leistung sind hingegen einwandfrei. Beim Anfahren wird
+Leistungsentfaltung einem Verbrenner prinzipbedingt das volle Drehmoment aus Gründen des Bauteilschutzes zwar
+überlegen. Der e-C3 bietet einen sehr guten Antriebskomfort, noch nicht freigegeben, anschließend zieht der E-Motor jedoch
+auch wenn bei Volllast leichte Vibrationen aus dem gut an und gibt seine Leistung bestens dosierbar ab.
+Antriebsstrang zu spüren sind. Die Dosierung und Entfaltung
+0,9 Schaltung/Getriebe
++ Der e-C3 ist wie die meisten E-Autos mit einem einstufigen Den kleinen Schaltknubbel auf der Mittelkonsole zu bedienen,
+Reduktionsgetriebe ausgerüstet, die Beschleunigung erfolgt ist intuitiv und problemlos möglich. Der Fahrer kann über den
+daher ohne Zugkraftunterbrechung oder störende Schaltrucke. Getriebewählschalter lediglich zwischen zwei Rekuperations-
+Autotest © ADAC e.V. | Seite 7
+Citroen e-C3 Standard Range You
+stufen ("D" und "C") wählen. Einen automatischen der Stromer nicht zu bieten. Die Berganfahrhilfe erfolgt über
+Rekuperationsmodus, der die Verzögerung basierend auf den die elektrische Handbremse, während eine Auto-hold-
+Verkehrsbedingungen und dem Streckenverlauf anpasst, hat Funktion nicht verfügbar ist.
+2,6 FAHREIGENSCHAFTEN
+2,3 Fahrstabilität
++ Der Kleinwagen überzeugt durch eine gute Fahrstabilität. Sportliche Fahreigenschaften stehen beim e-C3 nicht im
+Der Geradeauslauf wird selbst von Spurrinnen kaum Vordergrund, was angesichts seiner Fahrzeugklasse als
+beeinflusst und selbst bei einem bewusst herbeigeführten Elektro-Kleinwagen nicht überraschend ist. Im Grenzbereich
+Lenkimpuls hält der e-C3 weitgehend die Spur. Den neigt das Fahrzeug zu einem sicheren Untersteuern über die
+anspruchsvollen ADAC Ausweichtest absolviert der Franzose Vorderachse, wodurch es auf natürliche Weise
+sicher: Dank der wirkungsvollen Regelung des elektronischen Geschwindigkeit abbaut. Traktionsprobleme treten beim
+Stabilitätsprogramms (ESP) wird das Fahrzeug bereits beim frontgetriebenen Modell kaum auf; lediglich auf rutschigem
+Anlenken kräftig verzögert und lässt sich anschließend Untergrund kann es zu einem kurzfristigen Durchdrehen der
+kontrolliert zurück in die ursprüngliche Fahrspur lenken. Vorderräder kommen.
+2,9 Lenkung
+Die Lenkung überzeugt mit einem angenehmen Fahrgefühl Die Zielgenauigkeit der Lenkung ist insgesamt gut, wird jedoch
+und solider Rückmeldung. Im Stadtverkehr ist das Lenkkraft- durch die Reifen mit relativ hoher Flanke (55er-Querschnitt)
+niveau angenehm niedrig, während es mit zunehmender Ge- und die ausgeprägte Wankneigung etwas geschmälert Das An-
+schwindigkeit spürbar ansteigt – ein Pluspunkt für die Fahrsi- sprechverhalten ist in der Folge leicht verzögert. Zudem ist die
+cherheit auf der Autobahn. Lenkung eher indirekt ausgelegt: Von Anschlag zu Anschlag
+sind 3,2 Umdrehungen erforderlich, was insbesondere inner-
+orts für einen recht hohen Lenkaufwand sorgt.
+2,7 Bremse
+Bei einer Vollbremsung aus 100 km/h benötigt der Citroen bis Wechselwirkung zwischen der Rekuperationsverzögerung
+zum Stillstand durchschnittlich 35,6 m (basierend auf zehn und der Wirkung der Scheibenbremsen gut abgestimmt, so-
+Bremsungen) – ein ordentlicher Wert. Hier kommt dem Stro- dass der Übergang kaum zu spüren ist. Das Ansprechverhalten
+mer die recht breite 205er-Bereifung zugute. Auch das Pedalge- sowie die Dosierbarkeit sind im positiven Sinne unauffällig.
+fühl kann überzeugen. Die Ingenieure haben die
+Autotest © ADAC e.V. | Seite 8
+Citroen e-C3 Standard Range You
+3,0 SICHERHEIT DIE ASSISTENZSYSTEME IN DER ÜBERSICHT
+2,8 Aktive Sicherheit - Assistenzsysteme ESP Serie
++ Der Ausstattungsumfang an Fahrerassistenzsystemen fällt
+Abstandswarnung nicht erhältlich
+insgesamt überschaubar aus. Positiv ist zu vermerken, dass alle
+verfügbaren Systeme bereits in der Basisausstattung
+Kollisionswarnung Serie
+serienmäßig enthalten sind. Der Großteil dieser Assistenten
+entspricht jedoch den gesetzlichen Mindestanforderungen.
+City-Notbremssystem Serie
++ So sind ein Notbremssystem mit Kollisionswarner, ein
+Spurhalteassistent, eine Verkehrszeichenerkennung sowie Vorausschauendes Notbrems-
+Serie
+eine Müdigkeitswarnung stets an Bord. Bei einer Notbremsung system
+aktiviert das Fahrzeug eine schnell blinkende Vorausschauender Kreuzungs-
+nicht erhältlich
+Warnblinkanlage, um nachfolgende Verkehrsteilnehmer zu assistent
+warnen. Nicht verfügbar sind hingegen ein Totwinkelwarner
+Vorausschauendes Fußgän-
+Serie
+mit Querverkehrerkennung sowie eine adaptive ger-Notbremssystem
+Geschwindigkeitsregelung. Damit bleibt der Funktionsumfang
+Querverkehrerkennung beim
+hinter dem mancher Wettbewerber zurück. nicht erhältlich
+Rückwärtsfahren
+Geschwindigkeitsbegrenzer Serie
+2,7 Passive Sicherheit - Insassen
+Zum Zeitpunkt der Testveröffentlichung steht kein Crashtest- Tempomat Serie
+ergebnis gemäß Euro NCAP-Norm zur Verfügung. Daher ziehen
+wir das Ergebnis des Jeep Avenger als Bewertungsgrundlage Abstandsregeltempomat nicht erhältlich
+heran, mit dem sich der Franzose die Plattform teilt. Der e-C3
+ist mit dem Mindestmaß an Airbags ausgestattet, das heute für
+Autobahn-/Stauassistent nicht erhältlich
+einen fünfsitzigen Pkw üblich ist. Dazu gehören Front und Sei-
+tenairbags für die vorderen Insassen sowie durchgehende
+Verkehrszeichenerkennung Serie
+Kopfairbags für die außensitzenden Insassen. Einen Zentralair-
+bag zwischen den Vordersitzen gibt es aber ebenso wenig wie
+Spurassistent Serie
+Seitenairbags hinten. Die vorderen Kopfstützen bieten Perso-
+nen bis 1,95 m Größe Schutz, hinten reichen sie bis zu einer
+Totwinkelassistent nicht erhältlich
+Größe von 1,75 m. Vorn und hinten werden die Insassen akus-
+tisch ermahnt, sich anzugurten. Überdies verfügt der Stromer
+über die gesetzlich vorgeschriebene eCall-Funktion, die bei ei- Spurwechselautomatik nicht erhältlich
+nem Unfall automatisch eine Verbindung zur Rettungsleit-
+stelle herstellt. Der Fahrer kann die Verbindung auch durch Be- Ausweichassistent nicht erhältlich
+tätigung der SOS-Taste starten.
+- Die Verbandtasche befindet sich unter dem Ladeboden Notfallassistent nicht erhältlich
+und ist dort u. U. schlecht zu erreichen, während es für das
+Warndreieck keinen definierten Platz im Kofferraum gibt. Es Ausstiegswarnung nicht erhältlich
+sind lediglich zwei Zurrösen im Kofferraum vorhanden - eine
+sichere Fixierung von schwerem Transportgut mit Müdigkeitswarner Serie
+Spanngurten ist damit nicht möglich. Ein Gepäcktrennnetz,
+mit dem man den Kofferraum vom Fahrgastraum trennen Head-up-Display nicht erhältlich
+könnte, gibt es weder für Geld noch gute Worte.
+Warnblinker/Flashing Brake Serie/nicht er-
+Light bei Notbremsung hältlich
+Reifendruck-Kontrollsystem Serie
+Autotest © ADAC e.V. | Seite 9
+Citroen e-C3 Standard Range You
+3,6 Kindersicherheit
++ Auf dem Beifahrersitz dürfen laut Bedienungsanleitung Kindersitze
+lediglich universelle Kindersitze mit dem Fahrzeuggurt Die Grafik zeigt, welcher Sitzplatz sich wie gut für Kindersitze
+befestigt werden. Babyschalen oder Sitzerhöhungen sind hier eignet.
+nicht zugelassen. Der Beifahrerairbag lässt sich über einen
+Schlüsselschalter im Handschuhfach deaktivieren – eine zwar
+sichere, aber wenig komfortable Lösung. Eine Isofix-
+Befestigung ist aufgrund fehlender Haltebügel nicht möglich.
+Auch der mittlere Fondsitz eignet sich kaum für die Montage
+von Kindersitzen. Neben den fehlenden Isofix-Verankerungen
+erschweren die ungünstigen Gurtanlenkpunkte eine stabile
+Befestigung. Die Gurtschlösser, die tief im Sitzpolster liegen,
+machen das Anschnallen zusätzlich mühsam – insbesondere
+für Kinder. Auf den äußeren Fondplätzen sind zwar Isofix-
+Notenskala
+Haken mit i-Size-Kennzeichnung vorhanden, deren
+sehr gut (0,6 – 1,5) gut (1,6 – 2,5) befriedigend (2,6 – 3,5)
+Zugänglichkeit ist jedoch schlecht gelöst: Um sie zu erreichen, ausreichend (3,6 – 4,5) mangelhaft (4,6 – 5,5)
+muss zunächst ein Reißverschluss im Sitzbezug geöffnet
+werden. Die dahinterliegenden Haken sind schlecht zu Schlüsselschalter in den hinteren Türen aktiviert. Diese Lösung
+erreichen, was die Montage unnötig erschwert und ist zwar etwas umständlich, funktioniert jedoch zuverlässig
+zeitaufwendig macht. Zudem verhindern die stark und sicher.
+konturierten Sitzflächen, dass viele Kindersitze stabil stehen.
+- Den elektrischen Fensterhebern, die der e-C3 in der
+Wird auf einem der äußeren Plätze eine Babyschale mit Basis
+Ausstattungsvariante You nur an den Vordertüren besitzt, fehlt
+und Stützfuß montiert, lassen sich die Vordersitze nicht mehr
+ein wirksamer Einklemmschutz - die gemessenen
+vollständig nach hinten verschieben. Eine Sitz- und
+Schließkräfte fallen mit rund 150 N hoch aus und stellen damit
+Montageprobe vor dem Kauf ist daher unbedingt
+ein Verletzungspotenzial besonders für kleine Kinder dar.
+empfehlenswert. Die Kindersicherung wird über einen
+4,1 Fußgängerschutz
++ Die Front ist nachgiebig gestaltet, wodurch das erhöht. Serienmäßig ist der Citroen stets mit einem
+Verletzungspotenzial reduziert wird. Allerdings ist zwischen Notbremssystem ausgestattet, das neben Passanten auch
+der Motorhaube und den Komponenten im Motorraum Fahrradfahrer erkennt.
+vergleichsweise wenig Platz, die Verletzungsgefahr dadurch
+1,5 UMWELT/ECOTEST
+1,0 Verbrauch/CO2
++ Im ADAC Ecotest kommt der Citroen e-C3 auf einen ergibt sich eine Reichweite von 255 km. Aus dem Verbrauch
+durchschnittlichen Stromverbrauch von 19,9 kWh/100 km, von 19,9 kWh/100 km errechnet sich eine CO2-Bilanz von 100
+womit der Franzose für einen elektrischen Kleinwagen nicht g/km (Basis deutscher Strommix von 500 g/kWh,
+sonderlich sparsam ist. Der Hyundai Inster beispielsweise veröffentlicht 11/2020, gültig für das Berichtsjahr 2021). Das
+verbraucht vier Kilowattstunden weniger und ist damit satte ergibt im CO2-Bereich des ADAC Ecotest 50 von maximal
+20 Prozent sparsamer. Die Verbrauchsangaben beinhalten die möglichen 60 Punkten.
+Ladeverluste bei 3-phasiger AC-Ladung mit 16 A. Um die netto
+43,8 kWh große Batterie einmal komplett aufzuladen, werden
+50,7 kWh benötigt, womit die Ladeverluste mit 16 Prozent
+nicht sonderlich niedrig ausfallen. Legt man den gemischten
+Betrieb (innerorts, außerorts, Autobahn) des Ecotest zugrunde,
+Autotest © ADAC e.V. | Seite 10
+Citroen e-C3 Standard Range You
+2,0 Schadstoffe
++ Direkt am E-Auto entstehen zwar keine Antriebsform. Mit einem Stromverbrauch von 19,9 kWh/100
+Schadstoffemissionen, in den für die Stromversorgung in km sind beispielsweise NOx-Emissionen von 81 mg/km
+Deutschland nötigen Kraftwerken aber schon. Diese verbunden. Dafür gibt es ein paar Punkte Abzug, sodass der
+Emissionen werden wie auch der CO2-Ausstoß durch die Stromer im Bereich Schadstoffe 40 von 50 Punkten erhält. Wird
+Stromproduktion dem E-Auto zugerechnet. Je niedriger der der Strommix sauberer, steigen automatisch die Punkte. In der
+Stromverbrauch, desto besser fällt die Gesamtbilanz aus. Für Summe schneidet der e-C3 sehr gut ab und kommt insgesamt
+den Ecotest ist nicht eine möglichst große Reichweite auf 90 Punkte, wofür er hauchdünn die Maximalausbeute von
+entscheidend, sondern die Effizienz des Antriebs - egal welche fünf Sternen im ADAC Ecotest erreicht.
+2,1 AUTOKOSTEN
+2,1 Monatliche Gesamtkosten
+Der Citroën e-C3 mit dem 44-kWh-Akku startet bei 23.300 Euro.
+Gesamtkosten pro Monat in Euro
+Bereits ab 19.900 Euro ist das Einstiegsmodell You Urban er-
+Anhand von Jahresfahrleistung und Fahrzeughaltedauer
+hältlich, das jedoch nur über eine 30-kWh-LFP-Batterie verfügt.
+ermitteln Sie Ihre persönlichen monatlichen Kosten (Bei-
+Unter für E-Autos ungünstigen Bedingungen dürfte die Reich- spiel: 609 Euro bei 15000 km jährlicher Fahrleistung und 5
+weite damit deutlich weniger als 200 km betragen. Die Aus- Jahren Haltedauer).
+stattung der Basisversion fällt äußerst schlicht aus. Komfort-
+merkmale, die heute selbst in Kleinwagen oft als selbstver-
+ständlich gelten, hat der e-C3 You nicht zu bieten - auch nicht
+gegen Aufpreis. Dazu zählen unter anderem ein Touchscreen
+mit Radio, Apple CarPlay und Android Auto, höhenverstell-
+und beheizbare Sitze, eine geteilte Rücksitzlehne oder ein
+Lenkrad mit Lederbezug. Positiv zu vermerken sind die insge-
+samt moderaten Unterhaltskosten. Elektroautos sind derzeit
+von der Kfz-Steuer befreit, und auch die Versicherungseinstu-
+fungen bleiben, mit Ausnahme der Vollkasko, auf einem über-
+schaubaren Niveau. Die Wartungskosten sollten ebenfalls ge-
+ring ausfallen, da im Vergleich zu Verbrennern deutlich weni-
+ger mechanische Komponenten verbaut sind und kein Öl-
+wechsel erforderlich ist. Den größten Anteil an den monatli-
+chen Kosten dürfte jedoch der Wertverlust ausmachen. Dieser
+einem autorisierten Citroen-Händler ("Citroen We Care") war-
+lässt sich mangels belastbarer Erfahrungswerte bislang nur
+ten lässt. Auf die Batterie gibt es die branchenüblichen acht
+schwer prognostizieren und hängt maßgeblich von der Halt-
+Jahre bzw. 160.000 km. Ein Garantiefall liegt jedoch erst vor,
+barkeit der Batterie ab. Die Franzosen geben auf den C3 zwar
+wenn die Batteriekapazität unter 70 Prozent sinkt. Ausgehend
+lediglich zwei Jahre Garantie ohne Kilometerbegrenzung, diese
+von der im Ecotest ermittelten Reichweite von 255 km müsste
+verlängert sich jedoch sechs Jahre lang automatisch bis zur
+man somit einen Rückgang auf etwa 175 km hinnehmen.
+nächsten Inspektion, sofern man das Fahrzeug regelmäßig bei
+Autotest © ADAC e.V. | Seite 11
+Citroen e-C3 Standard Range You
+DIE MOTORVARIANTEN
+in der preisgünstigsten Modellversion
+Typ e-C3 Urban Range e-C3 Standard
+You Range You
+Aufbau/Türen SUV/5 SUV/5
+Leistung [kW (PS)] 83 (113) 83 (113)
+Max. Drehmoment [Nm] 120 120
+0-100 km/h [s] 12,0 11,0
+Höchstgeschwindigkeit [km/h] 125 132
+Verbrauch pro 100 km lt. Hersteller (WLTP) 16,7 kWh E 16,8 kWh E
+CO2 [g/km] lt. Hersteller (WLTP) 0 0
+Versicherungsklassen KH/VK/TK 16/24/19 16/24/19
+Steuer pro Jahr [Euro] 0 0
+Monatliche Gesamtkosten [Euro] 571 609
+Preis [Euro] 19.990 23.300
+Aufbau Versicherung Kraftstoff
+ST = Stufenheck KT = Kleintransporter KB = Kombi KH = KFZ-Haftpfl. N = Normalbenzin FG = Flüssiggas
+SR = Schrägheck HKB = Hochdachkombi GR = Van VK = Vollkasko S = Superbenzin G = Erdgas
+CP = Coupe TR = Transporter GE = Geländewagen TK = Teilkasko SP = SuperPlus E = Strom
+C = Cabriolet BU = Bus PK = Pick-Up D = Diesel
+RO = Roadster SUV = Sport Utility Vehicle
+INFORMATIONEN RUND UM EFFIZIENZ UND NACHHALTIGKEIT
+Effizienz (Verbrauch zu Gewicht) [kWh/100 km pro t]* 13,8
+Nutzwert pro Tonne Leergewicht
+• Sitzplätze 3,1
+• Kofferraum, normal/geklappt/dachhoch [l] 201/469/774
+• Dachlast/Anhängelast [kg] 49/382
+Benötigte Verkehrsfläche [m²] 7,05
+Herstellungsland Slowakei
+Energiebedarf bei Nutzung über 240.000 km [kWh/100 km]** 48,0
+Emissionen CO-Äquivalente bei Nutzung über 240.000 km [g/km]** 95
+2
+* Basis Ecotest-Verbrauch
+** Basis LCA-Tool von GreenNCAP, näheres unter www.GreenNCAP.com/LCA
+Bei Effizienz ist ein niedrigerer Wert besser, d.h. pro Tonne Gewicht muss der Verbrauch möglichst niedrig sein.
+Bei Nutzwert ist ein höherer Wert besser, d.h. pro Tonne Gewicht sollte möglichst viel Platz und Traglast zur Verfügung ste-
+hen.
+Autotest © ADAC e.V. | Seite 12
+HERSTELLERANGABEN AUSSTATTUNG
+Pe rmanenterregter Synchronmotor vorn TECHNIK (im Testwagen vorhanden)
+Leistung 83 kW/113 PS Adaptives Fahrwerk -
+Maximales Drehmoment 120 Nm Scheinwerfer Xenon/LED/Laser -/Serie/-
+Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht -
+Getriebe 1-Gang-Reduktionsgetriebe Regen-/Lichtsensor Serie/-
+Höchstgeschwindigkeit 132 km/h Fernlichtassistent -
+Beschleunigung 0-100 km/h 11,0 s Tempomat/Limiter/ACC Serie/Serie/-
+Verbrauch pro 100 km (WLTP) 16,8 kWh Einparkhilfe vorn/hinten -/Serie
+CO₂-Ausstoß 0 g/km Parklenkassistent -
+Stirnfläche/cW-Wert n.b. Rückfahrkamera/360°-Kamera -
+Klimaanlage Kältemittel R1234yf Head-up-Display -
+Reifengröße (Serie) 205/55 R16 Verkehrszeichenerkennung Serie
+Länge/Breite/Höhe 4.015/1.755/1.567 mm Schlüsselloses Zugangssystem -
+Leergewicht/Zuladung 1.491/419 kg SICHERHEIT
+Kofferraumvolumen normal/geklappt 310 l/k.A. Seitenairbag vorn/hinten Serie/-
+Anhängelast ungebremst/gebremst 550/550 kg Kopfairbag vorn/hinten Serie
+Stützlast/Dachlast 61/70 kg Knieairbag Fahrer/Beifahrer -
+Batteriekapazität (brutto) 44 kWh Kollisionswarnung/Notbremssystem Serie
+Garantie Allgemein/Rost 2 Jahre/12 Jahre Fußgänger-/City-Notbremsfunktion Serie
+Produktion Slowakei, Trnava Spurassistent Serie
+Spurwechselassistent -
+INNEN
+Radio/CD/USB/DAB -/-/Serie/-
+ADAC MESSWERTE Bluetooth-Freisprecheinrichtung Serie
+Navigationssystem -
+Überholvorgang 60-100 km/h (in Fahrstufe D) 6,0 s
+Elektrische Fensterheber vorn/hinten Serie/-
+Elastizität 60-100 km/h -
+Klimaanlage manuell/automatisch Serie/-
+Drehzahl bei 130 km/h -
+Autom. abblend. Innen-/Außenspiegel -
+Bremsweg aus 100 km/h 35,6 m
+Sitzheizung vorn/hinten -
+Reifengröße Testwagen 205/55 R 16 94V
+Lenkradheizung -
+Reifenmarke Testwagen Michelin e-primacy
+Höheneinstellbarer Fahrer-/Beifahrersitz -
+Wendekreis links/rechts 11,2/11,1 m
+Rücksitzlehne umklappbar (einteilig) Serie
+Ecotest-Verbrauch 19,9 kWh/100km
+AUSSEN
+Stadt/Land/BAB -
+CO₂-Ausstoß Ecotest 0 g/km (WTW* 100 g/km) Anhängerkupplung -
+Reichweite 255 km Metalliclackierung ab 620 Euro
+Innengeräusch 130 km/h 68,6 dB(A) Schiebedach/Panoramaglasdach -
+Fahrzeugbreite (inkl. Außenspiegel) 2.025 mm
+Leergewicht/Zuladung 1.440/470 kg
+Kofferraum normal/geklappt/dachhoch 290/675/1.115 l
+TESTURTEIL
+KOSTEN (pro Monat, fünfjährige Haltung, 15.000 km/Jahr)
+AUTOTEST (ohne Autokosten) 2,6
+Betriebskosten 113 Euro Werkstattkosten 60 Euro
+AUTOKOSTEN 2,1
+Fixkosten 161 Euro Wertverlust 275 Euro
+KATEGORIE NOTE KATEGORIE NOTE
+Monatliche Gesamtkosten 609 Euro
+Karosserie/Kofferraum 3,5 Motor/Antrieb 1,5
+Steuer pro Jahr 56 Euro
+Versicherungs-Typklassen KH/VK/TK 16/24/19 Verarbeitung 3,5 Fahrleistungen 2,3
+Basispreis e-C3 Standard Range You 23.300 Euro Alltagstauglichkeit 3,5 Laufkultur/Leistungsentfaltung 1,3
+Licht und Sicht 4,1 Schaltung/Getriebe 0,9
+INFORMATIONEN ZUM TESTFAHRZEUG Ein-/Ausstieg 2,5 Fahreigenschaften 2,6
+Pressefahrzeug EZ: 28.10.2024 Kofferraum-Volumen 3,2 Fahrstabilität 2,3
+Testwagenpreis inkl. Sonderausstattung 23.300 Euro Kofferraum-Nutzbarkeit 4,0 Lenkung 2,9
+Km-Stand bei Testbeginn 9.327 km Kofferraum-Variabilität 4,1 Bremse 2,7
+Auffälligkeiten/Mängel keine Innenraum 3,1 Sicherheit 3,0
+Dieser ADAC Autotest wurde nach dem seit 01.02.2019 gültigen Testprotokoll erstellt und ist nicht mit älteren Bedienung 2,8 Aktive Sicherheit - Assistenzsysteme2,8
+Autotests vergleichbar. Die Autokosten basieren auf dem seit 01.02.2019 gültigen Berechnungsmodell. Stets Multimedia/Konnektivität 4,2 Passive Sicherheit - Insassen 2,7
+aktuelle Autokosten aller Modelle finden Sie unter www.adac.de/autokosten. Alle Bewertungen wurden nach Raumangebot vorn 2,8 Kindersicherheit 3,6
+strengen Qualitätsvorgaben und nach bestem Wissen und Gewissen erstellt. Für die Richtigkeit aller erhobe-
+nen Daten und Aussagen wird die Haftung ausgeschlossen. Alle Angaben ohne Gewähr. *WTW: (Well-to- Raumangebot hinten 2,9 Fußgängerschutz 4,1
+Wheel): Der angegebene CO2-Ausstoß beinhaltet neben den gemessenen CO2-Emissionen auch die CO2- Innenraum-Variabilität 4,2
+Umwelt/EcoTest 1,5
+Emissionen, welche für die Bereitstellung des Kraftstoffs entstehen. Durch die Well-to-Wheel Betrachtung ist
+eine bessere Vergleichbarkeit mit alternativen Antriebskonzepten (z.B. E-Fahrzeug) möglich. 1 Steuer nach Komfort 3,5 Verbrauch/CO2 1,0
+WLTP-Zyklus für Fahrzeug in Serienausstattung. Die individuelle Steuer kann hiervon abweichen. Federung 2,7 Schadstoffe 2,0
+Notenskala Sitze 4,0
+sehr gut (0,6 – 1,5) gut (1,6 – 2,5) befriedigend (2,6 – 3,5) Innengeräusch 3,0
+Stand: Oktober 2025
+ausreichend (3,6 – 4,5) mangelhaft (4,6 – 5,5) Klimatisierung 4,0
+Test und Text: Dipl.-Ing. (FH) Alexander Werner
+Autotest © ADAC e.V. | Seite 13
+Citroen e-C3 Standard Range You
+SPEZIFISCHE EIGENSCHAFTEN DES ELEKTRO-ANTRIEBS
+ELEKTROMOTOR WARNUNG BEI LEERER BATTERIE
+maximale Leistung 83 kW(113 PS) Warnbeginn bei leerer Batterie 24 % SoC
+Dauerleistung nach Fahrzeugschein 53 kW Leistungsreduzierung ja
+maximales Drehmoment 120 Nm Notfallstrecke bei Neustart n.b.
+Ecotest Verbrauch/Reichweite 19,9 kWh/100km/255 km
+LADEN
+BATTERIE
+einstellbarer Ladestopp nein
+Batteriegröße gesamt/nutzbar 44 kWh/43,8 kWh
+regelbare Ladeleistung nein
+komplette Vollladung mit Ladeverlusten 50,7 kWh
+Position der Ladeklappe Fahrerseite hinten
+Garantie/garantierte Kapazität 8 Jahre, 106.000 km/70 % SoC
+Entriegelung Ladekabel Fahrzeug entriegeln
+REKUPERATION
+LADEKABEL ANSCHLUSS SERIE / OPTION
+Verzögerung bei Rekuperationsbegrenzung (z.B. Batterie voll)
+Schuko einphasig, 230 V, 8 A Option
+Stufen / Einstellung 2/Gangwahlschalter D/C
+Typ2 einphasig, 230 V, 32 A Serie
+KLIMATISIERUNG
+ANZEIGEN WÄHREND LADEVORGANG
+Wärmepumpe (Serie / Option / nein) nein
+Ladestand in Prozent / Restkilometer ja/nein
+Klimatisierung im Innenraum einschränkbar (z.B. nur Fahrer) nein
+Anzeige Restdauer / Uhrzeit bis geladen ja/nein
+Standklimatisierung ja
+Anzeige momentane Ladeleistung nein
+Steuerung Smartphone / Vorprogrammierung ja/ja
+Ladeanzeige von außen sichtbar ja (LED Ladeanschluss)
+LADEMÖGLICHKEITEN
+Steckertyp Anschluss Ausstattung Ladestrom Leistung Ladezeit
+Haushaltssteckdose einphasig, 230 V, AC Serie 6 - 10 A 1,3 - 2,3 kW 39 - 22 h
+Typ 2 einphasig, 230 V, AC Serie 6 - 32 A 1,3 - 7,4 kW 39 - 7 h
+Typ 2 zweiphasig, 230 V, AC
+Typ 2 dreiphasig, 230 V, AC Option 6 - 16 A 4,1 - 11 kW 12,5 - 4,5 h
+DC Schnell CCS Serie bis zu 100 kW 36 min*
+LADEKURVE DC *10 bis 80 %
+Ladevorgang 10 - 80 %
+Ø Ladeleistung 61,1 kW
+Ladedauer 00:36:00
+nachgeladene Energie 34 kWh
+nachgeladene Reichweite (EcoTest) 195 km
+NACHGELADENE REICHWEITE
+ADAC-Messung kursiv
+Autotest © ADAC e.V. | Seite 14
+Wk
+ni
+gnutsieledaL
+Ladestand Batterie in Prozent
+Nachgeladen in kWh Reichweite SOC
+10 min 12,1 kWh 70 km 36%
+20 min 22,7 kWh 132 km 58%
+30 min 29,6 kWh 172 km 72%

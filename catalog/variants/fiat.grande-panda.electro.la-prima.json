@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0.0",
+  "variant_id": "fiat.grande-panda.electro.la-prima",
+  "status": "proposed",
+  "identity": {
+    "make": "Fiat",
+    "make_slug": "fiat",
+    "model": "Grande Panda",
+    "model_slug": "grande-panda",
+    "generation": "I",
+    "generation_slug": "i",
+    "variant_name": "LA PRIMA Elektro",
+    "variant_slug": "elektro-la-prima",
+    "trim": "LA PRIMA",
+    "model_year_from": 2026,
+    "body_style": "hatchback",
+    "powertrain": "bev",
+    "vehicle_class": "M1"
+  },
+  "performance": {
+    "electric_motor_continuous_power_w": 53000,
+    "electric_motor_peak_power_w": 83000,
+    "drive": "fwd"
+  },
+  "energy": {
+    "battery_usable_wh": 43800,
+    "battery_gross_wh": 44000,
+    "consumption_wh_km": {
+      "wltp_combined": 168,
+      "real_world": 198
+    }
+  },
+  "dimensions": {
+    "own_weight_kg": 1554,
+    "max_permissible_mass_kg": 1985
+  },
+  "emissions": {
+    "co2_wltp_gpkm": 0
+  },
+  "registration": {
+    "first_registration_date": "2026-01-01"
+  },
+  "offers": [
+    {
+      "currency": "EUR",
+      "market": "AT",
+      "country": "AT",
+      "purchase_price_excl_vat_eur": 19400.0,
+      "list_price_minor": 2840000,
+      "price_date": "2026-01-01",
+      "vat_basis": "AT Richtpreis inkl. NoVA, 20% MwSt., Frachtkosten; netto 19.400 EUR laut Preistabelle (Versionscode 313.1SE.1.000)",
+      "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+      "license": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+      "uncertainty": "none"
+    }
+  ],
+  "price_tier": "verified",
+  "price": {
+    "price_tier": "verified",
+    "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+    "source_date": "2026-01-01",
+    "market": "AT",
+    "vat_basis": "AT Richtpreis inkl. NoVA, 20% MwSt., Frachtkosten; netto 19.400 EUR laut Preistabelle (Versionscode 313.1SE.1.000)"
+  },
+  "warranty": {
+    "vehicle_years": null,
+    "vehicle_km": null,
+    "battery_years": 8,
+    "battery_km": 160000,
+    "battery_soh_threshold_pct": 70
+  },
+  "extensions": {
+    "roadworthy": {
+      "composed_by": "scripts/roadworthy_compose_record.py (OPERATION ROADWORTHY)",
+      "composed_utc": "2026-12-06T23:30:00Z",
+      "evidence_artifact": "data/research/roadworthy/fiat.grande-panda.electro.la-prima_evidence_20261206.json",
+      "atlas_source_record": "data/research/motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-la-prima",
+      "acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+      "publication_ready": false,
+      "blocking_verifiable_status": [
+        "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+        "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+        "independent acceptance per mission Chore 8",
+        "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+      ]
+    }
+  },
+  "field_provenance": {
+    "variant_id": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "canonical variant_id enacted by the composed record"
+    },
+    "identity.make": {
+      "status": "verified",
+      "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+      "source_date": "2026-01-01",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.model": {
+      "status": "verified",
+      "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+      "source_date": "2026-01-01",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.variant_name": {
+      "status": "verified",
+      "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+      "source_date": "2026-01-01",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.powertrain": {
+      "status": "verified",
+      "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+      "source_date": "2026-01-01",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "enum transform documented in the evidence artifact"
+    },
+    "identity.vehicle_class": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "KFG M1; convention per pilot_set_v2 and eea-2887803"
+    },
+    "registration.first_registration_date": {
+      "status": "approximate",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "status": "approximate",
+      "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+      "source_date": "2026-01-01",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source â€” derived tier"
+    },
+    "dimensions.own_weight_kg": {
+      "status": "approximate",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "BEV tailpipe CO2 = 0; convention per eea-2887803"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "status": "approximate",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "single ADAC Ecotest vehicle; includes charging losses"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "status": "verified",
+      "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+      "source_date": "2026-01-01",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "offers.0.purchase_price_excl_vat_eur": {
+      "status": "verified",
+      "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+      "source_date": "2026-01-01",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "offers.0.list_price_minor": {
+      "status": "verified",
+      "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+      "source_date": "2026-01-01",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "provenance.confidence": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    }
+  },
+  "provenance": {
+    "confidence": "official",
+    "reviewed_by": null,
+    "sources": [
+      {
+        "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
+        "name": "manufacturer Austria (via committed atlas batch record) — AT price document for fiat-grande-panda-at-elektro-la-prima",
+        "url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+        "retrieved": "2026-01-01",
+        "licence": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+        "role": "primary_official",
+        "confidence": "official"
+      },
+      {
+        "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
+        "name": "ADAC e.V. — ADAC Autotest: Fiat Grande Panda Electric LA PRIMA 44 kWh (at6526)",
+        "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+        "retrieved": null,
+        "sha256": "c805c8e212b775490a6934f9b840a4d629cd91187f41db8e5455e5b59252fbeb",
+        "licence": "published club test; factual data quotation",
+        "role": "corroborating_measurement",
+        "confidence": "medium"
+      }
+    ]
+  }
+}

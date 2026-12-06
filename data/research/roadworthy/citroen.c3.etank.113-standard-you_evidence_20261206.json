@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "evidence_id": "ROADWORTHY-III-citroen.c3.etank.113-standard-you",
+  "operation": "OPERATION ROADWORTHY III batch (deterministic composer pipeline)",
+  "collected_utc": "2026-12-06T23:30:00Z",
+  "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01; AT price from committed atlas batch",
+  "subject": "citroen.c3.etank.113-standard-you",
+  "primary_sources": [
+    {
+      "source_id": "AT-PL",
+      "publisher": "manufacturer Austria (via committed atlas batch record)",
+      "title": "AT price document for citroen-c3-at-electromotor-113-standard-you",
+      "url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/08-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+      "retrieved_at": "2026-07-01",
+      "rights": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+      "downstream_record": "data/research/motor_atlas_mistral_b005_20261203.json record_id citroen-c3-at-electromotor-113-standard-you",
+      "note": "prices documented by the atlas extraction; the atlas batch blob sha256 is recorded in the trial spec"
+    },
+    {
+      "source_id": "ADAC-TEST",
+      "publisher": "ADAC e.V.",
+      "title": "ADAC Autotest: Citroen e-C3 YOU (AT6525)",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+      "sha256_of_pdf": "7c460a56038ede9f5529d31b6e0731e53d5c2274f5b7ce248693f9733abbe5a5",
+      "extraction_capture": "data/research/captures/roadworthy_adac_at6525_citroen_ec3_extract.txt",
+      "rights": "factual technical-data quotation from a published club test"
+    }
+  ],
+  "fields": {
+    "identity.powertrain": {
+      "value": "bev",
+      "source": "atlas batch record + ADAC electric drive",
+      "transform": "enum -> bev",
+      "evidence_status": "verified"
+    },
+    "identity.vehicle_class": {
+      "value": "M1",
+      "basis": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+      "evidence_status": "verified"
+    },
+    "registration.first_registration_date": {
+      "value": "SCENARIO",
+      "scenario_value": "2026-12-06",
+      "basis": "operation scenario: new vehicle",
+      "evidence_status": "scenario"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "value": 1910,
+      "source": "atlas GVW",
+      "evidence_status": "verified",
+      "limitation": "EXACT cross-check: ADAC test car 1.491+419 = 1.910 kg = AT-doc GVW 1.910 kg (same YOU configuration)"
+    },
+    "dimensions.own_weight_kg": {
+      "value": 1491,
+      "source": "ADAC Autotest: Citroen e-C3 YOU (AT6525) Leergewicht/Zuladung (test car)",
+      "evidence_status": "approximate",
+      "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "value": 53000,
+      "source": "AT price list Dauerleistung 53 kW (atlas) = ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (AT6525) â€” double-sourced",
+      "evidence_status": "verified",
+      "note": "peak separate per retraction #153 rule"
+    },
+    "performance.electric_motor_peak_power_w": {
+      "value": 83000,
+      "source": "ADAC 'Maximale Leistung' / atlas",
+      "evidence_status": "verified",
+      "note": "documentation only; not an adapter or engine input"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "value": 168,
+      "source": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 16,8 kWh' for the tested YOU (Motorvarianten columns 16,7/16,8; atlas WLTP empty)",
+      "evidence_status": "verified"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "value": 199,
+      "source": "ADAC Ecotest 19,9 kWh/100 km incl. charging losses (Reichweite 255 km)",
+      "evidence_status": "approximate",
+      "limitation": "single ADAC Ecotest vehicle; includes charging losses"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "value": 0,
+      "basis": "BEV tailpipe CO2 = 0; convention per eea-2887803",
+      "evidence_status": "verified"
+    },
+    "purchase_price_excl_vat_eur": {
+      "value": 21466.67,
+      "source": "AT-PL via citroen-c3-at-electromotor-113-standard-you (netto documented)",
+      "evidence_status": "verified",
+      "vat_basis": "AT Listenpreis inkl. NoVA und 20% USt; netto as separate documented column (21.466,67 EUR); Paarbildung arithmetisch verifiziert",
+      "price_date": "2026-07-01"
+    },
+    "list_price_minor": {
+      "value": 2576000,
+      "source": "AT-PL brutto via atlas",
+      "evidence_status": "verified"
+    },
+    "energy.battery_usable_wh": {
+      "value": 43800,
+      "source": "ADAC Batteriegröße nutzbar",
+      "evidence_status": "verified",
+      "limitation": "ADAC 'BatteriegrÃ¶ÃŸe gesamt/nutzbar 44 kWh/43,8 kWh' = atlas 43,8 â€” consistent"
+    },
+    "energy.battery_gross_wh": {
+      "value": 44000,
+      "source": "ADAC Batteriegröße gesamt",
+      "evidence_status": "verified",
+      "limitation": "ADAC 'BatteriegrÃ¶ÃŸe gesamt/nutzbar 44 kWh/43,8 kWh' = atlas 43,8 â€” consistent"
+    },
+    "warranty": {
+      "vehicle_years": null,
+      "vehicle_km": null,
+      "battery_years": 8,
+      "battery_km": 106000,
+      "battery_soh_threshold_pct": 70,
+      "source": "ADAC 'Garantie/garantierte KapazitÃ¤t 8 Jahre, 106.000 km/70% SoC' â€” battery warranty; vehicle warranty undocumented -> null",
+      "evidence_status": "verified",
+      "limitation": "battery warranty only where vehicle terms undocumented"
+    }
+  },
+  "open_items": [
+    "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight approximate)",
+    "AT pack VERIFIED gate (G-01..G-25; #280 unmerged) and DATA-RIGHTS clearance remain publication blockers"
+  ]
+}
