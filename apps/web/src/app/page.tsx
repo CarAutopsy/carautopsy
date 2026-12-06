@@ -1,11 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ENGINE_URL } from "../lib/engine";
 
 export const dynamic = "force-dynamic";
 
-const manufacturers = ["Renault", "Kia", "Tesla", "Volkswagen"];
+async function loadFeatured() {
+  try {
+    const res = await fetch(`${ENGINE_URL}/vehicles?limit=200`, { cache: "no-store" });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return (data.items || []).filter((v: { accepted: boolean }) => v.accepted).slice(0, 6);
+  } catch {
+    return [];
+  }
+}
 
-export default function HomePage() {
+export default async function HomePage() {
+  const featured = await loadFeatured();
   return (
     <main id="main-content" className="container page-stack">
       <section className="hero">
@@ -32,7 +43,7 @@ export default function HomePage() {
       <section className="card">
         <h2>Browse by manufacturer</h2>
         <div className="manufacturer-grid">
-          {manufacturers.map((make) => (
+          {["Renault", "Kia", "Tesla", "Volkswagen"].map((make) => (
             <Link key={make} className="manufacturer-card" href={`/catalogue?make=${encodeURIComponent(make)}`}>
               <span>{make}</span>
             </Link>
@@ -41,13 +52,23 @@ export default function HomePage() {
       </section>
 
       <section className="card">
-        <h2>Featured configurations</h2>
-        <div className="featured-grid">
-          <Link className="featured-card" href="/catalogue?powertrain=bev">Electric vehicles</Link>
-          <Link className="featured-card" href="/catalogue?body_style=hatchback">Hatchbacks</Link>
-          <Link className="featured-card" href="/catalogue?powertrain=ice_diesel">Diesel</Link>
-          <Link className="featured-card" href="/catalogue?powertrain=ice_petrol">Petrol</Link>
-        </div>
+        <h2>Featured vehicles</h2>
+        {featured.length === 0 ? (
+          <p className="muted">No calculation-ready vehicles available yet.</p>
+        ) : (
+          <div className="vehicle-card-grid">
+            {featured.map((v: { variant_id: string; make: string; model: string; variant_name: string; powertrain: string; body_style: string; price_tier: string }) => (
+              <Link key={v.variant_id} className="vehicle-card" href={`/vehicles/${encodeURIComponent(v.variant_id)}`}>
+                <div className="vehicle-card-photo" aria-hidden="true">Photo pending rights clearance</div>
+                <div className="vehicle-card-body">
+                  <h3>{v.make} {v.model}</h3>
+                  <p className="muted small">{v.variant_name}</p>
+                  <p className="muted small">{v.powertrain} · {v.body_style} · {v.price_tier}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       <div className="notice">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BarList } from "../../components/Ui";
 import { ENGINE_URL } from "../../lib/engine";
 
 export const dynamic = "force-dynamic";
@@ -81,6 +82,29 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
             </tbody>
           </table>
         </section>
+      )}
+      {chosen.length > 0 && chosen.some((item) => item.scenario?.tco) && (
+        <div className="two-column">
+          <section className="card">
+            <h2>Monthly cost</h2>
+            <BarList items={chosen.filter((item) => item.scenario?.tco).map((item) => {
+              const tco = item.scenario?.tco as Record<string, unknown>;
+              const identity = (item.vehicle?.record as { identity?: Record<string, unknown> } | undefined)?.identity || {};
+              return { label: `${identity.make || ""} ${identity.model || ""}`, value: Number(tco.monthly_eur), display: `${Number(tco.monthly_eur).toFixed(2)} EUR` };
+            })} />
+          </section>
+          <section className="card">
+            <h2>Cost per 100 km</h2>
+            <BarList items={chosen.filter((item) => item.scenario?.tco).map((item) => {
+              const tco = item.scenario?.tco as Record<string, unknown>;
+              const identity = (item.vehicle?.record as { identity?: Record<string, unknown> } | undefined)?.identity || {};
+              const total = Number(tco.total_5y_eur);
+              const km = Number((tco.inputs as { annual_km: number }).annual_km) * Number((tco.inputs as { years: number }).years);
+              const per100 = km > 0 ? total / (km / 100) : 0;
+              return { label: `${identity.make || ""} ${identity.model || ""}`, value: per100, display: `${per100.toFixed(2)} EUR` };
+            })} />
+          </section>
+        </div>
       )}
       <div className="actions">
         <Link className="button button-secondary" href="/catalogue">Back to catalogue</Link>

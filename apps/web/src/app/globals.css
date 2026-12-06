@@ -226,3 +226,9 @@ input:disabled, textarea:disabled { background: #f1f5f3; color: #7b8b86; }
 .manufacturer-grid, .featured-grid { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-top: 0.8rem; }
 .manufacturer-card, .featured-card { display: block; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); background: var(--white); }
 .manufacturer-card:hover, .featured-card:hover { border-color: var(--mint); }
+
+.vehicle-card-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 0.8rem; }
+.vehicle-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--ink); background: var(--white); }
+.vehicle-card-photo { height: 140px; display: flex; align-items: center; justify-content: center; background: #f2f4f5; color: var(--muted); font-size: 0.85rem; }
+.vehicle-card-body { padding: 0.8rem; }
+.vehicle-card-body h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }

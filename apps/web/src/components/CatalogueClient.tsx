@@ -120,6 +120,20 @@ export default function CatalogueClient() {
         </label>
       </section>
       {loading && <p className="muted">Loading variants...</p>}
+      {items.some((item) => item.accepted) && (
+        <section className="vehicle-card-grid">
+          {items.filter((item) => item.accepted).map((item) => (
+            <a key={item.variant_id} className="vehicle-card" href={`/vehicles/${encodeURIComponent(item.variant_id)}`}>
+              <div className="vehicle-card-photo" aria-hidden="true">Photo pending rights clearance</div>
+              <div className="vehicle-card-body">
+                <h3>{item.make} {item.model}</h3>
+                <p className="muted small">{item.variant_name}</p>
+                <p className="muted small">{item.powertrain} · {item.body_style} · {item.price_tier}</p>
+              </div>
+            </a>
+          ))}
+        </section>
+      )}
       <section className="table-wrap">
         <table className="data-table">
           <caption className="sr-only">Canonical vehicle variants</caption>
