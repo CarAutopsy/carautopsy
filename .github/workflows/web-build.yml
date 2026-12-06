@@ -21,6 +21,8 @@ permissions:
 jobs:
   build:
     runs-on: [self-hosted, linux]
+    env:
+      CARAUTOPSY_ENGINE_URL: http://127.0.0.1:8000
     defaults:
       run:
         working-directory: apps/web
@@ -31,9 +33,18 @@ jobs:
           node-version: "26"
       - name: Install frontend packages
         run: npm install --no-audit --no-fund
+      - name: Start engine service
+        working-directory: .
+        run: |
+          python3 apps/api/engine_service.py --host 127.0.0.1 --port 8000 >/tmp/engine_service.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health >/dev/null && break; sleep 1; done
       - name: Type-check
         run: npm run typecheck
       - name: Lint
         run: npm run lint
+      - name: Unit tests
+        run: npm test
       - name: Build
         run: npm run build
+      - name: Browser tests
+        run: npm run test:e2e
