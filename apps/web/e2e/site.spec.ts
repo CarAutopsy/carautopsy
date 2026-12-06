@@ -53,14 +53,16 @@ test("catalogue search shows canonical variants", async ({ page }) => {
   await expect(page.getByText("Tesla Model 3")).toBeVisible();
 });
 
-test("personal calculator reports unavailable variants honestly", async ({ page }) => {
+test("personal calculator can select a calculation-ready variant", async ({ page }) => {
   await page.goto("/calculator/personal");
-  await expect(page.getByText("No calculation-ready variants")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Calculate ownership cost" })).toBeVisible();
+  await expect(page.locator("select option").first()).not.toHaveText("");
 });
 
-test("business calculator reports unavailable variants honestly", async ({ page }) => {
+test("business calculator can select a calculation-ready variant", async ({ page }) => {
   await page.goto("/calculator/business");
-  await expect(page.getByText("No calculation-ready variants")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Calculate business cost" })).toBeVisible();
+  await expect(page.locator("select option").first()).not.toHaveText("");
 });
 
 test("reports page reports missing variant honestly", async ({ page }) => {

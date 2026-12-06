@@ -11,8 +11,11 @@ type Coverage = {
   country_pack_status: string;
 };
 
+const PAGE_SIZE = 24;
+
 export default function CatalogueClient() {
   const [items, setItems] = useState<EngineVehicle[]>([]);
+  const [allItems, setAllItems] = useState<EngineVehicle[]>([]);
   const [coverage, setCoverage] = useState<Coverage | null>(null);
   const [query, setQuery] = useState("");
   const [make, setMake] = useState("");
@@ -23,17 +26,28 @@ export default function CatalogueClient() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<string[]>([]);
+  const [page, setPage] = useState(0);
+  const [total, setTotal] = useState(0);
+
+  useEffect(() => {
+    fetch("/api/vehicles?limit=1000")
+      .then((r) => r.json())
+      .then((data) => setAllItems(data.items || []))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
+    const offset = page * PAGE_SIZE;
     Promise.all([
-      fetch(`/api/vehicles?q=${encodeURIComponent(query)}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&year=${encodeURIComponent(year)}&powertrain=${encodeURIComponent(powertrain)}&body_style=${encodeURIComponent(bodyStyle)}`).then((r) => r.json()),
+      fetch(`/api/vehicles?q=${encodeURIComponent(query)}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&year=${encodeURIComponent(year)}&powertrain=${encodeURIComponent(powertrain)}&body_style=${encodeURIComponent(bodyStyle)}&limit=${PAGE_SIZE}&offset=${offset}`).then((r) => r.json()),
       fetch("/api/coverage").then((r) => r.json()),
     ])
       .then(([vehicles, cov]) => {
         if (!active) return;
         setItems(vehicles.items || []);
+        setTotal(vehicles.total || 0);
         setCoverage(cov);
         setError(vehicles.error || cov.error || null);
       })
@@ -42,13 +56,15 @@ export default function CatalogueClient() {
     return () => {
       active = false;
     };
-  }, [query, make, model, year, powertrain, bodyStyle]);
+  }, [query, make, model, year, powertrain, bodyStyle, page]);
 
-  const makes = useMemo(() => Array.from(new Set(items.map((i) => i.make).filter(Boolean))) as string[], [items]);
+  const makes = useMemo(() => Array.from(new Set(allItems.map((i) => i.make).filter(Boolean))) as string[], [allItems]);
+  const bodyStyles = useMemo(() => Array.from(new Set(allItems.map((i) => i.body_style).filter(Boolean))) as string[], [allItems]);
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   function toggle(id: string) {
     setSelected((current) =>
-      current.includes(id) ? current.filter((value) => value !== id) : [...current, id].slice(0, 4),
+      current.includes(id) ? current.filter((value) => value !== id) : [...current, id].slice(0, 6),
     );
   }
 
@@ -59,7 +75,7 @@ export default function CatalogueClient() {
         <h1>Canonical variants from the CarAutopsy ledger.</h1>
         <p className="muted">
           {coverage
-            ? `${coverage.catalog_variant_count ?? coverage.ledger_count} catalog variants; ${coverage.accepted_count} calculation-ready; country pack ${coverage.country_pack_status}.`
+            ? `${coverage.catalog_variant_count ?? coverage.ledger_count} catalog variants; ${coverage.accepted_count} calculation-ready.`
             : "Loading coverage..."}
         </p>
       </header>
@@ -74,13 +90,13 @@ export default function CatalogueClient() {
             className="input"
             data-testid="catalogue-search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { setQuery(e.target.value); setPage(0); }}
             placeholder="Tesla, Model 3, Highland"
           />
         </label>
         <label>
           Make
-          <select className="input" value={make} onChange={(e) => setMake(e.target.value)}>
+          <select className="input" value={make} onChange={(e) => { setMake(e.target.value); setPage(0); }}>
             <option value="">All</option>
             {makes.map((value) => (
               <option key={value} value={value}>
@@ -91,15 +107,15 @@ export default function CatalogueClient() {
         </label>
         <label>
           Model
-          <input className="input" value={model} onChange={(e) => setModel(e.target.value)} />
+          <input className="input" value={model} onChange={(e) => { setModel(e.target.value); setPage(0); }} />
         </label>
         <label>
           Model year
-          <input className="input" value={year} onChange={(e) => setYear(e.target.value)} />
+          <input className="input" value={year} onChange={(e) => { setYear(e.target.value); setPage(0); }} />
         </label>
         <label>
           Powertrain
-          <select className="input" value={powertrain} onChange={(e) => setPowertrain(e.target.value)}>
+          <select className="input" value={powertrain} onChange={(e) => { setPowertrain(e.target.value); setPage(0); }}>
             <option value="">All</option>
             <option value="bev">BEV</option>
             <option value="ice_petrol">Petrol</option>
@@ -110,12 +126,13 @@ export default function CatalogueClient() {
         </label>
         <label>
           Body style
-          <select className="input" value={bodyStyle} onChange={(e) => setBodyStyle(e.target.value)}>
+          <select className="input" value={bodyStyle} onChange={(e) => { setBodyStyle(e.target.value); setPage(0); }}>
             <option value="">All</option>
-            <option value="hatchback">Hatchback</option>
-            <option value="sedan">Sedan</option>
-            <option value="suv">SUV</option>
-            <option value="mpv">MPV</option>
+            {bodyStyles.map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
           </select>
         </label>
       </section>
@@ -143,7 +160,7 @@ export default function CatalogueClient() {
               <th scope="col">Powertrain</th>
               <th scope="col">Years</th>
               <th scope="col">Price tier</th>
-              <th scope="col">Calculation</th>
+              <th scope="col">Status</th>
               <th scope="col">Compare</th>
             </tr>
           </thead>
@@ -157,12 +174,7 @@ export default function CatalogueClient() {
                 <td>{item.powertrain || "UNKNOWN"}</td>
                 <td>{item.model_year_from || "UNKNOWN"}{item.model_year_to ? `-${item.model_year_to}` : ""}</td>
                 <td>{item.price_tier || "UNKNOWN"}</td>
-                <td>
-                  {item.accepted ? "READY" : item.quarantined ? "QUARANTINED" : "MISSING FIELDS"}
-                  {!item.accepted && item.missing_mandatory_inputs.length > 0 && (
-                    <span className="vehicle-id">{item.missing_mandatory_inputs.join(", ")}</span>
-                  )}
-                </td>
+                <td>{item.accepted ? "Calculation-ready" : "Research only"}</td>
                 <td>
                   <button
                     type="button"
@@ -178,6 +190,11 @@ export default function CatalogueClient() {
           </tbody>
         </table>
       </section>
+      <div className="pagination">
+        <button type="button" className="button button-secondary" disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>Previous</button>
+        <span className="muted small">Page {page + 1} of {totalPages}</span>
+        <button type="button" className="button button-secondary" disabled={page + 1 >= totalPages} onClick={() => setPage((p) => p + 1)}>Next</button>
+      </div>
       {selected.length > 0 && (
         <div className="actions">
           <a className="button button-primary" href={`/compare?v=${selected.map(encodeURIComponent).join(",")}`}>

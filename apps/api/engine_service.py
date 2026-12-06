@@ -221,6 +221,7 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
             "validation_failures": adapted["validation_failures"],
             "quarantined": bool((record.get("extensions") or {}).get("quarantine")),
         })
+    out.sort(key=lambda item: (not item.get("accepted", False), str(item.get("variant_id") or "")))
     return out
 
 
@@ -664,8 +665,9 @@ class Handler(BaseHTTPRequestHandler):
                     qs.get("powertrain", [""])[0],
                     qs.get("body_style", [""])[0],
                 )
-                limit = int(qs.get("limit", ["50"])[0])
-                _json(self, 200, {"items": items[:limit], "total": len(items)})
+                limit = max(1, min(int(qs.get("limit", ["50"])[0]), 100))
+                offset = max(0, int(qs.get("offset", ["0"])[0]))
+                _json(self, 200, {"items": items[offset:offset + limit], "total": len(items), "offset": offset, "limit": limit})
             elif parsed.path.startswith("/vehicles/"):
                 variant_id = parsed.path[len("/vehicles/"):]
                 record = _variant_by_id(variant_id)
