@@ -7,6 +7,7 @@ nova:
   description: "M1 NoVA. Purchase base must explicitly exclude VAT and NoVA."
   effective_from: "2025-07-01"
   exemptions: [bev, fcev]
+  midyear_2025_prior_rules: {co2_deduction_gkm: 94, divisor: 5, min_percentage: 0, max_percentage: 80, rounding: commercial_half_up, malus_threshold_gkm: 155, malus_eur_per_gkm: 80, fixed_deduction_eur: 350}
   annual_rules:
     2025: {co2_deduction_gkm: 94, divisor: 5, min_percentage: 0, max_percentage: 80, rounding: commercial_half_up, malus_threshold_gkm: 155, malus_eur_per_gkm: 80, fixed_deduction_eur: 350}
     2026: {co2_deduction_gkm: 91, divisor: 5, min_percentage: 0, max_percentage: 80, rounding: commercial_half_up, malus_threshold_gkm: 155, malus_eur_per_gkm: 80, fixed_deduction_eur: 350}
@@ -51,6 +52,11 @@ motorbezogene_versicherungssteuer:
       ice: {power_deduction_kw: 56, co2_deduction_gpkm: 88, minimum_taxable_kw: 5, minimum_taxable_gpkm: 5, rate_eur: 0.72}
       phev: {power_deduction_kw: 56, co2_deduction_gpkm: 35, minimum_taxable_kw: 5, minimum_taxable_gpkm: 5, rate_eur: 0.72}
 sources:
+  - id: at-bmf-nova-2025-first-half
+    name: "BMF - NoVA passenger-car tariff for January to June 2025"
+    url: "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_von_1_juli_2021_bis_30_juni_2025.html"
+    retrieved: "2026-12-05"
+    licence: "Public / Statutory"
   - id: at-bmf-nova
     name: "BMF - NoVA tax rate, legal position from 1 July 2025"
     url: "https://www.bmf.gv.at/themen/steuern/kraftfahrzeuge/normverbrauchsabgabe-uebersicht/nova-steuersatz/rechtslage_ab_1_juli_2025.html"
