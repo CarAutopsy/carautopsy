@@ -68,7 +68,10 @@ def main() -> int:
     ap.add_argument("--out", required=True, type=Path)
     args = ap.parse_args()
 
-    args.body_style = args.body_style.strip().lower()`n    if args.body_style not in {"hatchback", "suv", "sedan", "combi", "cabriolet", "van", "pickup", "roadster"}:`n        raise SystemExit(f"body_style not in the documented enum: {args.body_style}")`n    ev = json.loads(args.evidence.read_text(encoding="utf-8"))
+    args.body_style = args.body_style.strip().lower()
+    if args.body_style not in {"hatchback", "suv", "sedan", "combi", "cabriolet", "van", "pickup", "roadster"}:
+        raise SystemExit(f"body_style not in the documented enum: {args.body_style}")
+    ev = json.loads(args.evidence.read_text(encoding="utf-8"))
     f = ev["fields"]
     price_status = status_of(f, "purchase_price_excl_vat_eur")
     my = args.model_year_from
