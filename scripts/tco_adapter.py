@@ -81,12 +81,29 @@ def _get(record: dict[str, Any], path: str) -> Any:
 
 def _set(target: dict[str, Any], path: str, value: Any) -> None:
     parts = path.split(".")
-    current = target
-    for part in parts[:-1]:
-        if part not in current or not isinstance(current[part], dict):
-            current[part] = {}
-        current = current[part]
-    current[parts[-1]] = value
+    current: Any = target
+    for index, part in enumerate(parts):
+        is_last = index == len(parts) - 1
+        if part.isdigit():
+            # numeric segment: container must be a list (engine contract,
+            # e.g. "offers.0.purchase_price_excl_vat_eur" -> offers: [ {...} ])
+            if not isinstance(current, list):
+                raise AdapterError("INVALID_INPUT")
+            while len(current) <= int(part):
+                current.append({})
+            if is_last:
+                current[int(part)] = value
+                return
+            current = current[int(part)]
+        else:
+            if is_last:
+                current[part] = value
+                return
+            nxt = parts[index + 1]
+            default: Any = [] if nxt.isdigit() else {}
+            if not isinstance(current.get(part), type(default)):
+                current[part] = default
+            current = current[part]
 
 
 def _valid_value(kind: str, value: Any) -> bool:

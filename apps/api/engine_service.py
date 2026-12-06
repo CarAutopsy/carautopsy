@@ -432,7 +432,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
         ]
     generated_at = payload.get("generated_at")
     if not isinstance(generated_at, str) or not generated_at.strip():
-        generated_at = datetime.now(timezone.utc).isoformat()
+        generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     gates = {
         "field_provenance_gate": "ABSENT",
         "country_pack_status": taxes.get("status"),
