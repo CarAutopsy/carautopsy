@@ -1,0 +1,259 @@
+{
+  "trial_id": "ROADWORTHY_R5_TECHNO150_20261206",
+  "trial_date": "2026-12-06",
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "spec_file": "data/trials/roadworthy_r5_techno150_20261206.json",
+  "spec_blob_sha256": "8a65744639f1b637203d3f02cb82b820c9b17e33bcea35610f96fdde782f781a",
+  "harness_git_sha": "44077b060491091bd52d497752654bec68659baa",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario: Austria, private ownership, new vehicle, five years, 15,000 km annually, cash acquisition. horizon_years_default=5 and annual_km_default=15000 in country-packs/AT/defaults.yaml match the mission scenario exactly, so the harness runs on engine defaults. Home electricity EUR 0.25/kWh is a mission scenario assumption with NO supported engine interface yet (pack default 0.35 UNSOURCED_DEFAULT governs); it is recorded as an open scenario-assumption gap and sensitivity note, never as engine output."
+  },
+  "sources": {
+    "b003": {
+      "file": "data/research/motor_atlas_mistral_b003_20261203.json",
+      "blob_sha256": "2934639e3cd50e424951426fb9fba8c893592c90f07f07b2b15ec910e45ebaee"
+    },
+    "rw_r5_evidence": {
+      "file": "data/research/roadworthy/renault5_e_tech_at_evidence_20261206.json",
+      "blob_sha256": "90cce800c0a6eb10975dbfdc4e6975dbee85457fad0deb1660f238742a65fd63"
+    }
+  },
+  "engines": {
+    "roadworthy": {
+      "engine_version": "0.5.0",
+      "tax_pack_version": "1.2.0-draft",
+      "tax_pack_status": "draft",
+      "defaults_version": "1.0.0",
+      "horizon_years_default": 5,
+      "annual_km_default": 15000,
+      "git_sha": "44077b060491091bd52d497752654bec68659baa",
+      "git_dirty": true,
+      "cars": {
+        "r5-at-techno-150-comfort-range-bev": {
+          "status": "RAN",
+          "lines": [
+            {
+              "line": "nova",
+              "eur": 0.0,
+              "engine_provenance": "STATUTORY",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "motor_tax",
+              "eur": 1168.2,
+              "engine_provenance": "STATUTORY",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "energy",
+              "eur": 4541.25,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "maintenance",
+              "eur": 750.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "insurance",
+              "eur": 4500.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "tyres",
+              "eur": 2000.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "inspection",
+              "eur": 94.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            }
+          ],
+          "total_eur": 13053.45,
+          "monthly_eur": 217.56,
+          "per_km_eur": 0.174,
+          "years": 5,
+          "annual_km": 15000,
+          "first_registration_date": "2026-12-06",
+          "first_registration_date_source": "scenario",
+          "inspection_due_dates": [
+            "2029-12-06"
+          ],
+          "contains_unsourced": true,
+          "labels": [
+            "TRIAL",
+            "RESEARCH_UNVERIFIED",
+            "NOT_FOR_PUBLICATION"
+          ]
+        }
+      }
+    }
+  },
+  "cars": [
+    {
+      "car_id": "r5-at-techno-150-comfort-range-bev",
+      "display_name": "Renault 5 E-Tech elektrisch 150 Comfort Range Techno",
+      "trim": "Techno 150 Comfort Range (AT, order code E3 A1 N 6, catalogue record renault.5.etech.52kwh-150)",
+      "trim_rationale": "Strongest AT BEV evidence in the corpus: official Renault Austria price list (Datenstand 2026-11-04, AT-R5-PL via MOTOR ATLAS B003 record r5-at-techno-electric-150 [10]) documents exact trim price with netto value and NoVA 0%, Dauerleistung 78 kW (30-min continuous, separate from 110 kW Spitzenleistung), GVW 1920 kg, WLTP 14.2 kWh/100 km; ADAC Autotest at6481 corroborates continuous power per Fahrzeugschein (78 kW), Leergewicht 1524 kg, real-world Ecotest 17.3 kWh/100 km, battery 55.2/52.0 kWh, warranty 8y/160,000 km/70%.",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[10].powertrain.fuel",
+          "source_value": "Elektrisch (BEV)",
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Elektrisch (BEV)": "bev"
+            }
+          },
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_r5_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "transform": null,
+          "excerpt": "KFG M1 passenger car; documented transform per pilot_set_v2 and accepted EEA record eea-2887803",
+          "value": "M1"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-06"
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[10].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 1920,
+          "transform": null,
+          "excerpt": "AT price list GVW; ADAC corroboration 1524 + 396 = 1920",
+          "value": 1920
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_r5_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 1524,
+          "transform": null,
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: use authoritative manufacturer evidence to close specific gaps for conditional scenarios; VERIFIED claims remain blocked",
+          "caveat": "AT price list documents Leergewicht as RANGE 1524-1544 kg incl. 75 kg driver; value = documented lower bound corroborated by ADAC Leergewicht 1524 kg (EU MRO incl. driver). KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only.",
+          "value": 1524
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[10].powertrain.electric_motor.continuous_power_30min_kW",
+          "source_value": 78,
+          "transform": {
+            "op": "scale",
+            "factor": 1000
+          },
+          "excerpt": "Dauerleistung 78 kW (106 PS) documented separately from Spitzenleistung 110 kW; ADAC: 'Dauerleistung nach Fahrzeugschein 78 kW'; retraction #153 (peak-as-continuous) honored",
+          "value": 78000
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[10].wltp.consumption_combined_kwh_100km",
+          "source_value": 14.2,
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          },
+          "excerpt": "Kombinierter Stromverbrauch 14,2 kWh/100 km (AT price list)",
+          "value": 142.0
+        },
+        {
+          "input": "energy.consumption_wh_km.real_world",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_r5_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 173,
+          "transform": null,
+          "caveat": "ADAC Ecotest measured 17.3 kWh/100 km incl. charging losses (single test vehicle); approximate",
+          "value": 173
+        },
+        {
+          "input": "offer.purchase_price_excl_vat_eur",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_r5_evidence",
+          "json_path": "fields.purchase_price_excl_vat_eur.value",
+          "source_value": 27241.67,
+          "transform": null,
+          "excerpt": "AT-R5-PL price_note: 'Netto 27.241,67 EUR, NoVA-Satz 0% laut Dokument, brutto 32.690,00 EUR' (order code E3 A1 N 6); UPE non-binding; Datenstand 2026-11-04",
+          "value": 27241.67
+        },
+        {
+          "input": "emissions.co2_wltp_gpkm",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_r5_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "transform": null,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km; accepted-record convention (eea-2887803); BMF NoVA BEV exemption",
+          "value": 0
+        }
+      ],
+      "missing_inputs": []
+    }
+  ],
+  "comparison": [],
+  "engine_change_notes": [],
+  "findings": []
+}
