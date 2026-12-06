@@ -289,11 +289,11 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                 "evidence_status": "NOT_APPLICABLE",
             },
             {
-                "name": "horizon_years",
+                "name": "horizon_months",
                 "kind": "quantity",
-                "value": years,
+                "value": years * 12,
                 "value_status": "present",
-                "unit": "years",
+                "unit": "months",
                 "required": True,
                 "origin": "user",
                 "provenance_class": "USER_ASSUMPTION",
@@ -337,6 +337,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
             horizon_km=horizon_km,
         )
         vehicle["series"] = {"monthly": [{"month": m, "cash_flow_cents": 0, "cumulative_cents": 0} for m in range(years * 12 + 1)]}
+        vehicle["totals"] = {"cash_flow_cents": 0, "economic_cost_cents": None}
         report["vehicles"] = [vehicle]
         if len(report["vehicles"]) > 1:
             pass
