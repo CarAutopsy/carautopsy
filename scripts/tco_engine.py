@@ -168,6 +168,17 @@ def _with_scenario_registration_date(v, scenario_registration_date):
     return {**v, "registration": registration}, None, iso_date
 
 
+def _power_watts(vehicle, powertrain):
+    perf = vehicle.get("performance") if isinstance(vehicle, dict) else None
+    if not isinstance(perf, dict):
+        return None
+    if perf.get("power_w") is not None:
+        return perf.get("power_w")
+    if powertrain == "bev":
+        return perf.get("electric_motor_continuous_power_w")
+    return perf.get("combustion_engine_power_w")
+
+
 def calculate_tco(
     v,
     t,
@@ -264,7 +275,7 @@ def calculate_tco(
         "first_registration_date_source": date_source,
         "scenario_registration_date": scenario_iso,
         "fuel_type": fuel_type,
-        "power_kw": round((calc_v.get("performance", {}).get("power_w") or 0) / 1000, 1),
+        "power_kw": round((_power_watts(calc_v, pt) or 0) / 1000, 1),
         "co2_gkm": calc_v.get("emissions", {}).get("co2_wltp_gpkm"),
         "list_price_eur": round(list_price_minor / 100, 2) if list_price_minor is not None else None,
         "nova_eur": n, "motor_tax_monthly_eur": monthly_tax,
