@@ -177,14 +177,14 @@ def _build_and_write(ev, f, price_status, my, args):
         "identity.variant_name": ("verified", pl, None),
         "identity.powertrain": ("verified", pl, limit_of(f, "identity.powertrain") or "enum transform documented in the evidence artifact"),
         "identity.vehicle_class": ("verified", None, limit_of(f, "identity.vehicle_class")),
-        "registration.first_registration_date": ("approximate", None, "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"),
-        "dimensions.max_permissible_mass_kg": (status_of(f, "dimensions.max_permissible_mass_kg"), pl, limit_of(f, "dimensions.max_permissible_mass_kg")),
+        "registration.first_registration_date": ("approximate", None, "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"),
+        "dimensions.max_permissible_mass_kg": (status_of(f, "dimensions.max_permissible_mass_kg"), _gvw_url(f, pl, mu), limit_of(f, "dimensions.max_permissible_mass_kg")),
         "dimensions.own_weight_kg": (status_of(f, "dimensions.own_weight_kg"), mu, limit_of(f, "dimensions.own_weight_kg")),
         "performance.electric_motor_continuous_power_w": (status_of(f, "performance.electric_motor_continuous_power_w"), mu, limit_of(f, "performance.electric_motor_continuous_power_w")),
         "performance.drive": (status_of(f, "performance.drive"), mu, limit_of(f, "performance.drive")),
         "emissions.co2_wltp_gpkm": ("verified", None, limit_of(f, "emissions.co2_wltp_gpkm")),
         "energy.consumption_wh_km.real_world": (status_of(f, "energy.consumption_wh_km.real_world"), mu, limit_of(f, "energy.consumption_wh_km.real_world")),
-        "energy.consumption_wh_km.wltp_combined": (status_of(f, "energy.consumption_wh_km.wltp_combined"), pl, limit_of(f, "energy.consumption_wh_km.wltp_combined")),
+        "energy.consumption_wh_km.wltp_combined": (status_of(f, "energy.consumption_wh_km.wltp_combined"), _wltp_url(f, pl, mu), limit_of(f, "energy.consumption_wh_km.wltp_combined")),
         "offers.0.purchase_price_excl_vat_eur": (price_status, pl, limit_of(f, "purchase_price_excl_vat_eur")),
         "offers.0.list_price_minor": ("verified", pl, None),
         "provenance.confidence": ("verified", None, None),
@@ -203,7 +203,7 @@ def _build_and_write(ev, f, price_status, my, args):
     s1 = ev["primary_sources"][0]
     src1 = {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
-        "name": f"{s1['publisher']} — {s1['title']}",
+        "name": f"{s1['publisher']} â€” {s1['title']}",
         "url": pl,
         "retrieved": s1.get("retrieved_at") or s1.get("retrieved_utc"),
         "licence": args.price_license,
@@ -217,7 +217,7 @@ def _build_and_write(ev, f, price_status, my, args):
         s2 = ev["primary_sources"][1]
         src2 = {
             "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
-            "name": f"{s2['publisher']} — {s2['title']}",
+            "name": f"{s2['publisher']} â€” {s2['title']}",
             "url": s2.get("url", ""),
             "retrieved": s2.get("retrieved_utc"),
             "sha256": s2.get("sha256_of_pdf"),
