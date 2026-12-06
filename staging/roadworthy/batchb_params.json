@@ -1,0 +1,295 @@
+{
+    "batch":  "ROADWORTHY-III-BATCH-B",
+    "vehicles":  [
+                     {
+                         "variant_id":  "renault.megane.etech.220-long-range-techno",
+                         "identity":  {
+                                          "make":  "Renault",
+                                          "make_slug":  "renault",
+                                          "model":  "Megane",
+                                          "model_slug":  "megane",
+                                          "generation":  "I",
+                                          "generation_slug":  "etech-electric-i",
+                                          "variant_name":  "Techno 220",
+                                          "variant_slug":  "techno-220",
+                                          "trim":  "Techno",
+                                          "model_year_from":  2026,
+                                          "body_style":  "hatchback"
+                                      },
+                         "atlas":  {
+                                       "record_id":  "megane-at-techno-electric-220",
+                                       "file":  "data/research/motor_atlas_mistral_b003_20261203.json"
+                                   },
+                         "price":  {
+                                       "excl_vat":  32075.00,
+                                       "list_minor":  3849000,
+                                       "vat_basis":  "AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto documented by the source",
+                                       "date":  "2026-11-02",
+                                       "source_url":  "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+                                       "license":  "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+                                       "netto_documented":  true
+                                   },
+                         "adac":  {
+                                      "pdf_url":  "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6222-renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno/renault-megane-e-tech-electric-ev60-220hp-optimum-charge-techno.pdf",
+                                      "sha256":  "d6431cd3d8309c135234f2999ce8a83af47e3ccc2ca257f08bd578b5954e145f",
+                                      "capture":  "data/research/captures/roadworthy_adac_at6222_renault_megane_extract.txt",
+                                      "title":  "ADAC Autotest: Renault Megane E-Tech Electric EV60 220hp Techno (at6222)"
+                                  },
+                         "fields":  {
+                                        "own_weight_kg":  1783,
+                                        "max_permissible_mass_kg":  2265,
+                                        "max_mass_source":  "atlas",
+                                        "max_mass_limitation":  "CONFLICT_PRESERVED: ADAC test car 1.783+375=2.158 kg vs AT-doc GVW 2.265 kg (~107 kg, measurement basis/generation); AT-market manufacturer document primary",
+                                        "continuous_w":  55000,
+                                        "continuous_note":  "AT price list Dauerleistung 55 kW (b003) = ADAC \u0027Dauerleistung nach Fahrzeugschein 55 kW\u0027 (at6222) â€” double-sourced",
+                                        "peak_w":  160000,
+                                        "wltp_wh_km":  157,
+                                        "wltp_source":  "atlas b003 wltp 15,7 kWh/100 km (AT document)",
+                                        "real_world_wh_km":  192,
+                                        "real_world_source":  "ADAC Ecotest 19,2 kWh/100 km incl. charging losses (Reichweite 367 km)",
+                                        "battery_usable_wh":  60000,
+                                        "battery_gross_wh":  62700,
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃ¶ÃŸe gesamt/nutzbar 62,7 kWh/60 kWh\u0027; atlas battery_kWh=67 deviates from ADAC gross â€” conflict preserved (atlas field not an adapter input); usable 60 kWh consistent",
+                                        "warranty_vehicle_years":  null,
+                                        "warranty_vehicle_km":  null,
+                                        "warranty_battery_years":  8,
+                                        "warranty_battery_km":  160000,
+                                        "warranty_battery_soh":  70,
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃ¤t 8 Jahre, 160.000 km, 70%\u0027 â€” battery warranty; vehicle warranty undocumented -\u003e null"
+                                    },
+                         "txt_key":  "megane"
+                     },
+                     {
+                         "variant_id":  "renault.r4.etech.150-techno",
+                         "identity":  {
+                                          "make":  "Renault",
+                                          "make_slug":  "renault",
+                                          "model":  "R4",
+                                          "model_slug":  "r4",
+                                          "generation":  "I",
+                                          "generation_slug":  "etech-electric-i",
+                                          "variant_name":  "Techno 150",
+                                          "variant_slug":  "techno-150",
+                                          "trim":  "Techno",
+                                          "model_year_from":  2026,
+                                          "body_style":  "suv"
+                                      },
+                         "atlas":  {
+                                       "record_id":  "r4-at-techno-electric-150",
+                                       "file":  "data/research/motor_atlas_mistral_b003_20261203.json"
+                                   },
+                         "price":  {
+                                       "excl_vat":  28991.67,
+                                       "list_minor":  3479000,
+                                       "vat_basis":  "AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto documented by the source",
+                                       "date":  "2026-10-16",
+                                       "source_url":  "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+                                       "license":  "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+                                       "netto_documented":  true
+                                   },
+                         "adac":  {
+                                      "pdf_url":  "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+                                      "sha256":  "ef01f552e1135654ff1770093e0ca51f4f72feb5956bd882305b946b3e16aeb8",
+                                      "capture":  "data/research/captures/roadworthy_adac_at6541_renault_r4_extract.txt",
+                                      "title":  "ADAC Autotest: Renault R4 E-Tech Electric 150 Comfort Range 52 kWh Iconic (at6541)"
+                                  },
+                         "fields":  {
+                                        "own_weight_kg":  1537,
+                                        "max_permissible_mass_kg":  1980,
+                                        "max_mass_source":  "atlas",
+                                        "max_mass_limitation":  "EXACT cross-check: ADAC test car 1.537+443 = 1.980 kg = AT-doc GVW 1.980 kg (same powertrain configuration; ADAC test trim is the German-market Iconic â€” equipment equivalent)",
+                                        "continuous_w":  78000,
+                                        "continuous_note":  "AT price list Dauerleistung 78 kW (b003) = ADAC \u0027Dauerleistung nach Fahrzeugschein 78 kW\u0027 (at6541) â€” double-sourced",
+                                        "peak_w":  110000,
+                                        "wltp_wh_km":  151,
+                                        "wltp_source":  "atlas b003 wltp 15,1 = ADAC Motorvarianten 52-kWh column 15,1 (consistent)",
+                                        "real_world_wh_km":  170,
+                                        "real_world_source":  "ADAC Ecotest 17,0 kWh/100 km incl. charging losses (Reichweite 349 km)",
+                                        "battery_usable_wh":  52000,
+                                        "battery_gross_wh":  55200,
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃ¶ÃŸe gesamt/nutzbar 55,2 kWh/52 kWh\u0027 = atlas battery 52 (usable) â€” consistent",
+                                        "warranty_vehicle_years":  null,
+                                        "warranty_vehicle_km":  null,
+                                        "warranty_battery_years":  8,
+                                        "warranty_battery_km":  160000,
+                                        "warranty_battery_soh":  70,
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃ¤t 8 Jahre, 160.00 km, 70 %\u0027 â€” battery warranty; vehicle warranty undocumented -\u003e null"
+                                    },
+                         "txt_key":  "r4"
+                     },
+                     {
+                         "variant_id":  "citroen.c3.etank.113-standard-you",
+                         "identity":  {
+                                          "make":  "Citroen",
+                                          "make_slug":  "citroen",
+                                          "model":  "C3",
+                                          "model_slug":  "c3",
+                                          "generation":  "III",
+                                          "generation_slug":  "iii",
+                                          "variant_name":  "YOU Elektro 113 Standard Range",
+                                          "variant_slug":  "electromotor-113-standard-you",
+                                          "trim":  "YOU",
+                                          "model_year_from":  2026,
+                                          "body_style":  "hatchback"
+                                      },
+                         "atlas":  {
+                                       "record_id":  "citroen-c3-at-electromotor-113-standard-you",
+                                       "file":  "data/research/motor_atlas_mistral_b005_20261203.json"
+                                   },
+                         "price":  {
+                                       "excl_vat":  21466.67,
+                                       "list_minor":  2576000,
+                                       "vat_basis":  "AT Listenpreis inkl. NoVA und 20% USt; netto as separate documented column (21.466,67 EUR); Paarbildung arithmetisch verifiziert",
+                                       "date":  "2026-07-01",
+                                       "source_url":  "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/08-26/E-C3_und_C3_Produktblatt_2026_07.pdf",
+                                       "license":  "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+                                       "netto_documented":  true
+                                   },
+                         "adac":  {
+                                      "pdf_url":  "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+                                      "sha256":  "7c460a56038ede9f5529d31b6e0731e53d5c2274f5b7ce248693f9733abbe5a5",
+                                      "capture":  "data/research/captures/roadworthy_adac_at6525_citroen_ec3_extract.txt",
+                                      "title":  "ADAC Autotest: Citroen e-C3 YOU (AT6525)"
+                                  },
+                         "fields":  {
+                                        "own_weight_kg":  1491,
+                                        "max_permissible_mass_kg":  1910,
+                                        "max_mass_source":  "atlas",
+                                        "max_mass_limitation":  "EXACT cross-check: ADAC test car 1.491+419 = 1.910 kg = AT-doc GVW 1.910 kg (same YOU configuration)",
+                                        "continuous_w":  53000,
+                                        "continuous_note":  "AT price list Dauerleistung 53 kW (atlas) = ADAC \u0027Dauerleistung nach Fahrzeugschein 53 kW\u0027 (AT6525) â€” double-sourced",
+                                        "peak_w":  83000,
+                                        "wltp_wh_km":  168,
+                                        "wltp_source":  "ADAC main sheet \u0027Verbrauch pro 100 km (WLTP) 16,8 kWh\u0027 for the tested YOU (Motorvarianten columns 16,7/16,8; atlas WLTP empty)",
+                                        "real_world_wh_km":  199,
+                                        "real_world_source":  "ADAC Ecotest 19,9 kWh/100 km incl. charging losses (Reichweite 255 km)",
+                                        "battery_usable_wh":  43800,
+                                        "battery_gross_wh":  44000,
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃ¶ÃŸe gesamt/nutzbar 44 kWh/43,8 kWh\u0027 = atlas 43,8 â€” consistent",
+                                        "warranty_vehicle_years":  null,
+                                        "warranty_vehicle_km":  null,
+                                        "warranty_battery_years":  8,
+                                        "warranty_battery_km":  106000,
+                                        "warranty_battery_soh":  70,
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃ¤t 8 Jahre, 106.000 km/70% SoC\u0027 â€” battery warranty; vehicle warranty undocumented -\u003e null"
+                                    },
+                         "txt_key":  "ec3"
+                     },
+                     {
+                         "variant_id":  "fiat.grande-panda.electro.la-prima",
+                         "identity":  {
+                                          "make":  "Fiat",
+                                          "make_slug":  "fiat",
+                                          "model":  "Grande Panda",
+                                          "model_slug":  "grande-panda",
+                                          "generation":  "I",
+                                          "generation_slug":  "i",
+                                          "variant_name":  "LA PRIMA Elektro",
+                                          "variant_slug":  "elektro-la-prima",
+                                          "trim":  "LA PRIMA",
+                                          "model_year_from":  2026,
+                                          "body_style":  "hatchback"
+                                      },
+                         "atlas":  {
+                                       "record_id":  "fiat-grande-panda-at-elektro-la-prima",
+                                       "file":  "data/research/motor_atlas_mistral_b007_20261204.json"
+                                   },
+                         "price":  {
+                                       "excl_vat":  19400.0,
+                                       "list_minor":  2840000,
+                                       "vat_basis":  "AT Richtpreis inkl. NoVA, 20% MwSt., Frachtkosten; netto 19.400 EUR laut Preistabelle (Versionscode 313.1SE.1.000)",
+                                       "date":  "2026-01-01",
+                                       "source_url":  "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+                                       "license":  "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+                                       "netto_documented":  true
+                                   },
+                         "adac":  {
+                                      "pdf_url":  "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+                                      "sha256":  "c805c8e212b775490a6934f9b840a4d629cd91187f41db8e5455e5b59252fbeb",
+                                      "capture":  "data/research/captures/roadworthy_adac_at6526_fiat_grande_panda_extract.txt",
+                                      "title":  "ADAC Autotest: Fiat Grande Panda Electric LA PRIMA 44 kWh (at6526)"
+                                  },
+                         "fields":  {
+                                        "own_weight_kg":  1554,
+                                        "max_permissible_mass_kg":  1985,
+                                        "max_mass_source":  "derived",
+                                        "max_mass_limitation":  "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source â€” derived tier",
+                                        "continuous_w":  53000,
+                                        "continuous_note":  "ADAC \u0027Dauerleistung nach Fahrzeugschein 53 kW\u0027 (at6526) â€” the T2 atlas gap filled from the registration-document lane",
+                                        "peak_w":  83000,
+                                        "wltp_wh_km":  168,
+                                        "wltp_source":  "ADAC Motorvarianten \u0027lt. Hersteller (WLTP) 16,8 kWh\u0027 (both columns); atlas WLTP empty",
+                                        "real_world_wh_km":  198,
+                                        "real_world_source":  "ADAC Ecotest 19,8 kWh/100 km incl. charging losses (Reichweite 253 km)",
+                                        "battery_usable_wh":  43800,
+                                        "battery_gross_wh":  44000,
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃ¶ÃŸe gesamt/nutzbar 44 kWh/43,8 kWh\u0027; atlas battery 44 â€” consistent",
+                                        "warranty_vehicle_years":  null,
+                                        "warranty_vehicle_km":  null,
+                                        "warranty_battery_years":  8,
+                                        "warranty_battery_km":  160000,
+                                        "warranty_battery_soh":  70,
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃ¤t 8 Jahre, 160.000 km/70%\u0027 â€” battery warranty; vehicle warranty undocumented -\u003e null"
+                                    },
+                         "txt_key":  "gpanda"
+                     },
+                     {
+                         "variant_id":  "peugeot.208.etank.156-gt-exclusive",
+                         "identity":  {
+                                          "make":  "Peugeot",
+                                          "make_slug":  "peugeot",
+                                          "model":  "208",
+                                          "model_slug":  "208",
+                                          "generation":  "II",
+                                          "generation_slug":  "p21",
+                                          "variant_name":  "GT EXCLUSIVE Elektro 156",
+                                          "variant_slug":  "electromotor-156-gt-exclusive",
+                                          "trim":  "GT EXCLUSIVE",
+                                          "model_year_from":  2026,
+                                          "body_style":  "hatchback"
+                                      },
+                         "atlas":  {
+                                       "record_id":  "peugeot-208-at-electromotor-156-gt-exclusive",
+                                       "file":  "data/research/motor_atlas_mistral_b004_20261203.json"
+                                   },
+                         "price":  {
+                                       "excl_vat":  32600.0,
+                                       "list_minor":  3912000,
+                                       "vat_basis":  "AT UPE brutto inkl. 20% MwSt und NoVA; zugehoeriger Nettopreis 32.600 EUR documented; netto x 1,2 = brutto arithmetisch geprueft (NoVA 0%)",
+                                       "date":  "2026-12-01",
+                                       "source_url":  "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+                                       "license":  "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+                                       "netto_documented":  true
+                                   },
+                         "adac":  {
+                                      "pdf_url":  "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6392-peugeot-e-208-156-gt/peugeot-e-208-156-gt.pdf",
+                                      "sha256":  "c49b10dc287ff4aae469e5629ce1beea4e531f306ed48b2c5dcf8c810f988308",
+                                      "capture":  "data/research/captures/roadworthy_adac_at6392_peugeot_e208_extract.txt",
+                                      "title":  "ADAC Autotest: Peugeot e-208 156 GT (at6392)"
+                                  },
+                         "fields":  {
+                                        "own_weight_kg":  1530,
+                                        "max_permissible_mass_kg":  1910,
+                                        "max_mass_source":  "derived",
+                                        "max_mass_limitation":  "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source â€” derived tier",
+                                        "continuous_w":  62000,
+                                        "continuous_note":  "ADAC \u0027Dauerleistung nach Fahrzeugschein 62 kW\u0027 (at6392) for the 115 kW (156 PS) configuration â€” the T2 atlas gap filled from the registration-document lane",
+                                        "peak_w":  115000,
+                                        "wltp_wh_km":  161,
+                                        "wltp_source":  "ADAC Motorvarianten \u0027lt. Hersteller (WLTP)\u0027 16,1 kWh/100 km assigned to the 156 PS column (column-order reading; atlas WLTP empty â€” divergence risk documented)",
+                                        "real_world_wh_km":  160,
+                                        "real_world_source":  "ADAC Ecotest 16,0 kWh/100 km incl. charging losses (Reichweite 362 km)",
+                                        "battery_usable_wh":  51000,
+                                        "battery_gross_wh":  54000,
+                                        "battery_limitation":  "ADAC \u0027BatteriegrÃ¶ÃŸe gesamt/nutzbar 54 kWh/51 kWh\u0027; atlas battery 51 â€” consistent",
+                                        "warranty_vehicle_years":  null,
+                                        "warranty_vehicle_km":  null,
+                                        "warranty_battery_years":  8,
+                                        "warranty_battery_km":  160000,
+                                        "warranty_battery_soh":  70,
+                                        "warranty_source":  "ADAC \u0027Garantie/garantierte KapazitÃ¤t 8 Jahre, 160.000 km, 70%\u0027 â€” battery warranty; vehicle warranty undocumented -\u003e null"
+                                    },
+                         "txt_key":  "e208"
+                     }
+                 ]
+}
