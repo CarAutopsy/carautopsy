@@ -67,7 +67,7 @@ Executed locally (Node only; no Python):
 |---|---|
 | `npm run build` | pass |
 | `npm run typecheck` | pass |
-| `npm run lint` | 0 errors, 5 style warnings |
+| `npm run lint` | 0 errors, 0 warnings (8 informational style suggestions) |
 | `npm run test` | 29 passed |
 | `npm run test:e2e` | 12 passed (desktop + mobile) |
 

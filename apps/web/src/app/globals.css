@@ -65,8 +65,8 @@ p { margin: 0 0 1em; }
 .footer-brand strong { color: var(--white); }
 .footer-brand p { margin: 0.2rem 0 0; font-size: 0.9rem; }
 .footer-links { display: grid; gap: 0.4rem; font-size: 0.9rem; }
-.footer-links a { color: #dce9e5; text-decoration: none; }
-.footer-links a:hover { color: var(--mint); }
+.site-footer .footer-links a { color: #dce9e5; text-decoration: none; }
+.site-footer .footer-links a:hover { color: var(--mint); }
 .footer-legal { font-size: 0.82rem; color: #a9bbb5; }
 .footer-legal p { margin: 0 0 0.4rem; }
 
@@ -97,7 +97,7 @@ p { margin: 0 0 1em; }
 .notice { border-radius: 10px; padding: 0.85rem 1rem; font-size: 0.9rem; border: 1px solid #cfe3dc; background: var(--mint-soft); color: #245447; }
 .notice p:last-child { margin-bottom: 0; }
 .notice-warning { border-color: #e8d49a; background: #fff8e6; color: var(--warning); }
-.notice a { color: inherit; }
+.notice a:any-link { color: inherit; }
 
 .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .metric-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; box-shadow: var(--shadow); }
@@ -202,7 +202,7 @@ input:disabled, textarea:disabled { background: #f1f5f3; color: #7b8b86; }
 @media print {
   :root { color-scheme: light; }
   body { background: #fff; color: #000; font-size: 10.5pt; }
-  .site-header, .site-footer, .no-print, .notice-warning { display: none !important; }
+  body .site-header, body .site-footer, body .no-print { display: none; }
   .container { width: 100%; }
   main.container { padding: 0; max-width: none; }
   .report { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
@@ -213,7 +213,7 @@ input:disabled, textarea:disabled { background: #f1f5f3; color: #7b8b86; }
   .report-section { break-inside: avoid; margin: 10mm 0; }
   .data-table { font-size: 8.5pt; min-width: 0; }
   .data-table th, .data-table td { border-bottom: 1px solid #999; padding: 3mm 2mm; }
-  .data-table thead th { background: #eee !important; color: #000; }
+  body .data-table thead th { background: #eee; color: #000; }
   .metric-grid { grid-template-columns: repeat(3, 1fr); gap: 4mm; }
   .metric-card { border: 1px solid #999; box-shadow: none; padding: 3mm; }
   .metric-value { font-size: 14pt; }
