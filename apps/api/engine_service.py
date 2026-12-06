@@ -335,17 +335,9 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             if not adapted["accepted"]:
                 raise ValueError("vehicle is not calculation-ready")
             tco_result = calculate_tco(adapted["tco_input"], taxes, defaults, inspections, allow_draft=True, country=str(payload.get("country") or COUNTRY_DEFAULT).upper())
-            operating_values = [
-                tco_result.get("energy_5y_eur"),
-                tco_result.get("maintenance_5y_eur"),
-                tco_result.get("insurance_5y_eur"),
-                tco_result.get("tyres_5y_eur"),
-                tco_result.get("inspection_5y_eur"),
-            ]
-            if any(value is None for value in operating_values):
+            if tco_result.get("total_5y_eur") is None:
                 raise ValueError("required operating costs are missing")
-            operating = sum(float(value) for value in operating_values)
-            computed_operating_cents = int(round(operating * 100))
+            computed_operating_cents = int(round(float(tco_result["total_5y_eur"]) * 100))
         except Exception as exc:
             raise ValueError(f"could not calculate operating costs: {exc}") from exc
     if computed_operating_cents is not None:
