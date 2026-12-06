@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "operation": "SOVEREIGN P0 reconciliation (deterministic scan)",
+  "corpora": {
+    "MOTOR_ATLAS": {
+      "location": "data/research/motor_atlas_mistral_b001..b015_20261203/04.json (+A11 mappings, review corrections)",
+      "observations": 542,
+      "at_bev": 61,
+      "at_bev_priced": 38,
+      "acceptance": "UNVERIFIED by design; A11 shape-check only; RESEARCH_ONLY rights",
+      "restrictions": "OEM price lists forbid catalog activation; approximates are ANALYTICAL_CANDIDATE_UNVERIFIED, statutory_use_permitted=false",
+      "engine_utilization": "adapter gate via tco_adapter; the 15 accepted records draw identity/price/mass/WLTP/continuous from b003/b004/b005/b007/b013/b014 rows"
+    },
+    "FIRST100": {
+      "location": "data/research/first100/first100_family_ledger_20261205_v3.json",
+      "observations": 152,
+      "acceptance": "fail-closed: 0 verified, 0 TCO-ready per ledger v3",
+      "restrictions": "RESEARCH_ONLY; retraction #153 peak-vs-continuous discipline applies",
+      "engine_utilization": "none direct; family-level only (no per-config fields)"
+    },
+    "NEXUS_TRANSFERS": {
+      "location": "data/research/intake/NEXUS_INTAKE_REGISTER_20261205.json (+closeout); payload bytes in fg-agent/nexus (datasets/, processed/)",
+      "observations": 3,
+      "acceptance": "digest-transferred; payload bytes not committed in the engine repo",
+      "restrictions": "authorized transfers only; digest provenance",
+      "engine_utilization": "none direct"
+    },
+    "ACCEPTED_CATALOGUE": {
+      "location": "catalog/variants/*.json",
+      "observations": 134,
+      "accepted": 15,
+      "acceptance": "CONDITIONAL_SCENARIO (SENTINEL HOLD: publication blocked)",
+      "restrictions": "NOT_FOR_PUBLICATION; KDV 1k guard; AT pack VERIFIED gate G-01..G-25; DATA-RIGHTS clearance",
+      "engine_utilization": "bridge :8001 /coverage=15; scenario/finance/report consumed by trials + PRESSROOM"
+    },
+    "COUNTRY_PACK_AT": {
+      "location": "country-packs/AT/{taxes,defaults,incentives,inspections,sources}.yaml",
+      "observations": 6,
+      "acceptance": "taxes 1.2.0-draft; defaults carry documented UNSOURCED_DEFAULT lines",
+      "restrictions": "BEV VERIFIED gate open; tariff/maintenance/insurance/tyres are UNSOURCED_DEFAULT (0.35 EUR/kWh etc.)",
+      "engine_utilization": "motor tax + operating-cost defaults consumed by every trial receipt"
+    },
+    "AUDIT_RECEIPTS": {
+      "location": "docs/roadworthy/qwen/*.md + docs/roadworthy/sentinel/* (field matrix, 125-entry register)",
+      "observations": 6,
+      "acceptance": "batch-B 3/5 CONFIRMED + 2 CORRECTED (lifted); batch-C receipts re-derived; SENTINEL first-run artifacts preserved; HOLD stands",
+      "restrictions": "advisory; Qwen is reviewer, not authorizer",
+      "engine_utilization": "audit-driven fixes applied; matrix pending extractor cleanup"
+    },
+    "TRIALS": {
+      "location": "docs/trials/ROADWORTHY_*.md",
+      "observations": 15,
+      "acceptance": "TRIAL/RESEARCH_UNVERIFIED/NOT_FOR_PUBLICATION",
+      "restrictions": "labels bind",
+      "engine_utilization": "engine receipts per variant"
+    }
+  },
+  "accepted_variant_ids": [
+    "alfa-romeo.junior.elettrica",
+    "audi.q4-etron.40-advanced",
+    "bmw.ix1.xdrive30",
+    "citroen.c3.etank.113-standard-you",
+    "fiat.grande-panda.electro.la-prima",
+    "jeep.avenger.elettrica.longitude",
+    "kia.ev3.standard-range-air",
+    "peugeot.2008.etank.156-style",
+    "peugeot.208.etank.156-gt-exclusive",
+    "renault.5.etech.52kwh-150",
+    "renault.megane.etech.220-long-range-techno",
+    "renault.r4.etech.150-techno",
+    "renault.scenic.etech.220-long-range-iconic",
+    "tesla.model-y.hinterradantrieb.rwd",
+    "volkswagen.id3.neo.79-style"
+  ],
+  "consumable_without_additional_research": {
+    "at_tax_formula": "bev_m1 progressive power/weight tiers (taxes.yaml) — consumed by all receipts",
+    "at_prices_netto": "documented netto rows for the 15 accepted variants (b003/b004/b005/b007/b013/b014) — consumed",
+    "adac_datasheets": "14 sha256-verified captures covering the 15 accepted configurations — consumed",
+    "audit_recomputations": "SENTINEL motor-tax/TCO re-derivation machinery — consumed",
+    "first100_ledgers": "family-level triage only — NOT consumable per-config without re-fielding (research required)",
+    "nexus_payloads": "digests only — NOT consumable as primary evidence"
+  },
+  "unused_accepted_data": [
+    "atlas b003 Tier-1 siblings (R5/R4/Megane/Scenic trims) with documented netto+Dauerleistung — expansion suspended",
+    "atlas b013/b014 priced rows beyond the accepted set (Q6, i5, i7, e-tron GT) — priced, continuous-power evidence absent",
+    "EEA catalogue records (120) — 0 adapter-accepted; Eigengewicht guard",
+    "8 OeAMTC SOURCE_BENCHMARK rows (cent-exact ignition receipt) — pack calibration lane, not vehicle records"
+  ],
+  "data_gaps": [
+    {
+      "data_gap_id": "DG-alfa-romeo.junior.elettrica",
+      "variant_id": "alfa-romeo.junior.elettrica",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-audi.q4-etron.40-advanced",
+      "variant_id": "audi.q4-etron.40-advanced",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-bmw.ix1.xdrive30",
+      "variant_id": "bmw.ix1.xdrive30",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-citroen.c3.etank.113-standard-you",
+      "variant_id": "citroen.c3.etank.113-standard-you",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-fiat.grande-panda.electro.la-prima",
+      "variant_id": "fiat.grande-panda.electro.la-prima",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-jeep.avenger.elettrica.longitude",
+      "variant_id": "jeep.avenger.elettrica.longitude",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-kia.ev3.standard-range-air",
+      "variant_id": "kia.ev3.standard-range-air",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-peugeot.2008.etank.156-style",
+      "variant_id": "peugeot.2008.etank.156-style",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-peugeot.208.etank.156-gt-exclusive",
+      "variant_id": "peugeot.208.etank.156-gt-exclusive",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-renault.5.etech.52kwh-150",
+      "variant_id": "renault.5.etech.52kwh-150",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-renault.megane.etech.220-long-range-techno",
+      "variant_id": "renault.megane.etech.220-long-range-techno",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-renault.r4.etech.150-techno",
+      "variant_id": "renault.r4.etech.150-techno",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-renault.scenic.etech.220-long-range-iconic",
+      "variant_id": "renault.scenic.etech.220-long-range-iconic",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-tesla.model-y.hinterradantrieb.rwd",
+      "variant_id": "tesla.model-y.hinterradantrieb.rwd",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-volkswagen.id3.neo.79-style",
+      "variant_id": "volkswagen.id3.neo.79-style",
+      "gap": "KDV 1967 Par.1k Eigengewicht equivalence (own_weight approximate)",
+      "assigned_to": "research personnel (separate)",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-scenic-battery",
+      "variant_id": "renault.scenic.etech.220-long-range-iconic",
+      "gap": "usable battery capacity unresolved (datasheet gross 87,0/-; record 89,000 usable)",
+      "assigned_to": "research personnel",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-g01-g25",
+      "variant_id": "*",
+      "gap": "AT pack VERIFIED gate G-01..G-25 (#280 unmerged)",
+      "assigned_to": "research personnel",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-finance-audit",
+      "variant_id": "*",
+      "gap": "finance-correctness recomputation (loan/lease math) missing from SENTINEL",
+      "assigned_to": "audit personnel",
+      "status": "OPEN"
+    },
+    {
+      "data_gap_id": "DG-timestamps",
+      "variant_id": "*",
+      "gap": "split retrieved_at vs generated_utc across evidence artifacts",
+      "assigned_to": "engineering",
+      "status": "OPEN"
+    }
+  ]
+}
