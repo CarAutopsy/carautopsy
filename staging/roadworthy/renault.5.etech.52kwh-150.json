@@ -97,6 +97,41 @@
     "vat_basis": "AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto 27.241,67 EUR dokumentiert"
   },
   "field_provenance": {
+    "variant_id": {
+      "status": "verified",
+      "confidence": "official",
+      "limitation": "canonical catalogue variant_id (existing record id retained; aliases document the atlas source record)"
+    },
+    "identity.make": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.model": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.variant_name": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "trim Techno, E-Tech elektrisch 150 Comfort Range per price table row order code E3 A1 N 6"
+    },
+    "offers.0.list_price_minor": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT",
+      "vat_basis": "brutto inkl. 20% MwSt, NoVA 0%"
+    },
     "identity.powertrain": {
       "status": "verified",
       "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
