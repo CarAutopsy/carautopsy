@@ -14,12 +14,24 @@ export default function ReportsClient({ params }: Props) {
 
   useEffect(() => {
     const ids = (params.v || "").split(",").map((v) => v.trim()).filter(Boolean);
+    const years = Number(params.years || 5);
+    const annualKm = Number(params.annualKm || 15000);
+    const resaleValue = Number(params.resaleValue || 15000);
     const body: Record<string, unknown> = {
       variant_id: ids[0] || null,
-      annual_km: Number(params.annualKm || 15000),
-      years: Number(params.years || 5),
+      annual_km: annualKm,
+      years: years,
       audience: params.mode === "business" ? "business" : "personal",
-      generated_at: "2026-12-06T00:00:00Z",
+      electricity_tariff: Number(params.electricityTariff || 0.35),
+      finance: {
+        type: "cash",
+        variant_id: ids[0] || null,
+        acquisition_basis: "gross",
+        annual_km: annualKm,
+        years: years,
+        resale_cents: Math.round(resaleValue * 100),
+        horizon_months: years * 12,
+      },
     };
     if (!ids[0] && !params.purchase) {
       setError("No variant selected. Choose variants from the catalogue.");

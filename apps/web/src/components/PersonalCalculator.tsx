@@ -4,13 +4,25 @@ import { useEffect, useState } from "react";
 
 type Vehicle = { variant_id: string; make: string | null; model: string | null; variant_name: string | null; accepted: boolean };
 
+function money(value: number) {
+  return new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR" }).format(value);
+}
+
 export default function PersonalCalculator() {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [variantId, setVariantId] = useState("");
   const [annualKm, setAnnualKm] = useState("15000");
   const [years, setYears] = useState("5");
+  const [electricityTariff, setElectricityTariff] = useState("0.35");
   const [ownershipStart, setOwnershipStart] = useState("");
-  const [result, setResult] = useState<Record<string, unknown> | null>(null);
+  const [resaleValue, setResaleValue] = useState("15000");
+  const [financeType, setFinanceType] = useState("cash");
+  const [downPayment, setDownPayment] = useState("5000");
+  const [rateBp, setRateBp] = useState("499");
+  const [termMonths, setTermMonths] = useState("60");
+  const [acquisitionBasis, setAcquisitionBasis] = useState("gross");
+  const [operatingTco, setOperatingTco] = useState<number | null>(null);
+  const [financeResult, setFinanceResult] = useState<Record<string, unknown> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -29,9 +41,10 @@ export default function PersonalCalculator() {
     event.preventDefault();
     setLoading(true);
     setError(null);
-    setResult(null);
+    setOperatingTco(null);
+    setFinanceResult(null);
     try {
-      const res = await fetch("/api/scenario", {
+      const scenarioRes = await fetch("/api/scenario", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -39,11 +52,38 @@ export default function PersonalCalculator() {
           annual_km: Number(annualKm),
           years: Number(years),
           ownership_start: ownershipStart || null,
+          electricity_tariff: Number(electricityTariff),
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "scenario failed");
-      setResult(data);
+      const scenarioData = await scenarioRes.json();
+      if (!scenarioRes.ok) throw new Error(scenarioData.error || "scenario failed");
+      const tco = scenarioData.tco as Record<string, unknown>;
+      const total = Number(tco.total_5y_eur);
+      setOperatingTco(total);
+
+      const financeBody: Record<string, unknown> = {
+        type: financeType,
+        variant_id: variantId,
+        acquisition_basis: acquisitionBasis,
+        annual_km: Number(annualKm),
+        years: Number(years),
+        resale_cents: Math.round(Number(resaleValue) * 100),
+        horizon_months: Number(years) * 12,
+        operating_cents: Math.round(total * 100),
+      };
+      if (financeType === "loan") {
+        financeBody.down_payment_cents = Math.round(Number(downPayment) * 100);
+        financeBody.nominal_rate_bp = Math.round(Number(rateBp));
+        financeBody.term_months = Number(termMonths);
+      }
+      const financeRes = await fetch("/api/finance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(financeBody),
+      });
+      const financeData = await financeRes.json();
+      if (!financeRes.ok) throw new Error(financeData.error || "finance failed");
+      setFinanceResult(financeData);
     } catch (e) {
       setError(String(e));
     } finally {
@@ -51,14 +91,18 @@ export default function PersonalCalculator() {
     }
   }
 
-  const tco = result?.tco as Record<string, unknown> | undefined;
+  const finance = financeResult?.finance as Record<string, unknown> | undefined;
+  const totals = finance?.totals as Record<string, number> | undefined;
+  const economicCost = totals?.economic_cost_cents ? totals.economic_cost_cents / 100 : null;
+  const monthlyEquivalent = economicCost === null ? null : economicCost / (Number(years) * 12);
+  const costPerKm = economicCost === null ? null : economicCost / (Number(annualKm) * Number(years));
 
   return (
     <main id="main-content" className="container page-stack">
       <header className="page-heading">
         <p className="eyebrow">Personal calculator</p>
-        <h1>Engine-backed ownership cost.</h1>
-        <p className="muted">Select a calculation-ready variant and run the CarAutopsy TCO engine.</p>
+        <h1>Authoritative ownership cost.</h1>
+        <p className="muted">Operating TCO comes from the engine; acquisition-inclusive economic cost uses the finance module.</p>
       </header>
       <form className="card form-grid" onSubmit={submit} data-testid="personal-calculator">
         <label>
@@ -80,6 +124,44 @@ export default function PersonalCalculator() {
           <input className="input" name="years" value={years} onChange={(e) => setYears(e.target.value)} />
         </label>
         <label>
+          Electricity tariff (EUR/kWh)
+          <input className="input" name="electricityTariff" value={electricityTariff} onChange={(e) => setElectricityTariff(e.target.value)} />
+        </label>
+        <label>
+          Resale value (EUR)
+          <input className="input" name="resaleValue" value={resaleValue} onChange={(e) => setResaleValue(e.target.value)} />
+        </label>
+        <label>
+          Acquisition basis
+          <select className="input" value={acquisitionBasis} onChange={(e) => setAcquisitionBasis(e.target.value)}>
+            <option value="gross">Gross (private)</option>
+            <option value="net">Net (business VAT eligible)</option>
+          </select>
+        </label>
+        <label>
+          Financing
+          <select className="input" value={financeType} onChange={(e) => setFinanceType(e.target.value)}>
+            <option value="cash">Cash</option>
+            <option value="loan">Loan</option>
+          </select>
+        </label>
+        {financeType === "loan" && (
+          <>
+            <label>
+              Down payment (EUR)
+              <input className="input" value={downPayment} onChange={(e) => setDownPayment(e.target.value)} />
+            </label>
+            <label>
+              Nominal rate (basis points)
+              <input className="input" value={rateBp} onChange={(e) => setRateBp(e.target.value)} />
+            </label>
+            <label>
+              Term (months)
+              <input className="input" value={termMonths} onChange={(e) => setTermMonths(e.target.value)} />
+            </label>
+          </>
+        )}
+        <label>
           Ownership start (ISO date, optional)
           <input className="input" name="ownershipStart" value={ownershipStart} onChange={(e) => setOwnershipStart(e.target.value)} />
         </label>
@@ -90,29 +172,41 @@ export default function PersonalCalculator() {
         </div>
       </form>
       {error && <div className="notice warning">{error}</div>}
-      {tco && (
+      {operatingTco !== null && (
         <section className="card">
-          <h2>Net ownership cost</h2>
+          <h2>Operating TCO (engine)</h2>
           <div className="metric-grid">
             <div className="metric-card">
-              <p className="metric-label">Total</p>
-              <p className="metric-value">{String(tco.total_5y_eur)} EUR</p>
+              <p className="metric-label">Operating TCO</p>
+              <p className="metric-value">{money(operatingTco)}</p>
             </div>
             <div className="metric-card">
-              <p className="metric-label">Monthly</p>
-              <p className="metric-value">{String(tco.monthly_eur)} EUR</p>
+              <p className="metric-label">Monthly operating</p>
+              <p className="metric-value">{money(operatingTco / (Number(years) * 12))}</p>
+            </div>
+          </div>
+        </section>
+      )}
+      {economicCost !== null && (
+        <section className="card">
+          <h2>Complete economic ownership cost (finance engine)</h2>
+          <div className="metric-grid">
+            <div className="metric-card">
+              <p className="metric-label">Economic cost</p>
+              <p className="metric-value">{money(economicCost)}</p>
             </div>
             <div className="metric-card">
-              <p className="metric-label">Per 100 km</p>
-              <p className="metric-value">{tco.total_5y_eur && tco.inputs ? String((Number(tco.total_5y_eur) / (Number((tco.inputs as { annual_km: number }).annual_km) * Number((tco.inputs as { years: number }).years) / 100)).toFixed(2)) : "UNKNOWN"} EUR</p>
+              <p className="metric-label">Monthly equivalent</p>
+              <p className="metric-value">{money(monthlyEquivalent as number)}</p>
+            </div>
+            <div className="metric-card">
+              <p className="metric-label">Cost per km</p>
+              <p className="metric-value">{money(costPerKm as number)}</p>
             </div>
           </div>
           <p className="muted small">
-            Engine version {String(result?.engine_version)}. Country pack {String(result?.country_pack_status)}.
+            Acquisition-inclusive economic ownership cost. Residual value and financing assumptions are explicit user inputs.
           </p>
-          <div className="actions">
-            <a className="button button-primary" href={`/reports?v=${encodeURIComponent(variantId)}`}>Open printable report</a>
-          </div>
         </section>
       )}
       {vehicles.length === 0 && <div className="notice">No calculation-ready variants are available in the current ledger.</div>}
