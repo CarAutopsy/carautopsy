@@ -4,3 +4,8 @@ out/
 test-results/
 playwright-report/
 screenshots/.last-run.json
+
+# The root .gitignore excludes generated reports/ directories, but the
+# server-rendered HTML/A4 report route is application source and must ship.
+!src/app/reports/
+!src/app/reports/page.tsx
