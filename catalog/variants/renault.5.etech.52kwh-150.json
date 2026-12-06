@@ -38,6 +38,7 @@
     "range_m": {
       "wltp": 430000
     },
+    "range_note": "AT-R5-PL documents 430 km WLTP for this trim; arithmetic tension: 52000 Wh usable / 142 Wh/km = 366 km battery-to-wheel (WLTP wall-box consumption includes charging losses; Qwen-Max Chore 8 audit pt1 flagged the ~17% gap and ~410 km published figures). Range is NOT adapter-mandatory; must not reach publication unresolved.",
     "ac_max_w": 11000,
     "dc_peak_w": 100000
   },
@@ -84,7 +85,8 @@
       "blocking_verifiable_status": [
         "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
         "AT pack VERIFIED gate (G-01..G-25 gap register; #280 field-provenance gate unmerged)",
-        "independent acceptance per mission Chore 8"
+        "independent acceptance per mission Chore 8",
+        "DATA-RIGHTS clearance: AT-R5-PL license terms state RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only and does not waive the license ban (Qwen-Max Chore 8 audit pt2, finding Q5)"
       ]
     }
   },
@@ -196,7 +198,7 @@
       "source_date": "2026-11-04",
       "confidence": "official",
       "market": "AT",
-      "limitation": "14.2 kWh/100 km combined (AT price list)"
+      "limitation": "14.2 kWh/100 km combined, trim-qualified: AT price list row for order code E3 A1 N 6 (Techno 150 Comfort Range) per b003 record r5-at-techno-electric-150; Qwen-Max Chore 8 audit pt2 Caveat B addressed (not a range/base-trim figure)"
     },
     "offers.0.purchase_price_excl_vat_eur": {
       "status": "verified",

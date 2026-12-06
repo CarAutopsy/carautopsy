@@ -56,7 +56,7 @@
 | Renault 5 E-Tech | 4 AT (B003 official AT price list 04.11.2026: netto+NoVA 0%+Dauerleistung 78 kW+GVW 1920) | researched, 4 src | issues 136/152/154 (digest) | stub | **STRONGEST — pilot vehicle** |
 | BYD Dolphin | 0 | unattempted, 3 src | #195 notes | none | weak |
 
-Substitutions per mission rule: **Hyundai Inster → VW Golf** (ledger rank 1, 14 AT atlas records, owner-approved-approximate candidate); **BYD Dolphin → VW ID.7** (4 AT atlas records) — final confirmation pending Qwen-Max cross-reference package.
+Substitutions per mission rule (initial): Hyundai Inster → VW Golf; BYD Dolphin → VW ID.7 — REVISED after Qwen-Max cross-check (see §8): Golf rejected because it is ICE (would import the open #135/#138 net-price ruling into a BEV pilot); final substitution for Inster is **Renault Scenic** (4 AT atlas records, same official Renault AT source batch B003 as the pilot: documented 30-min continuous power 55 kW, GVW 2340–2345 kg, WLTP 17.3–17.6 kWh/100 km, exact brutto + documented netto prices).
 
 ## 5. Composition sources for mandatory fields (BEV)
 
@@ -80,3 +80,10 @@ Research → catalogue conversion is **not** blocked by missing research but by 
 - Live capability proof: `qwen -m qwen4-max -p "Reply with exactly: OK"` → `OK`.
 - `chore1_crossref_prompt.txt` agentic dispatches (3×) died silently mid-run (~2–3 min in, no stderr; usage records show sessions with tool calls then no completion record). Long unattended agentic runs are unreliable in this CLI environment — documented as an operational finding.
 - Adjusted engagement pattern (mission-compliant): dispatcher extracts evidence (PowerShell/VM), Qwen-Max receives **bounded tool-free analysis/verification packages**; per-package receipts recorded in §7 addenda.
+
+## 8. Qwen-Max package receipts (Chores 2 + 8) — verbatim outputs archived at `fg-agent/roadworthy-qwen-*.txt`
+
+- **Selection cross-check (tool-free):** substitutions CONFIRMED with the ICE caveat that drove the Golf→Scenic revision; ten-family readiness ranking delivered (1 Renault 5 → 10 VW ID.4 with per-family blocking fields).
+- **Chore 8 audit pt1 (technical values):** all seven checks CONFIRMED (unit conversions exact; no peak-as-continuous; 52/55.2 kWh pairing plausible; 32,690/1.2 = 27,241.67 VAT arithmetic; 1,924→payload 396 kg consistent; BEV CO₂=0; adapter ACCEPT with approximate triple). One FLAG adopted: **WLTP range tension** (430 km vs 52,000/142 = 366 km battery-to-wheel; ~410 km published) → recorded as `range_note` limitation in the record; publication-blocked until resolved.
+- **Chore 8 audit pt2 (governance):** owner-directive use of RESEARCH_ONLY data judged acceptable for a draft-PR proposal, but the **data-rights gate was missing from blockers → ADDED** to `blocking_verifiable_status` (finding Q5). Caveat A (PDF-vs-atlas provenance chain) answered: the committed b003 atlas record is the documented transcription of AT-R5-PL with retrieval metadata. Caveat B (WLTP trim-qualification) → limitation text added.
+- **Engine-run receipts (Qwen-Max consumption):** each bounded package completed in ~30–90 s; long agentic crawls remain unreliable (documented above).
