@@ -336,7 +336,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
             mode=mode,
             horizon_km=horizon_km,
         )
-        vehicle["series"] = {}
+        vehicle["series"] = {"monthly": []}
         report["vehicles"] = [vehicle]
         if len(report["vehicles"]) > 1:
             pass
