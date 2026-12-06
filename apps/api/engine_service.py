@@ -533,7 +533,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if parsed.path == "/health":
                 taxes, _, _ = country_config(COUNTRY_DEFAULT)
-                _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "country_pack_status": taxes.get("status")})
+                _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "engine_commit": ENGINE_COMMIT, "country_pack_status": taxes.get("status")})
             elif parsed.path == "/coverage":
                 _json(self, 200, _coverage())
             elif parsed.path == "/vehicles":
