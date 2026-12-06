@@ -365,7 +365,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
         ]
     generated_at = payload.get("generated_at")
     if not isinstance(generated_at, str) or not generated_at.strip():
-        generated_at = datetime.now(timezone.utc).isoformat()
+        generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     gates = {
         "field_provenance_gate": "ABSENT",
         "country_pack_status": taxes.get("status"),
@@ -413,7 +413,9 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                 total_cents = int(round(float(tco_result.get("total_5y_eur") or 0) * 100))
             except (TypeError, ValueError):
                 total_cents = None
-            vehicle["series"] = None
+            # series is OPTIONAL (PRESSROOM-E): omit it instead of writing null,
+            # which failed schemas/report-result.schema.json (series must be an object)
+            vehicle.pop("series", None)
             vehicle["totals"] = {"cash_flow_cents": None, "economic_cost_cents": total_cents}
             report["vehicles"] = [vehicle]
     report = finalize(report)
