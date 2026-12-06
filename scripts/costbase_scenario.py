@@ -29,7 +29,7 @@ SCENARIO_FILE = ROOT / "country-packs" / "AT" / "operating-cost-scenario.yaml"
 
 def _scenario_values(name: str) -> dict[str, Any]:
     package = yaml.safe_load(SCENARIO_FILE.read_text(encoding="utf-8"))
-    scenarios = package.get("scenarios", {})
+    scenarios = (package.get("engine_inputs") or {}).get("scenarios", {})
     if name not in scenarios:
         raise ValueError(f"unknown scenario: {name}")
     return scenarios[name]
