@@ -144,7 +144,7 @@ def main() -> int:
     report = {"operation": "SOVEREIGN II executable database reconciliation", "corpora": {}, "observations": [], "classification": {}, "utilization": {}, "resolver_demo": {}}
     atlas_files = [f for f in sorted(glob.glob(str(ROOT / "data/research/motor_atlas_mistral_b0*.json")))
                    if not any(x in f for x in ("mapping", "review_corrections", "collision"))]
-    recs = [r for f in atlas_files for r in json.loads(Path(f).read_text(encoding="utf-8"))]
+    recs = [r for f in atlas_files for r in json.loads(Path(f).read_text(encoding="utf-8")) if isinstance(r, dict)]
     seen, dupes = set(), 0
     for r in recs:
         i = r.get("identity") or {}
