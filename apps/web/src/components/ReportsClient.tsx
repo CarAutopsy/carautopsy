@@ -18,14 +18,13 @@ export default function ReportsClient({ params }: Props) {
     const annualKm = Number(params.annualKm || 15000);
     const resaleValue = Number(params.resaleValue || 15000);
     const body: Record<string, unknown> = {
-      variant_id: ids[0] || null,
+      variant_ids: ids,
       annual_km: annualKm,
       years: years,
       audience: params.mode === "business" ? "business" : "personal",
       electricity_tariff: Number(params.electricityTariff || 0.35),
       finance: {
         type: "cash",
-        variant_id: ids[0] || null,
         acquisition_basis: "gross",
         annual_km: annualKm,
         years: years,
