@@ -20,6 +20,29 @@ def sha(p: Path):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def _dig_any(node, path):
+    """SOV-004 shared read-only path resolver: dict keys + numeric list indices.
+    Returns (found, value); distinguishes missing path from a present null."""
+    cur = node
+    for part in path.split("."):
+        if isinstance(cur, list):
+            try:
+                cur = cur[int(part)]
+            except (ValueError, IndexError):
+                return False, None
+        elif isinstance(cur, dict):
+            if part not in cur:
+                return False, None
+            cur = cur[part]
+        else:
+            return False, None
+    return True, cur
+
+
+def _dig(node, path):
+    return _dig_any(node, path)[1]
+
+
 def unit_of(field: str) -> str:
     if field.endswith("_eur") or "eur_" in field:
         return "EUR"
@@ -88,8 +111,13 @@ def resolve_input(field: str, rec: dict, pack: dict) -> dict:
     explicit user assumption | DATA_GAP. Unapproved defaults never enter."""
     if field.startswith("offers.0."):
         k = "purchase_price_excl_vat_eur" if "excl" in field else "list_price_minor"
-        return {"field": field, "value": rec.get("offers", [{}])[0].get(k), "source_class": "ACCEPTED_OBSERVATION",
-                "locator": f"catalog/variants/{rec['variant_id']}.json#{field}"}
+        found, v = _dig_any(rec, "offers.0." + k)
+        if not found:
+            return {"field": field, "value": None, "source_class": "DATA_GAP",
+                    "locator": f"catalog/variants/{rec['variant_id']}.json#offers.0.{k}",
+                    "note": "missing path (SOV-004)"}
+        return {"field": field, "value": v, "source_class": "ACCEPTED_OBSERVATION",
+                "locator": f"catalog/variants/{rec['variant_id']}.json#offers.0.{k}"}
     if field == "registration.first_registration_date":
         return {"field": field, "value": rec.get("registration", {}).get("first_registration_date"),
                 "source_class": "USER_ASSUMPTION", "locator": "SCENARIO-labeled trial input (SENTINEL F05)"}

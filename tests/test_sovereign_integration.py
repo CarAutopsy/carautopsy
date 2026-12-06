@@ -83,6 +83,16 @@ def test_no_network_imports():
         assert banned not in src, f"network access prohibited: {banned}"
 
 
+def test_sov004_tesla_offer_fixture():
+    from sovereign_db_reconcile import _dig_any
+    found, v = _dig_any(_rec("tesla.model-y.hinterradantrieb.rwd"), "offers.0.list_price_minor")
+    assert found is True and v == 3999000, (found, v)
+    missing = _dig_any(_rec("tesla.model-y.hinterradantrieb.rwd"), "offers.9.list_price_minor")
+    assert missing == (False, None), "invalid index must be structured missing"
+    nullprobe = _dig_any({"a": {"b": None}}, "a.b")
+    assert nullprobe == (True, None), "present null must be distinguished from missing"
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
