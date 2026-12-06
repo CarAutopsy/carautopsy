@@ -218,6 +218,15 @@ def _coverage() -> dict[str, Any]:
 def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
     annual_km = payload.get("annual_km")
     if annual_km is not None:
+        if isinstance(annual_km, float) and not annual_km.is_integer():
+            raise ValueError("annual_km must be a whole number")
+        if isinstance(annual_km, str):
+            try:
+                parsed = float(annual_km)
+            except ValueError as exc:
+                raise ValueError("annual_km must be a whole number") from exc
+            if not parsed.is_integer():
+                raise ValueError("annual_km must be a whole number")
         try:
             value = int(annual_km)
         except (TypeError, ValueError) as exc:
@@ -226,6 +235,15 @@ def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
             raise ValueError(f"annual_km must be between {MIN_ANNUAL_KM} and {MAX_ANNUAL_KM}")
     years = payload.get("years")
     if years is not None:
+        if isinstance(years, float) and not years.is_integer():
+            raise ValueError("years must be a whole number")
+        if isinstance(years, str):
+            try:
+                parsed = float(years)
+            except ValueError as exc:
+                raise ValueError("years must be a whole number") from exc
+            if not parsed.is_integer():
+                raise ValueError("years must be a whole number")
         try:
             value = int(years)
         except (TypeError, ValueError) as exc:
