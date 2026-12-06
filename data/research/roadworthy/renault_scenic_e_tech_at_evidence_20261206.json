@@ -48,13 +48,13 @@
       "value": 2340,
       "source": "AT-SCENIC-PL via b003 mass_measurements.gross_vehicle_weight_kg = 2340 (Long Range trims)",
       "evidence_status": "verified",
-      "limitation": "CONFLICT_PRESERVED: ADAC-AT6440 test car 1.927 + 514 = 2.441 kg exceeds AT-doc GVW by ~100 kg (measurement-basis/generation difference); AT-market manufacturer document primary; conflict preserved per cross-source-reconciliation-design.md"
+      "limitation": "CONFLICT_PRESERVED per cross-source-reconciliation-design.md: ADAC-AT6440 test car Leergewicht 1.927 + Zuladung 514 = 2.441 kg exceeds the AT-doc GVW 2.340 kg by ~101 kg. Implied payload inconsistency: 2.340 - 1.927 = 413 kg vs ADAC Zuladung 514 kg — downstream consumers must NOT pair the AT GVW with the ADAC own_weight as one consistent set. Direction anomaly (older MY24 test car sums heavier than the newer generation's AT GVW) suggests a measurement-basis/generation difference — that is a hypothesis, not an explanation of record. AT-market manufacturer document used as primary."
     },
     "dimensions.own_weight_kg": {
       "value": 1927,
       "source": "ADAC-AT6440 'Leergewicht/Zuladung 1.927/514 kg' (test car = 220 Long Range Iconic — exact configuration match)",
       "evidence_status": "approximate",
-      "limitation": "AT-SCENIC-PL documents Leergewicht only as range; ADAC single value for the exact configuration. KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only."
+      "limitation": "AT-SCENIC-PL documents Leergewicht only as range; ADAC single value for the exact configuration. KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: the formula is statutory, but this input is approximate — every motor-tax amount derived here is a scenario value (STATUTORY refers to the formula, not the evidentiary status of the amount)."
     },
     "performance.electric_motor_continuous_power_w": {
       "value": 55000,
@@ -109,13 +109,14 @@
       "limitation": "ADAC-AT6440 tested the MY24 generation (87,0 kWh usable / 90,0 kWh gross); gross capacity for the 89 kWh generation undocumented -> null"
     },
     "warranty": {
-      "vehicle_years": 8,
-      "vehicle_km": 160000,
+      "vehicle_years": null,
+      "vehicle_km": null,
       "battery_years": 8,
       "battery_km": 160000,
       "battery_soh_threshold_pct": 70,
       "source": "ADAC-AT6440 'Garantie / garantierte Kapazität 8 Jahre, 160.000 km, 70 %'",
-      "evidence_status": "verified"
+      "evidence_status": "verified",
+      "limitation": "This is the BATTERY warranty (garantierte Kapazität = 70% SoH term); the Renault VEHICLE warranty duration is not documented by the collected sources — vehicle_years left null, never inferred. Qwen-Max batch-2 audit finding applied."
     }
   },
   "open_items": [

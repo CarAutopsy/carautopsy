@@ -65,7 +65,7 @@
           "source": "rw_scenic_evidence",
           "json_path": "fields.dimensions.own_weight_kg.value",
           "source_value": 1927,
-          "caveat": "ADAC Leergewicht for the exact Long Range Iconic configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only.",
+          "caveat": "ADAC Leergewicht for the exact Long Range Iconic configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: the formula is statutory, this input is approximate — motor-tax amounts derived here are scenario values (Qwen-Max batch-2 audit finding applied).",
           "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked"
         },
         "performance.electric_motor_continuous_power_w": {
