@@ -165,6 +165,16 @@ def _build_record(ev, f, price_status, args) -> dict:
     }
 
 
+def _wltp_url(f, pl, mu):
+    src_text = str(((_dig(f, "energy.consumption_wh_km.wltp_combined") or {}).get("source")) or "")
+    return pl if "atlas" in src_text.lower() else mu
+
+
+def _gvw_url(f, pl, mu):
+    node = _dig(f, "dimensions.max_permissible_mass_kg") or {}
+    return pl if "atlas" in str(node.get("source") or "").lower() else mu
+
+
 def _build_and_write(ev, f, price_status, my, args):
     record = _build_record(ev, f, price_status, args)
     fp = record["field_provenance"]
