@@ -23,7 +23,7 @@ def _evidence(tmp: Path, drive: str) -> Path:
         "fields": {
             "identity.powertrain": {"value": "bev", "evidence_status": "verified"},
             "identity.vehicle_class": {"value": "M1", "evidence_status": "verified"},
-            "performance.drive": {"value": drive, "source": "test: documented drivetrain", "evidence_status": "verified"},
+            "performance.drive": {"value": drive, "source": "test: documented drivetrain", "note": "documented drivetrain", "evidence_status": "verified"},
             "performance.electric_motor_continuous_power_w": {"value": 55000, "evidence_status": "verified"},
             "dimensions.own_weight_kg": {"value": 1800, "evidence_status": "approximate"},
             "dimensions.max_permissible_mass_kg": {"value": 2300, "evidence_status": "verified"},
