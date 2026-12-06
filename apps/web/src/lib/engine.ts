@@ -24,6 +24,7 @@ export type EngineVehicle = {
 };
 
 export type EngineCoverage = {
+  catalog_variant_count?: number;
   ledger_count: number;
   accepted_count: number;
   rejected_count: number;

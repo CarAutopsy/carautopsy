@@ -4,10 +4,6 @@ This service runs on the private Ubuntu runner VM. It never mutates the
 catalogue, country packs or publication artifacts; it only reads them and
 returns structured engine results. The Next.js application calls it through
 CARAUTOPSY_ENGINE_URL.
-
-Run on the VM:
-    cd /home/architekt/wt-carautopsy-launchpad
-    python3 apps/api/engine_service.py --host 0.0.0.0 --port 8000
 """
 from __future__ import annotations
 
@@ -15,6 +11,7 @@ import argparse
 import json
 import subprocess
 import sys
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -28,11 +25,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 from tco_adapter import adapt_record  # noqa: E402
-from tco_engine import (  # noqa: E402
-    calculate_tco,
-    load_country_config,
-    publication_metadata,
-)
+from tco_engine import calculate_tco, load_country_config, publication_metadata  # noqa: E402
 from engine.report import modes as report_modes  # noqa: E402
 from engine.report.assemble import finalize, vehicle_from_tco  # noqa: E402
 from engine.report.render_html import render_html  # noqa: E402
@@ -40,6 +33,10 @@ from engine.report import validate as report_validate  # noqa: E402
 from engine.finance import cash_purchase, lease, loan, vehicle_from_finance  # noqa: E402
 
 VARIANT_DIR = ROOT / "catalog" / "variants"
+ALLOWED_ORIGINS = {"http://localhost:3000", "http://127.0.0.1:3000"}
+MAX_REQUEST_BYTES = 1_000_000
+COUNTRY_DEFAULT = "AT"
+
 VARIANTS: list[dict[str, Any]] = []
 for path in sorted(VARIANT_DIR.glob("*.json")):
     try:
@@ -47,13 +44,31 @@ for path in sorted(VARIANT_DIR.glob("*.json")):
     except (OSError, json.JSONDecodeError):
         continue
 
+RESEARCH_COVERAGE: dict[str, Any] = {}
+for candidate in (
+    ROOT / "data/research/first100/first100_family_ledger_20261205_v3.json",
+    ROOT / "data/research/first100/first100_family_ledger_20261205.json",
+):
+    if candidate.is_file():
+        try:
+            RESEARCH_COVERAGE = json.loads(candidate.read_text(encoding="utf-8")).get("counts", {})
+        except (OSError, json.JSONDecodeError):
+            RESEARCH_COVERAGE = {}
+        break
+
 ENGINE_COMMIT = subprocess.check_output(
     ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
 ).strip()
 ENGINE_VERSION = json.loads((ROOT / "tco-contract.json").read_text(encoding="utf-8"))["engine_version"]
 
-COUNTRY = "AT"
-TAXES, DEFAULTS, INSPECTIONS = load_country_config(ROOT, COUNTRY)
+_COUNTRY_CACHE: dict[str, tuple[Any, Any, Any]] = {}
+
+
+def country_config(country: str | None) -> tuple[Any, Any, Any]:
+    code = (country or COUNTRY_DEFAULT).upper()
+    if code not in _COUNTRY_CACHE:
+        _COUNTRY_CACHE[code] = load_country_config(ROOT, code)
+    return _COUNTRY_CACHE[code]
 
 
 def _json(handler: BaseHTTPRequestHandler, status: int, payload: Any) -> None:
@@ -61,7 +76,9 @@ def _json(handler: BaseHTTPRequestHandler, status: int, payload: Any) -> None:
     handler.send_response(status)
     handler.send_header("Content-Type", "application/json; charset=utf-8")
     handler.send_header("Content-Length", str(len(body)))
-    handler.send_header("Access-Control-Allow-Origin", "*")
+    origin = handler.headers.get("Origin")
+    if origin in ALLOWED_ORIGINS:
+        handler.send_header("Access-Control-Allow-Origin", origin)
     handler.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
     handler.send_header("Access-Control-Allow-Headers", "Content-Type")
     handler.end_headers()
@@ -70,6 +87,8 @@ def _json(handler: BaseHTTPRequestHandler, status: int, payload: Any) -> None:
 
 def _read_body(handler: BaseHTTPRequestHandler) -> dict[str, Any]:
     length = int(handler.headers.get("Content-Length", "0"))
+    if length < 0 or length > MAX_REQUEST_BYTES:
+        raise ValueError("request body too large")
     if length <= 0:
         return {}
     raw = handler.rfile.read(length)
@@ -82,37 +101,7 @@ def _read_body(handler: BaseHTTPRequestHandler) -> dict[str, Any]:
     return parsed
 
 
-SYNTHETIC_VEHICLE: dict[str, Any] = {
-    "variant_id": "synthetic-demo",
-    "identity": {"make": "Synthetic", "model": "Demo BEV", "variant": "Test", "powertrain": "bev", "vehicle_class": "M1"},
-    "registration": {"first_registration_date": "2025-01-15"},
-    "dimensions": {"max_permissible_mass_kg": 2000, "own_weight_kg": 1800},
-    "emissions": {"co2_wltp_gpkm": 0},
-    "provenance": {"confidence": "medium"},
-    "field_provenance": {
-        "variant_id": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
-        "identity.make": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
-        "identity.model": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
-        "identity.variant_name": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
-        "identity.powertrain": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
-        "identity.vehicle_class": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
-        "registration.first_registration_date": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
-        "dimensions.max_permissible_mass_kg": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
-        "dimensions.own_weight_kg": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
-        "emissions.co2_wltp_gpkm": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
-        "offers.0.purchase_price_excl_vat_eur": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
-        "performance.electric_motor_continuous_power_w": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium"},
-        "energy.consumption_wh_km.real_world": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium"},
-    },
-    "performance": {"electric_motor_continuous_power_w": 150000},
-    "energy": {"consumption_wh_km": {"real_world": 180}},
-    "offers": [{"purchase_price_excl_vat_eur": 25000.0, "list_price_minor": 3000000}],
-    "price": {"price_tier": "approximate", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "low", "market": "AT", "vat_basis": "excl_vat"},
-}
-
 def _variant_by_id(variant_id: str) -> dict[str, Any] | None:
-    if variant_id == "synthetic-demo":
-        return SYNTHETIC_VEHICLE
     for record in VARIANTS:
         if record.get("variant_id") == variant_id:
             return record
@@ -178,7 +167,9 @@ def _coverage() -> dict[str, Any]:
     adapted = [_adapted(r) for r in VARIANTS]
     accepted = [a for a in adapted if a["accepted"]]
     rejected = [a for a in adapted if not a["accepted"]]
+    taxes, _, _ = country_config(COUNTRY_DEFAULT)
     return {
+        "catalog_variant_count": len(VARIANTS),
         "ledger_count": len(VARIANTS),
         "accepted_count": len(accepted),
         "rejected_count": len(rejected),
@@ -195,12 +186,22 @@ def _coverage() -> dict[str, Any]:
             for a in rejected
         ],
         "engine_version": ENGINE_VERSION,
-        "country_pack": publication_metadata(TAXES, COUNTRY)["country_pack"],
-        "country_pack_status": TAXES.get("status"),
+        "country_pack": publication_metadata(taxes, COUNTRY_DEFAULT)["country_pack"],
+        "country_pack_status": taxes.get("status"),
+        "research_coverage": {
+            "families_researched": RESEARCH_COVERAGE.get("families_researched"),
+            "families_verified": RESEARCH_COVERAGE.get("families_verified"),
+            "families_tco_ready": RESEARCH_COVERAGE.get("families_tco_ready"),
+            "distinct_families_observed": RESEARCH_COVERAGE.get("distinct_families_observed"),
+            "roster_size": RESEARCH_COVERAGE.get("roster_size"),
+            "note": "FIRST100 ledger; no family is verified or TCO-ready until mandatory fields are accepted.",
+        },
     }
 
 
 def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
+    country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
+    taxes, defaults0, inspections = country_config(country)
     variant_id = payload.get("variant_id")
     record = _variant_by_id(variant_id) if variant_id else None
     if variant_id is not None and record is None:
@@ -213,7 +214,7 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
     if not adapted["accepted"]:
         raise ValueError("vehicle is not calculation-ready: " + ", ".join(adapted["missing_mandatory_inputs"]))
     tco_input = adapted["tco_input"]
-    defaults = dict(DEFAULTS)
+    defaults = dict(defaults0)
     if payload.get("annual_km") is not None:
         defaults["annual_km_default"] = int(payload["annual_km"])
     if payload.get("years") is not None:
@@ -222,11 +223,11 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
     scenario_registration_date = payload.get("scenario_registration_date")
     result = calculate_tco(
         tco_input,
-        TAXES,
+        taxes,
         defaults,
-        INSPECTIONS,
+        inspections,
         allow_draft=True,
-        country=COUNTRY,
+        country=country,
         ownership_start=ownership_start,
         scenario_registration_date=scenario_registration_date,
     )
@@ -241,109 +242,8 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
         "tco": result,
         "engine_version": ENGINE_VERSION,
         "country_pack": result.get("country_pack"),
-        "country_pack_status": TAXES.get("status"),
+        "country_pack_status": taxes.get("status"),
     }
-
-
-def _report(payload: dict[str, Any]) -> dict[str, Any]:
-    variant_id = payload.get("variant_id")
-    record = _variant_by_id(variant_id) if variant_id else None
-    if variant_id is not None and record is None:
-        raise ValueError(f"unknown variant_id: {variant_id}")
-    if record is None:
-        record = payload.get("vehicle")
-        if not isinstance(record, dict):
-            raise ValueError("either variant_id or vehicle is required")
-    adapted = _adapted(record)
-    if not adapted["accepted"]:
-        raise ValueError("vehicle is not calculation-ready: " + ", ".join(adapted["missing_mandatory_inputs"]))
-    annual_km = int(payload.get("annual_km") or DEFAULTS.get("annual_km_default") or 15000)
-    years = int(payload.get("years") or DEFAULTS.get("horizon_years_default") or 5)
-    horizon_km = annual_km * years
-    defaults = dict(DEFAULTS)
-    defaults["annual_km_default"] = annual_km
-    defaults["horizon_years_default"] = years
-    tco_result = calculate_tco(
-        adapted["tco_input"],
-        TAXES,
-        defaults,
-        INSPECTIONS,
-        allow_draft=True,
-        country=COUNTRY,
-        ownership_start=payload.get("ownership_start"),
-        scenario_registration_date=payload.get("scenario_registration_date"),
-    )
-    inputs = payload.get("inputs")
-    if not isinstance(inputs, list) or not inputs:
-        inputs = [
-            {
-                "name": "annual_km",
-                "kind": "quantity",
-                "value": annual_km,
-                "value_status": "present",
-                "unit": "km",
-                "required": True,
-                "origin": "user",
-                "provenance_class": "USER_ASSUMPTION",
-                "evidence_ref": None,
-                "evidence_status": "NOT_APPLICABLE",
-            },
-            {
-                "name": "horizon_months",
-                "kind": "quantity",
-                "value": years * 12,
-                "value_status": "present",
-                "unit": "months",
-                "required": True,
-                "origin": "user",
-                "provenance_class": "USER_ASSUMPTION",
-                "evidence_ref": None,
-                "evidence_status": "NOT_APPLICABLE",
-            },
-        ]
-    gates = {
-        "field_provenance_gate": "ABSENT",
-        "country_pack_status": TAXES.get("status"),
-        "engine_readiness": "NOT_RUN",
-    }
-    report = {
-        "generated_at": payload.get("generated_at") or "2026-12-06T00:00:00Z",
-        "mode": None,
-        "mode_reasons": [],
-        "verdict": {"status": "NOT_RUN", "reason": "website scenario", "expected_cents": None, "actual_cents": None},
-        "audience": payload.get("audience") or "personal",
-        "engine": {"commit": ENGINE_COMMIT, "version": ENGINE_VERSION},
-        "currency": "EUR",
-        "geography": {"country": COUNTRY, "region_code": payload.get("region_code")},
-        "horizon": {"months": years * 12, "km": horizon_km},
-        "gates": gates,
-        "inputs": inputs,
-        "country_pack_digest": None,
-        "source_snapshots": [],
-        "vehicles": [],
-        "limitations": [],
-        "missing_inputs": [],
-        "evidence": [],
-        "labels": [report_validate.ILLUSTRATIVE_LABEL, "SYNTHETIC", "NOT_FOR_PUBLICATION"],
-    }
-    mode, reasons = report_modes.classify(report, ROOT)
-    report["mode"] = mode
-    report["mode_reasons"] = reasons
-    if mode != report_validate.BLOCKED:
-        vehicle = vehicle_from_tco(
-            tco_result,
-            vehicle_id=str(payload.get("vehicle_id") or tco_result.get("variant_id") or "scenario"),
-            mode=mode,
-            horizon_km=horizon_km,
-        )
-        vehicle["series"] = {"monthly": [{"month": m, "cash_flow_cents": 0, "cumulative_cents": 0} for m in range(years * 12 + 1)]}
-        vehicle["totals"] = {"cash_flow_cents": 0, "economic_cost_cents": None}
-        report["vehicles"] = [vehicle]
-        if len(report["vehicles"]) > 1:
-            pass
-    report = finalize(report)
-    html = render_html(report)
-    return {"report": report, "html": html, "mode": mode, "mode_reasons": reasons}
 
 
 def _finance(payload: dict[str, Any]) -> dict[str, Any]:
@@ -393,12 +293,145 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
     return {"finance": result, "vehicle": vehicle, "engine_version": ENGINE_VERSION}
 
 
+def _report(payload: dict[str, Any]) -> dict[str, Any]:
+    country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
+    taxes, defaults0, inspections = country_config(country)
+    variant_id = payload.get("variant_id")
+    record = _variant_by_id(variant_id) if variant_id else None
+    if variant_id is not None and record is None:
+        raise ValueError(f"unknown variant_id: {variant_id}")
+    if record is None:
+        record = payload.get("vehicle")
+        if not isinstance(record, dict):
+            raise ValueError("either variant_id or vehicle is required")
+    adapted = _adapted(record)
+    if not adapted["accepted"]:
+        raise ValueError("vehicle is not calculation-ready: " + ", ".join(adapted["missing_mandatory_inputs"]))
+    annual_km = int(payload.get("annual_km") or defaults0.get("annual_km_default") or 15000)
+    years = int(payload.get("years") or defaults0.get("horizon_years_default") or 5)
+    horizon_km = annual_km * years
+    defaults = dict(defaults0)
+    defaults["annual_km_default"] = annual_km
+    defaults["horizon_years_default"] = years
+    ownership_start = payload.get("ownership_start")
+    scenario_registration_date = payload.get("scenario_registration_date")
+    tco_result = calculate_tco(
+        adapted["tco_input"],
+        taxes,
+        defaults,
+        inspections,
+        allow_draft=True,
+        country=country,
+        ownership_start=ownership_start,
+        scenario_registration_date=scenario_registration_date,
+    )
+    raw_inputs = payload.get("inputs")
+    if isinstance(raw_inputs, list):
+        inputs = []
+        for item in raw_inputs:
+            if not isinstance(item, dict):
+                continue
+            clean = dict(item)
+            clean["provenance_class"] = "USER_ASSUMPTION"
+            clean["evidence_status"] = "NOT_APPLICABLE"
+            clean["origin"] = clean.get("origin") or "user"
+            inputs.append(clean)
+    else:
+        inputs = [
+            {
+                "name": "annual_km",
+                "kind": "quantity",
+                "value": annual_km,
+                "value_status": "present",
+                "unit": "km",
+                "required": True,
+                "origin": "user",
+                "provenance_class": "USER_ASSUMPTION",
+                "evidence_ref": None,
+                "evidence_status": "NOT_APPLICABLE",
+            },
+            {
+                "name": "horizon_months",
+                "kind": "quantity",
+                "value": years * 12,
+                "value_status": "present",
+                "unit": "months",
+                "required": True,
+                "origin": "user",
+                "provenance_class": "USER_ASSUMPTION",
+                "evidence_ref": None,
+                "evidence_status": "NOT_APPLICABLE",
+            },
+        ]
+    generated_at = payload.get("generated_at")
+    if not isinstance(generated_at, str) or not generated_at.strip():
+        generated_at = datetime.now(timezone.utc).isoformat()
+    gates = {
+        "field_provenance_gate": "ABSENT",
+        "country_pack_status": taxes.get("status"),
+        "engine_readiness": "NOT_RUN",
+    }
+    report = {
+        "generated_at": generated_at,
+        "mode": None,
+        "mode_reasons": [],
+        "verdict": {"status": "NOT_RUN", "reason": "website scenario", "expected_cents": None, "actual_cents": None},
+        "audience": payload.get("audience") or "personal",
+        "engine": {"commit": ENGINE_COMMIT, "version": ENGINE_VERSION},
+        "currency": "EUR",
+        "geography": {"country": country, "region_code": payload.get("region_code")},
+        "horizon": {"months": years * 12, "km": horizon_km},
+        "gates": gates,
+        "inputs": inputs,
+        "country_pack_digest": None,
+        "source_snapshots": [],
+        "vehicles": [],
+        "limitations": [],
+        "missing_inputs": [],
+        "evidence": [],
+        "labels": [report_validate.ILLUSTRATIVE_LABEL, "NOT_FOR_PUBLICATION"],
+    }
+    mode, reasons = report_modes.classify(report, ROOT)
+    report["mode"] = mode
+    report["mode_reasons"] = reasons
+    finance = payload.get("finance")
+    if mode != report_validate.BLOCKED:
+        if isinstance(finance, dict) and finance.get("type"):
+            fresult = _finance(finance)
+            vehicle = fresult["vehicle"]
+            vehicle["mode"] = mode
+            report["vehicles"] = [vehicle]
+        else:
+            vehicle = vehicle_from_tco(
+                tco_result,
+                vehicle_id=str(payload.get("vehicle_id") or tco_result.get("variant_id") or "scenario"),
+                mode=mode,
+                horizon_km=horizon_km,
+            )
+            total_cents = None
+            try:
+                total_cents = int(round(float(tco_result.get("total_5y_eur") or 0) * 100))
+            except (TypeError, ValueError):
+                total_cents = None
+            vehicle["series"] = None
+            vehicle["totals"] = {"cash_flow_cents": None, "economic_cost_cents": total_cents}
+            report["vehicles"] = [vehicle]
+    report = finalize(report)
+    html = render_html(report)
+    return {"report": report, "html": html, "mode": mode, "mode_reasons": reasons}
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def do_OPTIONS(self) -> None:  # noqa: N802
+        origin = self.headers.get("Origin")
+        if origin not in ALLOWED_ORIGINS:
+            self.send_response(403)
+            self.end_headers()
+            return
         self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Origin", origin)
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
@@ -407,7 +440,8 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         try:
             if parsed.path == "/health":
-                _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "country_pack_status": TAXES.get("status")})
+                taxes, _, _ = country_config(COUNTRY_DEFAULT)
+                _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "country_pack_status": taxes.get("status")})
             elif parsed.path == "/coverage":
                 _json(self, 200, _coverage())
             elif parsed.path == "/vehicles":
@@ -431,7 +465,7 @@ class Handler(BaseHTTPRequestHandler):
                 _json(self, 200, {"record": record, "adapter": adapted})
             else:
                 _json(self, 404, {"error": "not found"})
-        except Exception as exc:  # fail closed
+        except Exception as exc:
             _json(self, 500, {"error": f"{type(exc).__name__}: {exc}"})
 
     def do_POST(self) -> None:  # noqa: N802

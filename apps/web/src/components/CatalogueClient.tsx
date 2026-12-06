@@ -57,7 +57,7 @@ export default function CatalogueClient() {
         <h1>Canonical variants from the CarAutopsy ledger.</h1>
         <p className="muted">
           {coverage
-            ? `${coverage.ledger_count} ledger variants; ${coverage.accepted_count} calculation-ready; country pack ${coverage.country_pack_status}.`
+            ? `${coverage.catalog_variant_count ?? coverage.ledger_count} catalog variants; ${coverage.accepted_count} calculation-ready; country pack ${coverage.country_pack_status}.`
             : "Loading coverage..."}
         </p>
       </header>

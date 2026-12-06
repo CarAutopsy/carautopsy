@@ -5,12 +5,12 @@ import path from "node:path";
 const routes = [
   "/",
   "/catalogue",
-  "/compare?v=synthetic-demo",
+  "/compare",
   "/calculator/personal",
   "/calculator/business",
   "/fleet",
   "/dashboard",
-  "/reports?v=synthetic-demo",
+  "/reports",
   "/about",
   "/contact",
 ];
@@ -63,6 +63,11 @@ test("business calculator reports unavailable variants honestly", async ({ page 
   await expect(page.getByText("No calculation-ready variants")).toBeVisible();
 });
 
+test("reports page reports missing variant honestly", async ({ page }) => {
+  await page.goto("/reports");
+  await expect(page.getByText("No variant selected")).toBeVisible();
+});
+
 test("internal links resolve and navigation stays error-free", async ({ page }) => {
   const errors: string[] = [];
   const checked = new Set<string>();
@@ -87,26 +92,4 @@ test("internal links resolve and navigation stays error-free", async ({ page }) 
   }
   expect(checked.size).toBeGreaterThan(8);
   expect(errors, errors.join("\n")).toEqual([]);
-});
-
-test("print report hides chrome and remains A4-readable", async ({ page }, testInfo) => {
-  await page.goto("/reports?v=synthetic-demo");
-  await expect(page.getByTestId("print-report")).toBeVisible();
-  await expect(page.locator(".report-brand img")).toBeVisible();
-  await page.waitForFunction(() => {
-    const image = document.querySelector(".report-brand img") as HTMLImageElement | null;
-    return Boolean(image && image.complete && image.naturalWidth > 0);
-  });
-  await page.emulateMedia({ media: "print" });
-  await expect(page.locator(".site-header")).toBeHidden();
-  await expect(page.locator(".site-footer")).toBeHidden();
-  await expect(page.getByTestId("print-report")).toBeVisible();
-  await page.screenshot({ path: `screenshots/${testInfo.project.name}-print-report.png`, fullPage: true });
-});
-
-test("report saves as an A4 PDF", async ({ page }) => {
-  await page.goto("/reports?v=synthetic-demo");
-  const pdf = await page.pdf({ format: "A4", printBackground: true });
-  expect(pdf.subarray(0, 4).toString("latin1")).toBe("%PDF");
-  expect(pdf.byteLength).toBeGreaterThan(1000);
 });

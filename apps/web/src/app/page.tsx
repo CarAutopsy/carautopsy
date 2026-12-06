@@ -39,8 +39,8 @@ export default async function HomePage() {
 
       <section className="metric-grid">
         <div className="metric-card">
-          <p className="metric-label">Ledger variants</p>
-          <p className="metric-value">{coverage?.ledger_count ?? "UNKNOWN"}</p>
+          <p className="metric-label">Catalog variants</p>
+          <p className="metric-value">{coverage?.catalog_variant_count ?? "UNKNOWN"}</p>
         </div>
         <div className="metric-card">
           <p className="metric-label">Calculation-ready</p>
