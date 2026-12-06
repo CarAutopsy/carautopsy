@@ -5,6 +5,16 @@
   "identity": {
     "make": "Tesla"
   },
+  "extensions": {
+    "media": {
+      "photoset_dir": "media/vehicles/tesla_model_y_2027/",
+      "file_count": 19,
+      "licence_status": "UNVERIFIED",
+      "provenance": "media/vehicles/PROVENANCE.md",
+      "match": "by-model-generation",
+      "added_utc": "2026-12-06"
+    }
+  },
   "provenance": {
     "confidence": "low"
   }

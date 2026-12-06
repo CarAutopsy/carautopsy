@@ -4,12 +4,12 @@ Batch staged by the owner on **2026-12-06** and synced to this repository the sa
 
 | Folder | Contents | Source | Retrieved | Licence status | Role |
 |---|---|---|---|---|---|
-| `fiat_500e_2026/` | 22 webp/jpg (Fiat 500e) | filename pattern `16094-2024-fiat-500e-*` suggests a Fiat press/media library; UUID-named files unattributed | 2026-12-06 | **UNVERIFIED** | reference media |
-| `tesla_model_3_2020/` | webp set (`2020TSC0300xx_1280_*`) | filename pattern consistent with Tesla press/asset naming | 2026-12-06 | **UNVERIFIED** | reference media |
-| `tesla_model_3_2023/` | webp set (`2023TSC0300xx_1280_*`) | same pattern | 2026-12-06 | **UNVERIFIED** | reference media |
-| `tesla_model_3_2026/` | webp set (`2026TSS0220945xx_1280_*`) | same pattern | 2026-12-06 | **UNVERIFIED** | reference media |
-| `tesla_model_y_2026/` | single jpg `tesla-model-y-standard-2026.jpg` | unattributed | 2026-12-06 | **UNVERIFIED** | reference media |
-| `tesla_model_y_2027/` | webp set incl. UUID-named files | same patterns as above | 2026-12-06 | **UNVERIFIED** | reference media |
+| `fiat_500e_2026/` | 15 webp/jpg (Fiat 500e) | filename pattern `16094-2024-fiat-500e-*` suggests a Fiat press/media library; UUID-named files unattributed | 2026-12-06 | **UNVERIFIED** | reference media |
+| `tesla_model_3_2020/` | 17 webp set (`2020TSC0300xx_1280_*`) | filename pattern consistent with Tesla press/asset naming | 2026-12-06 | **UNVERIFIED** | reference media |
+| `tesla_model_3_2023/` | 10 webp set (`2023TSC0300xx_1280_*`) | same pattern | 2026-12-06 | **UNVERIFIED** | reference media |
+| `tesla_model_3_2026/` | 26 webp set (`2026TSS0220945xx_1280_*`) | same pattern | 2026-12-06 | **UNVERIFIED** | reference media |
+| `tesla_model_y_2026/` | single jpg `tesla-model-y-standard-2026.jpg` (1 file) | unattributed | 2026-12-06 | **UNVERIFIED** | reference media |
+| `tesla_model_y_2027/` | 19 webp set incl. UUID-named files | same patterns as above | 2026-12-06 | **UNVERIFIED** | reference media |
 | `vw_ID4_2026/` | 7 webp (`2026VWS0920385xx_1280_*`) | filename pattern consistent with VW press/asset naming | 2026-12-06 | **UNVERIFIED** | reference media |
 
 Totals: 95 files, ~3.9 MB.
