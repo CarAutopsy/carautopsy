@@ -387,6 +387,8 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
         if payload.get("operating_cents") is not None and int(payload["operating_cents"]) != computed_operating_cents:
             raise ValueError("finance operating costs conflict with the TCO scenario")
         payload = dict(payload, operating_cents=computed_operating_cents)
+    elif payload.get("operating_cents") is None:
+        raise ValueError("operating_cents is required")
     # Derive acquisition price from the variant instead of trusting caller input.
     if record is not None:
         offer = None
@@ -427,7 +429,7 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             horizon_months=horizon,
             fees_cents=int(payload.get("fees_cents") or 0),
             discount_rate_bp=discount,
-            operating_cents=int(payload.get("operating_cents") if payload.get("operating_cents") is not None else 0),
+            operating_cents=int(payload.get("operating_cents")),
         )
     elif kind == "loan":
         result = loan(
@@ -439,7 +441,7 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             upfront_fees_cents=int(payload.get("upfront_fees_cents") or 0),
             horizon_months=horizon,
             discount_rate_bp=discount,
-            operating_cents=int(payload.get("operating_cents") if payload.get("operating_cents") is not None else 0),
+            operating_cents=int(payload.get("operating_cents")),
         )
     elif kind == "lease":
         result = lease(
@@ -454,7 +456,7 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             wear_charge_cents=int(payload.get("wear_charge_cents") or 0),
             horizon_months=horizon,
             discount_rate_bp=discount,
-            operating_cents=int(payload.get("operating_cents") if payload.get("operating_cents") is not None else 0),
+            operating_cents=int(payload.get("operating_cents")),
         )
     else:
         raise ValueError(f"unknown finance type: {kind}")
@@ -466,15 +468,15 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
     _validate_scenario_bounds(payload)
     country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
     taxes, defaults0, inspections = country_config(country)
-    variant_id = payload.get("variant_id")
-    if not isinstance(variant_id, str) or not variant_id.strip():
+    variant_ids = payload.get("variant_ids")
+    if not isinstance(variant_ids, list):
+        variant_ids = [payload.get("variant_id")] if payload.get("variant_id") is not None else []
+    variant_ids = [str(value).strip() for value in variant_ids if str(value).strip()]
+    if not variant_ids:
         raise ValueError("variant_id is required")
-    record = _variant_by_id(variant_id)
-    if record is None:
-        raise ValueError(f"unknown variant_id: {variant_id}")
-    adapted = _adapted(record)
-    if not adapted["accepted"]:
-        raise ValueError("vehicle is not calculation-ready: " + ", ".join(adapted["missing_mandatory_inputs"]))
+    records = []
+    adapted_records = []
+    tco_results = []
     annual_km = int(payload.get("annual_km") or defaults0.get("annual_km_default") or 15000)
     years = int(payload.get("years") or defaults0.get("horizon_years_default") or 5)
     horizon_km = annual_km * years
@@ -485,16 +487,26 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
         defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
     ownership_start = payload.get("ownership_start")
     scenario_registration_date = payload.get("scenario_registration_date")
-    tco_result = calculate_tco(
-        adapted["tco_input"],
-        taxes,
-        defaults,
-        inspections,
-        allow_draft=True,
-        country=country,
-        ownership_start=ownership_start,
-        scenario_registration_date=scenario_registration_date,
-    )
+    for variant_id in variant_ids:
+        record = _variant_by_id(variant_id)
+        if record is None:
+            raise ValueError(f"unknown variant_id: {variant_id}")
+        adapted = _adapted(record)
+        if not adapted["accepted"]:
+            raise ValueError("vehicle is not calculation-ready: " + ", ".join(adapted["missing_mandatory_inputs"]))
+        records.append(record)
+        adapted_records.append(adapted)
+        tco_result = calculate_tco(
+            adapted["tco_input"],
+            taxes,
+            defaults,
+            inspections,
+            allow_draft=True,
+            country=country,
+            ownership_start=ownership_start,
+            scenario_registration_date=scenario_registration_date,
+        )
+        tco_results.append(tco_result)
     raw_inputs = payload.get("inputs")
     if isinstance(raw_inputs, list):
         inputs = []
@@ -566,46 +578,49 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
     report["mode_reasons"] = reasons
     finance = payload.get("finance")
     if mode != report_validate.BLOCKED:
-        if isinstance(finance, dict) and finance.get("type"):
-            finance_payload = dict(finance)
-            if "horizon_months" not in finance_payload:
-                finance_payload["horizon_months"] = years * 12
-            if "operating_cents" not in finance_payload:
-                if tco_result.get("total_5y_eur") is None:
-                    raise ValueError("required operating costs are missing")
-                finance_payload["operating_cents"] = int(round(float(tco_result["total_5y_eur"]) * 100))
-            finance_payload["tco_horizon_months"] = years * 12
-            finance_payload["tco_operating_cents"] = finance_payload["operating_cents"]
-            finance_payload["tco_vehicle_id"] = tco_result.get("variant_id")
-            if "identity" not in finance_payload:
-                finance_payload["identity"] = {
-                    "make": tco_result.get("make"),
-                    "model": tco_result.get("model"),
-                    "variant_name": tco_result.get("variant_name"),
-                    "variant_id": tco_result.get("variant_id"),
-                }
-            if finance_payload.get("vehicle_id") is None:
-                finance_payload["vehicle_id"] = tco_result.get("variant_id")
-            fresult = _finance(finance_payload)
-            vehicle = fresult["vehicle"]
-            vehicle["mode"] = mode
-            report["vehicles"] = [vehicle]
-        else:
-            vehicle = vehicle_from_tco(
-                tco_result,
-                vehicle_id=str(payload.get("vehicle_id") or tco_result.get("variant_id") or "scenario"),
-                mode=mode,
-                horizon_km=horizon_km,
-            )
-            total_cents = None
-            if tco_result.get("total_5y_eur") is not None:
-                try:
-                    total_cents = int(round(float(tco_result["total_5y_eur"]) * 100))
-                except (TypeError, ValueError):
-                    total_cents = None
-            vehicle.pop("series", None)
-            vehicle["totals"] = {"cash_flow_cents": None, "economic_cost_cents": total_cents}
-            report["vehicles"] = [vehicle]
+        report_vehicles = []
+        for tco_result in tco_results:
+            if isinstance(finance, dict) and finance.get("type"):
+                finance_payload = dict(finance)
+                if "horizon_months" not in finance_payload:
+                    finance_payload["horizon_months"] = years * 12
+                if "operating_cents" not in finance_payload:
+                    if tco_result.get("total_5y_eur") is None:
+                        raise ValueError("required operating costs are missing")
+                    finance_payload["operating_cents"] = int(round(float(tco_result["total_5y_eur"]) * 100))
+                finance_payload["tco_horizon_months"] = years * 12
+                finance_payload["tco_operating_cents"] = finance_payload["operating_cents"]
+                finance_payload["tco_vehicle_id"] = tco_result.get("variant_id")
+                if "identity" not in finance_payload:
+                    finance_payload["identity"] = {
+                        "make": tco_result.get("make"),
+                        "model": tco_result.get("model"),
+                        "variant_name": tco_result.get("variant_name"),
+                        "variant_id": tco_result.get("variant_id"),
+                    }
+                if finance_payload.get("vehicle_id") is None:
+                    finance_payload["vehicle_id"] = tco_result.get("variant_id")
+                fresult = _finance(finance_payload)
+                vehicle = fresult["vehicle"]
+                vehicle["mode"] = mode
+                report_vehicles.append(vehicle)
+            else:
+                vehicle = vehicle_from_tco(
+                    tco_result,
+                    vehicle_id=str(tco_result.get("variant_id") or "scenario"),
+                    mode=mode,
+                    horizon_km=horizon_km,
+                )
+                total_cents = None
+                if tco_result.get("total_5y_eur") is not None:
+                    try:
+                        total_cents = int(round(float(tco_result["total_5y_eur"]) * 100))
+                    except (TypeError, ValueError):
+                        total_cents = None
+                vehicle.pop("series", None)
+                vehicle["totals"] = {"cash_flow_cents": None, "economic_cost_cents": total_cents}
+                report_vehicles.append(vehicle)
+        report["vehicles"] = report_vehicles
     report = finalize(report)
     html = render_html(report)
     return {"report": report, "html": html, "mode": mode, "mode_reasons": reasons}
