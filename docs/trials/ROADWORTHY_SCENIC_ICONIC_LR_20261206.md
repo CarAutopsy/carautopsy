@@ -7,11 +7,11 @@
 | Item | Value |
 |---|---|
 | Trial date | 2026-12-06 |
-| Pilot spec | `data/trials/roadworthy_scenic_iconic_lr_20261206.json` (blob SHA-256 `a182016c7dd0aa90dd108d29039260a016c7a83ec4710506d01e5feba5eda0e7`) |
-| Harness repo git SHA | `d80bd544a9d556a082bef7efee8fdd9566d6dfd1` |
+| Pilot spec | `data/trials/roadworthy_scenic_iconic_lr_20261206.json` (blob SHA-256 `cf371baf56abeeb810538950f18df9a12351228e3b07f2a89317f7c61ce08742`) |
+| Harness repo git SHA | `fcd09b1c340b9eb647830b270cd85d7115dfea82` |
 | Scenario | first registration 2026-12-06 (SCENARIO), market AT, horizon from defaults pack |
 | Boundary labels | TRIAL / RESEARCH_UNVERIFIED / NOT_FOR_PUBLICATION |
-| Engine `roadworthy` | version 0.5.0, git `d80bd544a9d556a082bef7efee8fdd9566d6dfd1`, AT tax pack 1.2.0-draft (status draft), defaults 1.0.0 (5 y x 15000 km/y) |
+| Engine `roadworthy` | version 0.5.0, git `fcd09b1c340b9eb647830b270cd85d7115dfea82` (dirty), AT tax pack 1.2.0-draft (status draft), defaults 1.0.0 (5 y x 15000 km/y) |
 
 Settled owner decisions in force (from the packs, not changed here): DE floor-once rounding; AT § 57a cost range UNSOURCED_DEFAULT 60.30/94/157.32; NoVA M1 under § 6 Abs. 2; EUR 15 re-inspection UNSOURCED_DEFAULT.
 
@@ -48,7 +48,7 @@ Coverage:
 | `identity.vehicle_class` | RESEARCH_UNVERIFIED | `M1` | `rw_scenic_evidence` `fields.identity.vehicle_class.value` = `"M1"`; excerpt `KFG M1; convention per pilot_set_v2 and eea-2887803` |
 | `registration.first_registration_date` | SCENARIO | `2026-12-06` | task scenario parameter |
 | `dimensions.max_permissible_mass_kg` | RESEARCH_UNVERIFIED | `2340` | `b003` `[19].mass_measurements.gross_vehicle_weight_kg` = `2340`; caveat: CONFLICT_PRESERVED: ADAC test car 1.927+514=2.441 kg vs AT-doc 2.340 kg (measurement basis/generation); AT-market manufacturer document primary |
-| `dimensions.own_weight_kg` | RESEARCH_UNVERIFIED | `1927` | `rw_scenic_evidence` `fields.dimensions.own_weight_kg.value` = `1927`; owner ruling `OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked`; caveat: ADAC Leergewicht for the exact Long Range Iconic configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. |
+| `dimensions.own_weight_kg` | RESEARCH_UNVERIFIED | `1927` | `rw_scenic_evidence` `fields.dimensions.own_weight_kg.value` = `1927`; owner ruling `OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked`; caveat: ADAC Leergewicht for the exact Long Range Iconic configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: the formula is statutory, this input is approximate — motor-tax amounts derived here are scenario values (Qwen-Max batch-2 audit finding applied). |
 | `performance.electric_motor_continuous_power_w` | RESEARCH_UNVERIFIED | `55000` | `b003` `[19].powertrain.electric_motor.continuous_power_30min_kW` = `55`; transform {"op": "scale", "factor": 1000}; excerpt `Dauerleistung 55 kW (AT price list) = ADAC 'Dauerleistung laut Fahrzeugschein 55 kW'; peak 160 kW separate (retraction #153 honored)` |
 | `energy.consumption_wh_km.wltp_combined` | RESEARCH_UNVERIFIED | `176.0` | `b003` `[19].wltp.consumption_combined_kwh_100km` = `17.6`; transform {"op": "scale", "factor": 10}; excerpt `17,6 kWh/100 km combined (AT price list; ADAC Hersteller value matches)` |
 | `energy.consumption_wh_km.real_world` | RESEARCH_UNVERIFIED | `206` | `rw_scenic_evidence` `fields.energy.consumption_wh_km.real_world.value` = `206`; caveat: ADAC Ecotest 20,6 kWh/100 km incl. charging losses, measured on the MY24 87 kWh generation of the same model/motor (AT MY26/27 uses 89 kWh) — configuration deviation documented; approximate |
@@ -60,6 +60,6 @@ Coverage:
 | Alias | File | Blob SHA-256 |
 |---|---|---|
 | `b003` | `data/research/motor_atlas_mistral_b003_20261203.json` | `2934639e3cd50e424951426fb9fba8c893592c90f07f07b2b15ec910e45ebaee` |
-| `rw_scenic_evidence` | `data/research/roadworthy/renault_scenic_e_tech_at_evidence_20261206.json` | `4519048218853c440ac20c2a07a616cea012c473a050894ff84abc130f285247` |
+| `rw_scenic_evidence` | `data/research/roadworthy/renault_scenic_e_tech_at_evidence_20261206.json` | `75fa39405c427ff3e635dd723f72327605cff02c51cbbca1b37a4d902f7ce50c` |
 
 _TRIAL / RESEARCH_UNVERIFIED / NOT_FOR_PUBLICATION_
