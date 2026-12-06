@@ -69,9 +69,11 @@ Executed locally (Node only; no Python):
 | `npm run typecheck` | pass |
 | `npm run lint` | 0 errors, 0 warnings (8 informational style suggestions) |
 | `npm run test` | 29 passed |
-| `npm run test:e2e` | 12 passed (desktop + mobile) |
+| `npm run test:e2e` | 16 passed (desktop + mobile) |
 
-Browser coverage: primary routes, no page/console errors, no page-level horizontal overflow, catalogue search/comparison, personal and business calculator validation, print report chrome hiding and logo loading.
+A clean rebuild removes `.next` before `npm run build`; the resulting route table includes `/reports`. The report route is application source under `apps/web/src/app/reports/` and is explicitly un-ignored in `apps/web/.gitignore` because the repository root ignores generated `reports/` directories. Browser tests use their own port (`3199`) so they cannot reuse another agent's server.
+
+Browser coverage: primary routes, internal link resolution, no page/console errors, no page-level horizontal overflow, catalogue search/comparison, personal and business calculator validation, print report chrome hiding, logo loading and A4 PDF generation.
 
 Screenshots are in `apps/web/screenshots/`:
 

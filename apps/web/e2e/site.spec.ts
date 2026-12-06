@@ -35,6 +35,32 @@ test("primary routes load without page errors and do not overflow", async ({ pag
   expect(errors, errors.join("\n")).toEqual([]);
 });
 
+test("internal links resolve and navigation stays error-free", async ({ page }) => {
+  const errors: string[] = [];
+  const checked = new Set<string>();
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  for (const route of routes) {
+    await page.goto(route);
+    const hrefs = await page.locator("a[href]").evaluateAll((anchors) =>
+      anchors.map((anchor) => anchor.getAttribute("href") ?? ""),
+    );
+    for (const href of hrefs) {
+      if (!href.startsWith("/")) continue;
+      const url = new URL(href, "http://127.0.0.1:3199");
+      const target = url.pathname + url.search;
+      if (checked.has(target)) continue;
+      checked.add(target);
+      const response = await page.request.get(url.toString());
+      expect(response.status(), target).toBeLessThan(400);
+    }
+  }
+  expect(checked.size).toBeGreaterThan(8);
+  expect(errors, errors.join("\n")).toEqual([]);
+});
+
 test("homepage and dashboard screenshots", async ({ page }, testInfo) => {
   const project = testInfo.project.name;
   await page.goto("/");
@@ -100,4 +126,11 @@ test("print report hides chrome and remains A4-readable", async ({ page }, testI
   await expect(page.locator(".site-footer")).toBeHidden();
   await expect(page.getByTestId("print-report")).toBeVisible();
   await page.screenshot({ path: `screenshots/${testInfo.project.name}-print-report.png`, fullPage: true });
+});
+
+test("report saves as an A4 PDF", async ({ page }) => {
+  await page.goto("/reports?v=tesla.model-3.highland.rwd-60,vw.tiguan.2026.tdi-150");
+  const pdf = await page.pdf({ format: "A4", printBackground: true });
+  expect(pdf.subarray(0, 4).toString("latin1")).toBe("%PDF");
+  expect(pdf.byteLength).toBeGreaterThan(1000);
 });

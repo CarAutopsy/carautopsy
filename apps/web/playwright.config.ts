@@ -6,13 +6,13 @@ export default defineConfig({
   fullyParallel: true,
   reporter: [["list"]],
   use: {
-    baseURL: "http://127.0.0.1:3100",
+    baseURL: "http://127.0.0.1:3199",
     channel: "msedge",
     trace: "retain-on-failure",
   },
   webServer: {
-    command: "npm run start -- -p 3100",
-    url: "http://127.0.0.1:3100",
+    command: "npm run start -- -p 3199",
+    url: "http://127.0.0.1:3199",
     reuseExistingServer: true,
     timeout: 120_000,
   },
