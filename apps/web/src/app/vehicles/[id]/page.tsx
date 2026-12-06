@@ -1,4 +1,5 @@
 import { ENGINE_URL } from "../../../lib/engine";
+import { drivetrainLabel, kmFromMetres, kwhFromWh, kwhPer100kmFromWhKm, kwFromWatts, powertrainLabel } from "../../../lib/format";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -58,7 +59,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
               <div><dt>Variant</dt><dd>{value(identity.variant_name || identity.variant)}</dd></div>
               <div><dt>Model year</dt><dd>{value(identity.model_year_from)}{identity.model_year_to ? `-${identity.model_year_to}` : ""}</dd></div>
               <div><dt>Body style</dt><dd>{value(identity.body_style)}</dd></div>
-              <div><dt>Powertrain</dt><dd>{value(identity.powertrain)}</dd></div>
+              <div><dt>Powertrain</dt><dd>{powertrainLabel(identity.powertrain)}</dd></div>
               <div><dt>Vehicle class</dt><dd>{value(identity.vehicle_class)}</dd></div>
               <div><dt>Doors</dt><dd>{value(identity.doors)}</dd></div>
               <div><dt>Seats</dt><dd>{value(identity.seats)}</dd></div>
@@ -69,28 +70,28 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
           <section className="card">
             <h2>Performance</h2>
             <dl className="report-grid">
-              <div><dt>Continuous power (W)</dt><dd>{value(performance.electric_motor_continuous_power_w ?? performance.combustion_engine_power_w ?? performance.power_w)}</dd></div>
-              <div><dt>Peak power (W)</dt><dd>{value(performance.electric_motor_peak_power_w ?? performance.power_w)}</dd></div>
+              <div><dt>Continuous power</dt><dd>{kwFromWatts(performance.electric_motor_continuous_power_w ?? performance.combustion_engine_power_w ?? performance.power_w)}</dd></div>
+              <div><dt>Peak power</dt><dd>{kwFromWatts(performance.electric_motor_peak_power_w ?? performance.power_w)}</dd></div>
               <div><dt>Torque (Nm)</dt><dd>{value(performance.torque_nm)}</dd></div>
               <div><dt>0-100 km/h (s)</dt><dd>{value(performance.accel_0_100_s)}</dd></div>
               <div><dt>Top speed (km/h)</dt><dd>{value(performance.top_speed_kmh)}</dd></div>
-              <div><dt>Drive</dt><dd>{value(performance.drive)}</dd></div>
+              <div><dt>Drive</dt><dd>{drivetrainLabel(performance.drive)}</dd></div>
             </dl>
           </section>
 
           <section className="card">
             <h2>Energy</h2>
             <dl className="report-grid">
-              <div><dt>Battery usable (Wh)</dt><dd>{value(energy.battery_usable_wh)}</dd></div>
-              <div><dt>Battery gross (Wh)</dt><dd>{value(energy.battery_gross_wh)}</dd></div>
+              <div><dt>Battery usable</dt><dd>{kwhFromWh(energy.battery_usable_wh)}</dd></div>
+              <div><dt>Battery gross</dt><dd>{kwhFromWh(energy.battery_gross_wh)}</dd></div>
               <div><dt>Battery chemistry</dt><dd>{value(energy.battery_chemistry)}</dd></div>
-              <div><dt>Voltage (V)</dt><dd>{value(energy.voltage_architecture_v)}</dd></div>
-              <div><dt>WLTP consumption (Wh/km)</dt><dd>{value(consumption.wltp_combined)}</dd></div>
-              <div><dt>Real-world consumption (Wh/km)</dt><dd>{value(consumption.real_world)}</dd></div>
-              <div><dt>WLTP range (m)</dt><dd>{value(range.wltp)}</dd></div>
-              <div><dt>Real-world range (m)</dt><dd>{value(range.real_world)}</dd></div>
-              <div><dt>AC max (W)</dt><dd>{value(energy.ac_max_w)}</dd></div>
-              <div><dt>DC peak (W)</dt><dd>{value(energy.dc_peak_w)}</dd></div>
+              <div><dt>Voltage</dt><dd>{value(energy.voltage_architecture_v)} V</dd></div>
+              <div><dt>WLTP consumption</dt><dd>{kwhPer100kmFromWhKm(consumption.wltp_combined)}</dd></div>
+              <div><dt>Real-world consumption</dt><dd>{kwhPer100kmFromWhKm(consumption.real_world)}</dd></div>
+              <div><dt>WLTP range</dt><dd>{kmFromMetres(range.wltp)}</dd></div>
+              <div><dt>Real-world range</dt><dd>{kmFromMetres(range.real_world)}</dd></div>
+              <div><dt>AC max</dt><dd>{kwFromWatts(energy.ac_max_w)}</dd></div>
+              <div><dt>DC peak</dt><dd>{kwFromWatts(energy.dc_peak_w)}</dd></div>
               <div><dt>V2L</dt><dd>{value(energy.v2l)}</dd></div>
               <div><dt>V2G</dt><dd>{value(energy.v2g)}</dd></div>
             </dl>
@@ -154,7 +155,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
           )}
 
           <div className="actions">
-            <Link className="button button-primary" href="/calculator/personal">Calculate ownership</Link>
+            <Link className="button button-primary" href={`/calculator/personal?variant=${encodeURIComponent(id)}`}>Calculate ownership</Link>
             <Link className="button button-secondary" href={`/compare?v=${encodeURIComponent(id)}`}>Compare</Link>
             <Link className="button button-secondary" href={`/reports?v=${encodeURIComponent(id)}`}>Report</Link>
           </div>

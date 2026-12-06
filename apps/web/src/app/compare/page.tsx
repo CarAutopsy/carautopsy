@@ -38,7 +38,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
     .split(",")
     .map((value) => value.trim())
     .filter(Boolean)
-    .slice(0, 4);
+    .slice(0, 6);
   const chosen = await Promise.all(ids.map(async (id) => ({ id, vehicle: await fetchVehicle(id), scenario: await fetchScenario(id) })));
 
   return (

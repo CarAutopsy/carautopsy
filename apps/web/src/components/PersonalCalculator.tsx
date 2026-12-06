@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 type Vehicle = { variant_id: string; make: string | null; model: string | null; variant_name: string | null; accepted: boolean };
 
@@ -9,6 +10,7 @@ function money(value: number) {
 }
 
 export default function PersonalCalculator() {
+  const searchParams = useSearchParams();
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [variantId, setVariantId] = useState("");
   const [annualKm, setAnnualKm] = useState("15000");
@@ -32,7 +34,12 @@ export default function PersonalCalculator() {
       .then((data) => {
         const accepted = (data.items || []).filter((v: Vehicle) => v.accepted);
         setVehicles(accepted);
-        if (accepted.length) setVariantId(accepted[0].variant_id);
+        const requested = searchParams.get("variant");
+        if (requested && accepted.some((v: Vehicle) => v.variant_id === requested)) {
+          setVariantId(requested);
+        } else if (accepted.length) {
+          setVariantId(accepted[0].variant_id);
+        }
       })
       .catch(() => {});
   }, []);

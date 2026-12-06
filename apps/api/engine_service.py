@@ -167,6 +167,10 @@ def _variant_by_id(variant_id: str) -> dict[str, Any] | None:
     return None
 
 
+def _adapted(record: dict[str, Any]) -> dict[str, Any]:
+    return adapt_record(record)
+
+
 def _customer_record(record: dict[str, Any]) -> dict[str, Any]:
     import copy
 
@@ -667,10 +671,15 @@ class Handler(BaseHTTPRequestHandler):
             elif parsed.path == "/coverage":
                 _json(self, 200, _coverage())
             elif parsed.path == "/facets":
+                qs = parse_qs(parsed.query)
+                make_filter = qs.get("make", [""])[0].strip().lower()
+                candidates = VARIANTS
+                if make_filter:
+                    candidates = [r for r in VARIANTS if str((r.get("identity") or {}).get("make") or "").lower() == make_filter]
                 makes = sorted({str((r.get("identity") or {}).get("make")) for r in VARIANTS if (r.get("identity") or {}).get("make")})
-                models = sorted({str((r.get("identity") or {}).get("model")) for r in VARIANTS if (r.get("identity") or {}).get("model")})
-                body_styles = sorted({str((r.get("identity") or {}).get("body_style")) for r in VARIANTS if (r.get("identity") or {}).get("body_style")})
-                powertrains = sorted({str((r.get("identity") or {}).get("powertrain")) for r in VARIANTS if (r.get("identity") or {}).get("powertrain")})
+                models = sorted({str((r.get("identity") or {}).get("model")) for r in candidates if (r.get("identity") or {}).get("model")})
+                body_styles = sorted({str((r.get("identity") or {}).get("body_style")) for r in candidates if (r.get("identity") or {}).get("body_style")})
+                powertrains = sorted({str((r.get("identity") or {}).get("powertrain")) for r in candidates if (r.get("identity") or {}).get("powertrain")})
                 _json(self, 200, {"makes": makes, "models": models, "body_styles": body_styles, "powertrains": powertrains})
             elif parsed.path == "/vehicles":
                 qs = parse_qs(parsed.query)

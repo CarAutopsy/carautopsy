@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import type { EngineVehicle } from "../lib/engine";
 
 type Coverage = {
@@ -13,39 +13,57 @@ type Coverage = {
 
 const PAGE_SIZE = 24;
 
-export default function CatalogueClient() {
+type Props = {
+  initialMake?: string;
+  initialModel?: string;
+  initialPowertrain?: string;
+  initialBodyStyle?: string;
+};
+
+export default function CatalogueClient({ initialMake = "", initialModel = "", initialPowertrain = "", initialBodyStyle = "" }: Props) {
   const [items, setItems] = useState<EngineVehicle[]>([]);
-  const [allItems, setAllItems] = useState<EngineVehicle[]>([]);
+  const [facets, setFacets] = useState<{ makes: string[]; models: string[]; body_styles: string[]; powertrains: string[] }>({ makes: [], models: [], body_styles: [], powertrains: [] });
   const [coverage, setCoverage] = useState<Coverage | null>(null);
   const [query, setQuery] = useState("");
-  const [make, setMake] = useState("");
-  const [model, setModel] = useState("");
+  const [make, setMake] = useState(initialMake);
+  const [model, setModel] = useState(initialModel);
   const [year, setYear] = useState("");
-  const [powertrain, setPowertrain] = useState("");
-  const [bodyStyle, setBodyStyle] = useState("");
+  const [powertrain, setPowertrain] = useState(initialPowertrain);
+  const [bodyStyle, setBodyStyle] = useState(initialBodyStyle);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<string[]>([]);
   const [page, setPage] = useState(0);
+  const [reloadToken, setReloadToken] = useState(0);
   const [total, setTotal] = useState(0);
 
   useEffect(() => {
-    fetch("/api/vehicles?limit=1000")
+    fetch(`/api/facets${make ? `?make=${encodeURIComponent(make)}` : ""}`)
       .then((r) => r.json())
-      .then((data) => setAllItems(data.items || []))
+      .then((data) => setFacets({ makes: data.makes || [], models: data.models || [], body_styles: data.body_styles || [], powertrains: data.powertrains || [] }))
       .catch(() => {});
-  }, []);
+  }, [make]);
+
+  useEffect(() => {
+    if (make && !facets.models.includes(model)) setModel("");
+  }, [make, facets.models, model]);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     const offset = page * PAGE_SIZE;
     Promise.all([
-      fetch(`/api/vehicles?q=${encodeURIComponent(query)}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&year=${encodeURIComponent(year)}&powertrain=${encodeURIComponent(powertrain)}&body_style=${encodeURIComponent(bodyStyle)}&limit=${PAGE_SIZE}&offset=${offset}`).then((r) => r.json()),
-      fetch("/api/coverage").then((r) => r.json()),
+      fetch(`/api/vehicles?q=${encodeURIComponent(query)}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&year=${encodeURIComponent(year)}&powertrain=${encodeURIComponent(powertrain)}&body_style=${encodeURIComponent(bodyStyle)}&limit=${PAGE_SIZE}&offset=${offset}`),
+      fetch("/api/coverage"),
     ])
-      .then(([vehicles, cov]) => {
+      .then(async ([vehiclesRes, covRes]) => {
         if (!active) return;
+        if (!vehiclesRes.ok || !covRes.ok) {
+          setError("Vehicle service unavailable. Please retry.");
+          return;
+        }
+        const vehicles = await vehiclesRes.json();
+        const cov = await covRes.json();
         setItems(vehicles.items || []);
         setTotal(vehicles.total || 0);
         setCoverage(cov);
@@ -56,10 +74,10 @@ export default function CatalogueClient() {
     return () => {
       active = false;
     };
-  }, [query, make, model, year, powertrain, bodyStyle, page]);
+  }, [query, make, model, year, powertrain, bodyStyle, page, reloadToken]);
 
-  const makes = useMemo(() => Array.from(new Set(allItems.map((i) => i.make).filter(Boolean))) as string[], [allItems]);
-  const bodyStyles = useMemo(() => Array.from(new Set(allItems.map((i) => i.body_style).filter(Boolean))) as string[], [allItems]);
+  const makes = facets.makes;
+  const bodyStyles = facets.body_styles;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   function toggle(id: string) {
@@ -78,7 +96,14 @@ export default function CatalogueClient() {
       <div className="notice">
         Illustrative local build. Published vehicle figures are evidence-gated; missing fields remain UNKNOWN and are never replaced with zero.
       </div>
-      {error && <div className="notice warning">{error}</div>}
+      {error && (
+        <div className="notice warning">
+          {error}
+          <div className="actions">
+            <button type="button" className="button button-secondary" onClick={() => { setError(null); setReloadToken((t) => t + 1); }}>Retry</button>
+          </div>
+        </div>
+      )}
       <section className="card filter-grid">
         <label>
           Search
@@ -92,7 +117,7 @@ export default function CatalogueClient() {
         </label>
         <label>
           Make
-          <select className="input" value={make} onChange={(e) => { setMake(e.target.value); setPage(0); }}>
+          <select className="input" value={make} onChange={(e) => { setMake(e.target.value); setModel(""); setPage(0); }}>
             <option value="">All</option>
             {makes.map((value) => (
               <option key={value} value={value}>
@@ -103,7 +128,12 @@ export default function CatalogueClient() {
         </label>
         <label>
           Model
-          <input className="input" value={model} onChange={(e) => { setModel(e.target.value); setPage(0); }} />
+          <select className="input" value={model} onChange={(e) => { setModel(e.target.value); setPage(0); }}>
+            <option value="">All</option>
+            {facets.models.map((value) => (
+              <option key={value} value={value}>{value}</option>
+            ))}
+          </select>
         </label>
         <label>
           Model year
@@ -113,11 +143,9 @@ export default function CatalogueClient() {
           Powertrain
           <select className="input" value={powertrain} onChange={(e) => { setPowertrain(e.target.value); setPage(0); }}>
             <option value="">All</option>
-            <option value="bev">BEV</option>
-            <option value="ice_petrol">Petrol</option>
-            <option value="ice_diesel">Diesel</option>
-            <option value="hev">Hybrid</option>
-            <option value="phev">Plug-in hybrid</option>
+            {(facets.powertrains.length ? facets.powertrains : ["bev","ice_petrol","ice_diesel","hev","phev"]).map((value) => (
+              <option key={value} value={value}>{value}</option>
+            ))}
           </select>
         </label>
         <label>
@@ -141,7 +169,8 @@ export default function CatalogueClient() {
               <div className="vehicle-card-body">
                 <h3>{item.make} {item.model}</h3>
                 <p className="muted small">{item.variant_name}</p>
-                <p className="muted small">{item.powertrain} · {item.body_style} · {item.price_tier}</p>
+                <p className="muted small">{item.powertrain} · {item.body_style}</p>
+                <p className="muted small">{(() => { const o = (item.offers?.[0] || {}) as Record<string, unknown>; return o.list_price_minor ? `${(Number(o.list_price_minor) / 100).toLocaleString("de-AT")} EUR` : "Price unavailable"; })()}</p>
               </div>
             </a>
           ))}
