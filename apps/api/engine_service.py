@@ -167,8 +167,19 @@ def _variant_by_id(variant_id: str) -> dict[str, Any] | None:
     return None
 
 
-def _adapted(record: dict[str, Any]) -> dict[str, Any]:
-    return adapt_record(record)
+def _customer_record(record: dict[str, Any]) -> dict[str, Any]:
+    import copy
+
+    projected = copy.deepcopy(record)
+    projected.pop("field_provenance", None)
+    extensions = projected.get("extensions")
+    if isinstance(extensions, dict):
+        quarantine = extensions.pop("quarantine", None)
+        projected["restricted"] = bool(quarantine)
+    provenance = projected.get("provenance")
+    if isinstance(provenance, dict):
+        provenance.pop("sources", None)
+    return projected
 
 
 def _search_variants(query: str, make: str, model: str, year: str, powertrain: str, body_style: str = "") -> list[dict[str, Any]]:
@@ -655,6 +666,12 @@ class Handler(BaseHTTPRequestHandler):
                 _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "engine_commit": ENGINE_COMMIT, "catalog_revision": CATALOG_REVISION, "country_pack_status": taxes.get("status")})
             elif parsed.path == "/coverage":
                 _json(self, 200, _coverage())
+            elif parsed.path == "/facets":
+                makes = sorted({str((r.get("identity") or {}).get("make")) for r in VARIANTS if (r.get("identity") or {}).get("make")})
+                models = sorted({str((r.get("identity") or {}).get("model")) for r in VARIANTS if (r.get("identity") or {}).get("model")})
+                body_styles = sorted({str((r.get("identity") or {}).get("body_style")) for r in VARIANTS if (r.get("identity") or {}).get("body_style")})
+                powertrains = sorted({str((r.get("identity") or {}).get("powertrain")) for r in VARIANTS if (r.get("identity") or {}).get("powertrain")})
+                _json(self, 200, {"makes": makes, "models": models, "body_styles": body_styles, "powertrains": powertrains})
             elif parsed.path == "/vehicles":
                 qs = parse_qs(parsed.query)
                 items = _search_variants(
@@ -675,7 +692,7 @@ class Handler(BaseHTTPRequestHandler):
                     _json(self, 404, {"error": "not found"})
                     return
                 adapted = _adapted(record)
-                _json(self, 200, {"record": record, "adapter": adapted})
+                _json(self, 200, {"record": _customer_record(record), "adapter": adapted})
             else:
                 _json(self, 404, {"error": "not found"})
         except Exception as exc:
