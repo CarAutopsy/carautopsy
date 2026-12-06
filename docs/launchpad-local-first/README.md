@@ -85,6 +85,33 @@ Screenshots are in `apps/web/screenshots/`:
 - `mobile-dashboard.png`
 - `mobile-print-report.png`
 
+## Engine-first rebuild (Launchpad II)
+
+The website is now a thin customer-facing interface to the existing CarAutopsy
+engine. Financial arithmetic was removed from the frontend; TCO, coverage,
+scenario and PRESSROOM report results come from `apps/api/engine_service.py`
+running on the private Ubuntu runner VM.
+
+- `GET /api/health`, `/api/coverage`, `/api/vehicles`
+- `GET /api/vehicles/:id`
+- `POST /api/scenario`, `/api/report`, `/api/finance`
+- Canonical catalogue search exposes ledger coverage separately from
+  calculation-ready coverage; missing fields remain `UNKNOWN`.
+- Synthetic fixture `synthetic-demo` is isolated for integration testing only.
+
+Verification (Node only; no Python on the desktop):
+
+| Check | Result |
+|---|---|
+| `npm run build` | pass |
+| `npm run typecheck` | pass |
+| `npm run lint` | 0 errors, 0 warnings (8 informational style suggestions) |
+| `npm run test` | 29 passed |
+| `npm run test:e2e` | 16 passed (desktop + mobile) |
+
+Engine-side checks run on the VM: `python3 -m py_compile apps/api/engine_service.py`,
+plus scenario/report smoke tests against `synthetic-demo`.
+
 ## Owner gates before public launch
 
 1. Accept or reject the branding/asset usage under #303.

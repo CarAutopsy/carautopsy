@@ -1,107 +1,136 @@
 "use client";
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
-import type { FormEvent } from "react";
-import { businessEstimate, type BusinessInput } from "../lib/business";
+import { useEffect, useState } from "react";
 
-const blank: BusinessInput = {
-  purchase: "", resale: "", running: "", finance: "", years: "", annualKm: "",
-  vatRatePct: "20", deductiblePct: "100", taxRatePct: "25",
-};
+type Vehicle = { variant_id: string; make: string | null; model: string | null; variant_name: string | null; accepted: boolean };
 
-const money = (cents: number) => new Intl.NumberFormat("de-AT", {
-  style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2,
-}).format(cents / 100);
+function money(value: number) {
+  return new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR" }).format(value);
+}
 
-export function BusinessCalculator() {
-  const [values, setValues] = useState(blank);
-  const [result, setResult] = useState<ReturnType<typeof businessEstimate> | null>(null);
-  const [error, setError] = useState("");
+export default function BusinessCalculator() {
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [variantId, setVariantId] = useState("");
+  const [annualKm, setAnnualKm] = useState("15000");
+  const [years, setYears] = useState("5");
+  const [vatRatePct, setVatRatePct] = useState("20");
+  const [deductiblePct, setDeductiblePct] = useState("100");
+  const [taxRatePct, setTaxRatePct] = useState("25");
+  const [baseTotal, setBaseTotal] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  const reportHref = useMemo(() => {
-    if (!result) return "/reports";
-    const params = new URLSearchParams({ mode: "business", ...values });
-    return `/reports?${params.toString()}`;
-  }, [result, values]);
+  useEffect(() => {
+    fetch("/api/vehicles?limit=200")
+      .then((r) => r.json())
+      .then((data) => {
+        const accepted = (data.items || []).filter((v: Vehicle) => v.accepted);
+        setVehicles(accepted);
+        if (accepted.length) setVariantId(accepted[0].variant_id);
+      })
+      .catch(() => {});
+  }, []);
 
-  function calculate(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: React.FormEvent) {
     event.preventDefault();
+    setLoading(true);
+    setError(null);
+    setBaseTotal(null);
     try {
-      setResult(businessEstimate(values));
-      setError("");
-    } catch (problem) {
-      setResult(null);
-      setError(problem instanceof Error ? problem.message : "Invalid scenario.");
+      const res = await fetch("/api/scenario", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ variant_id: variantId, annual_km: Number(annualKm), years: Number(years) }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "scenario failed");
+      setBaseTotal(Number((data.tco as Record<string, unknown>).total_5y_eur));
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setLoading(false);
     }
   }
 
-  return (
-    <div className="calculator-layout">
-      <form onSubmit={calculate} className="card" data-testid="business-calculator">
-        <h2>Business assumptions</h2>
-        <div className="form-grid">
-          {([
-            ["purchase", "All-in purchase price (€)", "Include upfront taxes and fees; exclude interest."],
-            ["resale", "Expected net resale proceeds (€)", "Your estimate after selling costs."],
-            ["running", "Annual running costs (€)", "Energy, insurance, taxes, maintenance, tyres and inspections."],
-            ["finance", "Total financing interest and fees (€)", "Over the whole period; exclude principal."],
-            ["years", "Ownership years", "Whole years, 1 to 30."],
-            ["annualKm", "Annual distance (km)", "Whole number; 0 if not driven."],
-            ["vatRatePct", "VAT rate (%)", "Illustrative rate used to estimate recoverable VAT."],
-            ["deductiblePct", "Deductible share (%)", "Share of running and financing costs treated as deductible."],
-            ["taxRatePct", "Tax rate (%)", "Illustrative tax rate applied to the deductible share."],
-          ] as const).map(([key, label, help]) => (
-            <label key={key} className="field">
-              <span>{label}</span>
-              <input
-                name={key}
-                type="text"
-                inputMode={key.endsWith("Pct") ? "decimal" : key === "years" || key === "annualKm" ? "numeric" : "decimal"}
-                required
-                value={values[key]}
-                onChange={(event) => {
-                  setValues((old) => ({ ...old, [key]: event.target.value }));
-                  setResult(null);
-                  setError("");
-                }}
-              />
-              <small>{help}</small>
-            </label>
-          ))}
-        </div>
-        <p className="muted small">VAT recovery and tax treatment are illustrative only. Confirm treatment with an accountant before business use.</p>
-        <button className="button button-primary" type="submit">Calculate business cost</button>
-        {error ? <p role="alert" className="error">{error}</p> : null}
-      </form>
+  const vatRate = Number(vatRatePct) / 100;
+  const deductible = Number(deductiblePct) / 100;
+  const taxRate = Number(taxRatePct) / 100;
+  const vatRecoverable = baseTotal === null ? 0 : baseTotal * vatRate * deductible;
+  const taxShield = baseTotal === null ? 0 : (baseTotal - vatRecoverable) * taxRate * deductible;
+  const businessTotal = baseTotal === null ? 0 : baseTotal - vatRecoverable - taxShield;
 
-      <section className="card" aria-live="polite">
-        <h2>Business result</h2>
-        {result ? (
-          <div className="stack">
-            <p className="badge badge-user">ILLUSTRATIVE BUSINESS ASSUMPTIONS</p>
-            <div className="metric-grid">
-              <div className="metric-card"><p className="metric-label">Net business cost</p><p className="metric-value">{money(result.businessTotal)}</p></div>
-              <div className="metric-card"><p className="metric-label">Monthly equivalent</p><p className="metric-value">{money(result.businessMonthly)}</p></div>
-              <div className="metric-card"><p className="metric-label">Cost per kilometre</p><p className="metric-value">{result.businessPerKm === null ? "N/A" : money(result.businessPerKm)}</p></div>
+  return (
+    <main id="main-content" className="container page-stack">
+      <header className="page-heading">
+        <p className="eyebrow">Business calculator</p>
+        <h1>Illustrative business ownership cost.</h1>
+        <p className="muted">Base TCO comes from the engine; VAT and tax-shield figures are user assumptions.</p>
+      </header>
+      <form className="card form-grid" onSubmit={submit} data-testid="business-calculator">
+        <label>
+          Variant
+          <select className="input" value={variantId} onChange={(e) => setVariantId(e.target.value)} required>
+            {vehicles.map((v) => (
+              <option key={v.variant_id} value={v.variant_id}>
+                {v.make} {v.model} {v.variant_name || ""}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Annual km
+          <input className="input" name="annualKm" value={annualKm} onChange={(e) => setAnnualKm(e.target.value)} />
+        </label>
+        <label>
+          Years
+          <input className="input" name="years" value={years} onChange={(e) => setYears(e.target.value)} />
+        </label>
+        <label>
+          VAT rate %
+          <input className="input" name="vatRatePct" value={vatRatePct} onChange={(e) => setVatRatePct(e.target.value)} />
+        </label>
+        <label>
+          Deductible share %
+          <input className="input" name="deductiblePct" value={deductiblePct} onChange={(e) => setDeductiblePct(e.target.value)} />
+        </label>
+        <label>
+          Tax rate %
+          <input className="input" name="taxRatePct" value={taxRatePct} onChange={(e) => setTaxRatePct(e.target.value)} />
+        </label>
+        <div className="actions">
+          <button className="button button-primary" type="submit" disabled={loading || !variantId}>
+            {loading ? "Calculating..." : "Calculate business cost"}
+          </button>
+        </div>
+      </form>
+      {error && <div className="notice warning">{error}</div>}
+      {baseTotal !== null && (
+        <section className="card">
+          <h2>Net business cost</h2>
+          <div className="metric-grid">
+            <div className="metric-card">
+              <p className="metric-label">Base TCO</p>
+              <p className="metric-value">{money(baseTotal)}</p>
             </div>
-            <dl className="breakdown">
-              {[
-                ["Base ownership cost", result.total],
-                ["Less: illustrative VAT recovery", -result.vatRecoverable],
-                ["Less: illustrative tax shield", -result.taxShield],
-                ["Business net cost", result.businessTotal],
-              ].map(([label, amount]) => (
-                <div key={label}><dt>{label}</dt><dd>{money(Number(amount))}</dd></div>
-              ))}
-            </dl>
-            <p className="muted small">Tax shield illustration applies {result.deductiblePct}% deductibility at {result.taxRatePct}% to running and financing costs only.</p>
-            <div className="actions">
-              <Link className="button button-primary" href={reportHref}>Open printable report</Link>
+            <div className="metric-card">
+              <p className="metric-label">VAT recovery</p>
+              <p className="metric-value">{money(vatRecoverable)}</p>
+            </div>
+            <div className="metric-card">
+              <p className="metric-label">Tax shield</p>
+              <p className="metric-value">{money(taxShield)}</p>
+            </div>
+            <div className="metric-card">
+              <p className="metric-label">Net business cost</p>
+              <p className="metric-value">{money(businessTotal)}</p>
             </div>
           </div>
-        ) : <p className="muted">Enter all assumptions and calculate to see the business result.</p>}
-      </section>
-    </div>
+          <p className="muted small">
+            ILLUSTRATIVE BUSINESS ASSUMPTIONS. Confirm tax treatment with an accountant.
+          </p>
+        </section>
+      )}
+      {vehicles.length === 0 && <div className="notice">No calculation-ready variants are available in the current ledger.</div>}
+    </main>
   );
 }

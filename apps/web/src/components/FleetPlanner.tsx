@@ -1,99 +1,121 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import type { Baseline, Vehicle } from "../lib/vehicle";
-import { formatEur, recalculate, vehicleLabel } from "../lib/vehicle";
+import { useEffect, useState } from "react";
 
-type FleetRow = { quantity: number; annualKm: number };
+type Vehicle = { variant_id: string; make: string | null; model: string | null; variant_name: string | null; accepted: boolean };
+type Row = { id: string; total: number | null; monthly: number | null; error?: string };
 
-export function FleetPlanner({ vehicles, baseline }: { vehicles: Vehicle[]; baseline: Baseline }) {
-  const [rows, setRows] = useState<Record<string, FleetRow>>(() => Object.fromEntries(
-    vehicles.map((vehicle) => [vehicle.variant_id, { quantity: 1, annualKm: baseline.annualKm }]),
-  ));
+export default function FleetPlanner() {
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [annualKm, setAnnualKm] = useState("15000");
+  const [years, setYears] = useState("5");
+  const [rows, setRows] = useState<Row[]>([]);
+  const [loading, setLoading] = useState(false);
 
-  const calculated = useMemo(() => vehicles.map((vehicle) => {
-    const row = rows[vehicle.variant_id];
-    const assumption = {
-      annualKm: row.annualKm,
-      years: baseline.years,
-      electricity: baseline.electricity,
-      petrol: baseline.petrol,
-      diesel: baseline.diesel,
-      purchaseDeltaPct: 0,
-      depreciationPctPerYear: 0,
-      usedCarAgeYears: 0,
-      usedCarKm: 0,
-      unexpectedMaintenanceEur: 0,
-    };
-    const perVehicle = recalculate(vehicle, assumption, baseline);
-    return { vehicle, row, perVehicle, total: perVehicle.total_adjusted_eur * row.quantity };
-  }), [vehicles, rows, baseline]);
+  useEffect(() => {
+    fetch("/api/vehicles?limit=200")
+      .then((r) => r.json())
+      .then((data) => setVehicles((data.items || []).filter((v: Vehicle) => v.accepted)))
+      .catch(() => {});
+  }, []);
 
-  const fleetTotal = calculated.reduce((sum, item) => sum + item.total, 0);
-  const fleetMonthly = fleetTotal / (baseline.years * 12);
-  const fleetKm = calculated.reduce((sum, item) => sum + item.row.annualKm * item.row.quantity * baseline.years, 0);
+  function toggle(id: string) {
+    setSelected((current) =>
+      current.includes(id) ? current.filter((v) => v !== id) : [...current, id],
+    );
+  }
+
+  async function run() {
+    setLoading(true);
+    const results = await Promise.all(
+      selected.map(async (id) => {
+        try {
+          const res = await fetch("/api/scenario", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ variant_id: id, annual_km: Number(annualKm), years: Number(years) }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "failed");
+          return { id, total: Number((data.tco as Record<string, unknown>).total_5y_eur), monthly: Number((data.tco as Record<string, unknown>).monthly_eur) };
+        } catch (e) {
+          return { id, total: null, monthly: null, error: String(e) };
+        }
+      }),
+    );
+    setRows(results);
+    setLoading(false);
+  }
 
   return (
-    <div className="stack">
-      <div className="metric-grid">
-        <div className="metric-card"><p className="metric-label">Fleet cost over {baseline.years} years</p><p className="metric-value">{formatEur(fleetTotal)}</p></div>
-        <div className="metric-card"><p className="metric-label">Fleet monthly equivalent</p><p className="metric-value">{formatEur(fleetMonthly)}</p></div>
-        <div className="metric-card"><p className="metric-label">Fleet kilometres</p><p className="metric-value">{Math.round(fleetKm).toLocaleString("de-AT")}</p></div>
-      </div>
-
-      <div className="table-wrap card">
-        <table className="data-table">
-          <caption className="sr-only">Fleet planning by vehicle</caption>
-          <thead>
-            <tr>
-              <th scope="col">Vehicle</th>
-              <th scope="col">Quantity</th>
-              <th scope="col">Annual km each</th>
-              <th scope="col">Annual cost each</th>
-              <th scope="col">Fleet total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {calculated.map(({ vehicle, row, perVehicle, total }) => (
-              <tr key={vehicle.variant_id}>
-                <th scope="row">{vehicleLabel(vehicle)}<span className="vehicle-id">{vehicle.variant_id}</span></th>
-                <td>
-                  <input
-                    className="compact-input"
-                    type="number"
-                    min={0}
-                    max={500}
-                    value={row.quantity}
-                    aria-label={`Quantity for ${vehicleLabel(vehicle)}`}
-                    onChange={(event) => {
-                      const quantity = Math.max(0, Math.min(500, Number(event.target.value) || 0));
-                      setRows((old) => ({ ...old, [vehicle.variant_id]: { ...old[vehicle.variant_id], quantity } }));
-                    }}
-                  />
-                </td>
-                <td>
-                  <input
-                    className="compact-input"
-                    type="number"
-                    min={0}
-                    max={100000}
-                    step={500}
-                    value={row.annualKm}
-                    aria-label={`Annual kilometres for ${vehicleLabel(vehicle)}`}
-                    onChange={(event) => {
-                      const annualKm = Math.max(0, Math.min(100000, Number(event.target.value) || 0));
-                      setRows((old) => ({ ...old, [vehicle.variant_id]: { ...old[vehicle.variant_id], annualKm } }));
-                    }}
-                  />
-                </td>
-                <td className="numeric">{formatEur(perVehicle.total_adjusted_eur)}</td>
-                <td className="numeric">{formatEur(total)}</td>
+    <main id="main-content" className="container page-stack">
+      <header className="page-heading">
+        <p className="eyebrow">Fleet management</p>
+        <h1>Engine-backed fleet analysis.</h1>
+        <p className="muted">Select calculation-ready variants and run the TCO engine for each.</p>
+      </header>
+      <section className="card">
+        <div className="form-grid">
+          <label>
+            Annual km
+            <input className="input" value={annualKm} onChange={(e) => setAnnualKm(e.target.value)} />
+          </label>
+          <label>
+            Years
+            <input className="input" value={years} onChange={(e) => setYears(e.target.value)} />
+          </label>
+        </div>
+        <div className="table-wrap">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Variant</th>
+                <th scope="col">Select</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="muted small">Fleet figures reuse the same published baseline and are illustrative planning estimates. They do not include fleet discounts, procurement, resale timing or tax advice.</p>
-    </div>
+            </thead>
+            <tbody>
+              {vehicles.map((v) => (
+                <tr key={v.variant_id}>
+                  <th scope="row">{v.make} {v.model} {v.variant_name || ""}</th>
+                  <td>
+                    <input type="checkbox" checked={selected.includes(v.variant_id)} onChange={() => toggle(v.variant_id)} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="actions">
+          <button className="button button-primary" type="button" onClick={run} disabled={loading || selected.length === 0}>
+            {loading ? "Calculating..." : "Run fleet analysis"}
+          </button>
+        </div>
+      </section>
+      {rows.length > 0 && (
+        <section className="table-wrap">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Variant</th>
+                <th scope="col">5-year TCO</th>
+                <th scope="col">Monthly</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.id}>
+                  <th scope="row">{row.id}</th>
+                  <td className="numeric">{row.total === null ? "UNKNOWN" : `${row.total.toFixed(2)} EUR`}</td>
+                  <td className="numeric">{row.monthly === null ? "UNKNOWN" : `${row.monthly.toFixed(2)} EUR`}</td>
+                  <td>{row.error || "OK"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+    </main>
   );
 }

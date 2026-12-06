@@ -1,42 +1,91 @@
 import Link from "next/link";
-import { CompareView } from "../../components/CompareView";
-import { Notice } from "../../components/Ui";
-import { DATA_NOTICE, loadSiteData } from "../../lib/site";
+import { ENGINE_URL } from "../../lib/engine";
 
 export const dynamic = "force-dynamic";
 
-function first(value: string | string[] | undefined): string {
-  return Array.isArray(value) ? value[0] ?? "" : value ?? "";
+type VehicleResponse = { record?: { identity?: Record<string, unknown> }; adapter?: { accepted?: boolean; missing_mandatory_inputs?: string[] } };
+type ScenarioResponse = { tco?: Record<string, unknown>; error?: string };
+
+async function fetchVehicle(id: string) {
+  try {
+    const res = await fetch(`${ENGINE_URL}/vehicles/${encodeURIComponent(id)}`, { cache: "no-store" });
+    if (!res.ok) return null;
+    return (await res.json()) as VehicleResponse;
+  } catch {
+    return null;
+  }
 }
 
-export default async function ComparePage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+async function fetchScenario(id: string) {
+  try {
+    const res = await fetch(`${ENGINE_URL}/scenario`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ variant_id: id, annual_km: 15000, years: 5 }),
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as ScenarioResponse;
+  } catch {
+    return null;
+  }
+}
+
+export default async function ComparePage({ searchParams }: { searchParams: Promise<{ v?: string | string[] }> }) {
   const params = await searchParams;
-  const { vehicles, baseline, warnings, synthetic } = await loadSiteData();
-  const requested = first(params.v).split(",").map((value) => value.trim()).filter(Boolean);
-  const valid = requested.filter((id) => vehicles.some((vehicle) => vehicle.variant_id === id)).slice(0, 4);
-  const selected = valid.length > 0 ? valid : vehicles.slice(0, 2).map((vehicle) => vehicle.variant_id);
+  const ids = (Array.isArray(params.v) ? params.v.join(",") : params.v || "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean)
+    .slice(0, 4);
+  const chosen = await Promise.all(ids.map(async (id) => ({ id, vehicle: await fetchVehicle(id), scenario: await fetchScenario(id) })));
 
   return (
     <main id="main-content" className="container page-stack">
       <header className="page-heading">
-        <p className="eyebrow">Comparison</p>
-        <h1>Put the numbers side by side.</h1>
-        <p className="muted">The same baseline assumptions are applied to every selected vehicle. Open the catalogue to change the selection.</p>
+        <p className="eyebrow">Vehicle comparison</p>
+        <h1>Cost comparison</h1>
+        <p className="muted">Engine-backed TCO at 15,000 km/year over 5 years. Missing data remains UNKNOWN.</p>
       </header>
-      {requested.length > 0 && valid.length !== requested.length && (
-        <Notice tone="warning">Some requested vehicle IDs were not found in the published artifact and were ignored.</Notice>
+      {chosen.length === 0 && <p className="muted">Select variants from the catalogue.</p>}
+      {chosen.length > 0 && (
+        <section className="table-wrap">
+          <table className="data-table">
+            <caption className="sr-only">Vehicle comparison</caption>
+            <thead>
+              <tr>
+                <th scope="col">Vehicle</th>
+                <th scope="col">Powertrain</th>
+                <th scope="col">5-year TCO</th>
+                <th scope="col">Monthly</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {chosen.map(({ id, vehicle, scenario }) => {
+                const identity = (vehicle?.record as { identity?: Record<string, unknown> } | undefined)?.identity || {};
+                const tco = scenario?.tco as Record<string, unknown> | undefined;
+                return (
+                  <tr key={id}>
+                    <th scope="row">
+                      {String(identity.make || "")} {String(identity.model || "")} {String(identity.variant_name || "")}
+                      <span className="vehicle-id">{id}</span>
+                    </th>
+                    <td>{String(identity.powertrain || "UNKNOWN")}</td>
+                    <td className="numeric">{tco ? `${Number(tco.total_5y_eur).toFixed(2)} EUR` : "UNKNOWN"}</td>
+                    <td className="numeric">{tco ? `${Number(tco.monthly_eur).toFixed(2)} EUR` : "UNKNOWN"}</td>
+                    <td>{vehicle?.adapter?.accepted ? "READY" : "MISSING FIELDS"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
       )}
-      {valid.length === 0 && vehicles.length > 0 && (
-        <Notice>No valid selection was supplied, so the first two published variants are shown as a preview.</Notice>
-      )}
-      {warnings.length > 0 && <Notice tone="warning">{warnings.map((warning) => <p key={warning}>{warning}</p>)}</Notice>}
-      <Notice>{DATA_NOTICE}</Notice>
-      <CompareView vehicles={vehicles} selected={selected} baseline={baseline} synthetic={synthetic} />
-      <p className="muted small"><Link className="text-link" href="/catalogue">← Back to catalogue</Link></p>
+      <div className="actions">
+        <Link className="button button-secondary" href="/catalogue">Back to catalogue</Link>
+        <Link className="button button-primary" href={`/reports?v=${ids.map(encodeURIComponent).join(",")}`}>Open printable report</Link>
+      </div>
     </main>
   );
 }
