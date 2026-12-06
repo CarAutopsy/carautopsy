@@ -26,10 +26,12 @@ def _dig_any(node, path):
     cur = node
     for part in path.split("."):
         if isinstance(cur, list):
-            try:
-                cur = cur[int(part)]
-            except (ValueError, IndexError):
+            if not re.fullmatch(r"0|[1-9][0-9]*", part):
                 return False, None
+            idx = int(part)
+            if idx >= len(cur):
+                return False, None
+            cur = cur[idx]
         elif isinstance(cur, dict):
             if part not in cur:
                 return False, None
@@ -81,13 +83,8 @@ def extract_record_observations(vid: str, rec: dict, ev: dict, corpus_meta: dict
             entries.append((k, v))
     ident = rec.get("identity", {})
     for field, meta in entries:
-        value = None
-        node = rec
-        for part in field.split("."):
-            node = node.get(part) if isinstance(node, dict) else None
-            if node is None:
-                break
-        value = node
+        found, value = _dig_any(rec, field)
+        extraction = "missing" if not found else ("null" if value is None else "found")
         is_price = field.startswith("offers.")
         src = next((s for s in ev.get("primary_sources", []) if s.get("source_id") == ("AT-PL" if is_price else "ADAC-TEST")), {})
         obs.append({
@@ -102,22 +99,32 @@ def extract_record_observations(vid: str, rec: dict, ev: dict, corpus_meta: dict
             "acceptance_receipt": "ADAPTER_COMPATIBLE (tco_adapter) + CONDITIONAL_SCENARIO extension Ã¢â‚¬â€ NOT independent acceptance",
             "permitted_use": "conditional scenario calculation only; publication blocked (SENTINEL HOLD, DATA-RIGHTS)",
             "mapped_by_adapter": field in adapted.get("mapped_fields", []),
+            "extraction": extraction,
         })
     return obs
+
+
+def _valid_number(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and v >= 0
 
 
 def resolve_input(field: str, rec: dict, pack: dict) -> dict:
     """Task 5: engine input contract Ã¢â‚¬â€ accepted observation | approved pack rule |
     explicit user assumption | DATA_GAP. Unapproved defaults never enter."""
-    if field.startswith("offers.0."):
-        k = "purchase_price_excl_vat_eur" if "excl" in field else "list_price_minor"
-        found, v = _dig_any(rec, "offers.0." + k)
-        if not found:
-            return {"field": field, "value": None, "source_class": "DATA_GAP",
-                    "locator": f"catalog/variants/{rec['variant_id']}.json#offers.0.{k}",
-                    "note": "missing path (SOV-004)"}
-        return {"field": field, "value": v, "source_class": "ACCEPTED_OBSERVATION",
-                "locator": f"catalog/variants/{rec['variant_id']}.json#offers.0.{k}"}
+    if field.startswith("offers."):
+        SUPPORTED = ("offers.0.purchase_price_excl_vat_eur", "offers.0.list_price_minor")
+        if field not in SUPPORTED:
+            return {"field": field, "value": None, "source_class": "UNSUPPORTED_FIELD",
+                    "locator": f"catalog/variants/{rec['variant_id']}.json#{field}",
+                    "note": "offer field not in the supported allowlist (exact-path resolution)"}
+        found, v = _dig_any(rec, field)
+        if not found or v is None or not _valid_number(v) or v <= 0:
+            return {"field": field, "value": v, "source_class": "DATA_GAP",
+                    "locator": f"catalog/variants/{rec['variant_id']}.json#{field}",
+                    "note": "missing/null/invalid price cannot be accepted (SOV-002)"}
+        return {"field": field, "value": v, "source_class": "CONDITIONAL_OBSERVATION",
+                "locator": f"catalog/variants/{rec['variant_id']}.json#{field}",
+                "note": "SOV-001 independent-acceptance receipt binding pending (queue item 2); never ACCEPTED without it"}
     if field == "registration.first_registration_date":
         return {"field": field, "value": rec.get("registration", {}).get("first_registration_date"),
                 "source_class": "USER_ASSUMPTION", "locator": "SCENARIO-labeled trial input (SENTINEL F05)"}

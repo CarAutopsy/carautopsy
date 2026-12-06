@@ -93,6 +93,68 @@ def test_sov004_tesla_offer_fixture():
     assert nullprobe == (True, None), "present null must be distinguished from missing"
 
 
+def test_p01_tesla_offer_resolves():
+    from sovereign_db_reconcile import _dig_any
+    assert _dig_any(_rec("tesla.model-y.hinterradantrieb.rwd"), "offers.0.list_price_minor") == (True, 3999000)
+
+
+def test_p02_negative_index_rejected():
+    from sovereign_db_reconcile import _dig_any
+    assert _dig_any(_rec("tesla.model-y.hinterradantrieb.rwd"), "offers.-1.list_price_minor")[0] is False
+
+
+def test_p03_signed_index_rejected():
+    from sovereign_db_reconcile import _dig_any
+    assert _dig_any(_rec("tesla.model-y.hinterradantrieb.rwd"), "offers.+0.list_price_minor")[0] is False
+
+
+def test_p04_leading_zero_index_rejected():
+    from sovereign_db_reconcile import _dig_any
+    assert _dig_any(_rec("tesla.model-y.hinterradantrieb.rwd"), "offers.00.list_price_minor")[0] is False
+
+
+def test_p05_out_of_bounds_rejected():
+    from sovereign_db_reconcile import _dig_any
+    assert _dig_any(_rec("tesla.model-y.hinterradantrieb.rwd"), "offers.9.list_price_minor")[0] is False
+
+
+def test_p06_null_vs_missing():
+    from sovereign_db_reconcile import _dig_any
+    assert _dig_any({"a": {"b": None}}, "a.b") == (True, None)
+    assert _dig_any({"a": {}}, "a.b") == (False, None)
+
+
+def test_p07_extract_gross_price():
+    from sovereign_db_reconcile import extract_record_observations
+    rec = _rec("tesla.model-y.hinterradantrieb.rwd")
+    obs = {o["field"]: o for o in extract_record_observations(rec["variant_id"], rec, {}, {})}
+    o = obs["offers.0.list_price_minor"]
+    assert o["value"] == 3999000 and o.get("extraction") == "found", o
+
+
+def test_p08_extract_net_price():
+    from sovereign_db_reconcile import extract_record_observations
+    rec = _rec("renault.5.etech.52kwh-150")
+    obs = {o["field"]: o for o in extract_record_observations(rec["variant_id"], rec, {}, {})}
+    o = obs["offers.0.purchase_price_excl_vat_eur"]
+    assert o["value"] == rec["offers"][0]["purchase_price_excl_vat_eur"] and o["value"] is not None
+    assert o.get("extraction") == "found"
+
+
+def test_p09_unsupported_offer_field_rejected():
+    from sovereign_db_reconcile import resolve_input
+    r = resolve_input("offers.0.vat_basis", _rec("tesla.model-y.hinterradantrieb.rwd"), {})
+    assert r["source_class"] == "UNSUPPORTED_FIELD", r
+
+
+def test_p10_null_price_never_accepted():
+    from sovereign_db_reconcile import resolve_input
+    rec = _rec("tesla.model-y.hinterradantrieb.rwd")
+    rec["offers"][0]["purchase_price_excl_vat_eur"] = None
+    r = resolve_input("offers.0.purchase_price_excl_vat_eur", rec, {})
+    assert r["source_class"] != "ACCEPTED_OBSERVATION", r
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
