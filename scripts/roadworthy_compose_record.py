@@ -124,7 +124,7 @@ def _build_record(ev, f, price_status, args) -> dict:
             "max_permissible_mass_kg": val(f, "dimensions.max_permissible_mass_kg"),
         },
         "emissions": {"co2_wltp_gpkm": val(f, "emissions.co2_wltp_gpkm")},
-        "registration": {"first_registration_date": None, "registration_status": "SCENARIO_NOT_OBSERVED", "registration_note": "No observed registration exists; the engine scenario carries first_registration_date=2026-12-06 as a labeled SCENARIO input (trial spec), equal to the engine-default mission scenario. SENTINEL F05."},
+        "registration": {"first_registration_date": "SCENARIO:2026-12-06", "registration_status": "SCENARIO_NOT_OBSERVED", "registration_note": "No observed registration exists; this is a labeled SCENARIO marker, not an observed date. The engine scenario carries first_registration_date=2026-12-06 as a labeled SCENARIO input (trial spec), equal to the engine-default mission scenario. SENTINEL F05."},
         "offers": [{
             "currency": "EUR",
             "market": "AT",

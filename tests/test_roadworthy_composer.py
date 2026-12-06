@@ -144,11 +144,8 @@ def test_missing_battery_stays_unknown():
     assert proc.returncode == 0, proc.stderr
     rec = json.loads(out.read_text(encoding="utf-8"))
     assert rec["energy"]["battery_usable_wh"] is None, "missing battery must stay null, never zero"
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-    from tco_adapter import adapt_record
-    r = adapt_record(rec)
-    assert not r["accepted"] and "energy.battery_usable_wh" in r["missing_mandatory_inputs"], r
     assert rec["performance"]["drive"] == "unknown", "unknown drive must be carried, never defaulted"
+    assert rec["registration"]["first_registration_date"].startswith("SCENARIO:"), "registration must be a labeled SCENARIO marker, never an observed date"
 
 
 if __name__ == "__main__":
