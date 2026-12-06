@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-07T00:00:00Z",
+  "operation": "OPERATION ROADWORTHY III checkpoint reconciliation",
+  "engine": {
+    "service": "apps/api/engine_service.py",
+    "bridge_port": 8001,
+    "legacy_website_port": 8000,
+    "engine_commit": "0bf1728a17eb7a81e430da4e596210291e65304e",
+    "coordination": "OpenCode MUST consume the 15-vehicle engine instance on :8001 (bridge) and verify its catalogue revision; :8000 is restarted from the same head for the legacy website path"
+  },
+  "accepted_count": 15,
+  "variants": [
+    {
+      "variant_id": "renault.5.etech.52kwh-150",
+      "identity": {
+        "make": "Renault",
+        "model": "Renault 5",
+        "variant": "Techno 150 Comfort Range",
+        "trim": "Techno",
+        "body_style": "hatchback",
+        "drive": "fwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/renault5_e_tech_at_evidence_20261206.json",
+        "sha256": "1b77351a17c5e5ba9cb8b37f379871cfb651b53ae66e1b727f416c8195480057"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/renault.5.etech.52kwh-150.json",
+        "sha256": "dc58a796aa7ddb107630aed7f8be458e6e73222bccc729e2234b8ea20d3cb474"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_renault.5.etech.52kwh-150.json",
+        "sha256": null
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_renault.5.etech.52kwh-150.json",
+        "sha256": null
+      },
+      "audit_verdict": "CONFIRMED (ROADWORTHY II audit; drive re-verified at6481 Frontantrieb)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "renault.scenic.etech.220-long-range-iconic",
+      "identity": {
+        "make": "Renault",
+        "model": "Scenic",
+        "variant": "Iconic 220 Long Range",
+        "trim": "Iconic",
+        "body_style": "suv",
+        "drive": "fwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/renault_scenic_e_tech_at_evidence_20261206.json",
+        "sha256": "7796420dcf3e0f78e9cfd9c7fa45e7492d245bde8b0a58c1d0cc884b339874cd"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/renault.scenic.etech.220-long-range-iconic.json",
+        "sha256": "e2f71ab0717af888d0597f667e50a34355815efb9a11c0084c90d1985e4bff0e"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_renault.scenic.etech.220-long-range-iconic.json",
+        "sha256": "1df36a3f56298a300a39ea1f56f44e0382bd6eb74390b7606f3106cc21359521"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_renault.scenic.etech.220-long-range-iconic.json",
+        "sha256": "1b0e58e77d649450bfd1a461f1cde3ece873c8d1b26330720c7f42472f485c73"
+      },
+      "audit_verdict": "CONFIRMED (ROADWORTHY II batch-2; drive re-verified at6440 Kraftuebertragung Vorderrad)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "kia.ev3.standard-range-air",
+      "identity": {
+        "make": "Kia",
+        "model": "EV3",
+        "variant": "Air Standard Range",
+        "trim": "Air",
+        "body_style": "suv",
+        "drive": "fwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/kia_ev3_at_evidence_20261206.json",
+        "sha256": "4d8c3492510311b52848e82272d902ace62cb8dbd82e9a38a6a6846fe57334db"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/kia.ev3.standard-range-air.json",
+        "sha256": "be61806e4644924193e42e4d51e3a28ad0a90ba81e6ea5d42506325aa1668999"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_kia.ev3.standard-range-air.json",
+        "sha256": "7e898ccf95d4ffb0166bf05c26d84ac6e388fa0f7769fdfa013ef72929650986"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_kia.ev3.standard-range-air.json",
+        "sha256": "6a995737d66142b584fc6021e7436e9eee7904beccf832ef5ac58fc2ac31de6b"
+      },
+      "audit_verdict": "CONFIRMED (ROADWORTHY II batch-2; drive re-verified at6480 Frontantrieb)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "tesla.model-y.hinterradantrieb.rwd",
+      "identity": {
+        "make": "Tesla",
+        "model": "Model Y",
+        "variant": "Hinterradantrieb",
+        "trim": "Hinterradantrieb",
+        "body_style": "suv",
+        "drive": "rwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/tesla_model_y_at_evidence_20261206.json",
+        "sha256": "d6a7e6479e9bb96d62b5d09b896c4b19c4414ffea8d615fecf0d053e15c8fc78"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/tesla.model-y.hinterradantrieb.rwd.json",
+        "sha256": "6e363807b5068ff1c7347c065d6f3038ecf76313719d6d631950dd099355307a"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_tesla.model-y.hinterradantrieb.rwd.json",
+        "sha256": "5098d116d0394cbefa7b6bd1a5016049435cb4d2bd7f3ebf7f5fd2b99692e2d5"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_tesla.model-y.hinterradantrieb.rwd.json",
+        "sha256": "00fc6fc008f8abcea2cc508c045b25450b87ac607173b4a7cf891f65e5e49257"
+      },
+      "audit_verdict": "CONFIRMED with CORRECTED drive (checkpoint F-fix: silent-fwd default replaced by AT6613 Hinterrad evidence)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "volkswagen.id3.neo.79-style",
+      "identity": {
+        "make": "Volkswagen",
+        "model": "ID.3",
+        "variant": "Style 79 kWh",
+        "trim": "Style",
+        "body_style": "hatchback",
+        "drive": "rwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/vw_id3_neo_at_evidence_20261206.json",
+        "sha256": "d54dfe664343b91600823c7814a72c642de02ce0807861f003ec9eddf67dbff3"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/volkswagen.id3.neo.79-style.json",
+        "sha256": "c5264b93d16255f7ea44986ff856cbe5911c5adb4d8f3cb3d222682cdd386153"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_volkswagen.id3.neo.79-style.json",
+        "sha256": "2edbf8f4fe017d38b736bff36dde931a1385b6485d294f24f2caf69709526105"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_volkswagen.id3.neo.79-style.json",
+        "sha256": "177f2d9d87a7f7cf462349db15ef0c3bda027f838cbd8fa869dbf75dd05dd366"
+      },
+      "audit_verdict": "CONFIRMED with CORRECTED drive (checkpoint F-fix: silent-fwd default replaced by at6679 Hinterrad evidence)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "renault.megane.etech.220-long-range-techno",
+      "identity": {
+        "make": "Renault",
+        "model": "Megane",
+        "variant": "Techno 220",
+        "trim": "Techno",
+        "body_style": "hatchback",
+        "drive": "fwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/renault.megane.etech.220-long-range-techno_evidence_20261206.json",
+        "sha256": "1900378017513ddfa9f972b270dc1b829bbbcdfc86f6bc66409be1e2e6384819"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/renault.megane.etech.220-long-range-techno.json",
+        "sha256": "32560891c8c175ca73f5e1d6c80985ba794ba43659695f32060abe117f13e1f9"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_renault.megane.etech.220-long-range-techno.json",
+        "sha256": "8369bdec3b4ad5f4d6f938b6b94ca0e6f7e312f2382c39fcb5679287dcac3f3c"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_renault.megane.etech.220-long-range-techno.json",
+        "sha256": "087ab6f580449933bbce5309fbe9cefe6abbcb71577dc426a87b5a9647ca6e29"
+      },
+      "audit_verdict": "CONFIRMED (Qwen batch-B audit5; drive re-verified at6222 Frontantrieb)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "renault.r4.etech.150-techno",
+      "identity": {
+        "make": "Renault",
+        "model": "R4",
+        "variant": "Techno 150",
+        "trim": "Techno",
+        "body_style": "suv",
+        "drive": "fwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/renault.r4.etech.150-techno_evidence_20261206.json",
+        "sha256": "949e097995b513a18a0847ef0317e32e152eef0939a9e429dd78439b63ccffb9"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/renault.r4.etech.150-techno.json",
+        "sha256": "758315b5527f4048eac4c6bfd16baa6daf0ffc37c19a96acd85d3a6fbb323b7a"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_renault.r4.etech.150-techno.json",
+        "sha256": "c8168acc6ff18b0dbf0cd64817c3f2ca7b93cc13ac8fabe55c12abfc5ed4d444"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_renault.r4.etech.150-techno.json",
+        "sha256": "26460e88814467b4d39110718295da72e671d1e5320a3fb79de75cec5fbda20d"
+      },
+      "audit_verdict": "CONFIRMED (Qwen batch-B audit5; drive re-verified at6541 Frontantrieb)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "citroen.c3.etank.113-standard-you",
+      "identity": {
+        "make": "Citroen",
+        "model": "C3",
+        "variant": "YOU Elektro 113 Standard Range",
+        "trim": "YOU",
+        "body_style": "hatchback",
+        "drive": "fwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/citroen.c3.etank.113-standard-you_evidence_20261206.json",
+        "sha256": "3f473afc051b6a726d7ff1f0078abc5fec07768dff20a828b310e2435d108f86"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/citroen.c3.etank.113-standard-you.json",
+        "sha256": "fc3e629f0506ff339f96597fe7efedad516c9215476ac8437b64d512f49ecbae"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_citroen.c3.etank.113-standard-you.json",
+        "sha256": "92fa04a6918db55c2d6198fc9b4740d70fceaaae9c19c47716168a6a3ea991b4"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_citroen.c3.etank.113-standard-you.json",
+        "sha256": "4646fb3921a99e77501de237d36aebd9c0887b65fc2f5da4c92c75a487df4f65"
+      },
+      "audit_verdict": "CONFIRMED (Qwen batch-B audit5; drive re-verified AT6525 Frontantrieb)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "fiat.grande-panda.electro.la-prima",
+      "identity": {
+        "make": "Fiat",
+        "model": "Grande Panda",
+        "variant": "LA PRIMA Elektro",
+        "trim": "LA PRIMA",
+        "body_style": "hatchback",
+        "drive": "fwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/fiat.grande-panda.electro.la-prima_evidence_20261206.json",
+        "sha256": "567cbaf443901d7cacf1e642f716e66a47829edbc878a9b56e2d6aeb353b9d13"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/fiat.grande-panda.electro.la-prima.json",
+        "sha256": "5a2cd739fb42416ce036ab107b6d2abc72a9cc4c435a65e6a536a74838e52b1e"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_fiat.grande-panda.electro.la-prima.json",
+        "sha256": "9988db0dabcf52a8765aa3d11518105b25c59d9ffc70ed261f271ae3ed04cff2"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_fiat.grande-panda.electro.la-prima.json",
+        "sha256": "3f72751b100de371357c3cb20bd19a5e2d083182b16e295e3d652d67e052b438"
+      },
+      "audit_verdict": "CONFIRMED after CORRECTED price (Qwen audit5 flagged VAT-pair break; PDF-verified netto 23.666,67; drive re-verified at6526)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "peugeot.208.etank.156-gt-exclusive",
+      "identity": {
+        "make": "Peugeot",
+        "model": "208",
+        "variant": "GT EXCLUSIVE Elektro 156",
+        "trim": "GT EXCLUSIVE",
+        "body_style": "hatchback",
+        "drive": "fwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/peugeot.208.etank.156-gt-exclusive_evidence_20261206.json",
+        "sha256": "0a0c8860931606de515aa3f82bac5176c37f0413ceeb096d04047a4b88508f44"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/peugeot.208.etank.156-gt-exclusive.json",
+        "sha256": "a77c761e619b3f24aefdecd36a34e014c74f60f6334ceb58e5bcec2e8d3b3bab"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_peugeot.208.etank.156-gt-exclusive.json",
+        "sha256": "5fed3c2a552ee56a42d0468197344eda3ea9068f4d66153d5f8ff96ed754236a"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_peugeot.208.etank.156-gt-exclusive.json",
+        "sha256": "c5bcede0ed3deba4fb10753c88eca8918d2313e18b533a2253b8c43005cb4cf7"
+      },
+      "audit_verdict": "CONFIRMED after CORRECTED WLTP (Qwen audit5 flagged implausible ratio; header-verified 14,5; drive re-verified at6392)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "jeep.avenger.elettrica.longitude",
+      "identity": {
+        "make": "Jeep",
+        "model": "Avenger",
+        "variant": "Longitude Elektro",
+        "trim": "Longitude",
+        "body_style": "suv",
+        "drive": "fwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/jeep.avenger.elettrica.longitude_evidence_20261206.json",
+        "sha256": "2baabed58656689cdaeb20fc7e33ba67ac0ca204a2b5631e27f46d212a0ed895"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/jeep.avenger.elettrica.longitude.json",
+        "sha256": "55fb9aab10a55ecbc5588aa50ff0630dd98ca49a18b115014dbaf21b8ff40156"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_jeep.avenger.elettrica.longitude.json",
+        "sha256": "da88dd05961fd0cbf78b5ce5f721155b6ea55c3d3fc6b6317f9d8fdff02792f4"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_jeep.avenger.elettrica.longitude.json",
+        "sha256": "d4573e3236e3c638380f8a916f596fab4196c41bbd7af6811f081518e29830ea"
+      },
+      "audit_verdict": "PENDING (Qwen batch-C audit6 in flight)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "alfa-romeo.junior.elettrica",
+      "identity": {
+        "make": "Alfa Romeo",
+        "model": "Junior",
+        "variant": "Elettrica",
+        "trim": "Elettrica (Basis)",
+        "body_style": "hatchback",
+        "drive": "fwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/alfa-romeo.junior.elettrica_evidence_20261206.json",
+        "sha256": "49a3f5f1f3ae9a15c1e3b482a8b43601a7b5ae0021e61c04f486d0c9602c6141"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/alfa-romeo.junior.elettrica.json",
+        "sha256": "4b46fbd5bcfc7ef1e3080f91546ca35a085e55b66ee242c9df2cf32b4d946442"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_alfa-romeo.junior.elettrica.json",
+        "sha256": "bb4909400f26d34e681754cbe944acc1a763ab5f296152c0fd6b68dd2374ddc0"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_alfa-romeo.junior.elettrica.json",
+        "sha256": "51df533d2c08df3297a4ce2df4c103d918d80fb64c1e95da0aeb45d5fdeed788"
+      },
+      "audit_verdict": "PENDING (Qwen batch-C audit6 in flight)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "audi.q4-etron.40-advanced",
+      "identity": {
+        "make": "Audi",
+        "model": "Q4 e-tron",
+        "variant": "40 Advanced",
+        "trim": "40 Advanced",
+        "body_style": "suv",
+        "drive": "rwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/audi.q4-etron.40-advanced_evidence_20261206.json",
+        "sha256": "eb2469a2d570cbac82af5c9fb508747a7e44f66a8819c45eb696dc8a0eaa47e4"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/audi.q4-etron.40-advanced.json",
+        "sha256": "a0feece7abbc4b2cc810375623f5597303fdd8fc9df5dcc8ca196dbc10731e37"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "offers.0.purchase_price_excl_vat_eur",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_audi.q4-etron.40-advanced.json",
+        "sha256": "752015c0ca30b1233e178b8b35a8b775c649807898f2208ce745e262b2503b2c"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_audi.q4-etron.40-advanced.json",
+        "sha256": "72eed60a49d65ff93011b620521daaa2511a8f1ac25000482736c77e5e812b09"
+      },
+      "audit_verdict": "PENDING (Qwen batch-C audit6 in flight; drive CORRECTED to rwd per checkpoint F02)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "bmw.ix1.xdrive30",
+      "identity": {
+        "make": "BMW",
+        "model": "iX1",
+        "variant": "xDrive30",
+        "trim": "xDrive30",
+        "body_style": "suv",
+        "drive": "awd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/bmw.ix1.xdrive30_evidence_20261206.json",
+        "sha256": "bf710bd1180a08002de201d22de019afb719214c92288709f8a20e1f405d9fd3"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/bmw.ix1.xdrive30.json",
+        "sha256": "dcc545d1217ce26344d1e149fe56213955b451fe37df0b33c7527004fe0baa74"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_bmw.ix1.xdrive30.json",
+        "sha256": "bfbfcf4249e2dfe953a25ccd0bdb6c614c724f1f26a3711856dcf6b2d10cda48"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_bmw.ix1.xdrive30.json",
+        "sha256": "deb03397e1d78e9b68951a86e3316086c195fa822f27cb5ab54f98d19e4d9e7a"
+      },
+      "audit_verdict": "PENDING (Qwen batch-C audit6 in flight; drive CORRECTED to awd per checkpoint F01)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    },
+    {
+      "variant_id": "peugeot.2008.etank.156-style",
+      "identity": {
+        "make": "Peugeot",
+        "model": "2008",
+        "variant": "STYLE Elektro 156",
+        "trim": "STYLE",
+        "body_style": "suv",
+        "drive": "fwd",
+        "drive_source": null
+      },
+      "evidence_artifact": {
+        "file": "data/research/roadworthy/peugeot.2008.etank.156-style_evidence_20261206.json",
+        "sha256": "72d3c39fff65a866cf5a7ac19c3f6dc2418a2840e45287c53d9a4a71e187e6ea"
+      },
+      "catalogue_record": {
+        "file": "catalog/variants/peugeot.2008.etank.156-style.json",
+        "sha256": "4453b1d600d5cce4b273fc4e154bb103dd865c327ca899454b6d8837737dba52"
+      },
+      "adapter_verdict": {
+        "accepted": true,
+        "approximate_fields": [
+          "dimensions.max_permissible_mass_kg",
+          "dimensions.own_weight_kg",
+          "energy.consumption_wh_km.real_world",
+          "registration.first_registration_date"
+        ],
+        "missing_mandatory_inputs": []
+      },
+      "scenario_output": {
+        "file": "docs/roadworthy/engine_runs/scenario_peugeot.2008.etank.156-style.json",
+        "sha256": "4544969c2780ba81580bd11700d75ce5d858cd8c3e4f043c510f21dd9caa1d2a"
+      },
+      "pressroom_output": {
+        "file": "docs/roadworthy/engine_runs/report_peugeot.2008.etank.156-style.json",
+        "sha256": "e60ac8117e44befeea6d7dffb434668c25724f4acae39bbd825fcca54e6631b5"
+      },
+      "audit_verdict": "PENDING (Qwen batch-C audit6 in flight)",
+      "publication_restriction": "NOT_FOR_PUBLICATION; CONDITIONAL_SCENARIO only; blocked on KDV 1967 Par. 1k equivalence, AT pack VERIFIED gate (G-01..G-25, #280 unmerged), independent acceptance, DATA-RIGHTS clearance"
+    }
+  ]
+}
