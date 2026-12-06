@@ -528,14 +528,9 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
             if "horizon_months" not in finance_payload:
                 finance_payload["horizon_months"] = years * 12
             if "operating_cents" not in finance_payload:
-                operating = (
-                    float(tco_result.get("energy_5y_eur") or 0)
-                    + float(tco_result.get("maintenance_5y_eur") or 0)
-                    + float(tco_result.get("insurance_5y_eur") or 0)
-                    + float(tco_result.get("tyres_5y_eur") or 0)
-                    + float(tco_result.get("inspection_5y_eur") or 0)
-                )
-                finance_payload["operating_cents"] = int(round(operating * 100))
+                if tco_result.get("total_5y_eur") is None:
+                    raise ValueError("required operating costs are missing")
+                finance_payload["operating_cents"] = int(round(float(tco_result["total_5y_eur"]) * 100))
             finance_payload["tco_horizon_months"] = years * 12
             finance_payload["tco_operating_cents"] = finance_payload["operating_cents"]
             finance_payload["tco_vehicle_id"] = tco_result.get("variant_id")
