@@ -22,7 +22,6 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
       <header className="page-heading">
         <p className="eyebrow">Vehicle specification</p>
         <h1>{String(identity.make || "")} {String(identity.model || "")} {String(identity.variant_name || identity.variant || "")}</h1>
-        <p className="muted">{id}</p>
       </header>
       {!data && <p className="notice warning">Vehicle not found or engine unavailable.</p>}
       {data && (

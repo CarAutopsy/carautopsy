@@ -72,12 +72,8 @@ export default function CatalogueClient() {
     <main id="main-content" className="container page-stack">
       <header className="page-heading">
         <p className="eyebrow">Vehicle catalogue</p>
-        <h1>Canonical variants from the CarAutopsy ledger.</h1>
-        <p className="muted">
-          {coverage
-            ? `${coverage.catalog_variant_count ?? coverage.ledger_count} catalog variants; ${coverage.accepted_count} calculation-ready.`
-            : "Loading coverage..."}
-        </p>
+        <h1>Search and compare vehicles.</h1>
+        <p className="muted">Calculation-ready configurations are shown first. Research records remain separate and clearly labelled.</p>
       </header>
       <div className="notice">
         Illustrative local build. Published vehicle figures are evidence-gated; missing fields remain UNKNOWN and are never replaced with zero.
@@ -169,7 +165,6 @@ export default function CatalogueClient() {
               <tr key={item.variant_id}>
                 <th scope="row">
                   <a href={`/vehicles/${encodeURIComponent(item.variant_id)}`}>{item.make} {item.model} {item.variant_name || ""}</a>
-                  <span className="vehicle-id">{item.variant_id}</span>
                 </th>
                 <td>{item.powertrain || "UNKNOWN"}</td>
                 <td>{item.model_year_from || "UNKNOWN"}{item.model_year_to ? `-${item.model_year_to}` : ""}</td>
