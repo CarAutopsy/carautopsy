@@ -105,7 +105,12 @@ def extract_record_observations(vid: str, rec: dict, ev: dict, corpus_meta: dict
 
 
 def _valid_number(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and v >= 0
+    """A03: finite, non-boolean, non-negative numeric validation."""
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return False
+    if v != v or v in (float("inf"), float("-inf")):
+        return False
+    return v >= 0
 
 
 def resolve_input(field: str, rec: dict, pack: dict) -> dict:
