@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
+import { SiteFooter } from "../components/SiteFooter";
+import { SiteHeader } from "../components/SiteHeader";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "CarAutopsy — True Cost of Ownership",
+    default: "CarAutopsy — Vehicle ownership cost analysis",
     template: "%s | CarAutopsy",
   },
   description:
-    "Offline, evidence-gated vehicle ownership-cost analysis for Austria. Adjust assumptions locally; nothing is published.",
+    "Evidence-gated vehicle ownership-cost analysis for Austria: catalogue, comparison, personal and business calculators, fleet planning and printable reports.",
   applicationName: "CarAutopsy",
+  icons: {
+    icon: "/brand/logo_squircle_mint_org_v2_192px.png",
+    apple: "/brand/logo_squircle_mint_org_v2_192px.png",
+  },
   robots: { index: false, follow: false },
   openGraph: {
-    title: "CarAutopsy — True Cost of Ownership",
-    description: "Evidence-gated offline vehicle ownership-cost explorer.",
+    title: "CarAutopsy — Vehicle ownership cost analysis",
+    description: "Evidence-gated Austrian vehicle ownership-cost analysis and reporting.",
     type: "website",
   },
 };
@@ -27,7 +33,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to main content
         </a>
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );
