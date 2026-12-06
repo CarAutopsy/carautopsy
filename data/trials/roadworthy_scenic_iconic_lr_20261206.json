@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "trial_id": "ROADWORTHY_SCENIC_ICONIC_LR_20261206",
+  "trial_date": "2026-12-06",
+  "labels": ["TRIAL", "RESEARCH_UNVERIFIED", "NOT_FOR_PUBLICATION"],
+  "operation": "OPERATION ROADWORTHY II — vehicle 2 (Renault Scenic E-Tech 220 Long Range Iconic, Austria)",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario (AT, private, new, 5y, 15000 km/a, cash) equals engine defaults (country-packs/AT/defaults.yaml)."
+  },
+  "sources": {
+    "b003": {
+      "file": "data/research/motor_atlas_mistral_b003_20261203.json",
+      "blob_sha256": "2934639e3cd50e424951426fb9fba8c893592c90f07f07b2b15ec910e45ebaee"
+    },
+    "rw_scenic_evidence": {
+      "file": "data/research/roadworthy/renault_scenic_e_tech_at_evidence_20261206.json",
+      "blob_sha256": "75fa39405c427ff3e635dd723f72327605cff02c51cbbca1b37a4d902f7ce50c"
+    }
+  },
+  "cars": [
+    {
+      "car_id": "scenic-at-iconic-220-lr-bev",
+      "display_name": "Renault Scenic E-Tech elektrisch 220 Long Range Iconic",
+      "make": "Renault",
+      "model": "Scenic",
+      "trim": "Iconic 220 Long Range (AT, order code EA4 V3J1 J, catalogue record renault.scenic.etech.220-long-range-iconic)",
+      "powertrain_family": "bev",
+      "trim_rationale": "AT price list (Datenstand 2026-11-02) documents exact trim price with netto 42.075,00 EUR / brutto 50.490,00 EUR / NoVA 0% and Dauerleistung 55 kW; ADAC Autotest at6440 (exact configuration) documents Leergewicht 1.927 kg, Ecotest 20,6 kWh/100 km, warranty 8y/160.000 km/70%.",
+      "missing_inputs_and_closing_ruling": {},
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[19].powertrain.fuel",
+          "source_value": "Elektrisch (BEV)",
+          "transform": { "op": "enum", "map": { "Elektrisch (BEV)": "bev" } }
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_scenic_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "excerpt": "KFG M1; convention per pilot_set_v2 and eea-2887803"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-06"
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[19].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 2340,
+          "caveat": "CONFLICT_PRESERVED: ADAC test car 1.927+514=2.441 kg vs AT-doc 2.340 kg (measurement basis/generation); AT-market manufacturer document primary"
+        },
+        "dimensions.own_weight_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_scenic_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 1927,
+          "caveat": "ADAC Leergewicht for the exact Long Range Iconic configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: the formula is statutory, this input is approximate — motor-tax amounts derived here are scenario values (Qwen-Max batch-2 audit finding applied).",
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked"
+        },
+        "performance.electric_motor_continuous_power_w": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[19].powertrain.electric_motor.continuous_power_30min_kW",
+          "source_value": 55,
+          "transform": { "op": "scale", "factor": 1000 },
+          "excerpt": "Dauerleistung 55 kW (AT price list) = ADAC 'Dauerleistung laut Fahrzeugschein 55 kW'; peak 160 kW separate (retraction #153 honored)"
+        },
+        "energy.consumption_wh_km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[19].wltp.consumption_combined_kwh_100km",
+          "source_value": 17.6,
+          "transform": { "op": "scale", "factor": 10 },
+          "excerpt": "17,6 kWh/100 km combined (AT price list; ADAC Hersteller value matches)"
+        },
+        "energy.consumption_wh_km.real_world": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_scenic_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 206,
+          "caveat": "ADAC Ecotest 20,6 kWh/100 km incl. charging losses, measured on the MY24 87 kWh generation of the same model/motor (AT MY26/27 uses 89 kWh) — configuration deviation documented; approximate"
+        },
+        "offer.purchase_price_excl_vat_eur": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_scenic_evidence",
+          "json_path": "fields.purchase_price_excl_vat_eur.value",
+          "source_value": 42075.0,
+          "excerpt": "AT-SCENIC-PL price_note: 'Netto 42.075,00 EUR, NoVA-Satz 0% laut Dokument, brutto 50.490,00 EUR' (order code EA4 V3J1 J); UPE non-binding; Datenstand 2026-11-02"
+        },
+        "emissions.co2_wltp_gpkm": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_scenic_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km; convention per eea-2887803; BMF NoVA BEV exemption"
+        }
+      }
+    }
+  ]
+}

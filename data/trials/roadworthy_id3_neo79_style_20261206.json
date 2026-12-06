@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "trial_id": "ROADWORTHY_ID3_NEO79_STYLE_20261206",
+  "trial_date": "2026-12-06",
+  "labels": ["TRIAL", "RESEARCH_UNVERIFIED", "NOT_FOR_PUBLICATION"],
+  "operation": "ROADWORTHY-II — vehicle 6 (VW ID.3 Neo 79 kWh Style, Austria)",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario (AT, private, new, 5y, 15000 km/a, cash) equals engine defaults (country-packs/AT/defaults.yaml)."
+  },
+  "sources": {
+    "b010": {
+      "file": "data/research/motor_atlas_mistral_b010_20261204.json",
+      "blob_sha256": "9f1bcb1a3892af9f39e85022b8e655a81624bc585f7d81e6900942f46b7974c0"
+    },
+    "rw_id3_evidence": {
+      "file": "data/research/roadworthy/vw_id3_neo_at_evidence_20261206.json",
+      "blob_sha256": "ddaa79b790f04e3518bf5e5eeb5d7f9aa4fcfabd0a3bc18df3f04a34159b87f3"
+    }
+  },
+  "cars": [
+    {
+      "car_id": "id3-at-neo-79-style-bev",
+      "display_name": "VW ID.3 Neo 79 kWh Style",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "trim": "Neo 79 kWh Style (AT price row id3-at-170-79 Style; catalogue record volkswagen.id3.neo.79-style)",
+      "powertrain_family": "bev",
+      "trim_rationale": "ADAC Autotest at6679 tested the EXACT configuration (ID.3 Neo 79 kWh Style, 170 kW): Dauerleistung 70 kW, Leergewicht 1.966/464, battery 84,0/79,0, WLTP 14,3, Ecotest 18,0, battery warranty 8y/160k/70%, vehicle warranty 2 Jahre. AT price: B010 VW AT price-list row 'ID.3 Neo Style 170 kW - 79 kWh' starting price 48.490 EUR. Price excl. VAT DERIVED (brutto/1,2) — approximate, honestly flagged.",
+      "missing_inputs_and_closing_ruling": {},
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b010",
+          "json_path": "[29].powertrain.fuel",
+          "source_value": "Elektrizitaet",
+          "transform": { "op": "enum", "map": { "Elektrizitaet": "bev" } },
+          "excerpt": "BEV (ADAC 'Elektro, permanenterregter Synchronmotor'); enum transform to the pilot_set_v2 convention"
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_id3_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "excerpt": "KFG M1; convention per pilot_set_v2 and eea-2887803"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-06"
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_id3_evidence",
+          "json_path": "fields.dimensions.max_permissible_mass_kg.value",
+          "source_value": 2430,
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC 1.966+464 = 2.430); no second GVW source — derived tier."
+        },
+        "dimensions.own_weight_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_id3_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 1966,
+          "caveat": "ADAC Leergewicht for the exact 79 kWh Style configuration. KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input — amounts are scenario values (Qwen-Max batch-2 audit finding applied).",
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked"
+        },
+        "performance.electric_motor_continuous_power_w": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_id3_evidence",
+          "json_path": "fields.performance.electric_motor_continuous_power_w.value",
+          "source_value": 70000,
+          "excerpt": "ADAC 'Dauerleistung laut Fahrzeugschein 70 kW' for the exact 79 kWh Style configuration; VW publishes no 30-min rating in the AT rows; peak 170 kW separate (retraction #153 honored)"
+        },
+        "energy.consumption_wh_km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_id3_evidence",
+          "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
+          "source_value": 143,
+          "excerpt": "ADAC Hersteller 14,3 kWh/100 km for the tested Style 79; B010 AT row documents '14,4-18,7' (0,1 divergence preserved)"
+        },
+        "energy.consumption_wh_km.real_world": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_id3_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 180,
+          "caveat": "ADAC Ecotest 18,0 kWh/100 km incl. AC charging losses (exact configuration); single test vehicle"
+        },
+        "offer.purchase_price_excl_vat_eur": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b010",
+          "json_path": "[29].pricing.price_points[1].value_eur",
+          "source_value": 48490,
+          "caveat": "AT starting price for the named trim (Style 170-79); DERIVED per approximate-price-protocol tier 'derived': 48.490,00 / 1,2 = 40.408,33 EUR (AT 20% MwSt statutory arithmetic, NoVA 0% BEV); netto not printed — approximate, never verified. price_points[1] = Style entry of the id3-at-170-79 price_points array (Trend/Life/Style order per source_row labels)."
+        },
+        "emissions.co2_wltp_gpkm": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_id3_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km (ADAC 'CO2 lt. Hersteller (WLTP) 0'); convention per eea-2887803"
+        }
+      }
+    }
+  ]
+}

@@ -109,3 +109,18 @@ def test_evidence_artifact_and_capture_present() -> None:
     adac = next(s for s in evidence["primary_sources"] if s["source_id"] == "ADAC-AT6481")
     assert adac["sha256_of_pdf"] == "c613c68dda02acc2f14192271c5638cd042635581aa02d77dc845c336a4f5603"
     assert CAPTURE_PATH.exists() and CAPTURE_PATH.stat().st_size > 10000
+
+
+def test_trial_resolver_accepts_flat_dotted_evidence_keys() -> None:
+    import tco_trial
+
+    doc = {
+        "fields": {
+            "identity.vehicle_class": {"value": "M1"},
+            "dimensions.own_weight_kg": {"value": 1524},
+        }
+    }
+    assert tco_trial.resolve_json_path(doc, "fields.identity.vehicle_class.value") == "M1"
+    assert tco_trial.resolve_json_path(doc, "fields.dimensions.own_weight_kg.value") == 1524
+    # absent keys still resolve to None (absence is evidence)
+    assert tco_trial.resolve_json_path(doc, "fields.dimensions.missing_field.value") is None

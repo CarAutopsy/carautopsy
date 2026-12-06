@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0.0",
+  "variant_id": "kia.ev3.standard-range-air",
+  "status": "proposed",
+  "identity": {
+    "make": "Kia",
+    "make_slug": "kia",
+    "model": "EV3",
+    "model_slug": "ev3",
+    "generation": "SV",
+    "generation_slug": "sv",
+    "variant_name": "Air Standard Range",
+    "variant_slug": "standard-range-air",
+    "trim": "Air",
+    "model_year_from": 2027,
+    "body_style": "SUV",
+    "powertrain": "bev",
+    "vehicle_class": "M1"
+  },
+  "performance": {
+    "electric_motor_continuous_power_w": 50000,
+    "electric_motor_peak_power_w": 150000,
+    "drive": "fwd"
+  },
+  "energy": {
+    "battery_usable_wh": 58300,
+    "battery_gross_wh": null,
+    "consumption_wh_km": {
+      "wltp_combined": 149,
+      "real_world": 171
+    }
+  },
+  "dimensions": {
+    "own_weight_kg": 1754,
+    "max_permissible_mass_kg": 2270
+  },
+  "emissions": {
+    "co2_wltp_gpkm": 0
+  },
+  "registration": {
+    "first_registration_date": "2027-01-01"
+  },
+  "offers": [
+    {
+      "currency": "EUR",
+      "market": "AT",
+      "country": "AT",
+      "purchase_price_excl_vat_eur": 31241.67,
+      "list_price_minor": 3749000,
+      "price_date": "2026-12-06",
+      "vat_basis": "AT Richtpreis brutto inkl. 20% MwSt; netto NOT printed by the source",
+      "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "license": "OEM price list; RESEARCH_ONLY terms; use via OPERATION ROADWORTHY owner directive",
+      "uncertainty": "derived_or_approximate"
+    }
+  ],
+  "price_tier": "approximate",
+  "price": {
+    "price_tier": "approximate",
+    "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+    "source_date": "2026-12-06",
+    "market": "AT",
+    "vat_basis": "AT Richtpreis brutto inkl. 20% MwSt; netto NOT printed by the source"
+  },
+  "warranty": {
+    "vehicle_years": 7,
+    "vehicle_km": 150000,
+    "battery_years": 7,
+    "battery_km": 150000,
+    "battery_soh_threshold_pct": 70
+  },
+  "extensions": {
+    "roadworthy": {
+      "composed_by": "scripts/roadworthy_compose_record.py (OPERATION ROADWORTHY)",
+      "composed_utc": "2026-12-06T22:15:00Z",
+      "evidence_artifact": "data/research/roadworthy/kia_ev3_at_evidence_20261206.json",
+      "atlas_source_record": "Kia EV3 Preisliste EV3MY27/2701 (no atlas batch; direct OEM-document extraction)",
+      "acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+      "publication_ready": false,
+      "blocking_verifiable_status": [
+        "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+        "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+        "independent acceptance per mission Chore 8",
+        "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+      ]
+    }
+  },
+  "field_provenance": {
+    "variant_id": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "canonical variant_id enacted by the composed record"
+    },
+    "identity.make": {
+      "status": "verified",
+      "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.model": {
+      "status": "verified",
+      "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.variant_name": {
+      "status": "verified",
+      "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.powertrain": {
+      "status": "verified",
+      "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "enum transform documented in the evidence artifact"
+    },
+    "identity.vehicle_class": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "KFG M1; convention per pilot_set_v2 and eea-2887803"
+    },
+    "registration.first_registration_date": {
+      "status": "approximate",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "status": "verified",
+      "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "dimensions.own_weight_kg": {
+      "status": "approximate",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "Kia AT doc prints no Leergewicht; ADAC Motorvarianten value for the 58,3 kWh Air column (main test car 'Earth' shows 1.800/470). KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "Kia does not publish 30-min power; ADAC documents it per registration document; the 58,3 kWh e-Motor (150 kW/204 PS FWD) is identical to the Long Range FWD per the Kia AT list"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "BEV tailpipe CO2 = 0; ADAC 'CO2 lt. Hersteller (WLTP) 0'; convention per eea-2887803"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "status": "approximate",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "single ADAC Ecotest vehicle (Earth trim, 58,3 kWh — exact battery/motor configuration), includes charging losses"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "status": "verified",
+      "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "Kia documents a trim/wheel-dependent range (14,9–15,8); single value = documented range start, matching the ADAC Hersteller value for the Air 58,3"
+    },
+    "offers.0.purchase_price_excl_vat_eur": {
+      "status": "approximate",
+      "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "DERIVED value per approximate-price-protocol tier 'derived': 37.490,00 / 1,2 = 31.241,67 EUR (AT 20% MwSt statutory arithmetic; NoVA 0% BEV). Formula brutto/1.2, input 37.490,00 brutto (EV3MY27/2701), derivation date 2026-12-06. Not source-printed netto — approximate, never verified."
+    },
+    "offers.0.list_price_minor": {
+      "status": "verified",
+      "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "provenance.confidence": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    }
+  },
+  "provenance": {
+    "confidence": "official",
+    "reviewed_by": null,
+    "sources": [
+      {
+        "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
+        "name": "Kia Austria GmbH — Kia EV3 Preisliste und technische Daten (EV3MY27/2701)",
+        "url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+        "retrieved": "2026-12-06T22:05:00Z",
+        "licence": "OEM price list; RESEARCH_ONLY terms; use via OPERATION ROADWORTHY owner directive",
+        "role": "primary_official",
+        "confidence": "official",
+        "sha256": "f06b0fcd2256c27c5bf4b88421199f330f3ea96609f4c1be44d88a3619c43801"
+      },
+      {
+        "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
+        "name": "ADAC e.V. — ADAC Autotest: Kia EV3 (58,3 kWh) Earth (at6480)",
+        "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf",
+        "retrieved": "2026-12-06T22:05:00Z",
+        "sha256": "f3c9785b2517145dc2912b6deff66dc8a7bcd4ef5edb27789b3a39389ccc0f31",
+        "licence": "published club test; factual data quotation",
+        "role": "corroborating_measurement",
+        "confidence": "medium"
+      }
+    ]
+  }
+}

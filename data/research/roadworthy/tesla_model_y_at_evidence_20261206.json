@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "evidence_id": "ROADWORTHY-MODELY-AT-001",
+  "operation": "ROADWORTHY-II work package MODEL-Y (Tesla Model Y Hinterradantrieb RWD Juniper, Austria)",
+  "collected_utc": "2026-12-06T22:35:00Z",
+  "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01; OeAMTC test article via web fetch",
+  "subject": "Tesla Model Y Hinterradantrieb (RWD, Juniper), Austria",
+  "primary_sources": [
+    {
+      "source_id": "ADAC-AT6613",
+      "publisher": "ADAC e.V.",
+      "title": "ADAC Autotest: Tesla Model Y (at6613) — test configuration 220 kW RWD (Juniper)",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf",
+      "retrieved_utc": "2026-12-06T22:05:00Z",
+      "sha256_of_pdf": "3c117d34668362fac634e0645f754c3969510ab96011cc808afb85d811704d50",
+      "extraction_capture": "data/research/captures/roadworthy_adac_at6613_tesla_modely_extract.txt",
+      "rights": "factual technical-data quotation from a published club test",
+      "note": "main test car = 220 kW RWD; Motorvarianten table documents battery 60,0 kWh netto for the RWD column (Tesla officially discloses no capacity)"
+    },
+    {
+      "source_id": "OEAMTC-MODELY",
+      "publisher": "OeAMTC (auto touring)",
+      "title": "Tesla Model Y Hinterradantrieb: Einstiegsmodell im Test (19.02.2026)",
+      "url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "retrieved_utc": "2026-12-06T22:30:00Z",
+      "rights": "factual technical-data and price quotation from a published club test",
+      "note": "AT price 39.990 EUR for the Einstiegsmodell; Dauerleistung 114 kW; Gewicht 1.906/510 kg; Normverbrauch 13,1 kWh/100 km WLTP; Test-Verbrauch 20,7 kWh/100 km (5 Grad)"
+    }
+  ],
+  "fields": {
+    "identity.powertrain": {
+      "value": "bev",
+      "source": "ADAC-AT6613 (electric drive)",
+      "transform": "enum -> bev",
+      "evidence_status": "verified"
+    },
+    "identity.vehicle_class": {
+      "value": "M1",
+      "basis": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+      "evidence_status": "verified"
+    },
+    "registration.first_registration_date": {
+      "value": "SCENARIO",
+      "scenario_value": "2026-12-06",
+      "basis": "operation scenario: new vehicle",
+      "evidence_status": "scenario"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "value": 2416,
+      "source": "derived sum documented by both sources: OeAMTC 1.906/510 = 2.416; ADAC test car 1.981/435 = 2.416 (exact cross-check)",
+      "evidence_status": "approximate",
+      "limitation": "No source prints the GVW directly; documented Leergewicht+Zuladung arithmetic (formula and inputs documented; two independent sources agree exactly on the sum). Derived tier."
+    },
+    "dimensions.own_weight_kg": {
+      "value": 1906,
+      "source": "OEAMTC-MODELY 'Gewicht: 1.906/510 kg (leer/Zuladung)' — AT-market base configuration",
+      "evidence_status": "approximate",
+      "limitation": "CONFLICT_PRESERVED: ADAC-AT6613 German test car 1.981 kg (equipment/wheels differ); OeAMTC AT-market base value primary. KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "value": 114000,
+      "source": "ADAC-AT6613 'Dauerleistung laut ... 114 kW' (220 kW RWD test configuration)",
+      "corroboration": "OEAMTC-MODELY 'Dauerleistung: 114 kW (155 PS)' — independent double documentation",
+      "evidence_status": "verified",
+      "limitation": "Tesla publishes no 30-min rating; value is per registration document via two independent club sources for the RWD configuration",
+      "note": "peak 220 kW separate per retraction #153 rule"
+    },
+    "performance.electric_motor_peak_power_w": {
+      "value": 220000,
+      "source": "ADAC-AT6613 'Maximale Leistung 220 kW (299 PS)' (RWD)",
+      "evidence_status": "verified",
+      "note": "documentation only; not an adapter or engine input"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "value": 131,
+      "source": "ADAC-AT6613 Motorvarianten 'lt. Hersteller (WLTP) 13,1 kWh' (RWD column)",
+      "corroboration": "OEAMTC-MODELY 'Normverbrauch: 13,1 kWh/100 km (WLTP)'",
+      "transform": "scale x10",
+      "evidence_status": "verified"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "value": 164,
+      "source": "ADAC-AT6613 Ecotest '16,4 kWh pro 100 km' (standardized Ecotest incl. charging losses, RWD)",
+      "transform": "scale x10",
+      "evidence_status": "approximate",
+      "limitation": "single ADAC Ecotest vehicle; OeAMTC independently measured 20,7 kWh/100 km under winter conditions (5 Grad, Test-Reichweite 302 km) — cold-weather deviation documented; standardized ADAC Ecotest value used for cross-vehicle comparability"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "value": 0,
+      "basis": "BEV tailpipe CO2 = 0; ADAC 'CO2 lt. Hersteller (WLTP) 0'; convention per eea-2887803",
+      "evidence_status": "verified"
+    },
+    "purchase_price_excl_vat_eur": {
+      "value": 33325.0,
+      "source": "OEAMTC-MODELY: 'das neue Einstiegsmodell mit 39.990 Euro' (Tesla Model Y Hinterradantrieb AT list price; tech-data table 'Preis: EUR 39.990')",
+      "evidence_status": "approximate",
+      "vat_basis": "Tesla AT list price brutto inkl. 20% MwSt; netto NOT printed by any collected source",
+      "limitation": "DERIVED per approximate-price-protocol tier 'derived': 39.990,00 / 1,2 = 33.325,00 EUR (AT 20% MwSt statutory arithmetic; NoVA 0% BEV). Formula brutto/1.2, input 39.990,00 brutto (OeAMTC 19.02.2026), derivation date 2026-12-06. Approximate, never verified."
+    },
+    "list_price_minor": {
+      "value": 3999000,
+      "source": "OEAMTC-MODELY 'Preis: EUR 39.990'",
+      "evidence_status": "verified"
+    },
+    "energy.battery_usable_wh": {
+      "value": 60000,
+      "source": "ADAC-AT6613 Motorvarianten 'Antriebsbatterie [kWh] 60,0 (n)' — RWD column, netto",
+      "evidence_status": "verified",
+      "limitation": "Tesla discloses no capacity; ADAC documents 60,0 kWh netto for the RWD variant; gross undocumented (main sheet 'n.b.') -> null"
+    },
+    "warranty": {
+      "vehicle_years": 4,
+      "vehicle_km": 80000,
+      "battery_years": 8,
+      "battery_km": 160000,
+      "battery_soh_threshold_pct": 70,
+      "source": "ADAC-AT6613 'Garantie 4 Jahre oder 80.000 km' (vehicle) and 'Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 %' (battery)",
+      "evidence_status": "verified"
+    }
+  },
+  "open_items": [
+    "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight approximate; AT/ADAC weight conflict preserved)",
+    "price is DERIVED from brutto (no netto printed) — approximate tier",
+    "battery gross capacity undocumented (Tesla non-disclosure); usable 60,0 kWh per ADAC Motorvarianten",
+    "record is a NEW exact-configuration record replacing the empty stub tesla.model-y.juniper.rwd-60 (stub retained untouched)"
+  ]
+}
+
