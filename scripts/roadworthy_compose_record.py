@@ -40,7 +40,7 @@ def status_of(fields: dict, path: str) -> str:
 
 def limit_of(fields: dict, path: str):
     node = _dig(fields, path)
-    return (node or {}).get("limitation") or (node or {}).get("basis")
+    return (node or {}).get("limitation") or (node or {}).get("basis") or (node or {}).get("note")
 
 
 def main() -> int:
