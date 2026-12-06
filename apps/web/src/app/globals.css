@@ -221,3 +221,8 @@ input:disabled, textarea:disabled { background: #f1f5f3; color: #7b8b86; }
   .text-link { color: #000; text-decoration: none; }
   a[href]::after { content: ""; }
 }
+
+.search-row { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem; margin: 1rem 0; }
+.manufacturer-grid, .featured-grid { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-top: 0.8rem; }
+.manufacturer-card, .featured-card { display: block; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); background: var(--white); }
+.manufacturer-card:hover, .featured-card:hover { border-color: var(--mint); }

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import json
 import subprocess
 import sys
@@ -170,7 +171,7 @@ def _adapted(record: dict[str, Any]) -> dict[str, Any]:
     return adapt_record(record)
 
 
-def _search_variants(query: str, make: str, model: str, year: str, powertrain: str) -> list[dict[str, Any]]:
+def _search_variants(query: str, make: str, model: str, year: str, powertrain: str, body_style: str = "") -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for record in VARIANTS:
         identity = record.get("identity") or {}
@@ -179,6 +180,8 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
         if model and str(identity.get("model") or "").lower() != model.lower():
             continue
         if powertrain and str(identity.get("powertrain") or "").lower() != powertrain.lower():
+            continue
+        if body_style and str(identity.get("body_style") or "").lower() != body_style.lower():
             continue
         if year:
             try:
@@ -659,6 +662,7 @@ class Handler(BaseHTTPRequestHandler):
                     qs.get("model", [""])[0],
                     qs.get("year", [""])[0],
                     qs.get("powertrain", [""])[0],
+                    qs.get("body_style", [""])[0],
                 )
                 limit = int(qs.get("limit", ["50"])[0])
                 _json(self, 200, {"items": items[:limit], "total": len(items)})
@@ -686,6 +690,11 @@ class Handler(BaseHTTPRequestHandler):
             elif parsed.path == "/finance":
                 _json(self, 200, _finance(payload))
             elif parsed.path == "/reload":
+                expected = os.environ.get("CARAUTOPSY_RELOAD_TOKEN")
+                supplied = self.headers.get("X-CarAutopsy-Reload-Token")
+                if not expected or supplied != expected:
+                    _json(self, 403, {"error": "reload requires authorized local administration"})
+                    return
                 _json(self, 200, reload_catalogue())
             else:
                 _json(self, 404, {"error": "not found"})

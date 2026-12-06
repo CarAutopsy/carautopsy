@@ -19,6 +19,7 @@ export default function CatalogueClient() {
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
   const [powertrain, setPowertrain] = useState("");
+  const [bodyStyle, setBodyStyle] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<string[]>([]);
@@ -27,7 +28,7 @@ export default function CatalogueClient() {
     let active = true;
     setLoading(true);
     Promise.all([
-      fetch(`/api/vehicles?q=${encodeURIComponent(query)}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&year=${encodeURIComponent(year)}&powertrain=${encodeURIComponent(powertrain)}`).then((r) => r.json()),
+      fetch(`/api/vehicles?q=${encodeURIComponent(query)}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}&year=${encodeURIComponent(year)}&powertrain=${encodeURIComponent(powertrain)}&body_style=${encodeURIComponent(bodyStyle)}`).then((r) => r.json()),
       fetch("/api/coverage").then((r) => r.json()),
     ])
       .then(([vehicles, cov]) => {
@@ -41,7 +42,7 @@ export default function CatalogueClient() {
     return () => {
       active = false;
     };
-  }, [query, make, model, year, powertrain]);
+  }, [query, make, model, year, powertrain, bodyStyle]);
 
   const makes = useMemo(() => Array.from(new Set(items.map((i) => i.make).filter(Boolean))) as string[], [items]);
 
@@ -107,6 +108,16 @@ export default function CatalogueClient() {
             <option value="phev">Plug-in hybrid</option>
           </select>
         </label>
+        <label>
+          Body style
+          <select className="input" value={bodyStyle} onChange={(e) => setBodyStyle(e.target.value)}>
+            <option value="">All</option>
+            <option value="hatchback">Hatchback</option>
+            <option value="sedan">Sedan</option>
+            <option value="suv">SUV</option>
+            <option value="mpv">MPV</option>
+          </select>
+        </label>
       </section>
       {loading && <p className="muted">Loading variants...</p>}
       <section className="table-wrap">
@@ -126,7 +137,7 @@ export default function CatalogueClient() {
             {items.map((item) => (
               <tr key={item.variant_id}>
                 <th scope="row">
-                  {item.make} {item.model} {item.variant_name || ""}
+                  <a href={`/vehicles/${encodeURIComponent(item.variant_id)}`}>{item.make} {item.model} {item.variant_name || ""}</a>
                   <span className="vehicle-id">{item.variant_id}</span>
                 </th>
                 <td>{item.powertrain || "UNKNOWN"}</td>
