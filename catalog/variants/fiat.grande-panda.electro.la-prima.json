@@ -45,10 +45,10 @@
       "currency": "EUR",
       "market": "AT",
       "country": "AT",
-      "purchase_price_excl_vat_eur": 19400.0,
+      "purchase_price_excl_vat_eur": 23666.67,
       "list_price_minor": 2840000,
       "price_date": "2026-01-01",
-      "vat_basis": "AT Richtpreis inkl. NoVA, 20% MwSt., Frachtkosten; netto 19.400 EUR laut Preistabelle (Versionscode 313.1SE.1.000)",
+      "vat_basis": "AT Richtpreis inkl. NoVA, 20% MwSt., Frachtkosten; Elektro-Zeile 313.1SE.1.000 LA PRIMA: netto 23.666,67 EUR, brutto 28.400 EUR (Paarbildung exakt: 23.666,67 x 1,2 = 28.400); KORREKTUR: die im Atlas b007 vermerkte netto 19.400 gehoert zur Hybrid-LA-PRIMA-Zeile 325.1SK.1.000 (Kreuzzeilen-Kontamination im Atlas-Extrakt, per PDF-Verifikation fbcefbd04e96fa8bb2cbffcf4109fe222eec4890cbce850f5948fde9d9fef476 ausgeschlossen)",
       "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
       "license": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
       "uncertainty": "none"
@@ -60,7 +60,7 @@
     "source_url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
     "source_date": "2026-01-01",
     "market": "AT",
-    "vat_basis": "AT Richtpreis inkl. NoVA, 20% MwSt., Frachtkosten; netto 19.400 EUR laut Preistabelle (Versionscode 313.1SE.1.000)"
+    "vat_basis": "AT Richtpreis inkl. NoVA, 20% MwSt., Frachtkosten; Elektro-Zeile 313.1SE.1.000 LA PRIMA: netto 23.666,67 EUR, brutto 28.400 EUR (Paarbildung exakt: 23.666,67 x 1,2 = 28.400); KORREKTUR: die im Atlas b007 vermerkte netto 19.400 gehoert zur Hybrid-LA-PRIMA-Zeile 325.1SK.1.000 (Kreuzzeilen-Kontamination im Atlas-Extrakt, per PDF-Verifikation fbcefbd04e96fa8bb2cbffcf4109fe222eec4890cbce850f5948fde9d9fef476 ausgeschlossen)"
   },
   "warranty": {
     "vehicle_years": null,
@@ -142,7 +142,7 @@
       "source_date": "2026-01-01",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source â€” derived tier"
+      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â derived tier"
     },
     "dimensions.own_weight_kg": {
       "status": "approximate",

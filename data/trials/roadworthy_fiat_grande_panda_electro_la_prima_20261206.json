@@ -25,7 +25,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/fiat.grande-panda.electro.la-prima_evidence_20261206.json",
-      "blob_sha256": "8cfa9a094589092ed5e28c91374d9eb2f9f583e80cac5f11b149fc969cd5a016"
+      "blob_sha256": "392b43b9a876449c9f3301c588f520fd11e60d98b08a48ad0df48a6958125e60"
     }
   },
   "cars": [
@@ -62,7 +62,7 @@
           "source": "rw_evidence",
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 1985,
-          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source â€” derived tier"
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â derived tier"
         },
         "dimensions.own_weight_kg": {
           "status": "RESEARCH_UNVERIFIED",
@@ -77,7 +77,7 @@
           "source": "rw_evidence",
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 53000,
-          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (at6526) â€” the T2 atlas gap filled from the registration-document lane"
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (at6526) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â the T2 atlas gap filled from the registration-document lane"
         },
         "energy.consumption_wh_km.wltp_combined": {
           "status": "RESEARCH_UNVERIFIED",
@@ -97,8 +97,8 @@
           "status": "RESEARCH_UNVERIFIED",
           "source": "rw_evidence",
           "json_path": "fields.purchase_price_excl_vat_eur.value",
-          "source_value": 19400.0,
-          "caveat": "AT price via fiat-grande-panda-at-elektro-la-prima; AT Richtpreis inkl. NoVA, 20% MwSt., Frachtkosten; netto 19.400 EUR laut Preistabelle (Versionscode 313.1SE.1.000)"
+          "source_value": 23666.67,
+          "caveat": "AT price via fiat-grande-panda-at-elektro-la-prima; AT Richtpreis inkl. NoVA, 20% MwSt., Frachtkosten; Elektro-Zeile 313.1SE.1.000 LA PRIMA: netto 23.666,67 EUR, brutto 28.400 EUR (Paarbildung exakt: 23.666,67 x 1,2 = 28.400); KORREKTUR: die im Atlas b007 vermerkte netto 19.400 gehoert zur Hybrid-LA-PRIMA-Zeile 325.1SK.1.000 (Kreuzzeilen-Kontamination im Atlas-Extrakt, per PDF-Verifikation fbcefbd04e96fa8bb2cbffcf4109fe222eec4890cbce850f5948fde9d9fef476 ausgeschlossen)"
         },
         "emissions.co2_wltp_gpkm": {
           "status": "RESEARCH_UNVERIFIED",
