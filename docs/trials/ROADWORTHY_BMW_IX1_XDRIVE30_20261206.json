@@ -1,0 +1,249 @@
+{
+  "trial_id": "ROADWORTHY_BMW_IX1_XDRIVE30_20261206",
+  "trial_date": "2026-12-06",
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "spec_file": "data/trials/roadworthy_bmw_ix1_xdrive30_20261206.json",
+  "spec_blob_sha256": "78034bf154f6b75d2c4f7de3f36a10403603adacaaddb7c3465d5cc4e7dbc6c6",
+  "harness_git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario equals engine defaults (country-packs/AT/defaults.yaml)."
+  },
+  "sources": {
+    "atlas": {
+      "file": "data/research/motor_atlas_mistral_b014_20261204.json",
+      "blob_sha256": "f4a3a99b1449eb9ee4fc661fbb53702b3740ad9df9d1e01fc3bd3eaa3d7da51c"
+    },
+    "rw_evidence": {
+      "file": "data/research/roadworthy/bmw.ix1.xdrive30_evidence_20261206.json",
+      "blob_sha256": "51e846f1321705e027e5abf15f7af1674d0e517733e1ed73eee7e3d4bcd276d4"
+    }
+  },
+  "engines": {
+    "roadworthy": {
+      "engine_version": "0.5.0",
+      "tax_pack_version": "1.2.0-draft",
+      "tax_pack_status": "draft",
+      "defaults_version": "1.0.0",
+      "horizon_years_default": 5,
+      "annual_km_default": 15000,
+      "git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
+      "git_dirty": true,
+      "cars": {
+        "bmw-ix1-xdrive30": {
+          "status": "RAN",
+          "lines": [
+            {
+              "line": "nova",
+              "eur": 0.0,
+              "engine_provenance": "STATUTORY",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "motor_tax",
+              "eur": 2502.0,
+              "engine_provenance": "STATUTORY",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "energy",
+              "eur": 5223.75,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "maintenance",
+              "eur": 750.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "insurance",
+              "eur": 4500.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "tyres",
+              "eur": 2000.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "inspection",
+              "eur": 94.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            }
+          ],
+          "total_eur": 15069.75,
+          "monthly_eur": 251.16,
+          "per_km_eur": 0.2009,
+          "years": 5,
+          "annual_km": 15000,
+          "first_registration_date": "2026-12-06",
+          "first_registration_date_source": "scenario",
+          "inspection_due_dates": [
+            "2029-12-06"
+          ],
+          "contains_unsourced": true,
+          "labels": [
+            "TRIAL",
+            "RESEARCH_UNVERIFIED",
+            "NOT_FOR_PUBLICATION"
+          ]
+        }
+      }
+    }
+  },
+  "cars": [
+    {
+      "car_id": "bmw-ix1-xdrive30",
+      "display_name": "xDrive30 (BMW iX1)",
+      "trim": "xDrive30 (catalogue record bmw.ix1.xdrive30)",
+      "trim_rationale": "ADAC Autotest: BMW iX1 xDrive30 (at6312) provides exact/near-exact configuration data; AT price documented via ix1-at-bev-306; price tier per evidence artifact.",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.powertrain.value",
+          "source_value": "bev",
+          "transform": null,
+          "excerpt": "BEV; enum resolved in the evidence artifact",
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "transform": null,
+          "excerpt": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+          "value": "M1"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-06"
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.max_permissible_mass_kg.value",
+          "source_value": 2580,
+          "transform": null,
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source — derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) — exact configuration match",
+          "value": 2580
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 2085,
+          "transform": null,
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked",
+          "caveat": "ADAC Leergewicht for the tested configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input — amounts are scenario values.",
+          "value": 2085
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.performance.electric_motor_continuous_power_w.value",
+          "source_value": 94000,
+          "transform": null,
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 94 kW' (at6312) for the xDrive30 — the T2 atlas gap filled from the registration-document lane",
+          "value": 94000
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
+          "source_value": 171,
+          "transform": null,
+          "excerpt": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 17,1 kWh' for the tested xDrive30; atlas wltp 15,6 deviates — CONFLICT_PRESERVED (atlas value likely a different-spec extraction; ADAC main sheet is the tested configuration)",
+          "value": 171
+        },
+        {
+          "input": "energy.consumption_wh_km.real_world",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 199,
+          "transform": null,
+          "caveat": "ADAC Ecotest 19,9 kWh/100 km incl. charging losses (Reichweite 377 km); single test vehicle",
+          "value": 199
+        },
+        {
+          "input": "offer.purchase_price_excl_vat_eur",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.purchase_price_excl_vat_eur.value",
+          "source_value": 47330.0,
+          "transform": null,
+          "caveat": "AT price via ix1-at-bev-306; BMW AT PDF-Preisliste: Listenpreis exkl. MwSt. und NoVA 47.330,00 EUR (netto documented by the source); brutto derived (47.330 x 1,2 = 56.796, NoVA-Spalte wortgetreu 0%)",
+          "value": 47330.0
+        },
+        {
+          "input": "emissions.co2_wltp_gpkm",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "transform": null,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km; convention per eea-2887803",
+          "value": 0
+        }
+      ],
+      "missing_inputs": []
+    }
+  ],
+  "comparison": [],
+  "engine_change_notes": [],
+  "findings": []
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "trial_id": "ROADWORTHY_BMW_IX1_XDRIVE30_20261206",
+  "trial_date": "2026-12-06",
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "operation": "OPERATION ROADWORTHY III batch vehicle bmw.ix1.xdrive30",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario equals engine defaults (country-packs/AT/defaults.yaml)."
+  },
+  "sources": {
+    "atlas": {
+      "file": "data/research/motor_atlas_mistral_b014_20261204.json",
+      "blob_sha256": "f4a3a99b1449eb9ee4fc661fbb53702b3740ad9df9d1e01fc3bd3eaa3d7da51c"
+    },
+    "rw_evidence": {
+      "file": "data/research/roadworthy/bmw.ix1.xdrive30_evidence_20261206.json",
+      "blob_sha256": "51e846f1321705e027e5abf15f7af1674d0e517733e1ed73eee7e3d4bcd276d4"
+    }
+  },
+  "cars": [
+    {
+      "car_id": "bmw-ix1-xdrive30",
+      "display_name": "xDrive30 (BMW iX1)",
+      "make": "BMW",
+      "model": "iX1",
+      "trim": "xDrive30 (catalogue record bmw.ix1.xdrive30)",
+      "powertrain_family": "bev",
+      "trim_rationale": "ADAC Autotest: BMW iX1 xDrive30 (at6312) provides exact/near-exact configuration data; AT price documented via ix1-at-bev-306; price tier per evidence artifact.",
+      "missing_inputs_and_closing_ruling": {},
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.powertrain.value",
+          "source_value": "bev",
+          "excerpt": "BEV; enum resolved in the evidence artifact"
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "excerpt": "KFG M1; convention per pilot_set_v2 and eea-2887803"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-06"
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.max_permissible_mass_kg.value",
+          "source_value": 2580,
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source — derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) — exact configuration match"
+        },
+        "dimensions.own_weight_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 2085,
+          "caveat": "ADAC Leergewicht for the tested configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input — amounts are scenario values.",
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked"
+        },
+        "performance.electric_motor_continuous_power_w": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.performance.electric_motor_continuous_power_w.value",
+          "source_value": 94000,
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 94 kW' (at6312) for the xDrive30 — the T2 atlas gap filled from the registration-document lane"
+        },
+        "energy.consumption_wh_km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
+          "source_value": 171,
+          "excerpt": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 17,1 kWh' for the tested xDrive30; atlas wltp 15,6 deviates — CONFLICT_PRESERVED (atlas value likely a different-spec extraction; ADAC main sheet is the tested configuration)"
+        },
+        "energy.consumption_wh_km.real_world": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 199,
+          "caveat": "ADAC Ecotest 19,9 kWh/100 km incl. charging losses (Reichweite 377 km); single test vehicle"
+        },
+        "offer.purchase_price_excl_vat_eur": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.purchase_price_excl_vat_eur.value",
+          "source_value": 47330.0,
+          "caveat": "AT price via ix1-at-bev-306; BMW AT PDF-Preisliste: Listenpreis exkl. MwSt. und NoVA 47.330,00 EUR (netto documented by the source); brutto derived (47.330 x 1,2 = 56.796, NoVA-Spalte wortgetreu 0%)"
+        },
+        "emissions.co2_wltp_gpkm": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km; convention per eea-2887803"
+        }
+      }
+    }
+  ]
+}

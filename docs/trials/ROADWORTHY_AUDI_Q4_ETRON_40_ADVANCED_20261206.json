@@ -1,0 +1,249 @@
+{
+  "trial_id": "ROADWORTHY_AUDI_Q4_ETRON_40_ADVANCED_20261206",
+  "trial_date": "2026-12-06",
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "spec_file": "data/trials/roadworthy_audi_q4_etron_40_advanced_20261206.json",
+  "spec_blob_sha256": "4bf94932352d5801a0ee1ff8ef4100b904e0a89bab54921375b275b017d47fa5",
+  "harness_git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario equals engine defaults (country-packs/AT/defaults.yaml)."
+  },
+  "sources": {
+    "atlas": {
+      "file": "data/research/motor_atlas_mistral_b013_20261204.json",
+      "blob_sha256": "0145fa171ce3c76ff49bee273ff16c52ac27650f2a6e3c1577673e0b4b36b168"
+    },
+    "rw_evidence": {
+      "file": "data/research/roadworthy/audi.q4-etron.40-advanced_evidence_20261206.json",
+      "blob_sha256": "c3e7d8cea57b95f63b111ded3dc3ce868958f275e09ce76f5355b3906d85c1b3"
+    }
+  },
+  "engines": {
+    "roadworthy": {
+      "engine_version": "0.5.0",
+      "tax_pack_version": "1.2.0-draft",
+      "tax_pack_status": "draft",
+      "defaults_version": "1.0.0",
+      "horizon_years_default": 5,
+      "annual_km_default": 15000,
+      "git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
+      "git_dirty": true,
+      "cars": {
+        "audi-q4-etron-40-advanced": {
+          "status": "RAN",
+          "lines": [
+            {
+              "line": "nova",
+              "eur": 0.0,
+              "engine_provenance": "STATUTORY",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "motor_tax",
+              "eur": 1968.0,
+              "engine_provenance": "STATUTORY",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "energy",
+              "eur": 5565.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "maintenance",
+              "eur": 750.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "insurance",
+              "eur": 4500.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "tyres",
+              "eur": 2000.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            },
+            {
+              "line": "inspection",
+              "eur": 94.0,
+              "engine_provenance": "UNSOURCED_DEFAULT",
+              "labels": [
+                "TRIAL",
+                "RESEARCH_UNVERIFIED",
+                "NOT_FOR_PUBLICATION"
+              ]
+            }
+          ],
+          "total_eur": 14877.0,
+          "monthly_eur": 247.95,
+          "per_km_eur": 0.1984,
+          "years": 5,
+          "annual_km": 15000,
+          "first_registration_date": "2026-12-06",
+          "first_registration_date_source": "scenario",
+          "inspection_due_dates": [
+            "2029-12-06"
+          ],
+          "contains_unsourced": true,
+          "labels": [
+            "TRIAL",
+            "RESEARCH_UNVERIFIED",
+            "NOT_FOR_PUBLICATION"
+          ]
+        }
+      }
+    }
+  },
+  "cars": [
+    {
+      "car_id": "audi-q4-etron-40-advanced",
+      "display_name": "40 Advanced (Audi Q4 e-tron)",
+      "trim": "40 Advanced (catalogue record audi.q4-etron.40-advanced)",
+      "trim_rationale": "ADAC Autotest: Audi Q4 40 e-tron Advanced (AT6591) provides exact/near-exact configuration data; AT price documented via q4-etron-at-bev-204; price tier per evidence artifact.",
+      "powertrain_family": "bev",
+      "coverage": [
+        {
+          "input": "identity.powertrain",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.powertrain.value",
+          "source_value": "bev",
+          "transform": null,
+          "excerpt": "BEV; enum resolved in the evidence artifact",
+          "value": "bev"
+        },
+        {
+          "input": "identity.vehicle_class",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "transform": null,
+          "excerpt": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+          "value": "M1"
+        },
+        {
+          "input": "registration.first_registration_date",
+          "status": "SCENARIO",
+          "source": "SCENARIO (task scenario parameter, not evidence)",
+          "value": "2026-12-06"
+        },
+        {
+          "input": "dimensions.max_permissible_mass_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.max_permissible_mass_kg.value",
+          "source_value": 2540,
+          "transform": null,
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Advanced 2.035+505 = 2.540 kg); atlas GVW empty; single source — derived tier",
+          "value": 2540
+        },
+        {
+          "input": "dimensions.own_weight_kg",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 2035,
+          "transform": null,
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked",
+          "caveat": "ADAC Leergewicht for the tested configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input — amounts are scenario values.",
+          "value": 2035
+        },
+        {
+          "input": "performance.electric_motor_continuous_power_w",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.performance.electric_motor_continuous_power_w.value",
+          "source_value": 70000,
+          "transform": null,
+          "excerpt": "ADAC 'Dauerleistung laut 70 kW' (AT6591) for the 150 kW (204 PS) configuration — the T2 atlas gap filled from the registration-document lane",
+          "value": 70000
+        },
+        {
+          "input": "energy.consumption_wh_km.wltp_combined",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
+          "source_value": 166,
+          "transform": null,
+          "excerpt": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 16,6 kWh' for the tested Q4 40; atlas WLTP empty",
+          "value": 166
+        },
+        {
+          "input": "energy.consumption_wh_km.real_world",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 212,
+          "transform": null,
+          "caveat": "ADAC 'Autotest-Verbrauch 21,2 kWh/100 km inklusive der Ladeverluste' (AT6591) — heavy real-world consumer, disclosed; single test vehicle",
+          "value": 212
+        },
+        {
+          "input": "offer.purchase_price_excl_vat_eur",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.purchase_price_excl_vat_eur.value",
+          "source_value": 40563.33,
+          "transform": null,
+          "caveat": "AT price via q4-etron-at-bev-204; audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed — derived/approximate tier",
+          "value": 40563.33
+        },
+        {
+          "input": "emissions.co2_wltp_gpkm",
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "transform": null,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km; convention per eea-2887803",
+          "value": 0
+        }
+      ],
+      "missing_inputs": []
+    }
+  ],
+  "comparison": [],
+  "engine_change_notes": [],
+  "findings": []
+}

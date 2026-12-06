@@ -25,7 +25,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/peugeot.208.etank.156-gt-exclusive_evidence_20261206.json",
-      "blob_sha256": "5c08a75a65a3f085591f7cb240f604c311068418334db9d2d7fabbed945daa61"
+      "blob_sha256": "6cfaabf96b1cd42dfb17e847a9360593b952305c92565e20c205fd96f1132548"
     }
   },
   "cars": [
@@ -62,7 +62,7 @@
           "source": "rw_evidence",
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 1910,
-          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source â€” derived tier"
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier"
         },
         "dimensions.own_weight_kg": {
           "status": "RESEARCH_UNVERIFIED",
@@ -77,14 +77,14 @@
           "source": "rw_evidence",
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 62000,
-          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6392) for the 115 kW (156 PS) configuration â€” the T2 atlas gap filled from the registration-document lane"
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6392) for the 115 kW (156 PS) configuration Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane"
         },
         "energy.consumption_wh_km.wltp_combined": {
           "status": "RESEARCH_UNVERIFIED",
           "source": "rw_evidence",
           "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
-          "source_value": 161,
-          "excerpt": "ADAC Motorvarianten 'lt. Hersteller (WLTP)' 16,1 kWh/100 km assigned to the 156 PS column (column-order reading; atlas WLTP empty â€” divergence risk documented)"
+          "source_value": 145,
+          "excerpt": "ADAC Motorvarianten header-verified: columns 136 (100 kW, 16,1) vs 156 (115 kW, 14,5); tested 156 GT column = 14,5 (header verification post-compose corrected the initial column-order reading)"
         },
         "energy.consumption_wh_km.real_world": {
           "status": "RESEARCH_UNVERIFIED",
