@@ -1,0 +1,770 @@
+autotest
+BMW iX1 xDrive30
+ADAC-Urteil
+Fünftüriges SUV der unteren Mittelklasse (230 kW / 313 PS)
+D ie dritte Generation des X1 gibt es nun auch als reine Elektrovariante. Konsequenter- AUTOTEST 1,8
+weise nennt BMW diesen Ableger der kompakten SUV-Baureihe iX1. Momentan gibt
+es nur eine rein elektrische Motorisierung, den xDrive30. Er wird von je einem Elekt-
+AUTOKOSTEN 3,3
+romotor an Vorder- und Hinterachse angetrieben, die beiden Motoren leisten gemeinsam bis
+zu 313 PS und 494 Nm Drehmoment. BMW verspricht damit glaubhafte 5,6 s von 0 auf 100
+km/h. Wobei sich die Zwischenspurts noch imposanter anfühlen, beispielsweise von 15 auf Zielgruppencheck
+30 km/h geht es in nur 0,6 s. Dank Allradantrieb kommt die Leistung in allen Lebenslagen best-
+möglich auf die Straße. Die Elektro-BMWs zeichnet überdies eine sehr fein regelnde Trakti-
+Familie 2,5
+onskontrolle aus.
+BMW bewirbt seinen Elektroantrieb als 5. Generation - das glaubt man gern, denn der iX1 ver-
+Stadtverkehr 3,7
+fügt über ausgereifte Systeme. Für längere Strecken ist die dynamische Routenplanung sehr
+praktisch, sie integriert nötige Ladestopps in die Zielführung und informiert über Ladedauern
+und vorgesehene Batteriefüllstände. In der kalten Jahreszeit wird zudem die Batterie vorkon- Senioren 2,4
+ditioniert, um möglichst hohe Ladeleistungen zu erreichen. Wobei die maximale Ladeleis-
+tung mit 130 kW nicht gerade beeindruckt, die insgesamt recht hohe durchschnittliche Ladel- Langstrecke 2,5
+eistung jedoch durchaus praxistauglich ist. Aufpassen muss man bei "kleineren" CCS-
+Ladesäulen (meist 50 kW): Deren Kabel lassen oft nur 125 A Leistung zu, so dass der iX1 auf- Transport 2,5
+grund seiner niedrigeren Batteriespannung nur mit 30 bis 38 kW laden kann.
+Davon abgesehen erhält man mit dem Elektro-X1 ein absolut alltagstaugliches Auto, das selbst Fahrspaß 1,1
+vier Erwachsenen angemessen Platz bietet und einen ausreichend großen Kofferraum hat. Er
+ist praktisch wie ein Kombi und bietet etwas mehr Bodenfreiheit, um auch mal einen Feldweg Preis/Leistung 2,5
+bestreiten zu können. Einen allzu noblen Innenraum darf man jedoch nicht erwarten, zumal
+BMW offensichtlich keine Hemmungen hat, trotz des stolzen Basispreises von 55.000 Euro
+von Modelljahr zu Modelljahr weitere Funktions- und Dekorationsstreichungen vorzuneh-
+Ecotest
+men. Konkurrenten: u.a. Cupra Born, Hyundai Kona Electric, KIA Niro EV, Mercedes EQA,
+VW ID.3.
++
+ausgezeichnete Fahrleistungen, sicheres und dynamisch abgestimmtes Fahr-
+werk, 22 kW Ladeleistung (optional), viele Assistenzsysteme verfügbar zur Er-
+höhung von Sicherheit und Komfort
+-
+Batteriespannung (<300 V) begrenzt Ladeleistung an 50-kW-Ladern, teuer in
+der Anschaffung
+BMW iX1 xDrive30
+2,3 KAROSSERIE / KOFFERRAUM
+1,9 Verarbeitung
++ An der Verarbeitungsqualität der Karosserie gibt es nichts Säulen durchringen. Vorbildlich ist BMW mit den
+auszusetzen, alle Teile sind passgenau zusammengesetzt. Der Türrahmenverkleidungen, diese bieten die Premium-
+Unterboden ist natürlich elektroautotypisch perfekt verkleidet Konkurrenten in dieser Klasse meistens nicht mehr.
+und so aerodynamisch optimiert. Selbst die Aufhängungsteile
+- Im unteren Bereich des Innenraums gibt es dann nur noch
+der Hinterachse sind nach unten mit großen Luftleit-
+harten Kunststoff. Angesichts von 55.000 Euro Grundpreis
+verkleidungen versehen. Die Motorhaube vorn wird mit zwei
+erwartet man jedoch eine gewisse Qualität und Finesse, die z.B.
+Gasdruckfedern angehoben und offen gehalten. Schläuche
+die Becherhalter als schnöde runde "Fächer" nicht erfüllen
+und Kabel im Motorraum sind meist gut vor Wasser und
+können - die praktische Variante mit flexiblen Klemmnasen
+Verschmutzung geschützt, allerdings nicht mehr wie früher
+erhalten nur die X1 für den US-Markt.
+komplett im Steckerbereich ummantelt. Hier setzt sich leider
+Während die Basis-Ausstattung mit einem optisch schlichten
+zunehmend der Spardruck durch.
+Innenraum zurechtkommen muss, bringen die höheren
+Die Verarbeitung im Innenraum ist ebenso einwandfrei,
+Ausstattungen mehr Ziernähte und Silberapplikationen mit.
+allerdings lässt die Begeisterung über die verwendeten
+Allerdings setzt BMW hier sogleich den Rotstift an: So ist
+Materialien schon etwas nach, wenn man sie im Detail
+beispielsweise eine Ziernaht in den vorderen Türver-
+betrachtet. Die Konkurrenz macht es in der unteren
+kleidungen schon seit Sommer 2023 dem Rotstift zum Opfer
+Mittelklasse zwar nicht mehr besser, aber das kann keine
+gefallen, ebenfalls die Einstiegsleisten beim M-Sport-Paket.
+Entschuldigung sein. Immerhin ist der obere Bereich im
+Dabei dürfte es kaum bleiben, denn offensichtlich laufen
+Innenraum, also Armaturenbrett und Türverkleidungen, noch
+inzwischen halbjährliche Sparrunden, die mangels gedruckter
+mit weichem Material überzogen (der weiche Kunststoff war
+Preisliste dem Kunden nicht gleich auffallen dürften.
+allerdings beim Vorgänger dicker). Auch zu einem Stoffbezug
+für die Dachsäulen konnten sich die Münchner nur an den A-
+3,3 Alltagstauglichkeit
+Die brutto 66,4 kWh große Batterie (64,7 kWh netto, 75,1 kWh bei etwa 130 kW, jedoch wird bis fast 50 Prozent Batterielade-
+mit Ladeverlusten bei AC-Laden) des iX1 xDrive30 kann serien- stand mit über 115 kW geladen, so dass sich die Batterie recht
+mäßig mit Wechselstrom (AC, Steckertyp 2) und Gleichstrom schnell füllt. Für die maximale Ladeleistung ist eine Ladesta-
+(DC, Steckertyp CCS) geladen werden. Ein dreiphasiges Typ2- tion mit bis zu 500 A Stromstärke erforderlich, da die Batterie
+Ladekabel ist dabei, es ist mit fünf Metern Länge allerdings des iX1 nicht die üblichen 400 V Spannung hat, sondern unter
+ziemlich kurz. Das Kabel kann unter dem Kofferraumboden 300 V. Die Vorkonditionierung der Batterie erfolgt automa-
+verstaut werden; unter der Fronthaube gibt es keinen separaten tisch, wenn eine Ladesäule als Ziel eigestellt ist, oder sie kann
+Stauraum. manuell ausgelöst werden; wird die Batterie geheizt, zeigt dies
+Eine volle Batterie erlaubt auf Basis des Ecotest-Verbrauchs von ein kleines Symbol im Instrumentendisplay an.
+19,9 kWh/100 km (inkl. Ladeverluste) eine theoretische Reich- Mit seiner Länge von 4,50 m ist der iX1 noch ausreichend kom-
+weite von gut 375 km - für ein Elektroauto im SUV-Format gar pakt, um auch im urbanen Verkehr zurecht zu kommen; seine
+nicht schlecht, wenngleich dieser Wert unter optimalen Bedin- Breite mit 2,11 m (inkl. Außenspiegel) ist dagegen nicht so opti-
+gungen (22 °C) ermittelt wurde. Der iX1 ist für seine Größe und mal, auch könnte der Wendekreis mit 11,8 m kleiner sein.
+trotz Allradantrieb ein vergleichsweise sparsames Elektroauto. Die maximale Zuladung des gut zwei Tonnen schweren Test-
+Das Laden über 230 V an der Haushaltssteckdose dauert etwa 33 wagens beträgt 546 kg - das genügt locker für vier Erwachsene
+Stunden, macht in der Praxis daher wenig Sinn, zumal in die- samt reichlich Gepäck. Auf dem Dach sind Lasten bis 75 kg er-
+sem Fall die Ladeverluste höher als beim Laden mit 11 kW aus- laubt. Die Stützlast auf der Anhängerkupplung kann bis zu 75
+fallen. An einer geeigneten Wallbox benötigt man mit Wech- kg betragen, was auch für einen Fahrradträger samt zweier E-
+selstrom für die Vollladung knapp sieben Stunden (bei 11 kW Bikes ausreichen sollte. Einen Anhänger zieht der elektrische
+dreiphasig), mit dem optionalen 22-kW-Lader gelingt das X1 nur bis zu einem Gewicht von 1,2 t, wenn er über eine eigene
+schon in unter vier Stunden. Deutlich schneller geht es mit Bremse verfügt (750 kg ungebremst) - das ist deutlich weniger
+Gleichstrom über CCS; die Ladung von 10 auf 80 Prozent dauert als bei den Verbrenner-Varianten, die bis zu zwei Tonnen an
+dann nur gut 28 Minuten an einer Ladesäule, die bis zu 150 kW den Haken nehmen dürfen.
+Ladeleistung bietet. Zwar liegt die maximale Ladeleistung nur
+Autotest © ADAC e.V. | Seite 2
+BMW iX1 xDrive30
+- Ein Reserverad oder Notrad ist nicht lieferbar, es gibt nur
+ein Reifenpannenset; Wagenheber und Schraubenschlüssel
+sind nicht vorhanden.
+2,2 Licht und Sicht
++ Die Rundumsicht ist dank angemessen großer Glasflächen
+zufriedenstellend. Nach hinten sind die Fenster zwar schon
+recht schmal, davon abgesehen aber hoch genug, um gut
+hinaussehen zu können. Dennoch schränken die breiten D-
+Säulen in Verbindung mit den nicht vollständig versenkbaren
+Rücksitz-Kopfstützen den Blick nach schräg hinten deutlich
+ein.
+Während der Fahrer das Heck des kompakten SUV noch
+ordentlich abschätzen kann, entzieht sich die Vorderkante
+seinem Blick. Immerhin helfen beim Rangieren ab Werk
+Parksensoren vorn wie hinten sowie die Rückfahrkamera,
+gegen Aufpreis auch Rundumsicht-Kameras. Beispielsweise
+spielende Kinder lassen sich aufgrund des hohen Hecks beim Breite Dachsäulen und die hohe untere Fensterkante verhin-
+Rückwärtsfahren sehr schlecht wahrnehmen, daher ist die dern eine gute Sicht nach hinten.
+Rückfahrkamera ein sinnvolles Feature. Sie ist zwar nicht
+Rundumsicht
+schmutzgeschützt abgedeckt, aber wird von einer Wisch-
+Die Rundumsichtnote informiert über die Sichtbehinderung
+wasserdüse mit gereinigt.
+des Fahrers durch Fensterpfosten und Kopfstützen
+Der Innenspiegel blendet serienmäßig automatisch ab, bei den
+Außenspiegeln beschränkt sich diese Funktion auf die 2,2
+Fahrerseite (optional). Einen asphärischen Bereich für eine
+verbesserte Sicht seitlich neben das Fahrzeug besitzt ebenso
+3,9 3,1 3,3
+nur der linke Außenspiegel.
+Serienmäßig gibt es Voll-LED-Scheinwerfer sowie einen
+Fernlichtassistenten; mit den optionalen adaptiven LED-
+4,8
+Scheinwerfern wird der Fernlichtassistent um "Selective Beam"
+erweitert, das andere Verkehrsteilnehmer gezielt ausblendet
+Vorderes und hinteres Nahfeld
+und damit nicht blendet. Auch dank Abbiegelicht ist die
+Die Noten des vorderen und hinteren Nahfeldes zeigen, wie
+Straßenausleuchtung der Scheinwerfer gut. gut der Fahrer Hindernisse unmittelbar vor und hinter dem
+Fahrzeug erkennt.
+2,0 Ein-/Ausstieg
++ Die Sitzhöhe liegt mit 53 cm über der Fahrbahn (Sitz in der 2,7 4,4
+niedrigsten Sitzposition) in angenehmer Höhe, sie ermöglicht
+den vorderen Passagieren ein bequemes Ein- und Aussteigen.
+Lediglich der hohe Schweller beeinträchtigt etwas. Auch in den
+Fahrzeugfond steigt man dank der hohen Rückbank recht
+komfortabel ein, nur der Radlauf ragt in den im unteren Annäherung und beim Weggehen, es kann zusätzlich über ein
+Fußbereich recht schmalen Türausschnitt. Die Türen werden registriertes Smartphone oder die beigelegte Karte im
+vorn und hinten in drei Positionen offen gehalten; die Kreditkartenformat gesteuert werden. Der schlüssellose
+Haltekraft der Türbremsen ist ausreichend kräftig, um die Zugang verfügt nun über einen zuverlässigen Diebstahlschutz,
+Türen auch an Steigungen fixieren zu können. Die mittels Funkverlängerer kann die Zentralverriegelung nicht
+Umfeldbeleuchtung erhellt die Umgebung des Fahrzeugs u.a. mehr überlistet werden. Weitere Informationen dazu unter
+über Spots unter den Außenspiegeln. Das optionale Keyless- www.adac.de/keyless .
+System ermöglicht u.a. das Ent- und Verriegeln schon bei
+Autotest © ADAC e.V. | Seite 3
+BMW iX1 xDrive30
+2,4 Kofferraum-Volumen
++ Auch wenn der iX1 außen ein gutes Stück kürzer als der iX3
+ist, muss man im Gepäckabteil gar nicht mal auf so viel Platz
+verzichten. Denn mit 390 l bis unter die Kofferraumabdeckung
+fällt der Stauraum kaum kleiner aus als beim großen Bruder.
+Entfernt man die Gepäckraumabdeckung, passen bis zum
+Dach 540 l oder alternativ elf handelsübliche Getränkekisten
+hinein. Nach dem Umklappen der Rückbank stehen 815 l (bis
+zur Scheibenunterkante) bzw. 1.365 l (dachhoch) Ladevolumen
+zur Verfügung. Unter dem Kofferraumboden gibt es noch etwa
+60 l Stauraum, der sich für kleinere Utensilien wie die
+Ladekabel gut eignet. Ein Notrad findet dort aber keinen Platz.
+Mit 390 l Volumen bietet der Kofferraum des iX1 ordentlich
+2,6 Kofferraum-Nutzbarkeit Platz für das Gepäck.
+Beim neuen X1 gehört eine elektrische Heckklappenbetätigung
+zum Serienumfang. Das schlüssellose Zugangssystem kostet
+Aufpreis, es ermöglicht dann das Öffnen und Schließen der
+Heckklappe mittels „Fußkick" unter die Heckschürze - der
+Schlüssel muss dabei nur mitgeführt werden. Die maximale
+Öffnungshöhe lässt sich beschränken, was beispielsweise in
+Tiefgaragen sinnvoll sein kann. Allerdings öffnet die Klappe
+grundsätzlich nicht allzu hoch, schon ab etwas über 1,80 m
+Körpergröße muss man aufpassen, um sich den Kopf nicht zu
+stoßen. Schmerzlich kann das besonders deswegen werden,
+weil der metallene Schlosshaken deutlich absteht. Die Lade-
+kante liegt mit 72 cm recht hoch über der Fahrbahn, immerhin
+ist sie weitgehend eben zum Kofferraumboden - die kleine
+Kante von knapp drei Zentimeter ist nicht der Rede wert. Der
+Kofferraum lässt sich aufgrund des praktischen Formats gut
+nutzen. Der Ladeboden ist zweigeteilt und kann geschickt ge-
+faltet werden, so dass man problemlos den Stauraum darunter
+nutzen kann.
+- Leider gibt es lediglich eine Lampe im Kofferraum, so dass
+dieser nur schwach ausgeleuchtet wird.
+2,1 Kofferraum-Variabilität
+Allerdings ist die Ladekante mit 72 cm doch recht hoch und
++ Die Rücksitzlehnen sind serienmäßig dreigeteilt klappbar.
+macht damit das Be- und Entladen des Kofferraums zu einer
+Die jeweiligen Elemente lassen sich an der Lehne entriegeln,
+mühsamen Tätigkeit.
+vom Kofferraum aus klappt das nicht wirklich praktikabel.
+Taschenhaken und ein kleines Ablagefach unter dem werden, weil nur dann auch genug Verzurrösen im Kofferraum
+Ladeboden gehören zum Serienumfang und sorgen für verbaut werden. Es gibt ein kleines Netz für die linke
+Ordnung im Gepäckabteil. Ein Schienensystem ist nicht Ausbuchtung im Ladeabteil.
+erhältlich, ebenso wenig die Haltebänder für die Seiten. Das
+Gepäckraumtrennnetz kostet Aufpreis und sollte mitbestellt
+Autotest © ADAC e.V. | Seite 4
+BMW iX1 xDrive30
+2,3 INNENRAUM
+2,3 Bedienung
+BMW hat sein Bediensystem deutlich weiterentwickelt. Am einwandfrei angeordnet. Die in diesem Preissegment
+Menüaufbau hat sich einiges geändert, der orientiert sich nun inzwischen üblichen Automatikfunktionen arbeiten
+mehr am Appsammelsurium aktueller Smartphones als an bis- einwandfrei und erleichtern den Autofahreralltag.
+her bewährten Strukturen. Zuerst beim neuen iX eingeführt,
+- Wo ist der kongeniale iDrive-Regler hin? Diese Frage stellt
+kommt das Operating System der 8. Generation auch beim X1
+man sich immer und immer wieder. Natürlich kann man über
+zum Einsatz. Am auffälligsten ist wohl, dass die Tasten für die
+Touch am Display letztlich alles steuern, wirklich einfacher
+Klimaautomatik weitgehend verschwunden sind, die Steue-
+macht es die Menüstruktur aber nicht. An zahlreichen Menüs
+rung erfolgt nun über das große Touchdisplay. Die Bedienung
+und deren Aufbau merkt man, dass die Bedienung
+der Klimatisierung wird damit komplizierter.
+ursprünglich für den im iX1 entfallenen iDrive-Regler
+Neben den Klimatasten mussten sich auch die genialen freibe-
+ausgelegt ist. Umso misslicher als dass der Funktionsumfang
+legbaren Schnellwahltasten verabschieden - hier konnten mit
+sehr umfangreich ist und die Einstellmöglichkeiten
+einem Tastendruck ganz unterschiedliche Funktionen wie der
+umfassend. Diese Individualisierungsmöglichkeiten zeichnen
+Anruf einer bestimmten Person, ein Navigationsziel oder eine
+BMWs aus und sollten unbedingt erhalten bleiben - für
+Fahrzeugeinstellung durchgeführt werden. Dass sich ausge-
+technikaffine Menschen ein wichtiges Kaufargument für
+rechnet BMW als einstiger Vorreiter dieser Innovation nun da-
+Autos der bayerischen Marke. Anderes Beispiel für eine
+von verabschiedet, ist bitter.
+unergründliche Entscheidung der Entwickler: Zwar wird mit
++ Als lauwarme Alternative zu den frei belegbaren Tasten der Vielzahl an Individualisierungsmöglichkeiten geworben,
+gibt es programmierbare Schnellwahlflächen auf dem aber man muss als sparsamer BMW-Fahrer ein starkes Faible
+Touchscreen, wenn man vom oberen Bildschirmrand nach für Blau-Türkis haben. Denn zwar kann man die optionale
+unten wischt. Besser als nichts, aber letztlich ist es wie mit Ambientebeleuchtung in vielen Farben verstellen, wenn man
+gutem Wein oder Bier: Nur weil Wasser auch eine trinkbare aber über den nun "My Modes" genannten Fahrerlebnisschalter
+Flüssigkeit ist, möchte man nicht gerne tauschen. in den Spritsparmodus wechselt, dann leuchten die LED-
+Beim neuen X1 und seinen Varianten muss man sich nicht nur Leisten türkis und das muss man dann so akzeptieren.
+mit einem neuen Menü zurechtfinden, die Steuerung erfolgt
+nun nur noch über den Touchscreen - die Sprachsteuerung
+versteht vieles, aber einiges auch nicht und ist daher keine
+adäquate Alternative zum entfallenen iDrive-Controler.
+Sitze (optional elektrisch) und Lenkrad (manuell) sind schnell
+und einfach eingestellt, man findet problemlos eine passende
+Sitzposition. Das Fahrlicht wird über Tasten links vom Lenkrad
+gesteuert und am Lenkrad selbst setzt BMW für die Einstellung
+von Tempomat oder Musikquellen zum Glück noch auf Tasten
+und lässt einen nicht auf kleinen Touchflächen
+herumwischen. Das Layout auf den beiden hochauflösenden
+Bildschirmen für Kombiinstrument und Infotainment kann
+man ein Stück weit nach den persönlichen Vorlieben
+Die Verarbeitungsqualität ist gut, die Materialanmutung kann
+anordnen, das volle Potenzial digitaler Anzeigen nutzt BMW den Premiumanspruch des Herstellers aber nicht umsetzen.
+aber bei weitem nicht - beispielsweise sind keine klassischen Die Bedienung wurde massiv verschlimmbessert - hier hat
+Rundinstrumente darstellbar. Fensterheberschalter und BMW den früheren Vorsprung auf die Mitkonkurrenten völlig
+aufgebraucht.
+Spiegeleinsteller sind selbsterklärend und die Pedale
+1,1 Multimedia/Konnektivität
++ Der iX1 hat eine umfangreiche Konnektivitäts- und ist somit immer online. Die mannigfaltigen Möglichkeiten der
+Multimediaausstattung serienmäßig. Radio, Bluetooth und online-basierten BMW-Services wie Remote Control oder die
+USB-Schnittstellen sind immer dabei, auch das einzeln buchbaren Fahrzeugapps wie etwa Microsoft Office
+Navigationssystem mit Echtzeit-Verkehrsinformationen. Das oder Twitter kann man nach Anmeldung im Connected Drive
+Infotainmentsystem beinhaltet eine integrierte SIM-Karte und Store entdecken. Die ConnectedDrive Services sind die ersten
+Autotest © ADAC e.V. | Seite 5
+BMW iX1 xDrive30
+zwei Jahre inklusive (bis 2020 waren es drei Jahre, somit eine passwortgeschützt sind. Man kann als Nutzer sehr
+versteckte Preiserhöhung), danach kostenpflichtig - nur die differenziert die Datenweitergabe beschränken - BMW ist hier
+elektroautospezifischen Abfrage- und Steuerungsmöglich- vorbildlich transparent, zumal die einzelnen Punkte gut
+keiten sind längere Zeit kostenfrei. Apple Carplay zur erläutert werden. Über die MyBMW App können viele
+Integration von iPhones und Android Auto werden dauerhaft Fahrzeugfunktionen abgerufen werden, beispielsweise die
+unterstützt, die Anbindung ist kabellos möglich. Will man sein Verbrauchshistorie und Infos zu allen getätigten Fahrten. Es ist
+Handy kabellos in der entsprechenden Ladeschale aufladen, möglich, den Wagen für andere Nutzer extra freizugeben,
+muss man dafür extra bezahlen. wobei dafür nur digitale Schlüssel vergeben werden müssen.
+Für höhere Klanggenüsse gibt es gegen Aufpreis ein Die Ladeplanung innerhalb des Navigationssystems funktio-
+Lautsprechersystem mit 12 Boxen von Harman/Kardon. Mit der niert sehr gut, auf längeren Strecken werden Ladestopps
+Funktion BMW Apps kann man viele kompatible Apps des via geschickt eingebunden und die Fahrzeiten entsprechend
+Bluetooth verbundenen Smartphones per iX1-Touchscreen kalkuliert. Man wird während des Ladevorgangs über die
+steuern. Dies stellt in der Praxis eine Alternative zu Apple vorgesehene Ladedauer informiert und erkennt im
+CarPlay und Android Auto dar, da man so Musikstreaming- Instrumentendisplay gut, wann man seine Fahrt fortsetzen
+Dienste, Smart-Home-Funktionalitäten oder auch Nach- kann. Unterwegs erfolgt stets eine dynamische Aktualisierung
+richten-Apps mit dem Auto nutzen kann. der geplanten Route. Die prognostizierte Restreichweite ist
+BMW bietet das Anlegen von Nutzerprofilen, die auf Wunsch realistisch und verlässlich.
+2,2 Raumangebot vorn
++ Das Raumangebot vorn ist im Prinzip großzügig, vor allem locker auch für über 2,10 m große Menschen genügen. Die
+nach oben hat man genug Platz. Da sich die Vordersitze nicht wuchtige Mittelkonsole schränkt das Raumempfinden etwas
+allzu weit nach hinten schieben lassen, reicht die Beinfreiheit ein. Das Panorama-Glasschiebedach kostet einen hohen
+nur für knapp 1,95 m große Personen. Die Kopffreiheit würde Aufpreis, lässt aber immerhin viel Licht in den Innenraum.
+3,1 Raumangebot hinten
+Im Fond geht es etwas enger zu. Hier reicht die Kopffreiheit
+zwar für Passagiere bis zu einer Größe von 1,95 m. Über 1,80 m
+große Menschen gehen jedoch schnell mit ihren Knien auf
+Tuchfühlung mit den Lehnen der Vordersitze (Sitze vorn dabei
+auf 1,85 m große Menschen eingestellt). Das Raumgefühl ist an-
+gemessen großzügig, wird nur durch die etwas höhere Seiten-
+linie der Karosserie und die direkt neben dem Kopf liegenden
+C-Säulen etwas eingeschränkt; das Panorama-Glasschiebe-
+dach reicht bis über die Rücksitze.
+3,0 Innenraum-Variabilität
+Die Rücksitzbank lässt sich beim Elektro-X1 nicht längs ver- Im Fond kann der Beinraum für über 1,80 m große Mitfahrer
+schieben, diese Option ist den reinen Verbrennern vorenthal- schon knapp werden.
+ten (daher auch nicht für die Plugin-X1 verfügbar). Immerhin
+großen Türfächer sind so gestaltet, dass auch 1,5-l-Flaschen
+kann man die Rücksitzlehnen des iX1 in der Neigung etwas va-
+dort Platz finden. Für die Fondinsassen gibt es nur wenige Ab-
+riieren.
+lagemöglichkeiten. Die Türfächer sind recht klein geraten, 1-l-
+Vorn bietet der iX1 genug Stau- und Ablagefächer. Praktisch ist
+Flaschen passen dort jedoch trotzdem noch hinein. Es gibt wei-
+die Ablage unter der Mittelarmlehne; das Fach innerhalb der
+terhin geschlossene Lehnentaschen und Becherhalter in der
+Mittelarmlehne ist so flach geraten, dass nicht viel mehr als ein
+Mittelarmlehne der Rückbank.
+paar Ladekarten hineinpassen. Ein Smartphone lässt sich vor
+den Becherhaltern ablegen und wird dort optional induktiv ge- - BMW lässt das Handschuhfach zum Billigabteil
+laden und das Antennensignal verstärkt; ein Bügel hält das verkommen. Abschließbar ist es schon lang nicht mehr, mit
+Handy, damit es beim Beschleunigen nicht nach vorn kippt - dem neuen X1 ist auch die feine Beflockung entfallen. Im
+gleichzeitig ist das Display gut sichtbar. Die ausreichend Sommer 2023 haben die sparwütigen Konzern-Controler nun
+Autotest © ADAC e.V. | Seite 6
+BMW iX1 xDrive30
+auch noch die Beleuchtung gestrichen - über 65.000 Euro Dacia Jogger verfügt noch über eine Handschuh-
+Listenpreis sind dafür offensichtlich kein Hindernis. Selbst ein fachbeleuchtung.
+2,5 KOMFORT
+2,9 Federung
+Der iX1 kommt immer mit dem Adaptiven M Fahrwerk. Adap- Ausweichtest zeigt.
+tiv ist hier ein großes Wort, suggeriert es doch wie bei vielen Auf welligen oder insgesamt schlechten Straßen innerorts
+Konkurrenten elektronisch geregelte adaptive Dämpfer, die der merkt man dennoch die Komfortgrenzen des Fahrwerks, denn
+X1 jedoch nicht hat. Vielmehr verbaut BMW frequenzselektive es ist gerade für ein Auto mit komfortorientiertem Elektroan-
+Dämpfer, die sich mechanisch selbst regeln und daher keine trieb grenzwertig straff ausgelegt. Mit zunehmender Ge-
+Fahrerwünsche berücksichtigen können. Das Fahrwerk ist ins- schwindigkeit scheint auch das Schluckvermögen des M Fahr-
+gesamt straffer als die Serienversion ohne Tieferlegung bei den werks zu steigen, man ist komfortabler unterwegs und wird
+Verbrenner-Varianten, jedoch können die mechanisch auf- von Bodenunebenheiten weniger behelligt. Der Autobahn-
+wendigeren Dämpfer des M Fahrwerks gerade auf schlechten komfort kann sich sehen lassen, er passt auch für längere Etap-
+Straßen Belastungsspitzen für die Insassen reduzieren. Gleich- pen. Das Fahrwerk ist aber insgesamt dennoch harmonisch,
+zeitig bieten sie eine direktere Straßenlage, wie sich beispiels- weil es zum sportlichen und verbindlichen Charakter des iX1
+weise an den guten Fahrdynamikeigenschaften im ADAC gut passt.
+2,3 Sitze
++ Der iX1 ist serienmäßig mit Standard-Stoffsitzen einen sehr guten Halt, ohne einzuengen. Die Sitzflächen sind
+ausgestattet. Im Testwagen sind die optionalen Sportsitze ebenfalls körpergerecht gestaltet und gut konturiert. Man
+verbaut, die mit perforiertem Sensatec- bzw. ab Mitte 2023 findet als Fahrer leicht eine passende Sitzposition, allerdings
+Veganza-Leder überzogen sind; beides sind Kunstledersorten. ist der nicht höhenverstellbare Gurt wie bei allen BMW ein
+Gegen weiteren Aufpreis sind die Sitze elektrisch einstellbar, Manko. Die bequem gepolsterte Mittelarmlehne lässt sich
+auf der Fahrerseite lassen sich dann die Einstellungen in zwei leider nicht in der Höhe verstellen.
+Speicherplätzen hinterlegen. Die vierfach einstellbaren Hinten geht es nicht so variabel und anpassungsfähig wie vorn
+Lordosenstützen kosten extra, über sie kann auch eine zu, denn für die Elektro-Variante des X1 gibt es die
+rudimentäre Massagefunktion umgesetzt werden. verschiebbare Rückbank nicht. Die äußeren Sitze sind aber
+Die optionalen Sportsitze bieten eine verlängerbare Sitzfläche dennoch recht bequem, weil ausreichend konturiert sowie
+und eine Sitzflächenneigungseinstellung, jedoch keine ausreichend gepolstert - wenngleich BMW anscheinend
+elektrisch verstellbaren Seitenwangen mehr wie noch im keinen Zentimeter Polsterung zu verschenken hat. Der hintere
+Vorgänger-X1. Die Lehnen der Vordersitze sind angenehm Mittelsitz ist unbequem und eignet sich daher nur für kurze
+geformt und bieten dem Rücken bis in den Schulterbereich Strecken.
+2,4 Innengeräusch
++ Da bei Elektroautos die sonst gewohnten Motorgeräusche und Abrollgeräusche liegen auf niedrigem Niveau, lediglich
+weitgehend fehlen, fallen andere Fahrgeräusche weit mehr ins Windgeräusche fallen eher auf, sind aber nicht störend. Der
+Gewicht. BMW hat seinen neuen iX1 gut gedämmt, jedoch geht gemessene Geräuschpegel bei 130 fällt mit 66,8 dB(A) noch
+es im Innenraum nicht so leise wie beispielsweise im i4 zu. Die angemessen niedrig aus. Der iX1 eignet sich damit auch als
+Motoren des Elektro-SUV sind praktisch nicht zu hören, selbst entspannter Reisewagen.
+ein Surren ist kaum zu vernehmen. Auch die sonstigen Fahr-
+2,1 Klimatisierung
++ Im iX1 gibt es serienmäßig eine 2-Zonen-Klimaautomatik; Vorprogrammierung oder über die BMW App. Ein
+drei oder mehr Zonen sind nicht verfügbar, in dieser Klasse Scheibenbeschlag- sowie ein Luftgütesensor sorgen für ein
+aber auch selten. Wie bei den meisten Elektroautos üblich, ist angenehmes Klima und sind die Taktgeber für die
+auch eine Standklimatisierung möglich, entweder über automatische Umluftregelung. Die Temperaturen können für
+Autotest © ADAC e.V. | Seite 7
+BMW iX1 xDrive30
+Fahrer und Beifahrer getrennt, die Luftverteilung nur Scheiben im Fond finden sich in der Optionsliste. Lobenswert:
+gemeinsam eingestellt werden. Aufpreis kosten die BMW bietet auch im iX1 noch eigene Drehrädchen zur
+Sitzheizung vorn und hinten sowie die Lenkradheizung. Eine Regulierung der Luftmengen aus den Düsen - andere Hersteller
+Sitzlüftung für die Vordersitze ist nicht verfügbar, ebenso sparen hier schon.
+wenig eine Beduftungs- und Ionisierungsfunktionen. Getönte
+1,0 MOTOR/ANTRIEB
+1,0 Fahrleistungen
++ Die beiden Elektromotoren an Vorder- und Hinterachse Objektiv betrachtet ist der iX1 ein ausgesprochen flottes Auto.
+leisten bis zu 230 kW/313 PS (im Boost-Modus) und geben ein Vom Stand weg kommt man dank Allrad schnell los, von 15 auf
+maximales Drehmoment von 494 Nm ab - das hohe 30 km/h vergehen nur 0,6 s - perfekt beim Abbiegen und
+Fahrzeuggewicht von fast 2,1 Tonnen scheint damit fast Einfädeln in den fließenden Verkehr. Auch ein
+vergessen. Die üppige Motorleistung fühlt sich nicht ganz so Überholmanöver ist schnell erledigt, nur 3,2 Sekunden dauert
+brachial an, wie die nackten Zahlen vermuten lassen. Jedoch die Beschleunigung von 60 auf 100 km/h. Von 80 auf 120 km/h
+reicht es - und zum Einhalten der Verkehrsregeln empfiehlt es geht es in 4,1 Sekunden. BMW verspricht 5,6 s von null auf 100
+sich auch - den Tacho im Auge zu behalten, um die km/h, die Höchstgeschwindigkeit wird bei 180 km/h
+hervorragenden Beschleunigungswerte "zu erkennen". elektronisch abgeregelt.
+1,0 Laufkultur/Leistungsentfaltung
++ Wie bei guten Elektroantrieben inzwischen üblich, liefert ihre Leistung gleichmäßig ab und lassen erst bei
+der BMW hier eine perfekte Vorstellung ab. Es ergeben sich Autobahngeschwindigkeiten und dann hohen Drehzahlen
+keinerlei Vibrationen oder störende Motorgeräusche. Die etwas nach.
+Motoren ziehen vom Start weg mit Nachdruck an, sie geben
+1,0 Schaltung/Getriebe
++ Beide Elektromotoren können ein sehr weites ergibt sich eine geringe Bremswirkung, in Stufe B eine erhöhte;
+Drehzahlband abdecken, so dass der iX1 kein Getriebe mit dazwischen gibt es weitere Rekuperationsstufen im Menü. Für
+verschiedenen Übersetzungsstufen benötigt. Vom Stand weg sogenanntes One-Pedal-Driving ist aber auch die hohe
+ziehen die Motoren gleichmäßig und nachdrücklich los, die Rekuperationsstufe zu schwach. Der iX1 bietet überdies eine
+Beschleunigung verläuft konstant und ohne jegliches Rucken dynamische Rekuperationsleistung in Abhängigkeit des
+oder Ungleichmäßigkeiten. Das Umschalten von Vorwärts- auf Straßenverlaufs, der erlaubten Geschwindigkeiten und anderer
+Rückwärtsfahrt klappt schnell. Die Bedienung gelingt genauso Verkehrsteilnehmer an. Die Abstimmung ist gut gelungen, so
+simpel wie bei anderen BMW-Modellen auch, über einen dass der Einsatz des Bremspedals damit selten nötig wird. Die
+ergonomisch günstig gelegenen kleinen Hebel auf der elektrische Handbremse mit Autohold-Funktion ist Serie.
+Mittelkonsole werden die Fahrstufen eingestellt. In Stufe D
+2,5 FAHREIGENSCHAFTEN
+2,0 Fahrstabilität
++ Das Fahrwerk des iX1 überzeugt mit hoher Fahrsicherheit, wird bei Bedarf allerdings zuverlässig vom ESP eingefangen. In
+die straffe Grundabstimmung des Fahrwerks ist dabei freilich der Summe bleibt der iX1 gut beherrschbar und ist sicher
+hilfreich. Nach plötzlichen Lenkmanövern beruhigt sich der unterwegs. Auch bei flotter Gangart halten sich die
+Aufbau schnell wieder. Spurrinnen beeinflussen die Aufbaubewegungen in engen Grenzen. Die Traktion ist dank
+Richtungsstabilität des kompakten SUV kaum. Allradantrieb sehr gut, zusätzlich regelt die Traktionskontrolle
+Aufbaubewegungen und Wippen nach Bodenwellen bleiben ausgesprochen feinfühlig.
+moderat und halten sich in Grenzen. Hebt man das Gaspedal in Beim ADAC Ausweichtest zeigt der iX1: Auch mit auf Verbrauch
+Kurven, zeigt sich zwar eine leichte Lastwechselreaktion, diese optimierten Reifen kann man zügig und sicher im
+Autotest © ADAC e.V. | Seite 8
+BMW iX1 xDrive30
+Grenzbereich unterwegs sein. Der Stromer zeigt eine gute Freude auf. Das Elektro-SUV Lässt sich gut beherrschen, ist nur
+Reaktion auf Lenkbefehle, es ergibt sich eine nur leichte aufgrund der schmalen Reifen etwas weniger präzise, aber
+Verzögerung durch die mäßige Seitenführung der Reifen. Die sonst gut kontrollierbar. Korrekturen werden einwandfrei
+Seitenneigung hält sich dabei in Grenzen, für ein SUV fällt sie angenommen, Untersteuern wie Übersteuern hält sich in
+gering aus. Der iX1 bleibt trotz zunächst etwas Untersteuern Grenzen. In schnellen Kurven dreht sich der iX1 leicht ein,
+und dann leichtes Übersteuern gut beherrschbar. Er vermittelt kommt dadurch gut durch. Das ESP regelt im Hintergrund
+ein sicheres Fahrgefühl. Nutzt man die Fahrwerkseigen- unmerklich, aber sehr effektiv.
+schaften unter Aspekt der Fahrdynamik, kommt tatsächlich
+2,0 Lenkung
++ Der Elektro-X1 kommt serienmäßig mit der M Serienbereifung mit etwas weniger intensiver Seitenführung
+Sportlenkung. Diese ist im Gegensatz zur Standardlenkung leicht geschmälert. Das Lenkgefühl überzeugt ebenso wie die
+direkter übersetzt. Dennoch ist die Lenkung mit 2,6 gut ausgeprägte Zentrierung. Die Lenkung ist angemessen
+Umdrehungen von Anschlag zu Anschlag nicht zu direkt leichtgängig, wird im Fahrmodus Sport etwas strammer.
+übersetzt, was für ein SUV auch nicht passend wäre. Antriebseinflüsse sind nur unter Volllast leicht zu spüren,
+Die Lenkpräzision ist gut und wird allenfalls durch die schmale dann reduziert sich die Zentrierung etwas.
+3,2 Bremse
+Im Alltag fühlt sich das Bremsgefühl weitgehend harmonisch, dabei als Generatoren arbeiten. Muss der iX1 aus 100 km/h so
+An das Zusammenspiel zwischen Rekuperationsverzögerung schnell wie möglich anhalten, benötigt er dafür durchschnitt-
+und Wirkung der mechanischen Bremsen kann man sich lich 37,1 m (Mittel aus zehn Bremsungen) - das ist ein nur zu-
+schnell gewöhnen, da man den Übergang gut kalkulieren kann. friedenstellendes Ergebnis und mutmaßlich auf die rollwider-
+Weniger sensible Naturen dürften die Unterschiede kaum spü- standsoptimierte Bereifung zurückzuführen. Die Bremsleis-
+ren. So sind Ansprechen und Dosierbarkeit einwandfrei. Mo- tung lässt jedoch auch bei hoher Beanspruchung nicht nach.
+derate Bremsungen übernehmen die Elektromotoren, die
+Autotest © ADAC e.V. | Seite 9
+BMW iX1 xDrive30
+1,5 SICHERHEIT DIE ASSISTENZSYSTEME IN DER ÜBERSICHT
+ESP Serie
+0,7 Aktive Sicherheit - Assistenzsysteme
++ Für den iX1 gibt es so gut wie alle Assistenten, welche das
+Abstandswarnung Serie
+BMW Konzernregal hergibt. Leider kosten viele Systeme jedoch
+Aufpreis. Bis 80 km/h bremst der iX1 selbstständig, wenn er
+Kollisionswarnung Serie
+eine drohende Kollision mit Personen oder Fahrzeugen
+registriert und der Fahrer auf die vorausgegangene Warnung
+City-Notbremssystem Serie
+nicht reagiert. Auch ein Tempomat inklusive Limiter ist stets
+an Bord. Optional kann aber noch deutlich aufgerüstet werden.
+Vorausschauendes Notbrems-
+Serie
+Ein bis 180 km/h arbeitender Abstandsregeltempomat hilft auf system
+langen Strecken, die Frontkameras erkennen dazu das aktuell
+Vorausschauender Kreu-
+gültige Tempolimit (Serie), das dann für den Tempomaten Serie
+zungsassistent
+übernommen werden kann. Auch Einfahrtverbotsschilder und
+Vorausschauendes Fußgän-
+Überholverbote sowie zeitliche oder durch Nässe bedingte Serie
+ger-Notbremssystem
+Beschränkungen zeigt das Auto dem Fahrer an. Nähert sich der
+Querverkehrerkennung beim
+Fahrer einem Stopp- oder Vorfahrtgewähren-Schild, reagiert Option
+Rückwärtsfahren
+aber nicht, wird er ebenfalls darauf hingewiesen. Der Driving
+Assistant Professional erweitert die automatische
+Geschwindigkeitsbegrenzer Serie
+Abstandsregelung auf 210 km/h (rein theoretisch, weil der iX1
+bei 180 km/h abgeregelt ist), bietet einen Autobahnassistenten
+Tempomat Serie
+mit Spurführung und hilft beispielsweise in engen
+Autobahnbaustellen, die Spurmitte zu halten - dafür sind auch
+Abstandsregeltempomat Option
+an der Front links und rechts Radarsensoren hinter der Schürze
+verbaut.
+Autobahn-/Stauassistent Option
+Der BMW erkennt serienmäßig die Fahrspuren und je nach
+Ausstattung warnt ein vibrierendes Lenkrad vor dem Verlassen
+der Spur, oder das Auto lenkt selbstständig und folgt den Verkehrszeichenerkennung Serie
+Fahrbahnmarkierungen. Möchte man die Fahrspur wechseln,
+kann es entweder vor Fahrzeugen auf der Nebenspur warnen Spurassistent Serie
+oder sogar wieder zurück in die ursprüngliche Spur lenken. Bei
+Vollausstattung mit Assistenten bieten alle neuen X1 sogar eine Totwinkelassistent Option
+Spurwechselautomatik.
+Die optionalen Radar-Sensoren im Fahrzeugheck werden auch
+Spurwechselautomatik Option
+genutzt, um beim Rückwärtsausparken vor Querverkehr zu
+warnen, falls ein Auffahrunfall droht. Querender Verkehr wird
+Ausweichassistent Serie
+ebenso vor dem Auto erkannt (bei Driving Assistant
+Professionel). Muss man ausweichen und das Auto erkennt
+Notfallassistent Option
+ausreichend Raum dafür, unterstützt der iX1 optional beim
+Ausweichmanöver. Hochwertig wirkt das aufpreispflichtige
+Ausstiegswarnung Option
+und vollfarbige Head-up-Display, hier werden auf Wunsch u. a.
+detaillierte Navigationskarten angezeigt. Im Falle einer
+Vollbremsung blinken die Bremsleuchten in schneller Müdigkeitswarner Serie
+Frequenz auf, um den nachfolgenden Verkehr zu warnen.
+Kommt das Fahrzeug zum Stehen, wird automatisch die Head-up-Display Option
+Warnblinkanlage aktiviert. Der iX1 verfügt serienmäßig über
+Warnblinker/Flashing Brake
+ein direkt messendes Reifendruckkontrollsystem, das die Serie
+Light bei Notbremsung
+Drücke radselektiv ermitteln und anzeigen kann.
+Serie (direkt mes-
+Reifendruck-Kontrollsystem
+send)
+Autotest © ADAC e.V. | Seite 10
+BMW iX1 xDrive30
+1,8 Passive Sicherheit - Insassen
++ Beim Crashtest nach Euro NCAP Norm schneidet der neue integrierte SIM-Karte einen Notruf ab, außerdem wird wenn
+X1 gut ab und erzielt 86 Prozent für die Insassensicherheit und möglich eine Sprechverbindung zur Rettungsleitstelle
+insgesamt ein Fünf-Sterne-Ergebnis (Test 10/2022). Front- und hergestellt. Gegen Aufpreis sorgen crashvorbereitende
+Seitenairbags vorn sowie von vorn nach hinten durchgehende Maßnahmen (u.a. Gurtstraffung, Schließen der Fenster) für
+Kopfairbags sind serienmäßig an Bord, zudem bläst sich bei einen erhöhten Schutz der Insassen, wenn ein Aufprall droht -
+Bedarf zwischen den vorderen Sitzen ein Luftsack auf. Die auch, wenn der BMW eine bevorstehende Heckkollision
+Kopfstützen reichen vorn für knapp 1,95 m große Personen, erkennt. Dann blinken zusätzlich noch die Bremslichter in
+hinten kann man sie bis 1,80 m Körpergröße ausziehen. Der hoher Frequenz, um den herannahenden Fahrer auf die
+Abstand zum Dachhimmel ist gering genug, so dass auch für Gefahrensituation aufmerksam zu machen.
+größere Menschen ein guter Schutz gewährleistet ist.
+- Die mittlere Fondkopfstütze kann man nicht so weit
+Nach einem Unfall bremst das Auto selbstständig
+herausziehen wie die äußeren.
+schnellstmöglich bis zum Stillstand ab und setzt über die
+2,1 Kindersicherheit
++ Im Bereich Kindersicherheit bescheinigt Euro NCAP dem Kindersitze
+neuen X1 mit 89 Prozent ein gutes Ergebnis (Test 10/2022). Top Die Grafik zeigt, welcher Sitzplatz sich wie gut für Kindersitze
+für Familien: Per Gurt und per Isofix samt iSize- eignet.
+Kennzeichnung sind Kindersitze nicht nur hinten außen,
+sondern auch auf dem Beifahrersitz gut zu befestigen. Der
+Beifahrerairbag lässt sich im Fahrzeugmenü deaktivieren,
+dann sind dort auch rückwärtsgerichtete Kindersitze erlaubt.
+Alle elektrischen Fensterheber und die Heckklappe verfügen
+über einen sensibel ansprechenden Einklemmschutz.
+- Hinten in der Mitte sind die Gurtanlenkpunkte für die
+meisten Kindersitze nicht gut geeignet, zudem steht kein Isofix
+zur Verfügung.
+Notenskala
+sehr gut (0,6 – 1,5) gut (1,6 – 2,5) befriedigend (2,6 – 3,5)
+2,7 Fußgängerschutz
+ausreichend (3,6 – 4,5) mangelhaft (4,6 – 5,5)
+Für den Fußgängerschutz gibt es 76 Prozent bei Euro NCAP. Die
+Notbremsassistent mit Personenerkennung ist serienmäßig
+Front ist in weiten Teilen gut entschärft, nur die obere Kante
+und kann bei Stadtgeschwindigkeiten die Schwere eines Zu-
+der Motorhaube und die A-Säulen bergen ein erhöhtes Verlet-
+sammenstoßes mit einem Fußgänger reduzieren oder eine
+zungsrisiko bei einer Kollision. Positiv ist, dass eine aktive Mo-
+Kollision vermeiden. Bei niedrigen Geschwindigkeiten gibt der
+torhaube verbaut wird, die sich bei einem Aufprall automatisch
+iX1 ein künstliches Geräusch von sich, damit er auch von blin-
+etwas anhebt und so den Abstand zu harten Motorteilen ver-
+den Menschen besser wahrgenommen werden kann.
+größert, um den Aufprall abfedern zu können. Der
+1,5 UMWELT/ECOTEST
+1,0 Verbrauch/CO2
++ Im Elektrozyklus des Ecotest wurde ein durchschnittlicher Der BMW kann trotz der hohen Motorleistung durchaus
+Stromverbrauch von 19,9 kWh pro 100 km ermittelt. Diese sparsam unterwegs sein, vor allem bei höherem Tempo steigt
+Verbrauchsangabe beinhaltet auch die Ladeverluste bei 3- sein Verbrauch deutlich weniger als bei vielen Konkurrenten.
+phasiger Ladung mit 32 A (22 kW); um die netto 64,7 kWh große Die Effizienzmaßnahmen an den Motoren und das geschickte
+Batterie einmal komplett von leer auf voll zu laden, werden 75,1 Thermomanagement zahlen sich offenbar aus. Legt man den
+kWh benötigt. Das Antriebssystem des iX1 ist durchaus gemischten Betrieb (innerorts, außerorts, Autobahn) des
+effizient, allerdings könnten die Ladeverluste etwas niedriger Ecotest zugrunde, ergibt sich für den Elektro-X1 eine
+ausfallen. Innerorts liegt der Verbrauch bei etwa 16,8, außerorts Reichweite von über 370 km. Aus den 19,9 kWh/100 km
+bei rund 21,0 und auf der Autobahn bei ca. 21,4 kWh/100 km. errechnet sich eine CO2-Bilanz von 100 g pro km (Basis
+Autotest © ADAC e.V. | Seite 11
+BMW iX1 xDrive30
+deutscher Strommix von 500 g/kWh, veröffentlicht 11/2020, km möglich. Sparsam ausgelegte elektrische Verbraucher wie
+gültig für das Berichtsjahr 2021). Das ergibt im CO2-Bereich des die Klimatisierung (Wärmepumpe Serie) und eine optimierte
+Ecotest ausgezeichnete 50 Punkte. Aerodynamik unterstützen dabei, eine möglichst gute
+Wie die meisten Elektroautos ist der iX1 in der Stadt am Reichweite zu erzielen.
+sparsamsten unterwegs, dort sind Reichweiten von über 400
+2,0 Schadstoffe
++ Direkt am Auto entstehen zwar keine Schadstoff- beispielsweise NOx-Emissionen von 81 mg/km verbunden -
+emissionen, in den für die Stromversorgung in Deutschland dafür gibt es ein paar Punkte Abzug, so dass der iX1 im Bereich
+nötigen Kraftwerken aber schon. Diese Emissionen werden Schadstoffe 40 von 50 Punkten erhält. Wird der Strommix
+wie auch die CO2-Emissionen durch die Stromproduktion dem sauberer, steigen automatisch die Punkte. Besonders effiziente
+E-Auto zugerechnet. Je niedriger der Stromverbrauch des Elektroautos können die vollen 50 Punkte erzielen. In der
+Autos, desto sauberer die Gesamtbilanz. Für den Ecotest ist Summe steht der BMW für ein schweres und kräftiges Auto
+nicht eine möglichst große Reichweite entscheidend, sondern aber sehr gut da, weil er 90 Punkte insgesamt erzielt - das ergibt
+die Effizienz des Antriebs - egal welche Antriebsform. Mit im Ecotest volle fünf Sterne.n
+einem Stromverbrauch von 19,9 kWh pro 100 km sind
+3,3 AUTOKOSTEN
+3,3 Monatliche Gesamtkosten
+Der iX1 kostet als xDrive30 in Basisausstattung 55.000 Euro. Für Steuer werden jährlich nur 74 Euro fällig - aber erst ab 2030,
+ein Auto der unteren Mittelklasse - auch wenn es ein SUV ist - denn solange sind rein elektrisch angetriebene Autos aktuell
+ein wahrlich stolzer Preis. Zumal die Ausstattung alles andere steuerfrei. Die Einstufungen bei der Versicherung sind eben-
+als umfassend ausfällt. Viele Assistenten kosten Aufpreis, im falls moderat, die Haftpflicht liegt bei günstigen 18, die Teil-
+Komfort- wie im Sicherheitsbereich. Die Extras sind teilweise kasko bei 22 und die Vollkasko bei 23. Die Ausgaben für die
+teuer, jedoch bündelt BMW interessante und wichtige Optio- Wartungen sollten überschaubar ausfallen, es gibt deutlich we-
+nen in Paketen mit einem gewissen Preisvorteil. Der mit zu- niger mechanische Teile und keine Ölwechsel; einzig die Auf-
+mindest sinnvollen Details ausgestattete Testwagen kommt so wendungen für die Reifen können teuer werden, wenn man öf-
+auf 66.270 Euro. Ein üppiger Preis, wenn man den schlicht ge- ter mal das üppige Drehmoment der Motoren ausnutzt oder
+haltenen Innenraum betrachtet, für den weiterer Zier- und dynamisch durch die Kurven fährt und damit die Reifen in
+Leuchtornat extra kostet. Windeseile verschleißt.
+Die stolzen Preisvorstellungen für den iX1 halten die BMW- Der größte Posten der monatlichen Kosten ist wie meistens der
+Controller jedoch nicht davon ab, an den verbliebenen prakti- Wertverlust, er muss bisher mangels ausreichender Erfah-
+schen und schönen Details weiter zu sparen. So sind im Som- rungswerte mehr geschätzt werden als dass man ihn exakt be-
+mer 2023 die Handschuhfachbeleuchtung, Ziernähte in den rechnen kann. Maßgeblich hängt er von der Haltbarkeit der
+Türverkleidungen und Einstiegsleisten gestrichen worden. Batterie ab; BMW gibt auf das ganze Auto zwar nur drei Jahre
+Momentan hat man den Eindruck, dass das Streichkonzert so Gewährleistung, auf die Batterie aber acht Jahre bis 160.000 km.
+schnell kein Ende findet. Ein gefährliches Spiel, weil den enor- Für das teure Auto ist dies eher geizig, für die Batterie inzwi-
+men Aufpreis für einen BMW rechtfertigt die Begeisterung für schen Standard. Im Kleingedruckten wird dann noch einge-
+das Produkt - und diese lebt nunmal auch von schönen Details, schränkt, dass ein Garantiefall erst eintritt, wenn die Kapazität
+welche einen BMW bisher besser, praktischer oder schöner als der Batterie 70 Prozent des Neuzustands unterschreitet. Basie-
+so manchen günstigeren Konkurrenten gemacht haben. Wenn rend auf der im Ecotest ermittelten Reichweite von 375 km
+der Abstand beispielsweise zu einem Dacia aber nicht mehr so muss man einen Abfall der Reichweite auf 263 km akzeptieren,
+offensichtlich ist, wird das Eis langsam dünn. ehe die Garantie greift. BMW hat ein aufwendiges Thermoma-
+Wem viel Ausstattung wichtig ist und wer auf Allradantrieb nagement verbaut, das die Batterien in einem möglichst opti-
+verzichten kann, der sollte sich alternativ zum iX1 den iX3 von malen Temperaturfenster halten soll und so die Batteriealte-
+BMW ansehen. Dort erhält man zum praktisch gleichen Preis rung minimiert. Der Kunde kann dabei auch mithelfen, indem
+einen größeren und feiner eingerichteten Elektrowagen, der er beispielsweise im Alltag die Batterie selten ganz leer fährt
+dann auch ein gutes Stück größer ausfällt. und die Aufladung auf 80 oder 90 Prozent der Gesamtkapazität
+Die Unterhaltskosten sind beim iX1 günstig, denn an Kfz- begrenzt.
+Autotest © ADAC e.V. | Seite 12
+BMW iX1 xDrive30
+SPEZIFISCHE EIGENSCHAFTEN DES ELEKTRO-ANTRIEBS
+ELEKTROMOTOR WARNUNG BEI LEERER BATTERIE
+maximale Leistung 230 kW (313 PS) Warnbeginn bei leerer Batterie 15% "Reichweite gering/Laden?", 10% Batt.
+gelb, 3% "Ladezustand gering/Laden"
+Dauerleistung nach Fahrzeugschein 94 kW
+Leistungsreduzierung n.b.
+maximales Drehmoment 494 Nm
+Notfallstrecke bei Neustart n.b.
+Ecotest Verbrauch/Reichweite 19,9 kWh/100km/377 km
+BATTERIE LADEMÖGLICHKEITEN
+Batteriegröße gesamt/nutzbar 66,4 kWh/64,7 kWh einstellbarer Ladestopp ja
+komplette Vollladung mit Ladeverlusten 75,1 kWh regelbare Ladeleistung ja
+Garantie/garantierte Kapazität 8 Jahre, 160.000 km Position der Ladeklappe hinten rechts
+Entriegelung Ladekabel Schlüssel, Menü
+REKUPERATION
+Verzögerung bei Rekuperationsbegrenzung (z.B. Batterie voll) nein LADEKABEL ANSCHLUSS SERIE / OPTION
+Stufen / Einstellung 4/Menü
+Schuko einphasig, 230 V, 10 A Serie
+Typ2 dreiphasig, 230 V, 32 A Serie
+KLIMATISIERUNG
+Wärmepumpe (Serie / Option / nein) Serie ANZEIGEN WÄHREND LADEVORGANG
+Klimatisierung im Innenraum einschränkbar (z.B. nur Fahrer) ja Ladestand in Prozent / Restkilometer ja/ja
+Standklimatisierung ja Anzeige Restdauer / Uhrzeit bis geladen nein/ja
+Steuerung Smartphone / Vorprogrammierung ja/ja Anzeige momentane Ladeleistung ja, kW
+Ladeanzeige von außen sichtbar ja (nur ja/nein)
+LADEMÖGLICHKEITEN
+Steckertyp Anschluss Ausstattung Ladestrom Leistung Ladezeit
+Haushaltssteckdose einphasig, 230 V, AC Serie 6 - 10 A 1,3 - 2,3 kW 57,5 - 32,5 h
+Typ 2 einphasig, 230 V, AC Serie 6 - 32 A 1,3 - 7,4 kW 57,5 - 10 h
+Typ 2 zweiphasig, 230 V, AC - - - -
+Typ 2 dreiphasig, 230 V, AC Option 6 - 32 A 4,1 - 22 kW 18,5 - 3,5 h
+DC Schnell CCS Serie - bis zu 130 kW 28 min
+*10 bis 80 %
+LADEKURVE DC
+NACHGELADENE REICHWEITE
+ADAC-Messung kursiv
+Autotest © ADAC e.V. | Seite 13
+Wk
+ni
+gnutsieledaL
+Ladevorgang 10 - 80 %
+Ø Ladeleistung 106 kW
+Ladedauer 00:28:00
+nachgeladene Energie 48 kWh
+nachgeladene Reichweite (EcoTest) 279 km
+Ladestand Batterie in Prozent
+Nachgeladen in kWh Reichweite SOC
+10 min 20,7 kWh 121 km 40%
+20 min 37,8 kWh 220 km 65%
+30 min 48,4 kWh 282 km 81%
+HERSTELLERANGABEN AUSSTATTUNG
+Elektro, zwei elektrisch erregte Synchronmotoren TECHNIK (° im Testwagen vorhanden) BMW iX1 xDrive30
+Leistung 230 kW/313 PS Adaptives Fahrwerk -
+Maximales Drehmoment 494 Nm Scheinwerfer Xenon/LED/Laser -/Serie/-
+Kraftübertragung Allrad aut. zuschaltend Abbiege-/Kurvenlicht 1.750 Euro° (Paket)
+Getriebe Reduktionsgetriebe Regen-/Lichtsensor Serie
+Höchstgeschwindigkeit 180 km/h Fernlichtassistent 190 Euro°
+Beschleunigung 0-100 km/h 5,6 s Tempomat/Limiter/ACC Serie/Serie/800 Euro° (Paket)
+Verbrauch pro 100 km (WLTP) 17,1 kWh Einparkhilfe vorn/hinten Serie
+CO₂-Ausstoß - Parklenkassistent Serie
+Stirnfläche/c-Wert n.b./0,26 Rückfahrkamera/360°-Kamera Serie/3.200 Euro° (Paket)
+W
+Klimaanlage Kältemittel R1234yf Head-up-Display 3.200 Euro° (Paket)
+Reifengröße (Serie vo./hi.) 205/65 R17 Verkehrszeichenerkennung Serie
+Länge/Breite/Höhe 4.500/1.845/1.616 mm Schlüsselloses Zugangssystem 1.750 Euro° (Paket)
+Leergewicht/Zuladung 2.085/495 kg SICHERHEIT
+Kofferraumvolumen normal/geklappt 490/1.495 l Seitenairbag vorn/hinten Serie/-
+Anhängelast ungebremst/gebremst 750/1.200 kg Kopfairbag vorn/hinten Serie
+Stützlast/Dachlast 75/75 kg Knieairbag Fahrer/Beifahrer -
+Batteriekapazität 64,7 kWh Kollisionswarnung/Notbremssystem Serie
+Garantie Allgemein/Rost Keine/12 Jahre Fußgänger-/City-Notbremsfunktion Serie
+Produktion Deutschland, Regensburg Spurassistent Serie
+Spurwechselassistent 800 Euro°
+INNEN
+ADAC Messwerte
+Radio/CD/USB/DAB Serie/-/Serie/Serie
+Überholvorgang 60-100 km/h (in Fahrstufe D) 3,2 s
+Bluetooth-Freisprecheinrichtung Serie
+Elastizität 60-100 km/h -
+Navigationssystem Serie
+Drehzahl bei 130 km/h -
+Elektrische Fensterheber vorn/hinten Serie
+Bremsweg aus 100 km/h 37,1 m
+Klimaanlage manuell/automatisch -/Serie
+Reifengröße Testwagen 205/65 R17 100Y
+Autom. abblend. Innen-/Außenspiegel 1.750 Euro° (Paket)
+Reifenmarke Testwagen Hankook Ventus S1 evo³
+Sitzheizung vorn/hinten 350 Euro°/-
+Wendekreis links/rechts 11,8 m
+Lenkradheizung 190 Euro°
+Ecotest-Verbrauch 19,9 kWh/100km
+Höheneinstellbarer Fahrer-/Beifahrersitz Serie
+Stadt/Land/BAB k.A.
+Rücksitzlehne umklappbar Serie
+CO₂-Ausstoß Ecotest 0 g/km (WTW* 100 g/km)
+AUSSEN
+Reichweite 375 km
+Anhängerkupplung 1.000 Euro
+Innengeräusch 130 km/h 66,8 dB(A)
+Metalliclackierung ab 890 Euro°
+Fahrzeugbreite (inkl. Außenspiegel) 2.110 mm
+Schiebedach/Panoramaglasdach 1.330 Euro
+Leergewicht/Zuladung 2.034/546 kg
+Kofferraum normal/geklappt/dachhoch 390/815/1.365 l
+TESTURTEIL
+KOSTEN (pro Monat, fünfjährige Haltung, 15.000 km/Jahr)
+AUTOTEST (ohne Autokosten) 1,8
+Betriebskosten 131 Euro Werkstattkosten 80 Euro
+AUTOKOSTEN 3,3
+Fixkosten 109 Euro Wertverlust 599 Euro
+KATEGORIE NOTE KATEGORIE NOTE
+Monatliche Gesamtkosten 919 Euro
+Karosserie/Kofferraum 2,3 Motor/Antrieb 1,0
+Steuer pro Jahr 74 Euro
+Verarbeitung 1,9 Fahrleistungen 1,0
+Versicherungs-Typklassen KH/VK/TK 18/23/22
+Alltagstauglichkeit 3,3 Laufkultur/Leistungsentfaltung 1,0
+Basispreis iX1 xDrive30 55.000 Euro
+Licht und Sicht 2,2 Schaltung/Getriebe 1,0
+INFORMATIONEN ZUM TESTFAHRZEUG Ein-/Ausstieg 2,0 Fahreigenschaften 2,5
+Kofferraum-Volumen 2,4
+Pressefahrzeug EZ: 10.01.2023 Fahrstabilität 2,0
+Kofferraum-Nutzbarkeit 2,6
+Testwagenpreis inkl. Sonderausstattung 66.270 Euro Lenkung 2,0
+Kofferraum-Variabilität 2,1
+Km-Stand bei Testbeginn 4.558 km Bremse 3,2
+Innenraum 2,3
+Auffälligkeiten/Mängel keine Sicherheit 1,5
+Bedienung 2,3
+Dieser ADAC Autotest wurde nach dem seit 01.02.2019 gültigen Testprotokoll erstellt und ist nicht Aktive Sicherheit - Assistenzsysteme 0,7
+mit älteren Autotests vergleichbar. Die Autokosten basieren auf dem seit 01.02.2019 gültigen Be- Multimedia/Konnektivität 1,1 Passive Sicherheit - Insassen 1,8
+rechnungsmodell. Stets aktuelle Autokosten aller Modelle finden Sie unter www.adac.de/autokos- Raumangebot vorn 2,2
+ten. Alle Bewertungen wurden nach strengen Qualitätsvorgaben und nach bestem Wissen und Kindersicherheit 2,1
+Gewissen erstellt. Für die Richtigkeit aller erhobenen Daten und Aussagen wird die Haftung aus- Raumangebot hinten 3,1 Fußgängerschutz 2,7
+b ge e s in c h h a lo lt s e s t e n n . e A be lle n A de n n g a g b e e m n e o s h se n n e e G n e C w O äh -E r. m * i W ss T io W n : e ( n W a e u ll c - h to d -W ie h C e O el) - : E D m e i r s s a io n n g e e n ge , w be e n lc e h C e O fü 2 - r A d u i s e s t B o e ß - Innenraum-Variabilität 3,0 Umwelt/EcoTest 1,5
+reitstellung des Kraftstoffs entstehen. D 2 urch die Well-to-Wheel B 2 etrachtung ist eine bessere Ver- Komfort 2,5 Verbrauch/CO2 1,0
+gleichbarkeit mit alternativen Antriebskonzepten (z.B. E-Fahrzeug) möglich. 1 Steuer nach WLTP- Federung 2,9
+Zyklus für Fahrzeug in Serienausstattung. Die individuelle Steuer kann hiervon abweichen. Schadstoffe 2,0
+Sitze 2,3
+Notenskala Innengeräusch 2,4 Stand: August 2023
+sehr gut (0,6 – 1,5) gut (1,6 – 2,5) befriedigend (2,6 – 3,5) Klimatisierung 2,1
+Test und Text: M. Ruhdorfer
+ausreichend (3,6 – 4,5) mangelhaft (4,6 – 5,5)
+Autotest © ADAC e.V. | Seite 14

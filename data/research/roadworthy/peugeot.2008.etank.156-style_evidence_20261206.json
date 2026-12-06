@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "evidence_id": "ROADWORTHY-III-peugeot.2008.etank.156-style",
+  "operation": "OPERATION ROADWORTHY III batch (deterministic composer pipeline)",
+  "collected_utc": "2026-12-06T23:30:00Z",
+  "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01; AT price from committed atlas batch",
+  "subject": "peugeot.2008.etank.156-style",
+  "primary_sources": [
+    {
+      "source_id": "AT-PL",
+      "publisher": "manufacturer Austria (via committed atlas batch record)",
+      "title": "AT price document for peugeot-2008-at-electromotor-156-style",
+      "url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
+      "retrieved_at": "2026-12-01",
+      "rights": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+      "downstream_record": "data/research/motor_atlas_mistral_b004_20261203.json record_id peugeot-2008-at-electromotor-156-style",
+      "note": "prices documented by the atlas extraction; the atlas batch blob sha256 is recorded in the trial spec"
+    },
+    {
+      "source_id": "ADAC-TEST",
+      "publisher": "ADAC e.V.",
+      "title": "ADAC Autotest: Peugeot e-2008 156 GT (at6412)",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6412-peugeot-e-2008-156-gt/peugeot-e-2008-156-gt.pdf",
+      "sha256_of_pdf": "872df0b7b4819e11364080f8f8aaf9febd9f9489dde4af4868ee360196d6be0b",
+      "extraction_capture": "data/research/captures/roadworthy_adac_at6412_peugeot_e2008_extract.txt",
+      "rights": "factual technical-data quotation from a published club test"
+    }
+  ],
+  "fields": {
+    "identity.powertrain": {
+      "value": "bev",
+      "source": "atlas batch record + ADAC electric drive",
+      "transform": "enum -> bev",
+      "evidence_status": "verified"
+    },
+    "identity.vehicle_class": {
+      "value": "M1",
+      "basis": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+      "evidence_status": "verified"
+    },
+    "registration.first_registration_date": {
+      "value": "SCENARIO",
+      "scenario_value": "2026-12-06",
+      "basis": "operation scenario: new vehicle",
+      "evidence_status": "scenario"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "value": 2030,
+      "source": "documented Leergewicht+Zuladung sum (ADAC)",
+      "evidence_status": "approximate",
+      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car GT 1.623+407 = 2.030 kg); atlas GVW empty; single source — derived tier; AT atlas trim STYLE vs tested GT (same 115 kW/51 kWh powertrain; equipment delta documented)"
+    },
+    "dimensions.own_weight_kg": {
+      "value": 1623,
+      "source": "ADAC Autotest: Peugeot e-2008 156 GT (at6412) Leergewicht/Zuladung (test car)",
+      "evidence_status": "approximate",
+      "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "value": 62000,
+      "source": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6412) for the 115 kW (156 PS) configuration — the T2 atlas gap filled from the registration-document lane",
+      "evidence_status": "verified",
+      "note": "peak separate per retraction #153 rule"
+    },
+    "performance.electric_motor_peak_power_w": {
+      "value": 115000,
+      "source": "ADAC 'Maximale Leistung' / atlas",
+      "evidence_status": "verified",
+      "note": "documentation only; not an adapter or engine input"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "value": 155,
+      "source": "ADAC Motorvarianten header-verified: columns 136 (100 kW, 16,0) vs 156 (115 kW, 15,5); tested 156 column = 15,5; atlas WLTP empty",
+      "evidence_status": "verified"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "value": 179,
+      "source": "ADAC Ecotest 17,9 kWh/100 km incl. charging losses (Reichweite 321 km)",
+      "evidence_status": "approximate",
+      "limitation": "single ADAC Ecotest vehicle; includes charging losses"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "value": 0,
+      "basis": "BEV tailpipe CO2 = 0; convention per eea-2887803",
+      "evidence_status": "verified"
+    },
+    "purchase_price_excl_vat_eur": {
+      "value": 28750.0,
+      "source": "AT-PL via peugeot-2008-at-electromotor-156-style (netto documented)",
+      "evidence_status": "verified",
+      "vat_basis": "AT UPE brutto inkl. 20% MwSt und NoVA; zugehoeriger Nettopreis 28.750 EUR documented; arithmetische Pruefung netto x 1,2 = brutto bei NoVA 0% bestanden",
+      "price_date": "2026-12-01"
+    },
+    "list_price_minor": {
+      "value": 3450000,
+      "source": "AT-PL brutto via atlas",
+      "evidence_status": "verified"
+    },
+    "energy.battery_usable_wh": {
+      "value": 51000,
+      "source": "ADAC Batteriegröße nutzbar",
+      "evidence_status": "verified",
+      "limitation": "ADAC 'Batteriegröße gesamt/nutzbar 54 kWh/51 kWh'; atlas battery 51 — consistent"
+    },
+    "energy.battery_gross_wh": {
+      "value": 54000,
+      "source": "ADAC Batteriegröße gesamt",
+      "evidence_status": "verified",
+      "limitation": "ADAC 'Batteriegröße gesamt/nutzbar 54 kWh/51 kWh'; atlas battery 51 — consistent"
+    },
+    "warranty": {
+      "vehicle_years": null,
+      "vehicle_km": null,
+      "battery_years": 8,
+      "battery_km": 160000,
+      "battery_soh_threshold_pct": 70,
+      "source": "ADAC 'Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70%' — battery warranty; vehicle warranty undocumented -> null",
+      "evidence_status": "verified",
+      "limitation": "battery warranty only where vehicle terms undocumented"
+    }
+  },
+  "open_items": [
+    "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight approximate)",
+    "AT pack VERIFIED gate (G-01..G-25; #280 unmerged) and DATA-RIGHTS clearance remain publication blockers"
+  ]
+}

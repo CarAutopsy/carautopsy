@@ -26,7 +26,7 @@
     "battery_usable_wh": 51000,
     "battery_gross_wh": 54000,
     "consumption_wh_km": {
-      "wltp_combined": 161,
+      "wltp_combined": 145,
       "real_world": 160
     }
   },
@@ -142,7 +142,7 @@
       "source_date": "2026-12-01",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source â€” derived tier"
+      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier"
     },
     "dimensions.own_weight_kg": {
       "status": "approximate",

@@ -1,0 +1,693 @@
+autotest
+Jeep Avenger Elektro Summit
+ADAC-Urteil
+Fünftüriges SUV der Kleinwagenklasse (115 kW / 156 PS)
+D AUTOTEST 2,3
+er Avenger ist der erste vollelektrische Jeep und soll damit nicht weniger sein
+als der Wegbereiter der Marke in ein neues Antriebszeitalter. Die US-
+amerikanische Traditionsmarke will ihr stark Offroad- und 4x4-geprägtes Image um AUTOKOSTEN k.A.
+ein sympathisches, unkompliziertes Kleinwagen-Modell erweitern, das dabei vorran-
+gig für die Stadt, aber auch für unbefestigte Wege geeignet ist - und mehr als den klas- Zielgruppencheck
+sischen Jeep-Kunden anspricht. Interessanterweise hat Jeep die anfängliche Sonder-
+stellung des Avenger als DAS reine E-Auto der Marke, bereits kurz nach seinem Ver- Familie 3,3
+kaufsstart gekippt und ihm auch auf dem europäischen Markt eine Verbrenner- und
+Stadtverkehr 3,1
+eine "eHybrid"-Variante zur Seite gestellt. Im Test konnte die Elektroversion Avenger
+Summit seine Fähigkeiten unter Beweis stellen. Positiv aufgefallen ist dabei die gute
+Senioren 3,0
+Komfort- und Sicherheitsausstattung, welche die höchste Ausstattungsvariante mit-
+bringt. Darüber hinaus überzeugen die zügigen Fahrleistungen und die sicheren Fahr- Langstrecke 2,8
+eigenschaften. Besonders nützlich im Alltag: Kunststoffbeplankungen rund herum
+schützen den Lack des Avenger. Allerdings gibt es - vor allem in Anbetracht des stolzen Transport 3,5
+Preises von über 45.000 Euro - auch deutliche Kritikpunkte anzubringen. So ist die Qua-
+Fahrspaß 3,0
+lität der verbauten Materialien im Innenraum klar verbesserungswürdig; sie macht
+teils einen billigen Gesamteindruck. Weiter besitzt der Avenger keine vollständige La-
+Preis/Leistung k.A.
+deroutenplanung. Zudem schade: Fehlende Stütz- und Dachlasten kosten ihn wert-
+volle Punkte in der Alltagstauglichkeit und möchten so gar nicht zum Entdeckergeist
+der Marke passen. Konkurrenten: u.a. Hyundai Kona Elektro, Opel Mokka-e, Peugeot Ecotest
+e2008, Volvo EX30.
++
+gute Komfort- und Sicherheitsausstattung, zügige Fahrleistungen, sichere
+Fahreigenschaften, Kunstoffbeplankung schützt vor Lackschäden
+-
+Materialqualität im Innenraum verbesserungswürdig, keine vollständige La-
+deroutenplanung, keine Stütz- und Dachlast
+Jeep Avenger Elektro Summit
+3,2 KAROSSERIE / KOFFERRAUM
+3,3 Verarbeitung
+Die Verarbeitung der Karosserie des Jeep Avenger bewegt sich + Die Karosserie ist durch die Kunststoffbeplankung
+nur auf einem ordentlichen bis ausreichenden Niveau. Die rundherum weitgehend gegen Parkrempler und kleinere
+Spaltmaße schwanken etwas, zudem klappern die Türen bei Lackschäden geschützt.
+geöffneten Fenstern. Weiter zeigen sich einige Steckerverbin-
+- Die Materialqualität im Innenraum lässt zu wünschen
+dungen im Motorraum nicht vollständig gegen Spritzwasser
+übrig, was zu einem billigen Gesamteindruck führt. Das
+geschützt und Farbunterschiede im Lack zwischen Metall- und
+Interieur wird durch großflächigen Einsatz von schwarzem
+Kunststoffteilen. Interessant: Die Türen werden lediglich mit-
+Hartplastik dominiert; nicht einmal auf den oberen
+tels Splints in den Scharnieren gehalten, was beinahe als Remi-
+Türverkleidungen der ersten Reihe findet sich unterschäumter
+niszenz an die abnehmbaren Türen des Wranglers erinnert.
+Kunststoff. Auf der zweiten Sitzreihe treibt es der Avenger auf
+Der Unterboden des Jeep ist weitgehend, wenngleich nicht
+die Spitze: Die Türverkleidungen bestehen aus einem einzigen
+vollflächig verkleidet. Vor allem im hinteren Bereich zeigt er
+großen Kunststoffteil ohne jegliche Polsterung an den
+sich offen und zerklüftet. Die Verarbeitungsqualität im Inne-
+Armauflagen - bei einem Testwagenpreis von über 45.000 Euro
+ren ist ordentlich; die Bauteile sind mit kleinen Ausnahmen
+ein starkes Stück. Während die Dachsäulen aus Hartplastik
+solide montiert. Negativ ins Auge fallen die schlecht entgrate-
+mittlerweile der Norm in dieser Fahrzeugklasse entsprechen,
+ten Kanten im Bereich der Sonnenblenden. Zudem könnten
+enttäuscht der Himmel mit seinem billig anmutendem
+die Schieberegler der Luftausströmer etwas sanfter laufen. Dar-
+Bezugsstoff weiter. Immerhin: Die Sitzbezüge machen einen
+über hinaus wird die Motorhaube nur über einen Haltestab of-
+soliden Eindruck. Es bleibt zu hoffen, dass Jeeps große
+fengehalten.
+Hoffnung im Wechsel hin zu E-Mobilität in den
+nachfolgenden Kapiteln mehr überzeugt.
+3,6 Alltagstauglichkeit
+Die brutto 54 kWh große Batterie (51 kWh netto, 57,8 kWh mit Ladung von 10 auf 80 Prozent dauert dann nur gut 31 Minuten.
+Ladeverlusten bei AC-Laden) des Jeep Avenger kann serienmä- An der Schnellladesäule erreicht der Avenger zügig seine maxi-
+ßig mit Wechselstrom (AC, Steckertyp 2) und Gleichstrom (DC, male Ladeleistung von knapp über 100 kW, allerdings fällt sie
+Steckertyp CCS) geladen werden. Ein dreiphasiges Typ 2-Lade- ebenso schnell (vor 20 % Ladezustand) wieder ab. Im Mittel er-
+kabel ist dabei, das Kabel für die typische "Haushaltssteckdose" reicht der Jeep eine Ladeleistung von knapp 80 kW. Eine dedi-
+(Schuko) gibt es zusätzlich gegen Aufpreis. Die Kabel können zierte Batteriekonditionierungsfunktion, um den Akku auf das
+unter dem Kofferraumboden verstaut werden. Eine volle Batte- Laden vorzubereiten, bietet der Avenger nicht. Mit einer Länge
+rie erlaubt auf Basis des Ecotest-Verbrauchs von 18,4 kWh/100 von knapp 4,1 m und einer Breite von etwas unter zwei Meter
+km (inkl. Ladeverluste) eine theoretische Reichweite von (inkl. Außenspiegel) ist der fünfsitzige Avenger (4 vollwertige
+knapp über 310 km - für ein Elektroauto im SUV-Format or- Sitze + 1 Notsitz) noch kompakt genug, um auch im urbanen
+dentlich, wenngleich dieser Wert unter optimalen Bedingun- Verkehr zurecht zu kommen. Der Wendekreis beträgt 11,2 m.
+gen (22 °C) ermittelt wurde. Der Avenger ist damit noch ein Die maximale Zuladung beträgt 441 kg - das reicht gerade so für
+recht effizientes Elektroauto, wenngleich kein Super-Sparer. vier Erwachsene und ein wenig Gepäck. Ein Reserverad oder
+Das Laden über 230 V an der Haushaltssteckdose dauert ca. 25 Notrad sind nicht lieferbar, es gibt nur ein Reifenpannenset;
+Stunden, macht in der Praxis daher wenig Sinn, zumal in die- Wagenheber und Schraubenschlüssel sind nicht vorhanden.
+sem Fall die Ladeverluste höher als beim Laden mit 11 kW aus-
+- In puncto Lastentransport schneidet der Avenger schlecht
+fallen. An einer geeigneten Wallbox geschieht die Vollladung
+ab. Für ihn gibt es weder eine Anhängekupplung, noch ist das
+in etwa 5,5 Stunden (11kW, dreiphasig). Die Möglichkeit für
+transportieren von Dachlasten zugelassen.
+noch performanteres AC-Laden mit 22 kW bietet der Avenger
+nicht. Deutlich schneller geht es mit Gleichstrom über CCS; die
+3,1 Licht und Sicht
+Die Übersicht auf die Fahrzeugenden geht in Ordnung. Weder gerade abfallenden Kanten vorne wie hinten doch recht gut
+die Vorderkante der Motorhaube noch der Heckabschluss sind eingeschätzt werden. Die Sicht auf den Verkehr ist dank der er-
+eindeutig zu sehen, allerdings können die Enden auf Grund der höhten Sitzposition gut, allerdings versperrt der Bereich um
+Autotest © ADAC e.V. | Seite 2
+Jeep Avenger Elektro Summit
+den Innenspiegel das Blickfeld nach vorne links doch recht
+stark. Die grundsätzliche Rundumsicht wird vor allem durch
+breiten C-Säulen im Heck negativ beeinflusst, was den Blick
+nach rechts hinten (z.B. für Rechtsabbiegen) einschränkt. Die
+Sicht auf Hindernisse ist durch die hoch liegende, kleine Fens-
+terfläche am Heck sowie die relativ hohe Front, ebenfalls deut-
+lich eingeschränkt. Positiv kommt dem Avenger zugute, dass
+in der höchsten Ausstattungsvariante bereits alle Einparkhil-
+fen serienmäßig an Bord sind: So gibt es Parksensoren an Front,
+Seite und Heck, sowie eine 180°-Rückfahrkamera. Nachtfahr-
+ten werden durch den automatisch abblendenden Innenspie-
+gel erleichtert. Die LED-Scheinwerfer mit Linsensystem, legen
+eine ordentliche Leistung an den Tag bzw. die Nacht. Einzig die Die breiten Dachsäulen schränken die Sicht nach schräg hinten
+etwas inhomogene Lichtverteilung des Abblendlichts und das erheblich ein.
+Fehlen einer Scheinwerferreinigungsanlage sind negativ anzu-
+Rundumsicht
+führen. Positiv: Der Avenger deaktiviert das Fernlicht bei entge-
+Die Rundumsichtnote informiert über die Sichtbehinderung
+genkommendem Verkehr und leuchtet mit Hilfe der Nebel-
+des Fahrers durch Fensterpfosten und Kopfstützen
+scheinwerfer in Abbiege-Richtung. Die Außenspiegel sind groß
+und bieten eine gute Sicht nach hinten, allerdings blenden sie
+4,0
+(entgegen der Beschreibung im Jeep-Konfigurator) nicht wie
+der Innenspiegel automatisch ab. Zudem gibt es weder fahrer-
+4,3 4,2 3,9
+noch beifahrerseitig einen asphärischen Bereich, der den
+Blinkwinkel aufweitet.
+5,2
+3,0 Ein-/Ausstieg
+Vorderes und hinteres Nahfeld
+Die SUV-typische Bauart bringt eine erhöhte Sitzposition mit Die Noten des vorderen und hinteren Nahfeldes zeigen, wie
+sich (50 cm über der Straße, Sitz ganz nach unten gestellt), wel- gut der Fahrer Hindernisse unmittelbar vor und hinter dem
+che den Einstieg grundsätzlich erleichtert. Allerdings ist im Fahrzeug erkennt.
+Falle des Avenger der Seitenschweller relativ hoch und der Fuß-
+raum darunter abgesenkt. Zudem ragt der Armaturenträger mit
+seinem ausladenden Design weit in den Einstiegsbereich; die 3,0 4,6
+weit nach vorne gezogene B-Säule verkleinert die Einstiegsöff-
+nung weiter. In Zusammenspiel der konstruktiven Gegeben-
+heiten gelingt der Einstieg dann doch nicht so mühelos, wie es
+die hohe Sitzposition zunächst versprechen mag. Auf der zwei-
+ten Sitzreihe ist der Zustieg vor allem durch den beengten Fuß- - Jeep spart sich die Haltegriffe für den Fahrer und die
+raum und den weiterhin hohen Schweller, ein wenig er- Fondpassagiere, einzig der Beifahrerplatz verfügt über einen
+schwert. Das Ver- und Entriegeln gelingt dank der "Keyless Griff am Dachhimmel. Das schlüssellose Zugangssystem ist
+Entry"-Funktion ohne einen Knopfdruck am Fahrzeugschlüs- unsicher, da das Fahrzeug über einen Funkverlängerer
+sel. Der Jeep öffnet und verriegelt beim Annähern sowie beim unbefugt geöffnet und gestartet werden kann. Wenigstens ist
+Entfernen vom Fahrzeug. Alternativ kann der Avenger über im Schlüssel ein Bewegungssensor integriert, der nach ein paar
+Tastfelder am Türgriff geöffnet oder abgesperrt werden, auf der Minuten die Sendeeinheit abschaltet; so kann zumindest ein
+Beifahrerseite und im Fond gibt es allerdings keine Taster an abgelegter Schlüssel nicht mehr überbrückt werden.
+den Türgriffen. Die Türen werden vorne wie hinten in zwei Weiterführende Informationen gibt es unter
+Rastpositionen offengehalten und bietet an Steigungen ausrei- www.adac.de/keyless.
+chende Haltekräfte.
+3,4 Kofferraum-Volumen
+Der Avenger ist als stadttaugliches Elektroauto in der Länge raumvolumen. Bis zur Gepäckraumabdeckung fasst das Lade-
+recht kompakt - und bietet deshalb kein übermäßiges Gepäck- abteil 285 l. Entfernt man die Gepäckraumabdeckung, passen
+Autotest © ADAC e.V. | Seite 3
+Jeep Avenger Elektro Summit
+bis zum Dach 400 l oder alternativ sechs handelsübliche Ge-
+tränkekisten hinein. Nach dem Umklappen der Rückbank ste-
+hen 585 l (bis zur Scheibenunterkante) bzw. 1.065 l (dachhoch)
+Ladevolumen zur Verfügung. Befindet sich der variable Lade-
+boden in der oberen Position, lassen sich 50 l vom Gepäckraum
+abtrennen. Unter dem Kofferraumboden können kleine Uten-
+silien verstaut werden, mit 5 l ist das weitere Volumen aller-
+dings überschaubar.
+2,7 Kofferraum-Nutzbarkeit
+Die Nutzbarkeit des Kofferraums geht in Ordnung. Die maxi-
+male Öffnungshohe der elektrisch angetriebenen Heckklappe Lediglich 285 l Gepäck passen in den Kofferraum des Avenger.
+bietet Personen über 1,90 m Platz unter der Klappe. Die Höhe
+der Heckklappe lässt sich begrenzen, praktisch beispielsweise
+in niedrigen Garagen. Zudem kann der Heckdeckel über Tasten
+in der Dachbedieneinheit vom Fahrerplatz aus geöffnet und ge-
+schlossen werden. Verbesserungswürdig: Die Ladekante liegt
+mit 72 cm sehr hoch für einen unkompliziertes Stadt-SUV, das
+schnell und ohne große Mühen beladen werden will. Immer-
+hin ergibt sich eine nur vier Zentimeter hohe Stufe zwischen
+Ladefläche und Bordwand in der oberen Position des variablen
+Ladebodens (12 cm in der unteren Position). Bei umgeklappten
+Sitzen ist der Ladeboden nicht ganz eben; im Bereich der Rück-
+sitze steigt die Fläche an. Weiter beleuchtet das Ladeabteil nur
+eine kleine LED-Leuchte. Eine Steckdose für den Anschluss von
+Elektrogeräten bietet der Avenger im Kofferraum nicht. Baut
+man die Laderaumabdeckung aus, lässt sich diese nicht unter
+dem Ladeboden verstauen. Der variable Ladeboden kann in
+aufgestellter Position arretiert werden, was die Beladung er-
+leichtert.
++ Im Alltag erweist sich die berührungslose Öffnung der
+Heckklappe als Vorteil. Führt man den Schlüssel bei sich, lässt
+sich der Kofferraum mit einem Fußschwenk unter dem
+Fahrzeugheck entriegeln und fährt selbstständig auf.
+Aufgrund der hohen Ladekante ist das Be- und Entladen des
+2,8 Kofferraum-Variabilität Kofferraums doch recht mühsam.
+Die Rücksitzlehne lässt sich asymmetrisch geteilt klappen. Al- werden. Eine Durchlademöglichkeit gibt es auch gegen Auf-
+lerdings ist letztere nicht vom Kofferraum aus klappbar, son- preis nicht. In puncto Ablagen setzt der als vielseitig bewor-
+dern muss von der zweiten Sitzreihe aus bedient werden. Er- bene Avenger keine Highlights. Er verfügt weder über Seitenfä-
+fahrung aus der Praxis: Das Einrasten der Rückenlehnen gibt cher, noch ist die Befestigung eines Gepäcknetzes möglich. Ein
+kaum Feedback, somit bleiben Zweifel, ob die Bank tatsächlich nützliches Transport- und Schienensystem gibt es auch gegen
+eingerastet ist. Obwohl die Gurte nicht über eine Halterung ver- Aufpreis nicht.
+fügen, laufen sie dennoch nicht Gefahr, eingeklemmt zu
+Autotest © ADAC e.V. | Seite 4
+Jeep Avenger Elektro Summit
+2,8 INNENRAUM
+2,8 Bedienung
+Die Bedienung des Jeep Avenger basiert auf haptischen Tasten auseinanderzusetzen, kann man die oberste Bedienebene aus
+und einem 10,25" großem Touchscreen, der u.a. im Fiat 500 ein- einer großen Auswahl von Kacheln auf seine Bedürfnisse
+gesetzt wird. Grundsätzlich findet man sich im Avenger recht anpassen und hat so häufig benutze Funktionen oder Info-
+schnell zurecht, die meisten Bedieneinheiten befinden sich Anzeigen direkt zur Verfügung. Zudem gefällt, dass es für die
+dort, wo man sie vermutet. Doch es gibt auch Ausnahmen: Die Lautstärkeeinstellung einen klassischen Drehregler gibt.
+Tasten zum Öffnen und Schließen der Heckklappe befinden
+- Das Infotainment reagiert sporadisch zeitversetzt auf
+sich in der Überkopfbedieneinheit, wo sie den meisten Fahrern
+Eingaben. Wischgestern werden dann träge und ruckelig
+wohl die längste Zeit verborgen bleiben. Bei der Sitzheizung
+umgesetzt. Die Schminkspiegel sind weder auf der Fahrer-
+kann es ebenfalls verwirrend werden: Sie kann durch das recht
+noch auf der Beifahrerseite beleuchtet.
+frei konfigurierbare Infotainment an insgesamt drei Stellen an-
+gewählt werden - eine einfache Taste in der Klimabedienein-
+heit wäre die bedienfreundlichere Lösung. Für die Bedienung
+des Infotainments hat Jeep die "Home"-Taste zwischen die
+Luftausströmer ausgegliedert. In der Praxis erweist sich die
+Platzierung der Taste als hinderlich, da man beim Nutzen des
+Touchscreens immer absetzten und auf die "Home"-Taste eine
+Ebene tiefer tippen muss. Jeep meint es an dieser Stelle zwar
+gut, doch eine Schaltfläche auf dem Touchscreen wäre in die-
+sem Fall hinsichtlich der Blickabwendungszeit die bessere Lö-
+sung. Ebenfalls etwas suboptimal platziert erscheint die Leiste
+für die Fahrstufen. Während die Tasten im Fiat 500 wie auf ei-
+nem Tableau präsentiert werden, sind sie im Jeep weniger gut
+Die Verarbeitung ist in ordentlich; die Materialqualität im In-
+zugänglich platziert. Dies führt dazu, dass man sich immer ein
+nenraum lässt stellenweise zu wünschen übrig, was zu einem
+Stück strecken muss, um die "Drive"-Taste zu erreichen, was im
+billigen Gesamteindruck führt. Grundsätzlich ist die Bedie-
+vor allem im Stadtalltag mit Stopps und beim Rangieren uner-
+nung weitgehend funktionell, im Detail offenbaren sich aber
+gonomisch ist. auch hier Schwächen.
++ Das Infotainment bietet einen nützlichen Individuali-
+sierungsumfang. Ist man bereit, sich mit dem System
+2,0 Multimedia/Konnektivität
++ Der Avenger ist serienmäßig mit dem 10,25-Zoll- Ladestopps bietet der Avenger nicht. Mittels der Jeep-App
+Infotainmentsystem ausgestattet, das auf dem Betriebssystem können Fahrzeuginformationen abgerufen (Ladezustand,
+Android Automotive basiert. Die getestete, höchste Reichweite, Standort etc.) sowie Fahrzeug-einstellungen
+Ausstattungsvariante "Summit" umfasst ein Radio mit DAB+, getroffen werden. Für die Anpassung an den jeweiligen Fahrer
+eine Bluetooth-Freisprechanlage, USB-Schnittstellen (1x USB-A können Profile konfiguriert werden. Zudem ist das Einstellen
+und 2x USB-C), die Smartphone-Integration per Apple CarPlay eines Privat-Modus möglich, der differenzierte Freigabe-
+oder Android Auto (beides kabellos) und eine induktive Optionen für das Teilen von Daten und Standorten bietet. Die
+Smartphone-Ladestation. Doch Vorsicht: Ein Navigations- Sprachsteuerung reagiert auf natürliche Sprache und bietet
+system ist auch in der Topversion nur gegen Aufpreis (490 erweiterte Funktionalitäten wie zum Beispiel das Steuern der
+Euro, Infotainment-Paket) zu bekommen. Das Navigations- Klimaautomatik. Allerdings reagierte sie im Test auf
+system informiert den Fahrer über die aktuelle Verkehrslage Sprachbefehle oft träge und quittierte häufig mit "leider ist
+sowie über Ladesäulen in der Umgebung. Allerdings: Eine etwas schiefgelaufen".
+umfassende Routenplanung mitsamt aktiver Berechnung der
+Autotest © ADAC e.V. | Seite 5
+Jeep Avenger Elektro Summit
+2,1 Raumangebot vorn
+Der Fahrersitz lässt sich für Personen bis zu einer Körpergröße insgesamt angenehm und wird vorrangig durch die hohe Sei-
+von 1,95 m zurückschieben, was für ein SUV der Kleinwagen- tenlinie und die wuchtige Mittelkonsole geschmälert. Die Am-
+klasse ein guter Wert ist. Die Kopffreiheit fällt sogar noch ein bientebeleuchtung und das optionale Panoramadach, können
+Stück großzügiger aus, erst über zwei Meter große Personen das Raumgefühl weiter verbessern.
+würden an den Dachhimmel stoßen. Das Raumgefühl ist
+3,8 Raumangebot hinten
+Der Avenger wartet im Fond mit keinem besonders großzügi-
+gen Raumangebot auf. Auf Grund des innenstadttauglichen
+Radstandes reicht die Beinfreiheit nur für bis zu 1,75 m große
+Personen aus, sofern die Vordersitze für 1,85 m große Men-
+schen eingestellt sind. Die Kopffreiheit hingegen ist großzügig,
+sie genügt für über 1,90 m große Insassen. Dass der Fond in
+Summe beengt wirkt, liegt neben der limitierten Innenbreite
+auch an der sehr hohen und nach hinten ansteigenden Fens-
+terunterkante. Die Ambientebeleuchtung der ersten Reihe
+setzt sich im Fond nicht fort.
+3,5 Innenraum-Variabilität
+Im Fond finden lediglich Personen bis zu einer Körpergröße
+Positives zum Innenraum lässt sich bei der Variabilität vermel- von 1,75 m Platz.
+den - jedenfalls in der ersten Sitzreihe. Der Avenger bietet ein
+mitsamt induktiver Ladefunktion und der Becherhalter in der
+großes Fach direkt in der Mittelkonsole, das mittels eines Falt-
+Mittelkonsole mit seinen verschiebbaren Trennsegmenten.
+covers abgedeckt werden kann, wie man es beispielsweise von
+Apple iPads kennt - gewissermaßen das einzige haptische - Wie schon bei der Materialqualität und dem Raum-
+Highlight. Darüber hinaus bietet die Instrumententafel eine angebot, wirkt der Fond des Avenger ausgiebig vernachlässigt.
+nahezu durchgängige Ablagefläche, in der kleinere Alltagsge- Es gibt keine Türfächer in den Türverkleidungen und keine
+genstände abgelegt werden können. Weitere Fächer finden Getränkehalter. Hinten wird einfach besser nichts abgelegt,
+sich in den Türverkleidungen sowie unter der Mittelarmlehne. was nicht in die geschlossenen Lehnentaschen der Vordersitze
+Doch bei all der Nützlichkeit der Ablage- und Verstaumöglich- passt. Das Handschuhfach ist schlecht erreichbar, da es niedrig
+keiten: Gummierte oder mit Stoff bezogene Flächen, die die und tief in der Instrumententafel montiert ist. Ein schneller
+verstauten Gegenstände daran hindern zu rutschen und zu Griff vom Fahrerplatz bleibt somit verwehrt und nimmt dem
+klappern gibt es in keiner der Ablagen. Somit wird das Ablegen Handschuhfach in vielen Momenten seine Nützlichkeit.
+der Utensilien zwangsläufig zum Klapperkonzert. Positiv zu er- Darüber hinaus ist es nicht beleuchtet, nicht abschließbar,
+wähnen ist die gut zu erreichende Ablage für das Smartphone nicht belüftet und nicht mit Stoff ausgekleidet.
+3,2 KOMFORT
+3,1 Federung
+Die Fahrwerksauslegung des Jeep Avenger tendiert ohne Zwei- wahrnehmbar an die Insassen durch, wenngleich der hohe
+fel in die komfortorientierte Richtung - sportliche Ambitionen Reifenquerschnitt kleinere Unebenheiten des Untergrunds
+versprüht der Elektro-Jeep kaum. Spürbar wird dies vor allem vom Fahrwerk fernhält. Immerhin: Nerviges Poltern beim
+durch die recht ausgeprägten Karosseriebewegungen in Kur- Überfahren von Hindernissen wie Kanaldeckeln zeigt der
+ven, oder beim Überfahren von Wellen oder Einzelhindernis- Avenger nur selten.
+sen. Letztere dringen dabei nicht nur akustisch klar
+Autotest © ADAC e.V. | Seite 6
+Jeep Avenger Elektro Summit
+3,4 Sitze
+Die Sitze des Avenger sind in der Ausstattungsvariante "Sum- Mittelsitz hingegen ist hart und unbequem und damit nur für
+mit" mechanisch verstellbar und lassen sich in Längsrichtung kürzere Strecken geeignet. Dazu stört ein Mitteltunnel im Fuß-
+und der Lehnenneigung einstellen. Eine Neigungsverstellung bereich des Fond.
+bietet der Fahrersitz nicht. Die Flächen der Sitze sind zufrieden-
+- Der Beifahrersitz ist auch gegen Aufpreis nicht
+stellend geformt, der subjektive Komfort geht genauso wie der
+höhenverstellbar zu bestellen. Die Armauflagen im Fond
+Seitenhalt in Ordnung. Eine Zwei-Wege-Lordosenstütze für
+folgen dem Konstruktionsprinzip: Trockener Humor. Sie sind
+den Fahrersitz gibt es nur im Paket mit den optionalen Leder-
+durchgängig aus hartem Plastik und bieten somit nicht mal ein
+sitzen. Es gibt keine Gurthöhenverstellung und die Mittelarm-
+Mindestmaß an Komfort für die Passagiere der zweiten
+lehne ist nur in Längsrichtung justierbar. Die Sitze der zweiten
+Sitzreihe. Eine ausklappbare Mittelarmlehne gibt es obendrein
+Reihe bieten deutlich weniger Seitenhalt, immerhin verfügt
+nicht.
+die Rücksitzbank über eine ausreichende Neigung, welche den
+Insassen keinen allzu spitzen Kniewinkel aufzwängt. Der
+2,8 Innengeräusch
+Der gemessene Innengeräuschpegel beträgt 68,3 dB(A) bei 130 damit zu jeder Zeit akustisch präsent. In höheren Geschwindig-
+km/h. Er belegt damit die subjektive Wahrnehmung, des doch keitsbereichen auf der Autobahn sind merkliche Windgeräu-
+erhöhten Geräuschniveaus im Innenraum des Jeep. Während sche zu vernehmen, wenngleich diese nicht explizit störend
+sich der Motorlauf elektro-typisch vorbildlich zurückhält, werden.
+dringt der Straßenbelag deutlich zu den Insassen durch und ist
+3,0 Klimatisierung
+Die Einzonen-Klimaautomatik gehört bei der Ausstattungsva- Bereich der Wischerblätter ist die Windschutzscheibe per Tas-
+riante "Summit" zum Serienumfang und ist im Auto-Modus in tendruck beheizbar. Die Scheiben sind ab den B-Säulen serien-
+drei Intensitätsstufen einstellbar. Ebenso mit an Bord ist eine mäßig verdunkelt, um den Wärmeeintrag in den Fond zu ver-
+Sitzheizung für die vorderen Sitze. Eine Lenkradheizung gibt es ringern.
+leider nicht, gleiches gilt für eine Sitzheizung für die Fondsitz-
++ Eine Wärmepumpe bringt der Avenger bereits
+plätze. Die vorderen Luftausströmer lassen sich nicht unab-
+serienmäßig mit.
+hängig von ihrer Richtung in der Intensität einstellen. Die se-
+rienmäßige Vorklimatisierung kann über das Infotainment - Für die Fondpassagiere gibt es keine separaten
+oder die App vorprogrammiert werden. Jeep verbaut zwar Luftausströmer; die Versorgung mit Frischluft geschieht
+keine vollflächige Scheibenheizung, aber zumindest im ausschließlich über die Ausströmer der ersten Sitzreihe.
+1,3 MOTOR/ANTRIEB
+1,7 Fahrleistungen
++ Der Elektromotor leistet bis zu 115 kW (respektive 156 PS) fürs mühelose Einfädeln in den fließenden Verkehr. Auch ein
+und gibt ein maximales Drehmoment von 260 Nm ab - das Überholmanöver ist schnell erledigt, rund 4,6 s dauert die
+hohe Fahrzeuggewicht von knapp 1,6 t drückt jedoch aufs Beschleunigung von 60 auf 100 km/h, in 6,3 s geht es von 80 auf
+Temperament des Motors. So fühlt sich die Motorleistung 120 km/h. Jeep verspricht 9,0 s von null auf 100 km/h. Die
+weniger dynamisch an, als es die Werte auf dem Papier Höchstgeschwindigkeit ist bei vergleichsweise niedrigen 150
+vermuten lassen. Trotzdem ist der Jeep Avenger ein flottes km/h abgeregelt.
+Auto, von 15 auf 30 km/h vergehen nur rund 1,2 s - zügig genug
+1,2 Laufkultur/Leistungsentfaltung
+Im Jeep arbeitet ein ausgereiftes Elektromotorsystem, daher er- Leistung etwas verhalten, aber gleichmäßig ab und lässt erst bei
+geben sich keinerlei Vibrationen oder störende Motorgeräu- Autobahnrichtgeschwindigkeit und dann hohen Drehzahlen
+sche – selbst das elektro-typische Surren ist kaum zu verneh- ein wenig nach.
+men. Der Motor spricht vom Start weg spontan an, gibt seine
+Autotest © ADAC e.V. | Seite 7
+Jeep Avenger Elektro Summit
+1,0 Schaltung/Getriebe
++ Der Elektromotor deckt ein sehr weites Drehzahlband ab, Bedienung). Es gibt zwei grundsätzliche Rekuperationsstufen,
+daher benötigt der Avenger kein Getriebe mit verschiedenen eine geringe Bremswirkung in Fahrstufe "D" und eine erhöhte
+Übersetzungsstufen. Das Umschalten von Vorwärts- auf Bremswirkung in Fahrstufe "B". Echtes One-Pedal-Driving mit
+Rückwärtsfahrt von Systemseite aus klappt schnell. An die Verzögerung bis in den Stillstand ermöglicht der Avenger
+Bedienung über die Tasten in der Mittelkonsole gewöhnt man allerdings nicht. Die elektrische Handbremse ist Serie, ebenso
+sich nach einer gewissen Eingewöhungszeit (s. Kapitel die Berganfahrhilfe und die Auto-Hold-Funktion.
+2,9 FAHREIGENSCHAFTEN
+2,8 Fahrstabilität
+Die Fahrstabilität des Avenger ist ordentlich. In der Kurven- geht. Positiv: Im Ausweichszenario lässt sich der Avenger
+fahrt zeigt er die SUV-typischen Aufbaubewegungen; der ge- durch Lenkkorrekturen stabilisieren, ein Verhärten der Len-
+ringe Schwerpunkt (Traktionsbatterie) balanciert die Stabilität kung tritt nicht auf. Der Geradeauslauf geht ob des nicht allzu
+in Summe aber gut aus. Auf Lenkimpulse reagiert er recht ausgedehnten Radstands in Ordnung und ermöglicht ein stabi-
+spontan. Geht man in Kurven schnell vom Gas, dreht sich der les und müheloses Halten der Fahrspur. Die Anfahrtraktion ist
+Avenger geringfügig ein, bleibt aber gut kontrollierbar. Fahrdy- auf trockener Fahrbahn einwandfrei, bei Nässe könnte die
+namisch geht die Performance demnach in Ordnung. Im Aus- Traktionskontrolle etwas feinfühliger regeln.
+weichtest schert das Heck recht deutlich aus, wobei das ESP
+nach anfänglich zaghafter Regelung treffsicher dazwischen
+2,8 Lenkung
+Die Lenkung des kompakten Elektro-Jeep hinterlässt einen Zentrierung mit einem deutlich erhöhten Losbrechmoment,
+synthetischen und gefühllosen Eindruck. Zwar manövriert welches die Lenkung vor allem beim Spurwechsel unwillig und
+man den Jeep dank geringer Lenkkräfte im innerstädtischen stur wirken lässt. Die Zielgenauigkeit der Lenkung ist or-
+Betrieb mühelos, muss dabei aber auf Rückmeldung von den dentlich; auf Lenkeingaben reagiert der Jeep leicht verzögert.
+Vorderrädern verzichten. Ab etwa 50 km/h nimmt das Hand- Beides ist unter anderem auch auf die Reifen mit hoher Flanke
+moment spürbar zu, was dem Jeep etwas mehr Seriosität und zurückzuführen. Ein Vorteil der hohen Reifenflanke dagegen:
+Verbindlichkeit in der Lenkung schenkt, aber unterm Strich Beim Überfahren von Kopfsteinpflaster ist die Lenkung gut
+künstlich wirkt. Auf der Autobahn legen die Bedienkräfte dann entkoppelt und leitet wenig Vibrationen an die Fahrerhände
+nochmal etwas zu, was sich positiv auf die Zentrierung bei ho- weiter. Von Anschlag zu Anschlag benötigt der Avenger 2,8
+hen Geschwindigkeiten und das subjektive Gefühl der Fahr- Lenkradumdrehungen, damit ist die Übersetzung im Alltag di-
+zeugkontrolle auswirkt. Allerdings bezahlt man die stabile rekt genug, ohne nervös zu wirken.
+3,1 Bremse
+Bei einer Vollbremsung aus 100 km/h benötigt der Jeep durch- Wirkung der mechanischen Bremsen haben die Ingenieure or-
+schnittlich 36,7 m (Mittel aus zehn Bremsungen) - das ist ein or- dentlich hinbekommen: den Übergang spürt man nur selten.
+dentliches Ergebnis. Das Bremsgefühl ist im Alltag in Ordnung, So sind auch Ansprechen und Dosierbarkeit in Ordnung.
+das Zusammenspiel zwischen Rekuperationsverzögerung und
+Autotest © ADAC e.V. | Seite 8
+Jeep Avenger Elektro Summit
+2,5 SICHERHEIT DIE ASSISTENZSYSTEME IN DER ÜBERSICHT
+ESP Serie
+1,6 Aktive Sicherheit - Assistenzsysteme
+In Bezug auf die Assistenzsysteme hat der Avenger in der Aus-
+Abstandswarnung Serie
+stattungsvariante Summit die wichtigsten Funktionen der ak-
+tiven Sicherheit an Bord. Er warnt vor einem zu geringen Ab-
+Kollisionswarnung Serie
+stand zum Vordermann, vor drohenden Kollisionen und vor
+Objekten im toten Winkel. Er leitet sowohl innerorts (in niedri-
+City-Notbremssystem Serie
+gen Gesch.-Bereichen) als auch außerorts (in hohen Geschw.-
+Bereichen) selbstständig eine Notbremsung ein. Zum Fahr-
+Vorausschauendes Notbrems-
+Serie
+komfort auf langen Strecken trägt der serienmäßige Ab- system
+standstempomat bei. Er hält den Abstand zum vorausfahren-
+Vorausschauender Kreu-
+den Fahrzeug, bietet allerdings nicht die Option eines klassi- nicht erhältlich
+zungsassistent
+schen Tempomats ohne Abstandsregelung. Weiter bietet der
+Vorausschauendes Fußgän-
+Avenger einen Limiter, der das Tempo stumpf abgeregelt. Dar- Serie
+ger-Notbremssystem
+über hinaus erkennt die kamerabasierte Verkehrszeichener-
+Querverkehrerkennung beim
+kennung Geschwindigkeitsbegrenzungen, zeigt diese dem Serie
+Rückwärtsfahren
+Fahrer an und bietet eine Übernahme in die Geschwindigkeits-
+regelung. Die Spurfunktionen des Avenger reichen vom gesetz-
+Geschwindigkeitsbegrenzer Serie
+lich vorgeschriebenen Spurverlassenswarner über den Spur-
+halte-assistenten, der beim Verlassen der Fahrspur in die Spur
+Tempomat nicht erhältlich
+zurücklenkt, bis hin zum Spurführungsassistenten, der zeit-
+weise die Fahrzeugführung übernimmt. In Kombination mit
+Abstandsregeltempomat Serie
+dem adaptiven Abstandstempomaten realisiert der Jeep so ei-
+nen Autobahnassistenten. Die Verantwortung liegt dabei aber
+Autobahn-/Stauassistent Serie
+weiterhin beim Fahrer; dieser muss die Fahrsituation überwa-
+chen und in wiederkehrenden Intervallen das Lenkrad leicht
+bewegen. Ein Head-up-Display ist auch gegen Aufpreis nicht Verkehrszeichenerkennung Serie
+erhältlich. Im Falle einer Gefahrensituation signalisiert der
+Jeep eine Notbremsung mit schnell blinkender Warnblinkan- Spurassistent Serie
+lage und aktiviert die Warnblinkanlage im normalen Blink-
+Rhythmus, sobald er den Stillstand erreicht hat. Zudem kon- Totwinkelassistent Serie
+trolliert das Fahrerüberwachungssystem den Fahrer (mittels
+Kamera und Lenkwinkel) permanent in seiner Aufmerksam-
+Spurwechselautomatik nicht erhältlich
+keit. Zeigt der Fahrer Ermüdungserscheinungen, schlägt das
+System eine Pause vor.
+Ausweichassistent nicht erhältlich
+- Vor allem im Innenstadtbetrieb nützliche Assistenten wie
+ein Ausstiegswarner, eine Querverkehrerkennung oder ein Notfallassistent nicht erhältlich
+Notbremsassistent beim Rückwärtsfahren, sind für den Jeep
+nicht erhältlich.
+Ausstiegswarnung nicht erhältlich
+3,1 Passive Sicherheit - Insassen Müdigkeitswarner Serie
+Zum Testzeitpunkt lagen noch keine Ergebnisse des Euro
+Head-up-Display nicht erhältlich
+NCAP-Crashtest vor. Allerdings lässt sich der Jeep Avenger in
+seiner Crashsicherheit mit seinen Plattformbrüdern Opel Warnblinker/Flashing Brake
+Serie
+Mokka und Peugeot 2008 vergleichen. Das SUV ist mit Front- Light bei Notbremsung
+und Seitenairbags (vorn) sowie durchgehenden Kopfairbags
+Serie (indirekt
+Reifendruck-Kontrollsystem
+für alle außen sitzenden Insassen ausgestattet. Ein E-Call-Sys- messend)
+tem ist Serie. Es informiert nach einem Unfall automatisch die
+Autotest © ADAC e.V. | Seite 9
+Jeep Avenger Elektro Summit
+Rettungskräfte - per Knopfdruck kann manuell ein Notruf aus- - Warndreieck und Verbandskasten haben keinen
+gelöst werden. Die vorderen Kopfstützen bieten Personen bis definierten Ort und liegen lose im Kofferraum. Zudem gibt es
+rund 1,95 m Größe Schutz, hinten reichen sie lediglich bis zu ei- keine Zurrösen im Ladeabteil, welche eine Ladungssicherung
+ner Größe von 1,75 m. ermöglichen. Ein Kofferraum-Trennnetz zur Ladungs-
+sicherung ist nicht erhältlich .
+3,0 Kindersicherheit
+Gemäß Bedienungsanleitung dürfen wegen des abschaltbaren Kindersitze
+Beifahrerairbags auf allen Sitzplätzen universelle Kindersitze Die Grafik zeigt, welcher Sitzplatz sich wie gut für Kindersitze
+eignet.
+aller Altersgruppen zum Einsatz kommen. Auf den äußeren
+Fondplätzen sowie auf dem Beifahrersitz stehen dafür serien-
+mäßig Isofix-Halterungen mit i-Size-Freigabe zur Verfügung.
+Für die Befestigung mit Gurten gibt es auf der zweiten Sitzreihe
+allerdings Einschränkungen: Bei den Außensitzen sind die
+Gurtanlenkpunkte ungünstig platziert. Ein Kindersitz lässt sich
+hier nur schwer und mit viel Kraft fest montieren. Dazu ist der
+Kindersitz dann leicht nach innen verdreht. Der Mittelsitz eig-
+net sich im Test kaum für die Montage von Kindersitzen. Hier
+ist der Abstand zwischen Gurt und Gurtschloss zu gering.
+Notenskala
+sehr gut (0,6 – 1,5) gut (1,6 – 2,5) befriedigend (2,6 – 3,5)
+2,8 Fußgängerschutz ausreichend (3,6 – 4,5) mangelhaft (4,6 – 5,5)
+Die Ergebnisse des Euro NCAP-Crashtest im Bereich Fußgän-
+Motorhaube und Frontscheibe sowie die harten A-Säulen, dar.
+gerschutz lagen zum Testzeitpunkt noch nicht vor. Allerdings
+Ein automatisches Notbremssystem das sowohl Fußgänger als
+lässt sich der Jeep Avenger auch beim Fußgängerschutz mit sei-
+auch Fahrradfahrer erkennt kann Unfälle verhindern oder die
+nen Plattformbrüdern Opel Mokka und Peugeot 2008 verglei-
+Schwere des Aufpralls reduzieren.
+chen. Die Front der beiden Modelle ist gut entschärft, ein er-
+höhtes Verletzungsrisiko stellen der Übergangsbereich von
+1,2 UMWELT/ECOTEST
+0,7 Verbrauch/CO2
+Im Elektrozyklus des Ecotest wurde ein durchschnittlicher durchaus noch als verbrauchs-effizient einzustufen, wenn-
+Stromverbrauch von 18,4 kWh pro 100 km ermittelt. Diese Ver- gleich er kein Super-Sparer ist. Aus den 18,4 kWh/100 km er-
+brauchsangabe beinhaltet auch die Ladeverluste bei 3-phasiger rechnet sich eine CO2-Bilanz von 92 g pro km (Basis deutscher
+Ladung mit 16 A; um die 51-kWh-Batterie (netto) einmal kom- Strommix von 500 g/kWh, veröffentlicht 11/2020, gültig für das
+plett von leer auf voll zu laden, werden 57,8 kWh (bei AC- Berichtsjahr 2021). Das ergibt im CO2-Bereich des Ecotest aus-
+Ladung, inkl. Ladeverluste) benötigt. Der Avenger ist damit gezeichnete 53 Punkte.
+1,7 Schadstoffe
+Direkt am Auto entstehen zwar keine Schadstoffemissionen, in von 75 mg/km verbunden - gute Euro 6d-Diesel haben inzwi-
+den für die Stromversorgung in Deutschland nötigen Kraftwer- schen einen deutlich geringeren Ausstoß. Entsprechend be-
+ken aber schon. Diese Emissionen werden wie auch die CO2- kommt der Jeep ein paar Punkte Abzug, so dass er im Bereich
+Emissionen durch die Stromproduktion dem E-Auto zugerech- Schadstoffe immerhin 43 von 50 Punkten erhält. Wird der
+net. Je niedriger der Stromverbrauch des Autos, desto sauberer Strommix sauberer, steigen automatisch die Punkte. Beson-
+die Gesamtbilanz. Für den Ecotest ist nicht eine möglichst ders effiziente Elektroautos können die vollen 50 Punkte prob-
+große Reichweite entscheidend, sondern die Effizienz des An- lemlos erzielen. In der Summe steht der Elektro-Jeep aber sehr
+triebs - egal welche Antriebsform. Mit einem Stromverbrauch gut da und erzielt insgesamt 96 Punkte im ADAC Ecotest, was
+von 18,4 kWh pro 100 km sind beispielsweise NOx-Emissionen die vollen fünf Sterne bedeutet.
+Autotest © ADAC e.V. | Seite 10
+Jeep Avenger Elektro Summit
+k.A. AUTOKOSTEN
+Monatliche Gesamtkosten
+Der Jeep Avenger startet in der günstigsten Variante ab 38.500 zum bestmöglichen Sitzkomfort unnötigerweise ebenfalls
+Euro. Für die momentan höchste Ausstattungsvariante "Sum- durch Paket-Politik: Die Lordosenstütze, die erheblich zum
+mit" sind dann schon 43.500 Euro fällig. Der Testwagen kommt Fahrkomfort auf langen Strecken beiträgt, bieten die US-
+mit der recht teuren Zwei-Farb-Lackierung (1.290 Euro) und Amerikaner nur im 1.390 Euro teuren "Ledersitz-Paket" an. Zu-
+weiteren Extras auf einen Gesamtpreis von 45.340 Euro. Dabei mindest halten sich die Ausgaben für die Wartungen konzept-
+stolpert man im Konfigurator über die klassische "Masche": Ob- bedingt in Grenzen. Zum einen gibt es deutlich weniger me-
+wohl der Wagen in der Topausstattung schon gut ausgestattet chanische Teile und keine Ölwechsel, zum anderen ist der
+ist, fehlt das ein oder andere wichtige Merkmal. So sind die Avenger auf Grund des nicht allzu großen Drehmoments kein
+nützliche Verkehrszeichenerkennung und das Navigations- "Reifen-Fresser" - jedenfalls bei moderater Fahrweise. Die voll-
+system auch in der höchsten Ausstattungsvariante nur gegen ständigen ADAC-Autokosten sind zum Zeitpunkt der Veröf-
+Aufpreis zu bekommen - und selbst dann gibt es keine vollstän- fentlichung noch nicht bekannt.
+dige Laderoutenplanung. Zudem limitiert Jeep den Zugang
+DIE MOTORVARIANTEN
+in der preisgünstigsten Modellversion
+Typ Avenger Elektro
+Aufbau/Türen SUV/5
+Zylinder/Hubraum [ccm] -
+Leistung [kW (PS)] 115 (156)
+Max. Drehmoment [Nm] bei 1/min 260/0
+0-100 km/h [s] 9,0
+Höchstgeschwindigkeit [km/h] 150
+Verbrauch pro 100 km lt. Hersteller 15,2/15,2 kWh E
+(NEFZ/WLTP)
+CO2 [g/km] lt. Hersteller (NEFZ/WLTP) 0/0
+Versicherungsklassen KH/VK/TK 16/25/22
+Steuer pro Jahr [Euro] 62
+Monatliche Gesamtkosten [Euro] k.A.
+Preis [Euro] 37.000
+Aufbau Versicherung Kraftstoff
+ST = Stufenheck KT = Kleintransporter KB = Kombi KH = KFZ-Haftpfl. N = Normalbenzin FG = Flüssiggas
+SR = Schrägheck HKB = Hochdachkombi GR = Van VK = Vollkasko S = Superbenzin G = Erdgas
+CP = Coupe TR = Transporter GE = Geländewagen TK = Teilkasko SP = SuperPlus E = Strom
+C = Cabriolet BU = Bus PK = Pick-Up D = Diesel
+RO = Roadster SUV = Sport Utility Vehicle
+Autotest © ADAC e.V. | Seite 11
+Jeep Avenger Elektro Summit
+SPEZIFISCHE EIGENSCHAFTEN DES ELEKTRO-ANTRIEBS
+ELEKTROMOTOR WARNUNG BEI LEERER BATTERIE
+maximale Leistung 115 kW (156 PS) Warnbeginn bei leerer Batterie 12% "Batterieladezustand gering",
+Dauerleistung nach Fahrzeugschein 62 kW 10% Akustisches Signal, 2% "Batterieladezustand kritisch", Schildkröte
+maximales Drehmoment 260 Nm Leistungsreduzierung n.b.
+Ecotest Verbrauch/Reichweite 18,4 kWh/100km/314 km Notfallstrecke bei Neustart n.b.
+BATTERIE LADEMÖGLICHKEITEN
+Batteriegröße gesamt/nutzbar 54 kWh/51 kWh einstellbarer Ladestopp nein
+komplette Vollladung mit Ladeverlusten 57,8 kWh regelbare Ladeleistung nein
+Garantie/garantierte Kapazität 8 Jahre, 160.000 km Position der Ladeklappe Fahrerseite hinten
+Entriegelung Ladekabel Schlüssel
+REKUPERATION
+Verzögerung bei Rekuperationsbegrenzung (z.B. Batterie voll) ja LADEKABEL ANSCHLUSS SERIE / OPTION
+Stufen / Einstellung 2/Fahrmodus Schuko einphasig, 230 V, 8 A Option
+Typ2 dreiphasig, 230 V, 16 A Serie
+KLIMATISIERUNG
+Wärmepumpe (Serie / Option / nein) Serie ANZEIGEN WÄHREND LADEVORGANG
+Klimatisierung im Innenraum einschränkbar (z.B. nur Fahrer) ja Ladestand in Prozent / Restkilometer ja/ja
+Standklimatisierung ja Anzeige Restdauer / Uhrzeit bis geladen ja/nein
+Steuerung Smartphone / Vorprogrammierung ja/ja Anzeige momentane Ladeleistung ja km/h
+Ladeanzeige von außen sichtbar ja (nur Ja/Nein am Ladeanschluss)
+LADEMÖGLICHKEITEN
+Steckertyp Anschluss Ausstattung Ladestrom Leistung Ladezeit
+Haushaltssteckdose einphasig, 230 V, AC Serie 6 - 10 A 1,3 - 2,3 kW 44,5 - 25 h
+Typ 2 einphasig, 230 V, AC Serie 6 - 32 A 1,3 - 7,4 kW 44,5 - 8 h
+Typ 2 zweiphasig, 230 V, AC - - - -
+Typ 2 dreiphasig, 230 V, AC Serie 6 - 16 A 4,1 - 11 kW 14 - 5,5 h
+DC Schnell CCS Serie - bis zu 100 kW 31 min
+*10 bis 80 %
+LADEKURVE DC
+NACHGELADENE REICHWEITE
+ADAC-Messung kursiv
+Autotest © ADAC e.V. | Seite 12
+Wk
+ni
+gnutsieledaL
+Ladevorgang 10 - 80 %
+Ø Ladeleistung 79,2 kW
+Ladedauer 00:31:00
+nachgeladene Energie 38 kWh
+nachgeladene Reichweite (EcoTest) 236 km
+Ladestand Batterie in Prozent
+Nachgeladen in kWh Reichweite SOC
+10 min 15,2 kWh 93 km 39%
+20 min 27,8 kWh 171 km 62%
+30 min 37,1 kWh 229 km 78%
+HERSTELLERANGABEN AUSSTATTUNG
+Drehstrom-Asynchron-Motor, vorn TECHNIK (° im Testwagen vorhan J d e e e n p ) Avenger Elektro Summit
+Leistung 115 kW/156 PS Adaptives Fahrwerk -
+Maximales Drehmoment 260 Nm Scheinwerfer Xenon/LED/Laser -/Serie/-
+Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht Serie/-
+Getriebe Reduktionsgetriebe Regen-/Lichtsensor Serie
+Höchstgeschwindigkeit 150 km/h Fernlichtassistent Serie
+Beschleunigung 0-100 km/h 9,0 s Tempomat/Limiter/ACC -/Serie/Serie
+Verbrauch pro 100 km (WLTP) 15,8 kWh Einparkhilfe vorn/hinten Serie
+CO₂-Ausstoß - Parklenkassistent -
+Stirnfläche/c-Wert n.b. Rückfahrkamera/360°-Kamera Serie/-
+W
+Klimaanlage Kältemittel R1234yf Head-up-Display -
+Reifengröße (Serie vo./hi.) 215/55 R18 Verkehrszeichenerkennung Serie
+Länge/Breite/Höhe 4.084/1.776/1.528 mm Schlüsselloses Zugangssystem Serie
+Leergewicht/Zuladung 1.536/479 kg SICHERHEIT
+Kofferraumvolumen normal/geklappt 355 l/- Seitenairbag vorn/hinten Serie
+Anhängelast ungebremst/gebremst - Kopfairbag vorn/hinten Serie
+Stützlast/Dachlast - Knieairbag Fahrer/Beifahrer -
+Batteriekapazität (netto) 51 kWh Kollisionswarnung/Notbremssystem Serie
+Garantie Allgemein/Rost 2 Jahre/7 Jahre Fußgänger-/City-Notbremsfunktion Serie
+Produktion Tychy, Polen Spurassistent Serie
+Spurwechselassistent Serie
+INNEN
+ADAC Messwerte
+Radio/CD/USB/DAB Serie/-/Serie/Serie
+Überholvorgang 60-100 km/h (in Fahrstufe D) 4,6 s
+Bluetooth-Freisprecheinrichtung Serie
+Elastizität 60-100 km/h -
+Navigationssystem 490 Euro° (Paket)
+Drehzahl bei 130 km/h -
+Elektrische Fensterheber vorn/hinten Serie
+Bremsweg aus 100 km/h 36,7 m
+Klimaanlage manuell/automatisch -/Serie
+Reifengröße Testwagen 215/55 R18 99V
+Autom. abblend. Innen-/Außenspiegel Serie/-
+Reifenmarke Testwagen Fulda Eco Control SUV
+Sitzheizung vorn/hinten Serie/-
+Wendekreis links/rechts 11,1/11,2 m
+Lenkradheizung -
+Ecotest-Verbrauch 18,4 kWh/100km
+Höheneinstellbarer Fahrer-/Beifahrersitz Serie/-
+Stadt/Land/BAB k.A.
+Rücksitzlehne umklappbar Serie
+CO₂-Ausstoß Ecotest 0 g/km (WTW* 92 g/km)
+AUSSEN
+Reichweite 310 km
+Anhängerkupplung -
+Innengeräusch 130 km/h 68,3 dB(A)
+Metalliclackierung ab 890 Euro°
+Fahrzeugbreite (inkl. Außenspiegel) 1.985 mm
+Schiebedach/Panoramaglasdach 990 Euro
+Leergewicht/Zuladung 1.574/441 kg
+Kofferraum normal/geklappt/dachhoch 285/585/1.065 l
+TESTURTEIL
+INFORMATIONEN ZUM TESTFAHRZEUG
+AUTOTEST (ohne Autokosten) 2,3
+Pressefahrzeug EZ: 18.07.2023
+AUTOKOSTEN k.A.
+Testwagenpreis inkl. Sonderausstattung 45.340 Euro
+Km-Stand bei Testbeginn 2.976 km KATEGORIE NOTE KATEGORIE NOTE
+Auffälligkeiten/Mängel keine Karosserie/Kofferraum 3,2 Motor/Antrieb 1,3
+Verarbeitung 3,3 Fahrleistungen 1,7
+Dieser ADAC Autotest wurde nach dem seit 01.02.2019 gültigen Testprotokoll erstellt und ist nicht
+Alltagstauglichkeit 3,6 Laufkultur/Leistungsentfaltung 1,2
+mit älteren Autotests vergleichbar. Die Autokosten basieren auf dem seit 01.02.2019 gültigen Be-
+rechnungsmodell. Stets aktuelle Autokosten aller Modelle finden Sie unter www.adac.de/autokos- Licht und Sicht 3,1 Schaltung/Getriebe 1,0
+ten. Alle Bewertungen wurden nach strengen Qualitätsvorgaben und nach bestem Wissen und
+Ein-/Ausstieg 3,0 Fahreigenschaften 2,9
+Gewissen erstellt. Für die Richtigkeit aller erhobenen Daten und Aussagen wird die Haftung aus-
+geschlossen. Alle Angaben ohne Gewähr. *WTW: (Well-to-Wheel): Der angegebene CO 2 -Ausstoß Kofferraum-Volumen 3,4 Fahrstabilität 2,8
+beinhaltet neben den gemessenen CO 2 -Emissionen auch die CO 2 -Emissionen, welche für die Be- Kofferraum-Nutzbarkeit 2,7 Lenkung 2,8
+reitstellung des Kraftstoffs entstehen. Durch die Well-to-Wheel Betrachtung ist eine bessere Ver-
+gleichbarkeit mit alternativen Antriebskonzepten (z.B. E-Fahrzeug) möglich. 1 Steuer nach WLTP- Kofferraum-Variabilität 2,8 Bremse 3,1
+Zyklus für Fahrzeug in Serienausstattung. Die individuelle Steuer kann hiervon abweichen. Innenraum 2,8 Sicherheit 2,5
+Notenskala Bedienung 2,8 Aktive Sicherheit - Assistenzsysteme 1,6
+sehr gut (0,6 – 1,5) gut (1,6 – 2,5) befriedigend (2,6 – 3,5) Multimedia/Konnektivität 2,0 Passive Sicherheit - Insassen 3,1
+ausreichend (3,6 – 4,5) mangelhaft (4,6 – 5,5) Raumangebot vorn 2,1 Kindersicherheit 3,0
+Raumangebot hinten 3,8 Fußgängerschutz 2,8
+Innenraum-Variabilität 3,5
+Umwelt/EcoTest 1,2
+Komfort 3,2
+Verbrauch/CO2 0,7
+Federung 3,1 Schadstoffe 1,7
+Sitze 3,4
+Innengeräusch 2,8 Stand: Dezember 2023
+Test und Text: Dipl.-Ing. (FH) Andreas Milkutat
+Klimatisierung 3,0
+Autotest © ADAC e.V. | Seite 13

@@ -1,0 +1,895 @@
+autotest
+Alfa Romeo Junior Elettrica 156
+ADAC-Urteil
+Speciale
+AUTOTEST 2,2
+Fünftüriges SUV der Kleinwagenklasse (115 kW / 156 PS)
+S eit 2021 der PSA- mit dem FCA-Konzern zu Stellantis fusionierte, ist Alfa Romeo
+unter demselben Dach wie Peugeot und Co. angesiedelt. Entsprechend ist es AUTOKOSTEN 3,0
+nicht verwunderlich, dass der Junior Elettrica Parallelen zu seinen ebenfalls auf
+der eCMP-Plattform aufbauenden Konzernverwandten wie dem Peugeot e-2008 auf-
+Zielgruppencheck
+weist. Bei seiner Weltprämiere im April 2024 hörte der Italiener aber zunächst auf den
+Namen Milano – auf Anregung eines italienischen Regierungsbeamten und der Tatsa-
+che, dass der Alfa nicht in Mailand, sondern in Polen produziert wird, bekam er schließ-
+Familie 3,1
+lich seinen aktuellen Namen Junior. Angeboten wird er als Ibrida genannter Verbren-
+ner oder Elettrica – letztere Variante tritt im ADAC Autotest an. Alfa-typisch stehen
+Stadtverkehr 3,1
+emotionales Design und Sportlichkeit im Fokus, was zur Folge hat, dass beispielsweise
+die Rundumsicht nach hinten, das Raumgefühl im Fond, aber auch die Verarbeitungs-
+und Materialqualität eher das Nachsehen haben. Auf der Straße lässt sich der Italiener Senioren 3,1
+stets sicher bewegen, wie auch im ADAC Ausweichtest, welchen er problemlos besteht.
+Das Fahrwerk gehört aber weder zu den sportlichsten noch komfortabelsten in der Langstrecke 2,6
+Klasse. Gewöhnungsbedürftig sind zudem das schwammige Bremspedal und die um
+die Mittellage rasternde Lenkung. Mit seinen 156 PS ist der Alfa ausreichend motorisiert
+Transport 3,3
+und sparsam – dennoch ist die Reichweite auf Basis des ADAC Ecotests mit rund 335
+km selbst für ein E-Auto knapp. In puncto (Sicherheits-) Ausstattung ist es um den Ita-
+Fahrspaß 2,3
+liener standesgemäß bestellt, das Technologie-Paket sollte man aber schon dazu or-
+dern. Alfa Romeo verlangt für den Junior als Elettrica pauschal 10.000 Euro mehr als für
+den Ibrida – rund 40.000 Euro für einen Kleinwagen sind eine deutliche Ansage. Kon- Preis/Leistung 2,6
+kurrenten: u. a. Citroen e-C3, DS Automobiles DS 3, Fiat 600e, Fiat Grande Panda,
+Hyundai Inster, Mini Aceman, Opel Mokka, Peugeot e-2008, Renault R4.
+Ecotest
++
+sehr gute optionale Matrix-LED-Scheinwerfer, bequemer Einstieg, praktische
+Taste zur Konfiguration der Fahrerassistenzsysteme, gute Fahrleistungen bei
+geringem Verbrauch
+-
+keine Anhängelast, mäßige Übersicht nach hinten, schlüsselloses Schließsys-
+tem ohne ausreichenden Diebstahlschutz, rasternde Lenkung, drückende At-
+mosphäre im Fond, magere Reichweite, hoher Preis
+Alfa Romeo Junior Elettrica 156 Speciale
+3,2 KAROSSERIE / KOFFERRAUM
+3,4 Verarbeitung
+Insgesamt fällt die Verarbeitungsqualität des Alfa Romeo Juni- Bereich über der Achse, welcher freie Sicht auf die HV-Stecker
+ors befriedigend aus. Die Spaltmaße zwischen den flächig zuei- bietet. Ansonsten punktet der Unterboden durch seine aerody-
+nander passend sitzenden und gut gefertigten Karosserieteilen namisch günstige Gestaltung. Auffällig beim Testwagen war
+sind gleichmäßig - der Gesamteindruck ist stimmig. Das Preis- hingegen eine lose Heckleuchte. Unter der Heckklappe verbirgt
+bewusstsein fällt erst auf den zweiten Blick ins Auge: Sowohl sich der vollständig mit Stoff ausgekleidete Kofferraum.
+Türrahmenverkleidungen als auch doppelte Dichtlippen für Beim Interieur setzt sich der preisbewusste Eindruck fort – je-
+den Türausschnitt sucht man vergeblich. Wirft man die Türen doch auch hier erst auf den zweiten Blick. Die Verarbeitung ist
+bei geöffneten Fenstern zu, scheppern diese samt der Verklei- grundsätzlich solide und nur wenigen Komponenten kann
+dung. Primär sichtbare Bereiche sind verkleidet oder in Wagen- man beim beherzten Griff ein Knarzen entlocken. Bei den Ma-
+farbe lackiert – abseits fallen teilweise nur grundiertes Blech terialen hingegen dominiert harter Kunststoff – nur ein
+und sparsame Kabelummantelungen ins Auge. Schaut man schmaler Bereich des Armaturenbretts auf Höhe des Zentral-
+von hinten unter den Alfa, sieht man die mit Kunststoff voll- displays, die Umrandung der Handyablage und zumindest
+ständig ummantelte Verbundlenker-Hinterachse; bemüht vorn die Gegend um die Türgriffe ist weich gestaltet.
+man sich aber unter den Alfa, sieht man den nur grundierten
+3,7 Alltagstauglichkeit
+Der Junior kommt als Fünftürer mit vier vollwertigen Sitzen 51 kWh) große Batterie von 10 auf 80 Prozent SoC (State-of-
+und einem Notsitz in der Mitte im Fond. Mit 445 kg liegt die Zu- Charge) per DC zu laden. Gemessen haben wir dabei eine
+ladung auf einem ordentlichen Niveau, was für vier Personen durchschnittliche Ladeleistung von 78 kW bei kurzzeitig maxi-
+samt deren Gepäck ausreicht. Für das 1,6 Tonnen schwere mal 107 kW. Mit Wechselstrom lässt sich die Batterie schnellst-
+Elektro-SUV ist keine Anhänge- oder Stützlast zulässig, wohin- möglich in fünf Stunden vollladen – an einer Haushaltssteck-
+gegen der Junior als Ibrida-Variante Lasten an den Haken neh- dose bei 10 A (maximal empfohlene Dauerlast) dauert das Voll-
+men darf. Auf dem Dach sind magere 50 kg erlaubt, aber nur, laden mindestens 24 Stunden. Die Batterie ist außerdem vorbe-
+wenn man den entsprechenden Dachträger aus dem Alfa-Zu- reitet zur späteren Wiederverwendung in stationären Spei-
+behör zur Verfügung hat. Mit 4,17 Metern hat der Junior eine cheranlagen und V2G-fähig, sodass der Alfa als mobiler Strom-
+kompakte Länge. In Kombination mit dem Wendekreis von speicher genutzt werden kann. Ladesäulen lassen sich in die
+11,2 Meter geht das Rangieren im Stadtverkehr aber noch gut Routenplanung automatisch integrieren, sodass die Gefahr
+von der Hand. Die Fahrzeugbreite von 1,99 Meter (inklusive minimiert wird, die Batterie versehentlich leer zu fahren. Wäh-
+Spiegel) lässt sich sowohl im Großstadtdschungel als auch in rend des Ladens informieren sowohl die Displays im Innen-
+Autobahnbaustellen passabel handhaben. Nach WLTP-Zyklus raum über den Ladeprozess als auch die LED an der Lade-
+liegt die Reichweite des Juniors bei 410 km. Auf Basis des im buchse. Man sollte aber aufpassen, dass man durch den schlüs-
+wesentlich praxisnäheren ADAC Ecotest ermittelten Ver- sellosen Zugang nicht immer wieder versehentlich das Fahr-
+brauchs kommt der Stromer auf eine Reichweite von rund zeug ver- und entriegelt, denn das unterbricht den Ladevor-
+335 km – ein mageres Ergebnis, selbst für ein Elektroauto. Da- gang.
+mit beschränkt sich der Bewegungsraum in der Praxis eher auf
+- Im Falle eines Reifenschadens steht ab Werk nicht mal ein
+städtisches Terrain oder Ballungsgebiete mit guter Ladeinfra-
+Reifenreparaturset zur Verfügung. Für 75 Euro extra kann man
+struktur. Die Ladeklappe befindet sich hinten auf der Fahrer-
+zumindest ein entsprechendes Set ordern, welches allerdings
+seite, welche durch Druck von außen auf die Klappe geöffnet
+nur bei kleineren Schäden an den Pneus die Weiterfahrt
+wird. Hinter der Klappe verbirgt sich die CCS-Ladebuchse, wel-
+ermöglicht. Ein Not- oder vollwertiges Ersatzrad samt
+che von zwei separaten zusätzlichen Kappen geschützt ist. Se-
+Wagenheber und Radmutternschlüssel sind auch gegen
+rienmäßig lässt sich die 400-V-Batterie des Stromers mit bis zu
+Aufpreis nicht verfügbar. Beim Junior gibt es keine Möglichkeit
+100 kW per Gleichstrom (DC) oder mit maximal 11 kW per
+die Batterie vor einer Ladung gezielt vorzuheizen, um bei
+Wechselstrom (AC) laden. Ab Werk liegt dem Alfa ein Mode-3-
+Erreichen einer Schnellladesäule den Ladeprozess zu
+Kabel (dreiphasig, 16 A) bei, ein Schuko-Ladekabel für die Haus-
+beschleunigen.
+haltssteckdose ist gegen Aufpreis verfügbar. Unter optimalen
+Bedingungen vergehen 29 min, um die brutto 54 kWh (netto
+Autotest © ADAC e.V. | Seite 2
+Alfa Romeo Junior Elettrica 156 Speciale
+3,6 Licht und Sicht
+Das vordere Fahrzeugende lässt sich einigermaßen abschätzen,
+zumal die Vorderkante der Frontklappe nicht sichtbar ist. Die
+Sicht nach hinten hingegen ist sehr erschwert und die Heck-
+kante lässt sich allenfalls nur erahnen. Ursächlich hierfür ist
+die sehr schräg und zudem recht hoch montierte Heckscheibe.
+Durch diese kann man nur waagerecht herausschauen, sodass
+Kinder oder niedrige Hindernisse hinter dem Italiener vom
+Fahrerplatz aus unmöglich sichtbar sind. Allgemein fällt die
+Rundumsicht nur ausreichend aus. Die Kopfstützen im Fond
+lassen sich zwar komplett versenken, dennoch sorgt die breite
+C-Säule dafür, dass auf Parkplätzen gern mal der eine oder an-
+dere Passant übersehen werden kann. Serienmäßig bietet der
+Alfa nur hinten Parksensoren; ordert man das Technologie-Pa- Breite C-Säulen und die schmale, hoch positionierte Heck-
+ket (1.400 Euro), werden diese um weitere Sensoren vorn und scheibe erschweren die Sicht nach hinten deutlich.
+seitlich ergänzt. Einen Einparkassistenten oder 360-Grad-Ka-
+Rundumsicht
+mera zur weiteren Erleichterung des Parkens ist generell nicht
+Die Rundumsichtnote informiert über die Sichtbehinderung
+verfügbar, dafür ist die Rückfahrkamera serienmäßig beim des Fahrers durch Fensterpfosten und Kopfstützen
+Speciale. Diese ist jedoch ungeschützt und daher anfällig für
+Dreck, welcher die Sicht schnell trüben kann. Die Sicht auf den 2,2
+Verkehr hingegen fällt SUV-typisch gut aus. Der Innenspiegel
+blendet nachts automatisch ab (Technologie-Paket). Die Au-
+4,4 4,3 4,7
+ßenspiegel hingegen auch gegen Aufpreis nicht. Über einen as-
+phärischen Bereich zur Verringerung des toten Winkels verfü-
+gen sie ebenfalls nicht. Dafür sind sie optional beheizt (Tech- 4,7
+nologie Paket). Die Scheibenwischer befreien die Frontscheibe
+selbst bei höheren Geschwindigkeiten zuverlässig vom Was- Vorderes und hinteres Nahfeld
+ser, nur oben rechts und neben der linken A-Säule bleibt ein Be- Die Noten des vorderen und hinteren Nahfeldes zeigen, wie
+reich ungewischt. gut der Fahrer Hindernisse unmittelbar vor und hinter dem
+Fahrzeug erkennt.
++ Bei Dunkelheit sorgen die optionalen LED-Matrix-
+Scheinwerfer (Technologie-Paket) für eine sehr gute
+Fahrbahnausleuchtung, wobei die Lichtverteilung
+2,4 5,5
+automatisch in Abhängigkeit der Fahrgeschwindigkeit
+adaptiert wird. Das Abblendlicht erscheint etwas fleckig und
+wird durch das deutlich hellere Fernlicht ergänzt. Die LED-
+Auflösung sieht man in Form von leichten Inhomogenitäten,
+die aber nicht stören. Der dynamische Fernlichtassistent - Eine Scheinwerferreinigungsanlage ist auch gegen
+blendet zuverlässig andere Verkehrsteilnehmer aus, ein
+Aufpreis nicht verfügbar, welche nicht nur zur Reduzierung
+Abbiege- oder Kurvenlicht ist nicht verfügbar. Serienmäßig hat
+von Blendung durch verschmutzte Scheinwerfer beitragen
+der Junior ebenfalls Voll-LED-Scheinwerfer. Bei
+könnte, sondern auch die eigene Sicht verbessern würde. Das
+eingeschaltetem Tagfahrlicht sind auch die Rückleuchten
+aus hartem Kunststoff gefertigte Armaturenbrett reflektiert bei
+eingeschaltet, was die Sichtbarkeit für andere
+Gegenlicht deutlich und spiegelt sich zudem in der
+Verkehrsteilnehmer erhöht.
+Frontscheibe.
+2,6 Ein-/Ausstieg
+In die erste Reihe gelingt der Einstieg gut – nur die SUV-typisch nach unten gestellt) angenehm hoch aus. In das hintere Abteil
+massiven Schweller stellen eine kleine Hürde dar. Mit 50 Zen- kommt man ähnlich gut – einziges Manko ist der in den Tür-
+timetern fällt die Sitzhöhe über der Fahrbahn (Sitzfläche ganz ausschnitt ragende Radlauf, welcher einem schon mal ein
+Autotest © ADAC e.V. | Seite 3
+Alfa Romeo Junior Elettrica 156 Speciale
+dreckiges Hosenbein bescheren kann. Über das serienmäßige Außenspiegeln (Technologie-Paket) den Zugang zum
+schlüssellose Schließsystem lässt sich der Alfa ver- und entrie- Fahrzeug, um nicht in Pfützen o.Ä. zu treten.
+geln durch Entfernen bzw. Annähern an das Fahrzeug. Nur der
+- Mithilfe eines Reichweitenverlängerers lässt sich das
+Türgriff des Fahrers hat einen Sensor, mit dem sich der Junior
+Schließsystem täuschen und bietet daher keinen wirksamen
+auch per Berührung verriegeln lässt.
+Diebstahlschutz. Weiterführende Informationen befinden
++ Bei Dunkelheit erleichtert die optionale sich unter: www.adac.de/keyless Nur der Beifahrersitzplatz ist
+Umfeldbeleuchtung mittels Scheinwerfer und Spots in den mit einem Haltegriff ausgestattet, welcher sowohl beim
+Zustieg als auch während der Fahrt hilfreich sein kann.
+3,2 Kofferraum-Volumen
+Das Kofferraumvolumen des Alfa Romeos fällt eher knapp aus.
+Im Normalfall gehen in das Gepäckabteil bei Beladung bis zur
+Hutablage 295 l, wobei der variable Ladeboden dabei auf der
+untersten Position ruht. Ist der Boden auf der obersten Stufe,
+lassen sich damit 110 l nach unten hin abtrennen. Weitere 5 l
+lassen sich in der Mulde unterhalb des Ladebodens in niedrigs-
+ter Stufe unterbringen. Entfernt man die Hutablage und nutzt
+den Stauraum bis unter das Dach, fasst der Kofferraum 410 l -
+alternativ lassen sich sechs handelsübliche Getränkekisten un-
+terbringen. Bei umgeklappter Rückbank und Beladung bis zur
+Fensterunterkante (aus Sicherheitsgründen empfohlen) erge-
+ben sich 685 l. Wird der komplette Raum hinter den Vordersit-
+zen genutzt, sind 1.105 l Stauvolumen möglich.
+Der Alfa bietet bei Beladung bis zur Hutablage mit aufgestell-
+- Unter der Frontklappe hat der Alfa keinen zusätzlichen ten Rücksitzen maximal 295 l Kofferraumvolumen. Wird der
+gesamte Laderaum hinter den Vordersitzen genutzt, so stehen
+Stauraum (Frunk) zu bieten, welcher praktisch wäre zur
+maximal 1.105 l zur Verfügung.
+Unterbringung des Ladekabels beispielsweise.
+2,8 Kofferraum-Nutzbarkeit
+Serienmäßig wird die Heckklappe des Alfa Romeos elektrisch
+bedient. Das Öffnen und Schließen gelingt innen per Taste im
+Dachhimmel, mittels Fußschwenk unter der Heckschürze oder
+klassisch über die Tasten an der Klappe. Die Öffnungshöhe
+lässt sich einstellen, was praktisch ist in niedrigen Parkgara-
+gen. Unter der maximal geöffneten Heckklappe können über
+1,85 m groß Gewachsene aufrecht stehen. Darüber hinaus be-
+steht die Gefahr, sich mit dem Kopf am abstehenden Koffer-
+raumschloss zu stoßen, welches nur sparsam mit Kunststoff
+ummantelt ist. Insgesamt gibt die Kofferraumklappe eine
+großzügige Karosserieöffnung frei, in welche auch sperrige Ge-
+genstände problemlos eingeladen werden können. Mit knapp
+über 76 cm von der Fahrbahn aus gemessen ist die Ladekante
+Die Ladekante fällt mit knapp 76 cm ziemlich hoch aus und er-
+allerdings ziemlich hoch. Wenn der variable Ladeboden auf der schwert damit das Beladen mit gewichtigen Gütern. Die elekt-
+obersten Stufe ruht, ist er nahezu bündig mit der Ladekante. rische Heckklappe schwenkt rund 1,85 m hoch.
+Dadurch ist das Ausladen schwerer Gegenstände erleichtert. Ist
+ansteigt. Ist der Boden in der obersten Stellung, ergibt sich ent-
+der Boden auf der untersten Stufe, müssen 15 cm beim Ein- und
+sprechend eine deutliche Kante nach unten zur Rücksitzlehne.
+Ausladen überwunden werden. Links im Gepäckabteil befin-
+det sich ein 12-V-Anschluss. Bei umgeklappter Rückbank und - Unpraktisch ist, dass die Hutablage recht tief angeschlagen
+Ladeboden in der mittleren Stellung, ergibt sich ein nahezu ist und auch nur wenig hochschwenkt. Dadurch besteht die
+ebener Stauraum, wobei der Bereich an der Lehne etwas Gefahr, beim tiefen Einladen genau mit dem Gesicht gegen die
+Autotest © ADAC e.V. | Seite 4
+Alfa Romeo Junior Elettrica 156 Speciale
+Kante der Ablage zu stoßen. Mit etwas Übung hat man aber den die Taschenhaken im Kofferraum und hält leider auch nicht
+Dreh raus und kann die Hutablage auch unter dem von allein, was ein Beladen erleichtern würde. Beleuchtet wird
+Kofferraumboden ablegen. Der variable Boden lässt sich der Kofferraum nur spärlich mittels einer Lampe links im
+allerdings nur um etwa 45° hochklappen; dann stößt er gegen Kofferraum.
+3,0 Kofferraum-Variabilität
+Die Rücksitzlehne des Alfa lässt sich vom Innenraum aus - Weder links noch rechts gibt es Ablagen oder Seitenfächer
+asymmetrisch geteilt umklappen. Ein Umlegen vom Gepäck- – immerhin kann mithilfe der Taschenhaken für Ordnung im
+raum her ist arg umständlich. Vorsicht ist geboten beim Wie- Kofferraum gesorgt werden. Ein Gepäcknetz zur Fixierung des
+deraufstellen der Lehne: Die äußeren Sicherheitsgurte haben Ladeguts ließe sich nicht anbringen, da es keine
+keine gesonderte Halterung, welche ein Einklemmen im Leh- entsprechenden Zurrösen gibt – ein Schienensystem ist auch
+nenschloss und damit Beschädigung zuverlässig vermeiden gegen Aufpreis nicht verfügbar. Über eine praktische
+kann. Die Gurte sind zwar so geführt, dass man sie in den meis- Durchlademöglichkeit für lange Gegenstände verfügt der
+ten Fällen nicht einklemmen würde – ob der fehlenden Fixie- Italiener auch nicht.
+rung kann es aber nicht ausgeschlossen werden.
+3,1 INNENRAUM
+3,0 Bedienung
+Die Einstellung der Außenspiegel des Elettrica erfolgt bewährt
+per Tasten in der Fahrertür. Das Gaspedal des Italieners ist un-
+günstig angeordnet, denn man bleibt gern rechts daneben an
+der Verkleidung und dem Teppich mit dem Fuß hängen. Ein-
+geschaltet wird der Stromer per Starknopf in der Mittelkonsole,
+welchen man zur Bedienung lange halten und dann eine ge-
+wisse Zeit warten muss, bis die Systeme betriebsbereit sind.
+Das Halten des Knopfes macht Sinn, da man durch dessen Lage
+versehentlich mal draufkommen kann. Auf der anderen Seite
+passiert es u. U. auch, dass man nach der Fahrt zu kurz die Taste
+betätigt und anschließend von einem wieder anrollenden
+Fahrzeug überrascht wird, da man sich doch recht schnell an
+den Komfort des Abstellens gewöhnt, ohne zuvor in P geschal- Die Klimabedieneinheit ist zu niedrig unter dem Zentraldis-
+tet zu haben. Die Fahrstufe wird im ersten Moment verwirrend play positioniert, gleich neben dem Dreh-Drück- Steller für das
+über eine Mischung aus Tasten und einem Schieberegler in der Audiosystem, welcher leider unbeleuchtet und somit bei
+Nachtfahrten nur schwer zu bedienen ist.
+Mittelkonsole eingelegt . Die drei Fahrmodi lassen sich gleich
+daneben per Wippe einstellen, wie auch die Festellbremse mit-
+Weitere Fahrzeugfunktionen lassen sich mithilfe der Lenkrad-
+tels Taste. Der Lichtschalter ist etwas verdeckt vom Lenkrad-
+tasten und der digitalen Instrumentenanzeige einstellen. Ins-
+kranz am Blinkerhebel. Das 10,25-Zoll-Touch-Zentraldisplay
+gesamt erfordert die Bedienung einen gewissen Gewöhnungs-
+des Infotainmentsystems ist leicht zum Fahrer geneigt, aber
+aufwand, da teils unnötig viele Bedienschritte notwendig oder
+sehr tief in der Mittelkonsole verortet, sodass eine starke Blick-
+Tasten vom Fahrerplatz aus schwer einsehbar sind, wie jene für
+abwendung zur Bedienung erforderlich ist. Die Bedienflächen
+die Frontscheibenheizung weit unten links neben dem Lenk-
+sind übersichtlich angeordnet, aber durch das Farbschema las-
+rad mit dessen noch schlechter sichtbaren Kontrollleuchte.
+sen sich die Bereiche auf die Schnelle schwer voneinander un-
+Nachts sorgen die vorderen Leseleuchten für ein angenehmes
+terscheiden, sodass erhöhte Aufmerksamkeit bei der Bedie-
+Auflicht und können bei Bedarf die komplette erste Reihe aus-
+nung erforderlich ist. Über dem Display befinden sich gut zu
+reichend erhellen – hinten hingegen gibt es keine zentrale Be-
+erreichen die Tasten für die Warnblinkanlage und das Verrie-
+leuchtung, aber separate Leseleuchten. Licht für den Schmink-
+geln der Türen. Weiterhin ist dort gewöhnungsbedürftig posi-
+spiegel vermissen wir jedoch. Bei geöffneten Klappen warnt
+tioniert die haptische Home-Taste für das Zentraldisplay und
+der Alfa, allerdings nicht bei offener Lade- oder Frontklappe.
+die praktische Taste für die Fahrerassistenzfunktionen.
+Autotest © ADAC e.V. | Seite 5
+Alfa Romeo Junior Elettrica 156 Speciale
++ Mittels langen Drucks auf die praktische Taste für die Fahrgeschehen erforderlich macht. Die Einstellungen für die
+Fahrerassistenzsysteme lassen sich bis zum nächsten Sitzheizung sind umständlich im Menü zu erreichen. Leider ist
+Fahrzeugstart flott Einstellungen für den Spurhalteassistenten, der Dreh-Drück-Knopf für das Audiosystem unbeleuchtet und
+den Aufmerksamkeitswarner und die Warnung bei damit nachts schlecht zu finden neben den Bedientasten des
+Tempoüberschreitung vornehmen. Klimabedienteils. Der analog dargestellte Rundtacho ist
+schwer abzulesen: Die Skaleneinteilung in 30ger Schritten ist
+- Es gibt keine Intervallstellung für den Scheibenwischer
+zu grob und wird erst sukzessive eingeblendet, sodass teilweise
+ohne aktivierten Regensensor, welcher zu empfindlich ist und
+schlicht keine Geschwindigkeit ablesbar ist und man auf die
+selbst auf kleinster Stufe sukzessive das Wischtempo unnötig
+digitale Anzeige setzen muss. Dem Junior liegt weder eine
+erhöht. Die Klimabedienung erfolgt getrennt vom
+physische Bedienungsanleitung bei noch gibt es sie im
+Infotainment mittels haptischer Tasten. Leider sind diese aber
+Infotainment. Lediglich das Scannen eines QR-Codes wird
+zu tief unterhalb des ohnehin schon niedrig positionierten
+vom System angeboten, welcher einen aber nicht direkt zur
+Zentraldisplays angeordnet. Hinzukommend lassen sich die
+Anleitung leitet. Ein Head-up-Display ist auch gegen Aufpreis
+nebeneinander arrangierten Tasten haptisch schwer
+nicht lieferbar. Der mit Teppich überzogenen Fußstütze im
+voneinander unterscheiden, was die blinde Bedienung
+Fahrerfußraum fehlt es an einem widerstandsfähigeren
+erschwert und eine starke Blickabwendung vom
+Obermaterial.
+2,0 Multimedia/Konnektivität
++ Der Junior Elettrica ist in der Speciale-Ausstattung mit lassen, Ladevorgang oder Standklimatisierung
+analogem und digitalem Radioempfang, Bluetooth programmieren) oder geplante Routen an den Alfa gesendet,
+(Audiostreaming und Freisprecheinrichtung), USB- das Fahrzeug geortet und Informationen zum Zustand des
+Schnittstellen (je einmal Typ A und -C in der Mittelkonsole Italieners (u. a. Ladestand) abgerufen werden können.
+vorn, einmal Typ-C hinten), sechs Lautsprechern sowie der Notwendig hierfür ist die My Alfa Connect-App. Nach Ablauf
+Smartphone-Integration per Apple CarPlay oder Android Auto der drei Jahre kann der Dienst entweder für monatlich zwölf
+(beides kabellos) ausgestattet. Das serienmäßige Euro oder jährlich für 120 Euro verlängert werden. Mit dem
+Navigationssystem informiert den Fahrer über die aktuelle optionalen Technologie-Paket ist eine induktive Smartphone-
+Verkehrslage sowie Gefahrenstellen auf der Route (TomTom- Ladestation in der Mittelkonsole verbaut. Bei der
+Traffic) und die Navigationskarten können Over-the-Air Laderoutenplanung lässt sich einstellen, welchen Ladestand
+aktualisiert werden. Der Sprachassistent „Hey Alfa“ soll man bei Erreichen des Ziels mindestens noch haben möchte
+mithilfe von ChatGPT unterstützt werden. Serienmäßig sind und wie viel an Ladesäulen wenigstens geladen werden soll,
+die Dienste Alfa Connect One (10 Jahre) und Plus (3 Jahre) um nicht unnötig viele Stopps einlegen zu müssen. Hilfreich
+kostenfrei dabei. Ersterer Dienst beinhaltet u. a. einen zudem ist die Darstellung des mit dem aktuellen Ladestand
+monatlichen Bericht zum Fahrzeugzustand per E-Mail. erreichbaren Bewegungs-Radius in der Navigations-Karte. Das
+Wohingegen mit dem Connect Plus-Dienst u. a. Befehle per Navi könnte aber etwas flüssiger laufen.
+Smartphone (u. a. Türen verriegeln, Scheinwerfer blinken
+2,4 Raumangebot vorn
+Typisch knapp bemessen für das Fahrzeugformat ist die Innen- mehrfarbige Lichtinstallationen an Mittelkonsole, Tachoge-
+breite. Nicht förderlich für das Raumgefühl vorne sind entspre- häuse und Lüftungsdüsen, welche das insgesamt düstere In-
+chend auch die zwar schmale, aber hoch aufbauende Mittel- nenraumgefühl bei Dunkelheit anheben.
+konsole, die niedrigen Seitenfenster und die hohe Seitenlinie.
++ Die Vordersitze des Juniors lassen sich für knapp 1,95 m
+Der ausschließlich dunkel bestellbare Dachhimmel setzt noch
+große Personen zurückfahren, die Kopffreiheit genügt für
+einen drauf. Das für 1.400 Euro erwerbbare Panoramadach
+Personen jenseits der zwei Meter Körpergröße.
+könnte hier etwas Kompensation schaffen. Immerhin gibt es
+Autotest © ADAC e.V. | Seite 6
+Alfa Romeo Junior Elettrica 156 Speciale
+4,3 Raumangebot hinten
+Das Raumangebot im Fond des Italieners ist knapp bemessen.
+Sind die Vordersitze für eine 1,85 m große Person eingestellt,
+reicht die Beinfreiheit dahinter für rund 1,80 Meter große Men-
+schen. Ab knapp 1,90 m Körpergröße spätestens geht man mit
+dem Kopf auf Tuchfühlung mit dem Dachhimmel. Deutlich be-
+engter wird es in puncto Innenbreite. Zwei Personen können
+auf der Rückbank entspannt reisen, für drei Insassen hingegen
+wird es selbst mit schmaler Statur sehr kuschelig.
+- Hinsichtlich des Raumgefühls kann der Junior nicht
+überzeugen: Die Seitenlinie steigt stark an auf ein Niveau über
+der eigenen Schulter, entsprechend schmal können nur noch
+die Seitenfenster sein. Ohnehin kann man nur herausschauen,
+Durch die stark ansteigende Seitenlinie fallen die hinteren
+wenn man sich vorbeugt, denn die C-Säule wird um die
+Fenster klein aus und engen das Raumgefühl ein. Im hinteren
+Griffmulde zum Öffnen der Fondtüren optisch verbreitert. Die
+Sitzbereich wird es für Personen ab 1,90 m Körpergröße unge-
+Atmosphäre hinten erinnert an eine dunkle Höhle. Wesentlich
+mütlich.
+verbessern ließe sich die Situation auch mit dem optionalen
+Panoramadach nicht, denn jenes reicht nicht bis ganz nach nicht, welche für eine etwas wohnlichere Atmosphäre sorgen
+hinten. Für die Füße wird es unter den vorderen Sitzen auch könnte. Schnell kommt man mit dem Ellenbogen in Kontakt
+eng, denn das Bodenblech ist stellenweise nach oben hin mit den durchgängig aus Hartplastik gefertigten
+gewölbt gestaltet. Eine Ambientebeleuchtung hinten gibt es Verkleidungsteilen, was auf Dauer unangenehm sein kann.
+3,9 Innenraum-Variabilität
+Der Variabilität im Innenraum des Alfa Romeos sind enge aufnehmen. Das Handschuhfach muss ohne Beleuchtung und
+Grenzen gesetzt. Die Rückbank lässt sich weder verschieben Klimatisierung auskommen. Ersteres wäre sinnvoll, denn das
+noch in der Neigung einstellen, lediglich ein asymmetrisch ge- komplett hart gestaltete Fach mit den gut sichtbaren, silbernen
+teiltes Umklappen ist möglich. Das Smartphone und auch Inbusschrauben ist zwar schmal, geht aber sehr tief in das
+Kleinkram lassen sich vorn in der Mittelkonsole im offenen Armaturenbrett. Zudem ist es ob der recht groß
+und mit einer induktiven Lademöglichkeit ausgestatteten dimensionierten Klappe schwierig für den Beifahrer zu öffnen,
+Schale unterbringen. Unmittelbar vor dem geschlossenen ohne den Sitz weit nach hinten zu fahren. Im Fond sieht die
+Stauraum unter der Mittelarmlehne befindet sich ein offenes Situation in puncto Innenraum-Variabilität noch schwieriger
+Fach. Dieses lässt sich zum Fixieren von bis zu drei hinterei- aus: Türfächer gibt es generell nicht, wie auch Becherhalter,
+nander angeordneten Getränkebehältern verwenden. Durch eine Mittelarmlehne oder praktische Jackenhalter. Immerhin
+die an verschiedenen Positionen installierbaren Kunst- kann der Italiener geschlossene Lehnentaschen an den
+stofftrenner, wird auch eine Anpassung an diverse Getränkebe- Vordersitzen den Fondinsassen bieten. Einen praktischen
+hälter-Größen ermöglicht. Gut gedacht, aber unpraktisch: Der Brillenhalter oder Fach links neben dem Lenkrad vermissen
+hinterste Platz ist teilweise unter der Mittelarmlehne – entspre- wir auch.
+chend lassen sich nur flache Behälter abstellen und dann aber
+auch nur müßig wieder herausnehmen. Abgesehen vom wa-
+ckeligen Stand der Behälter durch die nur grobe Einstellbarkeit,
+sind auch die Getränke in den vorderen Haltern ohnehin an ei-
+ner ungünstig erreichbaren Position.
+- Die vorderen Türfächer sind klein und lassen sich auch
+nicht gut nutzen. Nicht einmal 1-l-Flaschen können sie
+Autotest © ADAC e.V. | Seite 7
+Alfa Romeo Junior Elettrica 156 Speciale
+2,9 KOMFORT
+2,8 Federung
+Die Vorderachse des Alfa Romeos ist in McPherson-Bauweise zum Poltern. Das Absorptionsvermögen des Fahrwerks bei der
+mit Stabilisator ausgeführt und die Hinterräder werden von ei- Überfahrt von Querhindernissen ist zufriedenstellend – hier
+ner Verbundlenkerachse mit Panhardstab abgestützt. Der Fe- spricht die Vorderachse deutlich weicher an, wobei die Hinter-
+derungskomfort geht trotz des Alfa-typischen sportlichen An- achse im Vergleich dazu härter über das Hindernis folgt. Kopf-
+spruchs insgesamt in Ordnung, wobei die Vorderachse deut- steinpflaster lässt sich im Junior angenehm ertragen. Überland
+lich weicher abgestimmt ist. Eine elektronische Dämpferrege- schluckt das Fahrwerk mit seinen großzügigen Federwegen
+lung ist nicht verfügbar. Innerorts wirkt der Italiener leicht stö- Unebenheiten besser und die Aufbaubewegungen in schnellen
+ßig – das Fahrwerk könnte sensibler ansprechen. Gullys oder Kurven halten sich noch im Rahmen. Auf der Autobahn kann
+Kanten dringen bei moderatem Tempo merklich in den Innen- der Italiener Kanten gut von den Insassen isolieren, sodass sich
+raum vor und die Hinterachse neigt bei kurzen Impulsen leicht insgesamt ein ordentlicher Langstreckenkomfort ergibt.
+3,1 Sitze
+Die Konturen der Sitzlehnen und -flächen der Vordersitze sind ablegen und die sparsame Polsterung des Bereiches um den
+zufriedenstellend geformt. Man sitzt insgesamt recht bequem Türgriff lässt ein langanhaltendes Ruhen des Armes dort nicht
+und der Seitenhalt bei Kurvenfahrt geht dank der Seitenwan- zu. Um die Mittelkonsole gibt es zwar einen schmalen, gepols-
+gen an Lehnen und Flächen in Ordnung. Die Abstützung im terten Bereich – diesen trifft man jedoch nicht mit dem Knie,
+Schulterbereich könnte aber stärker ausfallen. Serienmäßig lie- was den Langstreckenkomfort leicht beeinträchtigen kann. In
+fert Alfa den Junior in der Speciale-Ausstattung mit einem 6- der zweiten Reihe geht der Sitzkomfort insgesamt in Ordnung,
+fach elektrisch verstellbaren Fahrersitz, welcher jedoch ohne wobei die Sitzflächen etwas länger gestaltet sein könnten. Eine
+Sitzneigungseinstellung auskommen muss. Eine 4-fach ein- Mittelarmlehne hinten gibt es beim Alfa generell nicht und au-
+stellbare Lendenwirbelstütze ist vorhanden, welche dauerhaft ßen sitzend lassen sich die Arme auch nicht bequem auf den
+in Wellenbewegungen betrieben wird, wenn man die Massage- komplett hart gestalteten Türverkleidungen ablegen. Zudem
+funktion des Fahrersitzes aktiviert. Der Beifahrersitz ist eben- könnten die Kopfstützen hinten angenehmer gepolstert sein.
+falls 6-fach verstellbar, jedoch nur manuell - die Lendenwirbel- Da sich im Fahrzeugboden die Batterie befindet, nimmt man
+stütze lässt sich hier nicht anpassen. Standardkopfstützen sind im Fond eine leicht hockende Sitzposition ein. Der mittlere
+an den Vordersitzen verbaut, welche sich nur in der Höhe ver- Platz in der zweiten Reihe ist unangenehm gepolstert und
+stellen lassen. Die Mittelarmlehne lässt sich zwar längs einstel- schmal, weshalb er für längere Fahrten nicht zu empfehlen ist.
+len, in der Höhe jedoch nicht. Zudem ist es um bequeme Arm-
+- Im Alfa lässt sich die Höhe des Sicherheitsgurts nicht an
+abstützmöglichkeiten für den Fahrer rar gesät: Auf Dauer lässt
+die Insassen anpassen.
+sich der Arm oben auf der Türverkleidung nicht angenehm
+2,7 Innengeräusch
+Mit einem bei Richtgeschwindigkeit auf der Autobahn gemes- vor. Bei moderatem Tempo dominieren die Fahrgeräusche,
+senen Geräuschpegel von 68,1 dB(A) zählt der Alfa Romeo Ju- welche sich insgesamt auf einem zufriedenstellenden Niveau
+nior nicht gerade zu den leisesten Fahrzeugen auf dem Markt. belaufen. Obwohl die Radkästen ohne Filzauskleidung aus-
+Die Windgeräusche dominieren insbesondere bei höherem kommen, fallen gegen die Kunststoff-Radschalen fliegende
+Tempo die Geräuschkulisse. Hier macht sich die rundum Ein- Steinchen nicht negativ auf. Vom Antriebsstrang bekommt
+fachverglasung und einfache Dichtlippe um die Türaus- man selbst bei hoher Leistungsanforderung sehr wenig mit. Bei
+schnitte bemerkbar. Ein Teil der Windgeräusche lässt sich aus Bedarf lässt sich ein synthetisches Motorgeräusch („aktiver
+dem Bereich um die A-Säule und Seitenspiegel verorten – die Sport-Sound") aktivieren.
+Mehrheit jedoch dringt aus dem Heckbereich zu den Insassen
+2,7 Klimatisierung
+Der Junior ist bereits in der Basis mit einer Klimaautomatik, de- automatischer Umluftsteuerung ausgestattet. Eine effiziente
+ren Intensität sich in drei Stufen einstellen lässt, samt Wärmepumpe und Standklimatisierung sind ebenfalls immer
+Autotest © ADAC e.V. | Seite 8
+Alfa Romeo Junior Elettrica 156 Speciale
+dabei. In der Speciale-Ausstattung ist die Frontscheibenhei- im Fond, die sich bei Bedarf komplett in den Türen versenken
+zung bereits serienmäßig verbaut – allerdings wird nur der un- lassen. Bei den beiden äußeren Lüftungsdüsen vorn lässt sich
+tere Bereich bei den Wischerblättern beheizt und die Taste zur noch die Luftmenge separat justieren, die beiden Düsen in der
+Aktivierung befindet sich schlecht sichtbar links unten im Ar- Mitte können nur komplett geöffnet oder geschlossen werden.
+maturenbrett. Da die Kontrollleuchte oben an der Taste positi-
+- Die Klimatisierung für die Fondinsassen kann nur über die
+oniert ist, sieht man diese nur, wenn man den Kopf senkt. Be-
+Ausströmer der ersten Reihe erfolgen, denn es gibt keine
+heizte Vordersitze gehören ebenfalls zur Serienausstattung,
+Lüftungsdüsen in der zweiten Reihe - nicht einmal unter den
+wohingegen ein beheiztes Lenkrad generell nicht verfügbar ist.
+Vordersitzen.
+Sowohl gegen starke Sonneneinstrahlung als auch Blicke von
+außen helfen die ab Werk verbauten, abgedunkelten Scheiben
+1,4 MOTOR/ANTRIEB
+1,7 Fahrleistungen
++ An der Vorderachse des Italieners zerrt ein Hybrid- und Anpassung der Gaspedalkennlinie) und Advanced
+Synchronmotor (sowohl fremd- als auch permanenterregte Efficiency (gedrosselte Leistung und Fokus auf
+Synchronmaschine) mit 115 kW (156 PS) und 260 Nm. Auch Energieeinsparung). Im Test wird der Alfa im Standardmodus
+beim Topmodell, dem Elettrica 280 (280 PS), werden nur die „Natural“ betrieben – hier fallen die Fahrleistungen immer
+vorderen Räder angetrieben. 9 s gibt der Hersteller beim noch gut aus: Von 15 auf 30 km/h geht es in 1,2 s (Einfädeln in
+getesteten 156er für den Standardsprint von 0 auf 100 km/h an den Verkehr), der Spurt von 60 auf 100 km/h gelingt in flotten
+– bei Tempo 150 km/h wird der Vortrieb elektronisch 4,6 s (Überholvorgang) und für den Zwischenspurt von 80 auf
+eingebremst. Drei dezidierte Fahrmodi lassen sich über die 120 km/h vergehen zügige 6,1 s. Die getestete elektrische
+Wippe in der Mittelkonsole auswählen, welche in direktem Basismotorisierung genügt durchaus, um sportlich Überland
+Zusammenhang zur vom Antriebsstrang zur Verfügung zu fahren. Etwas mehr Leistung würde dem Italiener mit
+gestellten Leistung stehen: Natural (Leistungsabgabe begrenzt, seinem sportlichen Anspruch aber auch gutstehen und mehr
+aber per Kick-Down übersteuerbar), Dynamic (volle Leistung Emotionen hervorrufen.
+1,1 Laufkultur/Leistungsentfaltung
++ Wie man es von einem ausgereiften Elektromotorsystem ist grundsätzlich gut, der Vortrieb könnte aber bei schnellem
+erwartet, sind kaum Vibrationen oder Defizite in der Tritt aufs Gas etwas spontaner einsetzen. Im Dynamic-Modus
+Leistungsentfaltung wahrnehmbar – auch bei höherem Tempo ist nur eine geringe Änderung im Vergleich zum Standard-
+schiebt die E-Maschine souverän an. Das Ansprechverhalten Modus spürbar.
+1,3 Schaltung/Getriebe
++ Da die E-Maschine ein weites Drehzahlband abdeckt, ist Einfluss auf die Rekuperation. Der Wechsel zwischen der Vor-
+kein Getriebe mit mehreren Übersetzungsstufen notwendig. und Rückwärtsstufe erfolgt flott, was zügiges Wenden oder
+Entsprechend sind Schaltrucke oder Zugkraftunterbrechungen Rangieren erleichtert. Sehr langsames und mit dem
+für den Stromer ein Fremdwort. Das Schema zur Wahl der Bremspedal fein dosierbares „Kriechen“, wie es im dichten
+Fahrstufe ist im ersten Moment verwirrend: Zwischen R, N und Verkehr notwendig sein kann, ist mit dem E-Antrieb ohne
+D schaltet man durch Verschieben des Reglers in der Probleme möglich.
+Mittelkonsole. In P geht es per Tastendruck, wie auch in den B-
+- Eine Auto-Hold-Funktion, welche beispielsweise bei
+Modus (Brake) mit höherer Rekuperationsleistung. Ohnehin
+Stillstand an der Ampel das Fahrzeug per Feststellbremse gegen
+lässt sich die Bremsenergierückgewinnung nur über die beiden
+Wegrollen sichern kann, ist generell nicht verfügbar.
+Fahrstufen D und B variieren. Die Fahrmodi haben keinen
+Autotest © ADAC e.V. | Seite 9
+Alfa Romeo Junior Elettrica 156 Speciale
+2,7 FAHREIGENSCHAFTEN
+2,8 Fahrstabilität
+Der Junior hat ein sicheres Fahrverhalten mitbekommen. In Versucht man den Junior schnellstmöglich durch den Parcours
+puncto Geradeauslauf ist aber noch Luft nach oben, denn er zu dirigieren, limitiert einen das im Grenzbereich unpräzise
+lässt sich merklich von Fahrbahnquerneigungen beeindru- Handling durch die gefühllose Lenkung und die Kombination
+cken. Der Spurhalteassistent kann dies im Alltag aber gut kom- aus Wanken und Schmieren auf den Reifen. Dadurch überfährt
+pensieren. Auf Lenkimpulse reagiert der Italiener mit rascher man schnell die Vorderachse und wird schlussendlich durch
+Richtungsänderung, aber auch etwas schwammig mit deutli- das ESP eingebremst. Insgesamt bleibt der Stromer in langge-
+chem Wanken. Er beruhigt sich dann schnell wieder und das zogenen Kurven dank des Panhardstabs an der Hinterachse
+ESP greift sensibel ein, sodass er stets gut beherrschbar bleibt. lange neutral – erst am Haftungslimit beginnt er merklich über
+Insgesamt fallen die Aufbaubewegungen zwar recht deutlich, die Vorderräder Tempo abzubauen. Geht man in einer Kurve
+aber immer noch für das Fahrzeugkonzept angemessen aus. hingegen abrupt vom Gas und betätigt zusätzlich die Bremse,
+Der Elettrica als 280er Variante käme mit einer Tieferlegung lässt sich ein Eindrehen des Hecks provozieren – das ESP weiß
+und zusätzlichen Sport-Stabilisatoren, welche dem Wanken aber auch hier sehr gut den Alfa sicher in der Bahn zu halten. In
+mehr entgegensetzen können und damit dem dynamischen puncto Traktion bietet der Junior nur eine zufriedenstellende
+Anspruch des Italieners gerechter wären. Im ADAC Ausweich- Vorstellung: Insbesondere in Kurven neigt das innere Rad dazu
+test lässt sich der Alfa gut durch die Pylonengasse dirigieren. die Traktion zu verlieren, sodass die Schlupfregelung beherzt
+Das Fahrverhalten ist dabei etwas schwammig und das Heck eingreifen muss. Der 280er käme mit einem Torsen-Sperrdiffe-
+wird insbesondere nach Richtungswechseln leicht – das ESP renzial, welches für eine bessere Kraftübertragung sorgen
+sorgt aber stets dafür, dass der Stromer sicher auf Kurs bleibt. kann.
+2,7 Lenkung
+In Sachen Lenkung fällt das Resultat durchwachsen aus. an, als würde man eine Feder vorspannen und diese dann mit
+Grundsätzlich ist sie eher direkt übersetzt: 2,8 Umdrehungen einem Mal überwinden. Grad in Wechselkurven oder bei locke-
+benötigt man, um vom einen zum anderen Lenkanschlag zu rem Griff am Lenkrad behindert dies ein harmonisches Len-
+kurbeln. Dadurch lässt sich der Stromer bei flotter Überland- ken. Abseits dieses "Rastmoments" steigt der Lenkmomentbe-
+fahrt gut durch enge Kurven zirkeln. Das Rückstellmoment ist darf angenehm an, wodurch dem Fahrer angemessen Rück-
+abhängig von der Fahrgeschwindigkeit, sodass sich der Alfa im meldung über die Radstellung gegeben wird. Insgesamt ist die
+Stadtverkehr leicht bewegen lässt. Insbesondere im Dynamic- Lenkung aber gefühlsarm und synthetisch, sodass dem Fahrer
+Modus wirkt die Rückstellung dann aber etwas übertrieben für nur wenig Informationen über die Haftverhältnisse an den
+das Fahrzeugkonzept. Die Neutrallage lässt sich bereits im Vorderrädern übermittelt werden. Klebeeffekte sind kaum
+Standard-Modus blind erfühlen, allerdings ist der bei höherem spürbar, dafür aber leichte Antriebseinflüsse bei großen Lenk-
+Tempo deutlich aus der Mittellage heraus ansteigende Kraftbe- winkeln und schwerem Gasfuß.
+darf störend. Auf Landstraßen mit leichten Kurven fühlt es sich
+2,6 Bremse
+Beim Junior Elettrica sind rundum Scheibenbremsen verbaut. Feines Dosieren fällt schwer und bedarf einiges an Übung, da
+Nach einer Vollbremsung aus Tempo 100 km/h steht der Stro- man zunächst regelrecht in das Pedal „fällt“ und dabei viel Pe-
+mer durchschnittlich nach 35 Metern (Mittel aus zehn Brem- dalweg ohne signifikanten Anstieg der Bremskraft zurücklegt,
+sungen) – ein zufriedenstellendes Ergebnis. Die Bremsleistung bis das Pedal schlussendlich verhärtet. Das Pedalgefühl variiert
+bleibt dabei auf einem konstanten Niveau. Überdies wird der zudem situationsabhängig (Bremsassistent), wodurch sich ein
+mechanischen Bremsanlage die Bremsleistung der Antriebs- Nachmodulieren ungewohnt anfühlt. Außerdem spürt man
+maschine überlagert (Rekuperation). Daraus resultiert das bei kurz vor Stillstand deutlich das Pulsieren/Vibrieren der Mecha-
+E-Fahrzeugen typisch synthetische Pedalgefühl, wobei dieses nik und Aktorik hinter dem Pedal, was irritieren kann.
+im Falle des Alfas besonders gewöhnungsbedürftig ausfällt.
+Autotest © ADAC e.V. | Seite 10
+Alfa Romeo Junior Elettrica 156 Speciale
+2,3 SICHERHEIT DIE ASSISTENZSYSTEME IN DER ÜBERSICHT
+ESP Serie
+1,7 Aktive Sicherheit - Assistenzsysteme
++ Bereits ab Werk ist die aktive Sicherheitsausstattung des
+Abstandswarnung Serie
+Juniors umfangreich. Das serienmäßige Kollisionswarnsystem
+überwacht den Bereich vor dem Stromer mittels Radar und
+Kollisionswarnung Serie
+Kamera. Das System warnt den Fahrer bei zu geringem Abstand
+oder Kollisionspotenzial mit anderen Verkehrsteilnehmern
+City-Notbremssystem Serie
+und leitet in Gefahrensituationen aktiv ein Bremsmanöver ein,
+um die Aufprallgeschwindigkeit zu verringern
+Vorausschauendes Notbrems-
+Serie
+beziehungsweise eine Kollision zu verhindern. Ein system
+Geschwindigkeitsbegrenzer und Abstandsregeltempomat
+Vorausschauender Kreu-
+gehören auch zum Serienumfang, wobei erkannte Serie
+zungsassistent
+Tempobeschränkungen (Abgleich der per Kamera erkannten
+Vorausschauendes Fußgän-
+Daten mit den im Navi hinterlegten) nach Bestätigung Serie
+ger-Notbremssystem
+übernommen werden können. Beim Speciale gehört sogar der
+Querverkehrerkennung beim
+Lenkassistent zum Serienumfang, sodass damit nicht erhältlich
+Rückwärtsfahren
+Teilautonomie beim Italiener einzieht. Dieser funktioniert auf
+gut ausgebauten Straßen zuverlässig, wobei man etwas
+Geschwindigkeitsbegrenzer Serie
+Erfahrung braucht, um dem Junior glaubhaft zu machen, dass
+man auch wirklich die Hände am Lenkrad hat. Andernfalls
+Tempomat nicht erhältlich
+erntet man einen aufdringlichen Warnton inklusive
+disziplinarischer Aufforderung. Einen Totwinkelassistenten
+Abstandsregeltempomat Serie
+bekommt man optional mit dem Technologie-Paket – die
+Müdigkeitsüberwachung hingegen ist ab Werk dabei und
+Autobahn-/Stauassistent Serie
+vergleicht das Lenkverhalten des Fahrers mit dem per Kamera
+registrierten Streckenverlauf, um Rückschlüsse auf den
+Zustand des Fahrers zu ziehen und bei Bedarf eine Pause zu Verkehrszeichenerkennung Serie
+empfehlen. Im Falle einer Notbremsung wird die
+Warnblinkanlage mit höherer Frequenz eingeschaltet, um Spurassistent Serie
+dem nachfolgenden Verkehr die Gefahrensituation zu
+verdeutlichen. Nach dem Stillstand bleibt sie mit regulärer Totwinkelassistent Option
+Blinkfrequenz eingeschaltet. Eine Reifendruckkontrolle gibt
+es, wie vom Gesetzgeber vorgeschrieben, nur als indirekt
+Spurwechselautomatik nicht erhältlich
+messendes System.
+Ausweichassistent nicht erhältlich
+2,8 Passive Sicherheit - Insassen
+Notfallassistent nicht erhältlich
+Zum Testzeitpunkt lagen für den Junior keine Ergebnisse des
+Crashtests nach Euro NCAP-Norm vor. Front- und Seitenair-
+Ausstiegswarnung nicht erhältlich
+bags vorn sowie von vorn nach hinten durchgehende Kopfair-
+bags gehören zur Serienausstattung des Juniors. Gurtstraffer
+Müdigkeitswarner Serie
+und -kraftbegrenzer sind auf allen äußeren Sitzplätzen vorhan-
+den. Nicht angeschnallte Insassen werden aktiv ermahnt,
+wenn diese den Gurt nicht angelegt haben. Außerdem wird Head-up-Display nicht erhältlich
+dem Fahrer der Anschnallstatus angezeigt und entsprechend
+Warnblinker/Flashing Brake
+gemeldet, wenn sich jemand während der Fahrt abschnallt. Die Serie/-
+Light bei Notbremsung
+vorderen Kopfstützen lassen sich für Personen mit mindestens
+Serie (indirekt
+1,90 m Körpergröße passend einstellen. Hinten auf den äuße- Reifendruck-Kontrollsystem
+messend)
+ren Plätzen hingegen bieten sie nur Schutz für knapp 1,75 m
+groß Gewachsene. Eine gute Erziehungsmaßnahme, um die
+Autotest © ADAC e.V. | Seite 11
+Alfa Romeo Junior Elettrica 156 Speciale
+Fondinsassen dazu zu animieren, sich die Kopfstützen pas- Gepäcknetz am Kofferraumboden anzubringen. Im
+send einzustellen, ist die störend tiefe Position im versenkten Normallfall genügt die Hutablage, um die Fahrgäste vor
+Zustand: Ohne die Kopfstützen aus der Rückbank herauszuzie- herumfliegenden Gepäckstücken aus dem Kofferraum zu
+hen, hätte man sie im Kreuz und könnte sich gar nicht ange- schützen. Falls man den Alfa aber bis zum Dach hoch beladen
+nehm an den Sitz lehnen. Die mittlere Fondkopfstütze lässt möchte, muss man sich selbst eine Ladungssicherung
+sich jedoch deutlich weniger weit herausziehen und bietet da- überlegen, denn es gibt kein Trenngitter o. Ä., um die Insassen
+mit nur eingeschränkten Schutz. weiterhin zuverlässig schützen zu können. Sowohl
+Warndreieck als auch Verbandskasten befinden sich unter
+- Knieairbags sind beim Alfa nicht verfügbar, wie auch
+dem Kofferraumboden und sind damit schlecht erreichbar,
+Seitenairbags in der zweiten Reihe. Einen Centerbag zwischen
+wenn das Gepäckabteil beladen ist. Die Bügel-Türgriffe vorn
+den Insassen der ersten Reihe sowie höhenverstellbare
+bieten einen sicheren Griff, falls eine Rettung der Insassen
+Sicherheitsgurte vermissen wir auch. Im Kofferraum des
+notwendig wird. Hinten jedoch verfügt der Junior nur über
+Italieners gibt es keine Zurrösen, um ein Verrutschen der
+Griffmulden hinter den Fensterscheiben, welche eine Rettung
+Ladung mit Gurten unterbinden zu können oder ein
+unnötig erschweren können.
+2,5 Kindersicherheit
++ Insgesamt lassen sich drei Kindersitze gleichzeitig im Alfa Kindersitze
+Romeo Junior Elettrica sicher installieren – zwei auf der Die Grafik zeigt, welcher Sitzplatz sich wie gut für Kindersitze
+eignet.
+Rücksitzbank und einen auf dem Beifahrersitz. Das Befestigen
+der Kindersitzen mit den Gurten klappt dabei gut, wobei die
+Gurtschlösser hinten nur leicht fixiert sind und damit das
+Anschnallen verkomplizieren können. Über eine Isofix-
+Anbindung verfügt der Beifahrersitz nicht – die beiden äußeren
+Plätze im Fond sind hingegen schon mit Isofix inklusive iSize-
+Freigabe und Ankerhaken (Top Tether) ausgestattet. Immerhin
+lassen sich auf dem Beifahrersitz universelle Exemplare mit
+dem Gurt problemlos fixieren. Eine Sitzprobe vor dem
+Kindersitzkauf ist wie grundsätzlich immer empfohlen. Den
+Beifahrerairbag deaktiviert man über einen Schlüsselschalter Notenskala
+im Handschuhfach, um eine rückwärtsgerichtete Babyschale sehr gut (0,6 – 1,5) gut (1,6 – 2,5) befriedigend (2,6 – 3,5)
+montieren zu können. Der mittlere Sitzplatz hinten ist seitens ausreichend (3,6 – 4,5) mangelhaft (4,6 – 5,5)
+des Herstellers nicht für die Installation eines Kindersitzes
+Reißverschluss in der Trennfuge zwischen Rücksitzlehne und
+zugelassen - die Gurtgeometrie wäre ohnehin nicht geeignet.
+-bank. Zudem liegen die Bügel sehr tief und damit schwer
+Der Alfa verfügt rundum über einen wirksamen
+zugänglich. Außerdem gestaltet sich der Ausbau eines mittels
+Fenstereinklemmschutz. Vom Fahrerplatz aus lassen sich die
+Isofix befestigten Sitzes schwierig, denn die Gurtschlösser der
+Fensterheber für die hintere Reihe gegen unbeabsichtigtes
+äußeren Sitze der Rückbank befinden sich dicht am
+Öffnen verriegeln - die Kindersicherung wird direkt an der Tür
+Entriegelungsmechanismus des Isofixes. Baut man eine
+mittels Schlüsselschalter bedient.
+Babyschale mit Base auf der Rückbank ein, kann man den
+- Die Isofix-Anbindungen auf der Rückbank befinden sich
+jeweiligen Vordersitz nicht mehr ganz nach hinten schieben.
+sehr schlecht zu erreichen hinter einem schwer zu öffnenden
+2,8 Fußgängerschutz
+Die Front des Alfas ist weitgehend glattflächig und insbeson- gleitet, gibt er Töne von sich, um auf sich aufmerksam zu ma-
+dere im mittleren Bereich der Motorhaube nachgiebig gestal- chen.
+tet, sodass das Verletzungsrisiko für Fußgänger bei einer Kolli-
++ Ein vorausschauender Notbremsassistent, welcher
+sion gemildert wird. Ausgehend von den massiven A-Säulen
+Fußgänger und Radfahrer erkennt, ist serienmäßig an Bord.
+und der Frontscheibenwurzel ist dennoch ein gewisses Verlet-
+Dadurch sollten sich ein Großteil der Kollisionen abwenden
+zungsrisiko für vulnerable Verkehrsteilnehmer vorhanden.
+lassen bzw. deren Folgen deutlich reduzieren.
+Wenn der Italiener mit niedrigen Geschwindigkeiten daher
+Autotest © ADAC e.V. | Seite 12
+Alfa Romeo Junior Elettrica 156 Speciale
+1,0 UMWELT/ECOTEST
+0,6 Verbrauch/CO2
++ Der beim Elektrozyklus des ADAC Ecotests ermittelte, elektrische Energie für den Ladeprozess gebraucht, als nutzbar
+durchschnittliche Stromverbrauch des Elettrica liegt bei in der Batterie landen. Ein wesentlicher Verursacher für die
+niedrigen 16,5 kWh pro 100 km, woraus ob der relativ kleinen Verluste ist das Bordladegerät, welches den Wechsel- in
+Batterie eine schwache Reichweite von rund 335 km resultiert. Gleichstrom wandeln und das Spannungsniveau anpassen
+Beim Verbrauch berücksichtigt sind auch die Ladeverluste, muss. Auf Basis des Verbrauchs von 16,5 kWh/100 km ergibt
+welche bei maximaler AC-Ladeleistung entstehen; im Falle des sich eine CO2-Bilanz von 83 g/km (deutscher Strommix nach
+Testwagens sind das 11 kW (dreiphasig, 16 A). 55,4 kWh werden Auskunft des Umweltbundesamts). Daraus folgen 56 der
+benötigt, um die 51 kWh nutzbare Kapazität der Batterie möglichen 60 Punkte im ADAC Ecotest in der Kategorie CO2.
+komplett aufzuladen. Es werden also rund neun Prozent mehr
+1,3 Schadstoffe
++ Lokal entstehen am vollelektrischen Alfa Elettrica zwar – unabhängig von der Antriebstechnologie. Somit sind an den
+keine Schadstoffemissionen, in den für die Stromversorgung Testverbrauch des Italieners von 16,5 kWh/100 km u. a.
+in Deutschland notwendigen Kraftwerken aber schon. Diese Partikelemissionen von 2 mg/km und NOx-Emissionen von
+Emissionen durch die Stromerzeugung werden dem E-Auto 67 mg/km geknüpft. Der Junior landet unterm Strich bei 47 von
+zugerechnet. Je niedriger der Stromverbrauch, desto sauberer 50 möglichen Zählern im Bereich Schadstoffe beim Ecotest
+die Bilanz. Für eine gute Bewertung im Ecotest ist also nicht die und erhält insgesamt ein Ergebnis von 103 Punkten. Das reicht
+Reichweite, sondern die Effizienz eines Antriebs entscheidend locker für volle fünf Sterne im ADAC Ecotest.
+3,0 AUTOKOSTEN
+3,0 Monatliche Gesamtkosten
+In der Basisvariante werden für den Junior Elettrica stramme Gesamtkosten pro Monat in Euro
+39.500 Euro fällig. Die Preise für die Speciale-Ausstattung be- Anhand von Jahresfahrleistung und Fahrzeughaltedauer
+ginnen bei 41.500 Euro. Beide Varianten kosten damit exakt ermitteln Sie Ihre persönlichen monatlichen Kosten (Bei-
+spiel: 855 Euro bei 15000 km jährlicher Fahrleistung und 5
+10.000 Euro mehr als das Verbrenner-Pendant. Der Testwagen-
+Jahren Haltedauer).
+preis liegt sogar jenseits der 44.000 Euro. Die Liste an Extras ist
+aber überschaubar und beschränkt sich neben dem empfeh-
+lenswerten Technologie-Paket und Glasschiebedach fast aus-
+schließlich auf optische Aufwertungen. In der Versicherung ist
+der Junior durchwachsen eingestuft: Für die Haftpflicht wird
+die niedrige Typklasse 14 fällig, bei der Teilkasko ist es die 19
+und wer zusätzlich bei selbst verursachten Schäden abgesi-
+chert sein möchte, muss mit der hohen Einstufung in die Typ-
+klasse 25 rechnen. Der Stromer lässt sich bis Ende 2030 in
+Deutschland steuerfrei bewegen, danach sind es voraussicht-
+lich 62 Euro pro Jahr. Wesentlicher Treiber der monatlichen
+Kosten für den Elettrica ist der Wertverlust – er schlägt mit
+mehr als der Hälfte zu Buche. Diesem lässt es sich durchaus mit
+werterhaltenden Maßnahmen entgegenwirken, indem man
+die Wartungsintervalle und Pflegetipps des Herstellers strengs-
+tens beachtet. Neben dem sorgsamen Umgang mit dem Fahr-
+von 70 Prozent. Auf das Fahrzeug allgemein gibt es mindestens
+zeug ist insbesondere die Pflege der HV-Batterie wichtig: Tie-
+zwei Jahre, acht sind es auf Durchrostung und drei Jahre Garan-
+fenent- sowie Vollladung sollten beide möglichst vermieden
+tie auf den Lack.
+werden. Alfa Romeo gibt die üblichen acht Jahre bzw.
+160.000 km Garantie auf die Batterie, bis zu einer Restkapazität
+Autotest © ADAC e.V. | Seite 13
+Alfa Romeo Junior Elettrica 156 Speciale
+DIE MOTORVARIANTEN
+in der preisgünstigsten Modellversion
+Typ Junior Elettrica 156 Junior Elettrica
+280 Intensa
+Aufbau/Türen SUV/5 SUV/5
+Leistung [kW (PS)] 115 (156) 207 (280)
+Max. Drehmoment [Nm] 260 345
+0-100 km/h [s] 9,0 5,9
+Höchstgeschwindigkeit [km/h] 150 200
+Verbrauch pro 100 km lt. Hersteller (WLTP) 15,1 kWh E 17,5 kWh E
+CO2 [g/km] lt. Hersteller (WLTP) 0 0
+Versicherungsklassen KH/VK/TK 14/25/19 14/25/19
+Steuer pro Jahr [Euro] 62 0
+Monatliche Gesamtkosten [Euro] 843 910
+Preis [Euro] 39.500 45.500
+Aufbau Versicherung Kraftstoff
+ST = Stufenheck KT = Kleintransporter KB = Kombi KH = KFZ-Haftpfl. N = Normalbenzin FG = Flüssiggas
+SR = Schrägheck HKB = Hochdachkombi GR = Van VK = Vollkasko S = Superbenzin G = Erdgas
+CP = Coupe TR = Transporter GE = Geländewagen TK = Teilkasko SP = SuperPlus E = Strom
+C = Cabriolet BU = Bus PK = Pick-Up D = Diesel
+RO = Roadster SUV = Sport Utility Vehicle
+INFORMATIONEN RUND UM EFFIZIENZ UND NACHHALTIGKEIT
+Effizienz (Verbrauch zu Gewicht) [kWh/100km pro t]* 10,3
+Nutzwert pro Tonne Leergewicht
+• Sitzplätze 2,8
+• Kofferraum, normal/geklappt/dachhoch [l] 185/429/693
+• Dachlast/Anhängelast [kg] 31/0
+Benötigte Verkehrsfläche [m²] 7,43
+Herstellungsland Polen
+Energiebedarf bei Nutzung über 240.000 km [kWh/100 km]** n.b.
+Emissionen CO-Äquivalente bei Nutzung über 240.000 km [g/km]** n.b.
+2
+* Basis Ecotest-Verbrauch
+** Basis LCA-Tool von GreenNCAP, näheres unter www.GreenNCAP.com/LCA
+Bei Effizienz ist ein niedrigerer Wert besser, d.h. pro Tonne Gewicht muss der Verbrauch möglichst niedrig sein.
+Bei Nutzwert ist ein höherer Wert besser, d.h. pro Tonne Gewicht sollte möglichst viel Platz und Traglast zur Verfügung ste-
+hen.
+Autotest © ADAC e.V. | Seite 14
+HERSTELLERANGABEN AUSSTATTUNG Alfa Romeo Junior Elettrica 156 Speciale
+Hybrid-Synchronmotor vorn TECHNIK (° im Testwagen vorhanden)
+Leistung 115 kW/156 PS Adaptives Fahrwerk -
+Maximales Drehmoment 260 Nm Scheinwerfer Xenon/LED/Laser -/Serie/-
+Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht -
+Getriebe 1-Gang-Reduktionsgetriebe Regen-/Lichtsensor Serie
+Höchstgeschwindigkeit 150 km/h Fernlichtassistent (dynamisch) 1.400 Euro° (Paket)
+Beschleunigung 0-100 km/h 9,0 s Tempomat/Limiter/ACC -/Serie/Serie
+Verbrauch pro 100 km (WLTP) 15,1 kWh Einparkhilfe vorn/hinten 1.400 Euro° (Paket)/Serie
+CO₂-Ausstoß 0 g/km Parklenkassistent -
+Stirnfläche/c-Wert n.b. Rückfahrkamera/360°-Kamera Serie/-
+W
+Klimaanlage Kältemittel R1234yf Head-up-Display -
+Reifengröße (Serie) 215/55 R 18 Verkehrszeichenerkennung Serie
+Länge/Breite/Höhe 4.173/1.781/1.533 mm Schlüsselloses Zugangssystem Serie
+Leergewicht/Zuladung 1.620/420 kg SICHERHEIT
+Kofferraumvolumen normal/geklappt 400/1.265 l Seitenairbag vorn/hinten Serie/-
+Anhängelast ungebremst/gebremst -/- kg Kopfairbag vorn/hinten Serie
+Stützlast/Dachlast -/- kg Knieairbag Fahrer/Beifahrer -
+Batteriekapazität (brutto) 51 kWh Kollisionswarnung/Notbremssystem Serie
+Garantie Allgemein/Rost 2 Jahre plus 3 Jahre Anschlußgarantie Maximum Fußgänger-/City-Notbremsfunktion Serie
+Care über FCA Germany AG/8 Jahre
+Spurassistent Serie
+Produktion Polen, Tichy
+Spurwechselassistent -
+INNEN
+Radio/CD/USB/DAB Serie/-/Serie/Serie
+ADAC Messwerte Bluetooth-Freisprecheinrichtung Serie
+Navigationssystem Serie
+Überholvorgang 60-100 km/h (in Fahrstufe D) 4,6 s
+Elektrische Fensterheber vorn/hinten Serie
+Elastizität 60-100 km/h -
+Klimaanlage manuell/automatisch (1-Zone) -/Serie
+Drehzahl bei 130 km/h -
+Autom. abblend. Innen-/Außenspiegel 1.400 Euro° (Paket)/-
+Bremsweg aus 100 km/h 35 m
+Sitzheizung vorn/hinten Serie/-
+Reifengröße Testwagen 215/55 R18 99V
+Lenkradheizung -
+Reifenmarke Testwagen Goodyear Efficient Grip Performance 2
+Höheneinstellbarer Fahrer-/Beifahrersitz Serie
+Wendekreis links/rechts 11,0/11,1 m
+Rücksitzlehne umklappbar Serie
+Ecotest-Verbrauch 16,5 kWh/100km
+Stadt/Land/BAB 0,0/0,0/0,0 l/100km AUSSEN
+CO₂-Ausstoß Ecotest 0 g/km (WTW* 83 g/km) Anhängerkupplung -
+Reichweite 335 km Metalliclackierung ab 900 Euro°
+Innengeräusch 130 km/h 68,1 dB(A) Schiebedach/Panoramaglasdach 1.400 Euro
+Fahrzeugbreite (inkl. Außenspiegel) 1.990 mm
+Leergewicht/Zuladung 1.595/445 kg
+Kofferraum normal/geklappt/dachhoch 295/685/1.105 l
+TESTURTEIL
+KOSTEN (pro Monat, fünfjährige Haltung, 15.000 km/Jahr)
+AUTOTEST (ohne Autokosten) 2,2
+Betriebskosten 104 Euro Werkstattkosten 89 Euro
+AUTOKOSTEN 3,0
+Fixkosten 167 Euro Wertverlust 495 Euro
+KATEGORIE NOTE KATEGORIE NOTE
+Monatliche Gesamtkosten 855 Euro
+Karosserie/Kofferraum 3,2 Motor/Antrieb 1,4
+Steuer pro Jahr 62 Euro
+Verarbeitung 3,4 Fahrleistungen 1,7
+Versicherungs-Typklassen KH/VK/TK 14/25/19
+Basispreis Junior Elettrica 156 Speciale 41.500 Euro Alltagstauglichkeit 3,7 Laufkultur/Leistungsentfaltung 1,1
+Licht und Sicht 3,6 Schaltung/Getriebe 1,3
+INFORMATIONEN ZUM TESTFAHRZEUG Ein-/Ausstieg 2,6 Fahreigenschaften 2,7
+Pressefahrzeug EZ: 23.08.2024 Kofferraum-Volumen 3,2 Fahrstabilität 2,8
+Testwagenpreis inkl. Sonderausstattung 44.100 Euro Kofferraum-Nutzbarkeit 2,8 Lenkung 2,7
+Km-Stand bei Testbeginn 4.799 km Kofferraum-Variabilität 3,0 Bremse 2,6
+Auffälligkeiten/Mängel keine Innenraum 3,1 Sicherheit 2,3
+Bedienung 3,0 Aktive Sicherheit - Assistenzsysteme 1,7
+Dieser ADAC Autotest wurde nach dem seit 01.02.2019 gültigen Testprotokoll erstellt und ist nicht mit älteren Auto-
+tests vergleichbar. Die Autokosten basieren auf dem seit 01.02.2019 gültigen Berechnungsmodell. Stets aktuelle Au- Multimedia/Konnektivität 2,0 Passive Sicherheit - Insassen 2,8
+tokosten aller Modelle finden Sie unter www.adac.de/autokosten. Alle Bewertungen wurden nach strengen Quali- Raumangebot vorn 2,4 Kindersicherheit 2,5
+tätsvorgaben und nach bestem Wissen und Gewissen erstellt. Für die Richtigkeit aller erhobenen Daten und Aussa-
+gen wird die Haftung ausgeschlossen. Alle Angaben ohne Gewähr. *WTW: (Well-to-Wheel): Der angegebene CO2- Raumangebot hinten 4,3 Fußgängerschutz 2,8
+Ausstoß beinhaltet neben den gemessenen CO2-Emissionen auch die CO2-Emissionen, welche für die Bereitstellung Innenraum-Variabilität 3,9 Umwelt/EcoTest 1,0
+des Kraftstoffs entstehen. Durch die Well-to-Wheel Betrachtung ist eine bessere Vergleichbarkeit mit alternativen
+Antriebskonzepten (z.B. E-Fahrzeug) möglich. 1 Steuer nach WLTP-Zyklus für Fahrzeug in Serienausstattung. Die indi- Komfort 2,9 Verbrauch/CO2 0,6
+viduelle Steuer kann hiervon abweichen. Federung 2,8 Schadstoffe 1,3
+Notenskala Sitze 3,1
+sehr gut (0,6 – 1,5) gut (1,6 – 2,5) befriedigend (2,6 – 3,5) Innengeräusch 2,7
+ausreichend (3,6 – 4,5) mangelhaft (4,6 – 5,5) Klimatisierung 2,7 Stand: Juni 2025
+Test und Text: Willy Roßmeier
+Autotest © ADAC e.V. | Seite 15
+Alfa Romeo Junior Elettrica 156 Speciale
+SPEZIFISCHE EIGENSCHAFTEN DES ELEKTRO-ANTRIEBS
+ELEKTROMOTOR WARNUNG BEI LEERER BATTERIE
+maximale Leistung 115 kW(156 PS) Warnbeginn bei leerer Batterie 12 % SoC
+Dauerleistung nach Fahrzeugschein 62 kW Leistungsreduzierung ja
+maximales Drehmoment 260 Nm Notfallstrecke bei Neustart n.b.
+Ecotest Verbrauch/Reichweite 16,5 kWh/100km/335 km
+BATTERIE LADEN
+Batteriegröße gesamt/nutzbar 54 kWh/51 kWh einstellbarer Ladestopp nein
+komplette Vollladung mit Ladeverlusten 55,4 kWh regelbare Ladeleistung nein
+Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 % Position der Ladeklappe Fahrerseite hinten
+Entriegelung Ladekabel aufsperren, Knopf Ladebuchse
+REKUPERATION
+Verzögerung bei Rekuperationsbegrenzung (z.B. Batterie voll) ja LADEKABEL ANSCHLUSS SERIE / OPTION
+Stufen / Einstellung 2/Gangschalter D/B Schuko einphasig, 230 V, 10 A Option
+KLIMATISIERUNG Typ2 dreiphasig, 230 V, 16 A Serie
+Wärmepumpe (Serie / Option / nein) Serie ANZEIGEN WÄHREND LADEVORGANG
+Klimatisierung im Innenraum einschränkbar (z.B. nur Fahrer) nein Ladestand in Prozent / Restkilometer ja/ja
+Standklimatisierung ja Anzeige Restdauer / Uhrzeit bis geladen ja/nein
+Steuerung Smartphone / Vorprogrammierung ja/ja Anzeige momentane Ladeleistung ja (km/h)
+Ladeanzeige von außen sichtbar ja (LED an Ladebuchse)
+LADEMÖGLICHKEITEN
+Steckertyp Anschluss Ausstattung Ladestrom Leistung Ladezeit
+Haushaltssteckdose einphasig, 230 V, AC Serie 6 - 10 A 1,3 - 2,3 kW 42,5 - 24 h
+Typ 2 einphasig, 230 V, AC Serie 6 - 32 A 1,3 - 7,4 kW 42,5 - 7,5 h
+Typ 2 zweiphasig, 230 V, AC
+Typ 2 dreiphasig, 230 V, AC Serie 6 - 16 A 4,1 - 11 kW 13,5 - 5 h
+DC Schnell CCS Serie bis zu 100 kW 29 min*
+*10 bis 80 %
+LADEKURVE DC
+NACHGELADENE REICHWEITE
+ADAC-Messung kursiv
+Autotest © ADAC e.V. | Seite 16
+Wk
+ni
+gnutsieledaL
+Ladevorgang 10 - 80 %
+Ø Ladeleistung 78,2 kW
+Ladedauer 00:29:00
+nachgeladene Energie 36 kWh
+nachgeladene Reichweite (EcoTest) 236 km
+Ladestand Batterie in Prozent
+Nachgeladen in kWh Reichweite SOC
+10 min 15,8 kWh 104 km 42%
+20 min 26,7 kWh 176 km 63%
+30 min 35,8 kWh 236 km 80%

@@ -48,7 +48,7 @@
       "value": 1910,
       "source": "documented Leergewicht+Zuladung sum (ADAC)",
       "evidence_status": "approximate",
-      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source â€” derived tier"
+      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier"
     },
     "dimensions.own_weight_kg": {
       "value": 1530,
@@ -58,7 +58,7 @@
     },
     "performance.electric_motor_continuous_power_w": {
       "value": 62000,
-      "source": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6392) for the 115 kW (156 PS) configuration â€” the T2 atlas gap filled from the registration-document lane",
+      "source": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6392) for the 115 kW (156 PS) configuration Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane",
       "evidence_status": "verified",
       "note": "peak separate per retraction #153 rule"
     },
@@ -69,8 +69,8 @@
       "note": "documentation only; not an adapter or engine input"
     },
     "energy.consumption_wh_km.wltp_combined": {
-      "value": 161,
-      "source": "ADAC Motorvarianten 'lt. Hersteller (WLTP)' 16,1 kWh/100 km assigned to the 156 PS column (column-order reading; atlas WLTP empty â€” divergence risk documented)",
+      "value": 145,
+      "source": "ADAC Motorvarianten header-verified: columns 136 (100 kW, 16,1) vs 156 (115 kW, 14,5); tested 156 GT column = 14,5 (header verification post-compose corrected the initial column-order reading)",
       "evidence_status": "verified"
     },
     "energy.consumption_wh_km.real_world": {
@@ -100,13 +100,13 @@
       "value": 51000,
       "source": "ADAC Batteriegröße nutzbar",
       "evidence_status": "verified",
-      "limitation": "ADAC 'BatteriegrÃ¶ÃŸe gesamt/nutzbar 54 kWh/51 kWh'; atlas battery 51 â€” consistent"
+      "limitation": "ADAC 'BatteriegrÃƒÂ¶ÃƒÅ¸e gesamt/nutzbar 54 kWh/51 kWh'; atlas battery 51 Ã¢â‚¬â€ consistent"
     },
     "energy.battery_gross_wh": {
       "value": 54000,
       "source": "ADAC Batteriegröße gesamt",
       "evidence_status": "verified",
-      "limitation": "ADAC 'BatteriegrÃ¶ÃŸe gesamt/nutzbar 54 kWh/51 kWh'; atlas battery 51 â€” consistent"
+      "limitation": "ADAC 'BatteriegrÃƒÂ¶ÃƒÅ¸e gesamt/nutzbar 54 kWh/51 kWh'; atlas battery 51 Ã¢â‚¬â€ consistent"
     },
     "warranty": {
       "vehicle_years": null,
@@ -114,7 +114,7 @@
       "battery_years": 8,
       "battery_km": 160000,
       "battery_soh_threshold_pct": 70,
-      "source": "ADAC 'Garantie/garantierte KapazitÃ¤t 8 Jahre, 160.000 km, 70%' â€” battery warranty; vehicle warranty undocumented -> null",
+      "source": "ADAC 'Garantie/garantierte KapazitÃƒÂ¤t 8 Jahre, 160.000 km, 70%' Ã¢â‚¬â€ battery warranty; vehicle warranty undocumented -> null",
       "evidence_status": "verified",
       "limitation": "battery warranty only where vehicle terms undocumented"
     }
