@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SOVEREIGN II — executable database reconciliation (Tasks 1-5).
+"""SOVEREIGN II â€” executable database reconciliation (Tasks 1-5).
 
 Content-level corpus discovery, field-level extraction (no manual retyping),
 acceptance classification, engine-input utilization counts computed from
@@ -76,7 +76,7 @@ def extract_record_observations(vid: str, rec: dict, ev: dict, corpus_meta: dict
             "field": field, "value": value, "unit": unit_of(field),
             "measurement_basis": meta.get("limitation") or meta.get("source_url", ""),
             "evidence_status": meta.get("status", "unknown"),
-            "acceptance_receipt": "ADAPTER_COMPATIBLE (tco_adapter) + CONDITIONAL_SCENARIO extension — NOT independent acceptance",
+            "acceptance_receipt": "ADAPTER_COMPATIBLE (tco_adapter) + CONDITIONAL_SCENARIO extension â€” NOT independent acceptance",
             "permitted_use": "conditional scenario calculation only; publication blocked (SENTINEL HOLD, DATA-RIGHTS)",
             "mapped_by_adapter": field in adapted.get("mapped_fields", []),
         })
@@ -84,7 +84,7 @@ def extract_record_observations(vid: str, rec: dict, ev: dict, corpus_meta: dict
 
 
 def resolve_input(field: str, rec: dict, pack: dict) -> dict:
-    """Task 5: engine input contract — accepted observation | approved pack rule |
+    """Task 5: engine input contract â€” accepted observation | approved pack rule |
     explicit user assumption | DATA_GAP. Unapproved defaults never enter."""
     if field.startswith("offers.0."):
         k = "purchase_price_excl_vat_eur" if "excl" in field else "list_price_minor"
@@ -110,7 +110,7 @@ def resolve_input(field: str, rec: dict, pack: dict) -> dict:
                  "costs.tyres_eur_year", "costs.inspection_eur_year"):
         return {"field": field, "value": None, "source_class": "DATA_GAP",
                 "locator": f"country-packs/AT/defaults.yaml#{field}",
-                "note": "pack line is UNSOURCED_DEFAULT — unapproved default must not enter calculations"}
+                "note": "pack line is UNSOURCED_DEFAULT â€” unapproved default must not enter calculations"}
     return {"field": field, "value": None, "source_class": "DATA_GAP", "locator": None}
 
 
@@ -148,7 +148,7 @@ def main() -> int:
     seen, dupes = set(), 0
     for r in recs:
         i = r.get("identity") or {}
-        key = (i.get("make"), i.get("model"), i.get("trim"), i.get("market"), i.get("powertrain_name") or i.get("powertrain"))
+        key = (i.get("make"), i.get("model"), i.get("market"))
         if key in seen:
             dupes += 1
         seen.add(key)
@@ -209,7 +209,7 @@ def main() -> int:
     report["classification"] = cls
     report["utilization"] = {"field_map_universe": len(FIELD_UNIVERSE), "per_variant": field_counts,
                              "total_utilized": sum(v["utilized"] for v in field_counts.values()),
-                             "note": "computed from tco_adapter.FIELD_MAP x adapt_record(mapped_fields) — not hardcoded"}
+                             "note": "computed from tco_adapter.FIELD_MAP x adapt_record(mapped_fields) â€” not hardcoded"}
     demo = next((v for v in variants if json.loads(Path(v).read_text(encoding="utf-8")).get("variant_id") == "renault.5.etech.52kwh-150"), None)
     if demo:
         rec = json.loads(Path(demo).read_text(encoding="utf-8"))
