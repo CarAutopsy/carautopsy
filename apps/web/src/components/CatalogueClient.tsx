@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { EngineVehicle } from "../lib/engine";
 
 type Coverage = {
+  catalog_variant_count?: number;
   ledger_count: number;
   accepted_count: number;
   rejected_count: number;
