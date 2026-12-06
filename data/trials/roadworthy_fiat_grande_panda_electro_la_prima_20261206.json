@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "trial_id": "ROADWORTHY_FIAT_GRANDE_PANDA_ELECTRO_LA_PRIMA_20261206",
+  "trial_date": "2026-12-06",
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "operation": "OPERATION ROADWORTHY III batch vehicle fiat.grande-panda.electro.la-prima",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario equals engine defaults (country-packs/AT/defaults.yaml)."
+  },
+  "sources": {
+    "atlas": {
+      "file": "data/research/motor_atlas_mistral_b007_20261204.json",
+      "blob_sha256": "c9be9a95ee36a4354a3dbb30d8066fb8930ea97ae26147e408a949302b650f97"
+    },
+    "rw_evidence": {
+      "file": "data/research/roadworthy/fiat.grande-panda.electro.la-prima_evidence_20261206.json",
+      "blob_sha256": "8cfa9a094589092ed5e28c91374d9eb2f9f583e80cac5f11b149fc969cd5a016"
+    }
+  },
+  "cars": [
+    {
+      "car_id": "fiat-grande-panda-electro-la-prima",
+      "display_name": "LA PRIMA Elektro (Fiat Grande Panda)",
+      "make": "Fiat",
+      "model": "Grande Panda",
+      "trim": "LA PRIMA (catalogue record fiat.grande-panda.electro.la-prima)",
+      "powertrain_family": "bev",
+      "trim_rationale": "ADAC Autotest: Fiat Grande Panda Electric LA PRIMA 44 kWh (at6526) provides exact/near-exact configuration data; AT price documented via fiat-grande-panda-at-elektro-la-prima; price tier per evidence artifact.",
+      "missing_inputs_and_closing_ruling": {},
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.powertrain.value",
+          "source_value": "bev",
+          "excerpt": "BEV; enum resolved in the evidence artifact"
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "excerpt": "KFG M1; convention per pilot_set_v2 and eea-2887803"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-06"
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.max_permissible_mass_kg.value",
+          "source_value": 1985,
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source â€” derived tier"
+        },
+        "dimensions.own_weight_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 1554,
+          "caveat": "ADAC Leergewicht for the tested configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input — amounts are scenario values.",
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked"
+        },
+        "performance.electric_motor_continuous_power_w": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.performance.electric_motor_continuous_power_w.value",
+          "source_value": 53000,
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (at6526) â€” the T2 atlas gap filled from the registration-document lane"
+        },
+        "energy.consumption_wh_km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
+          "source_value": 168,
+          "excerpt": "ADAC Motorvarianten 'lt. Hersteller (WLTP) 16,8 kWh' (both columns); atlas WLTP empty"
+        },
+        "energy.consumption_wh_km.real_world": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 198,
+          "caveat": "ADAC Ecotest 19,8 kWh/100 km incl. charging losses (Reichweite 253 km); single test vehicle"
+        },
+        "offer.purchase_price_excl_vat_eur": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.purchase_price_excl_vat_eur.value",
+          "source_value": 19400.0,
+          "caveat": "AT price via fiat-grande-panda-at-elektro-la-prima; AT Richtpreis inkl. NoVA, 20% MwSt., Frachtkosten; netto 19.400 EUR laut Preistabelle (Versionscode 313.1SE.1.000)"
+        },
+        "emissions.co2_wltp_gpkm": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km; convention per eea-2887803"
+        }
+      }
+    }
+  ]
+}

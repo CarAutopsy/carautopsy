@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "trial_id": "ROADWORTHY_PEUGEOT_208_ETANK_156_GT_EXCLUSIVE_20261206",
+  "trial_date": "2026-12-06",
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
+  "operation": "OPERATION ROADWORTHY III batch vehicle peugeot.208.etank.156-gt-exclusive",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario equals engine defaults (country-packs/AT/defaults.yaml)."
+  },
+  "sources": {
+    "atlas": {
+      "file": "data/research/motor_atlas_mistral_b004_20261203.json",
+      "blob_sha256": "a81e96d5e0694d3009fdc923fbe28597b31c7183b9d96674ad04a8ff95876d30"
+    },
+    "rw_evidence": {
+      "file": "data/research/roadworthy/peugeot.208.etank.156-gt-exclusive_evidence_20261206.json",
+      "blob_sha256": "5c08a75a65a3f085591f7cb240f604c311068418334db9d2d7fabbed945daa61"
+    }
+  },
+  "cars": [
+    {
+      "car_id": "peugeot-208-etank-156-gt-exclusive",
+      "display_name": "GT EXCLUSIVE Elektro 156 (Peugeot 208)",
+      "make": "Peugeot",
+      "model": "208",
+      "trim": "GT EXCLUSIVE (catalogue record peugeot.208.etank.156-gt-exclusive)",
+      "powertrain_family": "bev",
+      "trim_rationale": "ADAC Autotest: Peugeot e-208 156 GT (at6392) provides exact/near-exact configuration data; AT price documented via peugeot-208-at-electromotor-156-gt-exclusive; price tier per evidence artifact.",
+      "missing_inputs_and_closing_ruling": {},
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.powertrain.value",
+          "source_value": "bev",
+          "excerpt": "BEV; enum resolved in the evidence artifact"
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "excerpt": "KFG M1; convention per pilot_set_v2 and eea-2887803"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-06"
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.max_permissible_mass_kg.value",
+          "source_value": 1910,
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source â€” derived tier"
+        },
+        "dimensions.own_weight_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 1530,
+          "caveat": "ADAC Leergewicht for the tested configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input — amounts are scenario values.",
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked"
+        },
+        "performance.electric_motor_continuous_power_w": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.performance.electric_motor_continuous_power_w.value",
+          "source_value": 62000,
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6392) for the 115 kW (156 PS) configuration â€” the T2 atlas gap filled from the registration-document lane"
+        },
+        "energy.consumption_wh_km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
+          "source_value": 161,
+          "excerpt": "ADAC Motorvarianten 'lt. Hersteller (WLTP)' 16,1 kWh/100 km assigned to the 156 PS column (column-order reading; atlas WLTP empty â€” divergence risk documented)"
+        },
+        "energy.consumption_wh_km.real_world": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 160,
+          "caveat": "ADAC Ecotest 16,0 kWh/100 km incl. charging losses (Reichweite 362 km); single test vehicle"
+        },
+        "offer.purchase_price_excl_vat_eur": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.purchase_price_excl_vat_eur.value",
+          "source_value": 32600.0,
+          "caveat": "AT price via peugeot-208-at-electromotor-156-gt-exclusive; AT UPE brutto inkl. 20% MwSt und NoVA; zugehoeriger Nettopreis 32.600 EUR documented; netto x 1,2 = brutto arithmetisch geprueft (NoVA 0%)"
+        },
+        "emissions.co2_wltp_gpkm": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km; convention per eea-2887803"
+        }
+      }
+    }
+  ]
+}
