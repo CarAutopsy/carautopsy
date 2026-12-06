@@ -600,6 +600,8 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                     }
                 if finance_payload.get("vehicle_id") is None:
                     finance_payload["vehicle_id"] = tco_result.get("variant_id")
+                if finance_payload.get("variant_id") is None:
+                    finance_payload["variant_id"] = tco_result.get("variant_id")
                 fresult = _finance(finance_payload)
                 vehicle = fresult["vehicle"]
                 vehicle["mode"] = mode
