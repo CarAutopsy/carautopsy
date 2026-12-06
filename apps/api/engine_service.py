@@ -8,9 +8,11 @@ CARAUTOPSY_ENGINE_URL.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
+import threading
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -42,12 +44,51 @@ MAX_YEARS = 50
 MIN_YEARS = 1
 MIN_ANNUAL_KM = 1
 
-VARIANTS: list[dict[str, Any]] = []
-for path in sorted(VARIANT_DIR.glob("*.json")):
-    try:
-        VARIANTS.append(json.loads(path.read_text(encoding="utf-8")))
-    except (OSError, json.JSONDecodeError):
-        continue
+_CATALOG_LOCK = threading.Lock()
+
+
+def _load_catalogue() -> tuple[list[dict[str, Any]], str, list[str]]:
+    records: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    errors: list[str] = []
+    for path in sorted(VARIANT_DIR.glob("*.json")):
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{path.name}: {exc}")
+            continue
+        if not isinstance(record, dict) or not isinstance(record.get("variant_id"), str):
+            errors.append(f"{path.name}: missing or invalid variant_id")
+            continue
+        variant_id = record["variant_id"]
+        if variant_id in seen:
+            errors.append(f"duplicate variant_id: {variant_id}")
+            continue
+        seen.add(variant_id)
+        records.append(record)
+    revision = hashlib.sha256(
+        json.dumps(sorted(item["variant_id"] for item in records), sort_keys=True).encode("utf-8")
+    ).hexdigest()[:16]
+    return records, revision, errors
+
+
+_accepted_variants, _accepted_revision, _load_errors = _load_catalogue()
+VARIANTS: list[dict[str, Any]] = list(_accepted_variants)
+CATALOG_REVISION: str = _accepted_revision
+
+
+def reload_catalogue() -> dict[str, Any]:
+    global VARIANTS, CATALOG_REVISION, _accepted_variants, _accepted_revision, _load_errors
+    with _CATALOG_LOCK:
+        records, revision, errors = _load_catalogue()
+        if errors:
+            return {"status": "rejected", "errors": errors, "revision": CATALOG_REVISION, "count": len(VARIANTS)}
+        _accepted_variants = records
+        _accepted_revision = revision
+        VARIANTS = list(records)
+        CATALOG_REVISION = revision
+        _load_errors = []
+        return {"status": "accepted", "revision": revision, "count": len(records)}
 
 # Resolve the latest FIRST100 ledger through its own supersession metadata.
 RESEARCH_COVERAGE: dict[str, Any] = {}
@@ -202,6 +243,8 @@ def _coverage() -> dict[str, Any]:
             for a in rejected
         ],
         "engine_version": ENGINE_VERSION,
+        "engine_commit": ENGINE_COMMIT,
+        "catalog_revision": CATALOG_REVISION,
         "country_pack": publication_metadata(taxes, COUNTRY_DEFAULT)["country_pack"],
         "country_pack_status": taxes.get("status"),
         "research_coverage": {
@@ -588,7 +631,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if parsed.path == "/health":
                 taxes, _, _ = country_config(COUNTRY_DEFAULT)
-                _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "engine_commit": ENGINE_COMMIT, "country_pack_status": taxes.get("status")})
+                _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "engine_commit": ENGINE_COMMIT, "catalog_revision": CATALOG_REVISION, "country_pack_status": taxes.get("status")})
             elif parsed.path == "/coverage":
                 _json(self, 200, _coverage())
             elif parsed.path == "/vehicles":
@@ -625,6 +668,8 @@ class Handler(BaseHTTPRequestHandler):
                 _json(self, 200, _report(payload))
             elif parsed.path == "/finance":
                 _json(self, 200, _finance(payload))
+            elif parsed.path == "/reload":
+                _json(self, 200, reload_catalogue())
             else:
                 _json(self, 404, {"error": "not found"})
         except ValueError as exc:
