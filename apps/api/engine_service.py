@@ -91,6 +91,9 @@ SYNTHETIC_VEHICLE: dict[str, Any] = {
     "provenance": {"confidence": "medium"},
     "field_provenance": {
         "variant_id": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
+        "identity.make": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
+        "identity.model": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
+        "identity.variant_name": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
         "identity.powertrain": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
         "identity.vehicle_class": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
         "registration.first_registration_date": {"status": "verified", "source_url": "https://fixture.example/tco/1", "source_date": "2026-11-22", "confidence": "medium", "market": "AT"},
@@ -301,7 +304,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
     gates = {
         "field_provenance_gate": "ABSENT",
         "country_pack_status": TAXES.get("status"),
-        "engine_readiness": "RUN",
+        "engine_readiness": "NOT_RUN",
     }
     report = {
         "generated_at": payload.get("generated_at") or "2026-12-06T00:00:00Z",
@@ -321,7 +324,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
         "limitations": [],
         "missing_inputs": [],
         "evidence": [],
-        "labels": ["ILLUSTRATIVE", "NOT_FOR_PUBLICATION"],
+        "labels": [report_validate.ILLUSTRATIVE_LABEL, "SYNTHETIC", "NOT_FOR_PUBLICATION"],
     }
     mode, reasons = report_modes.classify(report, ROOT)
     report["mode"] = mode
@@ -333,7 +336,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
             mode=mode,
             horizon_km=horizon_km,
         )
-        vehicle["series"] = None
+        vehicle["series"] = {}
         report["vehicles"] = [vehicle]
         if len(report["vehicles"]) > 1:
             pass
