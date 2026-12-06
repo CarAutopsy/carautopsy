@@ -36,6 +36,11 @@ VARIANT_DIR = ROOT / "catalog" / "variants"
 ALLOWED_ORIGINS = {"http://localhost:3000", "http://127.0.0.1:3000"}
 MAX_REQUEST_BYTES = 1_000_000
 COUNTRY_DEFAULT = "AT"
+SUPPORTED_COUNTRIES = {"AT", "DE"}
+MAX_ANNUAL_KM = 1_000_000
+MAX_YEARS = 50
+MIN_YEARS = 1
+MIN_ANNUAL_KM = 1
 
 VARIANTS: list[dict[str, Any]] = []
 for path in sorted(VARIANT_DIR.glob("*.json")):
@@ -44,17 +49,27 @@ for path in sorted(VARIANT_DIR.glob("*.json")):
     except (OSError, json.JSONDecodeError):
         continue
 
+# Resolve the latest FIRST100 ledger through its own supersession metadata.
 RESEARCH_COVERAGE: dict[str, Any] = {}
-for candidate in (
-    ROOT / "data/research/first100/first100_family_ledger_20261205_v3.json",
-    ROOT / "data/research/first100/first100_family_ledger_20261205.json",
-):
-    if candidate.is_file():
-        try:
-            RESEARCH_COVERAGE = json.loads(candidate.read_text(encoding="utf-8")).get("counts", {})
-        except (OSError, json.JSONDecodeError):
-            RESEARCH_COVERAGE = {}
+RESEARCH_LEDGER_PATH: Path | None = None
+ledger_files = list((ROOT / "data/research/first100").glob("first100_family_ledger_*.json"))
+ledgers: list[tuple[Path, dict[str, Any]]] = []
+for candidate in ledger_files:
+    try:
+        ledgers.append((candidate, json.loads(candidate.read_text(encoding="utf-8"))))
+    except (OSError, json.JSONDecodeError):
+        continue
+superseded_ids = {str(item[1].get("supersedes", {}).get("ledger_id")) for item in ledgers if isinstance(item[1].get("supersedes"), dict)}
+latest = None
+for path, data in ledgers:
+    if str(data.get("ledger_id")) not in superseded_ids:
+        latest = (path, data)
         break
+if latest is None and ledgers:
+    latest = ledgers[-1]
+if latest is not None:
+    RESEARCH_LEDGER_PATH = latest[0]
+    RESEARCH_COVERAGE = latest[1].get("counts", {}) if isinstance(latest[1], dict) else {}
 
 ENGINE_COMMIT = subprocess.check_output(
     ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
@@ -66,6 +81,8 @@ _COUNTRY_CACHE: dict[str, tuple[Any, Any, Any]] = {}
 
 def country_config(country: str | None) -> tuple[Any, Any, Any]:
     code = (country or COUNTRY_DEFAULT).upper()
+    if code not in SUPPORTED_COUNTRIES:
+        raise ValueError(f"unsupported country code: {code}")
     if code not in _COUNTRY_CACHE:
         _COUNTRY_CACHE[code] = load_country_config(ROOT, code)
     return _COUNTRY_CACHE[code]
@@ -170,7 +187,6 @@ def _coverage() -> dict[str, Any]:
     taxes, _, _ = country_config(COUNTRY_DEFAULT)
     return {
         "catalog_variant_count": len(VARIANTS),
-        "ledger_count": len(VARIANTS),
         "accepted_count": len(accepted),
         "rejected_count": len(rejected),
         "accepted_ids": [a["variant_id"] for a in accepted],
@@ -199,17 +215,61 @@ def _coverage() -> dict[str, Any]:
     }
 
 
+def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
+    annual_km = payload.get("annual_km")
+    if annual_km is not None:
+        if isinstance(annual_km, float) and not annual_km.is_integer():
+            raise ValueError("annual_km must be a whole number")
+        if isinstance(annual_km, str):
+            try:
+                parsed = float(annual_km)
+            except ValueError as exc:
+                raise ValueError("annual_km must be a whole number") from exc
+            if not parsed.is_integer():
+                raise ValueError("annual_km must be a whole number")
+        try:
+            value = int(annual_km)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("annual_km must be a whole number") from exc
+        if value < MIN_ANNUAL_KM or value > MAX_ANNUAL_KM:
+            raise ValueError(f"annual_km must be between {MIN_ANNUAL_KM} and {MAX_ANNUAL_KM}")
+    years = payload.get("years")
+    if years is not None:
+        if isinstance(years, float) and not years.is_integer():
+            raise ValueError("years must be a whole number")
+        if isinstance(years, str):
+            try:
+                parsed = float(years)
+            except ValueError as exc:
+                raise ValueError("years must be a whole number") from exc
+            if not parsed.is_integer():
+                raise ValueError("years must be a whole number")
+        try:
+            value = int(years)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("years must be a whole number") from exc
+        if value < MIN_YEARS or value > MAX_YEARS:
+            raise ValueError(f"years must be between {MIN_YEARS} and {MAX_YEARS}")
+    ownership_start = payload.get("ownership_start")
+    if ownership_start is not None and ownership_start != "":
+        try:
+            from datetime import date
+
+            date.fromisoformat(str(ownership_start)[:10])
+        except ValueError as exc:
+            raise ValueError("ownership_start must be an ISO date") from exc
+
+
 def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
+    _validate_scenario_bounds(payload)
     country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
     taxes, defaults0, inspections = country_config(country)
     variant_id = payload.get("variant_id")
-    record = _variant_by_id(variant_id) if variant_id else None
-    if variant_id is not None and record is None:
-        raise ValueError(f"unknown variant_id: {variant_id}")
+    if not isinstance(variant_id, str) or not variant_id.strip():
+        raise ValueError("variant_id is required")
+    record = _variant_by_id(variant_id)
     if record is None:
-        record = payload.get("vehicle")
-        if not isinstance(record, dict):
-            raise ValueError("either variant_id or vehicle is required")
+        raise ValueError(f"unknown variant_id: {variant_id}")
     adapted = _adapted(record)
     if not adapted["accepted"]:
         raise ValueError("vehicle is not calculation-ready: " + ", ".join(adapted["missing_mandatory_inputs"]))
@@ -250,7 +310,15 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
     kind = str(payload.get("type") or "cash").lower()
     horizon = int(payload.get("horizon_months") or 48)
     discount = int(payload.get("discount_rate_bp") or 0)
-    identity = payload.get("identity") or {"make": "Synthetic", "model": "Scenario", "variant_name": None, "variant_id": None}
+    if "tco_horizon_months" in payload and int(payload["tco_horizon_months"]) != horizon:
+        raise ValueError("finance horizon conflicts with the TCO scenario")
+    if payload.get("tco_vehicle_id") is not None and payload.get("vehicle_id") is not None:
+        if str(payload["tco_vehicle_id"]) != str(payload.get("vehicle_id")):
+            raise ValueError("finance vehicle identity conflicts with the TCO scenario")
+    if payload.get("tco_operating_cents") is not None and payload.get("operating_cents") is not None:
+        if int(payload["tco_operating_cents"]) != int(payload.get("operating_cents")):
+            raise ValueError("finance operating costs conflict with the TCO scenario")
+    identity = payload.get("identity") or {"make": "Scenario", "model": "Scenario", "variant_name": None, "variant_id": None}
     if kind == "cash":
         result = cash_purchase(
             cash_price_cents=int(payload["cash_price_cents"]),
@@ -258,7 +326,7 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             horizon_months=horizon,
             fees_cents=int(payload.get("fees_cents") or 0),
             discount_rate_bp=discount,
-            operating_cents=int(payload.get("operating_cents") or 0),
+            operating_cents=int(payload.get("operating_cents") if payload.get("operating_cents") is not None else 0),
         )
     elif kind == "loan":
         result = loan(
@@ -270,7 +338,7 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             upfront_fees_cents=int(payload.get("upfront_fees_cents") or 0),
             horizon_months=horizon,
             discount_rate_bp=discount,
-            operating_cents=int(payload.get("operating_cents") or 0),
+            operating_cents=int(payload.get("operating_cents") if payload.get("operating_cents") is not None else 0),
         )
     elif kind == "lease":
         result = lease(
@@ -285,7 +353,7 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             wear_charge_cents=int(payload.get("wear_charge_cents") or 0),
             horizon_months=horizon,
             discount_rate_bp=discount,
-            operating_cents=int(payload.get("operating_cents") or 0),
+            operating_cents=int(payload.get("operating_cents") if payload.get("operating_cents") is not None else 0),
         )
     else:
         raise ValueError(f"unknown finance type: {kind}")
@@ -294,16 +362,15 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def _report(payload: dict[str, Any]) -> dict[str, Any]:
+    _validate_scenario_bounds(payload)
     country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
     taxes, defaults0, inspections = country_config(country)
     variant_id = payload.get("variant_id")
-    record = _variant_by_id(variant_id) if variant_id else None
-    if variant_id is not None and record is None:
-        raise ValueError(f"unknown variant_id: {variant_id}")
+    if not isinstance(variant_id, str) or not variant_id.strip():
+        raise ValueError("variant_id is required")
+    record = _variant_by_id(variant_id)
     if record is None:
-        record = payload.get("vehicle")
-        if not isinstance(record, dict):
-            raise ValueError("either variant_id or vehicle is required")
+        raise ValueError(f"unknown variant_id: {variant_id}")
     adapted = _adapted(record)
     if not adapted["accepted"]:
         raise ValueError("vehicle is not calculation-ready: " + ", ".join(adapted["missing_mandatory_inputs"]))
@@ -397,7 +464,31 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
     finance = payload.get("finance")
     if mode != report_validate.BLOCKED:
         if isinstance(finance, dict) and finance.get("type"):
-            fresult = _finance(finance)
+            finance_payload = dict(finance)
+            if "horizon_months" not in finance_payload:
+                finance_payload["horizon_months"] = years * 12
+            if "operating_cents" not in finance_payload:
+                operating = (
+                    float(tco_result.get("energy_5y_eur") or 0)
+                    + float(tco_result.get("maintenance_5y_eur") or 0)
+                    + float(tco_result.get("insurance_5y_eur") or 0)
+                    + float(tco_result.get("tyres_5y_eur") or 0)
+                    + float(tco_result.get("inspection_5y_eur") or 0)
+                )
+                finance_payload["operating_cents"] = int(round(operating * 100))
+            finance_payload["tco_horizon_months"] = years * 12
+            finance_payload["tco_operating_cents"] = finance_payload["operating_cents"]
+            finance_payload["tco_vehicle_id"] = tco_result.get("variant_id")
+            if "identity" not in finance_payload:
+                finance_payload["identity"] = {
+                    "make": tco_result.get("make"),
+                    "model": tco_result.get("model"),
+                    "variant_name": tco_result.get("variant_name"),
+                    "variant_id": tco_result.get("variant_id"),
+                }
+            if finance_payload.get("vehicle_id") is None:
+                finance_payload["vehicle_id"] = tco_result.get("variant_id")
+            fresult = _finance(finance_payload)
             vehicle = fresult["vehicle"]
             vehicle["mode"] = mode
             report["vehicles"] = [vehicle]
@@ -409,12 +500,14 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                 horizon_km=horizon_km,
             )
             total_cents = None
-            try:
-                total_cents = int(round(float(tco_result.get("total_5y_eur") or 0) * 100))
-            except (TypeError, ValueError):
-                total_cents = None
+            if tco_result.get("total_5y_eur") is not None:
+                try:
+                    total_cents = int(round(float(tco_result["total_5y_eur"]) * 100))
+                except (TypeError, ValueError):
+                    total_cents = None
             # series is OPTIONAL (PRESSROOM-E): omit it instead of writing null,
             # which failed schemas/report-result.schema.json (series must be an object)
+            # — ROADWORTHY fix, integrated with convergence-iii null-check (merge resolution)
             vehicle.pop("series", None)
             vehicle["totals"] = {"cash_flow_cents": None, "economic_cost_cents": total_cents}
             report["vehicles"] = [vehicle]
@@ -443,7 +536,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if parsed.path == "/health":
                 taxes, _, _ = country_config(COUNTRY_DEFAULT)
-                _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "country_pack_status": taxes.get("status")})
+                _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "engine_commit": ENGINE_COMMIT, "country_pack_status": taxes.get("status")})
             elif parsed.path == "/coverage":
                 _json(self, 200, _coverage())
             elif parsed.path == "/vehicles":
