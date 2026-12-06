@@ -20,7 +20,7 @@
   "performance": {
     "electric_motor_continuous_power_w": 94000,
     "electric_motor_peak_power_w": 230000,
-    "drive": "fwd"
+    "drive": "awd"
   },
   "energy": {
     "battery_usable_wh": 64700,
@@ -142,7 +142,7 @@
       "source_date": "2026-12-04",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source — derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) — exact configuration match"
+      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) Ã¢â‚¬â€ exact configuration match"
     },
     "dimensions.own_weight_kg": {
       "status": "approximate",
@@ -153,6 +153,13 @@
       "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
     },
     "performance.electric_motor_continuous_power_w": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
       "source_date": "2026-12-06",

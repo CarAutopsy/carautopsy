@@ -20,7 +20,7 @@
   "performance": {
     "electric_motor_continuous_power_w": 70000,
     "electric_motor_peak_power_w": 150000,
-    "drive": "fwd"
+    "drive": "rwd"
   },
   "energy": {
     "battery_usable_wh": 59000,
@@ -48,8 +48,8 @@
       "purchase_price_excl_vat_eur": 40563.33,
       "list_price_minor": 4867600,
       "price_date": "2026-12-04",
-      "vat_basis": "audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed — derived/approximate tier",
-      "source_url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)",
+      "vat_basis": "audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed Ã¢â‚¬â€ derived/approximate tier",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
       "license": "OEM web price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
       "uncertainty": "derived_or_approximate"
     }
@@ -57,10 +57,10 @@
   "price_tier": "approximate",
   "price": {
     "price_tier": "approximate",
-    "source_url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)",
+    "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
     "source_date": "2026-12-04",
     "market": "AT",
-    "vat_basis": "audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed — derived/approximate tier"
+    "vat_basis": "audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed Ã¢â‚¬â€ derived/approximate tier"
   },
   "warranty": {
     "vehicle_years": null,
@@ -95,28 +95,28 @@
     },
     "identity.make": {
       "status": "verified",
-      "source_url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
       "source_date": "2026-12-04",
       "confidence": "official",
       "market": "AT"
     },
     "identity.model": {
       "status": "verified",
-      "source_url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
       "source_date": "2026-12-04",
       "confidence": "official",
       "market": "AT"
     },
     "identity.variant_name": {
       "status": "verified",
-      "source_url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
       "source_date": "2026-12-04",
       "confidence": "official",
       "market": "AT"
     },
     "identity.powertrain": {
       "status": "verified",
-      "source_url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
       "source_date": "2026-12-04",
       "confidence": "official",
       "market": "AT",
@@ -138,11 +138,11 @@
     },
     "dimensions.max_permissible_mass_kg": {
       "status": "approximate",
-      "source_url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
       "source_date": "2026-12-04",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Advanced 2.035+505 = 2.540 kg); atlas GVW empty; single source — derived tier"
+      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Advanced 2.035+505 = 2.540 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier"
     },
     "dimensions.own_weight_kg": {
       "status": "approximate",
@@ -153,6 +153,13 @@
       "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
     },
     "performance.electric_motor_continuous_power_w": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
       "source_date": "2026-12-06",
@@ -176,21 +183,21 @@
     },
     "energy.consumption_wh_km.wltp_combined": {
       "status": "verified",
-      "source_url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
       "source_date": "2026-12-04",
       "confidence": "official",
       "market": "AT"
     },
     "offers.0.purchase_price_excl_vat_eur": {
       "status": "approximate",
-      "source_url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
       "source_date": "2026-12-04",
       "confidence": "medium",
       "market": "AT"
     },
     "offers.0.list_price_minor": {
       "status": "verified",
-      "source_url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
       "source_date": "2026-12-04",
       "confidence": "official",
       "market": "AT"
@@ -209,7 +216,7 @@
       {
         "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
         "name": "manufacturer Austria (via committed atlas batch record) — AT price document for q4-etron-at-bev-204",
-        "url": "atlas://b013/q4-etron-at-bev-204#pricing (audi.at Web-Preisliste)",
+        "url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
         "retrieved": "2026-12-04",
         "licence": "OEM web price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
         "role": "primary_official",

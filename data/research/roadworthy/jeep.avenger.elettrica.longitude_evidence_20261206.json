@@ -58,9 +58,15 @@
     },
     "performance.electric_motor_continuous_power_w": {
       "value": 62000,
-      "source": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6362) for the 115 kW (156 PS)/54 kWh configuration — the T2 atlas gap filled from the registration-document lane",
+      "source": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6362) for the 115 kW (156 PS)/54 kWh configuration Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane",
       "evidence_status": "verified",
       "note": "peak separate per retraction #153 rule"
+    },
+    "performance.drive": {
+      "value": "fwd",
+      "source": "ADAC at6362 'Frontantrieb'",
+      "evidence_status": "verified",
+      "note": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
     },
     "performance.electric_motor_peak_power_w": {
       "value": 115000,
@@ -100,13 +106,13 @@
       "value": 51000,
       "source": "ADAC Batteriegröße nutzbar",
       "evidence_status": "verified",
-      "limitation": "ADAC 'Batteriegröße gesamt/nutzbar 54 kWh/51 kWh'; atlas battery empty — no conflict"
+      "limitation": "ADAC 'BatteriegrÃƒÂ¶ÃƒÅ¸e gesamt/nutzbar 54 kWh/51 kWh'; atlas battery empty Ã¢â‚¬â€ no conflict"
     },
     "energy.battery_gross_wh": {
       "value": 54000,
       "source": "ADAC Batteriegröße gesamt",
       "evidence_status": "verified",
-      "limitation": "ADAC 'Batteriegröße gesamt/nutzbar 54 kWh/51 kWh'; atlas battery empty — no conflict"
+      "limitation": "ADAC 'BatteriegrÃƒÂ¶ÃƒÅ¸e gesamt/nutzbar 54 kWh/51 kWh'; atlas battery empty Ã¢â‚¬â€ no conflict"
     },
     "warranty": {
       "vehicle_years": null,
@@ -114,7 +120,7 @@
       "battery_years": 8,
       "battery_km": 160000,
       "battery_soh_threshold_pct": null,
-      "source": "ADAC 'Garantie/garantierte Kapazität 8 Jahre, 160.000 km' — battery warranty without printed SoH threshold (Jeep publishes none in the ADAC table); vehicle warranty undocumented -> null",
+      "source": "ADAC 'Garantie/garantierte KapazitÃƒÂ¤t 8 Jahre, 160.000 km' Ã¢â‚¬â€ battery warranty without printed SoH threshold (Jeep publishes none in the ADAC table); vehicle warranty undocumented -> null",
       "evidence_status": "verified",
       "limitation": "battery warranty only where vehicle terms undocumented"
     }

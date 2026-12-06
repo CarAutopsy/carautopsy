@@ -2,7 +2,11 @@
   "schema_version": 1,
   "trial_id": "ROADWORTHY_SCENIC_ICONIC_LR_20261206",
   "trial_date": "2026-12-06",
-  "labels": ["TRIAL", "RESEARCH_UNVERIFIED", "NOT_FOR_PUBLICATION"],
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
   "operation": "OPERATION ROADWORTHY II — vehicle 2 (Renault Scenic E-Tech 220 Long Range Iconic, Austria)",
   "scenario": {
     "first_registration_date": "2026-12-06",
@@ -21,7 +25,7 @@
     },
     "rw_scenic_evidence": {
       "file": "data/research/roadworthy/renault_scenic_e_tech_at_evidence_20261206.json",
-      "blob_sha256": "75fa39405c427ff3e635dd723f72327605cff02c51cbbca1b37a4d902f7ce50c"
+      "blob_sha256": "7796420dcf3e0f78e9cfd9c7fa45e7492d245bde8b0a58c1d0cc884b339874cd"
     }
   },
   "cars": [
@@ -40,7 +44,12 @@
           "source": "b003",
           "json_path": "[19].powertrain.fuel",
           "source_value": "Elektrisch (BEV)",
-          "transform": { "op": "enum", "map": { "Elektrisch (BEV)": "bev" } }
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Elektrisch (BEV)": "bev"
+            }
+          }
         },
         "identity.vehicle_class": {
           "status": "RESEARCH_UNVERIFIED",
@@ -73,7 +82,10 @@
           "source": "b003",
           "json_path": "[19].powertrain.electric_motor.continuous_power_30min_kW",
           "source_value": 55,
-          "transform": { "op": "scale", "factor": 1000 },
+          "transform": {
+            "op": "scale",
+            "factor": 1000
+          },
           "excerpt": "Dauerleistung 55 kW (AT price list) = ADAC 'Dauerleistung laut Fahrzeugschein 55 kW'; peak 160 kW separate (retraction #153 honored)"
         },
         "energy.consumption_wh_km.wltp_combined": {
@@ -81,7 +93,10 @@
           "source": "b003",
           "json_path": "[19].wltp.consumption_combined_kwh_100km",
           "source_value": 17.6,
-          "transform": { "op": "scale", "factor": 10 },
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          },
           "excerpt": "17,6 kWh/100 km combined (AT price list; ADAC Hersteller value matches)"
         },
         "energy.consumption_wh_km.real_world": {

@@ -142,7 +142,7 @@
       "source_date": "2026-10-16",
       "confidence": "official",
       "market": "AT",
-      "limitation": "EXACT cross-check: ADAC test car 1.537+443 = 1.980 kg = AT-doc GVW 1.980 kg (same powertrain configuration; ADAC test trim is the German-market Iconic â€” equipment equivalent)"
+      "limitation": "EXACT cross-check: ADAC test car 1.537+443 = 1.980 kg = AT-doc GVW 1.980 kg (same powertrain configuration; ADAC test trim is the German-market Iconic ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â equipment equivalent)"
     },
     "dimensions.own_weight_kg": {
       "status": "approximate",
@@ -153,6 +153,13 @@
       "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
     },
     "performance.electric_motor_continuous_power_w": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
       "source_date": "2026-12-06",

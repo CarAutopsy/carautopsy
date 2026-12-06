@@ -25,7 +25,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/renault.megane.etech.220-long-range-techno_evidence_20261206.json",
-      "blob_sha256": "fba0eed0bc6a281d8bdcfab917d4520139b11f74273ee9afa0e543b971fa7a28"
+      "blob_sha256": "1900378017513ddfa9f972b270dc1b829bbbcdfc86f6bc66409be1e2e6384819"
     }
   },
   "cars": [
@@ -77,7 +77,7 @@
           "source": "rw_evidence",
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 55000,
-          "excerpt": "AT price list Dauerleistung 55 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 55 kW' (at6222) â€” double-sourced"
+          "excerpt": "AT price list Dauerleistung 55 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 55 kW' (at6222) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â double-sourced"
         },
         "energy.consumption_wh_km.wltp_combined": {
           "status": "RESEARCH_UNVERIFIED",

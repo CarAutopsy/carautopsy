@@ -20,7 +20,7 @@
   "performance": {
     "electric_motor_continuous_power_w": 70000,
     "electric_motor_peak_power_w": 170000,
-    "drive": "fwd"
+    "drive": "rwd"
   },
   "energy": {
     "battery_usable_wh": 79000,
@@ -146,19 +146,26 @@
     },
     "dimensions.own_weight_kg": {
       "status": "approximate",
-      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6679-vw-id3-neo-79-kwh-style/vw-id3-neo-79-kwh-style.pdf",
-      "source_date": "2026-12-06",
+      "source_url": "https://www.volkswagen.at/id3/id3/preisliste",
+      "source_date": "2026-12-04",
       "confidence": "medium",
       "market": "AT",
       "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
     },
     "performance.electric_motor_continuous_power_w": {
       "status": "verified",
-      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6679-vw-id3-neo-79-kwh-style/vw-id3-neo-79-kwh-style.pdf",
-      "source_date": "2026-12-06",
+      "source_url": "https://www.volkswagen.at/id3/id3/preisliste",
+      "source_date": "2026-12-04",
       "confidence": "official",
       "market": "AT",
       "limitation": "VW publishes no 30-min rating in the AT price-list rows; value is per registration document via ADAC for the exact configuration"
+    },
+    "performance.drive": {
+      "status": "verified",
+      "source_url": "https://www.volkswagen.at/id3/id3/preisliste",
+      "source_date": "2026-12-04",
+      "confidence": "official",
+      "market": "AT"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
@@ -169,8 +176,8 @@
     },
     "energy.consumption_wh_km.real_world": {
       "status": "approximate",
-      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6679-vw-id3-neo-79-kwh-style/vw-id3-neo-79-kwh-style.pdf",
-      "source_date": "2026-12-06",
+      "source_url": "https://www.volkswagen.at/id3/id3/preisliste",
+      "source_date": "2026-12-04",
       "confidence": "medium",
       "market": "AT",
       "limitation": "single ADAC Ecotest vehicle; includes charging losses"

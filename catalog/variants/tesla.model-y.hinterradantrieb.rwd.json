@@ -13,14 +13,14 @@
     "variant_slug": "hinterradantrieb-rwd",
     "trim": "Hinterradantrieb",
     "model_year_from": 2025,
-    "body_style": "SUV",
+    "body_style": "suv",
     "powertrain": "bev",
     "vehicle_class": "M1"
   },
   "performance": {
     "electric_motor_continuous_power_w": 114000,
     "electric_motor_peak_power_w": 220000,
-    "drive": "fwd"
+    "drive": "rwd"
   },
   "energy": {
     "battery_usable_wh": 60000,
@@ -146,19 +146,26 @@
     },
     "dimensions.own_weight_kg": {
       "status": "approximate",
-      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf",
-      "source_date": "2026-12-06",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
       "confidence": "medium",
       "market": "AT",
       "limitation": "CONFLICT_PRESERVED: ADAC-AT6613 German test car 1.981 kg (equipment/wheels differ); OeAMTC AT-market base value primary. KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
     },
     "performance.electric_motor_continuous_power_w": {
       "status": "verified",
-      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf",
-      "source_date": "2026-12-06",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
       "confidence": "official",
       "market": "AT",
       "limitation": "Tesla publishes no 30-min rating; value is per registration document via two independent club sources for the RWD configuration"
+    },
+    "performance.drive": {
+      "status": "verified",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
+      "confidence": "official",
+      "market": "AT"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
@@ -169,8 +176,8 @@
     },
     "energy.consumption_wh_km.real_world": {
       "status": "approximate",
-      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf",
-      "source_date": "2026-12-06",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
       "confidence": "medium",
       "market": "AT",
       "limitation": "single ADAC Ecotest vehicle; OeAMTC independently measured 20,7 kWh/100 km under winter conditions (5 Grad, Test-Reichweite 302 km) — cold-weather deviation documented; standardized ADAC Ecotest value used for cross-vehicle comparability"

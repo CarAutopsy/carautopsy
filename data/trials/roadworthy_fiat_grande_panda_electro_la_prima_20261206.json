@@ -25,7 +25,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/fiat.grande-panda.electro.la-prima_evidence_20261206.json",
-      "blob_sha256": "392b43b9a876449c9f3301c588f520fd11e60d98b08a48ad0df48a6958125e60"
+      "blob_sha256": "567cbaf443901d7cacf1e642f716e66a47829edbc878a9b56e2d6aeb353b9d13"
     }
   },
   "cars": [
@@ -62,7 +62,7 @@
           "source": "rw_evidence",
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 1985,
-          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â derived tier"
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â derived tier"
         },
         "dimensions.own_weight_kg": {
           "status": "RESEARCH_UNVERIFIED",
@@ -77,7 +77,7 @@
           "source": "rw_evidence",
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 53000,
-          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (at6526) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â the T2 atlas gap filled from the registration-document lane"
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (at6526) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â the T2 atlas gap filled from the registration-document lane"
         },
         "energy.consumption_wh_km.wltp_combined": {
           "status": "RESEARCH_UNVERIFIED",

@@ -7,8 +7,8 @@
     "NOT_FOR_PUBLICATION"
   ],
   "spec_file": "data/trials/roadworthy_ev3_air_std_20261206.json",
-  "spec_blob_sha256": "6b88c1de31f584a5ab6314e2a8e395ccbed607e0cce1a89e919484cb875517dd",
-  "harness_git_sha": "d80bd544a9d556a082bef7efee8fdd9566d6dfd1",
+  "spec_blob_sha256": "3a0022099af0f91522a24207f5dfc017107c664f4c1d96576f57adf0087d2b57",
+  "harness_git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
   "scenario": {
     "first_registration_date": "2026-12-06",
     "first_registration_date_status": "SCENARIO",
@@ -22,7 +22,7 @@
   "sources": {
     "rw_ev3_evidence": {
       "file": "data/research/roadworthy/kia_ev3_at_evidence_20261206.json",
-      "blob_sha256": "b9f5124c97e171f1a5404d097c4efa9d072fa21175a171cd8786becf38ba90f5"
+      "blob_sha256": "4d8c3492510311b52848e82272d902ace62cb8dbd82e9a38a6a6846fe57334db"
     }
   },
   "engines": {
@@ -33,7 +33,7 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "d80bd544a9d556a082bef7efee8fdd9566d6dfd1",
+      "git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
       "git_dirty": true,
       "cars": {
         "ev3-at-air-standard-range-bev": {

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "evidence_id": "ROADWORTHY-EV3-AT-001",
-  "operation": "ROADWORTHY-II work package EV3 (Kia EV3 Standard Range Air, Austria)",
+  "operation": "ROADWORTHY-II work package EV3 (Kia EV3 Standard Range Air, Austria) + ROADWORTHY III checkpoint audit: drivetrain evidence fielded",
   "collected_utc": "2026-12-06T22:15:00Z",
   "collector": "Cline (agent); Kia AT price-list + ADAC PDF extraction via pdfplumber on architekt-vm-01",
   "subject": "Kia EV3 Standard Range Air, 58,3 kWh, FWD 150 kW, Austria (EV3MY27/2701)",
@@ -116,6 +116,12 @@
       "battery_soh_threshold_pct": 70,
       "source": "AT-KIA-EV3-PL '7 Jahre/150.000 km Werksgarantie'; ADAC '7 Jahre, 150.000km/70%'",
       "evidence_status": "verified"
+    },
+    "performance.drive": {
+      "value": "fwd",
+      "source": "ADAC at6480 'Frontantrieb' (committed capture roadworthy_adac_at6480_kia_ev3_extract.txt)",
+      "evidence_status": "verified",
+      "note": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
     }
   },
   "open_items": [
@@ -125,4 +131,3 @@
     "MY27 first-registration convention (2027-01-01) vs scenario date — scenario governs"
   ]
 }
-

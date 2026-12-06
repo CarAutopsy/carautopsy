@@ -25,7 +25,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/bmw.ix1.xdrive30_evidence_20261206.json",
-      "blob_sha256": "51e846f1321705e027e5abf15f7af1674d0e517733e1ed73eee7e3d4bcd276d4"
+      "blob_sha256": "bf710bd1180a08002de201d22de019afb719214c92288709f8a20e1f405d9fd3"
     }
   },
   "cars": [
@@ -62,7 +62,7 @@
           "source": "rw_evidence",
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 2580,
-          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source — derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) — exact configuration match"
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) Ã¢â‚¬â€ exact configuration match"
         },
         "dimensions.own_weight_kg": {
           "status": "RESEARCH_UNVERIFIED",
@@ -77,14 +77,14 @@
           "source": "rw_evidence",
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 94000,
-          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 94 kW' (at6312) for the xDrive30 — the T2 atlas gap filled from the registration-document lane"
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 94 kW' (at6312) for the xDrive30 Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane"
         },
         "energy.consumption_wh_km.wltp_combined": {
           "status": "RESEARCH_UNVERIFIED",
           "source": "rw_evidence",
           "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
           "source_value": 171,
-          "excerpt": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 17,1 kWh' for the tested xDrive30; atlas wltp 15,6 deviates — CONFLICT_PRESERVED (atlas value likely a different-spec extraction; ADAC main sheet is the tested configuration)"
+          "excerpt": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 17,1 kWh' for the tested xDrive30; atlas wltp 15,6 deviates Ã¢â‚¬â€ CONFLICT_PRESERVED (atlas value likely a different-spec extraction; ADAC main sheet is the tested configuration)"
         },
         "energy.consumption_wh_km.real_world": {
           "status": "RESEARCH_UNVERIFIED",

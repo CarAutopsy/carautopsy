@@ -2,7 +2,11 @@
   "schema_version": 1,
   "trial_id": "ROADWORTHY_EV3_AIR_STD_20261206",
   "trial_date": "2026-12-06",
-  "labels": ["TRIAL", "RESEARCH_UNVERIFIED", "NOT_FOR_PUBLICATION"],
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
   "operation": "OPERATION ROADWORTHY II — vehicle 3 (Kia EV3 Standard Range Air 58,3 kWh, Austria)",
   "scenario": {
     "first_registration_date": "2026-12-06",
@@ -17,7 +21,7 @@
   "sources": {
     "rw_ev3_evidence": {
       "file": "data/research/roadworthy/kia_ev3_at_evidence_20261206.json",
-      "blob_sha256": "b9f5124c97e171f1a5404d097c4efa9d072fa21175a171cd8786becf38ba90f5"
+      "blob_sha256": "4d8c3492510311b52848e82272d902ace62cb8dbd82e9a38a6a6846fe57334db"
     }
   },
   "cars": [

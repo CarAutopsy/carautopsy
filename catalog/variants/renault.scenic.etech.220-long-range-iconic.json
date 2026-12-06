@@ -13,7 +13,7 @@
     "variant_slug": "220-long-range-iconic",
     "trim": "Iconic",
     "model_year_from": 2026,
-    "body_style": "SUV",
+    "body_style": "suv",
     "powertrain": "bev",
     "vehicle_class": "M1"
   },
@@ -153,6 +153,13 @@
       "limitation": "AT-SCENIC-PL documents Leergewicht only as range; ADAC single value for the exact configuration. KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: the formula is statutory, but this input is approximate — every motor-tax amount derived here is a scenario value (STATUTORY refers to the formula, not the evidentiary status of the amount)."
     },
     "performance.electric_motor_continuous_power_w": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6440-renault-scenic-e-tech-electric-220-long-range-iconic/renault-scenic-e-tech-electric-220-long-range-iconic.pdf",
       "source_date": "2026-12-06",

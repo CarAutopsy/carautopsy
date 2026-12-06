@@ -7,8 +7,8 @@
     "NOT_FOR_PUBLICATION"
   ],
   "spec_file": "data/trials/roadworthy_fiat_grande_panda_electro_la_prima_20261206.json",
-  "spec_blob_sha256": "58d73f3d6528834db94af0c7d9c8666ada503d8c37fd1db5455bd9b93a7d5e61",
-  "harness_git_sha": "6ad2acd483b3f1e8d5d5f2b62a0fc9a5d72aa78d",
+  "spec_blob_sha256": "19ca9d38b28753834ca5211600a200e4828786b2297b45347b774d011398e330",
+  "harness_git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
   "scenario": {
     "first_registration_date": "2026-12-06",
     "first_registration_date_status": "SCENARIO",
@@ -26,7 +26,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/fiat.grande-panda.electro.la-prima_evidence_20261206.json",
-      "blob_sha256": "392b43b9a876449c9f3301c588f520fd11e60d98b08a48ad0df48a6958125e60"
+      "blob_sha256": "567cbaf443901d7cacf1e642f716e66a47829edbc878a9b56e2d6aeb353b9d13"
     }
   },
   "engines": {
@@ -37,8 +37,8 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "6ad2acd483b3f1e8d5d5f2b62a0fc9a5d72aa78d",
-      "git_dirty": false,
+      "git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
+      "git_dirty": true,
       "cars": {
         "fiat-grande-panda-electro-la-prima": {
           "status": "RAN",
@@ -175,7 +175,7 @@
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 1985,
           "transform": null,
-          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â derived tier",
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â derived tier",
           "value": 1985
         },
         {
@@ -196,7 +196,7 @@
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 53000,
           "transform": null,
-          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (at6526) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â the T2 atlas gap filled from the registration-document lane",
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (at6526) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â the T2 atlas gap filled from the registration-document lane",
           "value": 53000
         },
         {

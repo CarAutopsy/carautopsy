@@ -7,8 +7,8 @@
     "NOT_FOR_PUBLICATION"
   ],
   "spec_file": "data/trials/roadworthy_citroen_c3_etank_113_standard_you_20261206.json",
-  "spec_blob_sha256": "ee8d81fa051cb9e80d125bec05b543033075dd35364d4ff186dca9638d6ae277",
-  "harness_git_sha": "92aa7d5f8ce4613b2bc490ce896bef45f5fe5a79",
+  "spec_blob_sha256": "f8659d71fb9a5a0e02c65a615985c01118c3bc74953d1d3b3739c5e590181d75",
+  "harness_git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
   "scenario": {
     "first_registration_date": "2026-12-06",
     "first_registration_date_status": "SCENARIO",
@@ -26,7 +26,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/citroen.c3.etank.113-standard-you_evidence_20261206.json",
-      "blob_sha256": "1bd0cc367f353f111e48a6de236d0992776270ae1953e884e41b687557ff92cb"
+      "blob_sha256": "3f473afc051b6a726d7ff1f0078abc5fec07768dff20a828b310e2435d108f86"
     }
   },
   "engines": {
@@ -37,7 +37,7 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "92aa7d5f8ce4613b2bc490ce896bef45f5fe5a79",
+      "git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
       "git_dirty": true,
       "cars": {
         "citroen-c3-etank-113-standard-you": {
@@ -196,7 +196,7 @@
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 53000,
           "transform": null,
-          "excerpt": "AT price list Dauerleistung 53 kW (atlas) = ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (AT6525) â€” double-sourced",
+          "excerpt": "AT price list Dauerleistung 53 kW (atlas) = ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (AT6525) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â double-sourced",
           "value": 53000
         },
         {

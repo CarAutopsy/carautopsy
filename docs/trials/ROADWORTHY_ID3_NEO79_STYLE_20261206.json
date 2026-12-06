@@ -7,8 +7,8 @@
     "NOT_FOR_PUBLICATION"
   ],
   "spec_file": "data/trials/roadworthy_id3_neo79_style_20261206.json",
-  "spec_blob_sha256": "27ccecbeb75d75fa5d6c00187e1fa86f3b39bc0c99838cccc90614dab47f6cd6",
-  "harness_git_sha": "fcd09b1c340b9eb647830b270cd85d7115dfea82",
+  "spec_blob_sha256": "e822a6f2dcec8ca821d14c0c01a04a3545b8fa587cbd9b436d74faaa36b9c3d7",
+  "harness_git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
   "scenario": {
     "first_registration_date": "2026-12-06",
     "first_registration_date_status": "SCENARIO",
@@ -26,7 +26,7 @@
     },
     "rw_id3_evidence": {
       "file": "data/research/roadworthy/vw_id3_neo_at_evidence_20261206.json",
-      "blob_sha256": "ddaa79b790f04e3518bf5e5eeb5d7f9aa4fcfabd0a3bc18df3f04a34159b87f3"
+      "blob_sha256": "d54dfe664343b91600823c7814a72c642de02ce0807861f003ec9eddf67dbff3"
     }
   },
   "engines": {
@@ -37,8 +37,8 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "fcd09b1c340b9eb647830b270cd85d7115dfea82",
-      "git_dirty": false,
+      "git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
+      "git_dirty": true,
       "cars": {
         "id3-at-neo-79-style-bev": {
           "status": "RAN",

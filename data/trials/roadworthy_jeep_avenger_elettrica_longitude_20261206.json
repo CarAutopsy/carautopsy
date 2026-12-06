@@ -25,7 +25,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/jeep.avenger.elettrica.longitude_evidence_20261206.json",
-      "blob_sha256": "929790ed77f333e1d5b19f987e5dcab8016e58d13217f1dadfda11c48e579e59"
+      "blob_sha256": "2baabed58656689cdaeb20fc7e33ba67ac0ca204a2b5631e27f46d212a0ed895"
     }
   },
   "cars": [
@@ -77,7 +77,7 @@
           "source": "rw_evidence",
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 62000,
-          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6362) for the 115 kW (156 PS)/54 kWh configuration — the T2 atlas gap filled from the registration-document lane"
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6362) for the 115 kW (156 PS)/54 kWh configuration Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane"
         },
         "energy.consumption_wh_km.wltp_combined": {
           "status": "RESEARCH_UNVERIFIED",

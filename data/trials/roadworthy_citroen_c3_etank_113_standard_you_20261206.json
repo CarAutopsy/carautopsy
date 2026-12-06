@@ -25,7 +25,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/citroen.c3.etank.113-standard-you_evidence_20261206.json",
-      "blob_sha256": "1bd0cc367f353f111e48a6de236d0992776270ae1953e884e41b687557ff92cb"
+      "blob_sha256": "3f473afc051b6a726d7ff1f0078abc5fec07768dff20a828b310e2435d108f86"
     }
   },
   "cars": [
@@ -77,7 +77,7 @@
           "source": "rw_evidence",
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 53000,
-          "excerpt": "AT price list Dauerleistung 53 kW (atlas) = ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (AT6525) â€” double-sourced"
+          "excerpt": "AT price list Dauerleistung 53 kW (atlas) = ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (AT6525) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â double-sourced"
         },
         "energy.consumption_wh_km.wltp_combined": {
           "status": "RESEARCH_UNVERIFIED",

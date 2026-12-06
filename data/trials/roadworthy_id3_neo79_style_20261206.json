@@ -2,7 +2,11 @@
   "schema_version": 1,
   "trial_id": "ROADWORTHY_ID3_NEO79_STYLE_20261206",
   "trial_date": "2026-12-06",
-  "labels": ["TRIAL", "RESEARCH_UNVERIFIED", "NOT_FOR_PUBLICATION"],
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
   "operation": "ROADWORTHY-II — vehicle 6 (VW ID.3 Neo 79 kWh Style, Austria)",
   "scenario": {
     "first_registration_date": "2026-12-06",
@@ -21,7 +25,7 @@
     },
     "rw_id3_evidence": {
       "file": "data/research/roadworthy/vw_id3_neo_at_evidence_20261206.json",
-      "blob_sha256": "ddaa79b790f04e3518bf5e5eeb5d7f9aa4fcfabd0a3bc18df3f04a34159b87f3"
+      "blob_sha256": "d54dfe664343b91600823c7814a72c642de02ce0807861f003ec9eddf67dbff3"
     }
   },
   "cars": [
@@ -40,7 +44,12 @@
           "source": "b010",
           "json_path": "[29].powertrain.fuel",
           "source_value": "Elektrizitaet",
-          "transform": { "op": "enum", "map": { "Elektrizitaet": "bev" } },
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Elektrizitaet": "bev"
+            }
+          },
           "excerpt": "BEV (ADAC 'Elektro, permanenterregter Synchronmotor'); enum transform to the pilot_set_v2 convention"
         },
         "identity.vehicle_class": {

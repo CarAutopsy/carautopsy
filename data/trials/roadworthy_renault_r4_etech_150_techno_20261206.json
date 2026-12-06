@@ -25,7 +25,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/renault.r4.etech.150-techno_evidence_20261206.json",
-      "blob_sha256": "4ee73cf21a8f11ce3f6f944b0185ec4a7fe5efaab5eb9c5b20a0ad2e48618c6f"
+      "blob_sha256": "949e097995b513a18a0847ef0317e32e152eef0939a9e429dd78439b63ccffb9"
     }
   },
   "cars": [
@@ -62,7 +62,7 @@
           "source": "rw_evidence",
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 1980,
-          "caveat": "EXACT cross-check: ADAC test car 1.537+443 = 1.980 kg = AT-doc GVW 1.980 kg (same powertrain configuration; ADAC test trim is the German-market Iconic â€” equipment equivalent)"
+          "caveat": "EXACT cross-check: ADAC test car 1.537+443 = 1.980 kg = AT-doc GVW 1.980 kg (same powertrain configuration; ADAC test trim is the German-market Iconic ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â equipment equivalent)"
         },
         "dimensions.own_weight_kg": {
           "status": "RESEARCH_UNVERIFIED",
@@ -77,7 +77,7 @@
           "source": "rw_evidence",
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 78000,
-          "excerpt": "AT price list Dauerleistung 78 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 78 kW' (at6541) â€” double-sourced"
+          "excerpt": "AT price list Dauerleistung 78 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 78 kW' (at6541) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â double-sourced"
         },
         "energy.consumption_wh_km.wltp_combined": {
           "status": "RESEARCH_UNVERIFIED",

@@ -2,7 +2,11 @@
   "schema_version": 1,
   "trial_id": "ROADWORTHY_R5_TECHNO150_20261206",
   "trial_date": "2026-12-06",
-  "labels": ["TRIAL", "RESEARCH_UNVERIFIED", "NOT_FOR_PUBLICATION"],
+  "labels": [
+    "TRIAL",
+    "RESEARCH_UNVERIFIED",
+    "NOT_FOR_PUBLICATION"
+  ],
   "operation": "OPERATION ROADWORTHY Chore 6 â€” first real vehicle (Renault 5 E-Tech elektrisch 150 Comfort Range Techno, Austria)",
   "scenario": {
     "first_registration_date": "2026-12-06",
@@ -21,7 +25,7 @@
     },
     "rw_r5_evidence": {
       "file": "data/research/roadworthy/renault5_e_tech_at_evidence_20261206.json",
-      "blob_sha256": "90cce800c0a6eb10975dbfdc4e6975dbee85457fad0deb1660f238742a65fd63"
+      "blob_sha256": "1b77351a17c5e5ba9cb8b37f379871cfb651b53ae66e1b727f416c8195480057"
     }
   },
   "cars": [
@@ -40,7 +44,12 @@
           "source": "b003",
           "json_path": "[10].powertrain.fuel",
           "source_value": "Elektrisch (BEV)",
-          "transform": { "op": "enum", "map": { "Elektrisch (BEV)": "bev" } }
+          "transform": {
+            "op": "enum",
+            "map": {
+              "Elektrisch (BEV)": "bev"
+            }
+          }
         },
         "identity.vehicle_class": {
           "status": "RESEARCH_UNVERIFIED",
@@ -73,7 +82,10 @@
           "source": "b003",
           "json_path": "[10].powertrain.electric_motor.continuous_power_30min_kW",
           "source_value": 78,
-          "transform": { "op": "scale", "factor": 1000 },
+          "transform": {
+            "op": "scale",
+            "factor": 1000
+          },
           "excerpt": "Dauerleistung 78 kW (106 PS) documented separately from Spitzenleistung 110 kW; ADAC: 'Dauerleistung nach Fahrzeugschein 78 kW'; retraction #153 (peak-as-continuous) honored"
         },
         "energy.consumption_wh_km.wltp_combined": {
@@ -81,7 +93,10 @@
           "source": "b003",
           "json_path": "[10].wltp.consumption_combined_kwh_100km",
           "source_value": 14.2,
-          "transform": { "op": "scale", "factor":  10 },
+          "transform": {
+            "op": "scale",
+            "factor": 10
+          },
           "excerpt": "Kombinierter Stromverbrauch 14,2 kWh/100 km (AT price list)"
         },
         "energy.consumption_wh_km.real_world": {
@@ -109,4 +124,3 @@
     }
   ]
 }
-

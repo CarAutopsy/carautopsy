@@ -7,8 +7,8 @@
     "NOT_FOR_PUBLICATION"
   ],
   "spec_file": "data/trials/roadworthy_peugeot_208_etank_156_gt_exclusive_20261206.json",
-  "spec_blob_sha256": "88e01d0098396e5fa8840c2ecd0225b673ed4e23854cd7182530961d712d4479",
-  "harness_git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
+  "spec_blob_sha256": "c6b213a228b06c845d8e1833242f6219a513a6b354805e5a0014af0ab52e8a0b",
+  "harness_git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
   "scenario": {
     "first_registration_date": "2026-12-06",
     "first_registration_date_status": "SCENARIO",
@@ -26,7 +26,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/peugeot.208.etank.156-gt-exclusive_evidence_20261206.json",
-      "blob_sha256": "6cfaabf96b1cd42dfb17e847a9360593b952305c92565e20c205fd96f1132548"
+      "blob_sha256": "0a0c8860931606de515aa3f82bac5176c37f0413ceeb096d04047a4b88508f44"
     }
   },
   "engines": {
@@ -37,7 +37,7 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
+      "git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
       "git_dirty": true,
       "cars": {
         "peugeot-208-etank-156-gt-exclusive": {
@@ -175,7 +175,7 @@
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 1910,
           "transform": null,
-          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier",
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.530+380 = 1.910 kg); atlas GVW empty; single source ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â derived tier",
           "value": 1910
         },
         {
@@ -196,7 +196,7 @@
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 62000,
           "transform": null,
-          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6392) for the 115 kW (156 PS) configuration Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane",
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (at6392) for the 115 kW (156 PS) configuration ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â the T2 atlas gap filled from the registration-document lane",
           "value": 62000
         },
         {

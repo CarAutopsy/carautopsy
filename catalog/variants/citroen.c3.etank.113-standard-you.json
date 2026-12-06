@@ -159,6 +159,13 @@
       "confidence": "official",
       "market": "AT"
     },
+    "performance.drive": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6525_citroen-e-c3-you/citroen-e-c3-you.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",
       "source_date": "2026-12-06",

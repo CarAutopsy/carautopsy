@@ -1,154 +1,160 @@
 {
-    "schema_version":  1,
-    "evidence_id":  "ROADWORTHY-R5-AT-001",
-    "operation":  "ROADWORTHY Chore 3 work package R5 (Renault 5 E-Tech, Austria)",
-    "collected_utc":  "2026-12-06T22:50:00Z",
-    "collector":  "Cline (agent); PDF extraction via pdfplumber on architekt-vm-01 (/home/architekt/platform/.venv-312; pdfplumber per repo requirements.txt, installed via ensurepip+pip)",
-    "subject":  "Renault 5 E-Tech elektrisch 150 Comfort Range, trim Techno, Austria, order code E3 A1 N 6",
-    "primary_sources":  [
-                            {
-                                "source_id":  "AT-R5-PL",
-                                "publisher":  "Renault Oesterreich GmbH, Laaer-Berg-Strasse 64, 1100 Wien",
-                                "title":  "Renault 5 E-Tech elektrisch Preisliste und technische Daten (Oesterreich)",
-                                "url":  "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
-                                "document_date":  "2026-11-04",
-                                "retrieved_at":  "2026-12-03",
-                                "rights":  "RESEARCH_ONLY per docs/data-rights-policy.md; catalog activation forbidden by source license terms; use here is via the OPERATION ROADWORTHY owner directive for evidence-backed conditional scenarios",
-                                "downstream_record":  "data/research/motor_atlas_mistral_b003_20261203.json record_id r5-at-techno-electric-150"
-                            },
-                            {
-                                "source_id":  "ADAC-AT6481",
-                                "publisher":  "ADAC e.V.",
-                                "title":  "ADAC Autotest: Renault R5 E-Tech Electric 150 Comfort Range 52 kWh Techno (at6481)",
-                                "url":  "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
-                                "retrieved_utc":  "2026-12-06T21:46:00Z",
-                                "sha256_of_pdf":  "c613c68dda02acc2f14192271c5638cd042635581aa02d77dc845c336a4f5603",
-                                "extraction_capture":  "data/research/captures/roadworthy_adac_at6481_renault5_extract.txt",
-                                "rights":  "factual technical-data quotation from a published club test; no wholesale redistribution"
-                            }
-                        ],
-    "fields":  {
-                   "identity":  {
-                                    "powertrain":  {
-                                                       "value":  "bev",
-                                                       "source":  "AT-R5-PL via b003 powertrain.fuel \u0027Elektrisch (BEV)\u0027",
-                                                       "transform":  "enum map Elektrisch (BEV) -\u003e bev (convention per data/trials/pilot_set_v2_20261205.json)",
-                                                       "evidence_status":  "verified"
-                                                   },
-                                    "vehicle_class":  {
-                                                          "value":  "M1",
-                                                          "basis":  "KFG passenger car class M1; documented transform passenger-\u003eM1 per data/trials/pilot_set_v2_20261205.json inputs and accepted EEA catalogue record eea-2887803-nissan-nissan.json (identity.vehicle_class M1)",
-                                                          "evidence_status":  "verified"
-                                                      }
-                                },
-                   "registration":  {
-                                        "first_registration_date":  {
-                                                                        "value":  "SCENARIO",
-                                                                        "scenario_value":  "2026-12-06",
-                                                                        "basis":  "operation scenario: new vehicle; engine labels first_registration_date_source=scenario",
-                                                                        "evidence_status":  "scenario"
-                                                                    }
-                                    },
-                   "dimensions":  {
-                                      "max_permissible_mass_kg":  {
-                                                                      "value":  1920,
-                                                                      "source":  "AT-R5-PL via b003 mass_measurements.gross_vehicle_weight_kg = 1920",
-                                                                      "corroboration":  "ADAC-AT6481 Leergewicht 1.524 kg + Zuladung 396 kg = 1.920 kg",
-                                                                      "evidence_status":  "verified"
-                                                                  },
-                                      "own_weight_kg":  {
-                                                            "value":  1524,
-                                                            "source":  "AT-R5-PL via b003 mass_measurements.measurement_note \u00271.524-1.544 (inkl. Fahrer 75 kg)\u0027 Ã¢â‚¬â€ documented lower bound",
-                                                            "corroboration":  "ADAC-AT6481 \u0027Leergewicht/Zuladung 1.524/396 kg\u0027 = 1524 kg (EU MRO incl. 75 kg driver)",
-                                                            "evidence_status":  "approximate",
-                                                            "limitation":  "AT-R5-PL documents a RANGE (1524-1544 kg incl. 75 kg driver); selected value is the documented lower bound, corroborated by ADAC. KDV 1967 Par. 1k Eigengewicht equivalence NOT independently confirmed; per cross-source-reconciliation-design.md the foreign-MRO guard applies to registry sources and reconciled values are ANALYTICAL_CANDIDATE_UNVERIFIED (statutory_use_permitted=false). CONDITIONAL only; owner confirmation (Zulassungsbescheinigung/COC) required for VERIFIED."
-                                                        }
-                                  },
-                   "performance":  {
-                                       "electric_motor_continuous_power_w":  {
-                                                                                 "value":  78000,
-                                                                                 "source":  "AT-R5-PL via b003 powertrain.electric_motor.continuous_power_30min_kW = 78 (\u0027Dauerleistung\u0027, separate from Spitzenleistung)",
-                                                                                 "corroboration":  "ADAC-AT6481 \u0027Dauerleistung nach Fahrzeugschein 78 kW\u0027",
-                                                                                 "transform":  "scale x1000",
-                                                                                 "evidence_status":  "verified",
-                                                                                 "note":  "peak 110 kW kept strictly separate per FIRST100 retraction #153"
-                                                                             },
-                                       "electric_motor_peak_power_w":  {
-                                                                           "value":  110000,
-                                                                           "source":  "AT-R5-PL via b003 powertrain.system_power_kW = 110 (\u0027kurzfristige Spitzenleistung\u0027)",
-                                                                           "evidence_status":  "verified",
-                                                                           "note":  "documentation only; not an adapter or engine input"
-                                                                       }
-                                   },
-                   "energy":  {
-                                  "consumption_wh_km":  {
-                                                            "wltp_combined":  {
-                                                                                  "value":  142,
-                                                                                  "source":  "AT-R5-PL via b003 wltp.consumption_combined_kwh_100km = 14.2",
-                                                                                  "transform":  "scale x1000",
-                                                                                  "evidence_status":  "verified"
-                                                                              },
-                                                            "real_world":  {
-                                                                               "value":  173,
-                                                                               "source":  "ADAC-AT6481 \u0027Ecotest Verbrauch/Reichweite 17,3 kWh/100km / 345 km\u0027; \u0027Verbrauch inklusive Ladeverluste\u0027",
-                                                                               "transform":  "scale x1000",
-                                                                               "evidence_status":  "approximate",
-                                                                               "limitation":  "single measured ADAC Ecotest value including charging losses; not an Austrian-market average"
-                                                                           }
-                                                        },
-                                  "battery_usable_wh":  {
-                                                            "value":  52000,
-                                                            "source":  "AT-R5-PL via b003 powertrain.battery_usable_kwh = 52",
-                                                            "corroboration":  "ADAC-AT6481 \u0027Batteriekapazitaet (bruto/netto) 55,2/52,0 kWh\u0027",
-                                                            "evidence_status":  "verified"
-                                                        },
-                                  "battery_gross_wh":  {
-                                                           "value":  55200,
-                                                           "source":  "ADAC-AT6481 \u0027Batteriekapazitaet (bruto/netto) 55,2/52,0 kWh\u0027",
-                                                           "evidence_status":  "verified",
-                                                           "limitation":  "AT-R5-PL documents usable only (gross null in b003); gross from ADAC"
-                                                       }
-                              },
-                   "emissions":  {
-                                     "co2_wltp_gpkm":  {
-                                                           "value":  0,
-                                                           "basis":  "BEV tailpipe CO2 = 0 g/km; accepted-record convention (eea-2887803-nissan-nissan.json emissions.co2_wltp_gpkm = 0.0); BMF NoVA BEV exemption (retained bmf-nova-steuersatz.html)",
-                                                           "evidence_status":  "verified"
-                                                       }
-                                 },
-                   "purchase_price_excl_vat_eur":  {
-                                                       "value":  27241.67,
-                                                       "source":  "AT-R5-PL via b003 pricing.price_note: \u0027Netto 27.241,67 EUR, NoVA-Satz 0% laut Dokument, brutto 32.690,00 EUR laut Dokument\u0027 (order code E3 A1 N 6)",
-                                                       "evidence_status":  "verified",
-                                                       "vat_basis":  "AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto documented by the source itself",
-                                                       "price_date":  "2026-11-04",
-                                                       "limitation":  "UPE = unverbindliche Preisempfehlung (non-binding); Datenstand 2026-11-04 is the observation date, not a statutory effective date"
-                                                   },
-                   "list_price_minor":  {
-                                            "value":  3269000,
-                                            "source":  "AT-R5-PL via b003 pricing.value_eur = 32690.0 (brutto, is_exact_price true)",
-                                            "evidence_status":  "verified"
-                                        },
-                   "warranty":  {
-                                    "vehicle_years":  8,
-                                    "vehicle_km":  160000,
-                                    "battery_years":  8,
-                                    "battery_km":  160000,
-                                    "battery_soh_threshold_pct":  70,
-                                    "source":  "ADAC-AT6481 \u0027Garantie/garantierte Kapazitaet 8 Jahre bzw. 160.000 km/70 %\u0027",
-                                    "evidence_status":  "verified"
-                                },
-                   "charging":  {
-                                    "ac_onboard_kw":  11,
-                                    "dc_max_kw":  100,
-                                    "source":  "AT-R5-PL via b003 powertrain.charging (\u0027AC 11 kW; DC 100 kW\u0027)",
-                                    "evidence_status":  "verified"
-                                }
-               },
-    "open_items":  [
-                       "KDV 1967 Par. 1k Eigengewicht equivalence for own_weight_kg: owner/statutory determination pending; value labeled approximate, statutory_use_permitted=false",
-                       "AT-market real-world consumption statistics: ADAC Ecotest is a single measured vehicle; an OeAMTC measurement would strengthen the class",
-                       "tyres/maintenance AT inputs remain UNSOURCED_DEFAULT per AT_TAX_PACK_GAP_REGISTER G-02..G-07 (owner decision domain)",
-                       "ADAC datasheet is German-market context for measured values; price and masses for the AT record come from the AT price list"
-                   ]
+  "schema_version": 1,
+  "evidence_id": "ROADWORTHY-R5-AT-001",
+  "operation": "ROADWORTHY Chore 3 work package R5 (Renault 5 E-Tech, Austria) + ROADWORTHY III checkpoint audit: drivetrain evidence fielded",
+  "collected_utc": "2026-12-06T22:50:00Z",
+  "collector": "Cline (agent); PDF extraction via pdfplumber on architekt-vm-01 (/home/architekt/platform/.venv-312; pdfplumber per repo requirements.txt, installed via ensurepip+pip)",
+  "subject": "Renault 5 E-Tech elektrisch 150 Comfort Range, trim Techno, Austria, order code E3 A1 N 6",
+  "primary_sources": [
+    {
+      "source_id": "AT-R5-PL",
+      "publisher": "Renault Oesterreich GmbH, Laaer-Berg-Strasse 64, 1100 Wien",
+      "title": "Renault 5 E-Tech elektrisch Preisliste und technische Daten (Oesterreich)",
+      "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "document_date": "2026-11-04",
+      "retrieved_at": "2026-12-03",
+      "rights": "RESEARCH_ONLY per docs/data-rights-policy.md; catalog activation forbidden by source license terms; use here is via the OPERATION ROADWORTHY owner directive for evidence-backed conditional scenarios",
+      "downstream_record": "data/research/motor_atlas_mistral_b003_20261203.json record_id r5-at-techno-electric-150"
+    },
+    {
+      "source_id": "ADAC-AT6481",
+      "publisher": "ADAC e.V.",
+      "title": "ADAC Autotest: Renault R5 E-Tech Electric 150 Comfort Range 52 kWh Techno (at6481)",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+      "retrieved_utc": "2026-12-06T21:46:00Z",
+      "sha256_of_pdf": "c613c68dda02acc2f14192271c5638cd042635581aa02d77dc845c336a4f5603",
+      "extraction_capture": "data/research/captures/roadworthy_adac_at6481_renault5_extract.txt",
+      "rights": "factual technical-data quotation from a published club test; no wholesale redistribution"
+    }
+  ],
+  "fields": {
+    "identity": {
+      "powertrain": {
+        "value": "bev",
+        "source": "AT-R5-PL via b003 powertrain.fuel 'Elektrisch (BEV)'",
+        "transform": "enum map Elektrisch (BEV) -> bev (convention per data/trials/pilot_set_v2_20261205.json)",
+        "evidence_status": "verified"
+      },
+      "vehicle_class": {
+        "value": "M1",
+        "basis": "KFG passenger car class M1; documented transform passenger->M1 per data/trials/pilot_set_v2_20261205.json inputs and accepted EEA catalogue record eea-2887803-nissan-nissan.json (identity.vehicle_class M1)",
+        "evidence_status": "verified"
+      }
+    },
+    "registration": {
+      "first_registration_date": {
+        "value": "SCENARIO",
+        "scenario_value": "2026-12-06",
+        "basis": "operation scenario: new vehicle; engine labels first_registration_date_source=scenario",
+        "evidence_status": "scenario"
+      }
+    },
+    "dimensions": {
+      "max_permissible_mass_kg": {
+        "value": 1920,
+        "source": "AT-R5-PL via b003 mass_measurements.gross_vehicle_weight_kg = 1920",
+        "corroboration": "ADAC-AT6481 Leergewicht 1.524 kg + Zuladung 396 kg = 1.920 kg",
+        "evidence_status": "verified"
+      },
+      "own_weight_kg": {
+        "value": 1524,
+        "source": "AT-R5-PL via b003 mass_measurements.measurement_note '1.524-1.544 (inkl. Fahrer 75 kg)' Ã¢â‚¬â€ documented lower bound",
+        "corroboration": "ADAC-AT6481 'Leergewicht/Zuladung 1.524/396 kg' = 1524 kg (EU MRO incl. 75 kg driver)",
+        "evidence_status": "approximate",
+        "limitation": "AT-R5-PL documents a RANGE (1524-1544 kg incl. 75 kg driver); selected value is the documented lower bound, corroborated by ADAC. KDV 1967 Par. 1k Eigengewicht equivalence NOT independently confirmed; per cross-source-reconciliation-design.md the foreign-MRO guard applies to registry sources and reconciled values are ANALYTICAL_CANDIDATE_UNVERIFIED (statutory_use_permitted=false). CONDITIONAL only; owner confirmation (Zulassungsbescheinigung/COC) required for VERIFIED."
+      }
+    },
+    "performance": {
+      "electric_motor_continuous_power_w": {
+        "value": 78000,
+        "source": "AT-R5-PL via b003 powertrain.electric_motor.continuous_power_30min_kW = 78 ('Dauerleistung', separate from Spitzenleistung)",
+        "corroboration": "ADAC-AT6481 'Dauerleistung nach Fahrzeugschein 78 kW'",
+        "transform": "scale x1000",
+        "evidence_status": "verified",
+        "note": "peak 110 kW kept strictly separate per FIRST100 retraction #153"
+      },
+      "electric_motor_peak_power_w": {
+        "value": 110000,
+        "source": "AT-R5-PL via b003 powertrain.system_power_kW = 110 ('kurzfristige Spitzenleistung')",
+        "evidence_status": "verified",
+        "note": "documentation only; not an adapter or engine input"
+      }
+    },
+    "energy": {
+      "consumption_wh_km": {
+        "wltp_combined": {
+          "value": 142,
+          "source": "AT-R5-PL via b003 wltp.consumption_combined_kwh_100km = 14.2",
+          "transform": "scale x1000",
+          "evidence_status": "verified"
+        },
+        "real_world": {
+          "value": 173,
+          "source": "ADAC-AT6481 'Ecotest Verbrauch/Reichweite 17,3 kWh/100km / 345 km'; 'Verbrauch inklusive Ladeverluste'",
+          "transform": "scale x1000",
+          "evidence_status": "approximate",
+          "limitation": "single measured ADAC Ecotest value including charging losses; not an Austrian-market average"
+        }
+      },
+      "battery_usable_wh": {
+        "value": 52000,
+        "source": "AT-R5-PL via b003 powertrain.battery_usable_kwh = 52",
+        "corroboration": "ADAC-AT6481 'Batteriekapazitaet (bruto/netto) 55,2/52,0 kWh'",
+        "evidence_status": "verified"
+      },
+      "battery_gross_wh": {
+        "value": 55200,
+        "source": "ADAC-AT6481 'Batteriekapazitaet (bruto/netto) 55,2/52,0 kWh'",
+        "evidence_status": "verified",
+        "limitation": "AT-R5-PL documents usable only (gross null in b003); gross from ADAC"
+      }
+    },
+    "emissions": {
+      "co2_wltp_gpkm": {
+        "value": 0,
+        "basis": "BEV tailpipe CO2 = 0 g/km; accepted-record convention (eea-2887803-nissan-nissan.json emissions.co2_wltp_gpkm = 0.0); BMF NoVA BEV exemption (retained bmf-nova-steuersatz.html)",
+        "evidence_status": "verified"
+      }
+    },
+    "purchase_price_excl_vat_eur": {
+      "value": 27241.67,
+      "source": "AT-R5-PL via b003 pricing.price_note: 'Netto 27.241,67 EUR, NoVA-Satz 0% laut Dokument, brutto 32.690,00 EUR laut Dokument' (order code E3 A1 N 6)",
+      "evidence_status": "verified",
+      "vat_basis": "AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto documented by the source itself",
+      "price_date": "2026-11-04",
+      "limitation": "UPE = unverbindliche Preisempfehlung (non-binding); Datenstand 2026-11-04 is the observation date, not a statutory effective date"
+    },
+    "list_price_minor": {
+      "value": 3269000,
+      "source": "AT-R5-PL via b003 pricing.value_eur = 32690.0 (brutto, is_exact_price true)",
+      "evidence_status": "verified"
+    },
+    "warranty": {
+      "vehicle_years": 8,
+      "vehicle_km": 160000,
+      "battery_years": 8,
+      "battery_km": 160000,
+      "battery_soh_threshold_pct": 70,
+      "source": "ADAC-AT6481 'Garantie/garantierte Kapazitaet 8 Jahre bzw. 160.000 km/70 %'",
+      "evidence_status": "verified"
+    },
+    "charging": {
+      "ac_onboard_kw": 11,
+      "dc_max_kw": 100,
+      "source": "AT-R5-PL via b003 powertrain.charging ('AC 11 kW; DC 100 kW')",
+      "evidence_status": "verified"
+    },
+    "performance.drive": {
+      "value": "fwd",
+      "source": "ADAC at6481 'Frontantrieb' (committed capture roadworthy_adac_at6481_renault5_extract.txt)",
+      "evidence_status": "verified",
+      "note": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
+    }
+  },
+  "open_items": [
+    "KDV 1967 Par. 1k Eigengewicht equivalence for own_weight_kg: owner/statutory determination pending; value labeled approximate, statutory_use_permitted=false",
+    "AT-market real-world consumption statistics: ADAC Ecotest is a single measured vehicle; an OeAMTC measurement would strengthen the class",
+    "tyres/maintenance AT inputs remain UNSOURCED_DEFAULT per AT_TAX_PACK_GAP_REGISTER G-02..G-07 (owner decision domain)",
+    "ADAC datasheet is German-market context for measured values; price and masses for the AT record come from the AT price list"
+  ]
 }

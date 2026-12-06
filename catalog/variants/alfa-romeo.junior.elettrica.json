@@ -142,7 +142,7 @@
       "source_date": "2025-12-01",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Speciale 1.620+420 = 2.040 kg); atlas GVW empty; single source — derived tier; AT atlas trim is the base Elettrica (less equipment than the tested Speciale)"
+      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Speciale 1.620+420 = 2.040 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier; AT atlas trim is the base Elettrica (less equipment than the tested Speciale)"
     },
     "dimensions.own_weight_kg": {
       "status": "approximate",
@@ -153,6 +153,13 @@
       "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
     },
     "performance.electric_motor_continuous_power_w": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "performance.drive": {
       "status": "verified",
       "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6501-alfa-romeo-junior-elettrica-156-speciale/alfa-romeo-junior-elettrica-156-speciale.pdf",
       "source_date": "2026-12-06",

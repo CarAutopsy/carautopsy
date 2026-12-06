@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "evidence_id": "ROADWORTHY-MODELY-AT-001",
-  "operation": "ROADWORTHY-II work package MODEL-Y (Tesla Model Y Hinterradantrieb RWD Juniper, Austria)",
+  "operation": "ROADWORTHY-II work package MODEL-Y (Tesla Model Y Hinterradantrieb RWD Juniper, Austria) + ROADWORTHY III checkpoint audit: drivetrain evidence fielded",
   "collected_utc": "2026-12-06T22:35:00Z",
   "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01; OeAMTC test article via web fetch",
   "subject": "Tesla Model Y Hinterradantrieb (RWD, Juniper), Austria",
@@ -116,6 +116,12 @@
       "battery_soh_threshold_pct": 70,
       "source": "ADAC-AT6613 'Garantie 4 Jahre oder 80.000 km' (vehicle) and 'Garantie/garantierte Kapazität 8 Jahre, 160.000 km, 70 %' (battery)",
       "evidence_status": "verified"
+    },
+    "performance.drive": {
+      "value": "rwd",
+      "source": "ADAC AT6613 'Hinterrad[antrieb]' (capture roadworthy_adac_at6613_tesla_model_y_extract.txt, sha256 3c117d34668362fac634e0645f754c3969510ab96011cc808afb85d811704d50); OEAMTC designation Hinterradantrieb",
+      "evidence_status": "verified",
+      "note": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
     }
   },
   "open_items": [
@@ -125,4 +131,3 @@
     "record is a NEW exact-configuration record replacing the empty stub tesla.model-y.juniper.rwd-60 (stub retained untouched)"
   ]
 }
-

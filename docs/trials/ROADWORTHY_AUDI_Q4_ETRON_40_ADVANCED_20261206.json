@@ -7,8 +7,8 @@
     "NOT_FOR_PUBLICATION"
   ],
   "spec_file": "data/trials/roadworthy_audi_q4_etron_40_advanced_20261206.json",
-  "spec_blob_sha256": "4bf94932352d5801a0ee1ff8ef4100b904e0a89bab54921375b275b017d47fa5",
-  "harness_git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
+  "spec_blob_sha256": "177f0aa7acea84d1ac9277ce5a5b95d63527ac60c41ddde5b64e4731dadf0139",
+  "harness_git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
   "scenario": {
     "first_registration_date": "2026-12-06",
     "first_registration_date_status": "SCENARIO",
@@ -26,7 +26,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/audi.q4-etron.40-advanced_evidence_20261206.json",
-      "blob_sha256": "c3e7d8cea57b95f63b111ded3dc3ce868958f275e09ce76f5355b3906d85c1b3"
+      "blob_sha256": "eb2469a2d570cbac82af5c9fb508747a7e44f66a8819c45eb696dc8a0eaa47e4"
     }
   },
   "engines": {
@@ -37,7 +37,7 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
+      "git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
       "git_dirty": true,
       "cars": {
         "audi-q4-etron-40-advanced": {
@@ -175,7 +175,7 @@
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 2540,
           "transform": null,
-          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Advanced 2.035+505 = 2.540 kg); atlas GVW empty; single source — derived tier",
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Advanced 2.035+505 = 2.540 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier",
           "value": 2540
         },
         {
@@ -196,7 +196,7 @@
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 70000,
           "transform": null,
-          "excerpt": "ADAC 'Dauerleistung laut 70 kW' (AT6591) for the 150 kW (204 PS) configuration — the T2 atlas gap filled from the registration-document lane",
+          "excerpt": "ADAC 'Dauerleistung laut 70 kW' (AT6591) for the 150 kW (204 PS) configuration Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane",
           "value": 70000
         },
         {
@@ -216,7 +216,7 @@
           "json_path": "fields.energy.consumption_wh_km.real_world.value",
           "source_value": 212,
           "transform": null,
-          "caveat": "ADAC 'Autotest-Verbrauch 21,2 kWh/100 km inklusive der Ladeverluste' (AT6591) — heavy real-world consumer, disclosed; single test vehicle",
+          "caveat": "ADAC 'Autotest-Verbrauch 21,2 kWh/100 km inklusive der Ladeverluste' (AT6591) Ã¢â‚¬â€ heavy real-world consumer, disclosed; single test vehicle",
           "value": 212
         },
         {
@@ -226,7 +226,7 @@
           "json_path": "fields.purchase_price_excl_vat_eur.value",
           "source_value": 40563.33,
           "transform": null,
-          "caveat": "AT price via q4-etron-at-bev-204; audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed — derived/approximate tier",
+          "caveat": "AT price via q4-etron-at-bev-204; audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed Ã¢â‚¬â€ derived/approximate tier",
           "value": 40563.33
         },
         {

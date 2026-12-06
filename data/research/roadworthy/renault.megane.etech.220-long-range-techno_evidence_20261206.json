@@ -58,9 +58,15 @@
     },
     "performance.electric_motor_continuous_power_w": {
       "value": 55000,
-      "source": "AT price list Dauerleistung 55 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 55 kW' (at6222) â€” double-sourced",
+      "source": "AT price list Dauerleistung 55 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 55 kW' (at6222) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â double-sourced",
       "evidence_status": "verified",
       "note": "peak separate per retraction #153 rule"
+    },
+    "performance.drive": {
+      "value": "fwd",
+      "source": "ADAC at6222 'Frontantrieb' (Kraftuebertragung Vorderrad; AmpR front-motor layout)",
+      "evidence_status": "verified",
+      "note": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
     },
     "performance.electric_motor_peak_power_w": {
       "value": 160000,
@@ -100,13 +106,13 @@
       "value": 60000,
       "source": "ADAC Batteriegröße nutzbar",
       "evidence_status": "verified",
-      "limitation": "ADAC 'BatteriegrÃ¶ÃŸe gesamt/nutzbar 62,7 kWh/60 kWh'; atlas battery_kWh=67 deviates from ADAC gross â€” conflict preserved (atlas field not an adapter input); usable 60 kWh consistent"
+      "limitation": "ADAC 'BatteriegrÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸e gesamt/nutzbar 62,7 kWh/60 kWh'; atlas battery_kWh=67 deviates from ADAC gross ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â conflict preserved (atlas field not an adapter input); usable 60 kWh consistent"
     },
     "energy.battery_gross_wh": {
       "value": 62700,
       "source": "ADAC Batteriegröße gesamt",
       "evidence_status": "verified",
-      "limitation": "ADAC 'BatteriegrÃ¶ÃŸe gesamt/nutzbar 62,7 kWh/60 kWh'; atlas battery_kWh=67 deviates from ADAC gross â€” conflict preserved (atlas field not an adapter input); usable 60 kWh consistent"
+      "limitation": "ADAC 'BatteriegrÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸e gesamt/nutzbar 62,7 kWh/60 kWh'; atlas battery_kWh=67 deviates from ADAC gross ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â conflict preserved (atlas field not an adapter input); usable 60 kWh consistent"
     },
     "warranty": {
       "vehicle_years": null,
@@ -114,7 +120,7 @@
       "battery_years": 8,
       "battery_km": 160000,
       "battery_soh_threshold_pct": 70,
-      "source": "ADAC 'Garantie/garantierte KapazitÃ¤t 8 Jahre, 160.000 km, 70%' â€” battery warranty; vehicle warranty undocumented -> null",
+      "source": "ADAC 'Garantie/garantierte KapazitÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¤t 8 Jahre, 160.000 km, 70%' ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â battery warranty; vehicle warranty undocumented -> null",
       "evidence_status": "verified",
       "limitation": "battery warranty only where vehicle terms undocumented"
     }

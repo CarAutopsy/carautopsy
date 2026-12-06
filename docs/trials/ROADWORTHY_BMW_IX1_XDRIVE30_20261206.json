@@ -7,8 +7,8 @@
     "NOT_FOR_PUBLICATION"
   ],
   "spec_file": "data/trials/roadworthy_bmw_ix1_xdrive30_20261206.json",
-  "spec_blob_sha256": "78034bf154f6b75d2c4f7de3f36a10403603adacaaddb7c3465d5cc4e7dbc6c6",
-  "harness_git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
+  "spec_blob_sha256": "ac68bf0e99e1e8e9d8238b322cc19ed9cfdda0bcf6f8ecd008093dafd6ea8e58",
+  "harness_git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
   "scenario": {
     "first_registration_date": "2026-12-06",
     "first_registration_date_status": "SCENARIO",
@@ -26,7 +26,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/bmw.ix1.xdrive30_evidence_20261206.json",
-      "blob_sha256": "51e846f1321705e027e5abf15f7af1674d0e517733e1ed73eee7e3d4bcd276d4"
+      "blob_sha256": "bf710bd1180a08002de201d22de019afb719214c92288709f8a20e1f405d9fd3"
     }
   },
   "engines": {
@@ -37,7 +37,7 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
+      "git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
       "git_dirty": true,
       "cars": {
         "bmw-ix1-xdrive30": {
@@ -175,7 +175,7 @@
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 2580,
           "transform": null,
-          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source — derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) — exact configuration match",
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) Ã¢â‚¬â€ exact configuration match",
           "value": 2580
         },
         {
@@ -196,7 +196,7 @@
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 94000,
           "transform": null,
-          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 94 kW' (at6312) for the xDrive30 — the T2 atlas gap filled from the registration-document lane",
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 94 kW' (at6312) for the xDrive30 Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane",
           "value": 94000
         },
         {
@@ -206,7 +206,7 @@
           "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
           "source_value": 171,
           "transform": null,
-          "excerpt": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 17,1 kWh' for the tested xDrive30; atlas wltp 15,6 deviates — CONFLICT_PRESERVED (atlas value likely a different-spec extraction; ADAC main sheet is the tested configuration)",
+          "excerpt": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 17,1 kWh' for the tested xDrive30; atlas wltp 15,6 deviates Ã¢â‚¬â€ CONFLICT_PRESERVED (atlas value likely a different-spec extraction; ADAC main sheet is the tested configuration)",
           "value": 171
         },
         {

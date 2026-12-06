@@ -25,7 +25,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/alfa-romeo.junior.elettrica_evidence_20261206.json",
-      "blob_sha256": "2b07d0b214df8e3ef02b731f7a4d157bdc7a9a075fbe8ca9c276b9e6504db8de"
+      "blob_sha256": "49a3f5f1f3ae9a15c1e3b482a8b43601a7b5ae0021e61c04f486d0c9602c6141"
     }
   },
   "cars": [
@@ -62,7 +62,7 @@
           "source": "rw_evidence",
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 2040,
-          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Speciale 1.620+420 = 2.040 kg); atlas GVW empty; single source — derived tier; AT atlas trim is the base Elettrica (less equipment than the tested Speciale)"
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Speciale 1.620+420 = 2.040 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier; AT atlas trim is the base Elettrica (less equipment than the tested Speciale)"
         },
         "dimensions.own_weight_kg": {
           "status": "RESEARCH_UNVERIFIED",
@@ -77,7 +77,7 @@
           "source": "rw_evidence",
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 62000,
-          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (AT6501) for the 115 kW (156 PS)/54 kWh configuration — the T2 atlas gap filled from the registration-document lane"
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (AT6501) for the 115 kW (156 PS)/54 kWh configuration Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane"
         },
         "energy.consumption_wh_km.wltp_combined": {
           "status": "RESEARCH_UNVERIFIED",

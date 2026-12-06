@@ -7,11 +7,11 @@
 | Item | Value |
 |---|---|
 | Trial date | 2026-12-06 |
-| Pilot spec | `data/trials/roadworthy_renault_megane_etech_220_long_range_techno_20261206.json` (blob SHA-256 `c721e5e0d34cd705b9b4afd1653685b636c11e4c9e229f4a58abd5ee4d1fc7ab`) |
-| Harness repo git SHA | `92aa7d5f8ce4613b2bc490ce896bef45f5fe5a79` |
+| Pilot spec | `data/trials/roadworthy_renault_megane_etech_220_long_range_techno_20261206.json` (blob SHA-256 `26cae39c3de6da66cbe55c145c9cc9ed2c36addcf908e5a9f4c58ad520bbd0f6`) |
+| Harness repo git SHA | `ed609972ada17915c07872a457a7d58ffe1710f6` |
 | Scenario | first registration 2026-12-06 (SCENARIO), market AT, horizon from defaults pack |
 | Boundary labels | TRIAL / RESEARCH_UNVERIFIED / NOT_FOR_PUBLICATION |
-| Engine `roadworthy` | version 0.5.0, git `92aa7d5f8ce4613b2bc490ce896bef45f5fe5a79`, AT tax pack 1.2.0-draft (status draft), defaults 1.0.0 (5 y x 15000 km/y) |
+| Engine `roadworthy` | version 0.5.0, git `ed609972ada17915c07872a457a7d58ffe1710f6` (dirty), AT tax pack 1.2.0-draft (status draft), defaults 1.0.0 (5 y x 15000 km/y) |
 
 Settled owner decisions in force (from the packs, not changed here): DE floor-once rounding; AT § 57a cost range UNSOURCED_DEFAULT 60.30/94/157.32; NoVA M1 under § 6 Abs. 2; EUR 15 re-inspection UNSOURCED_DEFAULT.
 
@@ -49,7 +49,7 @@ Coverage:
 | `registration.first_registration_date` | SCENARIO | `2026-12-06` | task scenario parameter |
 | `dimensions.max_permissible_mass_kg` | RESEARCH_UNVERIFIED | `2265` | `rw_evidence` `fields.dimensions.max_permissible_mass_kg.value` = `2265`; caveat: CONFLICT_PRESERVED: ADAC test car 1.783+375=2.158 kg vs AT-doc GVW 2.265 kg (~107 kg, measurement basis/generation); AT-market manufacturer document primary |
 | `dimensions.own_weight_kg` | RESEARCH_UNVERIFIED | `1783` | `rw_evidence` `fields.dimensions.own_weight_kg.value` = `1783`; owner ruling `OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked`; caveat: ADAC Leergewicht for the tested configuration; KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input — amounts are scenario values. |
-| `performance.electric_motor_continuous_power_w` | RESEARCH_UNVERIFIED | `55000` | `rw_evidence` `fields.performance.electric_motor_continuous_power_w.value` = `55000`; excerpt `AT price list Dauerleistung 55 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 55 kW' (at6222) â€” double-sourced` |
+| `performance.electric_motor_continuous_power_w` | RESEARCH_UNVERIFIED | `55000` | `rw_evidence` `fields.performance.electric_motor_continuous_power_w.value` = `55000`; excerpt `AT price list Dauerleistung 55 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 55 kW' (at6222) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â double-sourced` |
 | `energy.consumption_wh_km.wltp_combined` | RESEARCH_UNVERIFIED | `157` | `rw_evidence` `fields.energy.consumption_wh_km.wltp_combined.value` = `157`; excerpt `atlas b003 wltp 15,7 kWh/100 km (AT document)` |
 | `energy.consumption_wh_km.real_world` | RESEARCH_UNVERIFIED | `192` | `rw_evidence` `fields.energy.consumption_wh_km.real_world.value` = `192`; caveat: ADAC Ecotest 19,2 kWh/100 km incl. charging losses (Reichweite 367 km); single test vehicle |
 | `offer.purchase_price_excl_vat_eur` | RESEARCH_UNVERIFIED | `32075.0` | `rw_evidence` `fields.purchase_price_excl_vat_eur.value` = `32075.0`; caveat: AT price via megane-at-techno-electric-220; AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto documented by the source |
@@ -60,6 +60,6 @@ Coverage:
 | Alias | File | Blob SHA-256 |
 |---|---|---|
 | `atlas` | `data/research/motor_atlas_mistral_b003_20261203.json` | `2934639e3cd50e424951426fb9fba8c893592c90f07f07b2b15ec910e45ebaee` |
-| `rw_evidence` | `data/research/roadworthy/renault.megane.etech.220-long-range-techno_evidence_20261206.json` | `fba0eed0bc6a281d8bdcfab917d4520139b11f74273ee9afa0e543b971fa7a28` |
+| `rw_evidence` | `data/research/roadworthy/renault.megane.etech.220-long-range-techno_evidence_20261206.json` | `1900378017513ddfa9f972b270dc1b829bbbcdfc86f6bc66409be1e2e6384819` |
 
 _TRIAL / RESEARCH_UNVERIFIED / NOT_FOR_PUBLICATION_

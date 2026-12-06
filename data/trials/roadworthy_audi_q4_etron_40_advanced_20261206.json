@@ -25,7 +25,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/audi.q4-etron.40-advanced_evidence_20261206.json",
-      "blob_sha256": "c3e7d8cea57b95f63b111ded3dc3ce868958f275e09ce76f5355b3906d85c1b3"
+      "blob_sha256": "eb2469a2d570cbac82af5c9fb508747a7e44f66a8819c45eb696dc8a0eaa47e4"
     }
   },
   "cars": [
@@ -62,7 +62,7 @@
           "source": "rw_evidence",
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 2540,
-          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Advanced 2.035+505 = 2.540 kg); atlas GVW empty; single source — derived tier"
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Advanced 2.035+505 = 2.540 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier"
         },
         "dimensions.own_weight_kg": {
           "status": "RESEARCH_UNVERIFIED",
@@ -77,7 +77,7 @@
           "source": "rw_evidence",
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 70000,
-          "excerpt": "ADAC 'Dauerleistung laut 70 kW' (AT6591) for the 150 kW (204 PS) configuration — the T2 atlas gap filled from the registration-document lane"
+          "excerpt": "ADAC 'Dauerleistung laut 70 kW' (AT6591) for the 150 kW (204 PS) configuration Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane"
         },
         "energy.consumption_wh_km.wltp_combined": {
           "status": "RESEARCH_UNVERIFIED",
@@ -91,14 +91,14 @@
           "source": "rw_evidence",
           "json_path": "fields.energy.consumption_wh_km.real_world.value",
           "source_value": 212,
-          "caveat": "ADAC 'Autotest-Verbrauch 21,2 kWh/100 km inklusive der Ladeverluste' (AT6591) — heavy real-world consumer, disclosed; single test vehicle"
+          "caveat": "ADAC 'Autotest-Verbrauch 21,2 kWh/100 km inklusive der Ladeverluste' (AT6591) Ã¢â‚¬â€ heavy real-world consumer, disclosed; single test vehicle"
         },
         "offer.purchase_price_excl_vat_eur": {
           "status": "RESEARCH_UNVERIFIED",
           "source": "rw_evidence",
           "json_path": "fields.purchase_price_excl_vat_eur.value",
           "source_value": 40563.33,
-          "caveat": "AT price via q4-etron-at-bev-204; audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed — derived/approximate tier"
+          "caveat": "AT price via q4-etron-at-bev-204; audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed Ã¢â‚¬â€ derived/approximate tier"
         },
         "emissions.co2_wltp_gpkm": {
           "status": "RESEARCH_UNVERIFIED",

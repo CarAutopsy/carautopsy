@@ -7,8 +7,8 @@
     "NOT_FOR_PUBLICATION"
   ],
   "spec_file": "data/trials/roadworthy_alfa_romeo_junior_elettrica_20261206.json",
-  "spec_blob_sha256": "81ec14fd770adf5790145fd0b61dcad47b0e932ca6424e194d896a1d7203b09f",
-  "harness_git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
+  "spec_blob_sha256": "d88fb7c2d129b29b6c0372e073b1243ac3984fd7393c21ea288c7d9db57612e7",
+  "harness_git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
   "scenario": {
     "first_registration_date": "2026-12-06",
     "first_registration_date_status": "SCENARIO",
@@ -26,7 +26,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/alfa-romeo.junior.elettrica_evidence_20261206.json",
-      "blob_sha256": "2b07d0b214df8e3ef02b731f7a4d157bdc7a9a075fbe8ca9c276b9e6504db8de"
+      "blob_sha256": "49a3f5f1f3ae9a15c1e3b482a8b43601a7b5ae0021e61c04f486d0c9602c6141"
     }
   },
   "engines": {
@@ -37,8 +37,8 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "d149abef08620533dfd7ba8bc1eb240902e3fe5a",
-      "git_dirty": true,
+      "git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
+      "git_dirty": false,
       "cars": {
         "alfa-romeo-junior-elettrica": {
           "status": "RAN",
@@ -175,7 +175,7 @@
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 2040,
           "transform": null,
-          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Speciale 1.620+420 = 2.040 kg); atlas GVW empty; single source — derived tier; AT atlas trim is the base Elettrica (less equipment than the tested Speciale)",
+          "caveat": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Speciale 1.620+420 = 2.040 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier; AT atlas trim is the base Elettrica (less equipment than the tested Speciale)",
           "value": 2040
         },
         {
@@ -196,7 +196,7 @@
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 62000,
           "transform": null,
-          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (AT6501) for the 115 kW (156 PS)/54 kWh configuration — the T2 atlas gap filled from the registration-document lane",
+          "excerpt": "ADAC 'Dauerleistung nach Fahrzeugschein 62 kW' (AT6501) for the 115 kW (156 PS)/54 kWh configuration Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane",
           "value": 62000
         },
         {

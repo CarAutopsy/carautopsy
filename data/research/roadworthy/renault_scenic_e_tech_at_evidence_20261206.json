@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "evidence_id": "ROADWORTHY-SCENIC-AT-001",
-  "operation": "ROADWORTHY-II work package SCENIC (Renault Scenic E-Tech 220 Long Range Iconic, Austria)",
+  "operation": "ROADWORTHY-II work package SCENIC (Renault Scenic E-Tech 220 Long Range Iconic, Austria) + ROADWORTHY III checkpoint audit: drivetrain evidence fielded",
   "collected_utc": "2026-12-06T22:20:00Z",
   "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01",
   "subject": "Renault Scenic E-Tech elektrisch 220 Long Range, trim Iconic, Austria, order code EA4 V3J1 J",
@@ -117,6 +117,12 @@
       "source": "ADAC-AT6440 'Garantie / garantierte Kapazität 8 Jahre, 160.000 km, 70 %'",
       "evidence_status": "verified",
       "limitation": "This is the BATTERY warranty (garantierte Kapazität = 70% SoH term); the Renault VEHICLE warranty duration is not documented by the collected sources — vehicle_years left null, never inferred. Qwen-Max batch-2 audit finding applied."
+    },
+    "performance.drive": {
+      "value": "fwd",
+      "source": "ADAC at6440 datasheet 'Kraftuebertragung Vorderrad' + 'Fremderregter Synchronmotor, vorn' (committed capture roadworthy_adac_at6440_renault_scenic_extract.txt)",
+      "evidence_status": "verified",
+      "note": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
     }
   },
   "open_items": [
@@ -126,4 +132,3 @@
     "WLTP range field tension check (as R5) applies at publication review"
   ]
 }
-

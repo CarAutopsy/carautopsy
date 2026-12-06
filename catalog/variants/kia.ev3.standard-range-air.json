@@ -13,7 +13,7 @@
     "variant_slug": "standard-range-air",
     "trim": "Air",
     "model_year_from": 2027,
-    "body_style": "SUV",
+    "body_style": "suv",
     "powertrain": "bev",
     "vehicle_class": "M1"
   },
@@ -158,6 +158,13 @@
       "confidence": "official",
       "market": "AT",
       "limitation": "Kia does not publish 30-min power; ADAC documents it per registration document; the 58,3 kWh e-Motor (150 kW/204 PS FWD) is identical to the Long Range FWD per the Kia AT list"
+    },
+    "performance.drive": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6480-kia-ev3-583-kwh-earth/kia-ev3-583-kwh-earth.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
     },
     "emissions.co2_wltp_gpkm": {
       "status": "verified",

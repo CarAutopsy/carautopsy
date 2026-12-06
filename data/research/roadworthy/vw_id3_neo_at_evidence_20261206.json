@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "evidence_id": "ROADWORTHY-ID3-AT-001",
-  "operation": "ROADWORTHY-II work package ID3 (VW ID.3 Neo 79 kWh Style, Austria)",
+  "operation": "ROADWORTHY-II work package ID3 (VW ID.3 Neo 79 kWh Style, Austria) + ROADWORTHY III checkpoint audit: drivetrain evidence fielded",
   "collected_utc": "2026-12-06T22:40:00Z",
   "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01; AT price from committed atlas B010",
   "subject": "VW ID.3 Neo 79 kWh Style (170 kW), Austria",
@@ -120,6 +120,12 @@
       "source": "ADAC-AT6679 'Garantie Allgemein/Rost 2 Jahre/12 Jahre' (vehicle) and 'Garantie/garantierte Kapazität 8 Jahre, 160.000 km / 70 %' (battery)",
       "evidence_status": "verified",
       "limitation": "vehicle_km for the 2-year general warranty not documented -> null"
+    },
+    "performance.drive": {
+      "value": "rwd",
+      "source": "ADAC at6679 'Hinterrad[antrieb]' (capture roadworthy_adac_at6679_vw_id3_extract.txt, sha256 921438dfd47f9ee81ee33a4df07cbda168365cdf0346ecb7e7b1ae218c572de6); MEB rear-motor configuration",
+      "evidence_status": "verified",
+      "note": "drivetrain type as documented; CORRECTS the composer's silent fwd default (ROADWORTHY III checkpoint audit F01/F02)"
     }
   },
   "open_items": [
@@ -129,4 +135,3 @@
     "WLTP 14,3 (ADAC) vs 14,4 (AT row lower bound) divergence preserved"
   ]
 }
-

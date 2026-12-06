@@ -7,8 +7,8 @@
     "NOT_FOR_PUBLICATION"
   ],
   "spec_file": "data/trials/roadworthy_renault_r4_etech_150_techno_20261206.json",
-  "spec_blob_sha256": "46245cb838c3943833cf7fb07dbfb655e3e351185571fb0eeeda1123e99c9920",
-  "harness_git_sha": "92aa7d5f8ce4613b2bc490ce896bef45f5fe5a79",
+  "spec_blob_sha256": "a1a8914c42143b5bab896fa4846b0e202c0f6489f0d9ed5f2cdd0b71d760bbcc",
+  "harness_git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
   "scenario": {
     "first_registration_date": "2026-12-06",
     "first_registration_date_status": "SCENARIO",
@@ -26,7 +26,7 @@
     },
     "rw_evidence": {
       "file": "data/research/roadworthy/renault.r4.etech.150-techno_evidence_20261206.json",
-      "blob_sha256": "4ee73cf21a8f11ce3f6f944b0185ec4a7fe5efaab5eb9c5b20a0ad2e48618c6f"
+      "blob_sha256": "949e097995b513a18a0847ef0317e32e152eef0939a9e429dd78439b63ccffb9"
     }
   },
   "engines": {
@@ -37,7 +37,7 @@
       "defaults_version": "1.0.0",
       "horizon_years_default": 5,
       "annual_km_default": 15000,
-      "git_sha": "92aa7d5f8ce4613b2bc490ce896bef45f5fe5a79",
+      "git_sha": "ed609972ada17915c07872a457a7d58ffe1710f6",
       "git_dirty": true,
       "cars": {
         "renault-r4-etech-150-techno": {
@@ -175,7 +175,7 @@
           "json_path": "fields.dimensions.max_permissible_mass_kg.value",
           "source_value": 1980,
           "transform": null,
-          "caveat": "EXACT cross-check: ADAC test car 1.537+443 = 1.980 kg = AT-doc GVW 1.980 kg (same powertrain configuration; ADAC test trim is the German-market Iconic â€” equipment equivalent)",
+          "caveat": "EXACT cross-check: ADAC test car 1.537+443 = 1.980 kg = AT-doc GVW 1.980 kg (same powertrain configuration; ADAC test trim is the German-market Iconic ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â equipment equivalent)",
           "value": 1980
         },
         {
@@ -196,7 +196,7 @@
           "json_path": "fields.performance.electric_motor_continuous_power_w.value",
           "source_value": 78000,
           "transform": null,
-          "excerpt": "AT price list Dauerleistung 78 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 78 kW' (at6541) â€” double-sourced",
+          "excerpt": "AT price list Dauerleistung 78 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 78 kW' (at6541) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â double-sourced",
           "value": 78000
         },
         {
