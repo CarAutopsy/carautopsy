@@ -18,7 +18,7 @@ test("capture required frontline-ii screenshots", async ({ page }, testInfo) => 
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(dir, `${tag}-homepage.png`), fullPage: true });
 
-  await page.goto("/catalogue?make=Tesla");
+  await page.goto("/catalogue/configurations?make=Tesla");
   await page.waitForSelector("tbody tr[data-variant-id]", { timeout: 30000 });
   await page.screenshot({ path: path.join(dir, `${tag}-tesla-catalogue.png`), fullPage: true });
 

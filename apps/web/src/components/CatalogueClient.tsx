@@ -146,7 +146,7 @@ export default function CatalogueClient({
     (pageOverride: number) => {
       const params = buildCatalogueParams({ q: query, make, model, year, powertrain, body_style: bodyStyle, page: pageOverride });
       const qs = params.toString();
-      return qs ? `/catalogue?${qs}` : "/catalogue";
+      return qs ? `/catalogue/configurations?${qs}` : "/catalogue/configurations";
     },
     [query, make, model, year, powertrain, bodyStyle],
   );
@@ -201,7 +201,8 @@ export default function CatalogueClient({
     <main id="main-content" className="container page-stack">
       <header className="page-heading">
         <p className="eyebrow">Vehicle catalogue</p>
-        <h1>Search and compare vehicles.</h1>
+        <h1>Search and compare configurations.</h1>
+        <p><a href="/catalogue">Browse research model families</a></p>
         <p className="muted">Calculation-ready configurations are shown first. Research records remain separate and clearly labelled.</p>
       </header>
       <div className="notice">
@@ -314,7 +315,7 @@ export default function CatalogueClient({
             {items.map((item) => (
               <tr key={item.variant_id} data-variant-id={item.variant_id}>
                 <th scope="row">
-                  <a href={`/vehicles/${encodeURIComponent(item.variant_id)}`}>{item.make} {item.model} {item.variant_name || ""}</a>
+                  <a href={`/vehicles/${encodeURIComponent(item.variant_id)}`}>{item.make && item.model ? `${item.make} ${item.model} ${item.variant_name || ""}` : `${item.make || "Vehicle"} — incomplete identity`}</a>
                 </th>
                 <td>{item.powertrain || "UNKNOWN"}</td>
                 <td>{item.model_year_from || "UNKNOWN"}{item.model_year_to ? `-${item.model_year_to}` : ""}</td>

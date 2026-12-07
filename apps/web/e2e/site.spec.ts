@@ -24,7 +24,7 @@ test("A02 manufacturer browsing", async ({ page }) => {
 });
 
 test("A03 catalogue pagination", async ({ page }) => {
-  await page.goto("/catalogue");
+  await page.goto("/catalogue/configurations");
   await expect(page.getByText(/Page 1 of/)).toBeVisible();
   const next = page.getByRole("button", { name: "Next" });
   if (await next.isEnabled()) {
@@ -34,13 +34,13 @@ test("A03 catalogue pagination", async ({ page }) => {
 });
 
 test("A04 catalogue filters", async ({ page }) => {
-  await page.goto("/catalogue");
+  await page.goto("/catalogue/configurations");
   await page.getByTestId("catalogue-search").fill("Tesla");
   await expect(page.getByText(/Tesla Model Y/).first()).toBeVisible();
 });
 
 test("A05 calculation-ready vehicles first", async ({ page }) => {
-  await page.goto("/catalogue");
+  await page.goto("/catalogue/configurations");
   const firstRow = page.locator("tbody tr").first();
   await expect(firstRow).toContainText("Calculation-ready");
 });
@@ -91,7 +91,7 @@ test("A09 residual value affects economic cost", async ({ page }) => {
 });
 
 test("A10 compare five vehicles", async ({ page }) => {
-  await page.goto("/catalogue");
+  await page.goto("/catalogue/configurations");
   const btns = page.locator("button:enabled").filter({ hasText: "Compare" });
   for (let i = 0; i < 5; i++) {
     await btns.first().click();
@@ -121,7 +121,7 @@ test("A13 no console errors", async ({ page }) => {
   page.on("console", (msg) => { if (msg.type() === "error") errors.push(msg.text()); });
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await page.goto("/catalogue");
+  await page.goto("/catalogue/configurations");
   await page.goto("/vehicles/renault.5.etech.52kwh-150");
   expect(errors).toEqual([]);
 });
@@ -153,10 +153,8 @@ test("F01 homepage search Tesla preserves the query", async ({ page }) => {
   await expect(page.getByTestId("catalogue-search")).toHaveValue("Tesla");
 });
 
-test("F02 manufacturer Tesla opens all eligible records", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("link", { name: "Tesla", exact: true }).click();
-  await expect(page).toHaveURL(/\/catalogue\?make=Tesla/);
+test("F02 canonical Tesla opens all eligible records", async ({ page }) => {
+  await page.goto("/catalogue/configurations?make=Tesla");
   await page.waitForSelector("tbody tr[data-variant-id]", { timeout: 20000 });
   const ids = await page.locator("tbody tr[data-variant-id]").evaluateAll((rows) => rows.map((r) => r.getAttribute("data-variant-id")));
   expect(ids).toContain("tesla.model-y.hinterradantrieb.rwd");
@@ -165,7 +163,7 @@ test("F02 manufacturer Tesla opens all eligible records", async ({ page }) => {
 });
 
 test("F03 Model 3 deep link survives asynchronous facet load", async ({ page }) => {
-  await page.goto("/catalogue?make=Tesla&model=Model%203");
+  await page.goto("/catalogue/configurations?make=Tesla&model=Model%203");
   await expect(page.getByText(/Page 1 of/)).toBeVisible();
   await expect(page.locator("select").nth(1)).toHaveValue("Model 3");
   await page.waitForSelector("tbody tr[data-variant-id]", { timeout: 20000 });
@@ -174,7 +172,7 @@ test("F03 Model 3 deep link survives asynchronous facet load", async ({ page }) 
 });
 
 test("F04 rapid manufacturer switching never applies stale facets", async ({ page }) => {
-  await page.goto("/catalogue");
+  await page.goto("/catalogue/configurations");
   const makeSelect = page.locator("select").first();
   await makeSelect.selectOption("Tesla");
   await makeSelect.selectOption("Volkswagen");
@@ -190,7 +188,7 @@ test("F05 paginated ids are unique and reconcile to the API total", async ({ pag
   const api = await page.request.get("/api/vehicles?limit=1&offset=0");
   expect(api.ok()).toBeTruthy();
   const total = ((await api.json()) as { total: number }).total;
-  await page.goto("/catalogue");
+  await page.goto("/catalogue/configurations");
   const collected: string[] = [];
   let prevFirst = "";
   for (;;) {
@@ -246,7 +244,7 @@ test("F08 quarantined Model 3 cannot execute TCO", async ({ page }) => {
 
 test("F09 engine outage shows an explicit unavailable state", async ({ page }) => {
   await page.route("**/api/**", (route) => route.abort());
-  await page.goto("/catalogue");
+  await page.goto("/catalogue/configurations");
   await expect(page.getByText("Vehicle service is temporarily unavailable. Please retry.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Retry", exact: true })).toBeVisible();
   await expect(page.getByText("Manufacturer and model filters are temporarily unavailable.")).toBeVisible();
@@ -277,12 +275,12 @@ test("F11 personal, business, fleet and report routes remain functional", async 
 test("F12 comparison selection respects eligibility and the six-slot cap", async ({ page }) => {
   // Research/quarantined buttons are disabled; Tesla rows live under the
   // manufacturer filter (accepted-first ordering).
-  await page.goto("/catalogue?make=Tesla");
+  await page.goto("/catalogue/configurations?make=Tesla");
   await page.waitForSelector("tbody tr[data-variant-id]", { timeout: 20000 });
   await expect(page.locator('tr[data-variant-id="tesla.model-y.juniper.rwd-60"] button')).toBeDisabled();
   await expect(page.locator('tr[data-variant-id="tesla.model-3.highland.rwd-60"] button')).toBeDisabled();
   await expect(page.locator('tr[data-variant-id="tesla.model-y.hinterradantrieb.rwd"] button')).toBeEnabled();
-  await page.goto("/catalogue");
+  await page.goto("/catalogue/configurations");
   await page.waitForSelector("tbody tr[data-variant-id]", { timeout: 20000 });
   for (let i = 0; i < 5; i++) {
     await page.locator("tbody button:enabled").filter({ hasText: "Compare" }).first().click();
@@ -299,6 +297,7 @@ test("F12 comparison selection respects eligibility and the six-slot cap", async
 test("F13 no internal paths or private evidence leak on customer pages", async ({ page }) => {
   for (const route of [
     "/",
+    "/catalogue/configurations?make=Tesla",
     "/catalogue?make=Tesla",
     "/vehicles/tesla.model-3.highland.rwd-60",
     "/vehicles/tesla.model-y.hinterradantrieb.rwd",
@@ -325,4 +324,21 @@ test("F14 mobile search and navigation", async ({ page }) => {
   await page.goto("/");
   const overflowHome = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflowHome).toBeLessThanOrEqual(2);
+});
+
+
+test("ledger browse includes recorded Tesla and BYD families independently of engine API", async ({ page }) => {
+  await page.route("**/api/**", (route) => route.abort());
+  await page.goto("/catalogue");
+  await expect(page.locator("[data-family-id]")).toHaveCount(150);
+  await page.locator('select[name="make"]').selectOption("Tesla");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.locator("[data-family-id]")).toHaveCount(2);
+  await expect(page.getByText("Tesla Model 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("Tesla Model Y", { exact: true })).toBeVisible();
+  await page.locator('select[name="make"]').selectOption("BYD");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.getByText("BYD Atto 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("BYD Dolphin", { exact: true })).toBeVisible();
+  await expect(page.getByText("Tesla Model 3", { exact: true })).toHaveCount(0);
 });
