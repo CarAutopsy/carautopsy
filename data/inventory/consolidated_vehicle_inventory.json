@@ -22,25 +22,28 @@
       "canonical_incomplete_identity": 2,
       "candidates_ingested": 10,
       "nexus_ingested": 595,
-      "r_int_008_xpeng_editions": 12
+      "r_int_008_xpeng_editions": 12,
+      "r_int_010_b002_corrections": 13,
+      "r_int_010_g9l_variants": 3,
+      "r_int_010_mg_b001_records": 9
     },
     "nexus_eligible_issues": 170,
     "nexus_contributing_issues": 50,
     "motor_atlas_batches": 15,
     "motor_atlas_correction_files": 18,
     "motor_atlas_correction_applications": 250,
-    "unique_configurations": 1105,
+    "unique_configurations": 1110,
     "distinct_manufacturers": 49,
-    "configs_with_price": 563,
-    "configs_with_battery": 305,
-    "configs_with_power": 783,
+    "configs_with_price": 568,
+    "configs_with_battery": 313,
+    "configs_with_power": 791,
     "configs_with_at_own_weight": 38,
     "configs_with_conflicts": 21,
-    "configs_with_quarantine_notices": 47,
-    "average_completeness_score": 48.2,
+    "configs_with_quarantine_notices": 60,
+    "average_completeness_score": 48.5,
     "first100_families_total": 152,
-    "first100_families_with_configs": 112,
-    "first100_families_without_configs": 40,
+    "first100_families_with_configs": 121,
+    "first100_families_without_configs": 31,
     "rosetta_identifiers": {
       "total_observations": 46,
       "sqlite_staged_observations": 0,
@@ -215,6 +218,16 @@
         "xpeng_provisional_rated_power_assertions": 17,
         "omoda_jaecoo_299_configs_touched": 10,
         "exeed_300_configs_ingested": 11
+      },
+      "r_int_010_integration": {
+        "enabled": true,
+        "digest_scope": "PUBLIC_ONLY",
+        "b002_corrections_applied": 13,
+        "b002_correction_configs_touched": 12,
+        "xpeng_g9l_variants_ingested": 3,
+        "mg_b001_configs_enriched": 7,
+        "mg_b001_configs_added": 2,
+        "mg_b001_targets_missing": 0
       }
     },
     "by_make": {
@@ -231,7 +244,7 @@
       "Citroen": 34,
       "Tesla": 34,
       "SEAT": 28,
-      "XPeng": 25,
+      "XPeng": 28,
       "Cupra": 20,
       "Alfa Romeo": 17,
       "DS Automobiles": 17,
@@ -242,10 +255,10 @@
       "EXEED": 11,
       "Hyundai": 10,
       "Leapmotor": 10,
+      "MG": 10,
       "Jeep": 9,
       "smart": 9,
       "Chery": 8,
-      "MG": 8,
       "Abarth": 6,
       "Ford": 6,
       "JAECOO": 6,
@@ -270,13 +283,13 @@
     },
     "sqlite_table_counts": {
       "manufacturers": 49,
-      "models": 247,
-      "configurations": 1105,
-      "spec_assertions": 3111,
-      "market_observations": 630,
-      "quarantine_notices": 150,
+      "models": 248,
+      "configurations": 1110,
+      "spec_assertions": 3220,
+      "market_observations": 636,
+      "quarantine_notices": 213,
       "conflicts": 73,
-      "family_gaps": 40,
+      "family_gaps": 31,
       "identifier_observations": 0,
       "configuration_identifier_links": 0,
       "ingestion_runs": 1
@@ -30362,7 +30375,7 @@
         "electric_peak_power_kw": null,
         "system_power_kw": 200.0,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
+        "battery_usable_kwh": 20.1,
         "battery_gross_kwh": 21.4,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": null,
@@ -30376,7 +30389,8 @@
       },
       "spec_provenance": {
         "system_power_kw": "195:G12-HYB-03",
-        "battery_gross_kwh": "195:G12-HYB-03"
+        "battery_gross_kwh": "195:G12-HYB-03",
+        "battery_usable_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_HS_PHEV"
       },
       "spec_assertions": [
         {
@@ -30390,6 +30404,24 @@
           "value": 21.4,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:G12-HYB-03"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 20.1,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_HS_PHEV"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 21.4,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_HS_PHEV"
+        },
+        {
+          "field": "mg_phev_electric_range_wltp_km",
+          "value": 100.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_HS_PHEV"
         }
       ],
       "conflicts": [],
@@ -30407,80 +30439,239 @@
         }
       ],
       "provenance": [
-        "195:G12-HYB-03"
+        "195:G12-HYB-03",
+        "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_HS_PHEV"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_HS_PHEV",
+          "reason": "MG HS PHEV extraction status: system power, engine specs, fuel consumption not yet extracted - B002 of this lane"
+        }
+      ],
+      "evidence_flags": [
+        "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 70,
       "identifiers": []
     },
     {
-      "config_id": "mg.mg4-ev-urban.luxury-design-edition.bev",
+      "config_id": "mg.im5.100-kwh-premium.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "MG",
       "make_slug": "mg",
-      "model": "MG4 EV Urban",
-      "model_slug": "mg4-ev-urban",
+      "model": "IM5",
+      "model_slug": "im5",
       "generation": null,
-      "variant": "Luxury / Design Edition",
-      "trim": "Luxury / Design Edition",
+      "variant": "100 kWh Premium",
+      "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_peak_power_kw": 300.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 96.5,
+        "battery_gross_kwh": 100.0,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 16.0,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": 405.0,
+        "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "wltp_consumption_kwh_100km": "195:NX-195-4",
-        "wltp_range_km": "195:NX-195-4"
+        "electric_peak_power_kw": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+        "battery_usable_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+        "battery_gross_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+        "wltp_consumption_kwh_100km": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
       },
       "spec_assertions": [
         {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 16.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "195:NX-195-4"
+          "field": "electric_peak_power_kw",
+          "value": 300.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
         },
         {
-          "field": "wltp_range_km",
-          "value": 405.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "195:NX-195-4"
+          "field": "battery_usable_kwh",
+          "value": 96.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 100.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+        },
+        {
+          "field": "mg_peak_power_ps",
+          "value": 407.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 53990.0,
+          "currency": "EUR",
+          "price_basis": "de_preise_und_ausstattung_uvp",
+          "price_date": "2026-08-19",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+          "source_ids": [
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+          ]
+        }
+      ],
       "provenance": [
-        "195:NX-195-4"
+        "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+          "reason": "MG IM5 DC fast charge note: 10-80% time applies to a 400-kW fast charger"
+        },
+        {
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+          "reason": "MG IM5 service interval: 1 Jahr/24.000 km; vehicle warranty: 7 Jahre/150.000 km"
+        }
+      ],
+      "evidence_flags": [
+        "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
+      "completeness_score": 70,
+      "identifiers": []
+    },
+    {
+      "config_id": "mg.im5.100-kwh-premium-awd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "MG",
+      "make_slug": "mg",
+      "model": "IM5",
+      "model_slug": "im5",
+      "generation": null,
+      "variant": "100 kWh Premium AWD",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 553.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 96.5,
+        "battery_gross_kwh": 100.0,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 19.7,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+        "battery_usable_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+        "battery_gross_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+        "wltp_consumption_kwh_100km": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 553.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 96.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 100.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 19.7,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+        },
+        {
+          "field": "mg_peak_power_ps",
+          "value": 751.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 58990.0,
+          "currency": "EUR",
+          "price_basis": "de_preise_und_ausstattung_uvp",
+          "price_date": "2026-08-19",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+          "source_ids": [
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+      ],
+      "source_kinds": [
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+          "reason": "MG IM5 DC fast charge note: 10-80% time applies to a 400-kW fast charger"
+        },
+        {
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+          "reason": "MG IM5 service interval: 1 Jahr/24.000 km; vehicle warranty: 7 Jahre/150.000 km"
+        }
+      ],
+      "evidence_flags": [
+        "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 70,
       "identifiers": []
     },
     {
@@ -30499,23 +30690,28 @@
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_peak_power_kw": 110.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 41.9,
+        "battery_gross_kwh": 42.8,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.5,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 325.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
-        "curb_weight_kg": null,
+        "curb_weight_kg": 1460.0,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "wltp_range_km": "195:NX-195-2"
+        "wltp_range_km": "195:NX-195-2",
+        "battery_gross_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD",
+        "battery_usable_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD",
+        "electric_peak_power_kw": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD",
+        "wltp_consumption_kwh_100km": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD",
+        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
       },
       "spec_assertions": [
         {
@@ -30523,6 +30719,108 @@
           "value": 325.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-2"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 42.8,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 41.9,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 110.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1460.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 325.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "mg_torque_nm",
+          "value": 250.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "mg_accel_0_100_s",
+          "value": 9.6,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "mg_vmax_kmh",
+          "value": 160.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "mg_dc_peak_kw",
+          "value": 82.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "mg_ac_onboard_kw",
+          "value": 11.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "mg_charge_time_2p2kw_10_100_h",
+          "value": 22.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "mg_charge_time_7kw_10_100_h",
+          "value": 7.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "mg_charge_time_50kw_10_80_min",
+          "value": 40.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "mg_charge_time_150kw_10_80_min",
+          "value": 28.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "mg_battery_max_operating_voltage_v",
+          "value": 364.8,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+        },
+        {
+          "field": "mg_battery_nominal_voltage_v",
+          "value": 302.4,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
         }
       ],
       "conflicts": [],
@@ -30540,16 +30838,169 @@
         }
       ],
       "provenance": [
-        "195:NX-195-2"
+        "195:NX-195-2",
+        "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD",
+          "reason": "MG4 Urban price gap: brochure carries no price table (site promotes AKTIONSPREISE via configurator); ledger has AT 19.990 EUR from another source"
+        }
+      ],
+      "evidence_flags": [
+        "MG_B001_PRIMARY_SOURCE_SHA256_PINNED",
+        "MG4_URBAN_BEV_TECH_TABLE_EVIDENCED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 25,
+      "completeness_score": 90,
+      "identifiers": []
+    },
+    {
+      "config_id": "mg.mg4-ev-urban.luxury-design-edition.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "MG",
+      "make_slug": "mg",
+      "model": "MG4 EV Urban",
+      "model_slug": "mg4-ev-urban",
+      "generation": null,
+      "variant": "Luxury / Design Edition",
+      "trim": "Luxury / Design Edition",
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 118.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 52.8,
+        "battery_gross_kwh": 53.9,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.0,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 405.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 1520.0,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "wltp_consumption_kwh_100km": "195:NX-195-4",
+        "wltp_range_km": "195:NX-195-4",
+        "battery_gross_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX",
+        "battery_usable_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX",
+        "electric_peak_power_kw": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX",
+        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+      },
+      "spec_assertions": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "195:NX-195-4"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 405.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "195:NX-195-4"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 53.9,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 52.8,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 118.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1520.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 405.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        },
+        {
+          "field": "mg_torque_nm",
+          "value": 250.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        },
+        {
+          "field": "mg_accel_0_100_s",
+          "value": 9.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        },
+        {
+          "field": "mg_vmax_kmh",
+          "value": 160.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        },
+        {
+          "field": "mg_dc_peak_kw",
+          "value": 87.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        },
+        {
+          "field": "mg_ac_onboard_kw",
+          "value": 11.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "195:NX-195-4",
+        "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX",
+          "reason": "MG4 Urban Luxury feature: Batterie-Vorkonditionierung (Luxury feature per brochure)"
+        }
+      ],
+      "evidence_flags": [
+        "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 90,
       "identifiers": []
     },
     {
@@ -30568,23 +31019,28 @@
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_peak_power_kw": 118.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 52.8,
+        "battery_gross_kwh": 53.9,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 416.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
-        "curb_weight_kg": null,
+        "curb_weight_kg": 1520.0,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "wltp_range_km": "195:NX-195-3"
+        "wltp_range_km": "195:NX-195-3",
+        "battery_gross_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG",
+        "battery_usable_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG",
+        "electric_peak_power_kw": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG",
+        "wltp_consumption_kwh_100km": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG",
+        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
       },
       "spec_assertions": [
         {
@@ -30592,21 +31048,128 @@
           "value": 416.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-3"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 53.9,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 52.8,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 118.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.3,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1520.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 416.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "mg_torque_nm",
+          "value": 250.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "mg_accel_0_100_s",
+          "value": 9.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "mg_vmax_kmh",
+          "value": 160.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "mg_dc_peak_kw",
+          "value": 87.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "mg_ac_onboard_kw",
+          "value": 11.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "mg_charge_time_2p2kw_10_100_h",
+          "value": 28.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "mg_charge_time_7kw_10_100_h",
+          "value": 9.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "mg_charge_time_50kw_10_80_min",
+          "value": 50.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "mg_charge_time_150kw_10_80_min",
+          "value": 30.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "mg_battery_max_operating_voltage_v",
+          "value": 387.6,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+        },
+        {
+          "field": "mg_battery_nominal_voltage_v",
+          "value": 321.3,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "195:NX-195-3"
+        "195:NX-195-3",
+        "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "MG_B001_PRIMARY_SOURCE_SHA256_PINNED",
+        "MG4_URBAN_BEV_TECH_TABLE_EVIDENCED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 15,
+      "completeness_score": 80,
       "identifiers": []
     },
     {
@@ -30637,14 +31200,15 @@
         "wltp_range_km": 340.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
-        "curb_weight_kg": null,
+        "curb_weight_kg": 1635.0,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "battery_usable_kwh": "195:NX-195-5",
         "battery_gross_kwh": "195:NX-195-5",
         "wltp_consumption_kwh_100km": "195:NX-195-5",
-        "wltp_range_km": "195:NX-195-5"
+        "wltp_range_km": "195:NX-195-5",
+        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
       },
       "spec_assertions": [
         {
@@ -30670,6 +31234,36 @@
           "value": 340.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-5"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1635.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 49.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 47.1,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "mg_accel_0_100_s",
+          "value": 8.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "mg_wltp_range_max_km",
+          "value": 480.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
         }
       ],
       "conflicts": [],
@@ -30687,16 +31281,25 @@
         }
       ],
       "provenance": [
-        "195:NX-195-5"
+        "195:NX-195-5",
+        "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE",
+          "reason": "MGS5 EV extraction status: power/charging/consumption rows not yet extracted - B002 of this lane"
+        }
+      ],
+      "evidence_flags": [
+        "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 60,
+      "completeness_score": 75,
       "identifiers": []
     },
     {
@@ -30727,14 +31330,15 @@
         "wltp_range_km": 480.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
-        "curb_weight_kg": null,
+        "curb_weight_kg": 1680.0,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "battery_usable_kwh": "195:NX-195-6",
         "battery_gross_kwh": "195:NX-195-6",
         "wltp_consumption_kwh_100km": "195:NX-195-6",
-        "wltp_range_km": "195:NX-195-6"
+        "wltp_range_km": "195:NX-195-6",
+        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
       },
       "spec_assertions": [
         {
@@ -30760,21 +31364,60 @@
           "value": 480.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-6"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1680.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 64.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 62.1,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "mg_accel_0_100_s",
+          "value": 6.3,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "mg_wltp_range_max_km",
+          "value": 480.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "195:NX-195-6"
+        "195:NX-195-6",
+        "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE",
+          "reason": "MGS5 EV extraction status: power/charging/consumption rows not yet extracted - B002 of this lane"
+        }
+      ],
+      "evidence_flags": [
+        "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
+      "completeness_score": 65,
       "identifiers": []
     },
     {
@@ -30805,14 +31448,15 @@
         "wltp_range_km": 465.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
-        "curb_weight_kg": null,
+        "curb_weight_kg": 1725.0,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "battery_usable_kwh": "195:NX-195-7",
         "battery_gross_kwh": "195:NX-195-7",
         "wltp_consumption_kwh_100km": "195:NX-195-7",
-        "wltp_range_km": "195:NX-195-7"
+        "wltp_range_km": "195:NX-195-7",
+        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
       },
       "spec_assertions": [
         {
@@ -30838,21 +31482,60 @@
           "value": 465.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-7"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1725.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 64.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 62.1,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "mg_accel_0_100_s",
+          "value": 6.3,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "mg_wltp_range_max_km",
+          "value": 480.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "195:NX-195-7"
+        "195:NX-195-7",
+        "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE",
+          "reason": "MGS5 EV extraction status: power/charging/consumption rows not yet extracted - B002 of this lane"
+        }
+      ],
+      "evidence_flags": [
+        "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
+      "completeness_score": 65,
       "identifiers": []
     },
     {
@@ -81537,6 +82220,18 @@
           "value": 160.0,
           "source_kind": "NEXUS #301 (Provisional Brochure Nennleistung)",
           "source_id": "NEXUS-301:g6-de-2026-10"
+        },
+        {
+          "field": "xpeng_dc_peak_kw",
+          "value": 451.0,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
+        },
+        {
+          "field": "xpeng_ac_time_5_100_h",
+          "value": 9.2,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
         }
       ],
       "conflicts": [],
@@ -81559,10 +82254,28 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: G6 facelift DC 451 kW covers merged Long+AWD (382 kW remains the Std value); the B002 'AWD not printed' ambiguity is resolved."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "DC row: 382 at xc=340 (Std only), 451 at xc=623 = merged Long+AWD center 619. The B002 'two values across three columns, AWD not printed' ambiguity is resolved: 451 covers Long AND AWD; the genuinely blank column is NONE - Std and merged Long+AWD cover all three."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: G6 facelift AC 5-100% 9.2h covers merged Long+AWD (7.3h remains the Std value)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "AC row: 7,3 at xc=340 (Std), 9,2 at xc=623 (merged Long+AWD)"
+        }
+      ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -81660,9 +82373,27 @@
         },
         {
           "field": "xpeng_brochure_rated_power_kw_provisional",
-          "value": 160.0,
-          "source_kind": "NEXUS #301 (Provisional Brochure Nennleistung)",
-          "source_id": "NEXUS-301:g6-de-2026-10"
+          "value": 110.0,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
+        },
+        {
+          "field": "xpeng_torque_nm",
+          "value": 440.0,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
+        },
+        {
+          "field": "xpeng_dc_peak_kw",
+          "value": 451.0,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
+        },
+        {
+          "field": "xpeng_ac_time_5_100_h",
+          "value": 9.2,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
         }
       ],
       "conflicts": [],
@@ -81686,10 +82417,44 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: G6 facelift Long Range Nennleistung 160 -> 110 kW (merged Std+Long center cell; '160 (Front 50 + Heck 110)' belongs to AWD Performance)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "Nennleistung row: '110' at xc=431 = merged Std+Long center (Std 340, Long 523, merged 431); '160 (Front 50 + Heck 110)' at Perf xc=715. B002 mis-assigned the second of only two values."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: G6 facelift Long Range torque 660 -> 440 Nm (merged Std+Long cell; 660 Nm belongs to AWD Performance)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "Drehmoment row: '440' at xc=431 (merged Std+Long), '660 (Front 220 + Heck 440)' at Perf"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: G6 facelift DC 451 kW covers merged Long+AWD (382 kW remains the Std value); the B002 'AWD not printed' ambiguity is resolved."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "DC row: 382 at xc=340 (Std only), 451 at xc=623 = merged Long+AWD center 619. The B002 'two values across three columns, AWD not printed' ambiguity is resolved: 451 covers Long AND AWD; the genuinely blank column is NONE - Std and merged Long+AWD cover all three."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: G6 facelift AC 5-100% 9.2h covers merged Long+AWD (7.3h remains the Std value)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "AC row: 7,3 at xc=340 (Std), 9,2 at xc=623 (merged Long+AWD)"
+        }
+      ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -82084,6 +82849,12 @@
           "value": 160.0,
           "source_kind": "NEXUS #301 (Provisional Brochure Nennleistung)",
           "source_id": "NEXUS-301:g9-de-2026-10"
+        },
+        {
+          "field": "xpeng_dc_peak_kw",
+          "value": 525.0,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
         }
       ],
       "conflicts": [],
@@ -82118,11 +82889,24 @@
         {
           "source_id": "NEXUS-301:g9-de-2026-10:contradiction",
           "reason": "RDX-C12: dc_peak_mapping (UNRESOLVED mapping (Std=445 and Long/Perf=525 is the natural reading but not printed); recorded as 2-value ambiguity)"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction (RDX-C12 resolved): G9 facelift DC 525 kW = merged Long+AWD (xc=623)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "coordinate positions"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: G9 facelift AC 5-100% mapping resolved - Std >=9h; Long+AWD >=10.5h (non-numeric brochure bounds kept as notice, not asserted)."
         }
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -82351,6 +83135,12 @@
           "value": 110.0,
           "source_kind": "NEXUS #301 (Provisional Brochure Nennleistung)",
           "source_id": "NEXUS-301:g9-de-2026-10"
+        },
+        {
+          "field": "xpeng_dc_peak_kw",
+          "value": 525.0,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
         }
       ],
       "conflicts": [],
@@ -82386,11 +83176,24 @@
         {
           "source_id": "NEXUS-301:g9-de-2026-10:contradiction",
           "reason": "RDX-C12: dc_peak_mapping (UNRESOLVED mapping (Std=445 and Long/Perf=525 is the natural reading but not printed); recorded as 2-value ambiguity)"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction (RDX-C12 resolved): G9 facelift DC 525 kW = merged Long+AWD (xc=623)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "coordinate positions"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: G9 facelift AC 5-100% mapping resolved - Std >=9h; Long+AWD >=10.5h (non-numeric brochure bounds kept as notice, not asserted)."
         }
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -82625,6 +83428,12 @@
           "value": 110.0,
           "source_kind": "NEXUS #301 (Provisional Brochure Nennleistung)",
           "source_id": "NEXUS-301:g9-de-2026-10"
+        },
+        {
+          "field": "xpeng_dc_peak_kw",
+          "value": 445.0,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
         }
       ],
       "conflicts": [],
@@ -82685,15 +83494,430 @@
         {
           "source_id": "NEXUS-301:g9-de-2026-10:contradiction",
           "reason": "RDX-C12: dc_peak_mapping (UNRESOLVED mapping (Std=445 and Long/Perf=525 is the natural reading but not printed); recorded as 2-value ambiguity)"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction (RDX-C12 resolved): G9 facelift DC 445 kW = Std (xc=333)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "coordinate positions"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: G9 facelift AC 5-100% mapping resolved - Std >=9h; Long+AWD >=10.5h (non-numeric brochure bounds kept as notice, not asserted)."
         }
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G9L",
+      "model_slug": "g9l",
+      "generation": "2026 Launch",
+      "variant": "AWD Performance Ultra (6-seater)",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 430.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": 110.0,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 553.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+        "battery_unspecified_kwh": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+        "wltp_range_km": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 430.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "battery_unspecified_kwh",
+          "value": 110.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 553.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_peak_power_ps",
+          "value": 585.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_seats",
+          "value": 6.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_dc_peak_kw",
+          "value": 540.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_v2l_max_kw",
+          "value": 6.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_frunk_l",
+          "value": 65.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 85600.0,
+          "currency": "EUR",
+          "price_basis": "de_uvp_from_incl_19pct_mwst",
+          "price_date": "2026-10-12",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+      ],
+      "source_kinds": [
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "reason": "Provisional WLTP notice (G9L shared spec): 21,1-22,5 kombiniert (Werte vorbehaltlich der finalen WLTP-Homologation)"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "reason": "G9L null fields with reason: kerb_weight: not stated in newsroom source; gross_net_battery_split: not stated (110-kWh-NCM as printed); ac_charging: not stated in newsroom source; tyre_sizes: Michelin mentioned without size; warranty: not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14"
+        }
+      ],
+      "evidence_flags": [
+        "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+        "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+        "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G9L",
+      "model_slug": "g9l",
+      "generation": "2026 Launch",
+      "variant": "AWD Performance Ultra (7-seater)",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 430.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": 110.0,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 553.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+        "battery_unspecified_kwh": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+        "wltp_range_km": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 430.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "battery_unspecified_kwh",
+          "value": 110.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 553.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_peak_power_ps",
+          "value": 585.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_vmax_kmh",
+          "value": 200.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_seats",
+          "value": 7.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_dc_peak_kw",
+          "value": 540.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_v2l_max_kw",
+          "value": 6.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_frunk_l",
+          "value": 65.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 79600.0,
+          "currency": "EUR",
+          "price_basis": "de_uvp_from_incl_19pct_mwst",
+          "price_date": "2026-10-12",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+      ],
+      "source_kinds": [
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "reason": "Provisional WLTP notice (G9L shared spec): 21,1-22,5 kombiniert (Werte vorbehaltlich der finalen WLTP-Homologation)"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "reason": "G9L null fields with reason: kerb_weight: not stated in newsroom source; gross_net_battery_split: not stated (110-kWh-NCM as printed); ac_charging: not stated in newsroom source; tyre_sizes: Michelin mentioned without size; warranty: not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14"
+        }
+      ],
+      "evidence_flags": [
+        "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+        "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+        "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G9L",
+      "model_slug": "g9l",
+      "generation": "2026 Launch",
+      "variant": "RWD Long Range Ultra (7-seater)",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 270.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": 110.0,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 591.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+        "battery_unspecified_kwh": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+        "wltp_range_km": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 270.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "battery_unspecified_kwh",
+          "value": 110.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 591.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_peak_power_ps",
+          "value": 367.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_vmax_kmh",
+          "value": 200.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_seats",
+          "value": 7.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_dc_peak_kw",
+          "value": 540.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_v2l_max_kw",
+          "value": 6.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        },
+        {
+          "field": "xpeng_frunk_l",
+          "value": 65.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 74600.0,
+          "currency": "EUR",
+          "price_basis": "de_uvp_from_incl_19pct_mwst",
+          "price_date": "2026-10-12",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 75600.0,
+          "currency": "EUR",
+          "price_basis": "at_uvp_from_incl_20pct_mwst_model_from_price",
+          "price_date": "2026-10-12",
+          "note": "AT newsroom model-level from-price (ab-Preis) attached to the entry variant; shared_specs keeps the model-level value",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+      ],
+      "source_kinds": [
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "reason": "Provisional WLTP notice (G9L shared spec): 21,1-22,5 kombiniert (Werte vorbehaltlich der finalen WLTP-Homologation)"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "reason": "G9L null fields with reason: kerb_weight: not stated in newsroom source; gross_net_battery_split: not stated (110-kWh-NCM as printed); ac_charging: not stated in newsroom source; tyre_sizes: Michelin mentioned without size; warranty: not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14"
+        }
+      ],
+      "evidence_flags": [
+        "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+        "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+        "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -82954,11 +84178,21 @@
         {
           "source_id": "NEXUS-301:l03-de-2026-10:contradiction",
           "reason": "RDX-I03: 178 kW = 242 PS but document prints 249 PS - internal inconsistency within one table"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render confirmation: all L03 DE 2026-10 merged-cell assignments recorded in B002 are correct; no corrections."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "ALL merged-cell assignments visually CONFIRMED correct as recorded in B002 (frunk 89=Std+Long, 44=Perf+Ultra, PowerX none; drive Heckantrieb Std+Long, Allrad Perf+Ultra; battery 71.1/70.4 spans Long+Perf+Ultra; AC 8.3 and DC 236 span Long+Perf+Ultra; DC times 20/18 span Long+Perf+Ultra); no corrections"
         }
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -83087,11 +84321,21 @@
         {
           "source_id": "NEXUS-301:l03-de-2026-10:contradiction",
           "reason": "RDX-I03: 178 kW = 242 PS but document prints 249 PS - internal inconsistency within one table"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render confirmation: all L03 DE 2026-10 merged-cell assignments recorded in B002 are correct; no corrections."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "ALL merged-cell assignments visually CONFIRMED correct as recorded in B002 (frunk 89=Std+Long, 44=Perf+Ultra, PowerX none; drive Heckantrieb Std+Long, Allrad Perf+Ultra; battery 71.1/70.4 spans Long+Perf+Ultra; AC 8.3 and DC 236 span Long+Perf+Ultra; DC times 20/18 span Long+Perf+Ultra); no corrections"
         }
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -83220,11 +84464,21 @@
         {
           "source_id": "NEXUS-301:l03-de-2026-10:contradiction",
           "reason": "RDX-I03: 178 kW = 242 PS but document prints 249 PS - internal inconsistency within one table"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render confirmation: all L03 DE 2026-10 merged-cell assignments recorded in B002 are correct; no corrections."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "ALL merged-cell assignments visually CONFIRMED correct as recorded in B002 (frunk 89=Std+Long, 44=Perf+Ultra, PowerX none; drive Heckantrieb Std+Long, Allrad Perf+Ultra; battery 71.1/70.4 spans Long+Perf+Ultra; AC 8.3 and DC 236 span Long+Perf+Ultra; DC times 20/18 span Long+Perf+Ultra); no corrections"
         }
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -83360,12 +84614,22 @@
         {
           "source_id": "NEXUS-301:l03-de-2026-10:contradiction",
           "reason": "RDX-I03: 178 kW = 242 PS but document prints 249 PS - internal inconsistency within one table"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render confirmation: all L03 DE 2026-10 merged-cell assignments recorded in B002 are correct; no corrections."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "ALL merged-cell assignments visually CONFIRMED correct as recorded in B002 (frunk 89=Std+Long, 44=Perf+Ultra, PowerX none; drive Heckantrieb Std+Long, Allrad Perf+Ultra; battery 71.1/70.4 spans Long+Perf+Ultra; AC 8.3 and DC 236 span Long+Perf+Ultra; DC times 20/18 span Long+Perf+Ultra); no corrections"
         }
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
         "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
-        "L03_EREV_POWERX"
+        "L03_EREV_POWERX",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -83531,11 +84795,21 @@
         {
           "source_id": "NEXUS-301:l03-de-2026-10:contradiction",
           "reason": "RDX-I03: 178 kW = 242 PS but document prints 249 PS - internal inconsistency within one table"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render confirmation: all L03 DE 2026-10 merged-cell assignments recorded in B002 are correct; no corrections."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "ALL merged-cell assignments visually CONFIRMED correct as recorded in B002 (frunk 89=Std+Long, 44=Perf+Ultra, PowerX none; drive Heckantrieb Std+Long, Allrad Perf+Ultra; battery 71.1/70.4 spans Long+Perf+Ultra; AC 8.3 and DC 236 span Long+Perf+Ultra; DC times 20/18 span Long+Perf+Ultra); no corrections"
         }
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -84674,8 +85948,8 @@
         "electric_peak_power_kw": 235.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": 93.9,
-        "battery_gross_kwh": 94.8,
+        "battery_usable_kwh": 106.7,
+        "battery_gross_kwh": 110.0,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 20.0,
         "measured_consumption_kwh_100km": null,
@@ -84688,8 +85962,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-301:x9-de-2026-11",
-        "battery_usable_kwh": "NEXUS-301:x9-de-2026-11",
-        "battery_gross_kwh": "NEXUS-301:x9-de-2026-11",
+        "battery_usable_kwh": "R-INT-010:c9a0615:b002-correction-addendum",
+        "battery_gross_kwh": "R-INT-010:c9a0615:b002-correction-addendum",
         "wltp_consumption_kwh_100km": "NEXUS-301:x9-de-2026-11",
         "wltp_range_km": "NEXUS-301:x9-de-2026-11",
         "curb_weight_kg": "NEXUS-301:x9-de-2026-11",
@@ -84699,18 +85973,6 @@
         {
           "field": "electric_peak_power_kw",
           "value": 235.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "NEXUS-301:x9-de-2026-11"
-        },
-        {
-          "field": "battery_usable_kwh",
-          "value": 93.9,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "NEXUS-301:x9-de-2026-11"
-        },
-        {
-          "field": "battery_gross_kwh",
-          "value": 94.8,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "NEXUS-301:x9-de-2026-11"
         },
@@ -84773,6 +86035,18 @@
           "value": 3300.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "NEXUS-301:x9-at-2026-05"
+        },
+        {
+          "field": "xpeng_dc_peak_kw",
+          "value": 542.0,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
+        },
+        {
+          "field": "xpeng_ac_time_5_100_h",
+          "value": 11.0,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
         }
       ],
       "conflicts": [
@@ -84867,11 +86141,53 @@
         {
           "source_id": "NEXUS-301:x9-at-2026-05:contradiction",
           "reason": "RDX-I02: Std: 535 x 20.0 = 107 kWh > 93.9 net; Long: 615 x 20.0 = 123 > 93.9; AWD: 580 x 20.8 = 120.6 > 106.7 - all physically inconsistent pairings; same possible wall-to-wall consumption explanation. FLAGGED, not resolved."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction (RDX-C05 retracted): X9 DE 2026-11 merged Long+AWD cell chemistry is NCM (Std remains LFP); the B002 resolution 'Std=LFP, Long=LFP, AWD=NCM' is retracted."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "Zelltyp row: LFP at xc=340 (Std center), NCM at xc=623 = merged Long+AWD center 619; identical binding in x9-at-2026-05 (NCM at 479 = merged center of Long 449 + AWD 502); visually confirmed merged cell in both renders"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: X9 DE 2026-11 Long Range battery_gross_kwh 94.8 -> 110.0 (brutto row: 94,8 Std-only, 110 merged Long+AWD; both editions agree)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "brutto row: 94,8 at xc=340 (Std only), 110 at xc=623 (merged Long+AWD); both editions agree"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: X9 DE 2026-11 Long Range battery_net_kwh 93.9 -> 106.7 (netto row merged Long+AWD cell)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "netto row: 93,9 at xc=340 (Std), 106,7 at xc=623 (merged Long+AWD)"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: X9 DE 2026-11 DC peak for merged Long+AWD is 542 kW (537 kW remains the Std value)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "DC row: 537 at xc=340 (Std), 542 at xc=623 (merged Long+AWD)"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: X9 DE 2026-11 AC 5-100% for merged Long+AWD is 11h (9.5h remains the Std value)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "AC row: 9,5h at xc=340 (Std), 11h at xc=623 (merged Long+AWD)"
         }
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_X9_LR_AWD_CHEMISTRY_NCM_CORRECTED_BY_B003",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -85002,6 +86318,18 @@
           "value": 3320.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "NEXUS-301:x9-at-2026-05"
+        },
+        {
+          "field": "xpeng_dc_peak_kw",
+          "value": 542.0,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
+        },
+        {
+          "field": "xpeng_ac_time_5_100_h",
+          "value": 11.0,
+          "source_kind": "NEXUS B003 correction addendum",
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum"
         }
       ],
       "conflicts": [],
@@ -85088,11 +86416,37 @@
         {
           "source_id": "NEXUS-301:x9-at-2026-05:contradiction",
           "reason": "RDX-I02: Std: 535 x 20.0 = 107 kWh > 93.9 net; Long: 615 x 20.0 = 123 > 93.9; AWD: 580 x 20.8 = 120.6 > 106.7 - all physically inconsistent pairings; same possible wall-to-wall consumption explanation. FLAGGED, not resolved."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction (RDX-C05 retracted): X9 DE 2026-11 merged Long+AWD cell chemistry is NCM (Std remains LFP); the B002 resolution 'Std=LFP, Long=LFP, AWD=NCM' is retracted."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "Zelltyp row: LFP at xc=340 (Std center), NCM at xc=623 = merged Long+AWD center 619; identical binding in x9-at-2026-05 (NCM at 479 = merged center of Long 449 + AWD 502); visually confirmed merged cell in both renders"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: X9 DE 2026-11 DC peak for merged Long+AWD is 542 kW (537 kW remains the Std value)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "DC row: 537 at xc=340 (Std), 542 at xc=623 (merged Long+AWD)"
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum",
+          "reason": "B003 visual-render correction: X9 DE 2026-11 AC 5-100% for merged Long+AWD is 11h (9.5h remains the Std value)."
+        },
+        {
+          "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
+          "reason": "AC row: 9,5h at xc=340 (Std), 11h at xc=623 (merged Long+AWD)"
         }
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_X9_LR_AWD_CHEMISTRY_NCM_CORRECTED_BY_B003",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -86223,33 +87577,7 @@
       "source_count": 1
     },
     {
-      "canonical_family": "BYD Seal U / Seal U DM-i",
-      "make": "BYD",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 4
-    },
-    {
       "canonical_family": "BYD Sealion 7",
-      "make": "BYD",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "BYD Shark",
       "make": "BYD",
       "target_rank": null,
       "ledger_status": "researched",
@@ -86289,32 +87617,6 @@
     },
     {
       "canonical_family": "Ford Focus",
-      "make": "Ford",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Ford Puma",
-      "make": "Ford",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Ford Tourneo Courier / E-Tourneo Courier",
       "make": "Ford",
       "target_rank": null,
       "ledger_status": "researched",
@@ -86483,32 +87785,6 @@
       "source_count": 2
     },
     {
-      "canonical_family": "MG HS",
-      "make": "MG",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 3
-    },
-    {
-      "canonical_family": "MG ZS",
-      "make": "MG",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 2
-    },
-    {
       "canonical_family": "MG3 Hybrid+",
       "make": "MG3",
       "target_rank": null,
@@ -86520,32 +87796,6 @@
         "verified real-world consumption (exact-configuration)"
       ],
       "source_count": 1
-    },
-    {
-      "canonical_family": "MG4 EV",
-      "make": "MG4",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 2
-    },
-    {
-      "canonical_family": "MGS5 EV",
-      "make": "MGS5",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 2
     },
     {
       "canonical_family": "Mazda 3",
@@ -86611,19 +87861,6 @@
         "verified real-world consumption (exact-configuration)"
       ],
       "source_count": 2
-    },
-    {
-      "canonical_family": "OMODA 5",
-      "make": "OMODA",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 3
     },
     {
       "canonical_family": "Peugeot 308 / 308 SW / e-308",

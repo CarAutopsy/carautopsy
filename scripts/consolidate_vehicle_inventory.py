@@ -32,6 +32,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 import catalog_quality  # noqa: E402
+import first100_alias_reconciler  # noqa: E402
 import ingest_rosetta_bulk_corpora as irbc  # noqa: E402
 
 FIRST100_PATH = ROOT / "data/research/first100/first100_family_ledger_20261205_v3.json"
@@ -42,6 +43,7 @@ ROSETTA_OBS_PATH = ROOT / "data/inventory/rosetta_identifier_observations.json"
 ROSETTA_LOCAL_294_296_PATH = ROOT / "data/inventory/rosetta_local_294_296.json"
 ROSETTA_297_298_DIGEST_PATH = ROOT / "data/inventory/rosetta_297_298_digest.json"
 ROSETTA_R_INT_008_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_008_digest.json"
+ROSETTA_R_INT_010_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_010_digest.json"
 ROSETTA_ADEME_318_QUARANTINE_PATH = ROOT / "data/inventory/rosetta_ademe_318_quarantine.json"
 ROSETTA_XPENG_CHERY_REPORT_PATH = ROOT / "data/inventory/rosetta_xpeng_chery_report.json"
 ROSETTA_EU_274_REPORT_PATH = ROOT / "data/inventory/rosetta_eu_274_reconciliation.json"
@@ -1645,6 +1647,235 @@ def integrate_r_int_008(
     return extra_obs, stats
 
 
+def integrate_r_int_010(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    raw_counts: Counter[str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Integrate R-INT-010: XPENG B003 (c9a0615: B002 correction addendum + G9L variants)
+    and MG Europe B001 (a9d9208: MG4 Urban / MGS5 EV / MG HS PHEV / IM5 DE prices).
+
+    Self-contained helper: consumes only the verified PUBLIC_ONLY records of
+    ``rosetta_r_int_010_digest.json`` (built by scripts/audit_and_digest_r_int_010.py directly
+    from the pinned git objects). Missing values stay null (no null-to-zero coercion), the
+    R-INT-008 digest artifacts are never altered, and existing specs are only filled when
+    currently null - corroborating values are recorded as additional spec_assertions.
+    """
+    if not ROSETTA_R_INT_010_DIGEST_PATH.exists():
+        return [], {"enabled": False}
+
+    dig = json.loads(ROSETTA_R_INT_010_DIGEST_PATH.read_text(encoding="utf-8"))
+    stats: dict[str, Any] = {
+        "enabled": True,
+        "digest_scope": dig.get("scope"),
+        "b002_corrections_applied": 0,
+        "b002_correction_configs_touched": 0,
+        "xpeng_g9l_variants_ingested": 0,
+        "mg_b001_configs_enriched": 0,
+        "mg_b001_configs_added": 0,
+        "mg_b001_targets_missing": 0,
+    }
+    correction_src = "R-INT-010:c9a0615:b002-correction-addendum"
+    touched_all: set[str] = set()
+
+    def _get_entry(target: str) -> dict[str, Any] | None:
+        entries = _get_entries(target)
+        return entries[0] if len(entries) == 1 else None
+
+    def _get_entries(target: str) -> list[dict[str, Any]]:
+        if target in store:
+            return [store[target]]
+        return [e for cid, e in store.items() if cid.startswith(target)]
+
+    def _add_notice(entry: dict[str, Any], source_id: str, reason: str) -> None:
+        qn = {"source_id": source_id, "reason": reason}
+        if qn not in entry["quarantine_notices"]:
+            entry["quarantine_notices"].append(qn)
+
+    def _add_flag(entry: dict[str, Any], flag: str) -> None:
+        if flag not in entry["evidence_flags"]:
+            entry["evidence_flags"].append(flag)
+
+    def _add_assertion(entry: dict[str, Any], field: str, value: Any, source_kind: str, source_id: str) -> None:
+        if value is None:
+            return
+        a = {"field": field, "value": float(value), "source_kind": source_kind, "source_id": source_id}
+        if a not in entry["spec_assertions"]:
+            entry["spec_assertions"].append(a)
+
+    # 1. XPENG B002 corrections (B003 visual-render addendum, authoritative over B002 values)
+    for corr in (dig.get("xpeng_b002_corrections") or {}).get("corrections", []):
+        integ = corr.get("integration") or {}
+        applied = False
+        for target in integ.get("targets", []):
+            for entry in _get_entries(target):
+                if entry is None:
+                    continue
+                for spec_field, val in (integ.get("spec_updates") or {}).items():
+                    if val is None:
+                        continue
+                    old = entry["specs"].get(spec_field)
+                    if old is None or abs(float(old) - float(val)) > 1e-9:
+                        entry["specs"][spec_field] = val
+                        entry["spec_provenance"][spec_field] = correction_src
+                        entry.setdefault("_spec_ranks", {})[spec_field] = 99
+                for sup in integ.get("supersede_assertions") or []:
+                    sup_field = sup.get("field")
+                    sup_value = sup.get("value")
+                    sup_prefix = str(sup.get("source_prefix") or "NEXUS-301:")
+                    entry["spec_assertions"] = [
+                        a for a in entry["spec_assertions"]
+                        if not (
+                            a.get("field") == sup_field
+                            and a.get("value") is not None
+                            and sup_value is not None
+                            and abs(float(a["value"]) - float(sup_value)) <= 1e-9
+                            and str(a.get("source_id", "")).startswith(sup_prefix)
+                        )
+                    ]
+                for a_field, a_val in (integ.get("assertion_updates") or {}).items():
+                    _add_assertion(entry, a_field, a_val, "NEXUS B003 correction addendum", correction_src)
+                for fl in integ.get("flags") or []:
+                    _add_flag(entry, fl)
+                _add_flag(entry, "XPENG_B003_B002_CORRECTION_APPLIED")
+                if integ.get("notice"):
+                    _add_notice(entry, correction_src, integ["notice"])
+                if corr.get("evidence"):
+                    _add_notice(entry, correction_src + ":evidence", corr["evidence"])
+                touched_all.add(entry["config_id"])
+                applied = True
+        if applied:
+            stats["b002_corrections_applied"] += 1
+            raw_counts["r_int_010_b002_corrections"] += 1
+    stats["b002_correction_configs_touched"] = len(touched_all)
+
+    # 2. XPENG G9L variants (B003 newsroom, provisional WLTP consumption flagged)
+    for rec in dig.get("xpeng_g9l_variants", []):
+        integ = rec.get("integration") or {}
+        src_id = f"R-INT-010:c9a0615:xpeng-europe-b003:{rec.get('source_id')}"
+        specs = make_empty_specs()
+        for k, v in (integ.get("specs") or {}).items():
+            if v is not None and k in specs:
+                specs[k] = v
+        market_obs = None
+        for m in integ.get("market_observations") or []:
+            market_obs = {**m, "source_id": src_id}
+        entry = add_observation_to_store(
+            store,
+            manifest_aliases,
+            source_kind="RESEARCH PACKET PUBLIC_ONLY",
+            source_id=src_id,
+            make_raw=rec.get("make") or "XPeng",
+            model_raw=rec.get("model") or "G9L",
+            generation_raw=rec.get("generation"),
+            variant_raw=integ.get("variant_raw"),
+            trim_raw=None,
+            model_year=integ.get("model_year"),
+            powertrain_raw=integ.get("powertrain"),
+            drivetrain_raw=integ.get("drivetrain"),
+            body_style_raw=None,
+            specs=specs,
+            market_obs=market_obs,
+            evidence_flags=list(integ.get("flags") or []),
+            confidence="nexus_research",
+        )
+        if not entry:
+            continue
+        at_mo = integ.get("at_market_observation")
+        if integ.get("attach_at_from_price") and at_mo:
+            add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="RESEARCH PACKET PUBLIC_ONLY",
+                source_id=src_id,
+                make_raw=rec.get("make") or "XPeng",
+                model_raw=rec.get("model") or "G9L",
+                generation_raw=rec.get("generation"),
+                variant_raw=integ.get("variant_raw"),
+                trim_raw=None,
+                model_year=integ.get("model_year"),
+                powertrain_raw=integ.get("powertrain"),
+                drivetrain_raw=integ.get("drivetrain"),
+                body_style_raw=None,
+                specs=make_empty_specs(),
+                market_obs={**at_mo, "source_id": src_id},
+                confidence="nexus_research",
+            )
+        for a_field, a_val in (integ.get("assertions") or {}).items():
+            _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+        for reason in integ.get("notices") or []:
+            _add_notice(entry, src_id, reason)
+        raw_counts["r_int_010_g9l_variants"] += 1
+        stats["xpeng_g9l_variants_ingested"] += 1
+
+    # 3. MG Europe B001 (MG4 Urban tech tables, MGS5 EV partial, HS PHEV, IM5 DE prices)
+    for rec in dig.get("mg_b001_observations", []):
+        oid = rec.get("observation_id")
+        src_id = f"R-INT-010:a9d9208:mg-europe-b001:{oid}"
+        for tint in rec.get("target_integrations") or []:
+            entry = store.get(tint.get("config_id"))
+            if entry is None:
+                stats["mg_b001_targets_missing"] += 1
+                continue
+            if src_id not in entry["provenance"]:
+                entry["provenance"].append(src_id)
+            if "RESEARCH PACKET PUBLIC_ONLY" not in entry["source_kinds"]:
+                entry["source_kinds"].append("RESEARCH PACKET PUBLIC_ONLY")
+            for k, v in (tint.get("specs_fill") or {}).items():
+                if v is None or k not in entry["specs"]:
+                    continue
+                if entry["specs"].get(k) is None:
+                    entry["specs"][k] = v
+                    entry["spec_provenance"][k] = src_id
+                    entry.setdefault("_spec_ranks", {})[k] = 99
+                _add_assertion(entry, k, v, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+            for a_field, a_val in (tint.get("assertions") or {}).items():
+                _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+            for fl in tint.get("flags") or []:
+                _add_flag(entry, fl)
+            for reason in tint.get("notices") or []:
+                _add_notice(entry, src_id, reason)
+            stats["mg_b001_configs_enriched"] += 1
+            raw_counts["r_int_010_mg_b001_records"] += 1
+        for nc in rec.get("add_as_new_configs") or []:
+            specs = make_empty_specs()
+            for k, v in (nc.get("specs") or {}).items():
+                if v is not None and k in specs:
+                    specs[k] = v
+            mo = None
+            if nc.get("market_observation"):
+                mo = {**nc["market_observation"], "source_id": src_id}
+            entry = add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="RESEARCH PACKET PUBLIC_ONLY",
+                source_id=src_id,
+                make_raw="MG",
+                model_raw=nc.get("model_raw") or "IM5",
+                generation_raw=nc.get("generation_raw"),
+                variant_raw=nc.get("variant_raw"),
+                trim_raw=None,
+                model_year=nc.get("model_year"),
+                powertrain_raw=nc.get("powertrain"),
+                drivetrain_raw=nc.get("drivetrain"),
+                body_style_raw=None,
+                specs=specs,
+                market_obs=mo,
+                evidence_flags=list(nc.get("flags") or []),
+                confidence="nexus_research",
+            )
+            if not entry:
+                continue
+            for a_field, a_val in (nc.get("assertions") or {}).items():
+                _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+            for reason in nc.get("notices") or []:
+                _add_notice(entry, src_id, reason)
+            stats["mg_b001_configs_added"] += 1
+            raw_counts["r_int_010_mg_b001_records"] += 1
+
+    return [], stats
+
+
 def link_rosetta_identifiers(
     configs_list: list[dict[str, Any]],
     manifest_aliases: dict[tuple[str, str], str],
@@ -2581,13 +2812,19 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     )
     r8_code_obs, r_int_008_stats = integrate_r_int_008(store, manifest_aliases, raw_counts)
     extra_code_obs.extend(r8_code_obs)
+    r10_extra_obs, r_int_010_stats = integrate_r_int_010(store, manifest_aliases, raw_counts)
+    extra_code_obs.extend(r10_extra_obs)
 
     # 5. Map FIRST100 families & identify P1 gaps (0 concrete configurations)
     f100 = json.loads(FIRST100_PATH.read_text(encoding="utf-8"))
     digest = json.loads(DIGEST_PATH.read_text(encoding="utf-8"))
     configs_by_family_key = defaultdict(list)
+    configs_by_canonical_family = defaultdict(list)
     for cfg in store.values():
         configs_by_family_key[(cfg["make_slug"], cfg["model_slug"])].append(cfg["config_id"])
+        alias_fam = first100_alias_reconciler.canonical_family_for_config(cfg)
+        if alias_fam:
+            configs_by_canonical_family[alias_fam].append(cfg["config_id"])
 
     family_gaps: list[dict[str, Any]] = []
     covered_families = 0
@@ -2609,7 +2846,7 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
             continue
         m_slug = catalog_quality.slugify(f_make)
         mod_slug, _ = norm_model(f_make, f_mod, manifest_aliases)
-        matched = configs_by_family_key.get((m_slug, mod_slug), [])
+        matched = configs_by_family_key.get((m_slug, mod_slug), []) or configs_by_canonical_family.get(cfam, [])
         if matched:
             covered_families += 1
         else:
@@ -2640,6 +2877,7 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     rosetta_summary["chery_298_enrichment"] = chery_298_stats
     rosetta_summary["ademe_318_enrichment"] = ademe_318_stats
     rosetta_summary["r_int_008_integration"] = r_int_008_stats
+    rosetta_summary["r_int_010_integration"] = r_int_010_stats
     by_make = Counter(c["make"] for c in configs_list)
     configs_with_price = sum(1 for c in configs_list if c["market_observations"])
     configs_with_battery = sum(1 for c in configs_list if any(c["specs"][k] is not None for k in ("battery_usable_kwh", "battery_gross_kwh", "battery_unspecified_kwh")))
@@ -2726,6 +2964,7 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         },
         "chery_298_enrichment": chery_298_stats,
         "r_int_008_integration": r_int_008_stats,
+        "r_int_010_integration": r_int_010_stats,
         "configurations": [
             {
                 "config_id": c["config_id"],
@@ -2887,6 +3126,7 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         "- **#301 XPENG B002 (`d5653c6` / `2d8a591`):** Populated G6/G9/P7+/X9/L03/original P7 variants and DE/AT/NL/NO/SE prices; original `P7` kept separate from `P7+`, historical `G9` (`Oct 2025 Historical`) separate from facelift `G9`, and `L03 PowerX Long Range (EREV)` separate from `L03` BEV. Rated power retained provisionally in assertions; German kerb mass mapped strictly to `curb_weight_kg`; `p7plus-de-2026-02` flagged narrative-only.",
         "- **#314 XPENG Swiss reproduction:** Reproduced all `33` `CH_TG` rows in `ch-036.jsonl` and `ch-037.jsonl`, correcting `#301`'s `0 XPENG rows` negative scan error.",
         "- **#299 OMODA/JAECOO (`48c93e8`) & #300 EXEED (`140619f`):** Ingested `10` Swiss TAS rows (`20` `CH_TG`+`EU` obs), resolving `RD-B001-C02` via `off_vehicle_charging_index`, plus `11` EXEED CN observations with `CNY` prices and CLTC ranges preserved separately from WLTP.",
+        f"- **R-INT-010 XPENG B003 (`c9a0615`) & MG B001 (`a9d9208`):** Applied `{r_int_010_stats.get('b002_corrections_applied', 0)}` B002 visual-render corrections across `{r_int_010_stats.get('b002_correction_configs_touched', 0)}` configs (X9 LR NCM/110/106.7 kWh & DC 542; G6 LR rated 110 kW / 440 Nm; G6 AWD DC 451; G9 DC 445/525 mapping; L03 visually confirmed), added `{r_int_010_stats.get('xpeng_g9l_variants_ingested', 0)}` G9L Ultra variants (DE 74.600/79.600/85.600 EUR, AT from 75.600 EUR, 110-kWh-NCM, 270/430 kW, 591/553 km, 540 kW DC), enriched `{r_int_010_stats.get('mg_b001_configs_enriched', 0)}` MG configs and added `{r_int_010_stats.get('mg_b001_configs_added', 0)}` MG IM5 configs from sha256-pinned media.mgmotor.eu sources (missing values stay null, zero null-to-zero coercions).",
         "",
         "## 8. Lossless EU 274 Reconciliation & R-INT-007 Correctness Repairs",
         "",

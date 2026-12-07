@@ -5,6 +5,8 @@ import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { projectLedger } from "./src/lib/ledger-browse.mjs";
 
+export { scaleTcoScenarioByMileage, buildTcoComparison, parseFilterHash, serializeFilterHash } from "./tco-compare.mjs";
+
 export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = async (relative, root = ROOT) => JSON.parse(await readFile(path.join(root, relative), "utf8"));
 const readOptional = async (relative, root = ROOT) => {

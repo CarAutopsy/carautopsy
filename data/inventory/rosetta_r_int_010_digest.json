@@ -1,0 +1,1500 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07",
+  "work_order": "R-INT-010",
+  "scope": "PUBLIC_ONLY",
+  "status_note": "Extracted verbatim from pinned git objects; no values inferred; missing values stay null with reasons.",
+  "source_provenance": {
+    "xpeng_b003": {
+      "commit": "c9a0615",
+      "commit_meta": "c9a06155c00e3bbff134d74c4c77423c56403313 | Cline (DRAGON) <cline@dragon.local> | 2026-12-07T17:29:34+01:00 | dragon: DRAGON-XPENG-EUROPE-B003 (final coverage + B002 provenance repair)",
+      "files": [
+        {
+          "path": "data/research/red-dragon/cline/xpeng-europe-b003/b002-correction-addendum.json",
+          "sha256": "dd7dce268b088861065e7261e8bbdc404e80cfa298dc86cb48f0a01da7cbdcf7",
+          "bytes": 9659
+        },
+        {
+          "path": "data/research/red-dragon/cline/xpeng-europe-b003/b003-source-manifest.json",
+          "sha256": "982ea7427ecb0cf17cd582cde26b241c369ea57b85c3711e379b2ff6091e8440",
+          "bytes": 5059
+        },
+        {
+          "path": "data/research/red-dragon/cline/xpeng-europe-b003/b003-variant-observations.json",
+          "sha256": "909c9b5c06462f6054766ab3ab4c7782afd6240fff9b209ea48f761da92b55cf",
+          "bytes": 10773
+        },
+        {
+          "path": "data/research/red-dragon/cline/xpeng-europe-b003/duplicate-collision-report.json",
+          "sha256": "9545eee8b3cc534167c6d5148f49668eda7ae2c6e8299c203c85ac8ffa7de891",
+          "bytes": 2612
+        },
+        {
+          "path": "data/research/red-dragon/cline/xpeng-europe-b003/market-coverage-matrix.json",
+          "sha256": "fb1f297d586d32a7e9f9c4eef5e226ef6112f523431602ea9fd0c9212563573d",
+          "bytes": 3447
+        },
+        {
+          "path": "data/research/red-dragon/cline/xpeng-europe-b003/gaps.json",
+          "sha256": "b5d897b07eb70e8abd41849af985b703eecf8814976a3661e992e67262d60268",
+          "bytes": 2346
+        }
+      ]
+    },
+    "mg_b001": {
+      "commit": "a9d9208",
+      "commit_meta": "a9d920894e2f22b1384e4dc1e8561019270ed9bc | Cline (DRAGON) <cline@dragon.local> | 2026-12-07T17:37:32+01:00 | dragon: DRAGON-MG-EUROPE-B001 (MG/SAIC lane kickoff, non-overlapping)",
+      "files": [
+        {
+          "path": "data/research/red-dragon/cline/mg-europe-b001/observations.json",
+          "sha256": "e58047e1e00abb9700da0ec0ad130ecab71789bb9029c22dabea4e18a4339ecf",
+          "bytes": 5712
+        },
+        {
+          "path": "data/research/red-dragon/cline/mg-europe-b001/sources.json",
+          "sha256": "60800ff79be0a7b5f5f81085bdd0353883c23aa0e50cda569dc61ecf61686e50",
+          "bytes": 2933
+        }
+      ]
+    },
+    "b003_source_manifest": {
+      "structure_ok": true,
+      "problems": [],
+      "schema_version": "dragon-xpeng-source-manifest-2",
+      "packet": "DRAGON-XPENG-EUROPE-B003",
+      "retrieval_dates_note": "All retrieval timestamps below are evidence-backed (filesystem creation UTC or fetch log). No future-dated values. B002 documents are NOT relisted here except where re-referenced.",
+      "source_count": 12,
+      "source_ids": [
+        "g9l-newsroom-de-2026-10-12",
+        "g9l-newsroom-at-2026-10-12",
+        "xpeng-de-warranty-2024-11-14",
+        "g6-no-2024-01",
+        "g6-preorder-2024-04-11",
+        "g6-fr-2024-08-21",
+        "g9-no-2024-01",
+        "g9-fr-2024-11-08",
+        "g9-de-2024-12",
+        "g6-se-2024-10-01-prislista",
+        "g9-se-2025-05-22-prislista",
+        "g3-csr-report-2022-05-25"
+      ],
+      "sources_with_sha256": [
+        "g6-no-2024-01"
+      ],
+      "sources_with_provisional_warning": [
+        "g9l-newsroom-de-2026-10-12",
+        "g9l-newsroom-at-2026-10-12"
+      ],
+      "provisional_warning_texts": [
+        {
+          "source_id": "g9l-newsroom-de-2026-10-12",
+          "warning_text": "Energieverbrauch kombiniert 21,1-22,5 kWh/100 km; CO2-Emissionen kombiniert: 0 g/km; CO2-Klasse: A, Werte vorbehaltlich der finalen WLTP-Homologation"
+        }
+      ],
+      "future_dated_retrievals_found": 0
+    },
+    "mg_sources": {
+      "structure_ok": true,
+      "problems": [],
+      "schema_version": "dragon-mg-sources-1",
+      "packet": "DRAGON-MG-EUROPE-B001 (lane kickoff, non-overlapping with XPENG/Chery/BYD)",
+      "rationale": "MG (SAIC) identified as next uncovered high-volume Chinese EV family in the Grand Ledger: 8 configurations, zero prior NEXUS submissions (Leapmotor+smart covered by closed #197 from another lane; BYD excluded per owner instruction). MG is the highest-volume Chinese brand in Europe.",
+      "source_count": 7,
+      "source_ids": [
+        "mg4-urban-at-12.26",
+        "mg4-mce-at-10.26",
+        "mgs5ev-at-7.26",
+        "mg-hs-range-at-7.26",
+        "mg-zs-range-7.26",
+        "mg-im5-preise-de-2026-08-19",
+        "mg-im6-preise-de-2026-08-19"
+      ],
+      "ledger_targets": [
+        "mg.mg4-ev-urban.luxury-design-edition.bev",
+        "mg.mg4-ev-urban.comfort-standard-range.unknown",
+        "mg.mg4-ev-urban.comfort-long-range.unknown",
+        "mg.mgs5-ev.comfort-standard-range.bev",
+        "mg.mgs5-ev.comfort-long-range.bev",
+        "mg.mgs5-ev.luxury-long-range.bev",
+        "mg.hs-phev-comfort-luxury.standard.phev",
+        "mg.zs-hybrid-select-comfort-luxury.standard.hev"
+      ],
+      "retrieved_utc_note": "2026-12-07T17:00Z-17:15Z window (filesystem evidence; measured, not constructed)"
+    }
+  },
+  "verification": {
+    "b003_source_manifest_structure_ok": true,
+    "mg_sources_structure_ok": true,
+    "expected_value_checks_all_ok": true,
+    "g9l_variants_recorded": 3,
+    "b002_corrections_recorded": 13,
+    "mg_observations_recorded": 6,
+    "scope_scan_clean": true
+  },
+  "xpeng_b002_corrections": {
+    "addendum_status": "CORRECTION ADDENDUM to NEXUS #301 (NX-20261208-DRAGON-XPENG-EUROPE-B002-PRIMARY-SOURCES). The original submission is preserved unmodified; this addendum corrects provenance metadata and specific extracted values. Original evidence files are not modified.",
+    "method": "original PDF pages rendered to PNG at 2x via pdfjs-dist 3.11.174 + @napi-rs/canvas; ambiguous rows additionally cropped at 1.6-2x; text-item coordinates cross-checked (x0/xc per item, column centers calibrated from the Energieverbrauch row)",
+    "corrections": [
+      {
+        "correction_id": "x9_de_2026_11.cell_type",
+        "addendum_group": "x9_de_2026_11",
+        "model": "X9",
+        "variant_scope": "Long Range + AWD (merged cells)",
+        "field": "cell_type",
+        "b002_value": "LFP",
+        "corrected": "NCM",
+        "evidence": "Zelltyp row: LFP at xc=340 (Std center), NCM at xc=623 = merged Long+AWD center 619; identical binding in x9-at-2026-05 (NCM at 479 = merged center of Long 449 + AWD 502); visually confirmed merged cell in both renders",
+        "integration": {
+          "targets": [
+            "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+            "xpeng.x9.h93aevr.performance-awd.my2026.bev"
+          ],
+          "spec_updates": {},
+          "assertion_updates": {},
+          "supersede_assertions": [],
+          "flags": [
+            "XPENG_X9_LR_AWD_CHEMISTRY_NCM_CORRECTED_BY_B003"
+          ],
+          "notice": "B003 visual-render correction (RDX-C05 retracted): X9 DE 2026-11 merged Long+AWD cell chemistry is NCM (Std remains LFP); the B002 resolution 'Std=LFP, Long=LFP, AWD=NCM' is retracted."
+        }
+      },
+      {
+        "correction_id": "x9_de_2026_11.battery_gross_kwh",
+        "addendum_group": "x9_de_2026_11",
+        "model": "X9",
+        "variant_scope": "Long Range (merged Long+AWD cells)",
+        "field": "battery_gross_kwh",
+        "b002_value": 94.8,
+        "corrected": 110.0,
+        "evidence": "brutto row: 94,8 at xc=340 (Std only), 110 at xc=623 (merged Long+AWD); both editions agree",
+        "integration": {
+          "targets": [
+            "xpeng.x9.h93aevr.long-range-fwd.my2026.bev"
+          ],
+          "spec_updates": {
+            "battery_gross_kwh": 110.0
+          },
+          "assertion_updates": {},
+          "supersede_assertions": [
+            {
+              "field": "battery_gross_kwh",
+              "value": 94.8,
+              "source_prefix": "NEXUS-301:"
+            }
+          ],
+          "flags": [],
+          "notice": "B003 visual-render correction: X9 DE 2026-11 Long Range battery_gross_kwh 94.8 -> 110.0 (brutto row: 94,8 Std-only, 110 merged Long+AWD; both editions agree)."
+        }
+      },
+      {
+        "correction_id": "x9_de_2026_11.battery_net_kwh",
+        "addendum_group": "x9_de_2026_11",
+        "model": "X9",
+        "variant_scope": "Long Range (merged Long+AWD cells)",
+        "field": "battery_net_kwh",
+        "b002_value": 93.9,
+        "corrected": 106.7,
+        "evidence": "netto row: 93,9 at xc=340 (Std), 106,7 at xc=623 (merged Long+AWD)",
+        "integration": {
+          "targets": [
+            "xpeng.x9.h93aevr.long-range-fwd.my2026.bev"
+          ],
+          "spec_updates": {
+            "battery_usable_kwh": 106.7
+          },
+          "assertion_updates": {},
+          "supersede_assertions": [
+            {
+              "field": "battery_usable_kwh",
+              "value": 93.9,
+              "source_prefix": "NEXUS-301:"
+            }
+          ],
+          "flags": [],
+          "notice": "B003 visual-render correction: X9 DE 2026-11 Long Range battery_net_kwh 93.9 -> 106.7 (netto row merged Long+AWD cell)."
+        }
+      },
+      {
+        "correction_id": "x9_de_2026_11.dc_peak_kw",
+        "addendum_group": "x9_de_2026_11",
+        "model": "X9",
+        "variant_scope": "Long Range + AWD (merged cells)",
+        "field": "dc_peak_kw",
+        "b002_value": 537,
+        "corrected": 542,
+        "evidence": "DC row: 537 at xc=340 (Std), 542 at xc=623 (merged Long+AWD)",
+        "integration": {
+          "targets": [
+            "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+            "xpeng.x9.h93aevr.performance-awd.my2026.bev"
+          ],
+          "spec_updates": {},
+          "assertion_updates": {
+            "xpeng_dc_peak_kw": 542.0
+          },
+          "supersede_assertions": [],
+          "flags": [],
+          "notice": "B003 visual-render correction: X9 DE 2026-11 DC peak for merged Long+AWD is 542 kW (537 kW remains the Std value)."
+        }
+      },
+      {
+        "correction_id": "x9_de_2026_11.ac_time_5_100_h",
+        "addendum_group": "x9_de_2026_11",
+        "model": "X9",
+        "variant_scope": "Long Range + AWD (merged cells)",
+        "field": "ac_time_5_100_h",
+        "b002_value": "ambiguous",
+        "corrected": "11h",
+        "evidence": "AC row: 9,5h at xc=340 (Std), 11h at xc=623 (merged Long+AWD)",
+        "integration": {
+          "targets": [
+            "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+            "xpeng.x9.h93aevr.performance-awd.my2026.bev"
+          ],
+          "spec_updates": {},
+          "assertion_updates": {
+            "xpeng_ac_time_5_100_h": 11.0
+          },
+          "supersede_assertions": [],
+          "flags": [],
+          "notice": "B003 visual-render correction: X9 DE 2026-11 AC 5-100% for merged Long+AWD is 11h (9.5h remains the Std value)."
+        }
+      },
+      {
+        "correction_id": "g6_de_2026_10.long_range_rated_power_kw",
+        "addendum_group": "g6_de_2026_10",
+        "model": "G6",
+        "variant_scope": "RWD Long Range",
+        "field": "long_range.rated_power_kw",
+        "b002_value": 160,
+        "corrected": 110,
+        "evidence": "Nennleistung row: '110' at xc=431 = merged Std+Long center (Std 340, Long 523, merged 431); '160 (Front 50 + Heck 110)' at Perf xc=715. B002 mis-assigned the second of only two values.",
+        "integration": {
+          "targets": [
+            "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev"
+          ],
+          "spec_updates": {},
+          "assertion_updates": {
+            "xpeng_brochure_rated_power_kw_provisional": 110.0
+          },
+          "supersede_assertions": [
+            {
+              "field": "xpeng_brochure_rated_power_kw_provisional",
+              "value": 160.0,
+              "source_prefix": "NEXUS-301:"
+            }
+          ],
+          "flags": [],
+          "notice": "B003 visual-render correction: G6 facelift Long Range Nennleistung 160 -> 110 kW (merged Std+Long center cell; '160 (Front 50 + Heck 110)' belongs to AWD Performance)."
+        }
+      },
+      {
+        "correction_id": "g6_de_2026_10.long_range_torque_nm",
+        "addendum_group": "g6_de_2026_10",
+        "model": "G6",
+        "variant_scope": "RWD Long Range",
+        "field": "long_range.torque_nm",
+        "b002_value": 660,
+        "corrected": 440,
+        "evidence": "Drehmoment row: '440' at xc=431 (merged Std+Long), '660 (Front 220 + Heck 440)' at Perf",
+        "integration": {
+          "targets": [
+            "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev"
+          ],
+          "spec_updates": {},
+          "assertion_updates": {
+            "xpeng_torque_nm": 440.0
+          },
+          "supersede_assertions": [],
+          "flags": [],
+          "notice": "B003 visual-render correction: G6 facelift Long Range torque 660 -> 440 Nm (merged Std+Long cell; 660 Nm belongs to AWD Performance)."
+        }
+      },
+      {
+        "correction_id": "g6_de_2026_10.awd_dc_peak_kw",
+        "addendum_group": "g6_de_2026_10",
+        "model": "G6",
+        "variant_scope": "RWD Long Range + AWD Performance (merged cells)",
+        "field": "awd.dc_peak_kw",
+        "b002_value": null,
+        "corrected": 451,
+        "evidence": "DC row: 382 at xc=340 (Std only), 451 at xc=623 = merged Long+AWD center 619. The B002 'two values across three columns, AWD not printed' ambiguity is resolved: 451 covers Long AND AWD; the genuinely blank column is NONE - Std and merged Long+AWD cover all three.",
+        "integration": {
+          "targets": [
+            "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+            "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev"
+          ],
+          "spec_updates": {},
+          "assertion_updates": {
+            "xpeng_dc_peak_kw": 451.0
+          },
+          "supersede_assertions": [],
+          "flags": [],
+          "notice": "B003 visual-render correction: G6 facelift DC 451 kW covers merged Long+AWD (382 kW remains the Std value); the B002 'AWD not printed' ambiguity is resolved."
+        }
+      },
+      {
+        "correction_id": "g6_de_2026_10.awd_ac_time_5_100_h",
+        "addendum_group": "g6_de_2026_10",
+        "model": "G6",
+        "variant_scope": "RWD Long Range + AWD Performance (merged cells)",
+        "field": "awd.ac_time_5_100_h",
+        "b002_value": null,
+        "corrected": 9.2,
+        "evidence": "AC row: 7,3 at xc=340 (Std), 9,2 at xc=623 (merged Long+AWD)",
+        "integration": {
+          "targets": [
+            "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+            "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev"
+          ],
+          "spec_updates": {},
+          "assertion_updates": {
+            "xpeng_ac_time_5_100_h": 9.2
+          },
+          "supersede_assertions": [],
+          "flags": [],
+          "notice": "B003 visual-render correction: G6 facelift AC 5-100% 9.2h covers merged Long+AWD (7.3h remains the Std value)."
+        }
+      },
+      {
+        "correction_id": "g9_de_2026_10.dc_peak_std",
+        "addendum_group": "g9_de_2026_10",
+        "model": "G9",
+        "variant_scope": "RWD Standard Range (facelift)",
+        "field": "dc_peak_mapping[Std]",
+        "b002_value": "ambiguous (RDX-C12)",
+        "corrected": 445.0,
+        "evidence": "coordinate positions",
+        "integration": {
+          "targets": [
+            "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev"
+          ],
+          "spec_updates": {},
+          "assertion_updates": {
+            "xpeng_dc_peak_kw": 445.0
+          },
+          "supersede_assertions": [],
+          "flags": [],
+          "notice": "B003 visual-render correction (RDX-C12 resolved): G9 facelift DC 445 kW = Std (xc=333)."
+        }
+      },
+      {
+        "correction_id": "g9_de_2026_10.dc_peak_long_awd",
+        "addendum_group": "g9_de_2026_10",
+        "model": "G9",
+        "variant_scope": "RWD Long Range + AWD Performance (facelift, merged cells)",
+        "field": "dc_peak_mapping[Long+AWD]",
+        "b002_value": "ambiguous (RDX-C12)",
+        "corrected": 525.0,
+        "evidence": "coordinate positions",
+        "integration": {
+          "targets": [
+            "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+            "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev"
+          ],
+          "spec_updates": {},
+          "assertion_updates": {
+            "xpeng_dc_peak_kw": 525.0
+          },
+          "supersede_assertions": [],
+          "flags": [],
+          "notice": "B003 visual-render correction (RDX-C12 resolved): G9 facelift DC 525 kW = merged Long+AWD (xc=623)."
+        }
+      },
+      {
+        "correction_id": "g9_de_2026_10.ac_time_mapping",
+        "addendum_group": "g9_de_2026_10",
+        "model": "G9",
+        "variant_scope": "facelift (Std vs merged Long+AWD)",
+        "field": "ac_time_mapping",
+        "b002_value": null,
+        "corrected": {
+          "Std": ">=9h (xc=333)",
+          "Long+AWD": ">=10.5h (xc=623)"
+        },
+        "evidence": "coordinate positions",
+        "integration": {
+          "targets": [
+            "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+            "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+            "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev"
+          ],
+          "spec_updates": {},
+          "assertion_updates": {},
+          "supersede_assertions": [],
+          "flags": [],
+          "notice": "B003 visual-render correction: G9 facelift AC 5-100% mapping resolved - Std >=9h; Long+AWD >=10.5h (non-numeric brochure bounds kept as notice, not asserted)."
+        }
+      },
+      {
+        "correction_id": "l03_de_2026_10.confirmed_no_corrections",
+        "addendum_group": "l03_de_2026_10",
+        "model": "L03",
+        "variant_scope": "all DE 2026-10 variants",
+        "field": "merged_cell_assignments",
+        "b002_value": "unverified",
+        "corrected": "CONFIRMED correct",
+        "evidence": "ALL merged-cell assignments visually CONFIRMED correct as recorded in B002 (frunk 89=Std+Long, 44=Perf+Ultra, PowerX none; drive Heckantrieb Std+Long, Allrad Perf+Ultra; battery 71.1/70.4 spans Long+Perf+Ultra; AC 8.3 and DC 236 span Long+Perf+Ultra; DC times 20/18 span Long+Perf+Ultra); no corrections",
+        "integration": {
+          "targets": [
+            "xpeng.l03.d03v."
+          ],
+          "spec_updates": {},
+          "assertion_updates": {},
+          "supersede_assertions": [],
+          "flags": [
+            "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED"
+          ],
+          "notice": "B003 visual-render confirmation: all L03 DE 2026-10 merged-cell assignments recorded in B002 are correct; no corrections."
+        }
+      }
+    ],
+    "retraction_rdx_c05": {
+      "b002_claim": "RESOLVED as Std/Long=LFP, AWD=NCM",
+      "correction": "WRONG resolution; both editions actually agree: Std=LFP only; Long+AWD=NCM (110 kWh gross / 106.7 net). The AT-vs-DE chemistry contradiction does not exist; the real AT/DE edition deltas remain boot volume (721/2250 vs 625/2386) and Std consumption (20.2 vs 20.0) and accel rounding (7.75 vs 7.8).",
+      "status": "CORRECTED with explicit evidence; chemistry mapping no longer unresolved"
+    },
+    "confirmed_no_corrections": [
+      {
+        "group": "l03_de_2026_10",
+        "status": "ALL merged-cell assignments visually CONFIRMED correct as recorded in B002 (frunk 89=Std+Long, 44=Perf+Ultra, PowerX none; drive Heckantrieb Std+Long, Allrad Perf+Ultra; battery 71.1/70.4 spans Long+Perf+Ultra; AC 8.3 and DC 236 span Long+Perf+Ultra; DC times 20/18 span Long+Perf+Ultra); no corrections"
+      }
+    ],
+    "unresolved_remaining": [
+      "L03 and X9 range x consumption exceeding battery capacity (see wltp_basis_interpretation)",
+      "X9 boot volume AT vs DE (721/2250 vs 625/2386)",
+      "X9 Std consumption AT 20.2 vs DE 20.0",
+      "G9 V2L 6 kW (2025-10) vs 3.3 kW (2026-10)"
+    ],
+    "wltp_basis_interpretation": {
+      "issue": "In B002 the range x consumption > battery capacity arithmetic was flagged as internal inconsistency without interpretation. Correction adds the standing hypothesis, clearly marked as interpretation, not fact.",
+      "analysis": "For every BEV variant in the DE brochures the printed WLTP combined consumption multiplied by the printed WLTP combined range exceeds the printed (gross or net) battery capacity by a consistent factor of roughly 1.17-1.27 (e.g. G6 Std 480x16.6=79.7 vs 67.8 net; P7+ Long 530x16.4=86.9 vs 74.2; X9 Long 615x20.0=123 vs 110 gross; L03 Std 445x15.3=68.1 vs 57.6). The single consistent row is L03 PowerX (215x16.9=36.3 vs 36.1 net, factor 1.01).",
+      "hypothesis": "the printed Stromverbrauch/Energieverbrauch values may be quoted wall-to-wheel (including charging losses) while the ranges are battery-to-wheel WLTP figures; a ~20-25% charging-loss factor would reconcile the mismatch. XPENG documents do not state the measurement basis; EU type-approval consumption is normally measured at the REESS (battery-to-wheel), so the printed values may follow a different convention (e.g. German energy-label practice).",
+      "status": "INTERPRETATION - flagged, not resolved; the documents do not state the basis; no alternative consumption figures are invented",
+      "tco_consequence": "cost-per-km computations must NOT combine printed consumption with printed range as if both were battery-to-wheel; the peer review should decide the canonical basis"
+    }
+  },
+  "xpeng_g9l_variants": [
+    {
+      "observation_id": "DRAGON_XPENG_G9L_RWD_LRU_7S",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": "2026 Launch",
+      "generation_detail": "2026 launch, European premiere Paris Motor Show 2026-10-12",
+      "variant": "RWD Long Range Ultra (7-seater)",
+      "source_id": "g9l-newsroom-de-2026-10-12",
+      "source_note": null,
+      "price_eur_from_de": 74600.0,
+      "vat_basis_de": "UVP inkl. 19 % MwSt.",
+      "battery_kwh_chemistry": "110-kWh-NCM (as printed; no gross/net split stated in source)",
+      "battery_unspecified_kwh": 110.0,
+      "battery_chemistry": "NCM",
+      "drive": "RWD",
+      "peak_power_kw": 270.0,
+      "peak_power_ps": 367.0,
+      "torque_nm": null,
+      "accel_0_100_s": null,
+      "range_wltp_km": 591.0,
+      "range_wltp_km_raw": "bis zu 591 (WLTP komb.)",
+      "vmax_kmh": 200.0,
+      "brake_100_0_m": null,
+      "seats": 7,
+      "dlp_headlights": null,
+      "provisional_warning": true,
+      "shared_specs": {
+        "consumption_wltp_kwh_100km": "21,1-22,5 kombiniert (Werte vorbehaltlich der finalen WLTP-Homologation)",
+        "platform_voltage": "800-Volt-Architektur",
+        "dc_peak_kw": 540,
+        "dc_time_10_80": "unter zwoelf Minuten",
+        "v2l": "bis zu 6 kW",
+        "dimensions_m": "5,12 lang / knapp 2 breit / 1,78 hoch",
+        "wheelbase_m": 3.1,
+        "boot_l_vda": "367 (inkl. Staufach); bis 1.330 L mit umgeklappter dritter Reihe (AWD Performance Ultra 6-Sitzer)",
+        "frunk_l": 65,
+        "towing_t": "bis zu 2,0 Tonnen",
+        "ground_clearance_max_mm": 216,
+        "wading_mm": 700,
+        "turning_circle_m": 11,
+        "suspension": "Doppelquerlenker VA / Mehrlenker HA, adaptive daempfung + serienmaessige Zweikammer-Luftfederung",
+        "colors": {
+          "standard_free": "Arctic White",
+          "optional_unpriced_in_source": [
+            "Waving Green",
+            "Mirror Gray",
+            "Diamond Black"
+          ]
+        },
+        "at_price_eur_from": 75600,
+        "at_vat": "inkl. 20 % MwSt.",
+        "null_fields_with_reason": {
+          "kerb_weight": "not stated in newsroom source",
+          "gross_net_battery_split": "not stated (110-kWh-NCM as printed)",
+          "ac_charging": "not stated in newsroom source",
+          "tyre_sizes": "Michelin mentioned without size",
+          "warranty": "not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14"
+        }
+      },
+      "integration": {
+        "variant_raw": "RWD Long Range Ultra (7-seater)",
+        "powertrain": "BEV",
+        "drivetrain": "RWD",
+        "model_year": 2026,
+        "specs": {
+          "battery_unspecified_kwh": 110.0,
+          "electric_peak_power_kw": 270.0,
+          "wltp_range_km": 591.0
+        },
+        "assertions": {
+          "xpeng_peak_power_ps": 367.0,
+          "xpeng_vmax_kmh": 200.0,
+          "xpeng_seats": 7.0,
+          "xpeng_dc_peak_kw": 540.0,
+          "xpeng_v2l_max_kw": 6.0,
+          "xpeng_frunk_l": 65.0
+        },
+        "market_observations": [
+          {
+            "market": "DE",
+            "price_value": 74600.0,
+            "currency": "EUR",
+            "price_basis": "de_uvp_from_incl_19pct_mwst",
+            "price_date": "2026-10-12"
+          }
+        ],
+        "attach_at_from_price": true,
+        "at_market_observation": {
+          "market": "AT",
+          "price_value": 75600.0,
+          "currency": "EUR",
+          "price_basis": "at_uvp_from_incl_20pct_mwst_model_from_price",
+          "price_date": "2026-10-12",
+          "note": "AT newsroom model-level from-price (ab-Preis) attached to the entry variant; shared_specs keeps the model-level value"
+        },
+        "flags": [
+          "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+          "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+          "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
+        ],
+        "notices": [
+          "Provisional WLTP notice (G9L shared spec): 21,1-22,5 kombiniert (Werte vorbehaltlich der finalen WLTP-Homologation)",
+          "G9L null fields with reason: kerb_weight: not stated in newsroom source; gross_net_battery_split: not stated (110-kWh-NCM as printed); ac_charging: not stated in newsroom source; tyre_sizes: Michelin mentioned without size; warranty: not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14"
+        ]
+      }
+    },
+    {
+      "observation_id": "DRAGON_XPENG_G9L_AWD_PU_7S",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": "2026 Launch",
+      "generation_detail": "2026 launch, European premiere Paris Motor Show 2026-10-12",
+      "variant": "AWD Performance Ultra (7-seater)",
+      "source_id": "g9l-newsroom-de-2026-10-12",
+      "source_note": "per-variant source field absent in packet; the DE newsroom variant list carries all three DE from-prices",
+      "price_eur_from_de": 79600.0,
+      "vat_basis_de": null,
+      "battery_kwh_chemistry": "110-kWh-NCM",
+      "battery_unspecified_kwh": 110.0,
+      "battery_chemistry": "NCM",
+      "drive": "AWD",
+      "peak_power_kw": 430.0,
+      "peak_power_ps": 585.0,
+      "torque_nm": 695.0,
+      "accel_0_100_s": 4.9,
+      "range_wltp_km": 553.0,
+      "range_wltp_km_raw": "bis zu 553",
+      "vmax_kmh": 200.0,
+      "brake_100_0_m": 35.1,
+      "seats": 7,
+      "dlp_headlights": null,
+      "provisional_warning": false,
+      "shared_specs": {
+        "consumption_wltp_kwh_100km": "21,1-22,5 kombiniert (Werte vorbehaltlich der finalen WLTP-Homologation)",
+        "platform_voltage": "800-Volt-Architektur",
+        "dc_peak_kw": 540,
+        "dc_time_10_80": "unter zwoelf Minuten",
+        "v2l": "bis zu 6 kW",
+        "dimensions_m": "5,12 lang / knapp 2 breit / 1,78 hoch",
+        "wheelbase_m": 3.1,
+        "boot_l_vda": "367 (inkl. Staufach); bis 1.330 L mit umgeklappter dritter Reihe (AWD Performance Ultra 6-Sitzer)",
+        "frunk_l": 65,
+        "towing_t": "bis zu 2,0 Tonnen",
+        "ground_clearance_max_mm": 216,
+        "wading_mm": 700,
+        "turning_circle_m": 11,
+        "suspension": "Doppelquerlenker VA / Mehrlenker HA, adaptive daempfung + serienmaessige Zweikammer-Luftfederung",
+        "colors": {
+          "standard_free": "Arctic White",
+          "optional_unpriced_in_source": [
+            "Waving Green",
+            "Mirror Gray",
+            "Diamond Black"
+          ]
+        },
+        "at_price_eur_from": 75600,
+        "at_vat": "inkl. 20 % MwSt.",
+        "null_fields_with_reason": {
+          "kerb_weight": "not stated in newsroom source",
+          "gross_net_battery_split": "not stated (110-kWh-NCM as printed)",
+          "ac_charging": "not stated in newsroom source",
+          "tyre_sizes": "Michelin mentioned without size",
+          "warranty": "not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14"
+        }
+      },
+      "integration": {
+        "variant_raw": "AWD Performance Ultra (7-seater)",
+        "powertrain": "BEV",
+        "drivetrain": "AWD",
+        "model_year": 2026,
+        "specs": {
+          "battery_unspecified_kwh": 110.0,
+          "electric_peak_power_kw": 430.0,
+          "wltp_range_km": 553.0
+        },
+        "assertions": {
+          "xpeng_peak_power_ps": 585.0,
+          "xpeng_vmax_kmh": 200.0,
+          "xpeng_seats": 7.0,
+          "xpeng_dc_peak_kw": 540.0,
+          "xpeng_v2l_max_kw": 6.0,
+          "xpeng_frunk_l": 65.0
+        },
+        "market_observations": [
+          {
+            "market": "DE",
+            "price_value": 79600.0,
+            "currency": "EUR",
+            "price_basis": "de_uvp_from_incl_19pct_mwst",
+            "price_date": "2026-10-12"
+          }
+        ],
+        "attach_at_from_price": false,
+        "at_market_observation": {
+          "market": "AT",
+          "price_value": 75600.0,
+          "currency": "EUR",
+          "price_basis": "at_uvp_from_incl_20pct_mwst_model_from_price",
+          "price_date": "2026-10-12",
+          "note": "AT newsroom model-level from-price (ab-Preis) attached to the entry variant; shared_specs keeps the model-level value"
+        },
+        "flags": [
+          "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+          "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+          "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
+        ],
+        "notices": [
+          "Provisional WLTP notice (G9L shared spec): 21,1-22,5 kombiniert (Werte vorbehaltlich der finalen WLTP-Homologation)",
+          "G9L null fields with reason: kerb_weight: not stated in newsroom source; gross_net_battery_split: not stated (110-kWh-NCM as printed); ac_charging: not stated in newsroom source; tyre_sizes: Michelin mentioned without size; warranty: not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14"
+        ]
+      }
+    },
+    {
+      "observation_id": "DRAGON_XPENG_G9L_AWD_PU_6S",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": "2026 Launch",
+      "generation_detail": "2026 launch, European premiere Paris Motor Show 2026-10-12",
+      "variant": "AWD Performance Ultra (6-seater)",
+      "source_id": "g9l-newsroom-de-2026-10-12",
+      "source_note": "per-variant source field absent in packet; the DE newsroom variant list carries all three DE from-prices",
+      "price_eur_from_de": 85600.0,
+      "vat_basis_de": null,
+      "battery_kwh_chemistry": "110-kWh-NCM",
+      "battery_unspecified_kwh": 110.0,
+      "battery_chemistry": "NCM",
+      "drive": "AWD",
+      "peak_power_kw": 430.0,
+      "peak_power_ps": 585.0,
+      "torque_nm": 695.0,
+      "accel_0_100_s": 4.9,
+      "range_wltp_km": 553.0,
+      "range_wltp_km_raw": "bis zu 553",
+      "vmax_kmh": null,
+      "brake_100_0_m": null,
+      "seats": 6,
+      "dlp_headlights": "series on 6-seater",
+      "provisional_warning": false,
+      "shared_specs": {
+        "consumption_wltp_kwh_100km": "21,1-22,5 kombiniert (Werte vorbehaltlich der finalen WLTP-Homologation)",
+        "platform_voltage": "800-Volt-Architektur",
+        "dc_peak_kw": 540,
+        "dc_time_10_80": "unter zwoelf Minuten",
+        "v2l": "bis zu 6 kW",
+        "dimensions_m": "5,12 lang / knapp 2 breit / 1,78 hoch",
+        "wheelbase_m": 3.1,
+        "boot_l_vda": "367 (inkl. Staufach); bis 1.330 L mit umgeklappter dritter Reihe (AWD Performance Ultra 6-Sitzer)",
+        "frunk_l": 65,
+        "towing_t": "bis zu 2,0 Tonnen",
+        "ground_clearance_max_mm": 216,
+        "wading_mm": 700,
+        "turning_circle_m": 11,
+        "suspension": "Doppelquerlenker VA / Mehrlenker HA, adaptive daempfung + serienmaessige Zweikammer-Luftfederung",
+        "colors": {
+          "standard_free": "Arctic White",
+          "optional_unpriced_in_source": [
+            "Waving Green",
+            "Mirror Gray",
+            "Diamond Black"
+          ]
+        },
+        "at_price_eur_from": 75600,
+        "at_vat": "inkl. 20 % MwSt.",
+        "null_fields_with_reason": {
+          "kerb_weight": "not stated in newsroom source",
+          "gross_net_battery_split": "not stated (110-kWh-NCM as printed)",
+          "ac_charging": "not stated in newsroom source",
+          "tyre_sizes": "Michelin mentioned without size",
+          "warranty": "not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14"
+        }
+      },
+      "integration": {
+        "variant_raw": "AWD Performance Ultra (6-seater)",
+        "powertrain": "BEV",
+        "drivetrain": "AWD",
+        "model_year": 2026,
+        "specs": {
+          "battery_unspecified_kwh": 110.0,
+          "electric_peak_power_kw": 430.0,
+          "wltp_range_km": 553.0
+        },
+        "assertions": {
+          "xpeng_peak_power_ps": 585.0,
+          "xpeng_vmax_kmh": null,
+          "xpeng_seats": 6.0,
+          "xpeng_dc_peak_kw": 540.0,
+          "xpeng_v2l_max_kw": 6.0,
+          "xpeng_frunk_l": 65.0
+        },
+        "market_observations": [
+          {
+            "market": "DE",
+            "price_value": 85600.0,
+            "currency": "EUR",
+            "price_basis": "de_uvp_from_incl_19pct_mwst",
+            "price_date": "2026-10-12"
+          }
+        ],
+        "attach_at_from_price": false,
+        "at_market_observation": {
+          "market": "AT",
+          "price_value": 75600.0,
+          "currency": "EUR",
+          "price_basis": "at_uvp_from_incl_20pct_mwst_model_from_price",
+          "price_date": "2026-10-12",
+          "note": "AT newsroom model-level from-price (ab-Preis) attached to the entry variant; shared_specs keeps the model-level value"
+        },
+        "flags": [
+          "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+          "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+          "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
+        ],
+        "notices": [
+          "Provisional WLTP notice (G9L shared spec): 21,1-22,5 kombiniert (Werte vorbehaltlich der finalen WLTP-Homologation)",
+          "G9L null fields with reason: kerb_weight: not stated in newsroom source; gross_net_battery_split: not stated (110-kWh-NCM as printed); ac_charging: not stated in newsroom source; tyre_sizes: Michelin mentioned without size; warranty: not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14"
+        ]
+      }
+    }
+  ],
+  "mg_b001_observations": [
+    {
+      "observation_id": "DRAGON_MG_MG4URBAN_STD",
+      "make": "MG",
+      "model_raw": "MG4 Urban (Comfort) Standard Range",
+      "source_field": "mg4-urban-at-12.26 (tech-data table)",
+      "source_id": "mg4-urban-at-12.26",
+      "source_note": null,
+      "source_meta": {
+        "source_id": "mg4-urban-at-12.26",
+        "url": "https://media.mgmotor.eu/MG4-Urban_Brochure_EU_AT-12.26-WEB.pdf",
+        "sha256": "efcc839bad14a54f4c15f42fecdf13e14eccbc7d8d12ed0cde136d281986510a",
+        "bytes": 2540316,
+        "pages": 40,
+        "market": "AT",
+        "language": "de",
+        "edition": "12.26 brochure"
+      },
+      "fields": {
+        "battery_gross_kwh": 42.8,
+        "battery_net_kwh": 41.9,
+        "battery_chemistry": "LFP",
+        "battery_max_operating_voltage_v": 364.8,
+        "battery_nominal_voltage_v": 302.4,
+        "peak_power_ps": 149,
+        "peak_power_kw": 110,
+        "torque_nm": 250,
+        "accel_0_100_s": 9.6,
+        "vmax_kmh": 160,
+        "charge_port": "Type 2 + CCS",
+        "ac_onboard_kw": 11,
+        "dc_peak_kw": 82,
+        "charge_time_2p2kw_10_100_h": 22.5,
+        "charge_time_7kw_10_100_h": 7.5,
+        "charge_time_50kw_10_80_min": 40,
+        "charge_time_150kw_10_80_min": 28,
+        "consumption_wltp_combined_kwh_100km": 15.5,
+        "consumption_wltp_city_kwh_100km": 9.9,
+        "range_wltp_combined_km": 325,
+        "range_wltp_city_km": 478,
+        "co2_g_km": 0,
+        "kerb_weight_kg": 1460,
+        "brake_disc_front_mm": 280,
+        "brake_disc_rear_mm": 272,
+        "suspension": "MacPherson front / torsion beam rear",
+        "service_interval": "1 Jahr / 24.000 km",
+        "vehicle_warranty": "7 Jahre / 150.000 km (AT)",
+        "price_eur": null,
+        "price_gap_reason": "brochure carries no price table (site promotes AKTIONSPREISE via configurator); ledger has AT 19.990 EUR from another source"
+      },
+      "target_integrations": [
+        {
+          "config_id": "mg.mg4-ev-urban.comfort-standard-range.unknown",
+          "specs_fill": {
+            "battery_gross_kwh": 42.8,
+            "battery_usable_kwh": 41.9,
+            "electric_peak_power_kw": 110.0,
+            "wltp_consumption_kwh_100km": 15.5,
+            "curb_weight_kg": 1460.0
+          },
+          "assertions": {
+            "wltp_range_km": 325.0,
+            "mg_torque_nm": 250.0,
+            "mg_accel_0_100_s": 9.6,
+            "mg_vmax_kmh": 160.0,
+            "mg_dc_peak_kw": 82.0,
+            "mg_ac_onboard_kw": 11.0,
+            "mg_charge_time_2p2kw_10_100_h": 22.5,
+            "mg_charge_time_7kw_10_100_h": 7.5,
+            "mg_charge_time_50kw_10_80_min": 40.0,
+            "mg_charge_time_150kw_10_80_min": 28.0,
+            "mg_battery_max_operating_voltage_v": 364.8,
+            "mg_battery_nominal_voltage_v": 302.4
+          },
+          "flags": [
+            "MG_B001_PRIMARY_SOURCE_SHA256_PINNED",
+            "MG4_URBAN_BEV_TECH_TABLE_EVIDENCED"
+          ],
+          "notices": [
+            "MG4 Urban price gap: brochure carries no price table (site promotes AKTIONSPREISE via configurator); ledger has AT 19.990 EUR from another source"
+          ]
+        }
+      ],
+      "add_as_new_configs": []
+    },
+    {
+      "observation_id": "DRAGON_MG_MG4URBAN_LONG",
+      "make": "MG",
+      "model_raw": "MG4 Urban (Comfort) Long Range",
+      "source_field": null,
+      "source_id": "mg4-urban-at-12.26",
+      "source_note": "packet omits the per-record source; same MG4 Urban tech-data table as DRAGON_MG_MG4URBAN_STD per packet status",
+      "source_meta": {
+        "source_id": "mg4-urban-at-12.26",
+        "url": "https://media.mgmotor.eu/MG4-Urban_Brochure_EU_AT-12.26-WEB.pdf",
+        "sha256": "efcc839bad14a54f4c15f42fecdf13e14eccbc7d8d12ed0cde136d281986510a",
+        "bytes": 2540316,
+        "pages": 40,
+        "market": "AT",
+        "language": "de",
+        "edition": "12.26 brochure"
+      },
+      "fields": {
+        "battery_gross_kwh": 53.9,
+        "battery_net_kwh": 52.8,
+        "battery_chemistry": "LFP",
+        "battery_max_operating_voltage_v": 387.6,
+        "battery_nominal_voltage_v": 321.3,
+        "peak_power_ps": 160,
+        "peak_power_kw": 118,
+        "torque_nm": 250,
+        "accel_0_100_s": 9.5,
+        "vmax_kmh": 160,
+        "ac_onboard_kw": 11,
+        "dc_peak_kw": 87,
+        "charge_time_2p2kw_10_100_h": 28,
+        "charge_time_7kw_10_100_h": 9,
+        "charge_time_50kw_10_80_min": 50,
+        "charge_time_150kw_10_80_min": 30,
+        "consumption_wltp_combined_kwh_100km": 15.3,
+        "consumption_wltp_city_kwh_100km": 10.0,
+        "range_wltp_combined_km": 416,
+        "range_wltp_city_km": 601,
+        "kerb_weight_kg": 1520,
+        "brake_disc_front_mm": 300,
+        "brake_disc_rear_mm": 300,
+        "service_interval": "1 Jahr / 24.000 km",
+        "vehicle_warranty": "7 Jahre / 150.000 km (AT)"
+      },
+      "target_integrations": [
+        {
+          "config_id": "mg.mg4-ev-urban.comfort-long-range.unknown",
+          "specs_fill": {
+            "battery_gross_kwh": 53.9,
+            "battery_usable_kwh": 52.8,
+            "electric_peak_power_kw": 118.0,
+            "wltp_consumption_kwh_100km": 15.3,
+            "curb_weight_kg": 1520.0
+          },
+          "assertions": {
+            "wltp_range_km": 416.0,
+            "mg_torque_nm": 250.0,
+            "mg_accel_0_100_s": 9.5,
+            "mg_vmax_kmh": 160.0,
+            "mg_dc_peak_kw": 87.0,
+            "mg_ac_onboard_kw": 11.0,
+            "mg_charge_time_2p2kw_10_100_h": 28.0,
+            "mg_charge_time_7kw_10_100_h": 9.0,
+            "mg_charge_time_50kw_10_80_min": 50.0,
+            "mg_charge_time_150kw_10_80_min": 30.0,
+            "mg_battery_max_operating_voltage_v": 387.6,
+            "mg_battery_nominal_voltage_v": 321.3
+          },
+          "flags": [
+            "MG_B001_PRIMARY_SOURCE_SHA256_PINNED",
+            "MG4_URBAN_BEV_TECH_TABLE_EVIDENCED"
+          ],
+          "notices": []
+        }
+      ],
+      "add_as_new_configs": []
+    },
+    {
+      "observation_id": "DRAGON_MG_MG4URBAN_LUX",
+      "make": "MG",
+      "model_raw": "MG4 Urban Luxury / Design Edition",
+      "source_field": null,
+      "source_id": "mg4-urban-at-12.26",
+      "source_note": "packet omits the per-record source; same MG4 Urban tech-data table as DRAGON_MG_MG4URBAN_STD per packet status",
+      "source_meta": {
+        "source_id": "mg4-urban-at-12.26",
+        "url": "https://media.mgmotor.eu/MG4-Urban_Brochure_EU_AT-12.26-WEB.pdf",
+        "sha256": "efcc839bad14a54f4c15f42fecdf13e14eccbc7d8d12ed0cde136d281986510a",
+        "bytes": 2540316,
+        "pages": 40,
+        "market": "AT",
+        "language": "de",
+        "edition": "12.26 brochure"
+      },
+      "fields": {
+        "battery_gross_kwh": 53.9,
+        "battery_net_kwh": 52.8,
+        "battery_chemistry": "LFP",
+        "peak_power_ps": 160,
+        "peak_power_kw": 118,
+        "torque_nm": 250,
+        "accel_0_100_s": 9.5,
+        "vmax_kmh": 160,
+        "ac_onboard_kw": 11,
+        "dc_peak_kw": 87,
+        "consumption_wltp_combined_kwh_100km": 15.5,
+        "consumption_wltp_city_kwh_100km": 10.0,
+        "range_wltp_combined_km": 405,
+        "range_wltp_city_km": 602,
+        "kerb_weight_kg": 1520,
+        "battery_preconditioning": "Batterie-Vorkonditionierung (Luxury feature per brochure)"
+      },
+      "target_integrations": [
+        {
+          "config_id": "mg.mg4-ev-urban.luxury-design-edition.bev",
+          "specs_fill": {
+            "battery_gross_kwh": 53.9,
+            "battery_usable_kwh": 52.8,
+            "electric_peak_power_kw": 118.0,
+            "curb_weight_kg": 1520.0
+          },
+          "assertions": {
+            "wltp_range_km": 405.0,
+            "wltp_consumption_kwh_100km": 15.5,
+            "mg_torque_nm": 250.0,
+            "mg_accel_0_100_s": 9.5,
+            "mg_vmax_kmh": 160.0,
+            "mg_dc_peak_kw": 87.0,
+            "mg_ac_onboard_kw": 11.0
+          },
+          "flags": [
+            "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+          ],
+          "notices": [
+            "MG4 Urban Luxury feature: Batterie-Vorkonditionierung (Luxury feature per brochure)"
+          ]
+        }
+      ],
+      "add_as_new_configs": []
+    },
+    {
+      "observation_id": "DRAGON_MG_MGS5EV_CORE",
+      "make": "MG",
+      "model_raw": "MGS5 EV (partial extraction)",
+      "source_field": "mgs5ev-at-7.26",
+      "source_id": "mgs5ev-at-7.26",
+      "source_note": null,
+      "source_meta": {
+        "source_id": "mgs5ev-at-7.26",
+        "url": "https://media.mgmotor.eu/EU-Brochure-MGS5EV-7.26_AT-WEB.pdf",
+        "sha256": "a3f9db02b73fc672733ea8ef53c3d121de38283b1ce555367db73a8fbd47d708",
+        "bytes": 3122257,
+        "pages": 48,
+        "market": "AT",
+        "language": null,
+        "edition": "7.26"
+      },
+      "fields": {
+        "battery_gross_kwh_by_variant": {
+          "Comfort Standard": 49,
+          "Comfort Long": 64,
+          "Luxury Long": 64
+        },
+        "battery_net_kwh_by_variant": {
+          "Comfort Standard": 47.1,
+          "Comfort Long": 62.1,
+          "Luxury Long": 62.1
+        },
+        "accel_0_100_s_by_variant": {
+          "Comfort Standard": 8.0,
+          "Comfort Long": 6.3,
+          "Luxury Long": 6.3
+        },
+        "kerb_weight_kg_by_variant": {
+          "Comfort Standard": 1635,
+          "Comfort Long": 1680,
+          "Luxury Long": 1725
+        },
+        "range_wltp_km_max": 480,
+        "vehicle_warranty": "7 Jahre / 150.000 km",
+        "status": "power/charging/consumption rows not yet extracted - B002 of this lane"
+      },
+      "target_integrations": [
+        {
+          "config_id": "mg.mgs5-ev.comfort-standard-range.bev",
+          "specs_fill": {
+            "curb_weight_kg": 1635.0
+          },
+          "assertions": {
+            "battery_gross_kwh": 49.0,
+            "battery_usable_kwh": 47.1,
+            "mg_accel_0_100_s": 8.0,
+            "mg_wltp_range_max_km": 480.0
+          },
+          "flags": [
+            "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+          ],
+          "notices": [
+            "MGS5 EV extraction status: power/charging/consumption rows not yet extracted - B002 of this lane"
+          ]
+        },
+        {
+          "config_id": "mg.mgs5-ev.comfort-long-range.bev",
+          "specs_fill": {
+            "curb_weight_kg": 1680.0
+          },
+          "assertions": {
+            "battery_gross_kwh": 64.0,
+            "battery_usable_kwh": 62.1,
+            "mg_accel_0_100_s": 6.3,
+            "mg_wltp_range_max_km": 480.0
+          },
+          "flags": [
+            "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+          ],
+          "notices": [
+            "MGS5 EV extraction status: power/charging/consumption rows not yet extracted - B002 of this lane"
+          ]
+        },
+        {
+          "config_id": "mg.mgs5-ev.luxury-long-range.bev",
+          "specs_fill": {
+            "curb_weight_kg": 1725.0
+          },
+          "assertions": {
+            "battery_gross_kwh": 64.0,
+            "battery_usable_kwh": 62.1,
+            "mg_accel_0_100_s": 6.3,
+            "mg_wltp_range_max_km": 480.0
+          },
+          "flags": [
+            "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+          ],
+          "notices": [
+            "MGS5 EV extraction status: power/charging/consumption rows not yet extracted - B002 of this lane"
+          ]
+        }
+      ],
+      "add_as_new_configs": []
+    },
+    {
+      "observation_id": "DRAGON_MG_HS_PHEV",
+      "make": "MG",
+      "model_raw": "MG HS PHEV",
+      "source_field": "mg-hs-range-at-7.26",
+      "source_id": "mg-hs-range-at-7.26",
+      "source_note": null,
+      "source_meta": {
+        "source_id": "mg-hs-range-at-7.26",
+        "url": "https://media.mgmotor.eu/MG-HS-Range-Broschuere_AT_7.26.pdf",
+        "sha256": "609fce01c7812664f8dadf265a936adaf7de3008e8156a8dbabf7ca951af8cde",
+        "bytes": 1964457,
+        "pages": 32,
+        "market": "AT",
+        "language": null,
+        "edition": "7.26"
+      },
+      "fields": {
+        "battery_gross_kwh": 21.4,
+        "battery_net_kwh": 20.1,
+        "electric_range_wltp_km": 100,
+        "status": "system power, engine specs, fuel consumption not yet extracted - B002 of this lane"
+      },
+      "target_integrations": [
+        {
+          "config_id": "mg.hs-phev-comfort-luxury.standard.phev",
+          "specs_fill": {
+            "battery_usable_kwh": 20.1
+          },
+          "assertions": {
+            "battery_gross_kwh": 21.4,
+            "mg_phev_electric_range_wltp_km": 100.0
+          },
+          "flags": [
+            "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+          ],
+          "notices": [
+            "MG HS PHEV extraction status: system power, engine specs, fuel consumption not yet extracted - B002 of this lane"
+          ]
+        }
+      ],
+      "add_as_new_configs": []
+    },
+    {
+      "observation_id": "DRAGON_MG_IM5_DE_PRICES",
+      "make": "MG",
+      "model_raw": "MG IM5 (new DE market entry, IM brand line)",
+      "source_field": "mg-im5-preise-de-2026-08-19",
+      "source_id": "mg-im5-preise-de-2026-08-19",
+      "source_note": null,
+      "source_meta": {
+        "source_id": "mg-im5-preise-de-2026-08-19",
+        "url": "https://media.mgmotor.eu/260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf",
+        "sha256": "eeac8b4f4ba2e14147c6133b0b73c01ac502e794f9a21f426a13d243cc77b738",
+        "bytes": 2094787,
+        "pages": 5,
+        "market": "DE",
+        "language": null,
+        "edition": "Preise und Ausstattung (price + equipment list)"
+      },
+      "fields": {
+        "variants": [
+          "100 kWh Premium",
+          "100 kWh Premium AWD"
+        ],
+        "price_eur": {
+          "Premium": 53990,
+          "Premium AWD": 58990
+        },
+        "options_eur": {
+          "metallic_lackierung": 790,
+          "innenausstattung_hell": 650
+        },
+        "power": {
+          "Premium": "300 kW (407 PS) RWD",
+          "Premium AWD": "553 kW (751 PS)"
+        },
+        "battery_gross_kwh": 100,
+        "battery_net_kwh": 96.5,
+        "consumption_wltp_kwh_100km": {
+          "Premium": 16.0,
+          "Premium AWD": 19.7
+        },
+        "dc_fast_charge_note": "10-80% time applies to a 400-kW fast charger",
+        "service_interval": "1 Jahr/24.000 km",
+        "vehicle_warranty": "7 Jahre/150.000 km"
+      },
+      "target_integrations": [],
+      "add_as_new_configs": [
+        {
+          "model_raw": "IM5",
+          "variant_raw": "100 kWh Premium",
+          "powertrain": "BEV",
+          "drivetrain": "RWD",
+          "model_year": null,
+          "specs": {
+            "battery_gross_kwh": 100.0,
+            "battery_usable_kwh": 96.5,
+            "electric_peak_power_kw": 300.0,
+            "wltp_consumption_kwh_100km": 16.0
+          },
+          "assertions": {
+            "mg_peak_power_ps": 407.0
+          },
+          "market_observation": {
+            "market": "DE",
+            "price_value": 53990.0,
+            "currency": "EUR",
+            "price_basis": "de_preise_und_ausstattung_uvp",
+            "price_date": "2026-08-19"
+          },
+          "flags": [
+            "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+          ],
+          "notices": [
+            "MG IM5 DC fast charge note: 10-80% time applies to a 400-kW fast charger",
+            "MG IM5 service interval: 1 Jahr/24.000 km; vehicle warranty: 7 Jahre/150.000 km"
+          ]
+        },
+        {
+          "model_raw": "IM5",
+          "variant_raw": "100 kWh Premium AWD",
+          "powertrain": "BEV",
+          "drivetrain": "AWD",
+          "model_year": null,
+          "specs": {
+            "battery_gross_kwh": 100.0,
+            "battery_usable_kwh": 96.5,
+            "electric_peak_power_kw": 553.0,
+            "wltp_consumption_kwh_100km": 19.7
+          },
+          "assertions": {
+            "mg_peak_power_ps": 751.0
+          },
+          "market_observation": {
+            "market": "DE",
+            "price_value": 58990.0,
+            "currency": "EUR",
+            "price_basis": "de_preise_und_ausstattung_uvp",
+            "price_date": "2026-08-19"
+          },
+          "flags": [
+            "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+          ],
+          "notices": [
+            "MG IM5 DC fast charge note: 10-80% time applies to a 400-kW fast charger",
+            "MG IM5 service interval: 1 Jahr/24.000 km; vehicle warranty: 7 Jahre/150.000 km"
+          ]
+        }
+      ]
+    }
+  ],
+  "mg_cross_brand_finding": "MG4 Urban WLTP arithmetic shows the same pattern as XPENG: consumption x range exceeds usable capacity by ~1.20x (Std 325x15.5=50.4 vs 41.9 net; Long 416x15.3=63.6 vs 52.8). Independent cross-brand corroboration for the wall-to-wall consumption hypothesis recorded in the XPENG B003 addendum. MG does not state the measurement basis either.",
+  "mg_gaps_initial": [
+    "MG4/MGS5/HS/ZS AT prices (brochures carry no price tables; configurator JS-gated)",
+    "MGS5 EV power/charging/consumption rows",
+    "HS PHEV system power/engine specs",
+    "ZS Hybrid+ battery and system power rows",
+    "MG4 MCE (10.26 brochure) extraction pending",
+    "DE IM6 price list extraction pending (staged)",
+    "tyre sizes per variant",
+    "DE-market MG4/S5 warranty basis (XPENG DE news cited 160.000 km; MG DE terms to be located)"
+  ],
+  "duplicate_collisions_preserved": {
+    "schema_version": "dragon-xpeng-collision-report-1",
+    "packet": "DRAGON-XPENG-EUROPE-B003",
+    "b002_b003_collisions": [
+      {
+        "id": "RDX-D01",
+        "type": "value_correction",
+        "detail": "B002 X9 DE Long Range values (cell LFP, 94.8/93.9 kWh, DC 537) collide with the corrected values (NCM, 110/106.7, DC 542). Resolution: corrected values authoritative; B002 originals preserved; addendum records both."
+      },
+      {
+        "id": "RDX-D02",
+        "type": "value_correction",
+        "detail": "B002 G6 Long Range rated power 160 kW and torque 660 Nm collide with corrected 110 kW / 440 Nm (merged Std+Long cells). Resolution: corrected values authoritative."
+      },
+      {
+        "id": "RDX-D03",
+        "type": "value_correction",
+        "detail": "B002 G6 AWD dc_peak null and AWD ac_time null collide with corrected 451 kW / 9.2 h (merged Long+AWD cells)."
+      },
+      {
+        "id": "RDX-D04",
+        "type": "ambiguity_resolution",
+        "detail": "B002 RDX-C11 (G6 DC) and RDX-C12 (G9 DC/AC) ambiguities resolved via coordinates; RDX-C05 retracted and replaced."
+      },
+      {
+        "id": "RDX-D05",
+        "type": "generation_boundary",
+        "detail": "B003 pre-facelift observations (G6 66/87,5 kWh, 190/210/350 kW; G9 first-gen 230/405 kW, 98/93,1 kWh NMC) could be mistaken for contradictions with B002 facelift values - they are generation changes, not edition errors; recorded as such."
+      }
+    ],
+    "document_anomalies": [
+      {
+        "id": "RDX-A01",
+        "document": "g6-se-2024-10-01-prislista",
+        "anomaly": "header prints 'XPENG G9 PRISLISTA' while every priced row names G6 variants",
+        "handling": "prices attributed to G6 per explicit row labels; anomaly recorded; no silent renaming of the document"
+      },
+      {
+        "id": "RDX-A02",
+        "document": "g3-cand-2022-05-25.pdf / g3-cand-2023-08-23.pdf",
+        "anomaly": "two different CDN paths serve a byte-identical 74-page corporate ESG report (sha256 daecfa2783f3...); neither is a G3 vehicle document",
+        "handling": "recorded as misidentified candidates; G3 remains uncovered"
+      },
+      {
+        "id": "RDX-A03",
+        "document": "g9-no-2024-01",
+        "anomaly": "brutto battery row prints only Std value (78,2); AWD brutto cell empty in text layer while netto shows both (75,8 / 93,1)",
+        "handling": "recorded as-is; AWD brutto not inferred from net"
+      },
+      {
+        "id": "RDX-A04",
+        "document": "g6-no-2024-01",
+        "anomaly": "AWD acceleration value truncated in text layer ('4' + line break); not guessed",
+        "handling": "recorded as truncated; render available for peer verification"
+      }
+    ],
+    "cross_lane_collision_check": "No collision with Chery-lane observations (different manufacturer); XPENG name absent from both frozen corpora (verified again in B003 at raw KBA level: 1,047,991 rows, 0 hits)"
+  },
+  "market_coverage_matrix_preserved": {
+    "schema_version": "dragon-xpeng-coverage-matrix-2",
+    "packet": "DRAGON-XPENG-EUROPE-B003",
+    "legend": {
+      "coverage": "FULL = variant-level specs + price from primary source | PARTIAL = price or partial specs | PRICE_ONLY = prices only | SPEC_ONLY = specs without market price | NONE = no primary source located"
+    },
+    "matrix": [
+      {
+        "model": "G6 (facelift, current)",
+        "DE": "FULL (B002 g6-de-2026-10, Stand Okt 2026)",
+        "AT": "NONE (no AT G6 edition located)",
+        "NO": "NONE (facelift NO edition not located; pre-facelift NO covered)",
+        "SE": "PRICE_ONLY (B003 g6-se-2024-10-01 pre-facelift prices; facelift SE not located)",
+        "FR": "PRICE+PARTIAL (B003 g6-fr-2024-08-21 pre-facelift)",
+        "production": "Magna Graz (per G9L newsroom)"
+      },
+      {
+        "model": "G6 (pre-facelift generation)",
+        "DE": "NONE (no DE pre-facelift edition located)",
+        "NO": "SPEC_ONLY (2-variant lineup, Jan-2024)",
+        "FR": "FULL (3-variant, TTC au 08.07.2024)",
+        "EU-preorder": "SPEC_ONLY (Apr-2024, prices TBA)",
+        "SE": "PRICE_ONLY (Oct-2024)"
+      },
+      {
+        "model": "G9 (facelift 'Neuer G9', current)",
+        "DE": "FULL (B002 g9-de-2026-10 + historical g9-de-2025-10)",
+        "AT": "NONE",
+        "SE": "PRICE_ONLY (B003 2025-05-22 pricelist: 719.900/769.900/849.900 SEK)",
+        "FR": "NONE (facelift FR not located)",
+        "production": "Magna Graz"
+      },
+      {
+        "model": "G9 (first generation)",
+        "DE": "FULL (B003 g9-de-2024-12, Stand 12.2024)",
+        "FR": "FULL (B003 g9-fr-2024-11-08, TTC au 01.07.2024, explicit chemistry)",
+        "NO": "SPEC_ONLY (Jan-2024, prices incl.)",
+        "production_status": "superseded by facelift between Dec 2024 and Oct 2025 editions"
+      },
+      {
+        "model": "G9L",
+        "DE": "PARTIAL-FULL (B003 newsroom 2026-10-12: 3 variants, prices, battery/power/range/charging; kerb weight, gross/net split, AC specs not in source)",
+        "AT": "PARTIAL (AT price from 75.600 EUR)",
+        "configurator": "JS-gated; daytona authorized-browser connection was pending owner authorization during this session",
+        "production": "Magna Graz, deliveries from Dec 2026"
+      },
+      {
+        "model": "P7 (original)",
+        "NO": "FULL (B002 p7-no-2024-01)",
+        "SE": "SPEC_ONLY (B002 p7-se-2023-05 incl. Wing Edition)",
+        "DE": "sold in DE per warranty article (P7 consumption 16,8-19,2 cited 2024-11-14) but no DE P7 brochure located"
+      },
+      {
+        "model": "P7+",
+        "DE": "FULL (B002, 3 editions)",
+        "AT": "FULL (B002, 2 editions)",
+        "NL": "PARTIAL (B002: 2-variant Feb-2026, no per-variant gross split)",
+        "FR/BE/NO/SE/DK": "NONE"
+      },
+      {
+        "model": "X9",
+        "DE": "FULL (B002 x9-de-2026-11; Long Range values corrected by B003 addendum)",
+        "AT": "FULL (B002 x9-at-2026-05, provisional)"
+      },
+      {
+        "model": "L03",
+        "DE": "FULL (B002 l03-de-2026-10 incl. PowerX EREV; visual confirmation in B003)"
+      },
+      {
+        "model": "G3 / G3i",
+        "ALL": "NONE - no official spec sheet or price list located on XPENG CDNs or via search; the only CDN candidate was a 74-page corporate ESG report (byte-identical under two paths); G3 was sold in NO from ~2020-2021 (outside current CDN structure); no European coverage established"
+      },
+      {
+        "model": "L05",
+        "note": "listed as 'Demnaechst' (upcoming) on xpeng.com/de; no specs available - excluded from coverage"
+      }
+    ],
+    "markets_priority_check": {
+      "AT": "G6/G9/G9L/P7+/X9 covered or partial",
+      "DE": "strongest coverage (6 models)",
+      "NL": "P7+ partial",
+      "NO": "legacy G6/G9/P7 spec-only",
+      "SE": "G6/G9 price-only",
+      "DK": "NONE - no Danish source located",
+      "FR": "G9 first-gen FULL, G6 pre-facelift FULL",
+      "BE": "NONE - no Belgian source located"
+    }
+  },
+  "gaps_preserved": [
+    {
+      "id": "RDX3-G01",
+      "area": "G9L configurator per-trim prices and full spec table",
+      "reason": "store.xpeng.com configurator is a Next.js client application; the authorized-browser (daytona sandbox) connection was initiated but remained pending owner authorization during the session; no workaround attempted per 'do not bypass access restrictions'",
+      "missing": [
+        "trim-level price list",
+        "kerb weight",
+        "gross/net battery split",
+        "AC charging",
+        "tyre sizes"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": "RDX3-G02",
+      "area": "User manuals and service intervals",
+      "reason": "www.xpeng.com user-manual area is JS-rendered; concrete Wartungsintervalle referenced but not published server-side",
+      "severity": "medium"
+    },
+    {
+      "id": "RDX3-G03",
+      "area": "G3 / G3i European configurations",
+      "reason": "no official vehicle document located on XPENG CDNs (search returned only a corporate ESG report) or via web search; G3 European sales predate the commoncms CDN structure; Wayback-style archives not queried in this session",
+      "severity": "high"
+    },
+    {
+      "id": "RDX3-G04",
+      "area": "DK and BE markets",
+      "reason": "no Danish or Belgian official price list or brochure located in this session",
+      "severity": "medium"
+    },
+    {
+      "id": "RDX3-G05",
+      "area": "Facelift G6/G9 editions for NO/SE/FR",
+      "reason": "only pre-facelift editions located for those markets; facelift price lists for NO/SE/FR not found on CDN in this session",
+      "severity": "medium"
+    },
+    {
+      "id": "RDX3-G06",
+      "area": "AT G6 edition",
+      "reason": "no AT G6 brochure located; AT coverage exists only for P7+, X9, G9L",
+      "severity": "low"
+    },
+    {
+      "id": "RDX3-G07",
+      "area": "G9 NO AWD brutto battery",
+      "reason": "cell empty in NO text layer (anomaly RDX-A03); render available for visual confirmation which was not yet performed for this page",
+      "severity": "low"
+    },
+    {
+      "id": "RDX3-G08",
+      "area": "G6 NO AWD acceleration exact value",
+      "reason": "text-layer truncation (anomaly RDX-A04); not guessed per no-inference rule",
+      "severity": "low"
+    },
+    {
+      "id": "RDX3-G09",
+      "area": "WLTP consumption measurement basis",
+      "reason": "documents do not state battery-to-wheel vs wall-to-wheel; hypothesis recorded in addendum; requires manufacturer clarification or type-approval documents",
+      "severity": "high"
+    }
+  ],
+  "provisional_notices_preserved": [
+    {
+      "source_id": "g9l-newsroom-de-2026-10-12",
+      "warning_text": "Energieverbrauch kombiniert 21,1-22,5 kWh/100 km; CO2-Emissionen kombiniert: 0 g/km; CO2-Klasse: A, Werte vorbehaltlich der finalen WLTP-Homologation"
+    }
+  ]
+}

@@ -1,0 +1,1921 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07",
+  "track": "OC-ALIAS-RECON",
+  "assignee": "OpenCode",
+  "assignments_manifest_verified": true,
+  "assigned_families": [
+    "BYD Seal U / Seal U DM-i",
+    "BYD Shark",
+    "Ford Puma",
+    "Ford Tourneo Courier / E-Tourneo Courier",
+    "JAECOO 8",
+    "MG HS",
+    "MG ZS",
+    "MG4 EV",
+    "MGS5 EV",
+    "OMODA 5",
+    "OMODA 7",
+    "OMODA 9"
+  ],
+  "total_target_families": 12,
+  "resolved_families_count": 12,
+  "unpopulated_families_count": 0,
+  "total_reconciled_configs": 17,
+  "input_configurations_count": 1110,
+  "input_family_gaps_count": 31,
+  "resolved_family_gaps_count": 0,
+  "remaining_family_gaps_count": 31,
+  "resolved_family_names": [
+    "BYD Seal U / Seal U DM-i",
+    "BYD Shark",
+    "Ford Puma",
+    "Ford Tourneo Courier / E-Tourneo Courier",
+    "JAECOO 8",
+    "MG HS",
+    "MG ZS",
+    "MG4 EV",
+    "MGS5 EV",
+    "OMODA 5",
+    "OMODA 7",
+    "OMODA 9"
+  ],
+  "unpopulated_family_names": [],
+  "families": [
+    {
+      "canonical_family": "BYD Seal U / Seal U DM-i",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "BYD",
+      "canonical_make": "BYD",
+      "make_slug": "byd",
+      "naive_ledger_model_slug": "seal-u-seal-u-dm-i",
+      "canonical_model_slug": "seal-u-dm-i",
+      "alias_model_slugs": [
+        "seal-u-dm-i",
+        "seal-u-dm-i-boost-comfort-design-awd",
+        "seal-u"
+      ],
+      "config_id_prefixes": [
+        "byd.seal-u-dm-i.",
+        "byd.seal-u-dm-i-boost-comfort-design-awd.",
+        "byd.seal-u."
+      ],
+      "reconciled_configs_count": 2,
+      "reconciled_configs": [
+        "byd.seal-u-dm-i-boost-comfort-design-awd.standard.phev",
+        "byd.seal-u-dm-i.standard.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "byd.seal-u-dm-i-boost-comfort-design-awd.standard.phev",
+          "make": "BYD",
+          "make_slug": "byd",
+          "model": "Seal U DM-i (Boost / Comfort / Design AWD)",
+          "model_slug": "seal-u-dm-i-boost-comfort-design-awd",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": null,
+          "completeness_score": 20,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            29990.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "195:G12-HYB-04"
+          ]
+        },
+        {
+          "config_id": "byd.seal-u-dm-i.standard.phev",
+          "make": "BYD",
+          "make_slug": "byd",
+          "model": "Seal U DM-i",
+          "model_slug": "seal-u-dm-i",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": null,
+          "completeness_score": 20,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            37500.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "193:G10-BYD-010"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Compound ledger family name 'BYD Seal U / Seal U DM-i' slugifies to 'seal-u-seal-u-dm-i', whereas ingested NEXUS #193/#195 records use model slugs 'seal-u-dm-i' and 'seal-u-dm-i-boost-comfort-design-awd'."
+    },
+    {
+      "canonical_family": "BYD Shark",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "BYD",
+      "canonical_make": "BYD",
+      "make_slug": "byd",
+      "naive_ledger_model_slug": "shark",
+      "canonical_model_slug": "shark-dmo",
+      "alias_model_slugs": [
+        "shark-dmo",
+        "shark"
+      ],
+      "config_id_prefixes": [
+        "byd.shark-dmo.",
+        "byd.shark."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "byd.shark-dmo.standard.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "byd.shark-dmo.standard.phev",
+          "make": "BYD",
+          "make_slug": "byd",
+          "model": "Shark (DMO)",
+          "model_slug": "shark-dmo",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": null,
+          "completeness_score": 20,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            59940.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "193:G10-BYD-013"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'BYD Shark' slugifies to 'shark', whereas ingested NEXUS #193 record (193:G10-BYD-013) includes the platform suffix 'Shark (DMO)' -> model_slug 'shark-dmo'."
+    },
+    {
+      "canonical_family": "Ford Puma",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "Ford",
+      "canonical_make": "Ford",
+      "make_slug": "ford",
+      "naive_ledger_model_slug": "puma",
+      "canonical_model_slug": "puma-gen-e-bx726",
+      "alias_model_slugs": [
+        "puma-gen-e-bx726",
+        "puma-gen-e",
+        "puma"
+      ],
+      "config_id_prefixes": [
+        "ford.puma-gen-e-bx726.",
+        "ford.puma-gen-e.",
+        "ford.puma."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "ford.puma-gen-e-bx726.standard.fwd.bev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E (BX726)",
+          "model_slug": "puma-gen-e-bx726",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 60,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            25790.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "219:G24-FRD-003",
+            "220:G24-FRD-003"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'Ford Puma' slugifies to 'puma', whereas ingested NEXUS #219/#220 records (G24-FRD-003) include generation/chassis code 'Puma Gen-E (BX726)' -> model_slug 'puma-gen-e-bx726'."
+    },
+    {
+      "canonical_family": "Ford Tourneo Courier / E-Tourneo Courier",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "Ford",
+      "canonical_make": "Ford",
+      "make_slug": "ford",
+      "naive_ledger_model_slug": "tourneo-courier-e-tourneo-courier",
+      "canonical_model_slug": "e-tourneo-courier-v769-m1-passenger",
+      "alias_model_slugs": [
+        "e-tourneo-courier-v769-m1-passenger",
+        "e-tourneo-courier",
+        "tourneo-courier"
+      ],
+      "config_id_prefixes": [
+        "ford.e-tourneo-courier-v769-m1-passenger.",
+        "ford.e-tourneo-courier.",
+        "ford.tourneo-courier."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "E-Tourneo Courier (V769, M1 Passenger)",
+          "model_slug": "e-tourneo-courier-v769-m1-passenger",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 35,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "219:G24-FRD-006",
+            "220:G24-FRD-006"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Compound ledger family 'Ford Tourneo Courier / E-Tourneo Courier' slugifies to 'tourneo-courier-e-tourneo-courier', whereas ingested NEXUS #219/#220 records (G24-FRD-006) use 'E-Tourneo Courier (V769, M1 Passenger)' -> model_slug 'e-tourneo-courier-v769-m1-passenger'."
+    },
+    {
+      "canonical_family": "JAECOO 8",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "JAECOO",
+      "canonical_make": "JAECOO",
+      "make_slug": "jaecoo",
+      "naive_ledger_model_slug": "8",
+      "canonical_model_slug": "8-plug-in-hybrid-shs-awd",
+      "alias_model_slugs": [
+        "8-plug-in-hybrid-shs-awd",
+        "8-phev",
+        "8"
+      ],
+      "config_id_prefixes": [
+        "jaecoo.8-plug-in-hybrid-shs-awd.",
+        "jaecoo.8-phev.",
+        "jaecoo.8."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "jaecoo.8.phev.awd.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "jaecoo.8.phev.awd.phev",
+          "make": "JAECOO",
+          "make_slug": "jaecoo",
+          "model": "8",
+          "model_slug": "8",
+          "variant": "PHEV",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": "AWD",
+          "completeness_score": 10,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-299:RED_DRAGON_CH_TG_1JC201"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'JAECOO 8' slugifies to model_slug '8', whereas MODEL_ALIASES and NEXUS #193/#299 normalize JAECOO 8 to model_slug '8-plug-in-hybrid-shs-awd'."
+    },
+    {
+      "canonical_family": "MG HS",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "MG",
+      "canonical_make": "MG",
+      "make_slug": "mg",
+      "naive_ledger_model_slug": "hs",
+      "canonical_model_slug": "hs-phev-comfort-luxury",
+      "alias_model_slugs": [
+        "hs-phev-comfort-luxury",
+        "hs-phev",
+        "hs"
+      ],
+      "config_id_prefixes": [
+        "mg.hs-phev-comfort-luxury.",
+        "mg.hs-phev.",
+        "mg.hs."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "mg.hs-phev-comfort-luxury.standard.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "mg.hs-phev-comfort-luxury.standard.phev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "HS PHEV (Comfort / Luxury)",
+          "model_slug": "hs-phev-comfort-luxury",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": null,
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            31990.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "195:G12-HYB-03",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_HS_PHEV"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'MG HS' slugifies to 'hs', whereas ingested NEXUS #195 record (195:G12-HYB-03) embeds powertrain and trim in the model field 'HS PHEV (Comfort / Luxury)' -> model_slug 'hs-phev-comfort-luxury'."
+    },
+    {
+      "canonical_family": "MG ZS",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "MG",
+      "canonical_make": "MG",
+      "make_slug": "mg",
+      "naive_ledger_model_slug": "zs",
+      "canonical_model_slug": "zs-hybrid-select-comfort-luxury",
+      "alias_model_slugs": [
+        "zs-hybrid-select-comfort-luxury",
+        "zs-hybrid",
+        "zs-ev",
+        "zs"
+      ],
+      "config_id_prefixes": [
+        "mg.zs-hybrid-select-comfort-luxury.",
+        "mg.zs-hybrid.",
+        "mg.zs-ev.",
+        "mg.zs."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "mg.zs-hybrid-select-comfort-luxury.standard.hev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "mg.zs-hybrid-select-comfort-luxury.standard.hev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "ZS Hybrid+ (Select / Comfort / Luxury)",
+          "model_slug": "zs-hybrid-select-comfort-luxury",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "HEV",
+          "drivetrain": null,
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            19990.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "195:G12-HYB-02"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'MG ZS' slugifies to 'zs', whereas ingested NEXUS #195 record (195:G12-HYB-02) embeds powertrain and trim in the model field 'ZS Hybrid+ (Select / Comfort / Luxury)' -> model_slug 'zs-hybrid-select-comfort-luxury'."
+    },
+    {
+      "canonical_family": "MG4 EV",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "MG4",
+      "canonical_make": "MG",
+      "make_slug": "mg",
+      "naive_ledger_model_slug": "ev",
+      "canonical_model_slug": "mg4-ev-urban",
+      "alias_model_slugs": [
+        "mg4-ev-urban",
+        "mg4-ev",
+        "mg4"
+      ],
+      "config_id_prefixes": [
+        "mg.mg4-ev-urban.",
+        "mg.mg4-ev.",
+        "mg.mg4."
+      ],
+      "reconciled_configs_count": 3,
+      "reconciled_configs": [
+        "mg.mg4-ev-urban.comfort-long-range.unknown",
+        "mg.mg4-ev-urban.comfort-standard-range.unknown",
+        "mg.mg4-ev-urban.luxury-design-edition.bev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "mg.mg4-ev-urban.comfort-long-range.unknown",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MG4 EV Urban",
+          "model_slug": "mg4-ev-urban",
+          "variant": "Comfort Long Range",
+          "trim": "Comfort Long Range",
+          "powertrain": null,
+          "drivetrain": null,
+          "completeness_score": 80,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-3",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+          ]
+        },
+        {
+          "config_id": "mg.mg4-ev-urban.comfort-standard-range.unknown",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MG4 EV Urban",
+          "model_slug": "mg4-ev-urban",
+          "variant": "Comfort Standard Range",
+          "trim": "Comfort Standard Range",
+          "powertrain": null,
+          "drivetrain": null,
+          "completeness_score": 90,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            19990.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-2",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+          ]
+        },
+        {
+          "config_id": "mg.mg4-ev-urban.luxury-design-edition.bev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MG4 EV Urban",
+          "model_slug": "mg4-ev-urban",
+          "variant": "Luxury / Design Edition",
+          "trim": "Luxury / Design Edition",
+          "powertrain": "BEV",
+          "drivetrain": null,
+          "completeness_score": 90,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-4",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Splitting 'MG4 EV' on first whitespace in consolidate_vehicle_inventory.py treated 'MG4' as the make (make_slug='mg4', model_slug='ev'), whereas all MG4 configurations are stored under make='MG' (make_slug='mg') and model_slug='mg4-ev-urban'."
+    },
+    {
+      "canonical_family": "MGS5 EV",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "MGS5",
+      "canonical_make": "MG",
+      "make_slug": "mg",
+      "naive_ledger_model_slug": "ev",
+      "canonical_model_slug": "mgs5-ev",
+      "alias_model_slugs": [
+        "mgs5-ev",
+        "mgs5"
+      ],
+      "config_id_prefixes": [
+        "mg.mgs5-ev.",
+        "mg.mgs5."
+      ],
+      "reconciled_configs_count": 3,
+      "reconciled_configs": [
+        "mg.mgs5-ev.comfort-long-range.bev",
+        "mg.mgs5-ev.comfort-standard-range.bev",
+        "mg.mgs5-ev.luxury-long-range.bev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "mg.mgs5-ev.comfort-long-range.bev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MGS5 EV",
+          "model_slug": "mgs5-ev",
+          "variant": "Comfort Long Range",
+          "trim": "Comfort Long Range",
+          "powertrain": "BEV",
+          "drivetrain": null,
+          "completeness_score": 65,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-6",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+          ]
+        },
+        {
+          "config_id": "mg.mgs5-ev.comfort-standard-range.bev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MGS5 EV",
+          "model_slug": "mgs5-ev",
+          "variant": "Comfort Standard Range",
+          "trim": "Comfort Standard Range",
+          "powertrain": "BEV",
+          "drivetrain": null,
+          "completeness_score": 75,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            28990.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-5",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+          ]
+        },
+        {
+          "config_id": "mg.mgs5-ev.luxury-long-range.bev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MGS5 EV",
+          "model_slug": "mgs5-ev",
+          "variant": "Luxury Long Range",
+          "trim": "Luxury Long Range",
+          "powertrain": "BEV",
+          "drivetrain": null,
+          "completeness_score": 65,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-7",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Splitting 'MGS5 EV' on first whitespace in consolidate_vehicle_inventory.py treated 'MGS5' as the make (make_slug='mgs5', model_slug='ev'), whereas all MGS5 EV configurations are stored under make='MG' (make_slug='mg') and model_slug='mgs5-ev'."
+    },
+    {
+      "canonical_family": "OMODA 5",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "OMODA",
+      "canonical_make": "OMODA",
+      "make_slug": "omoda",
+      "naive_ledger_model_slug": "5",
+      "canonical_model_slug": "5-hybrid-shs",
+      "alias_model_slugs": [
+        "5-hybrid-shs",
+        "5-hybrid-shs-comfort-premium",
+        "5-ev",
+        "5"
+      ],
+      "config_id_prefixes": [
+        "omoda.5-hybrid-shs.",
+        "omoda.5-hybrid-shs-comfort-premium.",
+        "omoda.5-ev.",
+        "omoda.5."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "omoda.5-hybrid-shs-comfort-premium.standard.hev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
+          "make": "OMODA",
+          "make_slug": "omoda",
+          "model": "5 Hybrid SHS (Comfort / Premium)",
+          "model_slug": "5-hybrid-shs-comfort-premium",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "HEV",
+          "drivetrain": null,
+          "completeness_score": 35,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "195:G12-HYB-07"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'OMODA 5' slugifies to model_slug '5', whereas ingested NEXUS #193/#195 records use '5 Hybrid SHS' ('5-hybrid-shs') and '5 Hybrid SHS (Comfort / Premium)' ('5-hybrid-shs-comfort-premium')."
+    },
+    {
+      "canonical_family": "OMODA 7",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "OMODA",
+      "canonical_make": "OMODA",
+      "make_slug": "omoda",
+      "naive_ledger_model_slug": "7",
+      "canonical_model_slug": "7-plug-in-hybrid-shs",
+      "alias_model_slugs": [
+        "7-plug-in-hybrid-shs",
+        "7-phev",
+        "7-phev-4x2",
+        "7"
+      ],
+      "config_id_prefixes": [
+        "omoda.7-plug-in-hybrid-shs.",
+        "omoda.7-phev.",
+        "omoda.7-phev-4x2.",
+        "omoda.7."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "omoda.7.phev-4x2.fwd.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "omoda.7.phev-4x2.fwd.phev",
+          "make": "OMODA",
+          "make_slug": "omoda",
+          "model": "7",
+          "model_slug": "7",
+          "variant": "PHEV 4x2",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 10,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-299:RED_DRAGON_CH_TG_1OG102"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'OMODA 7' slugifies to model_slug '7', whereas MODEL_ALIASES and NEXUS #193/#299 normalize OMODA 7 to model_slug '7-plug-in-hybrid-shs'."
+    },
+    {
+      "canonical_family": "OMODA 9",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "OMODA",
+      "canonical_make": "OMODA",
+      "make_slug": "omoda",
+      "naive_ledger_model_slug": "9",
+      "canonical_model_slug": "9-plug-in-hybrid-shs-awd",
+      "alias_model_slugs": [
+        "9-plug-in-hybrid-shs-awd",
+        "9-phev",
+        "9"
+      ],
+      "config_id_prefixes": [
+        "omoda.9-plug-in-hybrid-shs-awd.",
+        "omoda.9-phev.",
+        "omoda.9."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "omoda.9.phev.awd.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "omoda.9.phev.awd.phev",
+          "make": "OMODA",
+          "make_slug": "omoda",
+          "model": "9",
+          "model_slug": "9",
+          "variant": "PHEV",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": "AWD",
+          "completeness_score": 10,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-299:RED_DRAGON_CH_TG_1OG101",
+            "NEXUS-299:RED_DRAGON_CH_TG_AXB782",
+            "NEXUS-299:RED_DRAGON_CH_TG_AXB789"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'OMODA 9' slugifies to model_slug '9', whereas MODEL_ALIASES and NEXUS #193/#299 normalize OMODA 9 to model_slug '9-plug-in-hybrid-shs-awd'."
+    }
+  ],
+  "by_family": {
+    "BYD Seal U / Seal U DM-i": {
+      "canonical_family": "BYD Seal U / Seal U DM-i",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "BYD",
+      "canonical_make": "BYD",
+      "make_slug": "byd",
+      "naive_ledger_model_slug": "seal-u-seal-u-dm-i",
+      "canonical_model_slug": "seal-u-dm-i",
+      "alias_model_slugs": [
+        "seal-u-dm-i",
+        "seal-u-dm-i-boost-comfort-design-awd",
+        "seal-u"
+      ],
+      "config_id_prefixes": [
+        "byd.seal-u-dm-i.",
+        "byd.seal-u-dm-i-boost-comfort-design-awd.",
+        "byd.seal-u."
+      ],
+      "reconciled_configs_count": 2,
+      "reconciled_configs": [
+        "byd.seal-u-dm-i-boost-comfort-design-awd.standard.phev",
+        "byd.seal-u-dm-i.standard.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "byd.seal-u-dm-i-boost-comfort-design-awd.standard.phev",
+          "make": "BYD",
+          "make_slug": "byd",
+          "model": "Seal U DM-i (Boost / Comfort / Design AWD)",
+          "model_slug": "seal-u-dm-i-boost-comfort-design-awd",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": null,
+          "completeness_score": 20,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            29990.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "195:G12-HYB-04"
+          ]
+        },
+        {
+          "config_id": "byd.seal-u-dm-i.standard.phev",
+          "make": "BYD",
+          "make_slug": "byd",
+          "model": "Seal U DM-i",
+          "model_slug": "seal-u-dm-i",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": null,
+          "completeness_score": 20,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            37500.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "193:G10-BYD-010"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Compound ledger family name 'BYD Seal U / Seal U DM-i' slugifies to 'seal-u-seal-u-dm-i', whereas ingested NEXUS #193/#195 records use model slugs 'seal-u-dm-i' and 'seal-u-dm-i-boost-comfort-design-awd'."
+    },
+    "BYD Shark": {
+      "canonical_family": "BYD Shark",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "BYD",
+      "canonical_make": "BYD",
+      "make_slug": "byd",
+      "naive_ledger_model_slug": "shark",
+      "canonical_model_slug": "shark-dmo",
+      "alias_model_slugs": [
+        "shark-dmo",
+        "shark"
+      ],
+      "config_id_prefixes": [
+        "byd.shark-dmo.",
+        "byd.shark."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "byd.shark-dmo.standard.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "byd.shark-dmo.standard.phev",
+          "make": "BYD",
+          "make_slug": "byd",
+          "model": "Shark (DMO)",
+          "model_slug": "shark-dmo",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": null,
+          "completeness_score": 20,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            59940.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "193:G10-BYD-013"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'BYD Shark' slugifies to 'shark', whereas ingested NEXUS #193 record (193:G10-BYD-013) includes the platform suffix 'Shark (DMO)' -> model_slug 'shark-dmo'."
+    },
+    "Ford Puma": {
+      "canonical_family": "Ford Puma",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "Ford",
+      "canonical_make": "Ford",
+      "make_slug": "ford",
+      "naive_ledger_model_slug": "puma",
+      "canonical_model_slug": "puma-gen-e-bx726",
+      "alias_model_slugs": [
+        "puma-gen-e-bx726",
+        "puma-gen-e",
+        "puma"
+      ],
+      "config_id_prefixes": [
+        "ford.puma-gen-e-bx726.",
+        "ford.puma-gen-e.",
+        "ford.puma."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "ford.puma-gen-e-bx726.standard.fwd.bev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E (BX726)",
+          "model_slug": "puma-gen-e-bx726",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 60,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            25790.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "219:G24-FRD-003",
+            "220:G24-FRD-003"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'Ford Puma' slugifies to 'puma', whereas ingested NEXUS #219/#220 records (G24-FRD-003) include generation/chassis code 'Puma Gen-E (BX726)' -> model_slug 'puma-gen-e-bx726'."
+    },
+    "Ford Tourneo Courier / E-Tourneo Courier": {
+      "canonical_family": "Ford Tourneo Courier / E-Tourneo Courier",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "Ford",
+      "canonical_make": "Ford",
+      "make_slug": "ford",
+      "naive_ledger_model_slug": "tourneo-courier-e-tourneo-courier",
+      "canonical_model_slug": "e-tourneo-courier-v769-m1-passenger",
+      "alias_model_slugs": [
+        "e-tourneo-courier-v769-m1-passenger",
+        "e-tourneo-courier",
+        "tourneo-courier"
+      ],
+      "config_id_prefixes": [
+        "ford.e-tourneo-courier-v769-m1-passenger.",
+        "ford.e-tourneo-courier.",
+        "ford.tourneo-courier."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "E-Tourneo Courier (V769, M1 Passenger)",
+          "model_slug": "e-tourneo-courier-v769-m1-passenger",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 35,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "219:G24-FRD-006",
+            "220:G24-FRD-006"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Compound ledger family 'Ford Tourneo Courier / E-Tourneo Courier' slugifies to 'tourneo-courier-e-tourneo-courier', whereas ingested NEXUS #219/#220 records (G24-FRD-006) use 'E-Tourneo Courier (V769, M1 Passenger)' -> model_slug 'e-tourneo-courier-v769-m1-passenger'."
+    },
+    "JAECOO 8": {
+      "canonical_family": "JAECOO 8",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "JAECOO",
+      "canonical_make": "JAECOO",
+      "make_slug": "jaecoo",
+      "naive_ledger_model_slug": "8",
+      "canonical_model_slug": "8-plug-in-hybrid-shs-awd",
+      "alias_model_slugs": [
+        "8-plug-in-hybrid-shs-awd",
+        "8-phev",
+        "8"
+      ],
+      "config_id_prefixes": [
+        "jaecoo.8-plug-in-hybrid-shs-awd.",
+        "jaecoo.8-phev.",
+        "jaecoo.8."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "jaecoo.8.phev.awd.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "jaecoo.8.phev.awd.phev",
+          "make": "JAECOO",
+          "make_slug": "jaecoo",
+          "model": "8",
+          "model_slug": "8",
+          "variant": "PHEV",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": "AWD",
+          "completeness_score": 10,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-299:RED_DRAGON_CH_TG_1JC201"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'JAECOO 8' slugifies to model_slug '8', whereas MODEL_ALIASES and NEXUS #193/#299 normalize JAECOO 8 to model_slug '8-plug-in-hybrid-shs-awd'."
+    },
+    "MG HS": {
+      "canonical_family": "MG HS",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "MG",
+      "canonical_make": "MG",
+      "make_slug": "mg",
+      "naive_ledger_model_slug": "hs",
+      "canonical_model_slug": "hs-phev-comfort-luxury",
+      "alias_model_slugs": [
+        "hs-phev-comfort-luxury",
+        "hs-phev",
+        "hs"
+      ],
+      "config_id_prefixes": [
+        "mg.hs-phev-comfort-luxury.",
+        "mg.hs-phev.",
+        "mg.hs."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "mg.hs-phev-comfort-luxury.standard.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "mg.hs-phev-comfort-luxury.standard.phev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "HS PHEV (Comfort / Luxury)",
+          "model_slug": "hs-phev-comfort-luxury",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": null,
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            31990.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "195:G12-HYB-03",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_HS_PHEV"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'MG HS' slugifies to 'hs', whereas ingested NEXUS #195 record (195:G12-HYB-03) embeds powertrain and trim in the model field 'HS PHEV (Comfort / Luxury)' -> model_slug 'hs-phev-comfort-luxury'."
+    },
+    "MG ZS": {
+      "canonical_family": "MG ZS",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "MG",
+      "canonical_make": "MG",
+      "make_slug": "mg",
+      "naive_ledger_model_slug": "zs",
+      "canonical_model_slug": "zs-hybrid-select-comfort-luxury",
+      "alias_model_slugs": [
+        "zs-hybrid-select-comfort-luxury",
+        "zs-hybrid",
+        "zs-ev",
+        "zs"
+      ],
+      "config_id_prefixes": [
+        "mg.zs-hybrid-select-comfort-luxury.",
+        "mg.zs-hybrid.",
+        "mg.zs-ev.",
+        "mg.zs."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "mg.zs-hybrid-select-comfort-luxury.standard.hev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "mg.zs-hybrid-select-comfort-luxury.standard.hev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "ZS Hybrid+ (Select / Comfort / Luxury)",
+          "model_slug": "zs-hybrid-select-comfort-luxury",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "HEV",
+          "drivetrain": null,
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            19990.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "195:G12-HYB-02"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'MG ZS' slugifies to 'zs', whereas ingested NEXUS #195 record (195:G12-HYB-02) embeds powertrain and trim in the model field 'ZS Hybrid+ (Select / Comfort / Luxury)' -> model_slug 'zs-hybrid-select-comfort-luxury'."
+    },
+    "MG4 EV": {
+      "canonical_family": "MG4 EV",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "MG4",
+      "canonical_make": "MG",
+      "make_slug": "mg",
+      "naive_ledger_model_slug": "ev",
+      "canonical_model_slug": "mg4-ev-urban",
+      "alias_model_slugs": [
+        "mg4-ev-urban",
+        "mg4-ev",
+        "mg4"
+      ],
+      "config_id_prefixes": [
+        "mg.mg4-ev-urban.",
+        "mg.mg4-ev.",
+        "mg.mg4."
+      ],
+      "reconciled_configs_count": 3,
+      "reconciled_configs": [
+        "mg.mg4-ev-urban.comfort-long-range.unknown",
+        "mg.mg4-ev-urban.comfort-standard-range.unknown",
+        "mg.mg4-ev-urban.luxury-design-edition.bev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "mg.mg4-ev-urban.comfort-long-range.unknown",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MG4 EV Urban",
+          "model_slug": "mg4-ev-urban",
+          "variant": "Comfort Long Range",
+          "trim": "Comfort Long Range",
+          "powertrain": null,
+          "drivetrain": null,
+          "completeness_score": 80,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-3",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LONG"
+          ]
+        },
+        {
+          "config_id": "mg.mg4-ev-urban.comfort-standard-range.unknown",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MG4 EV Urban",
+          "model_slug": "mg4-ev-urban",
+          "variant": "Comfort Standard Range",
+          "trim": "Comfort Standard Range",
+          "powertrain": null,
+          "drivetrain": null,
+          "completeness_score": 90,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            19990.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-2",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_STD"
+          ]
+        },
+        {
+          "config_id": "mg.mg4-ev-urban.luxury-design-edition.bev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MG4 EV Urban",
+          "model_slug": "mg4-ev-urban",
+          "variant": "Luxury / Design Edition",
+          "trim": "Luxury / Design Edition",
+          "powertrain": "BEV",
+          "drivetrain": null,
+          "completeness_score": 90,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-4",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Splitting 'MG4 EV' on first whitespace in consolidate_vehicle_inventory.py treated 'MG4' as the make (make_slug='mg4', model_slug='ev'), whereas all MG4 configurations are stored under make='MG' (make_slug='mg') and model_slug='mg4-ev-urban'."
+    },
+    "MGS5 EV": {
+      "canonical_family": "MGS5 EV",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "MGS5",
+      "canonical_make": "MG",
+      "make_slug": "mg",
+      "naive_ledger_model_slug": "ev",
+      "canonical_model_slug": "mgs5-ev",
+      "alias_model_slugs": [
+        "mgs5-ev",
+        "mgs5"
+      ],
+      "config_id_prefixes": [
+        "mg.mgs5-ev.",
+        "mg.mgs5."
+      ],
+      "reconciled_configs_count": 3,
+      "reconciled_configs": [
+        "mg.mgs5-ev.comfort-long-range.bev",
+        "mg.mgs5-ev.comfort-standard-range.bev",
+        "mg.mgs5-ev.luxury-long-range.bev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "mg.mgs5-ev.comfort-long-range.bev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MGS5 EV",
+          "model_slug": "mgs5-ev",
+          "variant": "Comfort Long Range",
+          "trim": "Comfort Long Range",
+          "powertrain": "BEV",
+          "drivetrain": null,
+          "completeness_score": 65,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-6",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+          ]
+        },
+        {
+          "config_id": "mg.mgs5-ev.comfort-standard-range.bev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MGS5 EV",
+          "model_slug": "mgs5-ev",
+          "variant": "Comfort Standard Range",
+          "trim": "Comfort Standard Range",
+          "powertrain": "BEV",
+          "drivetrain": null,
+          "completeness_score": 75,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            28990.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-5",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+          ]
+        },
+        {
+          "config_id": "mg.mgs5-ev.luxury-long-range.bev",
+          "make": "MG",
+          "make_slug": "mg",
+          "model": "MGS5 EV",
+          "model_slug": "mgs5-ev",
+          "variant": "Luxury Long Range",
+          "trim": "Luxury Long Range",
+          "powertrain": "BEV",
+          "drivetrain": null,
+          "completeness_score": 65,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "195:NX-195-7",
+            "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Splitting 'MGS5 EV' on first whitespace in consolidate_vehicle_inventory.py treated 'MGS5' as the make (make_slug='mgs5', model_slug='ev'), whereas all MGS5 EV configurations are stored under make='MG' (make_slug='mg') and model_slug='mgs5-ev'."
+    },
+    "OMODA 5": {
+      "canonical_family": "OMODA 5",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "OMODA",
+      "canonical_make": "OMODA",
+      "make_slug": "omoda",
+      "naive_ledger_model_slug": "5",
+      "canonical_model_slug": "5-hybrid-shs",
+      "alias_model_slugs": [
+        "5-hybrid-shs",
+        "5-hybrid-shs-comfort-premium",
+        "5-ev",
+        "5"
+      ],
+      "config_id_prefixes": [
+        "omoda.5-hybrid-shs.",
+        "omoda.5-hybrid-shs-comfort-premium.",
+        "omoda.5-ev.",
+        "omoda.5."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "omoda.5-hybrid-shs-comfort-premium.standard.hev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
+          "make": "OMODA",
+          "make_slug": "omoda",
+          "model": "5 Hybrid SHS (Comfort / Premium)",
+          "model_slug": "5-hybrid-shs-comfort-premium",
+          "variant": "Standard",
+          "trim": null,
+          "powertrain": "HEV",
+          "drivetrain": null,
+          "completeness_score": 35,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "195:G12-HYB-07"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'OMODA 5' slugifies to model_slug '5', whereas ingested NEXUS #193/#195 records use '5 Hybrid SHS' ('5-hybrid-shs') and '5 Hybrid SHS (Comfort / Premium)' ('5-hybrid-shs-comfort-premium')."
+    },
+    "OMODA 7": {
+      "canonical_family": "OMODA 7",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "OMODA",
+      "canonical_make": "OMODA",
+      "make_slug": "omoda",
+      "naive_ledger_model_slug": "7",
+      "canonical_model_slug": "7-plug-in-hybrid-shs",
+      "alias_model_slugs": [
+        "7-plug-in-hybrid-shs",
+        "7-phev",
+        "7-phev-4x2",
+        "7"
+      ],
+      "config_id_prefixes": [
+        "omoda.7-plug-in-hybrid-shs.",
+        "omoda.7-phev.",
+        "omoda.7-phev-4x2.",
+        "omoda.7."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "omoda.7.phev-4x2.fwd.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "omoda.7.phev-4x2.fwd.phev",
+          "make": "OMODA",
+          "make_slug": "omoda",
+          "model": "7",
+          "model_slug": "7",
+          "variant": "PHEV 4x2",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 10,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-299:RED_DRAGON_CH_TG_1OG102"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'OMODA 7' slugifies to model_slug '7', whereas MODEL_ALIASES and NEXUS #193/#299 normalize OMODA 7 to model_slug '7-plug-in-hybrid-shs'."
+    },
+    "OMODA 9": {
+      "canonical_family": "OMODA 9",
+      "track": "OC-ALIAS-RECON",
+      "assignee": "OpenCode",
+      "status": "RESOLVED_VIA_ALIAS",
+      "ledger_make": "OMODA",
+      "canonical_make": "OMODA",
+      "make_slug": "omoda",
+      "naive_ledger_model_slug": "9",
+      "canonical_model_slug": "9-plug-in-hybrid-shs-awd",
+      "alias_model_slugs": [
+        "9-plug-in-hybrid-shs-awd",
+        "9-phev",
+        "9"
+      ],
+      "config_id_prefixes": [
+        "omoda.9-plug-in-hybrid-shs-awd.",
+        "omoda.9-phev.",
+        "omoda.9."
+      ],
+      "reconciled_configs_count": 1,
+      "reconciled_configs": [
+        "omoda.9.phev.awd.phev"
+      ],
+      "reconciled_config_details": [
+        {
+          "config_id": "omoda.9.phev.awd.phev",
+          "make": "OMODA",
+          "make_slug": "omoda",
+          "model": "9",
+          "model_slug": "9",
+          "variant": "PHEV",
+          "trim": null,
+          "powertrain": "PHEV",
+          "drivetrain": "AWD",
+          "completeness_score": 10,
+          "has_market_observation": false,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-299:RED_DRAGON_CH_TG_1OG101",
+            "NEXUS-299:RED_DRAGON_CH_TG_AXB782",
+            "NEXUS-299:RED_DRAGON_CH_TG_AXB789"
+          ]
+        }
+      ],
+      "present_in_family_gaps": false,
+      "ledger_status": null,
+      "ledger_source_count": null,
+      "missing_mandatory_fields": [],
+      "mismatch_reason": "Ledger family 'OMODA 9' slugifies to model_slug '9', whereas MODEL_ALIASES and NEXUS #193/#299 normalize OMODA 9 to model_slug '9-plug-in-hybrid-shs-awd'."
+    }
+  },
+  "config_to_canonical_family": {
+    "byd.seal-u-dm-i-boost-comfort-design-awd.standard.phev": "BYD Seal U / Seal U DM-i",
+    "byd.seal-u-dm-i.standard.phev": "BYD Seal U / Seal U DM-i",
+    "byd.shark-dmo.standard.phev": "BYD Shark",
+    "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev": "Ford Tourneo Courier / E-Tourneo Courier",
+    "ford.puma-gen-e-bx726.standard.fwd.bev": "Ford Puma",
+    "jaecoo.8.phev.awd.phev": "JAECOO 8",
+    "mg.hs-phev-comfort-luxury.standard.phev": "MG HS",
+    "mg.mg4-ev-urban.comfort-long-range.unknown": "MG4 EV",
+    "mg.mg4-ev-urban.comfort-standard-range.unknown": "MG4 EV",
+    "mg.mg4-ev-urban.luxury-design-edition.bev": "MG4 EV",
+    "mg.mgs5-ev.comfort-long-range.bev": "MGS5 EV",
+    "mg.mgs5-ev.comfort-standard-range.bev": "MGS5 EV",
+    "mg.mgs5-ev.luxury-long-range.bev": "MGS5 EV",
+    "mg.zs-hybrid-select-comfort-luxury.standard.hev": "MG ZS",
+    "omoda.5-hybrid-shs-comfort-premium.standard.hev": "OMODA 5",
+    "omoda.7.phev-4x2.fwd.phev": "OMODA 7",
+    "omoda.9.phev.awd.phev": "OMODA 9"
+  },
+  "resolved_family_gaps": [],
+  "remaining_family_gaps": [
+    {
+      "canonical_family": "Hyundai i20",
+      "make": "Hyundai",
+      "target_rank": 18,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Audi A4",
+      "make": "Audi",
+      "target_rank": null,
+      "ledger_status": "unattempted",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "BYD Dolphin",
+      "make": "BYD",
+      "target_rank": null,
+      "ledger_status": "unattempted",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 3
+    },
+    {
+      "canonical_family": "BYD Dolphin G DM-i",
+      "make": "BYD",
+      "target_rank": null,
+      "ledger_status": "unattempted",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "BYD Seal",
+      "make": "BYD",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "BYD Sealion 7",
+      "make": "BYD",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Dongfeng Mage",
+      "make": "Dongfeng",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Ford Explorer EV",
+      "make": "Ford",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Ford Focus",
+      "make": "Ford",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Forthing 4er",
+      "make": "Forthing",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Forthing 5er",
+      "make": "Forthing",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Forthing 7er",
+      "make": "Forthing",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Forthing 9er",
+      "make": "Forthing",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Honda CR-V",
+      "make": "Honda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Honda Civic",
+      "make": "Honda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Honda HR-V",
+      "make": "Honda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Honda Jazz",
+      "make": "Honda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Hyundai i10",
+      "make": "Hyundai",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "KGM Actyon",
+      "make": "KGM",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Kia EV6",
+      "make": "Kia",
+      "target_rank": null,
+      "ledger_status": "unattempted",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Kia Niro",
+      "make": "Kia",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "MG3 Hybrid+",
+      "make": "MG3",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Mazda 3",
+      "make": "Mazda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Mazda CX-5",
+      "make": "Mazda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Mitsubishi ASX",
+      "make": "Mitsubishi",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "Nissan Leaf",
+      "make": "Nissan",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Nissan X-Trail",
+      "make": "Nissan",
+      "target_rank": null,
+      "ledger_status": "unattempted",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Peugeot 308 / 308 SW / e-308",
+      "make": "Peugeot",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 2
+    },
+    {
+      "canonical_family": "Toyota C-HR",
+      "make": "Toyota",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 3
+    },
+    {
+      "canonical_family": "VW ID. Polo",
+      "make": "Volkswagen",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    },
+    {
+      "canonical_family": "VW ID.Buzz",
+      "make": "Volkswagen",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ],
+      "source_count": 1
+    }
+  ]
+}

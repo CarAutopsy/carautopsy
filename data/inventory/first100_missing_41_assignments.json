@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_missing_families": 40,
+  "total_missing_families": 43,
+  "remaining_open_gaps": 31,
   "non_overlapping_verified": true,
   "counts_by_assignee": {
     "Cline": 12,
     "DeepSeek": 10,
     "Gemini": 9,
-    "OpenCode": 9
+    "OpenCode": 12
   },
   "assignments": [
     {
@@ -541,154 +542,145 @@
       "canonical_family": "BYD Seal U / Seal U DM-i",
       "make": "BYD",
       "target_rank": null,
-      "ledger_status": "researched",
-      "source_count": 4,
+      "ledger_status": "reconciled_via_oc_alias_recon",
+      "source_count": 1,
       "assignee": "OpenCode",
       "track": "OC-ALIAS-RECON",
       "priority": "P1",
-      "action": "Normalize family alias -> byd.seal-u-dm-i (+ boost-comfort-design-awd) and verify exact trim/code mapping",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ]
+      "action": "Reconciled alias -> byd.seal-u-dm-i (+ boost-comfort-design-awd)",
+      "missing_mandatory_fields": []
     },
     {
       "canonical_family": "BYD Shark",
       "make": "BYD",
       "target_rank": null,
-      "ledger_status": "researched",
+      "ledger_status": "reconciled_via_oc_alias_recon",
       "source_count": 1,
       "assignee": "OpenCode",
       "track": "OC-ALIAS-RECON",
       "priority": "P1",
-      "action": "Normalize family alias -> byd.shark-dmo and verify exact trim/code mapping",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ]
+      "action": "Reconciled alias -> byd.shark-dmo",
+      "missing_mandatory_fields": []
     },
     {
       "canonical_family": "Ford Puma",
       "make": "Ford",
       "target_rank": null,
-      "ledger_status": "researched",
+      "ledger_status": "reconciled_via_oc_alias_recon",
       "source_count": 1,
       "assignee": "OpenCode",
       "track": "OC-ALIAS-RECON",
       "priority": "P1",
-      "action": "Normalize family alias -> ford.puma-gen-e-bx726 and verify exact trim/code mapping",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ]
+      "action": "Reconciled alias -> ford.puma-gen-e-bx726",
+      "missing_mandatory_fields": []
     },
     {
       "canonical_family": "Ford Tourneo Courier / E-Tourneo Courier",
       "make": "Ford",
       "target_rank": null,
-      "ledger_status": "researched",
+      "ledger_status": "reconciled_via_oc_alias_recon",
       "source_count": 1,
       "assignee": "OpenCode",
       "track": "OC-ALIAS-RECON",
       "priority": "P1",
-      "action": "Normalize family alias -> ford.e-tourneo-courier-v769-m1-passenger and verify exact trim/code mapping",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ]
+      "action": "Reconciled alias -> ford.e-tourneo-courier-v769-m1-passenger",
+      "missing_mandatory_fields": []
+    },
+    {
+      "canonical_family": "JAECOO 8",
+      "make": "JAECOO",
+      "target_rank": null,
+      "ledger_status": "reconciled_via_oc_alias_recon",
+      "source_count": 1,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Reconciled alias -> jaecoo.8-plug-in-hybrid-shs-awd",
+      "missing_mandatory_fields": []
     },
     {
       "canonical_family": "MG HS",
       "make": "MG",
       "target_rank": null,
-      "ledger_status": "researched",
-      "source_count": 3,
+      "ledger_status": "reconciled_via_oc_alias_recon",
+      "source_count": 1,
       "assignee": "OpenCode",
       "track": "OC-ALIAS-RECON",
       "priority": "P1",
-      "action": "Normalize family alias -> mg.hs-phev-comfort-luxury and verify exact trim/code mapping",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ]
+      "action": "Reconciled alias -> mg.hs-phev-comfort-luxury",
+      "missing_mandatory_fields": []
     },
     {
       "canonical_family": "MG ZS",
       "make": "MG",
       "target_rank": null,
-      "ledger_status": "researched",
-      "source_count": 2,
+      "ledger_status": "reconciled_via_oc_alias_recon",
+      "source_count": 1,
       "assignee": "OpenCode",
       "track": "OC-ALIAS-RECON",
       "priority": "P1",
-      "action": "Normalize family alias -> mg.zs-hybrid-select-comfort-luxury and verify exact trim/code mapping",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ]
+      "action": "Reconciled alias -> mg.zs-hybrid-select-comfort-luxury",
+      "missing_mandatory_fields": []
     },
     {
       "canonical_family": "MG4 EV",
       "make": "MG4",
       "target_rank": null,
-      "ledger_status": "researched",
-      "source_count": 2,
+      "ledger_status": "reconciled_via_oc_alias_recon",
+      "source_count": 1,
       "assignee": "OpenCode",
       "track": "OC-ALIAS-RECON",
       "priority": "P1",
-      "action": "Normalize family alias -> mg.mg4-ev-urban and verify exact trim/code mapping",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ]
+      "action": "Reconciled alias -> mg.mg4-ev-urban",
+      "missing_mandatory_fields": []
     },
     {
       "canonical_family": "MGS5 EV",
       "make": "MGS5",
       "target_rank": null,
-      "ledger_status": "researched",
-      "source_count": 2,
+      "ledger_status": "reconciled_via_oc_alias_recon",
+      "source_count": 1,
       "assignee": "OpenCode",
       "track": "OC-ALIAS-RECON",
       "priority": "P1",
-      "action": "Normalize family alias -> mg.mgs5-ev and verify exact trim/code mapping",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ]
+      "action": "Reconciled alias -> mg.mgs5-ev",
+      "missing_mandatory_fields": []
     },
     {
       "canonical_family": "OMODA 5",
       "make": "OMODA",
       "target_rank": null,
-      "ledger_status": "researched",
-      "source_count": 3,
+      "ledger_status": "reconciled_via_oc_alias_recon",
+      "source_count": 1,
       "assignee": "OpenCode",
       "track": "OC-ALIAS-RECON",
       "priority": "P1",
-      "action": "Normalize family alias -> omoda.5-hybrid-shs (+ comfort-premium) and verify exact trim/code mapping",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ]
+      "action": "Reconciled alias -> omoda.5-hybrid-shs (+ comfort-premium)",
+      "missing_mandatory_fields": []
+    },
+    {
+      "canonical_family": "OMODA 7",
+      "make": "OMODA",
+      "target_rank": null,
+      "ledger_status": "reconciled_via_oc_alias_recon",
+      "source_count": 1,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Reconciled alias -> omoda.7-plug-in-hybrid-shs",
+      "missing_mandatory_fields": []
+    },
+    {
+      "canonical_family": "OMODA 9",
+      "make": "OMODA",
+      "target_rank": null,
+      "ledger_status": "reconciled_via_oc_alias_recon",
+      "source_count": 1,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Reconciled alias -> omoda.9-plug-in-hybrid-shs-awd",
+      "missing_mandatory_fields": []
     }
   ]
 }

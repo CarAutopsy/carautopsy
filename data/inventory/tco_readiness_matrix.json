@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1105,
+  "total_configurations": 1110,
   "counts_by_segment": {
-    "European commercial": 966,
+    "European commercial": 971,
     "Historical research": 128,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 139,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 940,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 945,
     "TCO_READY_AT": 6,
     "TCO_READY_AT_AND_DE": 1,
     "TCO_READY_DE": 19
@@ -8752,10 +8752,10 @@
       ]
     },
     {
-      "config_id": "mg.mg4-ev-urban.luxury-design-edition.bev",
+      "config_id": "mg.im5.100-kwh-premium.rwd.bev",
       "make": "MG",
-      "model": "MG4 EV Urban",
-      "variant": "Luxury / Design Edition",
+      "model": "IM5",
+      "variant": "100 kWh Premium",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -8769,7 +8769,27 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "mg.im5.100-kwh-premium-awd.bev",
+      "make": "MG",
+      "model": "IM5",
+      "variant": "100 kWh Premium AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
         "gross_vehicle_weight_kg"
       ]
     },
@@ -8790,6 +8810,28 @@
       "missing_de_fields": [
         "de_eur_price",
         "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mg.mg4-ev-urban.luxury-design-edition.bev",
+      "make": "MG",
+      "model": "MG4 EV Urban",
+      "variant": "Luxury / Design Edition",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -23220,6 +23262,74 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "AWD Performance Ultra (6-seater)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "AWD Performance Ultra (7-seater)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "RWD Long Range Ultra (7-seater)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "xpeng.g9l.standard.rwd.my2026.bev",

@@ -51,11 +51,11 @@
   },
   "after_r_int_008": {
     "XPeng": {
-      "configurations": 25,
-      "avg_completeness": 92.6,
-      "with_power": 22,
-      "with_battery": 22,
-      "with_price": 25
+      "configurations": 28,
+      "avg_completeness": 91.8,
+      "with_power": 25,
+      "with_battery": 25,
+      "with_price": 28
     },
     "Chery": {
       "configurations": 8,
@@ -101,6 +101,16 @@
     "xpeng_provisional_rated_power_assertions": 17,
     "omoda_jaecoo_299_configs_touched": 10,
     "exeed_300_configs_ingested": 11
+  },
+  "r_int_010_integration": {
+    "enabled": true,
+    "digest_scope": "PUBLIC_ONLY",
+    "b002_corrections_applied": 13,
+    "b002_correction_configs_touched": 12,
+    "xpeng_g9l_variants_ingested": 3,
+    "mg_b001_configs_enriched": 7,
+    "mg_b001_configs_added": 2,
+    "mg_b001_targets_missing": 0
   },
   "configurations": [
     {
@@ -834,7 +844,8 @@
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "identifiers_count": 0
     },
@@ -871,7 +882,8 @@
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "identifiers_count": 0
     },
@@ -1013,7 +1025,8 @@
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "identifiers_count": 0
     },
@@ -1088,7 +1101,8 @@
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "identifiers_count": 0
     },
@@ -1185,7 +1199,122 @@
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": "2026 Launch",
+      "variant": "AWD Performance Ultra (6-seater)",
+      "powertrain": "BEV",
+      "completeness_score": 85,
+      "specs": {
+        "electric_peak_power_kw": 430.0,
+        "battery_unspecified_kwh": 110.0,
+        "wltp_range_km": 553.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 85600.0,
+          "currency": "EUR",
+          "price_basis": "de_uvp_from_incl_19pct_mwst",
+          "price_date": "2026-10-12",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+        "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+        "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": "2026 Launch",
+      "variant": "AWD Performance Ultra (7-seater)",
+      "powertrain": "BEV",
+      "completeness_score": 85,
+      "specs": {
+        "electric_peak_power_kw": 430.0,
+        "battery_unspecified_kwh": 110.0,
+        "wltp_range_km": 553.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 79600.0,
+          "currency": "EUR",
+          "price_basis": "de_uvp_from_incl_19pct_mwst",
+          "price_date": "2026-10-12",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+        "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+        "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": "2026 Launch",
+      "variant": "RWD Long Range Ultra (7-seater)",
+      "powertrain": "BEV",
+      "completeness_score": 85,
+      "specs": {
+        "electric_peak_power_kw": 270.0,
+        "battery_unspecified_kwh": 110.0,
+        "wltp_range_km": 591.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 74600.0,
+          "currency": "EUR",
+          "price_basis": "de_uvp_from_incl_19pct_mwst",
+          "price_date": "2026-10-12",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 75600.0,
+          "currency": "EUR",
+          "price_basis": "at_uvp_from_incl_20pct_mwst_model_from_price",
+          "price_date": "2026-10-12",
+          "note": "AT newsroom model-level from-price (ab-Preis) attached to the entry variant; shared_specs keeps the model-level value",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+        "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+        "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
       ],
       "identifiers_count": 0
     },
@@ -1277,7 +1406,9 @@
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "identifiers_count": 0
     },
@@ -1314,7 +1445,9 @@
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "identifiers_count": 0
     },
@@ -1351,7 +1484,9 @@
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "identifiers_count": 0
     },
@@ -1390,7 +1525,9 @@
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
         "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
-        "L03_EREV_POWERX"
+        "L03_EREV_POWERX",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "identifiers_count": 0
     },
@@ -1449,7 +1586,9 @@
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "identifiers_count": 0
     },
@@ -1779,8 +1918,8 @@
       "completeness_score": 100,
       "specs": {
         "electric_peak_power_kw": 235.0,
-        "battery_usable_kwh": 93.9,
-        "battery_gross_kwh": 94.8,
+        "battery_usable_kwh": 106.7,
+        "battery_gross_kwh": 110.0,
         "wltp_consumption_kwh_100km": 20.0,
         "wltp_range_km": 615.0,
         "curb_weight_kg": 2690.0,
@@ -1821,7 +1960,9 @@
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_X9_LR_AWD_CHEMISTRY_NCM_CORRECTED_BY_B003",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "identifiers_count": 0
     },
@@ -1869,7 +2010,9 @@
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_X9_LR_AWD_CHEMISTRY_NCM_CORRECTED_BY_B003",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "identifiers_count": 0
     },

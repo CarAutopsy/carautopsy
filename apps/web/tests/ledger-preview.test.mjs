@@ -166,8 +166,9 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   }
 
   const xpengRows = filterRows(data.rows, "", "XPeng");
-  assert.equal(xpengRows.length, 25);
+  assert.equal(xpengRows.length, 28);
   assert.ok(filterRows(data.rows, "P7+", "XPeng", "Vehicle configuration").length === 3);
+  assert.equal(filterRows(data.rows, "G9L", "XPeng", "Vehicle configuration").length, 4);
 
   // R-INT-008: Original P7 NOK/SEK formatting, P7+ separation, L03 EREV vs BEV, EXEED CN¥199,900, AXK103 & 1JC201 lookup
   const p7Orig = filterRows(data.rows, "Wing Edition", "XPeng", "Vehicle configuration");
@@ -201,7 +202,7 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
 
   assert.equal(filterRows(data.rows, "", "Tesla").length, data.ownerInternal ? 37 : 34);
   assert.equal(filterRows(data.rows, "", "BYD", "", "European commercial").length, 11);
-  assert.equal(filterRows(data.rows, "", "BYD", "Research gap (family only)").length, 6);
-  assert.ok(filterRows(data.rows, "", "XPeng", "", "European commercial").length >= 15);
+  assert.equal(filterRows(data.rows, "", "BYD", "Research gap (family only)").length, 4);
+  assert.ok(filterRows(data.rows, "", "XPeng", "", "European commercial").length >= 18);
   assert.equal(filterRows(data.rows, "", "XPeng", "", "Historical research").length, 6);
 });

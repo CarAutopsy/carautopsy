@@ -1,6 +1,6 @@
 # Missing 41 FIRST100 Families — Non-Overlapping Research Assignments (R-INT-009)
 
-Total missing families: **40** · Assignment split: `{'Cline': 12, 'DeepSeek': 10, 'Gemini': 9, 'OpenCode': 9}`
+Total missing families: **43** · Assignment split: `{'Cline': 12, 'DeepSeek': 10, 'Gemini': 9, 'OpenCode': 12}`
 
 | # | Assignee | Track | Priority | Canonical Family | Target Rank | Status | Sources | Action |
 |---:|---|---|---|---:|---:|---|---:|---|
@@ -35,12 +35,15 @@ Total missing families: **40** · Assignment split: `{'Cline': 12, 'DeepSeek': 1
 | 29 | Gemini | `GM-ASIA-EU` | P2 | MG3 Hybrid+ | — | researched | 1 | Verify AT/EU importer status, official retail price, and homologation specs without fabrication |
 | 30 | Gemini | `GM-ASIA-EU` | P2 | Nissan Leaf | — | researched | 2 | Verify AT/EU importer status, official retail price, and homologation specs without fabrication |
 | 31 | Gemini | `GM-ASIA-EU` | P2 | Nissan X-Trail | — | unattempted | 2 | Verify AT/EU importer status, official retail price, and homologation specs without fabrication |
-| 32 | OpenCode | `OC-ALIAS-RECON` | P1 | BYD Seal U / Seal U DM-i | — | researched | 4 | Normalize family alias -> byd.seal-u-dm-i (+ boost-comfort-design-awd) and verify exact trim/code mapping |
-| 33 | OpenCode | `OC-ALIAS-RECON` | P1 | BYD Shark | — | researched | 1 | Normalize family alias -> byd.shark-dmo and verify exact trim/code mapping |
-| 34 | OpenCode | `OC-ALIAS-RECON` | P1 | Ford Puma | — | researched | 1 | Normalize family alias -> ford.puma-gen-e-bx726 and verify exact trim/code mapping |
-| 35 | OpenCode | `OC-ALIAS-RECON` | P1 | Ford Tourneo Courier / E-Tourneo Courier | — | researched | 1 | Normalize family alias -> ford.e-tourneo-courier-v769-m1-passenger and verify exact trim/code mapping |
-| 36 | OpenCode | `OC-ALIAS-RECON` | P1 | MG HS | — | researched | 3 | Normalize family alias -> mg.hs-phev-comfort-luxury and verify exact trim/code mapping |
-| 37 | OpenCode | `OC-ALIAS-RECON` | P1 | MG ZS | — | researched | 2 | Normalize family alias -> mg.zs-hybrid-select-comfort-luxury and verify exact trim/code mapping |
-| 38 | OpenCode | `OC-ALIAS-RECON` | P1 | MG4 EV | — | researched | 2 | Normalize family alias -> mg.mg4-ev-urban and verify exact trim/code mapping |
-| 39 | OpenCode | `OC-ALIAS-RECON` | P1 | MGS5 EV | — | researched | 2 | Normalize family alias -> mg.mgs5-ev and verify exact trim/code mapping |
-| 40 | OpenCode | `OC-ALIAS-RECON` | P1 | OMODA 5 | — | researched | 3 | Normalize family alias -> omoda.5-hybrid-shs (+ comfort-premium) and verify exact trim/code mapping |
+| 32 | OpenCode | `OC-ALIAS-RECON` | P1 | BYD Seal U / Seal U DM-i | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> byd.seal-u-dm-i (+ boost-comfort-design-awd) |
+| 33 | OpenCode | `OC-ALIAS-RECON` | P1 | BYD Shark | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> byd.shark-dmo |
+| 34 | OpenCode | `OC-ALIAS-RECON` | P1 | Ford Puma | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> ford.puma-gen-e-bx726 |
+| 35 | OpenCode | `OC-ALIAS-RECON` | P1 | Ford Tourneo Courier / E-Tourneo Courier | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> ford.e-tourneo-courier-v769-m1-passenger |
+| 36 | OpenCode | `OC-ALIAS-RECON` | P1 | JAECOO 8 | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> jaecoo.8-plug-in-hybrid-shs-awd |
+| 37 | OpenCode | `OC-ALIAS-RECON` | P1 | MG HS | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> mg.hs-phev-comfort-luxury |
+| 38 | OpenCode | `OC-ALIAS-RECON` | P1 | MG ZS | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> mg.zs-hybrid-select-comfort-luxury |
+| 39 | OpenCode | `OC-ALIAS-RECON` | P1 | MG4 EV | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> mg.mg4-ev-urban |
+| 40 | OpenCode | `OC-ALIAS-RECON` | P1 | MGS5 EV | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> mg.mgs5-ev |
+| 41 | OpenCode | `OC-ALIAS-RECON` | P1 | OMODA 5 | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> omoda.5-hybrid-shs (+ comfort-premium) |
+| 42 | OpenCode | `OC-ALIAS-RECON` | P1 | OMODA 7 | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> omoda.7-plug-in-hybrid-shs |
+| 43 | OpenCode | `OC-ALIAS-RECON` | P1 | OMODA 9 | — | reconciled_via_oc_alias_recon | 1 | Reconciled alias -> omoda.9-plug-in-hybrid-shs-awd |
