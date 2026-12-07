@@ -1,25 +1,49 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadInventory, filterRows, canonicalRow, atlasRow } from "../ledger-data.mjs";
-test("actual inventory reads the 15 atlas batches and the ledger",async()=>{
- const data=await loadInventory();
- assert.equal(data.batches,15);
- assert.equal(data.counts.atlas,542);
- assert.equal(data.counts.families,150);
- assert.equal(data.counts.canonical,124);
- assert.equal(data.counts.linked,29);
- const linked=filterRows(data.rows,"","Tesla","Linked research observation");
- assert.ok(linked.some(row=>row.name==="Tesla Model 3 Performance"));
- assert.ok(linked.some(row=>row.name==="Tesla Model 3 LR AWD"));
- assert.ok(linked.some(row=>row.name.includes("Maximum Range RWD")));
- assert.ok(data.rows.some(row=>row.name==="BYD Atto 3"));
- assert.ok(filterRows(data.rows,"","Tesla").some(row=>row.name==="Tesla Model Y"));
- assert.ok(!data.rows.some(row=>row.category==="Family ledger"&&["VW ID.Buzz","Citroen e-C3"].includes(row.name)));
- assert.equal(new Set(data.rows.map(row=>row.id)).size,data.rows.length);
+
+test("consolidated inventory merges all eligible research and canonical sources", async () => {
+  const data = await loadInventory();
+  assert.ok(data.counts.unique_configurations >= 900);
+  assert.ok(data.counts.nexus_eligible_issues >= 150);
+  assert.ok(data.counts.motor_atlas_correction_applications > 0);
+  assert.ok(data.counts.sqlite_table_counts.configurations === data.counts.unique_configurations);
+  assert.equal(data.safeguards.local_only_excluded, true);
+  assert.equal(data.safeguards.null_to_zero_coercion, false);
+  assert.deepEqual(data.safeguards.s024_blocked_issues_excluded, [213, 216, 218, 222, 223]);
+
+  // Unique row IDs
+  assert.equal(new Set(data.rows.map(row => row.id)).size, data.rows.length);
+
+  // Tesla consolidated configurations (10-year lineup across Model S/X/3/Y)
+  const tesla = filterRows(data.rows, "", "Tesla", "Vehicle configuration");
+  assert.equal(tesla.length, 24);
+  const m3sr = tesla.find(r => r.id === "tesla.model-3.highland.standard-rwd.bev");
+  assert.ok(m3sr);
+  assert.ok(m3sr.fields.some(([k, v]) => k === "Usable battery" && v === "60 kWh"));
+  assert.ok(m3sr.fields.some(([k, v]) => k === "Continuous electric power (30 min)" && v === "88 kW"));
+  assert.ok(m3sr.fields.some(([k, v]) => k === "Peak electric power" && v === "208 kW"));
+  assert.ok(m3sr.auditFields.some(([k, v]) => k === "Safeguard notice" && v.includes("tesla.model-3.highland.rwd-60.json")));
+
+  const myMax = tesla.find(r => r.id === "tesla.model-y.juniper.long-range-rwd.bev");
+  assert.ok(myMax);
+  assert.ok(myMax.fields.some(([k, v]) => k === "Price (AT)" && v.includes("50,990")));
+
+  // BYD and other NEXUS brands present
+  assert.ok(filterRows(data.rows, "Atto 3", "BYD", "Vehicle configuration").length >= 1);
+
+  // Zero "0 kWh" / "0 kW" null-coercion artifacts anywhere
+  for (const row of data.rows) {
+    for (const [label, val] of row.fields) {
+      assert.notEqual(val, "0 kWh", `${row.id} ${label} coerced to 0 kWh`);
+      assert.notEqual(val, "0 kW", `${row.id} ${label} coerced to 0 kW`);
+    }
+  }
 });
-test("restricted canonical values are withheld and null measurements are absent",()=>{
- const record={identity:{make:"Tesla",model:"Model 3"},extensions:{quarantine:{}},energy:{battery_usable_wh:60000000}};
- assert.ok(!canonicalRow(record,"x").fields.some(([name])=>name.includes("battery")));
- const row=atlasRow({identity:{make:"Test",model:"Car"},powertrain:{battery_kWh:null}},"batch",0);
- assert.ok(!row.fields.some(([name])=>name.includes("Battery")));
+
+test("restricted canonical values are withheld and null measurements are absent", () => {
+  const record = { identity: { make: "Tesla", model: "Model 3" }, extensions: { quarantine: {} }, energy: { battery_usable_wh: 60000000 } };
+  assert.ok(!canonicalRow(record, "x").fields.some(([name]) => name.includes("battery")));
+  const row = atlasRow({ identity: { make: "Test", model: "Car" }, powertrain: { battery_kWh: null } }, "batch", 0);
+  assert.ok(!row.fields.some(([name]) => name.includes("Battery")));
 });

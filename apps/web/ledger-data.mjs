@@ -1,11 +1,10 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { projectLedger } from "./src/lib/ledger-browse.mjs";
 
 export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = async (relative, root = ROOT) => JSON.parse(await readFile(path.join(root, relative), "utf8"));
-const names = async (relative, root = ROOT) => (await readdir(path.join(root, relative))).sort();
 const clean = value => typeof value === "string" && value.trim() ? value.trim() : null;
 const number = value => typeof value === "number" && Number.isFinite(value) ? value : null;
 const positive = value => number(value) !== null && value > 0 ? value : null;
@@ -18,7 +17,7 @@ const safeMake = make => {
   return aliases[name.toLowerCase()] ?? name;
 };
 const field = (label, value, unit = "") => {
-  const v = typeof value === "number" ? number(value) : clean(value);
+  const v = typeof value === "number" ? positive(value) : clean(value);
   return v === null ? null : [label, unit ? `${v} ${unit}` : String(v)];
 };
 const details = (...rows) => rows.filter(Boolean);
@@ -31,6 +30,7 @@ export function ledgerRows(input) {
     id: "family:" + row.id, make: safeMake(row.make), name: row.name, category: "Family ledger",
     status: row.status === "researched" ? "Researched family" : "Pending research",
     fields: [["Record level", "Model family; no exact trim implied"]],
+    auditFields: [],
   }));
 }
 export function canonicalRow(record, filename) {
@@ -61,7 +61,8 @@ export function canonicalRow(record, filename) {
         field("Maximum permissible mass", positive(d.max_permissible_mass_kg), "kg"),
         field("Recorded gross price", scaled(offer.list_price_minor, 100), clean(offer.currency) ?? ""),
         field("Price date", offer.price_date ?? offer.price_as_of), field("Market", offer.market ?? offer.country)
-      ] : []))
+      ] : [])),
+    auditFields: [],
   };
 }
 export function atlasRow(record, batch, index) {
@@ -89,7 +90,8 @@ export function atlasRow(record, batch, index) {
         field("Observed price (not a current offer)", positive(price.value_eur), clean(price.currency) ?? ""),
         field("Price basis", price.price_type), field("Price date", price.price_date), field("VAT basis", price.vat_status),
         field("Transmission", p.transmission), field("Drivetrain", p.drivetrain)
-      ] : []))
+      ] : [])),
+    auditFields: [],
   };
 }
 export function candidateRow(record, filename) {
@@ -97,40 +99,142 @@ export function candidateRow(record, filename) {
   const i = record.identity ?? {}, p = record.price ?? {}, raw = record.raw_staging_record ?? {};
   if (!clean(i.make) || !clean(i.model)) return null;
   return {id: "candidate:" + filename, make: safeMake(i.make), name: combine(i.make,i.model,clean(i.variant)), category: "Approximate candidate", status: "Research only — approximate, not a quotation",
-    fields: details(field("Model year",i.model_year),field("Powertrain",i.powertrain),field("Market",raw.market),field("Drivetrain",i.drivetrain),field("WLTP range",positive(raw.wltp_range_km),"km"),field("Usable battery",positive(raw.battery_capacity_usable_kwh),"kWh"),field("Gross battery",positive(raw.battery_capacity_gross_kwh),"kWh"),field("Recorded indicative price",positive(p.price_value),clean(p.currency) ?? ""),field("Price basis",p.price_basis),field("Price date",p.price_source_date))};
+    fields: details(field("Model year",i.model_year),field("Powertrain",i.powertrain),field("Market",raw.market),field("Drivetrain",i.drivetrain),field("WLTP range",positive(raw.wltp_range_km),"km"),field("Usable battery",positive(raw.battery_capacity_usable_kwh),"kWh"),field("Gross battery",positive(raw.battery_capacity_gross_kwh),"kWh"),field("Recorded indicative price",positive(p.price_value),clean(p.currency) ?? ""),field("Price basis",p.price_basis),field("Price date",p.price_source_date)),
+    auditFields: [],
+  };
 }
-export function digestRows(input) {
-  return (input.family_fold_in ?? []).filter(row => row.proposed_action === "ADD_FAMILY" && Array.isArray(row.privacy_scope) && row.privacy_scope.length === 1 && row.privacy_scope[0] === "PUBLIC_ONLY" && Array.isArray(row.sources) && row.sources.length && row.sources.every(s => s.scope === "PUBLIC_ONLY" && s.nexus_issue !== 216) && clean(row.canonical_family)).map((row, index) => {
-    const name = row.canonical_family;
-    const make = name.startsWith("Lynk & Co ") ? "Lynk & Co" : name.split(/\s+/)[0];
-    return {id:"digest:"+index+":"+name,make:safeMake(make),name,category:"Additional family lead",status:"Research proposal — not an accepted configuration",fields:[["Record level","Family proposal; no exact trim implied"]]};
+
+function consolidatedRow(cfg) {
+  const s = cfg.specs ?? {};
+  const gen = clean(cfg.generation);
+  const variant = clean(cfg.variant);
+  const includeGen = gen && variant && !variant.toLowerCase().includes(gen.toLowerCase());
+  const name = combine(cfg.make, cfg.model, includeGen ? `(${gen})` : null, variant);
+
+  // Clean summary pills for the collapsed row header
+  const batVal = positive(s.battery_usable_kwh) ?? positive(s.battery_gross_kwh) ?? positive(s.battery_unspecified_kwh);
+  const pwrVal = positive(s.electric_peak_power_kw) ?? positive(s.system_power_kw) ?? positive(s.combustion_power_kw) ?? positive(s.electric_continuous_power_kw);
+  const firstPrice = (cfg.market_observations ?? [])[0];
+  const summaryBits = [
+    clean(cfg.powertrain),
+    batVal ? `${batVal} kWh` : null,
+    pwrVal ? `${pwrVal} kW` : null,
+    positive(s.wltp_range_km) ? `${positive(s.wltp_range_km)} km WLTP` : null,
+    firstPrice ? `${firstPrice.market ?? "EU"} €${Number(firstPrice.price_value).toLocaleString("en-US")}` : null,
+    `${cfg.completeness_score ?? 0}% complete`,
+  ].filter(Boolean);
+  if (cfg.conflicts?.length) summaryBits.push(`${cfg.conflicts.length} conflict${cfg.conflicts.length === 1 ? "" : "s"}`);
+  if (cfg.quarantine_notices?.length) summaryBits.push("safeguard");
+
+  const marketFields = (cfg.market_observations ?? []).map(m => {
+    const bits = [
+      `€${Number(m.price_value).toLocaleString("en-US")}`,
+      clean(m.price_basis)?.replace(/_/g, " "),
+      clean(m.price_date),
+    ].filter(Boolean).join(" · ");
+    return [`Price (${m.market ?? "EU"})`, bits];
   });
+
+  const auditFields = details(
+    field("Sources", `${cfg.provenance.length} (${cfg.provenance.join(", ")})`),
+    ...(cfg.conflicts ?? []).map(c => [
+      `Conflict (${c.field})`,
+      `Kept ${c.kept_value} (${c.kept_source}) vs ${c.conflicting_value} (${c.conflicting_source})`,
+    ]),
+    ...(cfg.quarantine_notices ?? []).map(q => [
+      "Safeguard notice",
+      `${q.reason} (${q.source_id})`,
+    ]),
+    field("Evidence flags", cfg.evidence_flags?.length ? cfg.evidence_flags.join(", ") : null)
+  );
+
+  return {
+    id: cfg.config_id,
+    make: safeMake(cfg.make),
+    name,
+    category: "Vehicle configuration",
+    completeness: cfg.completeness_score ?? 0,
+    status: summaryBits.join(" · "),
+    fields: details(
+      field("Generation", cfg.generation),
+      field("Model year", cfg.model_year),
+      field("Powertrain", cfg.powertrain),
+      field("Drivetrain", cfg.drivetrain),
+      field("Body style", cfg.body_style),
+      field("Continuous electric power (30 min)", positive(s.electric_continuous_power_kw), "kW"),
+      field("Peak electric power", positive(s.electric_peak_power_kw), "kW"),
+      field("System power", positive(s.system_power_kw), "kW"),
+      field("Combustion power", positive(s.combustion_power_kw), "kW"),
+      field("Usable battery", positive(s.battery_usable_kwh), "kWh"),
+      field("Gross battery", positive(s.battery_gross_kwh), "kWh"),
+      field("Battery (basis unspecified)", positive(s.battery_unspecified_kwh), "kWh"),
+      field("WLTP electricity consumption", positive(s.wltp_consumption_kwh_100km), "kWh/100 km"),
+      field("Measured electricity consumption", positive(s.measured_consumption_kwh_100km), "kWh/100 km"),
+      field("WLTP fuel consumption", positive(s.wltp_consumption_l_100km), "l/100 km"),
+      field("WLTP range", positive(s.wltp_range_km), "km"),
+      field("Measured range", positive(s.measured_range_km), "km"),
+      field("AT own weight (Eigengewicht)", positive(s.at_own_weight_kg), "kg"),
+      field("Curb weight (EU / reported)", positive(s.curb_weight_kg), "kg"),
+      field("Maximum permissible mass", positive(s.gross_vehicle_weight_kg), "kg"),
+      ...marketFields
+    ),
+    auditFields,
+  };
 }
+
+function gapRow(gap) {
+  const rankLabel = gap.target_rank != null ? `Rank #${gap.target_rank}` : "Unranked";
+  return {
+    id: `gap:${gap.canonical_family}`,
+    make: safeMake(gap.make),
+    name: gap.canonical_family,
+    category: "Research gap (family only)",
+    completeness: 0,
+    status: `${rankLabel} · No concrete configuration yet`,
+    fields: details(
+      field("Ledger status", gap.ledger_status),
+      field("Cited sources", String(gap.source_count ?? 0)),
+      field("Missing mandatory fields", gap.missing_mandatory_fields?.length ? gap.missing_mandatory_fields.join(", ") : null)
+    ),
+    auditFields: [],
+  };
+}
+
 export async function loadInventory(root = ROOT) {
-  const ledger = await read("data/research/first100/first100_family_ledger_20261205_v3.json", root);
-  const digest = await read("data/research/first100/intake_digest_209_219_20261205.json", root);
-  const atlasNames = (await names("data/research", root)).filter(name => /^motor_atlas_mistral_b\d{3}_2026120[34]\.json$/.test(name));
-  const canonicalNames = (await names("catalog/variants", root)).filter(name => name.endsWith(".json"));
-  const candidateDir = "catalog/candidates/owner-approved-approximate-2026-11-22";
-  const candidateNames = (await names(candidateDir, root)).filter(name => /^\d{3}-.*\.json$/.test(name));
-  const linked = await read("data/research/first100/public_nexus_vehicle_observations_20261207.json", root);
-  if(linked.scope!=="PUBLIC_ONLY" || linked.status!=="RESEARCH_ONLY" || !Array.isArray(linked.rows)) throw Error("Invalid linked research");
-  const allowedIssues = new Set(linked.sources.filter(source=>source.scope==="PUBLIC_ONLY"&&source.digest_check==="MATCHED_FENCE_TO_EOF_MINUS_FINAL_BYTE").map(source=>source.issue));
-  const nexusRows = linked.rows.map(row=>{
-    if(!allowedIssues.has(row.source_issue)||typeof row.id!=="string"||typeof row.make!=="string"||typeof row.name!=="string"||row.category!=="Linked research observation"||typeof row.status!=="string"||!Array.isArray(row.fields)||!row.fields.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(v=>typeof v==="string"))) throw Error("Invalid public observation row");
-    return {id:"nexus:"+row.id,make:safeMake(row.make),name:row.name,category:row.category,status:row.status,fields:row.fields};
-  });
-  const families = ledgerRows(ledger);
-  const leads = digestRows(digest);
-  const atlas = (await Promise.all(atlasNames.map(async filename => (await read("data/research/"+filename, root)).map((row,index)=>atlasRow(row,filename,index))))).flat().filter(Boolean);
-  const canonical = (await Promise.all(canonicalNames.map(async filename => canonicalRow(await read("catalog/variants/"+filename,root),filename)))).filter(Boolean);
-  const candidates = (await Promise.all(candidateNames.map(async filename => candidateRow(await read(candidateDir+"/"+filename,root),filename)))).filter(Boolean);
-  const rows = [...families,...leads,...atlas,...canonical,...candidates,...nexusRows];
-  if (new Set(rows.map(row=>row.id)).size !== rows.length) throw Error("Duplicate source row ID");
-  rows.sort((a,b)=>a.make.localeCompare(b.make)||a.name.localeCompare(b.name)||a.category.localeCompare(b.category));
-  return {rows, counts:{families:families.length,leads:leads.length,atlas:atlas.length,canonical:canonical.length,candidates:candidates.length,linked:nexusRows.length}, batches:atlasNames.length};
+  const inv = await read("data/inventory/consolidated_vehicle_inventory.json", root);
+  if (!Array.isArray(inv.configurations) || !Array.isArray(inv.family_gaps)) {
+    throw Error("Invalid consolidated vehicle inventory");
+  }
+  const configs = inv.configurations.map(consolidatedRow);
+  const gaps = inv.family_gaps.map(gapRow);
+  const rows = [...configs, ...gaps];
+  if (new Set(rows.map(row => row.id)).size !== rows.length) throw Error("Duplicate consolidated row ID");
+  rows.sort((a, b) => a.make.localeCompare(b.make) || a.category.localeCompare(b.category) || (b.completeness - a.completeness) || a.name.localeCompare(b.name));
+  return {
+    rows,
+    summary: inv.summary,
+    safeguards: inv.safeguards,
+    counts: {
+      unique_configurations: inv.summary.unique_configurations,
+      distinct_manufacturers: inv.summary.distinct_manufacturers,
+      configs_with_price: inv.summary.configs_with_price,
+      configs_with_power: inv.summary.configs_with_power,
+      configs_with_battery: inv.summary.configs_with_battery,
+      configs_with_at_own_weight: inv.summary.configs_with_at_own_weight,
+      family_gaps: inv.summary.first100_families_without_configs,
+      motor_atlas_correction_applications: inv.summary.motor_atlas_correction_applications,
+      average_completeness_score: inv.summary.average_completeness_score,
+      nexus_eligible_issues: inv.summary.nexus_eligible_issues,
+      sqlite_table_counts: inv.summary.sqlite_table_counts,
+    },
+  };
 }
-export function filterRows(rows, query="", make="", category="") {
-  const tokens=query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-  return rows.filter(row=>(!make||row.make===make)&&(!category||row.category===category)&&tokens.every(token=>`${row.name} ${row.make} ${row.fields.map(pair=>pair[1]).join(" ")}`.toLocaleLowerCase().includes(token)));
+
+export function filterRows(rows, query = "", make = "", category = "") {
+  const tokens = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  return rows.filter(row =>
+    (!make || row.make === make) &&
+    (!category || row.category === category) &&
+    tokens.every(token => `${row.name} ${row.make} ${row.status} ${row.fields.map(pair => pair[1]).join(" ")}`.toLocaleLowerCase().includes(token))
+  );
 }
