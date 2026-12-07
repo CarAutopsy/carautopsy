@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { businessEstimate } from "../src/lib/business.ts";
 import { estimateOwnership } from "../src/app/estimate/ownership.mjs";
 import { formatEur, loanPayment, recalculate, type Baseline, type Vehicle } from "../src/lib/vehicle.ts";
+import { buildCatalogueParams, cardFromDetail, humanizeFieldPath, summarizeCoverage } from "../src/lib/inventory.ts";
 
 const baseline: Baseline = {
   annualKm: 15000,
@@ -96,4 +97,60 @@ test("loan payment is deterministic and rejects non-positive principals", () => 
   assert.equal(Math.round(loanPayment(10000, 0, 10) * 100), 100000);
   assert.equal(loanPayment(0, 5, 12), 0);
   assert.equal(loanPayment(10000, 5, 0), 0);
+});
+
+test("coverage counts keep research families separate from catalogue variants", () => {
+  const counts = summarizeCoverage({
+    catalog_variant_count: 124,
+    accepted_count: 5,
+    rejected_count: 119,
+    research_coverage: { distinct_families_observed: 152, families_researched: 144, families_verified: 0, families_tco_ready: 0 },
+  });
+  assert.equal(counts.catalogVariants, 124);
+  assert.equal(counts.calculationReady, 5);
+  assert.equal(counts.rejected, 119);
+  assert.equal(counts.familiesResearched, 144);
+  assert.equal(counts.familiesVerified, 0);
+  assert.equal(counts.familiesTcoReady, 0);
+});
+
+test("coverage summary tolerates missing or malformed payloads", () => {
+  assert.equal(summarizeCoverage(null).catalogVariants, null);
+  assert.equal(summarizeCoverage({ research_coverage: "malformed" }).familiesResearched, null);
+  assert.equal(summarizeCoverage({}).calculationReady, null);
+});
+
+test("internal schema paths are humanized for customer pages", () => {
+  assert.equal(humanizeFieldPath("dimensions.own_weight_kg"), "Curb weight");
+  assert.equal(humanizeFieldPath("dimensions.max_permissible_mass_kg"), "Maximum permissible mass");
+  assert.equal(humanizeFieldPath("offers.0.purchase_price_excl_vat_eur"), "Purchase price (net)");
+  assert.equal(humanizeFieldPath("some.unknown_field_name"), "Unknown field name");
+});
+
+test("catalogue query builder omits empty filters and page 0", () => {
+  const params = buildCatalogueParams({ q: "Tesla", make: "", model: "Model 3", year: "", powertrain: "bev", body_style: "", page: 0 });
+  assert.equal(params.get("q"), "Tesla");
+  assert.equal(params.get("model"), "Model 3");
+  assert.equal(params.get("powertrain"), "bev");
+  assert.equal(params.get("make"), null);
+  assert.equal(params.get("page"), null);
+  assert.equal(buildCatalogueParams({ page: 2 }).get("page"), "2");
+  assert.equal(buildCatalogueParams({}).toString(), "");
+});
+
+test("vehicle detail payload maps to a customer card without leaking internals", () => {
+  const card = cardFromDetail({
+    record: {
+      variant_id: "tesla.model-y.hinterradantrieb.rwd",
+      identity: { make: "Tesla", model: "Model Y", variant_name: "Hinterradantrieb", powertrain: "bev", body_style: "SUV" },
+      offers: [{ list_price_minor: 3999000 }],
+    },
+    adapter: { accepted: true },
+  });
+  assert.equal(card?.variant_id, "tesla.model-y.hinterradantrieb.rwd");
+  assert.equal(card?.make, "Tesla");
+  assert.match(card?.price_label?.replace(/\u00a0/g, " ") ?? "", /39\.990/);
+  assert.equal(cardFromDetail({ record: { identity: {} } }), null);
+  assert.equal(cardFromDetail({ record: { variant_id: "x", identity: {} } }), null);
+  assert.equal(cardFromDetail(null), null);
 });

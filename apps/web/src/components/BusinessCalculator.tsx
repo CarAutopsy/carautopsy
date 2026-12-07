@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { fetchAcceptedCards } from "../lib/acceptedClient";
 
-type Vehicle = { variant_id: string; make: string | null; model: string | null; variant_name: string | null; accepted: boolean };
+type Option = { variant_id: string; label: string };
 
 function money(value: number) {
   return new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR" }).format(value);
 }
 
 export default function BusinessCalculator() {
-  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [options, setOptions] = useState<Option[]>([]);
   const [variantId, setVariantId] = useState("");
   const [annualKm, setAnnualKm] = useState("15000");
   const [years, setYears] = useState("5");
@@ -19,17 +20,24 @@ export default function BusinessCalculator() {
   const [baseTotal, setBaseTotal] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [listError, setListError] = useState<string | null>(null);
+
+  const loadOptions = useCallback(() => {
+    setListError(null);
+    fetchAcceptedCards()
+      .then((cards) => {
+        setOptions(cards.map((card) => ({
+          variant_id: card.variant_id,
+          label: `${card.make} ${card.model} ${card.variant_name}`.trim(),
+        })));
+        setVariantId((current) => (cards.some((card) => card.variant_id === current) ? current : cards[0]?.variant_id ?? ""));
+      })
+      .catch(() => setListError("Vehicle service is temporarily unavailable. Please retry."));
+  }, []);
 
   useEffect(() => {
-    fetch("/api/vehicles?limit=200")
-      .then((r) => r.json())
-      .then((data) => {
-        const accepted = (data.items || []).filter((v: Vehicle) => v.accepted);
-        setVehicles(accepted);
-        if (accepted.length) setVariantId(accepted[0].variant_id);
-      })
-      .catch(() => {});
-  }, []);
+    loadOptions();
+  }, [loadOptions]);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -66,14 +74,20 @@ export default function BusinessCalculator() {
         <h1>Illustrative business ownership cost.</h1>
         <p className="muted">Base TCO comes from the engine; VAT and tax-shield figures are user assumptions.</p>
       </header>
+      {listError && (
+        <div className="notice warning" role="alert">
+          {listError}
+          <div className="actions">
+            <button type="button" className="button button-secondary" onClick={loadOptions}>Retry</button>
+          </div>
+        </div>
+      )}
       <form className="card form-grid" onSubmit={submit} data-testid="business-calculator">
         <label>
           Variant
           <select className="input" value={variantId} onChange={(e) => setVariantId(e.target.value)} required>
-            {vehicles.map((v) => (
-              <option key={v.variant_id} value={v.variant_id}>
-                {v.make} {v.model} {v.variant_name || ""}
-              </option>
+            {options.map((option) => (
+              <option key={option.variant_id} value={option.variant_id}>{option.label}</option>
             ))}
           </select>
         </label>
@@ -130,7 +144,7 @@ export default function BusinessCalculator() {
           </p>
         </section>
       )}
-      {vehicles.length === 0 && <div className="notice">No calculation-ready variants are available in the current ledger.</div>}
+      {options.length === 0 && !listError && <div className="notice">No calculation-ready variants are available yet.</div>}
     </main>
   );
 }

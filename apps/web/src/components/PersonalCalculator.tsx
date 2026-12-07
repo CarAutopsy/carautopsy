@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { fetchAcceptedCards } from "../lib/acceptedClient";
 
-type Vehicle = { variant_id: string; make: string | null; model: string | null; variant_name: string | null; accepted: boolean };
+type Option = { variant_id: string; label: string };
 
 function money(value: number) {
   return new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR" }).format(value);
@@ -11,8 +12,10 @@ function money(value: number) {
 
 export default function PersonalCalculator() {
   const searchParams = useSearchParams();
-  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const requestedVariant = searchParams.get("variant") ?? "";
+  const [options, setOptions] = useState<Option[]>([]);
   const [variantId, setVariantId] = useState("");
+  const [requestedUnavailable, setRequestedUnavailable] = useState(false);
   const [annualKm, setAnnualKm] = useState("15000");
   const [years, setYears] = useState("5");
   const [electricityTariff, setElectricityTariff] = useState("0.35");
@@ -27,22 +30,39 @@ export default function PersonalCalculator() {
   const [financeResult, setFinanceResult] = useState<Record<string, unknown> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [listError, setListError] = useState<string | null>(null);
+
+  const loadOptions = useCallback(() => {
+    setListError(null);
+    fetchAcceptedCards()
+      .then((cards) => setOptions(cards.map((card) => ({
+        variant_id: card.variant_id,
+        label: `${card.make} ${card.model} ${card.variant_name}`.trim(),
+      }))))
+      .catch(() => setListError("Vehicle service is temporarily unavailable. Please retry."));
+  }, []);
 
   useEffect(() => {
-    fetch("/api/vehicles?limit=200")
-      .then((r) => r.json())
-      .then((data) => {
-        const accepted = (data.items || []).filter((v: Vehicle) => v.accepted);
-        setVehicles(accepted);
-        const requested = searchParams.get("variant");
-        if (requested && accepted.some((v: Vehicle) => v.variant_id === requested)) {
-          setVariantId(requested);
-        } else if (accepted.length) {
-          setVariantId(accepted[0].variant_id);
-        }
-      })
-      .catch(() => {});
-  }, []);
+    loadOptions();
+  }, [loadOptions]);
+
+  // Only calculation-ready variants may be selected. A deep-linked variant
+  // that is research-only or restricted is reported explicitly and never
+  // calculated.
+  useEffect(() => {
+    if (options.length === 0) return;
+    if (requestedVariant) {
+      if (options.some((option) => option.variant_id === requestedVariant)) {
+        setVariantId(requestedVariant);
+        setRequestedUnavailable(false);
+      } else {
+        setRequestedUnavailable(true);
+        setVariantId((current) => (options.some((option) => option.variant_id === current) ? current : options[0].variant_id));
+      }
+    } else {
+      setVariantId((current) => (options.some((option) => option.variant_id === current) ? current : options[0].variant_id));
+    }
+  }, [options, requestedVariant]);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -111,14 +131,25 @@ export default function PersonalCalculator() {
         <h1>Authoritative ownership cost.</h1>
         <p className="muted">Operating TCO comes from the engine; acquisition-inclusive economic cost uses the finance module.</p>
       </header>
+      {listError && (
+        <div className="notice warning" role="alert">
+          {listError}
+          <div className="actions">
+            <button type="button" className="button button-secondary" onClick={loadOptions}>Retry</button>
+          </div>
+        </div>
+      )}
+      {requestedUnavailable && (
+        <div className="notice warning" role="alert">
+          The requested vehicle is not calculation-ready (research-only or restricted). Select an eligible vehicle below.
+        </div>
+      )}
       <form className="card form-grid" onSubmit={submit} data-testid="personal-calculator">
         <label>
           Variant
           <select className="input" value={variantId} onChange={(e) => setVariantId(e.target.value)} required>
-            {vehicles.map((v) => (
-              <option key={v.variant_id} value={v.variant_id}>
-                {v.make} {v.model} {v.variant_name || ""}
-              </option>
+            {options.map((option) => (
+              <option key={option.variant_id} value={option.variant_id}>{option.label}</option>
             ))}
           </select>
         </label>
@@ -216,7 +247,7 @@ export default function PersonalCalculator() {
           </p>
         </section>
       )}
-      {vehicles.length === 0 && <div className="notice">No calculation-ready variants are available in the current ledger.</div>}
+      {options.length === 0 && !listError && <div className="notice">No calculation-ready variants are available yet.</div>}
     </main>
   );
 }

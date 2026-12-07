@@ -1,32 +1,37 @@
-import { ENGINE_URL } from "../../../lib/engine";
-import { drivetrainLabel, kmFromMetres, kwhFromWh, kwhPer100kmFromWhKm, kwFromWatts, powertrainLabel } from "../../../lib/format";
 import Link from "next/link";
+import { EngineHttpError, getVehicleDetail } from "../../../lib/engine";
+import { drivetrainLabel, kmFromMetres, kwhFromWh, kwhPer100kmFromWhKm, kwFromWatts, powertrainLabel } from "../../../lib/format";
 
 export const dynamic = "force-dynamic";
 
-function value(value: unknown) {
-  if (value === null || value === undefined) return "Unavailable";
-  if (typeof value === "boolean") return value ? "Yes" : "No";
-  return String(value);
+function value(input: unknown) {
+  if (input === null || input === undefined) return "Unavailable";
+  if (typeof input === "boolean") return input ? "Yes" : "No";
+  return String(input);
 }
 
-function money(value: unknown) {
-  if (value === null || value === undefined) return "Unavailable";
-  const n = Number(value);
+function money(input: unknown) {
+  if (input === null || input === undefined) return "Unavailable";
+  const n = Number(input);
   if (!Number.isFinite(n)) return "Unavailable";
   return new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR" }).format(n);
 }
 
 export default async function VehicleDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  let data: { record?: Record<string, unknown>; adapter?: { accepted?: boolean; missing_mandatory_inputs?: string[]; approximate_fields?: string[] } } | null = null;
+  let data: Awaited<ReturnType<typeof getVehicleDetail>> | null = null;
+  let notFound = false;
+  let unavailable = false;
   try {
-    const res = await fetch(`${ENGINE_URL}/vehicles/${encodeURIComponent(id)}`, { cache: "no-store" });
-    if (res.ok) data = await res.json();
-  } catch {
-    data = null;
+    data = await getVehicleDetail(id);
+  } catch (error) {
+    if (error instanceof EngineHttpError && error.status === 404) notFound = true;
+    else unavailable = true;
   }
-  const record = (data?.record || {}) as Record<string, unknown>;
+  const record = (data?.record ?? {}) as Record<string, unknown>;
+  const hasRecord = Boolean(data?.record);
+  const accepted = data?.adapter?.accepted === true;
+  const restricted = record.restricted === true;
   const identity = (record.identity || {}) as Record<string, unknown>;
   const performance = (record.performance || {}) as Record<string, unknown>;
   const energy = (record.energy || {}) as Record<string, unknown>;
@@ -37,17 +42,22 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
   const warranty = (record.warranty || {}) as Record<string, unknown>;
   const consumption = (energy.consumption_wh_km || {}) as Record<string, unknown>;
   const range = (energy.range_m || {}) as Record<string, unknown>;
-  const quarantine = (record.extensions as Record<string, unknown> | undefined)?.quarantine;
 
   return (
     <main id="main-content" className="container page-stack">
       <header className="page-heading">
         <p className="eyebrow">Vehicle specification</p>
         <h1>{String(identity.make || "Unavailable")} {String(identity.model || "")} {String(identity.variant_name || identity.variant || "")}</h1>
-        <p className="muted">{String(identity.generation || "")} · {String(identity.powertrain || "Unavailable")} · {String(identity.body_style || "Unavailable")}</p>
+        <p className="muted">{String(identity.generation || "")} · {powertrainLabel(identity.powertrain)} · {String(identity.body_style || "Unavailable")}</p>
       </header>
-      {!data && <p className="notice warning">Vehicle not found or engine unavailable.</p>}
-      {data && (
+      {!hasRecord && (
+        <p className="notice warning" role="alert">
+          {notFound
+            ? "Vehicle not found in the current inventory."
+            : "Vehicle service is temporarily unavailable. Please try again later."}
+        </p>
+      )}
+      {hasRecord && (
         <>
           <section className="card">
             <h2>Identity</h2>
@@ -63,7 +73,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
               <div><dt>Vehicle class</dt><dd>{value(identity.vehicle_class)}</dd></div>
               <div><dt>Doors</dt><dd>{value(identity.doors)}</dd></div>
               <div><dt>Seats</dt><dd>{value(identity.seats)}</dd></div>
-              <div><dt>Calculation status</dt><dd>{data.adapter?.accepted ? "Calculation-ready" : "Research only"}</dd></div>
+              <div><dt>Calculation status</dt><dd>{accepted ? "Calculation-ready" : restricted ? "Restricted" : "Research only"}</dd></div>
             </dl>
           </section>
 
@@ -147,18 +157,19 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
             </dl>
           </section>
 
-          {quarantine && (
-            <details className="card">
-              <summary>Restricted data details</summary>
-              <pre className="muted small">{JSON.stringify(quarantine, null, 2)}</pre>
-            </details>
+          {accepted ? (
+            <div className="actions">
+              <Link className="button button-primary" href={`/calculator/personal?variant=${encodeURIComponent(id)}`}>Calculate ownership</Link>
+              <Link className="button button-secondary" href={`/compare?v=${encodeURIComponent(id)}`}>Compare</Link>
+              <Link className="button button-secondary" href={`/reports?v=${encodeURIComponent(id)}`}>Report</Link>
+            </div>
+          ) : (
+            <div className="notice warning" role="note">
+              {restricted
+                ? "Restricted vehicle record. Published details are limited pending owner review; ownership-cost calculation is not available for this record."
+                : "Research record — not calculation-ready yet. Ownership-cost calculation is unavailable; missing specification fields are shown as Unavailable."}
+            </div>
           )}
-
-          <div className="actions">
-            <Link className="button button-primary" href={`/calculator/personal?variant=${encodeURIComponent(id)}`}>Calculate ownership</Link>
-            <Link className="button button-secondary" href={`/compare?v=${encodeURIComponent(id)}`}>Compare</Link>
-            <Link className="button button-secondary" href={`/reports?v=${encodeURIComponent(id)}`}>Report</Link>
-          </div>
         </>
       )}
     </main>

@@ -7,9 +7,10 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
   try {
     const { id } = await context.params;
     const res = await fetch(`${ENGINE_URL}/vehicles/${encodeURIComponent(id)}`, { cache: "no-store" });
-    const data = await res.json();
-    return NextResponse.json(data, { status: res.status });
+    const data = await res.json().catch(() => ({ error: `Engine returned HTTP ${res.status}.` }));
+    return NextResponse.json(data, { status: res.status, headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    return NextResponse.json({ error: String(error) }, { status: 503 });
+    console.error("[api/vehicles/:id] engine request failed", error);
+    return NextResponse.json({ error: "Engine service unavailable." }, { status: 503 });
   }
 }

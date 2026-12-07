@@ -1,34 +1,57 @@
 import Link from "next/link";
 import { BarList } from "../../components/Ui";
-import { ENGINE_URL } from "../../lib/engine";
+import { getVehicleDetail, runScenario } from "../../lib/engine";
 
 export const dynamic = "force-dynamic";
 
-type VehicleResponse = { record?: { identity?: Record<string, unknown> }; adapter?: { accepted?: boolean; missing_mandatory_inputs?: string[] } };
-type ScenarioResponse = { tco?: Record<string, unknown>; error?: string };
+type Entry = {
+  id: string;
+  make: string;
+  model: string;
+  variantName: string;
+  powertrain: string;
+  accepted: boolean;
+  restricted: boolean;
+  tco: Record<string, unknown> | null;
+  failed: boolean;
+};
 
-async function fetchVehicle(id: string) {
-  try {
-    const res = await fetch(`${ENGINE_URL}/vehicles/${encodeURIComponent(id)}`, { cache: "no-store" });
-    if (!res.ok) return null;
-    return (await res.json()) as VehicleResponse;
-  } catch {
-    return null;
-  }
+function text(value: unknown, fallback: string): string {
+  return typeof value === "string" ? value : fallback;
 }
 
-async function fetchScenario(id: string) {
+// Numeric TCO is fetched only for calculation-ready records. Research-only
+// and restricted records are listed without numbers — engine authorization,
+// not UI convenience, decides what may be calculated.
+async function loadEntry(id: string): Promise<Entry> {
   try {
-    const res = await fetch(`${ENGINE_URL}/scenario`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ variant_id: id, annual_km: 15000, years: 5 }),
-      cache: "no-store",
-    });
-    if (!res.ok) return null;
-    return (await res.json()) as ScenarioResponse;
+    const detail = await getVehicleDetail(id);
+    const record = (detail.record ?? {}) as Record<string, unknown>;
+    const identity = (record.identity ?? {}) as Record<string, unknown>;
+    const accepted = detail.adapter?.accepted === true;
+    const restricted = record.restricted === true;
+    let tco: Record<string, unknown> | null = null;
+    if (accepted) {
+      try {
+        const scenario = await runScenario({ variant_id: id, annual_km: 15000, years: 5 });
+        tco = (scenario.tco ?? null) as Record<string, unknown> | null;
+      } catch {
+        tco = null;
+      }
+    }
+    return {
+      id,
+      make: text(identity.make, "UNKNOWN"),
+      model: text(identity.model, "UNKNOWN"),
+      variantName: text(identity.variant_name, ""),
+      powertrain: text(identity.powertrain, "UNKNOWN"),
+      accepted,
+      restricted,
+      tco,
+      failed: false,
+    };
   } catch {
-    return null;
+    return { id, make: "UNKNOWN", model: "UNKNOWN", variantName: "", powertrain: "UNKNOWN", accepted: false, restricted: false, tco: null, failed: true };
   }
 }
 
@@ -39,14 +62,21 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
     .map((value) => value.trim())
     .filter(Boolean)
     .slice(0, 6);
-  const chosen = await Promise.all(ids.map(async (id) => ({ id, vehicle: await fetchVehicle(id), scenario: await fetchScenario(id) })));
+  const chosen = await Promise.all(ids.map(loadEntry));
+
+  function statusOf(entry: Entry): string {
+    if (entry.failed) return "UNAVAILABLE";
+    if (entry.accepted) return entry.tco ? "READY" : "UNAVAILABLE";
+    if (entry.restricted) return "RESTRICTED";
+    return "RESEARCH ONLY";
+  }
 
   return (
     <main id="main-content" className="container page-stack">
       <header className="page-heading">
         <p className="eyebrow">Vehicle comparison</p>
         <h1>Cost comparison</h1>
-        <p className="muted">Engine-backed TCO at 15,000 km/year over 5 years. Missing data remains UNKNOWN.</p>
+        <p className="muted">Engine-backed TCO at 15,000 km/year over 5 years. Research-only and restricted records are listed without numbers.</p>
       </header>
       {chosen.length === 0 && <p className="muted">Select variants from the catalogue.</p>}
       {chosen.length > 0 && (
@@ -63,45 +93,41 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
               </tr>
             </thead>
             <tbody>
-              {chosen.map(({ id, vehicle, scenario }) => {
-                const identity = (vehicle?.record as { identity?: Record<string, unknown> } | undefined)?.identity || {};
-                const tco = scenario?.tco as Record<string, unknown> | undefined;
-                return (
-                  <tr key={id}>
-                    <th scope="row">
-                      {String(identity.make || "")} {String(identity.model || "")} {String(identity.variant_name || "")}
-                      <span className="vehicle-id">{id}</span>
-                    </th>
-                    <td>{String(identity.powertrain || "UNKNOWN")}</td>
-                    <td className="numeric">{tco ? `${Number(tco.total_5y_eur).toFixed(2)} EUR` : "UNKNOWN"}</td>
-                    <td className="numeric">{tco ? `${Number(tco.monthly_eur).toFixed(2)} EUR` : "UNKNOWN"}</td>
-                    <td>{vehicle?.adapter?.accepted ? "READY" : "MISSING FIELDS"}</td>
-                  </tr>
-                );
-              })}
+              {chosen.map((entry) => (
+                <tr key={entry.id}>
+                  <th scope="row">
+                    {entry.make} {entry.model} {entry.variantName}
+                    <span className="vehicle-id">{entry.id}</span>
+                  </th>
+                  <td>{entry.powertrain}</td>
+                  <td className="numeric">{entry.tco ? `${Number(entry.tco.total_5y_eur).toFixed(2)} EUR` : "—"}</td>
+                  <td className="numeric">{entry.tco ? `${Number(entry.tco.monthly_eur).toFixed(2)} EUR` : "—"}</td>
+                  <td>{statusOf(entry)}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </section>
       )}
-      {chosen.length > 0 && chosen.some((item) => item.scenario?.tco) && (
+      {chosen.some((entry) => entry.tco) && (
         <div className="two-column">
           <section className="card">
             <h2>Monthly cost</h2>
-            <BarList items={chosen.filter((item) => item.scenario?.tco).map((item) => {
-              const tco = item.scenario?.tco as Record<string, unknown>;
-              const identity = (item.vehicle?.record as { identity?: Record<string, unknown> } | undefined)?.identity || {};
-              return { label: `${identity.make || ""} ${identity.model || ""}`, value: Number(tco.monthly_eur), display: `${Number(tco.monthly_eur).toFixed(2)} EUR` };
-            })} />
+            <BarList items={chosen.filter((entry) => entry.tco).map((entry) => ({
+              label: `${entry.make} ${entry.model}`,
+              value: Number((entry.tco as Record<string, unknown>).monthly_eur),
+              display: `${Number((entry.tco as Record<string, unknown>).monthly_eur).toFixed(2)} EUR`,
+            }))} />
           </section>
           <section className="card">
             <h2>Cost per 100 km</h2>
-            <BarList items={chosen.filter((item) => item.scenario?.tco).map((item) => {
-              const tco = item.scenario?.tco as Record<string, unknown>;
-              const identity = (item.vehicle?.record as { identity?: Record<string, unknown> } | undefined)?.identity || {};
+            <BarList items={chosen.filter((entry) => entry.tco).map((entry) => {
+              const tco = entry.tco as Record<string, unknown>;
+              const inputs = (tco.inputs ?? {}) as { annual_km?: number; years?: number };
               const total = Number(tco.total_5y_eur);
-              const km = Number((tco.inputs as { annual_km: number }).annual_km) * Number((tco.inputs as { years: number }).years);
+              const km = Number(inputs.annual_km) * Number(inputs.years);
               const per100 = km > 0 ? total / (km / 100) : 0;
-              return { label: `${identity.make || ""} ${identity.model || ""}`, value: per100, display: `${per100.toFixed(2)} EUR` };
+              return { label: `${entry.make} ${entry.model}`, value: per100, display: `${per100.toFixed(2)} EUR` };
             })} />
           </section>
         </div>
