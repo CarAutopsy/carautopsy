@@ -113,15 +113,22 @@ export async function loadInventory(root = ROOT) {
   const canonicalNames = (await names("catalog/variants", root)).filter(name => name.endsWith(".json"));
   const candidateDir = "catalog/candidates/owner-approved-approximate-2026-11-22";
   const candidateNames = (await names(candidateDir, root)).filter(name => /^\d{3}-.*\.json$/.test(name));
+  const linked = await read("data/research/first100/public_nexus_vehicle_observations_20261207.json", root);
+  if(linked.scope!=="PUBLIC_ONLY" || linked.status!=="RESEARCH_ONLY" || !Array.isArray(linked.rows)) throw Error("Invalid linked research");
+  const allowedIssues = new Set(linked.sources.filter(source=>source.scope==="PUBLIC_ONLY"&&source.digest_check==="MATCHED_FENCE_TO_EOF_MINUS_FINAL_BYTE").map(source=>source.issue));
+  const nexusRows = linked.rows.map(row=>{
+    if(!allowedIssues.has(row.source_issue)||typeof row.id!=="string"||typeof row.make!=="string"||typeof row.name!=="string"||row.category!=="Linked research observation"||typeof row.status!=="string"||!Array.isArray(row.fields)||!row.fields.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(v=>typeof v==="string"))) throw Error("Invalid public observation row");
+    return {id:"nexus:"+row.id,make:safeMake(row.make),name:row.name,category:row.category,status:row.status,fields:row.fields};
+  });
   const families = ledgerRows(ledger);
   const leads = digestRows(digest);
   const atlas = (await Promise.all(atlasNames.map(async filename => (await read("data/research/"+filename, root)).map((row,index)=>atlasRow(row,filename,index))))).flat().filter(Boolean);
   const canonical = (await Promise.all(canonicalNames.map(async filename => canonicalRow(await read("catalog/variants/"+filename,root),filename)))).filter(Boolean);
   const candidates = (await Promise.all(candidateNames.map(async filename => candidateRow(await read(candidateDir+"/"+filename,root),filename)))).filter(Boolean);
-  const rows = [...families,...leads,...atlas,...canonical,...candidates];
+  const rows = [...families,...leads,...atlas,...canonical,...candidates,...nexusRows];
   if (new Set(rows.map(row=>row.id)).size !== rows.length) throw Error("Duplicate source row ID");
   rows.sort((a,b)=>a.make.localeCompare(b.make)||a.name.localeCompare(b.name)||a.category.localeCompare(b.category));
-  return {rows, counts:{families:families.length,leads:leads.length,atlas:atlas.length,canonical:canonical.length,candidates:candidates.length}, batches:atlasNames.length};
+  return {rows, counts:{families:families.length,leads:leads.length,atlas:atlas.length,canonical:canonical.length,candidates:candidates.length,linked:nexusRows.length}, batches:atlasNames.length};
 }
 export function filterRows(rows, query="", make="", category="") {
   const tokens=query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);

@@ -7,6 +7,8 @@ test("one page displays existing source rows without the engine", async ({ page 
   await page.getByRole("button",{name:"Search"}).click();
   await expect(page.getByText("Tesla Model 3",{exact:true})).toBeVisible();
   await expect(page.getByText("Tesla Model Y",{exact:true})).toBeVisible();
+  await expect(page.getByText("Tesla Model 3 Performance",{exact:true})).toBeVisible();
+  await expect(page.getByText("Tesla Model 3 LR AWD",{exact:true})).toBeVisible();
   await expect(page.locator("details").filter({hasText:"Tesla Model Y Hinterradantrieb"})).toContainText("60 kWh");
   await page.locator('select[name="make"]').selectOption("BYD");
   await page.getByRole("button",{name:"Search"}).click();

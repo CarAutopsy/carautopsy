@@ -7,6 +7,11 @@ test("actual inventory reads the 15 atlas batches and the ledger",async()=>{
  assert.equal(data.counts.atlas,542);
  assert.equal(data.counts.families,150);
  assert.equal(data.counts.canonical,124);
+ assert.equal(data.counts.linked,29);
+ const linked=filterRows(data.rows,"","Tesla","Linked research observation");
+ assert.ok(linked.some(row=>row.name==="Tesla Model 3 Performance"));
+ assert.ok(linked.some(row=>row.name==="Tesla Model 3 LR AWD"));
+ assert.ok(linked.some(row=>row.name.includes("Maximum Range RWD")));
  assert.ok(data.rows.some(row=>row.name==="BYD Atto 3"));
  assert.ok(filterRows(data.rows,"","Tesla").some(row=>row.name==="Tesla Model Y"));
  assert.ok(!data.rows.some(row=>row.category==="Family ledger"&&["VW ID.Buzz","Citroen e-C3"].includes(row.name)));
