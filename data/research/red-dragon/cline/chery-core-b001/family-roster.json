@@ -1,0 +1,147 @@
+{
+  "schema_version": "red-dragon-family-roster-1",
+  "packet": "RED-DRAGON-CHERY-CORE-B001-20261207",
+  "brand": "Chery",
+  "corporate_note": "Core Chery brand of Chery Group. OMODA, JAECOO, EXEED, JETOUR and iCAR are distinct Chery Group brands covered by subsequent batches; this batch covers the core Chery brand only.",
+  "model_year_window": "2016 through 2026",
+  "families": [
+    {
+      "family": "TIGGO",
+      "cn": "Rui-Hu (SUV family)",
+      "type": "SUV family",
+      "current_official_lineup_cn": [
+        {
+          "cn": "TIGGO 9",
+          "url": "https://www.chery.cn/vehicles/tiggo9/"
+        },
+        {
+          "cn": "TIGGO 9 X",
+          "url": "https://www.chery.cn/vehicles/tiggo9x/"
+        },
+        {
+          "cn": "TIGGO 8 Tiger edition",
+          "url": "https://www.chery.cn/vehicles/tiggo8tiger/"
+        },
+        {
+          "cn": "TIGGO 8 Leopard edition",
+          "url": "https://www.chery.cn/vehicles/tiggo8leopard/"
+        },
+        {
+          "cn": "TIGGO 8 PLUS (new)",
+          "url": "https://www.chery.cn/vehicles/tiggo8plusnew/"
+        },
+        {
+          "cn": "TIGGO 8 PRO Champion",
+          "url": "https://www.chery.cn/vehicles/tiggo8prochampion/"
+        },
+        {
+          "cn": "TIGGO 8 Zhuoyue edition",
+          "url": "https://www.chery.cn/vehicles/tiggo8zhuoyue/"
+        },
+        {
+          "cn": "TIGGO 7 L",
+          "url": "https://www.chery.cn/vehicles/tiggo7l/"
+        },
+        {
+          "cn": "TIGGO 7 (new)",
+          "url": "https://www.chery.cn/vehicles/tiggo7new/"
+        },
+        {
+          "cn": "TIGGO 7 PLUS (new)",
+          "url": "https://www.chery.cn/vehicles/tiggo7plusnew/"
+        },
+        {
+          "cn": "TIGGO 7 Gaoneng edition",
+          "url": "https://www.chery.cn/vehicles/tiggo7gaoneng/"
+        },
+        {
+          "cn": "TIGGO 5X Gaoneng edition",
+          "url": "https://www.chery.cn/vehicles/tiggo5xgaoneng/"
+        },
+        {
+          "cn": "TIGGO 5 Sport edition",
+          "url": "https://www.chery.cn/vehicles/tiggo5yundong/"
+        },
+        {
+          "cn": "TIGGO 5X Zhuoyue edition",
+          "url": "https://www.chery.cn/vehicles/tiggo5xzhuoyue/"
+        }
+      ],
+      "evidence": "official chery.cn homepage vehicle-menu enumeration, retrieved 2026-12-08"
+    },
+    {
+      "family": "ARRIZO",
+      "cn": "sedan family",
+      "type": "sedan family",
+      "current_official_lineup_cn": [
+        {
+          "cn": "ARRIZO 8 PRO",
+          "url": "https://www.chery.cn/vehicles/arrizo8pro/"
+        },
+        {
+          "cn": "ARRIZO 8",
+          "url": "https://www.chery.cn/vehicles/arrizo8/"
+        },
+        {
+          "cn": "ARRIZO 7",
+          "url": "https://www.chery.cn/vehicles/arrizo7/"
+        },
+        {
+          "cn": "ARRIZO 5 Zhuoyue edition",
+          "url": "https://www.chery.cn/vehicles/arrizo5/"
+        }
+      ],
+      "evidence": "official chery.cn homepage vehicle-menu enumeration, retrieved 2026-12-08"
+    },
+    {
+      "family": "FULWIN",
+      "cn": "electrified family (dedicated brand site)",
+      "type": "electrified family",
+      "official_site": "http://fulwin.chery.cn/",
+      "current_official_lineup_cn": [
+        {
+          "cn": "FULWIN A9",
+          "url": "http://fulwin.chery.cn/vehicles/a9/"
+        },
+        {
+          "cn": "FULWIN A9L",
+          "url": "http://fulwin.chery.cn/vehicles/a9l/"
+        },
+        {
+          "cn": "FULWIN T7",
+          "url": "http://fulwin.chery.cn/vehicles/t7/"
+        },
+        {
+          "cn": "FULWIN T9",
+          "url": "http://fulwin.chery.cn/vehicles/t9/"
+        },
+        {
+          "cn": "FULWIN T9 Long Range",
+          "url": "http://fulwin.chery.cn/vehicles/t9longrange/"
+        },
+        {
+          "cn": "FULWIN T9L",
+          "url": "http://fulwin.chery.cn/vehicles/t9l/"
+        },
+        {
+          "cn": "FULWIN T11",
+          "url": "http://fulwin.chery.cn/vehicles/t11/"
+        }
+      ],
+      "evidence": "official chery.cn + fulwin.chery.cn link enumeration, retrieved 2026-12-08"
+    },
+    {
+      "family": "Chery New Energy",
+      "cn": "NEV sub-branch",
+      "type": "NEV sub-branch",
+      "note": "Historic NEV sub-branch (eQQ, Big Ant platform). Current electrified cars are marketed under FULWIN and iCAR. Dedicated roster deferred to a subsequent batch to keep B001 bounded.",
+      "evidence": "deferred - no official chery.cn NEV model pages enumerated in this pass"
+    },
+    {
+      "family": "Historical families 2016-2023",
+      "type": "historical",
+      "note": "TIGGO 3/5/7/8 first generations, ARRIZO 5/7 first generations and discontinued variants predate the current lineup enumeration. Historical roster deferred to a dedicated historical batch (B00x) to keep B001 bounded.",
+      "evidence": "deferred"
+    }
+  ]
+}
