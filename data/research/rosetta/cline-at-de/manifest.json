@@ -182,5 +182,6 @@
     "stock counts are registration statistics, not homologation records",
     "AT: explicit shortfall - zero observations (no lawful bulk source)"
   ],
-  "manifest_sha256": "b92a8fb53205632152b8e8e5d73d87a61671e34e2ee7eb8eadcb4a859897a967"
+  "frozen_commit": "97c20ad4dad884d5aec95d34b05dcecd3ddc5b58",
+  "manifest_sha256": "505bfadf73703f4881dd1ef895de6ff31117984a8820ecd0e0d9a68dfaf2d11c"
 }
