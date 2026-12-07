@@ -1,0 +1,38 @@
+﻿{
+    "schema_version":  "rosetta-peer-sample-selftest-1",
+    "purpose":  "tooling self-test against the Cline frozen corpus (645bcb1); NOT a peer verification",
+    "peer_manifest_sha256":  "5f4bedf1ec56817f1f6cb399c97b3d1e9fadd3501c8813b7e23b799fbcb9f972",
+    "eligible_unique_assertions":  128811,
+    "strata_count":  175,
+    "sampled_total":  64445,
+    "coverage_ratio":  "50.0%",
+    "dedup_collapsed":  71,
+    "note":  "the full sample is deterministically regenerable: node peer-check/sampler.mjs --peer-dir \u003cfrozen cline dir\u003e --out \u003cdir\u003e",
+    "strata_head":  [
+                        {
+                            "stratum":  "CH/CH_TG/AB KAWASAKI",
+                            "population":  2,
+                            "sampled":  1
+                        },
+                        {
+                            "stratum":  "CH/CH_TG/ABARTH",
+                            "population":  17,
+                            "sampled":  9
+                        },
+                        {
+                            "stratum":  "CH/CH_TG/Aiways",
+                            "population":  4,
+                            "sampled":  2
+                        },
+                        {
+                            "stratum":  "CH/CH_TG/Alfa Romeo",
+                            "population":  1030,
+                            "sampled":  515
+                        },
+                        {
+                            "stratum":  "CH/CH_TG/ALPINA",
+                            "population":  224,
+                            "sampled":  112
+                        }
+                    ]
+}

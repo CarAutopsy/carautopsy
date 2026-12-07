@@ -1,0 +1,119 @@
+{
+  "schema_version": "rosetta-reconciliation-1",
+  "lane": "clinch-eu",
+  "issue": 312,
+  "frozen_commit": "645bcb1ecd073ae77b676855d680110981ae1ffc",
+  "reconciliation_date": "2026-12-08",
+  "work_order": "R-CL-002",
+  "rule": "The frozen corpus (frozen_commit) is preserved byte-identical. Every disposition here is additive documentation; no shard, manifest or coverage file of the frozen commit was modified.",
+
+  "swiss_blank_category_records": {
+    "count": 9,
+    "finding": "Nine rows of the official TAS Personenwagen release carry an empty vehicleCategoryCode. Source-row inspection of the pinned artifact (TAS_Personenwagen.xlsb, sha256 675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4) shows special-purpose vehicles approved inside the passenger-car chapter, not M1 passenger cars in substance.",
+    "records": [
+      {
+        "observation_id": "CH_TG_1AG301",
+        "source_row": 4732,
+        "ch_vehicle_type_code": "10",
+        "make_as_recorded": "AB KAWASAKI",
+        "commercial_name": "Mule 4010 D Tr",
+        "assessment": "Kawasaki Mule 4010 utility vehicle (type KAF950); off-road work vehicle, not an M1 passenger car",
+        "disposition": "SPECIAL_PURPOSE_VEHICLE_NOT_M1"
+      },
+      {
+        "observation_id": "CH_TG_1AG302",
+        "source_row": 4733,
+        "ch_vehicle_type_code": "10",
+        "make_as_recorded": "AB KAWASAKI",
+        "commercial_name": "Mule 4010 D Tr",
+        "assessment": "Same Mule 4010 type recorded at 25 km/h (type field 'KAF950 25 km/h'); approval expiry reason 'Z' recorded",
+        "disposition": "SPECIAL_PURPOSE_VEHICLE_NOT_M1"
+      },
+      {
+        "observation_id": "CH_TG_1KB201",
+        "source_row": 53867,
+        "ch_vehicle_type_code": "10",
+        "make_as_recorded": "KAWASAKI",
+        "commercial_name": "Mule 3010 D Trans",
+        "assessment": "Kawasaki Mule 3010 utility vehicle (type KAF950); not an M1 passenger car",
+        "disposition": "SPECIAL_PURPOSE_VEHICLE_NOT_M1"
+      },
+      {
+        "observation_id": "CH_TG_1KB202",
+        "source_row": 53868,
+        "ch_vehicle_type_code": "10",
+        "make_as_recorded": "KAWASAKI",
+        "commercial_name": "Mule 3010 D Trans",
+        "assessment": "Same Mule 3010 type recorded at 25 km/h; approval expiry reason 'Z' recorded",
+        "disposition": "SPECIAL_PURPOSE_VEHICLE_NOT_M1"
+      },
+      {
+        "observation_id": "CH_TG_1PJ101",
+        "source_row": 76867,
+        "ch_vehicle_type_code": "11",
+        "make_as_recorded": "PRINOTH",
+        "commercial_name": "T2SR",
+        "assessment": "Prinoth tracked special vehicle (snow-grooming / utility track carrier), chVehicleType 11; not an M1 passenger car",
+        "disposition": "SPECIAL_PURPOSE_VEHICLE_NOT_M1"
+      },
+      {
+        "observation_id": "CH_TG_1PJ102",
+        "source_row": 76868,
+        "ch_vehicle_type_code": "11",
+        "make_as_recorded": "PRINOTH",
+        "commercial_name": "Husky",
+        "assessment": "Prinoth Husky tracked utility vehicle; not an M1 passenger car",
+        "disposition": "SPECIAL_PURPOSE_VEHICLE_NOT_M1"
+      },
+      {
+        "observation_id": "CH_TG_1PJ103",
+        "source_row": 76869,
+        "ch_vehicle_type_code": "11",
+        "make_as_recorded": "PRINOTH",
+        "commercial_name": "Husky",
+        "assessment": "Prinoth Husky with OM904LA engine designation recorded in the type field; not an M1 passenger car",
+        "disposition": "SPECIAL_PURPOSE_VEHICLE_NOT_M1"
+      },
+      {
+        "observation_id": "CH_TG_1PJ104",
+        "source_row": 76870,
+        "ch_vehicle_type_code": "11",
+        "make_as_recorded": "PRINOTH",
+        "commercial_name": "Husky",
+        "assessment": "Prinoth Husky with OM924LA engine designation; approval expiry reason 'Z' recorded",
+        "disposition": "SPECIAL_PURPOSE_VEHICLE_NOT_M1"
+      },
+      {
+        "observation_id": "CH_TG_1PJ105",
+        "source_row": 76871,
+        "ch_vehicle_type_code": "11",
+        "make_as_recorded": "PRINOTH",
+        "commercial_name": "Husky",
+        "assessment": "Prinoth Husky 2.5m with OM934LA engine designation; approval expiry reason 'Z' recorded",
+        "disposition": "SPECIAL_PURPOSE_VEHICLE_NOT_M1"
+      }
+    ],
+    "frozen_corpus_effect": "All nine rows were emitted in the frozen shards as OBSERVED with vehicle_category_code null and UNMATCHED identity status (Kawasaki and Prinoth do not exist in the consolidated inventory), so none of them can join a vehicle configuration.",
+    "recommended_integration_handling": "Consume these nine assertions only as register-presence records with disposition SPECIAL_PURPOSE_VEHICLE_NOT_M1; never as M1 passenger-car configuration evidence."
+  },
+
+  "eea_source_count_reconciliation": {
+    "counts_as_committed_in_the_frozen_corpus": {
+      "eea_at_2018_wltp": 154,
+      "eea_at_2017_120": 120,
+      "total_emitted": 274
+    },
+    "repository_documentation": {
+      "bulk_ingestion_md_line_111": "The committed 2018 sample contains 154 Austrian rows. With the current evidence, 114 are identity+price resolved; the remaining 40 lack a verified price.",
+      "bulk_source_selection_md": "names docs/data-sources/sample/eea_at_2017_sample.tsv as the 2017 validator sample",
+      "validate_bulk_source_py_line_110": "maps dataset year 2017 to 'committed sample docs/data-sources/sample/eea_at_2017_sample.tsv (and eea_at_120.tsv)'"
+    },
+    "reconciliation": [
+      "154 (2018) is a ROW COUNT and matches the frozen corpus exactly; the '114 resolved / 40 unpriced' figures in bulk-ingestion.md describe PRICE-EVIDENCE RESOLUTION of those same 154 rows (114 + 40 = 154), not a different row total. No conflict.",
+      "2017 has TWO staged artifacts: eea_at_120.tsv with 120 records (superset, used as the frozen primary) and eea_at_2017_sample.tsv with 20 records (official validator sample). Overlap check run 2026-12-07: all 20 sample record IDs are contained in the 120-record extract; the frozen corpus emits the superset once and records the 20-row file as a duplicate staged copy (manifest dedup_rules). No double counting.",
+      "The pinned identity map (docs/data-sources/identity-map/v1.json, 58 entries) binds exactly the 154 record IDs of the 2018 WLTP sample (verified: 154 of 154 frozen 2018 observations are identity-map-bound). Its 58 entries decompose into 57 Skoda consumer identities and 1 Nissan consumer identity, each referencing one or more EEA record IDs; entry count and bound-record count are different dimensions, not a contradiction.",
+      "The frozen corpus does not re-emit the 20-row 2017 subset: 2017 = 120 unique observations, 2018 = 154 unique observations, total 274 unique EU observations."
+    ],
+    "conclusion": "No inconsistent totals exist inside the frozen corpus. The apparent inconsistency mixes three dimensions: staged-file row counts (154/120/20), price-resolution status of the 2018 rows (114/40), and identity-map entry counts (58). All three are documented above against the frozen numbers."
+  }
+}
