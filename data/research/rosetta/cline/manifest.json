@@ -1,9 +1,12 @@
 {
-  "schema_version": "rosetta-manifest-1",
-  "lane": "clinch-eu",
+  "schema_version": "rosetta-manifest-2",
+  "lane": "cline",
+  "lane_legacy": "clinch-eu",
   "issue": 312,
   "parent_issue": 310,
   "base_commit": "2259627079d551efee05326a72a432de99987e36",
+  "frozen_commit": "645bcb1ecd073ae77b676855d680110981ae1ffc",
+  "frozen_corpus_note": "Observation shards are byte-identical to the frozen corpus commit 645bcb1ecd073ae77b676855d680110981ae1ffc; manifest v2 adds only the loader-compatibility fields (lane/frozen_commit/files/manifest_sha256).",
   "sources": [
     {
       "source_id": "astra-tas-personenwagen",
@@ -237,6 +240,47 @@
       "bytes": 198596
     }
   ],
+  "files": {
+    "observations/ch-001.jsonl": "804c095782386b1ee5f308c0048b924aa0f13e810afd8e8846f024c8fbcad288",
+    "observations/ch-002.jsonl": "1a866a355a572f86610a1695c8531a1ea2cccc2f781258448abf19e963dee115",
+    "observations/ch-003.jsonl": "a71e86a843ddfa928e366bb71ade76ac5ebf4c7408b3a3adc7bd40f1153cbfab",
+    "observations/ch-004.jsonl": "ff9595ee3cc5ec2d0aced96e81f4deb9ccd1732070d703d0c162e5ab0ce8e11d",
+    "observations/ch-005.jsonl": "2aaa3bd0fc5c53673b44d24376f4f41e95cc6e8a03097d3c4d08826f33a19e59",
+    "observations/ch-006.jsonl": "f4213654a64dca6136c0a83eaf6fc320b608ba75a17a1cf04107c89b4838e511",
+    "observations/ch-007.jsonl": "1edb101a0e5b372504024a492ed88d830f5cd0a17accaa2184013a968e6892b3",
+    "observations/ch-008.jsonl": "20a75cc760234003573b211a5ad2ea436a25520d1155310db9c7fd04764374f3",
+    "observations/ch-009.jsonl": "57b7496527730160aa2bbee9f35ed80ca39183cd744a1b61aad86f49adca5bad",
+    "observations/ch-010.jsonl": "df562dcc0a2f31ad4873bf7efe36e2c2dc62bc292bb8168d7c7f37a468ca007d",
+    "observations/ch-011.jsonl": "c8eeccdd7d10605eebf631d6122465ec1cd65734ab668665b778d41a20de09cf",
+    "observations/ch-012.jsonl": "7a7da90979a3ff48f22971f6a0244115ba871f0eed70782178bb86e1574a0c10",
+    "observations/ch-013.jsonl": "7b576dae8fe96f44c4fbb94f64b51e899b036cf8f8566fb2fe4c8a608c95d6e6",
+    "observations/ch-014.jsonl": "ff08f99dd46532735134fd83bf311c918ee164aad3dd1076c6f133c04ef8cae0",
+    "observations/ch-015.jsonl": "3ee604d3bb63eeb64694e6509625b01d7de7ea9b7caeb730c467979440a46b70",
+    "observations/ch-016.jsonl": "8d060607ba1959be7aff223c9c9d24bc3ba5094c76ed5f2f0ec3c2a1fa463461",
+    "observations/ch-017.jsonl": "c05b14b8b7540af121d31ed47f992493fbdf492a0a88af4bfef6aec0d49eea38",
+    "observations/ch-018.jsonl": "0796bca3cbfed95d516fcfc81a299bda2af3cb654464794414037dde30a6874e",
+    "observations/ch-019.jsonl": "79ee2402f87aee31fc7977028e3828dc0e313ca57a54b6529702664fa43cd867",
+    "observations/ch-020.jsonl": "7df31872254e333500dd3338e0cc2fddcb435a2f428deaf0b346fe2260b395ee",
+    "observations/ch-021.jsonl": "5a2fab2a7eb28350b1fe1c78f50f5e14f0a57e7e3e50d92bb5b73c7f23c0858d",
+    "observations/ch-022.jsonl": "574251d6f7a29fadb8783123569fe3c0428d4bcbfb00483608fc9edc4f5c61a8",
+    "observations/ch-023.jsonl": "23b9004adb8411a8412af0b6542de7f9ef957f302e639aeeba69ef784f2aa7c0",
+    "observations/ch-024.jsonl": "ed46495c2bb5fb21bdb869cd7d7f63244a9310570b4065b9a52bf2ef1c40a016",
+    "observations/ch-025.jsonl": "2421b1de2f62a56ba2672dbae845fcebc7537a62deb5ae4f4088823a2884a9f0",
+    "observations/ch-026.jsonl": "30bc682a758e8afb9f9065c6b2ce848d1965d1a44d666484374afbd8182a81d9",
+    "observations/ch-027.jsonl": "29bcf93a16fd661e84df91cd9172013d6a301ee3714ad6da3f3f11a71e1f0930",
+    "observations/ch-028.jsonl": "90bc4f8bfcc6fb015087b7d9427bb60432519501d91d8a6809a3208675358b0c",
+    "observations/ch-029.jsonl": "e1f2e2958b065cf5724ef0f075c8c05984d681e41e2de8782ab689fc90584f27",
+    "observations/ch-030.jsonl": "fd8a0988c9c4958dffa788a645a6ce3115fe3133dff60c76dd2b65ba3a9dc784",
+    "observations/ch-031.jsonl": "8c350ade0c474daecd926f33809c670b94dfc0d79245da1c4010eb4fcebf56a6",
+    "observations/ch-032.jsonl": "a4341e64985bfa4e185d7e0efcc5c2cd5660230e030a5db23c91e7aa5936c367",
+    "observations/ch-033.jsonl": "530bbc06d26e1084c2f22cdf1fda797251e6250edf916e34b0daec20cd990feb",
+    "observations/ch-034.jsonl": "f62bd28a55d3c0e72c3fc5615ce2bb852f25fe1097dd56908a603aa35a1de104",
+    "observations/ch-035.jsonl": "8f7332c403e902222cf40efb714aad580337da77396f0a44b952231a590f465c",
+    "observations/ch-036.jsonl": "727a4f8376682e198a796f481032e98029dc60a1cd35cea653b869d3fe91f280",
+    "observations/ch-037.jsonl": "cc992dff3ea3c5f480d2ff0a6c28103d7040d2d58875b231cc2b4db901fa9824",
+    "observations/eu-001.jsonl": "c7c9cdebb5856233218b8667b316cda50d259dd11f1740472cc4dbb084dfa812",
+    "observations/eu-002.jsonl": "d0cc312f41a382ec162ece4d0f71226105f811c6604c304e04eabc7d81f20d1e"
+  },
   "counts": {
     "total_observations": 128882,
     "by_country": {
@@ -451,5 +495,6 @@
     "chEbFlag was empty for every row of the Personenwagen release; the EXCEPTION_MARKER status mechanism is implemented and tested but 0 rows qualified in this release.",
     "No model_year is derived from approval or registration data; EU identity model_year comes only from the pinned identity map.",
     "Emission/consumption specification fields are out of scope for identifier observations."
-  ]
+  ],
+  "manifest_sha256": "b4e5ddbefc552a9a458287ee238194ed2b2670af15aa6307bfa0eca2daae733c"
 }

@@ -16,6 +16,10 @@ function sha256File(filePath) {
   return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
 }
 
+function sha256Text(text) {
+  return crypto.createHash("sha256").update(text, "utf8").digest("hex");
+}
+
 function parseArgs(argv) {
   const args = { _: [] };
   for (let i = 0; i < argv.length; i++) {
@@ -59,12 +63,25 @@ const byStatus = {
   EXCEPTION_MARKER: chExceptionMarkers,
 };
 
+const FROZEN_COMMIT = "645bcb1ecd073ae77b676855d680110981ae1ffc";
+
+// R-INT-003 loader compatibility (scripts/extract_rosetta_identifiers.py):
+// - manifest.lane must equal the lane name ("cline");
+// - manifest.frozen_commit must be the 40-hex commit of the frozen shards;
+// - manifest.files must map "observations/<name>" -> shard sha256;
+// - manifest.manifest_sha256 must equal the SHA-256 of the canonical JSON
+//   re-serialization of the manifest body WITHOUT the manifest_sha256 key
+//   (sorted keys, compact separators) — computed below after assembly.
 const manifest = {
-  schema_version: "rosetta-manifest-1",
-  lane: "clinch-eu",
+  schema_version: "rosetta-manifest-2",
+  lane: "cline",
+  lane_legacy: "clinch-eu",
   issue: 312,
   parent_issue: 310,
   base_commit: "2259627079d551efee05326a72a432de99987e36",
+  frozen_commit: FROZEN_COMMIT,
+  frozen_corpus_note:
+    "Observation shards are byte-identical to the frozen corpus commit 645bcb1ecd073ae77b676855d680110981ae1ffc; manifest v2 adds only the loader-compatibility fields (lane/frozen_commit/files/manifest_sha256).",
   sources: [
     {
       source_id: "astra-tas-personenwagen",
@@ -104,6 +121,7 @@ const manifest = {
     },
   ],
   shards: shardEntries,
+  files: Object.fromEntries(shardEntries.map((s) => [s.path, s.sha256])),
   counts: {
     total_observations: totalRows,
     by_country: { CH: statsTas.emitted, EU: euEmitted },
@@ -171,9 +189,24 @@ const coverage = {
     "PENDING - OpenCode lane (#311) had no frozen manifest on 2026-12-07 (issue had zero comments); the mandatory 50% random redundancy check will be executed after both primary manifests are frozen, using the deterministic sampling protocol from issue #312.",
 };
 
+// Canonical manifest sha256 — must match scripts/extract_rosetta_identifiers.py
+// canonical_manifest_sha256(): JSON body with sorted keys, compact separators,
+// ensure_ascii=False, manifest_sha256 key excluded.
+function canonicalize(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(canonicalize).join(",")}]`;
+  const keys = Object.keys(value).sort();
+  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalize(value[k])}`).join(",")}}`;
+}
+const manifestBody = { ...manifest };
+delete manifestBody.manifest_sha256;
+manifest.manifest_sha256 = sha256Text(canonicalize(manifestBody));
+
 fs.writeFileSync(path.join(dir, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 fs.writeFileSync(path.join(dir, "coverage.json"), `${JSON.stringify(coverage, null, 2)}\n`);
 console.log(
   `manifest: ${totalRows} observations, ${shardEntries.length} shards; manifest.json + coverage.json written`,
 );
+console.log(`manifest_sha256 (canonical): ${manifest.manifest_sha256}`);
+
 

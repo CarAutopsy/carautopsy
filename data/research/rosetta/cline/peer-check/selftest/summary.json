@@ -1,38 +1,17 @@
 ﻿{
-    "schema_version":  "rosetta-peer-sample-selftest-1",
-    "purpose":  "tooling self-test against the Cline frozen corpus (645bcb1); NOT a peer verification",
-    "peer_manifest_sha256":  "5f4bedf1ec56817f1f6cb399c97b3d1e9fadd3501c8813b7e23b799fbcb9f972",
+    "schema_version":  "rosetta-peer-sample-selftest-2",
+    "purpose":  "tooling self-test against the Cline frozen corpus; NOT a peer verification",
+    "auditor_lane":  "cline",
+    "peer_lane":  "opencode",
+    "peer_frozen_commit":  "645bcb1ecd073ae77b676855d680110981ae1ffc",
+    "peer_manifest_sha256":  "b4e5ddbefc552a9a458287ee238194ed2b2670af15aa6307bfa0eca2daae733c",
     "eligible_unique_assertions":  128811,
+    "coarse_half_size":  64441,
+    "fine_half_size":  64445,
+    "sampled_total":  65002,
+    "coverage_ratio":  "50.5%",
+    "high_risk_total":  33618,
     "strata_count":  175,
-    "sampled_total":  64445,
-    "coverage_ratio":  "50.0%",
-    "dedup_collapsed":  71,
-    "note":  "the full sample is deterministically regenerable: node peer-check/sampler.mjs --peer-dir \u003cfrozen cline dir\u003e --out \u003cdir\u003e",
-    "strata_head":  [
-                        {
-                            "stratum":  "CH/CH_TG/AB KAWASAKI",
-                            "population":  2,
-                            "sampled":  1
-                        },
-                        {
-                            "stratum":  "CH/CH_TG/ABARTH",
-                            "population":  17,
-                            "sampled":  9
-                        },
-                        {
-                            "stratum":  "CH/CH_TG/Aiways",
-                            "population":  4,
-                            "sampled":  2
-                        },
-                        {
-                            "stratum":  "CH/CH_TG/Alfa Romeo",
-                            "population":  1030,
-                            "sampled":  515
-                        },
-                        {
-                            "stratum":  "CH/CH_TG/ALPINA",
-                            "population":  224,
-                            "sampled":  112
-                        }
-                    ]
+    "validator_simulation":  "15/15 checks passed (peer-check/validate-selftest.mjs)",
+    "note":  "full sample deterministically regenerable: node peer-check/sampler.mjs --peer-dir \u003cfrozen cline dir\u003e --audited-lane cline --out \u003cdir\u003e"
 }
