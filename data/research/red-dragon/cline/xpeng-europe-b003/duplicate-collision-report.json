@@ -1,0 +1,18 @@
+{
+  "schema_version": "dragon-xpeng-collision-report-1",
+  "packet": "DRAGON-XPENG-EUROPE-B003",
+  "b002_b003_collisions": [
+    { "id": "RDX-D01", "type": "value_correction", "detail": "B002 X9 DE Long Range values (cell LFP, 94.8/93.9 kWh, DC 537) collide with the corrected values (NCM, 110/106.7, DC 542). Resolution: corrected values authoritative; B002 originals preserved; addendum records both." },
+    { "id": "RDX-D02", "type": "value_correction", "detail": "B002 G6 Long Range rated power 160 kW and torque 660 Nm collide with corrected 110 kW / 440 Nm (merged Std+Long cells). Resolution: corrected values authoritative." },
+    { "id": "RDX-D03", "type": "value_correction", "detail": "B002 G6 AWD dc_peak null and AWD ac_time null collide with corrected 451 kW / 9.2 h (merged Long+AWD cells)." },
+    { "id": "RDX-D04", "type": "ambiguity_resolution", "detail": "B002 RDX-C11 (G6 DC) and RDX-C12 (G9 DC/AC) ambiguities resolved via coordinates; RDX-C05 retracted and replaced." },
+    { "id": "RDX-D05", "type": "generation_boundary", "detail": "B003 pre-facelift observations (G6 66/87,5 kWh, 190/210/350 kW; G9 first-gen 230/405 kW, 98/93,1 kWh NMC) could be mistaken for contradictions with B002 facelift values - they are generation changes, not edition errors; recorded as such." }
+  ],
+  "document_anomalies": [
+    { "id": "RDX-A01", "document": "g6-se-2024-10-01-prislista", "anomaly": "header prints 'XPENG G9 PRISLISTA' while every priced row names G6 variants", "handling": "prices attributed to G6 per explicit row labels; anomaly recorded; no silent renaming of the document" },
+    { "id": "RDX-A02", "document": "g3-cand-2022-05-25.pdf / g3-cand-2023-08-23.pdf", "anomaly": "two different CDN paths serve a byte-identical 74-page corporate ESG report (sha256 daecfa2783f3...); neither is a G3 vehicle document", "handling": "recorded as misidentified candidates; G3 remains uncovered" },
+    { "id": "RDX-A03", "document": "g9-no-2024-01", "anomaly": "brutto battery row prints only Std value (78,2); AWD brutto cell empty in text layer while netto shows both (75,8 / 93,1)", "handling": "recorded as-is; AWD brutto not inferred from net" },
+    { "id": "RDX-A04", "document": "g6-no-2024-01", "anomaly": "AWD acceleration value truncated in text layer ('4' + line break); not guessed", "handling": "recorded as truncated; render available for peer verification" }
+  ],
+  "cross_lane_collision_check": "No collision with Chery-lane observations (different manufacturer); XPENG name absent from both frozen corpora (verified again in B003 at raw KBA level: 1,047,991 rows, 0 hits)"
+}

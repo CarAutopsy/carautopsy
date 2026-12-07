@@ -1,0 +1,15 @@
+{
+  "schema_version": "dragon-xpeng-gaps-2",
+  "packet": "DRAGON-XPENG-EUROPE-B003",
+  "gaps": [
+    { "id": "RDX3-G01", "area": "G9L configurator per-trim prices and full spec table", "reason": "store.xpeng.com configurator is a Next.js client application; the authorized-browser (daytona sandbox) connection was initiated but remained pending owner authorization during the session; no workaround attempted per 'do not bypass access restrictions'", "missing": ["trim-level price list", "kerb weight", "gross/net battery split", "AC charging", "tyre sizes"], "severity": "medium" },
+    { "id": "RDX3-G02", "area": "User manuals and service intervals", "reason": "www.xpeng.com user-manual area is JS-rendered; concrete Wartungsintervalle referenced but not published server-side", "severity": "medium" },
+    { "id": "RDX3-G03", "area": "G3 / G3i European configurations", "reason": "no official vehicle document located on XPENG CDNs (search returned only a corporate ESG report) or via web search; G3 European sales predate the commoncms CDN structure; Wayback-style archives not queried in this session", "severity": "high" },
+    { "id": "RDX3-G04", "area": "DK and BE markets", "reason": "no Danish or Belgian official price list or brochure located in this session", "severity": "medium" },
+    { "id": "RDX3-G05", "area": "Facelift G6/G9 editions for NO/SE/FR", "reason": "only pre-facelift editions located for those markets; facelift price lists for NO/SE/FR not found on CDN in this session", "severity": "medium" },
+    { "id": "RDX3-G06", "area": "AT G6 edition", "reason": "no AT G6 brochure located; AT coverage exists only for P7+, X9, G9L", "severity": "low" },
+    { "id": "RDX3-G07", "area": "G9 NO AWD brutto battery", "reason": "cell empty in NO text layer (anomaly RDX-A03); render available for visual confirmation which was not yet performed for this page", "severity": "low" },
+    { "id": "RDX3-G08", "area": "G6 NO AWD acceleration exact value", "reason": "text-layer truncation (anomaly RDX-A04); not guessed per no-inference rule", "severity": "low" },
+    { "id": "RDX3-G09", "area": "WLTP consumption measurement basis", "reason": "documents do not state battery-to-wheel vs wall-to-wheel; hypothesis recorded in addendum; requires manufacturer clarification or type-approval documents", "severity": "high" }
+  ]
+}

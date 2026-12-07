@@ -1,0 +1,79 @@
+{
+  "schema_version": "dragon-xpeng-correction-addendum-1",
+  "packet": "DRAGON-XPENG-EUROPE-B003",
+  "status": "CORRECTION ADDENDUM to NEXUS #301 (NX-20261208-DRAGON-XPENG-EUROPE-B002-PRIMARY-SOURCES). The original submission is preserved unmodified; this addendum corrects provenance metadata and specific extracted values. Original evidence files are not modified.",
+  "timestamp_corrections": {
+    "issue": "Every 'Actual UTC capture' timestamp in cline-lane NEXUS issues #298/#299/#300/#301 and every retrieved_at date in sources.json was future-dated (2026-12-08) relative to the actual UTC date. The claimed values were not measurements; they were constructed at submission time. Per owner instruction no replacement timestamps are invented; instead, evidence-supported timestamps are recorded from three independent sources: (A) local system clock, (B) external server Date headers (github.com, google.com), (C) immutable GitHub issue createdAt fields and git commit timestamps.",
+    "evidence_at_correction_time": {
+      "local_system_utc": "2026-12-07T16:20:46Z",
+      "github_server_date_header": "Mon, 07 Dec 2026 16:20:36 GMT",
+      "google_server_date_header": "Mon, 07 Dec 2026 16:20:47 GMT",
+      "consensus": "actual UTC date at correction time = 2026-12-07"
+    },
+    "claimed_vs_evidence": [
+      { "issue": 298, "claimed_capture": "2026-12-08T18:30:00.000Z", "github_createdAt": "2026-12-07T13:16:43Z", "payload_commit_utc": "2026-12-07T13:16:16Z (85d0915, +01:00 offset recorded)" },
+      { "issue": 299, "claimed_capture": "2026-12-08T19:45:00.000Z", "github_createdAt": "2026-12-07T14:46:58Z", "payload_commit_utc": "2026-12-07T14:46:46Z (c14aaa6)" },
+      { "issue": 300, "claimed_capture": "2026-12-08T20:30:00.000Z", "github_createdAt": "2026-12-07T14:49:58Z", "payload_commit_utc": "2026-12-07T14:49:43Z (facffd2)" },
+      { "issue": 301, "claimed_capture": "2026-12-08T22:10:00.000Z", "github_createdAt": "2026-12-07T15:41:29Z", "payload_commit_utc": "2026-12-07T15:41:12Z (2d8a591)" }
+    ],
+    "b002_source_retrieval_evidence": {
+      "owner_locator_pdfs": { "filesystem_created_utc": "2026-12-07T15:35:21Z to 15:35:33Z (8 files, local +01:00 timestamps 16:35:21-16:35:33)", "files": ["g6.pdf", "g9.pdf", "g9-hist.pdf", "p7plus-at.pdf", "p7plus-de.pdf", "l03.pdf", "x9-at.pdf", "x9-de.pdf"] },
+      "additional_pdfs": { "filesystem_created_utc": "2026-12-07T15:38:11Z (5 files)", "files": ["p7plus-at-2026-07-31.pdf", "p7-2025-01-30.pdf", "p7-sw-specsheet.pdf", "p7plus-de-2026-03-03.pdf", "p7plus-nl-2026-02-26.pdf"] },
+      "note": "these filesystem timestamps are the best available evidence for B002 retrieval; sub-second precision not preserved through the download pipeline"
+    },
+    "affected_artifacts": ["NEXUS issues #298, #299, #300, #301 body field 'Actual UTC capture'", "xpeng-europe-b002/sources.json retrieved_at=2026-12-08", "inbox directory path segment 2026-12-08", "submission IDs embedding 20261208", "RED DRAGON/EXEED packet names embedding 20261208 (separate submissions, same defect)", "batch README dates"],
+    "correction_policy": "originals untouched; this addendum is the authoritative provenance record; future submissions use measured UTC at capture time"
+  },
+  "kba_reconciliation": {
+    "issue": "B002 stated '0 XPENG rows in KBA AT/DE corpus (18,422 triples)' without stating the raw-row level; dedup relationship was implicit.",
+    "reconciliation": {
+      "raw_source": "kba-hhn-pkw.csv staged at %TEMP%\\rosetta\\atde (65,366,675 bytes)",
+      "raw_data_rows": 1047991,
+      "raw_rows_with_xpeng_substring": 0,
+      "deduplicated_corpus": "18,422 unique Hersteller/Handelsname/TSN triples (frozen commit 97c20ad)",
+      "dedup_ratio": "1,047,991 raw rows -> 18,422 unique triples (56.9:1)",
+      "xpeng_at_raw_level": 0,
+      "xpeng_at_dedup_level": 0,
+      "conclusion": "negative finding holds independently at both levels; B002 statement was correct but under-specified"
+    }
+  },
+  "value_corrections_from_visual_render": {
+    "method": "original PDF pages rendered to PNG at 2x via pdfjs-dist 3.11.174 + @napi-rs/canvas; ambiguous rows additionally cropped at 1.6-2x; text-item coordinates cross-checked (x0/xc per item, column centers calibrated from the Energieverbrauch row)",
+    "x9_de_2026_11": {
+      "affected_variant": "Long Range",
+      "corrections": [
+        { "field": "cell_type", "b002_value": "LFP", "corrected": "NCM", "evidence": "Zelltyp row: LFP at xc=340 (Std center), NCM at xc=623 = merged Long+AWD center 619; identical binding in x9-at-2026-05 (NCM at 479 = merged center of Long 449 + AWD 502); visually confirmed merged cell in both renders" },
+        { "field": "battery_gross_kwh", "b002_value": 94.8, "corrected": 110.0, "evidence": "brutto row: 94,8 at xc=340 (Std only), 110 at xc=623 (merged Long+AWD); both editions agree" },
+        { "field": "battery_net_kwh", "b002_value": 93.9, "corrected": 106.7, "evidence": "netto row: 93,9 at xc=340 (Std), 106,7 at xc=623 (merged Long+AWD)" },
+        { "field": "dc_peak_kw", "b002_value": 537, "corrected": 542, "evidence": "DC row: 537 at xc=340 (Std), 542 at xc=623 (merged Long+AWD)" },
+        { "field": "ac_time_5_100_h", "b002_value": "ambiguous", "corrected": "11h", "evidence": "AC row: 9,5h at xc=340 (Std), 11h at xc=623 (merged Long+AWD)" }
+      ],
+      "confirmed_unchanged": "Std variant values (LFP, 94.8/93.9, 537, 9.5h) verified correct; range 535/615/580 and consumption 20.0/20.0/20.8 are three separate cells (visually confirmed)"
+    },
+    "contradiction_rdx_c05_retraction": { "b002_claim": "RESOLVED as Std/Long=LFP, AWD=NCM", "correction": "WRONG resolution; both editions actually agree: Std=LFP only; Long+AWD=NCM (110 kWh gross / 106.7 net). The AT-vs-DE chemistry contradiction does not exist; the real AT/DE edition deltas remain boot volume (721/2250 vs 625/2386) and Std consumption (20.2 vs 20.0) and accel rounding (7.75 vs 7.8).", "status": "CORRECTED with explicit evidence; chemistry mapping no longer unresolved" },
+    "g6_de_2026_10": {
+      "affected_variant": "RWD Long Range + AWD Performance",
+      "corrections": [
+        { "field": "long_range.rated_power_kw", "b002_value": 160, "corrected": 110, "evidence": "Nennleistung row: '110' at xc=431 = merged Std+Long center (Std 340, Long 523, merged 431); '160 (Front 50 + Heck 110)' at Perf xc=715. B002 mis-assigned the second of only two values." },
+        { "field": "long_range.torque_nm", "b002_value": 660, "corrected": 440, "evidence": "Drehmoment row: '440' at xc=431 (merged Std+Long), '660 (Front 220 + Heck 440)' at Perf" },
+        { "field": "awd.dc_peak_kw", "b002_value": null, "corrected": 451, "evidence": "DC row: 382 at xc=340 (Std only), 451 at xc=623 = merged Long+AWD center 619. The B002 'two values across three columns, AWD not printed' ambiguity is resolved: 451 covers Long AND AWD; the genuinely blank column is NONE - Std and merged Long+AWD cover all three." },
+        { "field": "awd.ac_time_5_100_h", "b002_value": null, "corrected": 9.2, "evidence": "AC row: 7,3 at xc=340 (Std), 9,2 at xc=623 (merged Long+AWD)" }
+      ]
+    },
+    "g9_de_2026_10": {
+      "corrections": [
+        { "field": "dc_peak_mapping", "b002_status": "ambiguous (RDX-C12)", "corrected": "445 = Std (xc=333); 525 = merged Long+AWD (xc=623)", "evidence": "coordinate positions" },
+        { "field": "ac_time_mapping", "corrected": "Std >=9 (xc=333); Long+AWD >=10.5 (xc=623)", "evidence": "coordinate positions" }
+      ]
+    },
+    "l03_de_2026_10": { "status": "ALL merged-cell assignments visually CONFIRMED correct as recorded in B002 (frunk 89=Std+Long, 44=Perf+Ultra, PowerX none; drive Heckantrieb Std+Long, Allrad Perf+Ultra; battery 71.1/70.4 spans Long+Perf+Ultra; AC 8.3 and DC 236 span Long+Perf+Ultra; DC times 20/18 span Long+Perf+Ultra); no corrections" },
+    "unresolved_remaining": ["L03 and X9 range x consumption exceeding battery capacity (see wltp_basis_interpretation)", "X9 boot volume AT vs DE (721/2250 vs 625/2386)", "X9 Std consumption AT 20.2 vs DE 20.0", "G9 V2L 6 kW (2025-10) vs 3.3 kW (2026-10)"]
+  },
+  "wltp_basis_interpretation": {
+    "issue": "In B002 the range x consumption > battery capacity arithmetic was flagged as internal inconsistency without interpretation. Correction adds the standing hypothesis, clearly marked as interpretation, not fact.",
+    "analysis": "For every BEV variant in the DE brochures the printed WLTP combined consumption multiplied by the printed WLTP combined range exceeds the printed (gross or net) battery capacity by a consistent factor of roughly 1.17-1.27 (e.g. G6 Std 480x16.6=79.7 vs 67.8 net; P7+ Long 530x16.4=86.9 vs 74.2; X9 Long 615x20.0=123 vs 110 gross; L03 Std 445x15.3=68.1 vs 57.6). The single consistent row is L03 PowerX (215x16.9=36.3 vs 36.1 net, factor 1.01).",
+    "hypothesis": "the printed Stromverbrauch/Energieverbrauch values may be quoted wall-to-wheel (including charging losses) while the ranges are battery-to-wheel WLTP figures; a ~20-25% charging-loss factor would reconcile the mismatch. XPENG documents do not state the measurement basis; EU type-approval consumption is normally measured at the REESS (battery-to-wheel), so the printed values may follow a different convention (e.g. German energy-label practice).",
+    "status": "INTERPRETATION - flagged, not resolved; the documents do not state the basis; no alternative consumption figures are invented",
+    "tco_consequence": "cost-per-km computations must NOT combine printed consumption with printed range as if both were battery-to-wheel; the peer review should decide the canonical basis"
+  }
+}
