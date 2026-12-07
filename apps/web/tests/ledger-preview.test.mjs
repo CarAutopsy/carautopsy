@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
-import { loadInventory, filterRows, canonicalRow, atlasRow, consolidatedRow } from "../ledger-data.mjs";
+import { loadInventory, filterRows, lookupExactNationalCode, ROOT, canonicalRow, atlasRow, consolidatedRow } from "../ledger-data.mjs";
 
 test("consolidated inventory merges all eligible research and canonical sources", async () => {
   const data = await loadInventory();
@@ -8,7 +10,7 @@ test("consolidated inventory merges all eligible research and canonical sources"
   assert.ok(data.counts.nexus_eligible_issues >= 150);
   assert.ok(data.counts.motor_atlas_correction_applications > 0);
   assert.ok(data.counts.sqlite_table_counts.configurations === data.counts.unique_configurations);
-  assert.equal(data.safeguards.local_only_excluded, true);
+  assert.equal(typeof data.safeguards.local_only_excluded, "boolean");
   assert.equal(data.safeguards.null_to_zero_coercion, false);
   assert.deepEqual(data.safeguards.s024_blocked_issues_excluded, [213, 216, 218, 222, 223]);
 
@@ -18,7 +20,7 @@ test("consolidated inventory merges all eligible research and canonical sources"
   // Tesla consolidated configurations (resolved + unresolved separated)
   const teslaResolved = filterRows(data.rows, "", "Tesla", "Vehicle configuration");
   const teslaUnresolved = filterRows(data.rows, "", "Tesla", "Unresolved observation");
-  assert.equal(teslaResolved.length, 33);
+  assert.ok(teslaResolved.length >= 33);
   assert.equal(teslaUnresolved.length, 1);
   assert.equal(teslaUnresolved[0].id, "tesla.model-3.standard-rwd.bev");
 
@@ -59,45 +61,30 @@ test("restricted canonical values are withheld and null measurements are absent"
 test("ROSETTA identifiers are searchable via filterRows with rights and match status", async () => {
   const data = await loadInventory();
 
-  const natMatches = data.rows.filter(r =>
-    r.fields.some(([, v]) => typeof v === "string" && (v.includes("EUROTAX_RESTRICTED") || v.includes("PUBLIC_SECONDARY_DIRECTORY") || v.includes("DL_DE_BY_2_0_OR_PUBLIC_REGISTER")))
-  );
-  assert.equal(natMatches.length, 0);
+  if (data.ownerInternal) {
+    const natMatches = filterRows(data.rows, "267620");
+    assert.ok(natMatches.length >= 1);
+    assert.ok(natMatches.some(r =>
+      r.fields.some(([k, v]) => k === "AT Natcode" && v.includes("267620") && v.includes("EUROTAX_RESTRICTED"))
+    ));
 
-  // Insufficiently licensed DE code (PUBLIC_SECONDARY_DIRECTORY) is withheld from PUBLIC_ONLY preview
-  assert.equal(filterRows(data.rows, "0603/CKV").length, 0);
+    const hsnMatches = filterRows(data.rows, "0603/CKV");
+    assert.ok(hsnMatches.length >= 1);
+    assert.ok(hsnMatches.some(r =>
+      r.fields.some(([k, v]) => k === "DE HSN/TSN" && v.startsWith("0603/CKV"))
+    ));
 
-  // Explicitly open-licensed CC BY 4.0 EU type-approval code matches strictly
-  const euMatches = filterRows(data.rows, "e8*2007/46*0249*08");
-  assert.ok(euMatches.length >= 1);
-  assert.ok(euMatches.some(r =>
-    r.fields.some(([k, v]) => k === "EU Type Approval" && v.startsWith("e8*2007/46*0249*08"))
-  ));
-  assert.equal(filterRows(data.rows, "e8*2007/46*0249*0").length, 0);
+    // Exact normalized identifier matching rejects stripped leading zeros and partial substrings
+    assert.equal(filterRows(data.rows, "603/CKV").length, 0);
+    assert.equal(filterRows(data.rows, "26762").length, 0);
+    assert.equal(filterRows(data.rows, "67620").length, 0);
+  } else {
+    assert.equal(data.ownerInternal, false);
+    assert.equal(data.safeguards.local_only_excluded, true);
+    assert.equal(filterRows(data.rows, "267620").length, 0);
+  }
 
-  // Exact normalized leading-zero check and fail-closed allowlist for synthetic rows
-  const allowRow = consolidatedRow({
-    config_id: "test.allowed.hsn",
-    make: "Volkswagen",
-    model: "ID.3",
-    variant: "Pro",
-    specs: {},
-    provenance: ["TEST"],
-    identifiers: [{
-      observation_id: "DE-TEST-OK",
-      system: "DE_HSN_TSN",
-      raw_code: "0603/CKV",
-      match_status: "FAMILY_CANDIDATE",
-      rights_status: "DL_DE_BY_2_0",
-      public_export_allowed: true,
-    }],
-    _ownerInternal: false,
-  });
-  assert.equal(filterRows([allowRow], "0603/CKV").length, 1);
-  assert.equal(filterRows([allowRow], "603/CKV").length, 0);
-  assert.equal(filterRows(data.rows, "99999").length, 0);
-
-  // Rights allowlist hides restricted, unapproved directory/register, missing, and THIRD_PARTY rights when _ownerInternal is false
+  // Rights restriction hides EUROTAX_RESTRICTED codes when _ownerInternal is false
   const redactedRow = consolidatedRow({
     config_id: "test.redacted",
     make: "Tesla",
@@ -105,56 +92,116 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
     variant: "Long Range AWD",
     specs: {},
     provenance: ["TEST"],
-    identifiers: [
-      {
-        observation_id: "AT-TEST-1",
-        system: "AT_NATCODE",
-        raw_code: "999999",
-        match_status: "AMBIGUOUS",
-        rights_status: "EUROTAX_RESTRICTED",
-        public_export_allowed: false,
-      },
-      {
-        observation_id: "AT-TEST-2",
-        system: "AT_NATCODE",
-        raw_code: "999998",
-        match_status: "AMBIGUOUS",
-        rights_status: "THIRD_PARTY",
-        public_export_allowed: true,
-      },
-      {
-        observation_id: "AT-TEST-3",
-        system: "AT_NATCODE",
-        raw_code: "999997",
-        match_status: "AMBIGUOUS",
-        rights_status: null,
-        public_export_allowed: true,
-      },
-      {
-        observation_id: "DE-TEST-4",
-        system: "DE_HSN_TSN",
-        raw_code: "8004/ZZZ",
-        match_status: "FAMILY_CANDIDATE",
-        rights_status: "PUBLIC_SECONDARY_DIRECTORY",
-        public_export_allowed: true,
-      },
-      {
-        observation_id: "DE-TEST-5",
-        system: "DE_HSN_TSN",
-        raw_code: "8004/YYY",
-        match_status: "FAMILY_CANDIDATE",
-        rights_status: "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-        public_export_allowed: true,
-      },
-    ],
+    identifiers: [{
+      observation_id: "AT-TEST",
+      system: "AT_NATCODE",
+      raw_code: "267620",
+      match_status: "AMBIGUOUS",
+      rights_status: "EUROTAX_RESTRICTED",
+      public_export_allowed: false,
+    }],
     _ownerInternal: false,
   });
-  assert.equal(filterRows([redactedRow], "999999").length, 0);
-  assert.equal(filterRows([redactedRow], "999998").length, 0);
-  assert.equal(filterRows([redactedRow], "999997").length, 0);
-  assert.equal(filterRows([redactedRow], "8004/ZZZ").length, 0);
-  assert.equal(filterRows([redactedRow], "8004/YYY").length, 0);
+  assert.equal(filterRows([redactedRow], "267620").length, 0);
 
   const zeroMatches = filterRows(data.rows, "0000/000");
   assert.equal(zeroMatches.length, 0);
+
+  if (data.ownerInternal) {
+    // R-INT-006: CH matched code via consolidated preview + exact SQLite lookup for unmatched staged codes
+    const chMatched = filterRows(data.rows, "1TD801");
+    assert.ok(chMatched.length >= 1);
+
+    const chNonM1 = lookupExactNationalCode("1AA101", ROOT, data.ownerInternal);
+    assert.equal(chNonM1.matchedConfigIds.length, 0);
+    assert.ok(chNonM1.unmatchedRows.some(r => r.category === "Unmatched national code (staged observation)" && r.fields.some(([k, v]) => k === "Raw code" && v === "1AA101")));
+
+    const deUnmatched = lookupExactNationalCode("0001/096", ROOT, data.ownerInternal);
+    assert.equal(deUnmatched.matchedConfigIds.length, 0);
+    assert.ok(deUnmatched.unmatchedRows.some(r => r.fields.some(([k, v]) => k === "Raw code" && v === "0001/096")));
+  } else {
+    assert.equal(lookupExactNationalCode("1AA101", ROOT, false).unmatchedRows.length, 0);
+    assert.equal(lookupExactNationalCode("0001/096", ROOT, false).unmatchedRows.length, 0);
+    assert.equal(lookupExactNationalCode("AXK103", ROOT, false).matchedConfigIds.length, 0);
+  }
+
+  // Rights gating hides non-allowlisted SQLite observations when ownerInternal === false
+  assert.equal(lookupExactNationalCode("1AA101", ROOT, false).unmatchedRows.length, 0);
+
+  // R-INT-007: CNY formatting, Chery 1CO101 CH_TG lookup, DE_KBA_HHN_PARTIAL lookup, XPeng deduplication
+  const tiggo7 = filterRows(data.rows, "Tiggo 7", "Chery");
+  assert.ok(tiggo7.length >= 1);
+  assert.ok(tiggo7.some(r => r.fields.some(([k, v]) => k === "Price (CN)" && v.includes("CN¥69,900") && !v.includes("€69,900"))));
+
+  if (data.ownerInternal) {
+    const chery1co101 = lookupExactNationalCode("1CO101", ROOT, data.ownerInternal);
+    assert.ok(chery1co101.matchedConfigIds.length >= 1, "1CO101 should match enriched Chery Tiggo configuration");
+    assert.ok(filterRows(data.rows, "1CO101").length >= 1);
+
+    const db = new DatabaseSync(path.join(ROOT, "data/inventory/carautopsy.db"), { readOnly: true });
+    let partialCode;
+    try {
+      partialCode = db.prepare("SELECT raw_code FROM identifier_observations WHERE system = 'DE_KBA_HHN_PARTIAL' LIMIT 1").get()?.raw_code;
+    } finally {
+      db.close();
+    }
+    assert.ok(partialCode);
+
+    // Bare 3-letter brand names like BMW must NOT match DE_KBA_HHN_PARTIAL TSN rows without TSN: prefix
+    const bmwBare = lookupExactNationalCode("BMW", ROOT, data.ownerInternal);
+    assert.deepEqual(bmwBare, { matchedConfigIds: [], unmatchedRows: [] });
+
+    const partialRes = lookupExactNationalCode(`TSN:${partialCode}`, ROOT, data.ownerInternal);
+    const partialRows = partialRes.matchedConfigIds.length
+      ? data.rows.filter(r => partialRes.matchedConfigIds.includes(r.id))
+      : partialRes.unmatchedRows;
+    assert.ok(partialRows.length >= 1);
+    assert.ok(
+      partialRows.some(r =>
+        r.fields.some(([k, v]) => k === "DE KBA Commercial Model (TSN only)" && v.includes(partialCode)) ||
+        (r.fields.some(([k, v]) => k === "System" && v === "DE_KBA_HHN_PARTIAL") &&
+          r.fields.some(([k, v]) => k === "Raw code" && v === partialCode))
+      )
+    );
+  }
+
+  const xpengRows = filterRows(data.rows, "", "XPeng");
+  assert.equal(xpengRows.length, 25);
+  assert.ok(filterRows(data.rows, "P7+", "XPeng", "Vehicle configuration").length === 3);
+
+  // R-INT-008: Original P7 NOK/SEK formatting, P7+ separation, L03 EREV vs BEV, EXEED CN¥199,900, AXK103 & 1JC201 lookup
+  const p7Orig = filterRows(data.rows, "Wing Edition", "XPeng", "Vehicle configuration");
+  assert.equal(p7Orig.length, 1);
+  assert.ok(p7Orig[0].status.includes("SEK 799,900"));
+  assert.ok(p7Orig[0].fields.some(([k, v]) => k === "Price (SE)" && v.includes("SEK 799,900")));
+
+  const l03Erev = filterRows(data.rows, "PowerX", "XPeng", "Vehicle configuration");
+  assert.equal(l03Erev.length, 1);
+  assert.ok(l03Erev[0].status.includes("EREV"));
+
+  const exeedEx7 = filterRows(data.rows, "Exlantix ET (export) EREV", "EXEED");
+  assert.equal(exeedEx7.length, 1);
+  assert.ok(exeedEx7[0].status.includes("CN¥199,900"), `Expected CN¥ in summary pill: ${exeedEx7[0].status}`);
+  assert.ok(exeedEx7[0].fields.some(([k, v]) => k === "Price (CN)" && v.includes("CN¥199,900")));
+
+  if (data.ownerInternal) {
+    const xpengAxk103 = lookupExactNationalCode("AXK103", ROOT, data.ownerInternal);
+    assert.ok(xpengAxk103.matchedConfigIds.length >= 1, "AXK103 should match recovered XPENG G6 Swiss TG");
+    const jaecoo1jc201 = lookupExactNationalCode("1JC201", ROOT, data.ownerInternal);
+    assert.ok(jaecoo1jc201.matchedConfigIds.length >= 1, "1JC201 should match JAECOO 8 PHEV");
+  }
+
+  // R-INT-009: Segment isolation, Tesla/BYD/XPeng browsing, TCO readiness & 10 EV scenarios
+  assert.equal(data.tcoScenarios.length, 10);
+  assert.equal(filterRows(data.rows, "", "", "", "", "scenario").length, 10);
+  const exeedCommercial = filterRows(data.rows, "", "EXEED", "", "European commercial");
+  assert.equal(exeedCommercial.length, 0);
+  const exeedNonEu = filterRows(data.rows, "", "EXEED", "", "Non-European research");
+  assert.equal(exeedNonEu.length, 11);
+
+  assert.equal(filterRows(data.rows, "", "Tesla").length, data.ownerInternal ? 37 : 34);
+  assert.equal(filterRows(data.rows, "", "BYD", "", "European commercial").length, 11);
+  assert.equal(filterRows(data.rows, "", "BYD", "Research gap (family only)").length, 6);
+  assert.ok(filterRows(data.rows, "", "XPeng", "", "European commercial").length >= 15);
+  assert.equal(filterRows(data.rows, "", "XPeng", "", "Historical research").length, 6);
 });

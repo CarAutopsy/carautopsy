@@ -1,0 +1,694 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07",
+  "total_missing_families": 40,
+  "non_overlapping_verified": true,
+  "counts_by_assignee": {
+    "Cline": 12,
+    "DeepSeek": 10,
+    "Gemini": 9,
+    "OpenCode": 9
+  },
+  "assignments": [
+    {
+      "canonical_family": "Hyundai i20",
+      "make": "Hyundai",
+      "target_rank": 18,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P0",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "BYD Dolphin",
+      "make": "BYD",
+      "target_rank": null,
+      "ledger_status": "unattempted",
+      "source_count": 3,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P1",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "BYD Dolphin G DM-i",
+      "make": "BYD",
+      "target_rank": null,
+      "ledger_status": "unattempted",
+      "source_count": 1,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P1",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "BYD Seal",
+      "make": "BYD",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P1",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "BYD Sealion 7",
+      "make": "BYD",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P1",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Ford Explorer EV",
+      "make": "Ford",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 2,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P1",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Hyundai i10",
+      "make": "Hyundai",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P1",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Kia EV6",
+      "make": "Kia",
+      "target_rank": null,
+      "ledger_status": "unattempted",
+      "source_count": 2,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P1",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Kia Niro",
+      "make": "Kia",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 2,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P1",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Peugeot 308 / 308 SW / e-308",
+      "make": "Peugeot",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 2,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P1",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "VW ID. Polo",
+      "make": "Volkswagen",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P1",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "VW ID.Buzz",
+      "make": "Volkswagen",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Cline",
+      "track": "CL-EU-PRIMARY",
+      "priority": "P1",
+      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Audi A4",
+      "make": "Audi",
+      "target_rank": null,
+      "ledger_status": "unattempted",
+      "source_count": 1,
+      "assignee": "DeepSeek",
+      "track": "DS-EU-LEGACY",
+      "priority": "P2",
+      "action": "Extract European WLTP/CO2/displacement/price observations from official AT/DE sources",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Ford Focus",
+      "make": "Ford",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "DeepSeek",
+      "track": "DS-EU-LEGACY",
+      "priority": "P2",
+      "action": "Extract European WLTP/CO2/displacement/price observations from official AT/DE sources",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Honda CR-V",
+      "make": "Honda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "DeepSeek",
+      "track": "DS-EU-LEGACY",
+      "priority": "P2",
+      "action": "Extract European WLTP/CO2/displacement/price observations from official AT/DE sources",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Honda Civic",
+      "make": "Honda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "DeepSeek",
+      "track": "DS-EU-LEGACY",
+      "priority": "P2",
+      "action": "Extract European WLTP/CO2/displacement/price observations from official AT/DE sources",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Honda HR-V",
+      "make": "Honda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "DeepSeek",
+      "track": "DS-EU-LEGACY",
+      "priority": "P2",
+      "action": "Extract European WLTP/CO2/displacement/price observations from official AT/DE sources",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Honda Jazz",
+      "make": "Honda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 2,
+      "assignee": "DeepSeek",
+      "track": "DS-EU-LEGACY",
+      "priority": "P2",
+      "action": "Extract European WLTP/CO2/displacement/price observations from official AT/DE sources",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Mazda 3",
+      "make": "Mazda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "DeepSeek",
+      "track": "DS-EU-LEGACY",
+      "priority": "P2",
+      "action": "Extract European WLTP/CO2/displacement/price observations from official AT/DE sources",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Mazda CX-5",
+      "make": "Mazda",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "DeepSeek",
+      "track": "DS-EU-LEGACY",
+      "priority": "P2",
+      "action": "Extract European WLTP/CO2/displacement/price observations from official AT/DE sources",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Mitsubishi ASX",
+      "make": "Mitsubishi",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "DeepSeek",
+      "track": "DS-EU-LEGACY",
+      "priority": "P2",
+      "action": "Extract European WLTP/CO2/displacement/price observations from official AT/DE sources",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Toyota C-HR",
+      "make": "Toyota",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 3,
+      "assignee": "DeepSeek",
+      "track": "DS-EU-LEGACY",
+      "priority": "P2",
+      "action": "Extract European WLTP/CO2/displacement/price observations from official AT/DE sources",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Dongfeng Mage",
+      "make": "Dongfeng",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Gemini",
+      "track": "GM-ASIA-EU",
+      "priority": "P2",
+      "action": "Verify AT/EU importer status, official retail price, and homologation specs without fabrication",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Forthing 4er",
+      "make": "Forthing",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Gemini",
+      "track": "GM-ASIA-EU",
+      "priority": "P2",
+      "action": "Verify AT/EU importer status, official retail price, and homologation specs without fabrication",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Forthing 5er",
+      "make": "Forthing",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Gemini",
+      "track": "GM-ASIA-EU",
+      "priority": "P2",
+      "action": "Verify AT/EU importer status, official retail price, and homologation specs without fabrication",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Forthing 7er",
+      "make": "Forthing",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Gemini",
+      "track": "GM-ASIA-EU",
+      "priority": "P2",
+      "action": "Verify AT/EU importer status, official retail price, and homologation specs without fabrication",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Forthing 9er",
+      "make": "Forthing",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Gemini",
+      "track": "GM-ASIA-EU",
+      "priority": "P2",
+      "action": "Verify AT/EU importer status, official retail price, and homologation specs without fabrication",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "KGM Actyon",
+      "make": "KGM",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Gemini",
+      "track": "GM-ASIA-EU",
+      "priority": "P2",
+      "action": "Verify AT/EU importer status, official retail price, and homologation specs without fabrication",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "MG3 Hybrid+",
+      "make": "MG3",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "Gemini",
+      "track": "GM-ASIA-EU",
+      "priority": "P2",
+      "action": "Verify AT/EU importer status, official retail price, and homologation specs without fabrication",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Nissan Leaf",
+      "make": "Nissan",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 2,
+      "assignee": "Gemini",
+      "track": "GM-ASIA-EU",
+      "priority": "P2",
+      "action": "Verify AT/EU importer status, official retail price, and homologation specs without fabrication",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Nissan X-Trail",
+      "make": "Nissan",
+      "target_rank": null,
+      "ledger_status": "unattempted",
+      "source_count": 2,
+      "assignee": "Gemini",
+      "track": "GM-ASIA-EU",
+      "priority": "P2",
+      "action": "Verify AT/EU importer status, official retail price, and homologation specs without fabrication",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "BYD Seal U / Seal U DM-i",
+      "make": "BYD",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 4,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Normalize family alias -> byd.seal-u-dm-i (+ boost-comfort-design-awd) and verify exact trim/code mapping",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "BYD Shark",
+      "make": "BYD",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Normalize family alias -> byd.shark-dmo and verify exact trim/code mapping",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Ford Puma",
+      "make": "Ford",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Normalize family alias -> ford.puma-gen-e-bx726 and verify exact trim/code mapping",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "Ford Tourneo Courier / E-Tourneo Courier",
+      "make": "Ford",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 1,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Normalize family alias -> ford.e-tourneo-courier-v769-m1-passenger and verify exact trim/code mapping",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "MG HS",
+      "make": "MG",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 3,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Normalize family alias -> mg.hs-phev-comfort-luxury and verify exact trim/code mapping",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "MG ZS",
+      "make": "MG",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 2,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Normalize family alias -> mg.zs-hybrid-select-comfort-luxury and verify exact trim/code mapping",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "MG4 EV",
+      "make": "MG4",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 2,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Normalize family alias -> mg.mg4-ev-urban and verify exact trim/code mapping",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "MGS5 EV",
+      "make": "MGS5",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 2,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Normalize family alias -> mg.mgs5-ev and verify exact trim/code mapping",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    },
+    {
+      "canonical_family": "OMODA 5",
+      "make": "OMODA",
+      "target_rank": null,
+      "ledger_status": "researched",
+      "source_count": 3,
+      "assignee": "OpenCode",
+      "track": "OC-ALIAS-RECON",
+      "priority": "P1",
+      "action": "Normalize family alias -> omoda.5-hybrid-shs (+ comfort-premium) and verify exact trim/code mapping",
+      "missing_mandatory_fields": [
+        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
+        "dated AT official list price with NoVA basis",
+        "maintenance / insurance / depreciation statutory inputs",
+        "verified real-world consumption (exact-configuration)"
+      ]
+    }
+  ]
+}

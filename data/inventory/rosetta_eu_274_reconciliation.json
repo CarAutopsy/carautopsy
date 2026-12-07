@@ -1,0 +1,15 @@
+{
+  "pr_314_standalone_eu_input_rows": 0,
+  "intra_314_identical_tvv_registration_duplicates": 0,
+  "distinct_sub_tvv_restored": 0,
+  "unique_pr_314_sub_tvv_rows": 0,
+  "exact_overlap_with_identity_map_v1": 0,
+  "net_new_314_unique_5tuple_observations": 0,
+  "accounting_check_sum": 0,
+  "identity_map_v1_eu_rows": 0,
+  "nexus_294_296_eu_rows": 0,
+  "nexus_298_eu_rows": 15,
+  "nexus_299_eu_rows": 10,
+  "previous_r_int_006_staged_eu_total": 0,
+  "previous_r_int_007_5tuple_collapsed_total": 165
+}

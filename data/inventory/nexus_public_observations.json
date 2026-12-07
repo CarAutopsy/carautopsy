@@ -9,8 +9,8 @@
     223,
     224
   ],
-  "eligible_issues_count": 175,
-  "digest_verified_issues": 175,
+  "eligible_issues_count": 170,
+  "digest_verified_issues": 170,
   "digest_mismatch_issues": [],
   "issues_contributing_observations": 50,
   "contributing_issues": [
@@ -235,12 +235,7 @@
     281,
     284,
     285,
-    287,
-    289,
-    290,
-    291,
-    292,
-    293
+    287
   ],
   "curated_baseline_count": 29,
   "total_extracted_observations": 595,
@@ -414,12 +409,7 @@
     "281": 27,
     "284": 19,
     "285": 61,
-    "287": 39,
-    "289": 0,
-    "290": 0,
-    "291": 0,
-    "292": 0,
-    "293": 0
+    "287": 39
   },
   "observations": [
     {

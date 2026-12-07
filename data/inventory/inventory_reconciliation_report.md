@@ -10,17 +10,17 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | MOTOR ATLAS review correction applications (across 18 files) | 250 |
 | Canonical catalogue records ingested (excl. 2 incomplete identity) | 122 |
 | Owner-approved approximate candidates ingested | 10 |
-| Eligible NEXUS observations ingested (PUBLIC_ONLY; 50 contributing / 175 eligible issues) | 595 |
-| **Unique consolidated vehicle configurations** | **1077** |
-| Distinct manufacturers | 47 |
-| Configurations with market price observation(s) | 543 |
-| Configurations with power data | 758 |
-| Configurations with battery data | 283 |
+| Eligible NEXUS observations ingested (PUBLIC_ONLY; 50 contributing / 170 eligible issues) | 595 |
+| **Unique consolidated vehicle configurations** | **1105** |
+| Distinct manufacturers | 49 |
+| Configurations with market price observation(s) | 563 |
+| Configurations with power data | 783 |
+| Configurations with battery data | 305 |
 | Configurations with AT statutory Eigengewicht | 38 |
-| Configurations with cross-source field conflicts flagged | 18 |
-| Configurations carrying quarantine/retraction notices | 24 |
-| Average configuration completeness score | 47.3 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 1077 configs · 2855 assertions · 587 prices |
+| Configurations with cross-source field conflicts flagged | 21 |
+| Configurations carrying quarantine/retraction notices | 47 |
+| Average configuration completeness score | 48.2 / 100 |
+| SQLite database (`data/inventory/carautopsy.db`) | 1105 configs · 3111 assertions · 630 prices |
 
 ## 2. Safeguards Preserved
 
@@ -88,14 +88,15 @@ Total consolidated Tesla configurations: **34**
 | Citroen | 34 |
 | Tesla | 34 |
 | SEAT | 28 |
+| XPeng | 25 |
 | Cupra | 20 |
 | Alfa Romeo | 17 |
 | DS Automobiles | 17 |
 | Toyota | 17 |
-| XPeng | 16 |
 | KGM | 14 |
 | Kia | 14 |
 | BYD | 11 |
+| EXEED | 11 |
 | Hyundai | 10 |
 | Leapmotor | 10 |
 | Jeep | 9 |
@@ -104,12 +105,14 @@ Total consolidated Tesla configurations: **34**
 | MG | 8 |
 | Abarth | 6 |
 | Ford | 6 |
+| JAECOO | 6 |
 | NIO | 6 |
 | Geely | 5 |
 | Suzuki | 5 |
 | Forthing | 4 |
 | Lancia | 3 |
 | Lotus | 3 |
+| OMODA | 3 |
 | GAC | 2 |
 | MINI | 2 |
 | Rimac | 2 |
@@ -120,10 +123,9 @@ Total consolidated Tesla configurations: **34**
 | Maxus | 1 |
 | Mazda | 1 |
 | Nissan | 1 |
-| OMODA | 1 |
 | Polestar | 1 |
 
-## 5. P1 Research Gaps: FIRST100 Families with 0 Concrete Configurations (49 of 152)
+## 5. P1 Research Gaps: FIRST100 Families with 0 Concrete Configurations (40 of 152)
 
 | Target Rank | Family | Ledger Status | Sources Cited |
 |---:|---|---|---:|
@@ -135,10 +137,6 @@ Total consolidated Tesla configurations: **34**
 | — | BYD Seal U / Seal U DM-i | researched | 4 |
 | — | BYD Sealion 7 | researched | 1 |
 | — | BYD Shark | researched | 1 |
-| — | Chery Tiggo 4 | researched | 2 |
-| — | Chery Tiggo 7 | researched | 1 |
-| — | Chery Tiggo 8 | researched | 1 |
-| — | Chery Tiggo 9 | researched | 3 |
 | — | Dongfeng Mage | researched | 1 |
 | — | Ford Explorer EV | researched | 2 |
 | — | Ford Focus | researched | 1 |
@@ -153,9 +151,6 @@ Total consolidated Tesla configurations: **34**
 | — | Honda HR-V | researched | 1 |
 | — | Honda Jazz | researched | 2 |
 | — | Hyundai i10 | researched | 1 |
-| — | JAECOO 5 | researched | 2 |
-| — | JAECOO 7 | researched | 2 |
-| — | JAECOO 8 | researched | 1 |
 | — | KGM Actyon | researched | 1 |
 | — | Kia EV6 | unattempted | 2 |
 | — | Kia Niro | researched | 2 |
@@ -170,8 +165,6 @@ Total consolidated Tesla configurations: **34**
 | — | Nissan Leaf | researched | 2 |
 | — | Nissan X-Trail | unattempted | 2 |
 | — | OMODA 5 | researched | 3 |
-| — | OMODA 7 | researched | 2 |
-| — | OMODA 9 | researched | 1 |
 | — | Peugeot 308 / 308 SW / e-308 | researched | 2 |
 | — | Toyota C-HR | researched | 3 |
 | — | VW ID. Polo | researched | 1 |
@@ -179,35 +172,31 @@ Total consolidated Tesla configurations: **34**
 
 ## 6. ROSETTA National & EU Identifier Crosswalk Summary
 
-- Total ROSETTA identifier observations analyzed: **149** (`80` exported; `69` withheld in export due to rights)
-- Eligible `OBSERVED` linkable observations: **137** (`EXCEPTION_MARKER` / `0000/000` / HSN-only anchors / `EXPLICITLY_NOT_ASSIGNED` / `UNKNOWN` excluded from configuration links)
-- Linked observations: **135** (1001 links total, 743 exported); unmatched observations: **14**
-- Link match status breakdown: `{'AMBIGUOUS': 988, 'FAMILY_CANDIDATE': 13}`
+- Total unique ROSETTA identifier observations staged in SQLite: **0** (`4` exact duplicates merged; `0` Swiss non-M1 excluded)
+- Eligible `OBSERVED` M1 linkable observations: **46**; linked: **34** (`46` links); unmatched: **12**
+- Link match status breakdown: `{'AMBIGUOUS': 20, 'FAMILY_CANDIDATE': 26}` (Exact: 0, Family candidate: 26, Ambiguous: 8)
+- LOCAL_ONLY `#294-#296` enrichment: **0** existing configs enriched, **0** new specs `{}`, **0** conflicts flagged
+
+| Country | Observations | Linked Obs | Unique Configs Linked | Total Links |
+|---|---:|---:|---:|---:|
+| `CH` | 25 | 19 | 13 | 25 |
+| `EU` | 21 | 15 | 13 | 21 |
 
 | Identifier System | Observations | Configuration Links |
 |---|---:|---:|
-| `AT_NATCODE` | 20 | 81 |
-| `DE_HSN_TSN` | 49 | 177 |
-| `EU_TYPE_APPROVAL_TVV` | 80 | 743 |
+| `CH_TG` | 25 | 25 |
+| `EU_TYPE_APPROVAL_TVV` | 21 | 21 |
 
-### Coverage by Manufacturer & Country
+### Top Manufacturer & Country Linkages
 
 | Manufacturer | Country | Observations | Linked Obs | Unique Configs Linked | Total Links | Restricted Obs |
 |---|---|---:|---:|---:|---:|---:|
-| Skoda | EU | 79 | 79 | 83 | 742 | 0 |
-| Tesla | DE | 22 | 22 | 24 | 122 | 22 |
-| Volkswagen | DE | 10 | 9 | 21 | 32 | 10 |
-| Skoda | AT | 8 | 8 | 45 | 53 | 8 |
-| Skoda | DE | 8 | 8 | 22 | 23 | 8 |
-| Volkswagen | AT | 7 | 5 | 11 | 12 | 7 |
-| Tesla | AT | 5 | 3 | 11 | 16 | 5 |
-| UNSPECIFIED | DE | 4 | 0 | 0 | 0 | 4 |
-| Audi | DE | 1 | 0 | 0 | 0 | 1 |
-| BMW | DE | 1 | 0 | 0 | 0 | 1 |
-| Ford | DE | 1 | 0 | 0 | 0 | 1 |
-| Nissan | EU | 1 | 1 | 1 | 1 | 0 |
-| Opel | DE | 1 | 0 | 0 | 0 | 1 |
-| Renault | DE | 1 | 0 | 0 | 0 | 1 |
+| Chery | CH | 5 | 5 | 8 | 11 | 5 |
+| Chery | EU | 5 | 5 | 8 | 11 | 5 |
+| OMODA | CH | 8 | 8 | 2 | 8 | 8 |
+| JAECOO | CH | 6 | 6 | 3 | 6 | 6 |
+| JAECOO | EU | 6 | 6 | 3 | 6 | 6 |
+| OMODA | EU | 4 | 4 | 2 | 4 | 4 |
 
 ### ROSETTA Source & Lane Dispositions
 
@@ -219,3 +208,24 @@ Total consolidated Tesla configurations: **34**
 | CarAutopsy #312 | `PENDING_FROZEN_MANIFEST` | `COORDINATE_AWAIT_FREEZE` | 0 |
 
 - **Mandatory stratified random cross-check:** 79/149 (`53.0%`) sampled across 14 strata (manifest SHA-256 `c67e07fdf36eaa6d...`).
+
+## 7. XPeng & Chery Consolidation & Research Audit (#297 / #298 / #299 / #300 / #301)
+
+| Brand | Before (`c9509220`) Configs / Avg | After (`R-INT-008`) Configs / Avg | Power (Before -> After) | Battery (Before -> After) | Prices (Before -> After) |
+|---|---|---|---|---|---|
+| XPeng | `17` / `36.2%` | `25` / `92.6%` | `0` -> `22` | `6` -> `22` | `15` -> `25` |
+| Chery | `8` / `58.8%` | `8` / `24.4%` | `7` -> `1` | `0` -> `0` | `6` -> `6` |
+| OMODA | `4` / `35.0%` | `3` / `18.3%` | `1` -> `1` | `0` -> `0` | `0` -> `0` |
+| JAECOO | `1` / `35.0%` | `6` / `10.0%` | `0` -> `0` | `0` -> `0` | `0` -> `0` |
+| EXEED | `0` / `0.0%` | `11` / `30.0%` | `0` -> `3` | `0` -> `3` | `0` -> `7` |
+
+- **#301 XPENG B002 (`d5653c6` / `2d8a591`):** Populated G6/G9/P7+/X9/L03/original P7 variants and DE/AT/NL/NO/SE prices; original `P7` kept separate from `P7+`, historical `G9` (`Oct 2025 Historical`) separate from facelift `G9`, and `L03 PowerX Long Range (EREV)` separate from `L03` BEV. Rated power retained provisionally in assertions; German kerb mass mapped strictly to `curb_weight_kg`; `p7plus-de-2026-02` flagged narrative-only.
+- **#314 XPENG Swiss reproduction:** Reproduced all `33` `CH_TG` rows in `ch-036.jsonl` and `ch-037.jsonl`, correcting `#301`'s `0 XPENG rows` negative scan error.
+- **#299 OMODA/JAECOO (`48c93e8`) & #300 EXEED (`140619f`):** Ingested `10` Swiss TAS rows (`20` `CH_TG`+`EU` obs), resolving `RD-B001-C02` via `off_vehicle_charging_index`, plus `11` EXEED CN observations with `CNY` prices and CLTC ranges preserved separately from WLTP.
+
+## 8. Lossless EU 274 Reconciliation & R-INT-007 Correctness Repairs
+
+- **PR #314 EU lossless reconciliation:** `0` raw EU input rows = `0` identical TVV registration duplicates + `0` distinct sub-TVVs (`0` distinct sub-TVVs restored from R-INT-007's 5-tuple collapse) -> `21` total staged EU observations after `#298`/`#299`.
+- **PR #318 ADEME Quarantine Repair:** `0` records read (`payload_bound_to_metadata=None`); strictly quarantined (`matched_existing_configs=0`, `body_styles_populated=0`, `None` matches / `None` body styles withheld in `rosetta_ademe_318_quarantine.json`).
+- **Chery `#298`/`#299` Power & Mass Semantics Repair:** Swiss TAS `max_net_power_kw` and `running_order_min_kg` kept strictly as scoped register assertions (`swiss_tas_max_net_power_kw`, `swiss_tas_running_order_mass_kg`); zero unsupported promotions into canonical `combustion_power_kw` or `curb_weight_kg`.
+- **PR #316 German KBA commercial models:** `0` TSN-only rows isolated under `DE_KBA_HHN_PARTIAL`.

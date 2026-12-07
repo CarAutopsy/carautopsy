@@ -1,10 +1,16 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { projectLedger } from "./src/lib/ledger-browse.mjs";
 
 export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = async (relative, root = ROOT) => JSON.parse(await readFile(path.join(root, relative), "utf8"));
+const readOptional = async (relative, root = ROOT) => {
+  const full = path.join(root, relative);
+  return existsSync(full) ? JSON.parse(await readFile(full, "utf8")) : null;
+};
 const clean = value => typeof value === "string" && value.trim() ? value.trim() : null;
 const number = value => typeof value === "number" && Number.isFinite(value) ? value : null;
 const positive = value => number(value) !== null && value > 0 ? value : null;
@@ -13,8 +19,20 @@ const combine = (...parts) => parts.filter(Boolean).join(" ");
 const safeMake = make => {
   const name = clean(make);
   if (!name) return "Unidentified";
-  const aliases = { vw: "Volkswagen", volkswagen: "Volkswagen", skoda: "Skoda", "škoda": "Skoda", xpeng: "XPeng", cupra: "Cupra", citroen: "Citroen", "citroën": "Citroen", "mercedes-benz": "Mercedes-Benz", "mercedes": "Mercedes-Benz", smart: "smart" };
+  const aliases = {
+    vw: "Volkswagen", volkswagen: "Volkswagen", skoda: "Skoda", "škoda": "Skoda",
+    xpeng: "XPeng", cupra: "Cupra", citroen: "Citroen", "citroën": "Citroen",
+    "mercedes-benz": "Mercedes-Benz", mercedes: "Mercedes-Benz", smart: "smart",
+    omoda: "OMODA", jaecoo: "JAECOO", exeed: "EXEED",
+  };
   return aliases[name.toLowerCase()] ?? name;
+};
+const formatMoney = (value, currency) => {
+  const num = Number(value).toLocaleString("en-US");
+  const cur = clean(currency)?.toUpperCase();
+  if (!cur || cur === "EUR") return `€${num}`;
+  if (cur === "CNY" || cur === "RMB") return `CN¥${num}`;
+  return `${cur} ${num}`;
 };
 const field = (label, value, unit = "") => {
   const v = typeof value === "number" ? positive(value) : clean(value);
@@ -104,6 +122,25 @@ export function candidateRow(record, filename) {
   };
 }
 
+const classifySegmentFallback = cfg => {
+  const mkSlug = clean(cfg.make_slug)?.toLowerCase() ?? "";
+  const mos = cfg.market_observations ?? [];
+  const mkts = new Set(mos.map(m => clean(m?.market)?.toUpperCase()).filter(Boolean));
+  const euMkts = new Set(["AT", "DE", "EU", "NL", "FR", "IT", "ES", "NO", "SE", "CH"]);
+  const hasEu = [...mkts].some(m => euMkts.has(m));
+  if (mkSlug === "exeed" || (mkts.has("CN") && !hasEu && !(cfg.identifiers?.length))) {
+    return "Non-European research";
+  }
+  const genLow = clean(cfg.generation)?.toLowerCase() ?? "";
+  if (["pre-highland", "pre-juniper", "original", "facelift-2016", "historical", "2023-2024", "2025 historical"].some(k => genLow.includes(k))) {
+    return "Historical research";
+  }
+  if (typeof cfg.model_year === "number" && cfg.model_year <= 2024 && !genLow.includes("highland")) {
+    return "Historical research";
+  }
+  return "European commercial";
+};
+
 export function consolidatedRow(cfg) {
   const s = cfg.specs ?? {};
   const gen = clean(cfg.generation);
@@ -120,7 +157,7 @@ export function consolidatedRow(cfg) {
     batVal ? `${batVal} kWh` : null,
     pwrVal ? `${pwrVal} kW` : null,
     positive(s.wltp_range_km) ? `${positive(s.wltp_range_km)} km WLTP` : null,
-    firstPrice ? `${firstPrice.market ?? "EU"} €${Number(firstPrice.price_value).toLocaleString("en-US")}` : null,
+    firstPrice ? `${firstPrice.market ?? "EU"} ${formatMoney(firstPrice.price_value, firstPrice.currency)}` : null,
     `${cfg.completeness_score ?? 0}% field coverage`,
   ].filter(Boolean);
   if (cfg.identity_status === "UNRESOLVED_OBSERVATION") summaryBits.push("unresolved identity");
@@ -129,7 +166,7 @@ export function consolidatedRow(cfg) {
 
   const marketFields = (cfg.market_observations ?? []).map(m => {
     const bits = [
-      `€${Number(m.price_value).toLocaleString("en-US")}`,
+      formatMoney(m.price_value, m.currency),
       clean(m.price_basis)?.replace(/_/g, " "),
       clean(m.price_date),
     ].filter(Boolean).join(" · ");
@@ -139,6 +176,8 @@ export function consolidatedRow(cfg) {
   const IDENT_LABELS = {
     AT_NATCODE: "AT Natcode",
     DE_HSN_TSN: "DE HSN/TSN",
+    DE_KBA_HHN_PARTIAL: "DE KBA Commercial Model (TSN only)",
+    CH_TG: "CH Typengenehmigung",
     EU_TYPE_APPROVAL_TVV: "EU Type Approval",
   };
   const PUBLIC_EXPORT_RIGHTS_ALLOWLIST = new Set([
@@ -176,13 +215,38 @@ export function consolidatedRow(cfg) {
     field("Evidence flags", cfg.evidence_flags?.length ? cfg.evidence_flags.join(", ") : null)
   );
 
+  const tcoEntry = cfg._tcoEntry ?? null;
+  const tcoScenario = cfg._tcoScenario ?? null;
+  const segment = tcoEntry?.segment ?? classifySegmentFallback(cfg);
+  const tcoTier = tcoEntry?.tier ?? (segment !== "European commercial" ? "NON_EU_OR_HISTORICAL_RESEARCH" : "PARTIAL_MISSING_STATUTORY_FIELDS");
+  const tcoReady = Boolean(tcoEntry?.at_ready || tcoEntry?.de_ready);
+  const tcoFields = details(
+    field("Market segment", segment),
+    field("TCO readiness", tcoScenario ? `${tcoTier} (Scenario #${tcoScenario.market} Verified)` : tcoTier),
+    tcoEntry?.missing_at_fields?.length && segment === "European commercial" && !tcoEntry.at_ready
+      ? ["Missing AT statutory inputs", tcoEntry.missing_at_fields.join(", ")]
+      : null,
+    tcoEntry?.missing_de_fields?.length && segment === "European commercial" && !tcoEntry.de_ready
+      ? ["Missing DE statutory inputs", tcoEntry.missing_de_fields.join(", ")]
+      : null,
+    tcoScenario
+      ? [`5-Year EV TCO (${tcoScenario.market})`, `€${Number(tcoScenario.total_5y_eur).toLocaleString("en-US")} total · €${Number(tcoScenario.monthly_eur).toLocaleString("en-US")}/mo operating · Tax €${Number(tcoScenario.motor_tax_horizon_eur).toLocaleString("en-US")} · Energy €${Number(tcoScenario.energy_5y_eur).toLocaleString("en-US")} (${tcoScenario.consumption_basis}) · Pack ${tcoScenario.country_pack}`]
+      : null
+  );
+
   return {
     id: cfg.config_id,
     make: safeMake(cfg.make),
+    model: clean(cfg.model) ?? "Other",
     name,
     category: cfg.identity_status === "UNRESOLVED_OBSERVATION" ? "Unresolved observation" : "Vehicle configuration",
+    powertrain: clean(cfg.powertrain) ?? "",
+    segment,
+    tcoTier,
+    tcoReady,
+    tcoScenario,
     completeness: cfg.completeness_score ?? 0,
-    status: summaryBits.join(" · "),
+    status: [summaryBits.join(" · "), segment !== "European commercial" ? segment : null].filter(Boolean).join(" · "),
     identifierCodes,
     fields: details(
       field("Generation", cfg.generation),
@@ -205,6 +269,7 @@ export function consolidatedRow(cfg) {
       field("AT own weight (Eigengewicht)", positive(s.at_own_weight_kg), "kg"),
       field("Curb weight (EU / reported)", positive(s.curb_weight_kg), "kg"),
       field("Maximum permissible mass", positive(s.gross_vehicle_weight_kg), "kg"),
+      ...tcoFields,
       ...marketFields,
       ...identifierFields
     ),
@@ -217,8 +282,14 @@ function gapRow(gap) {
   return {
     id: `gap:${gap.canonical_family}`,
     make: safeMake(gap.make),
+    model: gap.canonical_family,
     name: gap.canonical_family,
     category: "Research gap (family only)",
+    powertrain: "",
+    segment: "Research gap (family only)",
+    tcoTier: "GAP_UNPOPULATED",
+    tcoReady: false,
+    tcoScenario: null,
     completeness: 0,
     status: `${rankLabel} · No concrete configuration yet`,
     identifierCodes: [],
@@ -236,16 +307,28 @@ export async function loadInventory(root = ROOT) {
   if (!Array.isArray(inv.configurations) || !Array.isArray(inv.family_gaps)) {
     throw Error("Invalid consolidated vehicle inventory");
   }
+  const tcoMatrix = await readOptional("data/inventory/tco_readiness_matrix.json", root);
+  const tcoScenariosDoc = await readOptional("data/inventory/ev_tco_scenarios_10.json", root);
+  const tcoEntryById = new Map((tcoMatrix?.entries ?? []).map(e => [e.config_id, e]));
+  const tcoScenarioById = new Map((tcoScenariosDoc?.scenarios ?? []).map(s => [s.config_id, s]));
+
   const ownerInternal = inv.scope === "RESEARCH_CONSOLIDATED_OWNER_INTERNAL";
-  const configs = inv.configurations.map(cfg => consolidatedRow({ ...cfg, _ownerInternal: ownerInternal }));
+  const configs = inv.configurations.map(cfg => consolidatedRow({
+    ...cfg,
+    _ownerInternal: ownerInternal,
+    _tcoEntry: tcoEntryById.get(cfg.config_id) ?? null,
+    _tcoScenario: tcoScenarioById.get(cfg.config_id) ?? null,
+  }));
   const gaps = inv.family_gaps.map(gapRow);
   const rows = [...configs, ...gaps];
   if (new Set(rows.map(row => row.id)).size !== rows.length) throw Error("Duplicate consolidated row ID");
-  rows.sort((a, b) => a.make.localeCompare(b.make) || a.category.localeCompare(b.category) || (b.completeness - a.completeness) || a.name.localeCompare(b.name));
+  rows.sort((a, b) => a.make.localeCompare(b.make) || a.category.localeCompare(b.category) || a.model.localeCompare(b.model) || (b.completeness - a.completeness) || a.name.localeCompare(b.name));
   return {
     rows,
+    ownerInternal,
     summary: inv.summary,
     safeguards: inv.safeguards,
+    tcoScenarios: tcoScenariosDoc?.scenarios ?? [],
     counts: {
       unique_configurations: inv.summary.unique_configurations,
       distinct_manufacturers: inv.summary.distinct_manufacturers,
@@ -258,20 +341,29 @@ export async function loadInventory(root = ROOT) {
       average_completeness_score: inv.summary.average_completeness_score,
       nexus_eligible_issues: inv.summary.nexus_eligible_issues,
       sqlite_table_counts: inv.summary.sqlite_table_counts,
+      segments: tcoMatrix?.counts_by_segment ?? null,
+      tco_tiers: tcoMatrix?.counts_by_tier ?? null,
+      tco_ready_count: configs.filter(r => r.tcoReady).length,
+      tco_scenario_count: (tcoScenariosDoc?.scenarios ?? []).length,
     },
   };
 }
 
-const IDENTIFIER_FIELD_SET = new Set(["AT Natcode", "DE HSN/TSN", "EU Type Approval"]);
-const IDENTIFIER_CODE_TOKEN_RE = /^(?:\d{5,6}|\d{1,4}\/[a-z0-9]{1,4}|e\d+\*[^\s]+)$/i;
+const IDENTIFIER_FIELD_SET = new Set(["AT Natcode", "DE HSN/TSN", "DE KBA Commercial Model (TSN only)", "CH Typengenehmigung", "EU Type Approval"]);
+const IDENTIFIER_CODE_TOKEN_RE = /^(?:\d{5,6}|\d{1,4}\/[a-z0-9]{1,4}|[1-9][a-z]{2}[a-z0-9]{3}|[a-z]{3}\d{3}|e\d+\*[^\s]+)$/i;
 
-export function filterRows(rows, query = "", make = "", category = "") {
+export function filterRows(rows, query = "", make = "", category = "", segment = "", tcoFilter = "", powertrain = "") {
   const tokens = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
   return rows.filter(row => {
     if ((make && row.make !== make) || (category && row.category !== category)) return false;
+    if (segment && row.segment !== segment) return false;
+    if (powertrain && row.powertrain !== powertrain) return false;
+    if (tcoFilter === "scenario" && !row.tcoScenario) return false;
+    if (tcoFilter === "ready" && !row.tcoReady) return false;
+    if (tcoFilter === "missing" && (row.tcoReady || row.segment !== "European commercial")) return false;
     if (!tokens.length) return true;
     const codes = row.identifierCodes ?? [];
-    const freeText = `${row.name} ${row.make} ${row.status} ${row.fields.filter(pair => !IDENTIFIER_FIELD_SET.has(pair[0])).map(pair => pair[1]).join(" ")}`.toLocaleLowerCase();
+    const freeText = `${row.id} ${row.name} ${row.make} ${row.model} ${row.status} ${row.fields.filter(pair => !IDENTIFIER_FIELD_SET.has(pair[0])).map(pair => pair[1]).join(" ")}`.toLocaleLowerCase();
     return tokens.every(token => {
       if (IDENTIFIER_CODE_TOKEN_RE.test(token)) {
         return codes.includes(token);
@@ -279,4 +371,74 @@ export function filterRows(rows, query = "", make = "", category = "") {
       return codes.includes(token) || freeText.includes(token);
     });
   });
+}
+
+export function lookupExactNationalCode(query, root = ROOT, ownerInternal = false) {
+  const q = clean(query);
+  const tsnMatch = /^tsn:([a-z0-9]{3})$/i.exec(q);
+  if (!q || (!IDENTIFIER_CODE_TOKEN_RE.test(q) && !tsnMatch)) {
+    return { matchedConfigIds: [], unmatchedRows: [] };
+  }
+  const dbPath = path.join(root, "data/inventory/carautopsy.db");
+  if (!existsSync(dbPath)) {
+    return { matchedConfigIds: [], unmatchedRows: [] };
+  }
+  const variants = tsnMatch
+    ? [tsnMatch[1].toUpperCase()]
+    : [...new Set([q, q.toUpperCase(), q.toLowerCase()])];
+  const systemFilter = tsnMatch ? "o.system = 'DE_KBA_HHN_PARTIAL' AND " : "";
+  const db = new DatabaseSync(dbPath, { readOnly: true });
+  try {
+    const placeholders = variants.map(() => "?").join(",");
+    const rows = db.prepare(`
+      SELECT o.observation_id, o.country, o.system, o.raw_code, o.code_parts_json,
+             o.status, o.make, o.model, o.variant, o.model_year, o.rights_status,
+             o.public_export_allowed, o.identity_match_status, o.evidence_note,
+             o.source_id, o.source_url, l.config_id, l.match_status AS link_match_status
+      FROM identifier_observations o
+      LEFT JOIN configuration_identifier_links l ON l.observation_id = o.observation_id
+      WHERE ${systemFilter}o.raw_code IN (${placeholders})
+    `).all(...variants);
+
+    const matchedConfigIds = new Set();
+    const unmatchedByObs = new Map();
+    for (const r of rows) {
+      if (!ownerInternal && r.public_export_allowed !== 1) continue;
+      if (r.config_id) {
+        matchedConfigIds.add(r.config_id);
+      } else if (!unmatchedByObs.has(r.observation_id)) {
+        unmatchedByObs.set(r.observation_id, {
+          id: `unmatched:${r.observation_id}`,
+          make: safeMake(r.make),
+          model: clean(r.model) ?? "Unmatched code",
+          name: `${r.raw_code} — ${combine(r.make, r.model, r.variant) || "Unknown model/class"}`,
+          category: "Unmatched national code (staged observation)",
+          segment: "Unmatched national code",
+          powertrain: clean(r.powertrain) ?? "",
+          completeness: 0,
+          status: `${r.system} · ${r.identity_match_status} · ${r.rights_status ?? "Rights unverified"}`,
+          identifierCodes: [String(r.raw_code).toLocaleLowerCase()],
+          fields: details(
+            field("Raw code", r.raw_code),
+            field("System", r.system),
+            field("Country", r.country),
+            field("Status", r.status),
+            field("Identity match status", r.identity_match_status),
+            field("Rights status", r.rights_status ?? "UNSPECIFIED"),
+            field("Notes", r.evidence_note)
+          ),
+          auditFields: details(
+            field("Source ID", r.source_id),
+            field("Source URL", r.source_url)
+          ),
+        });
+      }
+    }
+    return {
+      matchedConfigIds: [...matchedConfigIds],
+      unmatchedRows: [...unmatchedByObs.values()],
+    };
+  } finally {
+    db.close();
+  }
 }
