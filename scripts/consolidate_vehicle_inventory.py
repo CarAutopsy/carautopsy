@@ -13,10 +13,12 @@ Outputs:
 """
 from __future__ import annotations
 
+import argparse
 import copy
 import datetime
 import json
 import math
+import os
 import re
 import sqlite3
 import sys
@@ -35,6 +37,9 @@ FIRST100_PATH = ROOT / "data/research/first100/first100_family_ledger_20261205_v
 DIGEST_PATH = ROOT / "data/research/first100/intake_digest_209_219_20261205.json"
 RETRACTED_PATH = ROOT / "data/research/RETRACTED_EVIDENCE_MANIFEST.json"
 NEXUS_OBS_PATH = ROOT / "data/inventory/nexus_public_observations.json"
+ROSETTA_OBS_PATH = ROOT / "data/inventory/rosetta_identifier_observations.json"
+ROSETTA_DISPOSITIONS_PATH = ROOT / "data/inventory/rosetta_dispositions.json"
+ROSETTA_CROSSCHECK_SAMPLE_PATH = ROOT / "data/inventory/rosetta_crosscheck_sample.json"
 EURO_MANIFEST_PATH = ROOT / "data/autobahn/eu_top100_manifest.json"
 CANONICAL_DIR = ROOT / "catalog/variants"
 CANDIDATE_DIR = ROOT / "catalog/candidates/owner-approved-approximate-2026-11-22"
@@ -147,6 +152,10 @@ MODEL_ALIASES: dict[tuple[str, str], tuple[str, str]] = {
     ("tesla", "model-y"): ("model-y", "Model Y"),
     ("skoda", "enyaq-iv"): ("enyaq", "Enyaq"),
     ("skoda", "enyaq"): ("enyaq", "Enyaq"),
+    ("skoda", "enyaq-coup"): ("enyaq-coupe", "Enyaq Coupe"),
+    ("skoda", "enyaq-coupe"): ("enyaq-coupe", "Enyaq Coupe"),
+    ("skoda", "citigoe-iv"): ("citigo-e-iv", "Citigo-e iV"),
+    ("skoda", "citigo-e-iv"): ("citigo-e-iv", "Citigo-e iV"),
     ("skoda", "elroq"): ("elroq", "Elroq"),
     ("kia", "ev3"): ("ev3", "EV3"),
     ("hyundai", "instero"): ("inster", "Inster"),
@@ -783,6 +792,291 @@ def compute_completeness_score(cfg: dict[str, Any]) -> int:
     return score
 
 
+ROSETTA_QUALIFIER_RE = re.compile(
+    r"(?:\b(?:allrad|combi|variant|kasten|iv|iii|ii|vi|vii|viii|b8|\d+kwh|\d+\s+kasten)\b|\(variant\))",
+    re.I,
+)
+ROSETTA_STOP_TOKENS = {
+    "variant", "model", "allrad", "combi", "limousine", "avant", "kasten",
+    "kw", "ps", "kwh", "ab", "bis", "facelift", "generation", "control",
+}
+
+
+def _rosetta_tokens(text: str) -> set[str]:
+    cleaned = re.sub(r"[^a-z0-9.+]+", " ", text.lower())
+    out: set[str] = set()
+    for tok in cleaned.split():
+        if len(tok) < 2 and tok not in {"s", "x"}:
+            continue
+        if tok in ROSETTA_STOP_TOKENS or re.fullmatch(r"\d{2}", tok):
+            continue
+        out.add(tok)
+    return out
+
+
+def _normalize_rosetta_family(
+    make_name: str | None,
+    raw_model: str | None,
+    manifest_aliases: dict[tuple[str, str], str],
+    configs_by_family_key: dict[tuple[str, str], list[dict[str, Any]]],
+) -> tuple[str, str] | None:
+    if not make_name or not raw_model:
+        return None
+    mk_slug = catalog_quality.slugify(make_name)
+    mod_slug, _ = norm_model(make_name, raw_model, manifest_aliases)
+    if (mk_slug, mod_slug) in configs_by_family_key:
+        return (mk_slug, mod_slug)
+    stripped = re.sub(r"\s+", " ", ROSETTA_QUALIFIER_RE.sub("", raw_model)).strip()
+    if stripped and stripped != raw_model:
+        mod_slug2, _ = norm_model(make_name, stripped, manifest_aliases)
+        if (mk_slug, mod_slug2) in configs_by_family_key:
+            return (mk_slug, mod_slug2)
+    return None
+
+
+def _is_eligible_rosetta_link(obs: dict[str, Any]) -> bool:
+    if obs.get("status") != "OBSERVED":
+        return False
+    raw_code = clean_str(obs.get("raw_code"))
+    if not raw_code or raw_code in {"0", "0000", "0000/000"} or raw_code.startswith("0000/"):
+        return False
+    parts = obs.get("code_parts") or {}
+    if obs.get("system") == "DE_HSN_TSN" and not clean_str(parts.get("tsn")):
+        return False
+    return True
+
+
+def link_rosetta_identifiers(
+    configs_list: list[dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    *,
+    public_only_export: bool = False,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Attach eligible ROSETTA identifier observations to configurations without mutating vehicle specs/counts."""
+    for cfg in configs_list:
+        cfg["identifiers"] = []
+
+    if not ROSETTA_OBS_PATH.exists():
+        return [], {
+            "total_observations": 0,
+            "eligible_for_linking": 0,
+            "linked_observations": 0,
+            "unmatched_observations": 0,
+            "total_links": 0,
+            "restricted_observations_count": 0,
+            "public_export_withheld_rows": 0,
+            "by_system": {},
+            "by_status": {},
+            "links_by_system": {},
+            "links_by_match_status": {},
+            "coverage_by_country": {},
+            "coverage_by_manufacturer": {},
+            "coverage_by_make_and_country": [],
+        }
+
+    payload = json.loads(ROSETTA_OBS_PATH.read_text(encoding="utf-8"))
+    observations: list[dict[str, Any]] = copy.deepcopy(payload.get("identifier_observations", []))
+
+    configs_by_family_key: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for cfg in configs_list:
+        configs_by_family_key[(cfg["make_slug"], cfg["model_slug"])].append(cfg)
+
+    obs_by_system: Counter[str] = Counter()
+    obs_by_status: Counter[str] = Counter()
+    links_by_system: Counter[str] = Counter()
+    links_by_match_status: Counter[str] = Counter()
+    country_stats: dict[str, dict[str, Any]] = {}
+    make_stats: dict[str, dict[str, Any]] = {}
+    make_country_stats: dict[tuple[str, str], dict[str, Any]] = {}
+
+    eligible_count = 0
+    linked_obs_count = 0
+    total_links = 0
+    restricted_count = 0
+
+    for obs in observations:
+        obs_by_system[obs["system"]] += 1
+        obs_by_status[obs["status"]] += 1
+        public_allowed = (obs.get("rights_status") != "EUROTAX_RESTRICTED") and (obs.get("source_scope") == "PUBLIC_ONLY")
+        obs["public_export_allowed"] = public_allowed
+        if not public_allowed:
+            restricted_count += 1
+        obs["candidate_config_ids"] = []
+
+        ctry = obs["country"]
+        mk_label = norm_make(obs.get("make")) or "UNSPECIFIED"
+        c_ent = country_stats.setdefault(ctry, {"observations": 0, "linked_observations": 0, "total_links": 0, "restricted_observations": 0, "matched_config_ids": set()})
+        m_ent = make_stats.setdefault(mk_label, {"observations": 0, "linked_observations": 0, "total_links": 0, "restricted_observations": 0, "matched_config_ids": set()})
+        mc_ent = make_country_stats.setdefault((mk_label, ctry), {"make": mk_label, "country": ctry, "observations": 0, "linked_observations": 0, "total_links": 0, "restricted_observations": 0, "matched_config_ids": set()})
+        for ent in (c_ent, m_ent, mc_ent):
+            ent["observations"] += 1
+            if not public_allowed:
+                ent["restricted_observations"] += 1
+
+        if not _is_eligible_rosetta_link(obs):
+            obs["identity_match_status"] = "UNMATCHED"
+            continue
+
+        eligible_count += 1
+        fam_key = _normalize_rosetta_family(
+            norm_make(obs.get("make")),
+            clean_str(obs.get("model")),
+            manifest_aliases,
+            configs_by_family_key,
+        )
+        pool = configs_by_family_key.get(fam_key, []) if fam_key else []
+        if not pool:
+            obs["identity_match_status"] = "UNMATCHED"
+            continue
+
+        obs_text = " ".join(
+            str(x)
+            for x in (
+                obs.get("model"),
+                obs.get("generation"),
+                obs.get("variant"),
+                obs.get("drivetrain"),
+                obs.get("powertrain"),
+                obs.get("evidence_note"),
+            )
+            if x
+        )
+        obs_tokens = _rosetta_tokens(obs_text)
+        obs_is_awd = any(k in obs_text.lower() for k in ("allrad", "awd", "4motion", "4x4", "4m", "xdrive", "quattro"))
+        obs_is_rwd = "rwd" in obs_text.lower() or "heckantrieb" in obs_text.lower()
+        obs_kw_m = re.search(r"\b(\d{2,3})\s*kW\b", obs_text, re.I)
+        obs_kw = float(obs_kw_m.group(1)) if obs_kw_m else None
+
+        scored: list[tuple[float, dict[str, Any]]] = []
+        for cfg in pool:
+            cfg_text = " ".join(
+                str(x)
+                for x in (
+                    cfg.get("model"),
+                    cfg.get("generation"),
+                    cfg.get("variant"),
+                    cfg.get("trim"),
+                    cfg.get("drivetrain"),
+                    cfg.get("powertrain"),
+                )
+                if x
+            )
+            cfg_tokens = _rosetta_tokens(cfg_text)
+            score = float(len(obs_tokens & cfg_tokens))
+            cfg_dt = (cfg.get("drivetrain") or "").lower()
+            if obs_is_awd:
+                if "awd" in cfg_dt:
+                    score += 3.0
+                elif cfg_dt in {"rwd", "fwd"}:
+                    score -= 3.0
+            if obs_is_rwd:
+                if "rwd" in cfg_dt:
+                    score += 2.5
+                elif "awd" in cfg_dt:
+                    score -= 2.5
+            if obs_kw is not None:
+                sp = cfg.get("specs") or {}
+                powers = [
+                    sp.get(k)
+                    for k in ("electric_peak_power_kw", "electric_continuous_power_kw", "system_power_kw", "combustion_power_kw")
+                    if sp.get(k) is not None
+                ]
+                if powers and min(abs(p - obs_kw) for p in powers) <= 5.0:
+                    score += 4.0
+            scored.append((score, cfg))
+
+        max_score = max(s for s, _ in scored)
+        matched_cfgs = [c for s, c in scored if s >= max_score - 0.5]
+        matched_cfgs.sort(key=lambda c: c["config_id"])
+        matched_cfgs = matched_cfgs[:5]
+
+        note_upper = (obs.get("evidence_note") or "").upper()
+        if obs.get("identity_match_status") == "AMBIGUOUS" or len(matched_cfgs) > 1:
+            link_match_status = "AMBIGUOUS"
+        elif len(matched_cfgs) == 1 and max_score >= 4.0 and "FAMILY_ONLY" not in note_upper:
+            link_match_status = "EXACT_CONFIGURATION"
+        else:
+            link_match_status = "FAMILY_CANDIDATE"
+
+        obs["identity_match_status"] = link_match_status
+        obs["candidate_config_ids"] = [c["config_id"] for c in matched_cfgs]
+        linked_obs_count += 1
+
+        for ent in (c_ent, m_ent, mc_ent):
+            ent["linked_observations"] += 1
+            ent["total_links"] += len(matched_cfgs)
+            ent["matched_config_ids"].update(obs["candidate_config_ids"])
+
+        src_ref = obs.get("source_ref") or {}
+        if not public_only_export or public_allowed:
+            for cfg in matched_cfgs:
+                cfg["identifiers"].append({
+                    "observation_id": obs["observation_id"],
+                    "country": obs["country"],
+                    "system": obs["system"],
+                    "raw_code": obs["raw_code"],
+                    "code_parts": obs.get("code_parts") or {},
+                    "match_status": link_match_status,
+                    "rights_status": obs["rights_status"],
+                    "public_export_allowed": public_allowed,
+                    "source_id": src_ref.get("source_id"),
+                    "source_url": src_ref.get("url"),
+                })
+        for _ in matched_cfgs:
+            links_by_system[obs["system"]] += 1
+            links_by_match_status[link_match_status] += 1
+            total_links += 1
+
+    for cfg in configs_list:
+        cfg["identifiers"].sort(key=lambda i: (i["system"], i["raw_code"], i["observation_id"]))
+
+    exported_observations = (
+        [o for o in observations if o["public_export_allowed"]]
+        if public_only_export
+        else observations
+    )
+    exported_links = sum(len(c["identifiers"]) for c in configs_list)
+
+    def _finalize_cov(d: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "observations": d["observations"],
+            "linked_observations": d["linked_observations"],
+            "unique_configurations_linked": len(d["matched_config_ids"]),
+            "total_links": d["total_links"],
+            "restricted_observations": d["restricted_observations"],
+        }
+
+    coverage_by_country = {k: _finalize_cov(country_stats[k]) for k in sorted(country_stats)}
+    coverage_by_make = {
+        k: _finalize_cov(make_stats[k])
+        for k in sorted(make_stats, key=lambda x: (-make_stats[x]["observations"], x))
+    }
+    coverage_by_make_and_country = [
+        {"make": v["make"], "country": v["country"], **_finalize_cov(v)}
+        for _, v in sorted(make_country_stats.items(), key=lambda kv: (-kv[1]["observations"], kv[0][0], kv[0][1]))
+    ]
+
+    summary = {
+        "total_observations": len(observations),
+        "exported_observations": len(exported_observations),
+        "eligible_for_linking": eligible_count,
+        "linked_observations": linked_obs_count,
+        "unmatched_observations": len(observations) - linked_obs_count,
+        "total_links": total_links,
+        "exported_links": exported_links,
+        "restricted_observations_count": restricted_count,
+        "public_export_withheld_rows": len(observations) - len(exported_observations),
+        "by_system": dict(sorted(obs_by_system.items())),
+        "by_status": dict(sorted(obs_by_status.items())),
+        "links_by_system": dict(sorted(links_by_system.items())),
+        "links_by_match_status": dict(sorted(links_by_match_status.items())),
+        "coverage_by_country": coverage_by_country,
+        "coverage_by_manufacturer": coverage_by_make,
+        "coverage_by_make_and_country": coverage_by_make_and_country,
+    }
+    return exported_observations, summary
+
+
 def write_sqlite_db(db_path: Path, inventory: dict[str, Any]) -> dict[str, int]:
     """Write normalized relational SQLite database (carautopsy.db) atomically."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -881,6 +1175,42 @@ def write_sqlite_db(db_path: Path, inventory: dict[str, Any]) -> dict[str, int]:
                 source_count INTEGER NOT NULL,
                 missing_mandatory_fields_json TEXT NOT NULL
             );
+            CREATE TABLE identifier_observations (
+                observation_id TEXT PRIMARY KEY,
+                source_issue INTEGER,
+                country TEXT NOT NULL,
+                system TEXT NOT NULL,
+                raw_code TEXT,
+                code_parts_json TEXT NOT NULL,
+                status TEXT NOT NULL,
+                make TEXT,
+                model TEXT,
+                generation TEXT,
+                variant TEXT,
+                model_year INTEGER,
+                drivetrain TEXT,
+                powertrain TEXT,
+                source_id TEXT,
+                source_url TEXT,
+                document_date TEXT,
+                source_pointer TEXT,
+                source_scope TEXT NOT NULL,
+                rights_status TEXT NOT NULL,
+                public_export_allowed INTEGER NOT NULL,
+                identity_match_status TEXT NOT NULL,
+                evidence_note TEXT
+            );
+            CREATE TABLE configuration_identifier_links (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                config_id TEXT NOT NULL REFERENCES configurations(config_id),
+                observation_id TEXT NOT NULL REFERENCES identifier_observations(observation_id),
+                system TEXT NOT NULL,
+                raw_code TEXT NOT NULL,
+                match_status TEXT NOT NULL,
+                rights_status TEXT NOT NULL,
+                public_export_allowed INTEGER NOT NULL,
+                UNIQUE(config_id, observation_id)
+            );
             CREATE TABLE ingestion_runs (
                 run_id TEXT PRIMARY KEY,
                 generated_at TEXT NOT NULL,
@@ -891,6 +1221,10 @@ def write_sqlite_db(db_path: Path, inventory: dict[str, Any]) -> dict[str, int]:
             CREATE INDEX idx_cfg_score ON configurations(completeness_score DESC);
             CREATE INDEX idx_mo_config ON market_observations(config_id);
             CREATE INDEX idx_sa_config ON spec_assertions(config_id);
+            CREATE INDEX idx_id_obs_system ON identifier_observations(system);
+            CREATE INDEX idx_id_obs_code ON identifier_observations(raw_code);
+            CREATE INDEX idx_id_links_config ON configuration_identifier_links(config_id);
+            CREATE INDEX idx_id_links_obs ON configuration_identifier_links(observation_id);
             """
         )
 
@@ -982,6 +1316,47 @@ def write_sqlite_db(db_path: Path, inventory: dict[str, Any]) -> dict[str, int]:
             )
             counts["family_gaps"] += 1
 
+        for id_obs in inventory.get("identifier_observations", []):
+            src_ref = id_obs.get("source_ref") or {}
+            conn.execute(
+                """
+                INSERT INTO identifier_observations (
+                    observation_id, source_issue, country, system, raw_code, code_parts_json,
+                    status, make, model, generation, variant, model_year, drivetrain, powertrain,
+                    source_id, source_url, document_date, source_pointer, source_scope,
+                    rights_status, public_export_allowed, identity_match_status, evidence_note
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    id_obs["observation_id"], id_obs.get("source_issue"), id_obs["country"], id_obs["system"],
+                    id_obs.get("raw_code"), json.dumps(id_obs.get("code_parts") or {}, ensure_ascii=False),
+                    id_obs["status"], id_obs.get("make"), id_obs.get("model"), id_obs.get("generation"),
+                    id_obs.get("variant"), id_obs.get("model_year"), id_obs.get("drivetrain"), id_obs.get("powertrain"),
+                    src_ref.get("source_id"), src_ref.get("url"), src_ref.get("document_date"), src_ref.get("pointer"),
+                    id_obs["source_scope"], id_obs["rights_status"],
+                    1 if id_obs.get("public_export_allowed", False) else 0,
+                    id_obs["identity_match_status"],
+                    id_obs.get("evidence_note"),
+                ),
+            )
+            counts["identifier_observations"] += 1
+
+        for cfg in inventory["configurations"]:
+            for ident in cfg.get("identifiers", []):
+                conn.execute(
+                    """
+                    INSERT INTO configuration_identifier_links (
+                        config_id, observation_id, system, raw_code, match_status, rights_status, public_export_allowed
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        cfg["config_id"], ident["observation_id"], ident["system"],
+                        ident["raw_code"], ident["match_status"], ident["rights_status"],
+                        1 if ident.get("public_export_allowed", False) else 0,
+                    ),
+                )
+                counts["configuration_identifier_links"] += 1
+
         run_id = datetime.datetime.now(datetime.timezone.utc).strftime("run-%Y%m%dT%H%M%SZ")
         conn.execute(
             "INSERT INTO ingestion_runs (run_id, generated_at, summary_json) VALUES (?, ?, ?)",
@@ -1000,7 +1375,9 @@ def write_sqlite_db(db_path: Path, inventory: dict[str, Any]) -> dict[str, int]:
 
 
 
-def build_inventory() -> tuple[dict[str, Any], str]:
+def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], str]:
+    if public_only is None:
+        public_only = os.environ.get("CARAUTOPSY_SCOPE", "").upper() == "PUBLIC_ONLY"
     manifest_aliases = load_manifest_aliases()
     retracted = json.loads(RETRACTED_PATH.read_text(encoding="utf-8"))
     blocked_issues = set()
@@ -1213,10 +1590,11 @@ def build_inventory() -> tuple[dict[str, Any], str]:
                 confidence="approximate_candidate",
             )
 
-    # 4. Extracted PUBLIC_ONLY NEXUS observations (F06: fail closed if not strictly PUBLIC_ONLY)
+    # 4. Extracted PUBLIC_ONLY NEXUS observations (fail closed on non-PUBLIC_ONLY)
     nexus_payload = json.loads(NEXUS_OBS_PATH.read_text(encoding="utf-8"))
-    if nexus_payload.get("scope") != "PUBLIC_ONLY" or nexus_payload.get("owner_authorized_issues"):
-        raise ValueError(f"Refusing non-PUBLIC_ONLY NEXUS payload (scope={nexus_payload.get('scope')})")
+    nexus_scope = nexus_payload.get("scope")
+    if nexus_scope != "PUBLIC_ONLY" or nexus_payload.get("owner_authorized_issues"):
+        raise ValueError(f"Refusing non-PUBLIC_ONLY NEXUS payload (scope={nexus_scope})")
     for obs in nexus_payload.get("observations", []):
         if obs.get("source_issue") in blocked_issues:
             raw_counts["nexus_blocked_skipped"] += 1
@@ -1292,6 +1670,12 @@ def build_inventory() -> tuple[dict[str, Any], str]:
         cfg.pop("_spec_ranks", None)
         cfg["completeness_score"] = compute_completeness_score(cfg)
     configs_list.sort(key=lambda c: (c["make"], c["model"], -c["completeness_score"], c["variant"], c["config_id"]))
+    public_only_export = bool(public_only or nexus_scope == "PUBLIC_ONLY")
+    rosetta_observations, rosetta_summary = link_rosetta_identifiers(
+        configs_list,
+        manifest_aliases,
+        public_only_export=public_only_export,
+    )
     by_make = Counter(c["make"] for c in configs_list)
     configs_with_price = sum(1 for c in configs_list if c["market_observations"])
     configs_with_battery = sum(1 for c in configs_list if any(c["specs"][k] is not None for k in ("battery_usable_kwh", "battery_gross_kwh", "battery_unspecified_kwh")))
@@ -1304,9 +1688,10 @@ def build_inventory() -> tuple[dict[str, Any], str]:
     inventory = {
         "schema_version": 2,
         "generated_at": "2026-12-07",
-        "scope": "RESEARCH_CONSOLIDATED_INTERNAL_PREVIEW",
+        "scope": "RESEARCH_CONSOLIDATED_OWNER_INTERNAL" if nexus_scope == "OWNER_INTERNAL_ALL_SCOPES" else "RESEARCH_CONSOLIDATED_INTERNAL_PREVIEW",
+        "nexus_scope": nexus_scope,
         "safeguards": {
-            "local_only_excluded": True,
+            "local_only_excluded": nexus_scope == "PUBLIC_ONLY",
             "s024_blocked_issues_excluded": sorted(blocked_issues),
             "null_to_zero_coercion": False,
             "quarantined_specs_withheld": True,
@@ -1330,9 +1715,11 @@ def build_inventory() -> tuple[dict[str, Any], str]:
             "first100_families_total": len(seen_family_names),
             "first100_families_with_configs": covered_families,
             "first100_families_without_configs": len(family_gaps),
+            "rosetta_identifiers": rosetta_summary,
             "by_make": dict(sorted(by_make.items(), key=lambda x: (-x[1], x[0]))),
         },
         "configurations": configs_list,
+        "identifier_observations": rosetta_observations,
         "family_gaps": sorted(family_gaps, key=lambda g: (g["target_rank"] if isinstance(g["target_rank"], int) else 9999, g["canonical_family"])),
     }
 
@@ -1357,7 +1744,7 @@ def build_inventory() -> tuple[dict[str, Any], str]:
         f"| MOTOR ATLAS review correction applications (across {corr_stats['correction_files']} files) | {corr_stats['applications']} |",
         f"| Canonical catalogue records ingested (excl. {raw_counts['canonical_incomplete_identity']} incomplete identity) | {raw_counts['canonical_ingested']} |",
         f"| Owner-approved approximate candidates ingested | {raw_counts['candidates_ingested']} |",
-        f"| Eligible `PUBLIC_ONLY` NEXUS observations ingested ({nexus_payload.get('issues_contributing_observations', '?')} contributing / {nexus_payload['eligible_issues_count']} eligible issues) | {raw_counts['nexus_ingested']} |",
+        f"| Eligible NEXUS observations ingested ({nexus_scope}; {nexus_payload.get('issues_contributing_observations', '?')} contributing / {nexus_payload['eligible_issues_count']} eligible issues) | {raw_counts['nexus_ingested']} |",
         f"| **Unique consolidated vehicle configurations** | **{len(configs_list)}** |",
         f"| Distinct manufacturers | {len(by_make)} |",
         f"| Configurations with market price observation(s) | {configs_with_price} |",
@@ -1372,7 +1759,7 @@ def build_inventory() -> tuple[dict[str, Any], str]:
         "## 2. Safeguards Preserved",
         "",
         f"- **S024 retracted/held issues excluded:** `{sorted(blocked_issues)}`",
-        "- **`LOCAL_ONLY` material:** excluded from ingestion.",
+        "- **`LOCAL_ONLY` material:** " + ("excluded from ingestion." if nexus_scope == "PUBLIC_ONLY" else "included locally under `OWNER_INTERNAL_ALL_SCOPES` (do not publish externally)."),
         "- **Incomplete canonical identities excluded:** " + (", ".join(f"`{x}`" for x in incomplete_canonical) or "none"),
         "- **D-02 Tesla Model 3 quarantine (`tesla.model-3.highland.rwd-60.json`):** numerical values withheld; clean values sourced from NEXUS `#136`, `#142`, `#165`, `#169`.",
         "- **Skoda Enyaq / Elroq 85x & RS continuous power:** retracted/withheld across all sources.",
@@ -1415,6 +1802,48 @@ def build_inventory() -> tuple[dict[str, Any], str]:
     if len(family_gaps) > 50:
         lines.append(f"\n*...and {len(family_gaps) - 50} more unpopulated families in `data/inventory/consolidated_vehicle_inventory.json`.*")
 
+    lines.extend([
+        "",
+        "## 6. ROSETTA National & EU Identifier Crosswalk Summary",
+        "",
+        f"- Total ROSETTA identifier observations analyzed: **{rosetta_summary['total_observations']}** (`{rosetta_summary['exported_observations']}` exported; `{rosetta_summary['public_export_withheld_rows']}` withheld in export due to rights)",
+        f"- Eligible `OBSERVED` linkable observations: **{rosetta_summary['eligible_for_linking']}** (`EXCEPTION_MARKER` / `0000/000` / HSN-only anchors / `EXPLICITLY_NOT_ASSIGNED` / `UNKNOWN` excluded from configuration links)",
+        f"- Linked observations: **{rosetta_summary['linked_observations']}** ({rosetta_summary['total_links']} links total, {rosetta_summary['exported_links']} exported); unmatched observations: **{rosetta_summary['unmatched_observations']}**",
+        f"- Link match status breakdown: `{rosetta_summary['links_by_match_status']}`",
+        "",
+        "| Identifier System | Observations | Configuration Links |",
+        "|---|---:|---:|",
+    ])
+    for sys_name, cnt in sorted(rosetta_summary["by_system"].items()):
+        lnk = rosetta_summary["links_by_system"].get(sys_name, 0)
+        lines.append(f"| `{sys_name}` | {cnt} | {lnk} |")
+
+    lines.extend([
+        "",
+        "### Coverage by Manufacturer & Country",
+        "",
+        "| Manufacturer | Country | Observations | Linked Obs | Unique Configs Linked | Total Links | Restricted Obs |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ])
+    for row in rosetta_summary.get("coverage_by_make_and_country", []):
+        lines.append(
+            f"| {row['make']} | {row['country']} | {row['observations']} | {row['linked_observations']} | {row['unique_configurations_linked']} | {row['total_links']} | {row['restricted_observations']} |"
+        )
+
+    if ROSETTA_DISPOSITIONS_PATH.exists():
+        disp_doc = json.loads(ROSETTA_DISPOSITIONS_PATH.read_text(encoding="utf-8"))
+        lines.extend(["", "### ROSETTA Source & Lane Dispositions", "", "| Source | Disposition | Action | Rows Ingested |", "|---|---|---|---:|"])
+        for d in disp_doc.get("dispositions", []):
+            lines.append(f"| {d['source_id']} | `{d['disposition']}` | `{d['issue_action']}` | {d['observed_code_rows_ingested']} |")
+
+    if ROSETTA_CROSSCHECK_SAMPLE_PATH.exists():
+        sc_doc = json.loads(ROSETTA_CROSSCHECK_SAMPLE_PATH.read_text(encoding="utf-8"))
+        lines.append(
+            f"\n- **Mandatory stratified random cross-check:** {sc_doc['sample_size']}/{sc_doc['total_observations']} "
+            f"(`{round(100 * sc_doc['sample_size'] / sc_doc['total_observations'], 1)}%`) sampled across {sc_doc['strata_count']} strata "
+            f"(manifest SHA-256 `{sc_doc['manifest_sha256'][:16]}...`)."
+        )
+
     report_text = "\n".join(lines) + "\n"
     OUT_REPORT.write_text(report_text, encoding="utf-8")
     print(f"Consolidated {len(configs_list)} unique configurations across {len(by_make)} makes; {len(family_gaps)} FIRST100 family gaps.")
@@ -1422,4 +1851,7 @@ def build_inventory() -> tuple[dict[str, Any], str]:
 
 
 if __name__ == "__main__":
-    build_inventory()
+    ap = argparse.ArgumentParser(description="Consolidate CarAutopsy inventory and ROSETTA identifier crosswalk.")
+    ap.add_argument("--public-only", action="store_true", help="Enforce PUBLIC_ONLY scope and withhold EUROTAX_RESTRICTED raw codes from exports.")
+    args = ap.parse_args()
+    build_inventory(public_only=True if args.public_only else None)

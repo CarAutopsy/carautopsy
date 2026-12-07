@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "public_only_redacted": true,
+  "seed_rule": "SHA256('ROSETTA-310-v1|' + manifest_sha256 + '|' + observation_id) ascending per stratum ceil(N/2)",
+  "manifest_path": "data/inventory/rosetta_identifier_observations.json",
+  "manifest_sha256": "d49547cac2bd5b01774fd8e9ac02bb4427ea9b4ccffb1616016615173e537721",
+  "total_observations": 149,
+  "sample_size": 79,
+  "minimum_required": 75,
+  "strata_count": 14,
+  "strata": [
+    {
+      "country": "AT",
+      "system": "AT_NATCODE",
+      "make": "Skoda",
+      "total": 8,
+      "sampled": 4,
+      "sampled_ids": [
+        "AT-SKODA-OCTAVIA-FAMILY-265794",
+        "REDACTED-AT-a8f1ced88cd8",
+        "REDACTED-AT-2b2203b46775",
+        "REDACTED-AT-8034f7bc7cf9"
+      ]
+    },
+    {
+      "country": "AT",
+      "system": "AT_NATCODE",
+      "make": "Tesla",
+      "total": 5,
+      "sampled": 3,
+      "sampled_ids": [
+        "AT-TESLA-3-LR-RWD-A7-EMPTY",
+        "REDACTED-AT-5fa2f89a2a0f",
+        "REDACTED-AT-52519f60558e"
+      ]
+    },
+    {
+      "country": "AT",
+      "system": "AT_NATCODE",
+      "make": "Volkswagen",
+      "total": 7,
+      "sampled": 4,
+      "sampled_ids": [
+        "REDACTED-AT-51a705b292fe",
+        "REDACTED-AT-8ca01a437b62",
+        "REDACTED-AT-48aabf2fe171",
+        "REDACTED-AT-68ccc401dfef"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Audi",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "DE-291-R15-0588-ANCHOR"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "BMW",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "DE-291-R14-0005-ANCHOR"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Ford",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "DE-291-R12-0928-ANCHOR"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Opel",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "DE-291-R13-0035-ANCHOR"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Renault",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "DE-291-R18-0000-000"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Skoda",
+      "total": 8,
+      "sampled": 4,
+      "sampled_ids": [
+        "DE-293-8004-AYN-17",
+        "DE-293-8004-AVG-16",
+        "DE-293-8004-AWU-15",
+        "DE-293-8004-AXQ-14"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Tesla",
+      "total": 22,
+      "sampled": 11,
+      "sampled_ids": [
+        "DE-291-R10-1480-ABU",
+        "DE-291-R7-1480-AAQ",
+        "DE-291-R3-1480-ABD",
+        "DE-293-1480-ABI-7",
+        "DE-291-R2-1480-AAZ",
+        "DE-291-R9-1480-ABQ",
+        "DE-293-1480-ABC-10",
+        "DE-291-R5-1480-ABB",
+        "DE-293-1480-ABE-6",
+        "DE-293-1480-ABA-1",
+        "DE-291-R1-1480-AAR"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "UNSPECIFIED",
+      "total": 4,
+      "sampled": 2,
+      "sampled_ids": [
+        "DE-291-R19-0000-000",
+        "DE-291-R16-0000-000"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Volkswagen",
+      "total": 10,
+      "sampled": 5,
+      "sampled_ids": [
+        "DE-293-0603-CSK-26",
+        "DE-293-0603-ANZ-28",
+        "DE-293-0603-CSX-22",
+        "DE-293-0603-CSH-27",
+        "DE-293-0603-CTT-25"
+      ]
+    },
+    {
+      "country": "EU",
+      "system": "EU_TYPE_APPROVAL_TVV",
+      "make": "Nissan",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "EU-IMAP-0-0-e9_2007_46_6537_00"
+      ]
+    },
+    {
+      "country": "EU",
+      "system": "EU_TYPE_APPROVAL_TVV",
+      "make": "Skoda",
+      "total": 79,
+      "sampled": 40,
+      "sampled_ids": [
+        "EU-IMAP-28-3-e8_2007_46_0318_02",
+        "EU-IMAP-52-1-e8_2007_46_0318_01",
+        "EU-IMAP-24-0-e8_2007_46_0317_04",
+        "EU-IMAP-5-2-e8_2007_46_0317_02",
+        "EU-IMAP-27-0-e8_2007_46_0318_01",
+        "EU-IMAP-38-1-e8_2007_46_0318_02",
+        "EU-IMAP-20-0-e8_2007_46_0272_05",
+        "EU-IMAP-31-0-e8_2007_46_0318_02",
+        "EU-IMAP-36-0-e8_2007_46_0249_07",
+        "EU-IMAP-5-1-e8_2007_46_0317_01",
+        "EU-IMAP-22-0-e8_2007_46_0272_04",
+        "EU-IMAP-12-0-e8_2007_46_0272_06",
+        "EU-IMAP-34-1-e8_2007_46_0317_04",
+        "EU-IMAP-7-0-e8_2007_46_0249_08",
+        "EU-IMAP-28-0-e8_2007_46_0318_04",
+        "EU-IMAP-54-0-e8_2007_46_0272_06",
+        "EU-IMAP-41-1-e8_2007_46_0319_02",
+        "EU-IMAP-40-0-e8_2007_46_0318_01",
+        "EU-IMAP-41-2-e8_2007_46_0319_01",
+        "EU-IMAP-47-0-e8_2007_46_0272_05",
+        "EU-IMAP-16-0-e8_2007_46_0319_03",
+        "EU-IMAP-41-0-e8_2007_46_0319_03",
+        "EU-IMAP-48-0-e8_2007_46_0272_05",
+        "EU-IMAP-17-0-e8_2007_46_0319_02",
+        "EU-IMAP-5-0-e8_2007_46_0317_03",
+        "EU-IMAP-28-1-e8_2007_46_0318_01",
+        "EU-IMAP-34-2-e8_2007_46_0317_03",
+        "EU-IMAP-27-2-e8_2007_46_0318_03",
+        "EU-IMAP-10-0-e8_2007_46_0249_08",
+        "EU-IMAP-53-0-e8_2007_46_0318_01",
+        "EU-IMAP-40-2-e8_2007_46_0318_03",
+        "EU-IMAP-35-0-e8_2007_46_0317_02",
+        "EU-IMAP-29-0-e8_2007_46_0318_03",
+        "EU-IMAP-33-0-e8_2007_46_0317_02",
+        "EU-IMAP-14-0-e8_2007_46_0249_07",
+        "EU-IMAP-38-2-e8_2007_46_0318_03",
+        "EU-IMAP-55-0-e8_2007_46_0272_04",
+        "EU-IMAP-18-1-e8_2007_46_0318_03",
+        "EU-IMAP-39-1-e8_2007_46_0318_01",
+        "EU-IMAP-4-0-e8_2007_46_0318_03"
+      ]
+    }
+  ]
+}

@@ -119,6 +119,105 @@ class ConsolidatedInventoryTests(unittest.TestCase):
             ).fetchone()[0]
             self.assertEqual(hits, 0, f"Blocked S024 issue {blocked} leaked into spec_assertions")
 
+    def test_rosetta_sqlite_parity_fk_and_leading_zeros(self):
+        """ROSETTA identifier tables pass SQLite FK/integrity, JSON parity, leading zeros, and rights."""
+        self.assertEqual(self.conn.execute("PRAGMA integrity_check;").fetchone()[0], "ok")
+        self.assertEqual(self.conn.execute("PRAGMA foreign_key_check;").fetchall(), [])
+
+        json_obs = self.inv.get("identifier_observations", [])
+        db_obs_count = self.conn.execute("SELECT COUNT(*) FROM identifier_observations").fetchone()[0]
+        expected_min = 130 if self.inv.get("scope") != "RESEARCH_CONSOLIDATED_OWNER_INTERNAL" else 140
+        self.assertGreaterEqual(db_obs_count, expected_min)
+        self.assertEqual(db_obs_count, len(json_obs))
+
+        json_link_count = sum(len(c.get("identifiers", [])) for c in self.inv["configurations"])
+        db_link_count = self.conn.execute("SELECT COUNT(*) FROM configuration_identifier_links").fetchone()[0]
+        self.assertGreater(db_link_count, 0)
+        self.assertEqual(db_link_count, json_link_count)
+
+        systems = {r[0] for r in self.conn.execute("SELECT DISTINCT system FROM identifier_observations")}
+        self.assertEqual(systems, {"AT_NATCODE", "DE_HSN_TSN", "EU_TYPE_APPROVAL_TVV"})
+
+        # Leading-zero string preservation (e.g. "0603" never coerced to "603")
+        hsn_rows = self.conn.execute(
+            "SELECT raw_code, code_parts_json FROM identifier_observations WHERE system = 'DE_HSN_TSN' AND raw_code LIKE '0603%'"
+        ).fetchall()
+        self.assertGreater(len(hsn_rows), 0)
+        for raw_code, parts_json in hsn_rows:
+            self.assertTrue(raw_code.startswith("0603"))
+            parts = json.loads(parts_json)
+            self.assertEqual(parts.get("hsn"), "0603")
+
+        # Rights metadata (e.g. EUROTAX_RESTRICTED) preserved locally and withheld in PUBLIC_ONLY exports
+        eurotax_links = self.conn.execute(
+            "SELECT COUNT(*) FROM configuration_identifier_links WHERE system = 'AT_NATCODE' AND rights_status = 'EUROTAX_RESTRICTED'"
+        ).fetchone()[0]
+        if self.inv.get("scope") == "RESEARCH_CONSOLIDATED_OWNER_INTERNAL":
+            self.assertGreater(eurotax_links, 0)
+        else:
+            self.assertEqual(eurotax_links, 0)
+
+    def test_rosetta_no_unsafe_links_on_exceptions_or_anchors(self):
+        """0000/000, absent/unknown markers, and HSN-only anchors never join to configurations."""
+        unsafe_status_links = self.conn.execute(
+            """
+            SELECT COUNT(*)
+            FROM configuration_identifier_links l
+            JOIN identifier_observations o ON o.observation_id = l.observation_id
+            WHERE o.status != 'OBSERVED'
+               OR o.raw_code IS NULL
+               OR o.raw_code IN ('0', '0000', '0000/000')
+               OR o.raw_code LIKE '0000/%'
+            """
+        ).fetchone()[0]
+        self.assertEqual(unsafe_status_links, 0)
+
+        hsn_anchor_links = self.conn.execute(
+            """
+            SELECT COUNT(*)
+            FROM configuration_identifier_links l
+            JOIN identifier_observations o ON o.observation_id = l.observation_id
+            WHERE o.system = 'DE_HSN_TSN'
+              AND (json_extract(o.code_parts_json, '$.tsn') IS NULL OR json_extract(o.code_parts_json, '$.tsn') = '')
+            """
+        ).fetchone()[0]
+        self.assertEqual(hsn_anchor_links, 0)
+
+        # Link match_status classification strictly within audited taxonomy
+        link_statuses = {
+            r[0] for r in self.conn.execute("SELECT DISTINCT match_status FROM configuration_identifier_links")
+        }
+        self.assertTrue(link_statuses.issubset({"EXACT_CONFIGURATION", "FAMILY_CANDIDATE", "AMBIGUOUS"}))
+        self.assertGreater(len(link_statuses), 0)
+
+    def test_rosetta_rights_and_stratified_crosscheck(self):
+        """EUROTAX_RESTRICTED rows are never public_export_allowed, and >=50% cross-check has 0 conflicts."""
+        bad_public_flags = self.conn.execute(
+            "SELECT COUNT(*) FROM identifier_observations WHERE rights_status = 'EUROTAX_RESTRICTED' AND public_export_allowed != 0"
+        ).fetchone()[0]
+        self.assertEqual(bad_public_flags, 0)
+        if self.inv.get("scope") != "RESEARCH_CONSOLIDATED_OWNER_INTERNAL":
+            leaked_obs = self.conn.execute(
+                "SELECT COUNT(*) FROM identifier_observations WHERE rights_status = 'EUROTAX_RESTRICTED'"
+            ).fetchone()[0]
+            leaked_links = self.conn.execute(
+                "SELECT COUNT(*) FROM configuration_identifier_links WHERE rights_status = 'EUROTAX_RESTRICTED'"
+            ).fetchone()[0]
+            self.assertEqual(leaked_obs, 0)
+            self.assertEqual(leaked_links, 0)
+
+        sample_path = ROOT / "data/inventory/rosetta_crosscheck_sample.json"
+        results_path = ROOT / "data/inventory/rosetta_crosscheck_results.jsonl"
+        self.assertTrue(sample_path.exists())
+        self.assertTrue(results_path.exists())
+        sample_doc = json.loads(sample_path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(sample_doc["sample_size"], 75)
+        for st in sample_doc["strata"]:
+            self.assertGreaterEqual(st["sampled"], (st["total"] + 1) // 2)
+        results = [json.loads(line) for line in results_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        conflicts = [r for r in results if r["verdict"] != "MATCH"]
+        self.assertEqual(conflicts, [])
+
 
 if __name__ == "__main__":
     unittest.main()

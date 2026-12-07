@@ -10,17 +10,17 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | MOTOR ATLAS review correction applications (across 18 files) | 250 |
 | Canonical catalogue records ingested (excl. 2 incomplete identity) | 122 |
 | Owner-approved approximate candidates ingested | 10 |
-| Eligible `PUBLIC_ONLY` NEXUS observations ingested (47 contributing / 167 eligible issues) | 476 |
-| **Unique consolidated vehicle configurations** | **972** |
+| Eligible NEXUS observations ingested (PUBLIC_ONLY; 50 contributing / 175 eligible issues) | 595 |
+| **Unique consolidated vehicle configurations** | **1077** |
 | Distinct manufacturers | 47 |
-| Configurations with market price observation(s) | 489 |
-| Configurations with power data | 653 |
-| Configurations with battery data | 247 |
+| Configurations with market price observation(s) | 543 |
+| Configurations with power data | 758 |
+| Configurations with battery data | 283 |
 | Configurations with AT statutory Eigengewicht | 38 |
 | Configurations with cross-source field conflicts flagged | 18 |
-| Configurations carrying quarantine/retraction notices | 14 |
-| Average configuration completeness score | 46.5 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 972 configs · 2588 assertions · 520 prices |
+| Configurations carrying quarantine/retraction notices | 24 |
+| Average configuration completeness score | 47.3 / 100 |
+| SQLite database (`data/inventory/carautopsy.db`) | 1077 configs · 2855 assertions · 587 prices |
 
 ## 2. Safeguards Preserved
 
@@ -75,7 +75,7 @@ Total consolidated Tesla configurations: **34**
 
 | Manufacturer | Configurations |
 |---|---:|
-| Skoda | 137 |
+| Skoda | 242 |
 | Volkswagen | 116 |
 | BMW | 62 |
 | Mercedes-Benz | 58 |
@@ -176,3 +176,46 @@ Total consolidated Tesla configurations: **34**
 | — | Toyota C-HR | researched | 3 |
 | — | VW ID. Polo | researched | 1 |
 | — | VW ID.Buzz | researched | 1 |
+
+## 6. ROSETTA National & EU Identifier Crosswalk Summary
+
+- Total ROSETTA identifier observations analyzed: **149** (`133` exported; `16` withheld in export due to rights)
+- Eligible `OBSERVED` linkable observations: **137** (`EXCEPTION_MARKER` / `0000/000` / HSN-only anchors / `EXPLICITLY_NOT_ASSIGNED` / `UNKNOWN` excluded from configuration links)
+- Linked observations: **135** (561 links total, 526 exported); unmatched observations: **14**
+- Link match status breakdown: `{'AMBIGUOUS': 548, 'EXACT_CONFIGURATION': 6, 'FAMILY_CANDIDATE': 7}`
+
+| Identifier System | Observations | Configuration Links |
+|---|---:|---:|
+| `AT_NATCODE` | 20 | 45 |
+| `DE_HSN_TSN` | 49 | 124 |
+| `EU_TYPE_APPROVAL_TVV` | 80 | 392 |
+
+### Coverage by Manufacturer & Country
+
+| Manufacturer | Country | Observations | Linked Obs | Unique Configs Linked | Total Links | Restricted Obs |
+|---|---|---:|---:|---:|---:|---:|
+| Skoda | EU | 79 | 79 | 43 | 391 | 0 |
+| Tesla | DE | 22 | 22 | 17 | 78 | 0 |
+| Volkswagen | DE | 10 | 9 | 18 | 25 | 0 |
+| Skoda | AT | 8 | 8 | 22 | 24 | 7 |
+| Skoda | DE | 8 | 8 | 20 | 21 | 0 |
+| Volkswagen | AT | 7 | 5 | 10 | 11 | 6 |
+| Tesla | AT | 5 | 3 | 8 | 10 | 3 |
+| UNSPECIFIED | DE | 4 | 0 | 0 | 0 | 0 |
+| Audi | DE | 1 | 0 | 0 | 0 | 0 |
+| BMW | DE | 1 | 0 | 0 | 0 | 0 |
+| Ford | DE | 1 | 0 | 0 | 0 | 0 |
+| Nissan | EU | 1 | 1 | 1 | 1 | 0 |
+| Opel | DE | 1 | 0 | 0 | 0 | 0 |
+| Renault | DE | 1 | 0 | 0 | 0 | 0 |
+
+### ROSETTA Source & Lane Dispositions
+
+| Source | Disposition | Action | Rows Ingested |
+|---|---|---|---:|
+| NEXUS #289 | `DEFERRED_SCHEMA_BASELINE_NO_BULK_DATASET` | `KEEP_OPEN` | 0 |
+| NEXUS #290 | `DEFERRED_CODE_PROPOSAL_NO_SYNTHETIC_ROWS` | `KEEP_OPEN` | 0 |
+| CarAutopsy #311 | `PENDING_FROZEN_MANIFEST` | `COORDINATE_AWAIT_FREEZE` | 0 |
+| CarAutopsy #312 | `PENDING_FROZEN_MANIFEST` | `COORDINATE_AWAIT_FREEZE` | 0 |
+
+- **Mandatory stratified random cross-check:** 79/149 (`53.0%`) sampled across 14 strata (manifest SHA-256 `d49547cac2bd5b01...`).

@@ -104,7 +104,7 @@ export function candidateRow(record, filename) {
   };
 }
 
-function consolidatedRow(cfg) {
+export function consolidatedRow(cfg) {
   const s = cfg.specs ?? {};
   const gen = clean(cfg.generation);
   const variant = clean(cfg.variant);
@@ -136,6 +136,25 @@ function consolidatedRow(cfg) {
     return [`Price (${m.market ?? "EU"})`, bits];
   });
 
+  const IDENT_LABELS = {
+    AT_NATCODE: "AT Natcode",
+    DE_HSN_TSN: "DE HSN/TSN",
+    EU_TYPE_APPROVAL_TVV: "EU Type Approval",
+  };
+  const ownerInternal = Boolean(cfg._ownerInternal);
+  const visibleIdentifiers = (cfg.identifiers ?? []).filter(
+    ident => ownerInternal || (ident.public_export_allowed !== false && ident.rights_status !== "EUROTAX_RESTRICTED")
+  );
+  const identifierFields = visibleIdentifiers.map(ident => [
+    IDENT_LABELS[ident.system] ?? ident.system,
+    `${ident.raw_code} (${ident.match_status} · ${ident.rights_status})`,
+  ]);
+  const identifierCodes = [...new Set(
+    visibleIdentifiers
+      .map(ident => clean(ident.raw_code)?.toLocaleLowerCase())
+      .filter(Boolean)
+  )];
+
   const auditFields = details(
     field("Sources", `${cfg.provenance.length} (${cfg.provenance.join(", ")})`),
     ...(cfg.conflicts ?? []).map(c => [
@@ -156,6 +175,7 @@ function consolidatedRow(cfg) {
     category: cfg.identity_status === "UNRESOLVED_OBSERVATION" ? "Unresolved observation" : "Vehicle configuration",
     completeness: cfg.completeness_score ?? 0,
     status: summaryBits.join(" · "),
+    identifierCodes,
     fields: details(
       field("Generation", cfg.generation),
       field("Model year", cfg.model_year),
@@ -177,7 +197,8 @@ function consolidatedRow(cfg) {
       field("AT own weight (Eigengewicht)", positive(s.at_own_weight_kg), "kg"),
       field("Curb weight (EU / reported)", positive(s.curb_weight_kg), "kg"),
       field("Maximum permissible mass", positive(s.gross_vehicle_weight_kg), "kg"),
-      ...marketFields
+      ...marketFields,
+      ...identifierFields
     ),
     auditFields,
   };
@@ -192,6 +213,7 @@ function gapRow(gap) {
     category: "Research gap (family only)",
     completeness: 0,
     status: `${rankLabel} · No concrete configuration yet`,
+    identifierCodes: [],
     fields: details(
       field("Ledger status", gap.ledger_status),
       field("Cited sources", String(gap.source_count ?? 0)),
@@ -206,7 +228,8 @@ export async function loadInventory(root = ROOT) {
   if (!Array.isArray(inv.configurations) || !Array.isArray(inv.family_gaps)) {
     throw Error("Invalid consolidated vehicle inventory");
   }
-  const configs = inv.configurations.map(consolidatedRow);
+  const ownerInternal = inv.scope === "RESEARCH_CONSOLIDATED_OWNER_INTERNAL";
+  const configs = inv.configurations.map(cfg => consolidatedRow({ ...cfg, _ownerInternal: ownerInternal }));
   const gaps = inv.family_gaps.map(gapRow);
   const rows = [...configs, ...gaps];
   if (new Set(rows.map(row => row.id)).size !== rows.length) throw Error("Duplicate consolidated row ID");
@@ -231,11 +254,21 @@ export async function loadInventory(root = ROOT) {
   };
 }
 
+const IDENTIFIER_FIELD_SET = new Set(["AT Natcode", "DE HSN/TSN", "EU Type Approval"]);
+const IDENTIFIER_CODE_TOKEN_RE = /^(?:\d{5,6}|\d{1,4}\/[a-z0-9]{1,4}|e\d+\*[^\s]+)$/i;
+
 export function filterRows(rows, query = "", make = "", category = "") {
   const tokens = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-  return rows.filter(row =>
-    (!make || row.make === make) &&
-    (!category || row.category === category) &&
-    tokens.every(token => `${row.name} ${row.make} ${row.status} ${row.fields.map(pair => pair[1]).join(" ")}`.toLocaleLowerCase().includes(token))
-  );
+  return rows.filter(row => {
+    if ((make && row.make !== make) || (category && row.category !== category)) return false;
+    if (!tokens.length) return true;
+    const codes = row.identifierCodes ?? [];
+    const freeText = `${row.name} ${row.make} ${row.status} ${row.fields.filter(pair => !IDENTIFIER_FIELD_SET.has(pair[0])).map(pair => pair[1]).join(" ")}`.toLocaleLowerCase();
+    return tokens.every(token => {
+      if (IDENTIFIER_CODE_TOKEN_RE.test(token)) {
+        return codes.includes(token);
+      }
+      return codes.includes(token) || freeText.includes(token);
+    });
+  });
 }

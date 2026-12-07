@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { loadInventory, filterRows, canonicalRow, atlasRow } from "../ledger-data.mjs";
+import { loadInventory, filterRows, canonicalRow, atlasRow, consolidatedRow } from "../ledger-data.mjs";
 
 test("consolidated inventory merges all eligible research and canonical sources", async () => {
   const data = await loadInventory();
@@ -54,4 +54,46 @@ test("restricted canonical values are withheld and null measurements are absent"
   assert.ok(!canonicalRow(record, "x").fields.some(([name]) => name.includes("battery")));
   const row = atlasRow({ identity: { make: "Test", model: "Car" }, powertrain: { battery_kWh: null } }, "batch", 0);
   assert.ok(!row.fields.some(([name]) => name.includes("Battery")));
+});
+
+test("ROSETTA identifiers are searchable via filterRows with rights and match status", async () => {
+  const data = await loadInventory();
+
+  const natMatches = data.rows.filter(r =>
+    r.fields.some(([, v]) => typeof v === "string" && v.includes("EUROTAX_RESTRICTED"))
+  );
+  assert.equal(natMatches.length, 0);
+
+  const hsnMatches = filterRows(data.rows, "0603/CKV");
+  assert.ok(hsnMatches.length >= 1);
+  assert.ok(hsnMatches.some(r =>
+    r.fields.some(([k, v]) => k === "DE HSN/TSN" && v.startsWith("0603/CKV"))
+  ));
+
+  // Exact normalized identifier matching rejects stripped leading zeros and partial substrings
+  assert.equal(filterRows(data.rows, "603/CKV").length, 0);
+  assert.equal(filterRows(data.rows, "99999").length, 0);
+
+  // Rights restriction hides EUROTAX_RESTRICTED codes when _ownerInternal is false
+  const redactedRow = consolidatedRow({
+    config_id: "test.redacted",
+    make: "Tesla",
+    model: "Model Y",
+    variant: "Long Range AWD",
+    specs: {},
+    provenance: ["TEST"],
+    identifiers: [{
+      observation_id: "AT-TEST",
+      system: "AT_NATCODE",
+      raw_code: "999999",
+      match_status: "AMBIGUOUS",
+      rights_status: "EUROTAX_RESTRICTED",
+      public_export_allowed: false,
+    }],
+    _ownerInternal: false,
+  });
+  assert.equal(filterRows([redactedRow], "999999").length, 0);
+
+  const zeroMatches = filterRows(data.rows, "0000/000");
+  assert.equal(zeroMatches.length, 0);
 });
