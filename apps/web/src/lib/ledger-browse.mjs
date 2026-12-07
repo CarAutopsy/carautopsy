@@ -1,6 +1,9 @@
 // Identity-only projection. Never return source objects, technical values or private notes.
+/** @typedef {{id:string, name:string, make:string, status:"researched"|"planned"}} LedgerFamily */
+/** @param {any} input @returns {LedgerFamily[]} */
 export function projectLedger(input) {
   if (!input || input.ledger_id !== "first100_family_ledger_20261205_v3" || !Array.isArray(input.families)) throw new Error("Invalid vehicle inventory");
+  /** @type {LedgerFamily[]} */
   const rows = [];
   const seen = new Set();
   for (const row of input.families) {
@@ -22,6 +25,7 @@ export function projectLedger(input) {
   return rows.sort((a,b) => a.make.localeCompare(b.make) || a.name.localeCompare(b.name));
 }
 
+/** @param {LedgerFamily[]} rows @param {string} query @param {string} make @returns {LedgerFamily[]} */
 export function filterLedger(rows, query, make) {
   const q = query.trim().toLowerCase();
   return rows.filter(row => (!make || row.make === make) && (!q || `${row.make} ${row.name}`.toLowerCase().includes(q)));

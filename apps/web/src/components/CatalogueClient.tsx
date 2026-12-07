@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import type { EngineCoverage, EngineVehicle } from "../lib/engine";
 import { buildCatalogueParams, summarizeCoverage } from "../lib/inventory";
 
@@ -202,7 +203,7 @@ export default function CatalogueClient({
       <header className="page-heading">
         <p className="eyebrow">Vehicle catalogue</p>
         <h1>Search and compare configurations.</h1>
-        <p><a href="/catalogue">Browse research model families</a></p>
+        <p><Link href="/catalogue">Browse research model families</Link></p>
         <p className="muted">Calculation-ready configurations are shown first. Research records remain separate and clearly labelled.</p>
       </header>
       <div className="notice">

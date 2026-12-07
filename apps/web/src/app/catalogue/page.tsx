@@ -49,7 +49,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: Pr
           {researched.map((row) => <div key={row.id} className="manufacturer-card" data-family-id={row.id}>
             <strong>{row.name}</strong>
             <span className="muted small">Research only</span>
-            <Link href={`/catalogue/configurations?q=${encodeURIComponent(row.name)}`}>Search existing configurations</Link>
+            <Link href={`/catalogue/configurations?q=${encodeURIComponent(row.name.replace(/^VW /, "Volkswagen "))}`}>Search existing configurations</Link>
           </div>)}
         </div>
       </section>}
