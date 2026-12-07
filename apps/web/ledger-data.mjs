@@ -121,8 +121,9 @@ function consolidatedRow(cfg) {
     pwrVal ? `${pwrVal} kW` : null,
     positive(s.wltp_range_km) ? `${positive(s.wltp_range_km)} km WLTP` : null,
     firstPrice ? `${firstPrice.market ?? "EU"} €${Number(firstPrice.price_value).toLocaleString("en-US")}` : null,
-    `${cfg.completeness_score ?? 0}% complete`,
+    `${cfg.completeness_score ?? 0}% field coverage`,
   ].filter(Boolean);
+  if (cfg.identity_status === "UNRESOLVED_OBSERVATION") summaryBits.push("unresolved identity");
   if (cfg.conflicts?.length) summaryBits.push(`${cfg.conflicts.length} conflict${cfg.conflicts.length === 1 ? "" : "s"}`);
   if (cfg.quarantine_notices?.length) summaryBits.push("safeguard");
 
@@ -152,7 +153,7 @@ function consolidatedRow(cfg) {
     id: cfg.config_id,
     make: safeMake(cfg.make),
     name,
-    category: "Vehicle configuration",
+    category: cfg.identity_status === "UNRESOLVED_OBSERVATION" ? "Unresolved observation" : "Vehicle configuration",
     completeness: cfg.completeness_score ?? 0,
     status: summaryBits.join(" · "),
     fields: details(

@@ -11,16 +11,16 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | Canonical catalogue records ingested (excl. 2 incomplete identity) | 122 |
 | Owner-approved approximate candidates ingested | 10 |
 | Eligible `PUBLIC_ONLY` NEXUS observations ingested (47 contributing / 167 eligible issues) | 476 |
-| **Unique consolidated vehicle configurations** | **957** |
+| **Unique consolidated vehicle configurations** | **972** |
 | Distinct manufacturers | 47 |
-| Configurations with market price observation(s) | 479 |
-| Configurations with power data | 639 |
-| Configurations with battery data | 240 |
-| Configurations with AT statutory Eigengewicht | 37 |
-| Configurations with cross-source field conflicts flagged | 23 |
+| Configurations with market price observation(s) | 489 |
+| Configurations with power data | 653 |
+| Configurations with battery data | 247 |
+| Configurations with AT statutory Eigengewicht | 38 |
+| Configurations with cross-source field conflicts flagged | 18 |
 | Configurations carrying quarantine/retraction notices | 14 |
-| Average configuration completeness score | 46.2 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 957 configs · 2586 assertions · 517 prices |
+| Average configuration completeness score | 46.5 / 100 |
+| SQLite database (`data/inventory/carautopsy.db`) | 972 configs · 2588 assertions · 520 prices |
 
 ## 2. Safeguards Preserved
 
@@ -32,53 +32,62 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 
 ## 3. Tesla Consolidation Breakdown
 
-Total consolidated Tesla configurations: **25**
+Total consolidated Tesla configurations: **34**
 
 | Config ID | Model | Variant | Battery (Usable / Gross) | Power (30m Cont / Peak) | AT Eigengewicht | Markets / Prices | Sources |
 |---|---|---|---|---|---|---|---|
-| `tesla.model-3.highland.long-range-awd.bev` | Model 3 | Long Range AWD | 79.0 / 83.0 kWh | 153.0 / 366.0 kW | — | AT €49,990 | 2 |
-| `tesla.model-3.pre-highland.long-range-awd.bev` | Model 3 | Long Range AWD | 75.0 / 82.0 kWh | — / 338.0 kW | — | DE €58,990 | 1 |
-| `tesla.model-3.highland.long-range-rwd.bev` | Model 3 | Long Range RWD | 79.0 / 83.0 kWh | 88.0 / 208.0 kW | — | AT €44,990 | 2 |
-| `tesla.model-3.highland.performance.bev` | Model 3 | Performance | 79.0 / 83.0 kWh | 190.0 / 338.0 kW | — | AT €59,990 | 2 |
-| `tesla.model-3.pre-highland.performance.bev` | Model 3 | Performance | 75.0 / 82.0 kWh | — / 338.0 kW | — | DE €64,990 | 1 |
-| `tesla.model-3.pre-highland.standard-range-plus.bev` | Model 3 | Standard Range Plus | 55.0 / 60.0 kWh | — / 208.0 kW | — | DE €45,560 | 1 |
-| `tesla.model-3.highland.standard-rwd.bev` | Model 3 | Standard Range RWD | 60.0 / 64.5 kWh | 88.0 / 208.0 kW | — | AT €37,970, AT €36,990, DE €36,990 | 8 |
+| `tesla.model-3.highland.long-range-awd.my2023.bev` | Model 3 | Long Range AWD | 79.0 / 83.0 kWh | — / 366.0 kW | — | AT €49,990 | 1 |
+| `tesla.model-3.pre-highland.long-range-awd.my2021.bev` | Model 3 | Long Range AWD | 75.0 / 82.0 kWh | — / 338.0 kW | — | DE €58,990 | 1 |
+| `tesla.model-3.highland.long-range-rwd.my2024.bev` | Model 3 | Long Range RWD | 79.0 / 83.0 kWh | — / 208.0 kW | — | AT €44,990 | 1 |
+| `tesla.model-3.highland.performance.awd.my2024.bev` | Model 3 | Performance | 79.0 / 83.0 kWh | — / 338.0 kW | — | AT €59,990 | 1 |
+| `tesla.model-3.pre-highland.performance.awd.my2021.bev` | Model 3 | Performance | 75.0 / 82.0 kWh | — / 338.0 kW | — | DE €64,990 | 1 |
+| `tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev` | Model 3 | Standard Range Plus | 55.0 / 60.0 kWh | — / 208.0 kW | — | DE €45,560 | 1 |
+| `tesla.model-3.highland.standard-rwd.my2023.bev` | Model 3 | Standard Range RWD | 60.0 / 64.5 kWh | — / 208.0 kW | — | AT €36,990, DE €36,990 | 2 |
+| `tesla.model-3.highland.standard-rwd.bev` | Model 3 | Standard Range RWD | 60.0 / 64.5 kWh | 88.0 / — kW | — | AT €37,970 | 5 |
 | `tesla.model-3.standard-rwd.bev` | Model 3 | Standard Range RWD | — / — kWh | — / 208.0 kW | — | AT €36,990 | 1 |
-| `tesla.model-s.facelift-2016.100d.bev` | Model S | 100D | 95.0 / 100.0 kWh | — / 311.0 kW | — | DE €108,420 | 1 |
-| `tesla.model-s.facelift-2016.75d.bev` | Model S | 75D | 71.0 / 75.0 kWh | — / 311.0 kW | — | DE €85,000 | 1 |
-| `tesla.model-s.palladium.dual-motor-awd.bev` | Model S | Dual Motor AWD | 95.0 / 100.0 kWh | — / 493.0 kW | — | AT €89,990, DE €89,990 | 2 |
-| `tesla.model-s.facelift-2016.p100d.bev` | Model S | P100D | 95.0 / 100.0 kWh | — / 500.0 kW | — | DE €145,420 | 1 |
-| `tesla.model-s.palladium.plaid.bev` | Model S | Plaid | 95.0 / 100.0 kWh | — / 750.0 kW | — | AT €109,990 | 1 |
-| `tesla.model-x.original-2016.100d.bev` | Model X | 100D | 95.0 / 100.0 kWh | — / 311.0 kW | — | DE €115,000 | 1 |
-| `tesla.model-x.original-2016.75d.bev` | Model X | 75D | 71.0 / 75.0 kWh | — / 311.0 kW | — | DE €95,000 | 1 |
-| `tesla.model-x.palladium.dual-motor-awd.bev` | Model X | Dual Motor AWD | 95.0 / 100.0 kWh | — / 493.0 kW | — | AT €99,990 | 1 |
-| `tesla.model-x.original-2016.p100d.bev` | Model X | P100D | 95.0 / 100.0 kWh | — / 500.0 kW | — | DE €145,000 | 1 |
-| `tesla.model-x.palladium.plaid.bev` | Model X | Plaid | 95.0 / 100.0 kWh | — / 750.0 kW | — | AT €119,990 | 1 |
-| `tesla.model-y.juniper.long-range-awd.bev` | Model Y | Long Range AWD | 79.0 / 83.0 kWh | — / 338.0 kW | — | AT €54,990 | 1 |
-| `tesla.model-y.pre-juniper.long-range-awd.bev` | Model Y | Long Range AWD | 75.0 / 79.0 kWh | — / 255.0 kW | — | DE €55,990 | 2 |
-| `tesla.model-y.juniper.long-range-rwd.bev` | Model Y | Long Range RWD (Maximum Range) | 79.0 / 83.0 kWh | 114.0 / 220.0 kW | 1953.0 kg | AT €50,990, AT €49,990 | 6 |
-| `tesla.model-y.juniper.performance.bev` | Model Y | Performance | 79.0 / 83.0 kWh | — / 338.0 kW | — | AT €62,990 | 1 |
-| `tesla.model-y.pre-juniper.performance.bev` | Model Y | Performance | 79.0 / 82.0 kWh | — / 338.0 kW | — | DE €65,990 | 1 |
-| `tesla.model-y.juniper.standard-rwd.bev` | Model Y | Standard Range RWD | 60.0 / 64.5 kWh | 114.0 / 220.0 kW | 1906.0 kg | AT €39,990, AT €40,990, AT €40,990, AT €39,990, DE €39,990 | 10 |
-| `tesla.model-y.pre-juniper.standard-rwd.bev` | Model Y | Standard Range RWD | 57.5 / 60.0 kWh | — / 220.0 kW | — | DE €45,990 | 2 |
+| `tesla.model-3.highland.long-range-awd.bev` | Model 3 | Long Range AWD | — / — kWh | 153.0 / — kW | — | — | 1 |
+| `tesla.model-3.highland.long-range-rwd.bev` | Model 3 | Long Range RWD | — / — kWh | 88.0 / — kW | — | — | 1 |
+| `tesla.model-3.highland.performance.bev` | Model 3 | Performance | — / — kWh | 190.0 / — kW | — | — | 1 |
+| `tesla.model-3.highland.standard-rwd.my2026.bev` | Model 3 | Standard Range RWD | — / — kWh | — / — kW | — | — | 1 |
+| `tesla.model-s.facelift-2016.100d.awd.my2017.bev` | Model S | 100D | 95.0 / 100.0 kWh | — / 311.0 kW | — | DE €108,420 | 1 |
+| `tesla.model-s.facelift-2016.75d.awd.my2016.bev` | Model S | 75D | 71.0 / 75.0 kWh | — / 311.0 kW | — | DE €85,000 | 1 |
+| `tesla.model-s.palladium.dual-motor-awd.my2021.bev` | Model S | Dual Motor AWD | 95.0 / 100.0 kWh | — / 493.0 kW | — | AT €89,990, DE €89,990 | 2 |
+| `tesla.model-s.facelift-2016.p100d.awd.my2016.bev` | Model S | P100D | 95.0 / 100.0 kWh | — / 500.0 kW | — | DE €145,420 | 1 |
+| `tesla.model-s.palladium.plaid.awd.my2021.bev` | Model S | Plaid | 95.0 / 100.0 kWh | — / 750.0 kW | — | AT €109,990 | 1 |
+| `tesla.model-x.original-2016.100d.awd.my2017.bev` | Model X | 100D | 95.0 / 100.0 kWh | — / 311.0 kW | — | DE €115,000 | 1 |
+| `tesla.model-x.original-2016.75d.awd.my2016.bev` | Model X | 75D | 71.0 / 75.0 kWh | — / 311.0 kW | — | DE €95,000 | 1 |
+| `tesla.model-x.palladium.dual-motor-awd.my2021.bev` | Model X | Dual Motor AWD | 95.0 / 100.0 kWh | — / 493.0 kW | — | AT €99,990 | 1 |
+| `tesla.model-x.original-2016.p100d.awd.my2017.bev` | Model X | P100D | 95.0 / 100.0 kWh | — / 500.0 kW | — | DE €145,000 | 1 |
+| `tesla.model-x.palladium.plaid.awd.my2021.bev` | Model X | Plaid | 95.0 / 100.0 kWh | — / 750.0 kW | — | AT €119,990 | 1 |
+| `tesla.model-y.juniper.long-range-awd.my2025.bev` | Model Y | Long Range AWD | 79.0 / 83.0 kWh | — / 338.0 kW | — | AT €54,990 | 1 |
+| `tesla.model-y.pre-juniper.long-range-awd.my2021.bev` | Model Y | Long Range AWD | 79.0 / 82.0 kWh | — / 338.0 kW | — | DE €55,990 | 1 |
+| `tesla.model-y.juniper.long-range-rwd.bev` | Model Y | Long Range RWD (Maximum Range) | — / — kWh | 114.0 / 220.0 kW | 1953.0 kg | AT €50,990 | 5 |
+| `tesla.model-y.juniper.long-range-rwd.my2025.bev` | Model Y | Long Range RWD (Maximum Range) | 79.0 / 83.0 kWh | — / 220.0 kW | — | AT €49,990 | 1 |
+| `tesla.model-y.juniper.performance.awd.my2025.bev` | Model Y | Performance | 79.0 / 83.0 kWh | — / 338.0 kW | — | AT €62,990 | 1 |
+| `tesla.model-y.pre-juniper.performance.awd.my2021.bev` | Model Y | Performance | 79.0 / 82.0 kWh | — / 338.0 kW | — | DE €65,990 | 1 |
+| `tesla.model-y.juniper.standard-rwd.bev` | Model Y | Standard Range RWD | — / — kWh | 114.0 / 220.0 kW | 1981.0 kg | AT €40,990, AT €40,990 | 7 |
+| `tesla.model-y.juniper.standard-rwd.my2025.bev` | Model Y | Standard Range RWD | 60.0 / 64.5 kWh | 114.0 / 220.0 kW | 1906.0 kg | AT €39,990, AT €39,990, DE €39,990 | 3 |
+| `tesla.model-y.pre-juniper.standard-rwd.my2021.bev` | Model Y | Standard Range RWD | 60.0 / 64.5 kWh | — / 220.0 kW | — | DE €45,990 | 1 |
+| `tesla.model-y.pre-juniper.long-range-awd.my2024.bev` | Model Y | Long Range AWD | 75.0 / 79.0 kWh | — / 255.0 kW | — | — | 1 |
+| `tesla.model-y.pre-juniper.standard-rwd.my2024.bev` | Model Y | Standard Range RWD | 57.5 / 60.0 kWh | — / 220.0 kW | — | — | 1 |
 
 ## 4. Manufacturer Breakdown (Unique Consolidated Configurations)
 
 | Manufacturer | Configurations |
 |---|---:|
 | Skoda | 137 |
-| Volkswagen | 114 |
+| Volkswagen | 116 |
 | BMW | 62 |
 | Mercedes-Benz | 58 |
-| Renault | 54 |
+| Renault | 58 |
 | Audi | 47 |
-| Opel | 44 |
-| Peugeot | 42 |
-| Fiat | 41 |
+| Opel | 46 |
+| Fiat | 44 |
 | Dacia | 37 |
+| Peugeot | 37 |
 | Citroen | 34 |
+| Tesla | 34 |
 | SEAT | 28 |
-| Tesla | 25 |
 | Cupra | 20 |
 | Alfa Romeo | 17 |
 | DS Automobiles | 17 |

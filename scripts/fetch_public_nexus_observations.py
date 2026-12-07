@@ -184,10 +184,38 @@ def extract_json_objects(text: str) -> list[Any]:
     return objs
 
 
+def verify_payload_digest(issue_body: str, payload_text: str) -> tuple[bool, str]:
+    """R03: Verify retrieved payload matches the immutable Payload SHA-256 recorded in the NEXUS receipt."""
+    m = re.search(r"Payload SHA-256:\s*([0-9a-f]{64})", issue_body or "", flags=re.I)
+    if not m:
+        return False, "MISSING_RECEIPT_SHA256"
+    expected = m.group(1).lower()
+    raw_bytes = payload_text.encode("utf-8")
+    candidates = {
+        hashlib.sha256(raw_bytes).hexdigest(),
+        hashlib.sha256(raw_bytes.rstrip(b"\n")).hexdigest(),
+        hashlib.sha256(raw_bytes.replace(b"\r\n", b"\n")).hexdigest(),
+    }
+    fm = re.search(r"## Raw sanitized response\s*\r?\n(`{3,4}[^\r\n]*\r?\n.*)", payload_text, flags=re.S)
+    if fm:
+        fb = fm.group(1).encode("utf-8")
+        candidates.add(hashlib.sha256(fb).hexdigest())
+        if len(fb) > 1:
+            candidates.add(hashlib.sha256(fb[:-1]).hexdigest())
+        fm_inner = re.search(r"## Raw sanitized response\s*\r?\n`{3,4}[^\r\n]*\r?\n(.*?)\r?\n`{3,4}\s*$", payload_text, flags=re.S)
+        if fm_inner:
+            ib = fm_inner.group(1).encode("utf-8")
+            candidates.add(hashlib.sha256(ib).hexdigest())
+            candidates.add(hashlib.sha256(ib + b"\n").hexdigest())
+    if expected in candidates:
+        return True, expected
+    return False, f"MISMATCH(expected={expected})"
+
+
 def fetch_or_load_all_issues(
     blocked: set[int],
     refresh: bool,
-) -> tuple[list[int], dict[str, Any]]:
+) -> tuple[list[int], dict[str, Any], dict[int, str]]:
     ALL_ISSUES_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
     if ALL_ISSUES_CACHE_PATH.exists() and not refresh:
         issues = json.loads(ALL_ISSUES_CACHE_PATH.read_text(encoding="utf-8"))
@@ -203,6 +231,7 @@ def fetch_or_load_all_issues(
 
     payload_cache = json.loads(PAYLOAD_CACHE_PATH.read_text(encoding="utf-8")) if (PAYLOAD_CACHE_PATH.exists() and not refresh) else {}
     eligible_nums: list[int] = []
+    issue_bodies: dict[int, str] = {}
 
     for iss in sorted(issues, key=lambda x: x["number"]):
         num = iss["number"]
@@ -216,6 +245,7 @@ def fetch_or_load_all_issues(
         if re.search(r"\bLOCAL_ONLY\b", body):
             continue
         eligible_nums.append(num)
+        issue_bodies[num] = body
         k = str(num)
         if k in payload_cache:
             continue
@@ -247,7 +277,7 @@ def fetch_or_load_all_issues(
             }
 
     PAYLOAD_CACHE_PATH.write_text(json.dumps(payload_cache, indent=2, ensure_ascii=False), encoding="utf-8")
-    return eligible_nums, payload_cache
+    return eligible_nums, payload_cache, issue_bodies
 
 
 def extract_record(
@@ -753,32 +783,53 @@ def walk_payload_obj(obj: Any, issue_num: int, ctx: dict[str, Any], out: list[di
             walk_payload_obj(child, issue_num, new_ctx, out)
 
 
+def _infer_issue93_identity(variant: str) -> tuple[str | None, str | None, str | None, int | None]:
+    """R02: Infer (make, model, powertrain, model_year) per #93 Markdown row rather than hardcoding Peugeot."""
+    vl = variant.lower()
+    if "e-3008" in vl or "3008" in vl:
+        return "Peugeot", "E-3008", "BEV", 2024
+    if "grande panda" in vl:
+        pt = "BEV" if "elektro" in vl or "electric" in vl else ("HEV" if "hybrid" in vl else None)
+        return "Fiat", "Grande Panda", pt, 2026
+    if "corsa" in vl:
+        pt = "BEV" if "electric" in vl or "elektro" in vl else None
+        return "Opel", "Corsa", pt, None
+    return None, None, None, None
+
+
 def parse_issue_93_markdown(text: str) -> list[dict[str, Any]]:
-    by_variant: dict[str, dict[str, Any]] = {}
+    by_key: dict[tuple[str, str], dict[str, Any]] = {}
     for line in text.splitlines():
         if not line.startswith("|") or line.startswith("|---") or "Record ID" in line:
             continue
         cols = [c.strip().strip("*") for c in line.split("|")[1:-1]]
         if len(cols) < 8:
             continue
-        rec_id, field_name, _old, proposed, _unit, variant, _market, url = cols[:8]
-        val = positive_float(proposed.replace("**", "").strip())
+        rec_id, field_name, _old, proposed, _unit, variant, market, url = cols[:8]
+        make, model, pt, my = _infer_issue93_identity(variant)
+        if not make or not model:
+            continue
+        val_str = proposed.replace("**", "").strip().replace(",", "")
+        val = positive_float(val_str)
         if val is None or not variant:
             continue
-        entry = by_variant.setdefault(
-            variant,
+        v_slug = re.sub(r"[^a-z0-9]+", "-", variant.lower()).strip("-") or "variant"
+        obs_id = f"93:{rec_id}:{v_slug}"
+        entry = by_key.setdefault(
+            (rec_id, variant),
             {
-                "obs_id": f"93:{rec_id}",
+                "obs_id": obs_id,
                 "source_issue": 93,
                 "source_url": url.strip("` "),
-                "make": "Peugeot",
-                "model": "E-3008",
+                "make": make,
+                "model": model,
                 "generation": None,
                 "variant": variant,
                 "trim": None,
-                "model_year": 2024,
-                "powertrain": "BEV",
+                "model_year": my,
+                "powertrain": pt,
                 "drivetrain": None,
+                "body_style": None,
                 "specs": {
                     "electric_continuous_power_kw": None,
                     "electric_peak_power_kw": None,
@@ -799,11 +850,22 @@ def parse_issue_93_markdown(text: str) -> list[dict[str, Any]]:
             },
         )
         fl = field_name.lower()
-        if "peak" in fl and "power" in fl:
+        if "peak" in fl and "power" in fl and pt == "BEV":
             entry["specs"]["electric_peak_power_kw"] = val
-        elif "continuous" in fl and "power" in fl:
+        elif "continuous" in fl and "power" in fl and pt == "BEV":
             entry["specs"]["electric_continuous_power_kw"] = val
-    return list(by_variant.values())
+        elif "battery net capacity" in fl:
+            entry["specs"]["battery_usable_kwh"] = val
+        elif "list price" in fl and ("€" in _unit or "eur" in _unit.lower() or "at" in market.lower()):
+            entry["market_observation"] = {
+                "market": clean_str(market) or "AT",
+                "price_value": val,
+                "currency": "EUR",
+                "price_basis": "observed_gross",
+                "price_date": "2026-12",
+                "source_id": "NEXUS #93",
+            }
+    return list(by_key.values())
 
 
 def load_curated_5_rows() -> list[dict[str, Any]]:
@@ -898,7 +960,7 @@ def main() -> int:
         for item in retracted.get(grp, []):
             blocked.update(item.get("nexus_issues", []))
 
-    pub_issues, payload_cache = fetch_or_load_all_issues(
+    pub_issues, payload_cache, issue_bodies = fetch_or_load_all_issues(
         blocked=blocked,
         refresh=args.refresh,
     )
@@ -908,11 +970,18 @@ def main() -> int:
     extracted.extend(curated_rows)
 
     per_issue_counts: dict[int, int] = {}
+    digest_verified: list[int] = []
+    digest_mismatches: list[dict[str, Any]] = []
     for issue_num in pub_issues:
         item = payload_cache.get(str(issue_num))
         if not item:
             continue
         content = item.get("content") or ""
+        ok, digest_detail = verify_payload_digest(issue_bodies.get(issue_num, ""), content)
+        if not ok:
+            digest_mismatches.append({"issue": issue_num, "detail": digest_detail})
+            continue
+        digest_verified.append(issue_num)
         issue_recs: list[dict[str, Any]] = []
         if issue_num == 93:
             issue_recs.extend(parse_issue_93_markdown(content))
@@ -922,12 +991,25 @@ def main() -> int:
         per_issue_counts[issue_num] = len(issue_recs)
         extracted.extend(issue_recs)
 
+    # R02: Guarantee globally unique obs_id across all extracted rows
+    seen_obs: set[str] = set()
+    for o in extracted:
+        base_id = o["obs_id"]
+        if base_id in seen_obs:
+            suffix = 2
+            while f"{base_id}#{suffix}" in seen_obs:
+                suffix += 1
+            o["obs_id"] = f"{base_id}#{suffix}"
+        seen_obs.add(o["obs_id"])
+
     contributing_issues = sorted({o["source_issue"] for o in extracted if o.get("source_issue")})
     payload = {
-        "schema_version": 3,
+        "schema_version": 4,
         "scope": "PUBLIC_ONLY",
         "blocked_issues_excluded": sorted(blocked),
         "eligible_issues_count": len(pub_issues),
+        "digest_verified_issues": len(digest_verified),
+        "digest_mismatch_issues": digest_mismatches,
         "issues_contributing_observations": len(contributing_issues),
         "contributing_issues": contributing_issues,
         "eligible_issues": pub_issues,

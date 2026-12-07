@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "scope": "PUBLIC_ONLY",
   "blocked_issues_excluded": [
     213,
@@ -10,6 +10,8 @@
     224
   ],
   "eligible_issues_count": 167,
+  "digest_verified_issues": 167,
+  "digest_mismatch_issues": [],
   "issues_contributing_observations": 47,
   "contributing_issues": [
     65,
@@ -1582,7 +1584,7 @@
       "market_observation": null
     },
     {
-      "obs_id": "93:B015-003",
+      "obs_id": "93:B015-003:e-3008-electric-210-allure-gt",
       "source_issue": 93,
       "source_url": "https://www.media.stellantis.com/at-de/peugeot/press/der-neue-peugeot-e-3008-der-vollelektrische-fastback-suv-der-naechsten-generation",
       "make": "Peugeot",
@@ -1593,6 +1595,7 @@
       "model_year": 2024,
       "powertrain": "BEV",
       "drivetrain": null,
+      "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 157.0,
@@ -1612,7 +1615,7 @@
       "market_observation": null
     },
     {
-      "obs_id": "93:B015-004",
+      "obs_id": "93:B015-004:e-3008-long-range-230",
       "source_issue": 93,
       "source_url": "Same as above",
       "make": "Peugeot",
@@ -1623,6 +1626,7 @@
       "model_year": 2024,
       "powertrain": "BEV",
       "drivetrain": null,
+      "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 170.0,
@@ -1642,7 +1646,7 @@
       "market_observation": null
     },
     {
-      "obs_id": "93:B015-005",
+      "obs_id": "93:B015-005:e-3008-dual-motor-320-awd",
       "source_issue": 93,
       "source_url": "Same as above",
       "make": "Peugeot",
@@ -1653,6 +1657,7 @@
       "model_year": 2024,
       "powertrain": "BEV",
       "drivetrain": null,
+      "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 240.0,
@@ -1672,17 +1677,18 @@
       "market_observation": null
     },
     {
-      "obs_id": "93:B014-017",
+      "obs_id": "93:B014-017:2026-fiat-grande-panda-base-configuration-model-year-2026",
       "source_issue": 93,
       "source_url": "https://www.fiat.at/fiat-welt/news/fiat-panda-Familie",
-      "make": "Peugeot",
-      "model": "E-3008",
+      "make": "Fiat",
+      "model": "Grande Panda",
       "generation": null,
       "variant": "2026 Fiat Grande Panda (base configuration, model-year 2026)",
       "trim": null,
-      "model_year": 2024,
-      "powertrain": "BEV",
+      "model_year": 2026,
+      "powertrain": null,
       "drivetrain": null,
+      "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
@@ -1699,20 +1705,28 @@
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
-      "market_observation": null
+      "market_observation": {
+        "market": "Austria (AT)",
+        "price_value": 17400.0,
+        "currency": "EUR",
+        "price_basis": "observed_gross",
+        "price_date": "2026-12",
+        "source_id": "NEXUS #93"
+      }
     },
     {
-      "obs_id": "93:B014-018",
+      "obs_id": "93:B014-018:grande-panda-hybrid",
       "source_issue": 93,
       "source_url": "https://www.oeamtc.at/...` (ÖAMTC article)",
-      "make": "Peugeot",
-      "model": "E-3008",
+      "make": "Fiat",
+      "model": "Grande Panda",
       "generation": null,
       "variant": "Grande Panda Hybrid",
       "trim": null,
-      "model_year": 2024,
-      "powertrain": "BEV",
+      "model_year": 2026,
+      "powertrain": "HEV",
       "drivetrain": null,
+      "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
@@ -1729,20 +1743,28 @@
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
-      "market_observation": null
+      "market_observation": {
+        "market": "AT",
+        "price_value": 19400.0,
+        "currency": "EUR",
+        "price_basis": "observed_gross",
+        "price_date": "2026-12",
+        "source_id": "NEXUS #93"
+      }
     },
     {
-      "obs_id": "93:B014-018",
+      "obs_id": "93:B014-018:grande-panda-elektro",
       "source_issue": 93,
       "source_url": "Same ÖAMTC article",
-      "make": "Peugeot",
-      "model": "E-3008",
+      "make": "Fiat",
+      "model": "Grande Panda",
       "generation": null,
       "variant": "Grande Panda Elektro",
       "trim": null,
-      "model_year": 2024,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
+      "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
@@ -1759,26 +1781,34 @@
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
-      "market_observation": null
+      "market_observation": {
+        "market": "AT",
+        "price_value": 23900.0,
+        "currency": "EUR",
+        "price_basis": "observed_gross",
+        "price_date": "2026-12",
+        "source_id": "NEXUS #93"
+      }
     },
     {
-      "obs_id": "93:B016-006",
+      "obs_id": "93:B016-006:corsa-electric-136-ps",
       "source_issue": 93,
       "source_url": "https://www.opel.de/hub/datasheet/corsa-my26-de.html",
-      "make": "Peugeot",
-      "model": "E-3008",
+      "make": "Opel",
+      "model": "Corsa",
       "generation": null,
       "variant": "Corsa Electric 136 PS",
       "trim": null,
-      "model_year": 2024,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": null,
+      "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
+        "battery_usable_kwh": 46.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": null,
@@ -1792,23 +1822,24 @@
       "market_observation": null
     },
     {
-      "obs_id": "93:B016-006",
+      "obs_id": "93:B016-006:corsa-electric-156-ps-115-kw",
       "source_issue": 93,
       "source_url": "https://www.opel.de/hub/datasheet/corsa-my26-de.html",
-      "make": "Peugeot",
-      "model": "E-3008",
+      "make": "Opel",
+      "model": "Corsa",
       "generation": null,
       "variant": "Corsa Electric 156 PS / 115 kW",
       "trim": null,
-      "model_year": 2024,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": null,
+      "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
+        "battery_usable_kwh": 51.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": null,

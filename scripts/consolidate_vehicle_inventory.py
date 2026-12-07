@@ -603,6 +603,11 @@ def add_observation_to_store(
     pt_key = catalog_quality.slugify(pt or "unknown")
     body_clean = clean_str(body_style_raw)
     body_slug = catalog_quality.slugify(body_clean) if body_clean else None
+    dt_clean = clean_str(drivetrain_raw)
+    dt_slug = catalog_quality.slugify(dt_clean) if dt_clean else None
+    if dt_slug in ("all-wheel-drive", "4wd", "4x4", "allrad"):
+        dt_slug = "awd"
+
     if make_slug == "tesla":
         gen_slug, gen_disp = normalize_tesla_generation(model_slug, gen, variant_raw, model_year, source_id)
         if gen_disp:
@@ -611,24 +616,35 @@ def add_observation_to_store(
         if gen_slug:
             id_parts.append(gen_slug)
         id_parts.append(v_key)
+        if dt_slug and dt_slug not in v_key:
+            id_parts.append(dt_slug)
+        if isinstance(model_year, int):
+            id_parts.append(f"my{model_year}")
         id_parts.append(pt_key)
         cfg_id = ".".join(id_parts)
     else:
-        # F01: Include generation and body_style when known to prevent cross-generation/body collisions
+        # R01: Include generation, body_style, drivetrain, and model_year when known to prevent collisions
         gen_slug = catalog_quality.slugify(gen) if gen else None
         id_parts = [make_slug, model_slug]
         if gen_slug:
             id_parts.append(gen_slug)
         id_parts.append(v_key)
+        if dt_slug and dt_slug not in v_key:
+            id_parts.append(dt_slug)
         if body_slug and body_slug not in v_key:
             id_parts.append(body_slug)
+        if isinstance(model_year, int):
+            id_parts.append(f"my{model_year}")
         id_parts.append(pt_key)
         cfg_id = ".".join(id_parts)
+
+    identity_status = "RESOLVED_CONFIGURATION" if (gen or isinstance(model_year, int)) else "UNRESOLVED_OBSERVATION"
 
     entry = store.setdefault(
         cfg_id,
         {
             "config_id": cfg_id,
+            "identity_status": identity_status,
             "make": make_disp,
             "make_slug": make_slug,
             "model": model_disp,
@@ -820,7 +836,8 @@ def write_sqlite_db(db_path: Path, inventory: dict[str, Any]) -> dict[str, int]:
                 source_count INTEGER NOT NULL,
                 conflict_count INTEGER NOT NULL,
                 quarantine_count INTEGER NOT NULL,
-                confidence TEXT NOT NULL
+                confidence TEXT NOT NULL,
+                identity_status TEXT NOT NULL
             );
             CREATE TABLE spec_assertions (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -906,8 +923,8 @@ def write_sqlite_db(db_path: Path, inventory: dict[str, Any]) -> dict[str, int]:
                     battery_usable_kwh, battery_gross_kwh, battery_unspecified_kwh,
                     wltp_consumption_kwh_100km, measured_consumption_kwh_100km, wltp_consumption_l_100km,
                     wltp_range_km, measured_range_km, at_own_weight_kg, curb_weight_kg, gross_vehicle_weight_kg,
-                    completeness_score, source_count, conflict_count, quarantine_count, confidence
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    completeness_score, source_count, conflict_count, quarantine_count, confidence, identity_status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     cfg["config_id"], mod_id, cfg["make"], cfg["model"], cfg.get("generation"),
@@ -918,7 +935,7 @@ def write_sqlite_db(db_path: Path, inventory: dict[str, Any]) -> dict[str, int]:
                     s["wltp_consumption_kwh_100km"], s["measured_consumption_kwh_100km"], s["wltp_consumption_l_100km"],
                     s["wltp_range_km"], s["measured_range_km"], s["at_own_weight_kg"], s["curb_weight_kg"], s["gross_vehicle_weight_kg"],
                     cfg["completeness_score"], len(cfg["provenance"]), len(cfg["conflicts"]), len(cfg["quarantine_notices"]),
-                    cfg["confidence"],
+                    cfg["confidence"], cfg.get("identity_status", "UNRESOLVED_OBSERVATION"),
                 ),
             )
             counts["configurations"] += 1
