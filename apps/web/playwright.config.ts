@@ -7,7 +7,7 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL: "http://127.0.0.1:3199",
-    channel: "msedge",
+    ...(process.platform === "win32" ? { channel: "msedge" } : {}),
     trace: "retain-on-failure",
   },
   webServer: {

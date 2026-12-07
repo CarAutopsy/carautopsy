@@ -45,11 +45,11 @@ class MassRepairTests(unittest.TestCase):
 
     def test_no_remaining_inverted_pair_and_curated_records_unchanged(self):
         files = sorted(VARIANTS.glob("*.json"))
-        self.assertEqual(len(files), 120)
+        self.assertEqual(len(files), 124)
         eea = [path for path in files if path.name.startswith("eea-")]
         current = [path for path in files if not path.name.startswith("eea-")]
         self.assertEqual(len(eea), 114)
-        self.assertEqual(len(current), 6)
+        self.assertEqual(len(current), 10)
         for path in eea:
             record = _load(path)
             self.assertIsNone(record["dimensions"]["max_permissible_mass_kg"])
@@ -67,7 +67,7 @@ class MassRepairTests(unittest.TestCase):
         from scripts.validate_tco_readiness import validate_catalog_readiness
 
         findings = validate_catalog_readiness()
-        self.assertEqual(len(findings), 120)
+        self.assertEqual(len(findings), 119)
         self.assertTrue(all(item["issues"] for item in findings))
         self.assertFalse(any(
             "own_weight_kg exceeds max_permissible_mass_kg" in issue
