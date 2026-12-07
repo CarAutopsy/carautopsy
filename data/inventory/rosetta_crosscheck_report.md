@@ -7,7 +7,7 @@
 - Separate high-risk observations audited (`status != OBSERVED`, `AMBIGUOUS`, or HSN-only anchor): **19** (8 additional outside random sample; zero substitution)
 - Random sample verdicts: `{'MATCH': 79}` (`SAME_SOURCE_INDEPENDENT_EXTRACTION`)
 - High-risk sweep verdicts: `{'MATCH': 19}`
-- Public-only rights redaction: `True` (`16` `EUROTAX_RESTRICTED` IDs/codes redacted in sample & results when true)
+- Public-only rights redaction: `True` (`20` `EUROTAX_RESTRICTED` IDs/codes redacted in sample & results when true)
 
 > **Scope limitation:** Passing the stratified random cross-check verifies only the **sampled** rows against their pinned source payloads; unsampled rows remain provisional (`SAME_SOURCE_INDEPENDENT_EXTRACTION` applies only to checked rows). Same-source independent extraction does NOT establish independent factual corroboration.
 

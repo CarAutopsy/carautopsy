@@ -179,28 +179,28 @@ Total consolidated Tesla configurations: **34**
 
 ## 6. ROSETTA National & EU Identifier Crosswalk Summary
 
-- Total ROSETTA identifier observations analyzed: **149** (`133` exported; `16` withheld in export due to rights)
+- Total ROSETTA identifier observations analyzed: **149** (`129` exported; `20` withheld in export due to rights)
 - Eligible `OBSERVED` linkable observations: **137** (`EXCEPTION_MARKER` / `0000/000` / HSN-only anchors / `EXPLICITLY_NOT_ASSIGNED` / `UNKNOWN` excluded from configuration links)
-- Linked observations: **135** (561 links total, 526 exported); unmatched observations: **14**
-- Link match status breakdown: `{'AMBIGUOUS': 548, 'EXACT_CONFIGURATION': 6, 'FAMILY_CANDIDATE': 7}`
+- Linked observations: **135** (1001 links total, 920 exported); unmatched observations: **14**
+- Link match status breakdown: `{'AMBIGUOUS': 988, 'FAMILY_CANDIDATE': 13}`
 
 | Identifier System | Observations | Configuration Links |
 |---|---:|---:|
-| `AT_NATCODE` | 20 | 45 |
-| `DE_HSN_TSN` | 49 | 124 |
-| `EU_TYPE_APPROVAL_TVV` | 80 | 392 |
+| `AT_NATCODE` | 20 | 81 |
+| `DE_HSN_TSN` | 49 | 177 |
+| `EU_TYPE_APPROVAL_TVV` | 80 | 743 |
 
 ### Coverage by Manufacturer & Country
 
 | Manufacturer | Country | Observations | Linked Obs | Unique Configs Linked | Total Links | Restricted Obs |
 |---|---|---:|---:|---:|---:|---:|
-| Skoda | EU | 79 | 79 | 43 | 391 | 0 |
-| Tesla | DE | 22 | 22 | 17 | 78 | 0 |
-| Volkswagen | DE | 10 | 9 | 18 | 25 | 0 |
-| Skoda | AT | 8 | 8 | 22 | 24 | 7 |
-| Skoda | DE | 8 | 8 | 20 | 21 | 0 |
-| Volkswagen | AT | 7 | 5 | 10 | 11 | 6 |
-| Tesla | AT | 5 | 3 | 8 | 10 | 3 |
+| Skoda | EU | 79 | 79 | 83 | 742 | 0 |
+| Tesla | DE | 22 | 22 | 24 | 122 | 0 |
+| Volkswagen | DE | 10 | 9 | 21 | 32 | 0 |
+| Skoda | AT | 8 | 8 | 45 | 53 | 8 |
+| Skoda | DE | 8 | 8 | 22 | 23 | 0 |
+| Volkswagen | AT | 7 | 5 | 11 | 12 | 7 |
+| Tesla | AT | 5 | 3 | 11 | 16 | 5 |
 | UNSPECIFIED | DE | 4 | 0 | 0 | 0 | 0 |
 | Audi | DE | 1 | 0 | 0 | 0 | 0 |
 | BMW | DE | 1 | 0 | 0 | 0 | 0 |

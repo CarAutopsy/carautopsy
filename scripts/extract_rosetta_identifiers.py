@@ -12,7 +12,9 @@ rights/licensing metadata (e.g. EUROTAX_RESTRICTED). Never fabricates codes.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 import re
 import subprocess
 import sys
@@ -29,6 +31,52 @@ import fetch_public_nexus_observations as fpn  # noqa: E402
 NEXUS_LOCAL_REPO = Path(r"C:\Users\Architekt\Documents\GitHub\Projects\nexus-intel-hub")
 IDENTITY_MAP_V1 = ROOT / "docs/data-sources/identity-map/v1.json"
 OUT_PATH = ROOT / "data/inventory/rosetta_identifier_observations.json"
+
+SEED_PREFIX = "ROSETTA-310-v1"
+PUBLIC_EXPORT_RIGHTS_ALLOWLIST = frozenset({
+    "CC BY 4.0",
+    "CC BY 4.0 (EEA type-approval microdata)",
+    "CC0 1.0",
+    "DL_DE_BY_2_0",
+    "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
+    "ASTRA_OPEN_DATA_SWISS",
+    "PUBLIC_SECONDARY_DIRECTORY",
+})
+ALLOWED_PEER_VERDICTS = frozenset({"MATCH", "CONFLICT", "INSUFFICIENT_EVIDENCE", "ACCESS_BLOCKED"})
+
+
+def is_public_export_allowed(rights_status: Any, source_scope: Any) -> bool:
+    """Fail-closed explicit allowlist for PUBLIC_ONLY export/search eligibility."""
+    if source_scope != "PUBLIC_ONLY":
+        return False
+    rights = fpn.clean_str(rights_status)
+    if not rights:
+        return False
+    return rights in PUBLIC_EXPORT_RIGHTS_ALLOWLIST
+
+
+def canonical_manifest_sha256(manifest: dict[str, Any]) -> str:
+    body = {k: v for k, v in manifest.items() if k != "manifest_sha256"}
+    encoded = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def compute_stratified_sample_ids(observations: list[dict[str, Any]], manifest_sha256: str) -> set[str]:
+    strata: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    for obs in observations:
+        key = (str(obs["country"]), str(obs["system"]), fpn.clean_str(obs.get("make")) or "UNSPECIFIED")
+        strata.setdefault(key, []).append(obs)
+    required: set[str] = set()
+    for items in strata.values():
+        ranked = sorted(
+            items,
+            key=lambda o: (
+                hashlib.sha256(f"{SEED_PREFIX}|{manifest_sha256}|{o['observation_id']}".encode("utf-8")).hexdigest(),
+                o["observation_id"],
+            ),
+        )
+        required.update(o["observation_id"] for o in ranked[: math.ceil(len(items) / 2)])
+    return required
 
 
 def load_verified_nexus_issue(issue_num: int) -> tuple[str, dict[str, Any]]:
@@ -281,41 +329,119 @@ def parse_identity_map_v1() -> list[dict[str, Any]]:
     return out
 
 
-def load_frozen_rosetta_lanes() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Ingest optional frozen OpenCode (#311) / Cline (#312) lanes only if frozen + peer-checked."""
-    rosetta_dir = ROOT / "data/research/rosetta"
+def validate_and_load_frozen_lane(lane_root: Path, expected_lane: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Fail-closed validator for frozen OpenCode (#311) / Cline (#312) lanes and peer verification."""
+    manifest_path = lane_root / "manifest.json"
+    if not manifest_path.exists():
+        return [], {}
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("lane") != expected_lane:
+        raise ValueError(f"{lane_root}: manifest lane {manifest.get('lane')!r} != expected {expected_lane!r}")
+
+    frozen_commit = str(manifest.get("frozen_commit") or "")
+    manifest_sha = str(manifest.get("manifest_sha256") or "")
+    if not re.fullmatch(r"[0-9a-f]{40}", frozen_commit):
+        raise ValueError(f"{lane_root}: invalid frozen_commit {frozen_commit!r}")
+    if not re.fullmatch(r"[0-9a-f]{64}", manifest_sha):
+        raise ValueError(f"{lane_root}: invalid manifest_sha256 {manifest_sha!r}")
+    if manifest_sha != canonical_manifest_sha256(manifest):
+        raise ValueError(f"{lane_root}: manifest_sha256 does not match canonical manifest content")
+
+    obs_dir = lane_root / "observations"
+    files_map = manifest.get("files")
+    if not obs_dir.exists() or not isinstance(files_map, dict) or not files_map:
+        raise ValueError(f"{lane_root}: missing observations/ directory or empty manifest.files map")
+
+    actual_shards = {f"observations/{p.name}": p for p in sorted(obs_dir.glob("*.jsonl"))}
+    if not actual_shards or set(actual_shards.keys()) != set(files_map.keys()):
+        raise ValueError(f"{lane_root}: observations shard set {sorted(actual_shards)} != manifest.files {sorted(files_map)}")
+
+    rows: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for rel, path in sorted(actual_shards.items()):
+        actual_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        expected_sha = str(files_map.get(rel) or "")
+        if actual_sha != expected_sha:
+            raise ValueError(f"{lane_root}: SHA-256 mismatch on {rel}: actual={actual_sha} != manifest={expected_sha}")
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row.get("source_scope") != "PUBLIC_ONLY":
+                raise ValueError(f"{lane_root}: non-PUBLIC_ONLY row in frozen corpus ({row.get('observation_id')!r})")
+            oid = row.get("observation_id")
+            if not oid or oid in seen_ids:
+                raise ValueError(f"{lane_root}: missing or duplicate observation_id {oid!r}")
+            if not row.get("country") or not row.get("system"):
+                raise ValueError(f"{lane_root}: missing country/system on {oid!r}")
+            seen_ids.add(oid)
+            rows.append(row)
+
+    if not rows:
+        raise ValueError(f"{lane_root}: frozen manifest contains 0 observation rows")
+
+    peer_sample_path = lane_root / "peer-check" / "sample.json"
+    peer_results_path = lane_root / "peer-check" / "results.jsonl"
+    if not peer_sample_path.exists() or not peer_results_path.exists():
+        raise ValueError(f"{lane_root}: missing peer-check/sample.json or peer-check/results.jsonl")
+
+    peer_sample = json.loads(peer_sample_path.read_text(encoding="utf-8"))
+    if (
+        peer_sample.get("peer_lane") != expected_lane
+        or peer_sample.get("peer_frozen_commit") != frozen_commit
+        or peer_sample.get("peer_manifest_sha256") != manifest_sha
+    ):
+        raise ValueError(f"{lane_root}: peer-check/sample.json corpus identity does not match manifest")
+
+    required_sample_ids = compute_stratified_sample_ids(rows, manifest_sha)
+    raw_sample_ids = peer_sample.get("sampled_ids")
+    if not isinstance(raw_sample_ids, list):
+        raise ValueError(f"{lane_root}: peer-check/sample.json missing sampled_ids list")
+    sampled_set = set(raw_sample_ids)
+    if len(sampled_set) < math.ceil(len(rows) / 2) or not required_sample_ids.issubset(sampled_set):
+        raise ValueError(f"{lane_root}: peer-check sample fails >=50% deterministic stratified coverage")
+
+    verdicts: dict[str, str] = {}
+    for line in peer_results_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        res = json.loads(line)
+        roid = res.get("observation_id")
+        verdict = res.get("verdict")
+        if not roid or verdict not in ALLOWED_PEER_VERDICTS:
+            raise ValueError(f"{lane_root}: malformed peer-check disposition row ({roid!r}: {verdict!r})")
+        verdicts[roid] = verdict
+
+    missing_verdicts = required_sample_ids - set(verdicts.keys())
+    if missing_verdicts:
+        raise ValueError(f"{lane_root}: missing peer-check dispositions for sampled IDs: {sorted(missing_verdicts)[:5]}")
+
+    # Exclude any row whose peer-check disposition failed or is unresolved
+    accepted = [r for r in rows if verdicts.get(r["observation_id"], "MATCH") == "MATCH"]
+    rejected_count = len(rows) - len(accepted)
+    meta = {
+        "lane": expected_lane,
+        "manifest_sha256": manifest_sha,
+        "frozen_commit": frozen_commit,
+        "total_rows": len(rows),
+        "sample_size": len(sampled_set),
+        "accepted_rows": len(accepted),
+        "rejected_peer_rows": rejected_count,
+    }
+    return accepted, meta
+
+
+def load_frozen_rosetta_lanes(rosetta_dir: Path | None = None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Ingest optional frozen OpenCode (#311) / Cline (#312) lanes only after strict validation."""
+    base = rosetta_dir or (ROOT / "data/research/rosetta")
     lane_obs: list[dict[str, Any]] = []
     lane_meta: list[dict[str, Any]] = []
     for lane_name in ("opencode", "cline"):
-        lane_root = rosetta_dir / lane_name
-        manifest_path = lane_root / "manifest.json"
-        peer_results_path = lane_root / "peer-check" / "results.jsonl"
-        obs_dir = lane_root / "observations"
-        if not (manifest_path.exists() and peer_results_path.exists() and obs_dir.exists()):
-            continue
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if not manifest.get("frozen_commit") or not manifest.get("manifest_sha256"):
-            continue
-        # Only ingest observations when peer-check results are non-empty and validated
-        peer_lines = [ln for ln in peer_results_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
-        if not peer_lines:
-            continue
-        ingested = 0
-        for jsonl_path in sorted(obs_dir.glob("*.jsonl")):
-            for line in jsonl_path.read_text(encoding="utf-8").splitlines():
-                if not line.strip():
-                    continue
-                row = json.loads(line)
-                if row.get("source_scope", "PUBLIC_ONLY") != "PUBLIC_ONLY":
-                    continue
-                lane_obs.append(row)
-                ingested += 1
-        lane_meta.append({
-            "lane": lane_name,
-            "manifest_sha256": manifest.get("manifest_sha256"),
-            "frozen_commit": manifest.get("frozen_commit"),
-            "count": ingested,
-        })
+        obs, meta = validate_and_load_frozen_lane(base / lane_name, lane_name)
+        if meta:
+            lane_obs.extend(obs)
+            lane_meta.append(meta)
     return lane_obs, lane_meta
 
 

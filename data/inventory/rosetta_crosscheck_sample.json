@@ -16,10 +16,10 @@
       "total": 8,
       "sampled": 4,
       "sampled_ids": [
-        "AT-SKODA-OCTAVIA-FAMILY-265794",
-        "REDACTED-AT-a8f1ced88cd8",
-        "REDACTED-AT-2b2203b46775",
-        "REDACTED-AT-8034f7bc7cf9"
+        "REDACTED-OBS-db078f98fd99",
+        "REDACTED-OBS-a8f1ced88cd8",
+        "REDACTED-OBS-2b2203b46775",
+        "REDACTED-OBS-8034f7bc7cf9"
       ]
     },
     {
@@ -29,9 +29,9 @@
       "total": 5,
       "sampled": 3,
       "sampled_ids": [
-        "AT-TESLA-3-LR-RWD-A7-EMPTY",
-        "REDACTED-AT-5fa2f89a2a0f",
-        "REDACTED-AT-52519f60558e"
+        "REDACTED-OBS-c01dd2e41277",
+        "REDACTED-OBS-5fa2f89a2a0f",
+        "REDACTED-OBS-52519f60558e"
       ]
     },
     {
@@ -41,10 +41,10 @@
       "total": 7,
       "sampled": 4,
       "sampled_ids": [
-        "REDACTED-AT-51a705b292fe",
-        "REDACTED-AT-8ca01a437b62",
-        "REDACTED-AT-48aabf2fe171",
-        "REDACTED-AT-68ccc401dfef"
+        "REDACTED-OBS-51a705b292fe",
+        "REDACTED-OBS-8ca01a437b62",
+        "REDACTED-OBS-48aabf2fe171",
+        "REDACTED-OBS-68ccc401dfef"
       ]
     },
     {

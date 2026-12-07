@@ -32,6 +32,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 import catalog_quality  # noqa: E402
+import extract_rosetta_identifiers as eri  # noqa: E402
 
 FIRST100_PATH = ROOT / "data/research/first100/first100_family_ledger_20261205_v3.json"
 DIGEST_PATH = ROOT / "data/research/first100/intake_digest_209_219_20261205.json"
@@ -865,6 +866,8 @@ def link_rosetta_identifiers(
             "total_links": 0,
             "restricted_observations_count": 0,
             "public_export_withheld_rows": 0,
+            "max_candidates_per_observation": 0,
+            "ambiguous_observations_count": 0,
             "by_system": {},
             "by_status": {},
             "links_by_system": {},
@@ -893,11 +896,13 @@ def link_rosetta_identifiers(
     linked_obs_count = 0
     total_links = 0
     restricted_count = 0
+    max_candidates_per_observation = 0
+    ambiguous_observations_count = 0
 
     for obs in observations:
         obs_by_system[obs["system"]] += 1
         obs_by_status[obs["status"]] += 1
-        public_allowed = (obs.get("rights_status") != "EUROTAX_RESTRICTED") and (obs.get("source_scope") == "PUBLIC_ONLY")
+        public_allowed = eri.is_public_export_allowed(obs.get("rights_status"), obs.get("source_scope"))
         obs["public_export_allowed"] = public_allowed
         if not public_allowed:
             restricted_count += 1
@@ -988,12 +993,14 @@ def link_rosetta_identifiers(
         max_score = max(s for s, _ in scored)
         matched_cfgs = [c for s, c in scored if s >= max_score - 0.5]
         matched_cfgs.sort(key=lambda c: c["config_id"])
-        matched_cfgs = matched_cfgs[:5]
+        if len(matched_cfgs) > max_candidates_per_observation:
+            max_candidates_per_observation = len(matched_cfgs)
 
-        note_upper = (obs.get("evidence_note") or "").upper()
+        explicit_cfg_id = clean_str(obs.get("exact_config_id"))
         if obs.get("identity_match_status") == "AMBIGUOUS" or len(matched_cfgs) > 1:
             link_match_status = "AMBIGUOUS"
-        elif len(matched_cfgs) == 1 and max_score >= 4.0 and "FAMILY_ONLY" not in note_upper:
+            ambiguous_observations_count += 1
+        elif len(matched_cfgs) == 1 and explicit_cfg_id and explicit_cfg_id == matched_cfgs[0]["config_id"]:
             link_match_status = "EXACT_CONFIGURATION"
         else:
             link_match_status = "FAMILY_CANDIDATE"
@@ -1066,6 +1073,8 @@ def link_rosetta_identifiers(
         "exported_links": exported_links,
         "restricted_observations_count": restricted_count,
         "public_export_withheld_rows": len(observations) - len(exported_observations),
+        "max_candidates_per_observation": max_candidates_per_observation,
+        "ambiguous_observations_count": ambiguous_observations_count,
         "by_system": dict(sorted(obs_by_system.items())),
         "by_status": dict(sorted(obs_by_status.items())),
         "links_by_system": dict(sorted(links_by_system.items())),

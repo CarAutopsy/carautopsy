@@ -235,7 +235,7 @@ def recheck_observation(obs: dict[str, Any], pinned: dict[str, Any]) -> dict[str
 
 
 def _redact_id(obs_id: str) -> str:
-    return "REDACTED-AT-" + hashlib.sha256(obs_id.encode("utf-8")).hexdigest()[:12]
+    return "REDACTED-OBS-" + hashlib.sha256(obs_id.encode("utf-8")).hexdigest()[:12]
 
 
 def main(public_only: bool | None = None) -> int:
@@ -244,7 +244,11 @@ def main(public_only: bool | None = None) -> int:
     manifest_sha = sha256_file(ROSETTA_OBS_PATH)
     payload = json.loads(ROSETTA_OBS_PATH.read_text(encoding="utf-8"))
     observations: list[dict[str, Any]] = payload["identifier_observations"]
-    restricted_ids = {o["observation_id"] for o in observations if o.get("rights_status") == "EUROTAX_RESTRICTED"}
+    restricted_ids = {
+        o["observation_id"]
+        for o in observations
+        if not eri.is_public_export_allowed(o.get("rights_status"), o.get("source_scope"))
+    }
 
     strata: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
     for obs in observations:

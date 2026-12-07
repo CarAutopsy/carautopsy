@@ -141,10 +141,21 @@ export function consolidatedRow(cfg) {
     DE_HSN_TSN: "DE HSN/TSN",
     EU_TYPE_APPROVAL_TVV: "EU Type Approval",
   };
+  const PUBLIC_EXPORT_RIGHTS_ALLOWLIST = new Set([
+    "CC BY 4.0",
+    "CC BY 4.0 (EEA type-approval microdata)",
+    "CC0 1.0",
+    "DL_DE_BY_2_0",
+    "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
+    "ASTRA_OPEN_DATA_SWISS",
+    "PUBLIC_SECONDARY_DIRECTORY",
+  ]);
   const ownerInternal = Boolean(cfg._ownerInternal);
-  const visibleIdentifiers = (cfg.identifiers ?? []).filter(
-    ident => ownerInternal || (ident.public_export_allowed !== false && ident.rights_status !== "EUROTAX_RESTRICTED")
-  );
+  const visibleIdentifiers = (cfg.identifiers ?? []).filter(ident => {
+    if (ownerInternal) return true;
+    const rights = clean(ident?.rights_status);
+    return ident?.public_export_allowed === true && rights !== null && PUBLIC_EXPORT_RIGHTS_ALLOWLIST.has(rights);
+  });
   const identifierFields = visibleIdentifiers.map(ident => [
     IDENT_LABELS[ident.system] ?? ident.system,
     `${ident.raw_code} (${ident.match_status} · ${ident.rights_status})`,

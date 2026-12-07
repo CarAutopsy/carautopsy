@@ -74,7 +74,7 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   assert.equal(filterRows(data.rows, "603/CKV").length, 0);
   assert.equal(filterRows(data.rows, "99999").length, 0);
 
-  // Rights restriction hides EUROTAX_RESTRICTED codes when _ownerInternal is false
+  // Rights allowlist hides restricted, missing, unknown, and THIRD_PARTY rights when _ownerInternal is false
   const redactedRow = consolidatedRow({
     config_id: "test.redacted",
     make: "Tesla",
@@ -82,17 +82,37 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
     variant: "Long Range AWD",
     specs: {},
     provenance: ["TEST"],
-    identifiers: [{
-      observation_id: "AT-TEST",
-      system: "AT_NATCODE",
-      raw_code: "999999",
-      match_status: "AMBIGUOUS",
-      rights_status: "EUROTAX_RESTRICTED",
-      public_export_allowed: false,
-    }],
+    identifiers: [
+      {
+        observation_id: "AT-TEST-1",
+        system: "AT_NATCODE",
+        raw_code: "999999",
+        match_status: "AMBIGUOUS",
+        rights_status: "EUROTAX_RESTRICTED",
+        public_export_allowed: false,
+      },
+      {
+        observation_id: "AT-TEST-2",
+        system: "AT_NATCODE",
+        raw_code: "999998",
+        match_status: "AMBIGUOUS",
+        rights_status: "THIRD_PARTY",
+        public_export_allowed: true,
+      },
+      {
+        observation_id: "AT-TEST-3",
+        system: "AT_NATCODE",
+        raw_code: "999997",
+        match_status: "AMBIGUOUS",
+        rights_status: null,
+        public_export_allowed: true,
+      },
+    ],
     _ownerInternal: false,
   });
   assert.equal(filterRows([redactedRow], "999999").length, 0);
+  assert.equal(filterRows([redactedRow], "999998").length, 0);
+  assert.equal(filterRows([redactedRow], "999997").length, 0);
 
   const zeroMatches = filterRows(data.rows, "0000/000");
   assert.equal(zeroMatches.length, 0);
