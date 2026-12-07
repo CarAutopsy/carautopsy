@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "evidence_id": "ROADWORTHY-ID3-AT-001",
+  "operation": "ROADWORTHY-II work package ID3 (VW ID.3 Neo 79 kWh Style, Austria)",
+  "collected_utc": "2026-12-06T22:40:00Z",
+  "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01; AT price from committed atlas B010",
+  "subject": "VW ID.3 Neo 79 kWh Style (170 kW), Austria",
+  "primary_sources": [
+    {
+      "source_id": "ADAC-AT6679",
+      "publisher": "ADAC e.V.",
+      "title": "ADAC Autotest: VW ID.3 Neo (79 kWh) Style (at6679)",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6679-vw-id3-neo-79-kwh-style/vw-id3-neo-79-kwh-style.pdf",
+      "retrieved_utc": "2026-12-06T22:05:00Z",
+      "sha256_of_pdf": "921438dfd47f9ee81ee33a4df07cbda168365cdf0346ecb7e7b1ae218c572de6",
+      "extraction_capture": "data/research/captures/roadworthy_adac_at6679_vw_id3neo_extract.txt",
+      "rights": "factual technical-data quotation from a published club test",
+      "note": "exact test configuration = ID.3 Neo 79 kWh Style (170 kW): Dauerleistung 70 kW, Leergewicht 1.966/464, battery 84,0/79,0, WLTP 14,3, Ecotest 18,0, battery warranty 8y/160k/70%, vehicle warranty 2 Jahre"
+    },
+    {
+      "source_id": "ATLAS-B010",
+      "publisher": "Volkswagen AG (price-list rows captured in MOTOR-ATLAS-MISTRAL-B010)",
+      "title": "ID.3 AT price points (Neo 125/140/170 kW; per-trim starting prices)",
+      "downstream_record": "data/research/motor_atlas_mistral_b010_20261204.json record_id id3-at-170-79",
+      "rights": "RESEARCH_ONLY per docs/data-rights-policy.md; use via OPERATION ROADWORTHY owner directive",
+      "note": "AT Style 170 kW - 79 kWh starting price 48.490 EUR (is_starting_price true, is_exact_price false); consumption_documented '14,4-18,7 kWh'"
+    }
+  ],
+  "fields": {
+    "identity.powertrain": {
+      "value": "bev",
+      "source": "ADAC-AT6679 (Elektro, permanenterregter Synchronmotor)",
+      "transform": "enum -> bev",
+      "evidence_status": "verified"
+    },
+    "identity.vehicle_class": {
+      "value": "M1",
+      "basis": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+      "evidence_status": "verified"
+    },
+    "registration.first_registration_date": {
+      "value": "SCENARIO",
+      "scenario_value": "2026-12-06",
+      "basis": "operation scenario: new vehicle",
+      "evidence_status": "scenario"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "value": 2430,
+      "source": "ADAC-AT6679 'Leergewicht/Zuladung 1.966/464 kg' — documented sum 1.966 + 464 = 2.430",
+      "evidence_status": "approximate",
+      "limitation": "No source prints the GVW directly; documented Leergewicht+Zuladung arithmetic (formula and inputs documented; single source). Derived tier."
+    },
+    "dimensions.own_weight_kg": {
+      "value": 1966,
+      "source": "ADAC-AT6679 'Leergewicht/Zuladung 1.966/464 kg' (test car = 79 kWh Style — exact configuration match)",
+      "evidence_status": "approximate",
+      "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "value": 70000,
+      "source": "ADAC-AT6679 'Dauerleistung laut Fahrzeugschein 70 kW' (79 kWh Style configuration)",
+      "evidence_status": "verified",
+      "limitation": "VW publishes no 30-min rating in the AT price-list rows; value is per registration document via ADAC for the exact configuration",
+      "note": "peak 170 kW separate per retraction #153 rule"
+    },
+    "performance.electric_motor_peak_power_w": {
+      "value": 170000,
+      "source": "ADAC-AT6679 'Maximale Leistung 170 kW (231 PS)'; ATLAS-B010 powertrain_name 'Neo 170 kW - 79 kWh'",
+      "evidence_status": "verified",
+      "note": "documentation only; not an adapter or engine input"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "value": 143,
+      "source": "ADAC-AT6679 Motorvarianten 'lt. Hersteller (WLTP) 14,3 kWh' (79 kWh Style column)",
+      "corroboration": "ATLAS-B010 consumption_documented '14,4-18,7 kWh' for the AT Style 170-79 row (range start within 0,1 of the ADAC value; trim/wheel variation documented by the source itself)",
+      "transform": "scale x10",
+      "evidence_status": "verified",
+      "limitation": "AT price-list row documents 14,4 as its lower bound vs ADAC 14,3 for the tested German configuration; the ADAC Hersteller value for the exact tested configuration is used and the 0,1 divergence preserved"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "value": 180,
+      "source": "ADAC-AT6679 Ecotest '18,0 kWh pro 100 km' (AC charging, incl. losses; exact configuration)",
+      "transform": "scale x10",
+      "evidence_status": "approximate",
+      "limitation": "single ADAC Ecotest vehicle; includes charging losses"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "value": 0,
+      "basis": "BEV tailpipe CO2 = 0; ADAC 'CO2 lt. Hersteller (WLTP) 0'; convention per eea-2887803",
+      "evidence_status": "verified"
+    },
+    "purchase_price_excl_vat_eur": {
+      "value": 40408.33,
+      "source": "ATLAS-B010 id3-at-170-79 Style price_point: 48.490 EUR (AT, starting price for the named trim)",
+      "evidence_status": "approximate",
+      "vat_basis": "AT starting price brutto inkl. 20% MwSt (B010 rows); netto NOT printed by the source",
+      "limitation": "DERIVED per approximate-price-protocol tier 'derived': 48.490,00 / 1,2 = 40.408,33 EUR (AT 20% MwSt statutory arithmetic; NoVA 0% BEV). is_starting_price=true / is_exact_price=false — base equipment state of the named trim. Approximate, never verified."
+    },
+    "list_price_minor": {
+      "value": 4849000,
+      "source": "ATLAS-B010 id3-at-170-79 Style price_point value_eur = 48490",
+      "evidence_status": "verified"
+    },
+    "energy.battery_usable_wh": {
+      "value": 79000,
+      "source": "ADAC-AT6679 'Batteriegröße kWh 84,0 kWh / 79,0 kWh' (gesamt/nutzbar)",
+      "evidence_status": "verified"
+    },
+    "energy.battery_gross_wh": {
+      "value": 84000,
+      "source": "ADAC-AT6679 'Batteriegröße kWh 84,0 kWh / 79,0 kWh' (gesamt/nutzbar)",
+      "evidence_status": "verified"
+    },
+    "warranty": {
+      "vehicle_years": 2,
+      "vehicle_km": null,
+      "battery_years": 8,
+      "battery_km": 160000,
+      "battery_soh_threshold_pct": 70,
+      "source": "ADAC-AT6679 'Garantie Allgemein/Rost 2 Jahre/12 Jahre' (vehicle) and 'Garantie/garantierte Kapazität 8 Jahre, 160.000 km / 70 %' (battery)",
+      "evidence_status": "verified",
+      "limitation": "vehicle_km for the 2-year general warranty not documented -> null"
+    }
+  },
+  "open_items": [
+    "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight approximate)",
+    "price is DERIVED from the documented AT starting price (no netto printed) — approximate tier",
+    "GVW derived from documented Leergewicht+Zuladung arithmetic — approximate tier",
+    "WLTP 14,3 (ADAC) vs 14,4 (AT row lower bound) divergence preserved"
+  ]
+}
+

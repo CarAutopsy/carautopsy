@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "incident": "S024",
+  "retraction_receipt": {
+    "issue": 224,
+    "payload_sha256": "002b09d0d6001b136b0979d9a426f3f921c1d0b6fd54fba739fcfc58760e7382"
+  },
+  "retracted": [{
+    "nexus_issues": [223],
+    "source_ids": ["S024-VOLVO-COMPLETE", "S024-POLESTAR-COMPLETE", "S024-COVERAGE-LEDGER"],
+    "artifact_sha256": [
+      "8140d65506daae5fab9cd5f6f0d5c671cff4c05b9992142e65ba5ec91068e231",
+      "e433e75408dc35d4cf9c5fb47cea945f78a1edb1e2a6b156d6a7c4c0bfa775be"
+    ]
+  }],
+  "held": [{
+    "nexus_issues": [213, 216, 218, 222],
+    "source_ids": ["S024", "S024-POLESTAR-3", "S024-LEDGER-UPDATE-02", "S024-LEDGER-UPDATE-04",
+      "S024-VOLVO-EC40", "S024-POLESTAR-4-SUV", "S024-VOLVO-EX60", "S024-S023-CORRECTIONS"],
+    "artifact_sha256": [
+      "2e6f9bc8a9a2f332028c6b82885ccd90f7752ff57d69be0f0e74fa943cc59b50",
+      "17f09e2db8731598e2cc5b324570b050ee0947c2337eaad412bfb3d1f5b60382",
+      "20d877b1073eb7582d6e3169dab85ef8f6367285f9be452068be23c9467c3d1e",
+      "8662a0ff545d4f4b723f64052c988fa6e84a12f978be3ad58721df44c76fce70"
+    ]
+  }],
+  "accepted_fields": {}
+}

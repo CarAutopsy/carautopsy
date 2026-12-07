@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "lane": "ROSETTA-CROSSWALK",
+  "updated_at": "2026-12-07T11:58:00+01:00",
+  "milestone": "R-INT-002",
+  "dispositions": [
+    {
+      "source_id": "NEXUS #289",
+      "repo": "NEXUS-Intel-Hub/nexus",
+      "issue": 289,
+      "lane": "R-CH-001",
+      "provider": "deepseek",
+      "disposition": "DEFERRED_SCHEMA_BASELINE_NO_BULK_DATASET",
+      "issue_action": "KEEP_OPEN",
+      "observed_code_rows_ingested": 0,
+      "rationale": "Documents Swiss ASTRA TAS schema (MV automobiles, 4100-json-Files/ bilingual JSON & 4300-Datensaetze/ bulk datasets) and field families without downloading large archives or yielding bulk CH identifier rows. Remains OPEN pending Cline (#312) frozen CH primary harvest and peer verification.",
+      "payload_sha256": "78d2d3fbac6c3fc8df31c678c34f28b9417e230cde2f4f02152ea28a8420dbec"
+    },
+    {
+      "source_id": "NEXUS #290",
+      "repo": "NEXUS-Intel-Hub/nexus",
+      "issue": 290,
+      "lane": "R-EU-001",
+      "provider": "gemini",
+      "disposition": "DEFERRED_CODE_PROPOSAL_NO_SYNTHETIC_ROWS",
+      "issue_action": "KEEP_OPEN",
+      "observed_code_rows_ingested": 0,
+      "rationale": "Contains reproducible extraction runner proposal (scripts/rosetta_r_eu_001.py) with explicitly zero synthetic mappings because CarAutopsy/carautopsy and EEA DAT-116-en extracts were not mounted in that web session. Remains OPEN pending evaluation against Cline (#312) EU bulk harvest or local EEA DAT-116-en dataset.",
+      "payload_sha256": "47c38ce8563074509ce134deb50add1c228e78229eea1f38ad707e5099bb9ee2"
+    },
+    {
+      "source_id": "CarAutopsy #311",
+      "repo": "CarAutopsy/carautopsy",
+      "issue": 311,
+      "lane": "ROSETTA R-OC (AT/DE primary)",
+      "branch": "research/rosetta-opencode-at-de",
+      "worktree_checked": "C:/Users/Architekt/Documents/GitHub/Projects/_worktrees/carautopsy/rosetta-opencode",
+      "disposition": "PENDING_FROZEN_MANIFEST",
+      "issue_action": "COORDINATE_AWAIT_FREEZE",
+      "observed_code_rows_ingested": 0,
+      "rationale": "Directory data/research/rosetta/opencode/ contains scaffold subdirectories only with no frozen manifest.json, observations JSONL shards, or peer-check/results.jsonl yet. Unfrozen WIP artifacts are excluded until both primary manifest and Cline peer-check results are frozen and verified."
+    },
+    {
+      "source_id": "CarAutopsy #312",
+      "repo": "CarAutopsy/carautopsy",
+      "issue": 312,
+      "lane": "ROSETTA R-CL (CH/EU primary)",
+      "branch": "research/rosetta-cline-ch-eu",
+      "worktree_checked": "C:/Users/Architekt/Documents/GitHub/Projects/_worktrees/carautopsy/rosetta-cline",
+      "disposition": "PENDING_FROZEN_MANIFEST",
+      "issue_action": "COORDINATE_AWAIT_FREEZE",
+      "observed_code_rows_ingested": 0,
+      "rationale": "Worktree rosetta-cline at baseline 2259627 contains no frozen data/research/rosetta/cline/ manifest.json or peer-check/results.jsonl yet. Excluded until frozen manifest and independent 50% peer-check results are submitted."
+    }
+  ]
+}

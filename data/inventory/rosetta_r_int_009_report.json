@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07",
+  "work_order": "R-INT-009",
+  "baseline_commit": "7a746e67be312670282931016958241d2191dfea",
+  "nexus_and_pr_intake": {
+    "latest_nexus_issue": 301,
+    "nexus_299_300_301_status": "DIGESTED_AND_INTEGRATED_IN_R_INT_008",
+    "pr_317_europa": {
+      "branch": "research/rosetta-europa-bulk",
+      "commit": "23972f6",
+      "disposition": "DEFERRED_CONNECTIVITY_BLOCKED_NO_ROWS",
+      "rows_ingested": 0
+    }
+  },
+  "missing_41_assignments_summary": {
+    "Cline": 12,
+    "DeepSeek": 10,
+    "Gemini": 9,
+    "OpenCode": 12
+  },
+  "tco_readiness_summary": {
+    "total": 1110,
+    "counts_by_segment": {
+      "European commercial": 971,
+      "Historical research": 128,
+      "Non-European research": 11
+    },
+    "counts_by_tier": {
+      "NON_EU_OR_HISTORICAL_RESEARCH": 139,
+      "PARTIAL_MISSING_STATUTORY_FIELDS": 945,
+      "TCO_READY_AT": 6,
+      "TCO_READY_AT_AND_DE": 1,
+      "TCO_READY_DE": 19
+    },
+    "tco_ready_by_powertrain": {
+      "BEV": 26
+    }
+  },
+  "ev_tco_scenarios_10_summary": {
+    "count": 10,
+    "markets": {
+      "AT": 7,
+      "DE": 3
+    },
+    "config_ids": [
+      "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "kia.ev3.sv.air-standard-range.suv.my2027.bev",
+      "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "skoda.elroq.85.bev",
+      "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "skoda.elroq.60.bev",
+      "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev"
+    ]
+  }
+}

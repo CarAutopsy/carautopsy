@@ -4,6 +4,11 @@ on:
   pull_request:
     paths:
       - "apps/web/**"
+      - "apps/api/**"
+      - "engine/**"
+      - "scripts/tco_engine.py"
+      - "scripts/tco_adapter.py"
+      - "tests/test_engine_service_convergence.py"
       - "tco-contract.json"
       - "country-packs/AT/manifest.yaml"
       - ".github/workflows/web-build.yml"
@@ -11,6 +16,11 @@ on:
     branches: [main]
     paths:
       - "apps/web/**"
+      - "apps/api/**"
+      - "engine/**"
+      - "scripts/tco_engine.py"
+      - "scripts/tco_adapter.py"
+      - "tests/test_engine_service_convergence.py"
       - "tco-contract.json"
       - "country-packs/AT/manifest.yaml"
       - ".github/workflows/web-build.yml"
@@ -21,6 +31,8 @@ permissions:
 jobs:
   build:
     runs-on: [self-hosted, linux]
+    env:
+      CARAUTOPSY_ENGINE_URL: http://127.0.0.1:8000
     defaults:
       run:
         working-directory: apps/web
@@ -31,9 +43,49 @@ jobs:
           node-version: "26"
       - name: Install frontend packages
         run: npm install --no-audit --no-fund
+      - name: Start engine service
+        working-directory: .
+        run: |
+          python3 apps/api/engine_service.py --host 127.0.0.1 --port 8000 >/tmp/engine_service.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health >/dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:8000/health >/dev/null
+          echo "Engine commit: $(curl -s http://127.0.0.1:8000/health)"
+      - name: Python engine regression tests
+        working-directory: .
+        run: python3 tests/test_engine_service_convergence.py
       - name: Type-check
         run: npm run typecheck
       - name: Lint
         run: npm run lint
+      - name: Unit tests
+        run: npm test
       - name: Build
         run: npm run build
+      - name: Browser tests
+        run: |
+          npx playwright install chromium
+          CHROME_BIN=$(find "$HOME/.cache/ms-playwright" -name chrome-headless-shell -type f 2>/dev/null | head -n1 || true)
+          LIB_DIR="$HOME/.cache/ms-playwright-libs"
+          if [ -d "$LIB_DIR" ]; then
+            export LD_LIBRARY_PATH="$LIB_DIR/usr/lib/x86_64-linux-gnu:$LIB_DIR/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
+          fi
+          if [ -n "$CHROME_BIN" ] && ldd "$CHROME_BIN" 2>/dev/null | grep -q "not found"; then
+            if sudo -n true 2>/dev/null; then
+              sudo -n npx playwright install-deps chromium
+            else
+              mkdir -p "$LIB_DIR" /tmp/pw-debs
+              (
+                cd /tmp/pw-debs
+                rm -f ./*.deb
+                for pkg in libatk1.0-0t64 libatk1.0-0 libatk-bridge2.0-0t64 libatk-bridge2.0-0 libatspi2.0-0t64 libatspi2.0-0 libcups2t64 libcups2 libdrm2 libgbm1 libnspr4 libnss3 libpango-1.0-0 libcairo2 libasound2t64 libasound2 libxcomposite1 libxdamage1 libxfixes3 libxkbcommon0 libxrandr2 libxres1 libxshmfence1 libxcb-shm0 libxcb-render0 libxrender1 libxext6 libxi6 libxtst6 libx11-6 libx11-xcb1 libxcb1 libxau6 libxdmcp6 libdbus-1-3 libfontconfig1 libfreetype6 libpng16-16t64 libpng16-16 libbrotli1 libbz2-1.0 libexpat1 libglib2.0-0t64 libglib2.0-0 libffi8 libpcre2-8-0 libpixman-1-0 libharfbuzz0b libfribidi0 libthai0 libdatrie1 libgraphite2-3 libwayland-client0 libwayland-server0 libavahi-client3 libavahi-common3 libegl1 libglvnd0 libgles2 libvulkan1 libgbm1; do
+                  apt-get download "$pkg" >/dev/null 2>&1 || true
+                done
+                for deb in ./*.deb; do
+                  [ -f "$deb" ] && dpkg-deb -x "$deb" "$LIB_DIR"
+                done
+              )
+              export LD_LIBRARY_PATH="$LIB_DIR/usr/lib/x86_64-linux-gnu:$LIB_DIR/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
+            fi
+            ldd "$CHROME_BIN" | grep "not found" || true
+          fi
+          npm run test:e2e

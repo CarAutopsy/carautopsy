@@ -1,0 +1,1107 @@
+{
+  "schema_version": 1,
+  "status": "RESEARCH_ONLY",
+  "scope": "PUBLIC_ONLY",
+  "sources": [
+    {
+      "issue": 136,
+      "commit": "2b3159e6736f5aaa4f38549fc27a67dd06962422",
+      "path": "inbox/qwen/2026-12-04/NX-20261204-6d781b3c-611f-4b18-92c7-d7a4450d0f2e.md",
+      "payload_sha256": "6c7d8620a4d81d55a82b3d6bc728557dae1676f291d5ef7d03b41180e137f834",
+      "scope": "PUBLIC_ONLY",
+      "digest_check": "MATCHED_FENCE_TO_EOF_MINUS_FINAL_BYTE"
+    },
+    {
+      "issue": 137,
+      "commit": "d5131d6295b7a33ff7a7dd3e577c6a3cb5770504",
+      "path": "inbox/other/2026-12-04/NX-20261204-b00f9af1-451b-4e0d-9061-23cb473c5f23.md",
+      "payload_sha256": "0a31cca8b417ffa5544932d3c9f50672df5f4b19779751bb4b6f646de6d2aebb",
+      "scope": "PUBLIC_ONLY",
+      "digest_check": "MATCHED_FENCE_TO_EOF_MINUS_FINAL_BYTE"
+    },
+    {
+      "issue": 142,
+      "commit": "f184af1c19a258dfb8ccf74e1a31f03dd311bba7",
+      "path": "inbox/other/2026-12-04/NX-20261204-773027e0-b9bd-4468-831b-f5352e0fcf10.md",
+      "payload_sha256": "b87702086dac7648ff250109163debede873548802acd34704ea9bd44ad3c58d",
+      "scope": "PUBLIC_ONLY",
+      "digest_check": "MATCHED_FENCE_TO_EOF_MINUS_FINAL_BYTE"
+    },
+    {
+      "issue": 143,
+      "commit": "fca4b593cfba3c89a6003b363c6fc3ffe66515c0",
+      "path": "inbox/other/2026-12-04/NX-20261204-ea73326c-b52f-4697-a025-4c3b129c8ddf.md",
+      "payload_sha256": "5ac39d581f06d6b3afc6c264026242d3a06806432ce96719ef248f1f85c00c41",
+      "scope": "PUBLIC_ONLY",
+      "digest_check": "MATCHED_FENCE_TO_EOF_MINUS_FINAL_BYTE"
+    },
+    {
+      "issue": 169,
+      "commit": "40eb8699b18ff082003f817c6cbda209231b93f2",
+      "path": "inbox/deepseek/2026-12-04/NX-20261204-4ecd66bd-e809-4ade-82f4-d7ff26b59ecd.md",
+      "payload_sha256": "0c614e47f556bc130173e75a19340dd8f314e1e55eccc0c2c4b99db7758d1f4b",
+      "scope": "PUBLIC_ONLY",
+      "digest_check": "MATCHED_FENCE_TO_EOF_MINUS_FINAL_BYTE"
+    }
+  ],
+  "rows": [
+    {
+      "id": "136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
+      "make": "Citroën",
+      "name": "Citroën ë-C3 Standard Range You",
+      "category": "Linked research observation",
+      "status": "Unverified ADAC measurement — exact test identity only",
+      "fields": [
+        [
+          "Model",
+          "C3"
+        ],
+        [
+          "Powertrain",
+          "BEV"
+        ],
+        [
+          "Measurement market",
+          "DE"
+        ],
+        [
+          "Test date",
+          "10/25"
+        ],
+        [
+          "Gross battery (reported)",
+          "44 kWh"
+        ],
+        [
+          "Usable battery (reported)",
+          "43.8 kWh"
+        ],
+        [
+          "Measured range",
+          "255 km"
+        ],
+        [
+          "Measured electricity consumption",
+          "19.9 kWh/100 km"
+        ],
+        [
+          "WLTP electricity consumption",
+          "16.8 kWh/100 km"
+        ],
+        [
+          "Configuration binding",
+          "Standard Range You, 43,8 kWh usable, 83 kW"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #136"
+        ]
+      ],
+      "source_issue": 136
+    },
+    {
+      "id": "136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW",
+      "make": "Renault",
+      "name": "Renault R5 Electric 150 Comfort Range (52 kWh) Techno",
+      "category": "Linked research observation",
+      "status": "Unverified ADAC measurement — exact test identity only",
+      "fields": [
+        [
+          "Model",
+          "Renault 5"
+        ],
+        [
+          "Powertrain",
+          "BEV"
+        ],
+        [
+          "Measurement market",
+          "DE"
+        ],
+        [
+          "Test date",
+          "4/25"
+        ],
+        [
+          "Usable battery (reported)",
+          "52 kWh"
+        ],
+        [
+          "Measured range",
+          "345 km"
+        ],
+        [
+          "Measured electricity consumption",
+          "17.3 kWh/100 km"
+        ],
+        [
+          "WLTP electricity consumption",
+          "15.2 kWh/100 km"
+        ],
+        [
+          "Configuration binding",
+          "150 PS comfort range, 52 kWh, Techno"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #136"
+        ]
+      ],
+      "source_issue": 136
+    },
+    {
+      "id": "136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW",
+      "make": "Peugeot",
+      "name": "Peugeot e-208 156 GT",
+      "category": "Linked research observation",
+      "status": "Unverified ADAC measurement — exact test identity only",
+      "fields": [
+        [
+          "Model",
+          "208"
+        ],
+        [
+          "Powertrain",
+          "BEV"
+        ],
+        [
+          "Measurement market",
+          "DE"
+        ],
+        [
+          "Test date",
+          "5/24"
+        ],
+        [
+          "Measured electricity consumption",
+          "16 kWh/100 km"
+        ],
+        [
+          "WLTP electricity consumption",
+          "14.5 kWh/100 km"
+        ],
+        [
+          "Configuration binding",
+          "156 PS motor, GT trim"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #136"
+        ]
+      ],
+      "source_issue": 136
+    },
+    {
+      "id": "136:FIRST100-QWEN-B-OPEL-CORSA-ELECTRIC-LR-RW",
+      "make": "Opel",
+      "name": "Opel Corsa Electric Long Range",
+      "category": "Linked research observation",
+      "status": "Unverified ADAC measurement — exact test identity only",
+      "fields": [
+        [
+          "Model",
+          "Corsa"
+        ],
+        [
+          "Powertrain",
+          "BEV"
+        ],
+        [
+          "Measurement market",
+          "DE"
+        ],
+        [
+          "Test date",
+          "8/24"
+        ],
+        [
+          "Measured electricity consumption",
+          "16.5 kWh/100 km"
+        ],
+        [
+          "WLTP electricity consumption",
+          "14.6 kWh/100 km"
+        ],
+        [
+          "Configuration binding",
+          "Long Range (51 kWh usable class), trim not named by ADAC"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #136"
+        ]
+      ],
+      "source_issue": 136
+    },
+    {
+      "id": "136:FIRST100-QWEN-A-SKODA-ELROQ-85-RW",
+      "make": "Škoda",
+      "name": "Škoda Elroq 85",
+      "category": "Linked research observation",
+      "status": "Unverified ADAC measurement — exact test identity only",
+      "fields": [
+        [
+          "Model",
+          "Elroq"
+        ],
+        [
+          "Powertrain",
+          "BEV"
+        ],
+        [
+          "Measurement market",
+          "DE"
+        ],
+        [
+          "Test date",
+          "4/25"
+        ],
+        [
+          "Gross battery (reported)",
+          "82 kWh"
+        ],
+        [
+          "Usable battery (reported)",
+          "77 kWh"
+        ],
+        [
+          "Measured range",
+          "475 km"
+        ],
+        [
+          "Measured electricity consumption",
+          "18.2 kWh/100 km"
+        ],
+        [
+          "WLTP electricity consumption",
+          "15.2 kWh/100 km"
+        ],
+        [
+          "Configuration binding",
+          "Elroq 85, 82,0 gross / 77,0 usable"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #136"
+        ]
+      ],
+      "source_issue": 136
+    },
+    {
+      "id": "136:FIRST100-QWEN-A-VW-ID3-NEO-50-LIFE-RW",
+      "make": "Volkswagen",
+      "name": "Volkswagen ID.3 Neo (50 kWh) Life",
+      "category": "Linked research observation",
+      "status": "Unverified ADAC measurement — exact test identity only",
+      "fields": [
+        [
+          "Model",
+          "ID.3"
+        ],
+        [
+          "Powertrain",
+          "BEV"
+        ],
+        [
+          "Measurement market",
+          "DE"
+        ],
+        [
+          "Test date",
+          "10/26"
+        ],
+        [
+          "Gross battery (reported)",
+          "52 kWh"
+        ],
+        [
+          "Usable battery (reported)",
+          "50 kWh"
+        ],
+        [
+          "Measured range",
+          "326 km"
+        ],
+        [
+          "Measured electricity consumption",
+          "17.3 kWh/100 km"
+        ],
+        [
+          "WLTP electricity consumption",
+          "14 kWh/100 km"
+        ],
+        [
+          "Configuration binding",
+          "ID.3 Neo 50 kWh usable, Life trim"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #136"
+        ]
+      ],
+      "source_issue": 136
+    },
+    {
+      "id": "136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW",
+      "make": "Kia",
+      "name": "Kia EV3 (58,3 kWh) Earth",
+      "category": "Linked research observation",
+      "status": "Unverified ADAC measurement — exact test identity only",
+      "fields": [
+        [
+          "Model",
+          "EV3"
+        ],
+        [
+          "Powertrain",
+          "BEV"
+        ],
+        [
+          "Measurement market",
+          "DE"
+        ],
+        [
+          "Test date",
+          "6/25"
+        ],
+        [
+          "Usable battery (reported)",
+          "58.3 kWh"
+        ],
+        [
+          "Measured electricity consumption",
+          "17.1 kWh/100 km"
+        ],
+        [
+          "WLTP electricity consumption",
+          "14.9 kWh/100 km"
+        ],
+        [
+          "Configuration binding",
+          "58,3 kWh pack, Earth trim"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #136"
+        ]
+      ],
+      "source_issue": 136
+    },
+    {
+      "id": "136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW",
+      "make": "BYD",
+      "name": "BYD Atto 3 EV Design",
+      "category": "Linked research observation",
+      "status": "Unverified ADAC measurement — exact test identity only",
+      "fields": [
+        [
+          "Model",
+          "Atto 3"
+        ],
+        [
+          "Powertrain",
+          "BEV"
+        ],
+        [
+          "Measurement market",
+          "DE"
+        ],
+        [
+          "Test date",
+          "5/23"
+        ],
+        [
+          "Measured electricity consumption",
+          "19.7 kWh/100 km"
+        ],
+        [
+          "WLTP electricity consumption",
+          "15.6 kWh/100 km"
+        ],
+        [
+          "Configuration binding",
+          "Atto 3 EV Design"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #136"
+        ]
+      ],
+      "source_issue": 136
+    },
+    {
+      "id": "136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
+      "make": "Tesla",
+      "name": "Tesla Model 3 Basis",
+      "category": "Linked research observation",
+      "status": "Unverified ADAC measurement — exact test identity only",
+      "fields": [
+        [
+          "Model",
+          "Model 3"
+        ],
+        [
+          "Powertrain",
+          "BEV"
+        ],
+        [
+          "Measurement market",
+          "DE"
+        ],
+        [
+          "Test date",
+          "11/26"
+        ],
+        [
+          "Gross battery (reported)",
+          "64.5 kWh"
+        ],
+        [
+          "Usable battery (reported)",
+          "60 kWh"
+        ],
+        [
+          "Measured range",
+          "446 km"
+        ],
+        [
+          "Measured electricity consumption",
+          "15.8 kWh/100 km"
+        ],
+        [
+          "WLTP electricity consumption",
+          "12.2 kWh/100 km"
+        ],
+        [
+          "Configuration binding",
+          "Model 3 Basis, 64,5 gross / 60,0 usable"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #136"
+        ]
+      ],
+      "source_issue": 136
+    },
+    {
+      "id": "136:FIRST100-QWEN-D-MINI-COOPER-E-CLASSIC-RW",
+      "make": "MINI",
+      "name": "MINI Cooper E Classic Trim",
+      "category": "Linked research observation",
+      "status": "Unverified ADAC measurement — exact test identity only",
+      "fields": [
+        [
+          "Model",
+          "Cooper"
+        ],
+        [
+          "Powertrain",
+          "BEV"
+        ],
+        [
+          "Measurement market",
+          "DE"
+        ],
+        [
+          "Test date",
+          "8/25"
+        ],
+        [
+          "Gross battery (reported)",
+          "40.7 kWh"
+        ],
+        [
+          "Usable battery (reported)",
+          "36.8 kWh"
+        ],
+        [
+          "Measured range",
+          "235 km"
+        ],
+        [
+          "Measured electricity consumption",
+          "17.1 kWh/100 km"
+        ],
+        [
+          "WLTP electricity consumption",
+          "13.8 kWh/100 km"
+        ],
+        [
+          "Configuration binding",
+          "Cooper E, 40,7 gross / 36,8 usable, Classic Trim"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #136"
+        ]
+      ],
+      "source_issue": 136
+    },
+    {
+      "id": "137:0",
+      "make": "Dacia",
+      "name": "Dacia Sandero (MY26 AT lineup: TCe 100 / TCe 110 / Hybrid 155; S001 entry reconciled at €13,490 gross / €10,984.13 net)",
+      "category": "Linked research observation",
+      "status": "Unverified recorded configuration identity",
+      "fields": [
+        [
+          "Model family",
+          "Dacia Sandero"
+        ],
+        [
+          "Generation",
+          "Sandero III / PH2 (MY26)"
+        ],
+        [
+          "Recorded configuration",
+          "Sandero (MY26 AT lineup: TCe 100 / TCe 110 / Hybrid 155; S001 entry reconciled at €13,490 gross / €10,984.13 net)"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #137"
+        ]
+      ],
+      "source_issue": 137
+    },
+    {
+      "id": "137:1",
+      "make": "Renault",
+      "name": "Renault Clio Evolution TCe 115 (MY26), 84 kW (115 PS), 6-speed manual, Petrol",
+      "category": "Linked research observation",
+      "status": "Unverified recorded configuration identity",
+      "fields": [
+        [
+          "Model family",
+          "Renault Clio"
+        ],
+        [
+          "Generation",
+          "Clio MY26 (AT lineup)"
+        ],
+        [
+          "Recorded configuration",
+          "Clio Evolution TCe 115 (MY26), 84 kW (115 PS), 6-speed manual, Petrol"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #137"
+        ]
+      ],
+      "source_issue": 137
+    },
+    {
+      "id": "137:2",
+      "make": "Volkswagen",
+      "name": "Volkswagen Tiguan 4Me / Life 1.5 eTSI DSG (96 kW / 130 PS & 118 kW / 160 PS, Mild-Hybrid Petrol)",
+      "category": "Linked research observation",
+      "status": "Unverified recorded configuration identity",
+      "fields": [
+        [
+          "Model family",
+          "VW Tiguan"
+        ],
+        [
+          "Generation",
+          "Tiguan III (CT, ab 2024)"
+        ],
+        [
+          "Recorded configuration",
+          "Tiguan 4Me / Life 1.5 eTSI DSG (96 kW / 130 PS & 118 kW / 160 PS, Mild-Hybrid Petrol)"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #137"
+        ]
+      ],
+      "source_issue": 137
+    },
+    {
+      "id": "137:3",
+      "make": "Tesla",
+      "name": "Tesla Model Y Maximum Range Hinterradantrieb (RWD, BEV, 220 kW peak)",
+      "category": "Linked research observation",
+      "status": "Unverified configuration-specific research",
+      "fields": [
+        [
+          "Model family",
+          "Tesla Model Y"
+        ],
+        [
+          "Generation",
+          "Model Y 1. Generation Facelift (Juniper, ab 2025)"
+        ],
+        [
+          "Recorded configuration",
+          "Model Y Maximum Range Hinterradantrieb (RWD, BEV, 220 kW peak)"
+        ],
+        [
+          "Tested vehicle",
+          "Tesla Model Y Maximum Range (06/25 - 10/25), 220 kW E-Maschine, BEV"
+        ],
+        [
+          "Test date",
+          "2025-09"
+        ],
+        [
+          "WLTP consumption (reported)",
+          "14.2 kWh/100 km"
+        ],
+        [
+          "ADAC Ecotest consumption",
+          "16.4 kWh/100 km"
+        ],
+        [
+          "ADAC practical range",
+          "535 km"
+        ],
+        [
+          "Test source",
+          "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #137"
+        ]
+      ],
+      "source_issue": 137
+    },
+    {
+      "id": "137:4",
+      "make": "Toyota",
+      "name": "Toyota Yaris Cross Teamplayer 1.5l Hybrid 2WD Automatik E-CVT (96 kW / 130 PS, HEV)",
+      "category": "Linked research observation",
+      "status": "Unverified recorded configuration identity",
+      "fields": [
+        [
+          "Model family",
+          "Toyota Yaris Cross"
+        ],
+        [
+          "Generation",
+          "Yaris Cross (XPB1F, Stand Dec 2026)"
+        ],
+        [
+          "Recorded configuration",
+          "Yaris Cross Teamplayer 1.5l Hybrid 2WD Automatik E-CVT (96 kW / 130 PS, HEV)"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #137"
+        ]
+      ],
+      "source_issue": 137
+    },
+    {
+      "id": "137:5",
+      "make": "Volkswagen",
+      "name": "Volkswagen Polo 4Me / Life 1.0 TSI 70 kW (95 PS) Schaltgetriebe (FWD, Petrol)",
+      "category": "Linked research observation",
+      "status": "Unverified recorded configuration identity",
+      "fields": [
+        [
+          "Model family",
+          "VW Polo"
+        ],
+        [
+          "Generation",
+          "Polo VI Facelift (AE, ab 09/2021)"
+        ],
+        [
+          "Recorded configuration",
+          "Polo 4Me / Life 1.0 TSI 70 kW (95 PS) Schaltgetriebe (FWD, Petrol)"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #137"
+        ]
+      ],
+      "source_issue": 137
+    },
+    {
+      "id": "137:6",
+      "make": "Dacia",
+      "name": "Dacia Duster Expression Mild Hybrid 140 (MY26, 103 kW / 140 PS, 1,199 ccm, 6-Gang Manual, FWD)",
+      "category": "Linked research observation",
+      "status": "Unverified recorded configuration identity",
+      "fields": [
+        [
+          "Model family",
+          "Dacia Duster"
+        ],
+        [
+          "Generation",
+          "Duster III (P1310, MY26)"
+        ],
+        [
+          "Recorded configuration",
+          "Duster Expression Mild Hybrid 140 (MY26, 103 kW / 140 PS, 1,199 ccm, 6-Gang Manual, FWD)"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #137"
+        ]
+      ],
+      "source_issue": 137
+    },
+    {
+      "id": "137:7",
+      "make": "Peugeot",
+      "name": "Peugeot Peugeot E-208 Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline]",
+      "category": "Linked research observation",
+      "status": "Unverified recorded configuration identity",
+      "fields": [
+        [
+          "Model family",
+          "Peugeot 208"
+        ],
+        [
+          "Generation",
+          "208 II Facelift (ab 11/2023)"
+        ],
+        [
+          "Recorded configuration",
+          "Peugeot E-208 Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline]"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #137"
+        ]
+      ],
+      "source_issue": 137
+    },
+    {
+      "id": "142:0",
+      "make": "Volkswagen",
+      "name": "Volkswagen T-Cross 4Me / Life 1.0 TSI 70 kW (95 PS) 5-Gang & 85 kW (115 PS) 6-Gang / 7-Gang DSG (FWD, Petrol)",
+      "category": "Linked research observation",
+      "status": "Unverified recorded configuration identity",
+      "fields": [
+        [
+          "Model family",
+          "VW T-Cross"
+        ],
+        [
+          "Generation",
+          "T-Cross I Facelift (C1, ab 03/2024)"
+        ],
+        [
+          "Recorded configuration",
+          "T-Cross 4Me / Life 1.0 TSI 70 kW (95 PS) 5-Gang & 85 kW (115 PS) 6-Gang / 7-Gang DSG (FWD, Petrol)"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #142"
+        ]
+      ],
+      "source_issue": 142
+    },
+    {
+      "id": "142:1",
+      "make": "SEAT",
+      "name": "SEAT Ibiza entry (AT promo page located; unbundled list-price PDF pending)",
+      "category": "Linked research observation",
+      "status": "Unverified recorded configuration identity",
+      "fields": [
+        [
+          "Model family",
+          "SEAT Ibiza"
+        ],
+        [
+          "Generation",
+          "Ibiza V (KJ)"
+        ],
+        [
+          "Recorded configuration",
+          "Ibiza entry (AT promo page located; unbundled list-price PDF pending)"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #142"
+        ]
+      ],
+      "source_issue": 142
+    },
+    {
+      "id": "142:2",
+      "make": "Škoda",
+      "name": "Škoda Karoq Selection (85–110 kW / 115–150 PS)",
+      "category": "Linked research observation",
+      "status": "Unverified recorded configuration identity",
+      "fields": [
+        [
+          "Model family",
+          "Škoda Karoq"
+        ],
+        [
+          "Generation",
+          "Karoq Facelift (NU7)"
+        ],
+        [
+          "Recorded configuration",
+          "Karoq Selection (85–110 kW / 115–150 PS)"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #142"
+        ]
+      ],
+      "source_issue": 142
+    },
+    {
+      "id": "142:3",
+      "make": "BMW",
+      "name": "BMW BMW X1 sDrive18i Steptronic (100 kW / 136 PS, Petrol, FWD) & xDrive30e (240 kW / 326 PS, PHEV, AWD)",
+      "category": "Linked research observation",
+      "status": "Unverified recorded configuration identity",
+      "fields": [
+        [
+          "Model family",
+          "BMW X1"
+        ],
+        [
+          "Generation",
+          "X1 III (U11, ab 10/2022)"
+        ],
+        [
+          "Recorded configuration",
+          "BMW X1 sDrive18i Steptronic (100 kW / 136 PS, Petrol, FWD) & xDrive30e (240 kW / 326 PS, PHEV, AWD)"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #142"
+        ]
+      ],
+      "source_issue": 142
+    },
+    {
+      "id": "142:4",
+      "make": "Tesla",
+      "name": "Tesla Model 3 Hinterradantrieb (RWD, 18-Zoll Prismata, BEV)",
+      "category": "Linked research observation",
+      "status": "Unverified configuration-specific research",
+      "fields": [
+        [
+          "Model family",
+          "Tesla Model 3"
+        ],
+        [
+          "Generation",
+          "Model 3 Facelift (Highland, 2026/2027 AT)"
+        ],
+        [
+          "Recorded configuration",
+          "Model 3 Hinterradantrieb (RWD, 18-Zoll Prismata, BEV)"
+        ],
+        [
+          "Reported vehicle price",
+          "36990 EUR"
+        ],
+        [
+          "Reported delivery fee",
+          "980 EUR"
+        ],
+        [
+          "Reported gross price incl. fee",
+          "37970 EUR"
+        ],
+        [
+          "Price source",
+          "https://www.tesla.com/de_AT/model3/design"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #142"
+        ]
+      ],
+      "source_issue": 142
+    },
+    {
+      "id": "143:0",
+      "make": "Tesla",
+      "name": "Tesla Model Y RWD (WLTP 534 km)",
+      "category": "Linked research observation",
+      "status": "Unverified ÖAMTC variant-table observation",
+      "fields": [
+        [
+          "Market",
+          "AT"
+        ],
+        [
+          "Continuous power (reported, not CoC verified)",
+          "114 kW"
+        ],
+        [
+          "Weight (reported, statutory basis not established)",
+          "1981 kg"
+        ],
+        [
+          "Observed gross price, April 2026",
+          "40990 EUR"
+        ],
+        [
+          "Source",
+          "https://www.oeamtc.at/tests/autotest/tesla-model-y-maximum-range-im-test-daten-und-kosten-87962977"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #143"
+        ]
+      ],
+      "source_issue": 143
+    },
+    {
+      "id": "143:1",
+      "make": "Tesla",
+      "name": "Tesla Model Y Maximum Range RWD (WLTP 609 km)",
+      "category": "Linked research observation",
+      "status": "Unverified ÖAMTC variant-table observation",
+      "fields": [
+        [
+          "Market",
+          "AT"
+        ],
+        [
+          "Continuous power (reported, not CoC verified)",
+          "114 kW"
+        ],
+        [
+          "Weight (reported, statutory basis not established)",
+          "1953 kg"
+        ],
+        [
+          "Observed gross price, April 2026",
+          "50990 EUR"
+        ],
+        [
+          "Source",
+          "https://www.oeamtc.at/tests/autotest/tesla-model-y-maximum-range-im-test-daten-und-kosten-87962977"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #143"
+        ]
+      ],
+      "source_issue": 143
+    },
+    {
+      "id": "169:Model 3 Highland SR",
+      "make": "Tesla",
+      "name": "Tesla Model 3 Highland SR",
+      "category": "Linked research observation",
+      "status": "Owner-reported configuration — not independently verified",
+      "fields": [
+        [
+          "Market",
+          "AT"
+        ],
+        [
+          "Reported 30-minute continuous power",
+          "88 kW"
+        ],
+        [
+          "Evidence",
+          "owner-reported Austrian Zulassungsschein"
+        ],
+        [
+          "Source",
+          "https://tff-forum.de/t/kfz-steuer-in-oesterreich-ab-2025/"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #169"
+        ]
+      ],
+      "source_issue": 169
+    },
+    {
+      "id": "169:Model 3 LR RWD",
+      "make": "Tesla",
+      "name": "Tesla Model 3 LR RWD",
+      "category": "Linked research observation",
+      "status": "Owner-reported configuration — not independently verified",
+      "fields": [
+        [
+          "Market",
+          "AT"
+        ],
+        [
+          "Reported 30-minute continuous power",
+          "88 kW"
+        ],
+        [
+          "Evidence",
+          "owner-reported Austrian Zulassungsschein"
+        ],
+        [
+          "Source",
+          "https://tff-forum.de/t/kfz-steuer-in-oesterreich-ab-2025/"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #169"
+        ]
+      ],
+      "source_issue": 169
+    },
+    {
+      "id": "169:Model 3 LR AWD",
+      "make": "Tesla",
+      "name": "Tesla Model 3 LR AWD",
+      "category": "Linked research observation",
+      "status": "Owner-reported configuration — not independently verified",
+      "fields": [
+        [
+          "Market",
+          "AT"
+        ],
+        [
+          "Reported 30-minute continuous power",
+          "153 kW"
+        ],
+        [
+          "Evidence",
+          "owner-reported Austrian Zulassungsschein"
+        ],
+        [
+          "Source",
+          "https://tff-forum.de/t/kfz-steuer-in-oesterreich-ab-2025/"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #169"
+        ]
+      ],
+      "source_issue": 169
+    },
+    {
+      "id": "169:Model 3 Performance",
+      "make": "Tesla",
+      "name": "Tesla Model 3 Performance",
+      "category": "Linked research observation",
+      "status": "Owner-reported configuration — not independently verified",
+      "fields": [
+        [
+          "Market",
+          "AT"
+        ],
+        [
+          "Reported 30-minute continuous power",
+          "190 kW"
+        ],
+        [
+          "Evidence",
+          "owner-reported Austrian Zulassungsschein"
+        ],
+        [
+          "Source",
+          "https://tff-forum.de/t/kfz-steuer-in-oesterreich-ab-2025/"
+        ],
+        [
+          "Research receipt",
+          "NEXUS #169"
+        ]
+      ],
+      "source_issue": 169
+    }
+  ]
+}

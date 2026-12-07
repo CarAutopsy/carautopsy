@@ -1,0 +1,2098 @@
+{
+  "schema_version": 2,
+  "before_baseline_bb5e23e": {
+    "XPeng": 19,
+    "Chery": 8,
+    "Omoda": 4,
+    "Jaecoo": 1
+  },
+  "after_r_int_007": {
+    "XPeng": 17,
+    "Chery": 8,
+    "Omoda": 4,
+    "Jaecoo": 1
+  },
+  "before_baseline_c9509220": {
+    "XPeng": {
+      "configurations": 17,
+      "avg_completeness": 36.2,
+      "with_power": 0,
+      "with_battery": 6,
+      "with_price": 15
+    },
+    "Chery": {
+      "configurations": 8,
+      "avg_completeness": 58.8,
+      "with_power": 7,
+      "with_battery": 0,
+      "with_price": 6
+    },
+    "OMODA": {
+      "configurations": 4,
+      "avg_completeness": 35.0,
+      "with_power": 1,
+      "with_battery": 0,
+      "with_price": 0
+    },
+    "JAECOO": {
+      "configurations": 1,
+      "avg_completeness": 35.0,
+      "with_power": 0,
+      "with_battery": 0,
+      "with_price": 0
+    },
+    "EXEED": {
+      "configurations": 0,
+      "avg_completeness": 0.0,
+      "with_power": 0,
+      "with_battery": 0,
+      "with_price": 0
+    }
+  },
+  "after_r_int_008": {
+    "XPeng": {
+      "configurations": 28,
+      "avg_completeness": 91.8,
+      "with_power": 25,
+      "with_battery": 25,
+      "with_price": 28
+    },
+    "Chery": {
+      "configurations": 8,
+      "avg_completeness": 24.4,
+      "with_power": 1,
+      "with_battery": 0,
+      "with_price": 6
+    },
+    "OMODA": {
+      "configurations": 3,
+      "avg_completeness": 18.3,
+      "with_power": 1,
+      "with_battery": 0,
+      "with_price": 0
+    },
+    "JAECOO": {
+      "configurations": 6,
+      "avg_completeness": 10.0,
+      "with_power": 0,
+      "with_battery": 0,
+      "with_price": 0
+    },
+    "EXEED": {
+      "configurations": 11,
+      "avg_completeness": 30.0,
+      "with_power": 3,
+      "with_battery": 3,
+      "with_price": 7
+    }
+  },
+  "chery_298_enrichment": {
+    "configs_enriched": 7,
+    "newly_populated_specs_total": 7,
+    "newly_populated_specs": {
+      "gross_vehicle_weight_kg": 7
+    },
+    "conflicts_flagged": 0,
+    "cn_prices_added": 3
+  },
+  "r_int_008_integration": {
+    "enabled": true,
+    "xpeng_variants_ingested": 36,
+    "xpeng_provisional_rated_power_assertions": 17,
+    "omoda_jaecoo_299_configs_touched": 10,
+    "exeed_300_configs_ingested": 11
+  },
+  "r_int_010_integration": {
+    "enabled": true,
+    "digest_scope": "PUBLIC_ONLY",
+    "b002_corrections_applied": 13,
+    "b002_correction_configs_touched": 12,
+    "xpeng_g9l_variants_ingested": 3,
+    "mg_b001_configs_enriched": 7,
+    "mg_b001_configs_added": 2,
+    "mg_b001_targets_missing": 0
+  },
+  "configurations": [
+    {
+      "config_id": "chery.tiggo-4.hybrid-comfort-unique.hev",
+      "make": "Chery",
+      "model": "Tiggo 4",
+      "generation": null,
+      "variant": "Hybrid (Comfort / Unique)",
+      "powertrain": "HEV",
+      "completeness_score": 50,
+      "specs": {
+        "system_power_kw": 120.0,
+        "curb_weight_kg": 1475.0,
+        "gross_vehicle_weight_kg": 1905.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "chery.tiggo-4.hybrid-csh.hev",
+      "make": "Chery",
+      "model": "Tiggo 4",
+      "generation": null,
+      "variant": "Hybrid (CSH)",
+      "powertrain": "HEV",
+      "completeness_score": 20,
+      "specs": {
+        "gross_vehicle_weight_kg": 1905.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 23490.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "chery.tiggo-7.tiggo-7-benzin-awd.ice",
+      "make": "Chery",
+      "model": "Tiggo 7",
+      "generation": null,
+      "variant": "Tiggo 7 Benzin AWD",
+      "powertrain": "ICE",
+      "completeness_score": 20,
+      "specs": {},
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 37900.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        },
+        {
+          "market": "CN",
+          "price_value": 69900.0,
+          "currency": "CNY",
+          "price_basis": "cn_official_starting_price_incl_vat",
+          "price_date": "2026-12-08",
+          "vat_status": "incl_vat",
+          "source_id": "NEXUS-298:CN-PRICE"
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "chery.tiggo-7.tiggo-7-hev.hev",
+      "make": "Chery",
+      "model": "Tiggo 7",
+      "generation": null,
+      "variant": "Tiggo 7 HEV",
+      "powertrain": "HEV",
+      "completeness_score": 20,
+      "specs": {
+        "gross_vehicle_weight_kg": 2125.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 28990.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        },
+        {
+          "market": "CN",
+          "price_value": 69900.0,
+          "currency": "CNY",
+          "price_basis": "cn_official_starting_price_incl_vat",
+          "price_date": "2026-12-08",
+          "vat_status": "incl_vat",
+          "source_id": "NEXUS-298:CN-PRICE"
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "chery.tiggo-7.tiggo-7-phev.phev",
+      "make": "Chery",
+      "model": "Tiggo 7",
+      "generation": null,
+      "variant": "Tiggo 7 PHEV",
+      "powertrain": "PHEV",
+      "completeness_score": 20,
+      "specs": {
+        "gross_vehicle_weight_kg": 2310.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 34990.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        },
+        {
+          "market": "CN",
+          "price_value": 69900.0,
+          "currency": "CNY",
+          "price_basis": "cn_official_starting_price_incl_vat",
+          "price_date": "2026-12-08",
+          "vat_status": "incl_vat",
+          "source_id": "NEXUS-298:CN-PRICE"
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "chery.tiggo-8.phev-7-seater.phev",
+      "make": "Chery",
+      "model": "Tiggo 8",
+      "generation": null,
+      "variant": "PHEV (7-seater)",
+      "powertrain": "PHEV",
+      "completeness_score": 20,
+      "specs": {
+        "gross_vehicle_weight_kg": 2585.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 37990.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "chery.tiggo-9.phev-awd-unique.phev",
+      "make": "Chery",
+      "model": "Tiggo 9",
+      "generation": null,
+      "variant": "PHEV AWD (Unique)",
+      "powertrain": "PHEV",
+      "completeness_score": 25,
+      "specs": {
+        "curb_weight_kg": 2308.0,
+        "gross_vehicle_weight_kg": 2886.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "chery.tiggo-9.phev-awd-csh-7-seater.phev",
+      "make": "Chery",
+      "model": "Tiggo 9",
+      "generation": null,
+      "variant": "PHEV AWD (CSH, 7-seater)",
+      "powertrain": "PHEV",
+      "completeness_score": 20,
+      "specs": {
+        "gross_vehicle_weight_kg": 2886.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 47990.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "exeed.es.cn-spec.exlantix-sterling.my2026.erev",
+      "make": "EXEED",
+      "model": "ES",
+      "generation": "CN Spec",
+      "variant": "Exlantix / Sterling",
+      "powertrain": "EREV",
+      "completeness_score": 10,
+      "specs": {},
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "EXEED_CN_B003_PRIMARY_SOURCE",
+        "RD_B003_C01_CN_EXPORT_MAPPING",
+        "CN_CLTC_CYCLE_NOT_WLTP"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "exeed.es.cn-spec.exlantix-sterling-bev.my2026.bev",
+      "make": "EXEED",
+      "model": "ES",
+      "generation": "CN Spec",
+      "variant": "Exlantix / Sterling BEV",
+      "powertrain": "BEV",
+      "completeness_score": 10,
+      "specs": {},
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "EXEED_CN_B003_PRIMARY_SOURCE",
+        "RD_B003_C01_CN_EXPORT_MAPPING",
+        "CN_CLTC_CYCLE_NOT_WLTP"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "exeed.ex7.cn-spec.exlantix-et-export.awd.my2026.erev",
+      "make": "EXEED",
+      "model": "EX7",
+      "generation": "CN Spec",
+      "variant": "Exlantix ET (export)",
+      "powertrain": "EREV",
+      "completeness_score": 70,
+      "specs": {
+        "system_power_kw": 377.0,
+        "battery_unspecified_kwh": 41.16
+      },
+      "market_observations": [
+        {
+          "market": "CN",
+          "price_value": 199900.0,
+          "currency": "CNY",
+          "price_basis": "cn_official_msrp_from",
+          "price_date": "2026-12-07",
+          "source_id": "NEXUS-300:RED_DRAGON_CN_EXEED_EX7_REEV",
+          "source_ids": [
+            "NEXUS-300:RED_DRAGON_CN_EXEED_EX7_REEV"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "EXEED_CN_B003_PRIMARY_SOURCE",
+        "RD_B003_C01_CN_EXPORT_MAPPING",
+        "CN_CLTC_CYCLE_NOT_WLTP"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "exeed.ex7.cn-spec.exlantix-et-bev-export.awd.my2026.bev",
+      "make": "EXEED",
+      "model": "EX7",
+      "generation": "CN Spec",
+      "variant": "Exlantix ET BEV (export)",
+      "powertrain": "BEV",
+      "completeness_score": 35,
+      "specs": {
+        "system_power_kw": 353.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "EXEED_CN_B003_PRIMARY_SOURCE",
+        "RD_B003_C01_CN_EXPORT_MAPPING",
+        "CN_CLTC_CYCLE_NOT_WLTP"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "exeed.lanyue.cn-spec.exlantix-v-vx-phev.my2026.phev",
+      "make": "EXEED",
+      "model": "Lanyue",
+      "generation": "CN Spec",
+      "variant": "Exlantix V / VX PHEV",
+      "powertrain": "PHEV",
+      "completeness_score": 45,
+      "specs": {
+        "system_power_kw": 455.3
+      },
+      "market_observations": [
+        {
+          "market": "CN",
+          "price_value": 209900.0,
+          "currency": "CNY",
+          "price_basis": "cn_official_msrp_from",
+          "price_date": "2026-12-07",
+          "source_id": "NEXUS-300:RED_DRAGON_CN_EXEED_LANYUE_CDM",
+          "source_ids": [
+            "NEXUS-300:RED_DRAGON_CN_EXEED_LANYUE_CDM"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "EXEED_CN_B003_PRIMARY_SOURCE",
+        "RD_B003_C01_CN_EXPORT_MAPPING",
+        "CN_CLTC_CYCLE_NOT_WLTP"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "exeed.lanyue.cn-spec.vx-ice.my2026.ice",
+      "make": "EXEED",
+      "model": "Lanyue",
+      "generation": "CN Spec",
+      "variant": "VX ICE",
+      "powertrain": "ICE",
+      "completeness_score": 20,
+      "specs": {},
+      "market_observations": [
+        {
+          "market": "CN",
+          "price_value": 189900.0,
+          "currency": "CNY",
+          "price_basis": "cn_official_msrp_from",
+          "price_date": "2026-12-07",
+          "source_id": "NEXUS-300:RED_DRAGON_CN_EXEED_LANYUE_ICE",
+          "source_ids": [
+            "NEXUS-300:RED_DRAGON_CN_EXEED_LANYUE_ICE"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "EXEED_CN_B003_PRIMARY_SOURCE",
+        "RD_B003_C01_CN_EXPORT_MAPPING"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "exeed.lingyun.cn-spec.txl.my2026.ice",
+      "make": "EXEED",
+      "model": "Lingyun",
+      "generation": "CN Spec",
+      "variant": "TXL",
+      "powertrain": "ICE",
+      "completeness_score": 20,
+      "specs": {},
+      "market_observations": [
+        {
+          "market": "CN",
+          "price_value": 149900.0,
+          "currency": "CNY",
+          "price_basis": "cn_official_msrp_from",
+          "price_date": "2026-12-07",
+          "source_id": "NEXUS-300:RED_DRAGON_CN_EXEED_LINGYUN",
+          "source_ids": [
+            "NEXUS-300:RED_DRAGON_CN_EXEED_LINGYUN"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "EXEED_CN_B003_PRIMARY_SOURCE",
+        "RD_B003_C01_CN_EXPORT_MAPPING"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "exeed.yaoguang.cn-spec.exlantix-rx-phev.my2026.phev",
+      "make": "EXEED",
+      "model": "Yaoguang",
+      "generation": "CN Spec",
+      "variant": "Exlantix RX PHEV",
+      "powertrain": "PHEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_unspecified_kwh": 19.53
+      },
+      "market_observations": [
+        {
+          "market": "CN",
+          "price_value": 137900.0,
+          "currency": "CNY",
+          "price_basis": "cn_official_msrp_from",
+          "price_date": "2026-12-07",
+          "source_id": "NEXUS-300:RED_DRAGON_CN_EXEED_YAOGUANG_CDM",
+          "source_ids": [
+            "NEXUS-300:RED_DRAGON_CN_EXEED_YAOGUANG_CDM"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "EXEED_CN_B003_PRIMARY_SOURCE",
+        "RD_B003_C01_CN_EXPORT_MAPPING",
+        "CN_CLTC_CYCLE_NOT_WLTP"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "exeed.yaoguang.cn-spec.rx-ice.my2026.ice",
+      "make": "EXEED",
+      "model": "Yaoguang",
+      "generation": "CN Spec",
+      "variant": "RX ICE",
+      "powertrain": "ICE",
+      "completeness_score": 20,
+      "specs": {},
+      "market_observations": [
+        {
+          "market": "CN",
+          "price_value": 137900.0,
+          "currency": "CNY",
+          "price_basis": "cn_official_msrp_from",
+          "price_date": "2026-12-07",
+          "source_id": "NEXUS-300:RED_DRAGON_CN_EXEED_YAOGUANG_ICE",
+          "source_ids": [
+            "NEXUS-300:RED_DRAGON_CN_EXEED_YAOGUANG_ICE"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "EXEED_CN_B003_PRIMARY_SOURCE",
+        "RD_B003_C01_CN_EXPORT_MAPPING"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "exeed.yaoguang.cn-spec.night-edition.my2026.unspecified",
+      "make": "EXEED",
+      "model": "Yaoguang",
+      "generation": "CN Spec",
+      "variant": "星途瑦光耀夜版 (Night Edition)",
+      "powertrain": "unspecified",
+      "completeness_score": 20,
+      "specs": {},
+      "market_observations": [
+        {
+          "market": "CN",
+          "price_value": 152900.0,
+          "currency": "CNY",
+          "price_basis": "cn_official_msrp_from",
+          "price_date": "2026-12-07",
+          "source_id": "NEXUS-300:RED_DRAGON_CN_EXEED_YAOGUANG_NEW",
+          "source_ids": [
+            "NEXUS-300:RED_DRAGON_CN_EXEED_YAOGUANG_NEW"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "EXEED_CN_B003_PRIMARY_SOURCE",
+        "RD_B003_C01_CN_EXPORT_MAPPING"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "exeed.enjoytime5.cn-spec.enjoytime5.my2026.phev",
+      "make": "EXEED",
+      "model": "enjoyTime5",
+      "generation": "CN Spec",
+      "variant": "enjoyTime5",
+      "powertrain": "PHEV",
+      "completeness_score": 35,
+      "specs": {
+        "battery_unspecified_kwh": 32.66
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "EXEED_CN_B003_PRIMARY_SOURCE",
+        "RD_B003_C01_CN_EXPORT_MAPPING"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "jaecoo.5.bev.bev",
+      "make": "JAECOO",
+      "model": "5",
+      "generation": null,
+      "variant": "BEV",
+      "powertrain": "BEV",
+      "completeness_score": 10,
+      "specs": {
+        "gross_vehicle_weight_kg": 2185.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "jaecoo.5.hev.hev",
+      "make": "JAECOO",
+      "model": "5",
+      "generation": null,
+      "variant": "HEV",
+      "powertrain": "HEV",
+      "completeness_score": 10,
+      "specs": {
+        "gross_vehicle_weight_kg": 2044.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "jaecoo.7.hev.hev",
+      "make": "JAECOO",
+      "model": "7",
+      "generation": null,
+      "variant": "HEV",
+      "powertrain": "HEV",
+      "completeness_score": 10,
+      "specs": {
+        "gross_vehicle_weight_kg": 2150.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "jaecoo.7.phev-4x2.fwd.phev",
+      "make": "JAECOO",
+      "model": "7",
+      "generation": null,
+      "variant": "PHEV 4X2",
+      "powertrain": "PHEV",
+      "completeness_score": 10,
+      "specs": {
+        "gross_vehicle_weight_kg": 2310.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "jaecoo.7.phev-4x4.awd.phev",
+      "make": "JAECOO",
+      "model": "7",
+      "generation": null,
+      "variant": "PHEV 4X4",
+      "powertrain": "PHEV",
+      "completeness_score": 10,
+      "specs": {
+        "gross_vehicle_weight_kg": 2495.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "jaecoo.8.phev.awd.phev",
+      "make": "JAECOO",
+      "model": "8",
+      "generation": null,
+      "variant": "PHEV",
+      "powertrain": "PHEV",
+      "completeness_score": 10,
+      "specs": {
+        "gross_vehicle_weight_kg": 2893.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
+      "make": "OMODA",
+      "model": "5 Hybrid SHS (Comfort / Premium)",
+      "generation": null,
+      "variant": "Standard",
+      "powertrain": "HEV",
+      "completeness_score": 35,
+      "specs": {
+        "system_power_kw": 165.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "omoda.7.phev-4x2.fwd.phev",
+      "make": "OMODA",
+      "model": "7",
+      "generation": null,
+      "variant": "PHEV 4x2",
+      "powertrain": "PHEV",
+      "completeness_score": 10,
+      "specs": {
+        "gross_vehicle_weight_kg": 2392.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "omoda.9.phev.awd.phev",
+      "make": "OMODA",
+      "model": "9",
+      "generation": null,
+      "variant": "PHEV",
+      "powertrain": "PHEV",
+      "completeness_score": 10,
+      "specs": {
+        "gross_vehicle_weight_kg": 2717.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "generation": "Oct 2026 Facelift",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 358.0,
+        "battery_usable_kwh": 80.0,
+        "battery_gross_kwh": 80.8,
+        "wltp_consumption_kwh_100km": 18.4,
+        "wltp_range_km": 510.0,
+        "curb_weight_kg": 2220.0,
+        "gross_vehicle_weight_kg": 2690.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 51600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026 (p.12)",
+          "source_id": "NEXUS-301:g6-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g6-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "generation": "Oct 2026 Facelift",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 218.0,
+        "battery_usable_kwh": 80.0,
+        "battery_gross_kwh": 80.8,
+        "wltp_consumption_kwh_100km": 17.5,
+        "wltp_range_km": 525.0,
+        "curb_weight_kg": 2115.0,
+        "gross_vehicle_weight_kg": 2590.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 47600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026 (p.12)",
+          "source_id": "NEXUS-301:g6-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g6-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "generation": "Oct 2026 Facelift",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 185.0,
+        "battery_usable_kwh": 67.8,
+        "battery_gross_kwh": 68.5,
+        "battery_unspecified_kwh": 67.8,
+        "wltp_consumption_kwh_100km": 16.6,
+        "wltp_range_km": 480.0,
+        "curb_weight_kg": 2065.0,
+        "gross_vehicle_weight_kg": 2535.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 43600.0,
+          "currency": "EUR",
+          "price_basis": "Austrian indicative purchase price (Kaufpreis/UVP)",
+          "price_date": "2026-11-22",
+          "source_id": "candidate:030-xpeng-g6-g6-rwd-standard-range.json",
+          "source_ids": [
+            "candidate:030-xpeng-g6-g6-rwd-standard-range.json"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 43600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        },
+        {
+          "market": "DE",
+          "price_value": 43600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026 (p.12)",
+          "source_id": "NEXUS-301:g6-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g6-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "wltp_range_km",
+          "kept_value": 480.0,
+          "kept_source": "NEXUS-301:g6-de-2026-10",
+          "conflicting_value": 455.0,
+          "conflicting_source": "candidate:030-xpeng-g6-g6-rwd-standard-range.json"
+        }
+      ],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9.oct-2025-historical.awd-performance.my2025.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "generation": "Oct 2025 Historical",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 423.0,
+        "battery_usable_kwh": 92.2,
+        "battery_gross_kwh": 93.1,
+        "wltp_consumption_kwh_100km": 20.1,
+        "wltp_range_km": 540.0,
+        "curb_weight_kg": 2395.0,
+        "gross_vehicle_weight_kg": 2910.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 72600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2025 (p.13)",
+          "source_id": "NEXUS-301:g9-de-2025-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2025-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "HISTORICAL_EDITION_OCT_2025"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "generation": "Oct 2026 Facelift",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 423.0,
+        "battery_usable_kwh": 92.2,
+        "battery_gross_kwh": 93.1,
+        "wltp_consumption_kwh_100km": 20.1,
+        "wltp_range_km": 540.0,
+        "curb_weight_kg": 2395.0,
+        "gross_vehicle_weight_kg": 2910.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 72600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026 (p.13)",
+          "source_id": "NEXUS-301:g9-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "generation": "Oct 2025 Historical",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 258.0,
+        "battery_usable_kwh": 92.2,
+        "battery_gross_kwh": 93.1,
+        "wltp_consumption_kwh_100km": 18.6,
+        "wltp_range_km": 585.0,
+        "curb_weight_kg": 2290.0,
+        "gross_vehicle_weight_kg": 2810.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 63600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2025 (p.13)",
+          "source_id": "NEXUS-301:g9-de-2025-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2025-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "HISTORICAL_EDITION_OCT_2025"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "generation": "Oct 2026 Facelift",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 258.0,
+        "battery_usable_kwh": 92.2,
+        "battery_gross_kwh": 93.1,
+        "battery_unspecified_kwh": 92.2,
+        "wltp_consumption_kwh_100km": 18.6,
+        "wltp_range_km": 585.0,
+        "curb_weight_kg": 2290.0,
+        "gross_vehicle_weight_kg": 2810.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 63600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026 (p.13)",
+          "source_id": "NEXUS-301:g9-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.my2025.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "generation": "Oct 2025 Historical",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 258.0,
+        "battery_usable_kwh": 78.2,
+        "battery_gross_kwh": 79.0,
+        "wltp_consumption_kwh_100km": 18.4,
+        "wltp_range_km": 502.0,
+        "curb_weight_kg": 2210.0,
+        "gross_vehicle_weight_kg": 2730.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 59600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2025 (p.13)",
+          "source_id": "NEXUS-301:g9-de-2025-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2025-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "HISTORICAL_EDITION_OCT_2025"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "generation": "Oct 2026 Facelift",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 258.0,
+        "battery_usable_kwh": 78.2,
+        "battery_gross_kwh": 79.0,
+        "battery_unspecified_kwh": 87.2,
+        "wltp_consumption_kwh_100km": 18.4,
+        "wltp_range_km": 502.0,
+        "curb_weight_kg": 2210.0,
+        "gross_vehicle_weight_kg": 2730.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 59600.0,
+          "currency": "EUR",
+          "price_basis": "Austrian indicative purchase price (Kaufpreis/UVP)",
+          "price_date": "2026-11-22",
+          "source_id": "candidate:031-xpeng-g9-g9-rwd-standard-range.json",
+          "source_ids": [
+            "candidate:031-xpeng-g9-g9-rwd-standard-range.json"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 59600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        },
+        {
+          "market": "DE",
+          "price_value": 59600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026 (p.13)",
+          "source_id": "NEXUS-301:g9-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": "2026 Launch",
+      "variant": "AWD Performance Ultra (6-seater)",
+      "powertrain": "BEV",
+      "completeness_score": 85,
+      "specs": {
+        "electric_peak_power_kw": 430.0,
+        "battery_unspecified_kwh": 110.0,
+        "wltp_range_km": 553.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 85600.0,
+          "currency": "EUR",
+          "price_basis": "de_uvp_from_incl_19pct_mwst",
+          "price_date": "2026-10-12",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+        "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+        "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": "2026 Launch",
+      "variant": "AWD Performance Ultra (7-seater)",
+      "powertrain": "BEV",
+      "completeness_score": 85,
+      "specs": {
+        "electric_peak_power_kw": 430.0,
+        "battery_unspecified_kwh": 110.0,
+        "wltp_range_km": 553.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 79600.0,
+          "currency": "EUR",
+          "price_basis": "de_uvp_from_incl_19pct_mwst",
+          "price_date": "2026-10-12",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+        "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+        "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": "2026 Launch",
+      "variant": "RWD Long Range Ultra (7-seater)",
+      "powertrain": "BEV",
+      "completeness_score": 85,
+      "specs": {
+        "electric_peak_power_kw": 270.0,
+        "battery_unspecified_kwh": 110.0,
+        "wltp_range_km": 591.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 74600.0,
+          "currency": "EUR",
+          "price_basis": "de_uvp_from_incl_19pct_mwst",
+          "price_date": "2026-10-12",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 75600.0,
+          "currency": "EUR",
+          "price_basis": "at_uvp_from_incl_20pct_mwst_model_from_price",
+          "price_date": "2026-10-12",
+          "note": "AT newsroom model-level from-price (ab-Preis) attached to the entry variant; shared_specs keeps the model-level value",
+          "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+          "source_ids": [
+            "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B003_G9L_NEWSROOM_PRIMARY",
+        "G9L_WLTP_CONSUMPTION_PROVISIONAL_PENDING_HOMOLOGATION",
+        "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": null,
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "completeness_score": 60,
+      "specs": {
+        "wltp_consumption_kwh_100km": 22.5,
+        "wltp_range_km": 553.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 86600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": null,
+      "variant": "Long Range 2WD 7-seat Ultra",
+      "powertrain": "BEV",
+      "completeness_score": 20,
+      "specs": {},
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 75600.0,
+          "currency": "EUR",
+          "price_basis": "Austrian indicative purchase price (Kaufpreis/UVP)",
+          "price_date": "2026-11-22",
+          "source_id": "candidate:035-xpeng-g9l-g9l-long-range-2wd-7-seat-ultra.json",
+          "source_ids": [
+            "candidate:035-xpeng-g9l-g9l-long-range-2wd-7-seat-ultra.json"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "generation": "D03V",
+      "variant": "Long Range",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 183.0,
+        "battery_usable_kwh": 70.4,
+        "battery_gross_kwh": 71.1,
+        "wltp_consumption_kwh_100km": 16.0,
+        "wltp_range_km": 520.0,
+        "curb_weight_kg": 1940.0,
+        "gross_vehicle_weight_kg": 2465.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 38600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "CDN date 2026-10-08 (no printed Stand date located)",
+          "source_id": "NEXUS-301:l03-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:l03-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.l03.d03v.performance.awd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "generation": "D03V",
+      "variant": "Performance",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 317.0,
+        "battery_usable_kwh": 70.4,
+        "battery_gross_kwh": 71.1,
+        "wltp_consumption_kwh_100km": 18.4,
+        "wltp_range_km": 440.0,
+        "curb_weight_kg": 2040.0,
+        "gross_vehicle_weight_kg": 2565.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 41600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "CDN date 2026-10-08 (no printed Stand date located)",
+          "source_id": "NEXUS-301:l03-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:l03-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.l03.d03v.performance-ultra.awd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "generation": "D03V",
+      "variant": "Performance Ultra",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 317.0,
+        "battery_usable_kwh": 70.4,
+        "battery_gross_kwh": 71.1,
+        "wltp_consumption_kwh_100km": 18.4,
+        "wltp_range_km": 440.0,
+        "curb_weight_kg": 2040.0,
+        "gross_vehicle_weight_kg": 2565.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 46600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "CDN date 2026-10-08 (no printed Stand date located)",
+          "source_id": "NEXUS-301:l03-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:l03-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.my2026.erev",
+      "make": "XPeng",
+      "model": "L03",
+      "generation": "D03V",
+      "variant": "PowerX Long Range (EREV)",
+      "powertrain": "EREV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 178.0,
+        "battery_usable_kwh": 36.1,
+        "battery_gross_kwh": 37.2,
+        "wltp_consumption_kwh_100km": 16.9,
+        "wltp_consumption_l_100km": 5.5,
+        "wltp_range_km": 215.0,
+        "curb_weight_kg": 1935.0,
+        "gross_vehicle_weight_kg": 2465.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 38600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "CDN date 2026-10-08 (no printed Stand date located)",
+          "source_id": "NEXUS-301:l03-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:l03-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "L03_EREV_POWERX",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "generation": "D03V",
+      "variant": "Standard Range",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 163.0,
+        "battery_usable_kwh": 57.6,
+        "battery_gross_kwh": 58.2,
+        "wltp_consumption_kwh_100km": 15.3,
+        "wltp_range_km": 445.0,
+        "curb_weight_kg": 1870.0,
+        "gross_vehicle_weight_kg": 2375.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 36600.0,
+          "currency": "EUR",
+          "price_basis": "Austrian indicative purchase price (Kaufpreis/UVP)",
+          "price_date": "2026-11-22",
+          "source_id": "candidate:033-xpeng-l03-l03-rwd-standard-range.json",
+          "source_ids": [
+            "candidate:033-xpeng-l03-l03-rwd-standard-range.json"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 36600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        },
+        {
+          "market": "DE",
+          "price_value": 35600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "CDN date 2026-10-08 (no printed Stand date located)",
+          "source_id": "NEXUS-301:l03-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:l03-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.p7.original-2023-2024.awd-performance.bev",
+      "make": "XPeng",
+      "model": "P7",
+      "generation": "Original (2023-2024)",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 348.0,
+        "battery_usable_kwh": 82.7,
+        "battery_gross_kwh": 86.2,
+        "wltp_consumption_kwh_100km": 19.2,
+        "wltp_range_km": 505.0,
+        "curb_weight_kg": 2140.0,
+        "gross_vehicle_weight_kg": 2570.0
+      },
+      "market_observations": [
+        {
+          "market": "NO",
+          "price_value": 477471.0,
+          "currency": "NOK",
+          "price_basis": "no_veiledende_inkl_vrakpant_frakt",
+          "price_date": "Version No. 1 - 6th January 2024 (CDN date 2025-01-30)",
+          "source_id": "NEXUS-301:p7-no-2024-01",
+          "source_ids": [
+            "NEXUS-301:p7-no-2024-01"
+          ]
+        },
+        {
+          "market": "SE",
+          "price_value": 669900.0,
+          "currency": "SEK",
+          "price_basis": "se_recommended_retail_incl_moms",
+          "price_date": "Version 2.0 - 4 May 2023",
+          "source_id": "NEXUS-301:p7-se-2023-05",
+          "source_ids": [
+            "NEXUS-301:p7-se-2023-05"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.p7.original-2023-2024.rwd-long-range.bev",
+      "make": "XPeng",
+      "model": "P7",
+      "generation": "Original (2023-2024)",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 203.0,
+        "battery_usable_kwh": 82.7,
+        "battery_gross_kwh": 86.2,
+        "wltp_consumption_kwh_100km": 16.8,
+        "wltp_range_km": 576.0,
+        "curb_weight_kg": 2020.0,
+        "gross_vehicle_weight_kg": 2450.0
+      },
+      "market_observations": [
+        {
+          "market": "NO",
+          "price_value": 475903.0,
+          "currency": "NOK",
+          "price_basis": "no_veiledende_inkl_vrakpant_frakt",
+          "price_date": "Version No. 1 - 6th January 2024 (CDN date 2025-01-30)",
+          "source_id": "NEXUS-301:p7-no-2024-01",
+          "source_ids": [
+            "NEXUS-301:p7-no-2024-01"
+          ]
+        },
+        {
+          "market": "SE",
+          "price_value": 599900.0,
+          "currency": "SEK",
+          "price_basis": "se_recommended_retail_incl_moms",
+          "price_date": "Version 2.0 - 4 May 2023",
+          "source_id": "NEXUS-301:p7-se-2023-05",
+          "source_ids": [
+            "NEXUS-301:p7-se-2023-05"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.p7.original-2023-2024.wing-edition.awd.bev",
+      "make": "XPeng",
+      "model": "P7",
+      "generation": "Original (2023-2024)",
+      "variant": "P7 Wing Edition",
+      "powertrain": "BEV",
+      "completeness_score": 35,
+      "specs": {
+        "curb_weight_kg": 2180.0,
+        "gross_vehicle_weight_kg": 2600.0
+      },
+      "market_observations": [
+        {
+          "market": "SE",
+          "price_value": 799900.0,
+          "currency": "SEK",
+          "price_basis": "se_recommended_retail_incl_moms",
+          "price_date": "Version 2.0 - 4 May 2023",
+          "source_id": "NEXUS-301:p7-se-2023-05",
+          "source_ids": [
+            "NEXUS-301:p7-se-2023-05"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "generation": "Oct 2026",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 370.0,
+        "battery_usable_kwh": 74.2,
+        "battery_gross_kwh": 74.9,
+        "wltp_consumption_kwh_100km": 17.4,
+        "wltp_range_km": 500.0,
+        "curb_weight_kg": 2200.0,
+        "gross_vehicle_weight_kg": 2685.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 53600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
+          "source_id": "NEXUS-301:p7plus-de-2026-11",
+          "source_ids": [
+            "NEXUS-301:p7plus-de-2026-11"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 54600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
+          "source_id": "NEXUS-301:p7plus-at-2026-11",
+          "source_ids": [
+            "NEXUS-301:p7plus-at-2026-11",
+            "NEXUS-301:p7plus-at-2026-07"
+          ]
+        },
+        {
+          "market": "NL",
+          "price_value": 53990.0,
+          "currency": "EUR",
+          "price_basis": "nl_all_in_incl_bpm_btw",
+          "price_date": "CDN date 2026-02-26",
+          "source_id": "NEXUS-301:p7plus-nl-2026-02",
+          "source_ids": [
+            "NEXUS-301:p7plus-nl-2026-02"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "generation": "Oct 2026",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 230.0,
+        "battery_usable_kwh": 74.2,
+        "battery_gross_kwh": 74.9,
+        "wltp_consumption_kwh_100km": 16.4,
+        "wltp_range_km": 530.0,
+        "curb_weight_kg": 2100.0,
+        "gross_vehicle_weight_kg": 2585.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 49600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
+          "source_id": "NEXUS-301:p7plus-de-2026-11",
+          "source_ids": [
+            "NEXUS-301:p7plus-de-2026-11"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 50600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
+          "source_id": "NEXUS-301:p7plus-at-2026-11",
+          "source_ids": [
+            "NEXUS-301:p7plus-at-2026-11",
+            "NEXUS-301:p7plus-at-2026-07"
+          ]
+        },
+        {
+          "market": "NL",
+          "price_value": 48990.0,
+          "currency": "EUR",
+          "price_basis": "nl_all_in_incl_bpm_btw",
+          "price_date": "CDN date 2026-02-26",
+          "source_id": "NEXUS-301:p7plus-nl-2026-02",
+          "source_ids": [
+            "NEXUS-301:p7plus-nl-2026-02"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "generation": "Oct 2026",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 180.0,
+        "battery_usable_kwh": 61.1,
+        "battery_gross_kwh": 61.7,
+        "wltp_consumption_kwh_100km": 15.2,
+        "wltp_range_km": 455.0,
+        "curb_weight_kg": 1999.0,
+        "gross_vehicle_weight_kg": 2485.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 47600.0,
+          "currency": "EUR",
+          "price_basis": "Austrian indicative purchase price (Kaufpreis/UVP)",
+          "price_date": "2026-11-22",
+          "source_id": "candidate:032-xpeng-p7--p7-rwd-standard-range.json",
+          "source_ids": [
+            "candidate:032-xpeng-p7--p7-rwd-standard-range.json"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 47600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        },
+        {
+          "market": "DE",
+          "price_value": 46600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
+          "source_id": "NEXUS-301:p7plus-de-2026-11",
+          "source_ids": [
+            "NEXUS-301:p7plus-de-2026-11"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 47600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
+          "source_id": "NEXUS-301:p7plus-at-2026-11",
+          "source_ids": [
+            "NEXUS-301:p7plus-at-2026-11",
+            "NEXUS-301:p7plus-at-2026-07"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "generation": "H93aEVR",
+      "variant": "Long Range (FWD)",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 235.0,
+        "battery_usable_kwh": 106.7,
+        "battery_gross_kwh": 110.0,
+        "wltp_consumption_kwh_100km": 20.0,
+        "wltp_range_km": 615.0,
+        "curb_weight_kg": 2690.0,
+        "gross_vehicle_weight_kg": 3300.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 81600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "CDN date 2026-11-06",
+          "source_id": "NEXUS-301:x9-de-2026-11",
+          "source_ids": [
+            "NEXUS-301:x9-de-2026-11"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 82600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "CDN date 2026-05-13; model code H93aEVR",
+          "source_id": "NEXUS-301:x9-at-2026-05",
+          "source_ids": [
+            "NEXUS-301:x9-at-2026-05"
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "battery_gross_kwh",
+          "kept_value": 94.8,
+          "kept_source": "NEXUS-301:x9-de-2026-11",
+          "conflicting_value": 110.0,
+          "conflicting_source": "NEXUS-301:x9-at-2026-05"
+        }
+      ],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_X9_LR_AWD_CHEMISTRY_NCM_CORRECTED_BY_B003",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "generation": "H93aEVR",
+      "variant": "Performance (AWD)",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 370.0,
+        "battery_usable_kwh": 106.7,
+        "battery_gross_kwh": 110.0,
+        "wltp_consumption_kwh_100km": 20.8,
+        "wltp_range_km": 580.0,
+        "curb_weight_kg": 2745.0,
+        "gross_vehicle_weight_kg": 3320.0
+      },
+      "market_observations": [
+        {
+          "market": "DE",
+          "price_value": 86600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "CDN date 2026-11-06",
+          "source_id": "NEXUS-301:x9-de-2026-11",
+          "source_ids": [
+            "NEXUS-301:x9-de-2026-11"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 87600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "CDN date 2026-05-13; model code H93aEVR",
+          "source_id": "NEXUS-301:x9-at-2026-05",
+          "source_ids": [
+            "NEXUS-301:x9-at-2026-05"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "XPENG_X9_LR_AWD_CHEMISTRY_NCM_CORRECTED_BY_B003",
+        "XPENG_B003_B002_CORRECTION_APPLIED"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "generation": "H93aEVR",
+      "variant": "Standard Range (FWD)",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 235.0,
+        "battery_usable_kwh": 93.9,
+        "battery_gross_kwh": 94.8,
+        "wltp_consumption_kwh_100km": 20.0,
+        "wltp_range_km": 535.0,
+        "curb_weight_kg": 2750.0,
+        "gross_vehicle_weight_kg": 3325.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 78600.0,
+          "currency": "EUR",
+          "price_basis": "Austrian indicative purchase price (Kaufpreis/UVP)",
+          "price_date": "2026-11-22",
+          "source_id": "candidate:034-xpeng-x9-x9-fwd-standard-range.json",
+          "source_ids": [
+            "candidate:034-xpeng-x9-x9-fwd-standard-range.json"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 78600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #193",
+          "source_ids": [
+            "NEXUS #193"
+          ]
+        },
+        {
+          "market": "DE",
+          "price_value": 77600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "CDN date 2026-11-06",
+          "source_id": "NEXUS-301:x9-de-2026-11",
+          "source_ids": [
+            "NEXUS-301:x9-de-2026-11"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 78600.0,
+          "currency": "EUR",
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "CDN date 2026-05-13; model code H93aEVR",
+          "source_id": "NEXUS-301:x9-at-2026-05",
+          "source_ids": [
+            "NEXUS-301:x9-at-2026-05"
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "kept_value": 20.0,
+          "kept_source": "NEXUS-301:x9-de-2026-11",
+          "conflicting_value": 20.2,
+          "conflicting_source": "NEXUS-301:x9-at-2026-05"
+        }
+      ],
+      "evidence_flags": [
+        "XPENG_B002_PRIMARY_BROCHURE",
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+      ],
+      "identifiers_count": 0
+    }
+  ]
+}

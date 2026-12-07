@@ -1,0 +1,2023 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07",
+  "xpeng_297": {
+    "issue": 297,
+    "scope": "PUBLIC_ONLY",
+    "models": [
+      {
+        "model": "G3",
+        "generation": "G3",
+        "status": "historical",
+        "variants_identified": [
+          "G3",
+          "G3i"
+        ],
+        "markets": [
+          "NO",
+          "NL",
+          "DK",
+          "SE",
+          "DE",
+          "FR",
+          "UK",
+          "AT",
+          "CH"
+        ],
+        "identifiers": {
+          "eu_type_approval": null,
+          "hsn_tsn": null,
+          "swiss_tg": null,
+          "at_natcode": null
+        },
+        "specs": {
+          "peak_power_kw": null,
+          "battery_gross_kwh": null,
+          "battery_usable_kwh": null,
+          "battery_chemistry": null,
+          "drivetrain": null,
+          "wltp_range_km": null,
+          "wltp_consumption_kwh_100km": null,
+          "ac_charging_kw": null,
+          "dc_charging_kw": null,
+          "curb_mass_kg": null,
+          "max_laden_mass_kg": null
+        },
+        "evidence": [
+          {
+            "source": "https://www.xpeng.com/",
+            "note": "Model listed on XPENG global site; European historical availability reported in press. Exact specs require official brochures/homologation documents not yet retrieved."
+          }
+        ]
+      },
+      {
+        "model": "P7",
+        "generation": "P7",
+        "status": "historical/current",
+        "variants_identified": [
+          "P7 RWD",
+          "P7 AWD",
+          "P7 Performance"
+        ],
+        "markets": [
+          "NO",
+          "NL",
+          "DK",
+          "SE",
+          "DE",
+          "FR",
+          "UK",
+          "AT",
+          "CH"
+        ],
+        "identifiers": {
+          "eu_type_approval": null,
+          "hsn_tsn": null,
+          "swiss_tg": null,
+          "at_natcode": null
+        },
+        "specs": {
+          "peak_power_kw": null,
+          "battery_gross_kwh": null,
+          "battery_usable_kwh": null,
+          "battery_chemistry": null,
+          "drivetrain": null,
+          "wltp_range_km": null,
+          "wltp_consumption_kwh_100km": null,
+          "ac_charging_kw": null,
+          "dc_charging_kw": null,
+          "curb_mass_kg": null,
+          "max_laden_mass_kg": null
+        },
+        "evidence": [
+          {
+            "source": "https://www.xpeng.com/model/p7",
+            "note": "Marketing page only; no numeric spec table rendered. Specs pending brochure/homologation."
+          }
+        ]
+      },
+      {
+        "model": "P7+",
+        "generation": "P7+",
+        "status": "current",
+        "variants_identified": [
+          "P7+"
+        ],
+        "markets": [
+          "DE",
+          "FR",
+          "NL",
+          "NO",
+          "SE",
+          "DK",
+          "UK",
+          "AT",
+          "CH"
+        ],
+        "identifiers": {
+          "eu_type_approval": null,
+          "hsn_tsn": null,
+          "swiss_tg": null,
+          "at_natcode": null
+        },
+        "specs": {
+          "peak_power_kw": null,
+          "battery_gross_kwh": null,
+          "battery_usable_kwh": null,
+          "battery_chemistry": null,
+          "drivetrain": null,
+          "wltp_range_km": null,
+          "wltp_consumption_kwh_100km": null,
+          "ac_charging_kw": null,
+          "dc_charging_kw": null,
+          "curb_mass_kg": null,
+          "max_laden_mass_kg": null
+        },
+        "evidence": [
+          {
+            "source": "https://www.xpeng.com/model/p7plus",
+            "note": "Marketing page only."
+          }
+        ]
+      },
+      {
+        "model": "G6",
+        "generation": "G6 (pre-facelift + facelift)",
+        "status": "current",
+        "variants_identified": [
+          "G6 RWD Standard Range",
+          "G6 RWD Long Range",
+          "G6 AWD Performance"
+        ],
+        "markets": [
+          "DE",
+          "FR",
+          "NL",
+          "NO",
+          "SE",
+          "DK",
+          "UK",
+          "AT",
+          "CH"
+        ],
+        "identifiers": {
+          "eu_type_approval": null,
+          "hsn_tsn": null,
+          "swiss_tg": null,
+          "at_natcode": null
+        },
+        "specs": {
+          "peak_power_kw": null,
+          "battery_gross_kwh": null,
+          "battery_usable_kwh": null,
+          "battery_chemistry": null,
+          "drivetrain": null,
+          "wltp_range_km": null,
+          "wltp_consumption_kwh_100km": null,
+          "ac_charging_kw": null,
+          "dc_charging_kw": null,
+          "curb_mass_kg": null,
+          "max_laden_mass_kg": null
+        },
+        "evidence": [
+          {
+            "source": "https://www.xpeng.com/model/g6",
+            "note": "Marketing page; only charging time (10-80% in 12 min) and 800V platform stated. Numeric specs require brochures."
+          }
+        ]
+      },
+      {
+        "model": "G9",
+        "generation": "G9 (pre-facelift + facelift)",
+        "status": "current",
+        "variants_identified": [
+          "G9 RWD Standard Range",
+          "G9 RWD Long Range",
+          "G9 AWD Performance"
+        ],
+        "markets": [
+          "DE",
+          "FR",
+          "NL",
+          "NO",
+          "SE",
+          "DK",
+          "UK",
+          "AT",
+          "CH"
+        ],
+        "identifiers": {
+          "eu_type_approval": null,
+          "hsn_tsn": null,
+          "swiss_tg": null,
+          "at_natcode": null
+        },
+        "specs": {
+          "peak_power_kw": null,
+          "battery_gross_kwh": null,
+          "battery_usable_kwh": null,
+          "battery_chemistry": null,
+          "drivetrain": null,
+          "wltp_range_km": null,
+          "wltp_consumption_kwh_100km": null,
+          "ac_charging_kw": null,
+          "dc_charging_kw": null,
+          "curb_mass_kg": null,
+          "max_laden_mass_kg": null
+        },
+        "evidence": [
+          {
+            "source": "https://www.xpeng.com/model/g9",
+            "note": "Marketing page only."
+          }
+        ]
+      },
+      {
+        "model": "G9L",
+        "generation": "G9L",
+        "status": "current (new)",
+        "variants_identified": [
+          "G9L"
+        ],
+        "markets": [
+          "DE",
+          "FR",
+          "NL",
+          "NO",
+          "SE",
+          "DK",
+          "UK",
+          "AT",
+          "CH"
+        ],
+        "identifiers": {
+          "eu_type_approval": null,
+          "hsn_tsn": null,
+          "swiss_tg": null,
+          "at_natcode": null
+        },
+        "specs": {
+          "peak_power_kw": null,
+          "battery_gross_kwh": null,
+          "battery_usable_kwh": null,
+          "battery_chemistry": null,
+          "drivetrain": null,
+          "wltp_range_km": null,
+          "wltp_consumption_kwh_100km": null,
+          "ac_charging_kw": null,
+          "dc_charging_kw": null,
+          "curb_mass_kg": null,
+          "max_laden_mass_kg": null
+        },
+        "evidence": [
+          {
+            "source": "https://www.xpeng.com/model/G9L",
+            "note": "Marketing page only."
+          }
+        ]
+      },
+      {
+        "model": "X9",
+        "generation": "X9",
+        "status": "current",
+        "variants_identified": [
+          "X9"
+        ],
+        "markets": [
+          "DE",
+          "FR",
+          "NL",
+          "NO",
+          "SE",
+          "DK",
+          "UK",
+          "AT",
+          "CH"
+        ],
+        "identifiers": {
+          "eu_type_approval": null,
+          "hsn_tsn": null,
+          "swiss_tg": null,
+          "at_natcode": null
+        },
+        "specs": {
+          "peak_power_kw": null,
+          "battery_gross_kwh": null,
+          "battery_usable_kwh": null,
+          "battery_chemistry": null,
+          "drivetrain": null,
+          "wltp_range_km": null,
+          "wltp_consumption_kwh_100km": null,
+          "ac_charging_kw": null,
+          "dc_charging_kw": null,
+          "curb_mass_kg": null,
+          "max_laden_mass_kg": null
+        },
+        "evidence": [
+          {
+            "source": "https://www.xpeng.com/x9",
+            "note": "Marketing page only."
+          }
+        ]
+      },
+      {
+        "model": "L03",
+        "generation": "L03",
+        "status": "current (new)",
+        "variants_identified": [
+          "L03"
+        ],
+        "markets": [
+          "DE",
+          "FR",
+          "NL",
+          "NO",
+          "SE",
+          "DK",
+          "UK",
+          "AT",
+          "CH"
+        ],
+        "identifiers": {
+          "eu_type_approval": null,
+          "hsn_tsn": null,
+          "swiss_tg": null,
+          "at_natcode": null
+        },
+        "specs": {
+          "peak_power_kw": null,
+          "battery_gross_kwh": null,
+          "battery_usable_kwh": null,
+          "battery_chemistry": null,
+          "drivetrain": null,
+          "wltp_range_km": null,
+          "wltp_consumption_kwh_100km": null,
+          "ac_charging_kw": null,
+          "dc_charging_kw": null,
+          "curb_mass_kg": null,
+          "max_laden_mass_kg": null
+        },
+        "evidence": [
+          {
+            "source": "https://www.xpeng.com/model/L03",
+            "note": "Marketing page only."
+          }
+        ]
+      }
+    ],
+    "missing_information_register": [
+      {
+        "field": "EU type approval number",
+        "status": "not yet retrieved",
+        "source_needed": "homologation documents / KBA type approval list"
+      },
+      {
+        "field": "German HSN/TSN",
+        "status": "not yet retrieved",
+        "source_needed": "KBA FZ Hersteller/Typen or registration data"
+      },
+      {
+        "field": "Swiss TG",
+        "status": "not yet retrieved",
+        "source_needed": "ASTRA TAS open data"
+      },
+      {
+        "field": "Austrian Natcode",
+        "status": "not yet retrieved",
+        "source_needed": "BMIMI GDB (access barrier)"
+      },
+      {
+        "field": "Battery gross/usable kWh, chemistry",
+        "status": "not yet retrieved",
+        "source_needed": "official brochures/spec sheets"
+      },
+      {
+        "field": "WLTP range/consumption",
+        "status": "not yet retrieved",
+        "source_needed": "official brochures/type approval"
+      },
+      {
+        "field": "AC/DC charging power and times",
+        "status": "not yet retrieved",
+        "source_needed": "official brochures"
+      },
+      {
+        "field": "Curb mass / max laden mass / dimensions / towing",
+        "status": "not yet retrieved",
+        "source_needed": "official brochures/type approval"
+      },
+      {
+        "field": "Historical and current prices by market",
+        "status": "not yet retrieved",
+        "source_needed": "manufacturer price lists per country"
+      },
+      {
+        "field": "Warranty, service intervals, maintenance costs",
+        "status": "not yet retrieved",
+        "source_needed": "official service documentation"
+      },
+      {
+        "field": "Pre-facelift vs facelift distinction (G6, G9)",
+        "status": "identified but not evidenced",
+        "source_needed": "brochures by model year"
+      },
+      {
+        "field": "L05 (upcoming)",
+        "status": "not commercially available",
+        "source_needed": "official announcements"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "xpeng-global-site",
+        "url": "https://www.xpeng.com/",
+        "type": "manufacturer_website",
+        "retrieved_utc": "2026-12-07T14:30:00Z",
+        "rights": "manufacturer copyright; facts only"
+      }
+    ],
+    "limitations": [
+      "Marketing pages contain no numeric spec tables; exact specifications require official brochures/homologation documents not yet retrieved.",
+      "No national identifier crosswalks (HSN/TSN, TG, Natcode, EU type approval) obtained.",
+      "No price data obtained.",
+      "CLTC vs WLTP not conflated (all WLTP fields null pending verification).",
+      "P7 distinguished from P7+; G9 distinguished from G9L; pre-facelift vs facelift noted but not evidenced."
+    ]
+  },
+  "chery_298": {
+    "issue": 298,
+    "scope": "PUBLIC_ONLY",
+    "families": [
+      {
+        "family": "TIGGO",
+        "cn": "Rui-Hu (SUV family)",
+        "type": "SUV family",
+        "current_official_lineup_cn": [
+          {
+            "cn": "TIGGO 9",
+            "url": "https://www.chery.cn/vehicles/tiggo9/"
+          },
+          {
+            "cn": "TIGGO 9 X",
+            "url": "https://www.chery.cn/vehicles/tiggo9x/"
+          },
+          {
+            "cn": "TIGGO 8 Tiger edition",
+            "url": "https://www.chery.cn/vehicles/tiggo8tiger/"
+          },
+          {
+            "cn": "TIGGO 8 Leopard edition",
+            "url": "https://www.chery.cn/vehicles/tiggo8leopard/"
+          },
+          {
+            "cn": "TIGGO 8 PLUS (new)",
+            "url": "https://www.chery.cn/vehicles/tiggo8plusnew/"
+          },
+          {
+            "cn": "TIGGO 8 PRO Champion",
+            "url": "https://www.chery.cn/vehicles/tiggo8prochampion/"
+          },
+          {
+            "cn": "TIGGO 8 Zhuoyue edition",
+            "url": "https://www.chery.cn/vehicles/tiggo8zhuoyue/"
+          },
+          {
+            "cn": "TIGGO 7 L",
+            "url": "https://www.chery.cn/vehicles/tiggo7l/"
+          },
+          {
+            "cn": "TIGGO 7 (new)",
+            "url": "https://www.chery.cn/vehicles/tiggo7new/"
+          },
+          {
+            "cn": "TIGGO 7 PLUS (new)",
+            "url": "https://www.chery.cn/vehicles/tiggo7plusnew/"
+          },
+          {
+            "cn": "TIGGO 7 Gaoneng edition",
+            "url": "https://www.chery.cn/vehicles/tiggo7gaoneng/"
+          },
+          {
+            "cn": "TIGGO 5X Gaoneng edition",
+            "url": "https://www.chery.cn/vehicles/tiggo5xgaoneng/"
+          },
+          {
+            "cn": "TIGGO 5 Sport edition",
+            "url": "https://www.chery.cn/vehicles/tiggo5yundong/"
+          },
+          {
+            "cn": "TIGGO 5X Zhuoyue edition",
+            "url": "https://www.chery.cn/vehicles/tiggo5xzhuoyue/"
+          }
+        ],
+        "evidence": "official chery.cn homepage vehicle-menu enumeration, retrieved 2026-12-08"
+      },
+      {
+        "family": "ARRIZO",
+        "cn": "sedan family",
+        "type": "sedan family",
+        "current_official_lineup_cn": [
+          {
+            "cn": "ARRIZO 8 PRO",
+            "url": "https://www.chery.cn/vehicles/arrizo8pro/"
+          },
+          {
+            "cn": "ARRIZO 8",
+            "url": "https://www.chery.cn/vehicles/arrizo8/"
+          },
+          {
+            "cn": "ARRIZO 7",
+            "url": "https://www.chery.cn/vehicles/arrizo7/"
+          },
+          {
+            "cn": "ARRIZO 5 Zhuoyue edition",
+            "url": "https://www.chery.cn/vehicles/arrizo5/"
+          }
+        ],
+        "evidence": "official chery.cn homepage vehicle-menu enumeration, retrieved 2026-12-08"
+      },
+      {
+        "family": "FULWIN",
+        "cn": "electrified family (dedicated brand site)",
+        "type": "electrified family",
+        "official_site": "http://fulwin.chery.cn/",
+        "current_official_lineup_cn": [
+          {
+            "cn": "FULWIN A9",
+            "url": "http://fulwin.chery.cn/vehicles/a9/"
+          },
+          {
+            "cn": "FULWIN A9L",
+            "url": "http://fulwin.chery.cn/vehicles/a9l/"
+          },
+          {
+            "cn": "FULWIN T7",
+            "url": "http://fulwin.chery.cn/vehicles/t7/"
+          },
+          {
+            "cn": "FULWIN T9",
+            "url": "http://fulwin.chery.cn/vehicles/t9/"
+          },
+          {
+            "cn": "FULWIN T9 Long Range",
+            "url": "http://fulwin.chery.cn/vehicles/t9longrange/"
+          },
+          {
+            "cn": "FULWIN T9L",
+            "url": "http://fulwin.chery.cn/vehicles/t9l/"
+          },
+          {
+            "cn": "FULWIN T11",
+            "url": "http://fulwin.chery.cn/vehicles/t11/"
+          }
+        ],
+        "evidence": "official chery.cn + fulwin.chery.cn link enumeration, retrieved 2026-12-08"
+      },
+      {
+        "family": "Chery New Energy",
+        "cn": "NEV sub-branch",
+        "type": "NEV sub-branch",
+        "note": "Historic NEV sub-branch (eQQ, Big Ant platform). Current electrified cars are marketed under FULWIN and iCAR. Dedicated roster deferred to a subsequent batch to keep B001 bounded.",
+        "evidence": "deferred - no official chery.cn NEV model pages enumerated in this pass"
+      },
+      {
+        "family": "Historical families 2016-2023",
+        "type": "historical",
+        "note": "TIGGO 3/5/7/8 first generations, ARRIZO 5/7 first generations and discontinued variants predate the current lineup enumeration. Historical roster deferred to a dedicated historical batch (B00x) to keep B001 bounded.",
+        "evidence": "deferred"
+      }
+    ],
+    "code_observations": [
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1CO101",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1CO101",
+        "code_parts": {
+          "swiss_type_approval_number": "1CO101",
+          "eu_type_approval_number": "e9*2018/858-2024/1689*11844",
+          "eu_extension_valid_from": "00",
+          "eu_extension_valid_to": "03",
+          "type": "T322",
+          "variant": "DHL4BL",
+          "version": "53E045A"
+        },
+        "status": "OBSERVED",
+        "make": "Chery",
+        "model": "TIGGO 7 Hybrid",
+        "generation": null,
+        "variant": "T322 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1CO101",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1CO101-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e9*2018/858-2024/1689*11844",
+        "code_parts": {
+          "wvta": "e9*2018/858-2024/1689*11844",
+          "extension_valid_from": "00",
+          "extension_valid_to": "03",
+          "type": "T322",
+          "variant": "DHL4BL",
+          "version": "53E045A",
+          "via_swiss_tg": "1CO101"
+        },
+        "status": "OBSERVED",
+        "make": "Chery",
+        "model": "TIGGO 7 Hybrid",
+        "generation": null,
+        "variant": "T322 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1CO101:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1CO101; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1CO102",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1CO102",
+        "code_parts": {
+          "swiss_type_approval_number": "1CO102",
+          "eu_type_approval_number": "e9*2018/858-2024/1689*11688",
+          "eu_extension_valid_from": "00",
+          "eu_extension_valid_to": "11",
+          "type": "T321",
+          "variant": "DHL4BL",
+          "version": "52E044A"
+        },
+        "status": "OBSERVED",
+        "make": "Chery",
+        "model": "TIGGO 7 CSH",
+        "generation": null,
+        "variant": "T321 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1CO102",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1CO102-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e9*2018/858-2024/1689*11688",
+        "code_parts": {
+          "wvta": "e9*2018/858-2024/1689*11688",
+          "extension_valid_from": "00",
+          "extension_valid_to": "11",
+          "type": "T321",
+          "variant": "DHL4BL",
+          "version": "52E044A",
+          "via_swiss_tg": "1CO102"
+        },
+        "status": "OBSERVED",
+        "make": "Chery",
+        "model": "TIGGO 7 CSH",
+        "generation": null,
+        "variant": "T321 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1CO102:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1CO102; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1CO103",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1CO103",
+        "code_parts": {
+          "swiss_type_approval_number": "1CO103",
+          "eu_type_approval_number": "e5*2018/858-2024/1689*00509",
+          "eu_extension_valid_from": "00",
+          "eu_extension_valid_to": "03",
+          "type": "T431",
+          "variant": "FHL4GL",
+          "version": "73E035A"
+        },
+        "status": "OBSERVED",
+        "make": "Chery",
+        "model": "TIGGO 9",
+        "generation": null,
+        "variant": "T431 FHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1CO103",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1CO103-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e5*2018/858-2024/1689*00509",
+        "code_parts": {
+          "wvta": "e5*2018/858-2024/1689*00509",
+          "extension_valid_from": "00",
+          "extension_valid_to": "03",
+          "type": "T431",
+          "variant": "FHL4GL",
+          "version": "73E035A",
+          "via_swiss_tg": "1CO103"
+        },
+        "status": "OBSERVED",
+        "make": "Chery",
+        "model": "TIGGO 9",
+        "generation": null,
+        "variant": "T431 FHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1CO103:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1CO103; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1CO104",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1CO104",
+        "code_parts": {
+          "swiss_type_approval_number": "1CO104",
+          "eu_type_approval_number": "e9*2018/858-2026/699*11756",
+          "eu_extension_valid_from": "00",
+          "eu_extension_valid_to": "09",
+          "type": "T3X1",
+          "variant": "DHL4BL",
+          "version": "50E021A"
+        },
+        "status": "OBSERVED",
+        "make": "Chery",
+        "model": "TIGGO 4 Hybrid",
+        "generation": null,
+        "variant": "T3X1 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1CO104",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1CO104-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e9*2018/858-2026/699*11756",
+        "code_parts": {
+          "wvta": "e9*2018/858-2026/699*11756",
+          "extension_valid_from": "00",
+          "extension_valid_to": "09",
+          "type": "T3X1",
+          "variant": "DHL4BL",
+          "version": "50E021A",
+          "via_swiss_tg": "1CO104"
+        },
+        "status": "OBSERVED",
+        "make": "Chery",
+        "model": "TIGGO 4 Hybrid",
+        "generation": null,
+        "variant": "T3X1 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1CO104:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1CO104; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1CO105",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1CO105",
+        "code_parts": {
+          "swiss_type_approval_number": "1CO105",
+          "eu_type_approval_number": "e9*2018/858-2024/1689*11695",
+          "eu_extension_valid_from": "00",
+          "eu_extension_valid_to": "07/01",
+          "type": "T311",
+          "variant": "FHL4BL",
+          "version": "71E064A"
+        },
+        "status": "OBSERVED",
+        "make": "Chery",
+        "model": "TIGGO 8",
+        "generation": null,
+        "variant": "T311 FHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1CO105",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1CO105-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e9*2018/858-2024/1689*11695",
+        "code_parts": {
+          "wvta": "e9*2018/858-2024/1689*11695",
+          "extension_valid_from": "00",
+          "extension_valid_to": "07/01",
+          "type": "T311",
+          "variant": "FHL4BL",
+          "version": "71E064A",
+          "via_swiss_tg": "1CO105"
+        },
+        "status": "OBSERVED",
+        "make": "Chery",
+        "model": "TIGGO 8",
+        "generation": null,
+        "variant": "T311 FHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1CO105:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1CO105; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC201",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC201",
+        "code_parts": {
+          "swiss_type_approval_number": "1JC201",
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00266",
+          "eu_extension_valid_from": "01",
+          "eu_extension_valid_to": "03",
+          "type": "T421",
+          "variant": "FHL4GL",
+          "version": "?2E046A"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "8 PHEV",
+        "generation": null,
+        "variant": "T421 FHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC201",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC201-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1689*00266",
+        "code_parts": {
+          "wvta": "e4*2018/858-2024/1689*00266",
+          "extension_valid_from": "01",
+          "extension_valid_to": "03",
+          "type": "T421",
+          "variant": "FHL4GL",
+          "version": "?2E046A",
+          "via_swiss_tg": "1JC201"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "8 PHEV",
+        "generation": null,
+        "variant": "T421 FHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC201:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1JC201; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC202",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC202",
+        "code_parts": {
+          "swiss_type_approval_number": "1JC202",
+          "eu_type_approval_number": "e9*2018/858-2024/1689*11846",
+          "eu_extension_valid_from": "01",
+          "eu_extension_valid_to": "01/01",
+          "type": "T352",
+          "variant": "DHL4BL",
+          "version": "52E054A"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 HEV",
+        "generation": null,
+        "variant": "T352 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC202",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC202-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e9*2018/858-2024/1689*11846",
+        "code_parts": {
+          "wvta": "e9*2018/858-2024/1689*11846",
+          "extension_valid_from": "01",
+          "extension_valid_to": "01/01",
+          "type": "T352",
+          "variant": "DHL4BL",
+          "version": "52E054A",
+          "via_swiss_tg": "1JC202"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 HEV",
+        "generation": null,
+        "variant": "T352 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC202:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1JC202; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC203",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC203",
+        "code_parts": {
+          "swiss_type_approval_number": "1JC203",
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00311",
+          "eu_extension_valid_from": "00",
+          "eu_extension_valid_to": "01",
+          "type": "T362",
+          "variant": "DHL4BL",
+          "version": "50E127A"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "5 HEV",
+        "generation": null,
+        "variant": "T362 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC203",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC203-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1689*00311",
+        "code_parts": {
+          "wvta": "e4*2018/858-2024/1689*00311",
+          "extension_valid_from": "00",
+          "extension_valid_to": "01",
+          "type": "T362",
+          "variant": "DHL4BL",
+          "version": "50E127A",
+          "via_swiss_tg": "1JC203"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "5 HEV",
+        "generation": null,
+        "variant": "T362 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC203:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1JC203; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC204",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC204",
+        "code_parts": {
+          "swiss_type_approval_number": "1JC204",
+          "eu_type_approval_number": "e9*2018/858-2026/699*11671",
+          "eu_extension_valid_from": "07",
+          "eu_extension_valid_to": "08",
+          "type": "T351",
+          "variant": "DHL4BL",
+          "version": "50E053A"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 PHEV 4X2",
+        "generation": null,
+        "variant": "T351 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC204",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC204-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e9*2018/858-2026/699*11671",
+        "code_parts": {
+          "wvta": "e9*2018/858-2026/699*11671",
+          "extension_valid_from": "07",
+          "extension_valid_to": "08",
+          "type": "T351",
+          "variant": "DHL4BL",
+          "version": "50E053A",
+          "via_swiss_tg": "1JC204"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 PHEV 4X2",
+        "generation": null,
+        "variant": "T351 DHL4BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC204:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1JC204; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC205",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC205",
+        "code_parts": {
+          "swiss_type_approval_number": "1JC205",
+          "eu_type_approval_number": "e9*2018/858-2026/699*11671",
+          "eu_extension_valid_from": "08",
+          "eu_extension_valid_to": "09",
+          "type": "T351",
+          "variant": "DHL4GL",
+          "version": "51E05CA"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 PHEV 4X4",
+        "generation": null,
+        "variant": "T351 DHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC205",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC205-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e9*2018/858-2026/699*11671",
+        "code_parts": {
+          "wvta": "e9*2018/858-2026/699*11671",
+          "extension_valid_from": "08",
+          "extension_valid_to": "09",
+          "type": "T351",
+          "variant": "DHL4GL",
+          "version": "51E05CA",
+          "via_swiss_tg": "1JC205"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 PHEV 4X4",
+        "generation": null,
+        "variant": "T351 DHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC205:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1JC205; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC206",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC206",
+        "code_parts": {
+          "swiss_type_approval_number": "1JC206",
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00273",
+          "eu_extension_valid_from": "04",
+          "eu_extension_valid_to": "04",
+          "type": "T361",
+          "variant": "DE00BL",
+          "version": "53B003A"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "5 BEV",
+        "generation": null,
+        "variant": "T361 DE00BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC206",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1JC206-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1689*00273",
+        "code_parts": {
+          "wvta": "e4*2018/858-2024/1689*00273",
+          "extension_valid_from": "04",
+          "extension_valid_to": "04",
+          "type": "T361",
+          "variant": "DE00BL",
+          "version": "53B003A",
+          "via_swiss_tg": "1JC206"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "5 BEV",
+        "generation": null,
+        "variant": "T361 DE00BL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1JC206:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1JC206; Swiss fuel code='E' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1OG101",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1OG101",
+        "code_parts": {
+          "swiss_type_approval_number": "1OG101",
+          "eu_type_approval_number": "e4*2018/858-2024/1610*00238",
+          "eu_extension_valid_from": "04",
+          "eu_extension_valid_to": "06",
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41 FHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1OG101",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1OG101-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1610*00238",
+        "code_parts": {
+          "wvta": "e4*2018/858-2024/1610*00238",
+          "extension_valid_from": "04",
+          "extension_valid_to": "06",
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A",
+          "via_swiss_tg": "1OG101"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41 FHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1OG101:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1OG101; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1OG102",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1OG102",
+        "code_parts": {
+          "swiss_type_approval_number": "1OG102",
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00314",
+          "eu_extension_valid_from": "01",
+          "eu_extension_valid_to": "02/01",
+          "type": "T391",
+          "variant": "FH211B",
+          "version": "L3E3308"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "7 PHEV 4x2",
+        "generation": null,
+        "variant": "T391 FH211B",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1OG102",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_1OG102-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1689*00314",
+        "code_parts": {
+          "wvta": "e4*2018/858-2024/1689*00314",
+          "extension_valid_from": "01",
+          "extension_valid_to": "02/01",
+          "type": "T391",
+          "variant": "FH211B",
+          "version": "L3E3308",
+          "via_swiss_tg": "1OG102"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "7 PHEV 4x2",
+        "generation": null,
+        "variant": "T391 FH211B",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_1OG102:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS 1OG102; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_AXB782",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "AXB782",
+        "code_parts": {
+          "swiss_type_approval_number": "AXB782",
+          "eu_type_approval_number": "e4*2018/858-2024/1610*00238",
+          "eu_extension_valid_from": "04",
+          "eu_extension_valid_to": "06",
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41 FHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_AXB782",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_AXB782-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1610*00238",
+        "code_parts": {
+          "wvta": "e4*2018/858-2024/1610*00238",
+          "extension_valid_from": "04",
+          "extension_valid_to": "06",
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A",
+          "via_swiss_tg": "AXB782"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41 FHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_AXB782:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS AXB782; Swiss fuel code='C' (unmapped)."
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_AXB789",
+        "source_issue": 298,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "AXB789",
+        "code_parts": {
+          "swiss_type_approval_number": "AXB789",
+          "eu_type_approval_number": "e4*2018/858-2024/1610*00238",
+          "eu_extension_valid_from": "04",
+          "eu_extension_valid_to": "06",
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41 FHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_AXB789",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Swiss register row; mapping to CN/roster identity requires explicit crosswalk evidence, not assumed"
+      },
+      {
+        "observation_id": "NEX298-RED_DRAGON_CH_TG_AXB789-EU",
+        "source_issue": 298,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1610*00238",
+        "code_parts": {
+          "wvta": "e4*2018/858-2024/1610*00238",
+          "extension_valid_from": "04",
+          "extension_valid_to": "06",
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A",
+          "via_swiss_tg": "AXB789"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41 FHL4GL",
+        "model_year": null,
+        "drivetrain": null,
+        "powertrain": null,
+        "source_ref": {
+          "source_id": "NEXUS #298 (TAS-PW-2026-12-04)",
+          "url": "https://opendata.swiss/de/dataset/typen-genehmigungen-astra",
+          "document_date": "2026-12-04",
+          "pointer": "RED_DRAGON_CH_TG_AXB789:eu_ta"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "ASTRA_TAS_OPEN_DATA_VERIFY_TERMS",
+        "candidate_config_ids": [],
+        "identity_match_status": "CANDIDATE",
+        "evidence_note": "Derived from Swiss TAS AXB789; Swiss fuel code='C' (unmapped)."
+      }
+    ],
+    "register_enrichments": [
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1CO101",
+        "brand": "Chery",
+        "model_as_registered": "TIGGO 7 Hybrid",
+        "swiss_tg": "1CO101",
+        "eu_type_approval": "e9*2018/858-2024/1689*11844",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 1692.0,
+        "gross_vehicle_weight_kg": 2125.0,
+        "off_vehicle_charging_index": "FALSE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1CO102",
+        "brand": "Chery",
+        "model_as_registered": "TIGGO 7 CSH",
+        "swiss_tg": "1CO102",
+        "eu_type_approval": "e9*2018/858-2024/1689*11688",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 1870.0,
+        "gross_vehicle_weight_kg": 2310.0,
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1CO103",
+        "brand": "Chery",
+        "model_as_registered": "TIGGO 9",
+        "swiss_tg": "1CO103",
+        "eu_type_approval": "e5*2018/858-2024/1689*00509",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 2308.0,
+        "gross_vehicle_weight_kg": 2886.0,
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1CO104",
+        "brand": "Chery",
+        "model_as_registered": "TIGGO 4 Hybrid",
+        "swiss_tg": "1CO104",
+        "eu_type_approval": "e9*2018/858-2026/699*11756",
+        "combustion_or_net_power_kw": 70.0,
+        "curb_weight_kg": 1550.0,
+        "gross_vehicle_weight_kg": 1905.0,
+        "off_vehicle_charging_index": "FALSE",
+        "engine_type": "SQRG4G15B",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1CO105",
+        "brand": "Chery",
+        "model_as_registered": "TIGGO 8",
+        "swiss_tg": "1CO105",
+        "eu_type_approval": "e9*2018/858-2024/1689*11695",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 1991.0,
+        "gross_vehicle_weight_kg": 2585.0,
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC201",
+        "brand": "JAECOO",
+        "model_as_registered": "8 PHEV",
+        "swiss_tg": "1JC201",
+        "eu_type_approval": "e4*2018/858-2024/1689*00266",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 2304.0,
+        "gross_vehicle_weight_kg": 2893.0,
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC202",
+        "brand": "JAECOO",
+        "model_as_registered": "7 HEV",
+        "swiss_tg": "1JC202",
+        "eu_type_approval": "e9*2018/858-2024/1689*11846",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 1715.0,
+        "gross_vehicle_weight_kg": 2150.0,
+        "off_vehicle_charging_index": "FALSE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC203",
+        "brand": "JAECOO",
+        "model_as_registered": "5 HEV",
+        "swiss_tg": "1JC203",
+        "eu_type_approval": "e4*2018/858-2024/1689*00311",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 1611.0,
+        "gross_vehicle_weight_kg": 2044.0,
+        "off_vehicle_charging_index": "FALSE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC204",
+        "brand": "JAECOO",
+        "model_as_registered": "7 PHEV 4X2",
+        "swiss_tg": "1JC204",
+        "eu_type_approval": "e9*2018/858-2026/699*11671",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 1870.0,
+        "gross_vehicle_weight_kg": 2310.0,
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC205",
+        "brand": "JAECOO",
+        "model_as_registered": "7 PHEV 4X4",
+        "swiss_tg": "1JC205",
+        "eu_type_approval": "e9*2018/858-2026/699*11671",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 2045.0,
+        "gross_vehicle_weight_kg": 2495.0,
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC206",
+        "brand": "JAECOO",
+        "model_as_registered": "5 BEV",
+        "swiss_tg": "1JC206",
+        "eu_type_approval": "e4*2018/858-2024/1689*00273",
+        "combustion_or_net_power_kw": 155.0,
+        "curb_weight_kg": 1785.0,
+        "gross_vehicle_weight_kg": 2185.0,
+        "off_vehicle_charging_index": "FALSE",
+        "engine_type": "TZ180SMZB0",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1OG101",
+        "brand": "OMODA",
+        "model_as_registered": "9 PHEV",
+        "swiss_tg": "1OG101",
+        "eu_type_approval": "e4*2018/858-2024/1610*00238",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 2270.0,
+        "gross_vehicle_weight_kg": 2717.0,
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1OG102",
+        "brand": "OMODA",
+        "model_as_registered": "7 PHEV 4x2",
+        "swiss_tg": "1OG102",
+        "eu_type_approval": "e4*2018/858-2024/1689*00314",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 1945.0,
+        "gross_vehicle_weight_kg": 2392.0,
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_AXB782",
+        "brand": "OMODA",
+        "model_as_registered": "9 PHEV",
+        "swiss_tg": "AXB782",
+        "eu_type_approval": "e4*2018/858-2024/1610*00238",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 2270.0,
+        "gross_vehicle_weight_kg": 2717.0,
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_AXB789",
+        "brand": "OMODA",
+        "model_as_registered": "9 PHEV",
+        "swiss_tg": "AXB789",
+        "eu_type_approval": "e4*2018/858-2024/1610*00238",
+        "combustion_or_net_power_kw": 105.0,
+        "curb_weight_kg": 2270.0,
+        "gross_vehicle_weight_kg": 2717.0,
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "fuel_code_swiss": "C"
+      }
+    ],
+    "cn_prices": [
+      {
+        "family": "FULWIN T11",
+        "cn_name": "FULWIN T11 (2027 model year)",
+        "official_price_range_wan_cny": {
+          "min": 17.99,
+          "max": 24.99
+        },
+        "price_points_wan_cny": [
+          17.99,
+          18.99,
+          19.99,
+          20.99,
+          21.99,
+          22.99,
+          23.99,
+          24.99
+        ],
+        "trim_level_count": 8,
+        "source": {
+          "url": "http://fulwin.chery.cn/vehicles/t11/",
+          "title": "2027 FULWIN T11 (official Chery FULWIN site)",
+          "retrieved_at": "2026-12-08"
+        },
+        "tax_basis": "CN official retail price incl. VAT; gross price"
+      },
+      {
+        "family": "TIGGO 7 (new)",
+        "cn_name": "TIGGO 7 (new)",
+        "official_price_from_wan_cny": 6.99,
+        "note": "6.99 wan price figure appears server-side on the model page (likely starting price); full trim-price list is JS-gated",
+        "source": {
+          "url": "https://www.chery.cn/vehicles/tiggo7new/",
+          "retrieved_at": "2026-12-08"
+        }
+      }
+    ],
+    "warranties_evidence": {
+      "source_urls": [
+        "http://fulwin.chery.cn/vehicles/t11/",
+        "http://fulwin.chery.cn/vehicles/t9/",
+        "http://fulwin.chery.cn/vehicles/t7/",
+        "http://fulwin.chery.cn/vehicles/a9/"
+      ],
+      "findings": [
+        {
+          "cn": "power battery safety backstop for first owner (non-commercial)",
+          "en": "if the power battery itself causes thermal runaway, Chery compensates a same-spec new car",
+          "models": [
+            "FULWIN A9",
+            "FULWIN T7",
+            "FULWIN T9",
+            "FULWIN T11"
+          ]
+        },
+        {
+          "cn": "lifetime warranty on three-electric system (first owner, non-commercial)",
+          "en": "lifetime warranty on battery/motor/controller for first owner, non-commercial",
+          "models": [
+            "FULWIN T9L",
+            "FULWIN T11"
+          ]
+        },
+        {
+          "cn": "vehicle fire compensation (burn-one-replace-one)",
+          "en": "same-spec new car if fire is caused by the battery",
+          "models": [
+            "FULWIN T9L"
+          ]
+        },
+        {
+          "cn": "free battery replacement beyond degradation limit",
+          "en": "free battery replacement beyond degradation limit",
+          "models": [
+            "FULWIN T9L"
+          ]
+        }
+      ],
+      "retrieved_at": "2026-12-08"
+    },
+    "conflicts": [
+      {
+        "id": "RD-B001-C01",
+        "area": "TIGGO 8 naming",
+        "detail": "Inventory config claims PHEV 7-seater; Swiss register commercial name is just TIGGO 8 with unmapped Swiss fuel code C. PHEV identity not confirmed by register evidence.",
+        "severity": "medium"
+      },
+      {
+        "id": "RD-B001-C02",
+        "area": "TIGGO 9 naming",
+        "detail": "Inventory configs claim PHEV AWD (CSH/Unique); Swiss register names TIGGO 9 without qualifiers (T431/FHL4GL, 105 kW). AWD/PHEV not confirmed by register.",
+        "severity": "medium"
+      },
+      {
+        "id": "RD-B001-C03",
+        "area": "Swiss fuel code C",
+        "detail": "Swiss fuel-code enum (15 codes) contains code C used by all 13 hybrid rows; the Swiss code-translation table was not obtained, so C is preserved raw and NOT mapped to a canonical powertrain.",
+        "severity": "low"
+      }
+    ],
+    "missing_information": [
+      {
+        "id": "RD-B001-M01",
+        "area": "CN tech specs",
+        "detail": "chery.cn model pages embed configuration data via JS (jsData detected); server-side extraction yields prices only for TIGGO 7 (6.99 wan) and FULWIN T11 (17.99-24.99 wan). Deep specs (engine code, battery capacity, CLTC/WLTC range split) require headless extraction - deferred to B001 follow-up or B002.",
+        "severity": "high"
+      },
+      {
+        "id": "RD-B001-M02",
+        "area": "MIIT homologation designations",
+        "detail": "miit.gov.cn reachable; specific SQR model-designation announcements for the covered configs not yet extracted.",
+        "severity": "high"
+      },
+      {
+        "id": "RD-B001-M03",
+        "area": "EU type-approval registry cross-check",
+        "detail": "EEA/registry sources were unreachable in the ROSETTA workstream; EU TA numbers here come from the Swiss register (authoritative but secondary).",
+        "severity": "medium"
+      },
+      {
+        "id": "RD-B001-M04",
+        "area": "DE HSN/TSN",
+        "detail": "Zero Chery-family rows in the staged KBA bestand release (2023-2026). No DE identifiers collected.",
+        "severity": "medium"
+      },
+      {
+        "id": "RD-B001-M05",
+        "area": "European prices",
+        "detail": "omoda.de reachable but EU TIGGO/JAECOO pricing belongs to the OMODA/JAECOO batch (B002); core-Chery EU pricing not collected in B001.",
+        "severity": "low"
+      },
+      {
+        "id": "RD-B001-M06",
+        "area": "Historical families 2016-2023",
+        "detail": "Historical roster deferred to a dedicated historical batch.",
+        "severity": "medium"
+      }
+    ],
+    "relationships": [
+      {
+        "family": "TIGGO 7",
+        "existing": "chery.tiggo-7-hev-phev-benzin-awd.* (3 configs HEV/PHEV/ICE)",
+        "register_evidence": "Swiss TAS: TIGGO 7 Hybrid (T322/DHL4BL, e9*2018/858-2024/1689*11844 ext 00-03) and TIGGO 7 CSH (T321/DHL4BL, e9*2018/858-2024/1689*11688 ext 00-11)",
+        "relationship": "RELATED - Swiss approvals confirm a TIGGO 7 hybrid family in Europe; existing inventory names (HEV/PHEV/Benzin AWD split) cannot be assumed identical to the Swiss TVV variants without trim-level crosswalk evidence",
+        "disposition": "keep separate; add crosswalk rows; do not merge"
+      },
+      {
+        "family": "TIGGO 4 Hybrid",
+        "existing": "chery.tiggo-4-hybrid-csh.standard.hev + chery.tiggo-4-hybrid-comfort-unique.standard.hev",
+        "register_evidence": "Swiss TAS: TIGGO 4 Hybrid (T3X1/DHL4BL, e9*2018/858-2026/699*11756 ext 00-09, 70 kW net)",
+        "relationship": "RELATED - names align; CSH edition appears in inventory naming and in TAS commercial name 'TIGGO 7 CSH' (TIGGO 7, not 4); trim mapping unresolved",
+        "disposition": "keep separate; crosswalk rows added"
+      },
+      {
+        "family": "TIGGO 8 / TIGGO 9",
+        "existing": "chery.tiggo-8-phev-7-seater.standard.phev + chery.tiggo-9-phev-awd-*",
+        "register_evidence": "Swiss TAS: TIGGO 8 (T311/FHL4BL) and TIGGO 9 (T431/FHL4GL) - commercial names without PHEV/CSH qualifiers in the register",
+        "relationship": "RELATED - PHEV/CSH qualifiers exist in inventory naming but not in the Swiss register commercial names; Swiss fuel code C is unmapped raw (hybrid family assumed but not evidence-confirmed)",
+        "disposition": "keep separate; conflict recorded (name-level PHEV claim not confirmed by register)"
+      },
+      {
+        "family": "OMODA 5 Hybrid SHS",
+        "existing": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
+        "register_evidence": "Swiss TAS OMODA rows: 9 PHEV (T41), 7 PHEV 4x2 (T391) - no OMODA 5 row in the Personenwagen rows found",
+        "relationship": "UNRESOLVED - the OMODA 5 Hybrid SHS config has no Swiss register counterpart in this release",
+        "disposition": "conflict/missing recorded"
+      }
+    ]
+  }
+}

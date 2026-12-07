@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "trial_id": "ROADWORTHY_R5_TECHNO150_20261206",
+  "trial_date": "2026-12-06",
+  "labels": ["TRIAL", "RESEARCH_UNVERIFIED", "NOT_FOR_PUBLICATION"],
+  "operation": "OPERATION ROADWORTHY Chore 6 â€” first real vehicle (Renault 5 E-Tech elektrisch 150 Comfort Range Techno, Austria)",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario: Austria, private ownership, new vehicle, five years, 15,000 km annually, cash acquisition. horizon_years_default=5 and annual_km_default=15000 in country-packs/AT/defaults.yaml match the mission scenario exactly, so the harness runs on engine defaults. Home electricity EUR 0.25/kWh is a mission scenario assumption with NO supported engine interface yet (pack default 0.35 UNSOURCED_DEFAULT governs); it is recorded as an open scenario-assumption gap and sensitivity note, never as engine output."
+  },
+  "sources": {
+    "b003": {
+      "file": "data/research/motor_atlas_mistral_b003_20261203.json",
+      "blob_sha256": "2934639e3cd50e424951426fb9fba8c893592c90f07f07b2b15ec910e45ebaee"
+    },
+    "rw_r5_evidence": {
+      "file": "data/research/roadworthy/renault5_e_tech_at_evidence_20261206.json",
+      "blob_sha256": "90cce800c0a6eb10975dbfdc4e6975dbee85457fad0deb1660f238742a65fd63"
+    }
+  },
+  "cars": [
+    {
+      "car_id": "r5-at-techno-150-comfort-range-bev",
+      "display_name": "Renault 5 E-Tech elektrisch 150 Comfort Range Techno",
+      "make": "Renault",
+      "model": "Renault 5",
+      "trim": "Techno 150 Comfort Range (AT, order code E3 A1 N 6, catalogue record renault.5.etech.52kwh-150)",
+      "powertrain_family": "bev",
+      "trim_rationale": "Strongest AT BEV evidence in the corpus: official Renault Austria price list (Datenstand 2026-11-04, AT-R5-PL via MOTOR ATLAS B003 record r5-at-techno-electric-150 [10]) documents exact trim price with netto value and NoVA 0%, Dauerleistung 78 kW (30-min continuous, separate from 110 kW Spitzenleistung), GVW 1920 kg, WLTP 14.2 kWh/100 km; ADAC Autotest at6481 corroborates continuous power per Fahrzeugschein (78 kW), Leergewicht 1524 kg, real-world Ecotest 17.3 kWh/100 km, battery 55.2/52.0 kWh, warranty 8y/160,000 km/70%.",
+      "missing_inputs_and_closing_ruling": {},
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[10].powertrain.fuel",
+          "source_value": "Elektrisch (BEV)",
+          "transform": { "op": "enum", "map": { "Elektrisch (BEV)": "bev" } }
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_r5_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "excerpt": "KFG M1 passenger car; documented transform per pilot_set_v2 and accepted EEA record eea-2887803"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-06"
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[10].mass_measurements.gross_vehicle_weight_kg",
+          "source_value": 1920,
+          "excerpt": "AT price list GVW; ADAC corroboration 1524 + 396 = 1920"
+        },
+        "dimensions.own_weight_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_r5_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 1524,
+          "caveat": "AT price list documents Leergewicht as RANGE 1524-1544 kg incl. 75 kg driver; value = documented lower bound corroborated by ADAC Leergewicht 1524 kg (EU MRO incl. driver). KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only.",
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: use authoritative manufacturer evidence to close specific gaps for conditional scenarios; VERIFIED claims remain blocked"
+        },
+        "performance.electric_motor_continuous_power_w": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[10].powertrain.electric_motor.continuous_power_30min_kW",
+          "source_value": 78,
+          "transform": { "op": "scale", "factor": 1000 },
+          "excerpt": "Dauerleistung 78 kW (106 PS) documented separately from Spitzenleistung 110 kW; ADAC: 'Dauerleistung nach Fahrzeugschein 78 kW'; retraction #153 (peak-as-continuous) honored"
+        },
+        "energy.consumption_wh_km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "b003",
+          "json_path": "[10].wltp.consumption_combined_kwh_100km",
+          "source_value": 14.2,
+          "transform": { "op": "scale", "factor":  10 },
+          "excerpt": "Kombinierter Stromverbrauch 14,2 kWh/100 km (AT price list)"
+        },
+        "energy.consumption_wh_km.real_world": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_r5_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 173,
+          "caveat": "ADAC Ecotest measured 17.3 kWh/100 km incl. charging losses (single test vehicle); approximate"
+        },
+        "offer.purchase_price_excl_vat_eur": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_r5_evidence",
+          "json_path": "fields.purchase_price_excl_vat_eur.value",
+          "source_value": 27241.67,
+          "excerpt": "AT-R5-PL price_note: 'Netto 27.241,67 EUR, NoVA-Satz 0% laut Dokument, brutto 32.690,00 EUR' (order code E3 A1 N 6); UPE non-binding; Datenstand 2026-11-04"
+        },
+        "emissions.co2_wltp_gpkm": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_r5_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km; accepted-record convention (eea-2887803); BMF NoVA BEV exemption"
+        }
+      }
+    }
+  ]
+}
+

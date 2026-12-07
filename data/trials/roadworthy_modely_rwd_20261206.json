@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "trial_id": "ROADWORTHY_MODELY_RWD_20261206",
+  "trial_date": "2026-12-06",
+  "labels": ["TRIAL", "RESEARCH_UNVERIFIED", "NOT_FOR_PUBLICATION"],
+  "operation": "OPERATION ROADWORTHY II — vehicle 4 (Tesla Model Y Hinterradantrieb RWD Juniper, Austria)",
+  "scenario": {
+    "first_registration_date": "2026-12-06",
+    "first_registration_date_status": "SCENARIO",
+    "market": "AT",
+    "audience": "personal",
+    "acquisition": "cash",
+    "years": 5,
+    "annual_km": 15000,
+    "note": "Mission scenario (AT, private, new, 5y, 15000 km/a, cash) equals engine defaults (country-packs/AT/defaults.yaml)."
+  },
+  "sources": {
+    "rw_modely_evidence": {
+      "file": "data/research/roadworthy/tesla_model_y_at_evidence_20261206.json",
+      "blob_sha256": "47cbdfe68a65b550d2ae02712e6b785302a5adb2f10c96c89d806f3d16738670"
+    }
+  },
+  "cars": [
+    {
+      "car_id": "modely-at-hinterradantrieb-bev",
+      "display_name": "Tesla Model Y Hinterradantrieb (RWD, Juniper)",
+      "make": "Tesla",
+      "model": "Model Y",
+      "trim": "Hinterradantrieb (RWD; catalogue record tesla.model-y.hinterradantrieb.rwd)",
+      "powertrain_family": "bev",
+      "trim_rationale": "OeAMTC auto touring test (19.02.2026) documents the AT list price 39.990 EUR for the Einstiegsmodell, Dauerleistung 114 kW, Gewicht 1.906/510 kg, WLTP 13,1 kWh/100 km; ADAC Autotest at6613 (220 kW RWD test configuration) documents Dauerleistung 114 kW independently, Ecotest 16,4 kWh/100 km, battery 60,0 kWh netto (Motorvarianten RWD column — Tesla discloses no capacity), warranty 4y/80k vehicle + 8y/160k/70% battery. Price excl. VAT DERIVED (brutto/1,2) — approximate, honestly flagged.",
+      "missing_inputs_and_closing_ruling": {},
+      "inputs": {
+        "identity.powertrain": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_modely_evidence",
+          "json_path": "fields.identity.powertrain.value",
+          "source_value": "bev",
+          "excerpt": "electric drive (ADAC at6613); enum resolved in the evidence artifact"
+        },
+        "identity.vehicle_class": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_modely_evidence",
+          "json_path": "fields.identity.vehicle_class.value",
+          "source_value": "M1",
+          "excerpt": "KFG M1; convention per pilot_set_v2 and eea-2887803"
+        },
+        "registration.first_registration_date": {
+          "status": "SCENARIO",
+          "value": "2026-12-06"
+        },
+        "dimensions.max_permissible_mass_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_modely_evidence",
+          "json_path": "fields.dimensions.max_permissible_mass_kg.value",
+          "source_value": 2416,
+          "caveat": "Documented Leergewicht+Zuladung arithmetic: OeAMTC 1.906/510 = 2.416 and ADAC 1.981/435 = 2.416 (exact cross-check); no source prints the GVW directly — derived tier."
+        },
+        "dimensions.own_weight_kg": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_modely_evidence",
+          "json_path": "fields.dimensions.own_weight_kg.value",
+          "source_value": 1906,
+          "caveat": "OeAMTC AT-market base value; ADAC German test car 1.981 kg (conflict preserved, equipment difference). KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, CONDITIONAL only. Motor-tax note: statutory formula, approximate input — amounts are scenario values (Qwen-Max batch-2 audit finding applied).",
+          "owner_ruling": "OPERATION ROADWORTHY owner directive: manufacturer/club evidence closes gaps for conditional scenarios; VERIFIED claims remain blocked"
+        },
+        "performance.electric_motor_continuous_power_w": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_modely_evidence",
+          "json_path": "fields.performance.electric_motor_continuous_power_w.value",
+          "source_value": 114000,
+          "excerpt": "ADAC at6613 'Dauerleistung 114 kW' + OeAMTC 'Dauerleistung: 114 kW (155 PS)' — independent double documentation for the RWD configuration; Tesla publishes no 30-min rating; peak 220 kW separate (retraction #153 honored)"
+        },
+        "energy.consumption_wh_km.wltp_combined": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_modely_evidence",
+          "json_path": "fields.energy.consumption_wh_km.wltp_combined.value",
+          "source_value": 131,
+          "excerpt": "ADAC Motorvarianten RWD column 13,1 kWh/100 km (Hersteller) = OeAMTC 'Normverbrauch: 13,1 kWh/100 km (WLTP)'"
+        },
+        "energy.consumption_wh_km.real_world": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_modely_evidence",
+          "json_path": "fields.energy.consumption_wh_km.real_world.value",
+          "source_value": 164,
+          "caveat": "ADAC Ecotest 16,4 kWh/100 km incl. charging losses (standardized, cross-vehicle comparable); OeAMTC winter measurement 20,7 kWh/100 km (5 Grad) documented in the evidence artifact as the cold-weather deviation"
+        },
+        "offer.purchase_price_excl_vat_eur": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_modely_evidence",
+          "json_path": "fields.purchase_price_excl_vat_eur.value",
+          "source_value": 33325.0,
+          "caveat": "DERIVED per approximate-price-protocol tier 'derived': 39.990,00 EUR brutto (Tesla AT list price via OeAMTC 19.02.2026) / 1,2 (AT 20% MwSt statutory arithmetic, NoVA 0% BEV); Tesla prints no netto — approximate, never verified"
+        },
+        "emissions.co2_wltp_gpkm": {
+          "status": "RESEARCH_UNVERIFIED",
+          "source": "rw_modely_evidence",
+          "json_path": "fields.emissions.co2_wltp_gpkm.value",
+          "source_value": 0,
+          "excerpt": "BEV tailpipe CO2 = 0 g/km (ADAC 'CO2 lt. Hersteller (WLTP) 0'); convention per eea-2887803"
+        }
+      }
+    }
+  ]
+}

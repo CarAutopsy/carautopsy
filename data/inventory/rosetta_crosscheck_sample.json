@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "public_only_redacted": true,
+  "seed_rule": "SHA256('ROSETTA-310-v1|' + manifest_sha256 + '|' + observation_id) ascending per stratum ceil(N/2)",
+  "manifest_path": "data/inventory/rosetta_identifier_observations.json",
+  "manifest_sha256": "c67e07fdf36eaa6d3a43fcbee1f7a74c7fdce549a15838f73b6652510c27f1ba",
+  "total_observations": 149,
+  "sample_size": 79,
+  "minimum_required": 75,
+  "strata_count": 14,
+  "strata": [
+    {
+      "country": "AT",
+      "system": "AT_NATCODE",
+      "make": "Skoda",
+      "total": 8,
+      "sampled": 4,
+      "sampled_ids": [
+        "REDACTED-OBS-db078f98fd99",
+        "REDACTED-OBS-a8f1ced88cd8",
+        "REDACTED-OBS-2b2203b46775",
+        "REDACTED-OBS-8034f7bc7cf9"
+      ]
+    },
+    {
+      "country": "AT",
+      "system": "AT_NATCODE",
+      "make": "Tesla",
+      "total": 5,
+      "sampled": 3,
+      "sampled_ids": [
+        "REDACTED-OBS-c01dd2e41277",
+        "REDACTED-OBS-ec7137aba1d3",
+        "REDACTED-OBS-be87b6dce781"
+      ]
+    },
+    {
+      "country": "AT",
+      "system": "AT_NATCODE",
+      "make": "Volkswagen",
+      "total": 7,
+      "sampled": 4,
+      "sampled_ids": [
+        "REDACTED-OBS-d30a00198276",
+        "REDACTED-OBS-68ccc401dfef",
+        "REDACTED-OBS-51a705b292fe",
+        "REDACTED-OBS-6ba61b69fa5d"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Audi",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "REDACTED-OBS-f5ff0d5a9f48"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "BMW",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "REDACTED-OBS-a13ac1f5066d"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Ford",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "REDACTED-OBS-4f4619652297"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Opel",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "REDACTED-OBS-006bfc26e036"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Renault",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "REDACTED-OBS-98d678436f25"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Skoda",
+      "total": 8,
+      "sampled": 4,
+      "sampled_ids": [
+        "REDACTED-OBS-a9b8074d4a82",
+        "REDACTED-OBS-45b87c8bc86f",
+        "REDACTED-OBS-d8b7713d5a68",
+        "REDACTED-OBS-c6238f8297b2"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Tesla",
+      "total": 22,
+      "sampled": 11,
+      "sampled_ids": [
+        "REDACTED-OBS-d7a345073d21",
+        "REDACTED-OBS-69e9b3dd3f87",
+        "REDACTED-OBS-53192c7dd7f3",
+        "REDACTED-OBS-c77db19e8c10",
+        "REDACTED-OBS-11bed567f395",
+        "REDACTED-OBS-c2191f35f6a0",
+        "REDACTED-OBS-5bf1978cd15f",
+        "REDACTED-OBS-8eaafdf0e475",
+        "REDACTED-OBS-6691f63070f4",
+        "REDACTED-OBS-00bb60819ecf",
+        "REDACTED-OBS-0a4596a1ccec"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "UNSPECIFIED",
+      "total": 4,
+      "sampled": 2,
+      "sampled_ids": [
+        "REDACTED-OBS-bbae442341c3",
+        "REDACTED-OBS-e5228eff001f"
+      ]
+    },
+    {
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "make": "Volkswagen",
+      "total": 10,
+      "sampled": 5,
+      "sampled_ids": [
+        "REDACTED-OBS-c1c5f5b539f1",
+        "REDACTED-OBS-cee66bc81915",
+        "REDACTED-OBS-e7df55d5996b",
+        "REDACTED-OBS-27010de161e0",
+        "REDACTED-OBS-915b3c01c582"
+      ]
+    },
+    {
+      "country": "EU",
+      "system": "EU_TYPE_APPROVAL_TVV",
+      "make": "Nissan",
+      "total": 1,
+      "sampled": 1,
+      "sampled_ids": [
+        "EU-IMAP-0-0-e9_2007_46_6537_00"
+      ]
+    },
+    {
+      "country": "EU",
+      "system": "EU_TYPE_APPROVAL_TVV",
+      "make": "Skoda",
+      "total": 79,
+      "sampled": 40,
+      "sampled_ids": [
+        "EU-IMAP-9-0-e8_2007_46_0249_08",
+        "EU-IMAP-5-0-e8_2007_46_0317_03",
+        "EU-IMAP-52-1-e8_2007_46_0318_01",
+        "EU-IMAP-12-0-e8_2007_46_0272_06",
+        "EU-IMAP-29-0-e8_2007_46_0318_03",
+        "EU-IMAP-39-0-e8_2007_46_0318_03",
+        "EU-IMAP-28-3-e8_2007_46_0318_02",
+        "EU-IMAP-36-0-e8_2007_46_0249_07",
+        "EU-IMAP-27-2-e8_2007_46_0318_03",
+        "EU-IMAP-4-0-e8_2007_46_0318_03",
+        "EU-IMAP-40-0-e8_2007_46_0318_01",
+        "EU-IMAP-28-2-e8_2007_46_0318_03",
+        "EU-IMAP-32-0-e8_2007_46_0318_03",
+        "EU-IMAP-48-0-e8_2007_46_0272_05",
+        "EU-IMAP-34-0-e8_2007_46_0317_02",
+        "EU-IMAP-46-0-e8_2007_46_0318_01",
+        "EU-IMAP-47-0-e8_2007_46_0272_05",
+        "EU-IMAP-23-0-e8_2007_46_0318_03",
+        "EU-IMAP-51-0-e8_2007_46_0318_01",
+        "EU-IMAP-16-0-e8_2007_46_0319_03",
+        "EU-IMAP-42-0-e8_2007_46_0319_02",
+        "EU-IMAP-43-0-e8_2007_46_0319_01",
+        "EU-IMAP-33-0-e8_2007_46_0317_02",
+        "EU-IMAP-45-0-e8_2007_46_0317_01",
+        "EU-IMAP-3-0-e8_2007_46_0249_08",
+        "EU-IMAP-34-1-e8_2007_46_0317_04",
+        "EU-IMAP-41-0-e8_2007_46_0319_03",
+        "EU-IMAP-37-0-e8_2007_46_0318_02",
+        "EU-IMAP-41-1-e8_2007_46_0319_02",
+        "EU-IMAP-54-0-e8_2007_46_0272_06",
+        "EU-IMAP-6-0-e8_2007_46_0249_08",
+        "EU-IMAP-27-1-e8_2007_46_0318_02",
+        "EU-IMAP-5-1-e8_2007_46_0317_01",
+        "EU-IMAP-56-0-e8_2007_46_0320_01",
+        "EU-IMAP-13-0-e8_2007_46_0318_03",
+        "EU-IMAP-11-0-e8_2007_46_0249_08",
+        "EU-IMAP-1-0-e8_2007_46_0249_08",
+        "EU-IMAP-35-0-e8_2007_46_0317_02",
+        "EU-IMAP-22-0-e8_2007_46_0272_04",
+        "EU-IMAP-26-0-e8_2007_46_0318_02"
+      ]
+    }
+  ]
+}

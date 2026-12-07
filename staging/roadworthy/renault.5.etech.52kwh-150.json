@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0.0",
+  "variant_id": "renault.5.etech.52kwh-150",
+  "aliases": [
+    "renault.5.etech.my26.techno-150-comfort-range",
+    "atlas:r5-at-techno-electric-150"
+  ],
+  "status": "proposed",
+  "identity": {
+    "make": "Renault",
+    "make_slug": "renault",
+    "model": "Renault 5",
+    "model_slug": "5",
+    "generation": "I",
+    "generation_slug": "etech-electric-i",
+    "variant_name": "Techno 150 Comfort Range",
+    "variant_slug": "52kwh-150",
+    "trim": "Techno",
+    "model_year_from": 2026,
+    "body_style": "hatchback",
+    "powertrain": "bev",
+    "vehicle_class": "M1"
+  },
+  "performance": {
+    "electric_motor_continuous_power_w": 78000,
+    "electric_motor_peak_power_w": 110000,
+    "drive": "fwd"
+  },
+  "energy": {
+    "battery_gross_wh": 55200,
+    "battery_usable_wh": 52000,
+    "battery_chemistry": "Lithium-Ionen (Li-Ion)",
+    "voltage_architecture_v": 400,
+    "consumption_wh_km": {
+      "wltp_combined": 142.0,
+      "real_world": 173.0
+    },
+    "range_m": {
+      "wltp": 430000
+    },
+    "ac_max_w": 11000,
+    "dc_peak_w": 100000
+  },
+  "dimensions": {
+    "own_weight_kg": 1524.0,
+    "max_permissible_mass_kg": 1920.0
+  },
+  "emissions": {
+    "co2_wltp_gpkm": 0
+  },
+  "registration": {
+    "first_registration_date": "2026-01-01"
+  },
+  "offers": [
+    {
+      "currency": "EUR",
+      "market": "AT",
+      "country": "AT",
+      "purchase_price_excl_vat_eur": 27241.67,
+      "list_price_minor": 3269000,
+      "price_date": "2026-11-04",
+      "vat_basis": "AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto 27.241,67 EUR dokumentiert",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "license": "OEM price list; RESEARCH_ONLY terms; use via OPERATION ROADWORTHY owner directive",
+      "uncertainty": "none"
+    }
+  ],
+  "price_tier": "verified",
+  "warranty": {
+    "vehicle_years": 8,
+    "vehicle_km": 160000,
+    "battery_years": 8,
+    "battery_km": 160000,
+    "battery_soh_threshold_pct": 70
+  },
+  "extensions": {
+    "roadworthy": {
+      "composed_by": "Cline (agent), OPERATION ROADWORTHY Chore 3 work package R5",
+      "composed_utc": "2026-12-06T23:00:00Z",
+      "evidence_artifact": "data/research/roadworthy/renault5_e_tech_at_evidence_20261206.json",
+      "atlas_source_record": "data/research/motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150",
+      "acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+      "publication_ready": false,
+      "blocking_verifiable_status": [
+        "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+        "AT pack VERIFIED gate (G-01..G-25 gap register; #280 field-provenance gate unmerged)",
+        "independent acceptance per mission Chore 8"
+      ]
+    }
+  },
+  "price": {
+    "price_tier": "verified",
+    "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+    "source_date": "2026-11-04",
+    "confidence": "official",
+    "market": "AT",
+    "vat_basis": "AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto 27.241,67 EUR dokumentiert"
+  },
+  "field_provenance": {
+    "variant_id": {
+      "status": "verified",
+      "confidence": "official",
+      "limitation": "canonical catalogue variant_id (existing record id retained; aliases document the atlas source record)"
+    },
+    "identity.make": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.model": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.variant_name": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "trim Techno, E-Tech elektrisch 150 Comfort Range per price table row order code E3 A1 N 6"
+    },
+    "offers.0.list_price_minor": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT",
+      "vat_basis": "brutto inkl. 20% MwSt, NoVA 0%"
+    },
+    "identity.powertrain": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "enum transform 'Elektrisch (BEV)' -> bev documented in data/research/roadworthy/renault5_e_tech_at_evidence_20261206.json"
+    },
+    "identity.vehicle_class": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "limitation": "KFG M1 passenger car; transform convention per pilot_set_v2 and eea-2887803"
+    },
+    "registration.first_registration_date": {
+      "status": "approximate",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803: 2018-01-01); mission scenario 'new vehicle' governs via engine scenario_registration_date (labeled SCENARIO)"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "GVW 1920 kg; corroborated by ADAC at6481 (1524 + 396)"
+    },
+    "dimensions.own_weight_kg": {
+      "status": "approximate",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "AT price list documents Leergewicht as RANGE 1524-1544 kg incl. 75 kg driver; value = documented lower bound corroborated by ADAC at6481 'Leergewicht/Zuladung 1.524/396 kg' (EU MRO incl. 75 kg driver). KDV 1967 Par. 1k equivalence NOT independently confirmed (foreign-MRO guard); ANALYTICAL_CANDIDATE_UNVERIFIED, statutory_use_permitted=false. CONDITIONAL only."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "Dauerleistung 78 kW separate from Spitzenleistung 110 kW (retraction #153 honored); corroborated by ADAC 'Dauerleistung nach Fahrzeugschein 78 kW'"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "limitation": "BEV tailpipe CO2 = 0 g/km (statutory); convention per eea-2887803; BMF NoVA BEV exemption"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "status": "approximate",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "limitation": "ADAC Ecotest 17.3 kWh/100 km incl. charging losses (single test vehicle); pdf SHA-256 c613c68dda02acc2f14192271c5638cd042635581aa02d77dc845c336a4f5603"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "14.2 kWh/100 km combined (AT price list)"
+    },
+    "offers.0.purchase_price_excl_vat_eur": {
+      "status": "verified",
+      "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+      "source_date": "2026-11-04",
+      "confidence": "official",
+      "market": "AT",
+      "vat_basis": "brutto inkl. 20% MwSt, NoVA 0%; netto 27.241,67 EUR documented in price_note",
+      "limitation": "UPE non-binding; Datenstand 2026-11-04 = observation date"
+    },
+    "provenance.confidence": {
+      "status": "verified",
+      "confidence": "official"
+    }
+  },
+  "provenance": {
+    "confidence": "official",
+    "reviewed_by": null,
+    "sources": [
+      {
+        "field_glob": "identity.*,performance.*,energy.consumption_wh_km.wltp_combined,energy.battery_usable_wh,dimensions.max_permissible_mass_kg,offers.*",
+        "name": "Renault 5 E-Tech elektrisch Preisliste und technische Daten (Oesterreich), Datenstand 04.11.2026",
+        "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+        "retrieved": "2026-12-03T00:00:00Z",
+        "document_version": "Datenstand 2026-11-04",
+        "sha256": null,
+        "licence": "OEM price list; RESEARCH_ONLY; no redistribution rights",
+        "role": "primary_official",
+        "confidence": "official"
+      },
+      {
+        "field_glob": "energy.consumption_wh_km.real_world,energy.battery_gross_wh,warranty.*,performance.electric_motor_continuous_power_w",
+        "name": "ADAC Autotest at6481 Renault R5 E-Tech Electric 150 Comfort Range 52 kWh Techno",
+        "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6481-renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno/renault-r5-e-tech-electric-150-comfort-range-52-kwh-techno.pdf",
+        "retrieved": "2026-12-06T21:46:00Z",
+        "sha256": "c613c68dda02acc2f14192271c5638cd042635581aa02d77dc845c336a4f5603",
+        "licence": "published club test; factual data quotation",
+        "role": "corroborating_measurement",
+        "confidence": "medium"
+      }
+    ]
+  }
+}

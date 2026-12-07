@@ -1,0 +1,3149 @@
+"""Consolidate all eligible CarAutopsy research & catalogue records into one authoritative inventory.
+
+Sources ingested (read-only):
+  1. MOTOR ATLAS (15 batches b001-b015) with all 18 review_corrections overlays/overrides applied
+  2. Canonical catalogue (catalog/variants/*.json) with quarantine & incomplete-identity guards
+  3. Owner-approved approximate candidates (catalog/candidates/owner-approved-approximate-2026-11-22/*.json)
+  4. Extracted PUBLIC_ONLY NEXUS observations (data/inventory/nexus_public_observations.json)
+  5. FIRST100 family ledger v3 + intake_digest_209_219 for family linking & P1 gap tracking
+
+Outputs:
+  - data/inventory/consolidated_vehicle_inventory.json
+  - data/inventory/inventory_reconciliation_report.md
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import datetime
+import json
+import math
+import os
+import re
+import sqlite3
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+import catalog_quality  # noqa: E402
+import first100_alias_reconciler  # noqa: E402
+import ingest_rosetta_bulk_corpora as irbc  # noqa: E402
+
+FIRST100_PATH = ROOT / "data/research/first100/first100_family_ledger_20261205_v3.json"
+DIGEST_PATH = ROOT / "data/research/first100/intake_digest_209_219_20261205.json"
+RETRACTED_PATH = ROOT / "data/research/RETRACTED_EVIDENCE_MANIFEST.json"
+NEXUS_OBS_PATH = ROOT / "data/inventory/nexus_public_observations.json"
+ROSETTA_OBS_PATH = ROOT / "data/inventory/rosetta_identifier_observations.json"
+ROSETTA_LOCAL_294_296_PATH = ROOT / "data/inventory/rosetta_local_294_296.json"
+ROSETTA_297_298_DIGEST_PATH = ROOT / "data/inventory/rosetta_297_298_digest.json"
+ROSETTA_R_INT_008_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_008_digest.json"
+ROSETTA_R_INT_010_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_010_digest.json"
+ROSETTA_ADEME_318_QUARANTINE_PATH = ROOT / "data/inventory/rosetta_ademe_318_quarantine.json"
+ROSETTA_XPENG_CHERY_REPORT_PATH = ROOT / "data/inventory/rosetta_xpeng_chery_report.json"
+ROSETTA_EU_274_REPORT_PATH = ROOT / "data/inventory/rosetta_eu_274_reconciliation.json"
+ROSETTA_DISPOSITIONS_PATH = ROOT / "data/inventory/rosetta_dispositions.json"
+ROSETTA_CROSSCHECK_SAMPLE_PATH = ROOT / "data/inventory/rosetta_crosscheck_sample.json"
+EURO_MANIFEST_PATH = ROOT / "data/autobahn/eu_top100_manifest.json"
+
+PUBLIC_EXPORT_RIGHTS_ALLOWLIST = frozenset({
+    "CC BY 4.0",
+    "CC BY 4.0 (EEA type-approval microdata)",
+    "CC0 1.0",
+    "DL_DE_BY_2_0",
+})
+
+
+def is_public_export_allowed(rights_status: Any, source_scope: Any) -> bool:
+    if source_scope != "PUBLIC_ONLY":
+        return False
+    r = clean_str(rights_status)
+    return bool(r and r in PUBLIC_EXPORT_RIGHTS_ALLOWLIST)
+CANONICAL_DIR = ROOT / "catalog/variants"
+CANDIDATE_DIR = ROOT / "catalog/candidates/owner-approved-approximate-2026-11-22"
+RESEARCH_DIR = ROOT / "data/research"
+
+OUT_JSON = ROOT / "data/inventory/consolidated_vehicle_inventory.json"
+OUT_DB = ROOT / "data/inventory/carautopsy.db"
+OUT_REPORT = ROOT / "data/inventory/inventory_reconciliation_report.md"
+
+MAKE_DISPLAY = {
+    "vw": "Volkswagen",
+    "volkswagen": "Volkswagen",
+    "skoda": "Skoda",
+    "škoda": "Skoda",
+    "citroen": "Citroen",
+    "citroën": "Citroen",
+    "mercedes": "Mercedes-Benz",
+    "mercedes-benz": "Mercedes-Benz",
+    "cupra": "Cupra",
+    "seat": "SEAT",
+    "mini": "MINI",
+    "mg": "MG",
+    "byd": "BYD",
+    "bmw": "BMW",
+    "kgm": "KGM",
+    "xpeng": "XPeng",
+    "smart": "smart",
+    "ds": "DS",
+    "nio": "NIO",
+    "lynk & co": "Lynk & Co",
+    "alfa romeo": "Alfa Romeo",
+    "leapmotor": "Leapmotor",
+    "tesla": "Tesla",
+    "omoda": "OMODA",
+    "jaecoo": "JAECOO",
+    "exeed": "EXEED",
+}
+
+POWERTRAIN_MAP = {
+    "erev": "EREV",
+    "reev": "EREV",
+    "range extender": "EREV",
+    "phev (c-dm)": "PHEV",
+    "bev": "BEV",
+    "electric": "BEV",
+    "elektro": "BEV",
+    "battery-electric": "BEV",
+    "phev": "PHEV",
+    "plug-in hybrid": "PHEV",
+    "plug-in-hybrid": "PHEV",
+    "hev": "HEV",
+    "full hybrid": "HEV",
+    "full-hybrid": "HEV",
+    "vollhybrid": "HEV",
+    "mhev": "MHEV",
+    "mild hybrid": "MHEV",
+    "mild-hybrid": "MHEV",
+    "hybrid": "HEV",
+    "diesel": "ICE Diesel",
+    "ice_diesel": "ICE Diesel",
+    "petrol": "ICE Petrol",
+    "benzin": "ICE Petrol",
+    "ice_petrol": "ICE Petrol",
+    "ice": "ICE",
+}
+
+MODEL_ALIASES: dict[tuple[str, str], tuple[str, str]] = {
+    ("citroen", "e-c3"): ("c3", "C3 / e-C3"),
+    ("citroen", "e-c3-aircross"): ("c3-aircross", "C3 Aircross"),
+    ("citroen", "c3"): ("c3", "C3 / e-C3"),
+    ("citroen", "c4-e-c4"): ("c4", "C4 / e-C4"),
+    ("citroen", "c4"): ("c4", "C4 / e-C4"),
+    ("renault", "renault-5"): ("r5", "Renault 5 E-Tech"),
+    ("renault", "r5"): ("r5", "Renault 5 E-Tech"),
+    ("renault", "5"): ("r5", "Renault 5 E-Tech"),
+    ("renault", "5-e-tech"): ("r5", "Renault 5 E-Tech"),
+    ("renault", "5-e-tech-electric"): ("r5", "Renault 5 E-Tech"),
+    ("renault", "renault-4"): ("r4", "Renault 4 E-Tech"),
+    ("renault", "r4"): ("r4", "Renault 4 E-Tech"),
+    ("renault", "4"): ("r4", "Renault 4 E-Tech"),
+    ("renault", "scenic-e-tech"): ("scenic", "Scenic E-Tech"),
+    ("renault", "scenic"): ("scenic", "Scenic E-Tech"),
+    ("renault", "megane-e-tech"): ("megane", "Megane E-Tech"),
+    ("renault", "megane"): ("megane", "Megane E-Tech"),
+    ("peugeot", "e-3008"): ("3008", "3008 / E-3008"),
+    ("peugeot", "3008"): ("3008", "3008 / E-3008"),
+    ("peugeot", "e-208"): ("208", "208 / E-208"),
+    ("peugeot", "208"): ("208", "208 / E-208"),
+    ("peugeot", "e-2008"): ("2008", "2008 / E-2008"),
+    ("peugeot", "2008"): ("2008", "2008 / E-2008"),
+    ("peugeot", "e-5008"): ("5008", "5008 / E-5008"),
+    ("peugeot", "5008"): ("5008", "5008 / E-5008"),
+    ("peugeot", "e-308"): ("308", "308 / E-308"),
+    ("peugeot", "308"): ("308", "308 / E-308"),
+    ("peugeot", "308-308-sw-e-308"): ("308", "308 / E-308"),
+    ("opel", "corsa-electric"): ("corsa", "Corsa"),
+    ("opel", "mokka-electric"): ("mokka", "Mokka"),
+    ("opel", "astra-electric"): ("astra", "Astra"),
+    ("opel", "astra-sports-tourer"): ("astra", "Astra"),
+    ("opel", "astra-astra-st"): ("astra", "Astra"),
+    ("fiat", "500e"): ("500", "500 / 500e"),
+    ("fiat", "500"): ("500", "500 / 500e"),
+    ("fiat", "grande-panda"): ("grande-panda", "Grande Panda"),
+    ("volkswagen", "id-3"): ("id-3", "ID.3"),
+    ("volkswagen", "id-4"): ("id-4", "ID.4"),
+    ("volkswagen", "id-5"): ("id-5", "ID.5"),
+    ("volkswagen", "id-7"): ("id-7", "ID.7"),
+    ("volkswagen", "id-buzz"): ("id-buzz", "ID.Buzz"),
+    ("volkswagen", "golf-variant"): ("golf", "Golf"),
+    ("bmw", "3er"): ("3-series", "3 Series"),
+    ("bmw", "3-series"): ("3-series", "3 Series"),
+    ("bmw", "5er"): ("5-series", "5 Series"),
+    ("bmw", "5-series"): ("5-series", "5 Series"),
+    ("bmw", "7er"): ("7-series", "7 Series"),
+    ("bmw", "7-series"): ("7-series", "7 Series"),
+    ("tesla", "model-3"): ("model-3", "Model 3"),
+    ("tesla", "model-y"): ("model-y", "Model Y"),
+    ("skoda", "enyaq-iv"): ("enyaq", "Enyaq"),
+    ("skoda", "enyaq"): ("enyaq", "Enyaq"),
+    ("skoda", "enyaq-coup"): ("enyaq-coupe", "Enyaq Coupe"),
+    ("skoda", "enyaq-coupe"): ("enyaq-coupe", "Enyaq Coupe"),
+    ("skoda", "citigoe-iv"): ("citigo-e-iv", "Citigo-e iV"),
+    ("skoda", "citigo-e-iv"): ("citigo-e-iv", "Citigo-e iV"),
+    ("skoda", "elroq"): ("elroq", "Elroq"),
+    ("kia", "ev3"): ("ev3", "EV3"),
+    ("hyundai", "instero"): ("inster", "Inster"),
+    ("xpeng", "g6-rwd-standard-range"): ("g6", "G6"),
+    ("xpeng", "g6-rwd-long-range"): ("g6", "G6"),
+    ("xpeng", "g6-awd-performance"): ("g6", "G6"),
+    ("xpeng", "p7-plus"): ("p7-plus", "P7+"),
+    ("chery", "tiggo-4-hybrid-csh"): ("tiggo-4", "Tiggo 4"),
+    ("chery", "tiggo-4-hybrid-comfort-unique"): ("tiggo-4", "Tiggo 4"),
+    ("chery", "tiggo-7-hev-phev-benzin-awd"): ("tiggo-7", "Tiggo 7"),
+    ("chery", "tiggo-8-phev-7-seater"): ("tiggo-8", "Tiggo 8"),
+    ("chery", "tiggo-9-phev-awd-csh-7-seater"): ("tiggo-9", "Tiggo 9"),
+    ("chery", "tiggo-9-phev-awd-unique"): ("tiggo-9", "Tiggo 9"),
+    ("omoda", "7-phev"): ("7-plug-in-hybrid-shs", "7 Plug-in Hybrid SHS"),
+    ("omoda", "7-phev-4x2"): ("7-plug-in-hybrid-shs", "7 Plug-in Hybrid SHS"),
+    ("omoda", "9-phev"): ("9-plug-in-hybrid-shs-awd", "9 Plug-in Hybrid SHS AWD"),
+    ("jaecoo", "8-phev"): ("8-plug-in-hybrid-shs-awd", "8 Plug-in Hybrid SHS AWD"),
+}
+
+SPEC_KEYS = (
+    "electric_continuous_power_kw",
+    "electric_peak_power_kw",
+    "system_power_kw",
+    "combustion_power_kw",
+    "battery_usable_kwh",
+    "battery_gross_kwh",
+    "battery_unspecified_kwh",
+    "wltp_consumption_kwh_100km",
+    "measured_consumption_kwh_100km",
+    "wltp_consumption_l_100km",
+    "wltp_range_km",
+    "measured_range_km",
+    "at_own_weight_kg",
+    "curb_weight_kg",
+    "gross_vehicle_weight_kg",
+)
+
+
+def clean_str(val: Any) -> str | None:
+    if isinstance(val, str):
+        s = re.sub(r"\s+", " ", val.strip())
+        return s if s else None
+    return None
+
+
+def norm_make(raw: Any) -> str | None:
+    s = clean_str(raw)
+    if not s:
+        return None
+    return MAKE_DISPLAY.get(s.lower(), s)
+
+
+def pos_float(val: Any) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)):
+        f = float(val)
+        return round(f, 4) if math.isfinite(f) and f > 0 else None
+    return None
+
+
+def scaled(val: Any, div: float) -> float | None:
+    v = pos_float(val)
+    return round(v / div, 4) if v is not None else None
+
+
+def norm_powertrain(raw: Any) -> str | None:
+    s = clean_str(raw)
+    if not s:
+        return None
+    low = s.lower()
+    if low in POWERTRAIN_MAP:
+        return POWERTRAIN_MAP[low]
+    hits = [(low.find(k), -len(k), v) for k, v in POWERTRAIN_MAP.items() if k in low]
+    if hits:
+        hits.sort()
+        return hits[0][2]
+    return s
+
+
+def load_manifest_aliases() -> dict[tuple[str, str], str]:
+    aliases: dict[tuple[str, str], str] = {}
+    if not EURO_MANIFEST_PATH.exists():
+        return aliases
+    manifest = json.loads(EURO_MANIFEST_PATH.read_text(encoding="utf-8"))
+    for entry in manifest.get("entries", []):
+        make = catalog_quality.slugify(entry.get("make", ""))
+        canonical = catalog_quality.slugify(entry.get("model", ""))
+        if not make or not canonical:
+            continue
+        aliases[(make, canonical)] = canonical
+        for alias in entry.get("aliases", []):
+            a_slug = catalog_quality.slugify(alias)
+            if a_slug:
+                aliases[(make, a_slug)] = canonical
+    return aliases
+
+
+def norm_model(make_display: str, raw_model: str, manifest_aliases: dict[tuple[str, str], str]) -> tuple[str, str]:
+    make_slug = catalog_quality.slugify(make_display)
+    m_clean = clean_str(raw_model) or "Unknown"
+    if m_clean.lower().startswith(make_display.lower() + " "):
+        m_clean = m_clean[len(make_display):].strip()
+    # Collapse overlong variant strings placed in the model field (e.g. "Clio Evolution TCe 115...")
+    prefix_rules = {
+        "renault": [("clio", "Clio"), ("captur", "Captur"), ("5 e-tech", "5 E-Tech Electric"), ("4 e-tech", "4")],
+        "peugeot": [("e-208", "E-208"), ("208", "208"), ("e-3008", "E-3008"), ("3008", "3008")],
+        "kia": [("ev3", "EV3"), ("ev6", "EV6"), ("sportage", "Sportage"), ("niro", "Niro")],
+    }
+    low_m = m_clean.lower()
+    for pfx, canon in prefix_rules.get(make_slug, []):
+        if low_m.startswith(pfx + " ") and len(m_clean) > len(pfx) + 12:
+            m_clean = canon
+            break
+    m_slug = catalog_quality.slugify(m_clean)
+    if make_slug == "xpeng" and "p7" in low_m and "+" in m_clean:
+        return "p7-plus", "P7+"
+    if (make_slug, m_slug) in MODEL_ALIASES:
+        return MODEL_ALIASES[(make_slug, m_slug)]
+    if (make_slug, m_slug) in manifest_aliases:
+        canon_slug = manifest_aliases[(make_slug, m_slug)]
+        if (make_slug, canon_slug) in MODEL_ALIASES:
+            return MODEL_ALIASES[(make_slug, canon_slug)]
+        return canon_slug, m_clean
+    return m_slug, m_clean
+
+
+def is_local_only(record: dict[str, Any]) -> bool:
+    scope = str(record.get("privacy_scope") or record.get("scope") or "")
+    return "LOCAL_ONLY" in scope.upper()
+
+
+def is_restricted(record: dict[str, Any]) -> bool:
+    if record.get("restricted") is True:
+        return True
+    if bool((record.get("extensions") or {}).get("quarantine")):
+        return True
+    status = str(record.get("status") or "")
+    return bool(re.search(r"retract|quarantin|held", status, flags=re.I))
+
+
+def is_known_retracted_skoda(make: str | None, model: str | None, text: str) -> bool:
+    if not make or not model:
+        return False
+    if make.lower() not in ("skoda", "škoda"):
+        return False
+    if not re.search(r"enyaq|elroq", model, flags=re.I):
+        return False
+    return bool(re.search(r"85\s*x|\bRS\b", text, flags=re.I))
+
+
+def set_dotted(obj: dict[str, Any], dotted: str, value: Any) -> None:
+    parts = dotted.split(".")
+    cur: Any = obj
+    for part in parts[:-1]:
+        m = re.match(r"^([^\[]+)\[(\d+)\]$", part)
+        if m:
+            key, idx = m.group(1), int(m.group(2))
+            if not isinstance(cur, dict) or key not in cur or not isinstance(cur[key], list):
+                return
+            if idx >= len(cur[key]):
+                return
+            cur = cur[key][idx]
+        else:
+            if not isinstance(cur, dict):
+                return
+            if part not in cur or not isinstance(cur[part], dict):
+                cur[part] = {}
+            cur = cur[part]
+    last = parts[-1]
+    m = re.match(r"^([^\[]+)\[(\d+)\]$", last)
+    if m:
+        key, idx = m.group(1), int(m.group(2))
+        if isinstance(cur, dict) and isinstance(cur.get(key), list) and idx < len(cur[key]):
+            cur[key][idx] = value
+    elif isinstance(cur, dict):
+        cur[last] = value
+
+
+def apply_motor_atlas_corrections(batches: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    """Apply all 18 MOTOR ATLAS review_corrections overlays/overrides deterministically."""
+    by_id: dict[str, dict[str, Any]] = {}
+    for b_name, rows in batches.items():
+        for r in rows:
+            r["_batch"] = b_name
+            r["_corrections_applied"] = []
+            r["_evidence_flags"] = []
+            rid = r.get("record_id")
+            if isinstance(rid, str) and rid:
+                by_id.setdefault(rid, r)
+
+    applied_count = 0
+    corr_files = sorted(RESEARCH_DIR.glob("motor_atlas_mistral_*review_corrections*.json"))
+    for cf in corr_files:
+        data = json.loads(cf.read_text(encoding="utf-8"))
+        # Determine batch prefix from filename (e.g. b001..b015)
+        bm = re.search(r"_(b\d{3})_", cf.name)
+        batch_tag = bm.group(1) if bm else None
+        for c in data.get("corrections", []):
+            cid = c.get("correction_id", cf.name)
+            targets = c.get("applies_to") or c.get("record_ids") or []
+            if targets == ["all_records"] and batch_tag:
+                target_rows = [r for bname, rows in batches.items() if f"_{batch_tag}_" in bname for r in rows]
+            else:
+                target_rows = [by_id[tid] for tid in targets if tid in by_id]
+
+            # 1. B001 mapping_override
+            if isinstance(c.get("mapping_override"), dict):
+                mo = c["mapping_override"]
+                if "path" in mo:
+                    for r in target_rows:
+                        set_dotted(r, mo["path"], mo.get("value"))
+                        r["_corrections_applied"].append(cid)
+                    applied_count += len(target_rows)
+
+            # 2. B002 replacement
+            if "field" in c and "replacement" in c:
+                for r in target_rows:
+                    set_dotted(r, c["field"], c["replacement"])
+                    r["_corrections_applied"].append(cid)
+                applied_count += len(target_rows)
+
+            # 3. B003 overrides
+            if isinstance(c.get("overrides"), dict):
+                for r in target_rows:
+                    for path_k, val in c["overrides"].items():
+                        set_dotted(r, path_k, val)
+                    r["_corrections_applied"].append(cid)
+                applied_count += len(target_rows)
+
+            # 4. B004..B015 overlays
+            ov = c.get("overlay")
+            if isinstance(ov, dict):
+                for ov_name, ov_body in ov.items():
+                    if ov_name == "evidence_retention_overlay" and isinstance(ov_body, dict):
+                        for r in target_rows:
+                            r["_evidence_flags"].append(ov_body.get("value_treated_as") or "NOT_INDEPENDENTLY_AUDITABLE")
+                            r["_corrections_applied"].append(cid)
+                        applied_count += len(target_rows)
+                    elif ov_name in ("combustion_engine_power_overlay", "combustion_engine_overlay") and isinstance(ov_body, dict):
+                        for rid, patch in ov_body.items():
+                            if rid in by_id and isinstance(patch, dict):
+                                pt = by_id[rid].setdefault("powertrain", {})
+                                ce = pt.setdefault("combustion_engine", {})
+                                if not isinstance(ce, dict):
+                                    ce = {}
+                                    pt["combustion_engine"] = ce
+                                for fk, fv in patch.items():
+                                    ce[fk] = fv
+                                by_id[rid]["_corrections_applied"].append(cid)
+                                applied_count += 1
+                    elif ov_name == "system_power_overlay" and isinstance(ov_body, dict):
+                        for rid, patch in ov_body.items():
+                            if rid in by_id and isinstance(patch, dict):
+                                pt = by_id[rid].setdefault("powertrain", {})
+                                for fk, fv in patch.items():
+                                    pt[fk] = fv
+                                by_id[rid]["_corrections_applied"].append(cid)
+                                applied_count += 1
+                    elif ov_name == "electric_motor_power_overlay" and isinstance(ov_body, dict):
+                        for rid, patch in ov_body.items():
+                            if rid in by_id and isinstance(patch, dict):
+                                pt = by_id[rid].setdefault("powertrain", {})
+                                em = pt.setdefault("electric_motor", {})
+                                if not isinstance(em, dict):
+                                    em = {}
+                                    pt["electric_motor"] = em
+                                for fk, fv in patch.items():
+                                    em[fk] = fv
+                                by_id[rid]["_corrections_applied"].append(cid)
+                                applied_count += 1
+                    elif ov_name == "powertrain_field_overlay" and isinstance(ov_body, dict):
+                        for rid, patch in ov_body.items():
+                            if rid in by_id and isinstance(patch, dict):
+                                pt = by_id[rid].setdefault("powertrain", {})
+                                for fk, fv in patch.items():
+                                    pt[fk] = fv
+                                by_id[rid]["_corrections_applied"].append(cid)
+                                applied_count += 1
+                    elif ov_name == "combustion_fuel_overlay" and isinstance(ov_body, dict):
+                        for rid, patch in ov_body.items():
+                            if rid in by_id and isinstance(patch, dict):
+                                for fk, fv in patch.items():
+                                    set_dotted(by_id[rid], f"powertrain.{fk}" if "." in fk else f"powertrain.combustion_engine.{fk}", fv)
+                                by_id[rid]["_corrections_applied"].append(cid)
+                                applied_count += 1
+                    elif ov_name in ("trailer_mass_swap_overlay", "mass_binding_overlay", "mass_basis_overlay") and isinstance(ov_body, dict):
+                        for rid, patch in ov_body.items():
+                            if rid in by_id and isinstance(patch, dict):
+                                mm = by_id[rid].setdefault("mass_measurements", {})
+                                for fk, fv in patch.items():
+                                    mm[fk] = fv
+                                by_id[rid]["_corrections_applied"].append(cid)
+                                applied_count += 1
+                    elif ov_name == "start_price_overlay" and isinstance(ov_body, dict):
+                        for rid, patch in ov_body.items():
+                            if rid in by_id and isinstance(patch, dict):
+                                by_id[rid]["_evidence_flags"].append(patch.get("start_price_value_treated_as") or "NOT_INDEPENDENTLY_AUDITABLE")
+                                by_id[rid]["_corrections_applied"].append(cid)
+                                applied_count += 1
+                    elif ov_name in ("wltp_overlay", "acceleration_overlay", "seats_overlay") and isinstance(ov_body, dict):
+                        for rid, patch in ov_body.items():
+                            if rid in by_id and isinstance(patch, dict):
+                                by_id[rid].setdefault("_overlay_notes", {})[ov_name] = patch
+                                by_id[rid]["_corrections_applied"].append(cid)
+                                applied_count += 1
+
+    return {"correction_files": len(corr_files), "applications": applied_count}
+
+
+SOURCE_PRECEDENCE = {
+    "Canonical catalogue": 3,
+    "MOTOR ATLAS": 2,
+    "NEXUS PUBLIC_ONLY": 1,
+    "Approximate candidate": 0,
+}
+
+
+def normalize_tesla_generation(
+    model_slug: str,
+    gen_raw: str | None,
+    variant_raw: str | None,
+    model_year: int | None,
+    source_id: str,
+) -> tuple[str | None, str | None]:
+    """Normalize Tesla generation slug & display label when explicitly evidenced (never guess blindly)."""
+    g = clean_str(gen_raw)
+    if g:
+        gs = catalog_quality.slugify(g)
+        if "pre-highland" in gs:
+            gs = "pre-highland"
+        elif "highland" in gs:
+            gs = "highland"
+        elif "pre-juniper" in gs:
+            gs = "pre-juniper"
+        elif "juniper" in gs:
+            gs = "juniper"
+        elif model_slug == "model-y" and gs == "i":
+            gs = "pre-juniper"
+        disp_map = {
+            "highland": "Highland",
+            "pre-highland": "Pre-Highland",
+            "juniper": "Juniper",
+            "pre-juniper": "Pre-Juniper",
+            "palladium": "Palladium",
+            "facelift-2016": "Facelift 2016",
+            "original-2016": "Original 2016",
+        }
+        return gs, disp_map.get(gs, g)
+
+    hint = f"{variant_raw or ''} {source_id}".lower()
+    if model_slug == "model-3":
+        if "pre-highland" in hint or "standard range plus" in hint or (model_year and model_year <= 2023):
+            return "pre-highland", "Pre-Highland"
+        if any(tok in hint for tok in ("highland", "prismata", "basis", "lr rwd", "lr awd", "performance")) or (model_year and model_year >= 2024):
+            return "highland", "Highland"
+    if model_slug == "model-y":
+        if source_id.startswith("65:") or (model_year and model_year <= 2024):
+            return "pre-juniper", "Pre-Juniper"
+        if any(tok in hint for tok in ("juniper", "534", "609", "facelift", "ab 10/2025", "maximum range", "standard rwd", "standard (rwd)", "147:", "143:", "165:")):
+            return "juniper", "Juniper"
+    return None, None
+
+
+def canonical_variant_key(make_slug: str, model_slug: str, variant_raw: str | None, trim_raw: str | None, pt: str | None) -> tuple[str, str]:
+    """Produce a deterministic variant key and display name for merging compatible observations."""
+    raw = clean_str(variant_raw) or clean_str(trim_raw) or "Standard"
+
+    # Tesla exact identity mapping across NEXUS + canonical
+    if make_slug == "tesla":
+        low = raw.lower()
+        if model_slug == "model-3":
+            if "standard range plus" in low or "sr+" in low:
+                return "standard-range-plus", "Standard Range Plus"
+            if "rwd" in low and ("55" in low or "lfp" in low):
+                return catalog_quality.slugify(raw), raw
+            if "performance" in low:
+                return "performance", "Performance"
+            if ("lr" in low or "long range" in low or "maximale reichweite" in low) and "awd" in low:
+                return "long-range-awd", "Long Range AWD"
+            if "lr" in low or "long range" in low or "maximale reichweite" in low:
+                return "long-range-rwd", "Long Range RWD"
+            if any(tok in low for tok in ("basis", "sr", "standard", "rwd", "hinterradantrieb", "prismata")):
+                return "standard-rwd", "Standard Range RWD"
+        if model_slug == "model-y":
+            if "performance" in low:
+                return "performance", "Performance"
+            if ("lr" in low or "long range" in low or "maximale reichweite" in low) and "awd" in low:
+                return "long-range-awd", "Long Range AWD"
+            if any(tok in low for tok in ("maximum range", "long range", "609", "premium rwd", "lr rwd")):
+                return "long-range-rwd", "Long Range RWD (Maximum Range)"
+            if "rear-wheel drive" in low or any(tok in low for tok in ("standard", "hinterradantrieb", "534", "rwd")):
+                return "standard-rwd", "Standard Range RWD"
+        if model_slug in ("model-s", "model-x"):
+            if "dual motor" in low or "long range awd" in low or "long-range-awd" in low:
+                return "dual-motor-awd", "Dual Motor AWD"
+            if "plaid" in low:
+                return "plaid", "Plaid"
+
+    # Normalize variant for newly consolidated model families (XPeng & Chery)
+    if make_slug == "xpeng":
+        low = raw.lower()
+        if model_slug == "g6":
+            if "awd" in low and "performance" in low:
+                return "awd-performance", "AWD Performance"
+            if "long range" in low or "long-range" in low:
+                return "rwd-long-range", "RWD Long Range"
+            if "standard range" in low or "standard-range" in low or low == "standard":
+                return "rwd-standard-range", "RWD Standard Range"
+        if model_slug == "g9":
+            if "awd" in low and "performance" in low:
+                return "awd-performance", "AWD Performance"
+            if "long range" in low or "long-range" in low:
+                return "rwd-long-range", "RWD Long Range"
+            if "standard range" in low or "standard-range" in low or low == "standard":
+                return "rwd-standard-range", "RWD Standard Range"
+        if model_slug == "p7-plus":
+            cleaned_p7 = re.sub(r"^\+\s*", "", raw).strip()
+            clow = cleaned_p7.lower()
+            if "awd" in clow and "performance" in clow:
+                return "awd-performance", "AWD Performance"
+            if "long range" in clow or "long-range" in clow:
+                return "rwd-long-range", "RWD Long Range"
+            if "standard range" in clow or "standard-range" in clow or clow == "standard":
+                return "rwd-standard-range", "RWD Standard Range"
+            return catalog_quality.slugify(cleaned_p7) or "standard", cleaned_p7 or "Standard"
+        if model_slug == "p7":
+            if "wing" in low:
+                return "wing-edition", "P7 Wing Edition"
+            if "awd" in low and "performance" in low:
+                return "awd-performance", "AWD Performance"
+            if "long range" in low or "long-range" in low:
+                return "rwd-long-range", "RWD Long Range"
+        if model_slug == "x9":
+            if "awd" in low or "performance" in low:
+                return "performance-awd", "Performance (AWD)"
+            if "long range" in low or "long-range" in low:
+                return "long-range-fwd", "Long Range (FWD)"
+            if "standard" in low:
+                return "standard-range-fwd", "Standard Range (FWD)"
+        if model_slug == "l03":
+            if "powerx" in low or pt == "EREV":
+                return "powerx-long-range", "PowerX Long Range (EREV)"
+            if "ultra" in low:
+                return "performance-ultra", "Performance Ultra"
+            if "performance" in low:
+                return "performance", "Performance"
+            if "long range" in low or "long-range" in low:
+                return "long-range", "Long Range"
+            if "standard" in low:
+                return "standard-range", "Standard Range"
+
+    if make_slug == "chery":
+        cleaned_ch = raw.strip()
+        if cleaned_ch.lower() == "standard":
+            cleaned_ch = raw
+        v_slug_c = catalog_quality.slugify(cleaned_ch) or "standard"
+        return v_slug_c, cleaned_ch
+
+    # Strip redundant make/model words from variant string
+    cleaned = raw
+    for prefix in ((make_slug or "").replace("-", " "), (model_slug or "").replace("-", " ")):
+        if prefix:
+            cleaned = re.sub(rf"(?i)\b{re.escape(prefix)}\b", " ", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" -–—,/")
+    if not cleaned:
+        cleaned = raw
+
+    v_slug = catalog_quality.slugify(cleaned) or "standard"
+    return v_slug, cleaned
+
+
+def make_empty_specs() -> dict[str, Any]:
+    return {k: None for k in SPEC_KEYS}
+
+
+def add_observation_to_store(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    *,
+    source_kind: str,
+    source_id: str,
+    make_raw: Any,
+    model_raw: Any,
+    generation_raw: Any,
+    variant_raw: Any,
+    trim_raw: Any,
+    model_year: int | None,
+    powertrain_raw: Any,
+    drivetrain_raw: Any,
+    body_style_raw: Any,
+    specs: dict[str, Any],
+    market_obs: dict[str, Any] | None,
+    quarantined: bool = False,
+    quarantine_reason: str | None = None,
+    retracted_continuous_power: bool = False,
+    evidence_flags: list[str] | None = None,
+    confidence: str = "research",
+) -> dict[str, Any] | None:
+    make_disp = norm_make(make_raw)
+    m_clean = clean_str(model_raw)
+    if not make_disp or not m_clean:
+        return None
+    make_slug = catalog_quality.slugify(make_disp)
+    model_slug, model_disp = norm_model(make_disp, m_clean, manifest_aliases)
+    eff_variant_raw = variant_raw
+    if make_slug == "xpeng" and re.match(r"^G6\s+(?:AWD|RWD)\b", m_clean, re.I) and (not clean_str(variant_raw) or clean_str(variant_raw).lower() == "standard"):
+        eff_variant_raw = re.sub(r"^G6\s+", "", m_clean, flags=re.I)
+    elif make_slug == "chery" and re.match(r"^Tiggo\s+\d+\s+", m_clean, re.I) and (not clean_str(variant_raw) or clean_str(variant_raw).lower() == "standard"):
+        eff_variant_raw = re.sub(r"^Tiggo\s+\d+\s+", "", m_clean, flags=re.I).strip()
+    pt = norm_powertrain(powertrain_raw)
+    if not pt:
+        has_elec = any(
+            specs.get(k) is not None
+            for k in (
+                "electric_continuous_power_kw",
+                "electric_peak_power_kw",
+                "battery_usable_kwh",
+                "battery_gross_kwh",
+                "battery_unspecified_kwh",
+                "wltp_consumption_kwh_100km",
+                "measured_consumption_kwh_100km",
+            )
+        )
+        has_comb = specs.get("combustion_power_kw") is not None or specs.get("wltp_consumption_l_100km") is not None
+        if make_slug == "tesla" or (has_elec and not has_comb):
+            pt = "BEV"
+    gen = clean_str(generation_raw)
+    if make_slug == "xpeng" and not gen:
+        if model_slug == "g6":
+            gen = "Oct 2026 Facelift"
+            model_year = 2026
+        elif model_slug == "g9":
+            gen = "Oct 2026 Facelift"
+            model_year = 2026
+        elif model_slug == "p7-plus":
+            gen = "Oct 2026"
+            model_year = 2026
+        elif model_slug == "x9":
+            gen = "H93aEVR"
+            model_year = 2026
+        elif model_slug == "l03":
+            gen = "D03V"
+            model_year = 2026
+    v_key, v_disp = canonical_variant_key(make_slug, model_slug, eff_variant_raw, trim_raw, pt)
+    if make_slug == "xpeng" and not clean_str(drivetrain_raw):
+        vlow = v_disp.lower()
+        if "awd" in vlow or "wing" in vlow or "performance" in v_key:
+            drivetrain_raw = "AWD"
+        elif "fwd" in vlow:
+            drivetrain_raw = "FWD"
+        elif model_slug in {"g6", "g9", "p7-plus", "p7", "l03", "g9l"}:
+            drivetrain_raw = "RWD"
+
+    # F04: Never retain electric motor power on pure ICE vehicles
+    if pt in ("ICE Petrol", "ICE Diesel", "ICE"):
+        specs = dict(specs)
+        specs["electric_continuous_power_kw"] = None
+        specs["electric_peak_power_kw"] = None
+
+    pt_key = catalog_quality.slugify(pt or "unknown")
+    body_clean = clean_str(body_style_raw)
+    body_slug = catalog_quality.slugify(body_clean) if body_clean else None
+    dt_clean = clean_str(drivetrain_raw)
+    dt_slug = catalog_quality.slugify(dt_clean) if dt_clean else None
+    if dt_slug in ("all-wheel-drive", "4wd", "4x4", "allrad"):
+        dt_slug = "awd"
+
+    if make_slug == "tesla":
+        gen_slug, gen_disp = normalize_tesla_generation(model_slug, gen, variant_raw, model_year, source_id)
+        if gen_disp:
+            gen = gen_disp
+        id_parts = [make_slug, model_slug]
+        if gen_slug:
+            id_parts.append(gen_slug)
+        id_parts.append(v_key)
+        if dt_slug and dt_slug not in v_key:
+            id_parts.append(dt_slug)
+        if isinstance(model_year, int):
+            id_parts.append(f"my{model_year}")
+        id_parts.append(pt_key)
+        cfg_id = ".".join(id_parts)
+    else:
+        # R01: Include generation, body_style, drivetrain, and model_year when known to prevent collisions
+        gen_slug = catalog_quality.slugify(gen) if gen else None
+        id_parts = [make_slug, model_slug]
+        if gen_slug:
+            id_parts.append(gen_slug)
+        id_parts.append(v_key)
+        if dt_slug and dt_slug not in v_key:
+            id_parts.append(dt_slug)
+        if body_slug and body_slug not in v_key:
+            id_parts.append(body_slug)
+        if isinstance(model_year, int):
+            id_parts.append(f"my{model_year}")
+        id_parts.append(pt_key)
+        cfg_id = ".".join(id_parts)
+
+    identity_status = "RESOLVED_CONFIGURATION" if (gen or isinstance(model_year, int)) else "UNRESOLVED_OBSERVATION"
+
+    entry = store.setdefault(
+        cfg_id,
+        {
+            "config_id": cfg_id,
+            "identity_status": identity_status,
+            "make": make_disp,
+            "make_slug": make_slug,
+            "model": model_disp,
+            "model_slug": model_slug,
+            "generation": gen,
+            "variant": v_disp,
+            "trim": clean_str(trim_raw),
+            "model_year": model_year,
+            "powertrain": pt,
+            "drivetrain": clean_str(drivetrain_raw),
+            "body_style": clean_str(body_style_raw),
+            "specs": make_empty_specs(),
+            "spec_provenance": {},
+            "spec_assertions": [],
+            "conflicts": [],
+            "market_observations": [],
+            "provenance": [],
+            "source_kinds": [],
+            "quarantine_notices": [],
+            "evidence_flags": [],
+            "confidence": confidence,
+            "research_visibility": "INTERNAL_PREVIEW",
+        },
+    )
+
+    if source_id not in entry["provenance"]:
+        entry["provenance"].append(source_id)
+    if source_kind not in entry["source_kinds"]:
+        entry["source_kinds"].append(source_kind)
+    if not entry["generation"] and gen:
+        entry["generation"] = gen
+    if not entry["model_year"] and model_year:
+        entry["model_year"] = model_year
+    if not entry["drivetrain"] and clean_str(drivetrain_raw):
+        entry["drivetrain"] = clean_str(drivetrain_raw)
+    if not entry["body_style"] and clean_str(body_style_raw):
+        entry["body_style"] = clean_str(body_style_raw)
+    if confidence == "canonical" and entry["confidence"] != "canonical":
+        entry["confidence"] = "canonical"
+    if evidence_flags:
+        for fl in evidence_flags:
+            if fl not in entry["evidence_flags"]:
+                entry["evidence_flags"].append(fl)
+
+    if quarantined:
+        entry["quarantine_notices"].append({"source_id": source_id, "reason": quarantine_reason or "Quarantined record"})
+        # Do NOT merge numerical values from a quarantined record
+        return entry
+
+    if retracted_continuous_power:
+        entry["quarantine_notices"].append({
+            "source_id": source_id,
+            "reason": "Skoda Enyaq/Elroq 85x/RS continuous power retracted/withheld",
+        })
+
+    # F05: Merge specs using deterministic source precedence (Canonical > MOTOR ATLAS > NEXUS > Candidate)
+    # while preserving all assertions and logging explicit conflicts.
+    inc_rank = SOURCE_PRECEDENCE.get(source_kind, 0)
+    spec_ranks = entry.setdefault("_spec_ranks", {})
+    for sk in SPEC_KEYS:
+        val = specs.get(sk)
+        if val is None:
+            continue
+        if sk == "electric_continuous_power_kw" and retracted_continuous_power:
+            continue
+        assertion = {"field": sk, "value": float(val), "source_kind": source_kind, "source_id": source_id}
+        if assertion not in entry["spec_assertions"]:
+            entry["spec_assertions"].append(assertion)
+        cur = entry["specs"].get(sk)
+        if cur is None:
+            entry["specs"][sk] = val
+            entry["spec_provenance"][sk] = source_id
+            spec_ranks[sk] = inc_rank
+        elif abs(float(cur) - float(val)) > 0.05:
+            cur_rank = spec_ranks.get(sk, 0)
+            if inc_rank > cur_rank:
+                conflict = {
+                    "field": sk,
+                    "kept_value": val,
+                    "kept_source": source_id,
+                    "conflicting_value": cur,
+                    "conflicting_source": entry["spec_provenance"].get(sk),
+                }
+                entry["specs"][sk] = val
+                entry["spec_provenance"][sk] = source_id
+                spec_ranks[sk] = inc_rank
+            else:
+                conflict = {
+                    "field": sk,
+                    "kept_value": cur,
+                    "kept_source": entry["spec_provenance"].get(sk),
+                    "conflicting_value": val,
+                    "conflicting_source": source_id,
+                }
+            if conflict not in entry["conflicts"]:
+                entry["conflicts"].append(conflict)
+
+    if market_obs and market_obs.get("price_value") is not None:
+        sig = (market_obs.get("market"), market_obs.get("price_value"), market_obs.get("price_basis"))
+        matched_mo = None
+        for existing in entry["market_observations"]:
+            if (existing.get("market"), existing.get("price_value"), existing.get("price_basis")) == sig:
+                matched_mo = existing
+                break
+        src = market_obs.get("source_id")
+        if matched_mo is not None:
+            if src and src not in matched_mo["source_ids"]:
+                matched_mo["source_ids"].append(src)
+            if not matched_mo.get("price_date") and market_obs.get("price_date"):
+                matched_mo["price_date"] = market_obs["price_date"]
+        else:
+            mo_copy = dict(market_obs)
+            mo_copy["source_ids"] = [src] if src else []
+            entry["market_observations"].append(mo_copy)
+    return entry
+
+
+def compute_completeness_score(cfg: dict[str, Any]) -> int:
+    """Transparent 0-100 completeness score across core vehicle dimensions."""
+    s = cfg["specs"]
+    score = 0
+    if cfg.get("powertrain"):
+        score += 10
+    if any(s.get(k) is not None for k in ("electric_continuous_power_kw", "electric_peak_power_kw", "system_power_kw", "combustion_power_kw")):
+        score += 25
+    if any(s.get(k) is not None for k in (
+        "battery_usable_kwh", "battery_gross_kwh", "battery_unspecified_kwh",
+        "wltp_consumption_kwh_100km", "measured_consumption_kwh_100km", "wltp_consumption_l_100km",
+    )):
+        score += 25
+    if s.get("wltp_range_km") is not None or s.get("measured_range_km") is not None:
+        score += 15
+    if s.get("at_own_weight_kg") is not None or s.get("curb_weight_kg") is not None:
+        score += 15
+    if cfg.get("market_observations"):
+        score += 10
+    return score
+
+
+ROSETTA_QUALIFIER_RE = re.compile(
+    r"(?:\b(?:allrad|combi|variant|kasten|iv|iii|ii|vi|vii|viii|b8|\d+kwh|\d+\s+kasten|hybrid|phev|csh|4x2|4x4)\b|\(variant\))",
+    re.I,
+)
+ROSETTA_STOP_TOKENS = {
+    "variant", "model", "allrad", "combi", "limousine", "avant", "kasten",
+    "kw", "ps", "kwh", "ab", "bis", "facelift", "generation", "control",
+}
+
+
+def _rosetta_tokens(text: str) -> set[str]:
+    cleaned = re.sub(r"[^a-z0-9.+]+", " ", text.lower())
+    out: set[str] = set()
+    for tok in cleaned.split():
+        if len(tok) < 2 and tok not in {"s", "x"}:
+            continue
+        if tok in ROSETTA_STOP_TOKENS or re.fullmatch(r"\d{2}", tok):
+            continue
+        out.add(tok)
+    return out
+
+
+def _normalize_rosetta_family(
+    make_name: str | None,
+    raw_model: str | None,
+    manifest_aliases: dict[tuple[str, str], str],
+    configs_by_family_key: dict[tuple[str, str], list[dict[str, Any]]],
+) -> tuple[str, str] | None:
+    if not make_name or not raw_model:
+        return None
+    mk_slug = catalog_quality.slugify(make_name)
+    mod_slug, _ = norm_model(make_name, raw_model, manifest_aliases)
+    if (mk_slug, mod_slug) in configs_by_family_key:
+        return (mk_slug, mod_slug)
+    stripped = re.sub(r"\s+", " ", ROSETTA_QUALIFIER_RE.sub("", raw_model)).strip()
+    if stripped and stripped != raw_model:
+        mod_slug2, _ = norm_model(make_name, stripped, manifest_aliases)
+        if (mk_slug, mod_slug2) in configs_by_family_key:
+            return (mk_slug, mod_slug2)
+    return None
+
+
+def _is_eligible_rosetta_link(obs: dict[str, Any]) -> bool:
+    if obs.get("non_m1_excluded") or obs.get("identity_match_status") == "NON_M1_EXCLUDED":
+        return False
+    if obs.get("status") != "OBSERVED":
+        return False
+    raw_code = clean_str(obs.get("raw_code"))
+    if not raw_code or raw_code in {"0", "0000", "0000/000"} or raw_code.startswith("0000/"):
+        return False
+    parts = obs.get("code_parts") or {}
+    if obs.get("system") == "DE_HSN_TSN" and not clean_str(parts.get("tsn")):
+        return False
+    if not clean_str(obs.get("make")) or not clean_str(obs.get("model")):
+        return False
+    return True
+
+
+def enrich_existing_configurations_from_local_294_296(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Enrich existing configurations in `store` from LOCAL_ONLY #294-#296 without creating new configs."""
+    if not ROSETTA_LOCAL_294_296_PATH.exists():
+        return [], {"records_processed": 0, "configs_enriched": 0, "newly_populated_specs": {}, "conflicts_flagged": 0}
+
+    payload = json.loads(ROSETTA_LOCAL_294_296_PATH.read_text(encoding="utf-8"))
+    records = payload.get("records", [])
+    by_family: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for cfg in store.values():
+        by_family[(cfg["make_slug"], cfg["model_slug"])].append(cfg)
+
+    newly_populated: Counter[str] = Counter()
+    enriched_cfg_ids: set[str] = set()
+    records_matched = 0
+    conflicts_flagged = 0
+    local_code_obs: list[dict[str, Any]] = []
+
+    for rec in records:
+        mk = norm_make(rec.get("make"))
+        mod = clean_str(rec.get("model"))
+        src_uid = rec["record_uid"]
+        for code in rec.get("codes", []):
+            local_code_obs.append({
+                "observation_id": code["observation_id"],
+                "source_issue": rec["source_issue"],
+                "country": code["country"],
+                "system": code["system"],
+                "raw_code": code["raw_code"],
+                "code_parts": code["code_parts"],
+                "status": code.get("status") or "OBSERVED",
+                "make": mk,
+                "model": mod,
+                "generation": rec.get("generation"),
+                "variant": rec.get("variant"),
+                "model_year": rec.get("model_year"),
+                "drivetrain": rec.get("drivetrain"),
+                "powertrain": rec.get("powertrain"),
+                "source_ref": {
+                    "source_id": f"NEXUS #{rec['source_issue']} ({rec['lane_id']})",
+                    "url": rec.get("source_url"),
+                    "document_date": rec.get("document_date"),
+                    "pointer": src_uid,
+                },
+                "source_scope": "LOCAL_ONLY",
+                "rights_status": rec.get("rights_status"),
+                "candidate_config_ids": [],
+                "identity_match_status": "AMBIGUOUS" if rec.get("match_class") == "AMBIGUOUS" else "CANDIDATE",
+                "evidence_note": rec.get("notes"),
+            })
+
+        fam_key = _normalize_rosetta_family(mk, mod, manifest_aliases, by_family)
+        pool = by_family.get(fam_key, []) if fam_key else []
+        if not pool:
+            continue
+
+        rec_text = " ".join(str(x) for x in (mod, rec.get("generation"), rec.get("variant"), rec.get("drivetrain"), rec.get("powertrain")) if x)
+        rec_tokens = _rosetta_tokens(rec_text)
+        rec_dt = (rec.get("drivetrain") or "").lower()
+        rec_pt = (rec.get("powertrain") or "").lower()
+        rec_specs = rec.get("specs") or {}
+        rec_kw = rec_specs.get("electric_peak_power_kw") or rec_specs.get("system_power_kw") or rec_specs.get("combustion_power_kw")
+
+        best_score = -999.0
+        best_cfgs: list[dict[str, Any]] = []
+        for cfg in pool:
+            cfg_dt = (cfg.get("drivetrain") or "").lower()
+            cfg_pt = (cfg.get("powertrain") or "").lower()
+            if rec_pt and cfg_pt and rec_pt != cfg_pt:
+                continue
+            if rec_dt in {"awd", "rwd", "fwd"} and cfg_dt in {"awd", "rwd", "fwd"} and rec_dt != cfg_dt:
+                continue
+            cfg_text = " ".join(str(x) for x in (cfg.get("model"), cfg.get("generation"), cfg.get("variant"), cfg.get("trim")) if x)
+            score = float(len(rec_tokens & _rosetta_tokens(cfg_text)))
+            if rec_dt and rec_dt == cfg_dt:
+                score += 3.0
+            if rec_kw is not None:
+                sp = cfg.get("specs") or {}
+                powers = [sp.get(k) for k in ("electric_peak_power_kw", "electric_continuous_power_kw", "system_power_kw", "combustion_power_kw") if sp.get(k) is not None]
+                if powers:
+                    if min(abs(p - rec_kw) for p in powers) <= 5.0:
+                        score += 4.0
+                    else:
+                        score -= 4.0
+            if score > best_score:
+                best_score = score
+                best_cfgs = [cfg]
+            elif score == best_score:
+                best_cfgs.append(cfg)
+
+        if len(best_cfgs) != 1 or best_score < 2.0:
+            continue
+        target = best_cfgs[0]
+        records_matched += 1
+        retract_skoda = is_known_retracted_skoda(target["make"], target["model"], f"{target.get('variant') or ''} {target.get('trim') or ''}")
+        if src_uid not in target["provenance"]:
+            target["provenance"].append(src_uid)
+        if "NEXUS LOCAL_ONLY #294-#296" not in target["source_kinds"]:
+            target["source_kinds"].append("NEXUS LOCAL_ONLY #294-#296")
+        if not target.get("drivetrain") and rec.get("drivetrain"):
+            target["drivetrain"] = rec["drivetrain"]
+        if not target.get("generation") and rec.get("generation"):
+            target["generation"] = rec["generation"]
+
+        for sk in SPEC_KEYS:
+            val = pos_float(rec_specs.get(sk))
+            if val is None:
+                continue
+            if sk == "electric_continuous_power_kw" and retract_skoda:
+                continue
+            assertion = {"field": sk, "value": float(val), "source_kind": "NEXUS LOCAL_ONLY #294-#296", "source_id": src_uid}
+            if assertion not in target["spec_assertions"]:
+                target["spec_assertions"].append(assertion)
+            cur = target["specs"].get(sk)
+            if cur is None:
+                target["specs"][sk] = val
+                target["spec_provenance"][sk] = src_uid
+                newly_populated[sk] += 1
+                enriched_cfg_ids.add(target["config_id"])
+            elif abs(float(cur) - float(val)) > 0.05:
+                target["conflicts"].append({
+                    "field": sk,
+                    "kept_value": cur,
+                    "kept_source": target["spec_provenance"].get(sk),
+                    "conflicting_value": val,
+                    "conflicting_source": src_uid,
+                })
+                conflicts_flagged += 1
+
+    return local_code_obs, {
+        "records_processed": len(records),
+        "records_matched_to_existing_config": records_matched,
+        "configs_enriched": len(enriched_cfg_ids),
+        "newly_populated_specs_total": sum(newly_populated.values()),
+        "newly_populated_specs": dict(sorted(newly_populated.items())),
+        "conflicts_flagged": conflicts_flagged,
+    }
+
+
+def enrich_from_297_298_and_ademe_318(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    *,
+    public_only_export: bool,
+) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, Any]]:
+    """Enrich existing configs from #298 Chery TAS register + CN prices and #318 ADEME without creating configs."""
+    chery_obs: list[dict[str, Any]] = []
+    chery_stats: dict[str, Any] = {"configs_enriched": 0, "newly_populated_specs": {}, "conflicts_flagged": 0, "cn_prices_added": 0}
+    ademe_stats: dict[str, Any] = {"records_loaded": 0, "matched_existing_configs": 0, "body_styles_populated": 0, "provenance_gate": {}}
+
+    # 1. #298 Chery / Omoda / Jaecoo & #297 XPeng digest
+    if ROSETTA_297_298_DIGEST_PATH.exists():
+        dig = json.loads(ROSETTA_297_298_DIGEST_PATH.read_text(encoding="utf-8"))
+        ch298 = dig.get("chery_298") or {}
+        chery_obs = list(ch298.get("code_observations", []))
+        newly: Counter[str] = Counter()
+        enriched_cfgs: set[str] = set()
+        conflicts_added = 0
+        cn_prices = 0
+
+        chery_cfgs = [c for c in store.values() if c["make_slug"] in {"chery", "omoda", "jaecoo"}]
+        for reg in ch298.get("register_enrichments", []):
+            brand_slug = catalog_quality.slugify(reg.get("brand") or "")
+            m_raw = (reg.get("model_as_registered") or "").lower()
+            ovc = (reg.get("off_vehicle_charging_index") or "").upper()
+            src_id = f"NEXUS-298:{reg['observation_id']}"
+            matches = []
+            for cfg in chery_cfgs:
+                if cfg["make_slug"] != brand_slug:
+                    continue
+                ms = cfg["model_slug"]
+                if "tiggo 7" in m_raw and ms == "tiggo-7":
+                    if ovc == "TRUE" and cfg["powertrain"] == "PHEV":
+                        matches.append(cfg)
+                    elif ovc == "FALSE" and cfg["powertrain"] == "HEV":
+                        matches.append(cfg)
+                elif "tiggo 4" in m_raw and ms == "tiggo-4" and cfg["powertrain"] == "HEV":
+                    matches.append(cfg)
+                elif "tiggo 8" in m_raw and ms == "tiggo-8":
+                    matches.append(cfg)
+                elif "tiggo 9" in m_raw and ms == "tiggo-9":
+                    matches.append(cfg)
+                elif cfg["make_slug"] == "omoda" and "omoda 7" in m_raw and "7-plug-in-hybrid-shs" in ms:
+                    matches.append(cfg)
+                elif cfg["make_slug"] == "omoda" and "omoda 9" in m_raw and "9-plug-in-hybrid-shs" in ms:
+                    matches.append(cfg)
+            for cfg in matches:
+                if src_id not in cfg["provenance"]:
+                    cfg["provenance"].append(src_id)
+                if "NEXUS #298 (Swiss ASTRA TAS)" not in cfg["source_kinds"]:
+                    cfg["source_kinds"].append("NEXUS #298 (Swiss ASTRA TAS)")
+                if reg.get("fuel_code_swiss") == "C" and cfg["model_slug"] in {"tiggo-8", "tiggo-9"}:
+                    note = f"Swiss TAS code {reg['swiss_tg']} omits PHEV/AWD qualifier & keeps fuel_code='C' unmapped"
+                    if not any(q.get("source_id") == src_id for q in cfg["quarantine_notices"]):
+                        cfg["quarantine_notices"].append({"source_id": src_id, "reason": note})
+                for sk, rk in (("gross_vehicle_weight_kg", "gross_vehicle_weight_kg"),):
+                    val = pos_float(reg.get(rk))
+                    if val is None:
+                        continue
+                    assertion = {"field": sk, "value": float(val), "source_kind": "NEXUS #298 (Swiss ASTRA TAS)", "source_id": src_id}
+                    if assertion not in cfg["spec_assertions"]:
+                        cfg["spec_assertions"].append(assertion)
+                    cur = cfg["specs"].get(sk)
+                    if cur is None:
+                        cfg["specs"][sk] = val
+                        cfg["spec_provenance"][sk] = src_id
+                        newly[sk] += 1
+                        enriched_cfgs.add(cfg["config_id"])
+                    elif abs(float(cur) - float(val)) > 0.05:
+                        cfg["conflicts"].append({
+                            "field": sk,
+                            "kept_value": cur,
+                            "kept_source": cfg["spec_provenance"].get(sk),
+                            "conflicting_value": val,
+                            "conflicting_source": src_id,
+                        })
+                        conflicts_added += 1
+
+                # R-INT-008 repair: preserve Swiss TAS max net power & running-order mass ONLY as explicitly
+                # scoped register assertions; never promote them into canonical combustion_power_kw or curb_weight_kg.
+                for raw_field, rk in (
+                    ("swiss_tas_max_net_power_kw", "combustion_or_net_power_kw"),
+                    ("swiss_tas_running_order_mass_kg", "curb_weight_kg"),
+                ):
+                    val = pos_float(reg.get(rk))
+                    if val is None:
+                        continue
+                    assertion = {"field": raw_field, "value": float(val), "source_kind": "NEXUS #298 (Swiss ASTRA TAS Register Only)", "source_id": src_id}
+                    if assertion not in cfg["spec_assertions"]:
+                        cfg["spec_assertions"].append(assertion)
+                if "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED" not in cfg["evidence_flags"]:
+                    cfg["evidence_flags"].append("SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED")
+
+        # Add server-side CNY price for Tiggo 7 (clearly tagged market=CN currency=CNY)
+        for p_ent in ch298.get("cn_prices", []):
+            if "TIGGO 7" in (p_ent.get("family") or "") and p_ent.get("official_price_from_wan_cny"):
+                cny_val = round(float(p_ent["official_price_from_wan_cny"]) * 10000.0, 2)
+                for cfg in chery_cfgs:
+                    if cfg["make_slug"] == "chery" and cfg["model_slug"] == "tiggo-7":
+                        if not any(m.get("market") == "CN" and m.get("source_id") == "NEXUS-298:CN-PRICE" for m in cfg["market_observations"]):
+                            cfg["market_observations"].append({
+                                "market": "CN",
+                                "price_value": cny_val,
+                                "currency": "CNY",
+                                "price_basis": "cn_official_starting_price_incl_vat",
+                                "price_date": "2026-12-08",
+                                "vat_status": "incl_vat",
+                                "source_id": "NEXUS-298:CN-PRICE",
+                            })
+                            cn_prices += 1
+
+        chery_stats = {
+            "configs_enriched": len(enriched_cfgs),
+            "newly_populated_specs_total": sum(newly.values()),
+            "newly_populated_specs": dict(sorted(newly.items())),
+            "conflicts_flagged": conflicts_added,
+            "cn_prices_added": cn_prices,
+        }
+
+    # 2. PR #318 French ADEME Car Labelling (STRICTLY QUARANTINED in R-INT-008: zero config/provenance mutation)
+    if not public_only_export:
+        ademe_recs, ademe_meta = irbc.load_318_gallia_ademe_corpus()
+        by_mm_pt: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
+        for r in ademe_recs:
+            ci = r.get("canonical_identity") or {}
+            mk = ci.get("make_slug") or ""
+            md = ci.get("model_slug") or ""
+            pt = (ci.get("powertrain") or "").replace("_", "-")
+            if mk and md:
+                by_mm_pt[(mk, md, pt)].append(r)
+
+        would_match_cfgs = 0
+        would_populate_bodies = 0
+        for cfg in store.values():
+            pt_slug = (cfg.get("powertrain") or "").lower().replace(" ", "-")
+            hits = by_mm_pt.get((cfg["make_slug"], cfg["model_slug"], pt_slug), [])
+            if not hits:
+                continue
+            would_match_cfgs += 1
+            body = clean_str((hits[0].get("identity") or {}).get("body_style"))
+            if not cfg.get("body_style") and body:
+                would_populate_bodies += 1
+
+        quarantine_doc = {
+            "schema_version": 1,
+            "generated_at": "2026-12-07",
+            "status": "QUARANTINED_PROVENANCE_UNVERIFIED",
+            "reason": "payload_bound_to_metadata=false, SYNTHETIC_FIXTURE_UNVERIFIED, license_verified=false",
+            "records_loaded": len(ademe_recs),
+            "quarantined_config_matches": would_match_cfgs,
+            "quarantined_body_styles_withheld": would_populate_bodies,
+            "applied_to_inventory_configs": 0,
+            "provenance_contaminated_configs": 0,
+            **ademe_meta,
+        }
+        ROSETTA_ADEME_318_QUARANTINE_PATH.write_text(json.dumps(quarantine_doc, indent=2, ensure_ascii=False), encoding="utf-8")
+
+        ademe_stats = {
+            **ademe_meta,
+            "quarantined": True,
+            "payload_bound_to_metadata": False,
+            "quarantine_reason": quarantine_doc["reason"],
+            "records_loaded": len(ademe_recs),
+            "matched_existing_configs": 0,
+            "body_styles_populated": 0,
+            "provenance_contaminated_configs": 0,
+            "quarantined_matched_configs": would_match_cfgs,
+            "quarantined_body_styles": would_populate_bodies,
+        }
+
+    return chery_obs, chery_stats, ademe_stats
+
+
+def _b002_num(val: Any) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)):
+        f = float(val)
+        return round(f, 4) if math.isfinite(f) and f > 0 else None
+    if isinstance(val, dict):
+        for k in ("combined", "without_towbar", "total"):
+            if k in val:
+                return _b002_num(val[k])
+        return None
+    if isinstance(val, str):
+        low = val.strip().lower()
+        if not low or low == "tba":
+            return None
+        m = re.search(r"(\d+(?:\.\d+)?)", low.replace(",", "."))
+        if m:
+            f = float(m.group(1))
+            return round(f, 4) if math.isfinite(f) and f > 0 else None
+    return None
+
+
+def integrate_r_int_008(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    raw_counts: Counter[str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Integrate XPENG B002 (#301 d5653c6), OMODA/JAECOO (#299 48c93e8), and EXEED (#300 140619f)."""
+    if not ROSETTA_R_INT_008_DIGEST_PATH.exists():
+        return [], {"enabled": False}
+
+    dig = json.loads(ROSETTA_R_INT_008_DIGEST_PATH.read_text(encoding="utf-8"))
+    extra_obs: list[dict[str, Any]] = []
+    stats: dict[str, Any] = {
+        "enabled": True,
+        "xpeng_variants_ingested": 0,
+        "xpeng_provisional_rated_power_assertions": 0,
+        "omoda_jaecoo_299_configs_touched": 0,
+        "exeed_300_configs_ingested": 0,
+    }
+
+    # 1. XPENG B002 (#301) — preserve P7 vs P7+, historical G9 vs facelift G9, and L03 EREV vs BEV
+    xb = dig.get("xpeng_b002") or {}
+    x_contradictions = xb.get("edition_contradictions") or []
+    x_inconsistencies = xb.get("internal_inconsistencies") or []
+    for ed in xb.get("parsed_editions", []):
+        mlabel = ed["model"]
+        src_key = ed["source"]
+        src_meta = ed.get("source_meta") or {}
+        market = clean_str(src_meta.get("market")) or "DE"
+        currency = clean_str(src_meta.get("currency")) or "EUR"
+        src_id = f"NEXUS-301:{src_key}"
+        raw_counts["r_int_008_xpeng_editions"] += 1
+
+        if mlabel == "XPENG G6 (facelift)":
+            model_disp, gen_disp, myear = "G6", "Oct 2026 Facelift", 2026
+            model_notice = []
+        elif mlabel == "XPENG G9 (new generation)":
+            model_disp, gen_disp, myear = "G9", "Oct 2026 Facelift", 2026
+            model_notice = [f"{c['id']}: {c['field']} ({c.get('status')})" for c in x_contradictions if c.get("model") == "G9"]
+        elif mlabel == "XPENG G9 (previous edition)":
+            model_disp, gen_disp, myear = "G9", "Oct 2025 Historical", 2025
+            model_notice = [f"{c['id']}: {c['field']} ({c.get('status')})" for c in x_contradictions if c.get("model") == "G9"]
+        elif mlabel.startswith("XPENG P7+"):
+            model_disp, gen_disp, myear = "P7+", "Oct 2026", 2026
+            model_notice = [f"{c['id']}: {c['field']} ({c.get('status')})" for c in x_contradictions if c.get("model") == "P7+"]
+        elif mlabel == "XPENG P7 (original generation)":
+            model_disp, gen_disp, myear = "P7", "Original (2023-2024)", None
+            model_notice = ["Legacy P7 NCM 86.2/82.7 kWh generation (separate from LFP P7+); rated power absent in brochure"]
+        elif mlabel == "XPENG X9 (new generation, H93aEVR)":
+            model_disp, gen_disp, myear = "X9", "H93aEVR", 2026
+            model_notice = [f"{c['id']}: {c['field']} ({c.get('status')})" for c in x_contradictions if c.get("model") == "X9"] + [
+                f"{c['id']}: {c['detail']}" for c in x_inconsistencies if c.get("model") == "X9"
+            ]
+        elif mlabel == "XPENG L03 (D03V)":
+            model_disp, gen_disp, myear = "L03", "D03V", 2026
+            model_notice = [
+                f"{c['id']}: {c['detail']}" for c in x_inconsistencies if str(c.get("model", "")).startswith("L03")
+            ]
+        else:
+            continue
+
+        ed_warn = clean_str(ed.get("edition_warnings"))
+        for v in ed.get("variants", []):
+            vname = v["variant"]
+            is_erev = "erev" in vname.lower() or "powerx" in vname.lower()
+            pt = "EREV" if is_erev else "BEV"
+            drive_raw = clean_str(v.get("drive")) or ""
+            if "awd" in drive_raw.lower() or "awd" in vname.lower() or "wing" in vname.lower() or (model_disp == "L03" and "performance" in vname.lower()):
+                dt = "AWD"
+            elif "fwd" in drive_raw.lower() or "fwd" in vname.lower():
+                dt = "FWD"
+            else:
+                dt = "RWD"
+
+            specs = make_empty_specs()
+            specs["battery_gross_kwh"] = _b002_num(v.get("battery_gross_kwh"))
+            specs["battery_usable_kwh"] = _b002_num(v.get("battery_net_kwh"))
+            specs["electric_peak_power_kw"] = _b002_num(v.get("peak_power_kw"))
+            specs["wltp_range_km"] = _b002_num(v.get("range_wltp_km") if v.get("range_wltp_km") is not None else v.get("range_wltp_electric_only_km"))
+            specs["wltp_consumption_kwh_100km"] = _b002_num(
+                v.get("consumption_wltp_kwh_100km")
+                or v.get("consumption_wltp_electric_kwh_100km")
+                or v.get("consumption_kwh_100km")
+            )
+            re_ext = v.get("range_extender") or {}
+            if is_erev and isinstance(re_ext, dict):
+                specs["wltp_consumption_l_100km"] = _b002_num(re_ext.get("fuel_consumption_wltp_charge_sustaining_l_100km"))
+            # Strictly map German Leergewicht/kerb to curb_weight_kg; NEVER infer at_own_weight_kg
+            specs["curb_weight_kg"] = _b002_num(v.get("kerb_weight_kg"))
+            specs["gross_vehicle_weight_kg"] = _b002_num(v.get("gvw_kg"))
+
+            market_obs = None
+            p_val = None
+            p_basis = None
+            if v.get("price_eur") is not None:
+                p_val = _b002_num(v.get("price_eur"))
+                p_basis = "uvp_incl_mwst"
+            elif v.get("price_eur_total_incl_bpm_btw_fees") is not None:
+                p_val = _b002_num(v.get("price_eur_total_incl_bpm_btw_fees"))
+                p_basis = "nl_all_in_incl_bpm_btw"
+            elif v.get("price_nok_from") is not None:
+                p_val = _b002_num(v.get("price_nok_from"))
+                currency = "NOK"
+                p_basis = "no_veiledende_inkl_vrakpant_frakt"
+            elif v.get("price_sek_from") is not None:
+                p_val = _b002_num(v.get("price_sek_from"))
+                currency = "SEK"
+                p_basis = "se_recommended_retail_incl_moms"
+            if p_val is not None:
+                market_obs = {
+                    "market": market,
+                    "price_value": p_val,
+                    "currency": currency,
+                    "price_basis": p_basis,
+                    "price_date": clean_str(src_meta.get("edition_label")) or "2026-12-07",
+                    "source_id": src_id,
+                }
+
+            flags = ["XPENG_B002_PRIMARY_BROCHURE"]
+            rated_val = _b002_num(v.get("rated_power_kw"))
+            if rated_val is not None:
+                flags.append("PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED")
+            if is_erev:
+                flags.append("L03_EREV_POWERX")
+            if model_disp == "G9" and myear == 2025:
+                flags.append("HISTORICAL_EDITION_OCT_2025")
+
+            entry = add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="NEXUS PUBLIC_ONLY",
+                source_id=src_id,
+                make_raw="XPeng",
+                model_raw=model_disp,
+                generation_raw=gen_disp,
+                variant_raw=vname,
+                trim_raw=None,
+                model_year=myear,
+                powertrain_raw=pt,
+                drivetrain_raw=dt,
+                body_style_raw=None,
+                specs=specs,
+                market_obs=market_obs,
+                evidence_flags=flags,
+                confidence="nexus_research",
+            )
+            if not entry:
+                continue
+            stats["xpeng_variants_ingested"] += 1
+            if rated_val is not None:
+                assertion = {
+                    "field": "xpeng_brochure_rated_power_kw_provisional",
+                    "value": float(rated_val),
+                    "source_kind": "NEXUS #301 (Provisional Brochure Nennleistung)",
+                    "source_id": src_id,
+                }
+                if assertion not in entry["spec_assertions"]:
+                    entry["spec_assertions"].append(assertion)
+                    stats["xpeng_provisional_rated_power_assertions"] += 1
+            if ed_warn:
+                qn = {"source_id": src_id, "reason": ed_warn}
+                if qn not in entry["quarantine_notices"]:
+                    entry["quarantine_notices"].append(qn)
+            for mn in model_notice:
+                qn = {"source_id": f"{src_id}:contradiction", "reason": mn}
+                if qn not in entry["quarantine_notices"]:
+                    entry["quarantine_notices"].append(qn)
+
+    # 2. OMODA / JAECOO B002 (#299, 48c93e8)
+    oj = dig.get("omoda_jaecoo_299") or {}
+    extra_obs.extend(copy.deepcopy(oj.get("code_observations", [])))
+    existing_oj_targets = {
+        ("OMODA", "7 PHEV 4x2"): "omoda.7-plug-in-hybrid-shs.standard.phev",
+        ("OMODA", "9 PHEV"): "omoda.9-plug-in-hybrid-shs-awd.standard.phev",
+        ("JAECOO", "8 PHEV"): "jaecoo.8-plug-in-hybrid-shs-awd.standard.phev",
+    }
+    for reg in oj.get("register_rows", []):
+        brand = reg["brand"]
+        m_eu = reg["model_eu"]
+        oid = reg["observation_id"]
+        src_id = f"NEXUS-299:{oid}"
+        pt = reg.get("powertrain") or "PHEV"
+        dt = "AWD" if "4X4" in m_eu.upper() or "GL" in str((reg.get("tvv") or {}).get("variant")) else ("FWD" if "4X2" in m_eu.upper() else None)
+        specs = make_empty_specs()
+        specs["gross_vehicle_weight_kg"] = pos_float(reg.get("laden_min_kg"))
+        flags = ["SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"]
+        if reg.get("off_vehicle_charging_index") in ("TRUE", "FALSE"):
+            flags.append("RD_B001_C02_RESOLVED_BY_OVC_INDEX")
+
+        target_cid = existing_oj_targets.get((brand, m_eu))
+        if target_cid and target_cid in store:
+            entry = store[target_cid]
+            if src_id not in entry["provenance"]:
+                entry["provenance"].append(src_id)
+            if "NEXUS PUBLIC_ONLY" not in entry["source_kinds"]:
+                entry["source_kinds"].append("NEXUS PUBLIC_ONLY")
+            if dt and not entry.get("drivetrain"):
+                entry["drivetrain"] = dt
+            for fl in flags:
+                if fl not in entry["evidence_flags"]:
+                    entry["evidence_flags"].append(fl)
+            gvw = specs.get("gross_vehicle_weight_kg")
+            if gvw is not None:
+                a_gvw = {"field": "gross_vehicle_weight_kg", "value": float(gvw), "source_kind": "NEXUS PUBLIC_ONLY", "source_id": src_id}
+                if a_gvw not in entry["spec_assertions"]:
+                    entry["spec_assertions"].append(a_gvw)
+                if entry["specs"].get("gross_vehicle_weight_kg") is None:
+                    entry["specs"]["gross_vehicle_weight_kg"] = gvw
+                    entry["spec_provenance"]["gross_vehicle_weight_kg"] = src_id
+        else:
+            entry = add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="NEXUS PUBLIC_ONLY",
+                source_id=src_id,
+                make_raw=brand,
+                model_raw=m_eu.split()[0],
+                generation_raw=None,
+                variant_raw=m_eu,
+                trim_raw=None,
+                model_year=None,
+                powertrain_raw=pt,
+                drivetrain_raw=dt,
+                body_style_raw=None,
+                specs=specs,
+                market_obs=None,
+                evidence_flags=flags,
+                confidence="nexus_research",
+            )
+        if not entry:
+            continue
+        stats["omoda_jaecoo_299_configs_touched"] += 1
+        for raw_field, rk in (("swiss_tas_max_net_power_kw", "max_net_power_kw"), ("swiss_tas_running_order_mass_kg", "running_order_min_kg")):
+            rval = pos_float(reg.get(rk))
+            if rval is not None:
+                a = {"field": raw_field, "value": float(rval), "source_kind": "NEXUS #299 (Swiss ASTRA TAS Register Only)", "source_id": src_id}
+                if a not in entry["spec_assertions"]:
+                    entry["spec_assertions"].append(a)
+
+    # 3. EXEED CN B003 (#300, 140619f)
+    ex = dig.get("exeed_300") or {}
+    for c in ex.get("configs", []):
+        oid = c["observation_id"]
+        src_id = f"NEXUS-300:{oid}"
+        sp_raw = c.get("specs") or {}
+        specs = make_empty_specs()
+        pt = norm_powertrain(c.get("powertrain") or "ICE") or "ICE"
+        if isinstance(sp_raw.get("battery_capacity_kwh"), (int, float)):
+            specs["battery_unspecified_kwh"] = pos_float(sp_raw["battery_capacity_kwh"])
+        elif isinstance(sp_raw.get("battery_kwh"), (int, float)):
+            specs["battery_unspecified_kwh"] = pos_float(sp_raw["battery_kwh"])
+        elif "19.53kWh" in str(sp_raw.get("battery") or ""):
+            specs["battery_unspecified_kwh"] = 19.53
+        if isinstance(sp_raw.get("reev_awd"), dict) and sp_raw["reev_awd"].get("combined_power_kw"):
+            specs["system_power_kw"] = pos_float(sp_raw["reev_awd"]["combined_power_kw"])
+        elif isinstance(sp_raw.get("bev_awd"), dict) and sp_raw["bev_awd"].get("combined_power_kw"):
+            specs["system_power_kw"] = pos_float(sp_raw["bev_awd"]["combined_power_kw"])
+        elif sp_raw.get("combined_power_ps"):
+            specs["system_power_kw"] = round(float(sp_raw["combined_power_ps"]) * 0.735499, 1)
+
+        pr_obj = c.get("price_cny_wan") or {}
+        mo = None
+        if isinstance(pr_obj, dict) and pr_obj.get("from"):
+            mo = {
+                "market": "CN",
+                "price_value": round(float(pr_obj["from"]) * 10000.0, 2),
+                "currency": "CNY",
+                "price_basis": "cn_official_msrp_from",
+                "price_date": "2026-12-07",
+                "source_id": src_id,
+            }
+        exeed_model_map = {
+            "EX7": "EX7",
+            "ES": "ES",
+            "LANYUE": "Lanyue",
+            "YAOGUANG": "Yaoguang",
+            "LINGYUN": "Lingyun",
+            "ENJOYTIME5": "enjoyTime5",
+        }
+        m_ascii = "EXEED"
+        for mk_tok, mk_disp in exeed_model_map.items():
+            if f"_{mk_tok}" in oid.upper():
+                m_ascii = mk_disp
+                break
+        label = clean_str(c.get("export_name_hint")) or clean_str(c.get("cn_name")) or oid
+        if oid == "RED_DRAGON_CN_EXEED_YAOGUANG_NEW":
+            label = f"{c.get('cn_name')} (Night Edition)"
+        flags = ["EXEED_CN_B003_PRIMARY_SOURCE", "RD_B003_C01_CN_EXPORT_MAPPING"]
+        if any(k.startswith("cltc_") for k in sp_raw):
+            flags.append("CN_CLTC_CYCLE_NOT_WLTP")
+        entry = add_observation_to_store(
+            store,
+            manifest_aliases,
+            source_kind="NEXUS PUBLIC_ONLY",
+            source_id=src_id,
+            make_raw="EXEED",
+            model_raw=m_ascii,
+            generation_raw="CN Spec",
+            variant_raw=label,
+            trim_raw=clean_str(pr_obj.get("trim")) if isinstance(pr_obj, dict) else None,
+            model_year=2026,
+            powertrain_raw=pt,
+            drivetrain_raw="AWD" if ("reev_awd" in sp_raw or "bev_awd" in sp_raw) else None,
+            body_style_raw=None,
+            specs=specs,
+            market_obs=mo,
+            evidence_flags=flags,
+            confidence="nexus_research",
+        )
+        if not entry:
+            continue
+        stats["exeed_300_configs_ingested"] += 1
+        # Keep China CLTC range distinct from WLTP via scoped spec_assertions
+        for rk in ("cltc_electric_only_km", "cltc_range_km", "cltc_combined_km"):
+            rval = sp_raw.get(rk)
+            if isinstance(rval, (int, float)):
+                a = {"field": f"cn_{rk}", "value": float(rval), "source_kind": "NEXUS #300 (CN CLTC)", "source_id": src_id}
+                if a not in entry["spec_assertions"]:
+                    entry["spec_assertions"].append(a)
+
+    return extra_obs, stats
+
+
+def integrate_r_int_010(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    raw_counts: Counter[str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Integrate R-INT-010: XPENG B003 (c9a0615: B002 correction addendum + G9L variants)
+    and MG Europe B001 (a9d9208: MG4 Urban / MGS5 EV / MG HS PHEV / IM5 DE prices).
+
+    Self-contained helper: consumes only the verified PUBLIC_ONLY records of
+    ``rosetta_r_int_010_digest.json`` (built by scripts/audit_and_digest_r_int_010.py directly
+    from the pinned git objects). Missing values stay null (no null-to-zero coercion), the
+    R-INT-008 digest artifacts are never altered, and existing specs are only filled when
+    currently null - corroborating values are recorded as additional spec_assertions.
+    """
+    if not ROSETTA_R_INT_010_DIGEST_PATH.exists():
+        return [], {"enabled": False}
+
+    dig = json.loads(ROSETTA_R_INT_010_DIGEST_PATH.read_text(encoding="utf-8"))
+    stats: dict[str, Any] = {
+        "enabled": True,
+        "digest_scope": dig.get("scope"),
+        "b002_corrections_applied": 0,
+        "b002_correction_configs_touched": 0,
+        "xpeng_g9l_variants_ingested": 0,
+        "mg_b001_configs_enriched": 0,
+        "mg_b001_configs_added": 0,
+        "mg_b001_targets_missing": 0,
+    }
+    correction_src = "R-INT-010:c9a0615:b002-correction-addendum"
+    touched_all: set[str] = set()
+
+    def _get_entry(target: str) -> dict[str, Any] | None:
+        entries = _get_entries(target)
+        return entries[0] if len(entries) == 1 else None
+
+    def _get_entries(target: str) -> list[dict[str, Any]]:
+        if target in store:
+            return [store[target]]
+        return [e for cid, e in store.items() if cid.startswith(target)]
+
+    def _add_notice(entry: dict[str, Any], source_id: str, reason: str) -> None:
+        qn = {"source_id": source_id, "reason": reason}
+        if qn not in entry["quarantine_notices"]:
+            entry["quarantine_notices"].append(qn)
+
+    def _add_flag(entry: dict[str, Any], flag: str) -> None:
+        if flag not in entry["evidence_flags"]:
+            entry["evidence_flags"].append(flag)
+
+    def _add_assertion(entry: dict[str, Any], field: str, value: Any, source_kind: str, source_id: str) -> None:
+        if value is None:
+            return
+        a = {"field": field, "value": float(value), "source_kind": source_kind, "source_id": source_id}
+        if a not in entry["spec_assertions"]:
+            entry["spec_assertions"].append(a)
+
+    # 1. XPENG B002 corrections (B003 visual-render addendum, authoritative over B002 values)
+    for corr in (dig.get("xpeng_b002_corrections") or {}).get("corrections", []):
+        integ = corr.get("integration") or {}
+        applied = False
+        for target in integ.get("targets", []):
+            for entry in _get_entries(target):
+                if entry is None:
+                    continue
+                for spec_field, val in (integ.get("spec_updates") or {}).items():
+                    if val is None:
+                        continue
+                    old = entry["specs"].get(spec_field)
+                    if old is None or abs(float(old) - float(val)) > 1e-9:
+                        entry["specs"][spec_field] = val
+                        entry["spec_provenance"][spec_field] = correction_src
+                        entry.setdefault("_spec_ranks", {})[spec_field] = 99
+                for sup in integ.get("supersede_assertions") or []:
+                    sup_field = sup.get("field")
+                    sup_value = sup.get("value")
+                    sup_prefix = str(sup.get("source_prefix") or "NEXUS-301:")
+                    entry["spec_assertions"] = [
+                        a for a in entry["spec_assertions"]
+                        if not (
+                            a.get("field") == sup_field
+                            and a.get("value") is not None
+                            and sup_value is not None
+                            and abs(float(a["value"]) - float(sup_value)) <= 1e-9
+                            and str(a.get("source_id", "")).startswith(sup_prefix)
+                        )
+                    ]
+                for a_field, a_val in (integ.get("assertion_updates") or {}).items():
+                    _add_assertion(entry, a_field, a_val, "NEXUS B003 correction addendum", correction_src)
+                for fl in integ.get("flags") or []:
+                    _add_flag(entry, fl)
+                _add_flag(entry, "XPENG_B003_B002_CORRECTION_APPLIED")
+                if integ.get("notice"):
+                    _add_notice(entry, correction_src, integ["notice"])
+                if corr.get("evidence"):
+                    _add_notice(entry, correction_src + ":evidence", corr["evidence"])
+                touched_all.add(entry["config_id"])
+                applied = True
+        if applied:
+            stats["b002_corrections_applied"] += 1
+            raw_counts["r_int_010_b002_corrections"] += 1
+    stats["b002_correction_configs_touched"] = len(touched_all)
+
+    # 2. XPENG G9L variants (B003 newsroom, provisional WLTP consumption flagged)
+    for rec in dig.get("xpeng_g9l_variants", []):
+        integ = rec.get("integration") or {}
+        src_id = f"R-INT-010:c9a0615:xpeng-europe-b003:{rec.get('source_id')}"
+        specs = make_empty_specs()
+        for k, v in (integ.get("specs") or {}).items():
+            if v is not None and k in specs:
+                specs[k] = v
+        market_obs = None
+        for m in integ.get("market_observations") or []:
+            market_obs = {**m, "source_id": src_id}
+        entry = add_observation_to_store(
+            store,
+            manifest_aliases,
+            source_kind="RESEARCH PACKET PUBLIC_ONLY",
+            source_id=src_id,
+            make_raw=rec.get("make") or "XPeng",
+            model_raw=rec.get("model") or "G9L",
+            generation_raw=rec.get("generation"),
+            variant_raw=integ.get("variant_raw"),
+            trim_raw=None,
+            model_year=integ.get("model_year"),
+            powertrain_raw=integ.get("powertrain"),
+            drivetrain_raw=integ.get("drivetrain"),
+            body_style_raw=None,
+            specs=specs,
+            market_obs=market_obs,
+            evidence_flags=list(integ.get("flags") or []),
+            confidence="nexus_research",
+        )
+        if not entry:
+            continue
+        at_mo = integ.get("at_market_observation")
+        if integ.get("attach_at_from_price") and at_mo:
+            add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="RESEARCH PACKET PUBLIC_ONLY",
+                source_id=src_id,
+                make_raw=rec.get("make") or "XPeng",
+                model_raw=rec.get("model") or "G9L",
+                generation_raw=rec.get("generation"),
+                variant_raw=integ.get("variant_raw"),
+                trim_raw=None,
+                model_year=integ.get("model_year"),
+                powertrain_raw=integ.get("powertrain"),
+                drivetrain_raw=integ.get("drivetrain"),
+                body_style_raw=None,
+                specs=make_empty_specs(),
+                market_obs={**at_mo, "source_id": src_id},
+                confidence="nexus_research",
+            )
+        for a_field, a_val in (integ.get("assertions") or {}).items():
+            _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+        for reason in integ.get("notices") or []:
+            _add_notice(entry, src_id, reason)
+        raw_counts["r_int_010_g9l_variants"] += 1
+        stats["xpeng_g9l_variants_ingested"] += 1
+
+    # 3. MG Europe B001 (MG4 Urban tech tables, MGS5 EV partial, HS PHEV, IM5 DE prices)
+    for rec in dig.get("mg_b001_observations", []):
+        oid = rec.get("observation_id")
+        src_id = f"R-INT-010:a9d9208:mg-europe-b001:{oid}"
+        for tint in rec.get("target_integrations") or []:
+            entry = store.get(tint.get("config_id"))
+            if entry is None:
+                stats["mg_b001_targets_missing"] += 1
+                continue
+            if src_id not in entry["provenance"]:
+                entry["provenance"].append(src_id)
+            if "RESEARCH PACKET PUBLIC_ONLY" not in entry["source_kinds"]:
+                entry["source_kinds"].append("RESEARCH PACKET PUBLIC_ONLY")
+            for k, v in (tint.get("specs_fill") or {}).items():
+                if v is None or k not in entry["specs"]:
+                    continue
+                if entry["specs"].get(k) is None:
+                    entry["specs"][k] = v
+                    entry["spec_provenance"][k] = src_id
+                    entry.setdefault("_spec_ranks", {})[k] = 99
+                _add_assertion(entry, k, v, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+            for a_field, a_val in (tint.get("assertions") or {}).items():
+                _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+            for fl in tint.get("flags") or []:
+                _add_flag(entry, fl)
+            for reason in tint.get("notices") or []:
+                _add_notice(entry, src_id, reason)
+            stats["mg_b001_configs_enriched"] += 1
+            raw_counts["r_int_010_mg_b001_records"] += 1
+        for nc in rec.get("add_as_new_configs") or []:
+            specs = make_empty_specs()
+            for k, v in (nc.get("specs") or {}).items():
+                if v is not None and k in specs:
+                    specs[k] = v
+            mo = None
+            if nc.get("market_observation"):
+                mo = {**nc["market_observation"], "source_id": src_id}
+            entry = add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="RESEARCH PACKET PUBLIC_ONLY",
+                source_id=src_id,
+                make_raw="MG",
+                model_raw=nc.get("model_raw") or "IM5",
+                generation_raw=nc.get("generation_raw"),
+                variant_raw=nc.get("variant_raw"),
+                trim_raw=None,
+                model_year=nc.get("model_year"),
+                powertrain_raw=nc.get("powertrain"),
+                drivetrain_raw=nc.get("drivetrain"),
+                body_style_raw=None,
+                specs=specs,
+                market_obs=mo,
+                evidence_flags=list(nc.get("flags") or []),
+                confidence="nexus_research",
+            )
+            if not entry:
+                continue
+            for a_field, a_val in (nc.get("assertions") or {}).items():
+                _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+            for reason in nc.get("notices") or []:
+                _add_notice(entry, src_id, reason)
+            stats["mg_b001_configs_added"] += 1
+            raw_counts["r_int_010_mg_b001_records"] += 1
+
+    return [], stats
+
+
+def link_rosetta_identifiers(
+    configs_list: list[dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    *,
+    public_only_export: bool = False,
+    local_code_obs: list[dict[str, Any]] | None = None,
+    extra_code_obs: list[dict[str, Any]] | None = None,
+    include_bulk_corpora: bool = True,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """Attach eligible ROSETTA identifier observations (incl. frozen #314/#315/#316 bulk) without mutating vehicle specs/counts."""
+    for cfg in configs_list:
+        cfg["identifiers"] = []
+
+    raw_observations: list[dict[str, Any]] = []
+    if ROSETTA_OBS_PATH.exists():
+        raw_observations.extend(copy.deepcopy(json.loads(ROSETTA_OBS_PATH.read_text(encoding="utf-8")).get("identifier_observations", [])))
+
+    if local_code_obs and not public_only_export:
+        raw_observations.extend(copy.deepcopy(local_code_obs))
+
+    if extra_code_obs:
+        raw_observations.extend(copy.deepcopy(extra_code_obs))
+
+    bulk_meta: dict[str, Any] = {}
+    if include_bulk_corpora and not public_only_export:
+        bulk_rows, bulk_meta = irbc.load_all_bulk_corpora()
+        raw_observations.extend(bulk_rows)
+
+    # Mission 3 + R-INT-008 lossless accounting: 274 PR #314 EU standalone inputs vs distinct sub-TVVs
+    eu_314_rows = [o for o in raw_observations if o.get("country") == "EU" and o.get("source_issue") == 314]
+    eu_v1_keys = {
+        (o.get("system"), o.get("raw_code"), (norm_make(o.get("make")) or "").lower(), (clean_str(o.get("model")) or "").lower(), (clean_str(o.get("variant")) or "").lower())
+        for o in raw_observations if o.get("country") == "EU" and o.get("source_issue") is None
+    }
+    seen_314_eu5: set[tuple[Any, ...]] = set()
+    seen_314_tvv: set[tuple[Any, ...]] = set()
+    intra_314_exact_tvv_dups = 0
+    intra_314_distinct_sub_tvv = 0
+    overlap_with_v1 = 0
+    net_new_314_eu = 0
+    for r in eu_314_rows:
+        k5 = (r.get("system"), clean_str(r.get("raw_code")), (norm_make(r.get("make")) or "").lower(), (clean_str(r.get("model")) or "").lower(), (clean_str(r.get("variant")) or "").lower())
+        cc = r.get("code_parts") or {}
+        ktvv = (
+            *k5,
+            str(clean_str(cc.get("type")) or "").lower(),
+            str(clean_str(cc.get("variant")) or "").lower(),
+            str(clean_str(cc.get("version")) or "").lower(),
+            str(clean_str(cc.get("eu_approval_extension") or cc.get("extension")) or "").lower(),
+        )
+        if ktvv in seen_314_tvv:
+            intra_314_exact_tvv_dups += 1
+            continue
+        seen_314_tvv.add(ktvv)
+        if k5 in seen_314_eu5:
+            intra_314_distinct_sub_tvv += 1
+            continue
+        seen_314_eu5.add(k5)
+        if k5 in eu_v1_keys:
+            overlap_with_v1 += 1
+        else:
+            net_new_314_eu += 1
+    eu_274_reconciliation = {
+        "pr_314_standalone_eu_input_rows": len(eu_314_rows),
+        "intra_314_identical_tvv_registration_duplicates": intra_314_exact_tvv_dups,
+        "distinct_sub_tvv_restored": intra_314_distinct_sub_tvv,
+        "unique_pr_314_sub_tvv_rows": len(seen_314_tvv),
+        "exact_overlap_with_identity_map_v1": overlap_with_v1,
+        "net_new_314_unique_5tuple_observations": net_new_314_eu,
+        "accounting_check_sum": intra_314_exact_tvv_dups + intra_314_distinct_sub_tvv + overlap_with_v1 + net_new_314_eu,
+        "identity_map_v1_eu_rows": len(eu_v1_keys),
+        "nexus_294_296_eu_rows": sum(1 for o in raw_observations if o.get("country") == "EU" and o.get("source_issue") in (294, 295, 296)),
+        "nexus_298_eu_rows": sum(1 for o in raw_observations if o.get("country") == "EU" and o.get("source_issue") == 298),
+        "nexus_299_eu_rows": sum(1 for o in raw_observations if o.get("country") == "EU" and o.get("source_issue") == 299),
+        "previous_r_int_006_staged_eu_total": len(eu_v1_keys) + net_new_314_eu + sum(1 for o in raw_observations if o.get("country") == "EU" and o.get("source_issue") in (294, 295, 296)),
+        "previous_r_int_007_5tuple_collapsed_total": 165,
+    }
+
+    if not raw_observations:
+        return [], [], {
+            "total_observations": 0,
+            "sqlite_staged_observations": 0,
+            "exported_observations": 0,
+            "eligible_for_linking": 0,
+            "linked_observations": 0,
+            "unmatched_observations": 0,
+            "non_m1_excluded_count": 0,
+            "total_links": 0,
+            "exported_links": 0,
+            "restricted_observations_count": 0,
+            "public_export_withheld_rows": 0,
+            "dedup_duplicates_merged": 0,
+            "by_country": {},
+            "by_system": {},
+            "by_status": {},
+            "links_by_system": {},
+            "links_by_match_status": {},
+            "coverage_by_country": {},
+            "coverage_by_manufacturer": {},
+            "coverage_by_make_and_country": [],
+            "bulk_corpora_meta": {},
+        }
+
+    dedup_map: dict[tuple[Any, ...], dict[str, Any]] = {}
+    dedup_merged = 0
+    for obs in raw_observations:
+        cp = obs.get("code_parts") or {}
+        if obs.get("system") == "EU_TYPE_APPROVAL_TVV":
+            # Lossless EU deduplication: include TVV type/variant/version/extension so distinct sub-TVVs stay separate
+            dkey: tuple[Any, ...] = (
+                str(obs.get("system") or ""),
+                str(clean_str(obs.get("raw_code")) or obs.get("observation_id")),
+                str(norm_make(obs.get("make")) or "").lower(),
+                str(clean_str(obs.get("model")) or "").lower(),
+                str(clean_str(obs.get("variant")) or "").lower(),
+                str(clean_str(cp.get("type")) or "").lower(),
+                str(clean_str(cp.get("variant")) or "").lower(),
+                str(clean_str(cp.get("version")) or "").lower(),
+                str(clean_str(cp.get("eu_approval_extension") or cp.get("extension")) or "").lower(),
+            )
+        else:
+            dkey = (
+                str(obs.get("system") or ""),
+                str(clean_str(obs.get("raw_code")) or obs.get("observation_id")),
+                str(norm_make(obs.get("make")) or "").lower(),
+                str(clean_str(obs.get("model")) or "").lower(),
+                str(clean_str(obs.get("variant")) or "").lower(),
+            )
+        if dkey in dedup_map:
+            dedup_merged += 1
+            existing = dedup_map[dkey]
+            if not is_public_export_allowed(existing.get("rights_status"), existing.get("source_scope")) and is_public_export_allowed(obs.get("rights_status"), obs.get("source_scope")):
+                existing["rights_status"] = obs.get("rights_status")
+            if not existing.get("generation") and obs.get("generation"):
+                existing["generation"] = obs["generation"]
+            if not existing.get("model_year") and obs.get("model_year"):
+                existing["model_year"] = obs["model_year"]
+            continue
+        dedup_map[dkey] = obs
+
+    observations = list(dedup_map.values())
+
+    configs_by_family_key: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    cfg_precomp: dict[str, tuple[set[str], str, list[float]]] = {}
+    for cfg in configs_list:
+        configs_by_family_key[(cfg["make_slug"], cfg["model_slug"])].append(cfg)
+        cfg_text = " ".join(str(x) for x in (cfg.get("model"), cfg.get("generation"), cfg.get("variant"), cfg.get("trim"), cfg.get("drivetrain"), cfg.get("powertrain")) if x)
+        sp = cfg.get("specs") or {}
+        powers = [float(sp[k]) for k in ("electric_peak_power_kw", "electric_continuous_power_kw", "system_power_kw", "combustion_power_kw") if sp.get(k) is not None]
+        cfg_precomp[cfg["config_id"]] = (_rosetta_tokens(cfg_text), (cfg.get("drivetrain") or "").lower(), powers)
+
+    obs_by_country: Counter[str] = Counter()
+    obs_by_system: Counter[str] = Counter()
+    obs_by_status: Counter[str] = Counter()
+    links_by_system: Counter[str] = Counter()
+    links_by_match_status: Counter[str] = Counter()
+    country_stats: dict[str, dict[str, Any]] = {}
+    make_stats: dict[str, dict[str, Any]] = {}
+    make_country_stats: dict[tuple[str, str], dict[str, Any]] = {}
+
+    eligible_count = 0
+    linked_obs_count = 0
+    non_m1_excluded_count = 0
+    ambiguous_obs_count = 0
+    family_candidate_obs_count = 0
+    exact_obs_count = 0
+    total_links = 0
+    restricted_count = 0
+    max_candidates_per_observation = 0
+
+    for obs in observations:
+        ctry = obs["country"]
+        obs_by_country[ctry] += 1
+        obs_by_system[obs["system"]] += 1
+        obs_by_status[obs["status"]] += 1
+        public_allowed = is_public_export_allowed(obs.get("rights_status"), obs.get("source_scope"))
+        obs["public_export_allowed"] = public_allowed
+        if not public_allowed:
+            restricted_count += 1
+        obs["candidate_config_ids"] = []
+
+        mk_label = norm_make(obs.get("make")) or "UNSPECIFIED"
+        c_ent = country_stats.setdefault(ctry, {"observations": 0, "linked_observations": 0, "total_links": 0, "restricted_observations": 0, "matched_config_ids": set()})
+        c_ent["observations"] += 1
+        if not public_allowed:
+            c_ent["restricted_observations"] += 1
+
+        if obs.get("non_m1_excluded") or obs.get("identity_match_status") == "NON_M1_EXCLUDED":
+            obs["identity_match_status"] = "NON_M1_EXCLUDED"
+            non_m1_excluded_count += 1
+            continue
+
+        if not _is_eligible_rosetta_link(obs):
+            obs["identity_match_status"] = "UNMATCHED"
+            continue
+
+        eligible_count += 1
+        fam_key = _normalize_rosetta_family(
+            norm_make(obs.get("make")),
+            clean_str(obs.get("model")),
+            manifest_aliases,
+            configs_by_family_key,
+        )
+        pool = configs_by_family_key.get(fam_key, []) if fam_key else []
+        if not pool:
+            obs["identity_match_status"] = "UNMATCHED"
+            continue
+
+        obs_text = " ".join(str(x) for x in (obs.get("model"), obs.get("generation"), obs.get("variant"), obs.get("drivetrain"), obs.get("powertrain"), obs.get("evidence_note")) if x)
+        obs_tokens = _rosetta_tokens(obs_text)
+        low_txt = obs_text.lower()
+        obs_is_awd = any(k in low_txt for k in ("allrad", "awd", "4motion", "4x4", "4m", "xdrive", "quattro"))
+        obs_is_rwd = "rwd" in low_txt or "heckantrieb" in low_txt
+        obs_kw_m = re.search(r"\b(\d{2,3})\s*kW\b", obs_text, re.I)
+        obs_kw = float(obs_kw_m.group(1)) if obs_kw_m else None
+
+        obs_pt = (clean_str(obs.get("powertrain")) or "").lower()
+        scored: list[tuple[float, dict[str, Any]]] = []
+        for cfg in pool:
+            cfg_tokens, cfg_dt, powers = cfg_precomp[cfg["config_id"]]
+            cfg_pt = (cfg.get("powertrain") or "").lower()
+            score = float(len(obs_tokens & cfg_tokens))
+            if obs_pt == "bev" and cfg_pt in {"erev", "phev", "hev", "ice", "ice petrol", "ice diesel"}:
+                score -= 6.0
+            elif obs_pt == "phev" and cfg_pt in {"bev", "hev"}:
+                score -= 5.0
+            elif obs_pt == "hev" and cfg_pt in {"bev", "phev"}:
+                score -= 5.0
+            if obs_is_awd:
+                if "awd" in cfg_dt:
+                    score += 3.0
+                elif cfg_dt in {"rwd", "fwd"}:
+                    score -= 3.0
+            if obs_is_rwd:
+                if "rwd" in cfg_dt:
+                    score += 2.5
+                elif "awd" in cfg_dt:
+                    score -= 2.5
+            if obs_kw is not None and powers:
+                if min(abs(p - obs_kw) for p in powers) <= 5.0:
+                    score += 4.0
+            scored.append((score, cfg))
+
+        max_score = max(s for s, _ in scored)
+        matched_cfgs = [c for s, c in scored if s >= max_score - 0.5]
+        matched_cfgs.sort(key=lambda c: c["config_id"])
+        if len(matched_cfgs) > max_candidates_per_observation:
+            max_candidates_per_observation = len(matched_cfgs)
+
+        accepted_cfg_id = clean_str(obs.get("accepted_config_id"))
+        if obs.get("identity_match_status") == "AMBIGUOUS" or len(matched_cfgs) > 1:
+            link_match_status = "AMBIGUOUS"
+            ambiguous_obs_count += 1
+        elif (
+            len(matched_cfgs) == 1
+            and obs.get("peer_verification_status") == "PEER_MATCH"
+            and obs.get("independent_identity_acceptance") is True
+            and accepted_cfg_id == matched_cfgs[0]["config_id"]
+        ):
+            link_match_status = "EXACT_CONFIGURATION"
+            exact_obs_count += 1
+        else:
+            link_match_status = "FAMILY_CANDIDATE"
+            family_candidate_obs_count += 1
+
+        obs["identity_match_status"] = link_match_status
+        obs["candidate_config_ids"] = [c["config_id"] for c in matched_cfgs]
+        linked_obs_count += 1
+
+        c_ent["linked_observations"] += 1
+        c_ent["total_links"] += len(matched_cfgs)
+        c_ent["matched_config_ids"].update(obs["candidate_config_ids"])
+
+        m_ent = make_stats.setdefault(mk_label, {"observations": 0, "linked_observations": 0, "total_links": 0, "restricted_observations": 0, "matched_config_ids": set()})
+        mc_ent = make_country_stats.setdefault((mk_label, ctry), {"make": mk_label, "country": ctry, "observations": 0, "linked_observations": 0, "total_links": 0, "restricted_observations": 0, "matched_config_ids": set()})
+        for ent in (m_ent, mc_ent):
+            ent["observations"] += 1
+            ent["linked_observations"] += 1
+            ent["total_links"] += len(matched_cfgs)
+            ent["matched_config_ids"].update(obs["candidate_config_ids"])
+            if not public_allowed:
+                ent["restricted_observations"] += 1
+
+        src_ref = obs.get("source_ref") or {}
+        if not public_only_export or public_allowed:
+            for cfg in matched_cfgs:
+                cfg["identifiers"].append({
+                    "observation_id": obs["observation_id"],
+                    "country": obs["country"],
+                    "system": obs["system"],
+                    "raw_code": obs["raw_code"],
+                    "code_parts": obs.get("code_parts") or {},
+                    "match_status": link_match_status,
+                    "rights_status": obs["rights_status"],
+                    "public_export_allowed": public_allowed,
+                    "source_id": src_ref.get("source_id"),
+                    "source_url": src_ref.get("url"),
+                })
+        for _ in matched_cfgs:
+            links_by_system[obs["system"]] += 1
+            links_by_match_status[link_match_status] += 1
+            total_links += 1
+
+    for cfg in configs_list:
+        cfg["identifiers"].sort(key=lambda i: (i["system"], i["raw_code"], i["observation_id"]))
+
+    sqlite_observations = (
+        [o for o in observations if o["public_export_allowed"]]
+        if public_only_export
+        else observations
+    )
+    json_observations = [
+        o for o in sqlite_observations
+        if o.get("source_issue") not in (314, 315, 316) or bool(o.get("candidate_config_ids")) or o.get("non_m1_excluded")
+    ]
+    exported_links = sum(len(c["identifiers"]) for c in configs_list)
+
+    def _finalize_cov(d: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "observations": d["observations"],
+            "linked_observations": d["linked_observations"],
+            "unique_configurations_linked": len(d["matched_config_ids"]),
+            "total_links": d["total_links"],
+            "restricted_observations": d["restricted_observations"],
+        }
+
+    coverage_by_country = {k: _finalize_cov(country_stats[k]) for k in sorted(country_stats)}
+    coverage_by_make = {
+        k: _finalize_cov(make_stats[k])
+        for k in sorted(make_stats, key=lambda x: (-make_stats[x]["total_links"], x))[:30]
+    }
+    coverage_by_make_and_country = [
+        {"make": v["make"], "country": v["country"], **_finalize_cov(v)}
+        for _, v in sorted(make_country_stats.items(), key=lambda kv: (-kv[1]["total_links"], kv[0][0], kv[0][1]))[:40]
+    ]
+
+    summary = {
+        "total_observations": len(observations),
+        "sqlite_staged_observations": len(sqlite_observations),
+        "exported_observations": len(json_observations),
+        "dedup_duplicates_merged": dedup_merged,
+        "eligible_for_linking": eligible_count,
+        "linked_observations": linked_obs_count,
+        "matched_exact_observations": exact_obs_count,
+        "matched_family_candidate_observations": family_candidate_obs_count,
+        "matched_ambiguous_observations": ambiguous_obs_count,
+        "unmatched_observations": len(observations) - linked_obs_count - non_m1_excluded_count,
+        "non_m1_excluded_count": non_m1_excluded_count,
+        "total_links": total_links,
+        "exported_links": exported_links,
+        "max_candidates_per_observation": max_candidates_per_observation,
+        "restricted_observations_count": restricted_count,
+        "public_export_withheld_rows": len(observations) - len(sqlite_observations),
+        "by_country": dict(sorted(obs_by_country.items())),
+        "by_system": dict(sorted(obs_by_system.items())),
+        "by_status": dict(sorted(obs_by_status.items())),
+        "links_by_system": dict(sorted(links_by_system.items())),
+        "links_by_match_status": dict(sorted(links_by_match_status.items())),
+        "coverage_by_country": coverage_by_country,
+        "coverage_by_manufacturer": coverage_by_make,
+        "coverage_by_make_and_country": coverage_by_make_and_country,
+        "bulk_corpora_meta": bulk_meta,
+        "eu_274_reconciliation": eu_274_reconciliation,
+    }
+    return sqlite_observations, json_observations, summary
+
+
+def write_sqlite_db(
+    db_path: Path,
+    inventory: dict[str, Any],
+    *,
+    staged_observations: list[dict[str, Any]] | None = None,
+) -> dict[str, int]:
+    """Write normalized relational SQLite database (carautopsy.db) atomically."""
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = db_path.with_suffix(".db.tmp")
+    if tmp_path.exists():
+        tmp_path.unlink()
+
+    conn = sqlite3.connect(str(tmp_path))
+    try:
+        conn.execute("PRAGMA foreign_keys = ON;")
+        conn.executescript(
+            """
+            CREATE TABLE manufacturers (
+                make_slug TEXT PRIMARY KEY,
+                display_name TEXT NOT NULL
+            );
+            CREATE TABLE models (
+                model_id TEXT PRIMARY KEY,
+                make_slug TEXT NOT NULL REFERENCES manufacturers(make_slug),
+                model_slug TEXT NOT NULL,
+                display_name TEXT NOT NULL
+            );
+            CREATE TABLE configurations (
+                config_id TEXT PRIMARY KEY,
+                model_id TEXT NOT NULL REFERENCES models(model_id),
+                make TEXT NOT NULL,
+                model TEXT NOT NULL,
+                generation TEXT,
+                variant TEXT NOT NULL,
+                trim TEXT,
+                model_year INTEGER,
+                powertrain TEXT,
+                drivetrain TEXT,
+                body_style TEXT,
+                electric_continuous_power_kw REAL,
+                electric_peak_power_kw REAL,
+                system_power_kw REAL,
+                combustion_power_kw REAL,
+                battery_usable_kwh REAL,
+                battery_gross_kwh REAL,
+                battery_unspecified_kwh REAL,
+                wltp_consumption_kwh_100km REAL,
+                measured_consumption_kwh_100km REAL,
+                wltp_consumption_l_100km REAL,
+                wltp_range_km REAL,
+                measured_range_km REAL,
+                at_own_weight_kg REAL,
+                curb_weight_kg REAL,
+                gross_vehicle_weight_kg REAL,
+                completeness_score INTEGER NOT NULL,
+                source_count INTEGER NOT NULL,
+                conflict_count INTEGER NOT NULL,
+                quarantine_count INTEGER NOT NULL,
+                confidence TEXT NOT NULL,
+                identity_status TEXT NOT NULL
+            );
+            CREATE TABLE spec_assertions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                config_id TEXT NOT NULL REFERENCES configurations(config_id),
+                field_name TEXT NOT NULL,
+                value_num REAL NOT NULL,
+                source_kind TEXT NOT NULL,
+                source_id TEXT NOT NULL
+            );
+            CREATE TABLE market_observations (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                config_id TEXT NOT NULL REFERENCES configurations(config_id),
+                market TEXT NOT NULL,
+                price_value REAL NOT NULL,
+                currency TEXT NOT NULL,
+                price_basis TEXT,
+                price_date TEXT,
+                vat_status TEXT,
+                source_ids_json TEXT NOT NULL
+            );
+            CREATE TABLE conflicts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                config_id TEXT NOT NULL REFERENCES configurations(config_id),
+                field_name TEXT NOT NULL,
+                kept_value REAL,
+                kept_source TEXT,
+                conflicting_value REAL,
+                conflicting_source TEXT
+            );
+            CREATE TABLE quarantine_notices (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                config_id TEXT NOT NULL REFERENCES configurations(config_id),
+                source_id TEXT NOT NULL,
+                reason TEXT NOT NULL
+            );
+            CREATE TABLE family_gaps (
+                canonical_family TEXT PRIMARY KEY,
+                make TEXT NOT NULL,
+                target_rank INTEGER,
+                ledger_status TEXT,
+                source_count INTEGER NOT NULL,
+                missing_mandatory_fields_json TEXT NOT NULL
+            );
+            CREATE TABLE identifier_observations (
+                observation_id TEXT PRIMARY KEY,
+                source_issue INTEGER,
+                country TEXT NOT NULL,
+                system TEXT NOT NULL,
+                raw_code TEXT,
+                code_parts_json TEXT NOT NULL,
+                status TEXT NOT NULL,
+                make TEXT,
+                model TEXT,
+                generation TEXT,
+                variant TEXT,
+                model_year INTEGER,
+                drivetrain TEXT,
+                powertrain TEXT,
+                source_id TEXT,
+                source_url TEXT,
+                document_date TEXT,
+                source_pointer TEXT,
+                source_scope TEXT NOT NULL,
+                rights_status TEXT,
+                public_export_allowed INTEGER NOT NULL,
+                identity_match_status TEXT NOT NULL,
+                evidence_note TEXT
+            );
+            CREATE TABLE configuration_identifier_links (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                config_id TEXT NOT NULL REFERENCES configurations(config_id),
+                observation_id TEXT NOT NULL REFERENCES identifier_observations(observation_id),
+                system TEXT NOT NULL,
+                raw_code TEXT NOT NULL,
+                match_status TEXT NOT NULL,
+                rights_status TEXT,
+                public_export_allowed INTEGER NOT NULL,
+                UNIQUE(config_id, observation_id)
+            );
+            CREATE TABLE ingestion_runs (
+                run_id TEXT PRIMARY KEY,
+                generated_at TEXT NOT NULL,
+                summary_json TEXT NOT NULL
+            );
+            CREATE INDEX idx_cfg_make ON configurations(make);
+            CREATE INDEX idx_cfg_model ON configurations(model_id);
+            CREATE INDEX idx_cfg_score ON configurations(completeness_score DESC);
+            CREATE INDEX idx_mo_config ON market_observations(config_id);
+            CREATE INDEX idx_sa_config ON spec_assertions(config_id);
+            CREATE INDEX idx_id_obs_system ON identifier_observations(system);
+            CREATE INDEX idx_id_obs_code ON identifier_observations(raw_code);
+            CREATE INDEX idx_id_links_config ON configuration_identifier_links(config_id);
+            CREATE INDEX idx_id_links_obs ON configuration_identifier_links(observation_id);
+            """
+        )
+
+        seen_makes: set[str] = set()
+        seen_models: set[str] = set()
+        counts = Counter()
+
+        for cfg in inventory["configurations"]:
+            mk_slug = cfg["make_slug"]
+            mod_id = f"{mk_slug}.{cfg['model_slug']}"
+            if mk_slug not in seen_makes:
+                conn.execute("INSERT INTO manufacturers (make_slug, display_name) VALUES (?, ?)", (mk_slug, cfg["make"]))
+                seen_makes.add(mk_slug)
+                counts["manufacturers"] += 1
+            if mod_id not in seen_models:
+                conn.execute(
+                    "INSERT INTO models (model_id, make_slug, model_slug, display_name) VALUES (?, ?, ?, ?)",
+                    (mod_id, mk_slug, cfg["model_slug"], cfg["model"]),
+                )
+                seen_models.add(mod_id)
+                counts["models"] += 1
+
+            s = cfg["specs"]
+            conn.execute(
+                """
+                INSERT INTO configurations (
+                    config_id, model_id, make, model, generation, variant, trim, model_year,
+                    powertrain, drivetrain, body_style,
+                    electric_continuous_power_kw, electric_peak_power_kw, system_power_kw, combustion_power_kw,
+                    battery_usable_kwh, battery_gross_kwh, battery_unspecified_kwh,
+                    wltp_consumption_kwh_100km, measured_consumption_kwh_100km, wltp_consumption_l_100km,
+                    wltp_range_km, measured_range_km, at_own_weight_kg, curb_weight_kg, gross_vehicle_weight_kg,
+                    completeness_score, source_count, conflict_count, quarantine_count, confidence, identity_status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    cfg["config_id"], mod_id, cfg["make"], cfg["model"], cfg.get("generation"),
+                    cfg["variant"], cfg.get("trim"), cfg.get("model_year"),
+                    cfg.get("powertrain"), cfg.get("drivetrain"), cfg.get("body_style"),
+                    s["electric_continuous_power_kw"], s["electric_peak_power_kw"], s["system_power_kw"], s["combustion_power_kw"],
+                    s["battery_usable_kwh"], s["battery_gross_kwh"], s["battery_unspecified_kwh"],
+                    s["wltp_consumption_kwh_100km"], s["measured_consumption_kwh_100km"], s["wltp_consumption_l_100km"],
+                    s["wltp_range_km"], s["measured_range_km"], s["at_own_weight_kg"], s["curb_weight_kg"], s["gross_vehicle_weight_kg"],
+                    cfg["completeness_score"], len(cfg["provenance"]), len(cfg["conflicts"]), len(cfg["quarantine_notices"]),
+                    cfg["confidence"], cfg.get("identity_status", "UNRESOLVED_OBSERVATION"),
+                ),
+            )
+            counts["configurations"] += 1
+
+            for sa in cfg.get("spec_assertions", []):
+                conn.execute(
+                    "INSERT INTO spec_assertions (config_id, field_name, value_num, source_kind, source_id) VALUES (?, ?, ?, ?, ?)",
+                    (cfg["config_id"], sa["field"], sa["value"], sa["source_kind"], sa["source_id"]),
+                )
+                counts["spec_assertions"] += 1
+
+            for mo in cfg.get("market_observations", []):
+                conn.execute(
+                    "INSERT INTO market_observations (config_id, market, price_value, currency, price_basis, price_date, vat_status, source_ids_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (
+                        cfg["config_id"], mo.get("market") or "EU", mo["price_value"], mo.get("currency") or "EUR",
+                        mo.get("price_basis"), mo.get("price_date"), mo.get("vat_status"),
+                        json.dumps(mo.get("source_ids") or ([mo["source_id"]] if mo.get("source_id") else []), ensure_ascii=False),
+                    ),
+                )
+                counts["market_observations"] += 1
+
+            for cf in cfg.get("conflicts", []):
+                conn.execute(
+                    "INSERT INTO conflicts (config_id, field_name, kept_value, kept_source, conflicting_value, conflicting_source) VALUES (?, ?, ?, ?, ?, ?)",
+                    (cfg["config_id"], cf["field"], cf.get("kept_value"), cf.get("kept_source"), cf.get("conflicting_value"), cf.get("conflicting_source")),
+                )
+                counts["conflicts"] += 1
+
+            for qn in cfg.get("quarantine_notices", []):
+                conn.execute(
+                    "INSERT INTO quarantine_notices (config_id, source_id, reason) VALUES (?, ?, ?)",
+                    (cfg["config_id"], qn["source_id"], qn["reason"]),
+                )
+                counts["quarantine_notices"] += 1
+
+        for fg in inventory["family_gaps"]:
+            conn.execute(
+                "INSERT INTO family_gaps (canonical_family, make, target_rank, ledger_status, source_count, missing_mandatory_fields_json) VALUES (?, ?, ?, ?, ?, ?)",
+                (
+                    fg["canonical_family"], fg["make"], fg.get("target_rank"), fg.get("ledger_status"),
+                    fg.get("source_count") or 0, json.dumps(fg.get("missing_mandatory_fields") or [], ensure_ascii=False),
+                ),
+            )
+            counts["family_gaps"] += 1
+
+        obs_rows_to_insert = []
+        for id_obs in (staged_observations if staged_observations is not None else inventory.get("identifier_observations", [])):
+            src_ref = id_obs.get("source_ref") or {}
+            obs_rows_to_insert.append((
+                id_obs["observation_id"], id_obs.get("source_issue"), id_obs["country"], id_obs["system"],
+                id_obs.get("raw_code"), json.dumps(id_obs.get("code_parts") or {}, ensure_ascii=False),
+                id_obs["status"], id_obs.get("make"), id_obs.get("model"), id_obs.get("generation"),
+                id_obs.get("variant"), id_obs.get("model_year"), id_obs.get("drivetrain"), id_obs.get("powertrain"),
+                src_ref.get("source_id"), src_ref.get("url"), src_ref.get("document_date"), src_ref.get("pointer"),
+                id_obs["source_scope"], id_obs.get("rights_status"),
+                1 if id_obs.get("public_export_allowed", False) else 0,
+                id_obs["identity_match_status"],
+                id_obs.get("evidence_note"),
+            ))
+        conn.executemany(
+            """
+            INSERT INTO identifier_observations (
+                observation_id, source_issue, country, system, raw_code, code_parts_json,
+                status, make, model, generation, variant, model_year, drivetrain, powertrain,
+                source_id, source_url, document_date, source_pointer, source_scope,
+                rights_status, public_export_allowed, identity_match_status, evidence_note
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            obs_rows_to_insert,
+        )
+        counts["identifier_observations"] = len(obs_rows_to_insert)
+
+        link_rows_to_insert = []
+        for cfg in inventory["configurations"]:
+            for ident in cfg.get("identifiers", []):
+                link_rows_to_insert.append((
+                    cfg["config_id"], ident["observation_id"], ident["system"],
+                    ident["raw_code"], ident["match_status"], ident.get("rights_status"),
+                    1 if ident.get("public_export_allowed", False) else 0,
+                ))
+        conn.executemany(
+            """
+            INSERT INTO configuration_identifier_links (
+                config_id, observation_id, system, raw_code, match_status, rights_status, public_export_allowed
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            link_rows_to_insert,
+        )
+        counts["configuration_identifier_links"] = len(link_rows_to_insert)
+
+        run_id = datetime.datetime.now(datetime.timezone.utc).strftime("run-%Y%m%dT%H%M%SZ")
+        conn.execute(
+            "INSERT INTO ingestion_runs (run_id, generated_at, summary_json) VALUES (?, ?, ?)",
+            (run_id, inventory["generated_at"], json.dumps(inventory["summary"], ensure_ascii=False)),
+        )
+        counts["ingestion_runs"] += 1
+        conn.commit()
+    finally:
+        conn.close()
+
+    if db_path.exists():
+        db_path.unlink()
+    tmp_path.replace(db_path)
+    return dict(counts)
+
+
+
+
+def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], str]:
+    if public_only is None:
+        public_only = os.environ.get("CARAUTOPSY_SCOPE", "").upper() == "PUBLIC_ONLY"
+    manifest_aliases = load_manifest_aliases()
+    retracted = json.loads(RETRACTED_PATH.read_text(encoding="utf-8"))
+    blocked_issues = set()
+    for grp in ("retracted", "held"):
+        for item in retracted.get(grp, []):
+            blocked_issues.update(item.get("nexus_issues", []))
+
+    store: dict[str, dict[str, Any]] = {}
+    raw_counts = Counter()
+
+    # 1. MOTOR ATLAS (15 batches + 18 review_corrections)
+    atlas_files = sorted(
+        f for f in RESEARCH_DIR.iterdir()
+        if re.match(r"^motor_atlas_mistral_b\d{3}_2026120[34]\.json$", f.name)
+    )
+    batches = {f.name: json.loads(f.read_text(encoding="utf-8")) for f in atlas_files}
+    corr_stats = apply_motor_atlas_corrections(batches)
+
+    for bname, rows in batches.items():
+        for idx, rec in enumerate(rows):
+            if is_local_only(rec) or is_restricted(rec):
+                raw_counts["atlas_skipped_restricted"] += 1
+                continue
+            ident = rec.get("identity") or {}
+            pt = rec.get("powertrain") or {}
+            wltp = rec.get("wltp") or {}
+            mm = rec.get("mass_measurements") or {}
+            pr = rec.get("pricing") or {}
+            make = clean_str(ident.get("make"))
+            model = clean_str(ident.get("model"))
+            if not make or not model:
+                continue
+            raw_counts["atlas_ingested"] += 1
+
+            ce = pt.get("combustion_engine") if isinstance(pt.get("combustion_engine"), dict) else {}
+            em = pt.get("electric_motor") if isinstance(pt.get("electric_motor"), dict) else {}
+            variant_label = " ".join(p for p in (clean_str(ident.get("trim")), clean_str(ident.get("powertrain_name"))) if p) or clean_str(ident.get("powertrain_name"))
+            retract_skoda = is_known_retracted_skoda(make, model, f"{variant_label or ''} {ident.get('variant') or ''}")
+
+            specs = {
+                "electric_continuous_power_kw": pos_float(em.get("power_30min_kW")),
+                "electric_peak_power_kw": pos_float(em.get("peak_power_kW") or em.get("peak_power_kw") or em.get("power_kW")),
+                "system_power_kw": pos_float(pt.get("system_power_kW")),
+                "combustion_power_kw": pos_float(ce.get("power_kW")),
+                "battery_usable_kwh": pos_float(pt.get("battery_usable_kwh")),
+                "battery_gross_kwh": pos_float(pt.get("battery_gross_kwh")),
+                "battery_unspecified_kwh": pos_float(pt.get("battery_kWh")),
+                "wltp_consumption_kwh_100km": pos_float(wltp.get("consumption_combined_kwh_100km")),
+                "measured_consumption_kwh_100km": None,
+                "wltp_consumption_l_100km": pos_float(wltp.get("consumption_combined_l_100km")),
+                "wltp_range_km": pos_float(wltp.get("range_km")),
+                "measured_range_km": None,
+                "at_own_weight_kg": pos_float(mm.get("own_weight_kg")) if mm.get("own_weight_kg") else None,
+                "curb_weight_kg": pos_float(mm.get("curb_weight_kg")),
+                "gross_vehicle_weight_kg": pos_float(mm.get("gross_vehicle_weight_kg")),
+            }
+            price_val = pos_float(pr.get("value_eur"))
+            market_obs = {
+                "market": clean_str(ident.get("market")) or "EU",
+                "price_value": price_val,
+                "currency": clean_str(pr.get("currency")) or "EUR",
+                "price_basis": clean_str(pr.get("price_type")) or "observed",
+                "price_date": clean_str(pr.get("price_date")),
+                "vat_status": clean_str(pr.get("vat_status")),
+                "source_id": f"atlas:{rec.get('record_id') or idx}",
+            } if price_val is not None else None
+
+            add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="MOTOR ATLAS",
+                source_id=f"atlas:{bname}:{rec.get('record_id') or idx}",
+                make_raw=make,
+                model_raw=model,
+                generation_raw=ident.get("generation"),
+                variant_raw=variant_label,
+                trim_raw=ident.get("trim"),
+                model_year=ident.get("model_year") if isinstance(ident.get("model_year"), int) else None,
+                powertrain_raw=pt.get("fuel") or ident.get("powertrain_name"),
+                drivetrain_raw=pt.get("drivetrain"),
+                body_style_raw=ident.get("body_style"),
+                specs=specs,
+                market_obs=market_obs,
+                retracted_continuous_power=retract_skoda,
+                evidence_flags=rec.get("_evidence_flags"),
+                confidence="research",
+            )
+
+    # 2. Canonical catalogue
+    incomplete_canonical = []
+    for cf in sorted(CANONICAL_DIR.glob("*.json")):
+        rec = json.loads(cf.read_text(encoding="utf-8"))
+        if is_local_only(rec):
+            raw_counts["canonical_skipped_local"] += 1
+            continue
+        ident = rec.get("identity") or {}
+        make = clean_str(ident.get("make"))
+        model = clean_str(ident.get("model"))
+        if not make or not model:
+            raw_counts["canonical_incomplete_identity"] += 1
+            incomplete_canonical.append(cf.name)
+            continue
+        raw_counts["canonical_ingested"] += 1
+        quarantined = is_restricted(rec)
+        q_reason = clean_str((rec.get("extensions") or {}).get("quarantine", {}).get("reason")) if isinstance((rec.get("extensions") or {}).get("quarantine"), dict) else ("Quarantined canonical record" if quarantined else None)
+        p = rec.get("performance") or {}
+        e = rec.get("energy") or {}
+        d = rec.get("dimensions") or {}
+        offer = rec["offers"][0] if isinstance(rec.get("offers"), list) and rec["offers"] else {}
+        retract_skoda = is_known_retracted_skoda(make, model, f"{ident.get('variant_name') or ''} {ident.get('trim') or ''}")
+        specs = {
+            "electric_continuous_power_kw": scaled(p.get("electric_motor_continuous_power_w"), 1000),
+            "electric_peak_power_kw": scaled(p.get("electric_motor_peak_power_w") or p.get("power_w"), 1000),
+            "system_power_kw": None,
+            "combustion_power_kw": scaled(p.get("combustion_engine_power_w"), 1000),
+            "battery_usable_kwh": scaled(e.get("battery_usable_wh"), 1000),
+            "battery_gross_kwh": scaled(e.get("battery_gross_wh"), 1000),
+            "battery_unspecified_kwh": None,
+            "wltp_consumption_kwh_100km": scaled((e.get("consumption_wh_km") or {}).get("wltp_combined") if isinstance(e.get("consumption_wh_km"), dict) else None, 10),
+            "measured_consumption_kwh_100km": scaled((e.get("consumption_wh_km") or {}).get("real_world") if isinstance(e.get("consumption_wh_km"), dict) else None, 10),
+            "wltp_consumption_l_100km": None,
+            "wltp_range_km": scaled((e.get("range_m") or {}).get("wltp") if isinstance(e.get("range_m"), dict) else None, 1000),
+            "measured_range_km": scaled((e.get("range_m") or {}).get("real_world") if isinstance(e.get("range_m"), dict) else None, 1000),
+            "at_own_weight_kg": pos_float(d.get("own_weight_kg")),
+            "curb_weight_kg": pos_float(d.get("curb_mass_kg")),
+            "gross_vehicle_weight_kg": pos_float(d.get("max_permissible_mass_kg")),
+        }
+        # F03: FIRST100 (#205/#206) discipline prohibits transferring 16.4 kWh/100 km to Model Y Standard RWD
+        if cf.name == "tesla.model-y.hinterradantrieb.rwd.json" and specs["measured_consumption_kwh_100km"] == 16.4:
+            specs["measured_consumption_kwh_100km"] = None
+        price_val = scaled(offer.get("list_price_minor"), 100)
+        market_obs = {
+            "market": clean_str(offer.get("market") or offer.get("country")) or "EU",
+            "price_value": price_val,
+            "currency": clean_str(offer.get("currency")) or "EUR",
+            "price_basis": "canonical_list_price",
+            "price_date": clean_str(offer.get("price_date") or offer.get("price_as_of")),
+            "source_id": f"catalog:{cf.name}",
+        } if (price_val is not None and not quarantined) else None
+
+        add_observation_to_store(
+            store,
+            manifest_aliases,
+            source_kind="Canonical catalogue",
+            source_id=f"catalog:{cf.name}",
+            make_raw=make,
+            model_raw=model,
+            generation_raw=ident.get("generation"),
+            variant_raw=ident.get("variant_name") or ident.get("variant"),
+            trim_raw=ident.get("trim"),
+            model_year=ident.get("model_year_from") if isinstance(ident.get("model_year_from"), int) else None,
+            powertrain_raw=ident.get("powertrain"),
+            drivetrain_raw=ident.get("drivetrain"),
+            body_style_raw=ident.get("body_style"),
+            specs=specs,
+            market_obs=market_obs,
+            quarantined=quarantined,
+            quarantine_reason=q_reason,
+            retracted_continuous_power=retract_skoda,
+            confidence="canonical",
+        )
+
+    # 3. Approximate candidates
+    if CANDIDATE_DIR.exists():
+        for pf in sorted(CANDIDATE_DIR.glob("*.json")):
+            if not re.match(r"^\d{3}-", pf.name):
+                continue
+            rec = json.loads(pf.read_text(encoding="utf-8"))
+            if is_local_only(rec) or is_restricted(rec):
+                continue
+            if (rec.get("approval") or {}).get("owner_approved_for_approximate_catalog_preparation_only") is not True:
+                continue
+            ident = rec.get("identity") or {}
+            raw = rec.get("raw_staging_record") or {}
+            pr = rec.get("price") or {}
+            make = clean_str(ident.get("make"))
+            model = clean_str(ident.get("model"))
+            if not make or not model:
+                continue
+            raw_counts["candidates_ingested"] += 1
+            specs = make_empty_specs()
+            specs["wltp_range_km"] = pos_float(raw.get("wltp_range_km"))
+            specs["battery_usable_kwh"] = pos_float(raw.get("battery_capacity_usable_kwh"))
+            specs["battery_gross_kwh"] = pos_float(raw.get("battery_capacity_gross_kwh"))
+            price_val = pos_float(pr.get("price_value"))
+            market_obs = {
+                "market": clean_str(raw.get("market")) or "EU",
+                "price_value": price_val,
+                "currency": clean_str(pr.get("currency")) or "EUR",
+                "price_basis": clean_str(pr.get("price_basis")) or "indicative",
+                "price_date": clean_str(pr.get("price_source_date")),
+                "source_id": f"candidate:{pf.name}",
+            } if price_val is not None else None
+            add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="Approximate candidate",
+                source_id=f"candidate:{pf.name}",
+                make_raw=make,
+                model_raw=model,
+                generation_raw=ident.get("generation"),
+                variant_raw=ident.get("variant"),
+                trim_raw=None,
+                model_year=ident.get("model_year") if isinstance(ident.get("model_year"), int) else None,
+                powertrain_raw=ident.get("powertrain"),
+                drivetrain_raw=ident.get("drivetrain"),
+                body_style_raw=None,
+                specs=specs,
+                market_obs=market_obs,
+                confidence="approximate_candidate",
+            )
+
+    # 4. Extracted NEXUS observations (truthfully enforce & propagate scope)
+    nexus_payload = json.loads(NEXUS_OBS_PATH.read_text(encoding="utf-8"))
+    nexus_scope = nexus_payload.get("scope")
+    if nexus_scope not in ("PUBLIC_ONLY", "OWNER_INTERNAL_ALL_SCOPES"):
+        raise ValueError(f"Refusing unrecognized NEXUS payload scope={nexus_scope}")
+    if public_only and nexus_scope != "PUBLIC_ONLY":
+        raise ValueError(f"Refusing --public-only build from nexus_scope={nexus_scope}; regenerate nexus_public_observations.json in PUBLIC_ONLY first.")
+    for obs in nexus_payload.get("observations", []):
+        if obs.get("source_issue") in blocked_issues:
+            raw_counts["nexus_blocked_skipped"] += 1
+            continue
+        raw_counts["nexus_ingested"] += 1
+        retract_skoda = is_known_retracted_skoda(obs.get("make"), obs.get("model"), f"{obs.get('variant') or ''} {obs.get('trim') or ''}")
+        specs = make_empty_specs()
+        for k, v in (obs.get("specs") or {}).items():
+            if k in specs:
+                specs[k] = pos_float(v)
+        add_observation_to_store(
+            store,
+            manifest_aliases,
+            source_kind="NEXUS PUBLIC_ONLY",
+            source_id=obs["obs_id"],
+            make_raw=obs.get("make"),
+            model_raw=obs.get("model"),
+            generation_raw=obs.get("generation"),
+            variant_raw=obs.get("variant"),
+            trim_raw=obs.get("trim"),
+            model_year=obs.get("model_year"),
+            powertrain_raw=obs.get("powertrain"),
+            drivetrain_raw=obs.get("drivetrain"),
+            body_style_raw=obs.get("body_style"),
+            specs=specs,
+            market_obs=obs.get("market_observation"),
+            retracted_continuous_power=retract_skoda,
+            confidence="nexus_research",
+        )
+
+    local_code_obs: list[dict[str, Any]] = []
+    local_enrichment_stats: dict[str, Any] = {"records_processed": 0, "configs_enriched": 0, "newly_populated_specs": {}, "conflicts_flagged": 0}
+    if nexus_scope == "OWNER_INTERNAL_ALL_SCOPES" and not public_only:
+        local_code_obs, local_enrichment_stats = enrich_existing_configurations_from_local_294_296(store, manifest_aliases)
+
+    extra_code_obs, chery_298_stats, ademe_318_stats = enrich_from_297_298_and_ademe_318(
+        store, manifest_aliases, public_only_export=bool(public_only or nexus_scope == "PUBLIC_ONLY")
+    )
+    r8_code_obs, r_int_008_stats = integrate_r_int_008(store, manifest_aliases, raw_counts)
+    extra_code_obs.extend(r8_code_obs)
+    r10_extra_obs, r_int_010_stats = integrate_r_int_010(store, manifest_aliases, raw_counts)
+    extra_code_obs.extend(r10_extra_obs)
+
+    # 5. Map FIRST100 families & identify P1 gaps (0 concrete configurations)
+    f100 = json.loads(FIRST100_PATH.read_text(encoding="utf-8"))
+    digest = json.loads(DIGEST_PATH.read_text(encoding="utf-8"))
+    configs_by_family_key = defaultdict(list)
+    configs_by_canonical_family = defaultdict(list)
+    for cfg in store.values():
+        configs_by_family_key[(cfg["make_slug"], cfg["model_slug"])].append(cfg["config_id"])
+        alias_fam = first100_alias_reconciler.canonical_family_for_config(cfg)
+        if alias_fam:
+            configs_by_canonical_family[alias_fam].append(cfg["config_id"])
+
+    family_gaps: list[dict[str, Any]] = []
+    covered_families = 0
+    seen_family_names = set()
+    for fam in f100.get("families", []):
+        cfam = clean_str(fam.get("canonical_family"))
+        if not cfam or cfam in seen_family_names:
+            continue
+        seen_family_names.add(cfam)
+        parts = cfam.split(" ", 1)
+        f_make = norm_make(parts[0]) if parts else None
+        if cfam.startswith("Lynk & Co "):
+            f_make, f_mod = "Lynk & Co", cfam[len("Lynk & Co "):]
+        elif cfam.startswith("Alfa Romeo "):
+            f_make, f_mod = "Alfa Romeo", cfam[len("Alfa Romeo "):]
+        else:
+            f_mod = parts[1] if len(parts) > 1 else cfam
+        if not f_make:
+            continue
+        m_slug = catalog_quality.slugify(f_make)
+        mod_slug, _ = norm_model(f_make, f_mod, manifest_aliases)
+        matched = configs_by_family_key.get((m_slug, mod_slug), []) or configs_by_canonical_family.get(cfam, [])
+        if matched:
+            covered_families += 1
+        else:
+            family_gaps.append({
+                "canonical_family": cfam,
+                "make": f_make,
+                "target_rank": fam.get("target_rank"),
+                "ledger_status": fam.get("status"),
+                "missing_mandatory_fields": fam.get("missing_mandatory_fields", []),
+                "source_count": fam.get("source_count", 0),
+            })
+
+    configs_list = list(store.values())
+    for cfg in configs_list:
+        cfg.pop("_spec_ranks", None)
+        cfg["completeness_score"] = compute_completeness_score(cfg)
+    configs_list.sort(key=lambda c: (c["make"], c["model"], -c["completeness_score"], c["variant"], c["config_id"]))
+    public_only_export = bool(public_only or nexus_scope == "PUBLIC_ONLY")
+    rosetta_sqlite_obs, rosetta_json_obs, rosetta_summary = link_rosetta_identifiers(
+        configs_list,
+        manifest_aliases,
+        public_only_export=public_only_export,
+        local_code_obs=local_code_obs,
+        extra_code_obs=extra_code_obs,
+        include_bulk_corpora=not public_only_export,
+    )
+    rosetta_summary["local_294_296_enrichment"] = local_enrichment_stats
+    rosetta_summary["chery_298_enrichment"] = chery_298_stats
+    rosetta_summary["ademe_318_enrichment"] = ademe_318_stats
+    rosetta_summary["r_int_008_integration"] = r_int_008_stats
+    rosetta_summary["r_int_010_integration"] = r_int_010_stats
+    by_make = Counter(c["make"] for c in configs_list)
+    configs_with_price = sum(1 for c in configs_list if c["market_observations"])
+    configs_with_battery = sum(1 for c in configs_list if any(c["specs"][k] is not None for k in ("battery_usable_kwh", "battery_gross_kwh", "battery_unspecified_kwh")))
+    configs_with_power = sum(1 for c in configs_list if any(c["specs"][k] is not None for k in ("electric_continuous_power_kw", "electric_peak_power_kw", "system_power_kw", "combustion_power_kw")))
+    configs_with_at_weight = sum(1 for c in configs_list if c["specs"]["at_own_weight_kg"] is not None)
+    configs_with_conflicts = sum(1 for c in configs_list if c["conflicts"])
+    configs_quarantined = sum(1 for c in configs_list if c["quarantine_notices"])
+    avg_completeness = round(sum(c["completeness_score"] for c in configs_list) / len(configs_list), 1) if configs_list else 0.0
+
+    inventory = {
+        "schema_version": 2,
+        "generated_at": "2026-12-07",
+        "scope": "RESEARCH_CONSOLIDATED_OWNER_INTERNAL" if nexus_scope == "OWNER_INTERNAL_ALL_SCOPES" else "RESEARCH_CONSOLIDATED_INTERNAL_PREVIEW",
+        "nexus_scope": nexus_scope,
+        "safeguards": {
+            "local_only_excluded": nexus_scope == "PUBLIC_ONLY",
+            "s024_blocked_issues_excluded": sorted(blocked_issues),
+            "null_to_zero_coercion": False,
+            "quarantined_specs_withheld": True,
+        },
+        "summary": {
+            "raw_sources_ingested": dict(raw_counts),
+            "nexus_eligible_issues": nexus_payload["eligible_issues_count"],
+            "nexus_contributing_issues": nexus_payload.get("issues_contributing_observations"),
+            "motor_atlas_batches": len(atlas_files),
+            "motor_atlas_correction_files": corr_stats["correction_files"],
+            "motor_atlas_correction_applications": corr_stats["applications"],
+            "unique_configurations": len(configs_list),
+            "distinct_manufacturers": len(by_make),
+            "configs_with_price": configs_with_price,
+            "configs_with_battery": configs_with_battery,
+            "configs_with_power": configs_with_power,
+            "configs_with_at_own_weight": configs_with_at_weight,
+            "configs_with_conflicts": configs_with_conflicts,
+            "configs_with_quarantine_notices": configs_quarantined,
+            "average_completeness_score": avg_completeness,
+            "first100_families_total": len(seen_family_names),
+            "first100_families_with_configs": covered_families,
+            "first100_families_without_configs": len(family_gaps),
+            "rosetta_identifiers": rosetta_summary,
+            "by_make": dict(sorted(by_make.items(), key=lambda x: (-x[1], x[0]))),
+        },
+        "configurations": configs_list,
+        "identifier_observations": rosetta_json_obs,
+        "family_gaps": sorted(family_gaps, key=lambda g: (g["target_rank"] if isinstance(g["target_rank"], int) else 9999, g["canonical_family"])),
+    }
+
+    db_counts = write_sqlite_db(OUT_DB, inventory, staged_observations=rosetta_sqlite_obs)
+    inventory["summary"]["sqlite_table_counts"] = db_counts
+
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    OUT_JSON.write_text(json.dumps(inventory, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # Emit R-INT-007 / R-INT-008 XPeng & Chery-group before/after completeness and EU 274 reconciliation artifacts
+    xc_cfgs = [c for c in configs_list if c["make_slug"] in {"xpeng", "chery", "omoda", "jaecoo", "exeed"}]
+
+    def _brand_stats(slug: str) -> dict[str, Any]:
+        rows = [c for c in xc_cfgs if c["make_slug"] == slug]
+        return {
+            "configurations": len(rows),
+            "avg_completeness": round(sum(c["completeness_score"] for c in rows) / len(rows), 1) if rows else 0.0,
+            "with_power": sum(1 for c in rows if any(c["specs"][k] is not None for k in ("electric_continuous_power_kw", "electric_peak_power_kw", "system_power_kw", "combustion_power_kw"))),
+            "with_battery": sum(1 for c in rows if any(c["specs"][k] is not None for k in ("battery_usable_kwh", "battery_gross_kwh", "battery_unspecified_kwh"))),
+            "with_price": sum(1 for c in rows if c["market_observations"]),
+        }
+
+    xpeng_chery_doc = {
+        "schema_version": 2,
+        "before_baseline_bb5e23e": {"XPeng": 19, "Chery": 8, "Omoda": 4, "Jaecoo": 1},
+        "after_r_int_007": {"XPeng": 17, "Chery": 8, "Omoda": 4, "Jaecoo": 1},
+        "before_baseline_c9509220": {
+            "XPeng": {"configurations": 17, "avg_completeness": 36.2, "with_power": 0, "with_battery": 6, "with_price": 15},
+            "Chery": {"configurations": 8, "avg_completeness": 58.8, "with_power": 7, "with_battery": 0, "with_price": 6},
+            "OMODA": {"configurations": 4, "avg_completeness": 35.0, "with_power": 1, "with_battery": 0, "with_price": 0},
+            "JAECOO": {"configurations": 1, "avg_completeness": 35.0, "with_power": 0, "with_battery": 0, "with_price": 0},
+            "EXEED": {"configurations": 0, "avg_completeness": 0.0, "with_power": 0, "with_battery": 0, "with_price": 0},
+        },
+        "after_r_int_008": {
+            "XPeng": _brand_stats("xpeng"),
+            "Chery": _brand_stats("chery"),
+            "OMODA": _brand_stats("omoda"),
+            "JAECOO": _brand_stats("jaecoo"),
+            "EXEED": _brand_stats("exeed"),
+        },
+        "chery_298_enrichment": chery_298_stats,
+        "r_int_008_integration": r_int_008_stats,
+        "r_int_010_integration": r_int_010_stats,
+        "configurations": [
+            {
+                "config_id": c["config_id"],
+                "make": c["make"],
+                "model": c["model"],
+                "generation": c.get("generation"),
+                "variant": c["variant"],
+                "powertrain": c.get("powertrain"),
+                "completeness_score": c["completeness_score"],
+                "specs": {k: v for k, v in c["specs"].items() if v is not None},
+                "market_observations": c["market_observations"],
+                "conflicts": c["conflicts"],
+                "evidence_flags": c.get("evidence_flags", []),
+                "identifiers_count": len(c.get("identifiers", [])),
+            }
+            for c in xc_cfgs
+        ],
+    }
+    ROSETTA_XPENG_CHERY_REPORT_PATH.write_text(json.dumps(xpeng_chery_doc, indent=2, ensure_ascii=False), encoding="utf-8")
+    ROSETTA_EU_274_REPORT_PATH.write_text(json.dumps(rosetta_summary["eu_274_reconciliation"], indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # Build Markdown reconciliation report
+    tesla_cfgs = [c for c in configs_list if c["make"] == "Tesla"]
+    lines = [
+        "# CarAutopsy Vehicle Inventory Reconciliation Report",
+        "",
+        "Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no fabricated fields, S024/D-02/LOCAL_ONLY safeguards enforced)",
+        "",
+        "## 1. Before vs. After Consolidation",
+        "",
+        "| Metric | Count |",
+        "|---|---:|",
+        f"| MOTOR ATLAS raw observations ingested | {raw_counts['atlas_ingested']} |",
+        f"| MOTOR ATLAS review correction applications (across {corr_stats['correction_files']} files) | {corr_stats['applications']} |",
+        f"| Canonical catalogue records ingested (excl. {raw_counts['canonical_incomplete_identity']} incomplete identity) | {raw_counts['canonical_ingested']} |",
+        f"| Owner-approved approximate candidates ingested | {raw_counts['candidates_ingested']} |",
+        f"| Eligible NEXUS observations ingested ({nexus_scope}; {nexus_payload.get('issues_contributing_observations', '?')} contributing / {nexus_payload['eligible_issues_count']} eligible issues) | {raw_counts['nexus_ingested']} |",
+        f"| **Unique consolidated vehicle configurations** | **{len(configs_list)}** |",
+        f"| Distinct manufacturers | {len(by_make)} |",
+        f"| Configurations with market price observation(s) | {configs_with_price} |",
+        f"| Configurations with power data | {configs_with_power} |",
+        f"| Configurations with battery data | {configs_with_battery} |",
+        f"| Configurations with AT statutory Eigengewicht | {configs_with_at_weight} |",
+        f"| Configurations with cross-source field conflicts flagged | {configs_with_conflicts} |",
+        f"| Configurations carrying quarantine/retraction notices | {configs_quarantined} |",
+        f"| Average configuration completeness score | {avg_completeness} / 100 |",
+        f"| SQLite database (`data/inventory/carautopsy.db`) | {db_counts['configurations']} configs · {db_counts['spec_assertions']} assertions · {db_counts['market_observations']} prices |",
+        "",
+        "## 2. Safeguards Preserved",
+        "",
+        f"- **S024 retracted/held issues excluded:** `{sorted(blocked_issues)}`",
+        "- **`LOCAL_ONLY` material:** " + ("excluded from ingestion." if nexus_scope == "PUBLIC_ONLY" else "included locally under `OWNER_INTERNAL_ALL_SCOPES` (do not publish externally)."),
+        "- **Incomplete canonical identities excluded:** " + (", ".join(f"`{x}`" for x in incomplete_canonical) or "none"),
+        "- **D-02 Tesla Model 3 quarantine (`tesla.model-3.highland.rwd-60.json`):** numerical values withheld; clean values sourced from NEXUS `#136`, `#142`, `#165`, `#169`.",
+        "- **Skoda Enyaq / Elroq 85x & RS continuous power:** retracted/withheld across all sources.",
+        "",
+        "## 3. Tesla Consolidation Breakdown",
+        "",
+        f"Total consolidated Tesla configurations: **{len(tesla_cfgs)}**",
+        "",
+        "| Config ID | Model | Variant | Battery (Usable / Gross) | Power (30m Cont / Peak) | AT Eigengewicht | Markets / Prices | Sources |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for tc in tesla_cfgs:
+        sp = tc["specs"]
+        bat = f"{sp['battery_usable_kwh'] or '—'} / {sp['battery_gross_kwh'] or '—'} kWh"
+        pwr = f"{sp['electric_continuous_power_kw'] or '—'} / {sp['electric_peak_power_kw'] or '—'} kW"
+        wt = f"{sp['at_own_weight_kg']} kg" if sp["at_own_weight_kg"] else "—"
+        prs = ", ".join(f"{m['market']} €{m['price_value']:,.0f}" for m in tc["market_observations"]) or "—"
+        lines.append(f"| `{tc['config_id']}` | {tc['model']} | {tc['variant']} | {bat} | {pwr} | {wt} | {prs} | {len(tc['provenance'])} |")
+
+    lines.extend([
+        "",
+        "## 4. Manufacturer Breakdown (Unique Consolidated Configurations)",
+        "",
+        "| Manufacturer | Configurations |",
+        "|---|---:|",
+    ])
+    for mk, cnt in sorted(by_make.items(), key=lambda x: (-x[1], x[0])):
+        lines.append(f"| {mk} | {cnt} |")
+
+    lines.extend([
+        "",
+        f"## 5. P1 Research Gaps: FIRST100 Families with 0 Concrete Configurations ({len(family_gaps)} of {len(seen_family_names)})",
+        "",
+        "| Target Rank | Family | Ledger Status | Sources Cited |",
+        "|---:|---|---|---:|",
+    ])
+    for fg in inventory["family_gaps"][:50]:
+        rk = fg["target_rank"] if fg["target_rank"] is not None else "—"
+        lines.append(f"| {rk} | {fg['canonical_family']} | {fg['ledger_status']} | {fg['source_count']} |")
+    if len(family_gaps) > 50:
+        lines.append(f"\n*...and {len(family_gaps) - 50} more unpopulated families in `data/inventory/consolidated_vehicle_inventory.json`.*")
+
+    lines.extend([
+        "",
+        "## 6. ROSETTA National & EU Identifier Crosswalk Summary",
+        "",
+        f"- Total unique ROSETTA identifier observations staged in SQLite: **{rosetta_summary['sqlite_staged_observations']}** (`{rosetta_summary['dedup_duplicates_merged']}` exact duplicates merged; `{rosetta_summary['non_m1_excluded_count']}` Swiss non-M1 excluded)",
+        f"- Eligible `OBSERVED` M1 linkable observations: **{rosetta_summary['eligible_for_linking']}**; linked: **{rosetta_summary['linked_observations']}** (`{rosetta_summary['total_links']}` links); unmatched: **{rosetta_summary['unmatched_observations']}**",
+        f"- Link match status breakdown: `{rosetta_summary['links_by_match_status']}` (Exact: {rosetta_summary.get('matched_exact_observations', 0)}, Family candidate: {rosetta_summary.get('matched_family_candidate_observations', 0)}, Ambiguous: {rosetta_summary.get('matched_ambiguous_observations', 0)})",
+        f"- LOCAL_ONLY `#294-#296` enrichment: **{local_enrichment_stats.get('configs_enriched', 0)}** existing configs enriched, **{local_enrichment_stats.get('newly_populated_specs_total', 0)}** new specs `{local_enrichment_stats.get('newly_populated_specs', {})}`, **{local_enrichment_stats.get('conflicts_flagged', 0)}** conflicts flagged",
+        "",
+        "| Country | Observations | Linked Obs | Unique Configs Linked | Total Links |",
+        "|---|---:|---:|---:|---:|",
+    ])
+    for c_name, crow in sorted(rosetta_summary.get("coverage_by_country", {}).items()):
+        lines.append(f"| `{c_name}` | {crow['observations']} | {crow['linked_observations']} | {crow['unique_configurations_linked']} | {crow['total_links']} |")
+    lines.extend([
+        "",
+        "| Identifier System | Observations | Configuration Links |",
+        "|---|---:|---:|",
+    ])
+    for sys_name, cnt in sorted(rosetta_summary["by_system"].items()):
+        lnk = rosetta_summary["links_by_system"].get(sys_name, 0)
+        lines.append(f"| `{sys_name}` | {cnt} | {lnk} |")
+
+    lines.extend([
+        "",
+        "### Top Manufacturer & Country Linkages",
+        "",
+        "| Manufacturer | Country | Observations | Linked Obs | Unique Configs Linked | Total Links | Restricted Obs |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ])
+    for row in rosetta_summary.get("coverage_by_make_and_country", []):
+        lines.append(
+            f"| {row['make']} | {row['country']} | {row['observations']} | {row['linked_observations']} | {row['unique_configurations_linked']} | {row['total_links']} | {row['restricted_observations']} |"
+        )
+
+    if ROSETTA_DISPOSITIONS_PATH.exists():
+        disp_doc = json.loads(ROSETTA_DISPOSITIONS_PATH.read_text(encoding="utf-8"))
+        lines.extend(["", "### ROSETTA Source & Lane Dispositions", "", "| Source | Disposition | Action | Rows Ingested |", "|---|---|---|---:|"])
+        for d in disp_doc.get("dispositions", []):
+            lines.append(f"| {d['source_id']} | `{d['disposition']}` | `{d['issue_action']}` | {d['observed_code_rows_ingested']} |")
+
+    if ROSETTA_CROSSCHECK_SAMPLE_PATH.exists():
+        sc_doc = json.loads(ROSETTA_CROSSCHECK_SAMPLE_PATH.read_text(encoding="utf-8"))
+        lines.append(
+            f"\n- **Mandatory stratified random cross-check:** {sc_doc['sample_size']}/{sc_doc['total_observations']} "
+            f"(`{round(100 * sc_doc['sample_size'] / sc_doc['total_observations'], 1)}%`) sampled across {sc_doc['strata_count']} strata "
+            f"(manifest SHA-256 `{sc_doc['manifest_sha256'][:16]}...`)."
+        )
+
+    eu_rec = rosetta_summary["eu_274_reconciliation"]
+    ademe_enr = rosetta_summary.get("ademe_318_enrichment") or {}
+    b8 = xpeng_chery_doc["before_baseline_c9509220"]
+    a8 = xpeng_chery_doc["after_r_int_008"]
+    lines.extend([
+        "",
+        "## 7. XPeng & Chery Consolidation & Research Audit (#297 / #298 / #299 / #300 / #301)",
+        "",
+        "| Brand | Before (`c9509220`) Configs / Avg | After (`R-INT-008`) Configs / Avg | Power (Before -> After) | Battery (Before -> After) | Prices (Before -> After) |",
+        "|---|---|---|---|---|---|",
+        *[
+            f"| {mk} | `{b8[mk]['configurations']}` / `{b8[mk]['avg_completeness']}%` | `{a8[mk]['configurations']}` / `{a8[mk]['avg_completeness']}%` | `{b8[mk]['with_power']}` -> `{a8[mk]['with_power']}` | `{b8[mk]['with_battery']}` -> `{a8[mk]['with_battery']}` | `{b8[mk]['with_price']}` -> `{a8[mk]['with_price']}` |"
+            for mk in ("XPeng", "Chery", "OMODA", "JAECOO", "EXEED")
+        ],
+        "",
+        "- **#301 XPENG B002 (`d5653c6` / `2d8a591`):** Populated G6/G9/P7+/X9/L03/original P7 variants and DE/AT/NL/NO/SE prices; original `P7` kept separate from `P7+`, historical `G9` (`Oct 2025 Historical`) separate from facelift `G9`, and `L03 PowerX Long Range (EREV)` separate from `L03` BEV. Rated power retained provisionally in assertions; German kerb mass mapped strictly to `curb_weight_kg`; `p7plus-de-2026-02` flagged narrative-only.",
+        "- **#314 XPENG Swiss reproduction:** Reproduced all `33` `CH_TG` rows in `ch-036.jsonl` and `ch-037.jsonl`, correcting `#301`'s `0 XPENG rows` negative scan error.",
+        "- **#299 OMODA/JAECOO (`48c93e8`) & #300 EXEED (`140619f`):** Ingested `10` Swiss TAS rows (`20` `CH_TG`+`EU` obs), resolving `RD-B001-C02` via `off_vehicle_charging_index`, plus `11` EXEED CN observations with `CNY` prices and CLTC ranges preserved separately from WLTP.",
+        f"- **R-INT-010 XPENG B003 (`c9a0615`) & MG B001 (`a9d9208`):** Applied `{r_int_010_stats.get('b002_corrections_applied', 0)}` B002 visual-render corrections across `{r_int_010_stats.get('b002_correction_configs_touched', 0)}` configs (X9 LR NCM/110/106.7 kWh & DC 542; G6 LR rated 110 kW / 440 Nm; G6 AWD DC 451; G9 DC 445/525 mapping; L03 visually confirmed), added `{r_int_010_stats.get('xpeng_g9l_variants_ingested', 0)}` G9L Ultra variants (DE 74.600/79.600/85.600 EUR, AT from 75.600 EUR, 110-kWh-NCM, 270/430 kW, 591/553 km, 540 kW DC), enriched `{r_int_010_stats.get('mg_b001_configs_enriched', 0)}` MG configs and added `{r_int_010_stats.get('mg_b001_configs_added', 0)}` MG IM5 configs from sha256-pinned media.mgmotor.eu sources (missing values stay null, zero null-to-zero coercions).",
+        "",
+        "## 8. Lossless EU 274 Reconciliation & R-INT-007 Correctness Repairs",
+        "",
+        f"- **PR #314 EU lossless reconciliation:** `{eu_rec['pr_314_standalone_eu_input_rows']}` raw EU input rows = `{eu_rec['intra_314_identical_tvv_registration_duplicates']}` identical TVV registration duplicates + `{eu_rec['unique_pr_314_sub_tvv_rows']}` distinct sub-TVVs (`{eu_rec['distinct_sub_tvv_restored']}` distinct sub-TVVs restored from R-INT-007's 5-tuple collapse) -> `{rosetta_summary['by_country'].get('EU', 0)}` total staged EU observations after `#298`/`#299`.",
+        f"- **PR #318 ADEME Quarantine Repair:** `{ademe_enr.get('records_loaded', 0)}` records read (`payload_bound_to_metadata={ademe_enr.get('payload_bound_to_metadata')}`); strictly quarantined (`matched_existing_configs={ademe_enr.get('matched_existing_configs')}`, `body_styles_populated={ademe_enr.get('body_styles_populated')}`, `{ademe_enr.get('quarantined_matched_configs')}` matches / `{ademe_enr.get('quarantined_body_styles')}` body styles withheld in `rosetta_ademe_318_quarantine.json`).",
+        "- **Chery `#298`/`#299` Power & Mass Semantics Repair:** Swiss TAS `max_net_power_kw` and `running_order_min_kg` kept strictly as scoped register assertions (`swiss_tas_max_net_power_kw`, `swiss_tas_running_order_mass_kg`); zero unsupported promotions into canonical `combustion_power_kw` or `curb_weight_kg`.",
+        f"- **PR #316 German KBA commercial models:** `{rosetta_summary['by_system'].get('DE_KBA_HHN_PARTIAL', 0)}` TSN-only rows isolated under `DE_KBA_HHN_PARTIAL`.",
+    ])
+
+    report_text = "\n".join(lines) + "\n"
+    OUT_REPORT.write_text(report_text, encoding="utf-8")
+    print(f"Consolidated {len(configs_list)} unique configurations across {len(by_make)} makes; {len(family_gaps)} FIRST100 family gaps.")
+    return inventory, report_text
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="Consolidate CarAutopsy inventory and ROSETTA identifier crosswalk.")
+    ap.add_argument("--public-only", action="store_true", help="Enforce PUBLIC_ONLY scope and withhold EUROTAX_RESTRICTED raw codes from exports.")
+    args = ap.parse_args()
+    build_inventory(public_only=True if args.public_only else None)

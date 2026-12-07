@@ -1,0 +1,709 @@
+autotest
+Kia EV3 (58,3 kWh) Earth
+ADAC-Urteil
+Fünftüriges SUV der unteren Mittelklasse (150 kW / 204 PS)
+M it dem Kia EV3 präsentieren die Koreaner gewissermaßen den Nachfolger des Niro AUTOTEST 1,8
+EV. Der kompakte Stromer übernimmt nicht nur optisch viele Anleihen vom aboso-
+luten Topmodell der Marke, dem EV9, sondern teilt sich auch das Infotainment mit
+AUTOKOSTEN 2,5
+den zwei hochauflösenden 12,3-Zoll-Monitoren. In der Preisklasse der elektrischen Kom-
+pakten, die unter 40.000 Euro starten, bietet der EV3 ein gutes Preisleistungsverhältnis. Im
+Test tritt der Stromer in der kleineren der beiden Akkuvarianten mit 58,3 kWh und in der Zielgruppencheck
+mittleren Variante Earth an. Überzeugend ist der effizente Verbrauch von 17,1 kWh/100 km,
+der im ADAC Ecotest eine Reichweite von etwa 380 km ermöglicht. Die Nachladung an der
+Familie 2,5
+Schnelladesäule gelingt trotz eher unterdurchschnittlicher Ladeleistung in gemessenen 29
+Minuten. In Sachen Ausstattung erweist sich die Linie Earth als stimmige Mitte. Sowohl die
+Stadtverkehr 3,5
+Multimedia- und Konnektivitätsausstattung ist voll auf Stand und bietet mit kabelloser
+Smartphoneanbindung, Online-Navigation und Laderoutenplanung alle wichtigen Fea-
+Senioren 2,2
+tures. Auch die aktive Sicherheitsausstattung ist umfangreich: vom Abstandstempomaten
+mit Autobahnassistent bis zum Querverkehrwarner ist alles dabei. Die optionale Totwinkel-
+anzeige in der Instrumentenkombination über die Außenkameras, erweist sich im Alltag als Langstrecke 2,5
+sinnvolle Ergänzung. Schade: Im Bereich Licht und Fahrwerk bieten die Koreaner keine be-
+sonderen Ausstattungen an, sowohl ein Matrix-Licht als auch adaptive Dämpfer findet man Transport 2,8
+nicht in der Ausstattungsliste - die Konkurrenz kann damit aufwarten. Dagegen störend im
+Alltag: Die Fahrerüberwachung löst zu früh aus und nervt bereits nach kurzer Zeit. Zudem Fahrspaß 2,3
+sollte Kia bei den Schließkräften der Fenster im Fond nachbessern. Diese liegen deutlich
+über dem Grenzwert des ADAC Autotest und schmälen die ansonsten guten Kindertrans- Preis/Leistung 2,2
+porteigenschaften. Konkurrenten: u.a. BYD Atto 3, MINI Countryman Electric, Skoda Elroq,
+Smart #1, Volvo EX30.
+Ecotest
++
+effizienter Verbrauch und praxistaugliche Reichweite, gute Konnektivitäts-
+Ausstattung , umfangreiche Komfort- und Sicherheitsausstattung, lange Ga-
+rantielaufzeiten
+-
+Fahrerüberwachung störend, Schließkräfte der Fenster im Fond deutlich zu
+hoch, nur Grundausstattung bei Licht und Fahrwerk
+Kia EV3 (58,3 kWh) Earth
+2,6 KAROSSERIE / KOFFERRAUM
+2,4 Verarbeitung
++ Die Verarbeitung von Karosserie und Kofferraum des EV3 sind unterschäumt und wirken damit wertiger als im Fond, wo
+ist gut bis ordentlich. Es gibt keine Türrahmenverkleidungen, dies nicht der Fall ist. An den Dachsäulen wird von vorn bis
+was den Lack in den Innenraum durchscheinen lässt und die hinten Kunststoff verbaut, zumindest an der A-Säule hätten die
+Qualitätsanmutung etwas mindert. Zudem scheppern die Koreaner einen Stoffüberzug verbauen können. Kritik an der
+geöffneten Türfenster beim Schließen der Türen. Was Materialqualität lässt sich auch am Himmel und dem
+hingegen gefällt, ist das satte Schließgeräusch der Türen. Im Bodenteppich üben, beide wirken nicht besonders wertig. Der
+Kofferraum werden an den Seiten kratzempfindliche Unterboden ist - wie es sich für ein Elektroauto gehört -
+Kunststoffverkleidungen verbaut. Die Verarbeitung im großflächig verkleidet, nur die seitlichen Bereiche bleiben
+Innenraum ist gut, alle Bauteile sind solide montiert. offen. Die Karosserie ist großflächig mit schwarzem Kunststoff
+Vereinzelt finden sich schlecht entgratete Kanten, wie beplankt, was kleinere Rempler beim Rangieren eher verzeiht
+beispielsweise an den Sonnenblenden. Die Materialqualität in als teuer zu instandsetzender Lack.
+der Fahrgastkabine ist ordentlich. Die oberen Türbrüstungen
+3,0 Alltagstauglichkeit
+Die 58,3 kWh fassende Batterie des EV3 kann serienmäßig mit steigern als auch eine automatische Konditionierung mittels
+Wechselstrom (AC, Steckertyp 2) und Gleichstrom (DC, Ste- Schnelllader als angefahrenes Navigationsziel. Eine volle Bat-
+ckertyp CCS) geladen werden. Ein AC-Ladekabel mit Typ-2-Ste- terie erlaubt auf Basis des Ecotest-Verbrauchs eine Reichweite
+cker ist serienmäßig dabei und kann im Fach unter der Front- von rund 380 km. Im Stadtverkehr sind mit rund 500 km auch
+haube (Frunk) verstaut werden, ein Ladegerät für die Haus- deutlich größere Strecken möglich, auf der Autobahn oder bei
+haltssteckdose (Schuko) ist über das Zubehör-Programm zu be- tiefen Temperaturen mit um die 300 km aber auch deutlich we-
+ziehen. Das Laden über die Haushaltssteckdose (230 V) dauert niger.
+etwa 29 Stunden und geht mit deutlich höheren Ladeverlusten Die Außenlänge von 4,30 m ist für die Stadt noch tauglich, der
+als beim Laden mit 11 kW einher. An einer geeigneten Wallbox Wendekreis mit 11 m ebenfalls. Die Breite kann mit 2,09 m
+benötigt man mit Wechselstrom für die Vollladung etwa 6 (inkl. Außenspiegeln) aber schon hinderlich werden. Als maxi-
+Stunden (Ladeleistung: 11 kW). Deutlich schneller geht es mit male Zuladung sind im Falle des Testwagens 516 kg erlaubt - ge-
+Gleichstrom über CCS; die Ladung von 10 auf 80 Prozent dau- nug für vier Erwachsene und deren Gepäck. Auf dem Dach dür-
+erte im Test an einer entsprechend leistungsfähigen Ladesäule fen Lasten bis 80 kg transportiert werden, eine Dachreling ist
+praxistaugliche 29 Minuten - die teureren Kia-Modelle mit 800- serienmäßig an Bord. Die erlaubte Stützlast auf der optionalen
+V-Batterie schaffen diesen Sprint in unter 20 min. Kia gibt eine Anhängekupplung beträgt 100 kg, genug für einen Heckträger
+maximale Ladeleistung in Höhe von 101 kW an, die der Testwa- mit zwei Pedelecs. Als Zugfahrzeug ist der EV3 aber nicht prä-
+gen mit maximal 99 kW nur knapp verpasst. Positiv ist, dass der destiniert: Sowohl ungebremste als auch gebremste Anhänger
+EV3 bereits kurz nach dem Anstecken nah an seiner maxima- dürfen nur magere 500 kg wiegen. Eine Bereifung mit Not-
+len Ladeleistung lädt und dieses Niveau bis etwa 70 Prozent La- laufeigenschaften oder ein Notrad samt Wagenheber und Rad-
+dezustand hält. Wichtig für kalte Tage: Der EV3 besitzt sowohl mutternschlüssel sind nicht erhältlich, zumindest ein Reifen-
+eine manuelle Batteriekonditionierung, mit der man den Akku pannenset ist serienmäßig an Bord.
+per "Knopfdruck" vorwärmen kann, um die Ladeleistung zu
+Autotest © ADAC e.V. | Seite 2
+Kia EV3 (58,3 kWh) Earth
+3,2 Licht und Sicht
+Die Übersicht über die Fahrzeugenden gelingt gut. Zwar ist die
+Vorderkante der Motorhaube nicht direkt einsehbar, lässt sich
+aber ordentlich abschätzen. Der Heckabschluss hinten lässt
+sich auf Grund des gerade abfallenden Hecks leicht einschät-
+zen. Die Sicht auf den Verkehr ist, wie für ein SUV zu erwarten,
+dank der erhöhten Sitzposition gut. Die Rundumsicht fällt nur
+ausreichend aus, da die breiten C-Säulen und die nicht ver-
+senkbaren Kopfstützen das Sichtfeld nach hinten deutlich ein-
+schränken. Die Sicht auf Hindernisse vorn gelingt ordentlich,
+nach hinten ist sie deutlich schlechter, wenngleich noch aus-
+reichend. Kia ist sich dessen bewusst und verbaut deshalb zu-
+sätzlich zu den serienmäßigen Einparksensoren an Front und
+Heck eine Rückfahrkamera. Letztere besitzt keine Reinigungs-
+Die Rundumsicht ist nach hinten eingeschränkt. Serienmäßig
+düsen und ist nicht vor Verschmutzung geschützt. Optional helfen Einparksensoren und eine Rückfahrkamera, optional
+lässt sich der EV3 mit einer 360-Grad-Kamera ausrüsten, die ei- ein 360-Grad-Kamerasystem.
+nen sehr guten Überblick rund um das Fahrzeug bietet. Mit im
+gleichen Paket ist dann auch ein Einparkassistent dabei, wel-
+Rundumsicht
+cher Einparkmanöver selbstständig ausführt. Die Scheibenwi-
+Die Rundumsichtnote informiert über die Sichtbehinderung
+scher liefern eine ordentliche Leistung ab, leider fehlen soge- des Fahrers durch Fensterpfosten und Kopfstützen
+nannte "Aero-Wischer", die auch bei hohen Geschwindigkeiten
+bestmöglich funktionieren. Zudem ist der Heckwischer recht 3,0
+klein und hinterlässt nur ein schmales Sichtfenster. Bei den
+Scheinwerfern setzt Kia in jeder Version des EV3 auf ein Voll-
+3,3 4,3 5,2
+LED-System mit statischem Fernlichtassistenten. Gegen Auf-
+preis gibt es die im Testwagen verbauten Scheinwerfer mit
+zwölf LED-Modulen, die auch eine optisch umfangreiche 5,3
+Lichtsignatur an Front und Heck mitbringen, aber keinen
+handfesten Funktionsvorteil bringen. Beiden Lichtsystemen Vorderes und hinteres Nahfeld
+gemein ist die manuelle Leuchtweitenregulierung und die feh- Die Noten des vorderen und hinteren Nahfeldes zeigen, wie
+lende Scheinwerferreinigungsanlage. Die Ausleuchtung der gut der Fahrer Hindernisse unmittelbar vor und hinter dem
+Fahrzeug erkennt.
+Fahrbahn ist zumeist gut, wenngleich der Lichtkegel etwas
+schmal ausfällt und gerade bei Überlandfahrten etwas an Über-
+blick zur Seite vermissen lassen. Zudem gibt es keine zusätzli-
+chen Lichtfunktionen wie etwa ein Abbiege- oder Kurvenlicht. 2,8 4,2
+Kurzum: Der EV3 bietet beim Thema Licht nur eine solide
+Grundausstattung, die Konkurrenz hingegen deutlich mehr.
+- Bei aktivierter Warnblinkanlage kann keine
+Fahrtrichtungsänderung mehr angezeigt werden. Besonders
+hinderliche beispielsweise beim Auffahren auf ein Stauende
+und gleichzeitigem Spurwechsel.
+2,0 Ein-/Ausstieg
++ Der Einstieg in den EV3 gelingt gut. Der vordere Position). Die Rücksitzbank lässt sich ebenfalls recht leicht
+Türausschnitt ist großzügig bemessen, einzig im Kopfbereich erreichen, doch auch hier limitiert das niedrig verlaufende
+könnte der waagrecht verlaufende Dachbereich noch mehr Dach den Einstieg für größere Personen. Zudem ragt der
+Raum bieten. Förderlich für einen komfortablen Ein- und hintere Radlauf in den Türausschnitt. Positiv: Da es hinten
+Ausstieg ist darüber hinaus die erhöhte Sitzposition, bei der die keinen Mitteltunnel gibt, gelingt das "Durchrutschen"
+Sitzfläche 54 cm über der Straße liegt (Sitz in unterster mühelos. Die Ver- und Entriegelung klappt einfach dank des
+Autotest © ADAC e.V. | Seite 3
+Kia EV3 (58,3 kWh) Earth
+serienmäßig verbauten schlüssellosen Zugangssystems. In der nutzerfreundlichere Wahl. Der schlüssellose Zugang verfügt
+Ausstattungsvariante Earth kann der Kia auch mit dem eigenen über einen zuverlässigen Diebstahlschutz, mittels
+Smartphone auf- und abgeschlossen werden. Die flächig Funkverlängerer kann die Zentralverriegelung nicht überlistet
+versenkten Türgriffe sind in der Handhabung mitunter etwas werden. Weitere Informationen dazu unter
+hinderlich, klassische Bügelgriffe wären hier die www.adac.de/keyless.
+2,3 Kofferraum-Volumen
++ Der Kofferraum des Kia EV3 fasst ein großzügiges
+Standardvolumen (unterhalb der Kofferraumabdeckung,
+aufgestellte Rücksitzlehnen) von 420 l. Zudem verfügt er über
+einen variablen Ladeboden, mit dem sich vom
+Standardvolumen 125 l nach unten abtrennen lassen. Unter
+dem Ladeboden in tiefster Position befinden sich weitere 25 l
+Stauraum für kleine Utensilien. Entfernt man die
+Kofferraumabdeckung und nutzt den Stauraum bis unters
+Dach, fasst das Gepäckabteil 555 l. Alternativ lassen sich neun
+Getränkekisten unterbringen. Klappt man die Rückbank um
+und beschränkt sich auf den Stauraum bis zur
+Fensterunterkante (aus Sicherheitsgründen empfehlenswert),
+lassen sich 770 l verstauen. Unter Ausnutzung des kompletten
+Das Ladevolumen ist in allen Konfigurationen großzügig, der
+Raums hinter den Vordersitzen sind 1.305 l Stauvolumen Ladeboden kann nach oben oder unten versetzt werden.
+verfügbar.
+2,7 Kofferraum-Nutzbarkeit
+Die Nutzbarkeit des Kofferraums ist ordentlich. Die Heck-
+klappe ist serienmäßig konventionell zu öffnen, im Paket bie-
+tet Kia auch eine elektrische Öffnung mitsamt Fußkick-Funk-
+tion an. Zudem lässt sich dann die Öffnungshöhe einstellen,
+was bei niedrigen Parkgaragen von Vorteil sein kann. Die sub-
+jektive Nutzbarkeit geht ebenfalls in Ordnung, ein Talent des
+Kia ist diese Disziplin allerdings nicht. Die Ladekante liegt 77
+cm über der Fahrbahn und damit ziemlich hoch. Der variable
+Ladeboden besitzt keine Halterung, wenn man ihn aufstellt
+und auch das Rollo lässt sich nicht an einem definierten Ort
+verstauen. Des Weiteren gibt es keine Steckdose im Kofferraum
+und die Ausleuchtung des Ladeabteils mit nur einer kleinen
+LED-Leuchte fällt spärlich aus. Kaum ins Gewicht fällt die zwei Die Ladekante liegt hoch, der Kofferraum ist optional
+Zentimeter hohe Bordwand; ist der variable Ladeboden in der elektrisch zu öffnen.
+unteren Position beträgt sie 18 Zentimeter. Die Heckklappe öff-
+net weit genug, erst ab einer Körperhöhe von über 1,95 m muss
+man auf den Kopf achten, um sich nicht zu stoßen.
+2,7 Kofferraum-Variabilität
+Die Variabilität des Kofferraums fällt passabel aus. Die Rück- Arretierungen in den Seitenverkleidungen lässt sich bodennah
+sitzlehne lässt sich nur zweiteilig asymmetrisch teilen, eine ein Gepäcknetz einspannen. Links gibt es ein kleines offenes
+Durchlademöglichkeit gibt es nicht. Die Entriegelung muss Fach, Taschenhaken verbaut Kia nicht.
+über die Fondtüren erfolgen, im Kofferraum selbst gibt es keine
+Möglichkeit. Immerhin: Es gibt Halterungen für die Gurte, da-
+mit sie nicht eingeklemmt werden können. Dank der vier
+Autotest © ADAC e.V. | Seite 4
+Kia EV3 (58,3 kWh) Earth
++ Unter der Frontklappe befindet sich ein gut nutzbarer
+Frunk mit 15 l Stauvolumen, der für das mitgelieferte Typ-2-
+Ladekabel ausreicht.
+2,4 INNENRAUM
+2,7 Bedienung
+Das Lenkrad kann manuell in Höhe und Weite angepasst wer-
+den, der Verstellbereich ist ausreichend - eine elektrische Ein-
+stellung gibt es nicht. Die Pedale sind günstig angeordnet. Der
+Motorstart erfolgt über den Knopf am Fahrtrichtungshebel, der
+als zweiter Lenkstock rechts unten hinter dem Lenkrad ausge-
+führt ist - für einen Neuling hinter dem Steuer des EV3 unge-
+wohnt. Hat man die Position aber mal verinnerlicht, erweist
+sich das Konzept durchaus als praxistauglich. Der Startknopf
+wie auch die Modi D, N, R und P sind beleuchtet, die ausge-
+wählte Stufe farblich abgesetzt. Die beiden Displays im Cockpit
+des EV3 sind mit 12,3 Zoll vorbildlich groß, damit steht er sogar
+dem Topmodell EV9 in nichts nach. Das Kombiinstrument ist
+in den meisten Einstellungen klar gezeichnet und auch die An-
+Die klassischen Tasten am Lenkrad sind blind bedienbar, die
+zeige zwischen den Instrumenten gut ablesbar. Der Hauptbild- Touchfelder für Hauptfunktionen unter dem Monitor hinge-
+schirm des Infotainmentsystems liegt weit oben und damit gen nicht. Zudem wird die Klimabedieneinheit vom Lenkrad
+passend im Sichtfeld des Fahrers. Das Multimediamenü ist ver- verdeckt.
+ständlich strukturiert, aber umfangreich. Das separate Klima-
+Lenkrad sind klar definiert und durch Wippen und Walzen
+bedienteil zwischen den beiden Monitoren ist übersichtlich
+flankiert - so kann man den Kia mit der Zeit ohne den Blick von
+gestaltet, allerdings wird es teilweise vom Lenkradkranz ver-
+der Straße abzuwenden zielsicher bedienen.
+deckt. Schnellwahltasten für Hauptmenüs wie Navigation oder
+Medienwiedergabe gibt es ebenfalls - allerdings als Sensorflä- - Der Schalter für die elektrische Handbremse ist links unter
+chen stirnseitig an der Instrumententafel. Das sieht freilich dem Lenkrad versteckt und so für den Beifahrer im Notfall
+modern aus, bringt ergonomisch betrachtet aber nur Nachteile praktisch nicht erreichbar. Man muss sich zum Schließen der
+mit sich (keine klare Abgrenzung, nicht haptisch fühlbar, kein komplett geöffneten Türen weit aus dem Auto lehnen, weil die
+klarer Druckpunkt). Weitere serienmäßige und komfortstei- Griffmulden in den Türverkleidungen wenig günstig platziert
+gernde Helferlein sind beispielsweise der Licht- und Regen- sind. Das Head-up-Display, welches Blickabwendungszeiten
+sensor sowie die elektrischen Fensterheber samt Automatik minimieren und damit die Fahrsicherheit erhöhen kann, ist
+vorn. Für die Einstellung der Lautstärke gibt es noch eine sepa- nur in der höchsten Ausstattungsvariante GT-Line bestellbar.
+rate kleine Walze an zentraler Stelle, auch die Tasten am
+1,7 Multimedia/Konnektivität
++ Um im Kia EV3 in Sachen Multimedia und Konnektivität Verkehrsprognosen und Ankunftszeiten sowie zuverlässigere
+gut ausgestattet zu sein, muss man keine teuren Optionen Neuberechnungen der Route möglich werden. Ladestopps
+wählen. Bis auf das höherwertige Harman/Kardon- werden in die Routenplanung integriert, auch wird die Ladezeit
+Soundsystem ist auch beim Earth alles dabei, was ein in der Gesamtreisezeit berücksichtigt. Das Navi macht
+modernes Auto benötigt. Ein Radio mit DAB-Empfang, Apple außerdem Vorschläge, bis zu welchem Batteriestand man
+CarPlay und Android Auto (beides kabellos) sowie eine jeweils laden sollte, damit die geplante Route aufgeht. Die
+Bluetooth-Freisprechanlage sind an Bord, auch ein integrierte Sprachsteuerung verfügt über Basisumfänge, man
+Navigationssystem mit Echtzeit-Verkehrsinformationen. kann alternativ die Spracherkennung eines kompatiblen
+Over-the-Air-Updates sind ebenfalls möglich, um mit Smartphones nutzen. Es gibt USB-Anschlüsse vorn und hinten,
+künftigen Updates das Infotainment auf Stand zu halten, ohne für die vorderen Plätze zudem eine 12-V-Steckdose. Über die
+den Händler besuchen zu müssen. Die Fahrtrouten können induktive Ladeschale in der Mittelablage kann man ein
+online in der Cloud berechnet werden, sodass genauere entsprechendes Smartphone aufladen. Der Kia EV3 verfügt
+Autotest © ADAC e.V. | Seite 5
+Kia EV3 (58,3 kWh) Earth
+zudem über die sogenannten KIA Connect Onlinedienste, die verschiedene Fahrzeug-informationen wie Ladestand und -
+zahlreiche Funktionen wie Live Services (u. a. status abgerufen werden. Es ist überdies möglich,
+Verkehrsinformationen, Wetter, Ladesäulen, Parkhaussuche) verschiedene Nutzerprofile anzulegen und mit der Kia-App zu
+und Remote-Funktionen über die integrierte SIM-Karte verknüpfen.
+ermöglichen. Mittels der Smartphone-App können auch
+2,0 Raumangebot vorn
++ Das Raumangebot reicht vorn für bis zu zwei Meter große schmalen Seitenfenster. Wer auf die letzten Zentimeter
+Insassen, die Kopffreiheit bietet dann sogar noch zusätzlichen Kopffreiheit verzichten kann, bestellt das optionale
+Platz. Die Innenraumbreite ist der Klasse entsprechend, man Glasschiebedach, welches nochmal mehr Licht in den
+fühlt sich keineswegs beengt. Die subjektive Raum- Innenraum bringt. Bei Fahrten in der Dunkelheit gefällt die
+wahrnehmung ist dank des hellen Fahrzeughimmels recht gut. optionale mehrfarbige Ambiente-beleuchtung. Sie lockert den
+Eingeschränkt wird sie durch die hohe Seitenlinie und die eher Innenraum auf und schafft ein besseres Raumgefühl bei Nacht.
+2,8 Raumangebot hinten
+Das Platzangebot im Fond ist ordentlich. Die Kopffreiheit reicht
+für bis zu 1,90 m große Personen, die Beinfreiheit theoretisch
+sogar für bis zu zwei Meter Körpergröße. Die Innenbreite ist für
+zwei Passagiere passend, zu dritt wird es auf langem Strecken
+vermutlich zu eng. Das subjektive Raumgefühl ist hinten noch-
+mal etwas beengter als in der ersten Reihe. Dies liegt auch hier
+an der hohen Seitenlinie und den schmalen Seitenfenstern.
+Hinzu kommt die recht wuchtige C-Säule, die den Blick nach
+draußen blockieren kann und ohne Fenster auskommt.
+2,7 Innenraum-Variabilität
+Die Innenraumvariabilität des EV3 beschränkt sich auf das ge- Das Platzangebot auf der Rücksitzbank ist gut, das subjektive
+teilte Umklappen der Rücksitzlehne. Eine Längs- oder Nei- Raumempfinden eingeschränkt.
+gungsverstellung gibt es nicht. Ablagen bietet der Koreaner Of-
+Handschuhfach fällt recht groß aus und ist beleuchtet, aber
+fene wie Geschlossene. Zwischen den Vordersitzen gibt es ein
+nicht abschließbar und ohne geräuschdämpfende Oberfläche.
+großes offenes Fach, das auch die beiden Becherhalter beher-
+Die Fächer in den Türen sind vorn ausreichend dimensioniert
+bergt. Stirnseitig befindet sich die Ablage für das Smartphone.
+und fassen auch 1-Liter-Flaschen problemlos. Hinten fallen sie
+Obwohl die Ablageflächen hier großzügig ausfallen, sind sie zu
+kleiner aus, sind aber dennoch praxistauglich. Weitere Ablagen
+tief positioniert. Unter der Mittelarmlehne gibt es kein Fach,
+hinten findet man in Form eines offenen Fachs am Ender der
+doch ein Teil der Lehne lässt sich nach vorn wie ein kleiner
+Mittelkonsole, den geschlossenen Lehnentaschen und den
+Tisch ausfahren. Praktisch, um während einer Ladepause bei-
+beiden Becherhaltern in der ausklappbaren Mittelarmlehne.
+spielsweise ein iPad oder die Brotzeit abzustellen. Das
+2,6 KOMFORT
+2,8 Federung
+Das Fahrwerk des EV3 besteht aus einer klassischen MacPher- Prozentpunkte. So übertragen sich Fahrbahnunebenheiten vor
+son-Vorderachse sowie einer Mehrlenkerachse hinten. Die allem innerorts spürbar an die Insassen, so richtig in Ruhe lässt
+Dämpfer sind in jeder Ausstattungsvariante konventionell. Op- einen der EV3 dann nicht. Einzelhindernisse wie abgesenkte
+tionale Adaptivdämpfer, wie beispielsweise beim Konkurren- Gullydeckel oder Schlaglöcher hingegen pariert der Koreaner
+ten Skoda Elroq, gibt es nicht. Dennoch gelingt dem EV3 ein zumeist gut. Auf der Autobahn bewegt man sich in der Regel
+passender Kompromiss aus Komfort und Dynamik, für ein auch komfortabel, stößt man auf Abschnitte mit kurzen Wel-
+wirklich gutes Fahrwerk fehlen aber noch ein paar len, lässt einen das Fahrwerk das aber spüren. Auf der
+Autotest © ADAC e.V. | Seite 6
+Kia EV3 (58,3 kWh) Earth
+Landstraße könnte der Aufbau in zügig gefahrenen Kurven ohne aber zu schaukeln. Querhindernisse wie Geschwindig-
+noch etwas ruhiger liegen, der EV3 nimmt sich seine Freiheiten keitsschwellen überwindet der Stromer ohne große Mühen.
+2,7 Sitze
+Serienmäßig verbaut Kia im Modell Earth in den Grundfunkti- der Kopfstützen, welche sich nicht nur in der Höhe, sondern
+onen mechanisch einstellbare Vordersitze inklusive Höhen- auch in der Längsrichtung einstellen lassen. Der Gurtaustritt
+verstellung für den Beifahrersitz. Mit dem entsprechenden Zu- lässt sich an die Fahrerstatur anpassen, die Mittelarmlehne
+satzpaket ist der Fahrersitz elektrisch einstellbar (inklusive hingegen bleibt fixiert. Auf der Rücksitzbank warten außen
+Sitzflächenneigung) und mit einer Lendenwirbelstütze ausge- ebenfalls gut gepolsterte Sitze, der Seitenhalt fällt aber zu ge-
+stattet. Die Memory-Funktion ist genauso wie die Lendenwir- ring aus. Der mittlere Sitz ist schmal und recht straff gepolstert.
+belstütze für den Beifahrersitz dem Topmodell GT-line vorbe- Die Sitzposition der äußeren Plätze ist langstreckentauglich,
+halten. Die Sitze sind sowohl an der Sitzfläche als auch an den auch wenn der Kniewinkel etwas spitz ausfällt. Sowohl vorn als
+Lehnen körpergerecht geformt. Der Seitenhalt ist entsprechend auch hinten fallen die Armlehnen in den Türen positiv auf: sie
+der Performance des EV3 passend gewählt und bietet den nöti- sind weich gepolstert.
+gen Halt ohne einzuengen. Lobenswert ist der Einstellumfang
+2,4 Innengeräusch
++ Der gemessene Innengeräuschpegel bei 130 km/h beträgt Klasse auffallend leise. Fahrgeräusche werden demnach gut
+67,2 dB(A), was einem ordentlichen Geräuschkomfort bei gefiltert, den Antrieb hört man quasi nicht. Windgeräusche
+dieser Geschwindigkeit entspricht. Bei niedrigerem Tempo ist treten nicht über Gebühr und nicht lokal gebündelt in
+die Dämmung nochmals wirksamer, hier ist der EV3 für seine Erscheinung.
+2,2 Klimatisierung
++ Eine Zweizonen-Klimaautomatik samt Stand- Durchfahren eines Tunnels und beim Reinigen der
+klimatisierung ist beim EV3 stets an Bord. Die Intensität des Frontscheibe. Für die hinteren Insassen stehen
+Automatikmodus kann in drei Stufen eingestellt werden. Belüftungsdüsen im Fußraum sowie am Ende des
+Ebenso lässt sich der Luftaustritt oben, Mitte und unten einzeln Mitteltunnels zur Verfügung. Die Sitzheizung vorn und
+anwählen, allerdings nur für Fahrer und Beifahrer gemeinsam. Lenkradheizung sind im Modell Earth stets serienmäßig,
+Eine vollwertige Umluftautomatik ist nicht vorhanden, getönte Scheiben ab der B-Säule sind gegen Aufpreis zu haben.
+immerhin aktiviert der EV3 die Umluftfunktion beim Belüftete Vordersitze bietet Kia nur im Topmodell GT-Line an.
+1,1 MOTOR/ANTRIEB
+1,4 Fahrleistungen
++ Der Kia EV3 verfügt unabhängig von der Akkugröße immer Von 15 auf 30 km/h geht es in unter einer Sekunde. Damit fädelt
+über einen Elektromotor an der angetriebenen Vorderachse. der Koreaner zügig in den fließenden Verkehr ein. Von 60 auf
+Die permanenterregte Synchronmaschine leistet 150 kW/204 100 km/h wird in 3,9 s beschleunigt, von 80 auf 120 km/h in 5,3
+PS und ein maximales Drehmoment von 283 Nm. Damit ist der s. Kia verspricht für den Sprint von 0 auf 100 km/h 7,5 s, die
+Koreaner für den Alltag ausreichend gut motorisiert. Dass sich Höchstgeschwindigkeit wird schon bei 170 km/h abgeregelt.
+der EV3 im Antritt kraftvoll anfühlt, belegt die Zeitmessung:
+1,1 Laufkultur/Leistungsentfaltung
++ Der E-Antrieb kann hinsichtlich der Laufkultur vollauf gekapselt ist. Der Elektromotor zieht vom Start mit leichter
+überzeugen. Es sind weder Vibrationen zu spüren noch Verzögerung, aber mit Nachdruck an, gibt seine Leistung
+störende Motorgeräusche zu hören - selbst das Surren des gleichmäßig ab und lässt erst bei Autobahngeschwindigkeiten
+Elektromotors ist kaum zu vernehmen, weil der Motor gut und dann hohen Drehzahlen spürbar nach.
+Autotest © ADAC e.V. | Seite 7
+Kia EV3 (58,3 kWh) Earth
+0,9 Schaltung/Getriebe
++ Der Elektromotor deckt ein sehr weites Drehzahlband ab, schnell. Über die Schaltwippen am Lenkrad kann man die
+daher benötigt der EV3 kein Getriebe mit verschiedenen Rekuperation beeinflussen, von freiem Rollen über
+Übersetzungsstufen. An das Einstellen der Fahrstufe über den verschiedene Verzögerungsstufen bis hin zu einer
+Hebel am Lenkstock unten rechts muss man sich gewöhnen, automatischen, dynamischen Rekuperationssteuerung ist
+funktional ist er dann durchaus. Das Umschalten von alles möglich. Die elektrische Handbremse mit Autohold-
+Vorwärts- auf Rückwärtsfahrt von Systemseite aus klappt Funktion ist Serie.
+2,1 FAHREIGENSCHAFTEN
+2,2 Fahrstabilität
++ Die Fahrstabilität des Kia EV3 ist in nahezu allen Grenzen, was der Fahrstabilität weiter zuträglich ist. Die
+Disziplinen gut. Reißt man bei Geradeausfahrt vehement am Fahrdynamik des Koreaners kann sich ebenfalls sehen lassen.
+Lenkrad (Beispiel Schreckmoment), setzt der Kia diesen Dank der direkten Lenkung absolviert man den Weg durch die
+Lenkimpuls zwar in eine deutliche Fahrtrichtungsänderung Pylonen ohne viel Lenkarbeit, das Heck wird vom ESP nicht
+um, bleibt dabei aber fahrstabil und stellt den Fahrer vor keine rigoros eingebremst und lenkt ein wenig mit, was Fahrfreude
+großen Herausforderungen. Der Geradeauslauf ist stets gut und vermittelt. Provoziert man in der Kurve eine schnelle
+fördert ein entspanntes Fahren. Im ADAC Ausweichtest liefert Verschiebung der Achslast auf die Vorderachse (Bremsen oder
+der kompakte Koreaner ebenfalls eine gute Leistung ab. Den schnell vom Fahrpedal gehen) drängt das Heck nur leicht, ein
+schnellen Lenkimpuls weg vom Hindernis setzt der Kia Gegenlenken wird nicht nötig. Die Traktion ist bei Trockenheit
+ziemlich direkt um und gerät nur in ein leichtes Untersteuern. zumeist gut, leichten Schlupf bei Nässe könnte die
+Das Stabilitätsprogramm arbeitet sensibel und baut moderat Traktionskontrolle noch feiner abregeln.
+Geschwindigkeit ab. Die Aufbaubewegungen halten sich in
+2,9 Lenkung
+Die Lenkung des EV3 passt in ihrem Charakter zum komfortab- ist klar definiert, was ein müheloses Geradeausfahren ermög-
+len Stromer. Im Vergleich zu manch anderem E-Auto fällt auf, licht. Die Rückstellung, etwa nach dem Abbiegen, könnte aus-
+dass die Bedienkräfte der Lenkung schon etwas höher liegen. geprägter sein, um auch hier den Fahrer noch mehr zu unter-
+Damit lenkt sich der EV3 nicht ganz so soft und beliebig, son- stützen und das Lenken weiter in den Hintergrund zu rücken.
+dern man hat umgangssprachlich "etwas in der Hand". Beim Von Anschlag zu Anschlag benötigt man 2,7 Umdrehungen, da-
+Rangieren und Parkieren hingegen arbeitet die Lenkung leicht- mit ist die Lenkung direkt, ohne aber nervös zu wirken.
+gängig und unterstützend - so soll es sein. Die Mitteilsamkeit
+- Beschleunigt man vehement, wird die Lenkung für einen
+der Lenkung, also das "Lenkgefühl", ist ordentlich. Die wich-
+kurzen Moment leicht, was die Fahrzeugkontrolle leider etwas
+tigsten Fahrbahninformationen fühlt man, besonders gefühl-
+schmälert.
+voll ist man aber nicht unterwegs. Die Mittellage der Lenkung
+1,5 Bremse
++ Für eine Vollbremsung aus 100 km/h bis zum Stillstand und unauffällig. Die Rekuperation ist in ihrer Bremswirkung
+benötigt der Elektro-Koreaner lediglich 32,2 m (Mittel aus zehn vielfältig einstellbar, allerdings setzt sie mit einer kurzen
+Vollbremsungen) - ein wirklich guter Wert. Bei moderaten Verzögerung ein, was bei genauem Betrachten etwas
+Bremsungen sind Ansprechen und Dosierbarkeit einwandfrei unharmonisch wirkt.
+Autotest © ADAC e.V. | Seite 8
+Kia EV3 (58,3 kWh) Earth
+1,8 SICHERHEIT DIE ASSISTENZSYSTEME IN DER ÜBERSICHT
+ESP Serie
+0,9 Aktive Sicherheit - Assistenzsysteme
++ Die aktive Sicherheitsausstattung des EV3 ist bereits
+Abstandswarnung nicht erhältlich
+serienmäßig sehr umfangreich, dafür gebührt den Koreanern
+ein großes Lob. Der Stromer verfügt neben der obligatorischen
+Kollisionswarnung Serie
+Verkehrszeichenerkennung über ein Notbremssystem mit
+Kollisionswarner, das auch in Abbiegesituationen reagiert.
+City-Notbremssystem Serie
+Zudem serienmäßig verbaut sind der Totwinkelassistent sowie
+der Querverkehrwarner hinten, der zusätzlich eine
+Vorausschauendes Notbrems-
+Serie
+Notbremsfunktion beim Ein- und Ausparken ermöglicht. system
+Gegen Aufpreis zeigt der Kia den Totwinkelbereich mittels
+Vorausschauender Kreu-
+Kamerabild in der Instrumentenkombination an, was für die Serie
+zungsassistent
+bestmögliche Übersicht sorgt. Die serienmäßige adaptive
+Vorausschauendes Fußgän-
+Geschwindigkeitsregelung mit automatischer Anpassung der Serie
+ger-Notbremssystem
+Geschwindigkeit verfügt über einen Lenkassistenten mit
+Querverkehrerkennung beim
+Spurwechselautomatik. Ist diese aktiviert, lässt sich der eher Serie
+Rückwärtsfahren
+träge Spurwechsel nicht so natürlich begleiten wie in manch
+anderem Modell. Das Zusammenspiel aus assistiertem Fahren
+Geschwindigkeitsbegrenzer Serie
+und gezieltem "Mitlenken" wird dann etwas hakelig. Wie
+gesetzlich vorgeschrieben ist auch der
+Tempomat nicht erhältlich
+Geschwindigkeitswarner (ISA) verbaut. Kia ermöglicht eine
+akustische Stummschaltung mittels Shortcut, die sich im
+Abstandsregeltempomat Serie
+Alltag als praktisch erweist - sofern man sich von der Funktion
+gestört fühlt. Mittels langem Drücken auf die Mute-Taste wird
+Autobahn-/Stauassistent Serie
+der Warner eingeschränkt, zeigt aber weiterhin die
+Geschwindigkeits-beschränkungen an.
+Verkehrszeichenerkennung Serie
+- Während die Fülle an aktiver Sicherheit noch ein Lob
+verdient, ist die Fahrerüberwachung mittels Kamera zu
+Spurassistent Serie
+sensibel ausgelegt. Die Warnung löst bereits aus, wenn man
+um den Lenkradkranz auf die Klimabedieneinheit blickt. So
+Totwinkelassistent Serie
+wird im Alltag aus einem grundsätzlich sinnvollen
+Sicherheitsfeature ein Ärgernis, dass man in der Folge
+deaktiviert - nicht im Sinne des Erfinders. Spurwechselautomatik Serie
+Ausweichassistent Serie
+2,1 Passive Sicherheit - Insassen
++ Beim Crashtest nach Euro NCAP-Norm schneidet der Kia Notfallassistent nicht erhältlich
+gut ab und erzielt 83 Prozent für die Insassensicherheit und
+insgesamt ein Fünf-Sterne-Ergebnis (Test 05/2025). Zu seiner Ausstiegswarnung Serie
+Sicherheitsausstattung gehören Front- und Seitenairbags vorn
+sowie von vorn nach hinten durchgehende Kopfairbags.
+Müdigkeitswarner Serie
+Zudem gibt es einen Center-Airbag zwischen den vorderen
+Sitzen, der eine Kollision der beiden vorderen Insassen
+Head-up-Display nicht erhältlich
+abschwächt. Knieairbags gibt es nicht, ebenso wenig
+Seitenairbags in der zweiten Sitzreihe. Die Kopfstützen bieten Warnblinker/Flashing Brake
+Serie
+vorn bis 1,95 m großen Menschen guten Schutz, hinten Light bei Notbremsung
+immerhin bis knapp 1,70 m großen Personen. Um die Insassen
+Serie (direkt mes-
+Reifendruck-Kontrollsystem
+vor dem Ladegut zu schützen, gibt es optional ein Trenngitter, send)
+das im Kofferraum hinter der Rücksitzbank montiert wird.
+Autotest © ADAC e.V. | Seite 9
+Kia EV3 (58,3 kWh) Earth
+Nach einem Unfall bremst der Koreaner selbstständig bis zum - Warndreieck und Verbandkasten sind unter dem
+Stillstand ab, um Folgekollisionen zu vermeiden. Zudem setzt Kofferraumboden untergebracht und so gerade bei vollem
+der Kia über die integrierte SIM-Karte einen Notruf ab und Ladeabteil schlecht erreichbar. Der EV3 verfügt über
+stellt, sofern möglich, eine Sprechverbindung zur automatisch ausfahrende Türgriffe, mit denen im Vergleich zu
+Rettungsleitstelle her. konventionellen Bügelgriffen weniger Kraft aufgebracht
+werden kann, wodurch sich die Türen - etwa nach einem
+Verkehrsunfall - schwieriger öffnen lassen.
+2,6 Kindersicherheit
+Bei der Kindersicherheit im Crashtest nach Euro NCAP-Norm Kindersitze
+kommt der Koreaner auf 84 Prozent der erreichbaren Punkte Die Grafik zeigt, welcher Sitzplatz sich wie gut für Kindersitze
+(Test: 05/2025). Der EV3 eignet sich grundsätzlich gut für den eignet.
+Transport von Kindern, allerdings gibt es einen deutlichen Kri-
+tikpunkt. Auf dem Beifahrersitz kann man Kindersitze ver-
+schiedener Ausführungen gut und lagestabil befestigen - zu-
+mindest mit dem Sicherheitsgurt, denn es gibt dort keine Iso-
+fix-Halterungen. Auf den beiden äußeren Rücksitzen stehen Is-
+ofix-Halterungen (inklusive i-Size-Freigabe) und Ankerhaken
+zur Verfügung; die Befestigung der Kindersitze über die Gurte
+ist auch möglich. Wenn man hinten außen einen ausladenden
+Kindersitz samt Basis mit Stützfuß verwendet, wird der Ver-
+stellbereich des jeweiligen Vordersitzes beeinträchtigt. In die-
+Notenskala
+sem Fall empfiehlt sich eine Probemontage der gewünschten
+sehr gut (0,6 – 1,5) gut (1,6 – 2,5) befriedigend (2,6 – 3,5)
+Kindersitze inklusive Probesitzen mit der ganzen Familie. Die ausreichend (3,6 – 4,5) mangelhaft (4,6 – 5,5)
+Kindersicherung der Fondtüren kann über einen Schlüssel-
+schalter an der jeweiligen Tür bedient werden und ist damit vor gespart, nämlich bei der Sicherheit. Beim Kia EV6 hat der
+Manipulation durch die Kinder geschützt. Hersteller im Zuge des Facelifts nachgebessert, beim EV sollte
+- Die Schließkräfte der Fensterscheiben im Fond liegen der Einklemmschutz serienmäßig in jeder Variante verbaut
+sein. Der mittlere Platz der Rückbank ist für einen Kindersitz
+deutlich über dem Grenzwert des ADAC Autotest. Dass Kia den
+nur bedingt geeignet, da der Gurt dort ungünstig verläuft und
+Einklemmschutz der hinteren Fenster nur in der GT-Line
+keine Isofix-Halterungen vorhanden sind.
+anbietet ist unverständlich. Hier wird an der falschen Stelle
+2,6 Fußgängerschutz
+Euro NCAP bewertet den Fußgängerschutz des EV3 mit 78 Pro- Verletzungsrisiko. Der vorausschauende Notbremsassistent
+zent der erreichbaren Punkte - ein ordentliches Ergebnis. Die kann helfen, Kollisionen mit Fußgängern oder Radfahren ab-
+Front ist gut entschärft, im Bereich der A-Säulen und dem zumildern oder ganz zu verhindern.
+Übergang zur Motorhaube besteht ein erhöhtes
+1,0 UMWELT/ECOTEST
+0,6 Verbrauch/CO2
++ Im Elektrozyklus des Ecotest wurde ein durchschnittlicher außerorts, Autobahn) des Ecotest zugrunde, ergibt sich für den
+Stromverbrauch von 17,1 kWh pro 100 km ermittelt. Für ein EV3 eine Reichweite von 380 km. Aus den 17,1 kWh/100 km
+Elektroauto im SUV-Format ist dieser Wert sehr gut, errechnet sich eine CO2-Bilanz von 86 g pro km (Basis
+wenngleich dieser Wert unter optimalen Bedingungen deutscher Strommix von 500 g/kWh, veröffentlicht 11/2020,
+ermittelt wurde. Diese Verbrauchsangabe beinhaltet auch die gültig für das Berichtsjahr 2021). Das ergibt im CO2-Bereich des
+Ladeverluste bei dreiphasiger Ladung mit 11 kW. Um die 58,3 Ecotest sehr gute 55 Punkte.
+kWh große Batterie einmal komplett vollzuladen, werden 65,6
+kWh benötigt. Legt man den gemischten Betrieb (innerorts,
+Autotest © ADAC e.V. | Seite 10
+Kia EV3 (58,3 kWh) Earth
+1,4 Schadstoffe
++ Direkt am Auto entstehen zwar keine km sind beispielsweise NOx-Emissionen von 69 mg/km
+Schadstoffemissionen, in den für die Stromversorgung in verbunden - dafür gibt es ein paar wenige Punkte Abzug, so
+Deutschland nötigen Kraftwerken aber schon. Diese dass der EV3 im Bereich Schadstoffe 46 von 50 Punkten erhält.
+Emissionen werden wie auch die CO2-Emissionen durch die Wird der Strommix sauberer, steigen automatisch die Punkte.
+Stromproduktion dem E-Auto zugerechnet. Je niedriger der Besonders effiziente Elektroautos können die vollen 50 Punkte
+Stromverbrauch des Autos, desto sauberer die Gesamtbilanz. erzielen. In der Summe steht der Kia aber sehr gut da, weil er 101
+Für den Ecotest ist nicht eine möglichst große Reichweite Punkte insgesamt erzielt - das ergibt souveräne fünf Sterne im
+entscheidend, sondern die Effizienz des Antriebs - egal welche Ecotest.
+Antriebsform. Mit einem Stromverbrauch von 17,1 kWh pro 100
+2,5 AUTOKOSTEN
+2,5 Monatliche Gesamtkosten
++ Der Kia EV3 startet zu einem Preis von 35.990 Euro und Gesamtkosten pro Monat in Euro
+kommt dann bereits mit einer ordentlichen Ausstattung und Anhand von Jahresfahrleistung und Fahrzeughaltedauer
+der kleineren der beiden Akku-Größen zu den Kunden. Im Test ermitteln Sie Ihre persönlichen monatlichen Kosten (Bei-
+spiel: 725 Euro bei 15000 km jährlicher Fahrleistung und 5
+tritt der Koreaner mit jener 58,3-kWh-Batterie und der
+Jahren Haltedauer).
+mittleren Ausstattungsvariante namens Earth zu einem Preis
+ab 38.290 Euro an, der Testwagenpreis beträgt 43.850 Euro. Kia
+schafft es in der 40.000-Euro-Liga ein attraktives Angebot auf
+die Beine zu stellen. Im Vergleich mit den oftmals teureren
+Konkurrenten fehlt es aber an Ausstattungstiefe. So gibt es
+keine Scheinwerfer mit weiteren Lichtfunktionen oder ein
+besonders vielseitiges Fahrwerk. Steht man vor der Frage,
+welche Akkugröße man nimmt, wird in den meisten Fällen der
+kleine Akku reichen. Mit einer Reichweite von 380 km und der
+Schnellladung von 10 auf 80 Prozent in 29 Minuten, verfügt
+man über ein alltagstaugliches E-Auto - zumal der Verbrauch
+vergleichsweise gering ausfällt. Ein deutliches
+Unterscheidungsmerkmal des Kia ist die im Vergleich zu
+Konkurrenz sehr lange Garantielaufzeit von 7 Jahren/150.000
+km auf das Gesamtfahrzeug. Andere Hersteller bieten hier weit
+weniger. Allerdings gilt diese Garantiedauer auch für den
+Hochvoltspeicher, hier haben sich 8 Jahre/160.000 km beinahe
+schon als Standard durchgesetzt. Die Unterhaltskosten für den
+Stromer fallen weitgehend moderat aus. Von der Kfz-Steuer ist
+er als Elektroauto noch bis 2030 ausgenommen, danach beträgt
+die Steuer 68 Euro im Jahr - leistbar. Die Versicherungs-
+einstufung fällt in der Haftpflicht (18) noch moderat aus,
+Teilkasko (28) und Vollkasko (26) hingegen sind
+überdurchschnittlich teuer.
+Autotest © ADAC e.V. | Seite 11
+Kia EV3 (58,3 kWh) Earth
+DIE MOTORVARIANTEN
+in der preisgünstigsten Modellversion
+Typ EV3 (58,3 kWh) Air EV3 (81,4 kWh) Air
+Aufbau/Türen SUV/5 SUV/5
+Leistung [kW (PS)] 150 (204) 150 (204)
+Max. Drehmoment [Nm] 283 283
+0-100 km/h [s] 7,5 7,7
+Höchstgeschwindigkeit [km/h] 170 170
+Verbrauch pro 100 km lt. Hersteller (WLTP) 14,9 kWh E 14,9 kWh E
+CO2 [g/km] lt. Hersteller (WLTP) 0 0
+Versicherungsklassen KH/VK/TK 18/26/28 18/26/28
+Steuer pro Jahr [Euro] 68 68
+Monatliche Gesamtkosten [Euro] 705 763
+Preis [Euro] 35.990 41.390
+Aufbau Versicherung Kraftstoff
+ST = Stufenheck KT = Kleintransporter KB = Kombi KH = KFZ-Haftpfl. N = Normalbenzin FG = Flüssiggas
+SR = Schrägheck HKB = Hochdachkombi GR = Van VK = Vollkasko S = Superbenzin G = Erdgas
+CP = Coupe TR = Transporter GE = Geländewagen TK = Teilkasko SP = SuperPlus E = Strom
+C = Cabriolet BU = Bus PK = Pick-Up D = Diesel
+RO = Roadster SUV = Sport Utility Vehicle
+INFORMATIONEN RUND UM EFFIZIENZ UND NACHHALTIGKEIT
+Effizienz (Verbrauch zu Gewicht) [kWh/100 km pro t]* 9,7
+Nutzwert pro Tonne Leergewicht
+• Sitzplätze 2,6
+• Kofferraum, normal/geklappt/dachhoch [l] 239/439/744
+• Dachlast/Anhängelast [kg] 46/342
+Benötigte Verkehrsfläche [m²] 7,96
+Herstellungsland Korea
+Energiebedarf bei Nutzung über 240.000 km [kWh/100 km]** n.b.
+Emissionen CO-Äquivalente bei Nutzung über 240.000 km [g/km]** n.b.
+2
+* Basis Ecotest-Verbrauch
+** Basis LCA-Tool von GreenNCAP, näheres unter www.GreenNCAP.com/LCA
+Bei Effizienz ist ein niedrigerer Wert besser, d.h. pro Tonne Gewicht muss der Verbrauch möglichst niedrig sein.
+Bei Nutzwert ist ein höherer Wert besser, d.h. pro Tonne Gewicht sollte möglichst viel Platz und Traglast zur Verfügung ste-
+hen.
+Autotest © ADAC e.V. | Seite 12
+Kia EV3 (58,3 kWh) Earth
+SPEZIFISCHE EIGENSCHAFTEN DES ELEKTRO-ANTRIEBS
+ELEKTROMOTOR WARNUNG BEI LEERER BATTERIE
+maximale Leistung 150 kW(204 PS) Warnbeginn bei leerer Batterie 25% SoC
+Dauerleistung nach Fahrzeugschein 50 kW 2. Warnung 15% SoC
+maximales Drehmoment 283 Nm Leistungsreduzierung ja
+Ecotest Verbrauch/Reichweite 17,1 kWh/100km/384 km Notfallstrecke bei Neustart n.b.
+BATTERIE LADEN
+Batteriegröße gesamt/nutzbar 58,3 kWh/58,3 kWh einstellbarer Ladestopp ja
+komplette Vollladung mit Ladeverlusten 65,6 kWh regelbare Ladeleistung ja
+Garantie/garantierte Kapazität 7 Jahre, 150.000km/70% Position der Ladeklappe Beifahrerseite vorne
+Entriegelung Ladekabel Schlüssel
+REKUPERATION
+Verzögerung bei Rekuperationsbegrenzung (z.B. Batterie voll) Ja LADEKABEL ANSCHLUSS SERIE / OPTION
+Stufen/Einstellung 6/Schaltwippen, Menü Schuko einphasig, 230 V, 10 A Option
+KLIMATISIERUNG Typ2 dreiphasig, 230 V, 32 A Serie
+Wärmepumpe (Serie / Option / nein) Option ANZEIGEN WÄHREND LADEVORGANG
+Klimatisierung im Innenraum einschränkbar (z.B. nur Fahrer) ja Ladestand in Prozent / Restkilometer ja/ja
+Standklimatisierung ja Anzeige Restdauer / Uhrzeit bis geladen ja/nein
+Steuerung Smartphone / Vorprogrammierung ja/ja Anzeige momentane Ladeleistung ja (kW)
+Ladeanzeige von außen sichtbar ja (LED am Ladeanschluss)
+LADEMÖGLICHKEITEN
+Steckertyp Anschluss Ausstattung Ladestrom Leistung Ladezeit
+Haushaltssteckdose einphasig, 230 V, AC Serie 6 - 10 A 1,3 - 2,3 kW 50,5 - 28,5 h
+Typ 2 einphasig, 230 V, AC Serie 6 - 32 A 1,3 - 7,4 kW 50,5 - 9 h
+Typ 2 zweiphasig, 230 V, AC
+Typ 2 dreiphasig, 230 V, AC Serie 6 - 16 A 4,1 - 11 kW 16 - 6 h
+DC Schnell CCS Serie bis zu 101kW 29min*
+*10 bis 80 %
+LADEKURVE DC
+NACHGELADENE REICHWEITE
+ADAC-Messung kursiv
+Autotest © ADAC e.V. | Seite 13
+Wk
+ni
+gnutsieledaL
+Ladevorgang 10 - 80 %
+Ø Ladeleistung 89 kW
+Ladedauer 00:29:00
+nachgeladene Energie 42 kWh
+nachgeladene Reichweite (EcoTest) 274 km
+Ladestand Batterie in Prozent
+Nachgeladen in kWh Reichweite SOC
+10 min 15,3 kWh 101 km 37%
+20 min 31 kWh 204 km 63%
+30 min 42,3 kWh 278 km 81%
+HERSTELLERANGABEN AUSSTATTUNG Kia EV3 (58,3 kWh) Earth
+Permanenterregte Synchronmaschine, vorn TECHNIK (° im Testwagen vorhanden)
+Leistung 150 kW/204 PS Adaptives Fahrwerk -
+Maximales Drehmoment 283 Nm Scheinwerfer Xenon/LED/Laser -/Serie/-
+Kraftübertragung Frontantrieb Abbiege-/Kurvenlicht -
+Getriebe 1-Gang-Reduktionsgetriebe Regen-/Lichtsensor Serie
+Höchstgeschwindigkeit 170 km/h Fernlichtassistent Serie(statisch)
+Beschleunigung 0-100 km/h 7,5 s Tempomat/Limiter/ACC -/Serie/Serie
+Verbrauch pro 100 km (WLTP) 14,9 kWh Einparkhilfe vorn/hinten Serie
+CO₂-Ausstoß 0 g/km Parklenkassistent 890Euro°(Paket)
+Stirnfläche/c-Wert n.b. Rückfahrkamera/360°-Kamera Serie/890 Euro°(Paket)
+W
+Klimaanlage Kältemittel R1234yf Head-up-Display -
+Reifengröße (Serie) 215/60 R 17H Verkehrszeichenerkennung Serie
+Länge/Breite/Höhe 4.300/1.850/1.560 mm Schlüsselloses Zugangssystem Serie
+Leergewicht/Zuladung 1.800/470 kg SICHERHEIT
+Kofferraumvolumen normal/geklappt 460/1.251 l Seitenairbag vorn/hinten Serie/-
+Anhängelast ungebremst/gebremst 500/500 kg Kopfairbag vorn/hinten Serie
+Stützlast/Dachlast 100/80 kg Knieairbag Fahrer/Beifahrer -
+Batteriekapazität (brutto) 58,3 kWh Kollisionswarnung/Notbremssystem Serie
+Garantie Allgemein/Rost 7 Jahre oder 150.000 km/12 Jahre Fußgänger-/City-Notbremsfunktion Serie
+Produktion Gwangmyeong, Korea Spurassistent Serie
+Spurwechselassistent Serie
+INNEN
+Radio/CD/USB/DAB Serie/-/Serie/Serie
+ADAC Messwerte Bluetooth-Freisprecheinrichtung Serie
+Navigationssystem Serie
+Überholvorgang 60-100 km/h (in Fahrstufe D) 3,9 s
+Elektrische Fensterheber vorn/hinten Serie
+Elastizität 60-100 km/h -
+Klimaanlage manuell/automatisch -/Serie
+Drehzahl bei 130 km/h -
+Autom. abblend. Innen-/Außenspiegel Serie/-
+Bremsweg aus 100 km/h 32,2 m
+Sitzheizung vorn/hinten Serie/-
+Reifengröße Testwagen 215/50 R19 97H
+Lenkradheizung Serie
+Reifenmarke Testwagen Hankook iON evo
+Höheneinstellbarer Fahrer-/Beifahrersitz Serie
+Wendekreis links/rechts 10,9/10,9 m
+Rücksitzlehne umklappbar Serie
+Ecotest-Verbrauch 17,1kWh/100km
+Stadt/Land/BAB - AUSSEN
+CO₂-Ausstoß Ecotest 0 g/km (WTW* 86 g/km) Anhängerkupplung 590Euro
+Reichweite 380 km Metalliclackierung 690Euro
+Innengeräusch 130 km/h 67,2 dB(A) Schiebedach/Panoramaglasdach 990Euro/-
+Fahrzeugbreite (inkl. Außenspiegel) 2.085 mm
+Leergewicht/Zuladung 1.754/516kg
+Kofferraum normal/geklappt/dachhoch 420/770/1.305l
+TESTURTEIL
+KOSTEN (pro Monat, fünfjährige Haltung, 15.000 km/Jahr)
+AUTOTEST (ohne Autokosten) 1,8
+Betriebskosten 103 Euro Werkstattkosten 61 Euro
+AUTOKOSTEN 2,5
+Fixkosten 132 Euro Wertverlust 429 Euro
+KATEGORIE NOTE KATEGORIE NOTE
+Monatliche Gesamtkosten 725 Euro
+Karosserie/Kofferraum 2,6 Motor/Antrieb 1,1
+Steuer pro Jahr 68 Euro
+Verarbeitung 2,4 Fahrleistungen 1,4
+Versicherungs-Typklassen KH/VK/TK 18/26/28
+Basispreis EV3 (58,3 kWh) Earth 38.290 Euro Alltagstauglichkeit 3,0 Laufkultur/Leistungsentfaltung 1,1
+Licht und Sicht 3,2 Schaltung/Getriebe 0,9
+INFORMATIONEN ZUM TESTFAHRZEUG Ein-/Ausstieg 2,0 Fahreigenschaften 2,1
+Pressefahrzeug EZ: 18.11.2024 Kofferraum-Volumen 2,3 Fahrstabilität 2,2
+Testwagenpreis inkl. Sonderausstattung 43.850 Euro Kofferraum-Nutzbarkeit 2,7 Lenkung 2,9
+Km-Stand bei Testbeginn 3.859 km Kofferraum-Variabilität 2,7 Bremse 1,5
+Auffälligkeiten/Mängel keine Innenraum 2,4 Sicherheit 1,8
+Bedienung 2,7 Aktive Sicherheit - Assistenzsysteme 0,9
+Dieser ADAC Autotest wurde nach dem seit 01.02.2019 gültigen Testprotokoll erstellt und ist nicht mit älteren Auto-
+tests vergleichbar. Die Autokosten basieren auf dem seit 01.02.2019 gültigen Berechnungsmodell. Stets aktuelle Au- Multimedia/Konnektivität 1,7 Passive Sicherheit - Insassen 2,1
+tokosten aller Modelle finden Sie unter www.adac.de/autokosten. Alle Bewertungen wurden nach strengen Quali- Raumangebot vorn 2,0 Kindersicherheit 2,6
+tätsvorgaben und nach bestem Wissen und Gewissen erstellt. Für die Richtigkeit aller erhobenen Daten und Aussa-
+gen wird die Haftung ausgeschlossen. Alle Angaben ohne Gewähr. *WTW: (Well-to-Wheel): Der angegebene CO2- Raumangebot hinten 2,8 Fußgängerschutz 2,6
+Ausstoß beinhaltet neben den gemessenen CO2-Emissionen auch die CO2-Emissionen, welche für die Bereitstellung Innenraum-Variabilität 2,7 Umwelt/EcoTest 1,0
+des Kraftstoffs entstehen. Durch die Well-to-Wheel Betrachtung ist eine bessere Vergleichbarkeit mit alternativen
+Antriebskonzepten (z.B. E-Fahrzeug) möglich. 1 Steuer nach WLTP-Zyklus für Fahrzeug in Serienausstattung. Die indi- Komfort 2,6 Verbrauch/CO2 0,6
+viduelle Steuer kann hiervon abweichen. Federung 2,8 Schadstoffe 1,4
+Notenskala Sitze 2,7
+sehr gut (0,6 – 1,5) gut (1,6 – 2,5) befriedigend (2,6 – 3,5) Innengeräusch 2,4
+ausreichend (3,6 – 4,5) mangelhaft (4,6 – 5,5) Klimatisierung 2,2 Stand: Mai 2025
+Test und Text: Dipl.-Ing. (FH) Andreas Milkutat
+Autotest © ADAC e.V. | Seite 14

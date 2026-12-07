@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0.0",
+  "variant_id": "tesla.model-y.hinterradantrieb.rwd",
+  "status": "proposed",
+  "identity": {
+    "make": "Tesla",
+    "make_slug": "tesla",
+    "model": "Model Y",
+    "model_slug": "model-y",
+    "generation": "Juniper",
+    "generation_slug": "juniper",
+    "variant_name": "Hinterradantrieb",
+    "variant_slug": "hinterradantrieb-rwd",
+    "trim": "Hinterradantrieb",
+    "model_year_from": 2025,
+    "body_style": "SUV",
+    "powertrain": "bev",
+    "vehicle_class": "M1"
+  },
+  "performance": {
+    "electric_motor_continuous_power_w": 114000,
+    "electric_motor_peak_power_w": 220000,
+    "drive": "fwd"
+  },
+  "energy": {
+    "battery_usable_wh": 60000,
+    "battery_gross_wh": null,
+    "consumption_wh_km": {
+      "wltp_combined": 131,
+      "real_world": 164
+    }
+  },
+  "dimensions": {
+    "own_weight_kg": 1906,
+    "max_permissible_mass_kg": 2416
+  },
+  "emissions": {
+    "co2_wltp_gpkm": 0
+  },
+  "registration": {
+    "first_registration_date": "2025-01-01"
+  },
+  "offers": [
+    {
+      "currency": "EUR",
+      "market": "AT",
+      "country": "AT",
+      "purchase_price_excl_vat_eur": 33325.0,
+      "list_price_minor": 3999000,
+      "price_date": "2026-02-19",
+      "vat_basis": "Tesla AT list price brutto inkl. 20% MwSt; netto NOT printed by any collected source",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "license": "published club test; factual price quotation (Tesla AT list price)",
+      "uncertainty": "derived_or_approximate"
+    }
+  ],
+  "price_tier": "approximate",
+  "price": {
+    "price_tier": "approximate",
+    "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+    "source_date": "2026-02-19",
+    "market": "AT",
+    "vat_basis": "Tesla AT list price brutto inkl. 20% MwSt; netto NOT printed by any collected source"
+  },
+  "warranty": {
+    "vehicle_years": 4,
+    "vehicle_km": 80000,
+    "battery_years": 8,
+    "battery_km": 160000,
+    "battery_soh_threshold_pct": 70
+  },
+  "extensions": {
+    "roadworthy": {
+      "composed_by": "scripts/roadworthy_compose_record.py (OPERATION ROADWORTHY)",
+      "composed_utc": "2026-12-06T22:35:00Z",
+      "evidence_artifact": "data/research/roadworthy/tesla_model_y_at_evidence_20261206.json",
+      "atlas_source_record": "no atlas batch; ADAC at6613 + OeAMTC auto touring test article",
+      "acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+      "publication_ready": false,
+      "blocking_verifiable_status": [
+        "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+        "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+        "independent acceptance per mission Chore 8",
+        "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+      ]
+    }
+  },
+  "field_provenance": {
+    "variant_id": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "canonical variant_id enacted by the composed record"
+    },
+    "identity.make": {
+      "status": "verified",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.model": {
+      "status": "verified",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.variant_name": {
+      "status": "verified",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.powertrain": {
+      "status": "verified",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "enum transform documented in the evidence artifact"
+    },
+    "identity.vehicle_class": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "KFG M1; convention per pilot_set_v2 and eea-2887803"
+    },
+    "registration.first_registration_date": {
+      "status": "approximate",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle — engine scenario_registration_date governs, labeled SCENARIO"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "status": "approximate",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "No source prints the GVW directly; documented Leergewicht+Zuladung arithmetic (formula and inputs documented; two independent sources agree exactly on the sum). Derived tier."
+    },
+    "dimensions.own_weight_kg": {
+      "status": "approximate",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "CONFLICT_PRESERVED: ADAC-AT6613 German test car 1.981 kg (equipment/wheels differ); OeAMTC AT-market base value primary. KDV 1967 Par. 1k equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "Tesla publishes no 30-min rating; value is per registration document via two independent club sources for the RWD configuration"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "BEV tailpipe CO2 = 0; ADAC 'CO2 lt. Hersteller (WLTP) 0'; convention per eea-2887803"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "status": "approximate",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6613-tesla-model-y/tesla-model-y.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "single ADAC Ecotest vehicle; OeAMTC independently measured 20,7 kWh/100 km under winter conditions (5 Grad, Test-Reichweite 302 km) — cold-weather deviation documented; standardized ADAC Ecotest value used for cross-vehicle comparability"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "status": "verified",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "offers.0.purchase_price_excl_vat_eur": {
+      "status": "approximate",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "DERIVED per approximate-price-protocol tier 'derived': 39.990,00 / 1,2 = 33.325,00 EUR (AT 20% MwSt statutory arithmetic; NoVA 0% BEV). Formula brutto/1.2, input 39.990,00 brutto (OeAMTC 19.02.2026), derivation date 2026-12-06. Approximate, never verified."
+    },
+    "offers.0.list_price_minor": {
+      "status": "verified",
+      "source_url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+      "source_date": "2026-02-19",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "provenance.confidence": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    }
+  },
+  "provenance": {
+    "confidence": "official",
+    "reviewed_by": null,
+    "sources": [
+      {
+        "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
+        "name": "ADAC e.V. — ADAC Autotest: Tesla Model Y (at6613) — test configuration 220 kW RWD (Juniper)",
+        "url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+        "retrieved": "2026-12-06T22:05:00Z",
+        "licence": "published club test; factual price quotation (Tesla AT list price)",
+        "role": "primary_official",
+        "confidence": "official",
+        "sha256": "3c117d34668362fac634e0645f754c3969510ab96011cc808afb85d811704d50"
+      },
+      {
+        "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
+        "name": "OeAMTC (auto touring) — Tesla Model Y Hinterradantrieb: Einstiegsmodell im Test (19.02.2026)",
+        "url": "https://www.oeamtc.at/autotouring/auto/tesla-model-y-hinterradantrieb-einstiegsmodell-im-test-85149657",
+        "retrieved": "2026-12-06T22:30:00Z",
+        "sha256": null,
+        "licence": "published club test; factual data quotation",
+        "role": "corroborating_measurement",
+        "confidence": "medium"
+      }
+    ]
+  }
+}

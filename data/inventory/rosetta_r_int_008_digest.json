@@ -1,0 +1,4058 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07",
+  "pr_314_xpeng": {
+    "pr_314_head_commit": "1f2640da2b99d708149233a10b1fb48787d6295a",
+    "pr_314_primary_commit": "645bcb1ecd073ae77b676855d680110981ae1ffc",
+    "head_xpeng_count": 33,
+    "primary_xpeng_count": 33,
+    "identical_across_head_and_primary": true,
+    "by_model": {
+      "G6": 12,
+      "G9": 8,
+      "P7+": 4,
+      "L03": 5,
+      "X9": 4
+    },
+    "shards": [
+      "data/research/rosetta/cline/observations/ch-036.jsonl",
+      "data/research/rosetta/cline/observations/ch-037.jsonl"
+    ],
+    "correction_to_issue_301": "NEXUS #301 cross-reference claimed 0 XPENG rows in ASTRA TAS frozen commit 645bcb1; reproduced scan across 645bcb1e and 1f2640da proves 33 XPENG CH_TG rows in ch-036.jsonl and ch-037.jsonl ({'G6': 12, 'G9': 8, 'P7+': 4, 'L03': 5, 'X9': 4}).",
+    "rows": [
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-036.jsonl",
+        "line": 3206,
+        "locator": "row 128104",
+        "observation_id": "CH_TG_AXB311",
+        "swiss_tg": "AXB311",
+        "eu_type_approval": "e5*2018/858-2024/1257*00205",
+        "type": "F30",
+        "variant": "A0B0",
+        "version": "BB5A0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-01-14",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-036.jsonl",
+        "line": 3281,
+        "locator": "row 128179",
+        "observation_id": "CH_TG_AXB386",
+        "swiss_tg": "AXB386",
+        "eu_type_approval": "e4*2018/858-2024/1689*00205",
+        "type": "F30",
+        "variant": "A0B0",
+        "version": "E45B0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-03-19",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-036.jsonl",
+        "line": 3333,
+        "locator": "row 128231",
+        "observation_id": "CH_TG_AXB439",
+        "swiss_tg": "AXB439",
+        "eu_type_approval": "e4*2018/858-2024/1689*00277",
+        "type": "G9B",
+        "variant": "A0B0",
+        "version": "EB5A0C, -/FB5A0C",
+        "make": "XPENG",
+        "model": "G9",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-04-17",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 31,
+        "locator": "row 128319",
+        "observation_id": "CH_TG_AXB528",
+        "swiss_tg": "AXB528",
+        "eu_type_approval": "e5*2018/858-2022/2236*00201",
+        "type": "G9A",
+        "variant": "E2L",
+        "version": "1501111",
+        "make": "XPENG",
+        "model": "G9",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-06-19",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 133,
+        "locator": "row 128421",
+        "observation_id": "CH_TG_AXB631",
+        "swiss_tg": "AXB631",
+        "eu_type_approval": "e4*2018/858-2024/1689*00277",
+        "type": "G9B",
+        "variant": "A0B0",
+        "version": "EB5A0C, -/FB5A0C",
+        "make": "XPENG",
+        "model": "G9",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-08-18",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 241,
+        "locator": "row 128529",
+        "observation_id": "CH_TG_AXB740",
+        "swiss_tg": "AXB740",
+        "eu_type_approval": "e4*2018/858-2024/1689*00205",
+        "type": "F30",
+        "variant": "A0B0",
+        "version": "E45B0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-11-04",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 287,
+        "locator": "row 128575",
+        "observation_id": "CH_TG_AXB786",
+        "swiss_tg": "AXB786",
+        "eu_type_approval": "e5*2018/858-2024/1689*00541",
+        "type": "F57",
+        "variant": "A0B0",
+        "version": "CB8A0C",
+        "make": "XPENG",
+        "model": "P7+",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-11-27",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 288,
+        "locator": "row 128576",
+        "observation_id": "CH_TG_AXB787",
+        "swiss_tg": "AXB787",
+        "eu_type_approval": "e9*2018/858-2026/11738*11936",
+        "type": "D03",
+        "variant": "A2A",
+        "version": "EA1????, -/ FA1????",
+        "make": "XPENG",
+        "model": "L03",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-11-27",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 296,
+        "locator": "row 128584",
+        "observation_id": "CH_TG_AXK101",
+        "swiss_tg": "AXK101",
+        "eu_type_approval": "e5*2018/858-2022/2236*00201",
+        "type": "G9A",
+        "variant": "E1L",
+        "version": "0500100, -/0502000",
+        "make": "XPENG",
+        "model": "G9",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-05-26",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 297,
+        "locator": "row 128585",
+        "observation_id": "CH_TG_AXK102",
+        "swiss_tg": "AXK102",
+        "eu_type_approval": "e5*2018/858-2022/2236*00201",
+        "type": "G9A",
+        "variant": "E2L",
+        "version": "1501111",
+        "make": "XPENG",
+        "model": "G9",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-05-26",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 298,
+        "locator": "row 128586",
+        "observation_id": "CH_TG_AXK103",
+        "swiss_tg": "AXK103",
+        "eu_type_approval": "e5*2018/858-2024/1257*00205",
+        "type": "F30",
+        "variant": "A0A0",
+        "version": "A15A0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-05-26",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 299,
+        "locator": "row 128587",
+        "observation_id": "CH_TG_AXK104",
+        "swiss_tg": "AXK104",
+        "eu_type_approval": "e4*2018/858-2024/1689*00205",
+        "type": "F30",
+        "variant": "A0A0",
+        "version": "A55A0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-05-26",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 300,
+        "locator": "row 128588",
+        "observation_id": "CH_TG_AXK105",
+        "swiss_tg": "AXK105",
+        "eu_type_approval": "e5*2018/858-2024/1257*00205",
+        "type": "F30",
+        "variant": "A0B0",
+        "version": "BB5A0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-05-26",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 301,
+        "locator": "row 128589",
+        "observation_id": "CH_TG_AXK106",
+        "swiss_tg": "AXK106",
+        "eu_type_approval": "e4*2018/858-2024/1689*00277",
+        "type": "G9B",
+        "variant": "A0A0",
+        "version": "A15A0A, -/B15A0A",
+        "make": "XPENG",
+        "model": "G9",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-08-20",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 302,
+        "locator": "row 128590",
+        "observation_id": "CH_TG_AXK107",
+        "swiss_tg": "AXK107",
+        "eu_type_approval": "e4*2018/858-2024/1689*00277",
+        "type": "G9B",
+        "variant": "A0A0",
+        "version": "C15A0B, -/D15A0B",
+        "make": "XPENG",
+        "model": "G9",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-08-20",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 303,
+        "locator": "row 128591",
+        "observation_id": "CH_TG_AXK108",
+        "swiss_tg": "AXK108",
+        "eu_type_approval": "e4*2018/858-2024/1689*00277",
+        "type": "G9B",
+        "variant": "A0B0",
+        "version": "EB5A0C, -/FB5A0C",
+        "make": "XPENG",
+        "model": "G9",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-08-20",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 304,
+        "locator": "row 128592",
+        "observation_id": "CH_TG_AXK109",
+        "swiss_tg": "AXK109",
+        "eu_type_approval": "e4*2018/858-2024/1689*00205",
+        "type": "F30",
+        "variant": "A0A0",
+        "version": "A18A0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-09-30",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 305,
+        "locator": "row 128593",
+        "observation_id": "CH_TG_AXK110",
+        "swiss_tg": "AXK110",
+        "eu_type_approval": "e4*2018/858-2024/1689*00205",
+        "type": "F30",
+        "variant": "A0A0",
+        "version": "D35B0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-09-30",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 306,
+        "locator": "row 128594",
+        "observation_id": "CH_TG_AXK111",
+        "swiss_tg": "AXK111",
+        "eu_type_approval": "e4*2018/858-2024/1689*00205",
+        "type": "F30",
+        "variant": "A0A0",
+        "version": "D38B0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-09-30",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 307,
+        "locator": "row 128595",
+        "observation_id": "CH_TG_AXK112",
+        "swiss_tg": "AXK112",
+        "eu_type_approval": "e4*2018/858-2024/1689*00205",
+        "type": "F30",
+        "variant": "A0B0",
+        "version": "E45B0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2025-09-30",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 308,
+        "locator": "row 128596",
+        "observation_id": "CH_TG_AXK113",
+        "swiss_tg": "AXK113",
+        "eu_type_approval": "e5*2018/858-2024/1689*00541",
+        "type": "F57",
+        "variant": "A0A0",
+        "version": "A15A0A",
+        "make": "XPENG",
+        "model": "P7+",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-03-30",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 309,
+        "locator": "row 128597",
+        "observation_id": "CH_TG_AXK114",
+        "swiss_tg": "AXK114",
+        "eu_type_approval": "e5*2018/858-2024/1689*00541",
+        "type": "F57",
+        "variant": "A0A0",
+        "version": "B58A0B",
+        "make": "XPENG",
+        "model": "P7+",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-03-30",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 310,
+        "locator": "row 128598",
+        "observation_id": "CH_TG_AXK115",
+        "swiss_tg": "AXK115",
+        "eu_type_approval": "e4*2018/858-2024/1689*00205",
+        "type": "F30",
+        "variant": "A0A0",
+        "version": "C25B0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-04-10",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 311,
+        "locator": "row 128599",
+        "observation_id": "CH_TG_AXK116",
+        "swiss_tg": "AXK116",
+        "eu_type_approval": "e4*2018/858-2024/1689*00205",
+        "type": "F30",
+        "variant": "A0A0",
+        "version": "C28B0A",
+        "make": "XPENG",
+        "model": "G6",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-04-10",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 312,
+        "locator": "row 128600",
+        "observation_id": "CH_TG_AXK117",
+        "swiss_tg": "AXK117",
+        "eu_type_approval": "e5*2018/858-2024/1689*00541",
+        "type": "F57",
+        "variant": "A0B0",
+        "version": "CB8A0C",
+        "make": "XPENG",
+        "model": "P7+",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-07-03",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 313,
+        "locator": "row 128601",
+        "observation_id": "CH_TG_AXK118",
+        "swiss_tg": "AXK118",
+        "eu_type_approval": "e4*2018/858-2024/1689*00333",
+        "type": "H93",
+        "variant": "C0C0",
+        "version": "C21A0A",
+        "make": "XPENG",
+        "model": "X9",
+        "drivetrain": "fwd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-09-02",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 314,
+        "locator": "row 128602",
+        "observation_id": "CH_TG_AXK119",
+        "swiss_tg": "AXK119",
+        "eu_type_approval": "e4*2018/858-2024/1689*00333",
+        "type": "H93",
+        "variant": "C0C0",
+        "version": "D21A0A",
+        "make": "XPENG",
+        "model": "X9",
+        "drivetrain": "fwd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-09-02",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 315,
+        "locator": "row 128603",
+        "observation_id": "CH_TG_AXK120",
+        "swiss_tg": "AXK120",
+        "eu_type_approval": "e4*2018/858-2024/1689*00333",
+        "type": "H93",
+        "variant": "C0D0",
+        "version": "E31A0A",
+        "make": "XPENG",
+        "model": "X9",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-09-02",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 316,
+        "locator": "row 128604",
+        "observation_id": "CH_TG_AXK121",
+        "swiss_tg": "AXK121",
+        "eu_type_approval": "e4*2018/858-2024/1689*00333",
+        "type": "H93",
+        "variant": "C0D0",
+        "version": "F31A0A",
+        "make": "XPENG",
+        "model": "X9",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-09-02",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 317,
+        "locator": "row 128605",
+        "observation_id": "CH_TG_AXK122",
+        "swiss_tg": "AXK122",
+        "eu_type_approval": "e9*2018/858-2026/11738*11936",
+        "type": "D03",
+        "variant": "A1A",
+        "version": "CA0????, -/DA0????",
+        "make": "XPENG",
+        "model": "L03",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-10-27",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 318,
+        "locator": "row 128606",
+        "observation_id": "CH_TG_AXK123",
+        "swiss_tg": "AXK123",
+        "eu_type_approval": "e9*2018/858-2026/11738*11936",
+        "type": "D03",
+        "variant": "A2A",
+        "version": "EA0????, -/ FA0????",
+        "make": "XPENG",
+        "model": "L03",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-10-27",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 319,
+        "locator": "row 128607",
+        "observation_id": "CH_TG_AXK124",
+        "swiss_tg": "AXK124",
+        "eu_type_approval": "e9*2018/858-2026/11738*11936",
+        "type": "D03",
+        "variant": "A1A",
+        "version": "CA1????, -/DA1????",
+        "make": "XPENG",
+        "model": "L03",
+        "drivetrain": "rwd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-11-10",
+        "fuel_code_swiss": "E"
+      },
+      {
+        "shard": "data/research/rosetta/cline/observations/ch-037.jsonl",
+        "line": 320,
+        "locator": "row 128608",
+        "observation_id": "CH_TG_AXK125",
+        "swiss_tg": "AXK125",
+        "eu_type_approval": "e9*2018/858-2026/11738*11936",
+        "type": "D03",
+        "variant": "A2A",
+        "version": "EA1????, -/ FA1????",
+        "make": "XPENG",
+        "model": "L03",
+        "drivetrain": "awd",
+        "powertrain": "bev",
+        "date_of_approval": "2026-11-10",
+        "fuel_code_swiss": "E"
+      }
+    ]
+  },
+  "xpeng_b002": {
+    "commit": "d5653c6d156a791d16d342318233c0360bfc2d40",
+    "sources_count": 13,
+    "sources": [
+      {
+        "id": "g6-de-2026-10",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf",
+        "sha256": "b2115ea19d2ece771144d727410531f8a7af931a73dcad44933a85d98f5619bc",
+        "bytes": 1069701,
+        "pages": 13,
+        "language": "de",
+        "market": "DE",
+        "currency": "EUR",
+        "vat_basis": "UVP inkl. MwSt., unverbindliche Preisempfehlung fuer den deutschen Markt, issuer XPeng Motors (Germany) GmbH Muenchen (p.13)",
+        "edition_label": "Stand: Oktober 2026 (p.12)",
+        "provisional_warning": false,
+        "warnings": [
+          "p.12 n.1 production-month config caveat",
+          "p.12 n.2-6 test-condition disclaimers"
+        ]
+      },
+      {
+        "id": "g9-de-2026-10",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf",
+        "sha256": "45389a213089f43c8752b57959060248f88b3d02524811cbef81887e05f8c369",
+        "bytes": 779815,
+        "pages": 14,
+        "language": "de",
+        "market": "DE",
+        "currency": "EUR",
+        "vat_basis": "UVP inkl. MwSt. (deutscher Markt, p.14)",
+        "edition_label": "Stand: Oktober 2026 (p.13)",
+        "provisional_warning": false,
+        "warnings": [
+          "p.13 n.1 production-month caveat"
+        ]
+      },
+      {
+        "id": "g9-de-2025-10",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-02-17/29c223a7813c40d5976fd1717282436a.pdf",
+        "sha256": "46a451f823d83dd0b88fb960c292476548fa26933ce84965aab94836404ee0b5",
+        "bytes": 1687188,
+        "pages": 14,
+        "language": "de",
+        "market": "DE",
+        "currency": "EUR",
+        "vat_basis": "UVP inkl. MwSt. (deutscher Markt, p.14)",
+        "edition_label": "Stand: Oktober 2025 (p.13)",
+        "provisional_warning": false,
+        "warnings": [
+          "p.13 n.1 extended caveat incl. range/charge-time Richtwerte"
+        ]
+      },
+      {
+        "id": "p7plus-de-2026-11",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/48fbcb09ca414e8aa700f91dba452733.pdf",
+        "sha256": "c1f08b88d5ead73163f01b92a93700a6f02c753ae29790f3c7725f96dbe4605d",
+        "bytes": 538953,
+        "pages": 13,
+        "language": "de",
+        "market": "DE",
+        "currency": "EUR",
+        "vat_basis": "UVP inkl. MwSt. (deutscher Markt)",
+        "edition_label": "Stand: Oktober 2026",
+        "provisional_warning": true,
+        "warning_text": "Dies sind die voraussichtlichen technischen Daten. Alle Angaben gelten vorbehaltlich der abschliessenden Homologation. (p.2, p.3, p.13 n.1)"
+      },
+      {
+        "id": "p7plus-at-2026-11",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/103da1d9faea4257ba5bb6e6647b5f4f.pdf",
+        "sha256": "9bb98335f5735fdfc755329adc53ddb25a2e8a0a18ac2072c98dea81d70b0e44",
+        "bytes": 538703,
+        "pages": 13,
+        "language": "de",
+        "market": "AT",
+        "currency": "EUR",
+        "vat_basis": "UVP inkl. MwSt. fuer den oesterreichischen Markt, issuer XPeng Motors (Germany) GmbH (p.13)",
+        "edition_label": "Stand: Oktober 2026",
+        "provisional_warning": true,
+        "warning_text": "same provisional-homologation warning as DE edition"
+      },
+      {
+        "id": "p7plus-at-2026-07",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-07-31/f93d0791710145e3869099694fe97ea6.pdf",
+        "sha256": "4980ab580e2a7a0ba3449d0b9a4936ed35008d0ddb400bceeddfcc7d00aacb72",
+        "bytes": 770774,
+        "pages": 13,
+        "language": "de",
+        "market": "AT",
+        "currency": "EUR",
+        "vat_basis": "UVP inkl. MwSt. (oesterreichischer Markt)",
+        "edition_label": "Stand 24.02.2026 (CDN date 2026-07-31)",
+        "provisional_warning": true,
+        "warning_text": "provisional warning + Stand 24.02.2026 printed p.13"
+      },
+      {
+        "id": "p7plus-de-2026-02",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-03-03/479f3b1635e94ef292061e6c8dadcd7d.pdf",
+        "sha256": "6f50f57014b18a6a8d2448cedf25113245d3c9db923c8de4937c4f52d35d7658",
+        "bytes": 730415,
+        "pages": 13,
+        "language": "de",
+        "market": "DE",
+        "currency": "EUR",
+        "vat_basis": "UVP inkl. MwSt.",
+        "edition_label": "Stand 24.02.2026 (CDN date 2026-03-03)",
+        "provisional_warning": true,
+        "warning_text": "same provisional warning"
+      },
+      {
+        "id": "p7plus-nl-2026-02",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-02-26/4a40b9e539e54452834b653671dd9475.pdf",
+        "sha256": "dc6988d62617973b149d40aea4bb8262adf2300fec8acde6206ab91144cfca6c",
+        "bytes": 2057312,
+        "pages": 10,
+        "language": "nl",
+        "market": "NL",
+        "currency": "EUR",
+        "vat_basis": "Totaalprijs incl. BPM, BTW en rijklaarmaakkosten, leges en recyclingbijdrage (NL all-in convention); fiscale waarde incl. BPM en BTW stated separately (€ 47.677 / € 52.577)",
+        "edition_label": "CDN date 2026-02-26",
+        "provisional_warning": null,
+        "warnings": [
+          "footnote: consumentenadviesprijs inclusief btw, bpm, rijklaarmaakkosten, leges en recyclingbijdrage"
+        ]
+      },
+      {
+        "id": "l03-de-2026-10",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-10-08/065b977dab264145b5a928143fae2f97.pdf",
+        "sha256": "262147a7587b39e4be2866825ec7ea4810832245717d9b730e02c7eb593f3be6",
+        "bytes": 243140,
+        "pages": 4,
+        "language": "de",
+        "market": "DE",
+        "currency": "EUR",
+        "vat_basis": "Preis UVP inkl. MwSt. (Euro)",
+        "edition_label": "CDN date 2026-10-08 (no printed Stand date located)",
+        "provisional_warning": true,
+        "warning_text": "Alle Angaben sowie Verbrauchs-, Emissions- und Reichweitenwerte sind vorlaeufige Werte, fuer die noch keine verbindliche Typgenehmigung vorliegt. Die finalen Werte koennen nach Abschluss des behoerdlichen Genehmigungsverfahrens von den hier angegebenen Werten abweichen. (p.4)"
+      },
+      {
+        "id": "x9-de-2026-11",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/862978fe309a4f8992a54160720278b9.pdf",
+        "sha256": "c0a496d6e3761e2ac7d7d2cd2fe83e3b06c66beb9b3de141f186b88311f073b4",
+        "bytes": 364688,
+        "pages": 14,
+        "language": "de",
+        "market": "DE",
+        "currency": "EUR",
+        "vat_basis": "UVP inkl. MwSt. (deutscher Markt)",
+        "edition_label": "CDN date 2026-11-06",
+        "provisional_warning": false,
+        "warnings": [
+          "p.2 consumption stated as range 20,0-20,8 kWh/100km"
+        ]
+      },
+      {
+        "id": "x9-at-2026-05",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-05-13/7559d7aa0dd245f0938dc87140c5f225.pdf",
+        "sha256": "3fa5dbfbb2c2ea41a75be9205f6bc83c11154b2d895348bc0960df14111f5c24",
+        "bytes": 294115,
+        "pages": 3,
+        "language": "de",
+        "market": "AT",
+        "currency": "EUR",
+        "vat_basis": "Preis UVP inkl. MwSt. (Oesterreich)",
+        "edition_label": "CDN date 2026-05-13; model code H93aEVR",
+        "provisional_warning": true,
+        "warning_text": "Werte vorbehaltlich abschliessender Homologation (header of every page); Energieverbrauch row additionally annotated with the same phrase"
+      },
+      {
+        "id": "p7-no-2024-01",
+        "url": "https://s-cdn.xpeng.com/commoncms/prod/2025-01-30/d248818b82974991ade029b6284921d1.pdf",
+        "sha256": "9f99d8c6dfd2351eadd26ff67365cbe34c4f814a7ea5f02706c958b318f2a2d2",
+        "bytes": 356263,
+        "pages": 12,
+        "language": "no",
+        "market": "NO",
+        "currency": "NOK",
+        "vat_basis": "Pris veil. inkludert vrakpant, frakt og levering Oslo",
+        "edition_label": "Version No. 1 - 6th January 2024 (CDN date 2025-01-30)",
+        "provisional_warning": true,
+        "warning_text": "Alle ytelsestall er forelopige og kan endres pa et senere tidspunkt. (p.11 n.5)"
+      },
+      {
+        "id": "p7-se-2023-05",
+        "url": "https://a-cdn.xpeng.com/www/public/static/pdf/SW-P7-Specsheet-min.b299212f.pdf",
+        "sha256": "ee36c0cf0b45930447aa072ef283e0caae483969b031c1116b01cf165ddc02a2",
+        "bytes": 7910752,
+        "pages": 1,
+        "language": "sv",
+        "market": "SE",
+        "currency": "SEK",
+        "vat_basis": "Pris fran kr (Swedish market)",
+        "edition_label": "Version 2.0 - 4 May 2023",
+        "provisional_warning": false,
+        "warnings": [
+          "reference-only disclaimers p.1 n.1-8"
+        ]
+      }
+    ],
+    "parsed_editions_count": 12,
+    "parsed_variant_rows_total": 36,
+    "skipped_metadata_entries": 3,
+    "narrative_only_editions": [
+      {
+        "model": "XPENG P7+ (new generation)",
+        "source": "p7plus-de-2026-02",
+        "doc_file": "variant-specs-p7plus.json",
+        "status": "narrative_note_only",
+        "variants_note": "identical structure to p7plus-at-2026-07 with DE prices 46600/49600/53600; confirms Feb 2026 spec state (no rated-power row, DC time 20-80% only)"
+      }
+    ],
+    "parsed_editions": [
+      {
+        "model": "XPENG G6 (facelift)",
+        "doc_file": "variant-specs-g6-g9.json",
+        "source": "g6-de-2026-10",
+        "source_meta": {
+          "id": "g6-de-2026-10",
+          "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf",
+          "sha256": "b2115ea19d2ece771144d727410531f8a7af931a73dcad44933a85d98f5619bc",
+          "bytes": 1069701,
+          "pages": 13,
+          "language": "de",
+          "market": "DE",
+          "currency": "EUR",
+          "vat_basis": "UVP inkl. MwSt., unverbindliche Preisempfehlung fuer den deutschen Markt, issuer XPeng Motors (Germany) GmbH Muenchen (p.13)",
+          "edition_label": "Stand: Oktober 2026 (p.12)",
+          "provisional_warning": false,
+          "warnings": [
+            "p.12 n.1 production-month config caveat",
+            "p.12 n.2-6 test-condition disclaimers"
+          ]
+        },
+        "edition_warnings": null,
+        "variants": [
+          {
+            "variant": "RWD Standard Range",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 43600,
+            "price_note": "UVP incl. MwSt.",
+            "dimensions_mm": {
+              "L": 4758,
+              "W": 1920,
+              "H": 1650
+            },
+            "wheelbase_mm": 2890,
+            "track_mm": [
+              1635,
+              1650
+            ],
+            "seats": 5,
+            "kerb_weight_kg": {
+              "without_towbar": 2065,
+              "with_towbar": 2085
+            },
+            "gvw_kg": 2535,
+            "payload_kg": {
+              "without_towbar": 470,
+              "with_towbar": 450
+            },
+            "boot_l_vda": "571 (1374 folded)",
+            "roof_load_kg": 75,
+            "towing_kg": {
+              "braked": 1500,
+              "unbraked": 750,
+              "nose_weight": 75
+            },
+            "drive": "RWD (Heck)",
+            "motor": "Permanent Magnet Synchronous",
+            "peak_power_kw": 185,
+            "peak_power_ps": 252,
+            "rated_power_kw": 110,
+            "torque_nm": 440,
+            "vmax_kmh": 200,
+            "accel_0_100_s": 6.9,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 68.5,
+            "battery_net_kwh": 67.8,
+            "range_wltp_km": {
+              "combined": 480,
+              "condition": "480 on 18-inch wheels"
+            },
+            "consumption_wltp_kwh_100km": {
+              "combined": 16.6,
+              "condition": "16.6 on 18-inch"
+            },
+            "co2_g_km": 0,
+            "co2_class": "A",
+            "charge_port": "CCS2",
+            "platform_voltage": "800V",
+            "ac_power_kw": 11,
+            "ac_time_5_100_h": 7.3,
+            "dc_peak_kw": 382,
+            "dc_time": "10-80% 12 min / 20-80% 10 min",
+            "v2l": true,
+            "cd": 0.248,
+            "suspension": "double wishbone front / multi-link rear",
+            "options": {
+              "wheels_20in_michelin_255_45_R20": 1000,
+              "electric_towbar": 1190
+            },
+            "colors": {
+              "standard": "Arctic White",
+              "optional_800_eur": [
+                "Graphite Grey",
+                "Midnight Black",
+                "Silver Frost",
+                "Stellar Purple"
+              ],
+              "not_available_note": "Black Edition 1000 EUR shown across columns in p.11 with trailing dashes; column mapping ambiguous in text layer"
+            }
+          },
+          {
+            "variant": "RWD Long Range",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 47600,
+            "kerb_weight_kg": {
+              "without_towbar": 2115,
+              "with_towbar": 2140
+            },
+            "gvw_kg": 2590,
+            "payload_kg": {
+              "without_towbar": 475,
+              "with_towbar": 450
+            },
+            "drive": "RWD (Heck)",
+            "peak_power_kw": 218,
+            "peak_power_ps": 296,
+            "rated_power_kw": 160,
+            "torque_nm": 660,
+            "vmax_kmh": 200,
+            "accel_0_100_s": 6.7,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 80.8,
+            "battery_net_kwh": 80.0,
+            "range_wltp_km": {
+              "combined": 525
+            },
+            "consumption_wltp_kwh_100km": {
+              "combined": 17.5
+            },
+            "ac_time_5_100_h": 9.2,
+            "dc_peak_kw": 451,
+            "dc_time": "10-80% 12 min / 20-80% 10 min"
+          },
+          {
+            "variant": "AWD Performance",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 51600,
+            "kerb_weight_kg": {
+              "without_towbar": 2220,
+              "with_towbar": 2240
+            },
+            "gvw_kg": 2690,
+            "payload_kg": {
+              "without_towbar": 470,
+              "with_towbar": 450
+            },
+            "drive": "AWD (Allrad; front induction + rear PMSM)",
+            "peak_power_kw": {
+              "total": 358,
+              "front": 140,
+              "rear": 218
+            },
+            "peak_power_ps": {
+              "total": 486,
+              "front": 190,
+              "rear": 296
+            },
+            "rated_power_kw": {
+              "total": 160,
+              "front": 50,
+              "rear": 110
+            },
+            "torque_nm": {
+              "total": 660,
+              "front": 220,
+              "rear": 440
+            },
+            "vmax_kmh": 200,
+            "accel_0_100_s": 4.1,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 80.8,
+            "battery_net_kwh": 80.0,
+            "range_wltp_km": {
+              "combined": 510
+            },
+            "consumption_wltp_kwh_100km": {
+              "combined": 18.4
+            },
+            "dc_peak_kw": null,
+            "dc_peak_note": "DC-Schnellladeleistung row shows only two values (382, 451) across three variant columns; AWD mapping not printed - ambiguous in source, not silently assigned"
+          }
+        ]
+      },
+      {
+        "model": "XPENG G9 (new generation)",
+        "doc_file": "variant-specs-g6-g9.json",
+        "source": "g9-de-2026-10",
+        "source_meta": {
+          "id": "g9-de-2026-10",
+          "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf",
+          "sha256": "45389a213089f43c8752b57959060248f88b3d02524811cbef81887e05f8c369",
+          "bytes": 779815,
+          "pages": 14,
+          "language": "de",
+          "market": "DE",
+          "currency": "EUR",
+          "vat_basis": "UVP inkl. MwSt. (deutscher Markt, p.14)",
+          "edition_label": "Stand: Oktober 2026 (p.13)",
+          "provisional_warning": false,
+          "warnings": [
+            "p.13 n.1 production-month caveat"
+          ]
+        },
+        "edition_warnings": null,
+        "variants": [
+          {
+            "variant": "RWD Standard Range",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 59600,
+            "dimensions_mm": {
+              "L": 4891,
+              "W": 1937,
+              "H": 1680
+            },
+            "height_note": "1670 with air suspension",
+            "wheelbase_mm": 2998,
+            "track_mm": [
+              1656,
+              1663
+            ],
+            "turning_circle_m": 11.8,
+            "seats": 5,
+            "kerb_weight_kg": {
+              "without_towbar": 2210,
+              "with_towbar": 2235
+            },
+            "gvw_kg": 2730,
+            "payload_kg": 520,
+            "frunk_l": 71,
+            "boot_l_vda": "660 / 1576 folded",
+            "roof_load_kg": 75,
+            "towing_kg": {
+              "braked": 1500,
+              "unbraked": 750
+            },
+            "drive": "RWD (Heckantrieb)",
+            "motor": "Permanent Magnet Synchronous",
+            "peak_power_kw": 258,
+            "peak_power_ps": 351,
+            "rated_power_kw": 110,
+            "torque_nm": 465,
+            "vmax_kmh": 200,
+            "accel_0_100_s": 6.6,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 79.0,
+            "battery_net_kwh": 78.2,
+            "range_wltp_km": 502,
+            "consumption_wltp_kwh_100km": 18.4,
+            "charge_port": "CCS2",
+            "platform_voltage": "800V",
+            "ac_power_kw": "11 (3-phase)",
+            "ac_time_5_100_h": ">=9",
+            "dc_peak_kw": 445,
+            "dc_time": "10-80% 12 min / 20-80% 10 min",
+            "v2l": "3.3 kW 230V AC socket, adapter accessory (p.3)",
+            "brake_stop_m": 33.9,
+            "cd": 0.272,
+            "options": {
+              "electric_towbar": 1260,
+              "wheels_21in": 1260
+            },
+            "colors": {
+              "standard": "Arctic White",
+              "optional_1000_eur": [
+                "Graphite Grey",
+                "Midnight Black",
+                "Silver Frost"
+              ]
+            }
+          },
+          {
+            "variant": "RWD Long Range",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 63600,
+            "kerb_weight_kg": {
+              "without_towbar": 2290,
+              "with_towbar": 2315
+            },
+            "gvw_kg": 2810,
+            "payload_kg": 515,
+            "drive": "RWD",
+            "peak_power_kw": 258,
+            "peak_power_ps": 351,
+            "rated_power_kw": 110,
+            "torque_nm": 465,
+            "accel_0_100_s": 6.4,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 93.1,
+            "battery_net_kwh": 92.2,
+            "range_wltp_km": 585,
+            "consumption_wltp_kwh_100km": 18.6,
+            "ac_time_5_100_h": ">=10.5",
+            "dc_peak_kw": 525,
+            "v2l": "3.3 kW",
+            "air_suspension": false
+          },
+          {
+            "variant": "AWD Performance",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 72600,
+            "kerb_weight_kg": {
+              "without_towbar": 2395,
+              "with_towbar": 2420
+            },
+            "gvw_kg": 2910,
+            "drive": "AWD (front induction + rear PMSM)",
+            "peak_power_kw": {
+              "total": 423,
+              "front": 165,
+              "rear": 258
+            },
+            "peak_power_ps": {
+              "total": 575,
+              "front": 224,
+              "rear": 351
+            },
+            "rated_power_kw": {
+              "total": 160,
+              "front": 50,
+              "rear": 110
+            },
+            "torque_nm": {
+              "total": 695,
+              "front": 287,
+              "rear": 430
+            },
+            "accel_0_100_s": 4.2,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 93.1,
+            "battery_net_kwh": 92.2,
+            "range_wltp_km": 540,
+            "consumption_wltp_kwh_100km": 20.1,
+            "air_suspension": "intelligent two-chamber air suspension (AWD only, p.3)",
+            "dampers": "electromagnetically adjustable (AWD only)",
+            "options": {
+              "kaitoke_green_matte": 1500,
+              "black_edition": 1500
+            },
+            "premium_package_eur": 3960
+          }
+        ]
+      },
+      {
+        "model": "XPENG G9 (previous edition)",
+        "doc_file": "variant-specs-g6-g9.json",
+        "source": "g9-de-2025-10",
+        "source_meta": {
+          "id": "g9-de-2025-10",
+          "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-02-17/29c223a7813c40d5976fd1717282436a.pdf",
+          "sha256": "46a451f823d83dd0b88fb960c292476548fa26933ce84965aab94836404ee0b5",
+          "bytes": 1687188,
+          "pages": 14,
+          "language": "de",
+          "market": "DE",
+          "currency": "EUR",
+          "vat_basis": "UVP inkl. MwSt. (deutscher Markt, p.14)",
+          "edition_label": "Stand: Oktober 2025 (p.13)",
+          "provisional_warning": false,
+          "warnings": [
+            "p.13 n.1 extended caveat incl. range/charge-time Richtwerte"
+          ]
+        },
+        "edition_warnings": null,
+        "variants": [
+          {
+            "variant": "RWD Standard Range",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 59600,
+            "kerb_weight_kg": {
+              "without_towbar": 2210,
+              "with_towbar": 2235
+            },
+            "gvw_kg": 2730,
+            "payload_kg": 520,
+            "boot_l_vda": "660 / 1576 folded",
+            "frunk_l": 71,
+            "drive": "RWD",
+            "peak_power_kw": 258,
+            "torque_nm": 465,
+            "vmax_kmh": 200,
+            "accel_0_100_s": 6.6,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 79.0,
+            "battery_net_kwh": 78.2,
+            "range_wltp_km": 502,
+            "consumption_wltp_kwh_100km": 18.4,
+            "ac_power_kw": "11 (3-phase)",
+            "ac_time_5_100_h": ">=9",
+            "dc_peak_kw": 445,
+            "dc_time": "10-80% 12 min",
+            "v2l": "6 kW 230V AC socket, adapter accessory (p.3)",
+            "brake_stop_m": 33.9,
+            "cd": 0.272
+          },
+          {
+            "variant": "RWD Long Range",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 63600,
+            "kerb_weight_kg": {
+              "without_towbar": 2290,
+              "with_towbar": 2315
+            },
+            "gvw_kg": 2810,
+            "payload_kg": 515,
+            "peak_power_kw": 258,
+            "torque_nm": 465,
+            "accel_0_100_s": 6.4,
+            "battery_gross_kwh": 93.1,
+            "battery_net_kwh": 92.2,
+            "range_wltp_km": 585,
+            "consumption_wltp_kwh_100km": 18.6,
+            "ac_time_5_100_h": ">=10.5",
+            "dc_peak_kw": 525,
+            "v2l": "6 kW"
+          },
+          {
+            "variant": "AWD Performance",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 72600,
+            "kerb_weight_kg": {
+              "without_towbar": 2395,
+              "with_towbar": 2420
+            },
+            "gvw_kg": 2910,
+            "peak_power_kw": 423,
+            "torque_nm": 695,
+            "accel_0_100_s": 4.2,
+            "battery_gross_kwh": 93.1,
+            "battery_net_kwh": 92.2,
+            "range_wltp_km": 540,
+            "consumption_wltp_kwh_100km": 20.1,
+            "dc_peak_kw": 525,
+            "v2l": "6 kW",
+            "air_suspension": true
+          }
+        ]
+      },
+      {
+        "model": "XPENG P7+ (new generation)",
+        "doc_file": "variant-specs-p7plus.json",
+        "source": "p7plus-de-2026-11",
+        "source_meta": {
+          "id": "p7plus-de-2026-11",
+          "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/48fbcb09ca414e8aa700f91dba452733.pdf",
+          "sha256": "c1f08b88d5ead73163f01b92a93700a6f02c753ae29790f3c7725f96dbe4605d",
+          "bytes": 538953,
+          "pages": 13,
+          "language": "de",
+          "market": "DE",
+          "currency": "EUR",
+          "vat_basis": "UVP inkl. MwSt. (deutscher Markt)",
+          "edition_label": "Stand: Oktober 2026",
+          "provisional_warning": true,
+          "warning_text": "Dies sind die voraussichtlichen technischen Daten. Alle Angaben gelten vorbehaltlich der abschliessenden Homologation. (p.2, p.3, p.13 n.1)"
+        },
+        "edition_warnings": "Dies sind die voraussichtlichen technischen Daten. Alle Angaben gelten vorbehaltlich der abschliessenden Homologation. (p.2, p.3)",
+        "variants": [
+          {
+            "variant": "RWD Standard Range",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 46600,
+            "dimensions_mm": {
+              "L": 5071,
+              "W": 1937,
+              "H": 1512
+            },
+            "wheelbase_mm": 3000,
+            "track_mm": [
+              1642,
+              1681
+            ],
+            "turning_circle_m": 11.7,
+            "seats": 5,
+            "kerb_weight_kg": {
+              "without_towbar": 1999,
+              "with_towbar": 2024
+            },
+            "gvw_kg": 2485,
+            "payload_kg": {
+              "without_towbar": 486,
+              "with_towbar": 461
+            },
+            "boot_l_vda": "573 / 1931 folded",
+            "roof_load_kg": 75,
+            "towing_kg": {
+              "braked": 1500,
+              "unbraked": 750
+            },
+            "drive": "RWD (Heckantrieb)",
+            "motor": "PMSM",
+            "peak_power_kw": 180,
+            "peak_power_ps": 245,
+            "rated_power_kw": 100,
+            "torque_nm": 450,
+            "vmax_kmh": 200,
+            "accel_0_100_s": 6.9,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 61.7,
+            "battery_net_kwh": 61.1,
+            "range_wltp_km": "455 (R19 wheels)",
+            "consumption_wltp_kwh_100km": "15.2 (R19)",
+            "charge_port": "CCS2",
+            "platform_voltage": "800V",
+            "ac_power_kw": "11 (3-phase)",
+            "ac_time_5_100_h": ">=7.5",
+            "dc_peak_kw": 350,
+            "dc_peak_label": "5C DC-Schnellladeleistung",
+            "dc_time": "10-80% 12 min / 20-80% 10 min",
+            "v2l": "3.3 kW 230V AC, adapter accessory",
+            "cd": 0.211,
+            "suspension": "double wishbone front / multi-link rear",
+            "dampers": "adaptive DCC",
+            "adas": {
+              "chip": "1x XP5 AI Turing",
+              "sensors": 26
+            }
+          },
+          {
+            "variant": "RWD Long Range",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 49600,
+            "kerb_weight_kg": {
+              "without_towbar": 2100,
+              "with_towbar": 2125
+            },
+            "gvw_kg": 2585,
+            "payload_kg": {
+              "without_towbar": 485,
+              "with_towbar": 460
+            },
+            "drive": "RWD",
+            "peak_power_kw": 230,
+            "peak_power_ps": 313,
+            "rated_power_kw": 110,
+            "torque_nm": 450,
+            "accel_0_100_s": 6.2,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 74.9,
+            "battery_net_kwh": 74.2,
+            "range_wltp_km": "530 (R20)",
+            "consumption_wltp_kwh_100km": "16.4 (R20)",
+            "ac_time_5_100_h": ">=8.5",
+            "dc_peak_kw": 446,
+            "v2l": "3.3 kW"
+          },
+          {
+            "variant": "AWD Performance",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 53600,
+            "kerb_weight_kg": {
+              "without_towbar": 2200,
+              "with_towbar": 2225
+            },
+            "gvw_kg": 2685,
+            "drive": "AWD (front induction + rear PMSM)",
+            "peak_power_kw": {
+              "total": 370,
+              "front": 140,
+              "rear": 230
+            },
+            "peak_power_ps": 503,
+            "rated_power_kw": {
+              "total": 160,
+              "front": 50,
+              "rear": 110
+            },
+            "torque_nm": {
+              "total": 670,
+              "front": 220,
+              "rear": 450
+            },
+            "accel_0_100_s": 4.3,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 74.9,
+            "battery_net_kwh": 74.2,
+            "range_wltp_km": "500 (R20)",
+            "consumption_wltp_kwh_100km": "17.4 (R20)",
+            "ac_time_5_100_h": ">=8.5",
+            "dc_peak_kw": 446,
+            "vmax_note": "p.3 shows single 200 km/h with trailing period - per-variant Vmax not separately printed"
+          }
+        ]
+      },
+      {
+        "model": "XPENG P7+ (new generation)",
+        "doc_file": "variant-specs-p7plus.json",
+        "source": "p7plus-at-2026-11",
+        "source_meta": {
+          "id": "p7plus-at-2026-11",
+          "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/103da1d9faea4257ba5bb6e6647b5f4f.pdf",
+          "sha256": "9bb98335f5735fdfc755329adc53ddb25a2e8a0a18ac2072c98dea81d70b0e44",
+          "bytes": 538703,
+          "pages": 13,
+          "language": "de",
+          "market": "AT",
+          "currency": "EUR",
+          "vat_basis": "UVP inkl. MwSt. fuer den oesterreichischen Markt, issuer XPeng Motors (Germany) GmbH (p.13)",
+          "edition_label": "Stand: Oktober 2026",
+          "provisional_warning": true,
+          "warning_text": "same provisional-homologation warning as DE edition"
+        },
+        "edition_warnings": "same provisional-homologation warning as DE edition",
+        "variants": [
+          {
+            "variant": "RWD Standard Range",
+            "price_eur": 47600,
+            "price_delta_vs_de": 1000,
+            "technical_note": "all technical specifications identical to p7plus-de-2026-11 (p.2-p.3 rows byte-comparable in text layer); prices carry +1000 EUR vs DE for every variant"
+          },
+          {
+            "variant": "RWD Long Range",
+            "price_eur": 50600
+          },
+          {
+            "variant": "AWD Performance",
+            "price_eur": 54600
+          }
+        ]
+      },
+      {
+        "model": "XPENG P7+ (new generation)",
+        "doc_file": "variant-specs-p7plus.json",
+        "source": "p7plus-at-2026-07",
+        "source_meta": {
+          "id": "p7plus-at-2026-07",
+          "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-07-31/f93d0791710145e3869099694fe97ea6.pdf",
+          "sha256": "4980ab580e2a7a0ba3449d0b9a4936ed35008d0ddb400bceeddfcc7d00aacb72",
+          "bytes": 770774,
+          "pages": 13,
+          "language": "de",
+          "market": "AT",
+          "currency": "EUR",
+          "vat_basis": "UVP inkl. MwSt. (oesterreichischer Markt)",
+          "edition_label": "Stand 24.02.2026 (CDN date 2026-07-31)",
+          "provisional_warning": true,
+          "warning_text": "provisional warning + Stand 24.02.2026 printed p.13"
+        },
+        "edition_warnings": "present, Stand 24.02.2026",
+        "variants": [
+          {
+            "variant": "RWD Standard Range",
+            "price_eur": 47600,
+            "peak_power_kw": 180,
+            "peak_power_ps": 245,
+            "torque_nm": 450,
+            "dc_peak_kw": 350,
+            "dc_time": "20-80% 10 min only",
+            "rated_power_row": "ABSENT in this edition"
+          },
+          {
+            "variant": "RWD Long Range",
+            "price_eur": 50600,
+            "peak_power_kw": 230,
+            "peak_power_ps": 313,
+            "torque_nm": 450,
+            "dc_peak_kw": 446
+          },
+          {
+            "variant": "AWD Performance",
+            "price_eur": 54600,
+            "peak_power_kw": 370,
+            "peak_power_ps": 503,
+            "torque_nm": {
+              "total": 670,
+              "front": 220,
+              "rear": 450
+            },
+            "dc_peak_kw": 446,
+            "disambiguation_note": "this edition prints torque as THREE values (450/450/670) explicitly resolving the merged 2-value torque cell of the 2026-11 editions"
+          }
+        ]
+      },
+      {
+        "model": "XPENG P7+ (new generation)",
+        "doc_file": "variant-specs-p7plus.json",
+        "source": "p7plus-nl-2026-02",
+        "source_meta": {
+          "id": "p7plus-nl-2026-02",
+          "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-02-26/4a40b9e539e54452834b653671dd9475.pdf",
+          "sha256": "dc6988d62617973b149d40aea4bb8262adf2300fec8acde6206ab91144cfca6c",
+          "bytes": 2057312,
+          "pages": 10,
+          "language": "nl",
+          "market": "NL",
+          "currency": "EUR",
+          "vat_basis": "Totaalprijs incl. BPM, BTW en rijklaarmaakkosten, leges en recyclingbijdrage (NL all-in convention); fiscale waarde incl. BPM en BTW stated separately (€ 47.677 / € 52.577)",
+          "edition_label": "CDN date 2026-02-26",
+          "provisional_warning": null,
+          "warnings": [
+            "footnote: consumentenadviesprijs inclusief btw, bpm, rijklaarmaakkosten, leges en recyclingbijdrage"
+          ]
+        },
+        "edition_warnings": null,
+        "variants": [
+          {
+            "variant": "RWD Long Range",
+            "page_ref": "price table + spec table",
+            "price_eur_total_incl_bpm_btw_fees": 48990,
+            "fiscal_value_incl_bpm_btw_eur": 47677,
+            "drive": "RWD",
+            "peak_power_kw": 230,
+            "peak_power_ps": 313,
+            "torque_nm": 450,
+            "battery_gross_kwh": 74.9,
+            "range_wltp_km": 530,
+            "consumption_wltp_kwh_100km": 16.4,
+            "ac_time_5_100_h": 8.5,
+            "dc_peak_kw": 446
+          },
+          {
+            "variant": "AWD Performance",
+            "price_eur_total_incl_bpm_btw_fees": 53990,
+            "fiscal_value_incl_bpm_btw_eur": 52577,
+            "drive": "AWD",
+            "peak_power_kw": {
+              "front": 140,
+              "rear": 230
+            },
+            "peak_power_ps": 503,
+            "torque_nm": {
+              "front": 220,
+              "rear": 450
+            },
+            "battery_gross_kwh": 74.9,
+            "range_wltp_km": 500,
+            "consumption_wltp_kwh_100km": 17.4,
+            "ac_time_5_100_h": 8.5,
+            "dc_peak_kw": 446,
+            "marketing_fragments": [
+              "800V-ultrasnellaadplatform",
+              "5C-ultrasellaadbatterij",
+              "Pieklaadvermogen 446 kW",
+              "2000 MPa ultra-hogesterkte kooivormige veiligheidsstructuur"
+            ]
+          }
+        ]
+      },
+      {
+        "model": "XPENG X9 (new generation, H93aEVR)",
+        "doc_file": "variant-specs-x9-l03.json",
+        "source": "x9-de-2026-11",
+        "source_meta": {
+          "id": "x9-de-2026-11",
+          "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/862978fe309a4f8992a54160720278b9.pdf",
+          "sha256": "c0a496d6e3761e2ac7d7d2cd2fe83e3b06c66beb9b3de141f186b88311f073b4",
+          "bytes": 364688,
+          "pages": 14,
+          "language": "de",
+          "market": "DE",
+          "currency": "EUR",
+          "vat_basis": "UVP inkl. MwSt. (deutscher Markt)",
+          "edition_label": "CDN date 2026-11-06",
+          "provisional_warning": false,
+          "warnings": [
+            "p.2 consumption stated as range 20,0-20,8 kWh/100km"
+          ]
+        },
+        "edition_warnings": null,
+        "variants": [
+          {
+            "variant": "Standard Range (FWD)",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 77600,
+            "dimensions_mm": {
+              "L": 5316,
+              "W": 1988,
+              "H": 1785
+            },
+            "interior_height_mm": 1360,
+            "wheelbase_mm": 3160,
+            "seats": 7,
+            "turning_circle_m": 10.8,
+            "kerb_weight_kg": 2750,
+            "gvw_kg": 3325,
+            "boot_l_vda_full_seating": "625 / 2386 folded",
+            "towing_kg": {
+              "braked": 1500,
+              "unbraked": 750
+            },
+            "drive": "FWD",
+            "motor": "PMSM",
+            "peak_power_kw": 235,
+            "peak_power_ps": 320,
+            "rated_power_kw": 110,
+            "torque_nm": 450,
+            "vmax_kmh": 200,
+            "accel_0_100_s": 8.2,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 94.8,
+            "battery_net_kwh": 93.9,
+            "range_wltp_km": 535,
+            "consumption_wltp_kwh_100km": 20.0,
+            "ac_power_kw": 11,
+            "ac_time_5_100_h": "9.5 (row shows 9,5h and 11h across three columns - column mapping ambiguous in source)",
+            "dc_peak_kw": 537,
+            "dc_peak_label": "5C",
+            "dc_time": "10-80% 12 min / 20-80% 10 min",
+            "air_suspension": "intelligent two-chamber with AI chassis (all variants)",
+            "rear_steering_deg": "±5",
+            "cd": 0.236,
+            "adas": {
+              "chip": "1x XP5 AI Turing",
+              "mm_radar": 3,
+              "ultrasonic": 12,
+              "cameras": 12
+            }
+          },
+          {
+            "variant": "Long Range (FWD)",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 81600,
+            "kerb_weight_kg": 2690,
+            "gvw_kg": 3300,
+            "drive": "FWD",
+            "peak_power_kw": 235,
+            "peak_power_ps": 320,
+            "rated_power_kw": 110,
+            "torque_nm": 450,
+            "accel_0_100_s": 7.8,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 94.8,
+            "battery_net_kwh": 93.9,
+            "range_wltp_km": 615,
+            "consumption_wltp_kwh_100km": 20.0,
+            "dc_peak_kw": 537
+          },
+          {
+            "variant": "Performance (AWD)",
+            "page_refs": [
+              "p.2",
+              "p.3"
+            ],
+            "price_eur": 86600,
+            "kerb_weight_kg": 2745,
+            "gvw_kg": 3320,
+            "drive": "AWD",
+            "motor": "PMSM + IM (induction front)",
+            "peak_power_kw": 370,
+            "peak_power_ps": 503,
+            "rated_power_kw": {
+              "total": 150,
+              "front": 110,
+              "rear": 40
+            },
+            "torque_nm": 640,
+            "accel_0_100_s": 5.9,
+            "cell_type": "NCM",
+            "battery_gross_kwh": 110.0,
+            "battery_net_kwh": 106.7,
+            "range_wltp_km": 580,
+            "consumption_wltp_kwh_100km": 20.8,
+            "dc_peak_kw": 542
+          }
+        ]
+      },
+      {
+        "model": "XPENG X9 (new generation, H93aEVR)",
+        "doc_file": "variant-specs-x9-l03.json",
+        "source": "x9-at-2026-05",
+        "source_meta": {
+          "id": "x9-at-2026-05",
+          "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-05-13/7559d7aa0dd245f0938dc87140c5f225.pdf",
+          "sha256": "3fa5dbfbb2c2ea41a75be9205f6bc83c11154b2d895348bc0960df14111f5c24",
+          "bytes": 294115,
+          "pages": 3,
+          "language": "de",
+          "market": "AT",
+          "currency": "EUR",
+          "vat_basis": "Preis UVP inkl. MwSt. (Oesterreich)",
+          "edition_label": "CDN date 2026-05-13; model code H93aEVR",
+          "provisional_warning": true,
+          "warning_text": "Werte vorbehaltlich abschliessender Homologation (header of every page); Energieverbrauch row additionally annotated with the same phrase"
+        },
+        "edition_warnings": "Werte vorbehaltlich abschliessender Homologation (every page header); consumption row annotated with same phrase",
+        "variants": [
+          {
+            "variant": "FWD Standard Range",
+            "page_refs": [
+              "p.1"
+            ],
+            "price_eur": 78600,
+            "price_delta_vs_de": 1000,
+            "kerb_weight_kg": 2750,
+            "gvw_kg": 3325,
+            "boot_l_vda_full_seating": "721 / 2250 folded",
+            "turning_circle_m": "tba (printed literally as tba)",
+            "drive": "FWD",
+            "motor": "PMSM",
+            "peak_power_kw": 235,
+            "torque_nm": 450,
+            "vmax_kmh": 200,
+            "accel_0_100_s": 8.2,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 94.8,
+            "battery_net_kwh": "tba (printed literally)",
+            "range_wltp_km": 535,
+            "consumption_wltp_kwh_100km": 20.2,
+            "ac_power_kw": 11,
+            "ac_time_5_100_h": "9.5h",
+            "dc_peak_kw": 537,
+            "dc_time": "12 Min. / 10 Min."
+          },
+          {
+            "variant": "FWD Long Range",
+            "page_refs": [
+              "p.1"
+            ],
+            "price_eur": 82600,
+            "kerb_weight_kg": 2690,
+            "gvw_kg": 3300,
+            "accel_0_100_s": 7.75,
+            "cell_type": "NCM (coordinate analysis: NCM cell centered between Long and AWD columns = merged cell covering both; resolved as NCM for Long+AWD in this edition)",
+            "battery_gross_kwh": 110.0,
+            "battery_net_kwh": "tba",
+            "range_wltp_km": 615,
+            "consumption_wltp_kwh_100km": 20.0,
+            "dc_peak_kw": 542,
+            "ac_time_5_100_h": "11h"
+          },
+          {
+            "variant": "AWD Performance",
+            "page_refs": [
+              "p.1"
+            ],
+            "price_eur": 87600,
+            "kerb_weight_kg": 2745,
+            "gvw_kg": 3320,
+            "drive": "AWD",
+            "motor": "PMSM+IM",
+            "peak_power_kw": 370,
+            "torque_nm": 640,
+            "accel_0_100_s": 5.9,
+            "battery_gross_kwh": 110.0,
+            "battery_net_kwh": "tba",
+            "range_wltp_km": 580,
+            "consumption_wltp_kwh_100km": 20.8,
+            "dc_peak_kw": 542
+          }
+        ]
+      },
+      {
+        "model": "XPENG L03 (D03V)",
+        "doc_file": "variant-specs-x9-l03.json",
+        "source": "l03-de-2026-10",
+        "source_meta": {
+          "id": "l03-de-2026-10",
+          "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-10-08/065b977dab264145b5a928143fae2f97.pdf",
+          "sha256": "262147a7587b39e4be2866825ec7ea4810832245717d9b730e02c7eb593f3be6",
+          "bytes": 243140,
+          "pages": 4,
+          "language": "de",
+          "market": "DE",
+          "currency": "EUR",
+          "vat_basis": "Preis UVP inkl. MwSt. (Euro)",
+          "edition_label": "CDN date 2026-10-08 (no printed Stand date located)",
+          "provisional_warning": true,
+          "warning_text": "Alle Angaben sowie Verbrauchs-, Emissions- und Reichweitenwerte sind vorlaeufige Werte, fuer die noch keine verbindliche Typgenehmigung vorliegt. Die finalen Werte koennen nach Abschluss des behoerdlichen Genehmigungsverfahrens von den hier angegebenen Werten abweichen. (p.4)"
+        },
+        "edition_warnings": "Alle Angaben sowie Verbrauchs-, Emissions- und Reichweitenwerte sind vorlaeufige Werte, fuer die noch keine verbindliche Typgenehmigung vorliegt. (p.4)",
+        "variants": [
+          {
+            "variant": "Standard Range",
+            "page_refs": [
+              "p.1"
+            ],
+            "price_eur": 35600,
+            "model_code": "D03V",
+            "dimensions_mm": {
+              "L": 4650,
+              "W": 1920,
+              "H": 1600
+            },
+            "wheelbase_mm": 2850,
+            "track_mm": [
+              1640,
+              1658
+            ],
+            "ground_clearance_loaded_mm": 143,
+            "seats": 5,
+            "kerb_weight_kg": {
+              "without_towbar": 1870,
+              "with_towbar": 1890
+            },
+            "gvw_kg": 2375,
+            "payload_kg": {
+              "without_towbar": 505,
+              "with_towbar": 485
+            },
+            "frunk_l": 89,
+            "frunk_note": "value centered between Std+Long columns = merged cell covering both BEV small-battery variants",
+            "boot_l_vda": "367 / 1131 folded",
+            "roof_load_kg": 75,
+            "towing_kg": {
+              "braked": 1500,
+              "unbraked": 750,
+              "nose": 75
+            },
+            "drive": "RWD (Heckantrieb, merged Std+Long)",
+            "vmax_kmh": 180,
+            "accel_0_100_s": 7.5,
+            "turning_circle_m": 10.5,
+            "cd": 0.228,
+            "peak_power_kw": 163,
+            "peak_power_ps": 222,
+            "rated_power_kw": 70,
+            "torque_nm": 280,
+            "cell_type": "LFP",
+            "battery_gross_kwh": 58.2,
+            "battery_net_kwh": 57.6,
+            "range_wltp_km": 445,
+            "consumption_wltp_kwh_100km": 15.3,
+            "co2_weighted_g_km": 0,
+            "charge_port": "CCS",
+            "ac_power_kw": 11,
+            "ac_time_5_100_h": 6.8,
+            "dc_peak_kw": 193,
+            "dc_time": "10-80% 22 min / 20-80% 20 min",
+            "v2l": true
+          },
+          {
+            "variant": "Long Range",
+            "page_refs": [
+              "p.1"
+            ],
+            "price_eur": 38600,
+            "kerb_weight_kg": {
+              "without_towbar": 1940,
+              "with_towbar": 1960
+            },
+            "gvw_kg": 2465,
+            "payload_kg": {
+              "without_towbar": 525,
+              "with_towbar": 505
+            },
+            "drive": "RWD",
+            "accel_0_100_s": 6.6,
+            "peak_power_kw": 183,
+            "peak_power_ps": 249,
+            "rated_power_kw": 70,
+            "battery_gross_kwh": 71.1,
+            "battery_net_kwh": 70.4,
+            "battery_note": "71.1/70.4 value centered at x=391 between Long(316) and Perf(378) - interpreted as merged Long+Perf+Ultra cell (center 385) per coordinate analysis",
+            "range_wltp_km": 520,
+            "consumption_wltp_kwh_100km": 16.0,
+            "ac_time_5_100_h": 8.3,
+            "ac_time_note": "8.3 centered at 386 = merged Long+Perf+Ultra",
+            "dc_peak_kw": 236,
+            "dc_peak_note": "merged Long+Perf+Ultra",
+            "dc_time": "20 Min. / 18 Min."
+          },
+          {
+            "variant": "Performance",
+            "page_refs": [
+              "p.1"
+            ],
+            "price_eur": 41600,
+            "kerb_weight_kg": {
+              "without_towbar": 2040,
+              "with_towbar": 2060
+            },
+            "gvw_kg": 2565,
+            "payload_kg": {
+              "without_towbar": 525,
+              "with_towbar": 505
+            },
+            "drive": "AWD (Allrad value centered at 424 between Perf(378) and Ultra(454) = merged Perf+Ultra cell covering both)",
+            "accel_0_100_s": 4.5,
+            "accel_note": "4.5 centered at 419 = merged Perf+Ultra",
+            "peak_power_kw": {
+              "total": 317,
+              "front": 134,
+              "rear": 183
+            },
+            "peak_power_ps": {
+              "total": 431,
+              "front": 182,
+              "rear": 249
+            },
+            "rated_power_kw": {
+              "total": 122.9,
+              "front": 52.9,
+              "rear": 70
+            },
+            "torque_nm": {
+              "total": 451,
+              "front": 171,
+              "rear": 280
+            },
+            "battery_gross_kwh": 71.1,
+            "battery_net_kwh": 70.4,
+            "range_wltp_km": 440,
+            "consumption_wltp_kwh_100km": 18.4,
+            "ac_power_kw": 11,
+            "dc_peak_kw": 236,
+            "adas": {
+              "chip": "MT8676"
+            }
+          },
+          {
+            "variant": "Performance Ultra",
+            "page_refs": [
+              "p.1",
+              "p.3"
+            ],
+            "price_eur": 46600,
+            "kerb_weight_kg": {
+              "without_towbar": 2040,
+              "with_towbar": 2060
+            },
+            "gvw_kg": 2565,
+            "payload_kg": {
+              "without_towbar": 505,
+              "with_towbar": 485
+            },
+            "frunk_l": 44,
+            "drive": "AWD",
+            "accel_0_100_s": 4.5,
+            "peak_power_kw": {
+              "total": 317,
+              "front": 134,
+              "rear": 183
+            },
+            "peak_power_ps": {
+              "total": 431,
+              "front": 182,
+              "rear": 249
+            },
+            "rated_power_kw": {
+              "total": 122.9,
+              "front": 52.9,
+              "rear": 70
+            },
+            "torque_nm": {
+              "total": 451,
+              "front": 171,
+              "rear": 280
+            },
+            "battery_gross_kwh": 71.1,
+            "battery_net_kwh": 70.4,
+            "range_wltp_km": 440,
+            "consumption_wltp_kwh_100km": 18.4,
+            "wheels": "20-inch",
+            "adas": {
+              "chip": "2x XP5 AI Turing",
+              "xngp": true,
+              "vlm": true
+            },
+            "options": {
+              "black_edition": 1200,
+              "towbar_manual": 990
+            }
+          },
+          {
+            "variant": "PowerX Long Range (EREV)",
+            "page_refs": [
+              "p.1"
+            ],
+            "price_eur": 38600,
+            "kerb_weight_kg": {
+              "without_towbar": 1935,
+              "with_towbar": 1955
+            },
+            "gvw_kg": 2465,
+            "payload_kg": {
+              "without_towbar": 530,
+              "with_towbar": 510
+            },
+            "frunk_l": null,
+            "drive": "RWD (EREV)",
+            "accel_0_100_s": 6.8,
+            "peak_power_kw": 178,
+            "peak_power_ps": 249,
+            "peak_power_inconsistency": "178 kW = 242 PS but document prints 249 PS for this variant - internal inconsistency flagged",
+            "rated_power_kw": 70,
+            "torque_nm": 280,
+            "battery_gross_kwh": 37.2,
+            "battery_net_kwh": 36.1,
+            "range_wltp_electric_only_km": 215,
+            "consumption_wltp_electric_kwh_100km": 16.9,
+            "co2_weighted_g_km": 24,
+            "co2_standard": "Euro 6e",
+            "range_extender": {
+              "generator_peak_kw": 55,
+              "engine_displacement_cc": 1499,
+              "engine_rated_power_kw": 62,
+              "engine_rated_standard": "Euro 6e",
+              "tank_l": 42,
+              "fuel_consumption_wltp_charge_sustaining_l_100km": 5.5,
+              "fuel_consumption_wltp_weighted_l_100km": 1.1,
+              "combined_range_wltp_km": 1017,
+              "co2_charge_sustaining_g_km": 126
+            },
+            "ac_power_kw": 6.6,
+            "ac_time_5_100_h": 4.4,
+            "dc_peak_kw": 123,
+            "dc_time": "20 Min. / 18 Min."
+          }
+        ]
+      },
+      {
+        "model": "XPENG P7 (original generation)",
+        "doc_file": "variant-specs-p7-legacy.json",
+        "source": "p7-no-2024-01",
+        "source_meta": {
+          "id": "p7-no-2024-01",
+          "url": "https://s-cdn.xpeng.com/commoncms/prod/2025-01-30/d248818b82974991ade029b6284921d1.pdf",
+          "sha256": "9f99d8c6dfd2351eadd26ff67365cbe34c4f814a7ea5f02706c958b318f2a2d2",
+          "bytes": 356263,
+          "pages": 12,
+          "language": "no",
+          "market": "NO",
+          "currency": "NOK",
+          "vat_basis": "Pris veil. inkludert vrakpant, frakt og levering Oslo",
+          "edition_label": "Version No. 1 - 6th January 2024 (CDN date 2025-01-30)",
+          "provisional_warning": true,
+          "warning_text": "Alle ytelsestall er forelopige og kan endres pa et senere tidspunkt. (p.11 n.5)"
+        },
+        "edition_warnings": "Alle ytelsestall er forelopige og kan endres pa et senere tidspunkt. (p.11 n.5)",
+        "variants": [
+          {
+            "variant": "RWD Long Range",
+            "page_refs": [
+              "p.3",
+              "p.4"
+            ],
+            "price_nok_from": 475903,
+            "price_note": "veiledende pris inkludert vrakpant, frakt og levering Oslo",
+            "dimensions_mm": {
+              "L": 4888,
+              "W": 1896,
+              "H": 1450
+            },
+            "wheelbase_mm": 2998,
+            "track_mm": [
+              1615,
+              1621
+            ],
+            "seats": 5,
+            "kerb_weight_kg": 2020,
+            "gvw_kg": 2450,
+            "payload_kg": 430,
+            "boot_l": "440 / 915 folded",
+            "drive": "RWD",
+            "motor": "Permanent Magnet Synchronous",
+            "peak_power_kw": 203,
+            "peak_power_hp": 276,
+            "torque_nm": 440,
+            "vmax_kmh": 200,
+            "accel_0_100_s": 6.7,
+            "brake_distance_100_0_m": 33,
+            "cell_type": "NCM",
+            "battery_gross_kwh": 86.2,
+            "battery_net_kwh": 82.7,
+            "consumption_kwh_100km": 16.8,
+            "range_wltp_km": "opptil 576",
+            "ac_power_kw": "11 3-fas",
+            "ac_time_30_80": ">=5.1h",
+            "ac_time_0_100": ">=10h",
+            "dc_peak_kw": "opptil 175",
+            "dc_time_10_80": ">=29min",
+            "charge_port": "CCS2",
+            "suspension": "front double wishbone / rear multi-link",
+            "brakes": "Brembo ventilated discs",
+            "cd": 0.236,
+            "v2l": "3.3kW 230V AC",
+            "adas": {
+              "system": "XPILOT 2.5",
+              "chip": "NVIDIA Orin-X",
+              "mm_radar": 5,
+              "ultrasonic": 12,
+              "surround_cameras": 4,
+              "driving_cameras": 7,
+              "in_car_camera": 1
+            },
+            "infotainment_chip": "Qualcomm Snapdragon 8155",
+            "rated_power_row": "ABSENT - this generation documents peak power only"
+          },
+          {
+            "variant": "AWD Performance",
+            "page_refs": [
+              "p.3",
+              "p.4"
+            ],
+            "price_nok_from": 477471,
+            "kerb_weight_kg": 2140,
+            "gvw_kg": 2570,
+            "drive": "AWD (front induction + rear PMSM)",
+            "peak_power_kw": {
+              "total": 348,
+              "front": 145,
+              "rear": 203
+            },
+            "peak_power_hp": 473,
+            "torque_nm": 757,
+            "accel_0_100_s": 4.1,
+            "consumption_kwh_100km": 19.2,
+            "range_wltp_km": "opptil 505",
+            "dc_peak_kw": "opptil 175"
+          }
+        ]
+      },
+      {
+        "model": "XPENG P7 (original generation)",
+        "doc_file": "variant-specs-p7-legacy.json",
+        "source": "p7-se-2023-05",
+        "source_meta": {
+          "id": "p7-se-2023-05",
+          "url": "https://a-cdn.xpeng.com/www/public/static/pdf/SW-P7-Specsheet-min.b299212f.pdf",
+          "sha256": "ee36c0cf0b45930447aa072ef283e0caae483969b031c1116b01cf165ddc02a2",
+          "bytes": 7910752,
+          "pages": 1,
+          "language": "sv",
+          "market": "SE",
+          "currency": "SEK",
+          "vat_basis": "Pris fran kr (Swedish market)",
+          "edition_label": "Version 2.0 - 4 May 2023",
+          "provisional_warning": false,
+          "warnings": [
+            "reference-only disclaimers p.1 n.1-8"
+          ]
+        },
+        "edition_warnings": null,
+        "variants": [
+          {
+            "variant": "RWD Long Range",
+            "price_sek_from": 599900,
+            "kerb_weight_kg": 2020,
+            "gvw_kg": 2450,
+            "payload_kg": 430,
+            "peak_power_kw": 203,
+            "peak_power_hk": 276,
+            "torque_nm": 440,
+            "accel_0_100_s": 6.7,
+            "consumption_kwh_100km": 16.8,
+            "range_wltp_km": "upp till 576",
+            "cell_type": "NCM",
+            "battery_gross_kwh": 86.2,
+            "battery_net_kwh": 82.7,
+            "dc_peak_kw": "upp till 175"
+          },
+          {
+            "variant": "AWD Performance",
+            "price_sek_from": 669900,
+            "kerb_weight_kg": 2140,
+            "gvw_kg": 2570,
+            "peak_power_kw": {
+              "total": 348,
+              "front": 145,
+              "rear": 203
+            },
+            "peak_power_hk": 473,
+            "torque_nm": 757,
+            "accel_0_100_s": 4.1,
+            "consumption_kwh_100km": 19.2,
+            "range_wltp_km": "upp till 505",
+            "battery_gross_kwh": 86.2,
+            "battery_net_kwh": 82.7
+          },
+          {
+            "variant": "P7 Wing Edition",
+            "price_sek_from": 799900,
+            "kerb_weight_kg": 2180,
+            "gvw_kg": 2600,
+            "payload_kg": 420,
+            "note": "Wing Edition kerb 2180/gvw 2600/payload 420 printed in trailing values block; scissor-wing doors (Vingdoerr) standard on this trim",
+            "colors": {
+              "kaitoke_green": 11900,
+              "floating_green": 15000
+            },
+            "premium_package_sek": 39900
+          }
+        ]
+      }
+    ],
+    "edition_contradictions": [
+      {
+        "id": "RDX-C01",
+        "model": "X9",
+        "field": "boot_volume_l",
+        "x9_at_2026_05": "721 / 2250 folded",
+        "x9_de_2026_11": "625 / 2386 folded",
+        "status": "UNRESOLVED between editions",
+        "note": "both labelled 'bei voller Bestuhlung / bei umgeklappter Ruecksitzbank'; differing VDA measurement basis or spec change - needs measurement-method confirmation"
+      },
+      {
+        "id": "RDX-C02",
+        "model": "X9",
+        "field": "consumption_wltp_std_kwh_100km",
+        "x9_at_2026_05": 20.2,
+        "x9_de_2026_11": 20.0,
+        "status": "UNRESOLVED (value drift between editions)"
+      },
+      {
+        "id": "RDX-C03",
+        "model": "X9",
+        "field": "accel_0_100_long_range_s",
+        "x9_at_2026_05": 7.75,
+        "x9_de_2026_11": 7.8,
+        "status": "RESOLVED as rounding drift, same underlying value"
+      },
+      {
+        "id": "RDX-C04",
+        "model": "X9",
+        "field": "battery_net_kwh",
+        "x9_at_2026_05": "tba (all three variants)",
+        "x9_de_2026_11": "93.9 / 93.9 / 106.7",
+        "status": "RESOLVED by later edition"
+      },
+      {
+        "id": "RDX-C05",
+        "model": "X9",
+        "field": "cell_type_long_range",
+        "x9_at_2026_05": "NCM centered between Long and AWD columns (merged-cell ambiguity)",
+        "x9_de_2026_11": "Zelltyp row shows LFP and NCM; battery rows resolve Long=94.8 LFP-compatible, AWD=110",
+        "status": "RESOLVED as: Std=LFP, Long=LFP, AWD=NCM",
+        "note": "coordinate analysis of the AT edition initially suggested NCM merged over Long+AWD; the DE edition battery/net values (93.9 for Long vs 106.7 for AWD) support Std/Long=LFP, AWD=NCM"
+      },
+      {
+        "id": "RDX-C06",
+        "model": "G9",
+        "field": "v2l_power",
+        "g9_de_2025_10": "6 kW 230V AC",
+        "g9_de_2026_10": "3.3 kW 230V AC",
+        "status": "UNRESOLVED edition contradiction - V2L rating reduced between editions; could be hardware change or correction"
+      },
+      {
+        "id": "RDX-C07",
+        "model": "G9",
+        "field": "rated_power_rows",
+        "g9_de_2025_10": "absent (peak only)",
+        "g9_de_2026_10": "110 / 160 kW (50+110) present",
+        "status": "RESOLVED: rated-power distinction added in 2026-10 edition; historical edition simply does not document rated power"
+      },
+      {
+        "id": "RDX-C08",
+        "model": "P7+",
+        "field": "torque_nm",
+        "p7plus_de_2026_11": "two values (450, 670=F220+H450) across three columns - merged cell",
+        "p7plus_at_2026_07": "three explicit values (450, 450, 670)",
+        "status": "RESOLVED by earlier edition: Std=450, Long=450, AWD=670"
+      },
+      {
+        "id": "RDX-C09",
+        "model": "P7+",
+        "field": "lineup",
+        "p7plus_nl_2026_02": "two variants (Long Range, AWD Performance)",
+        "p7plus_de_at_2026_11": "three variants (Standard Range added)",
+        "status": "RESOLVED: lineup expanded between Feb and Oct 2026 editions"
+      },
+      {
+        "id": "RDX-C10",
+        "model": "P7+",
+        "field": "dc_time_window",
+        "p7plus_de_2026_02 and at_2026_07": "20-80% 10 min only",
+        "p7plus_de_at_2026_11": "10-80% 12 min / 20-80% 10 min",
+        "status": "RESOLVED: newer editions add the 10-80% figure"
+      },
+      {
+        "id": "RDX-C11",
+        "model": "G6",
+        "field": "dc_peak_kw_awd",
+        "g6-de-2026-10": "DC row shows two values (382, 451) for three variants; AWD column not printed",
+        "status": "UNRESOLVED within a single edition - do not assign"
+      },
+      {
+        "id": "RDX-C12",
+        "model": "G9",
+        "field": "dc_peak_mapping",
+        "g9 both editions": "445 / 525 two values for three columns",
+        "status": "UNRESOLVED mapping (Std=445 and Long/Perf=525 is the natural reading but not printed); recorded as 2-value ambiguity"
+      }
+    ],
+    "internal_inconsistencies": [
+      {
+        "id": "RDX-I01",
+        "model": "L03",
+        "field": "range_vs_consumption_vs_battery",
+        "detail": "Std: 445 km x 15.3 kWh/100km = 68.1 kWh consumed > 58.2 gross / 57.6 net battery - physically inconsistent pairing; Long: 520 km x 16.0 = 83.2 > 71.1; Performance/Ultra: 440 x 18.4 = 81.0 > 71.1; PowerX: 215 x 16.9 = 36.3 ~ 36.1 net = consistent. Possible explanations: consumption quoted wall-to-wall (charging losses included) or range measured on different cycle - document does not state. FLAGGED, not resolved."
+      },
+      {
+        "id": "RDX-I02",
+        "model": "X9",
+        "field": "range_vs_consumption_vs_battery",
+        "detail": "Std: 535 x 20.0 = 107 kWh > 93.9 net; Long: 615 x 20.0 = 123 > 93.9; AWD: 580 x 20.8 = 120.6 > 106.7 - all physically inconsistent pairings; same possible wall-to-wall consumption explanation. FLAGGED, not resolved."
+      },
+      {
+        "id": "RDX-I03",
+        "model": "L03 PowerX",
+        "field": "peak_power_ps",
+        "detail": "178 kW = 242 PS but document prints 249 PS - internal inconsistency within one table"
+      },
+      {
+        "id": "RDX-I04",
+        "model": "G6",
+        "field": "payload_vs_gvw",
+        "detail": "Std: GVW 2535 - kerb 2065 = 470 payload matches; towing-capable kerb 2085 gives 450 - consistent; no contradiction (recorded as verified-consistent example)"
+      }
+    ],
+    "gaps": [
+      {
+        "id": "RDX-M01",
+        "area": "G9L configurator",
+        "detail": "store.xpeng.com/at/configurator/G9L is a Next.js mall SPA; initial RSC flight data contains no vehicle config/price data (18 market locales enumerated: no,se,dk,nl,de,fr,be,th,is,lu,at,mx,nz,au,ph,gb,kw); data loads via client-side API calls - requires headless browser. Recorded as gap, not fabricated.",
+        "severity": "medium"
+      },
+      {
+        "id": "RDX-M02",
+        "area": "user manuals",
+        "detail": "www.xpeng.com/no/user-manual is a Next.js page; manual PDF links are client-side loaded (no PDF hrefs in server HTML or RSC flight data; only a banner jpg reference found). Requires headless browser.",
+        "severity": "medium"
+      },
+      {
+        "id": "RDX-M03",
+        "area": "G3/G3i brochures",
+        "detail": "No official G3/G3i brochure PDFs found on the XPENG CDN via search; the original G3 predates the commoncms/prod CDN structure. Historical P7 (2024-01 NO edition, 2023-05 SE edition) recovered instead.",
+        "severity": "medium"
+      },
+      {
+        "id": "RDX-M04",
+        "area": "merged-cell visual confirmation",
+        "detail": "L03 frunk distribution (89 vs 44 L), AC-time and DC-time column assignments derived from coordinate centers; a visual PDF render would confirm - flagged as method note, values recorded with x-positions.",
+        "severity": "low"
+      }
+    ]
+  },
+  "omoda_jaecoo_299": {
+    "commit": "48c93e8",
+    "configs_count": 10,
+    "code_observations_count": 20,
+    "code_observations": [
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC201_CH",
+        "source_issue": 299,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC201",
+        "code_parts": {
+          "swiss_tg": "1JC201",
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00266",
+          "eu_extension_range": {
+            "from": "01",
+            "to": "03"
+          },
+          "type": "T421",
+          "variant": "FHL4GL",
+          "version": "?2E046A",
+          "off_vehicle_charging_index": "TRUE",
+          "engine_type": "SQRH4J15"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "8 PHEV",
+        "generation": null,
+        "variant": "T421/FHL4GL",
+        "model_year": 2026,
+        "drivetrain": "AWD",
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52969"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 Swiss ASTRA TAS (Personenwagen row 52969); ovc=TRUE; engine=SQRH4J15"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC201_EU",
+        "source_issue": 299,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1689*00266",
+        "code_parts": {
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00266",
+          "eu_extension_range": {
+            "from": "01",
+            "to": "03"
+          },
+          "type": "T421",
+          "variant": "FHL4GL",
+          "version": "?2E046A",
+          "linked_swiss_tg": "1JC201"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "8 PHEV",
+        "generation": null,
+        "variant": "T421/FHL4GL",
+        "model_year": 2026,
+        "drivetrain": "AWD",
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52969"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 EU WVTA via Swiss ASTRA TAS (1JC201; Personenwagen row 52969)"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC202_CH",
+        "source_issue": 299,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC202",
+        "code_parts": {
+          "swiss_tg": "1JC202",
+          "eu_type_approval_number": "e9*2018/858-2024/1689*11846",
+          "eu_extension_range": {
+            "from": "01",
+            "to": "01/01"
+          },
+          "type": "T352",
+          "variant": "DHL4BL",
+          "version": "52E054A",
+          "off_vehicle_charging_index": "FALSE",
+          "engine_type": "SQRH4J15"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 HEV",
+        "generation": null,
+        "variant": "T352/DHL4BL",
+        "model_year": 2026,
+        "drivetrain": null,
+        "powertrain": "HEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52970"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 Swiss ASTRA TAS (Personenwagen row 52970); ovc=FALSE; engine=SQRH4J15"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC202_EU",
+        "source_issue": 299,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e9*2018/858-2024/1689*11846",
+        "code_parts": {
+          "eu_type_approval_number": "e9*2018/858-2024/1689*11846",
+          "eu_extension_range": {
+            "from": "01",
+            "to": "01/01"
+          },
+          "type": "T352",
+          "variant": "DHL4BL",
+          "version": "52E054A",
+          "linked_swiss_tg": "1JC202"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 HEV",
+        "generation": null,
+        "variant": "T352/DHL4BL",
+        "model_year": 2026,
+        "drivetrain": null,
+        "powertrain": "HEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52970"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 EU WVTA via Swiss ASTRA TAS (1JC202; Personenwagen row 52970)"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC203_CH",
+        "source_issue": 299,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC203",
+        "code_parts": {
+          "swiss_tg": "1JC203",
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00311",
+          "eu_extension_range": {
+            "from": "00",
+            "to": "01"
+          },
+          "type": "T362",
+          "variant": "DHL4BL",
+          "version": "50E127A",
+          "off_vehicle_charging_index": "FALSE",
+          "engine_type": "SQRH4J15"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "5 HEV",
+        "generation": null,
+        "variant": "T362/DHL4BL",
+        "model_year": 2026,
+        "drivetrain": null,
+        "powertrain": "HEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52971"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 Swiss ASTRA TAS (Personenwagen row 52971); ovc=FALSE; engine=SQRH4J15"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC203_EU",
+        "source_issue": 299,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1689*00311",
+        "code_parts": {
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00311",
+          "eu_extension_range": {
+            "from": "00",
+            "to": "01"
+          },
+          "type": "T362",
+          "variant": "DHL4BL",
+          "version": "50E127A",
+          "linked_swiss_tg": "1JC203"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "5 HEV",
+        "generation": null,
+        "variant": "T362/DHL4BL",
+        "model_year": 2026,
+        "drivetrain": null,
+        "powertrain": "HEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52971"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 EU WVTA via Swiss ASTRA TAS (1JC203; Personenwagen row 52971)"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC204_CH",
+        "source_issue": 299,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC204",
+        "code_parts": {
+          "swiss_tg": "1JC204",
+          "eu_type_approval_number": "e9*2018/858-2026/699*11671",
+          "eu_extension_range": {
+            "from": "07",
+            "to": "08"
+          },
+          "type": "T351",
+          "variant": "DHL4BL",
+          "version": "50E053A",
+          "off_vehicle_charging_index": "TRUE",
+          "engine_type": "SQRH4J15"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 PHEV 4X2",
+        "generation": null,
+        "variant": "T351/DHL4BL",
+        "model_year": 2026,
+        "drivetrain": null,
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52972"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 Swiss ASTRA TAS (Personenwagen row 52972); ovc=TRUE; engine=SQRH4J15"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC204_EU",
+        "source_issue": 299,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e9*2018/858-2026/699*11671",
+        "code_parts": {
+          "eu_type_approval_number": "e9*2018/858-2026/699*11671",
+          "eu_extension_range": {
+            "from": "07",
+            "to": "08"
+          },
+          "type": "T351",
+          "variant": "DHL4BL",
+          "version": "50E053A",
+          "linked_swiss_tg": "1JC204"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 PHEV 4X2",
+        "generation": null,
+        "variant": "T351/DHL4BL",
+        "model_year": 2026,
+        "drivetrain": null,
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52972"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 EU WVTA via Swiss ASTRA TAS (1JC204; Personenwagen row 52972)"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC205_CH",
+        "source_issue": 299,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC205",
+        "code_parts": {
+          "swiss_tg": "1JC205",
+          "eu_type_approval_number": "e9*2018/858-2026/699*11671",
+          "eu_extension_range": {
+            "from": "08",
+            "to": "09"
+          },
+          "type": "T351",
+          "variant": "DHL4GL",
+          "version": "51E05CA",
+          "off_vehicle_charging_index": "TRUE",
+          "engine_type": "SQRH4J15"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 PHEV 4X4",
+        "generation": null,
+        "variant": "T351/DHL4GL",
+        "model_year": 2026,
+        "drivetrain": "AWD",
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52973"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 Swiss ASTRA TAS (Personenwagen row 52973); ovc=TRUE; engine=SQRH4J15"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC205_EU",
+        "source_issue": 299,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e9*2018/858-2026/699*11671",
+        "code_parts": {
+          "eu_type_approval_number": "e9*2018/858-2026/699*11671",
+          "eu_extension_range": {
+            "from": "08",
+            "to": "09"
+          },
+          "type": "T351",
+          "variant": "DHL4GL",
+          "version": "51E05CA",
+          "linked_swiss_tg": "1JC205"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "7 PHEV 4X4",
+        "generation": null,
+        "variant": "T351/DHL4GL",
+        "model_year": 2026,
+        "drivetrain": "AWD",
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52973"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 EU WVTA via Swiss ASTRA TAS (1JC205; Personenwagen row 52973)"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC206_CH",
+        "source_issue": 299,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1JC206",
+        "code_parts": {
+          "swiss_tg": "1JC206",
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00273",
+          "eu_extension_range": {
+            "from": "04",
+            "to": "04"
+          },
+          "type": "T361",
+          "variant": "DE00BL",
+          "version": "53B003A",
+          "off_vehicle_charging_index": "FALSE",
+          "engine_type": "TZ180SMZB0"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "5 BEV",
+        "generation": null,
+        "variant": "T361/DE00BL",
+        "model_year": 2026,
+        "drivetrain": null,
+        "powertrain": "BEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52974"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 Swiss ASTRA TAS (Personenwagen row 52974); ovc=FALSE; engine=TZ180SMZB0"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1JC206_EU",
+        "source_issue": 299,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1689*00273",
+        "code_parts": {
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00273",
+          "eu_extension_range": {
+            "from": "04",
+            "to": "04"
+          },
+          "type": "T361",
+          "variant": "DE00BL",
+          "version": "53B003A",
+          "linked_swiss_tg": "1JC206"
+        },
+        "status": "OBSERVED",
+        "make": "JAECOO",
+        "model": "5 BEV",
+        "generation": null,
+        "variant": "T361/DE00BL",
+        "model_year": 2026,
+        "drivetrain": null,
+        "powertrain": "BEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 52974"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 EU WVTA via Swiss ASTRA TAS (1JC206; Personenwagen row 52974)"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1OG101_CH",
+        "source_issue": 299,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1OG101",
+        "code_parts": {
+          "swiss_tg": "1OG101",
+          "eu_type_approval_number": "e4*2018/858-2024/1610*00238",
+          "eu_extension_range": {
+            "from": "04",
+            "to": "06"
+          },
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A",
+          "off_vehicle_charging_index": "TRUE",
+          "engine_type": "SQRH4J15"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41/FHL4GL",
+        "model_year": 2026,
+        "drivetrain": "AWD",
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 72326"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 Swiss ASTRA TAS (Personenwagen row 72326); ovc=TRUE; engine=SQRH4J15"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1OG101_EU",
+        "source_issue": 299,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1610*00238",
+        "code_parts": {
+          "eu_type_approval_number": "e4*2018/858-2024/1610*00238",
+          "eu_extension_range": {
+            "from": "04",
+            "to": "06"
+          },
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A",
+          "linked_swiss_tg": "1OG101"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41/FHL4GL",
+        "model_year": 2026,
+        "drivetrain": "AWD",
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 72326"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 EU WVTA via Swiss ASTRA TAS (1OG101; Personenwagen row 72326)"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1OG102_CH",
+        "source_issue": 299,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "1OG102",
+        "code_parts": {
+          "swiss_tg": "1OG102",
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00314",
+          "eu_extension_range": {
+            "from": "01",
+            "to": "02/01"
+          },
+          "type": "T391",
+          "variant": "FH211B",
+          "version": "L3E3308",
+          "off_vehicle_charging_index": "TRUE",
+          "engine_type": "SQRH4J15"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "7 PHEV 4x2",
+        "generation": null,
+        "variant": "T391/FH211B",
+        "model_year": 2026,
+        "drivetrain": null,
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 72327"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 Swiss ASTRA TAS (Personenwagen row 72327); ovc=TRUE; engine=SQRH4J15"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_1OG102_EU",
+        "source_issue": 299,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1689*00314",
+        "code_parts": {
+          "eu_type_approval_number": "e4*2018/858-2024/1689*00314",
+          "eu_extension_range": {
+            "from": "01",
+            "to": "02/01"
+          },
+          "type": "T391",
+          "variant": "FH211B",
+          "version": "L3E3308",
+          "linked_swiss_tg": "1OG102"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "7 PHEV 4x2",
+        "generation": null,
+        "variant": "T391/FH211B",
+        "model_year": 2026,
+        "drivetrain": null,
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 72327"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 EU WVTA via Swiss ASTRA TAS (1OG102; Personenwagen row 72327)"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_AXB782_CH",
+        "source_issue": 299,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "AXB782",
+        "code_parts": {
+          "swiss_tg": "AXB782",
+          "eu_type_approval_number": "e4*2018/858-2024/1610*00238",
+          "eu_extension_range": {
+            "from": "04",
+            "to": "06"
+          },
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A",
+          "off_vehicle_charging_index": "TRUE",
+          "engine_type": "SQRH4J15"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41/FHL4GL",
+        "model_year": 2026,
+        "drivetrain": "AWD",
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 128571"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 Swiss ASTRA TAS (Personenwagen row 128571); ovc=TRUE; engine=SQRH4J15"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_AXB782_EU",
+        "source_issue": 299,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1610*00238",
+        "code_parts": {
+          "eu_type_approval_number": "e4*2018/858-2024/1610*00238",
+          "eu_extension_range": {
+            "from": "04",
+            "to": "06"
+          },
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A",
+          "linked_swiss_tg": "AXB782"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41/FHL4GL",
+        "model_year": 2026,
+        "drivetrain": "AWD",
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 128571"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 EU WVTA via Swiss ASTRA TAS (AXB782; Personenwagen row 128571)"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_AXB789_CH",
+        "source_issue": 299,
+        "country": "CH",
+        "system": "CH_TG",
+        "raw_code": "AXB789",
+        "code_parts": {
+          "swiss_tg": "AXB789",
+          "eu_type_approval_number": "e4*2018/858-2024/1610*00238",
+          "eu_extension_range": {
+            "from": "04",
+            "to": "06"
+          },
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A",
+          "off_vehicle_charging_index": "TRUE",
+          "engine_type": "SQRH4J15"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41/FHL4GL",
+        "model_year": 2026,
+        "drivetrain": "AWD",
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 128578"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 Swiss ASTRA TAS (Personenwagen row 128578); ovc=TRUE; engine=SQRH4J15"
+      },
+      {
+        "observation_id": "NX299_RED_DRAGON_CH_TG_AXB789_EU",
+        "source_issue": 299,
+        "country": "EU",
+        "system": "EU_TYPE_APPROVAL_TVV",
+        "raw_code": "e4*2018/858-2024/1610*00238",
+        "code_parts": {
+          "eu_type_approval_number": "e4*2018/858-2024/1610*00238",
+          "eu_extension_range": {
+            "from": "04",
+            "to": "06"
+          },
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A",
+          "linked_swiss_tg": "AXB789"
+        },
+        "status": "OBSERVED",
+        "make": "OMODA",
+        "model": "9 PHEV",
+        "generation": null,
+        "variant": "T41/FHL4GL",
+        "model_year": 2026,
+        "drivetrain": "AWD",
+        "powertrain": "PHEV",
+        "source_ref": {
+          "source_id": "astra-tas-personenwagen",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "document_date": "TAS-PW-2026-12-04",
+          "pointer": "Personenwagen row 128578"
+        },
+        "source_scope": "PUBLIC_ONLY",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "identity_match_status": "UNMATCHED",
+        "evidence_note": "NEXUS #299 EU WVTA via Swiss ASTRA TAS (AXB789; Personenwagen row 128578)"
+      }
+    ],
+    "register_rows": [
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC201",
+        "brand": "JAECOO",
+        "model_eu": "8 PHEV",
+        "swiss_tg": "1JC201",
+        "eu_type_approval": "e4*2018/858-2024/1689*00266",
+        "eu_extension_range": {
+          "from": "01",
+          "to": "03"
+        },
+        "tvv": {
+          "type": "T421",
+          "variant": "FHL4GL",
+          "version": "?2E046A"
+        },
+        "powertrain": "PHEV",
+        "max_net_power_kw": 105.0,
+        "fuel_code_swiss": "C",
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "running_order_min_kg": 2304.0,
+        "running_order_max_kg": 2335.0,
+        "laden_min_kg": 2893.0,
+        "dimensions_mm": {
+          "length_min_mm": "4820",
+          "length_max_mm": null,
+          "width_min_mm": "1930",
+          "width_max_mm": null,
+          "height_min_mm": "1710",
+          "height_max_mm": null
+        },
+        "seating": {
+          "min": "5",
+          "max": "7"
+        },
+        "approved": "2026-09-24"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC202",
+        "brand": "JAECOO",
+        "model_eu": "7 HEV",
+        "swiss_tg": "1JC202",
+        "eu_type_approval": "e9*2018/858-2024/1689*11846",
+        "eu_extension_range": {
+          "from": "01",
+          "to": "01/01"
+        },
+        "tvv": {
+          "type": "T352",
+          "variant": "DHL4BL",
+          "version": "52E054A"
+        },
+        "powertrain": "HEV",
+        "max_net_power_kw": 105.0,
+        "fuel_code_swiss": "C",
+        "off_vehicle_charging_index": "FALSE",
+        "engine_type": "SQRH4J15",
+        "running_order_min_kg": 1715.0,
+        "running_order_max_kg": null,
+        "laden_min_kg": 2150.0,
+        "dimensions_mm": {
+          "length_min_mm": "4500",
+          "length_max_mm": null,
+          "width_min_mm": "1865",
+          "width_max_mm": null,
+          "height_min_mm": "1670",
+          "height_max_mm": null
+        },
+        "seating": {
+          "min": "5",
+          "max": null
+        },
+        "approved": "2026-09-24"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC203",
+        "brand": "JAECOO",
+        "model_eu": "5 HEV",
+        "swiss_tg": "1JC203",
+        "eu_type_approval": "e4*2018/858-2024/1689*00311",
+        "eu_extension_range": {
+          "from": "00",
+          "to": "01"
+        },
+        "tvv": {
+          "type": "T362",
+          "variant": "DHL4BL",
+          "version": "50E127A"
+        },
+        "powertrain": "HEV",
+        "max_net_power_kw": 105.0,
+        "fuel_code_swiss": "C",
+        "off_vehicle_charging_index": "FALSE",
+        "engine_type": "SQRH4J15",
+        "running_order_min_kg": 1611.0,
+        "running_order_max_kg": null,
+        "laden_min_kg": 2044.0,
+        "dimensions_mm": {
+          "length_min_mm": "4380",
+          "length_max_mm": null,
+          "width_min_mm": "1860",
+          "width_max_mm": null,
+          "height_min_mm": "1650",
+          "height_max_mm": null
+        },
+        "seating": {
+          "min": "5",
+          "max": null
+        },
+        "approved": "2026-09-24"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC204",
+        "brand": "JAECOO",
+        "model_eu": "7 PHEV 4X2",
+        "swiss_tg": "1JC204",
+        "eu_type_approval": "e9*2018/858-2026/699*11671",
+        "eu_extension_range": {
+          "from": "07",
+          "to": "08"
+        },
+        "tvv": {
+          "type": "T351",
+          "variant": "DHL4BL",
+          "version": "50E053A"
+        },
+        "powertrain": "PHEV",
+        "max_net_power_kw": 105.0,
+        "fuel_code_swiss": "C",
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "running_order_min_kg": 1870.0,
+        "running_order_max_kg": null,
+        "laden_min_kg": 2310.0,
+        "dimensions_mm": {
+          "length_min_mm": "4500",
+          "length_max_mm": null,
+          "width_min_mm": "1865",
+          "width_max_mm": null,
+          "height_min_mm": "1670",
+          "height_max_mm": null
+        },
+        "seating": {
+          "min": "5",
+          "max": null
+        },
+        "approved": "2026-10-06"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC205",
+        "brand": "JAECOO",
+        "model_eu": "7 PHEV 4X4",
+        "swiss_tg": "1JC205",
+        "eu_type_approval": "e9*2018/858-2026/699*11671",
+        "eu_extension_range": {
+          "from": "08",
+          "to": "09"
+        },
+        "tvv": {
+          "type": "T351",
+          "variant": "DHL4GL",
+          "version": "51E05CA"
+        },
+        "powertrain": "PHEV",
+        "max_net_power_kw": 105.0,
+        "fuel_code_swiss": "C",
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "running_order_min_kg": 2045.0,
+        "running_order_max_kg": null,
+        "laden_min_kg": 2495.0,
+        "dimensions_mm": {
+          "length_min_mm": "4500",
+          "length_max_mm": null,
+          "width_min_mm": "1865",
+          "width_max_mm": null,
+          "height_min_mm": "1670",
+          "height_max_mm": null
+        },
+        "seating": {
+          "min": "5",
+          "max": null
+        },
+        "approved": "2026-11-20"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1JC206",
+        "brand": "JAECOO",
+        "model_eu": "5 BEV",
+        "swiss_tg": "1JC206",
+        "eu_type_approval": "e4*2018/858-2024/1689*00273",
+        "eu_extension_range": {
+          "from": "04",
+          "to": "04"
+        },
+        "tvv": {
+          "type": "T361",
+          "variant": "DE00BL",
+          "version": "53B003A"
+        },
+        "powertrain": "BEV",
+        "max_net_power_kw": 155.0,
+        "fuel_code_swiss": "E",
+        "off_vehicle_charging_index": "FALSE",
+        "engine_type": "TZ180SMZB0",
+        "running_order_min_kg": 1785.0,
+        "running_order_max_kg": null,
+        "laden_min_kg": 2185.0,
+        "dimensions_mm": {
+          "length_min_mm": "4380",
+          "length_max_mm": null,
+          "width_min_mm": "1860",
+          "width_max_mm": null,
+          "height_min_mm": "1650",
+          "height_max_mm": null
+        },
+        "seating": {
+          "min": "5",
+          "max": null
+        },
+        "approved": "2026-11-20"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1OG101",
+        "brand": "OMODA",
+        "model_eu": "9 PHEV",
+        "swiss_tg": "1OG101",
+        "eu_type_approval": "e4*2018/858-2024/1610*00238",
+        "eu_extension_range": {
+          "from": "04",
+          "to": "06"
+        },
+        "tvv": {
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A"
+        },
+        "powertrain": "PHEV",
+        "max_net_power_kw": 105.0,
+        "fuel_code_swiss": "C",
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "running_order_min_kg": 2270.0,
+        "running_order_max_kg": null,
+        "laden_min_kg": 2717.0,
+        "dimensions_mm": {
+          "length_min_mm": "4775",
+          "length_max_mm": null,
+          "width_min_mm": "1920",
+          "width_max_mm": null,
+          "height_min_mm": "1671",
+          "height_max_mm": null
+        },
+        "seating": {
+          "min": "5",
+          "max": null
+        },
+        "approved": "2026-09-24"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_1OG102",
+        "brand": "OMODA",
+        "model_eu": "7 PHEV 4x2",
+        "swiss_tg": "1OG102",
+        "eu_type_approval": "e4*2018/858-2024/1689*00314",
+        "eu_extension_range": {
+          "from": "01",
+          "to": "02/01"
+        },
+        "tvv": {
+          "type": "T391",
+          "variant": "FH211B",
+          "version": "L3E3308"
+        },
+        "powertrain": "PHEV",
+        "max_net_power_kw": 105.0,
+        "fuel_code_swiss": "C",
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "running_order_min_kg": 1945.0,
+        "running_order_max_kg": null,
+        "laden_min_kg": 2392.0,
+        "dimensions_mm": {
+          "length_min_mm": "4660",
+          "length_max_mm": null,
+          "width_min_mm": "1875",
+          "width_max_mm": null,
+          "height_min_mm": "1670",
+          "height_max_mm": null
+        },
+        "seating": {
+          "min": "5",
+          "max": null
+        },
+        "approved": "2026-09-30"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_AXB782",
+        "brand": "OMODA",
+        "model_eu": "9 PHEV",
+        "swiss_tg": "AXB782",
+        "eu_type_approval": "e4*2018/858-2024/1610*00238",
+        "eu_extension_range": {
+          "from": "04",
+          "to": "06"
+        },
+        "tvv": {
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A"
+        },
+        "powertrain": "PHEV",
+        "max_net_power_kw": 105.0,
+        "fuel_code_swiss": "C",
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "running_order_min_kg": 2270.0,
+        "running_order_max_kg": null,
+        "laden_min_kg": 2717.0,
+        "dimensions_mm": {
+          "length_min_mm": "4775",
+          "length_max_mm": null,
+          "width_min_mm": "1920",
+          "width_max_mm": null,
+          "height_min_mm": "1671",
+          "height_max_mm": null
+        },
+        "seating": {
+          "min": "5",
+          "max": null
+        },
+        "approved": "2026-11-27"
+      },
+      {
+        "observation_id": "RED_DRAGON_CH_TG_AXB789",
+        "brand": "OMODA",
+        "model_eu": "9 PHEV",
+        "swiss_tg": "AXB789",
+        "eu_type_approval": "e4*2018/858-2024/1610*00238",
+        "eu_extension_range": {
+          "from": "04",
+          "to": "06"
+        },
+        "tvv": {
+          "type": "T41",
+          "variant": "FHL4GL",
+          "version": "54E127A"
+        },
+        "powertrain": "PHEV",
+        "max_net_power_kw": 105.0,
+        "fuel_code_swiss": "C",
+        "off_vehicle_charging_index": "TRUE",
+        "engine_type": "SQRH4J15",
+        "running_order_min_kg": 2270.0,
+        "running_order_max_kg": null,
+        "laden_min_kg": 2717.0,
+        "dimensions_mm": {
+          "length_min_mm": "4775",
+          "length_max_mm": null,
+          "width_min_mm": "1920",
+          "width_max_mm": null,
+          "height_min_mm": "1671",
+          "height_max_mm": null
+        },
+        "seating": {
+          "min": "5",
+          "max": null
+        },
+        "approved": "2026-11-27"
+      }
+    ],
+    "conflicts": [
+      {
+        "id": "RD-B002-C01",
+        "area": "Duplicate OMODA 9 PHEV",
+        "detail": "TG 1OG101/AXB782/AXB789 identical TVV T41/FHL4GL/54E127A and specs - administrative re-registrations. Deduplicate to 1.",
+        "severity": "low"
+      },
+      {
+        "id": "RD-B002-C02",
+        "area": "Swiss fuel code C",
+        "detail": "All HEV/PHEV rows carry Swiss fuel code C (unmapped). HOWEVER the off_vehicle_charging_index field resolves this: PHEV rows have TRUE, HEV rows FALSE, BEV FALSE+electric motor code. This retroactively resolves conflict RD-B001-C02 (B001 core batch). Engine code SQRH4J15 (Chery 1.5L turbo hybrid) confirmed across all hybrid rows; TZ180SMZB0 is the JAECOO 5 BEV electric motor.",
+        "severity": "medium",
+        "resolution": "RESOLVED via off_vehicle_charging_index"
+      }
+    ],
+    "missing_information": [
+      {
+        "id": "RD-B002-M01",
+        "area": "EU prices",
+        "detail": "omoda.de is JS-rendered SPA; prices not server-side. Other EU domains unreachable.",
+        "severity": "high"
+      },
+      {
+        "id": "RD-B002-M02",
+        "area": "Battery specs",
+        "detail": "No chemistry, capacity, or charging specs in the Swiss register.",
+        "severity": "high"
+      },
+      {
+        "id": "RD-B002-M03",
+        "area": "Range/consumption",
+        "detail": "CLTC/WLTC/NEDC/WLTP not in the Swiss register.",
+        "severity": "high"
+      },
+      {
+        "id": "RD-B002-M04",
+        "area": "Engine displacement/code",
+        "detail": "Hybrid rows have max_net_power but displacement/code often null for hybrids.",
+        "severity": "medium"
+      },
+      {
+        "id": "RD-B002-M05",
+        "area": "Towing capacity",
+        "detail": "Tow-mass boolean present but specific values not consistently populated.",
+        "severity": "low"
+      },
+      {
+        "id": "RD-B002-M06",
+        "area": "CN market equivalents",
+        "detail": "CN-market OMODA/JAECOO not collected; CN prices and CLTC deferred to B003.",
+        "severity": "high"
+      },
+      {
+        "id": "RD-B002-M07",
+        "area": "DE stock evidence",
+        "detail": "Zero Chery-family rows in the staged KBA bestand release.",
+        "severity": "medium"
+      }
+    ],
+    "reconciliation": {
+      "schema_version": "red-dragon-reconciliation-1",
+      "packet": "RED-DRAGON-OMODA-JAECOO-EU-B002",
+      "existing": [
+        "omoda.5-hybrid-shs-comfort-premium.standard.hev"
+      ],
+      "relationships": [
+        {
+          "brand": "OMODA",
+          "model": "5",
+          "detail": "Existing inventory: OMODA 5 Hybrid SHS. Swiss register: NO OMODA 5 rows. Gap recorded.",
+          "disposition": "keep existing; record gap"
+        },
+        {
+          "brand": "JAECOO",
+          "model": "7",
+          "detail": "Swiss: 7 HEV T352, 7 PHEV 4x2 T351/DHL4BL, 7 PHEV 4x4 T351/DHL4GL. New configs.",
+          "disposition": "new from register"
+        },
+        {
+          "brand": "JAECOO",
+          "model": "5",
+          "detail": "Swiss: 5 HEV T362/DHL4BL, 5 BEV T361/DE00BL 155 kW. New.",
+          "disposition": "new from register"
+        },
+        {
+          "brand": "JAECOO",
+          "model": "8",
+          "detail": "Swiss: 8 PHEV T421/FHL4GL 2304-2335 kg. New.",
+          "disposition": "new from register"
+        },
+        {
+          "brand": "OMODA",
+          "model": "9",
+          "detail": "Swiss: 9 PHEV T41/FHL4GL 105 kW 2270 kg x3 TG (dedup to 1). New.",
+          "disposition": "new from register (deduplicated)"
+        }
+      ],
+      "cross_brand_platform_sharing": [
+        {
+          "platform": "T351",
+          "detail": "JAECOO 7 PHEV: DHL4BL=FWD/2WD vs DHL4GL=AWD/4x4"
+        },
+        {
+          "platform": "T352 vs T351",
+          "detail": "T352=HEV variant, T351=PHEV variant of same T35x platform"
+        },
+        {
+          "platform": "T361 vs T362",
+          "detail": "T361=BEV (fuel E, 155 kW), T362=HEV (fuel C, 105 kW)"
+        },
+        {
+          "platform": "T41 vs T421",
+          "detail": "OMODA 9 PHEV T41/FHL4GL shares FHL4GL with JAECOO 8 PHEV T421/FHL4GL - same AWD powertrain"
+        }
+      ]
+    },
+    "sources": {
+      "schema_version": "red-dragon-sources-1",
+      "packet": "RED-DRAGON-OMODA-JAECOO-EU-B002",
+      "sources": [
+        {
+          "source_id": "astra-tas-personenwagen",
+          "publisher": "ASTRA/FEDRO IVZ Open Data",
+          "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+          "release": "TAS-PW-2026-12-04",
+          "retrieved_at": "2026-12-08",
+          "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+          "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED"
+        },
+        {
+          "source_id": "omoda-de",
+          "url": "https://www.omoda.de/",
+          "publisher": "OMODA Germany official site",
+          "retrieved_at": "2026-12-08",
+          "status": "reachable (HTTP 200, 493 KB SPA)",
+          "finding": "JS-rendered; prices/models not server-side extractable"
+        }
+      ],
+      "connectivity": {
+        "reachable": [
+          "omoda.de",
+          "chery.cn",
+          "fulwin.chery.cn",
+          "exeedcars.com",
+          "miit.gov.cn"
+        ],
+        "unreachable_or_failed": [
+          "omoda.eu",
+          "jaecoo.eu",
+          "omoda.es",
+          "jaecoo.es",
+          "omoda.it",
+          "jaecoo.it",
+          "omoda.co.uk",
+          "jaecoo.co.uk",
+          "omoda.fr",
+          "omoda.nl",
+          "omoda.at",
+          "jaecoo.at",
+          "jaecoo.de",
+          "icar.cn",
+          "jettour.com.cn",
+          "exeed.cn"
+        ]
+      }
+    }
+  },
+  "exeed_300": {
+    "commit": "140619f",
+    "configs_count": 11,
+    "configs": [
+      {
+        "observation_id": "RED_DRAGON_CN_EXEED_EX7_REEV",
+        "brand": "EXEED",
+        "cn_name": "星途 EX7",
+        "export_name_hint": "Exlantix ET (export)",
+        "powertrain": "EREV (黄金增程 golden range extender)",
+        "price_cny_wan": {
+          "from": 19.99,
+          "qualifier": "MSRP from 指导价19.99万元起"
+        },
+        "trims": [
+          "增程两驱Max (REEV 2WD Max)",
+          "增程四驱Max (REEV AWD Max)",
+          "增程四驱EMB Ultra (REEV AWD EMB Ultra)"
+        ],
+        "specs": {
+          "cltc_combined_km": "1500+",
+          "fuel_to_electric_kwh_per_l": 3.71,
+          "engine_thermal_efficiency": "45.79%",
+          "generator_peak_output_kw": 100,
+          "fuel_grade": "92#",
+          "battery_capacity_kwh": 41.16,
+          "cltc_electric_only_km": 245,
+          "charge_time_min_20_80": 17.5,
+          "reev_awd": {
+            "combined_power_kw": 377,
+            "peak_torque_nm": 642,
+            "zero_to_100_s": 4.9,
+            "system_name": "雪豹四驱版2.0"
+          }
+        },
+        "evidence": "server-side HTML fragments (model-tabs-carousel blocks)",
+        "source_ref": {
+          "source_id": "exeedcars-com",
+          "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+          "url": "https://www.exeedcars.com/",
+          "retrieved_at": "2026-12-08",
+          "language": "zh-CN",
+          "locator": "https://www.exeedcars.com/xt/EX7/"
+        }
+      },
+      {
+        "observation_id": "RED_DRAGON_CN_EXEED_EX7_BEV",
+        "brand": "EXEED",
+        "cn_name": "星途 EX7 纯电",
+        "export_name_hint": "Exlantix ET BEV (export)",
+        "powertrain": "BEV",
+        "trims": [
+          "纯电两驲77kWh Max",
+          "纯电两驲100kWh Max",
+          "纯电四驲100kWh Ultra"
+        ],
+        "specs": {
+          "battery_supplier": "宁德时代 (CATL)",
+          "battery_options_kwh": [
+            77,
+            100
+          ],
+          "cltc_range_km_by_battery": {
+            "77": 600,
+            "100": 726
+          },
+          "dc_fast_charge": "11.5min 5%-80% (77 kWh)",
+          "bev_awd": {
+            "combined_power_kw": 353,
+            "peak_torque_nm": 663,
+            "zero_to_100_s": 4.7,
+            "system_name": "雪豹四驱版2.0"
+          },
+          "frunk_l": 60
+        },
+        "evidence": "server-side HTML fragments",
+        "source_ref": {
+          "source_id": "exeedcars-com",
+          "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+          "url": "https://www.exeedcars.com/",
+          "retrieved_at": "2026-12-08",
+          "language": "zh-CN",
+          "locator": "https://www.exeedcars.com/xt/EX7/"
+        }
+      },
+      {
+        "observation_id": "RED_DRAGON_CN_EXEED_ES_REEV",
+        "brand": "EXEED",
+        "cn_name": "星途 ES 增程 (Exlantix ES REEV)",
+        "export_name_hint": "Exlantix ES / Sterling ES",
+        "powertrain": "EREV",
+        "specs": {
+          "engine_thermal_efficiency": "45.79%",
+          "fuel_to_electric_kwh_per_l": 3.71,
+          "idle_noise_db": 38.7,
+          "battery_options_kwh": [
+            41,
+            41.1
+          ],
+          "cltc_electric_only_km": [
+            302,
+            255
+          ],
+          "cltc_combined_km": [
+            1685,
+            1570
+          ],
+          "charge_time_min_20_80": 17.5,
+          "drive_variants": [
+            "AWD (四驱激光雷达版 - AWD with lidar)"
+          ],
+          "safety": "1300MPa underbody shield, 6 airbags, 125L airbag volume, 2368mm side curtain, rhino battery BMS (针刺挤压浸水不起火)"
+        },
+        "evidence": "server-side HTML fragments",
+        "source_ref": {
+          "source_id": "exeedcars-com",
+          "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+          "url": "https://www.exeedcars.com/",
+          "retrieved_at": "2026-12-08",
+          "language": "zh-CN",
+          "locator": "https://www.exeedcars.com/xjy/es_reev/"
+        }
+      },
+      {
+        "observation_id": "RED_DRAGON_CN_EXEED_ES_BEV",
+        "brand": "EXEED",
+        "cn_name": "星途 ES 纯电 (Exlantix ES BEV)",
+        "export_name_hint": "Exlantix ES / Sterling ES BEV",
+        "powertrain": "BEV",
+        "specs": {
+          "battery_supplier": "宁德时代 (CATL)",
+          "battery_capacity_kwh": [
+            100,
+            100.2
+          ],
+          "cltc_range_km": 860,
+          "platform_voltage": "800V (纯电全域800V高压)",
+          "efficiency_note": "续航里程增加10%｜百公里能耗降低4-5%"
+        },
+        "evidence": "server-side HTML fragments",
+        "source_ref": {
+          "source_id": "exeedcars-com",
+          "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+          "url": "https://www.exeedcars.com/",
+          "retrieved_at": "2026-12-08",
+          "language": "zh-CN",
+          "locator": "https://www.exeedcars.com/xjy/es_reev/"
+        }
+      },
+      {
+        "observation_id": "RED_DRAGON_CN_EXEED_LANYUE_CDM",
+        "brand": "EXEED",
+        "cn_name": "星途揽月C-DM",
+        "export_name_hint": "Exlantix V / VX PHEV",
+        "powertrain": "PHEV (C-DM)",
+        "price_cny_wan": {
+          "from": 20.99
+        },
+        "specs": {
+          "cltc_electric_only_km": 175,
+          "cltc_combined_km": 1300,
+          "wltc_fuel_consumption_l_100km": 6.92,
+          "wltc_combined_l_100km": 1.5,
+          "combined_power_ps": 619,
+          "combined_torque_nm": 920,
+          "performance_note": "比肱大V10跑车动力 (more powerful than a V10 sports car)"
+        },
+        "evidence": "server-side HTML fragments",
+        "source_ref": {
+          "source_id": "exeedcars-com",
+          "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+          "url": "https://www.exeedcars.com/",
+          "retrieved_at": "2026-12-08",
+          "language": "zh-CN",
+          "locator": "https://www.exeedcars.com/xt/lanyue_c_dm/"
+        }
+      },
+      {
+        "observation_id": "RED_DRAGON_CN_EXEED_LANYUE_ICE",
+        "brand": "EXEED",
+        "cn_name": "星途揽月",
+        "export_name_hint": "VX ICE",
+        "powertrain": "ICE (petrol)",
+        "price_cny_wan": {
+          "from": 18.99
+        },
+        "specs": {},
+        "specs_gap": "spec table rendered client-side; only price captured server-side",
+        "evidence": "server-side HTML (title + price)",
+        "source_ref": {
+          "source_id": "exeedcars-com",
+          "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+          "url": "https://www.exeedcars.com/",
+          "retrieved_at": "2026-12-08",
+          "language": "zh-CN",
+          "locator": "https://www.exeedcars.com/xt/lanyue/"
+        }
+      },
+      {
+        "observation_id": "RED_DRAGON_CN_EXEED_YAOGUANG_CDM",
+        "brand": "EXEED",
+        "cn_name": "星途瑦光C-DM",
+        "export_name_hint": "Exlantix RX PHEV",
+        "powertrain": "PHEV (C-DM)",
+        "price_cny_wan": {
+          "from": 13.79,
+          "trim": "寖球版120长续航两驱 (Global Edition 120 long-range 2WD)"
+        },
+        "specs": {
+          "battery": "犀牛刀刀电池19.53kWh (Chery self-developed rhino blade battery)",
+          "cltc_electric_only_km": 120,
+          "cltc_combined_km": "1400+",
+          "zero_to_100_s": 8.2,
+          "low_battery_fuel_l_100km": 5.4,
+          "ev_mechanical_efficiency": "98.5%",
+          "battery_cycle_note": "电芯循环5000次以上，纯电里程50万公里"
+        },
+        "evidence": "server-side HTML fragments",
+        "source_ref": {
+          "source_id": "exeedcars-com",
+          "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+          "url": "https://www.exeedcars.com/",
+          "retrieved_at": "2026-12-08",
+          "language": "zh-CN",
+          "locator": "https://www.exeedcars.com/xt/yaoguang_c_dm/"
+        }
+      },
+      {
+        "observation_id": "RED_DRAGON_CN_EXEED_YAOGUANG_ICE",
+        "brand": "EXEED",
+        "cn_name": "星途瑦光",
+        "export_name_hint": "RX ICE",
+        "powertrain": "ICE (petrol)",
+        "price_cny_wan": {
+          "from": 13.79
+        },
+        "specs": {},
+        "specs_gap": "spec table rendered client-side",
+        "evidence": "server-side HTML",
+        "source_ref": {
+          "source_id": "exeedcars-com",
+          "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+          "url": "https://www.exeedcars.com/",
+          "retrieved_at": "2026-12-08",
+          "language": "zh-CN",
+          "locator": "https://www.exeedcars.com/xt/yaoguang/"
+        }
+      },
+      {
+        "observation_id": "RED_DRAGON_CN_EXEED_YAOGUANG_NEW",
+        "brand": "EXEED",
+        "cn_name": "星途瑦光耀夜版",
+        "powertrain": "unspecified",
+        "price_cny_wan": {
+          "from": 15.29
+        },
+        "specs": {},
+        "specs_gap": "spec table rendered client-side",
+        "evidence": "server-side HTML",
+        "source_ref": {
+          "source_id": "exeedcars-com",
+          "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+          "url": "https://www.exeedcars.com/",
+          "retrieved_at": "2026-12-08",
+          "language": "zh-CN",
+          "locator": "https://www.exeedcars.com/xt/yaoguang_new/"
+        }
+      },
+      {
+        "observation_id": "RED_DRAGON_CN_EXEED_LINGYUN",
+        "brand": "EXEED",
+        "cn_name": "星途凌云",
+        "export_name_hint": "TXL",
+        "powertrain": "ICE (petrol)",
+        "price_cny_wan": {
+          "from": 14.99
+        },
+        "specs": {},
+        "specs_gap": "spec table rendered client-side",
+        "evidence": "server-side HTML",
+        "source_ref": {
+          "source_id": "exeedcars-com",
+          "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+          "url": "https://www.exeedcars.com/",
+          "retrieved_at": "2026-12-08",
+          "language": "zh-CN",
+          "locator": "https://www.exeedcars.com/xt/lingyun/"
+        }
+      },
+      {
+        "observation_id": "RED_DRAGON_CN_EXEED_ENJOYTIME5",
+        "brand": "EXEED",
+        "cn_name": "enjoyTime5",
+        "powertrain": "PHEV (specs suggest; verify)",
+        "specs": {
+          "battery_kwh": 32.66,
+          "range_variants_km": [
+            135,
+            130,
+            210,
+            310,
+            100
+          ],
+          "power_kw": [
+            66,
+            195
+          ]
+        },
+        "classification_note": "page purpose unclear (possibly lifestyle/RV variant); recorded raw",
+        "evidence": "server-side HTML fragments",
+        "source_ref": {
+          "source_id": "exeedcars-com",
+          "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+          "url": "https://www.exeedcars.com/",
+          "retrieved_at": "2026-12-08",
+          "language": "zh-CN",
+          "locator": "https://www.exeedcars.com/xt/enjoyTime5/"
+        }
+      }
+    ],
+    "conflicts": [
+      {
+        "id": "RD-B003-C01",
+        "area": "EXEED vs Exlantix naming",
+        "detail": "CN site uses EXEED 星途 naming; export markets use Exlantix/Sterling for ES/ET. Mapping between CN and export model names requires export-site confirmation (exeed international sites unreachable).",
+        "severity": "medium"
+      },
+      {
+        "id": "RD-B003-C02",
+        "area": "enjoyTime5 classification",
+        "detail": "The enjoyTime5 page carries PHEV-like specs (32.66 kWh, 66/195 kW) but its purpose/classification is unclear; recorded raw without classification.",
+        "severity": "low"
+      }
+    ],
+    "missing_information": [
+      {
+        "id": "RD-B003-M01",
+        "area": "Peak power values",
+        "detail": "ES peak power (峰值功率) label present but value is client-rendered.",
+        "severity": "medium"
+      },
+      {
+        "id": "RD-B003-M02",
+        "area": "ICE spec tables",
+        "detail": "Lanyue/Yaoguang/Lingyun ICE spec tables are client-rendered; only prices captured.",
+        "severity": "medium"
+      },
+      {
+        "id": "RD-B003-M03",
+        "area": "EX6 specs",
+        "detail": "EX6 page carries no server-side spec data.",
+        "severity": "medium"
+      },
+      {
+        "id": "RD-B003-M04",
+        "area": "iCAR",
+        "detail": "icar.cn and jettour.com.cn unreachable; icarglobal.com returns an 89-byte stub. No iCAR/JETOUR data obtainable.",
+        "severity": "high"
+      },
+      {
+        "id": "RD-B003-M05",
+        "area": "MIIT designations",
+        "detail": "Star Way (星途) SQR model designations not yet extracted from MIIT announcements.",
+        "severity": "medium"
+      },
+      {
+        "id": "RD-B003-M06",
+        "area": "EU prices/availability",
+        "detail": "EXEED European rollout status and prices not captured (export sites unreachable).",
+        "severity": "medium"
+      }
+    ],
+    "reconciliation": {
+      "schema_version": "red-dragon-reconciliation-1",
+      "packet": "RED-DRAGON-EXEED-CN-B003",
+      "existing": [],
+      "relationships": [
+        {
+          "brand": "EXEED",
+          "model": "EX7",
+          "detail": "No existing inventory configs; EX7 REEV+BEV trims recorded from official CN site.",
+          "disposition": "new from source"
+        },
+        {
+          "brand": "EXEED",
+          "model": "ES",
+          "detail": "No existing inventory configs; ES REEV/BEV recorded.",
+          "disposition": "new from source"
+        },
+        {
+          "brand": "EXEED",
+          "model": "Lanyue/Yaoguang/Lingyun",
+          "detail": "No existing inventory configs; prices recorded; ICE spec tables client-rendered.",
+          "disposition": "partial from source"
+        }
+      ],
+      "cross_batch_links": [
+        {
+          "note": "ES REEV engine thermal efficiency 45.79% and fuel-to-electric 3.71 kWh/L match EX7 REEV exactly - same golden-range-extender system across EX7 and ES platforms."
+        },
+        {
+          "note": "Rhino battery (犀牛电池) branding appears on both EXEED ES (safety fragment) and Yaoguang C-DM (19.53 kWh blade) - shared Chery battery platform."
+        }
+      ]
+    }
+  },
+  "xpeng_swiss_tg_33": []
+}
