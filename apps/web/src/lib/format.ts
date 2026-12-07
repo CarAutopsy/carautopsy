@@ -1,24 +1,24 @@
 export function kwFromWatts(value: unknown) {
-  const n = Number(value);
-  if (!Number.isFinite(n)) return "Unavailable";
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return "Unavailable";
+  const n = value;
   return `${(n / 1000).toFixed(0)} kW`;
 }
 
 export function kwhFromWh(value: unknown) {
-  const n = Number(value);
-  if (!Number.isFinite(n)) return "Unavailable";
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return "Unavailable";
+  const n = value;
   return `${(n / 1000).toFixed(0)} kWh`;
 }
 
 export function kwhPer100kmFromWhKm(value: unknown) {
-  const n = Number(value);
-  if (!Number.isFinite(n)) return "Unavailable";
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return "Unavailable";
+  const n = value;
   return `${(n / 10).toFixed(1)} kWh/100 km`;
 }
 
 export function kmFromMetres(value: unknown) {
-  const n = Number(value);
-  if (!Number.isFinite(n)) return "Unavailable";
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return "Unavailable";
+  const n = value;
   return `${(n / 1000).toFixed(0)} km`;
 }
 

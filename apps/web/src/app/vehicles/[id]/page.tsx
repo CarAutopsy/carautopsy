@@ -30,8 +30,8 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
   }
   const record = (data?.record ?? {}) as Record<string, unknown>;
   const hasRecord = Boolean(data?.record);
-  const accepted = data?.adapter?.accepted === true;
   const restricted = record.restricted === true;
+  const accepted = !restricted && data?.adapter?.accepted === true;
   const identity = (record.identity || {}) as Record<string, unknown>;
   const performance = (record.performance || {}) as Record<string, unknown>;
   const energy = (record.energy || {}) as Record<string, unknown>;
@@ -50,6 +50,8 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
         <h1>{String(identity.make || "Unavailable")} {String(identity.model || "")} {String(identity.variant_name || identity.variant || "")}</h1>
         <p className="muted">{String(identity.generation || "")} · {powertrainLabel(identity.powertrain)} · {String(identity.body_style || "Unavailable")}</p>
       </header>
+      <p><Link href="/catalogue">Back to model inventory</Link></p>
+      {restricted && <p className="notice warning" role="note">Restricted vehicle record. Specifications are incomplete pending evidence review.</p>}
       {!hasRecord && (
         <p className="notice warning" role="alert">
           {notFound
@@ -80,8 +82,10 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
           <section className="card">
             <h2>Performance</h2>
             <dl className="report-grid">
-              <div><dt>Continuous power</dt><dd>{kwFromWatts(performance.electric_motor_continuous_power_w ?? performance.combustion_engine_power_w ?? performance.power_w)}</dd></div>
-              <div><dt>Peak power</dt><dd>{kwFromWatts(performance.electric_motor_peak_power_w ?? performance.power_w)}</dd></div>
+              <div><dt>Continuous power</dt><dd>{kwFromWatts(performance.electric_motor_continuous_power_w)}</dd></div>
+              <div><dt>Peak electric motor power</dt><dd>{kwFromWatts(performance.electric_motor_peak_power_w)}</dd></div>
+              <div><dt>Combustion engine power</dt><dd>{kwFromWatts(performance.combustion_engine_power_w)}</dd></div>
+              <div><dt>Power (basis unspecified)</dt><dd>{kwFromWatts(performance.power_w)}</dd></div>
               <div><dt>Torque (Nm)</dt><dd>{value(performance.torque_nm)}</dd></div>
               <div><dt>0-100 km/h (s)</dt><dd>{value(performance.accel_0_100_s)}</dd></div>
               <div><dt>Top speed (km/h)</dt><dd>{value(performance.top_speed_kmh)}</dd></div>
@@ -95,7 +99,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
               <div><dt>Battery usable</dt><dd>{kwhFromWh(energy.battery_usable_wh)}</dd></div>
               <div><dt>Battery gross</dt><dd>{kwhFromWh(energy.battery_gross_wh)}</dd></div>
               <div><dt>Battery chemistry</dt><dd>{value(energy.battery_chemistry)}</dd></div>
-              <div><dt>Voltage</dt><dd>{value(energy.voltage_architecture_v)} V</dd></div>
+              <div><dt>Voltage</dt><dd>{typeof energy.voltage_architecture_v === "number" && Number.isFinite(energy.voltage_architecture_v) && energy.voltage_architecture_v > 0 ? `${energy.voltage_architecture_v} V` : "Unavailable"}</dd></div>
               <div><dt>WLTP consumption</dt><dd>{kwhPer100kmFromWhKm(consumption.wltp_combined)}</dd></div>
               <div><dt>Real-world consumption</dt><dd>{kwhPer100kmFromWhKm(consumption.real_world)}</dd></div>
               <div><dt>WLTP range</dt><dd>{kmFromMetres(range.wltp)}</dd></div>
@@ -166,7 +170,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<{ 
           ) : (
             <div className="notice warning" role="note">
               {restricted
-                ? "Restricted vehicle record. Published details are limited pending owner review; ownership-cost calculation is not available for this record."
+                ? "Ownership-cost calculation is unavailable for this restricted record."
                 : "Research record — not calculation-ready yet. Ownership-cost calculation is unavailable; missing specification fields are shown as Unavailable."}
             </div>
           )}
