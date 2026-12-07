@@ -62,4 +62,6 @@ jobs:
       - name: Build
         run: npm run build
       - name: Browser tests
-        run: npm run test:e2e
+        run: |
+          npx playwright install chromium
+          npm run test:e2e
