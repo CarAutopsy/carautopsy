@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node ledger-preview.mjs",
+    "build": "node --check ledger-data.mjs && node --check ledger-preview.mjs",
+    "start": "node ledger-preview.mjs",
     "lint": "biome lint ./src",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/",
