@@ -1,0 +1,186 @@
+{
+  "schema_version": "rosetta-manifest-2",
+  "lane": "cline-at-de",
+  "issue": 311,
+  "parent_issue": 310,
+  "base_commit": "2259627079d551efee05326a72a432de99987e36",
+  "sources": [
+    {
+      "source_id": "kba-fz-hersteller-handelsnamen-pkw-bestand",
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "url": "https://www.govdata.de/web/guest/daten/-/details/fz-hersteller-handelsnamen-pkw",
+      "mobilithek_url": "https://mobilithek.info//offers/923564609877446656",
+      "csv_url": "https://das-kba-statistikportal.hub.arcgis.com/api/download/v1/items/d277ec18ff1e442597c9411d7c1aaeaa/csv%3Flayers=0",
+      "release": "KBA-FZ-HHN-PKW-2026-01-26",
+      "retrieved_at": "2026-12-08",
+      "artifact_sha256": "03bd9f85e384b2b8bcd0e7d80b5f755eca568e9ad1c45e7fb3fe512e7fedc468",
+      "artifact_bytes": 65366675,
+      "rights_status": "DL_DE_BY_2_0",
+      "hsn_available": false
+    },
+    {
+      "source_id": "bmimi-nationaler-code-information",
+      "country": "AT",
+      "system": "AT_NATCODE",
+      "url": "https://www.bmimi.gv.at/themen/verkehr/strasse/fahrzeuge/fahrzeugtechnik/natcode.html",
+      "release": "information page, retrieved 2026-12-08",
+      "rights_status": "NO_DATASET_PUBLISHED"
+    }
+  ],
+  "retrieval_failures": [
+    {
+      "source": "AT Nationaler Code bulk register (Genehmigungsdatenbank / Eurotax assignment)",
+      "attempted": "2026-12-08",
+      "failure": "No lawful bulk source exists: BMIMI publishes an information page without downloads; the code assignment is delegated to EUROTAX (EUROTAX_RESTRICTED per PR #313); data.gv.at automated search produced no Natcode dataset. Zero AT_NATCODE observations; explicit shortfall recorded instead of fabricated codes."
+    }
+  ],
+  "shards": [
+    {
+      "path": "observations/de-001.jsonl",
+      "sha256": "0315b675f390de9d5e39f208d28335facf38a87eafa89bea68b423a3fe0f472a",
+      "bytes": 5241967
+    },
+    {
+      "path": "observations/de-002.jsonl",
+      "sha256": "7d18b814b94d28dcc921112e5f566209c939427a278ef3482db12ca8fcaca453",
+      "bytes": 5241493
+    },
+    {
+      "path": "observations/de-003.jsonl",
+      "sha256": "73f3f7ba35aaca46370d680b1893bcad55cc8faf7ed7017a503a3e5bf054629c",
+      "bytes": 5242307
+    },
+    {
+      "path": "observations/de-004.jsonl",
+      "sha256": "a098f509437b34877f4fbfd7bac67607df46a1f745a16486e34da024674b6187",
+      "bytes": 5241349
+    },
+    {
+      "path": "observations/de-005.jsonl",
+      "sha256": "2bee1dee87a27d8f5874c8e526ce4c26c8ebab30536d772dd8b5ef7329a7d1ff",
+      "bytes": 5242185
+    },
+    {
+      "path": "observations/de-006.jsonl",
+      "sha256": "91f1cc658fe202111a495092f506b22098dda4b1b7c29e531422c31230f24094",
+      "bytes": 5242702
+    },
+    {
+      "path": "observations/de-007.jsonl",
+      "sha256": "eb96d7d631a5114350aca741a14ffada2ed903f1f7bccb36f8bc62bcd0b8d900",
+      "bytes": 346420
+    }
+  ],
+  "files": {
+    "observations/de-001.jsonl": "0315b675f390de9d5e39f208d28335facf38a87eafa89bea68b423a3fe0f472a",
+    "observations/de-002.jsonl": "7d18b814b94d28dcc921112e5f566209c939427a278ef3482db12ca8fcaca453",
+    "observations/de-003.jsonl": "73f3f7ba35aaca46370d680b1893bcad55cc8faf7ed7017a503a3e5bf054629c",
+    "observations/de-004.jsonl": "a098f509437b34877f4fbfd7bac67607df46a1f745a16486e34da024674b6187",
+    "observations/de-005.jsonl": "2bee1dee87a27d8f5874c8e526ce4c26c8ebab30536d772dd8b5ef7329a7d1ff",
+    "observations/de-006.jsonl": "91f1cc658fe202111a495092f506b22098dda4b1b7c29e531422c31230f24094",
+    "observations/de-007.jsonl": "eb96d7d631a5114350aca741a14ffada2ed903f1f7bccb36f8bc62bcd0b8d900"
+  },
+  "counts": {
+    "total_observations": 18422,
+    "by_country": {
+      "DE": 18422,
+      "AT": 0
+    },
+    "by_system": {
+      "DE_HSN_TSN": 18422,
+      "AT_NATCODE": 0
+    },
+    "by_status": {
+      "OBSERVED": 18422
+    },
+    "de_by_make": {
+      "ALPINA": 21,
+      "AMPERE": 3,
+      "Audi": 1459,
+      "AUTOMOB-EISENACH-AWE": 8,
+      "BENTLEY": 14,
+      "BMW": 1779,
+      "BYD": 1,
+      "BYD AUTO": 19,
+      "CHEVROLET": 117,
+      "Citroen": 462,
+      "Dacia": 88,
+      "DAIHATSU": 36,
+      "DAIMLER": 2440,
+      "FCA": 943,
+      "FERRARI": 35,
+      "Ford": 863,
+      "GENERAL MOTORS": 49,
+      "GREAT WALL MOTOR": 4,
+      "Honda": 65,
+      "HONDA MOTOR": 105,
+      "Hyundai": 42,
+      "HYUNDAI MOTOR": 320,
+      "IVECO": 33,
+      "JAGUAR LAND ROVER": 295,
+      "JAGUAR LAND ROVER Ltd. (U": 291,
+      "KG MOBILITY": 36,
+      "KGM": 42,
+      "KIA MOTOR": 183,
+      "KIA MOTORS": 303,
+      "LADA": 1,
+      "LEAPMOTOR": 4,
+      "LOTUS": 2,
+      "MAGYAR SUZUKI": 85,
+      "MAN NUTZFAHRZEUGE": 4,
+      "MAN TRUCK & BUS SE": 4,
+      "MARUTI": 6,
+      "MASERATI": 26,
+      "MATRA": 8,
+      "Mazda": 577,
+      "MERCEDES-BENZ": 10,
+      "MG ROVER": 47,
+      "MITSUBISHI": 146,
+      "NETHERLANDS CAR": 22,
+      "Nissan": 193,
+      "NISSAN AUTOMOTIVE": 80,
+      "NISSAN EUROPE": 137,
+      "Opel": 1148,
+      "Peugeot": 507,
+      "Polestar": 9,
+      "Porsche": 374,
+      "PSA AUTOMOBILES": 111,
+      "Renault": 643,
+      "SAAB, -SCANIA": 74,
+      "SACHSENRING": 11,
+      "SAIC": 26,
+      "SANTANA": 12,
+      "Seat": 454,
+      "Skoda": 469,
+      "Smart": 46,
+      "SSANGYONG": 36,
+      "STELLANTIS": 258,
+      "SUBARU": 94,
+      "SUBARU-FUJI HEAVY": 101,
+      "Suzuki": 93,
+      "Tesla": 44,
+      "Toyota": 68,
+      "TOYOTA EUROPE": 422,
+      "VAZ-LADA": 32,
+      "Volkswagen": 1551,
+      "Volvo": 429,
+      "ZHEJIANG GEELY": 2
+    },
+    "de_by_identity_match_status": {
+      "UNMATCHED": 14411,
+      "AMBIGUOUS": 3729,
+      "CANDIDATE": 282
+    }
+  },
+  "dedup_rules": [
+    "one observation per unique (Hersteller, Handelsname, Typschluessel) triple; per-period and per-Bundesland rows aggregate into evidence"
+  ],
+  "known_exclusions": [
+    "HSN not published in the KBA release - every observation is a TSN-only partial pair and never a join key per issue #310",
+    "Berichtszeitpunkt is a stock-reference date, never a model year",
+    "stock counts are registration statistics, not homologation records",
+    "AT: explicit shortfall - zero observations (no lawful bulk source)"
+  ],
+  "manifest_sha256": "b92a8fb53205632152b8e8e5d73d87a61671e34e2ee7eb8eadcb4a859897a967"
+}

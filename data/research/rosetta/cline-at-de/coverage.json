@@ -1,0 +1,26 @@
+{
+  "schema_version": "rosetta-coverage-1",
+  "lane": "cline-at-de",
+  "de": {
+    "system": "DE_HSN_TSN",
+    "source_release": "KBA-FZ-HHN-PKW-2026-01-26",
+    "denominator_rows_in_release": 1047991,
+    "rows_without_tsn": 5079,
+    "distinct_triples_emitted": 18422,
+    "distinct_hersteller": 71,
+    "identity_match_status": {
+      "UNMATCHED": 14411,
+      "AMBIGUOUS": 3729,
+      "CANDIDATE": 282
+    },
+    "hsn_available": false,
+    "completeness_claim": "complete for the pinned KBA release (all 1,047,991 rows aggregated; every TSN-bearing triple emitted); NOT a homologation register - stock statistics only"
+  },
+  "at": {
+    "system": "AT_NATCODE",
+    "explicit_shortfall": true,
+    "observations_collected": 0,
+    "reason": "no lawful bulk source (BMIMI info page only; Eurotax-held assignment; EUROTAX_RESTRICTED per PR #313; data.gv.at lists no Natcode dataset)"
+  },
+  "peer_check_status": "PENDING - Qwen and DeepSeek will independently cross-reference >=50% of this corpus per the owner directive; sampler tooling from research/rosetta-cline-ch-eu peer-check/ is lane-agnostic and ready"
+}
