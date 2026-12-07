@@ -1,0 +1,33 @@
+{
+  "schema_version": "red-dragon-reconciliation-1",
+  "packet": "RED-DRAGON-EXEED-CN-B003",
+  "existing": [],
+  "relationships": [
+    {
+      "brand": "EXEED",
+      "model": "EX7",
+      "detail": "No existing inventory configs; EX7 REEV+BEV trims recorded from official CN site.",
+      "disposition": "new from source"
+    },
+    {
+      "brand": "EXEED",
+      "model": "ES",
+      "detail": "No existing inventory configs; ES REEV/BEV recorded.",
+      "disposition": "new from source"
+    },
+    {
+      "brand": "EXEED",
+      "model": "Lanyue/Yaoguang/Lingyun",
+      "detail": "No existing inventory configs; prices recorded; ICE spec tables client-rendered.",
+      "disposition": "partial from source"
+    }
+  ],
+  "cross_batch_links": [
+    {
+      "note": "ES REEV engine thermal efficiency 45.79% and fuel-to-electric 3.71 kWh/L match EX7 REEV exactly - same golden-range-extender system across EX7 and ES platforms."
+    },
+    {
+      "note": "Rhino battery (犀牛电池) branding appears on both EXEED ES (safety fragment) and Yaoguang C-DM (19.53 kWh blade) - shared Chery battery platform."
+    }
+  ]
+}

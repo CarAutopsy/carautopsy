@@ -1,0 +1,25 @@
+{
+  "schema_version": "red-dragon-brand-roster-1",
+  "packet": "RED-DRAGON-EXEED-CN-B003",
+  "brands": [
+    {
+      "brand": "EXEED",
+      "cn": "星途",
+      "corporate": "Chery Group premium brand",
+      "cn_status": "Active CN lineup on exeedcars.com: EX7, EX6, Lanyue (揽月), Yaoguang (瑦光), Lingyun (凌云), ES (Exlantix), plus C-DM hybrid variants",
+      "export_note": "Export markets use Exlantix/Sterling naming for ES/ET models; EXEED TX/LX/VX naming in some regions",
+      "de_stock_rows_in_kba_release": 0
+    }
+  ],
+  "connectivity": {
+    "reachable": [
+      "www.exeedcars.com"
+    ],
+    "unreachable": [
+      "icar.cn",
+      "jettour.com.cn",
+      "icarglobal.com (stub 89B)",
+      "exeed.cn"
+    ]
+  }
+}

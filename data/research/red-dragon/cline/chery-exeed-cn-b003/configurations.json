@@ -1,0 +1,329 @@
+{
+  "schema_version": "red-dragon-configs-1",
+  "packet": "RED-DRAGON-EXEED-CN-B003",
+  "market": "CN",
+  "source": {
+    "source_id": "exeedcars-com",
+    "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+    "url": "https://www.exeedcars.com/",
+    "retrieved_at": "2026-12-08",
+    "language": "zh-CN"
+  },
+  "configs": [
+    {
+      "observation_id": "RED_DRAGON_CN_EXEED_EX7_REEV",
+      "brand": "EXEED",
+      "cn_name": "星途 EX7",
+      "export_name_hint": "Exlantix ET (export)",
+      "powertrain": "EREV (黄金增程 golden range extender)",
+      "price_cny_wan": {
+        "from": 19.99,
+        "qualifier": "MSRP from 指导价19.99万元起"
+      },
+      "trims": [
+        "增程两驱Max (REEV 2WD Max)",
+        "增程四驱Max (REEV AWD Max)",
+        "增程四驱EMB Ultra (REEV AWD EMB Ultra)"
+      ],
+      "specs": {
+        "cltc_combined_km": "1500+",
+        "fuel_to_electric_kwh_per_l": 3.71,
+        "engine_thermal_efficiency": "45.79%",
+        "generator_peak_output_kw": 100,
+        "fuel_grade": "92#",
+        "battery_capacity_kwh": 41.16,
+        "cltc_electric_only_km": 245,
+        "charge_time_min_20_80": 17.5,
+        "reev_awd": {
+          "combined_power_kw": 377,
+          "peak_torque_nm": 642,
+          "zero_to_100_s": 4.9,
+          "system_name": "雪豹四驱版2.0"
+        }
+      },
+      "evidence": "server-side HTML fragments (model-tabs-carousel blocks)",
+      "source_ref": {
+        "source_id": "exeedcars-com",
+        "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+        "url": "https://www.exeedcars.com/",
+        "retrieved_at": "2026-12-08",
+        "language": "zh-CN",
+        "locator": "https://www.exeedcars.com/xt/EX7/"
+      }
+    },
+    {
+      "observation_id": "RED_DRAGON_CN_EXEED_EX7_BEV",
+      "brand": "EXEED",
+      "cn_name": "星途 EX7 纯电",
+      "export_name_hint": "Exlantix ET BEV (export)",
+      "powertrain": "BEV",
+      "trims": [
+        "纯电两驲77kWh Max",
+        "纯电两驲100kWh Max",
+        "纯电四驲100kWh Ultra"
+      ],
+      "specs": {
+        "battery_supplier": "宁德时代 (CATL)",
+        "battery_options_kwh": [
+          77,
+          100
+        ],
+        "cltc_range_km_by_battery": {
+          "77": 600,
+          "100": 726
+        },
+        "dc_fast_charge": "11.5min 5%-80% (77 kWh)",
+        "bev_awd": {
+          "combined_power_kw": 353,
+          "peak_torque_nm": 663,
+          "zero_to_100_s": 4.7,
+          "system_name": "雪豹四驱版2.0"
+        },
+        "frunk_l": 60
+      },
+      "evidence": "server-side HTML fragments",
+      "source_ref": {
+        "source_id": "exeedcars-com",
+        "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+        "url": "https://www.exeedcars.com/",
+        "retrieved_at": "2026-12-08",
+        "language": "zh-CN",
+        "locator": "https://www.exeedcars.com/xt/EX7/"
+      }
+    },
+    {
+      "observation_id": "RED_DRAGON_CN_EXEED_ES_REEV",
+      "brand": "EXEED",
+      "cn_name": "星途 ES 增程 (Exlantix ES REEV)",
+      "export_name_hint": "Exlantix ES / Sterling ES",
+      "powertrain": "EREV",
+      "specs": {
+        "engine_thermal_efficiency": "45.79%",
+        "fuel_to_electric_kwh_per_l": 3.71,
+        "idle_noise_db": 38.7,
+        "battery_options_kwh": [
+          41,
+          41.1
+        ],
+        "cltc_electric_only_km": [
+          302,
+          255
+        ],
+        "cltc_combined_km": [
+          1685,
+          1570
+        ],
+        "charge_time_min_20_80": 17.5,
+        "drive_variants": [
+          "AWD (四驱激光雷达版 - AWD with lidar)"
+        ],
+        "safety": "1300MPa underbody shield, 6 airbags, 125L airbag volume, 2368mm side curtain, rhino battery BMS (针刺挤压浸水不起火)"
+      },
+      "evidence": "server-side HTML fragments",
+      "source_ref": {
+        "source_id": "exeedcars-com",
+        "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+        "url": "https://www.exeedcars.com/",
+        "retrieved_at": "2026-12-08",
+        "language": "zh-CN",
+        "locator": "https://www.exeedcars.com/xjy/es_reev/"
+      }
+    },
+    {
+      "observation_id": "RED_DRAGON_CN_EXEED_ES_BEV",
+      "brand": "EXEED",
+      "cn_name": "星途 ES 纯电 (Exlantix ES BEV)",
+      "export_name_hint": "Exlantix ES / Sterling ES BEV",
+      "powertrain": "BEV",
+      "specs": {
+        "battery_supplier": "宁德时代 (CATL)",
+        "battery_capacity_kwh": [
+          100,
+          100.2
+        ],
+        "cltc_range_km": 860,
+        "platform_voltage": "800V (纯电全域800V高压)",
+        "efficiency_note": "续航里程增加10%｜百公里能耗降低4-5%"
+      },
+      "evidence": "server-side HTML fragments",
+      "source_ref": {
+        "source_id": "exeedcars-com",
+        "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+        "url": "https://www.exeedcars.com/",
+        "retrieved_at": "2026-12-08",
+        "language": "zh-CN",
+        "locator": "https://www.exeedcars.com/xjy/es_reev/"
+      }
+    },
+    {
+      "observation_id": "RED_DRAGON_CN_EXEED_LANYUE_CDM",
+      "brand": "EXEED",
+      "cn_name": "星途揽月C-DM",
+      "export_name_hint": "Exlantix V / VX PHEV",
+      "powertrain": "PHEV (C-DM)",
+      "price_cny_wan": {
+        "from": 20.99
+      },
+      "specs": {
+        "cltc_electric_only_km": 175,
+        "cltc_combined_km": 1300,
+        "wltc_fuel_consumption_l_100km": 6.92,
+        "wltc_combined_l_100km": 1.5,
+        "combined_power_ps": 619,
+        "combined_torque_nm": 920,
+        "performance_note": "比肱大V10跑车动力 (more powerful than a V10 sports car)"
+      },
+      "evidence": "server-side HTML fragments",
+      "source_ref": {
+        "source_id": "exeedcars-com",
+        "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+        "url": "https://www.exeedcars.com/",
+        "retrieved_at": "2026-12-08",
+        "language": "zh-CN",
+        "locator": "https://www.exeedcars.com/xt/lanyue_c_dm/"
+      }
+    },
+    {
+      "observation_id": "RED_DRAGON_CN_EXEED_LANYUE_ICE",
+      "brand": "EXEED",
+      "cn_name": "星途揽月",
+      "export_name_hint": "VX ICE",
+      "powertrain": "ICE (petrol)",
+      "price_cny_wan": {
+        "from": 18.99
+      },
+      "specs": {},
+      "specs_gap": "spec table rendered client-side; only price captured server-side",
+      "evidence": "server-side HTML (title + price)",
+      "source_ref": {
+        "source_id": "exeedcars-com",
+        "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+        "url": "https://www.exeedcars.com/",
+        "retrieved_at": "2026-12-08",
+        "language": "zh-CN",
+        "locator": "https://www.exeedcars.com/xt/lanyue/"
+      }
+    },
+    {
+      "observation_id": "RED_DRAGON_CN_EXEED_YAOGUANG_CDM",
+      "brand": "EXEED",
+      "cn_name": "星途瑦光C-DM",
+      "export_name_hint": "Exlantix RX PHEV",
+      "powertrain": "PHEV (C-DM)",
+      "price_cny_wan": {
+        "from": 13.79,
+        "trim": "寖球版120长续航两驱 (Global Edition 120 long-range 2WD)"
+      },
+      "specs": {
+        "battery": "犀牛刀刀电池19.53kWh (Chery self-developed rhino blade battery)",
+        "cltc_electric_only_km": 120,
+        "cltc_combined_km": "1400+",
+        "zero_to_100_s": 8.2,
+        "low_battery_fuel_l_100km": 5.4,
+        "ev_mechanical_efficiency": "98.5%",
+        "battery_cycle_note": "电芯循环5000次以上，纯电里程50万公里"
+      },
+      "evidence": "server-side HTML fragments",
+      "source_ref": {
+        "source_id": "exeedcars-com",
+        "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+        "url": "https://www.exeedcars.com/",
+        "retrieved_at": "2026-12-08",
+        "language": "zh-CN",
+        "locator": "https://www.exeedcars.com/xt/yaoguang_c_dm/"
+      }
+    },
+    {
+      "observation_id": "RED_DRAGON_CN_EXEED_YAOGUANG_ICE",
+      "brand": "EXEED",
+      "cn_name": "星途瑦光",
+      "export_name_hint": "RX ICE",
+      "powertrain": "ICE (petrol)",
+      "price_cny_wan": {
+        "from": 13.79
+      },
+      "specs": {},
+      "specs_gap": "spec table rendered client-side",
+      "evidence": "server-side HTML",
+      "source_ref": {
+        "source_id": "exeedcars-com",
+        "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+        "url": "https://www.exeedcars.com/",
+        "retrieved_at": "2026-12-08",
+        "language": "zh-CN",
+        "locator": "https://www.exeedcars.com/xt/yaoguang/"
+      }
+    },
+    {
+      "observation_id": "RED_DRAGON_CN_EXEED_YAOGUANG_NEW",
+      "brand": "EXEED",
+      "cn_name": "星途瑦光耀夜版",
+      "powertrain": "unspecified",
+      "price_cny_wan": {
+        "from": 15.29
+      },
+      "specs": {},
+      "specs_gap": "spec table rendered client-side",
+      "evidence": "server-side HTML",
+      "source_ref": {
+        "source_id": "exeedcars-com",
+        "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+        "url": "https://www.exeedcars.com/",
+        "retrieved_at": "2026-12-08",
+        "language": "zh-CN",
+        "locator": "https://www.exeedcars.com/xt/yaoguang_new/"
+      }
+    },
+    {
+      "observation_id": "RED_DRAGON_CN_EXEED_LINGYUN",
+      "brand": "EXEED",
+      "cn_name": "星途凌云",
+      "export_name_hint": "TXL",
+      "powertrain": "ICE (petrol)",
+      "price_cny_wan": {
+        "from": 14.99
+      },
+      "specs": {},
+      "specs_gap": "spec table rendered client-side",
+      "evidence": "server-side HTML",
+      "source_ref": {
+        "source_id": "exeedcars-com",
+        "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+        "url": "https://www.exeedcars.com/",
+        "retrieved_at": "2026-12-08",
+        "language": "zh-CN",
+        "locator": "https://www.exeedcars.com/xt/lingyun/"
+      }
+    },
+    {
+      "observation_id": "RED_DRAGON_CN_EXEED_ENJOYTIME5",
+      "brand": "EXEED",
+      "cn_name": "enjoyTime5",
+      "powertrain": "PHEV (specs suggest; verify)",
+      "specs": {
+        "battery_kwh": 32.66,
+        "range_variants_km": [
+          135,
+          130,
+          210,
+          310,
+          100
+        ],
+        "power_kw": [
+          66,
+          195
+        ]
+      },
+      "classification_note": "page purpose unclear (possibly lifestyle/RV variant); recorded raw",
+      "evidence": "server-side HTML fragments",
+      "source_ref": {
+        "source_id": "exeedcars-com",
+        "publisher": "Chery Automobile Co., Ltd. - EXEED (official China brand site)",
+        "url": "https://www.exeedcars.com/",
+        "retrieved_at": "2026-12-08",
+        "language": "zh-CN",
+        "locator": "https://www.exeedcars.com/xt/enjoyTime5/"
+      }
+    }
+  ]
+}
