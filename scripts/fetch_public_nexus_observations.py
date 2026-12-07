@@ -187,7 +187,6 @@ def extract_json_objects(text: str) -> list[Any]:
 def fetch_or_load_all_issues(
     blocked: set[int],
     refresh: bool,
-    authorized_issues: set[int] | None = None,
 ) -> tuple[list[int], dict[str, Any]]:
     ALL_ISSUES_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
     if ALL_ISSUES_CACHE_PATH.exists() and not refresh:
@@ -204,15 +203,17 @@ def fetch_or_load_all_issues(
 
     payload_cache = json.loads(PAYLOAD_CACHE_PATH.read_text(encoding="utf-8")) if (PAYLOAD_CACHE_PATH.exists() and not refresh) else {}
     eligible_nums: list[int] = []
-    auth_set = authorized_issues or set()
 
     for iss in sorted(issues, key=lambda x: x["number"]):
         num = iss["number"]
         body = iss.get("body") or ""
         if num in blocked:
             continue
-        is_owner_auth = num in auth_set
-        if not is_owner_auth and ("LOCAL_ONLY" in body or "PUBLIC_ONLY" not in body):
+        # F07: Parse authoritative External audit scope header field rather than substring matching
+        m_scope = re.search(r"(?mi)^External audit scope:\s*([A-Za-z0-9_]+)\s*$", body)
+        if not m_scope or m_scope.group(1).upper() != "PUBLIC_ONLY":
+            continue
+        if re.search(r"\bLOCAL_ONLY\b", body):
             continue
         eligible_nums.append(num)
         k = str(num)
@@ -368,6 +369,25 @@ def extract_record(
             return sub.get("value") if sub.get("value") is not None else sub.get("value_oeamtc")
         return sub
 
+    # F04: Determine powertrain semantics before mapping generic power_kw
+    pt_hint = " ".join(
+        str(x or "") for x in (powertrain, variant, trim, rec.get("fuel"), rec.get("configuration"))
+    ).lower()
+    is_bev = bool(
+        make == "Tesla"
+        or re.search(r"\b(bev|electric|battery-electric|elektro)\b", pt_hint)
+        or (
+            not re.search(r"\b(petrol|benzin|diesel|tsi|tdi|tce|mpi|hybrid|hev|mhev|phev|ehybrid|e-tsi)\b", pt_hint)
+            and (rec.get("electric_motor_peak_power_kw") or rec.get("electric_peak_kw") or scaled(perf.get("electric_motor_peak_power_w"), 1000))
+        )
+    )
+    is_hybrid = bool(re.search(r"\b(hybrid|hev|mhev|phev|plug-in|ehybrid|e-tsi|gse|ibrida)\b", pt_hint))
+    is_ice = bool(
+        not is_bev
+        and not is_hybrid
+        and re.search(r"\b(petrol|benzin|diesel|ice|ice_petrol|ice_diesel|tsi|tdi|tce|mpi|gdi|t-gdi)\b", pt_hint)
+    )
+
     elec_cont_kw = pick_pos(
         rec.get("dauerleistung_30min_kw"),
         rec.get("statutory_30min_power_kw"),
@@ -382,26 +402,33 @@ def extract_record(
         tax_inp.get("dauerleistung_30min_kw"),
         scaled(perf.get("electric_motor_continuous_power_w"), 1000),
         ctx.get("electric_continuous_power_kw"),
-    )
-    elec_peak_kw = pick_pos(
-        rec.get("peak_power_kw"),
+    ) if (is_bev or is_hybrid) else None
+
+    explicit_elec_peak = pick_pos(
         rec.get("electric_peak_kw"),
         rec.get("electric_motor_peak_power_kw"),
+        scaled(perf.get("electric_motor_peak_power_w"), 1000),
+    )
+    generic_peak = pick_pos(
+        rec.get("peak_power_kw"),
         rec.get("power_kw"),
         parse_first_kw(rec.get("peak_power_kw_ps")),
         tech_blk.get("peak_power_kw"),
-        scaled(perf.get("electric_motor_peak_power_w"), 1000),
     )
+    elec_peak_kw = explicit_elec_peak if explicit_elec_peak is not None else (generic_peak if is_bev else None)
+
     sys_kw = pick_pos(
         rec.get("system_power_kw"),
         tech_blk.get("system_power_kw"),
         scaled(perf.get("system_power_w"), 1000),
+        generic_peak if is_hybrid else None,
     )
     comb_kw = pick_pos(
         rec.get("combustion_output_kw"),
         rec.get("combustion_power_kw"),
         tax_inp.get("ice_kw"),
         scaled(perf.get("combustion_engine_power_w"), 1000),
+        generic_peak if is_ice else None,
     )
 
     bat_usable = pick_pos(
@@ -571,6 +598,18 @@ def extract_record(
         or rec.get("obs_id")
         or rec.get("id")
     ) or f"NX-{issue_num}-{idx}"
+
+    # F02: DeepSeek #169 explicitly corrected TESLA-AT-003 (1847 kg is DE ADAC EU curb weight, not AT Eigengewicht);
+    # #281 also attributed 1764 kg on Model 3 Highland Standard RWD to ADAC (DE), not an AT Zulassungsschein/ÖAMTC source.
+    if make == "Tesla" and model == "Model 3" and issue_num == 165 and obs_id == "TESLA-AT-003" and at_own_kg == 1847.0:
+        curb_kg = curb_kg or 1847.0
+        at_own_kg = None
+    if issue_num == 281 and obs_id == "tesla.model-3.highland.standard-rwd":
+        at_own_kg = None
+
+    # F03: FIRST100 ledger (#205/#206) prohibits transferring 16.4 kWh/100 km measured consumption to Model Y Standard RWD
+    if make == "Tesla" and model == "Model Y" and cons_meas_kwh == 16.4 and re.search(r"standard|hinterradantrieb", str(variant or ""), flags=re.I):
+        cons_meas_kwh = None
 
     has_signal = any(
         x is not None
@@ -851,13 +890,6 @@ def load_curated_5_rows() -> list[dict[str, Any]]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--refresh", action="store_true", help="Re-fetch issues list from GitHub via gh CLI")
-    parser.add_argument(
-        "--include-owner-authorized-issues",
-        type=int,
-        nargs="*",
-        default=[],
-        help="Optional owner-authorized LOCAL_ONLY NEXUS issues to include locally (default: none; strict PUBLIC_ONLY)",
-    )
     args = parser.parse_args()
 
     retracted = json.loads(RETRACTED_PATH.read_text(encoding="utf-8"))
@@ -866,11 +898,9 @@ def main() -> int:
         for item in retracted.get(grp, []):
             blocked.update(item.get("nexus_issues", []))
 
-    authorized_issues = set(args.include_owner_authorized_issues or []) - blocked
     pub_issues, payload_cache = fetch_or_load_all_issues(
         blocked=blocked,
         refresh=args.refresh,
-        authorized_issues=authorized_issues,
     )
 
     extracted: list[dict[str, Any]] = []
@@ -892,12 +922,14 @@ def main() -> int:
         per_issue_counts[issue_num] = len(issue_recs)
         extracted.extend(issue_recs)
 
+    contributing_issues = sorted({o["source_issue"] for o in extracted if o.get("source_issue")})
     payload = {
-        "schema_version": 2,
-        "scope": "PUBLIC_ONLY" if not authorized_issues else "PUBLIC_ONLY_PLUS_OWNER_AUTHORIZED",
-        "owner_authorized_issues": sorted(authorized_issues),
+        "schema_version": 3,
+        "scope": "PUBLIC_ONLY",
         "blocked_issues_excluded": sorted(blocked),
         "eligible_issues_count": len(pub_issues),
+        "issues_contributing_observations": len(contributing_issues),
+        "contributing_issues": contributing_issues,
         "eligible_issues": pub_issues,
         "curated_baseline_count": len(curated_rows),
         "total_extracted_observations": len(extracted),

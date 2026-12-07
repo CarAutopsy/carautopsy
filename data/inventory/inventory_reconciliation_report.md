@@ -10,17 +10,17 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | MOTOR ATLAS review correction applications (across 18 files) | 250 |
 | Canonical catalogue records ingested (excl. 2 incomplete identity) | 122 |
 | Owner-approved approximate candidates ingested | 10 |
-| Eligible `PUBLIC_ONLY` NEXUS observations ingested (from 167 issues) | 480 |
-| **Unique consolidated vehicle configurations** | **953** |
+| Eligible `PUBLIC_ONLY` NEXUS observations ingested (47 contributing / 167 eligible issues) | 476 |
+| **Unique consolidated vehicle configurations** | **957** |
 | Distinct manufacturers | 47 |
-| Configurations with market price observation(s) | 474 |
-| Configurations with power data | 672 |
+| Configurations with market price observation(s) | 479 |
+| Configurations with power data | 639 |
 | Configurations with battery data | 240 |
-| Configurations with AT statutory Eigengewicht | 35 |
-| Configurations with cross-source field conflicts flagged | 24 |
+| Configurations with AT statutory Eigengewicht | 37 |
+| Configurations with cross-source field conflicts flagged | 23 |
 | Configurations carrying quarantine/retraction notices | 14 |
-| Average configuration completeness score | 47.2 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 953 configs · 2697 assertions · 513 prices |
+| Average configuration completeness score | 46.2 / 100 |
+| SQLite database (`data/inventory/carautopsy.db`) | 957 configs · 2586 assertions · 517 prices |
 
 ## 2. Safeguards Preserved
 
@@ -32,7 +32,7 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 
 ## 3. Tesla Consolidation Breakdown
 
-Total consolidated Tesla configurations: **24**
+Total consolidated Tesla configurations: **25**
 
 | Config ID | Model | Variant | Battery (Usable / Gross) | Power (30m Cont / Peak) | AT Eigengewicht | Markets / Prices | Sources |
 |---|---|---|---|---|---|---|---|
@@ -42,7 +42,8 @@ Total consolidated Tesla configurations: **24**
 | `tesla.model-3.highland.performance.bev` | Model 3 | Performance | 79.0 / 83.0 kWh | 190.0 / 338.0 kW | — | AT €59,990 | 2 |
 | `tesla.model-3.pre-highland.performance.bev` | Model 3 | Performance | 75.0 / 82.0 kWh | — / 338.0 kW | — | DE €64,990 | 1 |
 | `tesla.model-3.pre-highland.standard-range-plus.bev` | Model 3 | Standard Range Plus | 55.0 / 60.0 kWh | — / 208.0 kW | — | DE €45,560 | 1 |
-| `tesla.model-3.highland.standard-rwd.bev` | Model 3 | Standard Range RWD | 60.0 / 64.5 kWh | 88.0 / 208.0 kW | 1847.0 kg | AT €37,970, AT €36,990, AT €36,990, DE €36,990 | 9 |
+| `tesla.model-3.highland.standard-rwd.bev` | Model 3 | Standard Range RWD | 60.0 / 64.5 kWh | 88.0 / 208.0 kW | — | AT €37,970, AT €36,990, DE €36,990 | 8 |
+| `tesla.model-3.standard-rwd.bev` | Model 3 | Standard Range RWD | — / — kWh | — / 208.0 kW | — | AT €36,990 | 1 |
 | `tesla.model-s.facelift-2016.100d.bev` | Model S | 100D | 95.0 / 100.0 kWh | — / 311.0 kW | — | DE €108,420 | 1 |
 | `tesla.model-s.facelift-2016.75d.bev` | Model S | 75D | 71.0 / 75.0 kWh | — / 311.0 kW | — | DE €85,000 | 1 |
 | `tesla.model-s.palladium.dual-motor-awd.bev` | Model S | Dual Motor AWD | 95.0 / 100.0 kWh | — / 493.0 kW | — | AT €89,990, DE €89,990 | 2 |
@@ -65,26 +66,26 @@ Total consolidated Tesla configurations: **24**
 
 | Manufacturer | Configurations |
 |---|---:|
-| Skoda | 134 |
+| Skoda | 137 |
 | Volkswagen | 114 |
 | BMW | 62 |
 | Mercedes-Benz | 58 |
-| Renault | 55 |
+| Renault | 54 |
 | Audi | 47 |
 | Opel | 44 |
 | Peugeot | 42 |
 | Fiat | 41 |
-| Dacia | 38 |
+| Dacia | 37 |
 | Citroen | 34 |
 | SEAT | 28 |
-| Tesla | 24 |
+| Tesla | 25 |
 | Cupra | 20 |
 | Alfa Romeo | 17 |
 | DS Automobiles | 17 |
 | Toyota | 17 |
 | XPeng | 16 |
 | KGM | 14 |
-| Kia | 12 |
+| Kia | 14 |
 | BYD | 11 |
 | Hyundai | 10 |
 | Leapmotor | 10 |

@@ -440,8 +440,22 @@ def apply_motor_atlas_corrections(batches: dict[str, list[dict[str, Any]]]) -> d
     return {"correction_files": len(corr_files), "applications": applied_count}
 
 
-def normalize_tesla_generation(model_slug: str, gen_raw: str | None, variant_raw: str | None, specs: dict[str, Any], source_id: str) -> tuple[str | None, str | None]:
-    """Normalize Tesla generation slug & display label so 2016-2026 generations never collide."""
+SOURCE_PRECEDENCE = {
+    "Canonical catalogue": 3,
+    "MOTOR ATLAS": 2,
+    "NEXUS PUBLIC_ONLY": 1,
+    "Approximate candidate": 0,
+}
+
+
+def normalize_tesla_generation(
+    model_slug: str,
+    gen_raw: str | None,
+    variant_raw: str | None,
+    model_year: int | None,
+    source_id: str,
+) -> tuple[str | None, str | None]:
+    """Normalize Tesla generation slug & display label when explicitly evidenced (never guess blindly)."""
     g = clean_str(gen_raw)
     if g:
         gs = catalog_quality.slugify(g)
@@ -465,13 +479,18 @@ def normalize_tesla_generation(model_slug: str, gen_raw: str | None, variant_raw
             "original-2016": "Original 2016",
         }
         return gs, disp_map.get(gs, g)
-    # Infer generation for legacy un-tagged NEXUS Tesla entries
+
+    hint = f"{variant_raw or ''} {source_id}".lower()
     if model_slug == "model-3":
-        return "highland", "Highland"
+        if "pre-highland" in hint or "standard range plus" in hint or (model_year and model_year <= 2023):
+            return "pre-highland", "Pre-Highland"
+        if any(tok in hint for tok in ("highland", "prismata", "basis", "lr rwd", "lr awd", "performance")) or (model_year and model_year >= 2024):
+            return "highland", "Highland"
     if model_slug == "model-y":
-        if source_id.startswith("65:"):
+        if source_id.startswith("65:") or (model_year and model_year <= 2024):
             return "pre-juniper", "Pre-Juniper"
-        return "juniper", "Juniper"
+        if any(tok in hint for tok in ("juniper", "534", "609", "facelift", "ab 10/2025", "maximum range", "standard rwd", "standard (rwd)", "147:", "143:", "165:")):
+            return "juniper", "Juniper"
     return None, None
 
 
@@ -575,14 +594,36 @@ def add_observation_to_store(
     gen = clean_str(generation_raw)
     v_key, v_disp = canonical_variant_key(make_slug, model_slug, variant_raw, trim_raw, pt)
 
+    # F04: Never retain electric motor power on pure ICE vehicles
+    if pt in ("ICE Petrol", "ICE Diesel", "ICE"):
+        specs = dict(specs)
+        specs["electric_continuous_power_kw"] = None
+        specs["electric_peak_power_kw"] = None
+
     pt_key = catalog_quality.slugify(pt or "unknown")
+    body_clean = clean_str(body_style_raw)
+    body_slug = catalog_quality.slugify(body_clean) if body_clean else None
     if make_slug == "tesla":
-        gen_slug, gen_disp = normalize_tesla_generation(model_slug, gen, variant_raw, specs, source_id)
+        gen_slug, gen_disp = normalize_tesla_generation(model_slug, gen, variant_raw, model_year, source_id)
         if gen_disp:
             gen = gen_disp
-        cfg_id = f"{make_slug}.{model_slug}.{gen_slug}.{v_key}.{pt_key}" if gen_slug else f"{make_slug}.{model_slug}.{v_key}.{pt_key}"
+        id_parts = [make_slug, model_slug]
+        if gen_slug:
+            id_parts.append(gen_slug)
+        id_parts.append(v_key)
+        id_parts.append(pt_key)
+        cfg_id = ".".join(id_parts)
     else:
-        cfg_id = f"{make_slug}.{model_slug}.{v_key}.{pt_key}"
+        # F01: Include generation and body_style when known to prevent cross-generation/body collisions
+        gen_slug = catalog_quality.slugify(gen) if gen else None
+        id_parts = [make_slug, model_slug]
+        if gen_slug:
+            id_parts.append(gen_slug)
+        id_parts.append(v_key)
+        if body_slug and body_slug not in v_key:
+            id_parts.append(body_slug)
+        id_parts.append(pt_key)
+        cfg_id = ".".join(id_parts)
 
     entry = store.setdefault(
         cfg_id,
@@ -643,7 +684,10 @@ def add_observation_to_store(
             "reason": "Skoda Enyaq/Elroq 85x/RS continuous power retracted/withheld",
         })
 
-    # Merge specs cleanly & record all assertions + conflicts
+    # F05: Merge specs using deterministic source precedence (Canonical > MOTOR ATLAS > NEXUS > Candidate)
+    # while preserving all assertions and logging explicit conflicts.
+    inc_rank = SOURCE_PRECEDENCE.get(source_kind, 0)
+    spec_ranks = entry.setdefault("_spec_ranks", {})
     for sk in SPEC_KEYS:
         val = specs.get(sk)
         if val is None:
@@ -657,15 +701,28 @@ def add_observation_to_store(
         if cur is None:
             entry["specs"][sk] = val
             entry["spec_provenance"][sk] = source_id
+            spec_ranks[sk] = inc_rank
         elif abs(float(cur) - float(val)) > 0.05:
-            # Keep first non-quarantined value, log explicit conflict
-            conflict = {
-                "field": sk,
-                "kept_value": cur,
-                "kept_source": entry["spec_provenance"].get(sk),
-                "conflicting_value": val,
-                "conflicting_source": source_id,
-            }
+            cur_rank = spec_ranks.get(sk, 0)
+            if inc_rank > cur_rank:
+                conflict = {
+                    "field": sk,
+                    "kept_value": val,
+                    "kept_source": source_id,
+                    "conflicting_value": cur,
+                    "conflicting_source": entry["spec_provenance"].get(sk),
+                }
+                entry["specs"][sk] = val
+                entry["spec_provenance"][sk] = source_id
+                spec_ranks[sk] = inc_rank
+            else:
+                conflict = {
+                    "field": sk,
+                    "kept_value": cur,
+                    "kept_source": entry["spec_provenance"].get(sk),
+                    "conflicting_value": val,
+                    "conflicting_source": source_id,
+                }
             if conflict not in entry["conflicts"]:
                 entry["conflicts"].append(conflict)
 
@@ -1054,6 +1111,9 @@ def build_inventory() -> tuple[dict[str, Any], str]:
             "curb_weight_kg": pos_float(d.get("curb_mass_kg")),
             "gross_vehicle_weight_kg": pos_float(d.get("max_permissible_mass_kg")),
         }
+        # F03: FIRST100 (#205/#206) discipline prohibits transferring 16.4 kWh/100 km to Model Y Standard RWD
+        if cf.name == "tesla.model-y.hinterradantrieb.rwd.json" and specs["measured_consumption_kwh_100km"] == 16.4:
+            specs["measured_consumption_kwh_100km"] = None
         price_val = scaled(offer.get("list_price_minor"), 100)
         market_obs = {
             "market": clean_str(offer.get("market") or offer.get("country")) or "EU",
@@ -1136,8 +1196,10 @@ def build_inventory() -> tuple[dict[str, Any], str]:
                 confidence="approximate_candidate",
             )
 
-    # 4. Extracted PUBLIC_ONLY NEXUS observations
+    # 4. Extracted PUBLIC_ONLY NEXUS observations (F06: fail closed if not strictly PUBLIC_ONLY)
     nexus_payload = json.loads(NEXUS_OBS_PATH.read_text(encoding="utf-8"))
+    if nexus_payload.get("scope") != "PUBLIC_ONLY" or nexus_payload.get("owner_authorized_issues"):
+        raise ValueError(f"Refusing non-PUBLIC_ONLY NEXUS payload (scope={nexus_payload.get('scope')})")
     for obs in nexus_payload.get("observations", []):
         if obs.get("source_issue") in blocked_issues:
             raw_counts["nexus_blocked_skipped"] += 1
@@ -1210,6 +1272,7 @@ def build_inventory() -> tuple[dict[str, Any], str]:
 
     configs_list = list(store.values())
     for cfg in configs_list:
+        cfg.pop("_spec_ranks", None)
         cfg["completeness_score"] = compute_completeness_score(cfg)
     configs_list.sort(key=lambda c: (c["make"], c["model"], -c["completeness_score"], c["variant"], c["config_id"]))
     by_make = Counter(c["make"] for c in configs_list)
@@ -1234,6 +1297,7 @@ def build_inventory() -> tuple[dict[str, Any], str]:
         "summary": {
             "raw_sources_ingested": dict(raw_counts),
             "nexus_eligible_issues": nexus_payload["eligible_issues_count"],
+            "nexus_contributing_issues": nexus_payload.get("issues_contributing_observations"),
             "motor_atlas_batches": len(atlas_files),
             "motor_atlas_correction_files": corr_stats["correction_files"],
             "motor_atlas_correction_applications": corr_stats["applications"],
@@ -1276,7 +1340,7 @@ def build_inventory() -> tuple[dict[str, Any], str]:
         f"| MOTOR ATLAS review correction applications (across {corr_stats['correction_files']} files) | {corr_stats['applications']} |",
         f"| Canonical catalogue records ingested (excl. {raw_counts['canonical_incomplete_identity']} incomplete identity) | {raw_counts['canonical_ingested']} |",
         f"| Owner-approved approximate candidates ingested | {raw_counts['candidates_ingested']} |",
-        f"| Eligible `PUBLIC_ONLY` NEXUS observations ingested (from {nexus_payload['eligible_issues_count']} issues) | {raw_counts['nexus_ingested']} |",
+        f"| Eligible `PUBLIC_ONLY` NEXUS observations ingested ({nexus_payload.get('issues_contributing_observations', '?')} contributing / {nexus_payload['eligible_issues_count']} eligible issues) | {raw_counts['nexus_ingested']} |",
         f"| **Unique consolidated vehicle configurations** | **{len(configs_list)}** |",
         f"| Distinct manufacturers | {len(by_make)} |",
         f"| Configurations with market price observation(s) | {configs_with_price} |",

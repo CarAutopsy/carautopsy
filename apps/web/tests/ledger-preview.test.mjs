@@ -17,12 +17,14 @@ test("consolidated inventory merges all eligible research and canonical sources"
 
   // Tesla consolidated configurations (10-year lineup across Model S/X/3/Y)
   const tesla = filterRows(data.rows, "", "Tesla", "Vehicle configuration");
-  assert.equal(tesla.length, 24);
+  assert.equal(tesla.length, 25);
   const m3sr = tesla.find(r => r.id === "tesla.model-3.highland.standard-rwd.bev");
   assert.ok(m3sr);
   assert.ok(m3sr.fields.some(([k, v]) => k === "Usable battery" && v === "60 kWh"));
   assert.ok(m3sr.fields.some(([k, v]) => k === "Continuous electric power (30 min)" && v === "88 kW"));
   assert.ok(m3sr.fields.some(([k, v]) => k === "Peak electric power" && v === "208 kW"));
+  assert.ok(!m3sr.fields.some(([k]) => k === "AT own weight (Eigengewicht)"));
+  assert.ok(m3sr.fields.some(([k, v]) => k === "Curb weight (EU / reported)" && v === "1847 kg"));
   assert.ok(m3sr.auditFields.some(([k, v]) => k === "Safeguard notice" && v.includes("tesla.model-3.highland.rwd-60.json")));
 
   const myMax = tesla.find(r => r.id === "tesla.model-y.juniper.long-range-rwd.bev");
