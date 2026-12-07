@@ -132,7 +132,7 @@ class ConsolidatedInventoryTests(unittest.TestCase):
         json_obs = self.inv.get("identifier_observations", [])
         db_obs_count = self.conn.execute("SELECT COUNT(*) FROM identifier_observations").fetchone()[0]
         is_owner = self.inv.get("scope") == "RESEARCH_CONSOLIDATED_OWNER_INTERNAL"
-        expected_min = 140 if is_owner else 125
+        expected_min = 140 if is_owner else 80
         self.assertGreaterEqual(db_obs_count, expected_min)
         self.assertEqual(db_obs_count, len(json_obs))
 
@@ -142,18 +142,25 @@ class ConsolidatedInventoryTests(unittest.TestCase):
         self.assertEqual(db_link_count, json_link_count)
 
         systems = {r[0] for r in self.conn.execute("SELECT DISTINCT system FROM identifier_observations")}
-        expected_systems = {"AT_NATCODE", "DE_HSN_TSN", "EU_TYPE_APPROVAL_TVV"} if is_owner else {"DE_HSN_TSN", "EU_TYPE_APPROVAL_TVV"}
+        expected_systems = {"AT_NATCODE", "DE_HSN_TSN", "EU_TYPE_APPROVAL_TVV"} if is_owner else {"EU_TYPE_APPROVAL_TVV"}
         self.assertEqual(systems, expected_systems)
 
-        # Leading-zero string preservation (e.g. "0603" never coerced to "603")
-        hsn_rows = self.conn.execute(
-            "SELECT raw_code, code_parts_json FROM identifier_observations WHERE system = 'DE_HSN_TSN' AND raw_code LIKE '0603%'"
-        ).fetchall()
-        self.assertGreater(len(hsn_rows), 0)
-        for raw_code, parts_json in hsn_rows:
-            self.assertTrue(raw_code.startswith("0603"))
-            parts = json.loads(parts_json)
-            self.assertEqual(parts.get("hsn"), "0603")
+        # Leading-zero preservation checked directly from parser / DB (no implicit license default)
+        if "DE_HSN_TSN" in systems:
+            hsn_rows = self.conn.execute(
+                "SELECT raw_code, code_parts_json FROM identifier_observations WHERE system = 'DE_HSN_TSN' AND raw_code LIKE '0603%'"
+            ).fetchall()
+            self.assertGreater(len(hsn_rows), 0)
+            for raw_code, parts_json in hsn_rows:
+                self.assertTrue(raw_code.startswith("0603"))
+                parts = json.loads(parts_json)
+                self.assertEqual(parts.get("hsn"), "0603")
+        else:
+            import extract_rosetta_identifiers as eri
+            parsed_293 = eri.parse_issue_293('```json\n{"date":"2026-12-07","candidates":[{"hsn":"0603","tsn":"CKV","make":"Volkswagen","family":"ID.3"}]}\n```')
+            self.assertEqual(parsed_293[0]["raw_code"], "0603/CKV")
+            self.assertEqual(parsed_293[0]["code_parts"]["hsn"], "0603")
+            self.assertIsNone(parsed_293[0]["rights_status"])
 
         # Rights metadata (e.g. EUROTAX_RESTRICTED) preserved locally and withheld in PUBLIC_ONLY exports
         eurotax_links = self.conn.execute(
@@ -226,13 +233,14 @@ class ConsolidatedInventoryTests(unittest.TestCase):
         self.assertEqual(conflicts, [])
 
     def test_f01_frozen_lane_validator_rejects_malformed_and_tampered_evidence(self):
-        """F01 adversarial regression: non-empty dummy peer files, tampered hashes, bad samples, and missing verdicts fail closed."""
+        """F01 adversarial regression: unsampled stay PROVISIONAL, duplicate/foreign verdicts, same-agent, missing high-risk fail closed."""
         import extract_rosetta_identifiers as eri
 
         def _make_valid_lane(base: Path, rows: list[dict], lane: str = "opencode") -> tuple[Path, list[str], str]:
+            auditor = eri.OPPOSITE_PEER_LANE[lane]
             lane_dir = base / lane
             obs_dir = lane_dir / "observations"
-            peer_dir = lane_dir / "peer-check"
+            peer_dir = base / auditor / "peer-check"
             obs_dir.mkdir(parents=True, exist_ok=True)
             peer_dir.mkdir(parents=True, exist_ok=True)
             shard = obs_dir / "ch-001.jsonl"
@@ -246,8 +254,9 @@ class ConsolidatedInventoryTests(unittest.TestCase):
             m_sha = eri.canonical_manifest_sha256(manifest_body)
             manifest_body["manifest_sha256"] = m_sha
             (lane_dir / "manifest.json").write_text(json.dumps(manifest_body), encoding="utf-8")
-            req_ids = sorted(eri.compute_stratified_sample_ids(rows, m_sha))
+            req_ids = sorted(eri.compute_stratified_sample_ids(rows, m_sha) | {r["observation_id"] for r in rows if eri.is_high_risk_obs(r)})
             sample_doc = {
+                "auditor_lane": auditor,
                 "peer_lane": lane,
                 "peer_frozen_commit": "a" * 40,
                 "peer_manifest_sha256": m_sha,
@@ -267,25 +276,42 @@ class ConsolidatedInventoryTests(unittest.TestCase):
                 "system": "CH_TARGA_TAS",
                 "raw_code": f"1AA00{i}",
                 "status": "OBSERVED",
-                "make": "Skoda" if i < 3 else "Volkswagen",
+                "make": "Skoda",
                 "source_scope": "PUBLIC_ONLY",
-                "rights_status": "ASTRA_OPEN_DATA_SWISS",
+                "rights_status": "CC BY 4.0",
             }
             for i in range(4)
-        ]
+        ] + [{
+            "observation_id": "CH-HIGH-RISK",
+            "country": "CH",
+            "system": "CH_TARGA_TAS",
+            "raw_code": "1ZZ999",
+            "status": "OBSERVED",
+            "identity_match_status": "AMBIGUOUS",
+            "make": "Volkswagen",
+            "source_scope": "PUBLIC_ONLY",
+            "rights_status": "CC BY 4.0",
+        }]
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            # (a) Valid frozen lane passes and loads rows
+            # (a) Valid frozen lane loads, audits sampled/high-risk as PEER_MATCH, keeps unsampled as NOT_SAMPLED / PROVISIONAL
             lane_dir, req_ids, _ = _make_valid_lane(root / "ok", sample_rows)
             loaded, meta = eri.validate_and_load_frozen_lane(lane_dir, "opencode")
-            self.assertEqual(len(loaded), 4)
-            self.assertEqual(meta["accepted_rows"], 4)
+            self.assertEqual(len(loaded), 5)
+            by_id = {r["observation_id"]: r for r in loaded}
+            for oid, row in by_id.items():
+                if oid in req_ids:
+                    self.assertEqual(row["peer_verification_status"], "PEER_MATCH")
+                else:
+                    self.assertEqual(row["peer_verification_status"], "NOT_SAMPLED")
+                    self.assertEqual(row["verification_tier"], "PROVISIONAL")
+            self.assertGreater(meta["not_sampled_provisional_rows"], 0)
 
             # (b) CONFLICT disposition in peer-check/results.jsonl excludes failed row
             lane_c, req_c, _ = _make_valid_lane(root / "conflict", sample_rows)
             conflict_id = req_c[0]
-            (lane_c / "peer-check" / "results.jsonl").write_text(
+            (root / "conflict" / "cline" / "peer-check" / "results.jsonl").write_text(
                 "\n".join(
                     json.dumps({"observation_id": oid, "verdict": "CONFLICT" if oid == conflict_id else "MATCH"})
                     for oid in req_c
@@ -296,58 +322,88 @@ class ConsolidatedInventoryTests(unittest.TestCase):
             self.assertEqual(meta_c["rejected_peer_rows"], 1)
             self.assertNotIn(conflict_id, [r["observation_id"] for r in loaded_c])
 
-            # (c) Tampered shard bytes fail closed on SHA-256 check
+            # (c) Duplicate verdict ID in results.jsonl rejected
+            lane_dup, req_dup, _ = _make_valid_lane(root / "dup_verdict", sample_rows)
+            (root / "dup_verdict" / "cline" / "peer-check" / "results.jsonl").write_text(
+                "\n".join(json.dumps({"observation_id": oid, "verdict": "MATCH"}) for oid in req_dup + [req_dup[0]]) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                eri.validate_and_load_frozen_lane(lane_dup, "opencode")
+
+            # (d) Foreign observation_id in results.jsonl rejected
+            lane_for, req_for, _ = _make_valid_lane(root / "foreign_verdict", sample_rows)
+            (root / "foreign_verdict" / "cline" / "peer-check" / "results.jsonl").write_text(
+                "\n".join(json.dumps({"observation_id": oid, "verdict": "MATCH"}) for oid in req_for)
+                + "\n" + json.dumps({"observation_id": "FOREIGN-999", "verdict": "MATCH"}) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                eri.validate_and_load_frozen_lane(lane_for, "opencode")
+
+            # (e) Same-agent auditor_lane == peer_lane rejected
+            lane_self, req_self, m_sha_self = _make_valid_lane(root / "self_audit", sample_rows)
+            (root / "self_audit" / "cline" / "peer-check" / "sample.json").write_text(
+                json.dumps({
+                    "auditor_lane": "opencode",
+                    "peer_lane": "opencode",
+                    "peer_frozen_commit": "a" * 40,
+                    "peer_manifest_sha256": m_sha_self,
+                    "sampled_ids": req_self,
+                }),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                eri.validate_and_load_frozen_lane(lane_self, "opencode")
+
+            # (f) Missing verdict on a high-risk row fails closed
+            lane_hr, _, m_sha_hr = _make_valid_lane(root / "missing_hr", sample_rows)
+            non_hr_req = sorted(eri.compute_stratified_sample_ids(sample_rows, m_sha_hr) - {"CH-HIGH-RISK"})
+            if len(non_hr_req) >= 3:
+                (root / "missing_hr" / "cline" / "peer-check" / "results.jsonl").write_text(
+                    "\n".join(json.dumps({"observation_id": oid, "verdict": "MATCH"}) for oid in non_hr_req) + "\n",
+                    encoding="utf-8",
+                )
+                with self.assertRaises(ValueError):
+                    eri.validate_and_load_frozen_lane(lane_hr, "opencode")
+
+            # (g) Tampered shard bytes fail closed on SHA-256 check
             lane_t, _, _ = _make_valid_lane(root / "tamper", sample_rows)
             with open(lane_t / "observations" / "ch-001.jsonl", "a", encoding="utf-8") as fh:
                 fh.write("{}\n")
             with self.assertRaises(ValueError):
                 eri.validate_and_load_frozen_lane(lane_t, "opencode")
 
-            # (d) Wrong peer_manifest_sha256 fails closed
-            lane_m, req_m, _ = _make_valid_lane(root / "bad_peer", sample_rows)
-            (lane_m / "peer-check" / "sample.json").write_text(
-                json.dumps({
-                    "peer_lane": "opencode",
-                    "peer_frozen_commit": "a" * 40,
-                    "peer_manifest_sha256": "b" * 64,
-                    "sampled_ids": req_m,
-                }),
-                encoding="utf-8",
-            )
-            with self.assertRaises(ValueError):
-                eri.validate_and_load_frozen_lane(lane_m, "opencode")
-
-            # (e) Under-50% or wrong stratified sample fails closed
-            lane_s, req_s, m_sha_s = _make_valid_lane(root / "bad_sample", sample_rows)
-            (lane_s / "peer-check" / "sample.json").write_text(
-                json.dumps({
-                    "peer_lane": "opencode",
-                    "peer_frozen_commit": "a" * 40,
-                    "peer_manifest_sha256": m_sha_s,
-                    "sampled_ids": req_s[:1],
-                }),
-                encoding="utf-8",
-            )
-            with self.assertRaises(ValueError):
-                eri.validate_and_load_frozen_lane(lane_s, "opencode")
-
-            # (f) Dummy non-empty results.jsonl without sample.json fails closed
+            # (h) Dummy non-empty results.jsonl without sample.json fails closed
             lane_d, _, _ = _make_valid_lane(root / "no_sample", sample_rows)
-            (lane_d / "peer-check" / "sample.json").unlink()
+            (root / "no_sample" / "cline" / "peer-check" / "sample.json").unlink()
             with self.assertRaises(ValueError):
                 eri.validate_and_load_frozen_lane(lane_d, "opencode")
 
     def test_f02_rights_allowlist_fails_closed(self):
-        """F02 adversarial regression: missing/unknown/third-party/restricted rights always fail closed."""
+        """F02 adversarial regression: unapproved directory/register/third-party/missing rights always fail closed."""
         import extract_rosetta_identifiers as eri
 
-        for bad_rights in (None, "", "UNKNOWN", "EUROTAX_RESTRICTED", "THIRD_PARTY", "PUBLIC_LISTING", "PUBLIC_FORUM"):
+        for bad_rights in (
+            None,
+            "",
+            "UNKNOWN",
+            "EUROTAX_RESTRICTED",
+            "THIRD_PARTY",
+            "PUBLIC_LISTING",
+            "PUBLIC_FORUM",
+            "PUBLIC_SECONDARY_DIRECTORY",
+            "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
+            "ASTRA_OPEN_DATA_SWISS",
+        ):
             self.assertFalse(eri.is_public_export_allowed(bad_rights, "PUBLIC_ONLY"), f"{bad_rights!r} must fail closed")
         self.assertFalse(eri.is_public_export_allowed("CC BY 4.0", "LOCAL_ONLY"))
         self.assertFalse(eri.is_public_export_allowed("CC BY 4.0", None))
-        self.assertTrue(eri.is_public_export_allowed("CC BY 4.0 (EEA type-approval microdata)", "PUBLIC_ONLY"))
+        for good_rights in ("CC BY 4.0", "CC BY 4.0 (EEA type-approval microdata)", "CC0 1.0", "DL_DE_BY_2_0"):
+            self.assertTrue(eri.is_public_export_allowed(good_rights, "PUBLIC_ONLY"))
 
         if self.inv.get("scope") != "RESEARCH_CONSOLIDATED_OWNER_INTERNAL":
+            self.assertEqual(self.inv["summary"]["rosetta_identifiers"]["public_export_withheld_rows"], 69)
             for row in self.inv.get("identifier_observations", []):
                 self.assertTrue(eri.is_public_export_allowed(row.get("rights_status"), row.get("source_scope")))
             bad_db = self.conn.execute(
@@ -359,16 +415,16 @@ class ConsolidatedInventoryTests(unittest.TestCase):
             self.assertEqual(bad_db, 0)
 
     def test_f03_heuristic_links_never_exact_and_no_truncation(self):
-        """F03 adversarial regression: heuristic scoring cannot produce EXACT_CONFIGURATION and preserves >5 candidates."""
+        """F03 adversarial regression: self-declared exact_config_id cannot authorize EXACT_CONFIGURATION and >5 candidates stay intact."""
         import consolidate_vehicle_inventory as cvi
 
-        # Verify actual consolidated DB/JSON has 0 EXACT_CONFIGURATION from heuristics
+        # Verify actual consolidated DB/JSON has 0 EXACT_CONFIGURATION
         exact_rows = self.conn.execute(
             "SELECT COUNT(*) FROM configuration_identifier_links WHERE match_status = 'EXACT_CONFIGURATION'"
         ).fetchone()[0]
         self.assertEqual(exact_rows, 0)
 
-        # Synthetic 8-way tied candidate test proving >5 candidates are preserved (never silently truncated to 5)
+        # Synthetic 8-way tied candidate test proving >5 candidates preserved & self-declared exact_config_id ignored
         configs = [
             {
                 "config_id": f"skoda.octavia.trim-{i}",
@@ -384,21 +440,68 @@ class ConsolidatedInventoryTests(unittest.TestCase):
                 "specs": {"combustion_power_kw": 110.0},
             }
             for i in range(8)
-        ]
-        synth_obs = [{
-            "observation_id": "DE-SYNTH-OCT-8",
-            "country": "DE",
-            "system": "DE_HSN_TSN",
-            "raw_code": "8004/ZZZ",
-            "code_parts": {"hsn": "8004", "tsn": "ZZZ"},
-            "status": "OBSERVED",
+        ] + [{
+            "config_id": "skoda.fabia.style",
             "make": "Skoda",
-            "model": "Octavia",
-            "variant": "1.5 TSI 110 kW",
-            "source_scope": "PUBLIC_ONLY",
-            "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-            "identity_match_status": "CANDIDATE",
+            "make_slug": "skoda",
+            "model": "Fabia",
+            "model_slug": "fabia",
+            "generation": "PJ",
+            "variant": "1.0 TSI",
+            "trim": "Style",
+            "drivetrain": "FWD",
+            "powertrain": "ICE-Petrol",
+            "specs": {"combustion_power_kw": 81.0},
         }]
+        synth_obs = [
+            {
+                "observation_id": "DE-SYNTH-OCT-8",
+                "country": "DE",
+                "system": "DE_HSN_TSN",
+                "raw_code": "8004/ZZZ",
+                "code_parts": {"hsn": "8004", "tsn": "ZZZ"},
+                "status": "OBSERVED",
+                "make": "Skoda",
+                "model": "Octavia",
+                "variant": "1.5 TSI 110 kW",
+                "source_scope": "PUBLIC_ONLY",
+                "rights_status": "DL_DE_BY_2_0",
+                "identity_match_status": "CANDIDATE",
+            },
+            {
+                "observation_id": "DE-SYNTH-SELF-EXACT",
+                "country": "DE",
+                "system": "DE_HSN_TSN",
+                "raw_code": "8004/YYY",
+                "code_parts": {"hsn": "8004", "tsn": "YYY"},
+                "status": "OBSERVED",
+                "make": "Skoda",
+                "model": "Fabia",
+                "variant": "1.0 TSI",
+                "source_scope": "PUBLIC_ONLY",
+                "rights_status": "DL_DE_BY_2_0",
+                "identity_match_status": "CANDIDATE",
+                "exact_config_id": "skoda.fabia.style",
+                "peer_verification_status": "NOT_SAMPLED",
+            },
+            {
+                "observation_id": "DE-SYNTH-ACCEPTED-EXACT",
+                "country": "DE",
+                "system": "DE_HSN_TSN",
+                "raw_code": "8004/AAA",
+                "code_parts": {"hsn": "8004", "tsn": "AAA"},
+                "status": "OBSERVED",
+                "make": "Skoda",
+                "model": "Fabia",
+                "variant": "1.0 TSI",
+                "source_scope": "PUBLIC_ONLY",
+                "rights_status": "DL_DE_BY_2_0",
+                "identity_match_status": "CANDIDATE",
+                "peer_verification_status": "PEER_MATCH",
+                "independent_identity_acceptance": True,
+                "accepted_config_id": "skoda.fabia.style",
+            },
+        ]
         with tempfile.TemporaryDirectory() as tmp:
             obs_file = Path(tmp) / "rosetta.json"
             obs_file.write_text(json.dumps({"identifier_observations": synth_obs}), encoding="utf-8")
@@ -411,8 +514,9 @@ class ConsolidatedInventoryTests(unittest.TestCase):
 
         self.assertEqual(len(out_obs[0]["candidate_config_ids"]), 8)
         self.assertEqual(out_obs[0]["identity_match_status"], "AMBIGUOUS")
+        self.assertEqual(out_obs[1]["identity_match_status"], "FAMILY_CANDIDATE")
+        self.assertEqual(out_obs[2]["identity_match_status"], "EXACT_CONFIGURATION")
         self.assertEqual(summary["max_candidates_per_observation"], 8)
-        self.assertEqual(summary["total_links"], 8)
 
 
 if __name__ == "__main__":

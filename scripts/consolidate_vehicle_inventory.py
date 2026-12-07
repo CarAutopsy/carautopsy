@@ -996,11 +996,16 @@ def link_rosetta_identifiers(
         if len(matched_cfgs) > max_candidates_per_observation:
             max_candidates_per_observation = len(matched_cfgs)
 
-        explicit_cfg_id = clean_str(obs.get("exact_config_id"))
+        accepted_cfg_id = clean_str(obs.get("accepted_config_id"))
         if obs.get("identity_match_status") == "AMBIGUOUS" or len(matched_cfgs) > 1:
             link_match_status = "AMBIGUOUS"
             ambiguous_observations_count += 1
-        elif len(matched_cfgs) == 1 and explicit_cfg_id and explicit_cfg_id == matched_cfgs[0]["config_id"]:
+        elif (
+            len(matched_cfgs) == 1
+            and obs.get("peer_verification_status") == "PEER_MATCH"
+            and obs.get("independent_identity_acceptance") is True
+            and accepted_cfg_id == matched_cfgs[0]["config_id"]
+        ):
             link_match_status = "EXACT_CONFIGURATION"
         else:
             link_match_status = "FAMILY_CANDIDATE"
@@ -1204,7 +1209,7 @@ def write_sqlite_db(db_path: Path, inventory: dict[str, Any]) -> dict[str, int]:
                 document_date TEXT,
                 source_pointer TEXT,
                 source_scope TEXT NOT NULL,
-                rights_status TEXT NOT NULL,
+                rights_status TEXT,
                 public_export_allowed INTEGER NOT NULL,
                 identity_match_status TEXT NOT NULL,
                 evidence_note TEXT
@@ -1216,7 +1221,7 @@ def write_sqlite_db(db_path: Path, inventory: dict[str, Any]) -> dict[str, int]:
                 system TEXT NOT NULL,
                 raw_code TEXT NOT NULL,
                 match_status TEXT NOT NULL,
-                rights_status TEXT NOT NULL,
+                rights_status TEXT,
                 public_export_allowed INTEGER NOT NULL,
                 UNIQUE(config_id, observation_id)
             );

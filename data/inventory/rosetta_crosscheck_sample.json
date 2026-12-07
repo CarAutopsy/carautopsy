@@ -3,7 +3,7 @@
   "public_only_redacted": true,
   "seed_rule": "SHA256('ROSETTA-310-v1|' + manifest_sha256 + '|' + observation_id) ascending per stratum ceil(N/2)",
   "manifest_path": "data/inventory/rosetta_identifier_observations.json",
-  "manifest_sha256": "d49547cac2bd5b01774fd8e9ac02bb4427ea9b4ccffb1616016615173e537721",
+  "manifest_sha256": "c67e07fdf36eaa6d3a43fcbee1f7a74c7fdce549a15838f73b6652510c27f1ba",
   "total_observations": 149,
   "sample_size": 79,
   "minimum_required": 75,
@@ -30,8 +30,8 @@
       "sampled": 3,
       "sampled_ids": [
         "REDACTED-OBS-c01dd2e41277",
-        "REDACTED-OBS-5fa2f89a2a0f",
-        "REDACTED-OBS-52519f60558e"
+        "REDACTED-OBS-ec7137aba1d3",
+        "REDACTED-OBS-be87b6dce781"
       ]
     },
     {
@@ -41,10 +41,10 @@
       "total": 7,
       "sampled": 4,
       "sampled_ids": [
+        "REDACTED-OBS-d30a00198276",
+        "REDACTED-OBS-68ccc401dfef",
         "REDACTED-OBS-51a705b292fe",
-        "REDACTED-OBS-8ca01a437b62",
-        "REDACTED-OBS-48aabf2fe171",
-        "REDACTED-OBS-68ccc401dfef"
+        "REDACTED-OBS-6ba61b69fa5d"
       ]
     },
     {
@@ -54,7 +54,7 @@
       "total": 1,
       "sampled": 1,
       "sampled_ids": [
-        "DE-291-R15-0588-ANCHOR"
+        "REDACTED-OBS-f5ff0d5a9f48"
       ]
     },
     {
@@ -64,7 +64,7 @@
       "total": 1,
       "sampled": 1,
       "sampled_ids": [
-        "DE-291-R14-0005-ANCHOR"
+        "REDACTED-OBS-a13ac1f5066d"
       ]
     },
     {
@@ -74,7 +74,7 @@
       "total": 1,
       "sampled": 1,
       "sampled_ids": [
-        "DE-291-R12-0928-ANCHOR"
+        "REDACTED-OBS-4f4619652297"
       ]
     },
     {
@@ -84,7 +84,7 @@
       "total": 1,
       "sampled": 1,
       "sampled_ids": [
-        "DE-291-R13-0035-ANCHOR"
+        "REDACTED-OBS-006bfc26e036"
       ]
     },
     {
@@ -94,7 +94,7 @@
       "total": 1,
       "sampled": 1,
       "sampled_ids": [
-        "DE-291-R18-0000-000"
+        "REDACTED-OBS-98d678436f25"
       ]
     },
     {
@@ -104,10 +104,10 @@
       "total": 8,
       "sampled": 4,
       "sampled_ids": [
-        "DE-293-8004-AYN-17",
-        "DE-293-8004-AVG-16",
-        "DE-293-8004-AWU-15",
-        "DE-293-8004-AXQ-14"
+        "REDACTED-OBS-a9b8074d4a82",
+        "REDACTED-OBS-45b87c8bc86f",
+        "REDACTED-OBS-d8b7713d5a68",
+        "REDACTED-OBS-c6238f8297b2"
       ]
     },
     {
@@ -117,17 +117,17 @@
       "total": 22,
       "sampled": 11,
       "sampled_ids": [
-        "DE-291-R10-1480-ABU",
-        "DE-291-R7-1480-AAQ",
-        "DE-291-R3-1480-ABD",
-        "DE-293-1480-ABI-7",
-        "DE-291-R2-1480-AAZ",
-        "DE-291-R9-1480-ABQ",
-        "DE-293-1480-ABC-10",
-        "DE-291-R5-1480-ABB",
-        "DE-293-1480-ABE-6",
-        "DE-293-1480-ABA-1",
-        "DE-291-R1-1480-AAR"
+        "REDACTED-OBS-d7a345073d21",
+        "REDACTED-OBS-69e9b3dd3f87",
+        "REDACTED-OBS-53192c7dd7f3",
+        "REDACTED-OBS-c77db19e8c10",
+        "REDACTED-OBS-11bed567f395",
+        "REDACTED-OBS-c2191f35f6a0",
+        "REDACTED-OBS-5bf1978cd15f",
+        "REDACTED-OBS-8eaafdf0e475",
+        "REDACTED-OBS-6691f63070f4",
+        "REDACTED-OBS-00bb60819ecf",
+        "REDACTED-OBS-0a4596a1ccec"
       ]
     },
     {
@@ -137,8 +137,8 @@
       "total": 4,
       "sampled": 2,
       "sampled_ids": [
-        "DE-291-R19-0000-000",
-        "DE-291-R16-0000-000"
+        "REDACTED-OBS-bbae442341c3",
+        "REDACTED-OBS-e5228eff001f"
       ]
     },
     {
@@ -148,11 +148,11 @@
       "total": 10,
       "sampled": 5,
       "sampled_ids": [
-        "DE-293-0603-CSK-26",
-        "DE-293-0603-ANZ-28",
-        "DE-293-0603-CSX-22",
-        "DE-293-0603-CSH-27",
-        "DE-293-0603-CTT-25"
+        "REDACTED-OBS-c1c5f5b539f1",
+        "REDACTED-OBS-cee66bc81915",
+        "REDACTED-OBS-e7df55d5996b",
+        "REDACTED-OBS-27010de161e0",
+        "REDACTED-OBS-915b3c01c582"
       ]
     },
     {
@@ -172,46 +172,46 @@
       "total": 79,
       "sampled": 40,
       "sampled_ids": [
-        "EU-IMAP-28-3-e8_2007_46_0318_02",
-        "EU-IMAP-52-1-e8_2007_46_0318_01",
-        "EU-IMAP-24-0-e8_2007_46_0317_04",
-        "EU-IMAP-5-2-e8_2007_46_0317_02",
-        "EU-IMAP-27-0-e8_2007_46_0318_01",
-        "EU-IMAP-38-1-e8_2007_46_0318_02",
-        "EU-IMAP-20-0-e8_2007_46_0272_05",
-        "EU-IMAP-31-0-e8_2007_46_0318_02",
-        "EU-IMAP-36-0-e8_2007_46_0249_07",
-        "EU-IMAP-5-1-e8_2007_46_0317_01",
-        "EU-IMAP-22-0-e8_2007_46_0272_04",
-        "EU-IMAP-12-0-e8_2007_46_0272_06",
-        "EU-IMAP-34-1-e8_2007_46_0317_04",
-        "EU-IMAP-7-0-e8_2007_46_0249_08",
-        "EU-IMAP-28-0-e8_2007_46_0318_04",
-        "EU-IMAP-54-0-e8_2007_46_0272_06",
-        "EU-IMAP-41-1-e8_2007_46_0319_02",
-        "EU-IMAP-40-0-e8_2007_46_0318_01",
-        "EU-IMAP-41-2-e8_2007_46_0319_01",
-        "EU-IMAP-47-0-e8_2007_46_0272_05",
-        "EU-IMAP-16-0-e8_2007_46_0319_03",
-        "EU-IMAP-41-0-e8_2007_46_0319_03",
-        "EU-IMAP-48-0-e8_2007_46_0272_05",
-        "EU-IMAP-17-0-e8_2007_46_0319_02",
+        "EU-IMAP-9-0-e8_2007_46_0249_08",
         "EU-IMAP-5-0-e8_2007_46_0317_03",
-        "EU-IMAP-28-1-e8_2007_46_0318_01",
-        "EU-IMAP-34-2-e8_2007_46_0317_03",
-        "EU-IMAP-27-2-e8_2007_46_0318_03",
-        "EU-IMAP-10-0-e8_2007_46_0249_08",
-        "EU-IMAP-53-0-e8_2007_46_0318_01",
-        "EU-IMAP-40-2-e8_2007_46_0318_03",
-        "EU-IMAP-35-0-e8_2007_46_0317_02",
+        "EU-IMAP-52-1-e8_2007_46_0318_01",
+        "EU-IMAP-12-0-e8_2007_46_0272_06",
         "EU-IMAP-29-0-e8_2007_46_0318_03",
+        "EU-IMAP-39-0-e8_2007_46_0318_03",
+        "EU-IMAP-28-3-e8_2007_46_0318_02",
+        "EU-IMAP-36-0-e8_2007_46_0249_07",
+        "EU-IMAP-27-2-e8_2007_46_0318_03",
+        "EU-IMAP-4-0-e8_2007_46_0318_03",
+        "EU-IMAP-40-0-e8_2007_46_0318_01",
+        "EU-IMAP-28-2-e8_2007_46_0318_03",
+        "EU-IMAP-32-0-e8_2007_46_0318_03",
+        "EU-IMAP-48-0-e8_2007_46_0272_05",
+        "EU-IMAP-34-0-e8_2007_46_0317_02",
+        "EU-IMAP-46-0-e8_2007_46_0318_01",
+        "EU-IMAP-47-0-e8_2007_46_0272_05",
+        "EU-IMAP-23-0-e8_2007_46_0318_03",
+        "EU-IMAP-51-0-e8_2007_46_0318_01",
+        "EU-IMAP-16-0-e8_2007_46_0319_03",
+        "EU-IMAP-42-0-e8_2007_46_0319_02",
+        "EU-IMAP-43-0-e8_2007_46_0319_01",
         "EU-IMAP-33-0-e8_2007_46_0317_02",
-        "EU-IMAP-14-0-e8_2007_46_0249_07",
-        "EU-IMAP-38-2-e8_2007_46_0318_03",
-        "EU-IMAP-55-0-e8_2007_46_0272_04",
-        "EU-IMAP-18-1-e8_2007_46_0318_03",
-        "EU-IMAP-39-1-e8_2007_46_0318_01",
-        "EU-IMAP-4-0-e8_2007_46_0318_03"
+        "EU-IMAP-45-0-e8_2007_46_0317_01",
+        "EU-IMAP-3-0-e8_2007_46_0249_08",
+        "EU-IMAP-34-1-e8_2007_46_0317_04",
+        "EU-IMAP-41-0-e8_2007_46_0319_03",
+        "EU-IMAP-37-0-e8_2007_46_0318_02",
+        "EU-IMAP-41-1-e8_2007_46_0319_02",
+        "EU-IMAP-54-0-e8_2007_46_0272_06",
+        "EU-IMAP-6-0-e8_2007_46_0249_08",
+        "EU-IMAP-27-1-e8_2007_46_0318_02",
+        "EU-IMAP-5-1-e8_2007_46_0317_01",
+        "EU-IMAP-56-0-e8_2007_46_0320_01",
+        "EU-IMAP-13-0-e8_2007_46_0318_03",
+        "EU-IMAP-11-0-e8_2007_46_0249_08",
+        "EU-IMAP-1-0-e8_2007_46_0249_08",
+        "EU-IMAP-35-0-e8_2007_46_0317_02",
+        "EU-IMAP-22-0-e8_2007_46_0272_04",
+        "EU-IMAP-26-0-e8_2007_46_0318_02"
       ]
     }
   ]

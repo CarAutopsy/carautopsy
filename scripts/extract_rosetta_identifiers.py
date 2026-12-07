@@ -38,11 +38,20 @@ PUBLIC_EXPORT_RIGHTS_ALLOWLIST = frozenset({
     "CC BY 4.0 (EEA type-approval microdata)",
     "CC0 1.0",
     "DL_DE_BY_2_0",
-    "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-    "ASTRA_OPEN_DATA_SWISS",
-    "PUBLIC_SECONDARY_DIRECTORY",
 })
 ALLOWED_PEER_VERDICTS = frozenset({"MATCH", "CONFLICT", "INSUFFICIENT_EVIDENCE", "ACCESS_BLOCKED"})
+OPPOSITE_PEER_LANE = {"opencode": "cline", "cline": "opencode"}
+
+
+def is_high_risk_obs(obs: dict[str, Any]) -> bool:
+    if obs.get("status") != "OBSERVED":
+        return True
+    if obs.get("identity_match_status") == "AMBIGUOUS":
+        return True
+    parts = obs.get("code_parts") or obs.get("code_components") or {}
+    if obs.get("system") == "DE_HSN_TSN" and not fpn.clean_str(parts.get("tsn")):
+        return True
+    return False
 
 
 def is_public_export_allowed(rights_status: Any, source_scope: Any) -> bool:
@@ -153,7 +162,7 @@ def parse_issue_292(txt: str) -> list[dict[str, Any]]:
                 "pointer": row["id"],
             },
             "source_scope": "PUBLIC_ONLY",
-            "rights_status": fpn.clean_str(row.get("licensing")) or "EUROTAX_RESTRICTED",
+            "rights_status": fpn.clean_str(row.get("licensing")),
             "candidate_config_ids": [],
             "identity_match_status": match_status,
             "evidence_note": fpn.clean_str(row.get("notes") or row.get("evidence_quote")),
@@ -201,7 +210,7 @@ def parse_issue_293(txt: str) -> list[dict[str, Any]]:
                 "pointer": f"candidates[{idx}]",
             },
             "source_scope": "PUBLIC_ONLY",
-            "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
+            "rights_status": fpn.clean_str(row.get("license") or row.get("rights_status")),
             "candidate_config_ids": [],
             "identity_match_status": match_status,
             "evidence_note": fpn.clean_str(row.get("note")),
@@ -269,7 +278,7 @@ def parse_issue_291_section9(txt: str) -> list[dict[str, Any]]:
                 "pointer": f"section9.row.{row_num} ({src})",
             },
             "source_scope": "PUBLIC_ONLY",
-            "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER" if "KBA" in src else "PUBLIC_SECONDARY_DIRECTORY",
+            "rights_status": None,
             "candidate_config_ids": [],
             "identity_match_status": match_status,
             "evidence_note": f"class={cls_str}; source={src}",
@@ -321,7 +330,7 @@ def parse_identity_map_v1() -> list[dict[str, Any]]:
                     "pointer": f"entries[{idx}].evidence.type_approval_numbers[{ti}]",
                 },
                 "source_scope": "PUBLIC_ONLY",
-                "rights_status": fpn.clean_str(entry.get("license")) or "CC BY 4.0",
+                "rights_status": fpn.clean_str(entry.get("license")),
                 "candidate_config_ids": [],
                 "identity_match_status": "CANDIDATE",
                 "evidence_note": fpn.clean_str(ev.get("mapping")),
@@ -329,11 +338,18 @@ def parse_identity_map_v1() -> list[dict[str, Any]]:
     return out
 
 
-def validate_and_load_frozen_lane(lane_root: Path, expected_lane: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def validate_and_load_frozen_lane(
+    lane_root: Path,
+    expected_lane: str,
+    peer_check_dir: Path | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Fail-closed validator for frozen OpenCode (#311) / Cline (#312) lanes and peer verification."""
     manifest_path = lane_root / "manifest.json"
     if not manifest_path.exists():
         return [], {}
+    if expected_lane not in OPPOSITE_PEER_LANE:
+        raise ValueError(f"Unsupported lane name {expected_lane!r}")
+    expected_auditor = OPPOSITE_PEER_LANE[expected_lane]
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("lane") != expected_lane:
@@ -381,18 +397,21 @@ def validate_and_load_frozen_lane(lane_root: Path, expected_lane: str) -> tuple[
     if not rows:
         raise ValueError(f"{lane_root}: frozen manifest contains 0 observation rows")
 
-    peer_sample_path = lane_root / "peer-check" / "sample.json"
-    peer_results_path = lane_root / "peer-check" / "results.jsonl"
+    # Coordinate cross-agent peer-check location: opposite agent's peer-check/ directory
+    peer_dir = peer_check_dir or (lane_root.parent / expected_auditor / "peer-check")
+    peer_sample_path = peer_dir / "sample.json"
+    peer_results_path = peer_dir / "results.jsonl"
     if not peer_sample_path.exists() or not peer_results_path.exists():
-        raise ValueError(f"{lane_root}: missing peer-check/sample.json or peer-check/results.jsonl")
+        raise ValueError(f"{lane_root}: missing opposite-agent peer-check artifacts in {peer_dir}")
 
     peer_sample = json.loads(peer_sample_path.read_text(encoding="utf-8"))
     if (
-        peer_sample.get("peer_lane") != expected_lane
+        peer_sample.get("auditor_lane") != expected_auditor
+        or peer_sample.get("peer_lane") != expected_lane
         or peer_sample.get("peer_frozen_commit") != frozen_commit
         or peer_sample.get("peer_manifest_sha256") != manifest_sha
     ):
-        raise ValueError(f"{lane_root}: peer-check/sample.json corpus identity does not match manifest")
+        raise ValueError(f"{lane_root}: peer-check/sample.json auditor/corpus identity mismatch")
 
     required_sample_ids = compute_stratified_sample_ids(rows, manifest_sha)
     raw_sample_ids = peer_sample.get("sampled_ids")
@@ -411,22 +430,52 @@ def validate_and_load_frozen_lane(lane_root: Path, expected_lane: str) -> tuple[
         verdict = res.get("verdict")
         if not roid or verdict not in ALLOWED_PEER_VERDICTS:
             raise ValueError(f"{lane_root}: malformed peer-check disposition row ({roid!r}: {verdict!r})")
+        if roid not in seen_ids:
+            raise ValueError(f"{lane_root}: foreign observation_id {roid!r} in peer-check/results.jsonl")
+        if roid in verdicts:
+            raise ValueError(f"{lane_root}: duplicate observation_id {roid!r} in peer-check/results.jsonl")
         verdicts[roid] = verdict
 
-    missing_verdicts = required_sample_ids - set(verdicts.keys())
+    high_risk_ids = {r["observation_id"] for r in rows if is_high_risk_obs(r)}
+    required_reviewed = required_sample_ids | high_risk_ids
+    missing_verdicts = required_reviewed - set(verdicts.keys())
     if missing_verdicts:
-        raise ValueError(f"{lane_root}: missing peer-check dispositions for sampled IDs: {sorted(missing_verdicts)[:5]}")
+        raise ValueError(
+            f"{lane_root}: missing peer-check dispositions for required sample/high-risk IDs: {sorted(missing_verdicts)[:5]}"
+        )
 
-    # Exclude any row whose peer-check disposition failed or is unresolved
-    accepted = [r for r in rows if verdicts.get(r["observation_id"], "MATCH") == "MATCH"]
-    rejected_count = len(rows) - len(accepted)
+    # Never default unsampled rows to MATCH: stamp explicit NOT_SAMPLED / PROVISIONAL
+    accepted: list[dict[str, Any]] = []
+    rejected_count = 0
+    peer_matched_count = 0
+    not_sampled_count = 0
+    for r in rows:
+        oid = r["observation_id"]
+        row_copy = dict(r)
+        if oid in verdicts:
+            if verdicts[oid] != "MATCH":
+                rejected_count += 1
+                continue
+            row_copy["peer_verification_status"] = "PEER_MATCH"
+            row_copy["verification_tier"] = "PEER_CHECKED"
+            peer_matched_count += 1
+        else:
+            row_copy["peer_verification_status"] = "NOT_SAMPLED"
+            row_copy["verification_tier"] = "PROVISIONAL"
+            not_sampled_count += 1
+        accepted.append(row_copy)
+
     meta = {
         "lane": expected_lane,
+        "auditor_lane": expected_auditor,
         "manifest_sha256": manifest_sha,
         "frozen_commit": frozen_commit,
         "total_rows": len(rows),
         "sample_size": len(sampled_set),
+        "high_risk_count": len(high_risk_ids),
         "accepted_rows": len(accepted),
+        "peer_matched_rows": peer_matched_count,
+        "not_sampled_provisional_rows": not_sampled_count,
         "rejected_peer_rows": rejected_count,
     }
     return accepted, meta

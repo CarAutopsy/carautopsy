@@ -60,21 +60,44 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   const data = await loadInventory();
 
   const natMatches = data.rows.filter(r =>
-    r.fields.some(([, v]) => typeof v === "string" && v.includes("EUROTAX_RESTRICTED"))
+    r.fields.some(([, v]) => typeof v === "string" && (v.includes("EUROTAX_RESTRICTED") || v.includes("PUBLIC_SECONDARY_DIRECTORY") || v.includes("DL_DE_BY_2_0_OR_PUBLIC_REGISTER")))
   );
   assert.equal(natMatches.length, 0);
 
-  const hsnMatches = filterRows(data.rows, "0603/CKV");
-  assert.ok(hsnMatches.length >= 1);
-  assert.ok(hsnMatches.some(r =>
-    r.fields.some(([k, v]) => k === "DE HSN/TSN" && v.startsWith("0603/CKV"))
-  ));
+  // Insufficiently licensed DE code (PUBLIC_SECONDARY_DIRECTORY) is withheld from PUBLIC_ONLY preview
+  assert.equal(filterRows(data.rows, "0603/CKV").length, 0);
 
-  // Exact normalized identifier matching rejects stripped leading zeros and partial substrings
-  assert.equal(filterRows(data.rows, "603/CKV").length, 0);
+  // Explicitly open-licensed CC BY 4.0 EU type-approval code matches strictly
+  const euMatches = filterRows(data.rows, "e8*2007/46*0249*08");
+  assert.ok(euMatches.length >= 1);
+  assert.ok(euMatches.some(r =>
+    r.fields.some(([k, v]) => k === "EU Type Approval" && v.startsWith("e8*2007/46*0249*08"))
+  ));
+  assert.equal(filterRows(data.rows, "e8*2007/46*0249*0").length, 0);
+
+  // Exact normalized leading-zero check and fail-closed allowlist for synthetic rows
+  const allowRow = consolidatedRow({
+    config_id: "test.allowed.hsn",
+    make: "Volkswagen",
+    model: "ID.3",
+    variant: "Pro",
+    specs: {},
+    provenance: ["TEST"],
+    identifiers: [{
+      observation_id: "DE-TEST-OK",
+      system: "DE_HSN_TSN",
+      raw_code: "0603/CKV",
+      match_status: "FAMILY_CANDIDATE",
+      rights_status: "DL_DE_BY_2_0",
+      public_export_allowed: true,
+    }],
+    _ownerInternal: false,
+  });
+  assert.equal(filterRows([allowRow], "0603/CKV").length, 1);
+  assert.equal(filterRows([allowRow], "603/CKV").length, 0);
   assert.equal(filterRows(data.rows, "99999").length, 0);
 
-  // Rights allowlist hides restricted, missing, unknown, and THIRD_PARTY rights when _ownerInternal is false
+  // Rights allowlist hides restricted, unapproved directory/register, missing, and THIRD_PARTY rights when _ownerInternal is false
   const redactedRow = consolidatedRow({
     config_id: "test.redacted",
     make: "Tesla",
@@ -107,12 +130,30 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
         rights_status: null,
         public_export_allowed: true,
       },
+      {
+        observation_id: "DE-TEST-4",
+        system: "DE_HSN_TSN",
+        raw_code: "8004/ZZZ",
+        match_status: "FAMILY_CANDIDATE",
+        rights_status: "PUBLIC_SECONDARY_DIRECTORY",
+        public_export_allowed: true,
+      },
+      {
+        observation_id: "DE-TEST-5",
+        system: "DE_HSN_TSN",
+        raw_code: "8004/YYY",
+        match_status: "FAMILY_CANDIDATE",
+        rights_status: "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
+        public_export_allowed: true,
+      },
     ],
     _ownerInternal: false,
   });
   assert.equal(filterRows([redactedRow], "999999").length, 0);
   assert.equal(filterRows([redactedRow], "999998").length, 0);
   assert.equal(filterRows([redactedRow], "999997").length, 0);
+  assert.equal(filterRows([redactedRow], "8004/ZZZ").length, 0);
+  assert.equal(filterRows([redactedRow], "8004/YYY").length, 0);
 
   const zeroMatches = filterRows(data.rows, "0000/000");
   assert.equal(zeroMatches.length, 0);

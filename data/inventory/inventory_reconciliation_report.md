@@ -179,9 +179,9 @@ Total consolidated Tesla configurations: **34**
 
 ## 6. ROSETTA National & EU Identifier Crosswalk Summary
 
-- Total ROSETTA identifier observations analyzed: **149** (`129` exported; `20` withheld in export due to rights)
+- Total ROSETTA identifier observations analyzed: **149** (`80` exported; `69` withheld in export due to rights)
 - Eligible `OBSERVED` linkable observations: **137** (`EXCEPTION_MARKER` / `0000/000` / HSN-only anchors / `EXPLICITLY_NOT_ASSIGNED` / `UNKNOWN` excluded from configuration links)
-- Linked observations: **135** (1001 links total, 920 exported); unmatched observations: **14**
+- Linked observations: **135** (1001 links total, 743 exported); unmatched observations: **14**
 - Link match status breakdown: `{'AMBIGUOUS': 988, 'FAMILY_CANDIDATE': 13}`
 
 | Identifier System | Observations | Configuration Links |
@@ -195,19 +195,19 @@ Total consolidated Tesla configurations: **34**
 | Manufacturer | Country | Observations | Linked Obs | Unique Configs Linked | Total Links | Restricted Obs |
 |---|---|---:|---:|---:|---:|---:|
 | Skoda | EU | 79 | 79 | 83 | 742 | 0 |
-| Tesla | DE | 22 | 22 | 24 | 122 | 0 |
-| Volkswagen | DE | 10 | 9 | 21 | 32 | 0 |
+| Tesla | DE | 22 | 22 | 24 | 122 | 22 |
+| Volkswagen | DE | 10 | 9 | 21 | 32 | 10 |
 | Skoda | AT | 8 | 8 | 45 | 53 | 8 |
-| Skoda | DE | 8 | 8 | 22 | 23 | 0 |
+| Skoda | DE | 8 | 8 | 22 | 23 | 8 |
 | Volkswagen | AT | 7 | 5 | 11 | 12 | 7 |
 | Tesla | AT | 5 | 3 | 11 | 16 | 5 |
-| UNSPECIFIED | DE | 4 | 0 | 0 | 0 | 0 |
-| Audi | DE | 1 | 0 | 0 | 0 | 0 |
-| BMW | DE | 1 | 0 | 0 | 0 | 0 |
-| Ford | DE | 1 | 0 | 0 | 0 | 0 |
+| UNSPECIFIED | DE | 4 | 0 | 0 | 0 | 4 |
+| Audi | DE | 1 | 0 | 0 | 0 | 1 |
+| BMW | DE | 1 | 0 | 0 | 0 | 1 |
+| Ford | DE | 1 | 0 | 0 | 0 | 1 |
 | Nissan | EU | 1 | 1 | 1 | 1 | 0 |
-| Opel | DE | 1 | 0 | 0 | 0 | 0 |
-| Renault | DE | 1 | 0 | 0 | 0 | 0 |
+| Opel | DE | 1 | 0 | 0 | 0 | 1 |
+| Renault | DE | 1 | 0 | 0 | 0 | 1 |
 
 ### ROSETTA Source & Lane Dispositions
 
@@ -218,4 +218,4 @@ Total consolidated Tesla configurations: **34**
 | CarAutopsy #311 | `PENDING_FROZEN_MANIFEST` | `COORDINATE_AWAIT_FREEZE` | 0 |
 | CarAutopsy #312 | `PENDING_FROZEN_MANIFEST` | `COORDINATE_AWAIT_FREEZE` | 0 |
 
-- **Mandatory stratified random cross-check:** 79/149 (`53.0%`) sampled across 14 strata (manifest SHA-256 `d49547cac2bd5b01...`).
+- **Mandatory stratified random cross-check:** 79/149 (`53.0%`) sampled across 14 strata (manifest SHA-256 `c67e07fdf36eaa6d...`).

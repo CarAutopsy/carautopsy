@@ -42,14 +42,14 @@
     "first100_families_without_configs": 49,
     "rosetta_identifiers": {
       "total_observations": 149,
-      "exported_observations": 129,
+      "exported_observations": 80,
       "eligible_for_linking": 137,
       "linked_observations": 135,
       "unmatched_observations": 14,
       "total_links": 1001,
-      "exported_links": 920,
-      "restricted_observations_count": 20,
-      "public_export_withheld_rows": 20,
+      "exported_links": 743,
+      "restricted_observations_count": 69,
+      "public_export_withheld_rows": 69,
       "max_candidates_per_observation": 32,
       "ambiguous_observations_count": 122,
       "by_system": {
@@ -85,7 +85,7 @@
           "linked_observations": 39,
           "unique_configurations_linked": 67,
           "total_links": 177,
-          "restricted_observations": 0
+          "restricted_observations": 49
         },
         "EU": {
           "observations": 80,
@@ -101,49 +101,49 @@
           "linked_observations": 95,
           "unique_configurations_linked": 120,
           "total_links": 818,
-          "restricted_observations": 8
+          "restricted_observations": 16
         },
         "Tesla": {
           "observations": 27,
           "linked_observations": 25,
           "unique_configurations_linked": 24,
           "total_links": 138,
-          "restricted_observations": 5
+          "restricted_observations": 27
         },
         "Volkswagen": {
           "observations": 17,
           "linked_observations": 14,
           "unique_configurations_linked": 32,
           "total_links": 44,
-          "restricted_observations": 7
+          "restricted_observations": 17
         },
         "UNSPECIFIED": {
           "observations": 4,
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 4
         },
         "Audi": {
           "observations": 1,
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 1
         },
         "BMW": {
           "observations": 1,
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 1
         },
         "Ford": {
           "observations": 1,
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 1
         },
         "Nissan": {
           "observations": 1,
@@ -157,14 +157,14 @@
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 1
         },
         "Renault": {
           "observations": 1,
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 1
         }
       },
       "coverage_by_make_and_country": [
@@ -184,7 +184,7 @@
           "linked_observations": 22,
           "unique_configurations_linked": 24,
           "total_links": 122,
-          "restricted_observations": 0
+          "restricted_observations": 22
         },
         {
           "make": "Volkswagen",
@@ -193,7 +193,7 @@
           "linked_observations": 9,
           "unique_configurations_linked": 21,
           "total_links": 32,
-          "restricted_observations": 0
+          "restricted_observations": 10
         },
         {
           "make": "Skoda",
@@ -211,7 +211,7 @@
           "linked_observations": 8,
           "unique_configurations_linked": 22,
           "total_links": 23,
-          "restricted_observations": 0
+          "restricted_observations": 8
         },
         {
           "make": "Volkswagen",
@@ -238,7 +238,7 @@
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 4
         },
         {
           "make": "Audi",
@@ -247,7 +247,7 @@
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 1
         },
         {
           "make": "BMW",
@@ -256,7 +256,7 @@
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 1
         },
         {
           "make": "Ford",
@@ -265,7 +265,7 @@
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 1
         },
         {
           "make": "Nissan",
@@ -283,7 +283,7 @@
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 1
         },
         {
           "make": "Renault",
@@ -292,7 +292,7 @@
           "linked_observations": 0,
           "unique_configurations_linked": 0,
           "total_links": 0,
-          "restricted_observations": 0
+          "restricted_observations": 1
         }
       ]
     },
@@ -354,8 +354,8 @@
       "conflicts": 70,
       "quarantine_notices": 26,
       "family_gaps": 49,
-      "identifier_observations": 129,
-      "configuration_identifier_links": 920,
+      "identifier_observations": 80,
+      "configuration_identifier_links": 743,
       "ingestion_runs": 1
     }
   },
@@ -52456,24 +52456,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AWR-12",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AWR",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AWR",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338054/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
@@ -52686,24 +52669,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AWU-15",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AWU",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AWU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340322/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.gen1-2021.50.rwd.suv.my2021.bev",
@@ -53053,24 +53019,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AWR-12",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AWR",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AWR",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338054/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.gen1-2021.80x.awd.suv.my2021.bev",
@@ -53396,24 +53345,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AXP-13",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AXP",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AXP",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338055/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
@@ -53510,24 +53442,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AXQ-14",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AXQ",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AXQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.gen1-2021.85x.awd.suv.my2023.bev",
@@ -53610,24 +53525,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AXQ-14",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AXQ",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AXQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.85x-suv.bev",
@@ -53717,24 +53615,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AXQ-14",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AXQ",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AXQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.85x-selection-suv.bev",
@@ -53824,40 +53705,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AXP-13",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AXP",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AXP",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338055/"
-        },
-        {
-          "observation_id": "DE-293-8004-AXQ-14",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AXQ",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AXQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.coup-85.bev",
@@ -54027,24 +53875,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AXP-13",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AXP",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AXP",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338055/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.gen1-2021.rs.awd.suv.my2022.bev",
@@ -54127,24 +53958,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AWU-15",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AWU",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AWU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340322/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.rs-suv.bev",
@@ -54256,24 +54070,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AWU-15",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AWU",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AWU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340322/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.85-rwd.bev",
@@ -54451,24 +54248,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AXQ-14",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AXQ",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AXQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.85x-sportline.bev",
@@ -54537,24 +54317,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AXQ-14",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AXQ",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AXQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.bev-140-kw-190-ps-1-elektromotor-60.strom",
@@ -54751,24 +54514,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AXQ-14",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AXQ",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AXQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.strom",
@@ -54837,24 +54583,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AWU-15",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AWU",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AWU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340322/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.enyaq-coupe.gen1-2021.rs.awd.suv.my2022.bev",
@@ -66220,22 +65949,6 @@
       "completeness_score": 50,
       "identifiers": [
         {
-          "observation_id": "DE-293-8004-AUZ-19",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AUZ",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AUZ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.autoscout24.de/auto/technische-daten/skoda/octavia/octavia-combi-iv-19648/"
-        },
-        {
           "observation_id": "EU-IMAP-18-0-e8_2007_46_0318_01",
           "country": "EU",
           "system": "EU_TYPE_APPROVAL_TVV",
@@ -66503,22 +66216,6 @@
       "completeness_score": 50,
       "identifiers": [
         {
-          "observation_id": "DE-293-8004-AUZ-19",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AUZ",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AUZ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.autoscout24.de/auto/technische-daten/skoda/octavia/octavia-combi-iv-19648/"
-        },
-        {
           "observation_id": "EU-IMAP-18-0-e8_2007_46_0318_01",
           "country": "EU",
           "system": "EU_TYPE_APPROVAL_TVV",
@@ -66785,22 +66482,6 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
       "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AUZ-19",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AUZ",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AUZ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.autoscout24.de/auto/technische-daten/skoda/octavia/octavia-combi-iv-19648/"
-        },
         {
           "observation_id": "EU-IMAP-18-0-e8_2007_46_0318_01",
           "country": "EU",
@@ -73755,24 +73436,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AVG-16",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AVG",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AVG",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.dieversicherer.de/typklassen/versicherer/Skoda_Octavia-hsn-8004-tsn-AVG"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.octavia-combi.gen4-facelift-2024.2-0-tdi-110-kw-dsg.fwd.estate.my2024.ice-diesel",
@@ -73841,24 +73505,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 45,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AVG-16",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AVG",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AVG",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.dieversicherer.de/typklassen/versicherer/Skoda_Octavia-hsn-8004-tsn-AVG"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.octavia-combi.1-5-l-tsi-mhev-110-kw-150-ps-7-gang-dsg.ice-petrol",
@@ -73915,24 +73562,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AVQ-18",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AVQ",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AVQ",
-            "zb1_2_2": null
-          },
-          "match_status": "FAMILY_CANDIDATE",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.bavariadirekt.de/fahrzeugdaten/kfz-suche/skoda/octavia/nx/octavia-combi-15-tsi-e-tec-1/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.octavia-combi.1-5-l-tsi-mhev-85-kw-116-ps-7-gang-dsg.ice-petrol",
@@ -74103,24 +73733,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-8004-AYN-17",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "8004/AYN",
-          "code_parts": {
-            "hsn": "8004",
-            "tsn": "AYN",
-            "zb1_2_2": null
-          },
-          "match_status": "FAMILY_CANDIDATE",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.bavariadirekt.de/fahrzeugdaten/kfz-suche/skoda/octavia/5e/octavia-combi-rs/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "skoda.octavia-combi.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.allrad-4x4.ice-petrol",
@@ -79979,24 +79592,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.pre-highland.long-range-awd.my2021.bev",
@@ -80107,24 +79703,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
@@ -80235,56 +79814,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-AAZ-0",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAZ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAZ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/329535/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABA-1",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABA",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABA",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/329535/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
@@ -80409,72 +79939,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-AAR-2",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAR",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAR",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/334783/"
-        },
-        {
-          "observation_id": "DE-293-1480-AAS-3",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/334783/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABW-4",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABW",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABW",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/334783/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.pre-highland.performance.awd.my2021.bev",
@@ -80585,72 +80050,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-AAR-2",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAR",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAR",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/334783/"
-        },
-        {
-          "observation_id": "DE-293-1480-AAS-3",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/334783/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABW-4",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABW",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABW",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/334783/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev",
@@ -80761,56 +80161,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-AAZ-0",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAZ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAZ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/329535/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABA-1",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABA",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABA",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/329535/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
@@ -80947,56 +80298,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-AAZ-0",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAZ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAZ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/329535/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABA-1",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABA",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABA",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/329535/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.highland.standard-rwd.bev",
@@ -81116,40 +80418,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R2-1480-AAZ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAZ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAZ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.standard-rwd.bev",
@@ -81232,24 +80501,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.highland.long-range-awd.bev",
@@ -81306,56 +80558,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R1-1480-AAR",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAR",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAR",
-            "zb1_2_2": null
-          },
-          "match_status": "FAMILY_CANDIDATE",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R6-1480-AAS",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.highland.long-range-rwd.bev",
@@ -81412,40 +80615,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R2-1480-AAZ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAZ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAZ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.highland.performance.bev",
@@ -81502,24 +80672,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
@@ -81572,24 +80725,7 @@
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R7-1480-AAQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/AAQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "AAQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-s.facelift-2016.100d.awd.my2017.bev",
@@ -82822,216 +81958,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R5-1480-ABB",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABB",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABB",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABC-10",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABC",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABC",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.autoscout24.de/auto/technische-daten/tesla/model-y/model-y-20014/"
-        },
-        {
-          "observation_id": "DE-291-R3-1480-ABD",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABD",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABD",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABD-5",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABD",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABD",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABE-6",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABE",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABE",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345383/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABF-11",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABF",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABF",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.autoscout24.de/auto/technische-daten/tesla/model-y/model-y-20014/"
-        },
-        {
-          "observation_id": "DE-291-R4-1480-ABI",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABI",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABI",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABI-7",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABI",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABI",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345383/"
-        },
-        {
-          "observation_id": "DE-291-R9-1480-ABQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABS-8",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R10-1480-ABU",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABU-9",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R8-1480-ABV",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABV",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
@@ -83142,216 +82069,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R5-1480-ABB",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABB",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABB",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABC-10",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABC",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABC",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.autoscout24.de/auto/technische-daten/tesla/model-y/model-y-20014/"
-        },
-        {
-          "observation_id": "DE-291-R3-1480-ABD",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABD",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABD",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABD-5",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABD",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABD",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABE-6",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABE",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABE",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345383/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABF-11",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABF",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABF",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.autoscout24.de/auto/technische-daten/tesla/model-y/model-y-20014/"
-        },
-        {
-          "observation_id": "DE-291-R4-1480-ABI",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABI",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABI",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABI-7",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABI",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABI",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345383/"
-        },
-        {
-          "observation_id": "DE-291-R9-1480-ABQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABS-8",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R10-1480-ABU",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABU-9",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R8-1480-ABV",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABV",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
@@ -83484,104 +82202,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R5-1480-ABB",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABB",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABB",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R9-1480-ABQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABS-8",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R10-1480-ABU",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABU-9",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R8-1480-ABV",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABV",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
@@ -83692,104 +82313,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R5-1480-ABB",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABB",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABB",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R9-1480-ABQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABS-8",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R10-1480-ABU",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABU-9",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R8-1480-ABV",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABV",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
@@ -83914,152 +82438,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R5-1480-ABB",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABB",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABB",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R3-1480-ABD",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABD",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABD",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R4-1480-ABI",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABI",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABI",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABI-7",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABI",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABI",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345383/"
-        },
-        {
-          "observation_id": "DE-291-R9-1480-ABQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABS-8",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R10-1480-ABU",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABU-9",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R8-1480-ABV",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABV",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
@@ -84170,152 +82549,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R5-1480-ABB",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABB",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABB",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R3-1480-ABD",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABD",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABD",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R4-1480-ABI",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABI",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABI",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABI-7",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABI",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABI",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345383/"
-        },
-        {
-          "observation_id": "DE-291-R9-1480-ABQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABS-8",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R10-1480-ABU",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABU-9",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R8-1480-ABV",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABV",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-y.juniper.standard-rwd.bev",
@@ -84487,104 +82721,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R5-1480-ABB",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABB",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABB",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R9-1480-ABQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABS-8",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R10-1480-ABU",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABU-9",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R8-1480-ABV",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABV",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
@@ -84773,104 +82910,7 @@
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R5-1480-ABB",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABB",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABB",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R9-1480-ABQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABS-8",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R10-1480-ABU",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABU-9",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R8-1480-ABV",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABV",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
@@ -84981,104 +83021,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R5-1480-ABB",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABB",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABB",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R9-1480-ABQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABS-8",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R10-1480-ABU",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABU-9",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R8-1480-ABV",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABV",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
@@ -85156,216 +83099,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R5-1480-ABB",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABB",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABB",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABC-10",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABC",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABC",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.autoscout24.de/auto/technische-daten/tesla/model-y/model-y-20014/"
-        },
-        {
-          "observation_id": "DE-291-R3-1480-ABD",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABD",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABD",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABD-5",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABD",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABD",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABE-6",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABE",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABE",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345383/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABF-11",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABF",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABF",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.autoscout24.de/auto/technische-daten/tesla/model-y/model-y-20014/"
-        },
-        {
-          "observation_id": "DE-291-R4-1480-ABI",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABI",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABI",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABI-7",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABI",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABI",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345383/"
-        },
-        {
-          "observation_id": "DE-291-R9-1480-ABQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABS-8",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R10-1480-ABU",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABU-9",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R8-1480-ABV",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABV",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "tesla.model-y.pre-juniper.standard-rwd.my2024.bev",
@@ -85443,104 +83177,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
-      "identifiers": [
-        {
-          "observation_id": "DE-291-R5-1480-ABB",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABB",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABB",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-291-R9-1480-ABQ",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABQ",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABQ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABS-8",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABS",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABS",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R10-1480-ABU",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        },
-        {
-          "observation_id": "DE-293-1480-ABU-9",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABU",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABU",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/"
-        },
-        {
-          "observation_id": "DE-291-R8-1480-ABV",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "1480/ABV",
-          "code_parts": {
-            "hsn": "1480",
-            "tsn": "ABV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #291",
-          "source_url": "https://www.kba.de/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "toyota.corolla.standard.hev",
@@ -87188,24 +84825,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-ANZ-28",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/ANZ",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "ANZ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.dieversicherer.de/typklassen/versicherer/VW_Golf%20VI-hsn-0603-tsn-ANZ"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.golf.golf-8-facelift-8-5.life-tsi-85-kw-schaltgetriebe.ice-petrol",
@@ -87262,40 +84882,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CTN-24",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CTN",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CTN",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.dieversicherer.de/typklassen/versicherer/VW_Golf-hsn-0603-tsn-CTN"
-        },
-        {
-          "observation_id": "DE-293-0603-CTT-25",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CTT",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CTT",
-            "zb1_2_2": null
-          },
-          "match_status": "FAMILY_CANDIDATE",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.bavariadirekt.de/fahrzeugdaten/kfz-suche/vw/golf/cd/golf-15-tsi-1/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.golf.golf-8-facelift-8-5.life-ehybrid-dsg-110-kw.phev",
@@ -87527,24 +85114,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-ANZ-28",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/ANZ",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "ANZ",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.dieversicherer.de/typklassen/versicherer/VW_Golf%20VI-hsn-0603-tsn-ANZ"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.golf.tdi-dsg-110-kw.fwd.ice-diesel",
@@ -87662,24 +85232,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CTN-24",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CTN",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CTN",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.dieversicherer.de/typklassen/versicherer/VW_Golf-hsn-0603-tsn-CTN"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.golf.tsi-110-kw.fwd.ice-petrol",
@@ -88667,40 +86220,7 @@
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CKV-20",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CKV",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CKV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        },
-        {
-          "observation_id": "DE-293-0603-CWE-21",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CWE",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CWE",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.elektrizitaet",
@@ -88773,40 +86293,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CKV-20",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CKV",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CKV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        },
-        {
-          "observation_id": "DE-293-0603-CWE-21",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CWE",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CWE",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.id-3.neo-140-kw-58-kwh.rwd.elektrizitaet",
@@ -88879,40 +86366,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CKV-20",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CKV",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CKV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        },
-        {
-          "observation_id": "DE-293-0603-CWE-21",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CWE",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CWE",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.id-3.neo-170-kw-79-kwh.rwd.elektrizitaet",
@@ -88985,40 +86439,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CKV-20",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CKV",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CKV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        },
-        {
-          "observation_id": "DE-293-0603-CWE-21",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CWE",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CWE",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
@@ -89103,40 +86524,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CKV-20",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CKV",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CKV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        },
-        {
-          "observation_id": "DE-293-0603-CWE-21",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CWE",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CWE",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
@@ -89205,40 +86593,7 @@
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 45,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CKV-20",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CKV",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CKV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        },
-        {
-          "observation_id": "DE-293-0603-CWE-21",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CWE",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CWE",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
@@ -89302,40 +86657,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CKV-20",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CKV",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CKV",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        },
-        {
-          "observation_id": "DE-293-0603-CWE-21",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CWE",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CWE",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
@@ -89399,40 +86721,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CSX-22",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSX",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSX",
-            "zb1_2_2": null
-          },
-          "match_status": "FAMILY_CANDIDATE",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id4/1generation/332632/"
-        },
-        {
-          "observation_id": "DE-293-0603-CSZ-23",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSZ",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSZ",
-            "zb1_2_2": null
-          },
-          "match_status": "FAMILY_CANDIDATE",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id4/1generation/329961/"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.id-4-id-tiguan.id-4-01-24-03-26-id-tiguan-2026-at-lineup.id-tiguan-life-bev.unknown",
@@ -92991,24 +90280,7 @@
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CSH-27",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSH",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSH",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.tiguan.life-tdi-4motion-dsg-142-kw.ice-diesel",
@@ -93065,24 +90337,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CSH-27",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSH",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSH",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.tiguan.life-tdi-dsg-110-kw.ice-diesel",
@@ -93139,24 +90394,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CSH-27",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSH",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSH",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.tiguan.tdi-4motion-dsg-142-kw.awd.ice-diesel",
@@ -93215,24 +90453,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CSH-27",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSH",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSH",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.tiguan.tdi-dsg.fwd.ice-diesel",
@@ -93291,24 +90512,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CSH-27",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSH",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSH",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.tiguan.ehybrid-dsg-200-kw.ice-petrol",
@@ -93426,24 +90630,7 @@
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CSK-26",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSK",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSK",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.tiguan.etsi-dsg.ice-petrol",
@@ -93740,24 +90927,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 20,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CSH-27",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSH",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSH",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.tiguan.life-etsi-dsg-96-kw-130-ps.hev",
@@ -93937,40 +91107,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CSH-27",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSH",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSH",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html"
-        },
-        {
-          "observation_id": "DE-293-0603-CSK-26",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSK",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSK",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.tiguan.life-ehybrid-dsg-150-kw-phev.unknown",
@@ -94090,40 +91227,7 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
-      "identifiers": [
-        {
-          "observation_id": "DE-293-0603-CSH-27",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSH",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSH",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html"
-        },
-        {
-          "observation_id": "DE-293-0603-CSK-26",
-          "country": "DE",
-          "system": "DE_HSN_TSN",
-          "raw_code": "0603/CSK",
-          "code_parts": {
-            "hsn": "0603",
-            "tsn": "CSK",
-            "zb1_2_2": null
-          },
-          "match_status": "AMBIGUOUS",
-          "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-          "public_export_allowed": true,
-          "source_id": "NEXUS #293",
-          "source_url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html"
-        }
-      ]
+      "identifiers": []
     },
     {
       "config_id": "volkswagen.tiguan.ehybrid-dsg-150-kw.ice-petrol",
@@ -96033,1790 +93137,6 @@
     }
   ],
   "identifier_observations": [
-    {
-      "observation_id": "DE-293-1480-AAZ-0",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/AAZ",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "AAZ",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model 3",
-      "generation": null,
-      "variant": "RWD (09/23-10/25)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/329535/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[0]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-3.highland.long-range-rwd.my2024.bev",
-        "tesla.model-3.highland.standard-rwd.my2023.bev",
-        "tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "ADAC lists 1480/AAZ + 1480/ABA for one Baureihe",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-1480-ABA-1",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABA",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABA",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model 3",
-      "generation": null,
-      "variant": "RWD (09/23-10/25)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/329535/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[1]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-3.highland.long-range-rwd.my2024.bev",
-        "tesla.model-3.highland.standard-rwd.my2023.bev",
-        "tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-1480-AAR-2",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/AAR",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "AAR",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model 3",
-      "generation": null,
-      "variant": "Performance AWD (05/24-10/25)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/334783/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[2]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-3.highland.performance.awd.my2024.bev",
-        "tesla.model-3.pre-highland.performance.awd.my2021.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-1480-AAS-3",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/AAS",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "AAS",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model 3",
-      "generation": null,
-      "variant": "Performance AWD (05/24-10/25)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/334783/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[3]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-3.highland.performance.awd.my2024.bev",
-        "tesla.model-3.pre-highland.performance.awd.my2021.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-1480-ABW-4",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABW",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABW",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model 3",
-      "generation": null,
-      "variant": "Performance AWD (05/24-10/25)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/334783/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[4]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-3.highland.performance.awd.my2024.bev",
-        "tesla.model-3.pre-highland.performance.awd.my2021.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-1480-ABD-5",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABD",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABD",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y",
-      "generation": null,
-      "variant": "Maximum Range AWD (03/25-10/25) / Premium AWD (ab 10/25)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[5]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-1480-ABE-6",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABE",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABE",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y",
-      "generation": null,
-      "variant": "Maximum Range AWD / Premium AWD",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345383/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[6]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-1480-ABI-7",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABI",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABI",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y",
-      "generation": null,
-      "variant": "Premium AWD (ab 10/25)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345383/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[7]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.juniper.performance.awd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
-        "tesla.model-y.pre-juniper.performance.awd.my2021.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-1480-ABS-8",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABS",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABS",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y",
-      "generation": null,
-      "variant": "(05/25-10/25) and (ab 10/25)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[8]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.juniper.long-range-rwd.bev",
-        "tesla.model-y.juniper.long-range-rwd.my2025.bev",
-        "tesla.model-y.juniper.performance.awd.my2025.bev",
-        "tesla.model-y.juniper.standard-rwd.bev",
-        "tesla.model-y.juniper.standard-rwd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
-        "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2024.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-1480-ABU-9",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABU",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABU",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y",
-      "generation": null,
-      "variant": "(05/25-10/25)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339443/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[9]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.juniper.long-range-rwd.bev",
-        "tesla.model-y.juniper.long-range-rwd.my2025.bev",
-        "tesla.model-y.juniper.performance.awd.my2025.bev",
-        "tesla.model-y.juniper.standard-rwd.bev",
-        "tesla.model-y.juniper.standard-rwd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
-        "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2024.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-1480-ABC-10",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABC",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABC",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y",
-      "generation": null,
-      "variant": "Long Range Dual Motor AWD 378 kW",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.autoscout24.de/auto/technische-daten/tesla/model-y/model-y-20014/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[10]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "secondary register; kW must be reconciled against SV 4.2",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-1480-ABF-11",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABF",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABF",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y",
-      "generation": null,
-      "variant": "Long Range Dual Motor AWD",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.autoscout24.de/auto/technische-daten/tesla/model-y/model-y-20014/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[11]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-8004-AWR-12",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "8004/AWR",
-      "code_parts": {
-        "hsn": "8004",
-        "tsn": "AWR",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "generation": null,
-      "variant": "60, 150 kW (01/25-01/26)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338054/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[12]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-        "skoda.enyaq.gen1-2021.80.rwd.suv.my2021.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-8004-AXP-13",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "8004/AXP",
-      "code_parts": {
-        "hsn": "8004",
-        "tsn": "AXP",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "generation": null,
-      "variant": "85 (01/25-04/26) / 85 Selection (ab 04/26)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338055/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[13]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "skoda.enyaq.85-selection-suv.bev",
-        "skoda.enyaq.85x-selection-suv.bev",
-        "skoda.enyaq.coup-85-selection.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "spans model years; not MY-exact",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-8004-AXQ-14",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "8004/AXQ",
-      "code_parts": {
-        "hsn": "8004",
-        "tsn": "AXQ",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "generation": null,
-      "variant": "85x (01/25-04/26)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[14]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "skoda.enyaq.85x-awd.bev",
-        "skoda.enyaq.85x-selection-suv.bev",
-        "skoda.enyaq.85x-sportline.bev",
-        "skoda.enyaq.85x-suv.bev",
-        "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.strom",
-        "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
-        "skoda.enyaq.gen1-2021.85x.awd.suv.my2023.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-8004-AWU-15",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "8004/AWU",
-      "code_parts": {
-        "hsn": "8004",
-        "tsn": "AWU",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "generation": null,
-      "variant": "RS (06/25-04/26) / RS (ab 04/26)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340322/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[15]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.strom",
-        "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
-        "skoda.enyaq.gen1-2021.rs.awd.suv.my2022.bev",
-        "skoda.enyaq.rs-suv.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-8004-AVG-16",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "8004/AVG",
-      "code_parts": {
-        "hsn": "8004",
-        "tsn": "AVG",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Skoda",
-      "model": "Octavia Combi",
-      "generation": null,
-      "variant": "2.0 TDI 110 kW, NX, ab 2019",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.dieversicherer.de/typklassen/versicherer/Skoda_Octavia-hsn-8004-tsn-AVG",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[16]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "skoda.octavia-combi.gen3-facelift-2017.2-0-tdi-110-kw-dsg.fwd.estate.my2017.ice-diesel",
-        "skoda.octavia-combi.gen4-facelift-2024.2-0-tdi-110-kw-dsg.fwd.estate.my2024.ice-diesel"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-8004-AYN-17",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "8004/AYN",
-      "code_parts": {
-        "hsn": "8004",
-        "tsn": "AYN",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Skoda",
-      "model": "Octavia Combi",
-      "generation": null,
-      "variant": "RS DSG 195 kW",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.bavariadirekt.de/fahrzeugdaten/kfz-suche/skoda/octavia/5e/octavia-combi-rs/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[17]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "skoda.octavia-combi.2-0-l-tsi-195-kw-265-ps-7-gang-dsg-rs.ice-petrol"
-      ],
-      "identity_match_status": "FAMILY_CANDIDATE",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-8004-AVQ-18",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "8004/AVQ",
-      "code_parts": {
-        "hsn": "8004",
-        "tsn": "AVQ",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Skoda",
-      "model": "Octavia Combi",
-      "generation": null,
-      "variant": "1.5 TSI e-TEC 110 kW DSG",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.bavariadirekt.de/fahrzeugdaten/kfz-suche/skoda/octavia/nx/octavia-combi-15-tsi-e-tec-1/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[18]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "skoda.octavia-combi.1-5-l-tsi-mhev-110-kw-150-ps-7-gang-dsg.ice-petrol"
-      ],
-      "identity_match_status": "FAMILY_CANDIDATE",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-8004-AUZ-19",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "8004/AUZ",
-      "code_parts": {
-        "hsn": "8004",
-        "tsn": "AUZ",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Skoda",
-      "model": "Octavia",
-      "generation": null,
-      "variant": "IV 1.0 TSI 81 kW",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.autoscout24.de/auto/technische-daten/skoda/octavia/octavia-combi-iv-19648/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[19]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "skoda.octavia.gen4-2020.1-0-tsi-85-kw.fwd.liftback.my2020.ice-petrol",
-        "skoda.octavia.octavia-iv-facelift.combi-1-5-tsi-act-115-ps-6-gang-essence.ice-petrol",
-        "skoda.octavia.octavia-iv-facelift.combi-1-5-tsi-mhev-act-115-ps-7-gang-dsg-essence.ice-petrol"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-0603-CKV-20",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0603/CKV",
-      "code_parts": {
-        "hsn": "0603",
-        "tsn": "CKV",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "generation": null,
-      "variant": "Pro (10/23-05/24)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[20]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
-        "volkswagen.id-3.id-3-neo-trend.rwd.bev",
-        "volkswagen.id-3.neo-125-kw-50-kwh.rwd.elektrizitaet",
-        "volkswagen.id-3.neo-140-kw-58-kwh.rwd.elektrizitaet",
-        "volkswagen.id-3.neo-170-kw-79-kwh.rwd.elektrizitaet",
-        "volkswagen.id-3.neo-50-kwh-life.bev",
-        "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "ADAC lists 0603/CKV + 0603/CWE",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-0603-CWE-21",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0603/CWE",
-      "code_parts": {
-        "hsn": "0603",
-        "tsn": "CWE",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "generation": null,
-      "variant": "Pro (10/23-05/24)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/326861/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[21]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
-        "volkswagen.id-3.id-3-neo-trend.rwd.bev",
-        "volkswagen.id-3.neo-125-kw-50-kwh.rwd.elektrizitaet",
-        "volkswagen.id-3.neo-140-kw-58-kwh.rwd.elektrizitaet",
-        "volkswagen.id-3.neo-170-kw-79-kwh.rwd.elektrizitaet",
-        "volkswagen.id-3.neo-50-kwh-life.bev",
-        "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-0603-CSX-22",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0603/CSX",
-      "code_parts": {
-        "hsn": "0603",
-        "tsn": "CSX",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Volkswagen",
-      "model": "ID.4",
-      "generation": null,
-      "variant": "Pro (01/24-03/26)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id4/1generation/332632/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[22]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev"
-      ],
-      "identity_match_status": "FAMILY_CANDIDATE",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-0603-CSZ-23",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0603/CSZ",
-      "code_parts": {
-        "hsn": "0603",
-        "tsn": "CSZ",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Volkswagen",
-      "model": "ID.4",
-      "generation": null,
-      "variant": "GTX 4MOTION (10/23-07/25)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id4/1generation/329961/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[23]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev"
-      ],
-      "identity_match_status": "FAMILY_CANDIDATE",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-0603-CTN-24",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0603/CTN",
-      "code_parts": {
-        "hsn": "0603",
-        "tsn": "CTN",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Volkswagen",
-      "model": "Golf VIII Variant",
-      "generation": null,
-      "variant": "1.5 TSI 85 kW, ab 2024",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.dieversicherer.de/typklassen/versicherer/VW_Golf-hsn-0603-tsn-CTN",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[24]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "volkswagen.golf.golf-8-facelift-8-5.life-tsi-85-kw-schaltgetriebe.ice-petrol",
-        "volkswagen.golf.tsi.fwd.ice-petrol"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-0603-CTT-25",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0603/CTT",
-      "code_parts": {
-        "hsn": "0603",
-        "tsn": "CTT",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Volkswagen",
-      "model": "Golf",
-      "generation": null,
-      "variant": "1.5 TSI Life 85 kW",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.bavariadirekt.de/fahrzeugdaten/kfz-suche/vw/golf/cd/golf-15-tsi-1/",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[25]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "volkswagen.golf.golf-8-facelift-8-5.life-tsi-85-kw-schaltgetriebe.ice-petrol"
-      ],
-      "identity_match_status": "FAMILY_CANDIDATE",
-      "evidence_note": null,
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-0603-CSK-26",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0603/CSK",
-      "code_parts": {
-        "hsn": "0603",
-        "tsn": "CSK",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Volkswagen",
-      "model": "Tiguan III",
-      "generation": null,
-      "variant": "150 PS eTSI",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[26]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "volkswagen.tiguan.etsi-4motion-dsg-150-kw.awd.ice-petrol",
-        "volkswagen.tiguan.tiguan-iii-ct-ab-2024.4me-etsi-dsg-96-kw-130-ps.unknown",
-        "volkswagen.tiguan.tiguan-iii-ct-ab-2024.life-etsi-dsg-118-kw-160-ps.unknown"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "forum-grade; verify against SV 4.2 before any promotion",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-0603-CSH-27",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0603/CSH",
-      "code_parts": {
-        "hsn": "0603",
-        "tsn": "CSH",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Volkswagen",
-      "model": "Tiguan III",
-      "generation": null,
-      "variant": "193 PS Diesel",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.motor-talk.de/forum/hersteller-typschluessel-tiguan-3-t7768818.html",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[27]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "volkswagen.tiguan.2026.2-0-tdi-150.suv.my2026.ice-diesel",
-        "volkswagen.tiguan.life-tdi-4motion-dsg-142-kw.ice-diesel",
-        "volkswagen.tiguan.life-tdi-dsg-110-kw-150-ps.ice-diesel",
-        "volkswagen.tiguan.life-tdi-dsg-110-kw.ice-diesel",
-        "volkswagen.tiguan.tdi-4motion-dsg-142-kw.awd.ice-diesel",
-        "volkswagen.tiguan.tdi-dsg.fwd.ice-diesel",
-        "volkswagen.tiguan.tiguan-iii-ct-ab-2024.4me-etsi-dsg-96-kw-130-ps.unknown",
-        "volkswagen.tiguan.tiguan-iii-ct-ab-2024.life-etsi-dsg-118-kw-160-ps.unknown"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "forum-grade",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-293-0603-ANZ-28",
-      "source_issue": 293,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0603/ANZ",
-      "code_parts": {
-        "hsn": "0603",
-        "tsn": "ANZ",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Volkswagen",
-      "model": "Golf VI",
-      "generation": null,
-      "variant": "2.0 TDI 81 kW, ab 2008",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #293",
-        "url": "https://www.dieversicherer.de/typklassen/versicherer/VW_Golf%20VI-hsn-0603-tsn-ANZ",
-        "document_date": "2026-12-07",
-        "pointer": "candidates[28]"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "volkswagen.golf.golf-8-facelift-8-5.life-tdi-85-kw-schaltgetriebe.ice-diesel",
-        "volkswagen.golf.tdi.fwd.ice-diesel"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "build start predates 2016 scope; keep only if ledger window extends",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R1-1480-AAR",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/AAR",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "AAR",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model 3 Allrad",
-      "generation": null,
-      "variant": "Model 3 Allrad (153 kW)",
-      "model_year": 2019,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.1 (KBA 2026 register)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-      "candidate_config_ids": [
-        "tesla.model-3.highland.long-range-awd.bev"
-      ],
-      "identity_match_status": "FAMILY_CANDIDATE",
-      "evidence_note": "class=FAMILY_ONLY; source=KBA 2026 register",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R2-1480-AAZ",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/AAZ",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "AAZ",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model 3",
-      "generation": null,
-      "variant": "Model 3 (88 kW)",
-      "model_year": 2020,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.2 (KBA 2026 register)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-      "candidate_config_ids": [
-        "tesla.model-3.highland.long-range-rwd.bev",
-        "tesla.model-3.highland.standard-rwd.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "class=FAMILY_ONLY; source=KBA 2026 register",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R3-1480-ABD",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABD",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABD",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y Allrad",
-      "generation": null,
-      "variant": "Model Y Allrad (153 kW)",
-      "model_year": 2021,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.3 (KBA 2026 register)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.juniper.performance.awd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
-        "tesla.model-y.pre-juniper.performance.awd.my2021.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "class=FAMILY_ONLY; source=KBA 2026 register",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R4-1480-ABI",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABI",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABI",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y Allrad",
-      "generation": null,
-      "variant": "Model Y Allrad (190 kW)",
-      "model_year": 2023,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.4 (KBA 2026 register)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.juniper.performance.awd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
-        "tesla.model-y.pre-juniper.performance.awd.my2021.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "class=FAMILY_ONLY; source=KBA 2026 register",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R5-1480-ABB",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABB",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABB",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y",
-      "generation": null,
-      "variant": "Model Y (88 kW)",
-      "model_year": 2021,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.5 (KBA 2026 register)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.juniper.long-range-rwd.bev",
-        "tesla.model-y.juniper.long-range-rwd.my2025.bev",
-        "tesla.model-y.juniper.performance.awd.my2025.bev",
-        "tesla.model-y.juniper.standard-rwd.bev",
-        "tesla.model-y.juniper.standard-rwd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
-        "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2024.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "class=FAMILY_ONLY; source=KBA 2026 register",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R6-1480-AAS",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/AAS",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "AAS",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model 3 Allrad",
-      "generation": null,
-      "variant": "Model 3 Allrad (155 kW)",
-      "model_year": 2019,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.6 (KBA 2026 register)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-      "candidate_config_ids": [
-        "tesla.model-3.highland.long-range-awd.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "class=AMBIGUOUS (vs AAR); source=KBA 2026 register",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R7-1480-AAQ",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/AAQ",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "AAQ",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model 3",
-      "generation": null,
-      "variant": "Model 3 (100 kW)",
-      "model_year": 2019,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.7 (KBA 2026 register)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-      "candidate_config_ids": [
-        "tesla.model-3.highland.long-range-awd.bev",
-        "tesla.model-3.highland.long-range-awd.my2023.bev",
-        "tesla.model-3.highland.long-range-rwd.bev",
-        "tesla.model-3.highland.long-range-rwd.my2024.bev",
-        "tesla.model-3.highland.performance.awd.my2024.bev",
-        "tesla.model-3.highland.performance.bev",
-        "tesla.model-3.highland.standard-rwd.bev",
-        "tesla.model-3.highland.standard-rwd.my2023.bev",
-        "tesla.model-3.highland.standard-rwd.my2026.bev",
-        "tesla.model-3.pre-highland.long-range-awd.my2021.bev",
-        "tesla.model-3.pre-highland.performance.awd.my2021.bev",
-        "tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev",
-        "tesla.model-3.standard-rwd.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "class=FAMILY_ONLY; source=KBA 2026 register",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R8-1480-ABV",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABV",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABV",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y",
-      "generation": null,
-      "variant": "Model Y (179 kW)",
-      "model_year": 2024,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.8 (KBA 2026 register)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.juniper.long-range-rwd.bev",
-        "tesla.model-y.juniper.long-range-rwd.my2025.bev",
-        "tesla.model-y.juniper.performance.awd.my2025.bev",
-        "tesla.model-y.juniper.standard-rwd.bev",
-        "tesla.model-y.juniper.standard-rwd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
-        "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2024.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "class=FAMILY_ONLY; source=KBA 2026 register",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R9-1480-ABQ",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABQ",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABQ",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y",
-      "generation": null,
-      "variant": "Model Y (127 kW)",
-      "model_year": 2024,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.9 (insurer typklassen)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.juniper.long-range-rwd.bev",
-        "tesla.model-y.juniper.long-range-rwd.my2025.bev",
-        "tesla.model-y.juniper.performance.awd.my2025.bev",
-        "tesla.model-y.juniper.standard-rwd.bev",
-        "tesla.model-y.juniper.standard-rwd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
-        "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2024.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "class=FAMILY_ONLY; source=insurer typklassen",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R10-1480-ABU",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "1480/ABU",
-      "code_parts": {
-        "hsn": "1480",
-        "tsn": "ABU",
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Tesla",
-      "model": "Model Y (variant)",
-      "generation": null,
-      "variant": "Model Y (variant) (not asserted)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.10 (hsn-tsn.com listing)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [
-        "tesla.model-y.juniper.long-range-awd.my2025.bev",
-        "tesla.model-y.juniper.long-range-rwd.bev",
-        "tesla.model-y.juniper.long-range-rwd.my2025.bev",
-        "tesla.model-y.juniper.performance.awd.my2025.bev",
-        "tesla.model-y.juniper.standard-rwd.bev",
-        "tesla.model-y.juniper.standard-rwd.my2025.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
-        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
-        "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
-        "tesla.model-y.pre-juniper.standard-rwd.my2024.bev"
-      ],
-      "identity_match_status": "AMBIGUOUS",
-      "evidence_note": "class=FAMILY_ONLY; source=hsn-tsn.com listing",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R11-0603-ANCHOR",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0603",
-      "code_parts": {
-        "hsn": "0603",
-        "tsn": null,
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Volkswagen",
-      "model": "(HSN anchor only)",
-      "generation": null,
-      "variant": "Volkswagen (HSN anchor only)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.11 (ADAC HSN list)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [],
-      "identity_match_status": "UNMATCHED",
-      "evidence_note": "class=FAMILY_ONLY; source=ADAC HSN list",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R12-0928-ANCHOR",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0928",
-      "code_parts": {
-        "hsn": "0928",
-        "tsn": null,
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Ford",
-      "model": "(control, not priority)",
-      "generation": null,
-      "variant": "Ford (control, not priority)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.12 (ADAC HSN list)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [],
-      "identity_match_status": "UNMATCHED",
-      "evidence_note": "class=FAMILY_ONLY; source=ADAC HSN list",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R13-0035-ANCHOR",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0035",
-      "code_parts": {
-        "hsn": "0035",
-        "tsn": null,
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Opel",
-      "model": "(control)",
-      "generation": null,
-      "variant": "Opel (control)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.13 (ADAC HSN list)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [],
-      "identity_match_status": "UNMATCHED",
-      "evidence_note": "class=FAMILY_ONLY; source=ADAC HSN list",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R14-0005-ANCHOR",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0005",
-      "code_parts": {
-        "hsn": "0005",
-        "tsn": null,
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "BMW",
-      "model": "(control)",
-      "generation": null,
-      "variant": "BMW (control)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.14 (ADAC HSN list)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [],
-      "identity_match_status": "UNMATCHED",
-      "evidence_note": "class=FAMILY_ONLY; source=ADAC HSN list",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R15-0588-ANCHOR",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0588",
-      "code_parts": {
-        "hsn": "0588",
-        "tsn": null,
-        "zb1_2_2": null
-      },
-      "status": "OBSERVED",
-      "make": "Audi",
-      "model": "(control)",
-      "generation": null,
-      "variant": "Audi (control)",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.15 (ADAC HSN list)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [],
-      "identity_match_status": "UNMATCHED",
-      "evidence_note": "class=FAMILY_ONLY; source=ADAC HSN list",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R16-0000-000",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0000/000",
-      "code_parts": {
-        "hsn": "0000",
-        "tsn": "000",
-        "zb1_2_2": null
-      },
-      "status": "EXCEPTION_MARKER",
-      "make": null,
-      "model": "Import / reimport marker",
-      "generation": null,
-      "variant": "Import / reimport marker",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.16 (forum evidence)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [],
-      "identity_match_status": "UNMATCHED",
-      "evidence_note": "class=ZERO_FILLED; source=forum evidence",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R17-0000-000",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0000/000",
-      "code_parts": {
-        "hsn": "0000",
-        "tsn": "000",
-        "zb1_2_2": null
-      },
-      "status": "EXCEPTION_MARKER",
-      "make": null,
-      "model": "US-import Tiguan",
-      "generation": null,
-      "variant": "US-import Tiguan",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.17 (forum evidence)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [],
-      "identity_match_status": "UNMATCHED",
-      "evidence_note": "class=ZERO_FILLED; source=forum evidence",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R18-0000-000",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0000/000",
-      "code_parts": {
-        "hsn": "0000",
-        "tsn": "000",
-        "zb1_2_2": null
-      },
-      "status": "EXCEPTION_MARKER",
-      "make": "Renault",
-      "model": "Master I import",
-      "generation": null,
-      "variant": "Renault Master I import",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.18 (forum evidence)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [],
-      "identity_match_status": "UNMATCHED",
-      "evidence_note": "class=ZERO_FILLED; source=forum evidence",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R19-0000-000",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0000/000",
-      "code_parts": {
-        "hsn": "0000",
-        "tsn": "000",
-        "zb1_2_2": null
-      },
-      "status": "EXCEPTION_MARKER",
-      "make": null,
-      "model": "VR6 conversion / Umbau",
-      "generation": null,
-      "variant": "VR6 conversion / Umbau",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.19 (forum evidence)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [],
-      "identity_match_status": "UNMATCHED",
-      "evidence_note": "class=ZERO_FILLED; source=forum evidence",
-      "public_export_allowed": true
-    },
-    {
-      "observation_id": "DE-291-R20-0000-000",
-      "source_issue": 291,
-      "country": "DE",
-      "system": "DE_HSN_TSN",
-      "raw_code": "0000/000",
-      "code_parts": {
-        "hsn": "0000",
-        "tsn": "000",
-        "zb1_2_2": null
-      },
-      "status": "EXCEPTION_MARKER",
-      "make": null,
-      "model": "Oldtimer model group without individual key",
-      "generation": null,
-      "variant": "Oldtimer model group without individual key",
-      "model_year": null,
-      "drivetrain": null,
-      "powertrain": null,
-      "source_ref": {
-        "source_id": "NEXUS #291",
-        "url": "https://www.kba.de/",
-        "document_date": "2026-04-13",
-        "pointer": "section9.row.20 (forum evidence)"
-      },
-      "source_scope": "PUBLIC_ONLY",
-      "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
-      "candidate_config_ids": [],
-      "identity_match_status": "UNMATCHED",
-      "evidence_note": "class=ZERO_FILLED; source=forum evidence",
-      "public_export_allowed": true
-    },
     {
       "observation_id": "EU-IMAP-0-0-e9_2007_46_6537_00",
       "source_issue": null,

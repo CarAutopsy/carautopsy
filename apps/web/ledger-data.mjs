@@ -146,9 +146,6 @@ export function consolidatedRow(cfg) {
     "CC BY 4.0 (EEA type-approval microdata)",
     "CC0 1.0",
     "DL_DE_BY_2_0",
-    "DL_DE_BY_2_0_OR_PUBLIC_REGISTER",
-    "ASTRA_OPEN_DATA_SWISS",
-    "PUBLIC_SECONDARY_DIRECTORY",
   ]);
   const ownerInternal = Boolean(cfg._ownerInternal);
   const visibleIdentifiers = (cfg.identifiers ?? []).filter(ident => {

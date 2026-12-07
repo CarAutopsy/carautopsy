@@ -118,7 +118,7 @@ def recheck_observation(obs: dict[str, Any], pinned: dict[str, Any]) -> dict[str
                 "status": st,
                 "make": fpn.norm_make(match.get("make")),
                 "model": fpn.clean_str(match.get("model")),
-                "rights_status": fpn.clean_str(match.get("licensing")) or "EUROTAX_RESTRICTED",
+                "rights_status": fpn.clean_str(match.get("licensing")),
                 "url": fpn.clean_str(match.get("evidence_url")),
             }
             for k in ("raw_code", "status", "make", "model", "rights_status"):
@@ -147,7 +147,7 @@ def recheck_observation(obs: dict[str, Any], pinned: dict[str, Any]) -> dict[str
                 "status": st,
                 "make": fpn.norm_make(row.get("make")),
                 "model": fpn.clean_str(row.get("family")),
-                "rights_status": "PUBLIC_SECONDARY_DIRECTORY",
+                "rights_status": fpn.clean_str(row.get("license") or row.get("rights_status")),
                 "url": fpn.clean_str(row.get("source_url")),
             }
             if observed_from_source["raw_code"] != obs.get("raw_code"):
@@ -174,7 +174,7 @@ def recheck_observation(obs: dict[str, Any], pinned: dict[str, Any]) -> dict[str
             raw_code = f"{hsn}/{tsn_clean}" if tsn_clean else hsn
             is_zero = hsn == "0000" or tsn_clean == "000" or "ZERO_FILLED" in cls_str.upper()
             st = "EXCEPTION_MARKER" if is_zero else "OBSERVED"
-            rights = "DL_DE_BY_2_0_OR_PUBLIC_REGISTER" if "KBA" in src else "PUBLIC_SECONDARY_DIRECTORY"
+            rights = None
             observed_from_source = {
                 "raw_code": raw_code,
                 "hsn": hsn,
@@ -207,7 +207,7 @@ def recheck_observation(obs: dict[str, Any], pinned: dict[str, Any]) -> dict[str
                 "status": "OBSERVED",
                 "make": fpn.norm_make(entry.get("consumer_make") or entry.get("make")),
                 "model": fpn.clean_str(entry.get("consumer_model") or entry.get("model")),
-                "rights_status": fpn.clean_str(entry.get("license")) or "CC BY 4.0",
+                "rights_status": fpn.clean_str(entry.get("license")),
                 "url": fpn.clean_str(entry.get("source_url")),
             }
             for k in ("raw_code", "status", "make", "model", "rights_status"):

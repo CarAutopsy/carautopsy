@@ -1,13 +1,13 @@
 # ROSETTA Stratified Random Cross-Check Report
 
 - Manifest file: `data/inventory/rosetta_identifier_observations.json`
-- Manifest SHA-256: `d49547cac2bd5b01774fd8e9ac02bb4427ea9b4ccffb1616016615173e537721`
+- Manifest SHA-256: `c67e07fdf36eaa6d3a43fcbee1f7a74c7fdce549a15838f73b6652510c27f1ba`
 - Total observations (denominator N): **149**
 - Mandatory random sample selected (`>= 50%` per `(country, system, make)` stratum): **79** (`53.0%`)
-- Separate high-risk observations audited (`status != OBSERVED`, `AMBIGUOUS`, or HSN-only anchor): **19** (8 additional outside random sample; zero substitution)
+- Separate high-risk observations audited (`status != OBSERVED`, `AMBIGUOUS`, or HSN-only anchor): **19** (6 additional outside random sample; zero substitution)
 - Random sample verdicts: `{'MATCH': 79}` (`SAME_SOURCE_INDEPENDENT_EXTRACTION`)
 - High-risk sweep verdicts: `{'MATCH': 19}`
-- Public-only rights redaction: `True` (`20` `EUROTAX_RESTRICTED` IDs/codes redacted in sample & results when true)
+- Public-only rights redaction: `True` (`69` `EUROTAX_RESTRICTED` IDs/codes redacted in sample & results when true)
 
 > **Scope limitation:** Passing the stratified random cross-check verifies only the **sampled** rows against their pinned source payloads; unsampled rows remain provisional (`SAME_SOURCE_INDEPENDENT_EXTRACTION` applies only to checked rows). Same-source independent extraction does NOT establish independent factual corroboration.
 
