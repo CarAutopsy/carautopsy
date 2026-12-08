@@ -12,6 +12,7 @@ import copy
 import hashlib
 import os
 import json
+import math
 import subprocess
 import sys
 import threading
@@ -388,16 +389,23 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
     computed_operating_cents = None
     if record is not None:
         try:
-            taxes, defaults0, inspections = country_config(payload.get("country") or COUNTRY_DEFAULT)
+            country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
+            taxes, defaults0, inspections = country_config(country)
             annual_km = int(payload.get("annual_km") or defaults0.get("annual_km_default") or 15000)
             years = int(payload.get("years") or defaults0.get("horizon_years_default") or 5)
             defaults = copy.deepcopy(defaults0)
             defaults["annual_km_default"] = annual_km
             defaults["horizon_years_default"] = years
+            if payload.get("electricity_tariff") is not None:
+                defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
+            if payload.get("phev_electric_share") is not None:
+                defaults["phev_electric_share"] = float(payload["phev_electric_share"])
+            ownership_start = payload.get("ownership_start")
+            scenario_registration_date = payload.get("scenario_registration_date")
             adapted = _adapted(record)
             if not adapted["accepted"]:
                 raise ValueError("vehicle is not calculation-ready")
-            tco_result = calculate_tco(adapted["tco_input"], taxes, defaults, inspections, allow_draft=True, country=str(payload.get("country") or COUNTRY_DEFAULT).upper())
+            tco_result = calculate_tco(adapted["tco_input"], taxes, defaults, inspections, allow_draft=True, country=country, ownership_start=ownership_start, scenario_registration_date=scenario_registration_date)
             if tco_result.get("total_5y_eur") is None:
                 raise ValueError("required operating costs are missing")
             computed_operating_cents = int(round(float(tco_result["total_5y_eur"]) * 100))
@@ -425,14 +433,26 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             raw_net = offer.get("purchase_price_excl_vat_eur")
             if raw_net is None:
                 raise ValueError("net acquisition price is required")
-            net_cents = int(round(float(raw_net) * 100))
+            try:
+                net_val = float(raw_net)
+            except (TypeError, ValueError) as exc:
+                raise ValueError("net acquisition price must be numeric") from exc
+            if not math.isfinite(net_val) or net_val <= 0:
+                raise ValueError("net acquisition price must be positive and finite")
+            net_cents = int(round(net_val * 100))
             basis = str(payload.get("acquisition_basis") or "gross").lower()
             if basis in ("net", "net_vat_eligible", "business_vat_eligible"):
                 payload = dict(payload, cash_price_cents=net_cents)
             else:
                 if gross_cents is None:
                     raise ValueError("gross list price is required for private acquisition")
-                payload = dict(payload, cash_price_cents=int(gross_cents))
+                try:
+                    gross_val = int(gross_cents)
+                except (TypeError, ValueError) as exc:
+                    raise ValueError("gross list price must be an integer (minor units)") from exc
+                if gross_val <= 0:
+                    raise ValueError("gross list price must be positive")
+                payload = dict(payload, cash_price_cents=gross_val)
     if payload.get("tco_operating_cents") is not None and payload.get("operating_cents") is not None:
         if int(payload["tco_operating_cents"]) != int(payload.get("operating_cents")):
             raise ValueError("finance operating costs conflict with the TCO scenario")

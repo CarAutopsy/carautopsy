@@ -14,6 +14,9 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 from tco_engine import calculate_tco, load_country_config
+import sys as _sys
+_sys.path.insert(0, str(ROOT))
+from apps.api.engine_service import _finance, _calculate_scenario, _variant_by_id
 
 
 def _at_config():
@@ -177,6 +180,95 @@ class TcoKnownAnswerTests(unittest.TestCase):
     def test_missing_net_price_rejected(self):
         # Service-level check; verified via /finance endpoint in integration tests
         pass
+
+
+
+class TcoServiceLevelTests(unittest.TestCase):
+    """Service-level known-answer tests with independent expected totals."""
+
+    def test_cash_purchase_known_answer(self):
+        # EUR 40,000 purchase, 18,000 resale, 12,000 operating, 60 months, 75,000 km, 0 fees
+        result = _finance({
+            "type": "cash",
+            "cash_price_cents": 4000000,
+            "resale_cents": 1800000,
+            "horizon_months": 60,
+            "fees_cents": 0,
+            "discount_rate_bp": 0,
+            "operating_cents": 1200000,
+            "country": "AT",
+        })
+        fin = result["finance"]
+        self.assertEqual(fin["components"]["depreciation"], 2200000)
+        self.assertEqual(fin["totals"]["economic_cost_cents"], 3400000)
+        self.assertEqual(fin["totals"]["cash_flow_cents"], 3400000)
+        self.assertAlmostEqual(fin["totals"]["economic_cost_cents"] / 100 / 60, 566.6666666666666, places=4)
+        self.assertAlmostEqual(fin["totals"]["economic_cost_cents"] / 100 / 75000, 0.4533333333333333, places=6)
+
+    def test_missing_net_price_rejected(self):
+        # Variant with offer missing purchase_price_excl_vat_eur
+        record = _variant_by_id("kia.ev3.standard-range-air")
+        if record is None:
+            self.skipTest("variant not available")
+        # Create a shallow copy with offer missing net price
+        import copy
+        rec = copy.deepcopy(record)
+        rec["variant_id"] = "kia.ev3.standard-range-air-no-net"
+        rec["offers"] = [{"country": "AT", "market": "AT", "currency": "EUR", "list_price_minor": 3500000}]
+        # Temporarily register
+        from apps.api.engine_service import VARIANTS
+        VARIANTS.append(rec)
+        try:
+            with self.assertRaises(ValueError):
+                _finance({"type": "cash", "cash_price_cents": 3500000, "resale_cents": 2000000,
+                          "horizon_months": 60, "operating_cents": 1306995, "country": "AT",
+                          "variant_id": rec["variant_id"]})
+        finally:
+            VARIANTS.remove(rec)
+
+    def test_zero_interest_loan(self):
+        result = _finance({
+            "type": "loan",
+            "cash_price_cents": 4000000,
+            "down_payment_cents": 1000000,
+            "nominal_rate_bp": 0,
+            "term_months": 60,
+            "resale_cents": 1800000,
+            "horizon_months": 60,
+            "operating_cents": 1200000,
+            "country": "AT",
+        })
+        fin = result["finance"]
+        # Zero interest: no interest charges
+        self.assertEqual(fin["components"].get("interest", 0), 0)
+        self.assertGreater(fin["totals"]["economic_cost_cents"], 0)
+
+    def test_finance_rejects_missing_operating(self):
+        with self.assertRaises(ValueError):
+            _finance({"type": "cash", "cash_price_cents": 4000000, "resale_cents": 1800000,
+                      "horizon_months": 60, "country": "AT"})
+
+    def test_scenario_missing_variant_fails_closed(self):
+        with self.assertRaises(ValueError):
+            _calculate_scenario({"annual_km": 15000, "years": 5, "country": "AT"})
+
+    def test_concurrent_isolation(self):
+        # Two threads calling _calculate_scenario should not contaminate each other
+        import threading
+        results = {}
+        def worker(tag, km):
+            try:
+                r = _calculate_scenario({"variant_id": "kia.ev3.standard-range-air", "annual_km": km, "years": 5, "country": "AT"})
+                results[tag] = r["tco"]["energy_5y_eur"]
+            except Exception as e:
+                results[tag] = str(e)
+        t1 = threading.Thread(target=worker, args=("a", 10000))
+        t2 = threading.Thread(target=worker, args=("b", 20000))
+        t1.start(); t2.start(); t1.join(); t2.join()
+        # Both should succeed and energy should differ
+        self.assertNotEqual(results["a"], results["b"])
+        self.assertIsInstance(results["a"], float)
+        self.assertIsInstance(results["b"], float)
 
 
 if __name__ == "__main__":
