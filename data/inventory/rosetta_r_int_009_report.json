@@ -40,19 +40,14 @@
     }
   },
   "ev_tco_scenarios_10_summary": {
-    "count": 10,
+    "count": 5,
     "markets": {
-      "AT": 7,
+      "AT": 2,
       "DE": 3
     },
     "config_ids": [
-      "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
-      "kia.ev3.sv.air-standard-range.suv.my2027.bev",
-      "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
-      "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
       "skoda.elroq.85.bev",
       "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
-      "tesla.model-y.juniper.standard-rwd.my2025.bev",
       "skoda.elroq.60.bev",
       "tesla.model-3.highland.standard-rwd.my2023.bev",
       "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev"

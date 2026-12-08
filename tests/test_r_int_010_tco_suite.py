@@ -37,10 +37,14 @@ class RosettaRInt010TcoSuiteTests(unittest.TestCase):
         pairs = [(s["config_id"], s["market"]) for s in scenarios]
         self.assertEqual(len(pairs), len(set(pairs)))
 
+        is_public = self.inv.get("nexus_scope") == "PUBLIC_ONLY"
         visibility = [s["visibility"] for s in scenarios]
         self.assertTrue(set(visibility) <= set(builder.VISIBILITY_DEFINITION))
-        self.assertIn("INTERNAL", visibility)
         self.assertIn("PUBLIC_ONLY", visibility)
+        if is_public:
+            self.assertEqual(set(visibility), {"PUBLIC_ONLY"})
+        else:
+            self.assertIn("INTERNAL", visibility)
         self.assertEqual(self.scen["visibility_counts"], dict(sorted(Counter(visibility).items())))
         self.assertEqual(self.scen["markets"], dict(sorted(Counter(s["market"] for s in scenarios).items())))
 
@@ -70,16 +74,23 @@ class RosettaRInt010TcoSuiteTests(unittest.TestCase):
             self.assertEqual(s["model"], cfg["model"])
             self.assertEqual(s["variant"], cfg["variant"])
 
-        # Maximum BEV family coverage: every distinct BEV make+model family among the
+        # Maximum BEV family coverage: every field-authorized BEV make+model family among the
         # TCO-ready matrix entries is represented in the expanded EV suite.
         ready_families = {
             (e["make"], e["model"])
             for e in self.mat["entries"]
-            if e["tier"] in builder.READY_TIERS and str(e.get("powertrain") or "").upper() == "BEV"
+            for mkt_flag, mkt in (("at_ready", "AT"), ("de_ready", "DE"))
+            if e.get(mkt_flag)
+            and e["tier"] in builder.READY_TIERS
+            and str(e.get("powertrain") or "").upper() == "BEV"
+            and (not is_public or builder.scenario_visibility(self.cfg_by_id[e["config_id"]], mkt) == "PUBLIC_ONLY")
         }
         self.assertEqual(self.scen["distinct_make_model_families"], min(builder.MAX_SCENARIOS, len(ready_families)))
-        is_public = self.inv.get("nexus_scope") == "PUBLIC_ONLY"
         self.assertGreaterEqual(self.scen["distinct_make_model_families"], 13 if is_public else 15)
+        if is_public:
+            for s in scenarios:
+                self.assertTrue(s.get("source_ids"), f"Missing public source_ids on {s['config_id']}")
+                self.assertTrue(all(builder.scenario_visibility(self.cfg_by_id[s["config_id"]], s["market"]) == "PUBLIC_ONLY" for _ in [0]))
 
     def test_expanded_scenarios_recompute_live_match_engine(self) -> None:
         packs = {c: tco_engine.load_country_config(ROOT, c) for c in ("AT", "DE")}
@@ -174,6 +185,58 @@ class RosettaRInt010TcoSuiteTests(unittest.TestCase):
         self.assertIn("AT near-ready", queue_md)
         self.assertIn("DE near-ready", queue_md)
         self.assertIn(f"**{self.queue['counts']['total_entries']}**", queue_md)
+
+    def test_field_level_provenance_denies_mixed_source_and_allows_fully_public(self) -> None:
+        mixed_offer_cfg = {
+            "config_id": "test.mixed.offer.bev",
+            "make": "Test",
+            "model": "Mixed",
+            "variant": "Offer",
+            "source_kinds": ["NEXUS PUBLIC_ONLY", "Canonical catalogue"],
+            "provenance": ["NEXUS #301", "catalog:test.json"],
+            "specs": {
+                "wltp_consumption_kwh_100km": 16.0,
+                "gross_vehicle_weight_kg": 2200.0,
+                "at_own_weight_kg": 1700.0,
+                "electric_continuous_power_kw": 70.0,
+            },
+            "spec_provenance": {
+                "wltp_consumption_kwh_100km": "NEXUS-301:test",
+                "gross_vehicle_weight_kg": "NEXUS-301:test",
+                "at_own_weight_kg": "NEXUS-301:test",
+                "electric_continuous_power_kw": "NEXUS-301:test",
+            },
+            "market_observations": [
+                {"market": "AT", "currency": "EUR", "price_value": 40000.0, "price_basis": "oem_list_price_brutto_eur", "source_id": "catalog:test.json"},
+                {"market": "DE", "currency": "EUR", "price_value": 39000.0, "price_basis": "oem_list_price_brutto_eur", "source_id": "NEXUS-301:test"},
+            ],
+        }
+        mixed_spec_cfg = {
+            **mixed_offer_cfg,
+            "config_id": "test.mixed.spec.bev",
+            "spec_provenance": {**mixed_offer_cfg["spec_provenance"], "wltp_consumption_kwh_100km": "curated:136:mixed"},
+        }
+        fully_public_cfg = {
+            **mixed_offer_cfg,
+            "config_id": "test.full.pub.bev",
+            "market_observations": [
+                {"market": "AT", "currency": "EUR", "price_value": 40000.0, "price_basis": "oem_list_price_brutto_eur", "source_id": "NEXUS-301:test"},
+                {"market": "DE", "currency": "EUR", "price_value": 39000.0, "price_basis": "oem_list_price_brutto_eur", "source_id": "NEXUS-301:test"},
+            ],
+        }
+        syn_matrix = {
+            "entries": [
+                {"config_id": "test.mixed.offer.bev", "make": "Test", "model": "Mixed", "variant": "Offer", "segment": "European commercial", "powertrain": "BEV", "tier": "TCO_READY_AT_AND_DE", "at_ready": True, "de_ready": True},
+                {"config_id": "test.mixed.spec.bev", "make": "Test", "model": "Mixed", "variant": "Spec", "segment": "European commercial", "powertrain": "BEV", "tier": "TCO_READY_DE", "at_ready": False, "de_ready": True},
+                {"config_id": "test.full.pub.bev", "make": "Test", "model": "Pure", "variant": "Pub", "segment": "European commercial", "powertrain": "BEV", "tier": "TCO_READY_AT_AND_DE", "at_ready": True, "de_ready": True},
+            ]
+        }
+        by_id = {c["config_id"]: c for c in (mixed_offer_cfg, mixed_spec_cfg, fully_public_cfg)}
+        selected = builder.candidate_pairs(syn_matrix, by_id=by_id, public_only=True)
+        self.assertEqual([(e["config_id"], m) for e, m in selected], [("test.mixed.offer.bev", "DE"), ("test.full.pub.bev", "AT"), ("test.full.pub.bev", "DE")])
+        self.assertEqual(builder.scenario_visibility(mixed_offer_cfg, "AT"), "INTERNAL")
+        self.assertEqual(builder.scenario_visibility(mixed_spec_cfg, "DE"), "INTERNAL")
+        self.assertEqual(builder.scenario_visibility(fully_public_cfg, "AT"), "PUBLIC_ONLY")
 
 
 if __name__ == "__main__":

@@ -65,8 +65,21 @@ class RosettaRInt009Tests(unittest.TestCase):
                 self.assertEqual(ent["segment"], "European commercial")
 
     def test_10_european_ev_tco_scenarios_match_engine(self) -> None:
-        self.assertEqual(self.sc10["scenarios_count"], 10)
-        self.assertIn(self.sc10["markets"], ({"AT": 8, "DE": 2}, {"AT": 7, "DE": 3}))
+        import build_r_int_009_artifacts as b9
+        is_public = self.inv.get("nexus_scope") == "PUBLIC_ONLY"
+        if is_public:
+            self.assertEqual(self.sc10["scenarios_count"], 5)
+            self.assertEqual(self.sc10["markets"], {"AT": 2, "DE": 3})
+            self.assertEqual(
+                [s.get("visibility") for s in self.sc10["scenarios"]],
+                ["PUBLIC_ONLY"] * 5,
+            )
+            for s in self.sc10["scenarios"]:
+                self.assertTrue(all(b9.is_public_source_id(sid) for sid in s.get("source_ids") or []))
+        else:
+            self.assertEqual(self.sc10["scenarios_count"], 10)
+            self.assertIn(self.sc10["markets"], ({"AT": 8, "DE": 2}, {"AT": 7, "DE": 3}))
+            self.assertTrue(all(s.get("visibility") in ("PUBLIC_ONLY", "INTERNAL") for s in self.sc10["scenarios"]))
         cids = [s["config_id"] for s in self.sc10["scenarios"]]
         self.assertEqual(len(cids), len(set(cids)))
 

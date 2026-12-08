@@ -1,14 +1,50 @@
-# OPERATION ROSETTA R-INT-017 — Database Gap-Fill & Public OEM Quick Wins
+# OPERATION ROSETTA R-INT-017 — Reconciled Gap-Fill Audit & Field-Level Delta
 
-- **Inputs**: live official OEM AT/DE fetches (2026-12-08), `63` ladder/spec rows evaluated; zero pre-audit bundles, zero OWNER_INTERNAL/EUROTAX_RESTRICTED/LOCAL_ONLY/#316 payloads.
-- **Enrichments**: `20` target patches (`6` DE GVW + `15` DE UVP + `2` AT UVP promotions; `25` spec hygiene fills).
-- **New records**: `6` Ford Explorer EV DE MY2027.75 ladder rows (DE20261120, gueltig ab 20.11.2026).
-- **DE GVW promotions**: MG IM5 Premium 2,640 / Premium AWD 2,730 kg (Stand Juli 2026); Kia EV6 GT 2,660 kg (Stand 08.06.2026); Kia EV3 58.3 FWD 2,270 / 81.4 FWD 2,355 kg (Stand 01.10.2026).
-- **DE UVP promotions**: Skoda Enyaq 85/85x Selection 50,990/53,790, Coupe 85 53,690, 85x Sportline 57,270; Elroq 85/85x 46,890/49,190 (Stand 15.10.2026); Citroen e-C5 210 YOU 42,590 / 230 PLUS 49,690 (Stand 06.10.2026); BMW iX1 eDrive20 49,400 / xDrive30 56,600 (Nov 2026); Kia EV3 36,190/38,490/41,590.
-- **AT UVP promotions**: Fiat 600e Pop 33,400 / Icon 34,900 (official AT Preisliste 2026-12-01, inkl. NoVA + 20% MwSt); battery 54/51 kWh + 115 kW peak filled.
-- **Hygiene fills**: BMW iX1 30-min 68/110 kW + battery net 65.2/65.0 kWh; Citroen e-C5 battery 73(78)/97(104) kWh; Fiat 600e battery 51(54) kWh; Kia EV3 battery/peak exact-tier.
-- **Hygiene audit**: `1291` configs scanned with missing keys; `0` direct exact-field primary attestations eligible; battery_unspecified / secondary-candidate / cross-edition assertions held (see digest).
-- **Hard boundaries**: Fiat 600e AT GVW NULL (PDF omits GVW); Ford DE GVW/consumption NULL (no weights, WLTP ranges only, zero averaging); EV6 Dauerleistung NULL (42 kW secondary excluded); Skoda battery/30-min NULL (JS-gated); Hyundai Kona DE ladder staged (AT-trim mismatch); R-INT-016 AT P1 boundary unchanged; zero -75 kg subtraction; zero promo/bonus UVP.
+> **Audit Notice:** Previous PR #330 audit receipts against `24098d1` and `bc8acc1` are **STALE / SUPERSEDED** by this OPERATION FIREWALL exact-head reconciliation.
+> **Readiness Semantics:** Statutory input readiness (`59 -> 75` PUBLIC_ONLY configs) measures statutory operating/tax input availability only — it is **NOT** complete financial ownership TCO readiness.
+
+- **Enrichments**: `20` target patches (`6` DE GVW + `15` DE UVP + `2` AT UVP; `25` spec hygiene fills).
+- **New records**: `6` Ford Explorer EV DE MY2027.75 ladder records (DE20261120, gueltig ab 20.11.2026).
+- **Machine-readable field delta**: `data/inventory/rosetta_r_int_017_field_delta.json` (`6` DE GVW + `15` DE UVP + `2` AT UVP = `23` individual observations).
+- **Hard boundaries**: Fiat 600e AT GVW NULL; Ford DE GVW/consumption NULL (no averaging, C8 no cross-edition binding); EV6 Dauerleistung NULL (42 kW secondary excluded); Skoda battery/30-min NULL (JS-gated); Hyundai Kona DE ladder staged (AT-trim mismatch); R-INT-016 AT P1 boundary unchanged; zero -75 kg subtraction; zero promo/bonus UVP.
+
+## Individual DE GVW Promotions (6 / 6)
+
+| # | Config ID | Model Year | GVW (kg) | Document Edition |
+|---:|---|---:|---:|---|
+| 1 | `kia.ev3.58-3-kwh-air.bev` | None | 2270 | Kia EV3 DE Preisliste Stand 01.10.2026 |
+| 2 | `kia.ev3.58-3-kwh-earth.bev` | None | 2270 | Kia EV3 DE Preisliste Stand 01.10.2026 |
+| 3 | `kia.ev3.81-4-kwh-air.bev` | None | 2355 | Kia EV3 DE Preisliste Stand 01.10.2026 |
+| 4 | `kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev` | 2026 | 2660 | Kia EV6 GT DE Preisliste Stand 08.06.2026 |
+| 5 | `mg.im5.100-kwh-premium.rwd.bev` | None | 2640 | MG IM5 DE Preise/Ausstattung Stand Juli 2026 |
+| 6 | `mg.im5.100-kwh-premium-awd.bev` | None | 2730 | MG IM5 DE Preise/Ausstattung Stand Juli 2026 |
+
+## Individual DE UVP Promotions (15 / 15)
+
+| # | Config ID | Model Year | DE UVP (EUR) | Price Basis | Document Edition |
+|---:|---|---:|---:|---|---|
+| 1 | `kia.ev3.58-3-kwh-air.bev` | None | 36,190 | `oem_list_price_brutto_eur` | Kia EV3 DE Preisliste Stand 01.10.2026 |
+| 2 | `kia.ev3.58-3-kwh-earth.bev` | None | 38,490 | `oem_list_price_brutto_eur` | Kia EV3 DE Preisliste Stand 01.10.2026 |
+| 3 | `kia.ev3.81-4-kwh-air.bev` | None | 41,590 | `oem_list_price_brutto_eur` | Kia EV3 DE Preisliste Stand 01.10.2026 |
+| 4 | `skoda.enyaq.85-suv.bev` | None | 50,990 | `oem_list_price_brutto_eur` | Skoda Enyaq DE Preisliste Stand 15.10.2026 |
+| 5 | `skoda.enyaq.85-selection-suv.bev` | None | 50,990 | `oem_list_price_brutto_eur` | Skoda Enyaq DE Preisliste Stand 15.10.2026 |
+| 6 | `skoda.enyaq.85x-suv.bev` | None | 53,790 | `oem_list_price_brutto_eur` | Skoda Enyaq DE Preisliste Stand 15.10.2026 |
+| 7 | `skoda.enyaq.85x-selection-suv.bev` | None | 53,790 | `oem_list_price_brutto_eur` | Skoda Enyaq DE Preisliste Stand 15.10.2026 |
+| 8 | `skoda.enyaq.coup-85.bev` | None | 53,690 | `oem_list_price_brutto_eur` | Skoda Enyaq DE Preisliste Stand 15.10.2026 |
+| 9 | `skoda.enyaq.85x-sportline.bev` | None | 57,270 | `oem_list_price_brutto_eur` | Skoda Enyaq DE Preisliste Stand 15.10.2026 |
+| 10 | `skoda.elroq.85.bev` | None | 46,890 | `oem_list_price_brutto_eur` | Skoda Elroq DE Preisliste Stand 15.10.2026 |
+| 11 | `skoda.elroq.85x.bev` | None | 49,190 | `oem_list_price_brutto_eur` | Skoda Elroq DE Preisliste Stand 15.10.2026 |
+| 12 | `citroen.c5-aircross.elektro-210-standard-range.bev` | None | 42,590 | `oem_list_price_brutto_eur` | Citroen e-C5 Aircross DE Preisliste Stand 06.10.2026 V2 |
+| 13 | `citroen.c5-aircross.elektro-230-long-range.bev` | None | 49,690 | `oem_list_price_brutto_eur` | Citroen e-C5 Aircross DE Preisliste Stand 06.10.2026 V2 |
+| 14 | `bmw.ix1.u11.edrive20.bev` | None | 49,400 | `oem_list_price_brutto_eur` | BMW X1/iX1 DE Preisliste November 2026 (Ausgabe 1, 30.09.2026) |
+| 15 | `bmw.ix1.u11.xdrive30.bev` | None | 56,600 | `oem_list_price_brutto_eur` | BMW X1/iX1 DE Preisliste November 2026 (Ausgabe 1, 30.09.2026) |
+
+## Individual AT UVP Promotions (2 / 2)
+
+| # | Config ID | Model Year | AT UVP (EUR) | Price Basis | Document Edition |
+|---:|---|---:|---:|---|---|
+| 1 | `fiat.600e.600-elektro-icon.bev` | None | 34,900 | `oem_list_price_brutto_eur` | Fiat AT Preisliste 2026-12-01 |
+| 2 | `fiat.600e.600-elektro-pop.bev` | None | 33,400 | `oem_list_price_brutto_eur` | Fiat AT Preisliste 2026-12-01 |
 
 ## Staged / blocked fetches (exact URLs)
 
@@ -38,4 +74,3 @@
 - **R17-BMW-MODEL-PAGES-404** (FETCH_NOTE): bmw.de model pages (neufahrzeuge/ix1.html, neufahrzeuge/x1.html, neufahrzeuge/bmw-ix1.html) returned 404; R-INT-016 JS-gate hold resolved via the official BMW X1/iX1 Preisliste PDF (November 2026). UVP + 30-min power + battery net promoted.
   - source_url: https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwx1-003.pdf.coredownload.inline.pdf
   - missing_reason: resolved_via_official_preisliste_pdf
-

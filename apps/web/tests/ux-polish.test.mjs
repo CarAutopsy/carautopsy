@@ -7,7 +7,7 @@ import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 
 const data = await loadInventory();
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
-const r5 = scenarios.find(s => s.config_id === "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev");
+const sampleAt = scenarios.find(s => s.config_id === "skoda.elroq.85.bev");
 const scenarioPage = page(data, new URL("http://127.0.0.1/?tco=scenario"));
 
 test("responsive and print media rules are present in rendered page CSS", () => {
@@ -81,7 +81,7 @@ test("compare checkboxes name the vehicle and market; panels are labelled region
   assert.ok(scenarioPage.includes('id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"'));
   assert.ok(scenarioPage.includes('id="catalogue" role="region" aria-label="Vehicle catalogue"'));
   // Scenario-verified vehicle cards keep descriptive compare labels and explicit market keys
-  assert.ok(scenarioPage.includes(`class="cmp-toggle" data-config-id="${r5.config_id}" data-scenario-key="${r5.config_id}::AT" aria-label="Compare `));
+  assert.ok(scenarioPage.includes(`class="cmp-toggle" data-config-id="${sampleAt.config_id}" data-scenario-key="${sampleAt.config_id}::AT" aria-label="Compare `));
 });
 
 test("zero-match filtering renders an empty state naming active filters with a reset control", () => {
@@ -108,7 +108,7 @@ test("empty state escapes hostile filter values and print keeps USER_ASSUMPTION 
   assert.ok(!hostile.includes("<script>alert(1)</script>"));
   assert.ok(hostile.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
 
-  const scaled = renderComparatorHtml(buildTcoComparison(scenarios, [r5.config_id], 20000));
+  const scaled = renderComparatorHtml(buildTcoComparison(scenarios, [sampleAt.config_id], 20000));
   assert.ok(scaled.includes("USER_ASSUMPTION"));
   assert.ok(scaled.includes("draft statutory pack"));
   assert.ok(!scaled.includes("no-print"));
