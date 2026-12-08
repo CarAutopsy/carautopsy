@@ -31,33 +31,57 @@ test("scaleTcoScenarioByMileage baseline 15000 returns exact statutory engine nu
 test("scaleTcoScenarioByMileage exact cent math at 10k / 20k / custom 12k", () => {
   const at10k = scaleTcoScenarioByMileage(r5, 10000);
   assert.equal(at10k.energy_5y_eur, 3027.5);
-  assert.equal(at10k.operating_5y_excl_list_eur, 11539.7);
-  assert.equal(at10k.total_5y_eur, 11539.7);
-  assert.equal(at10k.monthly_eur, 192.33);
+  assert.equal(at10k.tyres_5y_eur, 1333.33);
+  assert.equal(at10k.operating_5y_excl_list_eur, 10873.03);
+  assert.equal(at10k.total_5y_eur, 10873.03);
+  assert.equal(at10k.monthly_eur, 181.22);
   assert.equal(at10k.nova_eur, r5.nova_eur);
   assert.equal(at10k.motor_tax_horizon_eur, 1168.2);
   assert.equal(at10k.isUserAssumption, true);
-  assert.equal(at10k.provenanceBadge, "USER_ASSUMPTION (energy scaled to 10000 km/yr; draft statutory pack)");
+  assert.equal(at10k.provenanceBadge, "USER_ASSUMPTION (energy and tyres scaled to 10000 km/yr; draft statutory pack)");
 
   const at20k = scaleTcoScenarioByMileage(r5, 20000);
   assert.equal(at20k.energy_5y_eur, 6055);
-  assert.equal(at20k.operating_5y_excl_list_eur, 14567.2);
-  assert.equal(at20k.total_5y_eur, 14567.2);
-  assert.equal(at20k.monthly_eur, 242.79);
+  assert.equal(at20k.tyres_5y_eur, 2666.67);
+  assert.equal(at20k.operating_5y_excl_list_eur, 15233.87);
+  assert.equal(at20k.total_5y_eur, 15233.87);
+  assert.equal(at20k.monthly_eur, 253.9);
 
   const at12k = scaleTcoScenarioByMileage(r5, 12000);
   assert.equal(at12k.energy_5y_eur, 3633);
-  assert.equal(at12k.operating_5y_excl_list_eur, 12145.2);
-  assert.equal(at12k.monthly_eur, 202.42);
+  assert.equal(at12k.tyres_5y_eur, 1600);
+  assert.equal(at12k.operating_5y_excl_list_eur, 11745.2);
+  assert.equal(at12k.monthly_eur, 195.75);
 
   // DE pack: zero horizon tax stays zero, non-AT inspection cost preserved
   const de20k = scaleTcoScenarioByMileage(de3, 20000);
   assert.equal(de20k.energy_5y_eur, 5716.44);
+  assert.equal(de20k.tyres_5y_eur, 2666.67);
   assert.equal(de20k.motor_tax_horizon_eur, 0);
-  assert.equal(de20k.operating_5y_excl_list_eur, 13133.34);
-  assert.equal(de20k.monthly_eur, 218.89);
-  assert.equal(de20k.provenanceBadge, "USER_ASSUMPTION (energy scaled to 20000 km/yr; draft statutory pack)");
+  assert.equal(de20k.operating_5y_excl_list_eur, 13800.01);
+  assert.equal(de20k.monthly_eur, 230);
+  assert.equal(de20k.provenanceBadge, "USER_ASSUMPTION (energy and tyres scaled to 20000 km/yr; draft statutory pack)");
 });
+
+test("tyres scale with distance like the engine's linear km formula", () => {
+  // The engine computes tyres = km / replacement_interval_km * cost, i.e.
+  // exactly linear in annual distance; the client-side estimate must apply
+  // the same ratio instead of freezing tyres at the baseline value.
+  for (const km of [1000, 10000, 12000, 20000, 100000]) {
+    const scaled = scaleTcoScenarioByMileage(r5, km);
+    const expected = Math.round(r5.tyres_5y_eur * (km / 15000) * 100) / 100;
+    assert.equal(scaled.tyres_5y_eur, expected, `tyres at ${km} km/yr`);
+    const sum = Math.round((r5.motor_tax_horizon_eur + scaled.energy_5y_eur + r5.maintenance_5y_eur
+      + r5.insurance_5y_eur + scaled.tyres_5y_eur + r5.inspection_5y_eur) * 100) / 100;
+    assert.equal(scaled.operating_5y_excl_list_eur, sum, `operating at ${km} km/yr must include the scaled tyres`);
+    assert.equal(scaled.total_5y_eur, scaled.operating_5y_excl_list_eur);
+    assert.ok(!scaled.provenanceBadge.includes("NOT rescaled"), "badge must not claim tyres stay unscaled");
+  }
+  // Baseline keeps the exact engine numbers, tyres included.
+  const baseline = scaleTcoScenarioByMileage(r5);
+  assert.equal(baseline.tyres_5y_eur, r5.tyres_5y_eur);
+});
+
 
 test("scaleTcoScenarioByMileage invalid mileage fails safely back to baseline", () => {
   for (const bad of [0, -5000, 999, 100001, NaN, Infinity, -Infinity, "20000", null, true, {}]) {
@@ -108,9 +132,9 @@ test("buildTcoComparison deltas recomputed cleanly at 20000 km/yr", () => {
   assert.equal(cmp.annualKm, 20000);
   assert.equal(cmp.isUserAssumption, true);
   assert.equal(cmp.summary.cheapestConfigId, de3.config_id);
-  assert.equal(cmp.summary.cheapestMonthlyEur, 218.89);
+  assert.equal(cmp.summary.cheapestMonthlyEur, 230);
   const r5Row = cmp.rows.find(r => r.config_id === r5.config_id);
-  assert.equal(r5Row.monthly_eur, 242.79);
+  assert.equal(r5Row.monthly_eur, 253.9);
   assert.equal(r5Row.deltaMonthlyEur, 23.9);
   assert.equal(r5Row.delta5yEur, 1433.86);
   assert.equal(r5Row.isUserAssumption, true);
@@ -158,9 +182,9 @@ test("renderComparatorHtml smoke: badges, deltas, escaping, empty state", () => 
 
   const scaled = renderComparatorHtml(buildTcoComparison(scenarios, ids, 20000));
   assert.ok(scaled.includes("USER_ASSUMPTION"));
-  assert.ok(scaled.includes("energy scaled to 20000 km/yr"));
+  assert.ok(scaled.includes("energy and tyres scaled to 20000 km/yr"));
   assert.ok(scaled.includes("20,000 km/yr"));
-  assert.ok(scaled.includes("€242.79"));
+  assert.ok(scaled.includes("€253.90"));
 
   // Hostile labels are escaped, never rendered as markup
   const hostile = { ...r5, label: "<script>alert(1)</script>", country_pack_status: "<b>x</b>" };

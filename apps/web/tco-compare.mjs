@@ -25,22 +25,27 @@ export function scaleTcoScenarioByMileage(scenario, annualKm = TCO_BASELINE_ANNU
       provenanceBadge: `${scenario.country_pack_status} (${scenario.country_pack})`,
     };
   }
-  // Only energy scaled client-side; tyres/inspection NOT rescaled (no duplicate formulas).
-  const energy = round2(scenario.energy_5y_eur * (km / TCO_BASELINE_ANNUAL_KM));
+  // Energy and tyres scale with distance: the engine computes both linear in
+  // km (wh/km * km and km / interval * cost), so the same ratio applies.
+  // Motor tax, maintenance, insurance and inspection stay (per year/interval).
+  const ratio = km / TCO_BASELINE_ANNUAL_KM;
+  const energy = round2(scenario.energy_5y_eur * ratio);
+  const tyres = round2(scenario.tyres_5y_eur * ratio);
   const operating = round2(
     scenario.motor_tax_horizon_eur + energy +
     scenario.maintenance_5y_eur + scenario.insurance_5y_eur +
-    scenario.tyres_5y_eur + scenario.inspection_5y_eur
+    tyres + scenario.inspection_5y_eur
   );
   return {
     ...scenario,
     annual_km: km,
     energy_5y_eur: energy,
+    tyres_5y_eur: tyres,
     operating_5y_excl_list_eur: operating,
     total_5y_eur: operating,
     monthly_eur: round2(operating / 60),
     isUserAssumption: true,
-    provenanceBadge: `USER_ASSUMPTION (energy scaled to ${km} km/yr; tyres NOT rescaled; request /scenario; draft statutory pack)`,
+    provenanceBadge: `USER_ASSUMPTION (energy and tyres scaled to ${km} km/yr; draft statutory pack)`,
   };
 }
 
@@ -131,7 +136,7 @@ export function renderComparatorHtml(comparison) {
     return `<tr><td>${escapeHtml(row.label)}<br>${badge}</td><td>${escapeHtml(row.market)}</td><td class="num">${money(row.list_price_eur)}</td><td class="num">${money(row.motor_tax_horizon_eur)}</td><td class="num">${money(row.energy_5y_eur)}</td><td class="num">${money(opsOther)}</td><td class="num"><strong>${money(row.total_5y_eur)}</strong></td><td class="num">${money(row.monthly_eur)}</td><td class="num">${delta}</td></tr>`;
   }).join("");
   const assumptionNote = comparison.isUserAssumption
-    ? `<p class="note">USER_ASSUMPTION: energy scaled to ${comparison.annualKm.toLocaleString("en-US")} km/yr; statutory motor tax and NoVA left untouched. Not a statutory engine result.</p>`
+    ? `<p class="note">USER_ASSUMPTION: energy and tyres scaled to ${comparison.annualKm.toLocaleString("en-US")} km/yr; statutory motor tax and NoVA left untouched. Not a statutory engine result.</p>`
     : "";
   return `${assumptionNote}<p class="muted">${summary.count} vehicle${summary.count === 1 ? "" : "s"} · ${comparison.annualKm.toLocaleString("en-US")} km/yr · Cheapest monthly: ${escapeHtml(summary.cheapestLabel)} (${money(summary.cheapestMonthlyEur)}/mo)</p><div class="table-scroll" style="overflow-x:auto"><table class="tco-table"><thead><tr><th>Vehicle</th><th>Market</th><th class="num">List Price</th><th class="num">5y Tax</th><th class="num">5y Energy</th><th class="num">Maint/Ins/Tyres/Insp</th><th class="num">5y Operating+Tax Total</th><th class="num">Monthly EUR</th><th class="num">Delta vs Best</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }

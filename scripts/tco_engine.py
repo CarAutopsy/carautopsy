@@ -226,9 +226,15 @@ def calculate_tco(
         wh = float(raw_consumption)
         energy = wh / 1000 * km * d["electricity"]["default_tariff_eur_kwh"] * years
     elif pt == "phev":
-        # PHEV accounts for both electric and combustion consumption via an
-        # explicit scenario profile (electric share). If evidence is absent,
-        # the scenario is unsupported (fail closed).
+        # PHEV energy model (PR #321 re-audit finding 5): a generic WLTP
+        # combined fuel or electricity figure blends charge-depleting and
+        # charge-sustaining operation, so it is NOT evidence of the
+        # charge-sustaining fuel consumption, and NOT evidence of the
+        # electric-mode consumption either. Both mode-specific values must be
+        # present explicitly (the catalogue adapter maps them only with
+        # per-field provenance); if they are absent the scenario is an
+        # unsupported PHEV and the engine fails closed instead of inventing
+        # values.
         elec_share = d.get("phev_electric_share")
         if elec_share is None:
             raise ValueError("Cannot calculate TCO: PHEV scenario requires an explicit electric-distance share (phev_electric_share)")
@@ -239,15 +245,22 @@ def calculate_tco(
         if not (0.0 < share < 1.0):
             raise ValueError("Cannot calculate TCO: phev_electric_share must be between 0 and 1")
         cons_e = (calc_v.get("energy") or {}).get("consumption_wh_km") or {}
-        raw_e = cons_e.get("real_world") or cons_e.get("wltp_combined")
+        raw_e = cons_e.get("electric_mode")
+        cons_f = ((calc_v.get("extensions") or {}).get("fuel_consumption_l_100km") or {})
+        raw_f = cons_f.get("charge_sustaining")
+        missing = []
         if (isinstance(raw_e, bool) or not isinstance(raw_e, (int, float)) or
                 not _is_finite_number(raw_e) or raw_e <= 0):
-            raise ValueError("Cannot calculate TCO: finite positive PHEV electric consumption is required")
-        cons_f = ((calc_v.get("extensions") or {}).get("fuel_consumption_l_100km") or {})
-        raw_f = cons_f.get("real_world") or cons_f.get("wltp_combined")
+            missing.append("electric-mode consumption (energy.consumption_wh_km.electric_mode)")
         if (isinstance(raw_f, bool) or not isinstance(raw_f, (int, float)) or
-                not math.isfinite(raw_f) or raw_f <= 0):
-            raise ValueError("Cannot calculate TCO: finite positive PHEV fuel consumption is required")
+                not _is_finite_number(raw_f) or raw_f <= 0):
+            missing.append("charge-sustaining fuel consumption (extensions.fuel_consumption_l_100km.charge_sustaining)")
+        if missing:
+            raise ValueError(
+                "Cannot calculate TCO: unsupported PHEV scenario; missing explicit "
+                + " and ".join(missing)
+                + "; generic WLTP combined values are neither charge-sustaining nor electric-mode evidence"
+            )
         wh = float(raw_e)
         l100 = float(raw_f)
         electric_km = km * share
@@ -281,7 +294,11 @@ def calculate_tco(
         energy_path = "fuel.petrol_eur_l"
     cost_provenance = {
         **adapter.tax_provenance(t),
-        "energy": prov.class_of(d, energy_path),
+        # A PHEV burns both energies, so its energy line inherits the weakest
+        # provenance of the electricity tariff and the petrol price (re-audit
+        # finding 5: provenance must track petrol as well as electricity).
+        "energy": (prov.weakest(prov.class_of(d, energy_path), prov.class_of(d, "fuel.petrol_eur_l"))
+                   if pt == "phev" else prov.class_of(d, energy_path)),
         "maintenance": prov.class_of(d, f"maintenance.{key}"),
         "insurance": prov.class_of(d, f"insurance_proxy.{key}"),
         "tyres": prov.weakest(prov.class_of(d, "tyres.replacement_interval_km"),

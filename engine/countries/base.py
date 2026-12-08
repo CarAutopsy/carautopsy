@@ -57,11 +57,31 @@ class CountryAdapter(ABC):
     def validate_market_config(self, *documents):
         _statutory.validate_market_config(self.code, self.currency, *documents)
 
+    def _country_offers(self, vehicle):
+        """Offers tagged with this adapter's country/market, in record order."""
+        offers = vehicle.get("offers") if isinstance(vehicle, dict) else None
+        if not isinstance(offers, list):
+            return []
+        return [offer for offer in offers
+                if isinstance(offer, dict)
+                and str(offer.get("country") or offer.get("market") or "").upper() == self.code]
+
     def purchase_costs(self, vehicle, taxes):
-        """Return the one-off tax and the list price in minor currency units."""
+        """Return the one-off tax and the list price in minor currency units.
+
+        The list price comes from an offer tagged with this adapter's country
+        when one exists, so a foreign-market offer never prices this market's
+        result (PR #321 re-audit finding 8: DE offer selection). Records
+        without any country-tagged offer keep the historical first-offer
+        behaviour.
+        """
         one_off = self.one_off_taxes(vehicle, taxes)
         offers = vehicle.get("offers") or []
-        list_price_minor = (offers[0].get("list_price_minor") or 0) if offers else None
+        if not isinstance(offers, list):
+            offers = []
+        matches = self._country_offers(vehicle)
+        chosen = (matches[:1] or offers[:1] or [None])[0]
+        list_price_minor = (chosen.get("list_price_minor") or 0) if chosen else None
         return one_off, list_price_minor
 
     @abstractmethod
