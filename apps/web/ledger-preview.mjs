@@ -4,6 +4,9 @@ import { pathToFileURL } from "node:url";
 import { loadInventory, filterRows, sortRows, CATALOGUE_SORT_KEYS, lookupExactNationalCode, ROOT } from "./ledger-data.mjs";
 import { COST_SCOPE_NOTE, buildTcoComparison, renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, scenarioKey } from "./tco-compare.mjs";
 import { renderWorkspacePage } from "./financial-workspace.mjs";
+import { buildSelectorIndex, getMakeOptions } from "./vehicle-selector.mjs";
+import { SUPPORTED_LOCALES, LOCALE_LABELS, resolveLocale, t } from "./i18n.mjs";
+import { THEME_CSS, THEMES, THEME_LABELS, THEME_STORAGE_KEY } from "./themes.mjs";
 
 // Same-origin bridge to the authoritative Python engine. The workspace never
 // calculates statutory/financial figures itself; it forwards to this service.
@@ -64,7 +67,7 @@ export function proxyEngine(req, res, url, engineBase = ENGINE_BASE) {
 }
 const escape = input => String(input ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const option = (value, selected, label = value) => `<option value="${escape(value)}"${value === selected ? " selected" : ""}>${escape(label)}</option>`;
-const css = `*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#172623;font:15px/1.5 system-ui,sans-serif}header{background:#142323;color:#fff;padding:18px max(20px,calc((100vw - 1220px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:20px;font-weight:700}.tagline{font-size:13px;color:#b8d4cc}main{max-width:1220px;margin:auto;padding:24px 20px 60px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}p{margin:0 0 12px}.muted{color:#536762}.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #b6cac3;text-decoration:none;font-size:13px;font-weight:600;color:#172623}.pill.active{background:#142323;border-color:#142323;color:#fff}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 1fr auto;gap:10px;padding:16px;background:white;border:1px solid #d5e0dc;border-radius:12px;margin:16px 0}label{display:grid;gap:5px;font-weight:600;font-size:13px;min-width:0}input,select,button{font:inherit;border:1px solid #b6cac3;border-radius:6px;padding:9px;min-width:0;width:100%;background:#fff;color:#172623}button{background:#48b395;cursor:pointer;font-weight:700;align-self:end}a{color:#1b6a58}.tco-panel{background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:16px;margin:18px 0}.tco-panel summary{cursor:pointer;font-weight:700;font-size:16px}.tco-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.tco-table th,.tco-table td{padding:8px 10px;border-bottom:1px solid #e6eeec;text-align:left}.tco-table th.num,.tco-table td.num{text-align:right}.make{margin:28px 0 8px;font-size:23px;border-bottom:2px solid #d5e0dc;padding-bottom:4px}.model-head{margin:16px 0 6px;font-size:16px;color:#245247}details.card{background:#fff;border:1px solid #d5e0dc;border-radius:8px;margin:7px 0;overflow:hidden}details.card>summary{cursor:pointer;padding:12px 15px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}summary::-webkit-details-marker{display:none}details.card>summary strong::before{content:"+ ";color:#287961}details.card[open]>summary strong::before{content:"− "}summary span{font-size:13px;color:#536762}.details{border-top:1px solid #e0e9e5;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}dt{font-size:12px;color:#536762}dd{margin:0;font-weight:600;overflow-wrap:anywhere}.audit{border-top:1px dashed #d5e0dc;background:#f8fbfa;padding:8px 16px;font-size:12px;color:#536762}.audit summary{cursor:pointer;font-weight:600}.audit dl{margin:8px 0 0;display:grid;gap:6px}.audit dt{font-size:11px;color:#536762}.audit dd{font-weight:500}.note{padding:10px 12px;border-left:3px solid #48b395;background:#e8f4ef}.result{margin:16px 0;font-weight:650}.comparator h2{margin:0 0 6px;font-size:18px}.km-buttons{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.km-btn,.mkt-btn{width:auto;padding:7px 14px;border-radius:999px;background:#fff;font-weight:600;font-size:13px}.km-btn.active,.mkt-btn.active{background:#142323;color:#fff;border-color:#142323}.is-hidden-market{display:none}.cmp-mkt{display:inline-flex;align-items:center;gap:2px;margin-right:6px;font-size:12px;font-weight:600;color:#245247}.badge-assumption{display:inline-block;background:#8a4b00;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700}.badge-baseline{display:inline-block;background:#e8f4ef;color:#245247;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:600}.cmp-toggle{width:auto;margin-right:6px}.best{color:#1b6a58;font-weight:700}.table-scroll{overflow-x:auto;max-width:100%}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1b6a58;outline-offset:2px}.empty-state{background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:20px;margin:16px 0}.empty-state h2{margin:0 0 8px;font-size:20px}.empty-state ul{margin:0 0 14px;padding-left:20px}.reset-filters{display:inline-block;font-weight:700;padding:8px 14px;border:1px solid #1b6a58;border-radius:6px;text-decoration:none}.cost-bar{display:flex;width:100%;max-width:260px;height:12px;border:1px solid #172623;border-radius:3px;overflow:hidden;margin-top:6px;background:#fff}.cb-seg{display:block;height:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cb-tax{background:#8a4b00}.cb-energy{background:#1b6a58}.cb-tyres{background:#34558b}.cb-other{background:#7d938c}.cb-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:8px 0 0}.cb-key{display:inline-block;width:10px;height:10px;border:1px solid #172623;margin-right:4px;vertical-align:-1px}.tariff-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:10px 0}.tariff-btn{width:auto;padding:7px 14px;border-radius:999px;background:#fff;font-weight:600;font-size:13px}.tariff-btn.active{background:#142323;color:#fff;border-color:#142323}.tariff-custom{max-width:170px}.clear-selection{width:auto;background:#fff;border:1px solid #1b6a58;color:#1b6a58;padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px}.clear-selection:disabled{opacity:.5;cursor:default}.pagination{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0;font-weight:600}.pagination a{padding:6px 12px;border:1px solid #1b6a58;border-radius:6px;text-decoration:none}.pagination .disabled{padding:6px 12px;border:1px solid #d5e0dc;border-radius:6px;color:#7d938c}.pagination .current{padding:6px 0}@media(max-width:980px){.filters{grid-template-columns:1fr 1fr}}@media(max-width:768px){.filters{grid-template-columns:1fr}.km-buttons{flex-direction:column;align-items:stretch}.km-btn{width:100%}.mkt-btn{width:100%}main{padding:16px 12px 48px}.pills{gap:6px}.pill{font-size:12px;padding:5px 10px}}@media(max-width:700px){.filters{grid-template-columns:1fr}details.card>summary{grid-template-columns:1fr;gap:3px}.details{grid-template-columns:1fr 1fr}}@media print{.no-print,.cmp-toggle{display:none!important}body{background:#fff;color:#000}header{background:#fff;color:#000;padding:10px 0}.tagline{color:#333}main{max-width:none;padding:0}a{color:#000;text-decoration:none}.tco-panel,details.card{border:1px solid #999;break-inside:avoid}.table-scroll{overflow:visible}.tco-table{font-size:11px}.note{border-left:3px solid #000;background:#fff}.badge-assumption{background:#fff;color:#000;border:1px solid #000}.badge-baseline{background:#fff;color:#000;border:1px solid #666}.cost-bar{border:1px solid #000;background:#fff}.cb-seg{border:1px solid #000}.cb-key{border:1px solid #000}.cb-legend{color:#000}}`;
+const css = `${THEME_CSS}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}h1,h2,h3,.tco-panel summary{color:var(--text)}header{background:var(--header-bg);color:var(--header-text);padding:15px max(20px,calc((100vw - 1240px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--header-accent)}.brand-wrap{display:flex;align-items:center;gap:12px}.brand{font-size:21px;font-weight:800;letter-spacing:-.02em}.tagline{font-size:13px;color:var(--header-muted)}.top-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nav-link{display:inline-flex;align-items:center;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:650;text-decoration:none;color:var(--header-text);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}.nav-link.active,.nav-link:hover{background:var(--header-accent);color:var(--accent-text);border-color:var(--header-accent)}.lang-switcher{display:inline-flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:2px;gap:2px}.lang-link{padding:6px 10px;border-radius:6px;font-size:12px;font-weight:700;color:var(--header-muted);text-decoration:none}.lang-link.active,.lang-link:hover{background:var(--surface);color:var(--text)}.theme-select{width:auto;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);color:var(--header-text);border:1px solid rgba(255,255,255,.22);cursor:pointer}.theme-select option{background:var(--surface);color:var(--text)}main{max-width:1240px;margin:auto;padding:22px 20px 64px}h1{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.02em;margin:0 0 6px}p{margin:0 0 12px}.muted{color:var(--muted)}.selector-hero{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;margin:14px 0 18px}.hero-tabs{display:flex;flex-wrap:wrap;background:var(--surface-alt);border-bottom:1px solid var(--border-soft)}.hero-tab{flex:1 1 180px;background:transparent;border:none;border-bottom:3px solid transparent;border-radius:0;padding:13px 16px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;text-align:center}.hero-tab.active{background:var(--surface);color:var(--text);border-bottom-color:var(--secondary)}.hero-body{padding:20px}.mode-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.mode-group{display:inline-flex;background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:3px;gap:4px}.mode-btn{width:auto;padding:7px 14px;border-radius:7px;background:transparent;border:none;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}.mode-btn.active{background:var(--primary);color:var(--primary-text)}.mode-hint{font-size:12px;color:var(--muted)}.mode-hint.warn{color:#b45309;font-weight:600}.selector-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}.selector-step{display:grid;gap:6px;font-size:13px;font-weight:650;color:var(--text);min-width:0}.step-head{display:flex;align-items:center;gap:6px}.step-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--secondary);color:var(--secondary-text);font-size:11px;font-weight:800}.selector-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-soft)}.selector-cta-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.btn-hero-primary{width:auto;padding:11px 22px;border-radius:8px;background:var(--primary);color:var(--primary-text);border:1px solid var(--primary);font-size:14px;font-weight:700;cursor:pointer}.btn-hero-primary:disabled{opacity:.45;cursor:not-allowed}.btn-hero-secondary{display:inline-flex;align-items:center;padding:10px 18px;border-radius:8px;background:var(--secondary);color:var(--secondary-text);text-decoration:none;font-size:14px;font-weight:700}.sel-status{font-size:13px;color:var(--muted);font-weight:500}.recent-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border-soft);font-size:12px}.recent-bar.is-empty{display:none}.recent-chip{width:auto;padding:5px 11px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--border);color:var(--text);font-size:12px;font-weight:600;cursor:pointer}.recent-chip:hover{border-color:var(--primary);color:var(--primary)}.recent-clear{width:auto;padding:4px 9px;border-radius:6px;background:transparent;border:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:600;cursor:pointer}.directory-drawer{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:14px 0}.directory-drawer>summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--text)}.spotlight-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:var(--note-bg);border:1px solid var(--note-border);border-radius:12px;padding:14px 18px;margin:16px 0 8px}.spotlight-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pill{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--border);text-decoration:none;font-size:13px;font-weight:600;color:var(--text)}.pill.active{background:var(--primary);border-color:var(--primary);color:var(--primary-text)}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 1fr auto;gap:10px;padding:14px;background:var(--surface-alt);border:1px solid var(--border-soft);border-radius:10px;margin:12px 0}label{display:grid;gap:5px;font-weight:600;font-size:13px;min-width:0}input,select,button{font:inherit;border:1px solid var(--border);border-radius:8px;padding:9px 10px;min-width:0;width:100%;background:var(--surface);color:var(--text)}button{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:pointer;font-weight:700;align-self:end}a{color:var(--primary)}.tco-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;margin:18px 0;box-shadow:var(--shadow)}.tco-panel summary{cursor:pointer;font-weight:700;font-size:16px}.tco-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.tco-table th,.tco-table td{padding:9px 10px;border-bottom:1px solid var(--border-soft);text-align:left}.tco-table th.num,.tco-table td.num{text-align:right}.make{margin:28px 0 8px;font-size:22px;border-bottom:2px solid var(--border);padding-bottom:4px}.model-head{margin:16px 0 6px;font-size:16px;color:var(--secondary)}details.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin:7px 0;overflow:hidden}details.card>summary{cursor:pointer;padding:12px 15px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}summary::-webkit-details-marker{display:none}details.card>summary strong::before{content:"+ ";color:var(--secondary)}details.card[open]>summary strong::before{content:"− "}summary span{font-size:13px;color:var(--muted)}.details{border-top:1px solid var(--border-soft);padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}dt{font-size:12px;color:var(--muted)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}.audit{border-top:1px dashed var(--border);background:var(--surface-alt);padding:8px 16px;font-size:12px;color:var(--muted)}.audit summary{cursor:pointer;font-weight:600}.audit dl{margin:8px 0 0;display:grid;gap:6px}.audit dt{font-size:11px;color:var(--muted)}.audit dd{font-weight:500}.note{padding:11px 14px;border-left:4px solid var(--note-border);background:var(--note-bg);border-radius:0 8px 8px 0;font-size:13px;margin:10px 0}.result{margin:16px 0;font-weight:700}.comparator h2{margin:0 0 6px;font-size:18px}.km-buttons{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.km-btn,.mkt-btn{width:auto;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-weight:600;font-size:13px}.km-btn.active,.mkt-btn.active{background:var(--primary);color:var(--primary-text);border-color:var(--primary)}.is-hidden-market{display:none}.cmp-mkt{display:inline-flex;align-items:center;gap:2px;margin-right:6px;font-size:12px;font-weight:600;color:var(--secondary)}.badge-assumption{display:inline-block;background:#9a3412;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700}.badge-baseline{display:inline-block;background:var(--note-bg);color:var(--secondary);border-radius:4px;padding:1px 6px;font-size:11px;font-weight:600}.cmp-toggle{width:auto;margin-right:6px}.best{color:var(--secondary);font-weight:700}.table-scroll{overflow-x:auto;max-width:100%}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--primary);outline-offset:2px}.empty-state{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}.empty-state h2{margin:0 0 8px;font-size:20px}.empty-state ul{margin:0 0 14px;padding-left:20px}.reset-filters{display:inline-block;font-weight:700;padding:8px 14px;border:1px solid var(--secondary);border-radius:6px;text-decoration:none}.cost-bar{display:flex;width:100%;max-width:260px;height:12px;border:1px solid var(--text);border-radius:3px;overflow:hidden;margin-top:6px;background:#fff}.cb-seg{display:block;height:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cb-tax{background:#9a3412}.cb-energy{background:#0f766e}.cb-tyres{background:#2563eb}.cb-other{background:#64748b}.cb-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:8px 0 0}.cb-key{display:inline-block;width:10px;height:10px;border:1px solid var(--text);margin-right:4px;vertical-align:-1px}.tariff-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:10px 0}.tariff-btn{width:auto;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-weight:600;font-size:13px}.tariff-btn.active{background:var(--primary);color:var(--primary-text);border-color:var(--primary)}.tariff-custom{max-width:170px}.clear-selection{width:auto;background:var(--surface);border:1px solid var(--secondary);color:var(--secondary);padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px}.clear-selection:disabled{opacity:.5;cursor:default}.pagination{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0;font-weight:600}.pagination a{padding:6px 12px;border:1px solid var(--secondary);border-radius:6px;text-decoration:none}.pagination .disabled{padding:6px 12px;border:1px solid var(--border);border-radius:6px;color:var(--muted)}.pagination .current{padding:6px 0}@media(max-width:980px){.selector-steps{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}}@media(max-width:768px){.selector-steps{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.km-buttons{flex-direction:column;align-items:stretch}.km-btn{width:100%}.mkt-btn{width:100%}main{padding:16px 12px 48px}.pills{gap:6px}.pill{font-size:12px;padding:5px 10px}}@media(max-width:700px){.filters{grid-template-columns:1fr}details.card>summary{grid-template-columns:1fr;gap:3px}.details{grid-template-columns:1fr 1fr}}@media print{.no-print,.cmp-toggle{display:none!important}body{background:#fff;color:#000}header{background:#fff;color:#000;padding:10px 0;border-bottom:1px solid #000}.tagline{color:#333}main{max-width:none;padding:0}a{color:#000;text-decoration:none}.tco-panel,details.card{border:1px solid #999;break-inside:avoid}.table-scroll{overflow:visible}.tco-table{font-size:11px}.note{border-left:3px solid #000;background:#fff}.badge-assumption{background:#fff;color:#000;border:1px solid #000}.badge-baseline{background:#fff;color:#000;border:1px solid #666}.cost-bar{border:1px solid #000;background:#fff}.cb-seg{border:1px solid #000}.cb-key{border:1px solid #000}.cb-legend{color:#000}}`;
 
 function buildUrl(paramsObj) {
   const sp = new URLSearchParams();
@@ -235,6 +238,292 @@ window.addEventListener("beforeprint", () => { for (const d of document.querySel
 applyHash();
 `;
 
+// Inline browser module for the 5-step Oponeo-style cascading vehicle selector.
+// No backticks or ${} inside so it embeds safely in the page template.
+const selectorClientScript = `
+import { getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, YEAR_UNSPECIFIED, TYPE_ALL } from "/vehicle-selector.mjs";
+import { t, translateTypeLabel, resolveLocale } from "/i18n.mjs";
+import { THEME_STORAGE_KEY, resolveTheme } from "/themes.mjs";
+const records = JSON.parse(document.getElementById("vehicle-selector-data").textContent || "[]");
+let locale = resolveLocale(document.documentElement.lang || "en");
+const themeSel = document.getElementById("theme-select");
+const applyTheme = name => {
+  const valid = resolveTheme(name);
+  if (valid === "light") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", valid);
+  if (themeSel) themeSel.value = valid;
+  try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch {}
+};
+if (themeSel) {
+  let savedTheme = "light";
+  try { savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light"; } catch {}
+  applyTheme(savedTheme);
+  themeSel.addEventListener("change", () => applyTheme(themeSel.value));
+}
+const selMake = document.getElementById("sel-make");
+const selModel = document.getElementById("sel-model");
+const selYear = document.getElementById("sel-year");
+const selType = document.getElementById("sel-type");
+const selEngine = document.getElementById("sel-engine");
+const btnGo = document.getElementById("sel-go");
+const linkWs = document.getElementById("sel-workspace");
+const statusEl = document.getElementById("sel-summary");
+const modeHintEl = document.getElementById("sel-mode-hint");
+let mode = "new";
+const fill = (select, placeholder, items, keepDisabled) => {
+  select.innerHTML = "";
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = placeholder;
+  select.appendChild(first);
+  for (const item of items) {
+    const opt = document.createElement("option");
+    opt.value = typeof item === "string" ? item : item.value;
+    opt.textContent = typeof item === "string" ? item : item.label;
+    select.appendChild(opt);
+  }
+  select.disabled = Boolean(keepDisabled || items.length === 0);
+};
+const populateMakes = preserveMake => {
+  const { popular, all } = getMakeOptions(records, mode);
+  selMake.innerHTML = "<option value=\\"\\">" + t(locale, "phMake") + "</option>";
+  if (popular.length) {
+    const og = document.createElement("optgroup");
+    og.label = t(locale, "optgroupPopular");
+    for (const m of popular) { const o = document.createElement("option"); o.value = m; o.textContent = m; og.appendChild(o); }
+    selMake.appendChild(og);
+  }
+  const ogAll = document.createElement("optgroup");
+  ogAll.label = t(locale, "optgroupAll");
+  for (const m of all) { const o = document.createElement("option"); o.value = m; o.textContent = m; ogAll.appendChild(o); }
+  selMake.appendChild(ogAll);
+  if (preserveMake && all.includes(preserveMake)) selMake.value = preserveMake;
+};
+const updateStatus = () => {
+  const m = selMake.value;
+  const mod = selModel.value;
+  const eng = selEngine.value;
+  btnGo.disabled = !m;
+  if (eng) {
+    btnGo.textContent = t(locale, "btnOpenVehicle");
+    linkWs.href = "/workspace?select=" + encodeURIComponent(eng);
+    const rec = records.find(r => r.id === eng);
+    statusEl.textContent = rec ? ("Ready (" + rec.productionSpanLabel + "): " + rec.make + " " + rec.model + " — " + rec.engineLabel) : "Configuration selected";
+  } else if (m && mod) {
+    btnGo.textContent = "Show All " + m + " " + mod;
+    linkWs.href = "/workspace";
+    const list = records.filter(r => r.make === m && r.model === mod && (mode !== "new" || r.saleStatus === "ACTIVE_NEW"));
+    statusEl.textContent = list.length + " — " + m + " " + mod;
+  } else if (m) {
+    btnGo.textContent = "Show All " + m;
+    linkWs.href = "/workspace";
+    const list = records.filter(r => r.make === m && (mode !== "new" || r.saleStatus === "ACTIVE_NEW"));
+    statusEl.textContent = list.length + " — " + m;
+  } else {
+    btnGo.textContent = t(locale, "btnFindVehicle");
+    linkWs.href = "/workspace";
+    const scoped = records.filter(r => mode !== "new" || r.saleStatus === "ACTIVE_NEW");
+    const brands = new Set(scoped.map(r => r.make)).size;
+    statusEl.textContent = scoped.length + " / " + brands + " — " + t(locale, "phMake");
+  }
+};
+const syncYears = () => {
+  const m = selMake.value; const mod = selModel.value;
+  const { years, hasUnspecified } = getYearOptions(records, m, mod, mode);
+  const items = years.map(y => ({ value: String(y), label: String(y) }));
+  if (hasUnspecified) items.push({ value: YEAR_UNSPECIFIED, label: years.length ? t(locale, "yearAllUnspecified") : t(locale, "yearUnspecified") });
+  fill(selYear, t(locale, "phYear"), items, !m || !mod);
+  if (items.length === 1) selYear.value = items[0].value;
+  syncTypes();
+};
+const syncTypes = () => {
+  const m = selMake.value; const mod = selModel.value; const yr = selYear.value;
+  const { types, options, hasAllFallback } = getTypeOptions(records, m, mod, yr, mode);
+  const srcList = options && options.length ? options : types.map(v => ({ value: v, bodyStyleKey: null, generation: null }));
+  const items = srcList.map(opt => ({ value: opt.value, label: translateTypeLabel(locale, opt.bodyStyleKey, opt.generation, opt.value) }));
+  if (hasAllFallback) items.push({ value: TYPE_ALL, label: types.length ? t(locale, "typeAllOther") : t(locale, "typeAllConfigs") });
+  fill(selType, t(locale, "phType"), items, !yr);
+  if (items.length === 1) selType.value = items[0].value;
+  syncEngines();
+};
+const syncEngines = () => {
+  const m = selMake.value; const mod = selModel.value; const yr = selYear.value; const tp = selType.value;
+  const matches = getEngineOptions(records, m, mod, yr, tp, mode);
+  const items = matches.map(r => ({ value: r.id, label: r.engineLabel }));
+  fill(selEngine, t(locale, "phEngine"), items, !tp);
+  if (items.length === 1) selEngine.value = items[0].value;
+  updateStatus();
+};
+selMake.addEventListener("change", () => {
+  const models = getModelOptions(records, selMake.value, mode);
+  fill(selModel, t(locale, "phModel"), models, !selMake.value);
+  fill(selYear, t(locale, "phYear"), [], true);
+  fill(selType, t(locale, "phType"), [], true);
+  fill(selEngine, t(locale, "phEngine"), [], true);
+  if (models.length === 1) { selModel.value = models[0]; syncYears(); } else { updateStatus(); }
+});
+selModel.addEventListener("change", syncYears);
+selYear.addEventListener("change", syncTypes);
+selType.addEventListener("change", syncEngines);
+selEngine.addEventListener("change", updateStatus);
+for (const btn of document.querySelectorAll(".mode-btn")) {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode === "used" ? "used" : "new";
+    for (const b of document.querySelectorAll(".mode-btn")) {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
+    if (mode === "used") {
+      modeHintEl.textContent = t(locale, "modeHintUsed");
+      modeHintEl.classList.add("warn");
+    } else {
+      modeHintEl.textContent = t(locale, "modeHintNew");
+      modeHintEl.classList.remove("warn");
+    }
+    const prevMake = selMake.value;
+    populateMakes(prevMake);
+    selMake.dispatchEvent(new Event("change"));
+  });
+}
+const LAST_KEY = "carautopsy_last_selection";
+const RECENT_KEY = "carautopsy_recent_vehicles";
+const recentBar = document.getElementById("sel-recent-bar");
+const recentList = document.getElementById("sel-recent-list");
+const recentClear = document.getElementById("sel-recent-clear");
+const loadJsonStorage = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; } };
+const saveJsonStorage = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
+const persistCurrentState = () => {
+  saveJsonStorage(LAST_KEY, { mode, make: selMake.value, model: selModel.value, year: selYear.value, type: selType.value, engine: selEngine.value });
+};
+const pushRecentVehicle = rec => {
+  if (!rec) return;
+  const entry = {
+    id: rec.id, make: rec.make, model: rec.model,
+    year: selYear.value || String(rec.productionFrom || ""),
+    type: selType.value || (rec.typeLabel || ""),
+    mode,
+    label: rec.make + " " + rec.model + (selYear.value ? " (" + selYear.value + ")" : "") + (rec.priceLabel ? " · " + rec.priceLabel : "")
+  };
+  const prev = Array.isArray(loadJsonStorage(RECENT_KEY)) ? loadJsonStorage(RECENT_KEY) : [];
+  const next = [entry, ...prev.filter(x => x && x.id !== entry.id)].slice(0, 6);
+  saveJsonStorage(RECENT_KEY, next);
+  renderRecentChips();
+};
+const renderRecentChips = () => {
+  if (!recentBar || !recentList) return;
+  const list = Array.isArray(loadJsonStorage(RECENT_KEY)) ? loadJsonStorage(RECENT_KEY) : [];
+  recentBar.classList.toggle("is-empty", list.length === 0);
+  recentList.innerHTML = "";
+  for (const item of list) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "recent-chip";
+    chip.textContent = item.label;
+    chip.addEventListener("click", () => applySavedSelection(item));
+    recentList.appendChild(chip);
+  }
+};
+const applySavedSelection = st => {
+  if (!st || typeof st !== "object") return;
+  const targetMode = st.mode === "used" ? "used" : "new";
+  if (mode !== targetMode) {
+    mode = targetMode;
+    for (const b of document.querySelectorAll(".mode-btn")) {
+      const on = b.dataset.mode === mode;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
+    modeHintEl.textContent = t(locale, mode === "used" ? "modeHintUsed" : "modeHintNew");
+    modeHintEl.classList.toggle("warn", mode === "used");
+    populateMakes("");
+  }
+  if (st.make) {
+    selMake.value = st.make;
+    const models = getModelOptions(records, selMake.value, mode);
+    fill(selModel, t(locale, "phModel"), models, !selMake.value);
+    if (st.model && models.includes(st.model)) {
+      selModel.value = st.model;
+      syncYears();
+      if (st.year && [...selYear.options].some(o => o.value === String(st.year))) {
+        selYear.value = String(st.year);
+        syncTypes();
+        if (st.type && [...selType.options].some(o => o.value === st.type)) {
+          selType.value = st.type;
+          syncEngines();
+          const engId = st.engine || st.id;
+          if (engId && [...selEngine.options].some(o => o.value === engId)) selEngine.value = engId;
+        }
+      }
+    }
+  }
+  updateStatus();
+  persistCurrentState();
+};
+if (recentClear) {
+  recentClear.addEventListener("click", () => { saveJsonStorage(RECENT_KEY, []); saveJsonStorage(LAST_KEY, null); renderRecentChips(); });
+}
+selMake.addEventListener("change", () => { persistCurrentState(); });
+selModel.addEventListener("change", () => { persistCurrentState(); });
+selYear.addEventListener("change", () => { persistCurrentState(); });
+selType.addEventListener("change", () => { persistCurrentState(); });
+selEngine.addEventListener("change", () => {
+  persistCurrentState();
+  const rec = records.find(r => r.id === selEngine.value);
+  if (rec) pushRecentVehicle(rec);
+});
+btnGo.addEventListener("click", () => {
+  persistCurrentState();
+  if (selEngine.value) {
+    const rec = records.find(r => r.id === selEngine.value);
+    if (rec) pushRecentVehicle(rec);
+    location.assign("/?q=" + encodeURIComponent(selEngine.value) + (locale !== "en" ? "&lang=" + encodeURIComponent(locale) : ""));
+    return;
+  }
+  const sp = new URLSearchParams();
+  if (selMake.value) sp.set("make", selMake.value);
+  if (selModel.value) sp.set("q", selModel.value);
+  if (locale !== "en") sp.set("lang", locale);
+  location.assign("/?" + sp.toString());
+});
+for (const tab of document.querySelectorAll(".hero-tab")) {
+  tab.addEventListener("click", () => {
+    for (const b of document.querySelectorAll(".hero-tab")) {
+      const on = b === tab;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", String(on));
+    }
+    if (tab.dataset.heroTab === "keyword") {
+      const drawer = document.getElementById("directory-drawer");
+      if (drawer) drawer.open = true;
+      const qInput = document.querySelector("form.filters input[name=q]");
+      if (qInput) { qInput.focus(); qInput.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    }
+  });
+}
+renderRecentChips();
+const urlParams = new URLSearchParams(location.search);
+if (selMake.value) {
+  selMake.dispatchEvent(new Event("change"));
+} else if (!urlParams.get("q") && !urlParams.get("make")) {
+  const savedSel = loadJsonStorage(LAST_KEY);
+  if (savedSel && savedSel.make) applySavedSelection(savedSel);
+  else updateStatus();
+} else {
+  updateStatus();
+}
+`;
+
+function renderSelectorHero(data, preselectedMake = "", locale = "en") {
+  const selectorRecords = buildSelectorIndex(data.rows);
+  const { popular, all } = getMakeOptions(selectorRecords, "new");
+  const json = JSON.stringify(selectorRecords).replace(/</g, "\\u003c");
+  const popOptions = popular.map(m => option(m, preselectedMake, m)).join("");
+  const allOptions = all.map(m => option(m, preselectedMake && !popular.includes(preselectedMake) ? preselectedMake : "", m)).join("");
+  const modeBar = `<div class="mode-bar"><div class="mode-group" role="group" aria-label="Vehicle age mode"><button type="button" class="mode-btn active" data-mode="new" aria-pressed="true">${escape(t(locale, "modeNew"))}</button><button type="button" class="mode-btn" data-mode="used" aria-pressed="false">${escape(t(locale, "modeUsed"))}</button></div><span id="sel-mode-hint" class="mode-hint">${escape(t(locale, "modeHintNew"))}</span></div>`;
+  return `<section class="selector-hero no-print" aria-label="Cascading vehicle selector"><div class="hero-tabs" role="tablist"><button type="button" class="hero-tab active" data-hero-tab="vehicle" role="tab" aria-selected="true">${escape(t(locale, "tabVehicle"))}</button><button type="button" class="hero-tab" data-hero-tab="keyword" role="tab" aria-selected="false">${escape(t(locale, "tabKeyword"))}</button></div><div class="hero-body">${modeBar}<div class="selector-steps"><label class="selector-step"><span class="step-head"><span class="step-num">1</span>${escape(t(locale, "stepMake"))}</span><select id="sel-make"><option value="">${escape(t(locale, "phMake"))}</option>${popular.length ? `<optgroup label="${escape(t(locale, "optgroupPopular"))}">${popOptions}</optgroup>` : ""}<optgroup label="${escape(t(locale, "optgroupAll"))}">${allOptions}</optgroup></select></label><label class="selector-step"><span class="step-head"><span class="step-num">2</span>${escape(t(locale, "stepModel"))}</span><select id="sel-model" disabled><option value="">${escape(t(locale, "phModel"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">3</span>${escape(t(locale, "stepYear"))}</span><select id="sel-year" disabled><option value="">${escape(t(locale, "phYear"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">4</span>${escape(t(locale, "stepType"))}</span><select id="sel-type" disabled><option value="">${escape(t(locale, "phType"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">5</span>${escape(t(locale, "stepEngine"))}</span><select id="sel-engine" disabled><option value="">${escape(t(locale, "phEngine"))}</option></select></label></div><div class="selector-actions"><span id="sel-summary" class="sel-status">${selectorRecords.filter(r => r.saleStatus === "ACTIVE_NEW").length}</span><div class="selector-cta-group"><button type="button" id="sel-go" class="btn-hero-primary" disabled>${escape(t(locale, "btnFindVehicle"))}</button><a href="/workspace" id="sel-workspace" class="btn-hero-secondary">${escape(t(locale, "btnWorkspace"))}</a></div></div><div id="sel-recent-bar" class="recent-bar is-empty"><strong>${escape(t(locale, "recentLabel"))}</strong><span id="sel-recent-list" style="display:flex;flex-wrap:wrap;gap:6px"></span><button type="button" id="sel-recent-clear" class="recent-clear">${escape(t(locale, "clearHistory"))}</button></div></div><script type="application/json" id="vehicle-selector-data">${json}</script><script type="module">${selectorClientScript}</script></section>`;
+}
+
 function renderComparatorSection(scenarios) {
   if (!scenarios?.length) return "";
   const json = JSON.stringify(scenarios).replace(/</g, "\\u003c");
@@ -342,7 +631,26 @@ export function page(data, url) {
   ].filter(([, value]) => value);
   const emptyState = `<div class="empty-state" role="status"><h2>No matching vehicles</h2><p>${activeFilters.length ? "No records match the active filters:" : "No records are available in this view."}</p>${activeFilters.length ? `<ul>${activeFilters.map(([name, value]) => `<li><strong>${escape(name)}:</strong> ${escape(value)}</li>`).join("")}</ul>` : ""}<a href="/" id="reset-filters" class="reset-filters">Reset all filters</a></div>`;
 
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — Consolidated vehicle database</title><style>${css}</style></head><body><header><span class="brand">CarAutopsy</span><span class="tagline">Evidence-Backed European Vehicle Inventory &amp; TCO Readiness</span><a href="/workspace" style="color:#b8d4cc">Financial Workspace →</a></header><main><h1>Consolidated vehicle database</h1><p class="muted">Backed by consolidated inventory across MOTOR ATLAS, canonical catalogue, approximate candidates, ${c.nexus_eligible_issues} eligible NEXUS issues, and ${(c.sqlite_table_counts?.identifier_observations ?? 0).toLocaleString("en-US")} staged national/EU identifier observations.</p><p class="note">Missing fields are never invented or coerced to zero. European commercial stock is separated from Historical and Non-European research records. ${scopeNote}</p><nav class="pills no-print" aria-label="Quick filters">${quickPills}</nav><form class="filters no-print" action="/" method="get" aria-label="Inventory filters"><label>Search / Code<input name="q" value="${escape(q)}" placeholder="Tesla, XPeng, AXK103, 1CO101, TSN:ABK…"></label><label>Segment<select name="segment"><option value="">All segments</option>${segments.map(x => option(x, segment)).join("")}</select></label><label>Manufacturer<select name="make"><option value="">All manufacturers</option>${makes.map(x => option(x, make)).join("")}</select></label><label>Powertrain<select name="powertrain"><option value="">All powertrains</option>${powertrains.map(x => option(x, powertrain)).join("")}</select></label><label>TCO Readiness<select name="tco"><option value="">All readiness</option>${option("scenario", tcoFilter, `${c.tco_scenario_count ?? "UNKNOWN"} EV Operating & Tax Scenarios`)}${option("ready", tcoFilter, "TCO Ready (AT / DE)")}${option("near-ready", tcoFilter, `Near TCO-Ready (${c.tco_near_ready_count ?? 0})`)}${option("missing", tcoFilter, "EU Missing Statutory Fields")}${option("research", tcoFilter, "Research Only (not TCO-ready)")}</select></label><label>Record type<select name="category"><option value="">All record types</option>${categories.map(x => option(x, category)).join("")}</select></label><label>Sort<select name="sort">${option("default", sort, "Default (make & model)")}${option("price_asc", sort, "Price (low to high)")}${option("power_desc", sort, "Power (high to low)")}${option("completeness_desc", sort, "Field coverage (high to low)")}</select></label><button type="submit">Apply</button></form><p class="muted">${c.distinct_manufacturers} manufacturers · ${c.unique_configurations} configurations (avg field coverage ${c.average_completeness_score}%) · ${c.configs_with_price} with price · ${c.configs_with_power} with power · ${c.configs_with_battery} with battery · ${c.tco_ready_count ?? 0} statutory TCO-ready (${c.tco_near_ready_count ?? 0} near-ready) · FIRST100 families: ${c.first100_families_with_configs ?? "UNKNOWN"} of ${c.first100_families_total ?? "UNKNOWN"} populated, ${c.family_gaps ?? "UNKNOWN"} unpopulated gaps</p>${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario")}${renderComparatorSection(data.tcoScenarios)}<p class="result">${rows.length} matching records${showing}${resetLink}</p><section id="catalogue" role="region" aria-label="Vehicle catalogue">${sections || emptyState}</section>${pagination}</main></body></html>`;
+  const locale = resolveLocale(url.searchParams.get("lang"));
+  const langUrl = code => buildUrl({
+    q, make, category, segment, tco: tcoFilter, powertrain,
+    sort: sort !== "default" ? sort : "",
+    page: pageNum > 1 ? String(pageNum) : "",
+    lang: code === "en" ? "" : code,
+  });
+  const langSwitcher = `<div class="lang-switcher" role="group" aria-label="Region language">${SUPPORTED_LOCALES.map(code => `<a href="${langUrl(code)}" class="lang-link${code === locale ? " active" : ""}" data-lang="${code}">${escape(LOCALE_LABELS[code])}</a>`).join("")}</div>`;
+  const themePicker = `<select id="theme-select" class="theme-select" aria-label="${escape(t(locale, "themeLabel"))}">${THEMES.map(name => `<option value="${escape(name)}">${escape(THEME_LABELS[name])}</option>`).join("")}</select>`;
+  const isExactVehicleView = Boolean(q && rows.length === 1 && rows[0].id === q);
+  const directoryDrawer = `<details class="directory-drawer no-print" id="directory-drawer"${filterActive && !isExactVehicleView ? " open" : ""}><summary>${escape(t(locale, "directorySummary"))} (${c.distinct_manufacturers} ${escape(t(locale, "kpiManufacturers").toLowerCase())} · ${Number(c.unique_configurations ?? 0).toLocaleString("en-US")} ${escape(t(locale, "kpiConfigurations").toLowerCase())} · ${c.tco_ready_count ?? 0} ${escape(t(locale, "kpiTcoReady"))})</summary><p class="muted" style="margin-top:10px">${c.distinct_manufacturers} manufacturers · ${c.unique_configurations} configurations (avg field coverage ${c.average_completeness_score}%) · ${c.configs_with_price} with price · ${c.configs_with_power} with power · ${c.configs_with_battery} with battery · ${c.tco_ready_count ?? 0} statutory TCO-ready (${c.tco_near_ready_count ?? 0} near-ready) · FIRST100 families: ${c.first100_families_with_configs ?? "UNKNOWN"} of ${c.first100_families_total ?? "UNKNOWN"} populated, ${c.family_gaps ?? "UNKNOWN"} unpopulated gaps</p><p class="note">Missing fields are never invented or coerced to zero. European commercial stock is separated from Historical and Non-European research records. ${scopeNote}</p><nav class="pills no-print" aria-label="Quick filters">${quickPills}</nav><form class="filters no-print" action="/" method="get" aria-label="Inventory filters"><label>Search / Code<input name="q" value="${escape(q)}" placeholder="Tesla, XPeng, AXK103, 1CO101, TSN:ABK…"></label><label>Segment<select name="segment"><option value="">All segments</option>${segments.map(x => option(x, segment)).join("")}</select></label><label>Manufacturer<select name="make"><option value="">All manufacturers</option>${makes.map(x => option(x, make)).join("")}</select></label><label>Powertrain<select name="powertrain"><option value="">All powertrains</option>${powertrains.map(x => option(x, powertrain)).join("")}</select></label><label>TCO Readiness<select name="tco"><option value="">All readiness</option>${option("scenario", tcoFilter, `${c.tco_scenario_count ?? "UNKNOWN"} EV Operating & Tax Scenarios`)}${option("ready", tcoFilter, "TCO Ready (AT / DE)")}${option("near-ready", tcoFilter, `Near TCO-Ready (${c.tco_near_ready_count ?? 0})`)}${option("missing", tcoFilter, "EU Missing Statutory Fields")}${option("research", tcoFilter, "Research Only (not TCO-ready)")}</select></label><label>Record type<select name="category"><option value="">All record types</option>${categories.map(x => option(x, category)).join("")}</select></label><label>Sort<select name="sort">${option("default", sort, "Default (make & model)")}${option("price_asc", sort, "Price (low to high)")}${option("power_desc", sort, "Power (high to low)")}${option("completeness_desc", sort, "Field coverage (high to low)")}</select></label><button type="submit">Apply</button></form></details>`;
+  const spotlightBanner = isExactVehicleView
+    ? `<section class="spotlight-bar no-print" aria-label="Selected vehicle summary"><div><strong>${escape(rows[0].name)}</strong><br><span class="muted">${escape(rows[0].status)}</span></div><div class="spotlight-actions"><a href="/workspace?select=${encodeURIComponent(rows[0].id)}" class="btn-hero-secondary">${escape(t(locale, "btnWorkspace"))}</a><a href="${langUrl(locale)}" class="reset-filters">${escape(t(locale, "clearHistory"))}</a></div></section>`
+    : "";
+  const catalogueBlock = `<p class="result">${rows.length} matching records${showing}${resetLink}</p><section id="catalogue" role="region" aria-label="Vehicle catalogue">${sections || emptyState}</section>${pagination}`;
+  const mainBody = isExactVehicleView
+    ? `${renderSelectorHero(data, make, locale)}${spotlightBanner}${catalogueBlock}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario")}${renderComparatorSection(data.tcoScenarios)}`
+    : `${renderSelectorHero(data, make, locale)}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario")}${renderComparatorSection(data.tcoScenarios)}${catalogueBlock}`;
+
+  return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — ${escape(t(locale, "pageTitle"))}</title><style>${css}</style></head><body><header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">${escape(t(locale, "headerTagline"))}</span></div><nav class="top-nav no-print" aria-label="Primary navigation">${langSwitcher}${themePicker}<a href="${langUrl(locale)}" class="nav-link active">${escape(t(locale, "navDatabase"))}</a><a href="/workspace" class="nav-link">${escape(t(locale, "navWorkspace"))}</a></nav></header><main><h1>${escape(t(locale, "pageTitle"))}</h1>${mainBody}</main></body></html>`;
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
@@ -363,10 +671,31 @@ if (isMain) {
     }
     if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405, { Allow: "GET, HEAD" }); res.end(); return; }
     if (url.pathname === "/favicon.ico") { res.writeHead(204); res.end(); return; }
-    if (url.pathname === "/tco-compare.mjs" || url.pathname === "/financial-workspace.mjs") {
+    if (url.pathname === "/tco-compare.mjs" || url.pathname === "/financial-workspace.mjs" || url.pathname === "/vehicle-selector.mjs" || url.pathname === "/i18n.mjs" || url.pathname === "/themes.mjs") {
+      const fileMap = {
+        "/tco-compare.mjs": "./tco-compare.mjs",
+        "/financial-workspace.mjs": "./financial-workspace.mjs",
+        "/vehicle-selector.mjs": "./vehicle-selector.mjs",
+        "/i18n.mjs": "./i18n.mjs",
+        "/themes.mjs": "./themes.mjs",
+      };
       res.setHeader("Content-Type", "text/javascript; charset=utf-8");
       res.writeHead(200);
-      res.end(req.method === "HEAD" ? "" : await readFile(new URL(url.pathname === "/tco-compare.mjs" ? "./tco-compare.mjs" : "./financial-workspace.mjs", import.meta.url), "utf8"));
+      res.end(req.method === "HEAD" ? "" : await readFile(new URL(fileMap[url.pathname], import.meta.url), "utf8"));
+      return;
+    }
+    if (url.pathname === "/api/vehicle-selector") {
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      try {
+        const data = await loadInventory();
+        const records = buildSelectorIndex(data.rows);
+        res.writeHead(200);
+        res.end(req.method === "HEAD" ? "" : JSON.stringify({ count: records.length, total_configurations: data.counts?.unique_configurations ?? data.rows.length, records }));
+      } catch (error) {
+        console.error("Vehicle selector index failed:", error);
+        res.writeHead(503);
+        res.end(JSON.stringify({ error: "selector index unavailable" }));
+      }
       return;
     }
     if (url.pathname === "/workspace") {
