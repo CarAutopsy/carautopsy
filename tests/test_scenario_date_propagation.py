@@ -36,6 +36,12 @@ def vehicle(pt, first, country):
         v["energy"] = {"consumption_wh_km": {"real_world": 180}}
         v["emissions"] = {"co2_wltp_gpkm": 0}
     if pt == "phev":
+        # PHEV evidence (PR #321 re-audit finding 5): the engine refuses
+        # generic WLTP combined figures for PHEV energy; explicit electric-mode
+        # and charge-sustaining consumption values are the only supported
+        # inputs, and the scenario must carry an explicit electric share.
+        v["energy"] = {"consumption_wh_km": {"electric_mode": 180}}
+        v["extensions"]["fuel_consumption_l_100km"]["charge_sustaining"] = 5.0
         v["extensions"]["ignition_type"] = "spark"
     return v
 
@@ -58,12 +64,23 @@ class ScenarioDatePropagation(unittest.TestCase):
 
     def calc(self, country, v, **kw):
         t, d, i = self.packs[country]
+        share = kw.pop("phev_electric_share", None)
+        if share is not None:
+            d = copy.deepcopy(d)
+            d["phev_electric_share"] = share
         return calculate_tco(v, t, d, i, allow_draft=True, country=country, **kw)
+
+    def scenario_kw(self, country, pt, start=None):
+        """Keyword arguments for one case; PHEV scenarios carry an explicit share."""
+        kw = {"ownership_start": start} if start else {}
+        if pt == "phev":
+            kw["phev_electric_share"] = 0.6
+        return kw
 
     def test_scenario_only_equals_observed(self):
         for country, pt, first, start in CASES:
             with self.subTest(country=country, pt=pt, first=first, ownership_start=start):
-                kw = {"ownership_start": start} if start else {}
+                kw = self.scenario_kw(country, pt, start)
                 observed = self.calc(country, vehicle(pt, first, country), **kw)
                 bare = vehicle(pt, first, country)
                 del bare["registration"]
@@ -87,9 +104,10 @@ class ScenarioDatePropagation(unittest.TestCase):
     def test_observed_date_wins_over_scenario(self):
         for country, pt, first, _ in CASES:
             with self.subTest(country=country, pt=pt):
-                plain = self.calc(country, vehicle(pt, first, country))
+                kw = self.scenario_kw(country, pt)
+                plain = self.calc(country, vehicle(pt, first, country), **kw)
                 with_scenario = self.calc(country, vehicle(pt, first, country),
-                                          scenario_registration_date="2029-01-01")
+                                          scenario_registration_date="2029-01-01", **kw)
                 self.assertEqual(plain, with_scenario)
                 self.assertEqual(with_scenario["first_registration_date_source"], "observed")
 
