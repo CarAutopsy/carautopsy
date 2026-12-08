@@ -1,12 +1,11 @@
 {
  "schema_version": "dragon-xpeng-b004a-keyword-scan-1",
  "packet": "DRAGON-XPENG-EUROPE-B004-A",
- "scope": "P7+ model family (5 editions)",
+ "scope": "P7+ family (5 editions) + L03 + P7 legacy (NO 2024 / SE 2023)",
  "keywords": [
   "garantie",
   "garanti",
   "gewähr",
-  "gewaehr",
   "warranty",
   "wartung",
   "service",
@@ -14,17 +13,16 @@
   "reifen",
   "bereifung",
   "felge",
-  "radgr",
+  "hjul",
+  "däck",
   "tyre",
   "tire",
   "mobilität",
-  "mobilitaet",
   "assistance",
   "verschleiß",
-  "verschleiss",
-  "onderhoud",
-  "garantievoorwaarden",
-  "banden"
+  "vedlikehold",
+  "garantiordning",
+  "nyckel"
  ],
  "documents": [
   {
@@ -158,6 +156,235 @@
     }
    ],
    "hit_count": 1
+  },
+  {
+   "id": "l03-de-2026-10",
+   "hits": [
+    {
+     "page": 1,
+     "line": 64,
+     "keyword": "assistance",
+     "line_text": "(Advanced Driver Assistance System)"
+    },
+    {
+     "page": 4,
+     "line": 7,
+     "keyword": "reifen",
+     "line_text": "Direktes Reifendruckkontrollsystem mit Echtzeitanzeige (TPMS) ● ● ● ● ●"
+    },
+    {
+     "page": 4,
+     "line": 36,
+     "keyword": "felge",
+     "line_text": "Bremssattel-Abdeckung hinten (PT-Gelb) + 20-Zoll-Felgen +"
+    },
+    {
+     "page": 4,
+     "line": 37,
+     "keyword": "reifen",
+     "line_text": "Markenreifen"
+    },
+    {
+     "page": 4,
+     "line": 45,
+     "keyword": "reifen",
+     "line_text": "hinten + 20-Zoll-Felgen – Design B + Markenreifen"
+    },
+    {
+     "page": 4,
+     "line": 45,
+     "keyword": "felge",
+     "line_text": "hinten + 20-Zoll-Felgen – Design B + Markenreifen"
+    },
+    {
+     "page": 4,
+     "line": 57,
+     "keyword": "reifen",
+     "line_text": "muss der Fahrer aktiv eingreifen. Bitte lesen Sie alle Informationen zu XPILOT in der Bedienungsanleitung, um die Einschränkungen dieses Systems besser zu verstehen. Der Fahrer sollte sich vor"
+    }
+   ],
+   "hit_count": 7
+  },
+  {
+   "id": "p7-no-2024-01",
+   "hits": [
+    {
+     "page": 6,
+     "line": 15,
+     "keyword": "assistance",
+     "line_text": "Lane Keep Assistance (LKA)"
+    },
+    {
+     "page": 11,
+     "line": 16,
+     "keyword": "tyre",
+     "line_text": "det automatiske kjøreassistentsystemet ikke klarer å gi riktig styrehjelp eller opprettholde riktig avstand og hastighet, må sjåføren aktivt gripe inn. Vennligst les all informasjon om"
+    },
+    {
+     "page": 11,
+     "line": 26,
+     "keyword": "felge",
+     "line_text": "8. Bremselengden på 33m er minimum lengde testet med 19-tommer Michelin felger. Bremselengden kommer fra XPENG Laboratory. Dette er testresultatet av testkjøretøyet under"
+    }
+   ],
+   "hit_count": 3
+  },
+  {
+   "id": "p7-se-2023-05",
+   "hits": [
+    {
+     "page": 1,
+     "line": 9,
+     "keyword": "hjul",
+     "line_text": "Hjulbas 299 8 mm"
+    },
+    {
+     "page": 1,
+     "line": 37,
+     "keyword": "hjul",
+     "line_text": "Hjulupphängning Oberoende dubbla lä nkarms\u0000ädring fram / Oberoende bakre multilänk hjulupphängning"
+    },
+    {
+     "page": 1,
+     "line": 90,
+     "keyword": "assistance",
+     "line_text": "Lane Keep Assistance (LKA） ●"
+    },
+    {
+     "page": 1,
+     "line": 107,
+     "keyword": "nyckel",
+     "line_text": "Bluetooth nyckel"
+    },
+    {
+     "page": 1,
+     "line": 233,
+     "keyword": "däck",
+     "line_text": "Däcktryckskontroll (TPMS)"
+    },
+    {
+     "page": 1,
+     "line": 296,
+     "keyword": "däck",
+     "line_text": "8. Bromssträckan på 33 m är det minsta antalet som testats med 19 tum Michelin-däck. Uppgifterna kommer från XPENG testlabratorie. Det är testresultatet av testfordonet under"
+    }
+   ],
+   "hit_count": 6
+  },
+  {
+   "id": "l03-de-2026-10",
+   "hits": [
+    {
+     "page": 1,
+     "line": 64,
+     "keyword": "assistance",
+     "line_text": "(Advanced Driver Assistance System)"
+    },
+    {
+     "page": 4,
+     "line": 7,
+     "keyword": "reifen",
+     "line_text": "Direktes Reifendruckkontrollsystem mit Echtzeitanzeige (TPMS) ● ● ● ● ●"
+    },
+    {
+     "page": 4,
+     "line": 36,
+     "keyword": "felge",
+     "line_text": "Bremssattel-Abdeckung hinten (PT-Gelb) + 20-Zoll-Felgen +"
+    },
+    {
+     "page": 4,
+     "line": 37,
+     "keyword": "reifen",
+     "line_text": "Markenreifen"
+    },
+    {
+     "page": 4,
+     "line": 45,
+     "keyword": "reifen",
+     "line_text": "hinten + 20-Zoll-Felgen – Design B + Markenreifen"
+    },
+    {
+     "page": 4,
+     "line": 45,
+     "keyword": "felge",
+     "line_text": "hinten + 20-Zoll-Felgen – Design B + Markenreifen"
+    },
+    {
+     "page": 4,
+     "line": 57,
+     "keyword": "reifen",
+     "line_text": "muss der Fahrer aktiv eingreifen. Bitte lesen Sie alle Informationen zu XPILOT in der Bedienungsanleitung, um die Einschränkungen dieses Systems besser zu verstehen. Der Fahrer sollte sich vor"
+    }
+   ],
+   "hit_count": 7
+  },
+  {
+   "id": "p7-no-2024-01",
+   "hits": [
+    {
+     "page": 6,
+     "line": 15,
+     "keyword": "assistance",
+     "line_text": "Lane Keep Assistance (LKA)"
+    },
+    {
+     "page": 11,
+     "line": 16,
+     "keyword": "tyre",
+     "line_text": "det automatiske kjøreassistentsystemet ikke klarer å gi riktig styrehjelp eller opprettholde riktig avstand og hastighet, må sjåføren aktivt gripe inn. Vennligst les all informasjon om"
+    },
+    {
+     "page": 11,
+     "line": 26,
+     "keyword": "felge",
+     "line_text": "8. Bremselengden på 33m er minimum lengde testet med 19-tommer Michelin felger. Bremselengden kommer fra XPENG Laboratory. Dette er testresultatet av testkjøretøyet under"
+    }
+   ],
+   "hit_count": 3
+  },
+  {
+   "id": "p7-se-2023-05",
+   "hits": [
+    {
+     "page": 1,
+     "line": 9,
+     "keyword": "hjul",
+     "line_text": "Hjulbas 299 8 mm"
+    },
+    {
+     "page": 1,
+     "line": 37,
+     "keyword": "hjul",
+     "line_text": "Hjulupphängning Oberoende dubbla lä nkarms\u0000ädring fram / Oberoende bakre multilänk hjulupphängning"
+    },
+    {
+     "page": 1,
+     "line": 90,
+     "keyword": "assistance",
+     "line_text": "Lane Keep Assistance (LKA） ●"
+    },
+    {
+     "page": 1,
+     "line": 107,
+     "keyword": "nyckel",
+     "line_text": "Bluetooth nyckel"
+    },
+    {
+     "page": 1,
+     "line": 233,
+     "keyword": "däck",
+     "line_text": "Däcktryckskontroll (TPMS)"
+    },
+    {
+     "page": 1,
+     "line": 296,
+     "keyword": "däck",
+     "line_text": "8. Bromssträckan på 33 m är det minsta antalet som testats med 19 tum Michelin-däck. Uppgifterna kommer från XPENG testlabratorie. Det är testresultatet av testfordonet under"
+    }
+   ],
+   "hit_count": 6
   }
- ]
+ ],
+ "updated_at_utc": "2026-12-08T00:39:05Z"
 }

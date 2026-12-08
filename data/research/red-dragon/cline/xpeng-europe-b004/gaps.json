@@ -49,6 +49,15 @@
     "documented measurement basis for WLTP consumption"
    ],
    "reason": "standing B003 interpretation (wall-to-wall hypothesis ~1.17-1.27x) unchanged; Feb-DE prints the same values as Nov (15,2/16,4/17,4 kWh/100km with 455/530/500 km)"
+  },
+  {
+   "id": "B004A-G06",
+   "area": "range_provenance",
+   "model_family": "G6 (g6-de-2026-10)",
+   "missing": [
+    "Standard Range WLTP combined range value in the 2026-10 DE edition"
+   ],
+   "reason": "the Reichweite row on p.3 prints only 525 (Long) and 510 (Perf); no Std value at x~334; B003's wall-to-wall arithmetic used 'G6 Std 480 km' - re-check the 480 provenance (g6-no-2024-01 candidate) before ledger ingestion"
   }
  ]
 }
