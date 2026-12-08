@@ -302,11 +302,18 @@ export function renderOwnershipReport(column, state) {
   </div>`;
   const energyTotal = (column.tco && typeof column.tco.energy_5y_eur === "number") ? column.tco.energy_5y_eur : null;
   const taxTotal = (column.tco && typeof column.tco.motor_tax_horizon_eur === "number") ? column.tco.motor_tax_horizon_eur : null;
+  const component = key => typeof column.tco?.[key] === "number" && Number.isFinite(column.tco[key]) ? column.tco[key] : null;
+  const componentRow = (label, amount) => `<tr><th scope="row">${escapeHtml(label)}</th><td class="num">${money(amount === null ? null : amount/(state.years*12))}</td><td class="num">${money(amount)}</td></tr>`;
   const breakdown = `<h2>Ownership cost breakdown</h2><table class="tco-table fw-table"><thead><tr><th>Cost component</th><th class="num">Monthly</th><th class="num">Total over period</th></tr></thead><tbody>
     <tr><th scope="row">Depreciation</th><td class="num">${money(costs.depreciationEur === null ? null : (costs.depreciationEur / (state.years * 12)))}</td><td class="num">${money(costs.depreciationEur)}</td></tr>
     <tr><th scope="row">Financing / lease charges</th><td class="num">${money(costs.financingEur === null ? null : (costs.financingEur / (state.years * 12)))}</td><td class="num">${money(costs.financingEur)}</td></tr>
     <tr><th scope="row">Energy / fuel</th><td class="num">${money(energyTotal === null ? null : (energyTotal / (state.years * 12)))}</td><td class="num">${money(energyTotal)}</td></tr>
     <tr><th scope="row">Motor tax</th><td class="num">${money(taxTotal === null ? null : (taxTotal / (state.years * 12)))}</td><td class="num">${money(taxTotal)}</td></tr>
+    ${componentRow("NoVA", component("nova_eur"))}
+    ${componentRow("Insurance", component("insurance_5y_eur"))}
+    ${componentRow("Maintenance", component("maintenance_5y_eur"))}
+    ${componentRow("Tyres", component("tyres_5y_eur"))}
+    ${componentRow("Inspection", component("inspection_5y_eur"))}
     <tr><th scope="row">Total economic ownership cost</th><td class="num"><strong>${money(monthly)}</strong></td><td class="num"><strong>${money(total)}</strong></td></tr>
   </tbody></table>`;
   return headline + breakdown;
@@ -399,20 +406,6 @@ const FW_CLIENT_SCRIPT = `
 import { FW_MAX_COMPARE, FW_MARKETS, FW_MARKET_LABELS, FW_MIN_YEARS, FW_MAX_YEARS, FW_CHARGING_LOCATIONS, FW_NOT_AVAILABLE, escapeHtml, requireFwMarket, fwKey, parseFwKey, normalizeSelection, offerForMarket, offerPriceCents, isEligible, weightedTariff, isTariffOverride, buildScenarioPayload, buildFinancePayload, deriveDisplayCosts, renderFwComparisonTable, renderOwnershipReport, renderFwDisclosures, buildSelectorIndex, getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, YEAR_UNSPECIFIED, TYPE_ALL, THEME_STORAGE_KEY, resolveTheme } from "/financial-workspace.mjs";
 const el = id => document.getElementById(id);
 const status = (msg, isError) => { const s = el("fw-status"); s.textContent = msg; s.classList.toggle("error", Boolean(isError)); };
-const themeSel = el("theme-select");
-const applyTheme = name => {
-  const valid = resolveTheme(name);
-  if (valid === "light") document.documentElement.removeAttribute("data-theme");
-  else document.documentElement.setAttribute("data-theme", valid);
-  if (themeSel) themeSel.value = valid;
-  try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch {}
-};
-if (themeSel) {
-  let savedTheme = "light";
-  try { savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light"; } catch {}
-  applyTheme(savedTheme);
-  themeSel.addEventListener("change", () => applyTheme(themeSel.value));
-}
 const cache = new Map();
 let selectorRecords = [];
 let selected = [];
@@ -643,6 +636,7 @@ const calculate = async () => {
   el("fw-calc").disabled = true;
   status("Calculating with the Python engine (" + picked.length + " configuration" + (picked.length === 1 ? "" : "s") + ", " + market + ")…");
   columns = [];
+  renderOutput();
   for (const p of picked) {
     const item = singleMode ? ownershipVehicle : cache.get(p.variantId);
     const label = item ? ((item.make || "") + " " + (item.model || "") + " " + (item.variant_name || "")).trim() : p.variantId;
@@ -676,7 +670,7 @@ const calculate = async () => {
   columns = nextColumns; pending = null;
   renderOutput();
   const failed = columns.filter(c => c.error).length;
-  status(failed ? "Calculated with " + failed + " configuration(s) unavailable (see Engine status row)." : "Engine calculation complete.", Boolean(failed));
+  status(failed ? columns.filter(c => c.error).map(c => c.error).join("; ") : "Engine calculation complete.", Boolean(failed));
   el("fw-calc").disabled = false;
   el("fw-print").disabled = failed > 0 || !columns.length || columns.some(c => c.costs?.completeTotalEur == null);
 };
