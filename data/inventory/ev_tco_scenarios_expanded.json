@@ -20,7 +20,9 @@
   },
   "distinct_make_model_families": 20,
   "distinct_make_model_family_list": [
+    "BMW iX1",
     "Citroen C3 Aircross",
+    "Citroen C5 Aircross",
     "Dacia Spring",
     "Kia EV3",
     "Kia EV6",
@@ -37,9 +39,7 @@
     "Skoda Enyaq",
     "Tesla Model 3",
     "Tesla Model Y",
-    "Volkswagen ID.3",
-    "XPeng G6",
-    "XPeng G9"
+    "Volkswagen ID.3"
   ],
   "scenarios": [
     {
@@ -674,6 +674,48 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
     {
+      "config_id": "bmw.ix1.u11.edrive20.bev",
+      "market": "DE",
+      "label": "BMW iX1 eDrive20 (DE)",
+      "make": "BMW",
+      "model": "iX1",
+      "variant": "eDrive20",
+      "powertrain": "BEV",
+      "visibility": "PUBLIC_ONLY",
+      "readiness_tier": "TCO_READY_DE",
+      "consumption_kwh_100km": 14.2,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 49400.0,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 6.17,
+      "motor_tax_horizon_eur": 0.0,
+      "energy_5y_eur": 3853.17,
+      "maintenance_5y_eur": 750,
+      "insurance_5y_eur": 4500,
+      "tyres_5y_eur": 2000.0,
+      "inspection_5y_eur": 166.9,
+      "total_5y_eur": 11270.07,
+      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
+      "monthly_eur": 187.83,
+      "operating_5y_excl_list_eur": 11270.07,
+      "country_pack": "DE@0.1.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": {
+        "nova": "UNSOURCED_DEFAULT",
+        "motor_tax": "STATUTORY",
+        "energy": "MARKET_ESTIMATE",
+        "maintenance": "UNSOURCED_DEFAULT",
+        "insurance": "UNSOURCED_DEFAULT",
+        "tyres": "UNSOURCED_DEFAULT",
+        "inspection": "MARKET_ESTIMATE"
+      },
+      "source_ids": [
+        "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20",
+        "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
+      ],
+      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
+    },
+    {
       "config_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev",
       "market": "DE",
       "label": "Dacia Spring Expression Electric 80 (DE)",
@@ -758,6 +800,48 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
     {
+      "config_id": "citroen.c5-aircross.elektro-210-standard-range.bev",
+      "market": "DE",
+      "label": "Citroen C5 Aircross ë- Elektro 210 Standard Range (DE)",
+      "make": "Citroen",
+      "model": "C5 Aircross",
+      "variant": "ë- Elektro 210 Standard Range",
+      "powertrain": "BEV",
+      "visibility": "PUBLIC_ONLY",
+      "readiness_tier": "TCO_READY_DE",
+      "consumption_kwh_100km": 17.1,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 42590.0,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 6.67,
+      "motor_tax_horizon_eur": 0.0,
+      "energy_5y_eur": 4640.09,
+      "maintenance_5y_eur": 750,
+      "insurance_5y_eur": 4500,
+      "tyres_5y_eur": 2000.0,
+      "inspection_5y_eur": 166.9,
+      "total_5y_eur": 12056.98,
+      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
+      "monthly_eur": 200.95,
+      "operating_5y_excl_list_eur": 12056.99,
+      "country_pack": "DE@0.1.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": {
+        "nova": "UNSOURCED_DEFAULT",
+        "motor_tax": "STATUTORY",
+        "energy": "MARKET_ESTIMATE",
+        "maintenance": "UNSOURCED_DEFAULT",
+        "insurance": "UNSOURCED_DEFAULT",
+        "tyres": "UNSOURCED_DEFAULT",
+        "inspection": "MARKET_ESTIMATE"
+      },
+      "source_ids": [
+        "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR",
+        "R17:citroen.e-c5.de.pdf:210"
+      ],
+      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
+    },
+    {
       "config_id": "nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
       "market": "DE",
       "label": "Nissan Leaf Advance 75 kWh (DE)",
@@ -796,90 +880,6 @@
       "source_ids": [
         "NEXUS-320:Nissan:Leaf:gen3-2026:Advance 75 kWh",
         "NEXUS-334:nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
-    },
-    {
-      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
-      "market": "DE",
-      "label": "XPeng G6 AWD Performance (DE)",
-      "make": "XPeng",
-      "model": "G6",
-      "variant": "AWD Performance",
-      "powertrain": "BEV",
-      "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_DE",
-      "consumption_kwh_100km": 18.4,
-      "consumption_basis": "wltp_combined",
-      "list_price_eur": 51600.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 6.67,
-      "motor_tax_horizon_eur": 0.0,
-      "energy_5y_eur": 4992.84,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 166.9,
-      "total_5y_eur": 12409.74,
-      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 206.83,
-      "operating_5y_excl_list_eur": 12409.74,
-      "country_pack": "DE@0.1.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "UNSOURCED_DEFAULT",
-        "motor_tax": "STATUTORY",
-        "energy": "MARKET_ESTIMATE",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "MARKET_ESTIMATE"
-      },
-      "source_ids": [
-        "NEXUS-301:g6-de-2026-10",
-        "CARAUTOPSY-PR323:b004a-dc-charging"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
-    },
-    {
-      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
-      "market": "DE",
-      "label": "XPeng G9 AWD Performance (DE)",
-      "make": "XPeng",
-      "model": "G9",
-      "variant": "AWD Performance",
-      "powertrain": "BEV",
-      "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_DE",
-      "consumption_kwh_100km": 20.1,
-      "consumption_basis": "wltp_combined",
-      "list_price_eur": 72600.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 7.17,
-      "motor_tax_horizon_eur": 0.0,
-      "energy_5y_eur": 5454.14,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 166.9,
-      "total_5y_eur": 12871.03,
-      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 214.52,
-      "operating_5y_excl_list_eur": 12871.04,
-      "country_pack": "DE@0.1.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "UNSOURCED_DEFAULT",
-        "motor_tax": "STATUTORY",
-        "energy": "MARKET_ESTIMATE",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "MARKET_ESTIMATE"
-      },
-      "source_ids": [
-        "NEXUS-301:g9-de-2026-10",
-        "CARAUTOPSY-PR323:b004a-dc-charging"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     }

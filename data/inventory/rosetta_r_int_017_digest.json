@@ -1,0 +1,1078 @@
+{
+  "schema_version": "carautopsy.r_int_017_digest.v1",
+  "work_order": "ROSETTA R-INT-017 Database Gap-Fill & Public OEM Quick Wins",
+  "independent_of_submitter": true,
+  "independent_audit_sources": [
+    "Fiat AT Preisliste 2026-12-01 (https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf)",
+    "Ford DE Preisliste DE20261120 MY2027.75 (https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf)",
+    "Kia EV3 DE Preisliste Stand 01.10.2026 (https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf)",
+    "Kia EV6 GT DE Preisliste Stand 08.06.2026 (https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6-GT-Pricelist.pdf)",
+    "MG IM5 DE Preise/Ausstattung Stand Juli 2026 (https://media.mgmotor.eu/260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf)",
+    "Skoda Enyaq/Elroq DE Preislisten Stand 15.10.2026 (https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38, https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848)",
+    "Citroen e-C5 Aircross DE Preisliste Stand 06.10.2026 V2 (https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/10-26/Preisliste_C5_Aircross_06-10-2026-V2.pdf)",
+    "BMW X1/iX1 DE Preisliste November 2026 Ausgabe 1 30.09.2026 (https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwx1-003.pdf.coredownload.inline.pdf)",
+    "Hyundai KONA Elektro DE Preisliste (https://www.hyundai.com/de/de/preislisten/kona-elektro.html)"
+  ],
+  "summary": {
+    "oem_rows_evaluated": 63,
+    "enrichments_emitted": 20,
+    "new_records_emitted": 6,
+    "de_gvw_promoted": 6,
+    "de_uvp_promoted": 15,
+    "at_uvp_promoted": 2,
+    "specs_hygiene_fills": 25,
+    "p1_at_fields_promoted": 0,
+    "staged_items_count": 9,
+    "hygiene_audit": {
+      "configs_scanned_with_missing_hygiene_keys": 1291,
+      "direct_primary_exact_field_attestations": [],
+      "held_candidates": {
+        "battery_unspecified_only": [
+          "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev",
+          "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev",
+          "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+          "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+          "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+          "forthing.4er.eu-2026.4-u-tour-phev-vollausstattung.fwd.my2026.phev",
+          "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
+          "forthing.5er.eu-2026.5-range-extender-reev.rwd.my2026.erev",
+          "forthing.7er.eu-2026.7-range-extender-reev.rwd.my2026.erev",
+          "forthing.9er.eu-2026.9-phev-200-kw-34-9-kwh.fwd.my2026.phev",
+          "jaecoo.5.bev.bev",
+          "jaecoo.5.hev.hev",
+          "jaecoo.7.phev-4x2.fwd.phev",
+          "mg.mg3-hybrid.zp22-2024-2026.hybrid-143-kw-74-kw-ice.fwd.hatchback.my2026.hev",
+          "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+          "omoda.5-hybrid-shs-comfort-premium.standard.hev",
+          "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+          "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+          "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev"
+        ],
+        "secondary_candidate": [
+          "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev"
+        ],
+        "cross_edition": [
+          "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
+          "ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev",
+          "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev"
+        ],
+        "other_field_attestation": [
+          "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev",
+          "ford.e-tourneo-courier.v769.active-bev-100-kw.fwd.my2026.bev",
+          "ford.e-tourneo-courier.v769.titanium-bev-100-kw.fwd.my2026.bev",
+          "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
+          "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+          "ford.puma-gen-e-bx726.standard.fwd.bev",
+          "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+          "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+          "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+          "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+          "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+          "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
+          "forthing.4er.eu-2026.4-u-tour-petrol.fwd.my2026.ice",
+          "forthing.5er.eu-2026.5-petrol.fwd.my2026.ice",
+          "honda.civic.fl-11th-gen-facelift-my2026-2025-10-present.2-0-i-mmd-e-hev-elegance-sport-advance.fwd.my2026.hev",
+          "honda.cr-v.rs-rt-6th-gen-2023-present.cr-v-2-0-i-mmd-e-hev-2wd-elegance.fwd.my2026.hev",
+          "honda.cr-v.rs-rt-6th-gen-plug-in-hybrid-2023-present.cr-v-2-0-i-mmd-e-phev-2wd-advance-tech.fwd.my2026.phev",
+          "hyundai.i20.bc3-facelift-euro-6e.smart-line-1-0-t-gdi-6mt-b6bs1.fwd.hatchback.my2026.ice",
+          "kgm.actyon.gen1-2024.lux-dual-tech-hybrid.fwd.my2026.hev",
+          "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+          "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+          "kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+          "kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev",
+          "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+          "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+          "kia.niro.sg2-2022-2026.core-titan-1-6-gdi-hybrid-101-5-kw.fwd.crossover-suv.my2026.hev",
+          "kia.niro.sg2.1-6-gdi-plug-in-hybrid-125-8-kw.fwd.crossover-suv.my2025.phev",
+          "kia.niro.sg2.1-6-gdi-plug-in-hybrid-134-6-kw.fwd.crossover-suv.my2024.phev",
+          "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev",
+          "mazda.3.bp-my2025-2026.2-5-e-skyactiv-g-140-mhev-6at.fwd.my2026.mhev",
+          "mazda.cx-5.km-3rd-gen-2026-present.cx-5-2-5-e-skyactiv-g-141-awd-automatik.my2026.mhev",
+          "mazda.cx-5.km-3rd-gen-2026-present.cx-5-2-5-e-skyactiv-g-141-fwd-automatik.my2026.mhev",
+          "mg.hs-phev-comfort-luxury.standard.phev",
+          "mg.im5.100-kwh-premium-awd.bev",
+          "mg.im5.100-kwh-premium.rwd.bev",
+          "mg.mg3.zp22-2025-2026.1-5-petrol-5mt-85-kw.fwd.hatchback.my2026.ice",
+          "mg.mg4-ev-urban.comfort-long-range.unknown",
+          "mg.mg4-ev-urban.comfort-standard-range.unknown",
+          "mg.mg4-ev-urban.luxury-design-edition.bev",
+          "mg.mgs5-ev.comfort-long-range.bev",
+          "mg.mgs5-ev.comfort-standard-range.bev",
+          "mg.mgs5-ev.luxury-long-range.bev",
+          "nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
+          "nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
+          "nissan.leaf.gen3-2026.evolve-75-kwh.fwd.my2026.bev",
+          "nissan.x-trail.t33.acenta-e-power.fwd.my2026.hev",
+          "nissan.x-trail.t33.n-connecta-e-power.fwd.my2026.hev",
+          "peugeot.308-sw.p5-facelift-2025-2026.sw-plug-in-hybrid-195-e-dsc7.fwd.estate-station-wagon.my2026.phev",
+          "peugeot.308.p5-facelift-2025-2026.allure-plug-in-hybrid-195-e-dsc7.fwd.hatchback.my2026.phev",
+          "peugeot.308.p5-facelift-2025-2026.allure-plus-plug-in-hybrid-195-e-dsc7.fwd.hatchback.my2026.phev",
+          "peugeot.308.p5-facelift-2025-2026.gt-exclusive-plug-in-hybrid-195-e-dsc7.fwd.hatchback.my2026.phev",
+          "peugeot.308.p5-facelift-2025-2026.gt-plug-in-hybrid-195-e-dsc7.fwd.hatchback.my2026.phev",
+          "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
+          "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+          "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.my2026.bev",
+          "tesla.model-3.highland.standard-rwd.my2023.bev",
+          "tesla.model-y.juniper.long-range-rwd.bev",
+          "tesla.model-y.juniper.standard-rwd.bev",
+          "toyota.c-hr.ax20-my2025-2026-euro-6e.2-0-vvt-i-hybrid-awd-i.my2026.hev",
+          "volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev",
+          "volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev",
+          "volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev",
+          "volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev",
+          "volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev",
+          "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+          "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+          "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+          "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev"
+        ]
+      },
+      "rule": "Only exact-field verified primary RESEARCH PACKET PUBLIC_ONLY attestations are eligible; battery_unspecified, secondary candidates and cross-edition assertions are never promoted."
+    },
+    "specs_fill_already_populated_conflicts": []
+  },
+  "enrichments": [
+    {
+      "target_config_id": "fiat.600e.600-elektro-icon.bev",
+      "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
+      "specs_fill": {
+        "battery_usable_kwh": 51.0,
+        "battery_gross_kwh": 54.0,
+        "electric_peak_power_kw": 115.0
+      },
+      "assertions": {
+        "at_masse_fahrzeug_minimal_kg": 1520.0,
+        "at_la_prima_sport_listenpreis_eur": 37900.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 34900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
+          "note": "Fiat AT official Preisliste 2026-12-01 Listenpreis brutto EUR 34,900 inkl. NoVA (0%) + 20% MwSt + Fracht; Aktionspreis excluded"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FIAT_AT_PDF_2026_12",
+        "AT_UVP_PROMOTED",
+        "P1_AT_GVW_STILL_NULL"
+      ],
+      "notices": [
+        "Official fiat.at Preisliste (2026-12-01): 115 kW peak / 62 kW 30-min, battery 54 gross / 51 net kWh, WLTP 15.1 kWh/100km, range 409 km, Masse minimal 1,520 kg.",
+        "missing_reason=official_preisliste_omits_gvw: https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf publishes no zulaessiges Gesamtgewicht; gross_vehicle_weight_kg stays NULL (no -75 kg subtraction, no secondary KBA/CH substitution).",
+        "LA PRIMA / SPORT Listenpreis EUR 37,900 staged as assertion (no PUBLIC_ONLY config target)."
+      ]
+    },
+    {
+      "target_config_id": "fiat.600e.600-elektro-pop.bev",
+      "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
+      "specs_fill": {
+        "battery_usable_kwh": 51.0,
+        "battery_gross_kwh": 54.0,
+        "electric_peak_power_kw": 115.0
+      },
+      "assertions": {
+        "at_masse_fahrzeug_minimal_kg": 1520.0,
+        "at_la_prima_sport_listenpreis_eur": 37900.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 33400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
+          "note": "Fiat AT official Preisliste 2026-12-01 Listenpreis brutto EUR 33,400 inkl. NoVA (0%) + 20% MwSt + Fracht; Aktionspreis excluded"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FIAT_AT_PDF_2026_12",
+        "AT_UVP_PROMOTED",
+        "P1_AT_GVW_STILL_NULL"
+      ],
+      "notices": [
+        "Official fiat.at Preisliste (2026-12-01): 115 kW peak / 62 kW 30-min, battery 54 gross / 51 net kWh, WLTP 15.1 kWh/100km, range 406 km, Masse minimal 1,520 kg.",
+        "missing_reason=official_preisliste_omits_gvw: https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf publishes no zulaessiges Gesamtgewicht; gross_vehicle_weight_kg stays NULL (no -75 kg subtraction, no secondary KBA/CH substitution).",
+        "LA PRIMA / SPORT Listenpreis EUR 37,900 staged as assertion (no PUBLIC_ONLY config target)."
+      ]
+    },
+    {
+      "target_config_id": "kia.ev3.58-3-kwh-air.bev",
+      "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev",
+      "specs_fill": {
+        "gross_vehicle_weight_kg": 2270.0,
+        "battery_usable_kwh": 58.3,
+        "electric_peak_power_kw": 150.0
+      },
+      "assertions": {
+        "eu_eg_leergewicht_incl_driver_range_low_kg": 1800.0,
+        "eu_eg_leergewicht_incl_driver_range_high_kg": 1920.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36190.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev",
+          "note": "Kia DE EV3 Preisliste (Stand 01.10.2026) Air 58.3 kWh FWD UVP EUR 36,190 inkl. 19% MwSt"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "KIA_EV3_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED",
+        "P2_DE_GVW_PROMOTED"
+      ],
+      "notices": [
+        "Kia DE EV3 Preisliste: Air 58.3 kWh FWD GVW 2270 kg; EG-Leergewicht 1800-1920 kg incl. 75 kg driver staged (no subtraction).",
+        "Full DE ladder staged: 81.4 FWD Earth 43,890 / GT-Line 48,890; 81.4 AWD 195 kW Earth 47,080 / GT-Line 51,390 (GVW 2,480 kg); EV3 GT 215 kW ab 53,990 (HTML, separate model)."
+      ]
+    },
+    {
+      "target_config_id": "kia.ev3.58-3-kwh-earth.bev",
+      "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev",
+      "specs_fill": {
+        "gross_vehicle_weight_kg": 2270.0,
+        "electric_peak_power_kw": 150.0
+      },
+      "assertions": {
+        "eu_eg_leergewicht_incl_driver_range_low_kg": 1800.0,
+        "eu_eg_leergewicht_incl_driver_range_high_kg": 1920.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 38490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev",
+          "note": "Kia DE EV3 Preisliste (Stand 01.10.2026) Earth 58.3 kWh FWD UVP EUR 38,490 inkl. 19% MwSt"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "KIA_EV3_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED",
+        "P2_DE_GVW_PROMOTED"
+      ],
+      "notices": [
+        "Kia DE EV3 Preisliste: Earth 58.3 kWh FWD GVW 2270 kg; EG-Leergewicht 1800-1920 kg incl. 75 kg driver staged (no subtraction).",
+        "Full DE ladder staged: 81.4 FWD Earth 43,890 / GT-Line 48,890; 81.4 AWD 195 kW Earth 47,080 / GT-Line 51,390 (GVW 2,480 kg); EV3 GT 215 kW ab 53,990 (HTML, separate model)."
+      ]
+    },
+    {
+      "target_config_id": "kia.ev3.81-4-kwh-air.bev",
+      "source_id": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
+      "specs_fill": {
+        "gross_vehicle_weight_kg": 2355.0,
+        "battery_usable_kwh": 81.4,
+        "electric_peak_power_kw": 150.0
+      },
+      "assertions": {
+        "eu_eg_leergewicht_incl_driver_range_low_kg": 1885.0,
+        "eu_eg_leergewicht_incl_driver_range_high_kg": 2005.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 41590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
+          "note": "Kia DE EV3 Preisliste (Stand 01.10.2026) Air 81.4 kWh FWD UVP EUR 41,590 inkl. 19% MwSt"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "KIA_EV3_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED",
+        "P2_DE_GVW_PROMOTED"
+      ],
+      "notices": [
+        "Kia DE EV3 Preisliste: Air 81.4 kWh FWD GVW 2355 kg; EG-Leergewicht 1885-2005 kg incl. 75 kg driver staged (no subtraction).",
+        "Full DE ladder staged: 81.4 FWD Earth 43,890 / GT-Line 48,890; 81.4 AWD 195 kW Earth 47,080 / GT-Line 51,390 (GVW 2,480 kg); EV3 GT 215 kW ab 53,990 (HTML, separate model)."
+      ]
+    },
+    {
+      "target_config_id": "kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev",
+      "source_id": "R17:kia.ev6.gt.de.pdf",
+      "specs_fill": {
+        "gross_vehicle_weight_kg": 2660.0
+      },
+      "assertions": {
+        "eu_eg_leergewicht_incl_driver_min_kg": 2220.0,
+        "eu_eg_leergewicht_incl_driver_max_kg": 2295.0,
+        "launch_control_peak_kw": 478.0,
+        "de_uvp_pdf_eur": 69990.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "KIA_EV6_GT_DE_PDF",
+        "P2_DE_GVW_PROMOTED"
+      ],
+      "notices": [
+        "Kia DE EV6 GT Preisliste (Stand 08.06.2026): zulaessiges Gesamtgewicht 2,660 kg; EG-Leergewicht 2,220-2,295 kg incl. 75 kg driver staged; 448 kW (478 kW Launch Control) / 84 kWh / WLTP 20.9 / UVP 69,990 corroborated (https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6-GT-Pricelist.pdf)."
+      ]
+    },
+    {
+      "target_config_id": "mg.im5.100-kwh-premium.rwd.bev",
+      "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev",
+      "specs_fill": {
+        "gross_vehicle_weight_kg": 2640.0
+      },
+      "assertions": {
+        "eu_leergewicht_2018_858_kg": 2210.0,
+        "eu_leergewicht_fahrfertig_kg": 2285.0,
+        "de_uvp_pdf_eur": 53990.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "MG_IM5_DE_PDF_2026_07",
+        "P2_DE_GVW_PROMOTED"
+      ],
+      "notices": [
+        "MG IM5 DE official Preise/Ausstattung PDF (Stand Juli 2026, SAIC Motor Deutschland): zulaessiges Gesamtgewicht 2640 kg; EU-Leergewicht 2210 kg (fahrfertig 2285 kg) staged; UVP EUR 53,990 corroborated (https://media.mgmotor.eu/260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf)."
+      ]
+    },
+    {
+      "target_config_id": "mg.im5.100-kwh-premium-awd.bev",
+      "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev",
+      "specs_fill": {
+        "gross_vehicle_weight_kg": 2730.0
+      },
+      "assertions": {
+        "eu_leergewicht_2018_858_kg": 2298.0,
+        "eu_leergewicht_fahrfertig_kg": 2373.0,
+        "de_uvp_pdf_eur": 58990.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "MG_IM5_DE_PDF_2026_07",
+        "P2_DE_GVW_PROMOTED"
+      ],
+      "notices": [
+        "MG IM5 DE official Preise/Ausstattung PDF (Stand Juli 2026, SAIC Motor Deutschland): zulaessiges Gesamtgewicht 2730 kg; EU-Leergewicht 2298 kg (fahrfertig 2373 kg) staged; UVP EUR 58,990 corroborated (https://media.mgmotor.eu/260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf)."
+      ]
+    },
+    {
+      "target_config_id": "skoda.enyaq.85-suv.bev",
+      "source_id": "R17:skoda.de.pdf:skoda.enyaq.85-suv.bev",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85-suv.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq 85 Selection (entry 85 trim; Essence not offered) UVP EUR 50,990 inkl. 19% MwSt ab Importlager"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Enyaq 85 Selection (entry 85 trim; Essence not offered) UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026).",
+        "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+      ]
+    },
+    {
+      "target_config_id": "skoda.enyaq.85-selection-suv.bev",
+      "source_id": "R17:skoda.de.pdf:skoda.enyaq.85-selection-suv.bev",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85-selection-suv.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq 85 Selection UVP EUR 50,990 inkl. 19% MwSt ab Importlager"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Enyaq 85 Selection UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026).",
+        "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+      ]
+    },
+    {
+      "target_config_id": "skoda.enyaq.85x-suv.bev",
+      "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-suv.bev",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-suv.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq 85x Selection (entry 85x trim) UVP EUR 53,790 inkl. 19% MwSt ab Importlager"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Enyaq 85x Selection (entry 85x trim) UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026).",
+        "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+      ]
+    },
+    {
+      "target_config_id": "skoda.enyaq.85x-selection-suv.bev",
+      "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-selection-suv.bev",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-selection-suv.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq 85x Selection UVP EUR 53,790 inkl. 19% MwSt ab Importlager"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Enyaq 85x Selection UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026).",
+        "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+      ]
+    },
+    {
+      "target_config_id": "skoda.enyaq.coup-85.bev",
+      "source_id": "R17:skoda.de.pdf:skoda.enyaq.coup-85.bev",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.coup-85.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq Coupe 85 Selection (entry Coupe 85 trim) UVP EUR 53,690 inkl. 19% MwSt ab Importlager"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Enyaq Coupe 85 Selection (entry Coupe 85 trim) UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026).",
+        "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+      ]
+    },
+    {
+      "target_config_id": "skoda.enyaq.85x-sportline.bev",
+      "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-sportline.bev",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 57270.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-sportline.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq 85x Sportline UVP EUR 57,270 inkl. 19% MwSt ab Importlager"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Enyaq 85x Sportline UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026).",
+        "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+      ]
+    },
+    {
+      "target_config_id": "skoda.elroq.85.bev",
+      "source_id": "R17:skoda.de.pdf:skoda.elroq.85.bev",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_id": "R17:skoda.de.pdf:skoda.elroq.85.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Elroq 85 Selection (entry 85 trim) UVP EUR 46,890 inkl. 19% MwSt ab Importlager"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Elroq 85 Selection (entry 85 trim) UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026).",
+        "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+      ]
+    },
+    {
+      "target_config_id": "skoda.elroq.85x.bev",
+      "source_id": "R17:skoda.de.pdf:skoda.elroq.85x.bev",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49190.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_id": "R17:skoda.de.pdf:skoda.elroq.85x.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Elroq 85x Selection (entry 85x trim) UVP EUR 49,190 inkl. 19% MwSt ab Importlager"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Elroq 85x Selection (entry 85x trim) UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026).",
+        "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+      ]
+    },
+    {
+      "target_config_id": "citroen.c5-aircross.elektro-210-standard-range.bev",
+      "source_id": "R17:citroen.e-c5.de.pdf:210",
+      "specs_fill": {
+        "battery_usable_kwh": 73.0,
+        "battery_gross_kwh": 78.0
+      },
+      "assertions": {
+        "de_plus_eur": 45190.0,
+        "de_emeraude_eur": 47190.0,
+        "de_max_eur": 49190.0,
+        "de_team_d_eur": 50760.0,
+        "de_prime_eur": 52190.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 42590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-06",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/10-26/Preisliste_C5_Aircross_06-10-2026-V2.pdf",
+          "source_id": "R17:citroen.e-c5.de.pdf:210",
+          "note": "Citroen DE e-C5 Aircross Elektro 210 Komfort-Range YOU entry UVP EUR 42,590 inkl. 19% MwSt zzgl. Ueberfuehrung (Stand 06.10.2026 V2)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "CITROEN_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Official PDF: Elektro 210 Komfort-Range 157 kW max / 104 kW 30-min (corroborates existing spec), battery 73 netto / 78 brutto kWh, WLTP 17.0-17.7 kWh/100km range.",
+        "Full trim ladder staged: PLUS 45,190 / EMERAUDE 47,190 / MAX 49,190 / TEAM D 50,760 / PRIME 52,190. Hybrid/PHEV rows excluded from BEV config."
+      ]
+    },
+    {
+      "target_config_id": "citroen.c5-aircross.elektro-230-long-range.bev",
+      "source_id": "R17:citroen.e-c5.de.pdf:230",
+      "specs_fill": {
+        "battery_usable_kwh": 97.0,
+        "battery_gross_kwh": 104.0
+      },
+      "assertions": {
+        "de_emeraude_eur": 51690.0,
+        "de_max_eur": 53690.0,
+        "de_team_d_eur": 55260.0,
+        "de_prime_eur": 56690.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-06",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/10-26/Preisliste_C5_Aircross_06-10-2026-V2.pdf",
+          "source_id": "R17:citroen.e-c5.de.pdf:230",
+          "note": "Citroen DE e-C5 Aircross Elektro 230 Long-Range PLUS entry UVP EUR 49,690 inkl. 19% MwSt zzgl. Ueberfuehrung (Stand 06.10.2026 V2; YOU not offered)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "CITROEN_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Official PDF: Elektro 230 Long-Range 170 kW max / 105 kW 30-min (corroborates existing spec), battery 97 netto / 104 brutto kWh, WLTP 17.8-18.5 kWh/100km range.",
+        "Full trim ladder staged: EMERAUDE 51,690 / MAX 53,690 / TEAM D 55,260 / PRIME 56,690. Hybrid/PHEV rows excluded from BEV config."
+      ]
+    },
+    {
+      "target_config_id": "bmw.ix1.u11.edrive20.bev",
+      "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
+      "specs_fill": {
+        "electric_continuous_power_kw": 68.0,
+        "battery_usable_kwh": 65.2
+      },
+      "assertions": {
+        "eu_leergewicht_incl_driver_kg": 1940.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-09-30",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwx1-003.pdf.coredownload.inline.pdf",
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
+          "note": "BMW DE X1/iX1 Preisliste (November 2026, Ausgabe 1 30.09.2026) Fahrzeuggrundpreis EUR 49,400 inkl. 19% MwSt, UVP ab Werk ohne Ueberfuehrung"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "BMW_DE_PDF_2026_11",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Official BMW PDF Technische Werte: (Nenn-) 30-Minuten-Leistung 68 kW, Batterie netto 65.2 kWh, Leergewicht 1940 kg (incl. 75 kg driver), GVW corroborates existing spec; WLTP published as range only.",
+        "xDrive30 footnote 7: electric drive up to 200 kW, temporary boost <10 s up to 230 kW; existing 225 kW peak retained."
+      ]
+    },
+    {
+      "target_config_id": "bmw.ix1.u11.xdrive30.bev",
+      "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
+      "specs_fill": {
+        "electric_continuous_power_kw": 110.0,
+        "battery_usable_kwh": 65.0
+      },
+      "assertions": {
+        "eu_leergewicht_incl_driver_kg": 2085.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 56600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-09-30",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwx1-003.pdf.coredownload.inline.pdf",
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
+          "note": "BMW DE X1/iX1 Preisliste (November 2026, Ausgabe 1 30.09.2026) Fahrzeuggrundpreis EUR 56,600 inkl. 19% MwSt, UVP ab Werk ohne Ueberfuehrung"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "BMW_DE_PDF_2026_11",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "Official BMW PDF Technische Werte: (Nenn-) 30-Minuten-Leistung 110 kW, Batterie netto 65.0 kWh, Leergewicht 2085 kg (incl. 75 kg driver), GVW corroborates existing spec; WLTP published as range only.",
+        "xDrive30 footnote 7: electric drive up to 200 kW, temporary boost <10 s up to 230 kW; existing 225 kW peak retained."
+      ]
+    }
+  ],
+  "records": [
+    {
+      "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
+      "make": "Ford",
+      "model_raw": "Explorer EV",
+      "generation_raw": "MY27.75",
+      "variant_raw": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "lifecycle_status": "active",
+      "model_year": 2027,
+      "specs": {
+        "electric_peak_power_kw": 140.0,
+        "electric_continuous_power_kw": 70.0,
+        "battery_usable_kwh": 58.0
+      },
+      "assertions": {
+        "de_wltp_consumption_range_high_kwh_100km": 16.4,
+        "de_wltp_consumption_range_low_kwh_100km": 15.5,
+        "de_wltp_range_low_km": 405.0,
+        "de_wltp_range_high_km": 436.0,
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 39,900 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "30-Minuten-Leistung 70 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW.",
+        "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 16.4-15.5 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging).",
+        "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+      ]
+    },
+    {
+      "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
+      "make": "Ford",
+      "model_raw": "Explorer EV",
+      "generation_raw": "MY27.75",
+      "variant_raw": "Select Extended Range 79 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "lifecycle_status": "active",
+      "model_year": 2027,
+      "specs": {
+        "electric_peak_power_kw": 210.0,
+        "electric_continuous_power_kw": 89.0,
+        "battery_usable_kwh": 79.0
+      },
+      "assertions": {
+        "de_wltp_consumption_range_high_kwh_100km": 15.7,
+        "de_wltp_consumption_range_low_kwh_100km": 14.7,
+        "de_wltp_range_low_km": 574.0,
+        "de_wltp_range_high_km": 607.0,
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 49,900 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "30-Minuten-Leistung 89 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW.",
+        "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 15.7-14.7 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging).",
+        "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+      ]
+    },
+    {
+      "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
+      "make": "Ford",
+      "model_raw": "Explorer EV",
+      "generation_raw": "MY27.75",
+      "variant_raw": "Select Extended Range 77 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2027,
+      "specs": {
+        "electric_peak_power_kw": 250.0,
+        "electric_continuous_power_kw": 119.0,
+        "battery_usable_kwh": 77.0
+      },
+      "assertions": {
+        "de_wltp_consumption_range_high_kwh_100km": 17.5,
+        "de_wltp_consumption_range_low_kwh_100km": 16.4,
+        "de_wltp_range_low_km": 503.0,
+        "de_wltp_range_high_km": 542.0,
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 53,900 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "30-Minuten-Leistung 119 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW.",
+        "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 17.5-16.4 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging).",
+        "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+      ]
+    },
+    {
+      "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
+      "make": "Ford",
+      "model_raw": "Explorer EV",
+      "generation_raw": "MY27.75",
+      "variant_raw": "Premium Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "lifecycle_status": "active",
+      "model_year": 2027,
+      "specs": {
+        "electric_peak_power_kw": 140.0,
+        "electric_continuous_power_kw": 70.0,
+        "battery_usable_kwh": 58.0
+      },
+      "assertions": {
+        "de_wltp_consumption_range_high_kwh_100km": 16.4,
+        "de_wltp_consumption_range_low_kwh_100km": 16.3,
+        "de_wltp_range_low_km": 405.0,
+        "de_wltp_range_high_km": 409.0,
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46100.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 46,100 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "30-Minuten-Leistung 70 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW.",
+        "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 16.4-16.3 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging).",
+        "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+      ]
+    },
+    {
+      "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
+      "make": "Ford",
+      "model_raw": "Explorer EV",
+      "generation_raw": "MY27.75",
+      "variant_raw": "Premium Extended Range 79 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "lifecycle_status": "active",
+      "model_year": 2027,
+      "specs": {
+        "electric_peak_power_kw": 210.0,
+        "electric_continuous_power_kw": 89.0,
+        "battery_usable_kwh": 79.0
+      },
+      "assertions": {
+        "de_wltp_consumption_range_high_kwh_100km": 15.7,
+        "de_wltp_consumption_range_low_kwh_100km": 15.5,
+        "de_wltp_range_low_km": 574.0,
+        "de_wltp_range_high_km": 578.0,
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 52100.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 52,100 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "30-Minuten-Leistung 89 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW.",
+        "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 15.7-15.5 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging).",
+        "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+      ]
+    },
+    {
+      "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
+      "make": "Ford",
+      "model_raw": "Explorer EV",
+      "generation_raw": "MY27.75",
+      "variant_raw": "Premium Extended Range 77 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2027,
+      "specs": {
+        "electric_peak_power_kw": 250.0,
+        "electric_continuous_power_kw": 119.0,
+        "battery_usable_kwh": 77.0
+      },
+      "assertions": {
+        "de_wltp_consumption_range_high_kwh_100km": 17.5,
+        "de_wltp_consumption_range_low_kwh_100km": 17.4,
+        "de_wltp_range_low_km": 503.0,
+        "de_wltp_range_high_km": 508.0,
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 56100.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 56,100 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
+      ],
+      "notices": [
+        "30-Minuten-Leistung 119 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW.",
+        "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 17.5-17.4 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging).",
+        "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+      ]
+    }
+  ],
+  "market_status_exceptions": []
+}

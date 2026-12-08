@@ -11,16 +11,16 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | Canonical catalogue records ingested (excl. 2 incomplete identity) | 122 |
 | Owner-approved approximate candidates ingested | 10 |
 | Eligible NEXUS observations ingested (PUBLIC_ONLY; 50 contributing / 170 eligible issues) | 595 |
-| **Unique consolidated vehicle configurations** | **1299** |
+| **Unique consolidated vehicle configurations** | **1305** |
 | Distinct manufacturers | 51 |
-| Configurations with market price observation(s) | 693 |
-| Configurations with power data | 946 |
-| Configurations with battery data | 368 |
+| Configurations with market price observation(s) | 712 |
+| Configurations with power data | 955 |
+| Configurations with battery data | 382 |
 | Configurations with AT statutory Eigengewicht | 39 |
 | Configurations with cross-source field conflicts flagged | 21 |
-| Configurations carrying quarantine/retraction notices | 240 |
-| Average configuration completeness score | 48.4 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 1299 configs · 3863 assertions · 847 prices |
+| Configurations carrying quarantine/retraction notices | 257 |
+| Average configuration completeness score | 48.7 / 100 |
+| SQLite database (`data/inventory/carautopsy.db`) | 1305 configs · 3967 assertions · 870 prices |
 
 ## 2. Safeguards Preserved
 
@@ -82,9 +82,9 @@ Total consolidated Tesla configurations: **34**
 | Renault | 58 |
 | Audi | 57 |
 | Peugeot | 53 |
+| Ford | 49 |
 | Opel | 46 |
 | Fiat | 44 |
-| Ford | 43 |
 | Dacia | 37 |
 | Citroen | 34 |
 | Tesla | 34 |
