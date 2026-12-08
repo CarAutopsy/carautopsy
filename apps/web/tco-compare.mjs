@@ -25,6 +25,7 @@ export function scaleTcoScenarioByMileage(scenario, annualKm = TCO_BASELINE_ANNU
       provenanceBadge: `${scenario.country_pack_status} (${scenario.country_pack})`,
     };
   }
+  // Only energy scaled client-side; tyres/inspection NOT rescaled (no duplicate formulas).
   const energy = round2(scenario.energy_5y_eur * (km / TCO_BASELINE_ANNUAL_KM));
   const operating = round2(
     scenario.motor_tax_horizon_eur + energy +
@@ -39,7 +40,7 @@ export function scaleTcoScenarioByMileage(scenario, annualKm = TCO_BASELINE_ANNU
     total_5y_eur: operating,
     monthly_eur: round2(operating / 60),
     isUserAssumption: true,
-    provenanceBadge: `USER_ASSUMPTION (energy scaled to ${km} km/yr; draft statutory pack)`,
+    provenanceBadge: `USER_ASSUMPTION (energy scaled to ${km} km/yr; tyres NOT rescaled; request /scenario; draft statutory pack)`,
   };
 }
 

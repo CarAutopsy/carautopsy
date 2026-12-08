@@ -8,6 +8,7 @@ CARAUTOPSY_ENGINE_URL.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import os
 import json
@@ -172,8 +173,6 @@ def _adapted(record: dict[str, Any]) -> dict[str, Any]:
 
 
 def _customer_record(record: dict[str, Any]) -> dict[str, Any]:
-    import copy
-
     projected = copy.deepcopy(record)
     projected.pop("field_provenance", None)
     extensions = projected.get("extensions")
@@ -343,6 +342,8 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
         defaults["horizon_years_default"] = int(payload["years"])
     if payload.get("electricity_tariff") is not None:
         defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
+    if payload.get("phev_electric_share") is not None:
+        defaults["phev_electric_share"] = float(payload["phev_electric_share"])
     ownership_start = payload.get("ownership_start")
     scenario_registration_date = payload.get("scenario_registration_date")
     result = calculate_tco(
@@ -421,7 +422,10 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"no offer for requested country {requested_country}")
         if offer is not None:
             gross_cents = offer.get("list_price_minor")
-            net_cents = int(round(float(offer.get("purchase_price_excl_vat_eur") or 0) * 100))
+            raw_net = offer.get("purchase_price_excl_vat_eur")
+            if raw_net is None:
+                raise ValueError("net acquisition price is required")
+            net_cents = int(round(float(raw_net) * 100))
             basis = str(payload.get("acquisition_basis") or "gross").lower()
             if basis in ("net", "net_vat_eligible", "business_vat_eligible"):
                 payload = dict(payload, cash_price_cents=net_cents)
@@ -505,6 +509,8 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
     defaults["horizon_years_default"] = years
     if payload.get("electricity_tariff") is not None:
         defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
+    if payload.get("phev_electric_share") is not None:
+        defaults["phev_electric_share"] = float(payload["phev_electric_share"])
     ownership_start = payload.get("ownership_start")
     scenario_registration_date = payload.get("scenario_registration_date")
     for variant_id in variant_ids:

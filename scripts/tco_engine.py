@@ -274,7 +274,7 @@ def calculate_tco(
     if pt == "bev":
         energy_path = "electricity.default_tariff_eur_kwh"
     elif pt == "phev":
-        energy_path = "electricity.default_tariff_eur_kwh+fuel.petrol_eur_l"
+        energy_path = "electricity.default_tariff_eur_kwh"
     elif pt == "ice_diesel":
         energy_path = "fuel.diesel_eur_l"
     else:
