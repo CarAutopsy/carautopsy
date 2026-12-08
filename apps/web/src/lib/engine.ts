@@ -23,6 +23,9 @@ export type EngineVehicle = {
   owner_decision_fields: string[];
   validation_failures: string[];
   quarantined: boolean;
+  // Optional explicit per-market TCO readiness; absent means no market may
+  // be advertised as TCO-ready (readiness is never inferred from offers).
+  tco_ready_markets?: string[];
 };
 
 export type EngineResearchCoverage = {
