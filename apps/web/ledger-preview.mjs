@@ -686,7 +686,7 @@ export function page(data, url, options = {}) {
     ? `${renderSelectorHero(data, make, locale)}${spotlightBanner}${catalogueBlock}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario", "", ownerInternal)}${renderComparatorSection(data.tcoScenarios, ownerInternal)}`
     : `${renderSelectorHero(data, make, locale)}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario", "", ownerInternal)}${renderComparatorSection(data.tcoScenarios, ownerInternal)}${catalogueBlock}`;
 
-  return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — ${escape(t(locale, "pageTitle"))}</title><style>${css}</style></head><body><header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">${escape(t(locale, "headerTagline"))}</span></div><nav class="top-nav no-print" aria-label="Primary navigation">${langSwitcher}${themePicker}<a href="${langUrl(locale)}" class="nav-link active">${escape(t(locale, "navDatabase"))}</a><a href="/workspace" class="nav-link">${escape(t(locale, "navWorkspace"))}</a></nav></header><main><h1>${escape(t(locale, "pageTitle"))}</h1>${mainBody}</main></body></html>`;
+  return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — ${escape(t(locale, "pageTitle"))}</title><style>${css}</style></head><body><header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">${escape(t(locale, "headerTagline"))}</span></div><nav class="top-nav no-print" aria-label="Primary navigation">${langSwitcher}${themePicker}<a href="/" class="nav-link">Ownership Calculator</a><a href="/workspace" class="nav-link">Compare Cars</a><a href="/database" class="nav-link active">Vehicle Database</a></nav></header><main><h1>${escape(t(locale, "pageTitle"))}</h1>${mainBody}</main></body></html>`;
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
@@ -738,6 +738,12 @@ if (isMain) {
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.writeHead(200);
       res.end(req.method === "HEAD" ? "" : renderWorkspacePage());
+      return;
+    }
+    if (url.pathname === "/database") {
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      try { const data = await loadInventory(ROOT, { allowOwnerInternal: false }); res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false, databaseView: true })); }
+      catch (error) { console.error("Inventory load failed:", error); res.statusCode = 503; res.end("<!doctype html><h1>Vehicle inventory could not be loaded</h1>"); }
       return;
     }
     if (url.pathname !== "/") { res.writeHead(302, { Location: "/" }); res.end(); return; }
