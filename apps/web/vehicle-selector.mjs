@@ -376,6 +376,7 @@ export function buildDiscoverySelectorIndex(ledgerRows, engineRows) {
     const prefix = row.make + " " + row.model;
     const fallback = String(raw.name ?? "").startsWith(prefix) ? String(raw.name).slice(prefix.length).trim() : raw.name;
     const label = commercialVersionLabel(raw.variant || fallback, row.generation);
+    for (const id of raw.catalogueSourceIds ?? []) { if (engines.has(id)) claimed.add(id); }
     const candidates = [...new Set(raw.engineCandidateIds ?? [])].map(id=>engines.get(id)).filter(Boolean);
     const exact = candidates.length === 1 ? candidates[0] : null;
     // Catalogue provenance plus matching explicit identity dimensions. Missing
@@ -388,7 +389,7 @@ export function buildDiscoverySelectorIndex(ledgerRows, engineRows) {
       row.bodyStyleKey && row.bodyStyleKey === exact.row.bodyStyleKey;
     if (mapped) claimed.add(exact.row.id);
     result.push({...row, ledgerId:row.id, engineId:mapped ? exact.row.id : null,
-      engineLabel:label, priceLabel:null, yearEvidenceOnly:true, productionTo:normalizeYear(raw.modelYearTo), canonical:Boolean(mapped),
+      engineLabel:label, priceLabel:null, offerYears:raw.offerYears ?? [], yearEvidenceOnly:true, productionTo:normalizeYear(raw.modelYearTo), canonical:Boolean(mapped),
       tcoReady:Boolean(mapped && exact.row.tcoReady), markets:mapped ? exact.row.markets : [],
       scenarioKeys:[], identityStatus:raw.identityStatus ?? "UNKNOWN"});
   }
@@ -443,8 +444,8 @@ export function getModelOptions(records, make, mode = "all") {
 }
 
 function spanYearsForRecord(rec) {
-  if (rec.productionFrom === null) return [];
-  if (rec.yearEvidenceOnly && rec.productionTo === null) return [rec.productionFrom];
+  if (rec.productionFrom === null) return rec.offerYears ?? [];
+  if (rec.yearEvidenceOnly && rec.productionTo === null) return [...new Set([rec.productionFrom,...(rec.offerYears ?? [])])];
   const end = rec.productionTo !== null ? Math.min(rec.productionTo, CURRENT_MODEL_YEAR + 1) : CURRENT_MODEL_YEAR;
   if (end < rec.productionFrom) return [rec.productionFrom];
   const years = [];
@@ -456,7 +457,9 @@ function matchesYear(rec, yearToken) {
   if (!yearToken) return false;
   if (yearToken === YEAR_UNSPECIFIED) return rec.yearEvidenceOnly ? rec.productionFrom === null : true;
   const yr = normalizeYear(yearToken);
-  if (yr === null || rec.productionFrom === null) return false;
+  if (yr === null) return false;
+  if (rec.offerYears?.includes(yr)) return true;
+  if (rec.productionFrom === null) return false;
   if (rec.yearEvidenceOnly && rec.productionTo === null) return yr === rec.productionFrom;
   const end = rec.productionTo !== null ? rec.productionTo : CURRENT_MODEL_YEAR;
   return yr >= rec.productionFrom && yr <= Math.max(rec.productionFrom, end);
