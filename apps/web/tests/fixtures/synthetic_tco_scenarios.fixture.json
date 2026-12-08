@@ -1,0 +1,76 @@
+{
+  "fixture_classification": "SYNTHETIC_TEST_FIXTURE_ONLY",
+  "customer_facing": false,
+  "description": "Explicitly synthetic unit test fixtures kept separate from customer-facing inventory data for testing ambiguous dual-market selection and missing/unsupported market rejection.",
+  "scenarios": [
+    {
+      "config_id": "synthetic.demo-ev.dual-market.bev",
+      "market": "AT",
+      "label": "Synthetic Demo EV Dual-Market (AT)",
+      "make": "Synthetic",
+      "model": "Demo EV",
+      "variant": "Dual-Market",
+      "powertrain": "BEV",
+      "visibility": "SYNTHETIC_TEST_FIXTURE",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
+      "consumption_kwh_100km": 16.0,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 42000,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 40.0,
+      "motor_tax_horizon_eur": 2400.0,
+      "energy_5y_eur": 4200.0,
+      "maintenance_5y_eur": 2400.0,
+      "insurance_5y_eur": 3000.0,
+      "tyres_5y_eur": 1200.0,
+      "inspection_5y_eur": 300.0,
+      "total_5y_eur": 13500.0,
+      "total_5y_eur_label": "5y Operating + Tax only (excludes purchase price, depreciation, and financing)",
+      "monthly_eur": 225.0,
+      "operating_5y_excl_list_eur": 13500.0,
+      "country_pack": "AT@1.2.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": "SYNTHETIC_TEST_FIXTURE_ONLY"
+    },
+    {
+      "config_id": "synthetic.demo-ev.dual-market.bev",
+      "market": "DE",
+      "label": "Synthetic Demo EV Dual-Market (DE)",
+      "make": "Synthetic",
+      "model": "Demo EV",
+      "variant": "Dual-Market",
+      "powertrain": "BEV",
+      "visibility": "SYNTHETIC_TEST_FIXTURE",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
+      "consumption_kwh_100km": 16.0,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 40000,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 0.0,
+      "motor_tax_horizon_eur": 0.0,
+      "energy_5y_eur": 4341.6,
+      "maintenance_5y_eur": 2400.0,
+      "insurance_5y_eur": 3000.0,
+      "tyres_5y_eur": 1200.0,
+      "inspection_5y_eur": 300.0,
+      "total_5y_eur": 11241.6,
+      "total_5y_eur_label": "5y Operating + Tax only (excludes purchase price, depreciation, and financing)",
+      "monthly_eur": 187.36,
+      "operating_5y_excl_list_eur": 11241.6,
+      "country_pack": "DE@0.1.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": "SYNTHETIC_TEST_FIXTURE_ONLY"
+    }
+  ],
+  "invalid_market_cases": [
+    {
+      "config_id": "synthetic.invalid.missing-market.bev",
+      "label": "Synthetic Missing Market"
+    },
+    {
+      "config_id": "synthetic.invalid.unsupported-ch.bev",
+      "market": "CH",
+      "label": "Synthetic Unsupported CH Market"
+    }
+  ]
+}

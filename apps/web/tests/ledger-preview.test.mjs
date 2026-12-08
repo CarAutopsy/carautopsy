@@ -192,9 +192,12 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
     assert.ok(jaecoo1jc201.matchedConfigIds.length >= 1, "1JC201 should match JAECOO 8 PHEV");
   }
 
-  // R-INT-009: Segment isolation, Tesla/BYD/XPeng browsing, TCO readiness & 10 EV scenarios
-  assert.equal(data.tcoScenarios.length, 10);
-  assert.equal(filterRows(data.rows, "", "", "", "", "scenario").length, 10);
+  // R-INT-009 / R-INT-010: Segment isolation, Tesla/BYD/XPeng browsing, TCO readiness & 20 EV scenarios + near-ready queue
+  assert.equal(data.tcoScenarios.length, 20);
+  const uniqueScenarioConfigs = new Set(data.tcoScenarios.map(s => s.config_id)).size;
+  assert.equal(filterRows(data.rows, "", "", "", "", "scenario").length, uniqueScenarioConfigs);
+  assert.equal(data.counts.tco_near_ready_count, data.ownerInternal ? 165 : 147);
+  assert.equal(filterRows(data.rows, "", "", "", "", "near-ready").length, data.counts.tco_near_ready_count);
   const exeedCommercial = filterRows(data.rows, "", "EXEED", "", "European commercial");
   assert.equal(exeedCommercial.length, 0);
   const exeedNonEu = filterRows(data.rows, "", "EXEED", "", "Non-European research");

@@ -3,7 +3,13 @@ import { expect, test } from "@playwright/test";
 test("one page displays consolidated inventory, segment isolation, and comparator", async ({ page }) => {
   await page.goto("/?make=Tesla");
   await expect(page.getByRole("heading", { name: "Consolidated vehicle database" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Side-by-Side EV TCO Comparator" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Side-by-Side EV Operating & Tax Cost Comparator" })).toBeVisible();
+  await expect(page.locator("#tco-comparator")).toContainText("depreciation, and financing are excluded");
+  const bodyText = await page.locator("body").innerText();
+  expect(bodyText).toContain("€");
+  expect(bodyText).not.toContain("\u0393\u00e9\u00bc");
+  expect(bodyText).not.toContain("\u252c\u2556");
+  expect(bodyText).not.toContain("\ufffd");
   await expect(page.locator("details[data-entry-id]")).not.toHaveCount(0);
   await expect(page.getByRole("heading", { name: /^Model 3\b/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /^Model Y\b/ })).toBeVisible();
