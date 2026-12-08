@@ -735,7 +735,7 @@ el("fw-sel-add")?.addEventListener("click", () => {
   status("Added " + id + " to comparison (" + selected.length + " / " + FW_MAX_COMPARE + ").");
 });
 el("fw-search")?.addEventListener("click", () => { search().catch(err => status(String(err.message || err), true)); });
-el("fw-q").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); search().catch(err => status(String(err.message || err), true)); } });
+el("fw-q")?.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); search().catch(err => status(String(err.message || err), true)); } });
 el("fw-calc").addEventListener("click", () => { calculate().catch(err => { status(String(err.message || err), true); el("fw-calc").disabled = false; }); });
 el("fw-print").addEventListener("click", () => { window.print(); });
 el("fw-clear")?.addEventListener("click", () => { selected = []; columns = []; renderResults(); renderChips(); renderOutput(); });
