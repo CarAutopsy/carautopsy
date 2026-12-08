@@ -385,6 +385,8 @@ export async function loadInventory(root = ROOT) {
       configs_with_battery: inv.summary.configs_with_battery,
       configs_with_at_own_weight: inv.summary.configs_with_at_own_weight,
       family_gaps: inv.summary.first100_families_without_configs,
+      first100_families_total: inv.summary.first100_families_total,
+      first100_families_with_configs: inv.summary.first100_families_with_configs,
       motor_atlas_correction_applications: inv.summary.motor_atlas_correction_applications,
       average_completeness_score: inv.summary.average_completeness_score,
       nexus_eligible_issues: inv.summary.nexus_eligible_issues,
@@ -429,9 +431,12 @@ export function filterRows(rows, query = "", make = "", category = "", segment =
     if (segment && row.segment !== segment) return false;
     if (powertrain && row.powertrain !== powertrain) return false;
     if (tcoFilter === "scenario" && !row.tcoScenario) return false;
-    if (tcoFilter === "ready" && !row.tcoReady) return false;
+    if (tcoFilter === "ready" && row.tcoReady !== true) return false;
     if (tcoFilter === "near-ready" && !row.tcoNearReady) return false;
     if (tcoFilter === "missing" && (row.tcoReady || row.segment !== "European commercial")) return false;
+    // Fail-closed: only explicitly TCO-ready rows leave the research pool;
+    // held, quarantined, gap and unflagged records are never inflated.
+    if (tcoFilter === "research" && row.tcoReady === true) return false;
     if (!tokens.length) return true;
     const codes = row.identifierCodes ?? [];
     const freeText = `${row.id} ${row.name} ${row.make} ${row.model} ${row.status} ${row.fields.filter(pair => !IDENTIFIER_FIELD_SET.has(pair[0])).map(pair => pair[1]).join(" ")}`.toLocaleLowerCase();

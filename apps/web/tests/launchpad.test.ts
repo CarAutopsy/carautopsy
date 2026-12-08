@@ -6,8 +6,10 @@ import { formatEur, loanPayment, recalculate, type Baseline, type Vehicle } from
 import {
   buildCatalogueParams,
   cardFromDetail,
+  filterByTcoReadiness,
   firstOfferPriceLabel,
   humanizeFieldPath,
+  isTcoReadinessFilter,
   marketPriceLabels,
   photoUrlFromDetail,
   sortCatalogueItems,
@@ -15,7 +17,10 @@ import {
   summarizeCoverage,
   tcoReadinessBadge,
   vehicleMonogram,
+  type TcoReadinessFilter,
 } from "../src/lib/inventory.ts";
+import { filterRows } from "../ledger-data.mjs";
+import { page } from "../ledger-preview.mjs";
 
 const baseline: Baseline = {
   annualKm: 15000,
@@ -300,4 +305,121 @@ test("catalogue query builder carries a non-default sort and rejects unknown val
   assert.equal(buildCatalogueParams({ sort: "default" }).get("sort"), null);
   assert.equal(buildCatalogueParams({ sort: "bogus" }).get("sort"), null);
   assert.equal(buildCatalogueParams({}).get("sort"), null);
+});
+
+test("tcoReadiness filter guard accepts only the three canonical values", () => {
+  for (const value of ["all", "ready", "research"]) assert.equal(isTcoReadinessFilter(value), true);
+  for (const value of ["", "All", "READY", "tco-ready", null, undefined, 7, {}]) {
+    assert.equal(isTcoReadinessFilter(value), false);
+  }
+});
+
+const readinessItems = [
+  { variant_id: "ready.plain", accepted: true },
+  { variant_id: "ready.markets", accepted: true, quarantined: false },
+  { variant_id: "research.plain", accepted: false },
+  { variant_id: "held", accepted: true, quarantined: true },
+  { variant_id: "unflagged" },
+];
+
+test("readiness filter partitions the catalogue without inflating ready counts", () => {
+  const all = filterByTcoReadiness(readinessItems, "all");
+  const ready = filterByTcoReadiness(readinessItems, "ready");
+  const research = filterByTcoReadiness(readinessItems, "research");
+  assert.deepEqual(all.map((item) => item.variant_id), readinessItems.map((item) => item.variant_id));
+  assert.notEqual(all, readinessItems);
+  assert.deepEqual(ready.map((item) => item.variant_id), ["ready.plain", "ready.markets"]);
+  assert.deepEqual(research.map((item) => item.variant_id), ["research.plain", "held", "unflagged"]);
+  assert.equal(ready.length + research.length, all.length);
+  assert.deepEqual(filterByTcoReadiness([], "ready"), []);
+});
+
+test("readiness filter fails closed on held, malformed and unknown inputs", () => {
+  const malformed = [
+    { variant_id: "string-accepted", accepted: "true" },
+    { variant_id: "numeric-accepted", accepted: 1 },
+    { variant_id: "held-with-markets", accepted: true, quarantined: true },
+    { variant_id: "null-flags", accepted: null, quarantined: null },
+  ] as unknown as Array<{ accepted?: boolean; quarantined?: boolean }>;
+  assert.deepEqual(filterByTcoReadiness(malformed, "ready"), []);
+  assert.equal(filterByTcoReadiness(malformed, "research").length, malformed.length);
+  assert.deepEqual(filterByTcoReadiness(readinessItems, "bogus" as TcoReadinessFilter), []);
+});
+
+test("catalogue query builder deep-links tcoReadiness and omits default or unknown values", () => {
+  assert.equal(buildCatalogueParams({ tcoReadiness: "ready" }).get("tcoReadiness"), "ready");
+  assert.equal(buildCatalogueParams({ tcoReadiness: "research" }).get("tcoReadiness"), "research");
+  assert.equal(buildCatalogueParams({ tcoReadiness: "all" }).get("tcoReadiness"), null);
+  assert.equal(buildCatalogueParams({ tcoReadiness: "bogus" }).get("tcoReadiness"), null);
+  assert.equal(buildCatalogueParams({}).get("tcoReadiness"), null);
+  const combined = buildCatalogueParams({ make: "Tesla", page: 2, sort: "price_asc", tcoReadiness: "ready" });
+  assert.equal(combined.get("make"), "Tesla");
+  assert.equal(combined.get("page"), "2");
+  assert.equal(combined.get("sort"), "price_asc");
+  assert.equal(combined.get("tcoReadiness"), "ready");
+});
+
+const ledgerFilterRows = [
+  { id: "cfg.ready", make: "Tesla", category: "Vehicle configuration", segment: "European commercial", tcoReady: true, fields: [], identifierCodes: [] },
+  { id: "cfg.partial", make: "Tesla", category: "Vehicle configuration", segment: "European commercial", tcoReady: false, fields: [], identifierCodes: [] },
+  { id: "gap:family", make: "Tesla", category: "Research gap (family only)", segment: "Research gap (family only)", fields: [], identifierCodes: [] },
+  { id: "catalog:held", make: "Tesla", category: "Catalogue record", status: "Restricted — specifications withheld", fields: [], identifierCodes: [] },
+  { id: "cfg.malformed", make: "Tesla", category: "Vehicle configuration", segment: "European commercial", tcoReady: "yes", fields: [], identifierCodes: [] },
+];
+
+test("ledger research filter keeps every non-ready record and never inflates readiness", () => {
+  const research = filterRows(ledgerFilterRows, "", "", "", "", "research").map((row: { id: string }) => row.id);
+  assert.deepEqual(research, ["cfg.partial", "gap:family", "catalog:held", "cfg.malformed"]);
+  const ready = filterRows(ledgerFilterRows, "", "", "", "", "ready").map((row: { id: string }) => row.id);
+  assert.deepEqual(ready, ["cfg.ready"]);
+  const all = filterRows(ledgerFilterRows, "", "", "", "", "");
+  assert.equal(all.length, ledgerFilterRows.length);
+  const combined = filterRows(ledgerFilterRows, "", "Tesla", "", "European commercial", "research");
+  assert.deepEqual(combined.map((row: { id: string }) => row.id), ["cfg.partial", "cfg.malformed"]);
+});
+
+const previewCounts = {
+  distinct_manufacturers: 2,
+  unique_configurations: 3,
+  average_completeness_score: 50,
+  configs_with_price: 1,
+  configs_with_power: 2,
+  configs_with_battery: 2,
+  nexus_eligible_issues: 0,
+  sqlite_table_counts: { identifier_observations: 0 },
+  segments: {},
+  tco_ready_count: 1,
+  tco_scenario_count: 20,
+  tco_near_ready_count: 5,
+  family_gaps: 7,
+  first100_families_total: 100,
+  first100_families_with_configs: 93,
+};
+
+const previewData = { rows: [], ownerInternal: false, tcoScenarios: [], counts: previewCounts };
+
+test("preview summary reads FIRST100 coverage and TCO counts from the payload, not a baseline", () => {
+  const html = page(previewData, new URL("http://127.0.0.1/"));
+  assert.ok(html.includes("20 EV Op. + Tax Scenarios"));
+  assert.ok(html.includes("1 statutory TCO-ready (5 near-ready)"));
+  assert.ok(html.includes("FIRST100 families: 93 of 100 populated, 7 unpopulated gaps"));
+  const sparse = page(
+    { ...previewData, counts: { ...previewCounts, tco_scenario_count: undefined, first100_families_total: undefined, first100_families_with_configs: undefined, family_gaps: undefined } },
+    new URL("http://127.0.0.1/"),
+  );
+  assert.ok(sparse.includes("UNKNOWN EV Op. + Tax Scenarios"));
+  assert.ok(!sparse.includes("10 EV Op. + Tax Scenarios"));
+  assert.ok(sparse.includes("FIRST100 families: UNKNOWN of UNKNOWN populated, UNKNOWN unpopulated gaps"));
+});
+
+test("preview offers a Research Only readiness option with a clean deep link and empty state", () => {
+  const html = page(previewData, new URL("http://127.0.0.1/?tco=research"));
+  assert.ok(html.includes('<option value="research" selected>Research Only (not TCO-ready)</option>'));
+  assert.ok(html.includes('class="empty-state" role="status"'));
+  assert.ok(html.includes("<strong>TCO readiness:</strong> Research Only (not TCO-ready)"));
+  assert.ok(html.includes('<a href="/" id="reset-filters" class="reset-filters">Reset all filters</a>'));
+  const combined = page(previewData, new URL("http://127.0.0.1/?tco=research&make=Tesla&segment=European+commercial"));
+  assert.ok(combined.includes("<strong>Make:</strong> Tesla"));
+  assert.ok(combined.includes("<strong>Segment:</strong> European commercial"));
+  assert.ok(combined.includes("<strong>TCO readiness:</strong> Research Only (not TCO-ready)"));
 });

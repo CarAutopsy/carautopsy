@@ -5,8 +5,10 @@ import Link from "next/link";
 import type { EngineCoverage, EngineVehicle, EngineVehicleDetail } from "../lib/engine";
 import {
   buildCatalogueParams,
+  filterByTcoReadiness,
   firstOfferPriceLabel,
   isCatalogueSort,
+  isTcoReadinessFilter,
   marketPriceLabels,
   photoUrlFromDetail,
   sortCatalogueItems,
@@ -15,6 +17,7 @@ import {
   tcoReadinessBadge,
   vehicleMonogram,
   type CatalogueSort,
+  type TcoReadinessFilter,
 } from "../lib/inventory";
 import { MarketPrices, SpecStrip, StatusPill, VehiclePhoto } from "./Ui";
 
@@ -34,6 +37,7 @@ type Props = {
   initialQuery?: string;
   initialPage?: number;
   initialSort?: string;
+  initialTcoReadiness?: string;
 };
 
 const SORT_OPTIONS: Array<{ value: CatalogueSort; label: string }> = [
@@ -41,6 +45,12 @@ const SORT_OPTIONS: Array<{ value: CatalogueSort; label: string }> = [
   { value: "price_asc", label: "Price (lowest first)" },
   { value: "power_desc", label: "Power (highest first)" },
   { value: "completeness_desc", label: "Data completeness" },
+];
+
+const TCO_READINESS_OPTIONS: Array<{ value: TcoReadinessFilter; label: string }> = [
+  { value: "all", label: "All vehicles" },
+  { value: "ready", label: "TCO Calculation-Ready" },
+  { value: "research", label: "Research Only" },
 ];
 
 function statusLabel(item: EngineVehicle): string {
@@ -57,6 +67,7 @@ export default function CatalogueClient({
   initialQuery = "",
   initialPage = 0,
   initialSort = "default",
+  initialTcoReadiness = "all",
 }: Props) {
   const [items, setItems] = useState<EngineVehicle[]>([]);
   const [facets, setFacets] = useState<Facets>(EMPTY_FACETS);
@@ -74,6 +85,9 @@ export default function CatalogueClient({
   const [page, setPage] = useState(initialPage > 0 ? initialPage : 0);
   const [total, setTotal] = useState(0);
   const [sort, setSort] = useState<CatalogueSort>(isCatalogueSort(initialSort) ? initialSort : "default");
+  const [tcoReadiness, setTcoReadiness] = useState<TcoReadinessFilter>(
+    isTcoReadinessFilter(initialTcoReadiness) ? initialTcoReadiness : "all",
+  );
   const [details, setDetails] = useState<Record<string, EngineVehicleDetail>>({});
 
   const loadFacets = useCallback((signal: AbortSignal) => {
@@ -196,11 +210,11 @@ export default function CatalogueClient({
 
   const buildUrl = useCallback(
     (pageOverride: number) => {
-      const params = buildCatalogueParams({ q: query, make, model, year, powertrain, body_style: bodyStyle, page: pageOverride, sort });
+      const params = buildCatalogueParams({ q: query, make, model, year, powertrain, body_style: bodyStyle, page: pageOverride, sort, tcoReadiness });
       const qs = params.toString();
       return qs ? `/catalogue/configurations?${qs}` : "/catalogue/configurations";
     },
-    [query, make, model, year, powertrain, bodyStyle, sort],
+    [query, make, model, year, powertrain, bodyStyle, sort, tcoReadiness],
   );
 
   // Keep the address bar shareable; pagination pushes history so browser
@@ -221,6 +235,8 @@ export default function CatalogueClient({
       setBodyStyle(params.get("body_style") ?? "");
       const urlSort = params.get("sort");
       setSort(isCatalogueSort(urlSort) ? urlSort : "default");
+      const urlReadiness = params.get("tcoReadiness");
+      setTcoReadiness(isTcoReadinessFilter(urlReadiness) ? urlReadiness : "all");
       const parsed = Number.parseInt(params.get("page") ?? "0", 10);
       setPage(Number.isFinite(parsed) && parsed > 0 ? parsed : 0);
     }
@@ -250,12 +266,23 @@ export default function CatalogueClient({
     setPowertrain("");
     setBodyStyle("");
     setSort("default");
+    setTcoReadiness("all");
     setPage(0);
   }
 
   const counts = summarizeCoverage(coverage);
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const sortedItems = sortCatalogueItems(items, sort, details);
+  const sortedItems = sortCatalogueItems(filterByTcoReadiness(items, tcoReadiness), sort, details);
+  const readinessLabel = TCO_READINESS_OPTIONS.find((option) => option.value === tcoReadiness)?.label ?? "All vehicles";
+  const activeFilters = ([
+    ["Search", query],
+    ["Make", make],
+    ["Model", model],
+    ["Model year", year],
+    ["Powertrain", powertrain],
+    ["Body style", bodyStyle],
+    ["TCO readiness", tcoReadiness === "all" ? "" : readinessLabel],
+  ] as Array<[string, string]>).filter(([, value]) => value);
 
   function toggle(id: string) {
     setSelected((current) =>
@@ -341,6 +368,24 @@ export default function CatalogueClient({
             ))}
           </select>
         </label>
+        <label>
+          TCO readiness
+          <select
+            className="input"
+            data-testid="catalogue-tco-readiness"
+            value={tcoReadiness}
+            onChange={(e) => {
+              if (isTcoReadinessFilter(e.target.value)) {
+                setTcoReadiness(e.target.value);
+                setPage(0);
+              }
+            }}
+          >
+            {TCO_READINESS_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>{option.label}</option>
+            ))}
+          </select>
+        </label>
       </section>
       <div className="catalogue-toolbar">
         <label className="catalogue-sort">
@@ -367,6 +412,28 @@ export default function CatalogueClient({
         </p>
       </section>
       {loading && <p className="muted">Loading variants...</p>}
+      {!loading && !error && sortedItems.length === 0 && (
+        <section className="card empty-state" role="status" data-testid="catalogue-empty-state">
+          <h2>No matching vehicles</h2>
+          {activeFilters.length > 0 ? (
+            <>
+              <p>No records on this page match the active filters:</p>
+              <ul>
+                {activeFilters.map(([name, value]) => (
+                  <li key={name}><strong>{name}:</strong> {value}</li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p>No records are available in this view.</p>
+          )}
+          <div className="actions">
+            <button type="button" className="button button-secondary" data-testid="catalogue-empty-reset" onClick={resetFilters}>
+              Reset filters
+            </button>
+          </div>
+        </section>
+      )}
       {sortedItems.length > 0 && (
         <section className="vehicle-card-grid">
           {sortedItems.map((item) => {
@@ -394,7 +461,8 @@ export default function CatalogueClient({
           })}
         </section>
       )}
-      <section className="table-wrap">
+      {sortedItems.length > 0 && (
+      <section className="table-wrap" data-testid="catalogue-table">
         <table className="data-table">
           <caption className="sr-only">Canonical vehicle variants</caption>
           <thead>
@@ -432,11 +500,14 @@ export default function CatalogueClient({
           </tbody>
         </table>
       </section>
+      )}
+      {sortedItems.length > 0 && (
       <div className="pagination">
         <button type="button" className="button button-secondary" disabled={page === 0} onClick={() => goToPage(Math.max(0, page - 1))}>Previous</button>
         <span className="muted small">Page {page + 1} of {totalPages}</span>
         <button type="button" className="button button-secondary" disabled={page + 1 >= totalPages} onClick={() => goToPage(page + 1)}>Next</button>
       </div>
+      )}
       {selected.length > 0 && (
         <div className="actions">
           <a className="button button-primary" href={`/compare?v=${selected.map(encodeURIComponent).join(",")}`}>

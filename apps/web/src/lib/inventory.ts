@@ -128,6 +128,29 @@ export function tcoReadinessBadge(item: {
   return { label: "Calculation-ready", tone: "ready" };
 }
 
+export const TCO_READINESS_FILTERS = ["all", "ready", "research"] as const;
+
+export type TcoReadinessFilter = (typeof TCO_READINESS_FILTERS)[number];
+
+export function isTcoReadinessFilter(value: unknown): value is TcoReadinessFilter {
+  return typeof value === "string" && (TCO_READINESS_FILTERS as readonly string[]).includes(value);
+}
+
+// Fail-closed readiness filter: only records that are explicitly accepted
+// (boolean true) and not quarantined count as calculation-ready. Research
+// only, quarantined, held and malformed records are never inflated into the
+// ready population; an unrecognized filter value matches nothing.
+export function filterByTcoReadiness<T extends { accepted?: boolean; quarantined?: boolean }>(
+  items: T[],
+  filter: TcoReadinessFilter,
+): T[] {
+  if (filter === "all") return [...items];
+  const isReady = (item: T) => item.accepted === true && item.quarantined !== true;
+  if (filter === "ready") return items.filter(isReady);
+  if (filter === "research") return items.filter((item) => !isReady(item));
+  return [];
+}
+
 function offerRecord(offer: unknown): Record<string, unknown> | null {
   return record(offer);
 }
@@ -325,6 +348,7 @@ export function buildCatalogueParams(values: {
   body_style?: string;
   page?: number;
   sort?: string;
+  tcoReadiness?: string;
 }): URLSearchParams {
   const params = new URLSearchParams();
   const clean = (value: string | undefined) => (value || "").trim();
@@ -338,5 +362,8 @@ export function buildCatalogueParams(values: {
     params.set("page", String(values.page));
   }
   if (isCatalogueSort(values.sort) && values.sort !== "default") params.set("sort", values.sort);
+  if (isTcoReadinessFilter(values.tcoReadiness) && values.tcoReadiness !== "all") {
+    params.set("tcoReadiness", values.tcoReadiness);
+  }
   return params;
 }
