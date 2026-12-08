@@ -15,9 +15,9 @@ export const ENGINE_BASE = process.env.CARAUTOPSY_ENGINE_URL || "http://127.0.0.
 export function proxyEngine(req, res, url, engineBase = ENGINE_BASE) {
   const allowedGet = new Set(["/health", "/defaults", "/facets", "/vehicles"]);
   const allowedPost = new Set(["/scenario", "/report", "/finance"]);
-  const pathname = url.pathname;
-  const isAllowedGet = req.method === "GET" && (allowedGet.has(pathname) || pathname.startsWith("/vehicles/"));
-  const isAllowedPost = req.method === "POST" && allowedPost.has(pathname);
+  const upstreamPath = url.pathname.slice("/engine".length) || "/";
+  const isAllowedGet = req.method === "GET" && (allowedGet.has(upstreamPath) || upstreamPath.startsWith("/vehicles/"));
+  const isAllowedPost = req.method === "POST" && allowedPost.has(upstreamPath);
   if (!isAllowedGet && !isAllowedPost) {
     res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
     res.end(JSON.stringify({ error: "not found" }));
@@ -31,7 +31,7 @@ export function proxyEngine(req, res, url, engineBase = ENGINE_BASE) {
     res.end(JSON.stringify({ error: "CARAUTOPSY_ENGINE_URL is not a valid URL" }));
     return;
   }
-  const path = pathname + url.search;
+  const path = upstreamPath + url.search;
   const chunks = [];
   let size = 0;
   let overflow = false;
