@@ -1,0 +1,3533 @@
+{
+  "schema_version": "carautopsy.r_int_013_digest.v1",
+  "work_order": "ROSETTA R-INT-013 Morning Research Integration",
+  "independent_of_submitter": true,
+  "independent_audit_sources": [
+    "NEXUS #314-#320 published independent intake reviews (realarchitekt, 2026-12-08T06:35Z)",
+    "ROSETTA R-INT-013 pre-audit SHA-256 + HTTP OEM URL verification"
+  ],
+  "isolation_316": {
+    "nexus_issue": 316,
+    "title": "[INTAKE] deepseek - FIRST100 EU Mainstream Batch 1 (Hyundai i10/i20, Kia EV6/Niro, Peugeot 308)",
+    "state": "OPEN",
+    "isolated": true,
+    "disposition": "ISOLATED_LOCAL_ONLY_HOLD",
+    "payload_fetched": false,
+    "database_integrated": false
+  },
+  "summary": {
+    "new_configurations_emitted": 52,
+    "existing_config_enrichments": 32,
+    "gemini_317_configs_added": 0,
+    "gemini_317_targets_enriched": 15,
+    "duplicate_observations_prevented": 53,
+    "unresolved_conflicts_count": 8,
+    "http_oem_urls_verified": 79,
+    "http_oem_urls_total": 86
+  },
+  "records": [
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:N-Connecta e-4ORCE 5S",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "N-Connecta e-4ORCE 5S",
+      "powertrain": "HEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 157.0
+      },
+      "assertions": {
+        "system_power_kw": 157.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 51910.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-1",
+          "note": "Qwen #320 row 1 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 157.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:N-Connecta e-4ORCE 7S",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "N-Connecta e-4ORCE 7S",
+      "powertrain": "HEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 157.0
+      },
+      "assertions": {
+        "system_power_kw": 157.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 53210.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-2",
+          "note": "Qwen #320 row 2 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 157.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:N-Trek e-4ORCE 5S",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "N-Trek e-4ORCE 5S",
+      "powertrain": "HEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 157.0
+      },
+      "assertions": {
+        "system_power_kw": 157.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 53340.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-3",
+          "note": "Qwen #320 row 3 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 157.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:N-Trek e-4ORCE 7S",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "N-Trek e-4ORCE 7S",
+      "powertrain": "HEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 157.0
+      },
+      "assertions": {
+        "system_power_kw": 157.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 55063.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-4",
+          "note": "Qwen #320 row 4 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 157.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:Tekna e-4ORCE 5S",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "Tekna e-4ORCE 5S",
+      "powertrain": "HEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 157.0
+      },
+      "assertions": {
+        "system_power_kw": 157.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 55680.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-5",
+          "note": "Qwen #320 row 5 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 157.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:Tekna e-4ORCE 7S",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "Tekna e-4ORCE 7S",
+      "powertrain": "HEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 157.0
+      },
+      "assertions": {
+        "system_power_kw": 157.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 57421.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-6",
+          "note": "Qwen #320 row 6 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 157.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:Tekna+ e-4ORCE 5S",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "Tekna+ e-4ORCE 5S",
+      "powertrain": "HEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 157.0
+      },
+      "assertions": {
+        "system_power_kw": 157.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 60303.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-7",
+          "note": "Qwen #320 row 7 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 157.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:Tekna+ e-4ORCE 7S",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "Tekna+ e-4ORCE 7S",
+      "powertrain": "HEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 157.0
+      },
+      "assertions": {
+        "system_power_kw": 157.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 61613.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-8",
+          "note": "Qwen #320 row 8 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 157.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:Acenta e-POWER",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "Acenta e-POWER",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 150.0,
+        "wltp_consumption_l_100km": 5.6
+      },
+      "assertions": {
+        "system_power_kw": 150.0,
+        "wltp_consumption_l_100km": 5.6
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 42890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-9",
+          "note": "Qwen #320 row 9 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 150.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:Acenta e-4ORCE",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "Acenta e-4ORCE",
+      "powertrain": "HEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 157.0
+      },
+      "assertions": {
+        "system_power_kw": 157.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46390.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-10",
+          "note": "Qwen #320 row 10 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 157.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:N-Connecta e-POWER",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "N-Connecta e-POWER",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 150.0,
+        "wltp_consumption_l_100km": 5.7
+      },
+      "assertions": {
+        "system_power_kw": 150.0,
+        "wltp_consumption_l_100km": 5.7
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-11",
+          "note": "Qwen #320 row 11 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 150.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:X-Trail:T33:N-Connecta e-4ORCE",
+      "make": "Nissan",
+      "model_raw": "X-Trail",
+      "generation_raw": "T33",
+      "variant_raw": "N-Connecta e-4ORCE",
+      "powertrain": "HEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 157.0
+      },
+      "assertions": {
+        "system_power_kw": 157.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 50490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-12",
+          "note": "Qwen #320 row 12 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Nissan X-Trail 157.0 kW tagged system_power_kw (e-POWER series hybrid, not ICE kW)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:Leaf:gen3-2026:Engage+",
+      "make": "Nissan",
+      "model_raw": "Leaf",
+      "generation_raw": "gen3-2026",
+      "variant_raw": "Engage+",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 40650.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-14",
+          "note": "Qwen #320 row 14 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:Leaf:gen3-2026:Advance 75 kWh",
+      "make": "Nissan",
+      "model_raw": "Leaf",
+      "generation_raw": "gen3-2026",
+      "variant_raw": "Advance 75 kWh",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "battery_usable_kwh": 75.0,
+        "wltp_range_km": 622.0,
+        "electric_peak_power_kw": 160.0,
+        "wltp_consumption_kwh_100km": 14.4
+      },
+      "assertions": {
+        "battery_usable_kwh": 75.0,
+        "wltp_range_km": 622.0,
+        "electric_peak_power_kw": 160.0,
+        "wltp_consumption_kwh_100km": 14.4
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 48750.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-15",
+          "note": "Qwen #320 row 15 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 45500.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-19",
+          "note": "Qwen #320 row 19 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:Leaf:gen3-2026:Evolve 75 kWh",
+      "make": "Nissan",
+      "model_raw": "Leaf",
+      "generation_raw": "gen3-2026",
+      "variant_raw": "Evolve 75 kWh",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "battery_usable_kwh": 75.0,
+        "electric_peak_power_kw": 160.0,
+        "wltp_consumption_kwh_100km": 14.7
+      },
+      "assertions": {
+        "battery_usable_kwh": 75.0,
+        "electric_peak_power_kw": 160.0,
+        "wltp_consumption_kwh_100km": 14.7
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 51250.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-16",
+          "note": "Qwen #320 row 16 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 48000.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-20",
+          "note": "Qwen #320 row 20 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Nissan:Leaf:gen3-2026:Engage+ 75 kWh",
+      "make": "Nissan",
+      "model_raw": "Leaf",
+      "generation_raw": "gen3-2026",
+      "variant_raw": "Engage+ 75 kWh",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 160.0,
+        "battery_usable_kwh": 75.0,
+        "wltp_consumption_kwh_100km": 14.2
+      },
+      "assertions": {
+        "electric_peak_power_kw": 160.0,
+        "battery_usable_kwh": 75.0,
+        "wltp_consumption_kwh_100km": 14.2
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 42700.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-18",
+          "note": "Qwen #320 row 18 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:KGM:Actyon:J100:Core 1.5 T-GDI",
+      "make": "KGM",
+      "model_raw": "Actyon",
+      "generation_raw": "gen1-2024",
+      "variant_raw": "Core 1.5 T-GDI",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 120.0
+      },
+      "assertions": {
+        "combustion_power_kw": 120.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 35790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-21",
+          "note": "Qwen #320 row 21 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:KGM:Actyon:J100:Bliss 1.5 T-GDI",
+      "make": "KGM",
+      "model_raw": "Actyon",
+      "generation_raw": "gen1-2024",
+      "variant_raw": "Bliss 1.5 T-GDI",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 120.0
+      },
+      "assertions": {
+        "combustion_power_kw": 120.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39450.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-22",
+          "note": "Qwen #320 row 22 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:KGM:Actyon:J100:Lux 1.5 T-GDI",
+      "make": "KGM",
+      "model_raw": "Actyon",
+      "generation_raw": "gen1-2024",
+      "variant_raw": "Lux 1.5 T-GDI",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 120.0
+      },
+      "assertions": {
+        "combustion_power_kw": 120.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 42250.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-23",
+          "note": "Qwen #320 row 23 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:KGM:Actyon:J100:Lux Dual-Tech Hybrid",
+      "make": "KGM",
+      "model_raw": "Actyon",
+      "generation_raw": "gen1-2024",
+      "variant_raw": "Lux Dual-Tech Hybrid",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 150.0,
+        "wltp_consumption_l_100km": 6.1,
+        "curb_weight_kg": 1725.0
+      },
+      "assertions": {
+        "system_power_kw": 150.0,
+        "wltp_consumption_l_100km": 6.1
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 44890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-24",
+          "note": "Qwen #320 row 24 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:KGM:Actyon:J100:Actyon 1.5 GDI Turbo Allrad",
+      "make": "KGM",
+      "model_raw": "Actyon",
+      "generation_raw": "gen1-2024",
+      "variant_raw": "Actyon 1.5 GDI Turbo Allrad",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 120.0
+      },
+      "assertions": {
+        "combustion_power_kw": 120.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:KGM:Actyon:J100:Actyon Dual-Tech Hybrid",
+      "make": "KGM",
+      "model_raw": "Actyon",
+      "generation_raw": "gen1-2024",
+      "variant_raw": "Actyon Dual-Tech Hybrid",
+      "powertrain": "HEV",
+      "drivetrain": null,
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 150.0
+      },
+      "assertions": {
+        "system_power_kw": 150.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Volkswagen:ID. Polo:MEB-Entry-2026:Trend 37 kWh",
+      "make": "Volkswagen",
+      "model_raw": "ID. Polo",
+      "generation_raw": "gen1-2026",
+      "variant_raw": "Trend 37 kWh",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 25490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-27",
+          "note": "Qwen #320 row 27 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 24995.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-28",
+          "note": "Qwen #320 row 28 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "PRE_LAUNCH_PRE_SALE_SEPARATED",
+        "PRE_LAUNCH_PRE_SALE_SEPARATED"
+      ],
+      "notices": [
+        "VW ID. Polo availability separated as pre-sale/announced (not commercially delivered).",
+        "VW ID. Polo availability separated as pre-sale/announced (not commercially delivered)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Volkswagen:ID. Polo:MEB-Entry-2026:GTI",
+      "make": "Volkswagen",
+      "model_raw": "ID. Polo",
+      "generation_raw": "gen1-2026",
+      "variant_raw": "GTI",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39995.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-29",
+          "note": "Qwen #320 row 29 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "PRE_LAUNCH_PRE_SALE_SEPARATED"
+      ],
+      "notices": [
+        "VW ID. Polo availability separated as pre-sale/announced (not commercially delivered)."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E",
+      "make": "Ford",
+      "model_raw": "Puma Gen-E",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "Gen-E (AT 46.8 kWh)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 123.5,
+        "battery_usable_kwh": 46.8
+      },
+      "assertions": {
+        "electric_peak_power_kw": 123.5
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 36890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-30",
+          "note": "Qwen #320 row 30 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E Premium",
+      "make": "Ford",
+      "model_raw": "Puma Gen-E",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "Gen-E Premium (AT 46.8 kWh)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 123.5,
+        "battery_usable_kwh": 46.8
+      },
+      "assertions": {
+        "electric_peak_power_kw": 123.5
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39390.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-31",
+          "note": "Qwen #320 row 31 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:BlueCruise Edition",
+      "make": "Ford",
+      "model_raw": "Puma Gen-E",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "BlueCruise Edition (AT 46.8 kWh)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 123.5,
+        "battery_usable_kwh": 46.8
+      },
+      "assertions": {
+        "electric_peak_power_kw": 123.5
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 42390.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-32",
+          "note": "Qwen #320 row 32 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition",
+      "make": "Ford",
+      "model_raw": "Puma Gen-E",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "Black Edition (AT 46.8 kWh)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 123.5,
+        "battery_usable_kwh": 46.8
+      },
+      "assertions": {
+        "electric_peak_power_kw": 123.5
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39390.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-33",
+          "note": "Qwen #320 row 33 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium",
+      "make": "Ford",
+      "model_raw": "Puma Gen-E",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "Gen-E Premium (DE 43 kWh)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 124.0,
+        "battery_usable_kwh": 43.0
+      },
+      "assertions": {
+        "electric_peak_power_kw": 124.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-35",
+          "note": "Qwen #320 row 35 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Sound Edition",
+      "make": "Ford",
+      "model_raw": "Puma Gen-E",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "Gen-E Sound Edition (DE 43 kWh)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 124.0,
+        "battery_usable_kwh": 43.0
+      },
+      "assertions": {
+        "electric_peak_power_kw": 124.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 42400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-36",
+          "note": "Qwen #320 row 36 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:Titanium 1.0 EcoBoost Hybrid 92 kW 6MT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "Titanium 1.0 EcoBoost Hybrid 92 kW 6MT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 92.0
+      },
+      "assertions": {
+        "system_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 29650.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-37",
+          "note": "Qwen #320 row 37 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 27900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-37",
+          "note": "Qwen #320 row 37 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:Titanium 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "Titanium 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 92.0
+      },
+      "assertions": {
+        "system_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 31850.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-38",
+          "note": "Qwen #320 row 38 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 30250.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-38",
+          "note": "Qwen #320 row 38 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:Titanium 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "Titanium 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 114.0
+      },
+      "assertions": {
+        "system_power_kw": 114.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 33350.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-39",
+          "note": "Qwen #320 row 39 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31750.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-39",
+          "note": "Qwen #320 row 39 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:ST-Line 1.0 EcoBoost Hybrid 92 kW 6MT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "ST-Line 1.0 EcoBoost Hybrid 92 kW 6MT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 92.0
+      },
+      "assertions": {
+        "system_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 31650.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-40",
+          "note": "Qwen #320 row 40 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-40",
+          "note": "Qwen #320 row 40 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:ST-Line 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "ST-Line 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 92.0
+      },
+      "assertions": {
+        "system_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 33850.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-41",
+          "note": "Qwen #320 row 41 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 32250.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-41",
+          "note": "Qwen #320 row 41 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:ST-Line 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "ST-Line 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 114.0
+      },
+      "assertions": {
+        "system_power_kw": 114.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 35350.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-42",
+          "note": "Qwen #320 row 42 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33750.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-42",
+          "note": "Qwen #320 row 42 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:ST-Line X 1.0 EcoBoost Hybrid 92 kW 6MT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "ST-Line X 1.0 EcoBoost Hybrid 92 kW 6MT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 92.0
+      },
+      "assertions": {
+        "system_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 33950.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-43",
+          "note": "Qwen #320 row 43 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 32300.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-43",
+          "note": "Qwen #320 row 43 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:ST-Line X 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "ST-Line X 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 92.0
+      },
+      "assertions": {
+        "system_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 36150.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-44",
+          "note": "Qwen #320 row 44 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 34650.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-44",
+          "note": "Qwen #320 row 44 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:ST-Line X 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "ST-Line X 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 114.0
+      },
+      "assertions": {
+        "system_power_kw": 114.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37650.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-45",
+          "note": "Qwen #320 row 45 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36150.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-45",
+          "note": "Qwen #320 row 45 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:BlueCruise Edition 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "BlueCruise Edition 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 92.0
+      },
+      "assertions": {
+        "system_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39450.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-46",
+          "note": "Qwen #320 row 46 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 37650.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-46",
+          "note": "Qwen #320 row 46 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:BlueCruise Edition 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "BlueCruise Edition 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 114.0
+      },
+      "assertions": {
+        "system_power_kw": 114.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 40950.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-47",
+          "note": "Qwen #320 row 47 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39150.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-47",
+          "note": "Qwen #320 row 47 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:ST 1.0 EcoBoost Hybrid 117 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "ST 1.0 EcoBoost Hybrid 117 kW 7AT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 117.0
+      },
+      "assertions": {
+        "system_power_kw": 117.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 43000.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-48",
+          "note": "Qwen #320 row 48 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 41300.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-48",
+          "note": "Qwen #320 row 48 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Puma:facelift-2024:ST Edition 1.0 EcoBoost Hybrid 117 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Puma",
+      "generation_raw": "facelift-2024",
+      "variant_raw": "ST Edition 1.0 EcoBoost Hybrid 117 kW 7AT",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 117.0
+      },
+      "assertions": {
+        "system_power_kw": 117.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 45000.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-49",
+          "note": "Qwen #320 row 49 AT UVP gross (net omitted pending tax-basis proof)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Tourneo Courier:V769:Trend 1.0 EcoBoost 92 kW 6MT",
+      "make": "Ford",
+      "model_raw": "Tourneo Courier",
+      "generation_raw": "V769",
+      "variant_raw": "Trend 1.0 EcoBoost 92 kW 6MT",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 92.0
+      },
+      "assertions": {
+        "combustion_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 26881.75,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-50",
+          "note": "Qwen #320 row 50 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 25450.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-50",
+          "note": "Qwen #320 row 50 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Tourneo Courier:V769:Titanium 1.0 EcoBoost 92 kW 6MT",
+      "make": "Ford",
+      "model_raw": "Tourneo Courier",
+      "generation_raw": "V769",
+      "variant_raw": "Titanium 1.0 EcoBoost 92 kW 6MT",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 92.0
+      },
+      "assertions": {
+        "combustion_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 29741.25,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-51",
+          "note": "Qwen #320 row 51 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 27590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-51",
+          "note": "Qwen #320 row 51 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Tourneo Courier:V769:Active 1.0 EcoBoost 92 kW 6MT",
+      "make": "Ford",
+      "model_raw": "Tourneo Courier",
+      "generation_raw": "V769",
+      "variant_raw": "Active 1.0 EcoBoost 92 kW 6MT",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 92.0
+      },
+      "assertions": {
+        "combustion_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 31403.75,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-52",
+          "note": "Qwen #320 row 52 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-52",
+          "note": "Qwen #320 row 52 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Tourneo Courier:V769:Trend 1.0 EcoBoost 92 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Tourneo Courier",
+      "generation_raw": "V769",
+      "variant_raw": "Trend 1.0 EcoBoost 92 kW 7AT",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 92.0
+      },
+      "assertions": {
+        "combustion_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 29541.75,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-53",
+          "note": "Qwen #320 row 53 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 27850.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-53",
+          "note": "Qwen #320 row 53 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Tourneo Courier:V769:Titanium 1.0 EcoBoost 92 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Tourneo Courier",
+      "generation_raw": "V769",
+      "variant_raw": "Titanium 1.0 EcoBoost 92 kW 7AT",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 92.0
+      },
+      "assertions": {
+        "combustion_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32727.5,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-54",
+          "note": "Qwen #320 row 54 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-54",
+          "note": "Qwen #320 row 54 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:Tourneo Courier:V769:Active 1.0 EcoBoost 92 kW 7AT",
+      "make": "Ford",
+      "model_raw": "Tourneo Courier",
+      "generation_raw": "V769",
+      "variant_raw": "Active 1.0 EcoBoost 92 kW 7AT",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 92.0
+      },
+      "assertions": {
+        "combustion_power_kw": 92.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 34482.5,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-55",
+          "note": "Qwen #320 row 55 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-55",
+          "note": "Qwen #320 row 55 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:E-Tourneo Courier:V769:Titanium BEV 100 kW",
+      "make": "Ford",
+      "model_raw": "E-Tourneo Courier",
+      "generation_raw": "V769",
+      "variant_raw": "Titanium BEV 100 kW",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 100.0,
+        "electric_continuous_power_kw": 52.0,
+        "battery_usable_kwh": 46.0
+      },
+      "assertions": {
+        "electric_peak_power_kw": 100.0,
+        "electric_continuous_power_kw": 52.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39780.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-57",
+          "note": "Qwen #320 row 57 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 38970.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-57",
+          "note": "Qwen #320 row 57 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "E-Tourneo Courier 52 kW continuous from AT source; DE equivalence pending confirmation."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "NEXUS-320:Ford:E-Tourneo Courier:V769:Active BEV 100 kW",
+      "make": "Ford",
+      "model_raw": "E-Tourneo Courier",
+      "generation_raw": "V769",
+      "variant_raw": "Active BEV 100 kW",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 100.0,
+        "electric_continuous_power_kw": 52.0,
+        "battery_usable_kwh": 46.0
+      },
+      "assertions": {
+        "electric_peak_power_kw": 100.0,
+        "electric_continuous_power_kw": 52.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 41280.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-58",
+          "note": "Qwen #320 row 58 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 40870.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-58",
+          "note": "Qwen #320 row 58 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "E-Tourneo Courier 52 kW continuous from AT source; DE equivalence pending confirmation."
+      ],
+      "source_urls": []
+    },
+    {
+      "source_id": "CARAUTOPSY-PR322:b005:omoda-5-ev",
+      "make": "OMODA",
+      "model_raw": "5 EV",
+      "generation_raw": "B005-DE-2026",
+      "variant_raw": "Exclusive 61 kWh",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 155.0,
+        "battery_unspecified_kwh": 61.0,
+        "wltp_consumption_kwh_100km": 15.9,
+        "wltp_range_km": 430.0,
+        "curb_weight_kg": 1785.0,
+        "gross_vehicle_weight_kg": 2246.0
+      },
+      "assertions": {
+        "electric_peak_power_kw": 155.0,
+        "de_dauernennleistung_candidate_kw": 67.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/omoda-5/ev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:omoda-5-ev",
+          "note": "OMODA 5 EV Exclusive DE UVP"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005"
+      ],
+      "notices": [
+        "DE 67 kW Dauernennleistung staged as DE candidate only (not AT statutory 30-min power); 61 kWh gross/net unspecified."
+      ],
+      "source_urls": [
+        "https://omodajaecoo-auto.de/modelle/omoda-5/ev-technische-daten"
+      ]
+    }
+  ],
+  "enrichments": [
+    {
+      "target_config_id": "nissan.leaf-gen-3-ze2a-ab-03-2026-current-vs-gen-2-ze1-discontinued.leaf-gen-3-ze2a-engage-52-kwh-at-2026.bev",
+      "source_id": "NEXUS-320:Nissan:Leaf:Engage 52 kWh",
+      "specs_fill": {
+        "electric_peak_power_kw": 130.0,
+        "battery_usable_kwh": 52.0,
+        "wltp_range_km": 436.0,
+        "wltp_consumption_kwh_100km": 13.5
+      },
+      "assertions": {
+        "electric_peak_power_kw": 130.0,
+        "battery_usable_kwh": 52.0,
+        "wltp_range_km": 436.0,
+        "wltp_consumption_kwh_100km": 13.5
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 36990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-13",
+          "note": "Qwen #320 row 13 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 35950.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-17",
+          "note": "Qwen #320 row 17 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
+      "source_id": "NEXUS-320:Ford:Puma Gen-E:Gen-E",
+      "specs_fill": {
+        "electric_peak_power_kw": 124.0,
+        "battery_usable_kwh": 43.0
+      },
+      "assertions": {
+        "electric_peak_power_kw": 124.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-34",
+          "note": "Qwen #320 row 34 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev",
+      "source_id": "NEXUS-320:Ford:E-Tourneo Courier:Trend BEV 100 kW",
+      "specs_fill": {
+        "electric_peak_power_kw": 100.0,
+        "electric_continuous_power_kw": 52.0,
+        "battery_usable_kwh": 46.0
+      },
+      "assertions": {
+        "electric_peak_power_kw": 100.0,
+        "electric_continuous_power_kw": 52.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37200.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-56",
+          "note": "Qwen #320 row 56 AT UVP gross (net omitted pending tax-basis proof)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36830.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": null,
+          "source_id": "NEXUS-320:row-56",
+          "note": "Qwen #320 row 56 DE UVP gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "QWEN_320_BASELINE",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "E-Tourneo Courier 52 kW continuous from AT source; DE equivalence pending confirmation."
+      ]
+    },
+    {
+      "target_config_id": "toyota.c-hr.ax20-2nd-gen-2024-present.c-hr-1-8-vvt-i-hybrid.fwd.my2026.hev",
+      "source_id": "NEXUS-317:TOYOTA_CHR_AX20_18HEV_ACTIVE_AT_DE",
+      "specs_fill": {
+        "combustion_power_kw": 72.0,
+        "system_power_kw": 103.0
+      },
+      "assertions": {
+        "combustion_power_kw": 72.0,
+        "system_power_kw": 103.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.toyota.de/content/dam/toyota/nmsc/germany/downloads/toyota-c-hr/Toyota_C-HR_PL_01_25_j.pdf",
+          "source_id": "NEXUS-317:TOYOTA_CHR_AX20_18HEV_ACTIVE_AT_DE",
+          "note": "Gemini #317 Active 1.8 VVT-i Hybrid DE OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.toyota.de/content/dam/toyota/nmsc/germany/downloads/toyota-c-hr/Toyota_C-HR_PL_01_25_j.pdf",
+          "source_id": "NEXUS-317:TOYOTA_CHR_AX20_18HEV_TEAMPLAYER_DE",
+          "note": "Gemini #317 Teamplayer 1.8 VVT-i Hybrid DE OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Active 1.8 VVT-i Hybrid): DE PL 01/25 prints WLTP combined 4,7-4,8 l/100 km and 105-108 g/km CO2 across wheel/equipment configurations; toyota.de Active footnote prints 4.7 l/100 km and 105 g/km CO2; DE curb mass in PL 01/25 is printed as a cross-trim range.",
+        "Gemini #317 (Teamplayer 1.8 VVT-i Hybrid): DE PL 01/25 prints WLTP combined 4,7-4,8 l/100 km and 105-108 g/km CO2."
+      ]
+    },
+    {
+      "target_config_id": "toyota.c-hr.ax20-my2025-2026-euro-6e.2-0-vvt-i-hybrid-fwd-132-kw.my2026.hev",
+      "source_id": "NEXUS-317:TOYOTA_CHR_AX20_20HEV_FWD_TEAMPLAYER_DE",
+      "specs_fill": {
+        "combustion_power_kw": 111.0,
+        "system_power_kw": 145.0
+      },
+      "assertions": {
+        "combustion_power_kw": 111.0,
+        "system_power_kw": 145.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 40490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.toyota.de/content/dam/toyota/nmsc/germany/downloads/toyota-c-hr/Toyota_C-HR_PL_01_25_j.pdf",
+          "source_id": "NEXUS-317:TOYOTA_CHR_AX20_20HEV_FWD_TEAMPLAYER_DE",
+          "note": "Gemini #317 Teamplayer 2.0 VVT-i Hybrid FWD DE OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Teamplayer 2.0 VVT-i Hybrid FWD): DE PL 01/25 prints 111 kW ICE / 83 kW front motor / 145 kW system power, WLTP combined 4,8-4,9 l/100 km and 108-110 g/km CO2."
+      ]
+    },
+    {
+      "target_config_id": "toyota.c-hr.ax20-my2025-2026-euro-6e.2-0-vvt-i-hybrid-awd-i.my2026.hev",
+      "source_id": "NEXUS-317:TOYOTA_CHR_AX20_20HEV_AWDI_LOUNGE_DE",
+      "specs_fill": {
+        "combustion_power_kw": 111.0,
+        "system_power_kw": 145.0,
+        "wltp_consumption_l_100km": 5.1
+      },
+      "assertions": {
+        "combustion_power_kw": 111.0,
+        "system_power_kw": 145.0,
+        "wltp_l_100km_toyota_chr_ax20_20hev_awdi_lounge_de": 5.1
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.toyota.de/content/dam/toyota/nmsc/germany/downloads/toyota-c-hr/Toyota_C-HR_PL_01_25_j.pdf",
+          "source_id": "NEXUS-317:TOYOTA_CHR_AX20_20HEV_AWDI_LOUNGE_DE",
+          "note": "Gemini #317 Lounge 2.0 VVT-i Hybrid AWD-i DE OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Lounge 2.0 VVT-i Hybrid AWD-i): DE PL 01/25 prints 111 kW ICE / 83 kW front motor / 30 kW rear motor / 145 kW system power, WLTP combined 5,1 l/100 km and 115-116 g/km CO2."
+      ]
+    },
+    {
+      "target_config_id": "toyota.c-hr.ax20-2nd-gen-2024-present.c-hr-2-0-vvt-i-plug-in-hybrid.fwd.my2026.phev",
+      "source_id": "NEXUS-317:TOYOTA_CHR_AX20_20PHEV_ACTIVE_DE",
+      "specs_fill": {
+        "combustion_power_kw": 111.0,
+        "system_power_kw": 164.0
+      },
+      "assertions": {
+        "combustion_power_kw": 111.0,
+        "system_power_kw": 164.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.toyota.de/content/dam/toyota/nmsc/germany/downloads/toyota-c-hr/Toyota_C-HR_PL_01_25_j.pdf",
+          "source_id": "NEXUS-317:TOYOTA_CHR_AX20_20PHEV_ACTIVE_DE",
+          "note": "Gemini #317 Active 2.0 VVT-i Plug-in Hybrid DE OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Active 2.0 VVT-i Plug-in Hybrid): DE PL 01/25 prints 111 kW (152 PS) ICE + 120 kW (163 PS) front motor = 164 kW (223 PS) system power; toyota.de 2026 footnote prints EAER up to 66 km and promotional price 37,550.70 EUR."
+      ]
+    },
+    {
+      "target_config_id": "honda.civic.fl-11th-gen-facelift-my2026-2025-10-present.2-0-i-mmd-e-hev-elegance-sport-advance.fwd.my2026.hev",
+      "source_id": "NEXUS-317:HONDA_CIVIC_FL_EHEV_ELEGANCE_AT_DE",
+      "specs_fill": {
+        "combustion_power_kw": 105.0,
+        "system_power_kw": 135.0,
+        "wltp_consumption_l_100km": 4.8
+      },
+      "assertions": {
+        "combustion_power_kw": 105.0,
+        "system_power_kw": 135.0,
+        "wltp_l_100km_honda_civic_fl_ehev_elegance_at_de": 4.8,
+        "wltp_co2_honda_civic_fl_ehev_elegance_at_de": 109.0,
+        "wltp_l_100km_honda_civic_fl_ehev_sport_de": 5.0,
+        "wltp_co2_honda_civic_fl_ehev_sport_de": 114.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.honda.at/cars/new/civic-hybrid/specifications.html",
+          "source_id": "NEXUS-317:HONDA_CIVIC_FL_EHEV_ELEGANCE_AT_DE",
+          "note": "Gemini #317 Elegance 2.0 i-MMD e:HEV AT OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 37900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.honda.de/cars/new/civic-hybrid/specifications.html",
+          "source_id": "NEXUS-317:HONDA_CIVIC_FL_EHEV_ELEGANCE_AT_DE",
+          "note": "Gemini #317 Elegance 2.0 i-MMD e:HEV DE OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39500.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.honda.de/cars/new/civic-hybrid/specifications.html",
+          "source_id": "NEXUS-317:HONDA_CIVIC_FL_EHEV_SPORT_DE",
+          "note": "Gemini #317 Sport 2.0 i-MMD e:HEV DE OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Elegance 2.0 i-MMD e:HEV): DE specifications.html footnote *3 prints exact scalar 4,8 l/100 km and 109 g/km CO2 (CO2-Klasse C) for Civic e:HEV Elegance; minimal curb weight measured per 92/21 EG incl. 75 kg driver.",
+        "Gemini #317 (Sport 2.0 i-MMD e:HEV): DE specifications.html footnote *3 prints exact scalar 5,0 l/100 km and 114 g/km CO2 (CO2-Klasse C) for Civic e:HEV Sport."
+      ]
+    },
+    {
+      "target_config_id": "honda.jazz.gr-4th-gen-facelift-2023-present.1-5-i-mmd-e-hev-elegance-advance-advance-sport.fwd.my2026.hev",
+      "source_id": "NEXUS-317:HONDA_JAZZ_GR_EHEV_ENTRY_AT_DE",
+      "specs_fill": {
+        "combustion_power_kw": 79.0,
+        "system_power_kw": 90.0
+      },
+      "assertions": {
+        "combustion_power_kw": 79.0,
+        "system_power_kw": 90.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 26990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.honda.at/cars/new/jazz-hybrid/specifications.html",
+          "source_id": "NEXUS-317:HONDA_JAZZ_GR_EHEV_ENTRY_AT_DE",
+          "note": "Gemini #317 Elegance 1.5 i-MMD e:HEV AT OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 25900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.honda.de/cars/new/civic-hybrid/specifications.html",
+          "source_id": "NEXUS-317:HONDA_JAZZ_GR_EHEV_ENTRY_AT_DE",
+          "note": "Gemini #317 Elegance 1.5 i-MMD e:HEV DE OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Elegance 1.5 i-MMD e:HEV): honda.at overview prints 102-108 g/km CO2 across Jazz e:HEV trims; ICE 79 kW (107 PS) and E-Motor 90 kW (122 PS) verified in honda.at specifications.html."
+      ]
+    },
+    {
+      "target_config_id": "honda.hr-v.rv-3rd-gen-facelift-my2025-2026-present.hr-v-1-5-i-mmd-e-hev-elegance-advance-advance-style-advance-style-plus-advance-sport.fwd.my2026.hev",
+      "source_id": "NEXUS-317:HONDA_HRV_RV_EHEV_ELEGANCE_AT_DE",
+      "specs_fill": {
+        "combustion_power_kw": 79.0,
+        "system_power_kw": 96.0
+      },
+      "assertions": {
+        "combustion_power_kw": 79.0,
+        "system_power_kw": 96.0,
+        "wltp_co2_honda_hrv_rv_ehev_advance_style_plus_at": 122.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 35790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.honda.at/content/dam/local/austria/cars/Konfigurator-Daten/HR-V-e-HEV/Preislisten/PREISLISTE%20HONDA%20HR-V_01012025.pdf",
+          "source_id": "NEXUS-317:HONDA_HRV_RV_EHEV_ELEGANCE_AT_DE",
+          "note": "Gemini #317 Elegance 1.5 i-MMD e:HEV AT OEM gross"
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 42590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.honda.at/content/dam/local/austria/cars/Konfigurator-Daten/HR-V-e-HEV/Preislisten/PREISLISTE%20HONDA%20HR-V_01012025.pdf",
+          "source_id": "NEXUS-317:HONDA_HRV_RV_EHEV_ADVANCE_STYLE_PLUS_AT",
+          "note": "Gemini #317 Advance Style Plus 1.5 i-MMD e:HEV AT OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Elegance 1.5 i-MMD e:HEV): PREISLISTE HONDA HR-V_01012025.pdf prints 6% NoVA and 35,790 EUR gross for Elegance; Advance 38,490 EUR (6% NoVA); Advance Plus 41,490 EUR (6% NoVA); Advance Style 41,590 EUR (6% NoVA); Advance Style Plus 42,590 EUR (6% NoVA, 122 g/km CO2)."
+      ]
+    },
+    {
+      "target_config_id": "honda.cr-v.rs-rt-6th-gen-2023-present.cr-v-2-0-i-mmd-e-hev-2wd-elegance.fwd.my2026.hev",
+      "source_id": "NEXUS-317:HONDA_CRV_RS_EHEV_ELEGANCE_2WD_AT_DE",
+      "specs_fill": {
+        "combustion_power_kw": 106.0,
+        "system_power_kw": 135.0,
+        "wltp_consumption_l_100km": 6.0
+      },
+      "assertions": {
+        "combustion_power_kw": 106.0,
+        "system_power_kw": 135.0,
+        "wltp_l_100km_honda_crv_rs_ehev_elegance_2wd_at_de": 6.0,
+        "wltp_co2_honda_crv_rs_ehev_elegance_2wd_at_de": 136.0,
+        "wltp_l_100km_honda_crv_rs_ehev_elegance_style_2wd_de": 6.0,
+        "wltp_co2_honda_crv_rs_ehev_elegance_style_2wd_de": 136.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 49990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.honda.at/cars/new/cr-v-hybrid-suv/specifications.html",
+          "source_id": "NEXUS-317:HONDA_CRV_RS_EHEV_ELEGANCE_2WD_AT_DE",
+          "note": "Gemini #317 Elegance 2WD 2.0 i-MMD e:HEV AT OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.honda.de/cars/new/cr-v-hybrid-suv/specifications.html",
+          "source_id": "NEXUS-317:HONDA_CRV_RS_EHEV_ELEGANCE_2WD_AT_DE",
+          "note": "Gemini #317 Elegance 2WD 2.0 i-MMD e:HEV DE OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49700.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.honda.de/cars/new/cr-v-hybrid-suv/specifications.html",
+          "source_id": "NEXUS-317:HONDA_CRV_RS_EHEV_ELEGANCE_STYLE_2WD_DE",
+          "note": "Gemini #317 Elegance Style 2WD 2.0 i-MMD e:HEV DE OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Elegance 2WD 2.0 i-MMD e:HEV): DE specifications.html (Euro 6e-bis) prints exact scalar 6,0 l/100 km, 136 g/km CO2 (CO2-Klasse E), 106 kW (144 PS) ICE, 135 kW (184 PS) E-Motor, and 46,900 EUR gross; CR-V_Zubehoer_Preisliste_2025-06.pdf prints 135 g/km CO2 (CO2-Klasse D) for MY25 Euro 6e; AT specifications.html prints 49,990 EUR gross."
+      ]
+    },
+    {
+      "target_config_id": "honda.cr-v.rs-rt-6th-gen-plug-in-hybrid-2023-present.cr-v-2-0-i-mmd-e-phev-2wd-advance-tech.fwd.my2026.phev",
+      "source_id": "NEXUS-317:HONDA_CRV_RS_EPHEV_ADVANCE_TECH_2WD_AT",
+      "specs_fill": {
+        "combustion_power_kw": 106.0,
+        "system_power_kw": 135.0
+      },
+      "assertions": {
+        "combustion_power_kw": 106.0,
+        "system_power_kw": 135.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 51490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.honda.at/cars/new/cr-v-hybrid-suv/overview.html",
+          "source_id": "NEXUS-317:HONDA_CRV_RS_EPHEV_ADVANCE_TECH_2WD_AT",
+          "note": "Gemini #317 Advance Tech 2WD 2.0 i-MMD e:PHEV AT OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Advance Tech 2WD 2.0 i-MMD e:PHEV): honda.at overview prints 'Ab € 51.490,-', 'Bis zu 78 km rein elektrische Reichweite (WLTP)', 'Ab 58 g/km CO2*', and 'Energieverbrauch: 11,6-11,7 kWh/100 km' (2026 Euro 6e-bis Utility Factor; below 2026 AT NoVA threshold of 94 g/km -> 0% NoVA)."
+      ]
+    },
+    {
+      "target_config_id": "mazda.3.bp-my2025-2026.2-5-e-skyactiv-g-140-mhev-6mt.fwd.my2026.mhev",
+      "source_id": "NEXUS-317:MAZDA_3_BP_HB_G140_PRIMELINE_AT_DE",
+      "specs_fill": {
+        "combustion_power_kw": 103.0,
+        "system_power_kw": 103.0
+      },
+      "assertions": {
+        "combustion_power_kw": 103.0,
+        "system_power_kw": 103.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 28640.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.mazda.at/konfigurator/MAZDA3/5HB/",
+          "source_id": "NEXUS-317:MAZDA_3_BP_HB_G140_PRIMELINE_AT_DE",
+          "note": "Gemini #317 Prime-Line 2.5 e-Skyactiv G 140 M Hybrid 6MT AT OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28640.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://media-assets.mazda.eu/raw/upload/mazdade/globalassets/pdfs/brochure/mazda3/21-07-2025_preisliste_2025_mazda3.pdf",
+          "source_id": "NEXUS-317:MAZDA_3_BP_HB_G140_PRIMELINE_AT_DE",
+          "note": "Gemini #317 Prime-Line 2.5 e-Skyactiv G 140 M Hybrid 6MT DE OEM gross"
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 31240.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.mazda.at/konfigurator/MAZDA3/5HB/",
+          "source_id": "NEXUS-317:MAZDA_3_BP_HB_G140_UPPER_TRIMS_AT",
+          "note": "Gemini #317 Centre-Line / Homura / Nagisa / Exclusive-Line / Homura Plus / Takumi 2.5 e-Skyactiv G 140 M Hybrid AT OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Prime-Line 2.5 e-Skyactiv G 140 M Hybrid 6MT): DE PL 21.07.2025 prints 28,640 EUR gross / 24,067.23 EUR net and cross-transmission range 5,9-6,3 l/100 km and 133-141 g/km CO2 for Mazda3 HB e-Skyactiv G 140; Fastback G 140 Prime-Line prints 5,8-5,9 l/100 km and 130-134 g/km CO2.",
+        "Gemini #317 (Centre-Line / Homura / Nagisa / Exclusive-Line / Homura Plus / Takumi 2.5 e-Skyactiv G 140 M Hybrid): AT Configurator (2026-12-04) gross list prices: Centre-Line 31,240 EUR; Homura 31,690 EUR; Nagisa 33,340 EUR; Exclusive-Line 33,740 EUR; Homura Plus 35,190 EUR; Takumi 35,640 EUR."
+      ]
+    },
+    {
+      "target_config_id": "mazda.3.bp-4th-gen-2021-present-my2025-2026.mazda3-2-0-e-skyactiv-x-186-m-hybrid-fwd-awd-6mt-6at.my2026.mhev",
+      "source_id": "NEXUS-317:MAZDA_3_BP_X186_CENTRELINE_DE",
+      "specs_fill": {
+        "combustion_power_kw": 137.0,
+        "system_power_kw": 137.0
+      },
+      "assertions": {
+        "combustion_power_kw": 137.0,
+        "system_power_kw": 137.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Centre-Line 2.0 e-Skyactiv X 186 M Hybrid): DE PL 21.07.2025 prints 5,6-6,2 l/100 km and 126-138 g/km CO2 for Mazda3 HB e-Skyactiv X 186 Centre-Line, and 5,5-6,1 l/100 km and 123-135 g/km CO2 for Fastback e-Skyactiv X 186."
+      ]
+    },
+    {
+      "target_config_id": "mazda.cx-5.km-3rd-gen-2026-present.cx-5-2-5-e-skyactiv-g-141-fwd-automatik.my2026.mhev",
+      "source_id": "NEXUS-317:MAZDA_CX5_KM_G141_FWD_PRIMELINE_AT_DE",
+      "specs_fill": {
+        "combustion_power_kw": 104.0,
+        "system_power_kw": 104.0,
+        "wltp_consumption_l_100km": 7.0
+      },
+      "assertions": {
+        "combustion_power_kw": 104.0,
+        "system_power_kw": 104.0,
+        "wltp_l_100km_mazda_cx5_km_g141_fwd_primeline_at_de": 7.0,
+        "wltp_co2_mazda_cx5_km_g141_fwd_primeline_at_de": 157.0,
+        "wltp_l_100km_mazda_cx5_km_g141_fwd_centreline_de": 7.0,
+        "wltp_co2_mazda_cx5_km_g141_fwd_centreline_de": 158.0,
+        "wltp_l_100km_mazda_cx5_km_g141_fwd_exclusiveline_de": 7.0,
+        "wltp_co2_mazda_cx5_km_g141_fwd_exclusiveline_de": 158.0,
+        "wltp_l_100km_mazda_cx5_km_g141_fwd_homura_de": 7.0,
+        "wltp_co2_mazda_cx5_km_g141_fwd_homura_de": 158.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 35990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://media-assets.mazda.eu/raw/upload//mazdade/globalassets/pdfs/brochure/cx-5/2026-10-07_preisliste_mazda-cx-5.pdf",
+          "source_id": "NEXUS-317:MAZDA_CX5_KM_G141_FWD_PRIMELINE_AT_DE",
+          "note": "Gemini #317 Prime-Line 2.5 e-Skyactiv G 141 FWD Automatik DE OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://media-assets.mazda.eu/raw/upload//mazdade/globalassets/pdfs/brochure/cx-5/2026-10-07_preisliste_mazda-cx-5.pdf",
+          "source_id": "NEXUS-317:MAZDA_CX5_KM_G141_FWD_CENTRELINE_DE",
+          "note": "Gemini #317 Centre-Line 2.5 e-Skyactiv G 141 FWD Automatik DE OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 41890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://media-assets.mazda.eu/raw/upload//mazdade/globalassets/pdfs/brochure/cx-5/2026-10-07_preisliste_mazda-cx-5.pdf",
+          "source_id": "NEXUS-317:MAZDA_CX5_KM_G141_FWD_EXCLUSIVELINE_DE",
+          "note": "Gemini #317 Exclusive-Line 2.5 e-Skyactiv G 141 FWD Automatik DE OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 45090.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://media-assets.mazda.eu/raw/upload//mazdade/globalassets/pdfs/brochure/cx-5/2026-10-07_preisliste_mazda-cx-5.pdf",
+          "source_id": "NEXUS-317:MAZDA_CX5_KM_G141_FWD_HOMURA_DE",
+          "note": "Gemini #317 Homura 2.5 e-Skyactiv G 141 FWD Automatik DE OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Prime-Line 2.5 e-Skyactiv G 141 FWD Automatik): AT Gesamtpreisliste 01.01.2026 lists rated power as 103 kW (141 PS) and states homologation was pending at print date; DE Preisliste 07.10.2026 prints exact scalar 35,990 EUR gross / 30,243.70 EUR net, 7.0 l/100 km, 157 g/km CO2 (CO2-Klasse F); 17-inch EU kerb weight incl. 75 kg driver is printed as 1629/1633 kg.",
+        "Gemini #317 (Centre-Line 2.5 e-Skyactiv G 141 FWD Automatik): 19-inch EU kerb weight incl. 75 kg driver is printed as 1664/1687 kg.",
+        "Gemini #317 (Exclusive-Line 2.5 e-Skyactiv G 141 FWD Automatik): 19-inch EU kerb weight incl. 75 kg driver is printed as 1664/1687 kg.",
+        "Gemini #317 (Homura 2.5 e-Skyactiv G 141 FWD Automatik): 19-inch EU kerb weight incl. 75 kg driver is printed as 1664/1687 kg."
+      ]
+    },
+    {
+      "target_config_id": "mazda.cx-5.km-3rd-gen-2026-present.cx-5-2-5-e-skyactiv-g-141-awd-automatik.my2026.mhev",
+      "source_id": "NEXUS-317:MAZDA_CX5_KM_G141_AWD_CENTRELINE_DE",
+      "specs_fill": {
+        "combustion_power_kw": 104.0,
+        "system_power_kw": 104.0,
+        "wltp_consumption_l_100km": 7.4
+      },
+      "assertions": {
+        "combustion_power_kw": 104.0,
+        "system_power_kw": 104.0,
+        "wltp_l_100km_mazda_cx5_km_g141_awd_centreline_de": 7.4,
+        "wltp_co2_mazda_cx5_km_g141_awd_centreline_de": 168.0,
+        "wltp_l_100km_mazda_cx5_km_g141_awd_exclusiveline_de": 7.4,
+        "wltp_co2_mazda_cx5_km_g141_awd_exclusiveline_de": 168.0,
+        "wltp_l_100km_mazda_cx5_km_g141_awd_homura_de": 7.5,
+        "wltp_co2_mazda_cx5_km_g141_awd_homura_de": 169.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 41790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://media-assets.mazda.eu/raw/upload//mazdade/globalassets/pdfs/brochure/cx-5/2026-10-07_preisliste_mazda-cx-5.pdf",
+          "source_id": "NEXUS-317:MAZDA_CX5_KM_G141_AWD_CENTRELINE_DE",
+          "note": "Gemini #317 Centre-Line 2.5 e-Skyactiv G 141 AWD Automatik DE OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 43890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://media-assets.mazda.eu/raw/upload//mazdade/globalassets/pdfs/brochure/cx-5/2026-10-07_preisliste_mazda-cx-5.pdf",
+          "source_id": "NEXUS-317:MAZDA_CX5_KM_G141_AWD_EXCLUSIVELINE_DE",
+          "note": "Gemini #317 Exclusive-Line 2.5 e-Skyactiv G 141 AWD Automatik DE OEM gross"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 47090.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://media-assets.mazda.eu/raw/upload//mazdade/globalassets/pdfs/brochure/cx-5/2026-10-07_preisliste_mazda-cx-5.pdf",
+          "source_id": "NEXUS-317:MAZDA_CX5_KM_G141_AWD_HOMURA_DE",
+          "note": "Gemini #317 Homura 2.5 e-Skyactiv G 141 AWD Automatik DE OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Centre-Line 2.5 e-Skyactiv G 141 AWD Automatik): 19-inch EU kerb weight incl. 75 kg driver is printed as 1671/1711 kg.",
+        "Gemini #317 (Exclusive-Line 2.5 e-Skyactiv G 141 AWD Automatik): 19-inch EU kerb weight incl. 75 kg driver is printed as 1671/1711 kg.",
+        "Gemini #317 (Homura 2.5 e-Skyactiv G 141 AWD Automatik): 19-inch EU kerb weight incl. 75 kg driver is printed as 1671/1711 kg."
+      ]
+    },
+    {
+      "target_config_id": "mitsubishi.asx.rjb-2nd-gen-facelift-my2026-euro-6e-bis-fcm-renault-captur-cmf-b-sister.1-0-turbo-84-kw-115-ps-6-speed-manual.fwd.my2026.ice",
+      "source_id": "NEXUS-317:MITSUBISHI_ASX_RJB_MY26_10T_INFORM_AT",
+      "specs_fill": {
+        "combustion_power_kw": 84.0
+      },
+      "assertions": {
+        "combustion_power_kw": 84.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 23990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.mitsubishi-motors.at/modelle/asx",
+          "source_id": "NEXUS-317:MITSUBISHI_ASX_RJB_MY26_10T_INFORM_AT",
+          "note": "Gemini #317 Inform MY26 1.0 Turbo (84 kW) AT OEM gross"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (Inform MY26 1.0 Turbo (84 kW)): mitsubishi-motors.at (Stand 12/2026) prints promotional price 21,090 EUR (after 1,200 EUR Vorteilsbonus + 1,200 EUR Finanzierungsbonus + 500 EUR Versicherungsbonus = 23,990 EUR regular gross list price) and cross-range WLTP footnote: 4,3-5,7 l/100 km, 99-129 g/km CO2."
+      ]
+    },
+    {
+      "target_config_id": "mitsubishi.asx.rjb-2nd-gen-facelift-my2025-2026-full-hybrid.1-8-hybrid-automatik-116-kw-158-ps.fwd.my2026.hev",
+      "source_id": "NEXUS-317:MITSUBISHI_ASX_RJB_MY26_18HEV_AT",
+      "specs_fill": {
+        "combustion_power_kw": 80.0,
+        "system_power_kw": 116.0
+      },
+      "assertions": {
+        "combustion_power_kw": 80.0,
+        "system_power_kw": 116.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "GEMINI_317_ENRICHMENT"
+      ],
+      "notices": [
+        "Gemini #317 (ASX MY26 1.8 Hybrid (116 kW)): mitsubishi-motors.at (Stand 12/2026) prints cross-model WLTP range 4,3-5,7 l/100 km and 99-129 g/km CO2; exact trim-by-trim AT/DE OEM PDF price table rows pending direct PDF download."
+      ]
+    },
+    {
+      "target_config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "source_id": "CARAUTOPSY-PR323:b004a-p7plus:RWD Standard Range",
+      "specs_fill": {
+        "electric_peak_power_kw": 180.0,
+        "battery_gross_kwh": 61.7,
+        "curb_weight_kg": 1999.0,
+        "wltp_range_km": 455.0,
+        "wltp_consumption_kwh_100km": 15.2
+      },
+      "assertions": {
+        "electric_peak_power_kw": 180.0,
+        "battery_gross_kwh": 61.7,
+        "curb_weight_ohne_ahk_kg": 1999.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-03-03/479f3b1635e94ef292061e6c8dadcd7d.pdf",
+          "source_id": "CARAUTOPSY-PR323:b004a-p7plus",
+          "note": "XPeng P7+ DE Feb-2026 UVP (provisional homologation notice)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
+      ],
+      "notices": [
+        "PR #323 P7+ DE 2026-02 provisional homologation banner preserved; Leergewicht ohne AHK."
+      ]
+    },
+    {
+      "target_config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "source_id": "CARAUTOPSY-PR323:b004a-p7plus:RWD Long Range",
+      "specs_fill": {
+        "electric_peak_power_kw": 230.0,
+        "battery_gross_kwh": 74.9,
+        "curb_weight_kg": 2100.0,
+        "wltp_range_km": 530.0,
+        "wltp_consumption_kwh_100km": 16.4
+      },
+      "assertions": {
+        "electric_peak_power_kw": 230.0,
+        "battery_gross_kwh": 74.9,
+        "curb_weight_ohne_ahk_kg": 2100.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-03-03/479f3b1635e94ef292061e6c8dadcd7d.pdf",
+          "source_id": "CARAUTOPSY-PR323:b004a-p7plus",
+          "note": "XPeng P7+ DE Feb-2026 UVP (provisional homologation notice)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
+      ],
+      "notices": [
+        "PR #323 P7+ DE 2026-02 provisional homologation banner preserved; Leergewicht ohne AHK."
+      ]
+    },
+    {
+      "target_config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "source_id": "CARAUTOPSY-PR323:b004a-p7plus:AWD Performance",
+      "specs_fill": {
+        "electric_peak_power_kw": 370.0,
+        "battery_gross_kwh": 74.9,
+        "curb_weight_kg": 2200.0,
+        "wltp_range_km": 500.0,
+        "wltp_consumption_kwh_100km": 17.4
+      },
+      "assertions": {
+        "electric_peak_power_kw": 370.0,
+        "battery_gross_kwh": 74.9,
+        "curb_weight_ohne_ahk_kg": 2200.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-03-03/479f3b1635e94ef292061e6c8dadcd7d.pdf",
+          "source_id": "CARAUTOPSY-PR323:b004a-p7plus",
+          "note": "XPeng P7+ DE Feb-2026 UVP (provisional homologation notice)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
+      ],
+      "notices": [
+        "PR #323 P7+ DE 2026-02 provisional homologation banner preserved; Leergewicht ohne AHK."
+      ]
+    },
+    {
+      "target_config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "source_id": "CARAUTOPSY-PR323:b004b-g6-std-resolution",
+      "specs_fill": {
+        "wltp_range_km": 480.0,
+        "wltp_consumption_kwh_100km": 16.6
+      },
+      "assertions": {
+        "wltp_range_18in_km": 480.0,
+        "wltp_range_20in_km": 470.0,
+        "wltp_kwh_100km_18in": 16.6,
+        "wltp_kwh_100km_20in": 16.9
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004",
+        "WHEEL_SIZE_CONDITION_PRESERVED"
+      ],
+      "notices": [
+        "B004B two-line cell resolved: 480 km / 16.6 kWh/100km (18-inch) vs 470 km / 16.9 kWh/100km (20-inch)."
+      ]
+    },
+    {
+      "target_config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "source_id": "CARAUTOPSY-PR323:b004a-dc-charging",
+      "specs_fill": {},
+      "assertions": {
+        "dc_charging_max_kw": 451.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
+      ],
+      "notices": [
+        "G6 DC 451 kW merged Long+Perf confirmed"
+      ]
+    },
+    {
+      "target_config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "source_id": "CARAUTOPSY-PR323:b004a-dc-charging",
+      "specs_fill": {},
+      "assertions": {
+        "dc_charging_max_kw": 451.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
+      ],
+      "notices": [
+        "G6 DC 451 kW merged Long+Perf confirmed"
+      ]
+    },
+    {
+      "target_config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "source_id": "CARAUTOPSY-PR323:b004a-dc-charging",
+      "specs_fill": {},
+      "assertions": {
+        "dc_charging_max_kw": 445.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
+      ],
+      "notices": [
+        "G9 DC 445 kW Standard confirmed"
+      ]
+    },
+    {
+      "target_config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "source_id": "CARAUTOPSY-PR323:b004a-dc-charging",
+      "specs_fill": {},
+      "assertions": {
+        "dc_charging_max_kw": 525.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
+      ],
+      "notices": [
+        "G9 DC 525 kW merged Long+Perf confirmed"
+      ]
+    },
+    {
+      "target_config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "source_id": "CARAUTOPSY-PR323:b004a-dc-charging",
+      "specs_fill": {},
+      "assertions": {
+        "dc_charging_max_kw": 525.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
+      ],
+      "notices": [
+        "G9 DC 525 kW merged Long+Perf confirmed"
+      ]
+    },
+    {
+      "target_config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
+      "source_id": "CARAUTOPSY-PR322:b005:omoda-5-hev",
+      "specs_fill": {
+        "system_power_kw": 165.0,
+        "battery_unspecified_kwh": 1.83,
+        "wltp_consumption_l_100km": 5.3
+      },
+      "assertions": {
+        "system_power_kw": 165.0,
+        "wltp_co2_g_km": 120.0,
+        "battery_ncm_kwh": 1.83
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/omoda-5/hev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:omoda-5-hev-select",
+          "note": "OMODA 5 HEV Select DE UVP"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/omoda-5/hev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:omoda-5-hev-exclusive",
+          "note": "OMODA 5 HEV Exclusive DE UVP"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005"
+      ],
+      "notices": [
+        "OMODA 5 HEV 1000 km electric/total range site mislabeling held (not electric range)."
+      ]
+    },
+    {
+      "target_config_id": "jaecoo.5.hev.hev",
+      "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-hev",
+      "specs_fill": {
+        "system_power_kw": 165.0,
+        "combustion_power_kw": 105.0,
+        "battery_unspecified_kwh": 1.83,
+        "wltp_consumption_l_100km": 5.3
+      },
+      "assertions": {
+        "system_power_kw": 165.0,
+        "combustion_power_kw": 105.0,
+        "wltp_co2_g_km": 120.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 27900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-5/hev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-hev-select",
+          "note": "JAECOO 5 HEV Select DE UVP"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 30900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-5/hev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-hev-exclusive",
+          "note": "JAECOO 5 HEV Exclusive DE UVP"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "jaecoo.5.bev.bev",
+      "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-ev",
+      "specs_fill": {
+        "electric_peak_power_kw": 155.0,
+        "battery_unspecified_kwh": 61.0,
+        "wltp_consumption_kwh_100km": 16.5,
+        "wltp_range_km": 402.0
+      },
+      "assertions": {
+        "electric_peak_power_kw": 155.0,
+        "de_dauernennleistung_candidate_kw": 67.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 32400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-5/ev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-ev-select",
+          "note": "JAECOO 5 EV Select DE UVP"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 35400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-5/ev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-ev-exclusive",
+          "note": "JAECOO 5 EV Exclusive DE UVP"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005"
+      ],
+      "notices": [
+        "DE 67 kW Dauernennleistung staged as DE candidate only (not AT statutory 30-min power); 61 kWh gross/net unspecified."
+      ]
+    },
+    {
+      "target_config_id": "jaecoo.7.phev-4x2.fwd.phev",
+      "source_id": "CARAUTOPSY-PR322:b005:jaecoo-7-phev",
+      "specs_fill": {
+        "system_power_kw": 205.0,
+        "combustion_power_kw": 105.0,
+        "battery_unspecified_kwh": 18.3,
+        "wltp_range_km": 90.0
+      },
+      "assertions": {
+        "phev_discharged_l_100km_candidate": 6.0,
+        "wltp_co2_weighted_g_km": 54.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-7/phev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-7-phev-select",
+          "note": "JAECOO 7 PHEV Select DE UVP"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-7/phev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-7-phev-exclusive",
+          "note": "JAECOO 7 PHEV Exclusive DE UVP"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005"
+      ],
+      "notices": [
+        "6.0 l/100km discharged consumption staged as charge-sustaining candidate; weighted 15.1 kWh/100km not auto-promoted as electric-mode."
+      ]
+    },
+    {
+      "target_config_id": "omoda.9-plug-in-hybrid-shs-awd.standard.phev",
+      "source_id": "CARAUTOPSY-PR322:b005:omoda-9-phev",
+      "specs_fill": {
+        "system_power_kw": 395.0,
+        "combustion_power_kw": 105.0,
+        "battery_unspecified_kwh": 34.5,
+        "wltp_range_km": 145.0
+      },
+      "assertions": {
+        "phev_discharged_l_100km_candidate": 6.9,
+        "wltp_co2_weighted_g_km": 38.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 52900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/omoda-9/phev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:omoda-9-phev-exclusive",
+          "note": "OMODA 9 PHEV Exclusive DE UVP (LMFP 34.5 kWh)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005"
+      ],
+      "notices": [
+        "6.9 l/100km discharged consumption staged as charge-sustaining candidate; LMFP battery chemistry recorded."
+      ]
+    }
+  ],
+  "unresolved_conflicts": [
+    {
+      "conflict_id": "R13-CONF-001",
+      "family": "Nissan Leaf (ZE2A)",
+      "field": "list_price_gross_eur_at (Engage 52 kWh)",
+      "sources": {
+        "NEXUS-318 (DeepSeek)": 32990,
+        "NEXUS-319 (Gemini)": 36990,
+        "NEXUS-320 (Qwen)": 36990
+      },
+      "disposition": "HELD_UNRESOLVED",
+      "detail": "Engage 52 kWh AT EUR 32,990 (promo) vs EUR 36,990 (UVP) unresolved; Qwen/Gemini 36,990 UVP retained, 32,990 staged for promo verification."
+    },
+    {
+      "conflict_id": "R13-CONF-002",
+      "family": "Ford Puma MHEV",
+      "field": "list_price_gross_eur_at (Titanium 92 kW 6MT)",
+      "sources": {
+        "NEXUS-318 (DeepSeek)": 30950,
+        "NEXUS-319 (Gemini)": 29650,
+        "NEXUS-320 (Qwen)": 29650
+      },
+      "disposition": "HELD_UNRESOLVED",
+      "detail": "MY2026.75 vs MY2027 edition price discrepancy (30,950 vs 29,650 EUR); Qwen MY2027 baseline 29,650 retained, 30,950 staged."
+    },
+    {
+      "conflict_id": "R13-CONF-003",
+      "family": "Ford Puma Gen-E",
+      "field": "continuous_30min_power_kw & AT/DE edition split",
+      "sources": {
+        "NEXUS-319 (Gemini)": "52 kW continuous; mixed 46.8 kWh",
+        "NEXUS-318 (DeepSeek)": "43 kWh mixed across AT/DE",
+        "NEXUS-320 (Qwen)": "AT 46.8 kWh / 123.5 kW vs DE 43 kWh / 124 kW; cont=null"
+      },
+      "disposition": "HELD_CONTINUOUS_KW_AND_EDITIONS_SEPARATED",
+      "detail": "52 kW continuous power held (not proven by official CoC/AT PDF); AT 46.8 kWh and DE 43 kWh editions kept strictly separate."
+    },
+    {
+      "conflict_id": "R13-CONF-004",
+      "family": "VW ID. Polo",
+      "field": "continuous_30min_power_kw",
+      "sources": {
+        "NEXUS-319 (Gemini)": "45 kW across variants",
+        "NEXUS-320 (Qwen)": null
+      },
+      "disposition": "HELD_UNVERIFIED",
+      "detail": "Gemini 45 kW continuous rating held until official 30-min CoC/homologation proof; Qwen null preserved."
+    },
+    {
+      "conflict_id": "R13-CONF-005",
+      "family": "KGM Actyon",
+      "field": "list_price_gross_eur_at & battery_kwh",
+      "sources": {
+        "NEXUS-319 (Gemini)": "47990 / 52690 AT",
+        "NEXUS-318 (DeepSeek)": "1.85 kWh HEV",
+        "NEXUS-320 (Qwen)": "AT price null (pending importer PDF)"
+      },
+      "disposition": "STAGED_PENDING_IMPORTER_PDF",
+      "detail": "KGM AT 47,990 / 52,690 EUR held pending exact Austrian importer PDF trim, edition date, and UVP basis."
+    },
+    {
+      "conflict_id": "R13-CONF-006",
+      "family": "DeepSeek #318 Methodology",
+      "field": "range upper-bound scalar coercion & capture_utc",
+      "sources": {
+        "NEXUS-318 (DeepSeek)": "capture_utc 2026-12-08T12:00:00Z; range upper bounds mapped to scalars"
+      },
+      "disposition": "REJECTED_SCALAR_PROMOTION",
+      "detail": "All DeepSeek #318 upper-bound range promotions rejected; scalar fields kept null where OEM prints ranges."
+    },
+    {
+      "conflict_id": "R13-CONF-007",
+      "family": "OMODA 5 HEV (PR #322 / B005)",
+      "field": "wltp_electric_range_km vs total_range_km",
+      "sources": {
+        "PR-322 (omodajaecoo-auto.de)": "1000 km printed under electric range on tech page vs Gesamtreichweite on model page"
+      },
+      "disposition": "HELD_SITE_MISLABEL",
+      "detail": "1,000 km figure is total hybrid range mislabeled on OEM tech table; not ingested as electric range."
+    },
+    {
+      "conflict_id": "R13-CONF-008",
+      "family": "XPeng G6 Pre-Facelift (PR #323 / B004)",
+      "field": "battery_net_kwh vs brutto/netto label",
+      "sources": {
+        "g6-de-2025-05": "66.0 / 87.5 kWh labelled netto",
+        "g6-no-2024-01": "66.0 / 87.5 brutto vs 65.34 / 84.0 netto"
+      },
+      "disposition": "PRESERVED_MARKET_LABEL_CONFLICT",
+      "detail": "DE May-2025 netto label conflicts with NO Jan-2024 brutto/netto table; preserved in staged notes without silent overwrite."
+    }
+  ]
+}

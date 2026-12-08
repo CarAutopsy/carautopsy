@@ -1,0 +1,55 @@
+{
+  "schema_version": "carautopsy.r_int_015_staged_observations.v1",
+  "work_order": "R-INT-015",
+  "market_status_exceptions": [
+    {
+      "family": "Dongfeng Mage",
+      "make": "Dongfeng",
+      "at_de_distribution": "unconfirmed_official_channel",
+      "estonia_investigation": {
+        "channel": "dongfengmotor.ee (official Estonia importer)",
+        "observed_offers": "Dongfeng Mage Petrol/ICE listed from EUR 24,490 promo (regular EUR 25,590)",
+        "verified_via": "Web search corroboration 2026-12-08"
+      },
+      "latvia_investigation": {
+        "channel": "dongfengmotor.lv (official Latvia importer)",
+        "observed_offers": "Dongfeng Mage HEV listed from EUR 24,990 to EUR 27,990 by trim",
+        "verified_via": "Web search corroboration 2026-12-08"
+      },
+      "name_similarity_guard": "NO_IDENTITY_LINK_TO_FORTHING_OR_EU_MODELS"
+    },
+    {
+      "family": "BYD Dolphin G DM-i (AT)",
+      "make": "BYD",
+      "at_de_distribution": "reservation_cta_only_at",
+      "detail": "AT page shows refundable reservation CTA & EUR 19,990 conditional bonus price + EUR 690 Oesterreich-Paket; not proof of delivered status."
+    }
+  ],
+  "staged_items": [
+    {
+      "id": "R15-BYD-PROMO",
+      "type": "PROMOTIONAL_PRICES_HELD",
+      "detail": "AT Dolphin Comfort EUR 27,490, Dolphin G DM-i EUR 19,990, Seal Design EUR 39,990, Sealion 7 Comfort EUR 42,990; DE Dolphin Comfort EUR 21,240, Seal Comfort EUR 30,990, Sealion 7 Comfort EUR 34,990 separated from UVP."
+    },
+    {
+      "id": "R15-AT-PACKAGES",
+      "type": "MANDATORY_AT_PACKAGES",
+      "detail": "BYD Dolphin G DM-i Oesterreich-Paket EUR 690; Forthing 4er/5er/7er EUR 899; Forthing 9er EUR 999 recorded separately."
+    },
+    {
+      "id": "R15-FORTHING9-EDITION",
+      "type": "PDF_VS_WEB_PRICE_EDITION",
+      "detail": "Forthing 9 PHEV AT EUR 54,990 (Jan PDF) vs EUR 56,990 (later web) preserved without silent overwrite."
+    },
+    {
+      "id": "R15-FORTHING9-55KW",
+      "type": "PHEV_30MIN_CANDIDATE_HELD",
+      "detail": "55 kW Forthing 9 PHEV continuous candidate held pending exact source row/definition (not BEV tax)."
+    },
+    {
+      "id": "R15-IDENTITY-GUARD",
+      "type": "NO_NAME_SIMILARITY_LINKING",
+      "detail": "Forthing S7/V9 and Dongfeng Mage sister-platform aliases remain unproven; zero identity links created."
+    }
+  ]
+}

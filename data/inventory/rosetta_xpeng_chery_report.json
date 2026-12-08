@@ -65,18 +65,18 @@
       "with_price": 6
     },
     "OMODA": {
-      "configurations": 3,
-      "avg_completeness": 18.3,
-      "with_power": 1,
-      "with_battery": 0,
-      "with_price": 0
+      "configurations": 4,
+      "avg_completeness": 47.5,
+      "with_power": 2,
+      "with_battery": 2,
+      "with_price": 2
     },
     "JAECOO": {
       "configurations": 6,
-      "avg_completeness": 10.0,
-      "with_power": 0,
-      "with_battery": 0,
-      "with_price": 0
+      "avg_completeness": 45.0,
+      "with_power": 3,
+      "with_battery": 3,
+      "with_price": 3
     },
     "EXEED": {
       "configurations": 11,
@@ -650,15 +650,50 @@
       "generation": null,
       "variant": "BEV",
       "powertrain": "BEV",
-      "completeness_score": 10,
+      "completeness_score": 85,
       "specs": {
+        "electric_peak_power_kw": 155.0,
+        "battery_unspecified_kwh": 61.0,
+        "wltp_consumption_kwh_100km": 16.5,
+        "wltp_range_km": 402.0,
         "gross_vehicle_weight_kg": 2185.0
       },
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 32400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-5/ev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-ev-select",
+          "note": "JAECOO 5 EV Select DE UVP",
+          "source_ids": [
+            "CARAUTOPSY-PR322:b005:jaecoo-5-ev-select"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 35400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-5/ev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-ev-exclusive",
+          "note": "JAECOO 5 EV Exclusive DE UVP",
+          "source_ids": [
+            "CARAUTOPSY-PR322:b005:jaecoo-5-ev-exclusive"
+          ]
+        }
+      ],
       "conflicts": [],
       "evidence_flags": [
         "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
-        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX",
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005"
       ],
       "identifiers_count": 0
     },
@@ -669,15 +704,104 @@
       "generation": null,
       "variant": "HEV",
       "powertrain": "HEV",
-      "completeness_score": 10,
+      "completeness_score": 70,
       "specs": {
+        "system_power_kw": 165.0,
+        "combustion_power_kw": 105.0,
+        "battery_unspecified_kwh": 1.83,
+        "wltp_consumption_l_100km": 5.3,
         "gross_vehicle_weight_kg": 2044.0
       },
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 27900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-5/hev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-hev-select",
+          "note": "JAECOO 5 HEV Select DE UVP",
+          "source_ids": [
+            "CARAUTOPSY-PR322:b005:jaecoo-5-hev-select"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 30900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-5/hev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-hev-exclusive",
+          "note": "JAECOO 5 HEV Exclusive DE UVP",
+          "source_ids": [
+            "CARAUTOPSY-PR322:b005:jaecoo-5-hev-exclusive"
+          ]
+        }
+      ],
       "conflicts": [],
       "evidence_flags": [
         "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
-        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX",
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005"
+      ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "jaecoo.7.phev-4x2.fwd.phev",
+      "make": "JAECOO",
+      "model": "7",
+      "generation": null,
+      "variant": "PHEV 4X2",
+      "powertrain": "PHEV",
+      "completeness_score": 85,
+      "specs": {
+        "system_power_kw": 205.0,
+        "combustion_power_kw": 105.0,
+        "battery_unspecified_kwh": 18.3,
+        "wltp_range_km": 90.0,
+        "gross_vehicle_weight_kg": 2310.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-7/phev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-7-phev-select",
+          "note": "JAECOO 7 PHEV Select DE UVP",
+          "source_ids": [
+            "CARAUTOPSY-PR322:b005:jaecoo-7-phev-select"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-7/phev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-7-phev-exclusive",
+          "note": "JAECOO 7 PHEV Exclusive DE UVP",
+          "source_ids": [
+            "CARAUTOPSY-PR322:b005:jaecoo-7-phev-exclusive"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX",
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005"
       ],
       "identifiers_count": 0
     },
@@ -691,25 +815,6 @@
       "completeness_score": 10,
       "specs": {
         "gross_vehicle_weight_kg": 2150.0
-      },
-      "market_observations": [],
-      "conflicts": [],
-      "evidence_flags": [
-        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
-        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
-      ],
-      "identifiers_count": 0
-    },
-    {
-      "config_id": "jaecoo.7.phev-4x2.fwd.phev",
-      "make": "JAECOO",
-      "model": "7",
-      "generation": null,
-      "variant": "PHEV 4X2",
-      "powertrain": "PHEV",
-      "completeness_score": 10,
-      "specs": {
-        "gross_vehicle_weight_kg": 2310.0
       },
       "market_observations": [],
       "conflicts": [],
@@ -758,19 +863,92 @@
       "identifiers_count": 0
     },
     {
+      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+      "make": "OMODA",
+      "model": "5 EV",
+      "generation": "B005-DE-2026",
+      "variant": "Exclusive 61 kWh",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_peak_power_kw": 155.0,
+        "battery_unspecified_kwh": 61.0,
+        "wltp_consumption_kwh_100km": 15.9,
+        "wltp_range_km": 430.0,
+        "curb_weight_kg": 1785.0,
+        "gross_vehicle_weight_kg": 2246.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/omoda-5/ev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:omoda-5-ev",
+          "note": "OMODA 5 EV Exclusive DE UVP",
+          "source_ids": [
+            "CARAUTOPSY-PR322:b005:omoda-5-ev"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005"
+      ],
+      "identifiers_count": 0
+    },
+    {
       "config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
       "make": "OMODA",
       "model": "5 Hybrid SHS (Comfort / Premium)",
       "generation": null,
       "variant": "Standard",
       "powertrain": "HEV",
-      "completeness_score": 35,
+      "completeness_score": 70,
       "specs": {
-        "system_power_kw": 165.0
+        "system_power_kw": 165.0,
+        "battery_unspecified_kwh": 1.83,
+        "wltp_consumption_l_100km": 5.3
       },
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/omoda-5/hev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:omoda-5-hev-select",
+          "note": "OMODA 5 HEV Select DE UVP",
+          "source_ids": [
+            "CARAUTOPSY-PR322:b005:omoda-5-hev-select"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/omoda-5/hev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:omoda-5-hev-exclusive",
+          "note": "OMODA 5 HEV Exclusive DE UVP",
+          "source_ids": [
+            "CARAUTOPSY-PR322:b005:omoda-5-hev-exclusive"
+          ]
+        }
+      ],
       "conflicts": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005"
+      ],
       "identifiers_count": 0
     },
     {
@@ -845,7 +1023,9 @@
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
         "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
-        "XPENG_B003_B002_CORRECTION_APPLIED"
+        "XPENG_B003_B002_CORRECTION_APPLIED",
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
       ],
       "identifiers_count": 0
     },
@@ -883,7 +1063,9 @@
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
         "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
-        "XPENG_B003_B002_CORRECTION_APPLIED"
+        "XPENG_B003_B002_CORRECTION_APPLIED",
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
       ],
       "identifiers_count": 0
     },
@@ -951,7 +1133,10 @@
       ],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004",
+        "WHEEL_SIZE_CONDITION_PRESERVED"
       ],
       "identifiers_count": 0
     },
@@ -1026,7 +1211,9 @@
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
         "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
-        "XPENG_B003_B002_CORRECTION_APPLIED"
+        "XPENG_B003_B002_CORRECTION_APPLIED",
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
       ],
       "identifiers_count": 0
     },
@@ -1102,7 +1289,9 @@
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
         "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
-        "XPENG_B003_B002_CORRECTION_APPLIED"
+        "XPENG_B003_B002_CORRECTION_APPLIED",
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
       ],
       "identifiers_count": 0
     },
@@ -1200,7 +1389,9 @@
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
         "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
-        "XPENG_B003_B002_CORRECTION_APPLIED"
+        "XPENG_B003_B002_CORRECTION_APPLIED",
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
       ],
       "identifiers_count": 0
     },
@@ -1768,12 +1959,28 @@
           "source_ids": [
             "NEXUS-301:p7plus-nl-2026-02"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-03-03/479f3b1635e94ef292061e6c8dadcd7d.pdf",
+          "source_id": "CARAUTOPSY-PR323:b004a-p7plus",
+          "note": "XPeng P7+ DE Feb-2026 UVP (provisional homologation notice)",
+          "source_ids": [
+            "CARAUTOPSY-PR323:b004a-p7plus"
+          ]
         }
       ],
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
       ],
       "identifiers_count": 0
     },
@@ -1828,12 +2035,28 @@
           "source_ids": [
             "NEXUS-301:p7plus-nl-2026-02"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-03-03/479f3b1635e94ef292061e6c8dadcd7d.pdf",
+          "source_id": "CARAUTOPSY-PR323:b004a-p7plus",
+          "note": "XPeng P7+ DE Feb-2026 UVP (provisional homologation notice)",
+          "source_ids": [
+            "CARAUTOPSY-PR323:b004a-p7plus"
+          ]
         }
       ],
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
       ],
       "identifiers_count": 0
     },
@@ -1899,12 +2122,28 @@
             "NEXUS-301:p7plus-at-2026-11",
             "NEXUS-301:p7plus-at-2026-07"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-03-03/479f3b1635e94ef292061e6c8dadcd7d.pdf",
+          "source_id": "CARAUTOPSY-PR323:b004a-p7plus",
+          "note": "XPeng P7+ DE Feb-2026 UVP (provisional homologation notice)",
+          "source_ids": [
+            "CARAUTOPSY-PR323:b004a-p7plus"
+          ]
         }
       ],
       "conflicts": [],
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
-        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED"
+        "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
+        "ROSETTA_R_INT_013",
+        "PR323_XPENG_B004"
       ],
       "identifiers_count": 0
     },

@@ -1,0 +1,61 @@
+{
+  "schema_version": "carautopsy.r_int_014_staged_observations.v1",
+  "work_order": "R-INT-014",
+  "staged_items": [
+    {
+      "id": "R14-PRICE-LEAF",
+      "subject": "Nissan Leaf Engage 52 kWh AT",
+      "type": "PROMO_VS_UVP",
+      "uvp_eur": 36990,
+      "promo_eur": 32990,
+      "detail": "Conditional EUR 2,000 action + EUR 2,000 financing bonus separated from UVP (#328)."
+    },
+    {
+      "id": "R14-PRICE-EV6",
+      "subject": "Kia EV6 AT Air/Air Plus/GT-Line",
+      "type": "PROMO_VS_UVP",
+      "uvp_eur": {
+        "Air 63": 49290,
+        "Air 84 RWD": 52890
+      },
+      "promo_eur": {
+        "Air 63": 43890,
+        "Air 84 RWD": 47490,
+        "Air 84 AWD": 51390,
+        "Air Plus 84 RWD": 51690,
+        "Air Plus 84 AWD": 55590,
+        "GT-Line Premium 84 AWD": 62690
+      },
+      "detail": "EV6 EUR 5,400 AT Preisvorteil separated from UVP (#329/#331)."
+    },
+    {
+      "id": "R14-PRICE-MG3",
+      "subject": "MG3 Hybrid+ AT",
+      "type": "PROMO_AND_DEALER_OFFER",
+      "promo_eur": [
+        15990,
+        20430
+      ],
+      "dealer_eur": 23930,
+      "detail": "MG3 AT promo and dealer prices held; not promoted as manufacturer UVP (#322/#326)."
+    },
+    {
+      "id": "R14-HOLD-325",
+      "subject": "DeepSeek #325",
+      "type": "CORRUPTED_SOURCE_BINDING_HOLD",
+      "detail": "Held per SENTINEL review: S002/S003/S013/S017/S018 misbound across i10/i20/E-308/Puma/Tourneo; #326 retractions (EV6 350 kW DC, Puma 46.8 kWh mixup) enforced."
+    },
+    {
+      "id": "R14-30MIN-SECONDARY",
+      "subject": "EV6 42 kW / Puma 52 kW / ID. Polo 45 kW",
+      "type": "UNVERIFIED_30MIN_KW_STAGED",
+      "detail": "Held from statutory promotion until official OEM CoC / AT PDF confirmation (#327/#328)."
+    },
+    {
+      "id": "R14-MASS-RANGE",
+      "subject": "Peugeot E-308 / E-308 SW",
+      "type": "DRIVER_INCLUSIVE_MASS_RANGE",
+      "detail": "1749-1884 kg / 1783-1902 kg EU kerb mass ranges from AT PDF p.24 held; not promoted to AT Eigengewicht (#327)."
+    }
+  ]
+}

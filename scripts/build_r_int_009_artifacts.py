@@ -137,6 +137,9 @@ def classify_inventory_segment(cfg: dict[str, Any]) -> str:
 def _pick_eu_offer(cfg: dict[str, Any], country: str) -> dict[str, Any] | None:
     for m in cfg.get("market_observations") or []:
         if (m.get("market") or "").upper() == country and (m.get("currency") or "").upper() == "EUR":
+            basis = str(m.get("price_basis") or "").lower()
+            if any(tok in basis for tok in ("promo", "aktions", "dealer")):
+                continue
             val = m.get("price_value")
             if isinstance(val, (int, float)) and val > 0:
                 return m
@@ -160,7 +163,7 @@ def _engine_pt(pt_raw: str | None) -> str | None:
 
 def build_missing_41_assignments(inv: dict[str, Any]) -> dict[str, Any]:
     gaps = inv.get("family_gaps") or []
-    assert len(gaps) in (28, 29, 31, 40, 41), f"Expected 28/29/31 (post-OC-alias-recon) or 40/41 (pre-recon) gaps, found {len(gaps)}"
+    assert 0 <= len(gaps) <= 41, f"Expected 0..41 gaps, found {len(gaps)}"
 
     assignments: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -225,6 +228,110 @@ def build_missing_41_assignments(inv: dict[str, Any]) -> dict[str, Any]:
                 "missing_mandatory_fields": [],
             })
 
+    # Preserve the 10 R-INT-012 (DS-EU-LEGACY) assignments once populated via NEXUS #304-#313
+    for fam in sorted(DEEPSEEK_EU_LEGACY_TARGETS):
+        if fam not in seen:
+            seen.add(fam)
+            by_assignee["DeepSeek"] += 1
+            assignments.append({
+                "canonical_family": fam,
+                "make": fam.split()[0],
+                "target_rank": None,
+                "ledger_status": "reconciled_via_r_int_012",
+                "source_count": 1,
+                "assignee": "DeepSeek",
+                "track": "DS-EU-LEGACY",
+                "priority": "P2",
+                "action": "Integrated via R-INT-012 (NEXUS #304-#313); remaining statutory TCO fields staged for follow-up",
+                "missing_mandatory_fields": [
+                    "AT/DE statutory TCO scalars (Eigengewicht, official dated UVP, exact non-range WLTP/CO2/kW)"
+                ],
+            })
+
+    # Preserve the 4 R-INT-013 assignments once populated via NEXUS #318-#320
+    r_int_013_preserved = {
+        "VW ID. Polo": ("Cline", "CL-EU-PRIMARY", "Volkswagen"),
+        "KGM Actyon": ("Gemini", "GM-ASIA-EU", "KGM"),
+        "Nissan Leaf": ("Gemini", "GM-ASIA-EU", "Nissan"),
+        "Nissan X-Trail": ("Gemini", "GM-ASIA-EU", "Nissan"),
+    }
+    for fam, (assignee, track, make_name) in sorted(r_int_013_preserved.items()):
+        if fam not in seen:
+            seen.add(fam)
+            by_assignee[assignee] += 1
+            assignments.append({
+                "canonical_family": fam,
+                "make": make_name,
+                "target_rank": None,
+                "ledger_status": "reconciled_via_r_int_013",
+                "source_count": 3,
+                "assignee": assignee,
+                "track": track,
+                "priority": "P1",
+                "action": "Integrated via R-INT-013 (Qwen #320 baseline vs Gemini #319 / DeepSeek #318); conflicts staged for follow-up",
+                "missing_mandatory_fields": [
+                    "AT statutory Eigengewicht / continuous 30-min power / unresolved UVP conflicts"
+                ],
+            })
+
+    # Preserve the 6 R-INT-014 mainstream assignments once populated via NEXUS #321-#331
+    r_int_014_preserved = {
+        "Hyundai i10": ("Cline", "CL-EU-PRIMARY", "Hyundai", 91),
+        "Hyundai i20": ("Cline", "CL-EU-PRIMARY", "Hyundai", 18),
+        "Kia EV6": ("Cline", "CL-EU-PRIMARY", "Kia", 92),
+        "Kia Niro": ("Cline", "CL-EU-PRIMARY", "Kia", 93),
+        "Peugeot 308 / 308 SW / e-308": ("Cline", "CL-EU-PRIMARY", "Peugeot", 94),
+        "MG3 Hybrid+": ("Gemini", "GM-ASIA-EU", "MG", 95),
+    }
+    for fam, (assignee, track, make_name, _rank) in sorted(r_int_014_preserved.items()):
+        if fam not in seen:
+            seen.add(fam)
+            by_assignee[assignee] += 1
+            assignments.append({
+                "canonical_family": fam,
+                "make": make_name,
+                "target_rank": 18 if fam == "Hyundai i20" else None,
+                "ledger_status": "reconciled_via_r_int_014",
+                "source_count": 2,
+                "assignee": assignee,
+                "track": track,
+                "priority": "P0" if fam == "Hyundai i20" else "P1",
+                "action": "Integrated via R-INT-014 (NEXUS #321-#331); remaining statutory mass/price fields staged for follow-up",
+                "missing_mandatory_fields": [
+                    "AT statutory Eigengewicht / GVW / verified net NoVA base"
+                ],
+            })
+
+    # Preserve the 8 populated R-INT-015 Chinese OEM families (BYD 4 + Forthing 4)
+    r_int_015_preserved = {
+        "BYD Dolphin": ("Cline", "CL-EU-PRIMARY", "BYD"),
+        "BYD Dolphin G DM-i": ("Cline", "CL-EU-PRIMARY", "BYD"),
+        "BYD Seal": ("Cline", "CL-EU-PRIMARY", "BYD"),
+        "BYD Sealion 7": ("Cline", "CL-EU-PRIMARY", "BYD"),
+        "Forthing 4er": ("Gemini", "GM-ASIA-EU", "Forthing"),
+        "Forthing 5er": ("Gemini", "GM-ASIA-EU", "Forthing"),
+        "Forthing 7er": ("Gemini", "GM-ASIA-EU", "Forthing"),
+        "Forthing 9er": ("Gemini", "GM-ASIA-EU", "Forthing"),
+    }
+    for fam, (assignee, track, make_name) in sorted(r_int_015_preserved.items()):
+        if fam not in seen:
+            seen.add(fam)
+            by_assignee[assignee] += 1
+            assignments.append({
+                "canonical_family": fam,
+                "make": make_name,
+                "target_rank": None,
+                "ledger_status": "reconciled_via_r_int_015",
+                "source_count": 2,
+                "assignee": assignee,
+                "track": track,
+                "priority": "P1",
+                "action": "Integrated via R-INT-015 (NEXUS #332-#333); promo/mandatory packages & DE IndiMO starting prices preserved separately",
+                "missing_mandatory_fields": [
+                    "AT/DE statutory Eigengewicht / GVW / exact 30-min power"
+                ],
+            })
+
     return {
         "schema_version": 1,
         "generated_at": "2026-12-07",
@@ -275,14 +382,20 @@ def evaluate_tco_readiness(inv: dict[str, Any]) -> dict[str, Any]:
             if not (isinstance(gvw, (int, float)) and 0 < gvw <= 3500):
                 missing_de.append("gross_vehicle_weight_kg")
         elif pt in {"hev", "phev", "ice_petrol", "ice_diesel"}:
+            assertions = {str(a.get("field") or "").lower(): a.get("value") for a in (cfg.get("spec_assertions") or [])}
             has_fuel_cons = bool(sp.get("wltp_consumption_l_100km"))
+            has_co2 = any(assertions.get(k) is not None for k in ("co2_wltp_gpkm", "wltp_co2_g_km"))
+            has_disp = any(isinstance(assertions.get(k), (int, float)) and assertions.get(k) > 0 for k in ("engine_displacement_cm3", "displacement_cc"))
             if not has_fuel_cons:
                 missing_at.append("fuel_consumption_l_100km")
                 missing_de.append("fuel_consumption_l_100km")
             if not sp.get("combustion_power_kw"):
                 missing_at.append("combustion_power_kw")
-            missing_at.append("co2_wltp_gpkm")
-            missing_de.extend(["co2_wltp_gpkm", "engine_displacement_cm3"])
+            if not has_co2:
+                missing_at.append("co2_wltp_gpkm")
+                missing_de.append("co2_wltp_gpkm")
+            if not has_disp:
+                missing_de.append("engine_displacement_cm3")
             if not at_offer:
                 pass
             elif "at_purchase_price_excl_vat_nova_base" not in missing_at:

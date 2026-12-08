@@ -21,11 +21,11 @@
   "total_target_families": 12,
   "resolved_families_count": 12,
   "unpopulated_families_count": 0,
-  "total_reconciled_configs": 17,
-  "input_configurations_count": 1110,
-  "input_family_gaps_count": 31,
+  "total_reconciled_configs": 45,
+  "input_configurations_count": 1299,
+  "input_family_gaps_count": 1,
   "resolved_family_gaps_count": 0,
-  "remaining_family_gaps_count": 31,
+  "remaining_family_gaps_count": 1,
   "resolved_family_names": [
     "BYD Seal U / Seal U DM-i",
     "BYD Shark",
@@ -185,9 +185,28 @@
         "ford.puma-gen-e.",
         "ford.puma."
       ],
-      "reconciled_configs_count": 1,
+      "reconciled_configs_count": 20,
       "reconciled_configs": [
-        "ford.puma-gen-e-bx726.standard.fwd.bev"
+        "ford.puma-gen-e-bx726.standard.fwd.bev",
+        "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+        "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+        "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+        "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+        "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+        "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
+        "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-edition-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev"
       ],
       "reconciled_config_details": [
         {
@@ -200,7 +219,7 @@
           "trim": null,
           "powertrain": "BEV",
           "drivetrain": "FWD",
-          "completeness_score": 60,
+          "completeness_score": 85,
           "has_market_observation": true,
           "at_prices_eur": [
             25790.0
@@ -208,7 +227,384 @@
           "identifier_count": 0,
           "provenance": [
             "219:G24-FRD-003",
-            "220:G24-FRD-003"
+            "220:G24-FRD-003",
+            "NEXUS-320:Ford:Puma Gen-E:Gen-E"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "Black Edition (AT 46.8 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            39390.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "BlueCruise Edition (AT 46.8 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            42390.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:BlueCruise Edition"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "Gen-E (AT 46.8 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            36890.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "Gen-E Premium (AT 46.8 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            39390.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E Premium"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "Gen-E Premium (DE 43 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "Gen-E Sound Edition (DE 43 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Sound Edition"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "BlueCruise Edition 1.0 EcoBoost Hybrid 114 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            40950.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:BlueCruise Edition 1.0 EcoBoost Hybrid 114 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "BlueCruise Edition 1.0 EcoBoost Hybrid 92 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            39450.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:BlueCruise Edition 1.0 EcoBoost Hybrid 92 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST 1.0 EcoBoost Hybrid 117 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            43000.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST 1.0 EcoBoost Hybrid 117 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-edition-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST Edition 1.0 EcoBoost Hybrid 117 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            45000.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST Edition 1.0 EcoBoost Hybrid 117 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line 1.0 EcoBoost Hybrid 114 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            35350.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line 1.0 EcoBoost Hybrid 114 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line 1.0 EcoBoost Hybrid 92 kW 6MT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            31650.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line 1.0 EcoBoost Hybrid 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line 1.0 EcoBoost Hybrid 92 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            33850.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line 1.0 EcoBoost Hybrid 92 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line X 1.0 EcoBoost Hybrid 114 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            37650.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line X 1.0 EcoBoost Hybrid 114 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line X 1.0 EcoBoost Hybrid 92 kW 6MT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            33950.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line X 1.0 EcoBoost Hybrid 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line X 1.0 EcoBoost Hybrid 92 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            36150.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line X 1.0 EcoBoost Hybrid 92 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "Titanium 1.0 EcoBoost Hybrid 114 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            33350.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:Titanium 1.0 EcoBoost Hybrid 114 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "Titanium 1.0 EcoBoost Hybrid 92 kW 6MT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            29650.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:Titanium 1.0 EcoBoost Hybrid 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "Titanium 1.0 EcoBoost Hybrid 92 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            31850.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:Titanium 1.0 EcoBoost Hybrid 92 kW 7AT"
           ]
         }
       ],
@@ -238,9 +634,17 @@
         "ford.e-tourneo-courier.",
         "ford.tourneo-courier."
       ],
-      "reconciled_configs_count": 1,
+      "reconciled_configs_count": 9,
       "reconciled_configs": [
-        "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev"
+        "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev",
+        "ford.e-tourneo-courier.v769.active-bev-100-kw.fwd.my2026.bev",
+        "ford.e-tourneo-courier.v769.titanium-bev-100-kw.fwd.my2026.bev",
+        "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+        "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+        "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+        "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+        "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+        "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-7at.fwd.my2026.ice"
       ],
       "reconciled_config_details": [
         {
@@ -253,13 +657,176 @@
           "trim": null,
           "powertrain": "BEV",
           "drivetrain": "FWD",
-          "completeness_score": 35,
-          "has_market_observation": false,
-          "at_prices_eur": [],
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            37200.0
+          ],
           "identifier_count": 0,
           "provenance": [
             "219:G24-FRD-006",
-            "220:G24-FRD-006"
+            "220:G24-FRD-006",
+            "NEXUS-320:Ford:E-Tourneo Courier:Trend BEV 100 kW"
+          ]
+        },
+        {
+          "config_id": "ford.e-tourneo-courier.v769.active-bev-100-kw.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "E-Tourneo Courier",
+          "model_slug": "e-tourneo-courier",
+          "variant": "Active BEV 100 kW",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            41280.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:E-Tourneo Courier:V769:Active BEV 100 kW"
+          ]
+        },
+        {
+          "config_id": "ford.e-tourneo-courier.v769.titanium-bev-100-kw.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "E-Tourneo Courier",
+          "model_slug": "e-tourneo-courier",
+          "variant": "Titanium BEV 100 kW",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            39780.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:E-Tourneo Courier:V769:Titanium BEV 100 kW"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Active 1.0 EcoBoost 92 kW 6MT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            31403.75
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Active 1.0 EcoBoost 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Active 1.0 EcoBoost 92 kW 7AT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            34482.5
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Active 1.0 EcoBoost 92 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Titanium 1.0 EcoBoost 92 kW 6MT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            29741.25
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Titanium 1.0 EcoBoost 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Titanium 1.0 EcoBoost 92 kW 7AT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            32727.5
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Titanium 1.0 EcoBoost 92 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Trend 1.0 EcoBoost 92 kW 6MT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            26881.75
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Trend 1.0 EcoBoost 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Trend 1.0 EcoBoost 92 kW 7AT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            29541.75
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Trend 1.0 EcoBoost 92 kW 7AT"
           ]
         }
       ],
@@ -632,11 +1199,30 @@
         "omoda.5-ev.",
         "omoda.5."
       ],
-      "reconciled_configs_count": 1,
+      "reconciled_configs_count": 2,
       "reconciled_configs": [
+        "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
         "omoda.5-hybrid-shs-comfort-premium.standard.hev"
       ],
       "reconciled_config_details": [
+        {
+          "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+          "make": "OMODA",
+          "make_slug": "omoda",
+          "model": "5 EV",
+          "model_slug": "5-ev",
+          "variant": "Exclusive 61 kWh",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 100,
+          "has_market_observation": true,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "CARAUTOPSY-PR322:b005:omoda-5-ev"
+          ]
+        },
         {
           "config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
           "make": "OMODA",
@@ -647,12 +1233,13 @@
           "trim": null,
           "powertrain": "HEV",
           "drivetrain": null,
-          "completeness_score": 35,
-          "has_market_observation": false,
+          "completeness_score": 70,
+          "has_market_observation": true,
           "at_prices_eur": [],
           "identifier_count": 0,
           "provenance": [
-            "195:G12-HYB-07"
+            "195:G12-HYB-07",
+            "CARAUTOPSY-PR322:b005:omoda-5-hev"
           ]
         }
       ],
@@ -911,9 +1498,28 @@
         "ford.puma-gen-e.",
         "ford.puma."
       ],
-      "reconciled_configs_count": 1,
+      "reconciled_configs_count": 20,
       "reconciled_configs": [
-        "ford.puma-gen-e-bx726.standard.fwd.bev"
+        "ford.puma-gen-e-bx726.standard.fwd.bev",
+        "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+        "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+        "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+        "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+        "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+        "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
+        "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-edition-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+        "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev"
       ],
       "reconciled_config_details": [
         {
@@ -926,7 +1532,7 @@
           "trim": null,
           "powertrain": "BEV",
           "drivetrain": "FWD",
-          "completeness_score": 60,
+          "completeness_score": 85,
           "has_market_observation": true,
           "at_prices_eur": [
             25790.0
@@ -934,7 +1540,384 @@
           "identifier_count": 0,
           "provenance": [
             "219:G24-FRD-003",
-            "220:G24-FRD-003"
+            "220:G24-FRD-003",
+            "NEXUS-320:Ford:Puma Gen-E:Gen-E"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "Black Edition (AT 46.8 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            39390.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "BlueCruise Edition (AT 46.8 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            42390.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:BlueCruise Edition"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "Gen-E (AT 46.8 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            36890.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "Gen-E Premium (AT 46.8 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            39390.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E Premium"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "Gen-E Premium (DE 43 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium"
+          ]
+        },
+        {
+          "config_id": "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma Gen-E",
+          "model_slug": "puma-gen-e",
+          "variant": "Gen-E Sound Edition (DE 43 kWh)",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Sound Edition"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "BlueCruise Edition 1.0 EcoBoost Hybrid 114 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            40950.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:BlueCruise Edition 1.0 EcoBoost Hybrid 114 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "BlueCruise Edition 1.0 EcoBoost Hybrid 92 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            39450.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:BlueCruise Edition 1.0 EcoBoost Hybrid 92 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST 1.0 EcoBoost Hybrid 117 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            43000.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST 1.0 EcoBoost Hybrid 117 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-edition-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST Edition 1.0 EcoBoost Hybrid 117 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            45000.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST Edition 1.0 EcoBoost Hybrid 117 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line 1.0 EcoBoost Hybrid 114 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            35350.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line 1.0 EcoBoost Hybrid 114 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line 1.0 EcoBoost Hybrid 92 kW 6MT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            31650.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line 1.0 EcoBoost Hybrid 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line 1.0 EcoBoost Hybrid 92 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            33850.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line 1.0 EcoBoost Hybrid 92 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line X 1.0 EcoBoost Hybrid 114 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            37650.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line X 1.0 EcoBoost Hybrid 114 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line X 1.0 EcoBoost Hybrid 92 kW 6MT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            33950.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line X 1.0 EcoBoost Hybrid 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "ST-Line X 1.0 EcoBoost Hybrid 92 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            36150.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:ST-Line X 1.0 EcoBoost Hybrid 92 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "Titanium 1.0 EcoBoost Hybrid 114 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            33350.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:Titanium 1.0 EcoBoost Hybrid 114 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "Titanium 1.0 EcoBoost Hybrid 92 kW 6MT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            29650.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:Titanium 1.0 EcoBoost Hybrid 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Puma",
+          "model_slug": "puma",
+          "variant": "Titanium 1.0 EcoBoost Hybrid 92 kW 7AT",
+          "trim": null,
+          "powertrain": "MHEV",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            31850.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Puma:facelift-2024:Titanium 1.0 EcoBoost Hybrid 92 kW 7AT"
           ]
         }
       ],
@@ -964,9 +1947,17 @@
         "ford.e-tourneo-courier.",
         "ford.tourneo-courier."
       ],
-      "reconciled_configs_count": 1,
+      "reconciled_configs_count": 9,
       "reconciled_configs": [
-        "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev"
+        "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev",
+        "ford.e-tourneo-courier.v769.active-bev-100-kw.fwd.my2026.bev",
+        "ford.e-tourneo-courier.v769.titanium-bev-100-kw.fwd.my2026.bev",
+        "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+        "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+        "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+        "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+        "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+        "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-7at.fwd.my2026.ice"
       ],
       "reconciled_config_details": [
         {
@@ -979,13 +1970,176 @@
           "trim": null,
           "powertrain": "BEV",
           "drivetrain": "FWD",
-          "completeness_score": 35,
-          "has_market_observation": false,
-          "at_prices_eur": [],
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            37200.0
+          ],
           "identifier_count": 0,
           "provenance": [
             "219:G24-FRD-006",
-            "220:G24-FRD-006"
+            "220:G24-FRD-006",
+            "NEXUS-320:Ford:E-Tourneo Courier:Trend BEV 100 kW"
+          ]
+        },
+        {
+          "config_id": "ford.e-tourneo-courier.v769.active-bev-100-kw.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "E-Tourneo Courier",
+          "model_slug": "e-tourneo-courier",
+          "variant": "Active BEV 100 kW",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            41280.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:E-Tourneo Courier:V769:Active BEV 100 kW"
+          ]
+        },
+        {
+          "config_id": "ford.e-tourneo-courier.v769.titanium-bev-100-kw.fwd.my2026.bev",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "E-Tourneo Courier",
+          "model_slug": "e-tourneo-courier",
+          "variant": "Titanium BEV 100 kW",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 70,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            39780.0
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:E-Tourneo Courier:V769:Titanium BEV 100 kW"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Active 1.0 EcoBoost 92 kW 6MT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            31403.75
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Active 1.0 EcoBoost 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Active 1.0 EcoBoost 92 kW 7AT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            34482.5
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Active 1.0 EcoBoost 92 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Titanium 1.0 EcoBoost 92 kW 6MT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            29741.25
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Titanium 1.0 EcoBoost 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Titanium 1.0 EcoBoost 92 kW 7AT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            32727.5
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Titanium 1.0 EcoBoost 92 kW 7AT"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Trend 1.0 EcoBoost 92 kW 6MT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            26881.75
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Trend 1.0 EcoBoost 92 kW 6MT"
+          ]
+        },
+        {
+          "config_id": "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+          "make": "Ford",
+          "make_slug": "ford",
+          "model": "Tourneo Courier",
+          "model_slug": "tourneo-courier",
+          "variant": "Trend 1.0 EcoBoost 92 kW 7AT",
+          "trim": null,
+          "powertrain": "ICE",
+          "drivetrain": "FWD",
+          "completeness_score": 45,
+          "has_market_observation": true,
+          "at_prices_eur": [
+            29541.75
+          ],
+          "identifier_count": 0,
+          "provenance": [
+            "NEXUS-320:Ford:Tourneo Courier:V769:Trend 1.0 EcoBoost 92 kW 7AT"
           ]
         }
       ],
@@ -1358,11 +2512,30 @@
         "omoda.5-ev.",
         "omoda.5."
       ],
-      "reconciled_configs_count": 1,
+      "reconciled_configs_count": 2,
       "reconciled_configs": [
+        "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
         "omoda.5-hybrid-shs-comfort-premium.standard.hev"
       ],
       "reconciled_config_details": [
+        {
+          "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+          "make": "OMODA",
+          "make_slug": "omoda",
+          "model": "5 EV",
+          "model_slug": "5-ev",
+          "variant": "Exclusive 61 kWh",
+          "trim": null,
+          "powertrain": "BEV",
+          "drivetrain": "FWD",
+          "completeness_score": 100,
+          "has_market_observation": true,
+          "at_prices_eur": [],
+          "identifier_count": 0,
+          "provenance": [
+            "CARAUTOPSY-PR322:b005:omoda-5-ev"
+          ]
+        },
         {
           "config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
           "make": "OMODA",
@@ -1373,12 +2546,13 @@
           "trim": null,
           "powertrain": "HEV",
           "drivetrain": null,
-          "completeness_score": 35,
-          "has_market_observation": false,
+          "completeness_score": 70,
+          "has_market_observation": true,
           "at_prices_eur": [],
           "identifier_count": 0,
           "provenance": [
-            "195:G12-HYB-07"
+            "195:G12-HYB-07",
+            "CARAUTOPSY-PR322:b005:omoda-5-hev"
           ]
         }
       ],
@@ -1498,7 +2672,34 @@
     "byd.seal-u-dm-i.standard.phev": "BYD Seal U / Seal U DM-i",
     "byd.shark-dmo.standard.phev": "BYD Shark",
     "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev": "Ford Tourneo Courier / E-Tourneo Courier",
+    "ford.e-tourneo-courier.v769.active-bev-100-kw.fwd.my2026.bev": "Ford Tourneo Courier / E-Tourneo Courier",
+    "ford.e-tourneo-courier.v769.titanium-bev-100-kw.fwd.my2026.bev": "Ford Tourneo Courier / E-Tourneo Courier",
     "ford.puma-gen-e-bx726.standard.fwd.bev": "Ford Puma",
+    "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev": "Ford Puma",
+    "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev": "Ford Puma",
+    "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev": "Ford Puma",
+    "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev": "Ford Puma",
+    "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev": "Ford Puma",
+    "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev": "Ford Puma",
+    "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.st-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.st-edition-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev": "Ford Puma",
+    "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev": "Ford Puma",
+    "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice": "Ford Tourneo Courier / E-Tourneo Courier",
+    "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-7at.fwd.my2026.ice": "Ford Tourneo Courier / E-Tourneo Courier",
+    "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice": "Ford Tourneo Courier / E-Tourneo Courier",
+    "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-7at.fwd.my2026.ice": "Ford Tourneo Courier / E-Tourneo Courier",
+    "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice": "Ford Tourneo Courier / E-Tourneo Courier",
+    "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-7at.fwd.my2026.ice": "Ford Tourneo Courier / E-Tourneo Courier",
     "jaecoo.8.phev.awd.phev": "JAECOO 8",
     "mg.hs-phev-comfort-luxury.standard.phev": "MG HS",
     "mg.mg4-ev-urban.comfort-long-range.unknown": "MG4 EV",
@@ -1508,6 +2709,7 @@
     "mg.mgs5-ev.comfort-standard-range.bev": "MGS5 EV",
     "mg.mgs5-ev.luxury-long-range.bev": "MGS5 EV",
     "mg.zs-hybrid-select-comfort-luxury.standard.hev": "MG ZS",
+    "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev": "OMODA 5",
     "omoda.5-hybrid-shs-comfort-premium.standard.hev": "OMODA 5",
     "omoda.7.phev-4x2.fwd.phev": "OMODA 7",
     "omoda.9.phev.awd.phev": "OMODA 9"
@@ -1515,398 +2717,8 @@
   "resolved_family_gaps": [],
   "remaining_family_gaps": [
     {
-      "canonical_family": "Hyundai i20",
-      "make": "Hyundai",
-      "target_rank": 18,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Audi A4",
-      "make": "Audi",
-      "target_rank": null,
-      "ledger_status": "unattempted",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "BYD Dolphin",
-      "make": "BYD",
-      "target_rank": null,
-      "ledger_status": "unattempted",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 3
-    },
-    {
-      "canonical_family": "BYD Dolphin G DM-i",
-      "make": "BYD",
-      "target_rank": null,
-      "ledger_status": "unattempted",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "BYD Seal",
-      "make": "BYD",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "BYD Sealion 7",
-      "make": "BYD",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
       "canonical_family": "Dongfeng Mage",
       "make": "Dongfeng",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Ford Explorer EV",
-      "make": "Ford",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 2
-    },
-    {
-      "canonical_family": "Ford Focus",
-      "make": "Ford",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Forthing 4er",
-      "make": "Forthing",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Forthing 5er",
-      "make": "Forthing",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Forthing 7er",
-      "make": "Forthing",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Forthing 9er",
-      "make": "Forthing",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Honda CR-V",
-      "make": "Honda",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Honda Civic",
-      "make": "Honda",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Honda HR-V",
-      "make": "Honda",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Honda Jazz",
-      "make": "Honda",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 2
-    },
-    {
-      "canonical_family": "Hyundai i10",
-      "make": "Hyundai",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "KGM Actyon",
-      "make": "KGM",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Kia EV6",
-      "make": "Kia",
-      "target_rank": null,
-      "ledger_status": "unattempted",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 2
-    },
-    {
-      "canonical_family": "Kia Niro",
-      "make": "Kia",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 2
-    },
-    {
-      "canonical_family": "MG3 Hybrid+",
-      "make": "MG3",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Mazda 3",
-      "make": "Mazda",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Mazda CX-5",
-      "make": "Mazda",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Mitsubishi ASX",
-      "make": "Mitsubishi",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "Nissan Leaf",
-      "make": "Nissan",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 2
-    },
-    {
-      "canonical_family": "Nissan X-Trail",
-      "make": "Nissan",
-      "target_rank": null,
-      "ledger_status": "unattempted",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 2
-    },
-    {
-      "canonical_family": "Peugeot 308 / 308 SW / e-308",
-      "make": "Peugeot",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 2
-    },
-    {
-      "canonical_family": "Toyota C-HR",
-      "make": "Toyota",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 3
-    },
-    {
-      "canonical_family": "VW ID. Polo",
-      "make": "Volkswagen",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ],
-      "source_count": 1
-    },
-    {
-      "canonical_family": "VW ID.Buzz",
-      "make": "Volkswagen",
       "target_rank": null,
       "ledger_status": "researched",
       "missing_mandatory_fields": [
