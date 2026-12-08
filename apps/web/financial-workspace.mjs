@@ -391,7 +391,7 @@ const FW_CSS = `${THEME_CSS}*{box-sizing:border-box}html,body{margin:0;backgroun
 // Inline browser module: no backticks or ${} inside so it embeds safely in the
 // page template. All engine traffic goes through the same-origin /engine proxy.
 const FW_CLIENT_SCRIPT = `
-import { FW_MAX_COMPARE, FW_MARKETS, FW_MARKET_LABELS, FW_MIN_YEARS, FW_MAX_YEARS, FW_CHARGING_LOCATIONS, FW_NOT_AVAILABLE, escapeHtml, requireFwMarket, fwKey, parseFwKey, normalizeSelection, offerForMarket, offerPriceCents, isEligible, weightedTariff, isTariffOverride, buildScenarioPayload, buildFinancePayload, deriveDisplayCosts, renderFwComparisonTable, renderFwDisclosures, buildSelectorIndex, getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, YEAR_UNSPECIFIED, TYPE_ALL, THEME_STORAGE_KEY, resolveTheme } from "/financial-workspace.mjs";
+import { FW_MAX_COMPARE, FW_MARKETS, FW_MARKET_LABELS, FW_MIN_YEARS, FW_MAX_YEARS, FW_CHARGING_LOCATIONS, FW_NOT_AVAILABLE, escapeHtml, requireFwMarket, fwKey, parseFwKey, normalizeSelection, offerForMarket, offerPriceCents, isEligible, weightedTariff, isTariffOverride, buildScenarioPayload, buildFinancePayload, deriveDisplayCosts, renderFwComparisonTable, renderOwnershipReport, renderFwDisclosures, buildSelectorIndex, getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, YEAR_UNSPECIFIED, TYPE_ALL, THEME_STORAGE_KEY, resolveTheme } from "/financial-workspace.mjs";
 const el = id => document.getElementById(id);
 const status = (msg, isError) => { const s = el("fw-status"); s.textContent = msg; s.classList.toggle("error", Boolean(isError)); };
 const themeSel = el("theme-select");
