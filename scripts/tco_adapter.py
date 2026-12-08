@@ -250,7 +250,6 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
     for engine_path, sources, mandatory, kind in FIELD_MAP:
         read_sources = sources
         if offer_index and engine_path.startswith("offers.0."):
-            suffix = engine_path[len("offers.0."):]
             read_sources = tuple(source.replace("offers.0.", f"offers.{offer_index}.") for source in sources)
         raw = next((_get(record, source) for source in read_sources if _get(record, source) is not None), None)
         applicable = _applicable_mandatory(engine_path, powertrain if isinstance(powertrain, str) else None)
