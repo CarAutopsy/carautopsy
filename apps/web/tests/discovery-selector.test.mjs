@@ -10,8 +10,9 @@ const engine = [{variant_id:"engine-rwd",make:"Tesla",model:"Model 3",variant_na
 test("all ledger Model 3 variants remain discoverable in addition to the engine catalogue",()=>{
   const rows=buildDiscoverySelectorIndex(ledger,engine);
   assert.equal(rows.length,5);
-  const options=getEngineOptions(rows,"Tesla","Model 3","2026","Sedan (Highland)","new");
+  const options=getEngineOptions(rows,"Tesla","Model 3","2024","Sedan (Highland)","new");
   for(const record of ledger) assert.ok(options.some(r=>r.id===record.id),record.id);
+  assert.ok(getEngineOptions(rows,"Tesla","Model 3","2026","Sedan (Highland)","new").every(r=>!r.id.startsWith("ledger-")));
   for(const row of rows.filter(r=>!r.canonical)){
     assert.equal(row.tcoReady,false);
     assert.deepEqual(row.markets,[]);
