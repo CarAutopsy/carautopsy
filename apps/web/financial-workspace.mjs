@@ -412,6 +412,7 @@ let selected = [];
 let defaults = null;
 let columns = [];
 let ownershipVehicle = null;
+let ledgerEstimate = null;
 let inputRevision = 0;
 let pending = null;
 let ownershipReady = false;
@@ -438,7 +439,7 @@ const readState = () => {
     leaseMonthlyEur: num("fw-lease-rental"),
     leaseKmAllowanceAnnual: num("fw-lease-allowance"),
     leaseExcessEurPerKm: num("fw-lease-excess"),
-    phevShare: num("fw-phev-share"),
+    phevShare: singleMode && (ledgerEstimate || ownershipVehicle?.powertrain !== "phev") ? null : num("fw-phev-share"),
     electricityTariff: null,
     baselineTariff: defaults ? defaults.electricity_tariff_eur_kwh : null,
     packLabel: defaults ? defaults.country_pack : null,
@@ -529,7 +530,7 @@ const renderOutput = () => {
     return;
   }
   if (singleMode && columns.length) {
-    out.innerHTML = renderOwnershipReport(columns[0], state) + renderFwDisclosures(state, columns);
+    out.innerHTML = (columns[0].estimate ? "<p><strong>Estimated ownership cost — not a verified statutory quotation.</strong> Uses the editable vehicle assumptions shown above. Confirm registration values and the actual purchase offer.</p>" : "") + renderOwnershipReport(columns[0], state) + renderFwDisclosures(state, columns);
   } else {
     out.innerHTML = renderFwComparisonTable(columns, state, state.baselineTariff) + renderFwDisclosures(state, columns);
   }
@@ -619,10 +620,36 @@ const syncCascadeEngines = () => {
   if (items.length === 1) el("fw-sel-engine").value = items[0].value;
   el("fw-sel-add").disabled = !el("fw-sel-engine").value;
 };
+const estimateKeys = ["gross_price_eur","own_weight_kg","maximum_mass_kg","continuous_power_kw","consumption_kwh_100km","registration_date"];
+const calculateEstimate = async state => {
+  const values = {};
+  for(const key of estimateKeys) values[key] = key==="registration_date" ? el("fw-est-"+key).value : num("fw-est-"+key);
+  if(estimateKeys.some(k=>k==="registration_date"?!values[k]:!(values[k]>0))) {status("Enter all vehicle estimate inputs.",true);return;}
+  const item={variant_id:ledgerEstimate.id,offers:[{country:state.market,list_price_minor:Math.round(values.gross_price_eur*100),purchase_price_excl_vat_eur:Math.round(values.gross_price_eur/(state.market==="AT"?1.2:1.19)*100)/100}]};
+  const fin=buildFinancePayload(state,item);
+  if(fin.error){status(fin.error,true);return;}
+  pending?.abort();
+  const controller=new AbortController();pending=controller;
+  const revision=++inputRevision;
+  columns=[];renderOutput();el("fw-calc").disabled=true;el("fw-print").disabled=true;
+  status("Calculating ownership estimate...");
+  try {
+    const response=await fetch("/engine/estimate-bev",{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({...values,country:state.market,annual_km:state.annualKm,years:state.years,electricity_tariff:state.electricityTariff,identity:{make:ledgerEstimate.make,model:ledgerEstimate.model,variant_name:ledgerEstimate.version},finance:fin.payload})});
+    const result=await response.json();
+    if(!response.ok||result.estimate!==true)throw Error(result.error||"Estimate failed");
+    if(revision!==inputRevision||controller.signal.aborted)return;
+    columns=[{id:ledgerEstimate.id,label:[ledgerEstimate.make,ledgerEstimate.model,ledgerEstimate.version].join(" "),market:state.market,powertrain:"bev",estimate:true,tco:result.tco,finance:result.finance,costs:deriveDisplayCosts(result.tco,result.finance,state.annualKm,state.years),priceCents:item.offers[0].list_price_minor,basis:state.acquisitionBasis,packLabel:result.country_pack,packStatus:result.country_pack_status}];
+    renderOutput();status("Ownership estimate calculated. Vehicle-specific statutory inputs remain unverified.");
+    // Do not export an unverified scenario as a regular ownership report.
+    el("fw-print").disabled=true;
+  }catch(err){if(revision===inputRevision&&!controller.signal.aborted)status(String(err.message||err),true);}
+  finally{if(revision===inputRevision){pending=null;el("fw-calc").disabled=false;}}
+};
 const calculate = async () => {
   const state = readState();
   const invalid = validateState(state);
   if (invalid) { status(invalid, true); return; }
+  if (singleMode && ledgerEstimate) { await calculateEstimate(state); return; }
   if (singleMode && (!ownershipReady || !ownershipVehicle)) { status("The selected vehicle is not ready for calculation.", true); return; }
   if (!singleMode && !selected.length) { status("Select at least one eligible configuration first.", true); return; }
   const market = state.market;
@@ -721,6 +748,18 @@ const loadOwnership = async () => {
     if(!response.ok || data.id!==ledgerId) throw Error(data.error||"Exact vehicle could not be resolved.");
     el("fw-vehicle").textContent=[data.make,data.model,data.version,market].filter(Boolean).join(" · ");
     await loadDefaults();
+    el("fw-phev-share").closest("label").classList.toggle("fw-hidden",data.powertrain!=="phev");
+    if(data.estimate){
+      ledgerEstimate=data;
+      el("fw-estimate-panel").hidden=false;
+      el("fw-estimate-note").textContent=data.estimate.note;
+      for(const key of estimateKeys)el("fw-est-"+key).value=data.estimate[key]??"";
+      ownershipReady=true;
+      el("fw-calc").disabled=false;
+      el("fw-calc").textContent="Calculate ownership estimate";
+      status("Review the editable vehicle assumptions, then calculate.");
+      return;
+    }
     status("Ownership total not available: "+data.missing.join("; ")+".",true);
     el("fw-output").textContent="The vehicle is in the ledger. A complete financial result requires the listed inputs and an accepted engine configuration.";
     return;
@@ -828,6 +867,7 @@ el("fw-market").addEventListener("change", () => {
 el("fw-finance-type").addEventListener("change", () => { syncFinanceVisibility(); invalidate(); });
 el("fw-charge-mode").addEventListener("change", () => { syncChargingVisibility(); syncTariffNote(); invalidate(); });
 for (const id of ["fw-share-home", "fw-share-workplace", "fw-share-public", "fw-rate-home", "fw-rate-workplace", "fw-rate-public"]) el(id).addEventListener("input", () => { syncTariffNote(); invalidate(); });
+for(const key of estimateKeys)el("fw-est-"+key)?.addEventListener("input",invalidate);
 for (const id of ["fw-km","fw-years","fw-basis","fw-down","fw-apr","fw-term","fw-residual","fw-fees","fw-lease-rental","fw-lease-allowance","fw-lease-excess","fw-phev-share"]) el(id).addEventListener("input", invalidate);
 window.addEventListener("beforeprint", () => { renderOutput(); });
 boot();
@@ -850,6 +890,17 @@ ${renderAppHeader(locale)}${APP_SHELL_SCRIPT}
 ${single ? `<section class="fw-panel" id="fw-vehicle" aria-live="polite">Loading selected vehicle…</section><p class="muted">Calculate the ownership cost of your selected vehicle.</p>` : `<p class="muted">Compare eligible configurations using engine-backed financial results.</p>`}
 <p class="note"><strong>Two cost scopes, never merged:</strong> ${escapeHtml(FW_OPERATING_SCOPE)} <em>vs.</em> ${escapeHtml(FW_COMPLETE_SCOPE)}</p>
 
+<section class="fw-panel" id="fw-estimate-panel" hidden aria-label="Editable vehicle assumptions">
+<h2>Vehicle assumptions — estimated scenario</h2>
+<p id="fw-estimate-note" class="muted"></p>
+<div class="fw-grid">
+<label>Gross purchase price (€)<input type="number" id="fw-est-gross_price_eur" min="1" step="0.01"></label>
+<label>Own weight (kg)<input type="number" id="fw-est-own_weight_kg" min="1"></label>
+<label>Maximum permissible mass (kg)<input type="number" id="fw-est-maximum_mass_kg" min="1"></label>
+<label>30-minute power (kW)<input type="number" id="fw-est-continuous_power_kw" min="1" step="0.1"></label>
+<label>Electricity consumption (kWh/100 km)<input type="number" id="fw-est-consumption_kwh_100km" min="0.1" step="0.1"></label>
+<label>Assumed first registration<input type="date" id="fw-est-registration_date"></label>
+</div></section>
 <section class="fw-panel no-print" aria-label="Scenario controls">
 <h2>Scenario</h2>
 <div class="fw-grid">
