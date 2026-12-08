@@ -319,25 +319,25 @@ const updateStatus = () => {
   const m = selMake.value;
   const mod = selModel.value;
   const eng = selEngine.value;
-  btnGo.disabled = !m;
+  btnGo.disabled = !eng;
   if (eng) {
     btnGo.textContent = t(locale, "btnOpenVehicle");
-    linkWs.href = "/workspace?select=" + encodeURIComponent(eng);
+    linkWs.href = "/ownership?select=" + encodeURIComponent(eng) + "&market=" + encodeURIComponent(market);
     const rec = records.find(r => r.id === eng);
     statusEl.textContent = rec ? ("Ready (" + rec.productionSpanLabel + "): " + rec.make + " " + rec.model + " — " + rec.engineLabel) : "Configuration selected";
   } else if (m && mod) {
     btnGo.textContent = "Show All " + m + " " + mod;
-    linkWs.href = "/workspace";
+    linkWs.href = "/ownership";
     const list = records.filter(r => r.make === m && r.model === mod && (mode !== "new" || r.saleStatus === "ACTIVE_NEW"));
     statusEl.textContent = list.length + " — " + m + " " + mod;
   } else if (m) {
     btnGo.textContent = "Show All " + m;
-    linkWs.href = "/workspace";
+    linkWs.href = "/ownership";
     const list = records.filter(r => r.make === m && (mode !== "new" || r.saleStatus === "ACTIVE_NEW"));
     statusEl.textContent = list.length + " — " + m;
   } else {
     btnGo.textContent = t(locale, "btnFindVehicle");
-    linkWs.href = "/workspace";
+    linkWs.href = "/ownership";
     const scoped = records.filter(r => mode !== "new" || r.saleStatus === "ACTIVE_NEW");
     const brands = new Set(scoped.map(r => r.make)).size;
     statusEl.textContent = scoped.length + " / " + brands + " — " + t(locale, "phMake");
@@ -531,7 +531,7 @@ if (selMake.value) {
 `;
 
 function renderSelectorHero(data, preselectedMake = "", locale = "en") {
-  const selectorRecords = buildSelectorIndex(data.rows);
+  const selectorRecords = buildSelectorIndex(Array.isArray(data.selectorRecords) ? data.selectorRecords : data.rows);
   const { popular, all } = getMakeOptions(selectorRecords, "new");
   const json = JSON.stringify(selectorRecords).replace(/</g, "\\u003c");
   const popOptions = popular.map(m => option(m, preselectedMake, m)).join("");
@@ -581,9 +581,9 @@ export function page(data, url, options = {}) {
     const calcRows = qParam ? filterRows(data.rows, qParam, makeParam, "", "", "", "") : [];
     const selectedRow = calcRows.length === 1 ? calcRows[0] : null;
     const spotlight = selectedRow
-      ? `<section class="spotlight-bar no-print" aria-label="Selected vehicle summary"><div><strong>${escape(selectedRow.name)}</strong><br><span class="muted">${escape(selectedRow.status)}</span></div><div class="spotlight-actions"><a href="/workspace?select=${encodeURIComponent(selectedRow.id)}" class="btn-hero-primary">Calculate Ownership Cost</a></div></section>`
+      ? `<section class="spotlight-bar no-print" aria-label="Selected vehicle summary"><div><strong>${escape(selectedRow.name)}</strong><br><span class="muted">${escape(selectedRow.status)}</span></div><div class="spotlight-actions"><a href="/ownership?select=${encodeURIComponent(selectedRow.id)}" class="btn-hero-primary">Calculate Ownership Cost</a></div></section>`
       : "";
-    const nav = `<nav class="top-nav no-print" aria-label="Primary navigation"><a href="/" class="nav-link active">Ownership Calculator</a><a href="/workspace" class="nav-link">Compare Cars</a><a href="/database" class="nav-link">Vehicle Database</a></nav>`;
+    const nav = `<nav class="top-nav no-print" aria-label="Primary navigation"><a href="/" class="nav-link active">Ownership Calculator</a><a href="/database" class="nav-link">Vehicle Database</a></nav>`;
     return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy - Ownership Cost Calculator</title><style>${css}</style></head><body><header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">Vehicle Ownership Cost Calculator</span></div>${nav}</header><main><h1>Ownership Cost Calculator</h1><p class="muted">Select a vehicle below, then calculate its full ownership cost. All financial results are computed by the authoritative engine.</p>${renderSelectorHero(data, makeParam, locale)}${spotlight}</main></body></html>`;
   }
   const q = url.searchParams.get("q") ?? "";
@@ -692,14 +692,14 @@ export function page(data, url, options = {}) {
   const isExactVehicleView = Boolean(q && rows.length === 1 && rows[0].id === q);
   const directoryDrawer = `<details class="directory-drawer no-print" id="directory-drawer"${filterActive && !isExactVehicleView ? " open" : ""}><summary>${escape(t(locale, "directorySummary"))} (${c.distinct_manufacturers} ${escape(t(locale, "kpiManufacturers").toLowerCase())} · ${Number(c.unique_configurations ?? 0).toLocaleString("en-US")} ${escape(t(locale, "kpiConfigurations").toLowerCase())} · ${c.tco_ready_count ?? 0} ${escape(t(locale, "kpiTcoReady"))})</summary><p class="muted" style="margin-top:10px">${c.distinct_manufacturers} manufacturers · ${c.unique_configurations} configurations (avg field coverage ${c.average_completeness_score}%) · ${c.configs_with_price} with price · ${c.configs_with_power} with power · ${c.configs_with_battery} with battery · ${c.tco_ready_count ?? 0} statutory TCO-ready (${c.tco_near_ready_count ?? 0} near-ready) · FIRST100 families: ${c.first100_families_with_configs ?? "UNKNOWN"} of ${c.first100_families_total ?? "UNKNOWN"} populated, ${c.family_gaps ?? "UNKNOWN"} unpopulated gaps</p><p class="note">Missing fields are never invented or coerced to zero. European commercial stock is separated from Historical and Non-European research records. ${scopeNote}</p><nav class="pills no-print" aria-label="Quick filters">${quickPills}</nav><form class="filters no-print" action="/" method="get" aria-label="Inventory filters"><label>Search / Code<input name="q" value="${escape(q)}" placeholder="Tesla, XPeng, AXK103, 1CO101, TSN:ABK…"></label><label>Segment<select name="segment"><option value="">All segments</option>${segments.map(x => option(x, segment)).join("")}</select></label><label>Manufacturer<select name="make"><option value="">All manufacturers</option>${makes.map(x => option(x, make)).join("")}</select></label><label>Powertrain<select name="powertrain"><option value="">All powertrains</option>${powertrains.map(x => option(x, powertrain)).join("")}</select></label><label>TCO Readiness<select name="tco"><option value="">All readiness</option>${option("scenario", tcoFilter, `${c.tco_scenario_count ?? "UNKNOWN"} EV Operating & Tax Scenarios`)}${option("ready", tcoFilter, "TCO Ready (AT / DE)")}${option("near-ready", tcoFilter, `Near TCO-Ready (${c.tco_near_ready_count ?? 0})`)}${option("missing", tcoFilter, "EU Missing Statutory Fields")}${option("research", tcoFilter, "Research Only (not TCO-ready)")}</select></label><label>Record type<select name="category"><option value="">All record types</option>${categories.map(x => option(x, category)).join("")}</select></label><label>Sort<select name="sort">${option("default", sort, "Default (make & model)")}${option("price_asc", sort, "Price (low to high)")}${option("power_desc", sort, "Power (high to low)")}${option("completeness_desc", sort, "Field coverage (high to low)")}</select></label><button type="submit">Apply</button></form></details>`;
   const spotlightBanner = isExactVehicleView
-    ? `<section class="spotlight-bar no-print" aria-label="Selected vehicle summary"><div><strong>${escape(rows[0].name)}</strong><br><span class="muted">${escape(rows[0].status)}</span></div><div class="spotlight-actions"><a href="/workspace?select=${encodeURIComponent(rows[0].id)}" class="btn-hero-secondary">${escape(t(locale, "btnWorkspace"))}</a><a href="${langUrl(locale)}" class="reset-filters">${escape(t(locale, "clearHistory"))}</a></div></section>`
+    ? `<section class="spotlight-bar no-print" aria-label="Selected vehicle summary"><div><strong>${escape(rows[0].name)}</strong><br><span class="muted">${escape(rows[0].status)}</span></div><div class="spotlight-actions"><a href="/ownership?select=${encodeURIComponent(rows[0].id)}" class="btn-hero-secondary">${escape(t(locale, "btnWorkspace"))}</a><a href="${langUrl(locale)}" class="reset-filters">${escape(t(locale, "clearHistory"))}</a></div></section>`
     : "";
   const catalogueBlock = `<p class="result">${rows.length} matching records${showing}${resetLink}</p><section id="catalogue" role="region" aria-label="Vehicle catalogue">${sections || emptyState}</section>${pagination}`;
   const mainBody = isExactVehicleView
     ? `${renderSelectorHero(data, make, locale)}${spotlightBanner}${catalogueBlock}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario", "", ownerInternal)}${renderComparatorSection(data.tcoScenarios, ownerInternal)}`
     : `${renderSelectorHero(data, make, locale)}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario", "", ownerInternal)}${renderComparatorSection(data.tcoScenarios, ownerInternal)}${catalogueBlock}`;
 
-  return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — ${escape(t(locale, "pageTitle"))}</title><style>${css}</style></head><body><header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">${escape(t(locale, "headerTagline"))}</span></div><nav class="top-nav no-print" aria-label="Primary navigation">${langSwitcher}${themePicker}<a href="/" class="nav-link">Ownership Calculator</a><a href="/workspace" class="nav-link">Compare Cars</a><a href="/database" class="nav-link active">Vehicle Database</a></nav></header><main><h1>${escape(t(locale, "pageTitle"))}</h1>${mainBody}</main></body></html>`;
+  return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — ${escape(t(locale, "pageTitle"))}</title><style>${css}</style></head><body><header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">${escape(t(locale, "headerTagline"))}</span></div><nav class="top-nav no-print" aria-label="Primary navigation">${langSwitcher}${themePicker}<a href="/" class="nav-link">Ownership Calculator</a><a href="/database" class="nav-link active">Vehicle Database</a></nav></header><main><h1>${escape(t(locale, "pageTitle"))}</h1>${mainBody}</main></body></html>`;
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
@@ -747,7 +747,22 @@ if (isMain) {
       }
       return;
     }
-    if (url.pathname === "/workspace" || url.pathname === "/ownership" || url.pathname === "/compare") {
+    if (url.pathname === "/workspace") {
+      const select = url.searchParams.get("select");
+      const market = url.searchParams.get("market");
+      if (select) {
+        const params = new URLSearchParams();
+        params.set("select", select);
+        if (market) params.set("market", market);
+        res.writeHead(302, { Location: "/ownership?" + params.toString() });
+        res.end();
+        return;
+      }
+      res.writeHead(302, { Location: "/compare" });
+      res.end();
+      return;
+    }
+    if (url.pathname === "/ownership" || url.pathname === "/compare") {
       const single = url.pathname === "/ownership";
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.writeHead(200);
@@ -762,8 +777,17 @@ if (isMain) {
     }
     if (url.pathname !== "/") { res.writeHead(302, { Location: "/" }); res.end(); return; }
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    try { const data = await loadInventory(ROOT, { allowOwnerInternal: false }); res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false })); }
-    catch (error) { console.error("Inventory load failed:", error); res.statusCode = 503; res.end("<!doctype html><h1>Vehicle inventory could not be loaded</h1><p>Check the local terminal for the missing or invalid source file.</p>"); }
+    try {
+      const data = await loadInventory(ROOT, { allowOwnerInternal: false });
+      try {
+        const er = await fetch(ENGINE_BASE + "/vehicles?limit=1000");
+        if (er.ok) {
+          const ej = await er.json();
+          if (Array.isArray(ej.items)) data.selectorRecords = ej.items;
+        }
+      } catch (e) { /* keep ledger fallback */ }
+      res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false }));
+    } catch (error) { console.error("Inventory load failed:", error); res.statusCode = 503; res.end("<!doctype html><h1>Vehicle inventory could not be loaded</h1><p>Check the local terminal for the missing or invalid source file.</p>"); }
   });
   server.on("error", error => { console.error(error.message); process.exitCode = 1; });
   server.listen(port, "127.0.0.1", () => console.log("CarAutopsy inventory: http://127.0.0.1:" + port + "/"));
