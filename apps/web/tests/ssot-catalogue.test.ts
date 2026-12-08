@@ -57,7 +57,7 @@ test("global filtering and sorting happen across full catalogue before paginatio
 
   const page1 = queryAuthoritativeCatalogue(items, {
     make: "Tesla",
-    market: "AT",
+    market: "",
     readinessState: "ENGINE_ACCEPTED",
     sortBy: "price_asc",
     page: 0,
@@ -65,22 +65,29 @@ test("global filtering and sorting happen across full catalogue before paginatio
   });
   const page2 = queryAuthoritativeCatalogue(items, {
     make: "Tesla",
-    market: "AT",
+    market: "",
     readinessState: "ENGINE_ACCEPTED",
     sortBy: "price_asc",
     page: 1,
     pageSize: 2,
   });
 
-  // Filter applied across full set: BYD removed, total reflects full filtered set.
+  // Filter applied across full set: BYD removed, missing-price Tesla stays included without market filter.
   assert.equal(page1.total, 4);
   assert.deepEqual(page1.items.map((i) => i.variant_id), ["c", "b"]); // cheapest across full set
   assert.deepEqual(page2.items.map((i) => i.variant_id), ["a", "d"]); // then next page; missing price last
 
-  // Ensure page 1 did NOT just sort within a pre-sliced page.
-  const badPageLocalSort = ["a", "b"].sort(); // nonsense guard; real check is the ids above
-  assert.notDeepEqual(page1.items.map((i) => i.variant_id), ["a", "b"]);
-  assert.ok(badPageLocalSort);
+  // Market filter excludes items with no matching market offer before pagination.
+  const atOnly = queryAuthoritativeCatalogue(items, {
+    make: "Tesla",
+    market: "AT",
+    readinessState: "ENGINE_ACCEPTED",
+    sortBy: "price_asc",
+    page: 0,
+    pageSize: 10,
+  });
+  assert.equal(atOnly.total, 3);
+  assert.deepEqual(atOnly.items.map((i) => i.variant_id), ["c", "b", "a"]);
 });
 
 test("fail-closed null handling and no browser tax calculation duplication", () => {
