@@ -1,0 +1,62 @@
+{
+  "schema_version": "carautopsy.r_int_016_staged_observations.v1",
+  "work_order": "R-INT-016",
+  "market_status_exceptions": [
+    {
+      "family": "Dongfeng Mage",
+      "make": "Dongfeng",
+      "at_de_distribution": "unconfirmed_official_channel",
+      "estonia_investigation": {
+        "channel": "WESS Auto Grupa (dongfengmotor.ee)",
+        "observed_offers": "Dongfeng Mage Hybrid/Petrol from EUR 25,590 regular / EUR 24,490 promo"
+      },
+      "latvia_investigation": {
+        "channel": "WESS Auto Grupa (dongfengmotor.lv)",
+        "observed_offers": "Dongfeng Mage Hybrid/Petrol from EUR 24,990 regular / EUR 23,490 promo"
+      },
+      "name_similarity_guard": "NO_AT_DE_DISTRIBUTION_INFERRED_ZERO_SYNTHETIC_ROWS"
+    },
+    {
+      "family": "AT Statutory Documents Boundary (P1)",
+      "at_de_distribution": "public_oem_omits_feld_g_and_gvw",
+      "detail": "3 AT Eigengewicht targets (ID.3 Neo Trend, Model 3 Standard RWD, Enyaq 85) and 4 AT GVW targets (Model Y Juniper LR/Standard RWD, Fiat 600e Icon/Pop) remain NULL pending CoC/Typenschein/ZB1 or Fiat AT PDF."
+    }
+  ],
+  "staged_items": [
+    {
+      "id": "R16-P1-AT-BOUNDARY",
+      "type": "AT_EIGENGEWICHT_AND_GVW_HELD",
+      "detail": "All 7 AT Priority 1 fields kept NULL (missing_reason=statutory_document_not_public). Zero -75 kg subtraction from EU MRO/Tatsaechliche Masse and zero secondary KBA/Mobile.de/CH substitution."
+    },
+    {
+      "id": "R16-P2-HELD",
+      "type": "DE_GVW_HELD",
+      "detail": "Renault 5 Techno 150 GVW, Nissan Leaf ZE1 historical GVW, MG IM5 GVW, and Renault Scenic 2,335 kg (snippet-only) held pending primary OEM PDF/subpage extraction."
+    },
+    {
+      "id": "R16-P3-R5-CONFLICT",
+      "type": "TRIM_CONFLICT_HELD",
+      "detail": "Renault 5 DE EUR 29,490 held: #334 reports Techno 150 Comfort Range vs #335 Evolution 150 Comfort Range."
+    },
+    {
+      "id": "R16-P3-MB-SCENIC-SKODA-CITROEN",
+      "type": "UNBOUND_OR_EDITION_MISMATCH_HELD",
+      "detail": "Renault Scenic DE EUR 37,850 (170 vs 220 unspecified); MB GLC EUR 61,499.20 and CLA Line 1/2/3 prices (no engine binding + C6 Fahrzeugpreis vs Listenpreis); Skoda Enyaq AT MY2027 PDF (C4 edition mismatch vs Facelift-2025; C5 Coupe statt UVP vs -2,700 EUR Praemie preserved); Citroen C5 Aircross Hybrid/PHEV excluded from BEV rows; ID.3 Neo Style 79 / BMW iX1 / Model Y LR RWD & Perf DE JS-gated."
+    },
+    {
+      "id": "R16-P4-MG3-SECONDARY",
+      "type": "SECONDARY_AND_AT_PROMO_HELD",
+      "detail": "MG3 Hybrid+ autohled.cz 1,285 kg, ADAC kerb weight, weller-automobile dealer PDF, and AT Aktionspreise + EUR 290 Oesterreich-Paket staged outside verified fields."
+    },
+    {
+      "id": "R16-P4-BUZZ-EXTRAS",
+      "type": "EXTRA_TRIMS_STAGED",
+      "detail": "VW ID. Buzz AT Pro Family (58,258 / 59,928 EUR) & Business Plus (64,084 / 66,855 EUR) and DE Explorer MY27.25/AT GVW cross-editions (C8) staged."
+    },
+    {
+      "id": "R16-DONGFENG-BALTIC",
+      "type": "BALTIC_DISTRIBUTOR_STAGED",
+      "detail": "WESS Auto Grupa official Baltic distributor confirmed in EE (25,590 / 24,490 EUR) & LV (24,990 / 23,490 EUR); AT/DE remains unconfirmed_official_channel."
+    }
+  ]
+}

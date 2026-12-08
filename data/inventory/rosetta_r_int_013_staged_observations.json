@@ -1,0 +1,105 @@
+{
+  "schema_version": "carautopsy.r_int_013_staged_observations.v1",
+  "work_order": "R-INT-013",
+  "isolation_316": {
+    "nexus_issue": 316,
+    "title": "[INTAKE] deepseek - FIRST100 EU Mainstream Batch 1 (Hyundai i10/i20, Kia EV6/Niro, Peugeot 308)",
+    "state": "OPEN",
+    "isolated": true,
+    "disposition": "ISOLATED_LOCAL_ONLY_HOLD",
+    "payload_fetched": false,
+    "database_integrated": false
+  },
+  "unresolved_conflicts": [
+    {
+      "conflict_id": "R13-CONF-001",
+      "family": "Nissan Leaf (ZE2A)",
+      "field": "list_price_gross_eur_at (Engage 52 kWh)",
+      "sources": {
+        "NEXUS-318 (DeepSeek)": 32990,
+        "NEXUS-319 (Gemini)": 36990,
+        "NEXUS-320 (Qwen)": 36990
+      },
+      "disposition": "HELD_UNRESOLVED",
+      "detail": "Engage 52 kWh AT EUR 32,990 (promo) vs EUR 36,990 (UVP) unresolved; Qwen/Gemini 36,990 UVP retained, 32,990 staged for promo verification."
+    },
+    {
+      "conflict_id": "R13-CONF-002",
+      "family": "Ford Puma MHEV",
+      "field": "list_price_gross_eur_at (Titanium 92 kW 6MT)",
+      "sources": {
+        "NEXUS-318 (DeepSeek)": 30950,
+        "NEXUS-319 (Gemini)": 29650,
+        "NEXUS-320 (Qwen)": 29650
+      },
+      "disposition": "HELD_UNRESOLVED",
+      "detail": "MY2026.75 vs MY2027 edition price discrepancy (30,950 vs 29,650 EUR); Qwen MY2027 baseline 29,650 retained, 30,950 staged."
+    },
+    {
+      "conflict_id": "R13-CONF-003",
+      "family": "Ford Puma Gen-E",
+      "field": "continuous_30min_power_kw & AT/DE edition split",
+      "sources": {
+        "NEXUS-319 (Gemini)": "52 kW continuous; mixed 46.8 kWh",
+        "NEXUS-318 (DeepSeek)": "43 kWh mixed across AT/DE",
+        "NEXUS-320 (Qwen)": "AT 46.8 kWh / 123.5 kW vs DE 43 kWh / 124 kW; cont=null"
+      },
+      "disposition": "HELD_CONTINUOUS_KW_AND_EDITIONS_SEPARATED",
+      "detail": "52 kW continuous power held (not proven by official CoC/AT PDF); AT 46.8 kWh and DE 43 kWh editions kept strictly separate."
+    },
+    {
+      "conflict_id": "R13-CONF-004",
+      "family": "VW ID. Polo",
+      "field": "continuous_30min_power_kw",
+      "sources": {
+        "NEXUS-319 (Gemini)": "45 kW across variants",
+        "NEXUS-320 (Qwen)": null
+      },
+      "disposition": "HELD_UNVERIFIED",
+      "detail": "Gemini 45 kW continuous rating held until official 30-min CoC/homologation proof; Qwen null preserved."
+    },
+    {
+      "conflict_id": "R13-CONF-005",
+      "family": "KGM Actyon",
+      "field": "list_price_gross_eur_at & battery_kwh",
+      "sources": {
+        "NEXUS-319 (Gemini)": "47990 / 52690 AT",
+        "NEXUS-318 (DeepSeek)": "1.85 kWh HEV",
+        "NEXUS-320 (Qwen)": "AT price null (pending importer PDF)"
+      },
+      "disposition": "STAGED_PENDING_IMPORTER_PDF",
+      "detail": "KGM AT 47,990 / 52,690 EUR held pending exact Austrian importer PDF trim, edition date, and UVP basis."
+    },
+    {
+      "conflict_id": "R13-CONF-006",
+      "family": "DeepSeek #318 Methodology",
+      "field": "range upper-bound scalar coercion & capture_utc",
+      "sources": {
+        "NEXUS-318 (DeepSeek)": "capture_utc 2026-12-08T12:00:00Z; range upper bounds mapped to scalars"
+      },
+      "disposition": "REJECTED_SCALAR_PROMOTION",
+      "detail": "All DeepSeek #318 upper-bound range promotions rejected; scalar fields kept null where OEM prints ranges."
+    },
+    {
+      "conflict_id": "R13-CONF-007",
+      "family": "OMODA 5 HEV (PR #322 / B005)",
+      "field": "wltp_electric_range_km vs total_range_km",
+      "sources": {
+        "PR-322 (omodajaecoo-auto.de)": "1000 km printed under electric range on tech page vs Gesamtreichweite on model page"
+      },
+      "disposition": "HELD_SITE_MISLABEL",
+      "detail": "1,000 km figure is total hybrid range mislabeled on OEM tech table; not ingested as electric range."
+    },
+    {
+      "conflict_id": "R13-CONF-008",
+      "family": "XPeng G6 Pre-Facelift (PR #323 / B004)",
+      "field": "battery_net_kwh vs brutto/netto label",
+      "sources": {
+        "g6-de-2025-05": "66.0 / 87.5 kWh labelled netto",
+        "g6-no-2024-01": "66.0 / 87.5 brutto vs 65.34 / 84.0 netto"
+      },
+      "disposition": "PRESERVED_MARKET_LABEL_CONFLICT",
+      "detail": "DE May-2025 netto label conflicts with NO Jan-2024 brutto/netto table; preserved in staged notes without silent overwrite."
+    }
+  ]
+}

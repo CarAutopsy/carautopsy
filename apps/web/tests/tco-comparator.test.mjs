@@ -302,12 +302,11 @@ test("expanded 20-scenario multi-market comparison, market filter & near-ready f
   assert.equal(parseTcoMarketHash("#make=Tesla&tcoMarket=DE"), "DE");
   assert.equal(parseTcoMarketHash("#tcoMarket=INVALID"), "");
 
-  // Dual-market Model Y Standard RWD (present in both AT & DE in PUBLIC_ONLY expanded dataset) + XPeng G6 DE
-  const yStdId = "tesla.model-y.juniper.standard-rwd.my2025.bev";
-  const g6Id = "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev";
-  const cmp = buildTcoComparison(expandedScenarios, [`${yStdId}::AT`, `${yStdId}::DE`, `${g6Id}::DE`], 15000);
+  // Multi-market AT vs DE side-by-side comparison using active expanded scenarios
+  const selectedKeys = [scenarioKey(atScenarios[0]), scenarioKey(deScenarios[0]), scenarioKey(deScenarios[1])];
+  const cmp = buildTcoComparison(expandedScenarios, selectedKeys, 15000);
   assert.equal(cmp.rows.length, 3);
-  assert.deepEqual(cmp.rows.map(r => scenarioKey(r)), [`${yStdId}::AT`, `${yStdId}::DE`, `${g6Id}::DE`]);
+  assert.deepEqual(cmp.rows.map(r => scenarioKey(r)), selectedKeys);
   const marketBtns = renderMarketFilterButtons("DE", expandedScenarios);
   assert.ok(marketBtns.includes('class="mkt-btn active" data-market="DE"'));
 

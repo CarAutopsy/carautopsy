@@ -1,0 +1,371 @@
+{
+  "schema_version": "carautopsy.r_int_012_independent_audit.v1",
+  "work_order": "R-INT-012",
+  "reviewer_agent": "opencode:deepseek/deepseek-v4-pro",
+  "independent_of_submitter": true,
+  "scope_note": "Independent technical/statutory audit of OPERATION ROSETTA R-INT-012 (submitter: gemini). Reviewer is not the submitter. Read-only on inventory DB; only this audit file is written. Every packet #304-#313 inspected against the pre-audit bundle (rosetta_r_int_012_pre_audit_bundle.json) and the raw NEXUS files (data/inventory/r_int_012_raw/nexus_304..313.md).",
+  "global_findings": [
+    "All 10 raw NEXUS files are declared Evidence grade UNVERIFIED, State RECEIVED, visibility PUBLIC_ONLY, purpose RESEARCH_ONLY, auto_merge false. No packet is merge-authorized as-is.",
+    "Every packet carries the same hash wrapper note WRAPPER_COMMIT_MISMATCH_RECOMPUTED_PINNED_BLOB: declared_sha256 (pre-ingest inline capture) differs from raw_file_sha256 (pinned git blob) and from extracted_json_sha256 (parsed inline JSON). This is an ingest-wrapper provenance artifact, not evidence of tampering; flag for provenance and require the raw blob hash to be re-pinned before merge.",
+    "No true scalar coercion of WLTP/mass range strings into numeric scalars was detected: the submitter kept ranges/multi-values as strings. The residual defect is the inverse - scalar-NAMED fields (de_curb_mass_in_running_order_kg, rated_combustion_power_kw, combined_system_power_kw, co2_combined_g_km, fuel_consumption_combined_l_100km) hold range/multi-value STRINGS, which must be flagged GROUPED_TRIM_RANGE and must never be fed to scalar TCO/statutory math.",
+    "DE vs AT mass semantics are handled correctly where present: de_curb_mass_in_running_order_kg = Leergewicht incl. 75 kg driver per Reg. (EU) 1230/2012; at_eigengewicht_kg = Eigengewicht excl. 75 kg driver per Austrian KFG § 2. Honda Civic (#306) and Honda HR-V (#309) correctly publish both.",
+    "Combustion vs combined power semantics are handled correctly: rated_combustion_power_kw is the ICE, combined_system_power_kw is the system peak for HEV/PHEV; for MHEV the combined value is correctly set equal to the combustion value (no additional system power). i-MMD HEV combined power equals the traction-motor rating (engine is a generator) - semantically correct but should be annotated as such."
+  ],
+  "repeated_hsn_tsn_dispositions": {
+    "7100/AFE": {
+      "make_corroborated": "HONDA MOTOR (J) / HONDA MOTOR",
+      "cited_config_ids": ["HON-HRV-RV-15EHEV-96", "HON-HRV-RV-15EHEV-96-PREFL"],
+      "fz6_record": "PR315-de-hsn-tsn:7100:AFE (DE_HSN_TSN, KBA fz6 2024): make=HONDA MOTOR (J), model=null, variant=null, vehicle_class=UNKNOWN, identity_match_status=UNMATCHED, public_export_allowed=0, rights=PUBLIC_OPEN",
+      "partial_tsn_collision": "DE_KBA_HHN_PARTIAL bare TSN 'AFE' collides across Dacia Sandero, Daimler B 180 CDI / GLE, Jaguar F-TYPE, Kia Ceed, Mazda CX-5, Mitsubishi ASX, Nissan Juke, Opel Astra, Porsche 911, PSA/Stellantis, Seat, Skoda, Suzuki Swift, VW Passat. A Honda HR-V partial entry exists (PR316-...honda-motor-j_hr-v_afe_...) but config_id=null and identity=UNMATCHED.",
+      "holding": "PROVISIONAL/AMBIGUOUS",
+      "note": "Manufacturer-level corroboration only. Exact model/variant HSN+TSN link is NOT established (model/variant null in FZ6; HHN partial is UNMATCHED and the bare TSN is shared across many makes). Do not use as a statutory join key until a config_id-level exact link is confirmed."
+    },
+    "7100/AFG": {
+      "make_corroborated": "HONDA MOTOR (J) / HONDA MOTOR",
+      "cited_config_ids": ["HON-CIV-FL-20EHEV-135", "HON-CIV-FL-20EHEV-135-PREFL"],
+      "fz6_record": "PR315-de-hsn-tsn:7100:AFG (DE_HSN_TSN, KBA fz6 2024): make=HONDA MOTOR (J), model=null, variant=null, vehicle_class=UNKNOWN, identity_match_status=UNMATCHED, public_export_allowed=0, rights=PUBLIC_OPEN",
+      "partial_tsn_collision": "DE_KBA_HHN_PARTIAL bare TSN 'AFG' collides across Audi A4 Cabriolet, BMW 3er, Dacia Spring, Daimler GLE 580, Fiat Tipo, Hyundai Tucson/i40, Kia XCeed, Nissan Qashqai, Porsche 911, PSA/Stellantis, Renault Trafic, Seat Alhambra, Skoda Fabia, Suzuki Swift, Toyota Auris, VW Passat. A Honda Civic partial entry exists (PR316-...honda-motor-j_civic_afg_...) but config_id=null and identity=UNMATCHED.",
+      "holding": "PROVISIONAL/AMBIGUOUS",
+      "note": "Manufacturer-level corroboration only; exact model/variant link not resolved. Active Civic e:HEV config carries this code, so statutory/HSN-TSN-dependent fields must be held until an exact KBA link is confirmed."
+    },
+    "7118/AFA": {
+      "make_corroborated": "MAZDA (J) / Mazda",
+      "cited_config_ids": ["MAZ-CX5-KF-20G165-MHEV-HIST", "MAZ-CX5-KE-20G-22D-HIST"],
+      "fz6_record": "PR315-de-hsn-tsn:7118:AFA (DE_HSN_TSN, KBA fz6 2024): make=MAZDA (J), model=null, variant=null, vehicle_class=UNKNOWN, identity_match_status=UNMATCHED, public_export_allowed=0, rights=PUBLIC_OPEN",
+      "partial_tsn_collision": "DE_KBA_HHN_PARTIAL bare TSN 'AFA' collides across BMW X Reihe, Dacia Logan, Daimler GLS, FCA Roadcar, Hyundai Tucson/Elantra, Jaguar/Range Rover Evoque, Kia Soul/Ceed, Nissan/Infiniti Q70, Opel Astra/Zafira, PSA/Stellantis, Renault Megane, Seat Ibiza ST, Skoda Roomster, Toyota RAV4, VW Passat. A Mazda CX-5 partial entry exists (PR316-...mazda-b-j-usa-rc_mazda-cx-5_afa_...) but config_id=null and identity=UNMATCHED.",
+      "holding": "PROVISIONAL/AMBIGUOUS",
+      "note": "Cited only on DISCONTINUED CX-5 rows (KF 20G165, KE 1st-gen). Manufacturer-level corroboration only; exact link not resolved. Lower severity because it does not affect active/current configs."
+    },
+    "7118/AFB": {
+      "make_corroborated": "MAZDA (J) / Mazda",
+      "cited_config_ids": ["MAZ-CX5-KF-20G165-MHEV-HIST", "MAZ-CX5-KE-20G-22D-HIST"],
+      "fz6_record": "PR315-de-hsn-tsn:7118:AFB (DE_HSN_TSN, KBA fz6 2024): make=MAZDA (J), model=null, variant=null, vehicle_class=UNKNOWN, identity_match_status=UNMATCHED, public_export_allowed=0, rights=PUBLIC_OPEN",
+      "partial_tsn_collision": "DE_KBA_HHN_PARTIAL bare TSN 'AFB' collides across BMW X Reihe, Dacia Sandero, Daimler GLE, FCA Roadcar, Hyundai i30, Jaguar/Range Rover Evoque, Mitsubishi Eclipse Cross, Nissan Juke, PSA/Stellantis 408/Mokka, Seat Ibiza ST, Skoda Roomster, VW Passat. A Mazda CX-5 partial entry exists (PR316-...mazda-b-j-usa-rc_mazda-cx-5_afb_...) but config_id=null and identity=UNMATCHED.",
+      "holding": "PROVISIONAL/AMBIGUOUS",
+      "note": "Cited only on DISCONTINUED CX-5 rows. Manufacturer-level corroboration only; exact link not resolved."
+    },
+    "7118/AFC": {
+      "make_corroborated": "MAZDA (J) / Mazda",
+      "cited_config_ids": ["MAZ-CX5-KF-22D150-184-HIST", "MAZ-CX5-KE-20G-22D-HIST"],
+      "fz6_record": "PR315-de-hsn-tsn:7118:AFC (DE_HSN_TSN, KBA fz6 2024): make=MAZDA (J), model=null, variant=null, vehicle_class=UNKNOWN, identity_match_status=UNMATCHED, public_export_allowed=0, rights=PUBLIC_OPEN",
+      "partial_tsn_collision": "DE_KBA_HHN_PARTIAL bare TSN 'AFC' collides across BMW MINI, Dacia Logan, Daimler GLE, FCA Terrestra, Hyundai i30, Jaguar XF, Kia Soul/XCeed/ProCeed/Ceed, Mitsubishi Outlander, Opel Astra, Renault/PSA/Stellantis, VW Passat. A Mazda CX-5 partial entry exists (PR316-...mazda-b-j-usa-rc_mazda-cx-5_afc_...) but config_id=null and identity=UNMATCHED.",
+      "holding": "PROVISIONAL/AMBIGUOUS",
+      "note": "Cited only on DISCONTINUED CX-5 rows. Manufacturer-level corroboration only; exact link not resolved."
+    },
+    "7118/AFD": {
+      "make_corroborated": "MAZDA (J) / Mazda",
+      "cited_config_ids": ["MAZ-CX5-KF-22D150-184-HIST", "MAZ-CX5-KE-20G-22D-HIST"],
+      "fz6_record": "PR315-de-hsn-tsn:7118:AFD (DE_HSN_TSN, KBA fz6 2024): make=MAZDA (J), model=null, variant=null, vehicle_class=UNKNOWN, identity_match_status=UNMATCHED, public_export_allowed=0, rights=PUBLIC_OPEN",
+      "partial_tsn_collision": "DE_KBA_HHN_PARTIAL bare TSN 'AFD' collides across BMW MINI, Dacia Sandero, Daimler GLE, FCA Terrestra, Hyundai Tucson, Nissan Juke, Opel Astra Sports Tourer+, Stellantis Frontera, Suzuki Ignis, Toyota Urban Cruiser, VW Passat. A Mazda CX-5 partial entry exists (PR316-...mazda-b-j-usa-rc_mazda-cx-5_afd_...) but config_id=null and identity=UNMATCHED.",
+      "holding": "PROVISIONAL/AMBIGUOUS",
+      "note": "Cited only on DISCONTINUED CX-5 rows. Manufacturer-level corroboration only; exact link not resolved."
+    }
+  },
+  "packet_dispositions": [
+    {
+      "nexus_issue": 304,
+      "model_family": "Toyota C-HR",
+      "disposition": "PARTIAL",
+      "hash_note": "declared/raw/extracted SHA-256 triple differs (97e6fba0.. / 894c9b06.. / b9af5ace..). Header note WRAPPER_COMMIT_MISMATCH_RECOMPUTED_PINNED_BLOB (pre-ingest inline capture vs pinned git blob). Provenance artifact, not tampering; re-pin raw blob hash before merge.",
+      "source_license_assessment": {
+        "url_types": {
+          "primary_oem_web": ["https://www.toyota.at/neuwagen/c-hr/build", "https://www.toyota.at/neuwagen/c-hr/specifications", "https://www.toyota.at/relax", "https://www.toyota.at/service/garantie", "https://www.toyota.de/neuwagen/c-hr", "https://www.toyota-media.de/blog/toyota-modelle/thema/c-hr-ab-2020/technische-daten"],
+          "primary_oem_pdf": ["https://localform.toyota.at/pdf/pricelist/CHR_200701.pdf", "https://www.toyota.de/content/dam/toyota/nmsc/germany/downloads/toyota-c-hr/Toyota_C-HR_PL_01_25_j.pdf"],
+          "third_party": []
+        },
+        "boundary": "Fully OEM-primary (Toyota AT/DE pages, OEM press blog, OEM pricelists). Copyright belongs to Toyota; factual extraction for internal research is acceptable, redistribution is not. No third-party/ADAC sourcing, so no third-party ToU risk. Strongest licensing posture of the 10 packets."
+      },
+      "accept_rules": [
+        "Accept TOY-CHR-AX20-18HEV-103 (1.8 HEV) with per-trim scalar AT list 35290 / promo 28790 and DE list 33990 / promo 30110.70 - scalar prices present from OEM.",
+        "Accept TOY-CHR-AX20-20PHEV-164 with DE scalar 39990 (Flow/Active) and annotated upper-trim string; keep upper_trims as a string, do not scalarize.",
+        "Accept all four AX10 historical rows as GROUPED (discontinued) with OEM AT pricelist CHR_200701.pdf provenance.",
+        "Accept the combustion-vs-combined power split (1.8 HEV 72 kW combustion / 103 kW combined; 2.0 HEV 98/132; PHEV 111/164) - semantically correct."
+      ],
+      "stage_or_hold_rules": [
+        "HOLD TOY-CHR-AX20-20HEV-132 (2.0 HEV 180 PS active): statutory_mass is null in both DE/AT and AT pricing is null; AWD-i variant (30 kW rear motor) is grouped under one config with combined_system_power_kw=132 (FWD only). Split FWD vs AWD-i before staging.",
+        "STAGE AT pricing for 2.0 HEV and 2.0 PHEV (currently null; DE scalar exists) until OEM AT pricelist scalar is captured.",
+        "Flag de_curb_mass_in_running_order_kg range strings (1505-1555, 1540-1595, 1320-1440, etc.) GROUPED_TRIM_RANGE; never use as scalar in TCO."
+      ],
+      "trim_split_guidance": "Split active configs by drivetrain (FWD vs AWD-i) where architecture differs (2.0 HEV). Split by trim only where an OEM per-trim scalar list price exists (currently only entry trim is scalar; upper trims stay in a string). Keep all AX10 historical rows grouped and unsplit (discontinued).",
+      "findings": [
+        "Correct statutory mass semantics note (DE incl. 75 kg driver / AT excl. driver); at_eigengewicht left null rather than fabricated.",
+        "WLTP/CO2 and mass are range strings, not coerced scalars - acceptable but require GROUPED_TRIM_RANGE flag.",
+        "No HSN/TSN code among the 6 repeated/ambiguous codes (7104/ABN, ABQ, ACW, ADH, ABT, ABU, 5013/ALA)."
+      ]
+    },
+    {
+      "nexus_issue": 305,
+      "model_family": "Mazda CX-5",
+      "disposition": "PARTIAL",
+      "hash_note": "declared/raw/extracted SHA-256 triple differs (26d5e916.. / a88c4d0d.. / e46571c3..). Header note WRAPPER_COMMIT_MISMATCH_RECOMPUTED_PINNED_BLOB. Provenance artifact; re-pin before merge.",
+      "source_license_assessment": {
+        "url_types": {
+          "primary_oem_web": ["https://www.mazda.at/service-und-zubehoer/serviceleistungen/garantie/", "https://www.mazda.de/mazda-besitzer/serviceleistungen/garantie/"],
+          "primary_oem_pdf": ["https://media-assets.mazda.eu/raw/upload//mazdade/globalassets/pdfs/brochure/cx-5/2026-10-07_preisliste_mazda-cx-5.pdf"],
+          "primary_oem_press": ["https://at.mazda-press.com/news/2026/neuer-mazda-cx-5-feiert-premieren-wochenende-in-ganz-osterreich/"],
+          "third_party": ["https://www.fast-forward.at/post/neuer-mazda-cx-5-2026-test-preis-oesterreich-verbrauch-kofferraumvolumen-technische-daten", "https://www.automobile.at/neuwagen/mazda/cx-5.html", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/cx-5/kf-facelift/326752/"]
+        },
+        "boundary": "Active 3rd-gen (KM) DE pricing is OEM (Mazda EU pricelist PDF), AT FWD pricing is OEM press. BUT active AT AWD price 44600 is sourced from fast-forward.at (third-party media, editorial price) and historical AT prices from automobile.at (third-party) - these are not primary OEM and must be corroborated. ADAC used only for a discontinued DE historical price."
+      },
+      "accept_rules": [
+        "Accept active KM (3rd gen) configs MAZ-CX5-KM-25G141-FWD-6AT and -AWD-6AT for DE pricing (OEM pricelist PDF: 35990 / 41790 + per-trim strings) and AT FWD (OEM press 36880).",
+        "Accept the MHEV combustion/combined power handling (104 kW combustion = 104 kW combined; ISG 5.1 kW assist not added to system power) - correct for MHEV.",
+        "Accept all four historical KF/KE rows as GROUPED (discontinued)."
+      ],
+      "stage_or_hold_rules": [
+        "HOLD the AT AWD active price 44600 (fast-forward.at third-party) until an OEM AT pricelist/konfigurator scalar confirms it.",
+        "HOLD the four repeated HSN/TSN codes 7118/AFA, 7118/AFB, 7118/AFC, 7118/AFD - they are PROVISIONAL/AMBIGUOUS (make-level only) and are spread across discontinued KF/KE rows; do not promote to exact statutory links.",
+        "STAGE rated_combustion_power_kw/ps strings that coerce multi-values ('110 (150 PS) / 135 (184 PS)', '118-121 (Petrol) / 110-129 (Diesel)') - split into per-engine rows or keep flagged GROUPED_TRIM_RANGE; never scalarize."
+      ],
+      "trim_split_guidance": "Keep active KM configs already split FWD/AWD. Do NOT further split discontinued KF rows (20G165 groups 2WD/AWD + 6MT/6AT; 22D150 groups 150/184 PS) - they are historical with only string pricing; keep grouped and flag GROUPED_TRIM_RANGE.",
+      "findings": [
+        "Active 3rd-gen HSN/TSN 5003/AAP (FWD) and 5003/AAQ (AWD) are NOT among the 6 repeated codes - good.",
+        "The six repeated codes (7118/AFA-AFD) live only on discontinued rows, limiting statutory exposure.",
+        "Mass and CO2 are range strings; keep as strings, flag, do not scalarize."
+      ]
+    },
+    {
+      "nexus_issue": 306,
+      "model_family": "Honda Civic",
+      "disposition": "PARTIAL",
+      "hash_note": "declared/raw/extracted SHA-256 triple differs (aad56a6d.. / fc4a222d.. / 58bd605b..). Header note WRAPPER_COMMIT_MISMATCH_RECOMPUTED_PINNED_BLOB. Provenance artifact; re-pin before merge.",
+      "source_license_assessment": {
+        "url_types": {
+          "primary_oem_web": ["https://www.honda.at/cars/new/civic-hybrid/offers.html", "https://www.honda.at/cars/world-of-honda/news-events/2017-01-10-honda-gibt-die-preise-fuer-den-civic-2017-bekannt.html", "https://www.honda.at/cars/owners/honda-warranty.html", "https://www.honda.de/cars/owners/garantie.html"],
+          "primary_oem_pdf": ["https://www.honda.at/content/dam/local/austria/cars/pdf/AT_Preisliste_Civic4D_01-01-2020_web.pdf", "https://www.honda.at/content/dam/local/germany/cars/pdf/Garantiebedingungen_Verlaengerung_CAR_2026-03.pdf"],
+          "third_party": ["https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/honda/civic/11generation-facelift/344875/", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/honda/civic/11generation/340169/", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/honda/civic/10generation/293276/", "https://autogazette.de/honda/civic/neuwagen/honda-civic-preissenkung-trotz-besserer-ausstattung-989429820.html"]
+        },
+        "boundary": "AT active price (37990 + promo 32990) is OEM (honda.at offers). DE active price 37900 is third-party ADAC (not OEM) and must be corroborated against honda.de. Historical DE pre-FL price 39500 is autogazette.de media. ADAC ToU applies to its catalog data - no bulk redistribution."
+      },
+      "accept_rules": [
+        "Accept HON-CIV-FL-20EHEV-135 (active) powertrain and statutory mass: both at_eigengewicht (1445/1461) and de_curb_mass (1517-1533) are provided and correctly distinguished - best-in-bundle mass handling.",
+        "Accept combustion (105 kW) vs combined (135 kW = traction motor) split - correct for i-MMD HEV; annotate that combined equals the traction-motor rating.",
+        "Accept AT scalar pricing (37990 list / 32990 promo) from OEM honda.at.",
+        "Accept the five historical rows as GROUPED."
+      ],
+      "stage_or_hold_rules": [
+        "HOLD HSN/TSN-dependent statutory fields for the active config: 7100/AFG is PROVISIONAL/AMBIGUOUS (make-level only, model/variant UNMATCHED). Do not join to KBA FZ6/statutory until an exact config_id link is confirmed.",
+        "STAGE DE active price (37900) pending OEM honda.de confirmation (currently ADAC third-party).",
+        "Flag mass/CO2 range strings GROUPED_TRIM_RANGE (de_curb '1517-1533', at_eigengewicht '1445 (Elegance) / 1461 (Advance)')."
+      ],
+      "trim_split_guidance": "Active FL e:HEV groups three trims (Elegance, Sport, Advance) and two wheel sizes (17\" vs 18\") driving different CO2/fuel. Split active config by trim only where a per-trim scalar price exists (Elegance scalar present); keep wheel-size CO2 deltas as annotations, not splits, until per-trim scalar WLTP exists.",
+      "findings": [
+        "Active config carries a repeated/ambiguous HSN/TSN code (7100/AFG) - the primary statutory exposure in this packet.",
+        "DE active price is ADAC-sourced (not OEM); needs OEM corroboration.",
+        "No true scalar coercion - ranges kept as strings."
+      ]
+    },
+    {
+      "nexus_issue": 307,
+      "model_family": "Honda Jazz",
+      "disposition": "PARTIAL",
+      "hash_note": "declared/raw/extracted SHA-256 triple differs (604c6fa7.. / 7b62035a.. / e117664f..). Header note WRAPPER_COMMIT_MISMATCH_RECOMPUTED_PINNED_BLOB. Provenance artifact; re-pin before merge.",
+      "source_license_assessment": {
+        "url_types": {
+          "primary_oem_web": ["https://www.honda.at/cars/new/jazz-hybrid/overview.html", "https://www.honda.at/cars/new/jazz-crosstar/overview.html", "https://www.honda.de/cars/new/jazz-hybrid/overview.html", "https://www.honda.de/cars/new/jazz-crosstar/overview.html", "https://www.honda.at/cars/owners/honda-warranty.html", "https://www.honda.de/cars/owners/garantie.html"],
+          "primary_oem_pdf": [],
+          "third_party": []
+        },
+        "boundary": "Fully OEM-primary (honda.at / honda.de). No third-party. But the OEM overview pages do NOT expose current scalar list prices, so all pricing is historical (2023-05 / launch) - a completeness gap, not a licensing gap."
+      },
+      "accept_rules": [
+        "Accept powertrain/architecture/mass rows for the two active configs (HON-JAZ-GR-15EHEV-90, HON-JAZ-GS-15EHEV-90-CROSSTAR).",
+        "Accept combustion (79 kW) vs combined (90 kW) split - correct for i-MMD HEV.",
+        "Accept all four historical rows as GROUPED (discontinued)."
+      ],
+      "stage_or_hold_rules": [
+        "HOLD current AT/DE pricing: active configs have list_price_brutto_eur = null in both markets; only 2023-05 historical prices are present. Must source current OEM scalar prices before the active rows are TCO-relevant.",
+        "Flag de_curb_mass range strings GROUPED_TRIM_RANGE (1300-1328, 1338, 1300-1325, etc.).",
+        "Active HSN/TSN 7100/AFJ and 7100/AFK are NOT among the 6 repeated codes - no provisional-link hold needed."
+      ],
+      "trim_split_guidance": "Split active Jazz vs Jazz Crosstar (already separate configs - keep). Do not split historical GK3/GK5/GP1 grouped rows. Active rows currently group trims (Elegance/Advance/Advance Sport) - split only when per-trim scalar prices are captured.",
+      "findings": [
+        "Current active pricing is missing (both AT and DE null) - the packet's main gap.",
+        "Correct combustion/combined power semantics; no third-party sourcing; no repeated HSN/TSN code."
+      ]
+    },
+    {
+      "nexus_issue": 308,
+      "model_family": "Honda CR-V",
+      "disposition": "PARTIAL",
+      "hash_note": "declared/raw/extracted SHA-256 triple differs (a6e3f502.. / 84e98656.. / d3abcc94..). Header note WRAPPER_COMMIT_MISMATCH_RECOMPUTED_PINNED_BLOB. Provenance artifact; re-pin before merge.",
+      "source_license_assessment": {
+        "url_types": {
+          "primary_oem_web": ["https://www.honda.at/cars/new/cr-v-hybrid/overview.html", "https://www.honda.at/cars/new/cr-v-phev/overview.html", "https://www.honda.de/cars/new/cr-v-hybrid/overview.html", "https://www.honda.de/cars/new/cr-v-phev/overview.html", "https://www.honda.at/cars/owners/honda-warranty.html", "https://www.honda.de/cars/owners/garantie.html"],
+          "primary_oem_pdf": [],
+          "third_party": []
+        },
+        "boundary": "Fully OEM-primary. No third-party. Same completeness gap as Jazz: OEM overview pages do not expose current scalar list prices; pricing is historical launch data only."
+      },
+      "accept_rules": [
+        "Accept the three active configs' architecture split (e:HEV FWD 7100/AFM, e:HEV AWD 7100/AFN, e:PHEV FWD 7100/AFO) - clean FWD/AWD/PHEV separation.",
+        "Accept combustion (109 kW) vs combined (135 kW) split; accept PHEV battery 17.7 kWh gross and combined 135 kW = traction motor rating.",
+        "Accept the three historical rows as GROUPED."
+      ],
+      "stage_or_hold_rules": [
+        "HOLD current AT/DE pricing for all three active configs (list_price_brutto_eur null; only 2023-10 launch historical prices). Source current OEM scalar prices before TCO.",
+        "Flag de_curb_mass range strings GROUPED_TRIM_RANGE (1747-1764, 1815-1852, 1916-1925).",
+        "Active HSN/TSN (7100/AFM, AFN, AFO) are NOT among the 6 repeated codes - no provisional-link hold."
+      ],
+      "trim_split_guidance": "Keep FWD/AWD/PHEV as separate configs (already split). Do not split historical RT5/RT6/RW1/RW2/RM grouped rows.",
+      "findings": [
+        "Clean architecture splitting (FWD/AWD/PHEV) - a strength.",
+        "Active pricing missing in both markets (historical launch prices only) - the main gap.",
+        "Correct statutory mass semantics note and combustion/combined power split."
+      ]
+    },
+    {
+      "nexus_issue": 309,
+      "model_family": "Honda HR-V",
+      "disposition": "PARTIAL",
+      "hash_note": "declared/raw/extracted SHA-256 triple differs (58dcfbba.. / 7c877e7d.. / 80cd9853..). Header note WRAPPER_COMMIT_MISMATCH_RECOMPUTED_PINNED_BLOB. Provenance artifact; re-pin before merge.",
+      "source_license_assessment": {
+        "url_types": {
+          "primary_oem_web": ["https://www.honda.at/cars/new/hr-v-hybrid/specifications.html", "https://www.honda.at/cars/world-of-honda/news-events/2021-09-08-honda-gibt-die-preise-fuer-den-brandneuen-hr-v-e-hev-.html", "https://www.honda.de/cars/new/hr-v-hybrid/specifications.html", "https://www.honda.at/cars/owners/honda-warranty.html", "https://www.honda.de/cars/owners/garantie.html"],
+          "primary_oem_pdf": ["https://www.honda.de/content/dam/local/germany/cars/pdf/Presseberichte/Honda_Presseberichte_HR-V_eHEV_070222.pdf"],
+          "third_party": ["https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/honda/hr-v/2generation/", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/honda/hr-v/2generation/250147/"]
+        },
+        "boundary": "Active AT/DE pricing is OEM (honda.at / honda.de specifications). Historical 2nd-gen pricing is third-party ADAC. ADAC ToU applies to the historical catalog data only."
+      },
+      "accept_rules": [
+        "Accept HON-HRV-RV-15EHEV-96 (active) with OEM scalar AT 32990 / DE 33900 and correct dual mass (at_eigengewicht 1380-1401/1415, de_curb 1453-1490, semantics note correct).",
+        "Accept combustion (79 kW) vs combined (96 kW) split - correct for i-MMD HEV.",
+        "Accept the five historical rows as GROUPED (discontinued), with ADAC provenance for 2nd-gen prices."
+      ],
+      "stage_or_hold_rules": [
+        "HOLD HSN/TSN-dependent statutory fields for the active config: 7100/AFE is PROVISIONAL/AMBIGUOUS (make-level only, model/variant UNMATCHED). Do not join to KBA statutory until an exact config_id link is confirmed.",
+        "Flag mass range strings GROUPED_TRIM_RANGE (at_eigengewicht '1380-1401 (Elegance) / 1380-1415 (Advance...)', de_curb '1453-1490')."
+      ],
+      "trim_split_guidance": "Active config groups five trims (Elegance, Advance, Advance Style, Advance Style Plus, Advance Sport). Split active by trim only where per-trim scalar price exists (entry Elegance scalar present); keep the remaining trims in an annotated string until per-trim scalars are captured.",
+      "findings": [
+        "Active config carries a repeated/ambiguous HSN/TSN code (7100/AFE) - primary statutory exposure.",
+        "Strong dual mass handling (AT Eigengewicht and DE Leergewicht both present, correctly distinguished).",
+        "Active AT/DE pricing is OEM-primary and scalar - good."
+      ]
+    },
+    {
+      "nexus_issue": 310,
+      "model_family": "Mazda 3 (Hatchback & Fastback / Sedan)",
+      "disposition": "PARTIAL",
+      "hash_note": "declared/raw/extracted SHA-256 triple differs (b40f1214.. / ffddf4ae.. / 3d3c067a..). Header note WRAPPER_COMMIT_MISMATCH_RECOMPUTED_PINNED_BLOB. Provenance artifact; re-pin before merge.",
+      "source_license_assessment": {
+        "url_types": {
+          "primary_oem_web": ["https://www.mazda.at/konfigurator/MAZDA3/5HB/", "https://www.mazda.at/modelle/mazda3/", "https://www.mazda.de/modelle/mazda3-hatchback/", "https://www.mazda.at/service-und-zubehoer/serviceleistungen/garantie/", "https://www.mazda.de/mazda-besitzer/serviceleistungen/garantie/"],
+          "primary_oem_pdf": [],
+          "third_party": ["https://www.automobile.at/neuwagen/mazda/mazda3.html", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/3/bp/328047/", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/3/bp/309968/"]
+        },
+        "boundary": "Active 2.5 G140 AT price (28640) is OEM (mazda.at konfigurator), DE (29190) is OEM (mazda.de). Active 2.0 X186 AT price is null and its historical prices are third-party (ADAC/automobile.at). Historical G122/G150 prices are third-party. Primary OEM for the entry active config; third-party for the rest."
+      },
+      "accept_rules": [
+        "Accept MAZ-M3-BP-25G140-MHEV (active) with OEM AT 28640 / DE 29190 and per-trim upper string (do not scalarize).",
+        "Accept MHEV combustion/combined semantics (103 kW = 103 kW combined, ISG 5.1 kW assist) - correct.",
+        "Accept the four historical rows as GROUPED (discontinued)."
+      ],
+      "stage_or_hold_rules": [
+        "HOLD MAZ-M3-BP-20X186-MHEV (active) AT pricing (null; DE is historical 2021-2024 only) until a current OEM scalar is captured.",
+        "STAGE rated_combustion_power_kw/ps multi-value strings ('90 (G 122) / 110 (G 150)', '85 (Diesel) / 132 (Skyactiv-X 180)', '74/88/121/77/110') - split into per-engine rows or keep flagged GROUPED_TRIM_RANGE.",
+        "Flag mass range strings GROUPED_TRIM_RANGE (1419/1454, 1461/1462-1487/1549, 1349-1445, 1395-1530).",
+        "Active HSN/TSN 5003/AAK, 5003/AAO, 5003/AAV and 7118/AHY, AHZ are NOT among the 6 repeated codes - no provisional-link hold."
+      ],
+      "trim_split_guidance": "Split active 2.5 G140 by transmission (6MT vs 6AT) because mass and CO2 differ per transmission and are already annotated as distinct scalars (1419 vs 1454 kg). Split Hatchback vs Fastback/Sedan body only where architecture/price differs per body. Do not split historical BM/BN and BK/BL grouped rows.",
+      "findings": [
+        "Body grouping (Hatchback & Fastback) not split in active rows - a structural gap for body-level CO2/pricing.",
+        "Active 2.0 X186 lacks current AT/DE pricing.",
+        "No repeated HSN/TSN code; MHEV power semantics correct."
+      ]
+    },
+    {
+      "nexus_issue": 311,
+      "model_family": "Mitsubishi ASX",
+      "disposition": "PARTIAL",
+      "hash_note": "declared/raw/extracted SHA-256 triple differs (182661b4.. / e70a0158.. / e90ae73b..). Header note WRAPPER_COMMIT_MISMATCH_RECOMPUTED_PINNED_BLOB. Provenance artifact; re-pin before merge.",
+      "source_license_assessment": {
+        "url_types": {
+          "primary_oem_web": ["https://www.mitsubishi-motors.at/modelle/asx", "https://www.mitsubishi-motors.at/services/mitsubishi-service-commitment"],
+          "primary_oem_pdf": [],
+          "third_party": ["https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mitsubishi/asx/2generation-facelift/350879/", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mitsubishi/asx/2generation-facelift/350880/", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mitsubishi/asx/2generation-facelift/350883/", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mitsubishi/asx/2generation-facelift/336174/", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mitsubishi/asx/2generation-facelift/336177/", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mitsubishi/asx/2generation/327125/"]
+        },
+        "boundary": "AT active pricing is OEM page (mitsubishi-motors.at) but list_price is null in the packet (only promo 21090 captured for 1.0T). DE active pricing (23990/29790/30690) is third-party ADAC - the primary DE price source is non-OEM and must be corroborated. ADAC ToU applies."
+      },
+      "accept_rules": [
+        "Accept the three active configs' powertrain/architecture (1.0T 6MT 3333/BSN, 1.3T MHEV 7DCT 3333/BSF, 1.8 HEV 3333/BRZ).",
+        "Accept combustion/combined split (1.8 HEV 80 kW combustion / 116 kW combined; 1.6 HEV 69/105; PHEV 68/117) - correct.",
+        "Accept the five historical rows as GROUPED (discontinued)."
+      ],
+      "stage_or_hold_rules": [
+        "HOLD current AT pricing for all three active configs (list_price_brutto_eur null except promo on 1.0T) - source OEM AT scalar.",
+        "STAGE DE active pricing (23990/29790/30690) pending OEM confirmation (currently ADAC third-party).",
+        "Flag mass range strings GROUPED_TRIM_RANGE (1301, 1479, 1263-1388, 1438-1465, 1651/1671).",
+        "Active HSN/TSN 3333/BSN, BSF, BRZ are NOT among the 6 repeated codes - no provisional-link hold. Note the '1.0 Turbo' badge is actually 1199 cm3 (Renault H5F) - displacement/badge mismatch documented correctly."
+      ],
+      "trim_split_guidance": "Keep active configs split by powertrain (1.0T / 1.3T MHEV / 1.8 HEV) - already separated. Do not split historical RJB launch and GA0 1st-gen grouped rows (multi-engine/multi-body).",
+      "findings": [
+        "DE active pricing is ADAC-only (non-OEM) - corroboration gap.",
+        "ASX is a Renault Captur CMF-B sister; badge '1.0 Turbo' = 1199 cm3 documented correctly.",
+        "No repeated HSN/TSN code; HEV/PHEV power semantics correct."
+      ]
+    },
+    {
+      "nexus_issue": 312,
+      "model_family": "Ford Focus (5-Door Hatchback, 4-Door Sedan & Turnier Wagon)",
+      "disposition": "PARTIAL",
+      "hash_note": "declared/raw/extracted SHA-256 triple differs (d16bb3e4.. / c2d6590f.. / c57dae32..). Header note WRAPPER_COMMIT_MISMATCH_RECOMPUTED_PINNED_BLOB. Provenance artifact; re-pin before merge.",
+      "source_license_assessment": {
+        "url_types": {
+          "primary_oem_web": ["https://www.ford.at/fahrzeuge/focus", "https://www.ford.de/fahrzeuge/focus", "https://www.ford.at/service/garantie-und-versicherung/neuwagengarantie", "https://www.ford.de/service/reparatur-und-wartung/garantien/neuwagengarantie"],
+          "primary_oem_pdf": [],
+          "third_party": []
+        },
+        "boundary": "Fully OEM-primary (ford.at / ford.de). All six configs are discontinued (Saarlouis production ended 2025-11; active_count=0). The cited prices are 'final 2025 model run' historical values from OEM pages that may no longer expose them - verify against archived OEM pricelists."
+      },
+      "accept_rules": [
+        "Accept all six configs as HISTORICAL/GROUPED (no active rows; no TCO-live dependency).",
+        "Accept MHEV combustion/combined semantics (92/114 kW combustion = combined; 11.5 kW BISG assist) - correct.",
+        "Accept the ICE/EcoBlue/ST power split where scalar per engine."
+      ],
+      "stage_or_hold_rules": [
+        "STAGE rated_combustion_power_kw/ps multi-value strings ('74 (100 PS) / 92 (125 PS)', '127 (6MT) / 142 (CVT)', '92 (125 PS) / 114 (155 PS)', '88 (120 PS) / 85 (115 PS)', '110/140', '63-184 / 257') - split per engine/transmission or keep flagged GROUPED_TRIM_RANGE.",
+        "Flag mass range strings GROUPED_TRIM_RANGE (1322-1413, 1344-1460, 1393-1485, etc.).",
+        "Verify 'final 2025 model run' AT/DE prices against an archived OEM pricelist; current ford.at/focus may no longer show them.",
+        "HSN/TSN 8566/BPT.., BVH.., BQA.., BSL.., BQC.., AYI.. are NOT among the 6 repeated codes - no provisional-link hold."
+      ],
+      "trim_split_guidance": "All rows are historical; keep grouped by engine family. The model spans three bodies (5-Door Hatchback, 4-Door Sedan, Turnier Wagon) - split by body only where a per-body scalar price/CO2 exists (not present). Do not split the DYB Mk3 grouped row.",
+      "findings": [
+        "Entirely discontinued line (production ended 2025-11); correctly labeled active_count=0.",
+        "Heavy multi-value coercion of power into scalar-named fields is the main defect - needs split-or-flag treatment.",
+        "Fully OEM sourcing; no third-party; no repeated HSN/TSN code."
+      ]
+    },
+    {
+      "nexus_issue": 313,
+      "model_family": "Audi A4 (Limousine, Avant & allroad quattro)",
+      "disposition": "PARTIAL",
+      "hash_note": "declared/raw/extracted SHA-256 triple differs (d520bad8.. / 08d1f752.. / b6a56aee..). Header note WRAPPER_COMMIT_MISMATCH_RECOMPUTED_PINNED_BLOB. Provenance artifact; re-pin before merge.",
+      "source_license_assessment": {
+        "url_types": {
+          "primary_oem_web": ["https://www.audi.at/a4/a4-limousine", "https://www.audi.at/a4/a4-avant", "https://www.audi.at/a4/rs-4-avant", "https://www.audi.at/service-zubehoer/garantie-kulanz/neuwagengarantie", "https://www.audi.de/de/neuwagen/a4/a4-limousine/", "https://www.audi.de/de/neuwagen/a4/a4-avant/", "https://www.audi.de/de/neuwagen/a4/rs-4-avant/", "https://www.audi.de/de/service/garantie-und-versicherung/audi-garantie/"],
+          "primary_oem_pdf": [],
+          "third_party": []
+        },
+        "boundary": "Fully OEM-primary (audi.at / audi.de). All six configs are discontinued (succeeded by B10 Audi A5). No third-party. Strong licensing posture."
+      },
+      "accept_rules": [
+        "Accept all six configs as HISTORICAL/GROUPED (no active rows; line succeeded by B10 A5).",
+        "Accept MHEV combustion/combined semantics (110/150/195 kW combustion = combined; 2 kW 12V BAS / 8 kW 48V BAS assist not added) - correct.",
+        "Accept OEM scalar historical AT/DE prices where present (42900/44900 AT, 41800/43450/44600/51750 DE, etc.)."
+      ],
+      "stage_or_hold_rules": [
+        "STAGE rated_combustion_power_kw/ps and combined_system_power_kw multi-value strings ('110 / 150 / 195', '100 / 120 / 150', '170 / 210', '260 / 255 or 251 / 331 or 346', '110 / 140 or 185 / 125 ...') - split per engine variant or keep flagged GROUPED_TRIM_RANGE.",
+        "Flag mass range strings GROUPED_TRIM_RANGE (1485-1655, 1555-1730, 1735-1835, 1705-1870, 1395-1735, 1485-1870).",
+        "RESOLVE the model-family alias collision: matching_existing_inventory flags audi.a5-avant / audi.a6-avant configs. The B9 A4 Limousine/Avant (this packet) is the PREDECESSOR of the B10 A5; do NOT merge A4-B9 rows with A5/A6 Avant rows - keep distinct generation identities. A4 B9 allroad quattro is referenced in the title but no dedicated allroad config is present - flag the omission.",
+        "HSN/TSN 0588/BOZ.., BPL.., BPW.., BFI.., BFA.., AHN.. are NOT among the 6 repeated codes - no provisional-link hold."
+      ],
+      "trim_split_guidance": "All rows are historical and heavily grouped by engine family (e.g. 35/40/45 TFSI in one row; 30/35/40 TDI in one row; S4 TFSI/TDI + RS4 in one row). Split by engine variant only where a per-variant scalar price/CO2 exists (35 TFSI vs 40 TFSI vs 45 TFSI scalars are present in the AT/DE price strings and should be split); keep the pre-FL g-tron and B8 rows grouped.",
+      "findings": [
+        "Heaviest per-config multi-engine grouping of the 10 packets - needs split of 35/40/45 TFSI and 30/35/40 TDI variants.",
+        "Model alias collision with existing A5/A6 Avant inventory must be resolved explicitly to avoid double-counting.",
+        "Fully OEM sourcing; no repeated HSN/TSN code; correct MHEV power semantics."
+      ]
+    }
+  ]
+}

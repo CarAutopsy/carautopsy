@@ -77,7 +77,8 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "catalog:kia.ev3.standard-range-air.json"
+        "catalog:kia.ev3.standard-range-air.json",
+        "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -230,7 +231,8 @@
         "NEXUS-301:p7plus-de-2026-11",
         "NEXUS-301:p7plus-at-2026-11",
         "NEXUS-301:p7plus-at-2026-07",
-        "NEXUS-301:p7plus-nl-2026-02"
+        "NEXUS-301:p7plus-nl-2026-02",
+        "CARAUTOPSY-PR323:b004a-p7plus:RWD Long Range"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -307,7 +309,8 @@
       },
       "source_ids": [
         "140:FIRST100-QWEN-A-SKODA-ELROQ-60-LFP",
-        "165:SKODA-AT-002"
+        "165:SKODA-AT-002",
+        "NEXUS-334:skoda.elroq.60.bev:de_uvp"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -345,7 +348,8 @@
       },
       "source_ids": [
         "281:tesla.model-3.highland.standard-rwd",
-        "281:tesla.model-3.highland.standard-rwd:m1"
+        "281:tesla.model-3.highland.standard-rwd:m1",
+        "NEXUS-334+335:tesla.m3.std.at"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -383,7 +387,8 @@
       },
       "source_ids": [
         "193:NX-193-3",
-        "NEXUS-301:g6-de-2026-10"
+        "NEXUS-301:g6-de-2026-10",
+        "CARAUTOPSY-PR323:b004a-dc-charging"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     }
