@@ -1,0 +1,54 @@
+{
+ "schema_version": "dragon-xpeng-b004a-gaps-1",
+ "packet": "DRAGON-XPENG-EUROPE-B004-A",
+ "gaps": [
+  {
+   "id": "B004A-G01",
+   "area": "warranty",
+   "model_family": "P7+ (all 5 editions)",
+   "missing": [
+    "vehicle warranty terms",
+    "battery warranty terms"
+   ],
+   "reason": "no Garantie/Wartung/Service/Gewaehr rows or footnotes exist anywhere in the five P7+ brochure editions (b004a-warranty-tyres-service-scan.json); the B003 DE warranty source remains the only evidenced XPENG DE warranty data"
+  },
+  {
+   "id": "B004A-G02",
+   "area": "service_intervals",
+   "model_family": "P7+ (all 5 editions)",
+   "missing": [
+    "service interval schedule",
+    "service cost data"
+   ],
+   "reason": "not documented in any P7+ brochure edition (keyword scan)"
+  },
+  {
+   "id": "B004A-G03",
+   "area": "tyres",
+   "model_family": "P7+ (all 5 editions)",
+   "missing": [
+    "tyre size designation",
+    "tyre pressure values"
+   ],
+   "reason": "brochures print only wheel diameter per variant (Radgroesse 19/20/20 in Feb-DE; 19in + merged 20in Long+Perf in 2026-11) and TPMS availability"
+  },
+  {
+   "id": "B004A-G04",
+   "area": "provenance",
+   "model_family": "p7plus-de-2026-02",
+   "missing": [
+    "issuer street address verification"
+   ],
+   "reason": "p.13 imprint is printed mirrored; reversal reconstruction reads 'XPeng Motors (Germany) GmbH, Weimarer Strasse 32, 80807 Muenchen' - recorded UNVERIFIED"
+  },
+  {
+   "id": "B004A-G05",
+   "area": "range_x_consumption_arithmetic",
+   "model_family": "P7+",
+   "missing": [
+    "documented measurement basis for WLTP consumption"
+   ],
+   "reason": "standing B003 interpretation (wall-to-wall hypothesis ~1.17-1.27x) unchanged; Feb-DE prints the same values as Nov (15,2/16,4/17,4 kWh/100km with 455/530/500 km)"
+  }
+ ]
+}

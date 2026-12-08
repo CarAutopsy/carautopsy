@@ -1,0 +1,1779 @@
+{
+ "schema_version": "dragon-xpeng-b004a-variant-columns-1",
+ "packet": "DRAGON-XPENG-EUROPE-B004-A",
+ "source": {
+  "id": "p7plus-de-2026-02",
+  "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-03-03/479f3b1635e94ef292061e6c8dadcd7d.pdf",
+  "sha256": "6f50f57014b18a6a8d2448cedf25113245d3c9db923c8de4937c4f52d35d7658",
+  "bytes": 730415,
+  "pages": 13,
+  "language": "de",
+  "market": "DE",
+  "edition_label": "Stand 24.02.2026 (printed p.12 footnote 1; CDN date 2026-03-03)",
+  "issuer": "XPeng Motors (Germany) GmbH, Weimarer Straße 32, 80807 München (p.13 imprint printed mirrored; reversal reconstruction, UNVERIFIED)",
+  "vat_basis": "Preis UVP inkl. MwSt. (Euro) (p.2 row label)",
+  "provisional_warning": "Dies sind die voraussichtlichen technischen Daten. Alle Angaben gelten vorbehaltlich der abschließenden Homologation. (p.2 top banner, p.2 bottom banner, p.3 bottom banner, p.12 footnote 1)",
+  "retrieval": "re-downloaded 2026-12-08T00:12:19Z from the pinned B002 URL; sha256 verified byte-exact"
+ },
+ "method": {
+  "extraction": "pdfplumber 0.11.10 word-level extraction with vector cell-edge geometry; row bounds from horizontal edges, cell structure from internal vertical edges present within each row band; every value bound to the cell containing its center",
+  "visual_verification": "pages re-rendered via pypdfium2 at 2x; ambiguous rows cropped at 4x and visually inspected (evidence renders under data/research/captures/red-dragon-b004/renders/p7plus-de-2026-02/)",
+  "column_centers_pt_page3": {
+   "RWD Standard Range": 339.6,
+   "RWD Long Range": 523.1,
+   "AWD Performance": 714.5
+  },
+  "column_centers_pt_page2": {
+   "RWD Standard Range": 329.5,
+   "RWD Long Range": 524.1,
+   "AWD Performance": 715.5
+  }
+ },
+ "variant_order": [
+  "RWD Standard Range",
+  "RWD Long Range",
+  "AWD Performance"
+ ],
+ "rows": [
+  {
+   "label_verbatim": "Preis UVP inkl. MwSt. (Euro)",
+   "page": 2,
+   "binding": "per_variant",
+   "curated": {
+    "RWD Standard Range": "46.600 EUR",
+    "RWD Long Range": "49.600 EUR",
+    "AWD Performance": "53.600 EUR"
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     120.5,
+     138.8
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3,
+     432.7,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "46.600 €",
+      "center": 335.5,
+      "cell_span": [
+       26.3,
+       432.7
+      ],
+      "cell_center": 229.5,
+      "off_center": 106.0,
+      "x0": 309.1,
+      "x1": 349.9
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "49.600 €",
+      "center": 530.1,
+      "cell_span": [
+       432.7,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": 6.0,
+      "x0": 503.7,
+      "x1": 544.5
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "53.600 €",
+      "center": 721.4,
+      "cell_span": [
+       615.5,
+       815.5
+      ],
+      "cell_center": 715.5,
+      "off_center": 5.9,
+      "x0": 695.3,
+      "x1": 735.7
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Länge x Breite x Höhe (mm)",
+   "page": 2,
+   "binding": "row_wide",
+   "curated": {
+    "value": "5071 x 1937 x 1512 mm"
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     138.8,
+     167.1
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 1,
+      "text": "5071 x 1937 x 1512",
+      "center": 522.0,
+      "cell_span": [
+       26.3,
+       815.5
+      ],
+      "cell_center": 420.9,
+      "off_center": 101.1,
+      "x0": 484.6,
+      "x1": 557.2
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Radstand (mm)",
+   "page": 2,
+   "binding": "row_wide",
+   "curated": {
+    "value": "3000 mm"
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     167.1,
+     185.5
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "3000",
+      "center": 520.9,
+      "cell_span": [
+       26.3,
+       815.5
+      ],
+      "cell_center": 420.9,
+      "off_center": 100.0,
+      "x0": 508.6,
+      "x1": 533.2
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Spurweite vorne / hinten (mm)",
+   "page": 2,
+   "binding": "per_group",
+   "curated": {
+    "cells": {
+     "RWD Standard Range": "1636 / 1666 mm",
+     "RWD Long Range + AWD Performance (merged cell)": "1632 / 1662 mm"
+    }
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     185.5,
+     203.1
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3,
+     432.7
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "1636 / 1666",
+      "center": 329.4,
+      "cell_span": [
+       26.3,
+       432.7
+      ],
+      "cell_center": 229.5,
+      "off_center": 99.9,
+      "x0": 305.2,
+      "x1": 353.8
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "1632 / 1662",
+      "center": 624.1,
+      "cell_span": [
+       432.7,
+       815.5
+      ],
+      "cell_center": 624.1,
+      "off_center": -0.0,
+      "x0": 600.0,
+      "x1": 648.2
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Wendekreis (m)",
+   "page": 2,
+   "binding": "row_wide",
+   "curated": {
+    "value": "11,70 m"
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     203.1,
+     220.7
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "11,70",
+      "center": 520.9,
+      "cell_span": [
+       26.3,
+       815.5
+      ],
+      "cell_center": 420.9,
+      "off_center": 100.0,
+      "x0": 511.4,
+      "x1": 530.3
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Anzahl Sitze",
+   "page": 2,
+   "binding": "row_wide",
+   "curated": {
+    "value": "5"
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     220.7,
+     238.4
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "5",
+      "center": 520.9,
+      "cell_span": [
+       26.3,
+       815.5
+      ],
+      "cell_center": 420.9,
+      "off_center": 100.0,
+      "x0": 518.2,
+      "x1": 523.6
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Leergewicht (kg)",
+   "page": 2,
+   "binding": "per_variant_two_line",
+   "curated": {
+    "RWD Standard Range": {
+     "mit_AHK_kg": 2024,
+     "ohne_AHK_kg": 1999
+    },
+    "RWD Long Range": {
+     "mit_AHK_kg": 2125,
+     "ohne_AHK_kg": 2100
+    },
+    "AWD Performance": {
+     "mit_AHK_kg": 2225,
+     "ohne_AHK_kg": 2200
+    }
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     238.4,
+     266.0
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3,
+     432.7,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "2024 mit AHK",
+      "center": 330.8,
+      "cell_span": [
+       26.3,
+       432.7
+      ],
+      "cell_center": 229.5,
+      "off_center": 101.3,
+      "x0": 301.3,
+      "x1": 357.6
+     },
+     {
+      "cell": 0,
+      "line": 1,
+      "text": "1999 ohne AHK",
+      "center": 330.2,
+      "cell_span": [
+       26.3,
+       432.7
+      ],
+      "cell_center": 229.5,
+      "off_center": 100.7,
+      "x0": 298.0,
+      "x1": 361.0
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "2125 mit AHK",
+      "center": 524.5,
+      "cell_span": [
+       432.7,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": 0.4,
+      "x0": 497.2,
+      "x1": 551.0
+     },
+     {
+      "cell": 1,
+      "line": 1,
+      "text": "2100 ohne AHK",
+      "center": 525.4,
+      "cell_span": [
+       432.7,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": 1.3,
+      "x0": 491.8,
+      "x1": 556.4
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "2225 mit AHK",
+      "center": 716.7,
+      "cell_span": [
+       615.5,
+       815.5
+      ],
+      "cell_center": 715.5,
+      "off_center": 1.2,
+      "x0": 687.5,
+      "x1": 743.5
+     },
+     {
+      "cell": 2,
+      "line": 1,
+      "text": "2200 ohne AHK",
+      "center": 717.4,
+      "cell_span": [
+       615.5,
+       815.5
+      ],
+      "cell_center": 715.5,
+      "off_center": 1.9,
+      "x0": 682.3,
+      "x1": 748.7
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Bruttomasse des Fahrzeugs (kg)",
+   "page": 2,
+   "binding": "per_variant",
+   "curated": {
+    "RWD Standard Range": 2485,
+    "RWD Long Range": 2585,
+    "AWD Performance": 2685
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     266.0,
+     284.3
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3,
+     432.7,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "2485",
+      "center": 329.5,
+      "cell_span": [
+       26.3,
+       432.7
+      ],
+      "cell_center": 229.5,
+      "off_center": 100.0,
+      "x0": 319.1,
+      "x1": 339.9
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "2585",
+      "center": 524.1,
+      "cell_span": [
+       432.7,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": -0.0,
+      "x0": 513.6,
+      "x1": 534.6
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "2685",
+      "center": 715.5,
+      "cell_span": [
+       615.5,
+       815.5
+      ],
+      "cell_center": 715.5,
+      "off_center": 0.0,
+      "x0": 704.9,
+      "x1": 726.1
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Maximale Zuladung (kg)",
+   "page": 2,
+   "binding": "per_group",
+   "curated": {
+    "cells": {
+     "RWD Standard Range": "461 (mit AHK) / 486 (ohne AHK) kg",
+     "RWD Long Range + AWD Performance (merged cell)": "460 (mit AHK) / 485 (ohne AHK) kg"
+    }
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     284.3,
+     302.7
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3,
+     432.7
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "461 / 486",
+      "center": 328.8,
+      "cell_span": [
+       26.3,
+       432.7
+      ],
+      "cell_center": 229.5,
+      "off_center": 99.3,
+      "x0": 309.7,
+      "x1": 349.2
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "460 / 485",
+      "center": 624.5,
+      "cell_span": [
+       432.7,
+       815.5
+      ],
+      "cell_center": 624.1,
+      "off_center": 0.4,
+      "x0": 602.8,
+      "x1": 645.4
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Kofferraumvolumen (L)",
+   "page": 2,
+   "binding": "row_wide",
+   "curated": {
+    "value": "573 / 1931 L (bei umgeklappter Rücksitzbank)"
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     302.7,
+     321.0
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "573 / 1931 (bei umgeklappter Rücksitzbank)",
+      "center": 490.7,
+      "cell_span": [
+       26.3,
+       815.5
+      ],
+      "cell_center": 420.9,
+      "off_center": 69.8,
+      "x0": 432.4,
+      "x1": 609.3
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Traglast Gepäckträger (kg)",
+   "page": 2,
+   "binding": "row_wide",
+   "curated": {
+    "value": "75 kg"
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     321.0,
+     339.3
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "75",
+      "center": 520.9,
+      "cell_span": [
+       26.3,
+       815.5
+      ],
+      "cell_center": 420.9,
+      "off_center": 100.0,
+      "x0": 515.8,
+      "x1": 526.0
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Anhängelast gebremst / ungebremst (kg)",
+   "page": 2,
+   "binding": "row_wide",
+   "curated": {
+    "value": "1500 / 750 kg"
+   },
+   "evidence": {
+    "page": 2,
+    "row_band_pt": [
+     339.3,
+     357.7
+    ],
+    "internal_vertical_boundaries_pt": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "1500 / 750",
+      "center": 522.5,
+      "cell_span": [
+       26.3,
+       815.5
+      ],
+      "cell_center": 420.9,
+      "off_center": 101.6,
+      "x0": 497.1,
+      "x1": 544.7
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Antrieb",
+   "page": 3,
+   "binding": "per_variant",
+   "curated": {
+    "RWD Standard Range": "Heckantrieb",
+    "RWD Long Range": "Heckantrieb",
+    "AWD Performance": "Allrad"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     74.5,
+     88.7
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "Heckantrieb",
+      "center": 339.6,
+      "cell_span": [
+       26.4,
+       431.7
+      ],
+      "cell_center": 229.0,
+      "off_center": 110.5,
+      "x0": 315.1,
+      "x1": 364.0
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "Heckantrieb",
+      "center": 523.1,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": -0.0,
+      "x0": 498.7,
+      "x1": 547.5
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "Allrad",
+      "center": 714.5,
+      "cell_span": [
+       614.5,
+       814.5
+      ],
+      "cell_center": 714.5,
+      "off_center": 0.0,
+      "x0": 702.9,
+      "x1": 726.1
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Motor",
+   "page": 3,
+   "binding": "per_variant_multiline",
+   "curated": {
+    "RWD Standard Range": "Permanent Magnet Synchronous",
+    "RWD Long Range": "Permanent Magnet Synchronous",
+    "AWD Performance": "Vorne: Induction / Hinten: Permanent Magnet Synchronous"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     88.7,
+     111.2
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 1,
+      "text": "Permanent Magnet Synchronous",
+      "center": 336.4,
+      "cell_span": [
+       26.4,
+       431.7
+      ],
+      "cell_center": 229.0,
+      "off_center": 107.4,
+      "x0": 272.9,
+      "x1": 406.3
+     },
+     {
+      "cell": 1,
+      "line": 1,
+      "text": "Permanent Magnet Synchronous",
+      "center": 519.9,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": -3.2,
+      "x0": 456.4,
+      "x1": 589.8
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "Vorne: Induction",
+      "center": 711.3,
+      "cell_span": [
+       614.5,
+       814.5
+      ],
+      "cell_center": 714.5,
+      "off_center": -3.2,
+      "x0": 681.4,
+      "x1": 747.7
+     },
+     {
+      "cell": 2,
+      "line": 1,
+      "text": "Hinten: Permanent Magnet Synchronous",
+      "center": 706.6,
+      "cell_span": [
+       614.5,
+       814.5
+      ],
+      "cell_center": 714.5,
+      "off_center": -7.9,
+      "x0": 632.5,
+      "x1": 796.5
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Leistung (kW)",
+   "page": 3,
+   "binding": "per_variant",
+   "curated": {
+    "RWD Standard Range": 180,
+    "RWD Long Range": 230,
+    "AWD Performance": "370 (V140 + H230)"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     111.2,
+     125.4
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "180",
+      "center": 339.6,
+      "cell_span": [
+       26.4,
+       431.7
+      ],
+      "cell_center": 229.0,
+      "off_center": 110.5,
+      "x0": 332.1,
+      "x1": 347.0
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "230",
+      "center": 523.1,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": -0.0,
+      "x0": 514.7,
+      "x1": 531.5
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "370 (V140 + H230)",
+      "center": 713.1,
+      "cell_span": [
+       614.5,
+       814.5
+      ],
+      "cell_center": 714.5,
+      "off_center": -1.4,
+      "x0": 675.6,
+      "x1": 753.4
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Leistung (PS)",
+   "page": 3,
+   "binding": "per_variant",
+   "curated": {
+    "RWD Standard Range": 245,
+    "RWD Long Range": 313,
+    "AWD Performance": 503
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     125.4,
+     138.0
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "245",
+      "center": 339.6,
+      "cell_span": [
+       26.4,
+       431.7
+      ],
+      "cell_center": 229.0,
+      "off_center": 110.5,
+      "x0": 331.8,
+      "x1": 347.4
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "313",
+      "center": 523.1,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": 0.0,
+      "x0": 516.2,
+      "x1": 530.0
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "503",
+      "center": 714.5,
+      "cell_span": [
+       614.5,
+       814.5
+      ],
+      "cell_center": 714.5,
+      "off_center": 0.0,
+      "x0": 706.0,
+      "x1": 723.0
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Drehmoment (Nm)",
+   "page": 3,
+   "binding": "per_variant",
+   "curated": {
+    "RWD Standard Range": 450,
+    "RWD Long Range": 450,
+    "AWD Performance": "670 (V220 + H450)"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     138.0,
+     150.5
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "450",
+      "center": 339.6,
+      "cell_span": [
+       26.4,
+       431.7
+      ],
+      "cell_center": 229.0,
+      "off_center": 110.5,
+      "x0": 331.0,
+      "x1": 348.2
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "450",
+      "center": 523.1,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": 0.0,
+      "x0": 514.5,
+      "x1": 531.7
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "670 (V220 + H450)",
+      "center": 713.3,
+      "cell_span": [
+       614.5,
+       814.5
+      ],
+      "cell_center": 714.5,
+      "off_center": -1.2,
+      "x0": 674.5,
+      "x1": 754.6
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Höchstgeschwindigkeit (km/h)",
+   "page": 3,
+   "binding": "row_wide",
+   "curated": {
+    "value": "200 (followed by a stray period glyph; per-variant Vmax not separately printed)"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     150.5,
+     163.0
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "200 .",
+      "center": 535.0,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 114.6,
+      "x0": 515.0,
+      "x1": 547.0
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Beschleunigung 0-100km/h (s)",
+   "page": 3,
+   "binding": "per_variant",
+   "curated": {
+    "RWD Standard Range": "6,9 s",
+    "RWD Long Range": "6,2 s",
+    "AWD Performance": "4,3 s"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     163.0,
+     175.7
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "6,9",
+      "center": 339.6,
+      "cell_span": [
+       26.4,
+       431.7
+      ],
+      "cell_center": 229.0,
+      "off_center": 110.5,
+      "x0": 333.5,
+      "x1": 345.6
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "6,2",
+      "center": 523.1,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": -0.0,
+      "x0": 517.0,
+      "x1": 529.2
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "4,3",
+      "center": 714.5,
+      "cell_span": [
+       614.5,
+       814.5
+      ],
+      "cell_center": 714.5,
+      "off_center": 0.0,
+      "x0": 708.4,
+      "x1": 720.6
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Zellentyp",
+   "page": 3,
+   "binding": "middle_cell_row_wide",
+   "curated": {
+    "value": "LFP"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     175.7,
+     188.3
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "LFP",
+      "center": 523.1,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": -0.0,
+      "x0": 515.0,
+      "x1": 531.2
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Batteriekapazität brutto (kWh)",
+   "page": 3,
+   "binding": "per_group",
+   "curated": {
+    "cells": {
+     "RWD Standard Range": "61,7 kWh",
+     "RWD Long Range + AWD Performance (merged cell)": "74,9 kWh"
+    },
+    "note": "no Batteriekapazität netto row exists in this edition"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     188.3,
+     200.8
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "61,7",
+      "center": 339.6,
+      "cell_span": [
+       26.4,
+       431.7
+      ],
+      "cell_center": 229.0,
+      "off_center": 110.5,
+      "x0": 332.1,
+      "x1": 347.0
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "74,9",
+      "center": 623.1,
+      "cell_span": [
+       431.7,
+       814.5
+      ],
+      "cell_center": 623.1,
+      "off_center": 0.0,
+      "x0": 615.0,
+      "x1": 631.3
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Reichweite (WLTP) kombiniert (km)",
+   "page": 3,
+   "binding": "per_variant",
+   "curated": {
+    "RWD Standard Range": "455 (R19)",
+    "RWD Long Range": "530 (R20)",
+    "AWD Performance": "500 (R20)"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     200.8,
+     213.4
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "455 (R19)",
+      "center": 338.4,
+      "cell_span": [
+       26.4,
+       431.7
+      ],
+      "cell_center": 229.0,
+      "off_center": 109.3,
+      "x0": 319.9,
+      "x1": 359.3
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "530 (R20)",
+      "center": 521.5,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": -1.6,
+      "x0": 501.7,
+      "x1": 544.5
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "500 (R20)",
+      "center": 713.2,
+      "cell_span": [
+       614.5,
+       814.5
+      ],
+      "cell_center": 714.5,
+      "off_center": -1.3,
+      "x0": 692.4,
+      "x1": 736.6
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Energieverbrauch (WLTP) kombiniert (kWh/100km)",
+   "page": 3,
+   "binding": "per_variant",
+   "curated": {
+    "RWD Standard Range": "15,2 (R19)",
+    "RWD Long Range": "16,4 (R20)",
+    "AWD Performance": "17,4 (R20)"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     213.4,
+     225.9
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "15,2 (R19)",
+      "center": 338.3,
+      "cell_span": [
+       26.4,
+       431.7
+      ],
+      "cell_center": 229.0,
+      "off_center": 109.2,
+      "x0": 320.2,
+      "x1": 359.0
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "16,4 (R20)",
+      "center": 521.1,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": -2.0,
+      "x0": 502.4,
+      "x1": 543.8
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "17,4 (R20)",
+      "center": 712.2,
+      "cell_span": [
+       614.5,
+       814.5
+      ],
+      "cell_center": 714.5,
+      "off_center": -2.3,
+      "x0": 694.4,
+      "x1": 734.6
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Ladeanschluss",
+   "page": 3,
+   "binding": "middle_cell_row_wide",
+   "curated": {
+    "value": "CCS2"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     225.9,
+     243.3
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "CCS2",
+      "center": 523.1,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": 0.0,
+      "x0": 511.0,
+      "x1": 535.2
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Ladetechnik",
+   "page": 3,
+   "binding": "row_wide",
+   "curated": {
+    "value": "800 Volt"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     243.3,
+     255.9
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "800 Volt",
+      "center": 531.7,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 111.2,
+      "x0": 513.0,
+      "x1": 549.0
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "AC-Ladeleistung (kW)",
+   "page": 3,
+   "binding": "middle_cell_row_wide",
+   "curated": {
+    "value": "11 (3-phasig)"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     255.9,
+     273.3
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "11 (3-phasig)",
+      "center": 517.8,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": -5.3,
+      "x0": 500.9,
+      "x1": 552.8
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "AC-Ladezeit 5-100% (h)",
+   "page": 3,
+   "binding": "per_variant",
+   "curated": {
+    "RWD Standard Range": "≥7,5h",
+    "RWD Long Range": "≥8,5h",
+    "AWD Performance": "≥8,5h"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     273.3,
+     285.8
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "≥7,5h",
+      "center": 339.6,
+      "cell_span": [
+       26.4,
+       431.7
+      ],
+      "cell_center": 229.0,
+      "off_center": 110.5,
+      "x0": 329.2,
+      "x1": 349.9
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "≥8,5h",
+      "center": 523.1,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": -0.0,
+      "x0": 512.1,
+      "x1": 534.1
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "≥8,5h",
+      "center": 714.5,
+      "cell_span": [
+       614.5,
+       814.5
+      ],
+      "cell_center": 714.5,
+      "off_center": 0.0,
+      "x0": 703.5,
+      "x1": 725.5
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "DC-Schnellladeleistung (kW)",
+   "page": 3,
+   "binding": "per_variant",
+   "curated": {
+    "RWD Standard Range": 350,
+    "RWD Long Range": 446,
+    "AWD Performance": 446
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     285.8,
+     298.4
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "350",
+      "center": 339.6,
+      "cell_span": [
+       26.4,
+       431.7
+      ],
+      "cell_center": 229.0,
+      "off_center": 110.5,
+      "x0": 331.0,
+      "x1": 348.2
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "446",
+      "center": 523.1,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": 0.0,
+      "x0": 515.0,
+      "x1": 531.2
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "446",
+      "center": 714.5,
+      "cell_span": [
+       614.5,
+       814.5
+      ],
+      "cell_center": 714.5,
+      "off_center": 0.0,
+      "x0": 706.4,
+      "x1": 722.6
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "DC-Ladezeit 20-80% (h)",
+   "page": 3,
+   "binding": "middle_cell_row_wide",
+   "curated": {
+    "value": "10 Min."
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     298.4,
+     310.9
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5,
+     431.7,
+     614.5
+    ],
+    "values_raw": [
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "10 Min.",
+      "center": 521.4,
+      "cell_span": [
+       431.7,
+       614.5
+      ],
+      "cell_center": 523.1,
+      "off_center": -1.7,
+      "x0": 508.7,
+      "x1": 537.5
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "V2L (Vehicle to Load)",
+   "page": 3,
+   "binding": "row_wide",
+   "curated": {
+    "value": "3,3 kW, 230V AC Steckdose; Adapter im Zubehör erhältlich"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     310.9,
+     323.4
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "3,3 kW, 230V AC Steckdose; Adapter im Zubehör erhältlich",
+      "center": 513.3,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 92.8,
+      "x0": 411.5,
+      "x1": 650.5
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Federung",
+   "page": 3,
+   "binding": "row_wide",
+   "curated": {
+    "value": "Vorne Doppelquerlenker-Einzelradaufhängung / Hinten Mehrlenker-Einzelradaufhängung"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     323.4,
+     336.0
+    ],
+    "internal_vertical_boundaries_pt": [],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "Vorne Doppelquerlenker-Einzelradaufhängung / Hinten Mehrlenker-Einzelradaufhängung",
+      "center": 513.7,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 93.2,
+      "x0": 349.8,
+      "x1": 712.2
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Bremssystem",
+   "page": 3,
+   "binding": "row_wide",
+   "curated": {
+    "value": "Belüftete Bremsscheiben vorne und hinten"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     403.8,
+     416.3
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "Belüftete Bremsscheiben vorne und hinten",
+      "center": 545.0,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 124.6,
+      "x0": 444.2,
+      "x1": 617.8
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Luftwiderstandskoeffizient",
+   "page": 3,
+   "binding": "row_wide",
+   "curated": {
+    "value": "0,211"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     416.3,
+     428.8
+    ],
+    "internal_vertical_boundaries_pt": [
+     247.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "0,211",
+      "center": 531.0,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 110.5,
+      "x0": 521.2,
+      "x1": 540.8
+     }
+    ]
+   }
+  },
+  {
+   "label_verbatim": "Adaptives Fahrwerk (DCC)",
+   "page": 3,
+   "binding": "per_variant_bullets",
+   "curated": {
+    "RWD Standard Range": "•",
+    "RWD Long Range": "•",
+    "AWD Performance": "•"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     336.0,
+     352.9
+    ],
+    "bullet_words": [],
+    "note": "bullet glyphs bound to the three variant column centers"
+   }
+  },
+  {
+   "label_verbatim": "Notbremsassistent (EBA)",
+   "page": 3,
+   "binding": "per_variant_bullets",
+   "curated": {
+    "RWD Standard Range": "•",
+    "RWD Long Range": "•",
+    "AWD Performance": "•"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     352.9,
+     369.9
+    ],
+    "bullet_words": [],
+    "note": "bullet glyphs bound to the three variant column centers"
+   }
+  },
+  {
+   "label_verbatim": "Elektronische Stabilitätskontrolle (ESC)",
+   "page": 3,
+   "binding": "per_variant_bullets",
+   "curated": {
+    "RWD Standard Range": "•",
+    "RWD Long Range": "•",
+    "AWD Performance": "•"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     369.9,
+     386.8
+    ],
+    "bullet_words": [],
+    "note": "bullet glyphs bound to the three variant column centers"
+   }
+  },
+  {
+   "label_verbatim": "Mehrfachkollisionsbremsung (MCB)",
+   "page": 3,
+   "binding": "per_variant_bullets",
+   "curated": {
+    "RWD Standard Range": "•",
+    "RWD Long Range": "•",
+    "AWD Performance": "•"
+   },
+   "evidence": {
+    "page": 3,
+    "row_band_pt": [
+     386.8,
+     403.8
+    ],
+    "bullet_words": [],
+    "note": "bullet glyphs bound to the three variant column centers"
+   }
+  }
+ ]
+}

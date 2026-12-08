@@ -1,0 +1,163 @@
+{
+ "schema_version": "dragon-xpeng-b004a-keyword-scan-1",
+ "packet": "DRAGON-XPENG-EUROPE-B004-A",
+ "scope": "P7+ model family (5 editions)",
+ "keywords": [
+  "garantie",
+  "garanti",
+  "gewähr",
+  "gewaehr",
+  "warranty",
+  "wartung",
+  "service",
+  "inspektion",
+  "reifen",
+  "bereifung",
+  "felge",
+  "radgr",
+  "tyre",
+  "tire",
+  "mobilität",
+  "mobilitaet",
+  "assistance",
+  "verschleiß",
+  "verschleiss",
+  "onderhoud",
+  "garantievoorwaarden",
+  "banden"
+ ],
+ "documents": [
+  {
+   "id": "p7plus-de-2026-02",
+   "hits": [
+    {
+     "page": 4,
+     "line": 2,
+     "keyword": "assistance",
+     "line_text": "XPILOT ASSIST (Advanced Driver Assistance System)"
+    },
+    {
+     "page": 7,
+     "line": 22,
+     "keyword": "radgr",
+     "line_text": "Radgröße 19” 20” 20”"
+    },
+    {
+     "page": 10,
+     "line": 19,
+     "keyword": "reifen",
+     "line_text": "Reifendruck-Kontrollsystem (TPMS)"
+    },
+    {
+     "page": 12,
+     "line": 10,
+     "keyword": "reifen",
+     "line_text": "nicht einhält, muss der Fahrer aktiv eingreifen. Bitte lesen Sie alle Informationen zu XPILOT in der Bedienungsanleitung, um die Einschränkungen dieses Systems besser zu verstehen."
+    }
+   ],
+   "hit_count": 4
+  },
+  {
+   "id": "p7plus-de-2026-11",
+   "hits": [
+    {
+     "page": 4,
+     "line": 2,
+     "keyword": "assistance",
+     "line_text": "XPILOT ASSIST (Advanced Driver Assistance System)"
+    },
+    {
+     "page": 7,
+     "line": 22,
+     "keyword": "radgr",
+     "line_text": "Radgröße 19\" 20\""
+    },
+    {
+     "page": 10,
+     "line": 19,
+     "keyword": "reifen",
+     "line_text": "Reifendruck-Kontrollsystem (TPMS)"
+    },
+    {
+     "page": 12,
+     "line": 6,
+     "keyword": "reifen",
+     "line_text": "muss der Fahrer aktiv eingreifen. Bitte lesen Sie alle Informationen zu XPILOT in der Bedienungsanleitung, um die Einschränkungen dieses Systems besser zu verstehen. Der Fahrer sollte sich"
+    }
+   ],
+   "hit_count": 4
+  },
+  {
+   "id": "p7plus-at-2026-07",
+   "hits": [
+    {
+     "page": 4,
+     "line": 2,
+     "keyword": "assistance",
+     "line_text": "XPILOT ASSIST (Advanced Driver Assistance System)"
+    },
+    {
+     "page": 7,
+     "line": 22,
+     "keyword": "radgr",
+     "line_text": "Radgröße 19” 20” 20”"
+    },
+    {
+     "page": 10,
+     "line": 19,
+     "keyword": "reifen",
+     "line_text": "Reifendruck-Kontrollsystem (TPMS)"
+    },
+    {
+     "page": 12,
+     "line": 10,
+     "keyword": "reifen",
+     "line_text": "nicht einhält, muss der Fahrer aktiv eingreifen. Bitte lesen Sie alle Informationen zu XPILOT in der Bedienungsanleitung, um die Einschränkungen dieses Systems besser zu verstehen."
+    }
+   ],
+   "hit_count": 4
+  },
+  {
+   "id": "p7plus-at-2026-11",
+   "hits": [
+    {
+     "page": 4,
+     "line": 2,
+     "keyword": "assistance",
+     "line_text": "XPILOT ASSIST (Advanced Driver Assistance System)"
+    },
+    {
+     "page": 7,
+     "line": 22,
+     "keyword": "radgr",
+     "line_text": "Radgröße 19\" 20\""
+    },
+    {
+     "page": 10,
+     "line": 19,
+     "keyword": "reifen",
+     "line_text": "Reifendruck-Kontrollsystem (TPMS)"
+    },
+    {
+     "page": 12,
+     "line": 6,
+     "keyword": "reifen",
+     "line_text": "muss der Fahrer aktiv eingreifen. Bitte lesen Sie alle Informationen zu XPILOT in der Bedienungsanleitung, um die Einschränkungen dieses Systems besser zu verstehen. Der Fahrer sollte sich"
+    }
+   ],
+   "hit_count": 4
+  },
+  {
+   "id": "p7plus-nl-2026-02",
+   "hits": [
+    {
+     "page": 10,
+     "line": 25,
+     "keyword": "banden",
+     "line_text": "Bandenspanningscontrole (TPMS) ● ●"
+    }
+   ],
+   "hit_count": 1
+  }
+ ]
+}
