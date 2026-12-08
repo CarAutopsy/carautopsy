@@ -722,13 +722,14 @@ if (isMain) {
     }
     if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405, { Allow: "GET, HEAD" }); res.end(); return; }
     if (url.pathname === "/favicon.ico") { res.writeHead(204); res.end(); return; }
-    if (url.pathname === "/tco-compare.mjs" || url.pathname === "/financial-workspace.mjs" || url.pathname === "/vehicle-selector.mjs" || url.pathname === "/i18n.mjs" || url.pathname === "/themes.mjs") {
+    if (url.pathname === "/tco-compare.mjs" || url.pathname === "/financial-workspace.mjs" || url.pathname === "/vehicle-selector.mjs" || url.pathname === "/i18n.mjs" || url.pathname === "/themes.mjs" || url.pathname === "/app-shell.mjs") {
       const fileMap = {
         "/tco-compare.mjs": "./tco-compare.mjs",
         "/financial-workspace.mjs": "./financial-workspace.mjs",
         "/vehicle-selector.mjs": "./vehicle-selector.mjs",
         "/i18n.mjs": "./i18n.mjs",
         "/themes.mjs": "./themes.mjs",
+        "/app-shell.mjs": "./app-shell.mjs",
       };
       res.setHeader("Content-Type", "text/javascript; charset=utf-8");
       res.writeHead(200);
