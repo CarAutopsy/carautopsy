@@ -257,6 +257,8 @@ export function consolidatedRow(cfg) {
     tcoScenarios,
     tcoNearReady,
     completeness: cfg.completeness_score ?? 0,
+    price: firstPrice ? positive(firstPrice.price_value) : null,
+    power: pwrVal ?? null,
     status: [summaryBits.join(" · "), segment !== "European commercial" ? segment : null].filter(Boolean).join(" · "),
     identifierCodes,
     fields: details(
@@ -304,6 +306,8 @@ function gapRow(gap) {
     tcoScenarios: [],
     tcoNearReady: null,
     completeness: 0,
+    price: null,
+    power: null,
     status: `${rankLabel} · No concrete configuration yet`,
     identifierCodes: [],
     fields: details(
@@ -397,6 +401,26 @@ export async function loadInventory(root = ROOT) {
 
 const IDENTIFIER_FIELD_SET = new Set(["AT Natcode", "DE HSN/TSN", "DE KBA Commercial Model (TSN only)", "CH Typengenehmigung", "EU Type Approval"]);
 const IDENTIFIER_CODE_TOKEN_RE = /^(?:\d{5,6}|\d{1,4}\/[a-z0-9]{1,4}|[1-9][a-z]{2}[a-z0-9]{3}|[a-z]{3}\d{3}|e\d+\*[^\s]+)$/i;
+
+export const CATALOGUE_SORT_KEYS = Object.freeze(["default", "price_asc", "power_desc", "completeness_desc"]);
+
+// Stable sort with missing values always last: a null price/power/completeness
+// is never coerced to 0, so unpriced records cannot masquerade as the cheapest.
+export function sortRows(rows, sortKey = "default") {
+  const list = Array.isArray(rows) ? [...rows] : [];
+  const key = CATALOGUE_SORT_KEYS.includes(sortKey) ? sortKey : "default";
+  if (key === "default") return list;
+  const value = row => {
+    const raw = key === "price_asc" ? row?.price : key === "power_desc" ? row?.power : row?.completeness;
+    return typeof raw === "number" && Number.isFinite(raw) ? raw : null;
+  };
+  const dir = key === "price_asc" ? 1 : -1;
+  return list.sort((a, b) => {
+    const av = value(a), bv = value(b);
+    if (av === null || bv === null) return av === bv ? 0 : av === null ? 1 : -1;
+    return (av - bv) * dir;
+  });
+}
 
 export function filterRows(rows, query = "", make = "", category = "", segment = "", tcoFilter = "", powertrain = "") {
   const tokens = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
