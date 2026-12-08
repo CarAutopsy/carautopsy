@@ -783,14 +783,14 @@ if (isMain) {
         if (!row) {res.writeHead(404);res.end(JSON.stringify({error:"Exact ledger configuration not found."}));return;}
         const fields=new Map(row.fields);
         const missing=[];
-        if (!fields.get("Continuous electric power (30 min)") && row.powertrain==="bev") missing.push("Certified continuous motor power");
+        if (!fields.get("Continuous electric power (30 min)") && String(row.powertrain).toLowerCase()==="bev") missing.push("Certified continuous motor power");
         if (market==="AT" && !fields.get("AT own weight (Eigengewicht)")) missing.push("Austrian statutory own weight");
         if (market==="DE" && !fields.get("Maximum permissible mass")) missing.push("Maximum permissible mass");
         if (!fields.get("Price ("+market+")")) missing.push("Market-specific acquisition offer");
         missing.push("Accepted exact engine configuration");
         const inputs=row.estimateInputs;
         let estimate=null;
-        if(inputs?.powertrain==="bev") {
+        if(String(inputs?.powertrain).toLowerCase()==="bev") {
           const prices=inputs.prices.filter(p=>p.market===market && p.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
           const ref=market==="AT" && row.make==="Tesla" && row.model==="Model 3" && row.generation==="Highland" ? {
             "Standard Range RWD":{power:88,mass:1847,cons:12.2},
@@ -806,7 +806,7 @@ if (isMain) {
             note:"Editable scenario assumptions, not verified registration values. Where used, Tesla reference motor powers are summed and MRO less 75 kg is a weight proxy; verify against the registration certificate. Recorded offer and consumption may refer to a different edition. German destination fees may be additional.",
             reference:ref?"https://www.tesla.com/de_AT/support/maximum-30-minute-power-values":null};
         }
-        res.end(JSON.stringify({id:row.id,make:row.make,model:row.model,version:row.variant,market,missing,estimate,powertrain:row.powertrain}));
+        res.end(JSON.stringify({id:row.id,make:row.make,model:row.model,version:row.variant,market,missing,estimate,powertrain:String(row.powertrain).toLowerCase()}));
       } catch(error) {res.writeHead(503);res.end(JSON.stringify({error:"Vehicle ledger unavailable."}));}
       return;
     }
