@@ -466,6 +466,7 @@ const priceText = (item, market) => {
 const renderResults = () => {
   const market = el("fw-market").value;
   const list = el("fw-results");
+  if (!list) return;
   const items = [...cache.values()];
   if (!items.length) { list.innerHTML = "<li class=\\"muted\\">No vehicles loaded yet.</li>"; return; }
   list.innerHTML = items.map(item => {
@@ -483,14 +484,15 @@ const renderResults = () => {
 };
 const renderChips = () => {
   const wrap = el("fw-selection");
+  if (!wrap) return;
   wrap.innerHTML = selected.map(key => {
     const parsed = parseFwKey(key);
     const item = cache.get(parsed.variantId);
     const label = item ? (item.make || "") + " " + (item.model || "") + " " + (item.variant_name || "") : parsed.variantId;
     return "<span class=\\"fw-chip\\">" + escapeHtml(label.trim()) + " (" + escapeHtml(parsed.market) + ")<button type=\\"button\\" data-remove=\\"" + escapeHtml(key) + "\\" aria-label=\\"Remove " + escapeHtml(label) + "\\">&#215;</button></span>";
   }).join("");
-  el("fw-clear").disabled = selected.length === 0;
-  el("fw-count").textContent = selected.length + " / " + FW_MAX_COMPARE + " selected";
+  const clearEl = el("fw-clear"); if (clearEl) clearEl.disabled = selected.length === 0;
+  const countEl = el("fw-count"); if (countEl) countEl.textContent = selected.length + " / " + FW_MAX_COMPARE + " selected";
 };
 const renderOutput = () => {
   const state = readState();
