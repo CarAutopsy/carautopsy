@@ -3,6 +3,65 @@ import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { loadInventory, filterRows, sortRows, CATALOGUE_SORT_KEYS, lookupExactNationalCode, ROOT } from "./ledger-data.mjs";
 import { COST_SCOPE_NOTE, buildTcoComparison, renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, scenarioKey } from "./tco-compare.mjs";
+import { renderWorkspacePage } from "./financial-workspace.mjs";
+
+// Same-origin bridge to the authoritative Python engine. The workspace never
+// calculates statutory/financial figures itself; it forwards to this service.
+export const ENGINE_BASE = process.env.CARAUTOPSY_ENGINE_URL || "http://127.0.0.1:8000";
+
+export function proxyEngine(req, res, url, engineBase = ENGINE_BASE) {
+  let target;
+  try {
+    target = new URL(engineBase);
+  } catch {
+    res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ error: "CARAUTOPSY_ENGINE_URL is not a valid URL" }));
+    return;
+  }
+  const path = url.pathname.slice("/engine".length) + url.search;
+  // The stdlib engine reads Content-Length only, so the body is buffered and
+  // forwarded with an explicit length instead of chunked transfer-encoding.
+  const chunks = [];
+  let size = 0;
+  let overflow = false;
+  req.on("data", chunk => {
+    size += chunk.length;
+    if (size > 1_000_000) overflow = true;
+    else chunks.push(chunk);
+  });
+  req.on("error", () => {
+    if (!res.headersSent) res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ error: "request body could not be read" }));
+  });
+  req.on("end", () => {
+    if (overflow) {
+      res.writeHead(413, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ error: "request body too large" }));
+      return;
+    }
+    const body = Buffer.concat(chunks);
+    const headers = { Accept: "application/json" };
+    if (req.method === "POST") {
+      headers["Content-Type"] = "application/json";
+      headers["Content-Length"] = String(body.length);
+    }
+    const upstream = http.request({
+      hostname: target.hostname,
+      port: target.port || 80,
+      path,
+      method: req.method,
+      headers,
+    }, up => {
+      res.writeHead(up.statusCode ?? 502, { "Content-Type": up.headers["content-type"] ?? "application/json; charset=utf-8" });
+      up.pipe(res);
+    });
+    upstream.on("error", () => {
+      if (!res.headersSent) res.writeHead(502, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ error: "engine unreachable: start the authoritative engine with python apps/api/engine_service.py (or set CARAUTOPSY_ENGINE_URL)" }));
+    });
+    upstream.end(req.method === "POST" ? body : undefined);
+  });
+}
 const escape = input => String(input ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const option = (value, selected, label = value) => `<option value="${escape(value)}"${value === selected ? " selected" : ""}>${escape(label)}</option>`;
 const css = `*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#172623;font:15px/1.5 system-ui,sans-serif}header{background:#142323;color:#fff;padding:18px max(20px,calc((100vw - 1220px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:20px;font-weight:700}.tagline{font-size:13px;color:#b8d4cc}main{max-width:1220px;margin:auto;padding:24px 20px 60px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}p{margin:0 0 12px}.muted{color:#536762}.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #b6cac3;text-decoration:none;font-size:13px;font-weight:600;color:#172623}.pill.active{background:#142323;border-color:#142323;color:#fff}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 1fr auto;gap:10px;padding:16px;background:white;border:1px solid #d5e0dc;border-radius:12px;margin:16px 0}label{display:grid;gap:5px;font-weight:600;font-size:13px;min-width:0}input,select,button{font:inherit;border:1px solid #b6cac3;border-radius:6px;padding:9px;min-width:0;width:100%;background:#fff;color:#172623}button{background:#48b395;cursor:pointer;font-weight:700;align-self:end}a{color:#1b6a58}.tco-panel{background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:16px;margin:18px 0}.tco-panel summary{cursor:pointer;font-weight:700;font-size:16px}.tco-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.tco-table th,.tco-table td{padding:8px 10px;border-bottom:1px solid #e6eeec;text-align:left}.tco-table th.num,.tco-table td.num{text-align:right}.make{margin:28px 0 8px;font-size:23px;border-bottom:2px solid #d5e0dc;padding-bottom:4px}.model-head{margin:16px 0 6px;font-size:16px;color:#245247}details.card{background:#fff;border:1px solid #d5e0dc;border-radius:8px;margin:7px 0;overflow:hidden}details.card>summary{cursor:pointer;padding:12px 15px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}summary::-webkit-details-marker{display:none}details.card>summary strong::before{content:"+ ";color:#287961}details.card[open]>summary strong::before{content:"− "}summary span{font-size:13px;color:#536762}.details{border-top:1px solid #e0e9e5;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}dt{font-size:12px;color:#536762}dd{margin:0;font-weight:600;overflow-wrap:anywhere}.audit{border-top:1px dashed #d5e0dc;background:#f8fbfa;padding:8px 16px;font-size:12px;color:#536762}.audit summary{cursor:pointer;font-weight:600}.audit dl{margin:8px 0 0;display:grid;gap:6px}.audit dt{font-size:11px;color:#536762}.audit dd{font-weight:500}.note{padding:10px 12px;border-left:3px solid #48b395;background:#e8f4ef}.result{margin:16px 0;font-weight:650}.comparator h2{margin:0 0 6px;font-size:18px}.km-buttons{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.km-btn,.mkt-btn{width:auto;padding:7px 14px;border-radius:999px;background:#fff;font-weight:600;font-size:13px}.km-btn.active,.mkt-btn.active{background:#142323;color:#fff;border-color:#142323}.is-hidden-market{display:none}.cmp-mkt{display:inline-flex;align-items:center;gap:2px;margin-right:6px;font-size:12px;font-weight:600;color:#245247}.badge-assumption{display:inline-block;background:#8a4b00;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700}.badge-baseline{display:inline-block;background:#e8f4ef;color:#245247;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:600}.cmp-toggle{width:auto;margin-right:6px}.best{color:#1b6a58;font-weight:700}.table-scroll{overflow-x:auto;max-width:100%}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1b6a58;outline-offset:2px}.empty-state{background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:20px;margin:16px 0}.empty-state h2{margin:0 0 8px;font-size:20px}.empty-state ul{margin:0 0 14px;padding-left:20px}.reset-filters{display:inline-block;font-weight:700;padding:8px 14px;border:1px solid #1b6a58;border-radius:6px;text-decoration:none}.cost-bar{display:flex;width:100%;max-width:260px;height:12px;border:1px solid #172623;border-radius:3px;overflow:hidden;margin-top:6px;background:#fff}.cb-seg{display:block;height:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cb-tax{background:#8a4b00}.cb-energy{background:#1b6a58}.cb-tyres{background:#34558b}.cb-other{background:#7d938c}.cb-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:8px 0 0}.cb-key{display:inline-block;width:10px;height:10px;border:1px solid #172623;margin-right:4px;vertical-align:-1px}.tariff-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:10px 0}.tariff-btn{width:auto;padding:7px 14px;border-radius:999px;background:#fff;font-weight:600;font-size:13px}.tariff-btn.active{background:#142323;color:#fff;border-color:#142323}.tariff-custom{max-width:170px}.clear-selection{width:auto;background:#fff;border:1px solid #1b6a58;color:#1b6a58;padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px}.clear-selection:disabled{opacity:.5;cursor:default}.pagination{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0;font-weight:600}.pagination a{padding:6px 12px;border:1px solid #1b6a58;border-radius:6px;text-decoration:none}.pagination .disabled{padding:6px 12px;border:1px solid #d5e0dc;border-radius:6px;color:#7d938c}.pagination .current{padding:6px 0}@media(max-width:980px){.filters{grid-template-columns:1fr 1fr}}@media(max-width:768px){.filters{grid-template-columns:1fr}.km-buttons{flex-direction:column;align-items:stretch}.km-btn{width:100%}.mkt-btn{width:100%}main{padding:16px 12px 48px}.pills{gap:6px}.pill{font-size:12px;padding:5px 10px}}@media(max-width:700px){.filters{grid-template-columns:1fr}details.card>summary{grid-template-columns:1fr;gap:3px}.details{grid-template-columns:1fr 1fr}}@media print{.no-print,.cmp-toggle{display:none!important}body{background:#fff;color:#000}header{background:#fff;color:#000;padding:10px 0}.tagline{color:#333}main{max-width:none;padding:0}a{color:#000;text-decoration:none}.tco-panel,details.card{border:1px solid #999;break-inside:avoid}.table-scroll{overflow:visible}.tco-table{font-size:11px}.note{border-left:3px solid #000;background:#fff}.badge-assumption{background:#fff;color:#000;border:1px solid #000}.badge-baseline{background:#fff;color:#000;border:1px solid #666}.cost-bar{border:1px solid #000;background:#fff}.cb-seg{border:1px solid #000}.cb-key{border:1px solid #000}.cb-legend{color:#000}}`;
@@ -283,7 +342,7 @@ export function page(data, url) {
   ].filter(([, value]) => value);
   const emptyState = `<div class="empty-state" role="status"><h2>No matching vehicles</h2><p>${activeFilters.length ? "No records match the active filters:" : "No records are available in this view."}</p>${activeFilters.length ? `<ul>${activeFilters.map(([name, value]) => `<li><strong>${escape(name)}:</strong> ${escape(value)}</li>`).join("")}</ul>` : ""}<a href="/" id="reset-filters" class="reset-filters">Reset all filters</a></div>`;
 
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — Consolidated vehicle database</title><style>${css}</style></head><body><header><span class="brand">CarAutopsy</span><span class="tagline">Evidence-Backed European Vehicle Inventory &amp; TCO Readiness</span></header><main><h1>Consolidated vehicle database</h1><p class="muted">Backed by consolidated inventory across MOTOR ATLAS, canonical catalogue, approximate candidates, ${c.nexus_eligible_issues} eligible NEXUS issues, and ${(c.sqlite_table_counts?.identifier_observations ?? 0).toLocaleString("en-US")} staged national/EU identifier observations.</p><p class="note">Missing fields are never invented or coerced to zero. European commercial stock is separated from Historical and Non-European research records. ${scopeNote}</p><nav class="pills no-print" aria-label="Quick filters">${quickPills}</nav><form class="filters no-print" action="/" method="get" aria-label="Inventory filters"><label>Search / Code<input name="q" value="${escape(q)}" placeholder="Tesla, XPeng, AXK103, 1CO101, TSN:ABK…"></label><label>Segment<select name="segment"><option value="">All segments</option>${segments.map(x => option(x, segment)).join("")}</select></label><label>Manufacturer<select name="make"><option value="">All manufacturers</option>${makes.map(x => option(x, make)).join("")}</select></label><label>Powertrain<select name="powertrain"><option value="">All powertrains</option>${powertrains.map(x => option(x, powertrain)).join("")}</select></label><label>TCO Readiness<select name="tco"><option value="">All readiness</option>${option("scenario", tcoFilter, `${c.tco_scenario_count ?? "UNKNOWN"} EV Operating & Tax Scenarios`)}${option("ready", tcoFilter, "TCO Ready (AT / DE)")}${option("near-ready", tcoFilter, `Near TCO-Ready (${c.tco_near_ready_count ?? 0})`)}${option("missing", tcoFilter, "EU Missing Statutory Fields")}${option("research", tcoFilter, "Research Only (not TCO-ready)")}</select></label><label>Record type<select name="category"><option value="">All record types</option>${categories.map(x => option(x, category)).join("")}</select></label><label>Sort<select name="sort">${option("default", sort, "Default (make & model)")}${option("price_asc", sort, "Price (low to high)")}${option("power_desc", sort, "Power (high to low)")}${option("completeness_desc", sort, "Field coverage (high to low)")}</select></label><button type="submit">Apply</button></form><p class="muted">${c.distinct_manufacturers} manufacturers · ${c.unique_configurations} configurations (avg field coverage ${c.average_completeness_score}%) · ${c.configs_with_price} with price · ${c.configs_with_power} with power · ${c.configs_with_battery} with battery · ${c.tco_ready_count ?? 0} statutory TCO-ready (${c.tco_near_ready_count ?? 0} near-ready) · FIRST100 families: ${c.first100_families_with_configs ?? "UNKNOWN"} of ${c.first100_families_total ?? "UNKNOWN"} populated, ${c.family_gaps ?? "UNKNOWN"} unpopulated gaps</p>${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario")}${renderComparatorSection(data.tcoScenarios)}<p class="result">${rows.length} matching records${showing}${resetLink}</p><section id="catalogue" role="region" aria-label="Vehicle catalogue">${sections || emptyState}</section>${pagination}</main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — Consolidated vehicle database</title><style>${css}</style></head><body><header><span class="brand">CarAutopsy</span><span class="tagline">Evidence-Backed European Vehicle Inventory &amp; TCO Readiness</span><a href="/workspace" style="color:#b8d4cc">Financial Workspace →</a></header><main><h1>Consolidated vehicle database</h1><p class="muted">Backed by consolidated inventory across MOTOR ATLAS, canonical catalogue, approximate candidates, ${c.nexus_eligible_issues} eligible NEXUS issues, and ${(c.sqlite_table_counts?.identifier_observations ?? 0).toLocaleString("en-US")} staged national/EU identifier observations.</p><p class="note">Missing fields are never invented or coerced to zero. European commercial stock is separated from Historical and Non-European research records. ${scopeNote}</p><nav class="pills no-print" aria-label="Quick filters">${quickPills}</nav><form class="filters no-print" action="/" method="get" aria-label="Inventory filters"><label>Search / Code<input name="q" value="${escape(q)}" placeholder="Tesla, XPeng, AXK103, 1CO101, TSN:ABK…"></label><label>Segment<select name="segment"><option value="">All segments</option>${segments.map(x => option(x, segment)).join("")}</select></label><label>Manufacturer<select name="make"><option value="">All manufacturers</option>${makes.map(x => option(x, make)).join("")}</select></label><label>Powertrain<select name="powertrain"><option value="">All powertrains</option>${powertrains.map(x => option(x, powertrain)).join("")}</select></label><label>TCO Readiness<select name="tco"><option value="">All readiness</option>${option("scenario", tcoFilter, `${c.tco_scenario_count ?? "UNKNOWN"} EV Operating & Tax Scenarios`)}${option("ready", tcoFilter, "TCO Ready (AT / DE)")}${option("near-ready", tcoFilter, `Near TCO-Ready (${c.tco_near_ready_count ?? 0})`)}${option("missing", tcoFilter, "EU Missing Statutory Fields")}${option("research", tcoFilter, "Research Only (not TCO-ready)")}</select></label><label>Record type<select name="category"><option value="">All record types</option>${categories.map(x => option(x, category)).join("")}</select></label><label>Sort<select name="sort">${option("default", sort, "Default (make & model)")}${option("price_asc", sort, "Price (low to high)")}${option("power_desc", sort, "Power (high to low)")}${option("completeness_desc", sort, "Field coverage (high to low)")}</select></label><button type="submit">Apply</button></form><p class="muted">${c.distinct_manufacturers} manufacturers · ${c.unique_configurations} configurations (avg field coverage ${c.average_completeness_score}%) · ${c.configs_with_price} with price · ${c.configs_with_power} with power · ${c.configs_with_battery} with battery · ${c.tco_ready_count ?? 0} statutory TCO-ready (${c.tco_near_ready_count ?? 0} near-ready) · FIRST100 families: ${c.first100_families_with_configs ?? "UNKNOWN"} of ${c.first100_families_total ?? "UNKNOWN"} populated, ${c.family_gaps ?? "UNKNOWN"} unpopulated gaps</p>${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario")}${renderComparatorSection(data.tcoScenarios)}<p class="result">${rows.length} matching records${showing}${resetLink}</p><section id="catalogue" role="region" aria-label="Vehicle catalogue">${sections || emptyState}</section>${pagination}</main></body></html>`;
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
@@ -295,14 +354,25 @@ if (isMain) {
   const server = http.createServer(async (req, res) => {
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
-    if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405, { Allow: "GET, HEAD" }); res.end(); return; }
+    res.setHeader("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
+    if (url.pathname.startsWith("/engine/")) {
+      if (!["GET", "HEAD", "POST"].includes(req.method)) { res.writeHead(405, { Allow: "GET, HEAD, POST" }); res.end(); return; }
+      proxyEngine(req, res, url);
+      return;
+    }
+    if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405, { Allow: "GET, HEAD" }); res.end(); return; }
     if (url.pathname === "/favicon.ico") { res.writeHead(204); res.end(); return; }
-    if (url.pathname === "/tco-compare.mjs") {
+    if (url.pathname === "/tco-compare.mjs" || url.pathname === "/financial-workspace.mjs") {
       res.setHeader("Content-Type", "text/javascript; charset=utf-8");
       res.writeHead(200);
-      res.end(req.method === "HEAD" ? "" : await readFile(new URL("./tco-compare.mjs", import.meta.url), "utf8"));
+      res.end(req.method === "HEAD" ? "" : await readFile(new URL(url.pathname === "/tco-compare.mjs" ? "./tco-compare.mjs" : "./financial-workspace.mjs", import.meta.url), "utf8"));
+      return;
+    }
+    if (url.pathname === "/workspace") {
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.writeHead(200);
+      res.end(req.method === "HEAD" ? "" : renderWorkspacePage());
       return;
     }
     if (url.pathname !== "/") { res.writeHead(302, { Location: "/" }); res.end(); return; }

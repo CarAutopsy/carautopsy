@@ -29,6 +29,7 @@ if str(ROOT) not in sys.path:
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
+from engine import provenance as prov  # noqa: E402
 from tco_adapter import adapt_record  # noqa: E402
 from tco_engine import calculate_tco, load_country_config, publication_metadata  # noqa: E402
 from engine.report import modes as report_modes  # noqa: E402
@@ -274,6 +275,32 @@ def _coverage() -> dict[str, Any]:
             "roster_size": RESEARCH_COVERAGE.get("roster_size"),
             "note": "FIRST100 ledger; no family is verified or TCO-ready until mandatory fields are accepted.",
         },
+    }
+
+
+def _defaults(country: str | None) -> dict[str, Any]:
+    """Statutory/pack defaults the financial workspace needs to label overrides.
+
+    Read-only projection of the country pack: every value keeps its pack
+    provenance class so a user override can be flagged USER_ASSUMPTION against
+    the exact baseline the engine would otherwise use.
+    """
+    code = (country or COUNTRY_DEFAULT).upper()
+    taxes, defaults, _ = country_config(code)
+    return {
+        "country": code,
+        "annual_km_default": defaults["annual_km_default"],
+        "horizon_years_default": defaults["horizon_years_default"],
+        "electricity_tariff_eur_kwh": defaults["electricity"]["default_tariff_eur_kwh"],
+        "electricity_tariff_provenance": prov.class_of(defaults, "electricity.default_tariff_eur_kwh"),
+        "fuel_petrol_eur_l": defaults["fuel"]["petrol_eur_l"],
+        "fuel_petrol_provenance": prov.class_of(defaults, "fuel.petrol_eur_l"),
+        "fuel_diesel_eur_l": defaults["fuel"]["diesel_eur_l"],
+        "fuel_diesel_provenance": prov.class_of(defaults, "fuel.diesel_eur_l"),
+        "country_pack": publication_metadata(taxes, code)["country_pack"],
+        "country_pack_status": taxes.get("status"),
+        "engine_version": ENGINE_VERSION,
+        "engine_commit": ENGINE_COMMIT,
     }
 
 
@@ -740,6 +767,12 @@ class Handler(BaseHTTPRequestHandler):
                 _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "engine_commit": ENGINE_COMMIT, "catalog_revision": CATALOG_REVISION, "country_pack_status": taxes.get("status")})
             elif parsed.path == "/coverage":
                 _json(self, 200, _coverage())
+            elif parsed.path == "/defaults":
+                qs = parse_qs(parsed.query)
+                try:
+                    _json(self, 200, _defaults(qs.get("country", [None])[0]))
+                except ValueError as exc:
+                    _json(self, 422, {"error": str(exc)})
             elif parsed.path == "/facets":
                 qs = parse_qs(parsed.query)
                 make_filter = qs.get("make", [""])[0].strip().lower()
