@@ -1,0 +1,128 @@
+{
+  "schema_version": "carautopsy.r_int_017_staged_observations.v1",
+  "work_order": "R-INT-017",
+  "market_status_exceptions": [],
+  "staged_items": [
+    {
+      "id": "R17-FIAT-AT-GVW",
+      "type": "FIELD_HELD_NULL",
+      "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+      "missing_reason": "official_preisliste_omits_gvw",
+      "affected_config_ids": [
+        "fiat.600e.600-elektro-icon.bev",
+        "fiat.600e.600-elektro-pop.bev"
+      ],
+      "field": "gross_vehicle_weight_kg",
+      "detail": "Fiat AT Preisliste 2026-12-01 (fetched cleanly) publishes only Masse des Fahrzeugs minimal 1,520 kg and battery 54/51 kWh; no zulaessiges Gesamtgewicht. AT GVW stays NULL; zero -75 kg subtraction; secondary KBA/CH rows excluded. Index page direct urllib/curl returned 403 (bot protection); fetched via web_fetch."
+    },
+    {
+      "id": "R17-FORD-DE-GVW-WLTP",
+      "type": "FIELD_HELD_NULL",
+      "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+      "missing_reason": "de_preisliste_omits_gvw_and_single_wltp",
+      "affected_config_ids": [
+        "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+        "ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+        "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
+        "ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+        "ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+        "ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev"
+      ],
+      "field": "gross_vehicle_weight_kg / wltp_consumption_kwh_100km",
+      "detail": "DE20261120FordExplorer (MY2027.75) has no weight table; WLTP only as ranges (e.g. 16.4-15.5). Canonical GVW/consumption stay NULL (zero averaging). C8: AT20250901 52/77/79 kWh and MY27.25 configs NOT cross-bound to the DE MY2027.75 58/79/77 kWh ladder. Direct curl timed out; fetched via web_fetch."
+    },
+    {
+      "id": "R17-KIA-EV3-HTML-JS",
+      "type": "JS_GATED_FETCH",
+      "source_url": "https://www.kia.com/de/modelle/ev3/technische-daten/",
+      "missing_reason": "js_gated_tables",
+      "affected_config_ids": [],
+      "field": null,
+      "detail": "Kia EV3 DE technische-daten HTML tables (Abmessungen/Ausstattungslinien/Motordaten) are JS-gated; static HTML only shows Ab 36,190 EUR (Air) and EV3 GT Ab 53,990 EUR. Resolved via official Kia-Germany-EV3-Preisliste.pdf (Stand 01.10.2026). EV3 GT 215 kW AWD not in the EV3 Preisliste and has no PUBLIC_ONLY config -> staged only. Kia-Germany-EV3_Pricelist.pdf URL pattern returned 404."
+    },
+    {
+      "id": "R17-KIA-EV6-30MIN",
+      "type": "FIELD_HELD_NULL",
+      "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6_Pricelist.pdf",
+      "missing_reason": "official_preisliste_omits_dauerleistung",
+      "affected_config_ids": [
+        "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+        "kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+        "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+        "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+        "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+        "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+        "kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev"
+      ],
+      "field": "electric_continuous_power_kw",
+      "detail": "Kia EV6 (Stand 08.06.2026) and EV6 GT (Stand 08.06.2026) DE Preislisten publish only Leistung max (125/168/239/448 kW), no Dauerleistung/30-min value. electric_continuous_power_kw stays NULL; NEXUS-329 42 kW secondary candidate remains excluded. GVW table covers 63 RWD 2405 / 84 RWD 2495 / 84 AWD 2600 (corroborates R-INT-016); GT GVW 2660 from the separate GT PDF."
+    },
+    {
+      "id": "R17-SKODA-BATTERY-JS",
+      "type": "JS_GATED_FETCH",
+      "source_url": "https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details",
+      "missing_reason": "js_gated_technical_data",
+      "affected_config_ids": [
+        "skoda.enyaq.85-suv.bev",
+        "skoda.enyaq.85-selection-suv.bev",
+        "skoda.enyaq.85x-suv.bev",
+        "skoda.enyaq.85x-selection-suv.bev",
+        "skoda.enyaq.coup-85.bev",
+        "skoda.enyaq.85x-sportline.bev",
+        "skoda.elroq.85x.bev",
+        "skoda.elroq.rs.bev"
+      ],
+      "field": "battery_usable_kwh / electric_continuous_power_kw",
+      "detail": "Skoda DE Preislisten (Stand 15.10.2026) carry no battery netto/30-min/weight tables; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details, https://www.skoda-auto.de/modelle/elroq/elroq/elroq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated shells. battery_usable_kwh / electric_continuous_power_kw stay NULL for the listed configs (Elroq 85 already has 77 kWh usable from prior verified packets)."
+    },
+    {
+      "id": "R17-HYUNDAI-KONA-TRIM-MISMATCH",
+      "type": "TRIM_MISMATCH_HELD",
+      "source_url": "https://www.hyundai.com/de/de/preislisten/kona-elektro.html",
+      "missing_reason": "de_lineup_does_not_exact_match_at_trim_configs",
+      "affected_config_ids": [
+        "hyundai.kona.kona-ii-sx2-my26.elektro-go-64-8-kwh-150-kw-204-ps-k6eg2.unknown",
+        "hyundai.kona.kona-ii-sx2-my26.elektro-prestige-line-64-8-kwh-150-kw-204-ps-k6ep2.unknown",
+        "hyundai.kona.kona-ii-sx2-my26.elektro-smart-line-48-6-kwh-99-kw-135-ps-k6es1.unknown"
+      ],
+      "field": "de_eur_price",
+      "detail": "Hyundai KONA Elektro DE Preisliste fetched cleanly (hyundai.de TLS leaf-cert failure; hyundai.com serves the PDF): 49 kWh 99 kW Select 38,340 / Trend 40,840; 65 kWh 150 kW Select 41,340 / Trend 43,840 / N Line 45,340 / Prime 47,440 / N Line X 48,940. Existing PUBLIC_ONLY Kona configs are AT-lineup trims (48.6/64.8 kWh Smart Line/Go/Prestige Line) -> no exact-tier DE binding; ladder staged only."
+    },
+    {
+      "id": "R17-SKODA-EXTRA-TRIMS",
+      "type": "EXTRA_TRIMS_STAGED",
+      "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+      "missing_reason": "no_public_only_config_target",
+      "affected_config_ids": [],
+      "field": null,
+      "detail": "Skoda DE ladders staged beyond promoted targets: Enyaq 60 Essence 43,490 / Selection 46,290 / Sportline 49,770; Enyaq 85 Sportline 54,470; Enyaq RS 59,440; Coupe 60 Selection 48,990 / Sportline 52,470; Coupe 85 Sportline 57,170; Coupe 85x Selection 56,490 / Sportline 59,970; Coupe RS 62,140; Elroq 60 Essence 37,890 / Selection 42,390 / Sportline 45,940; Elroq 85 Sportline 50,440; Elroq 85x Sportline 52,740; Elroq RS 55,240 (all Stand 15.10.2026)."
+    },
+    {
+      "id": "R17-AT-BOUNDARY-CARRYFORWARD",
+      "type": "AT_EIGENGEWICHT_AND_GVW_HELD",
+      "source_url": null,
+      "missing_reason": "statutory_document_not_public",
+      "affected_config_ids": [
+        "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+        "tesla.model-3.highland.standard-rwd.my2023.bev",
+        "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+        "tesla.model-y.juniper.long-range-rwd.bev",
+        "tesla.model-y.juniper.standard-rwd.bev"
+      ],
+      "field": "at_own_weight_kg / gross_vehicle_weight_kg",
+      "detail": "R-INT-016 Priority 1 AT boundary unchanged: ID.3 Neo Trend / Model 3 Standard RWD / Enyaq 85 AT Eigengewicht and Model Y Juniper LR/Standard RWD AT GVW remain NULL pending CoC/Typenschein/ZB1. Zero -75 kg subtraction; zero secondary substitution."
+    },
+    {
+      "id": "R17-BMW-MODEL-PAGES-404",
+      "type": "FETCH_NOTE",
+      "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwx1-003.pdf.coredownload.inline.pdf",
+      "missing_reason": "resolved_via_official_preisliste_pdf",
+      "affected_config_ids": [
+        "bmw.ix1.u11.edrive20.bev",
+        "bmw.ix1.u11.xdrive30.bev"
+      ],
+      "field": null,
+      "detail": "bmw.de model pages (neufahrzeuge/ix1.html, neufahrzeuge/x1.html, neufahrzeuge/bmw-ix1.html) returned 404; R-INT-016 JS-gate hold resolved via the official BMW X1/iX1 Preisliste PDF (November 2026). UVP + 30-min power + battery net promoted."
+    }
+  ]
+}

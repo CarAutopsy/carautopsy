@@ -1,6 +1,6 @@
 # CarAutopsy Inventory & SQLite Quality Audit
 
-- Generated: `2026-12-08T10:48:06Z`
+- Generated: `2026-12-08T11:15:19Z`
 - Scope: `PUBLIC_ONLY`
 - Clean: **True**
 - Critical failures: **0**
@@ -11,7 +11,7 @@
 | Zero null-to-zero coercions | critical | ✅ PASS | All audited spec fields and price values are strictly positive or null |
 | Currency distribution | report | ✅ PASS | Currency counts across all market observations |
 | Multi-currency consistency | critical | ✅ PASS | CN domestic observations are CNY and no EXEED / Chery MSRP value is mislabeled EUR |
-| Duplicate identity & slug checks | critical | ✅ PASS | 0 duplicate config_ids across 1299 configurations |
+| Duplicate identity & slug checks | critical | ✅ PASS | 0 duplicate config_ids across 1305 configurations |
 | Coexisting (5-tuple) records | report | ℹ️ INFO | 14 intentional coexisting 5-tuple group(s) reported |
 | Tesla Model 3 Highland vs Pre-Highland | critical | ✅ PASS | Highland and Pre-Highland remain distinct records |
 | XPeng P7 (Original) vs P7+ | critical | ✅ PASS | P7 (Original) and P7+ remain distinct model records |
@@ -26,7 +26,7 @@
 
 ### Currency distribution — `PASS`
 
-- EUR: 832
+- EUR: 855
 - CNY: 10
 - SEK: 3
 - NOK: 2
@@ -102,10 +102,10 @@
 
 - manufacturers: 51
 - models: 286
-- configurations: 1299
-- market_observations: 847
+- configurations: 1305
+- market_observations: 870
 - conflicts: 73
-- quarantine_notices: 569
+- quarantine_notices: 626
 - family_gaps: 1
 - identifier_observations: 0
 - configuration_identifier_links: 0

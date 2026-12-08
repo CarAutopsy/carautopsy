@@ -34,22 +34,24 @@
       "r_int_014_records": 43,
       "r_int_015_records": 18,
       "r_int_016_enrichments": 38,
-      "r_int_016_records": 9
+      "r_int_016_records": 9,
+      "r_int_017_enrichments": 20,
+      "r_int_017_records": 6
     },
     "nexus_eligible_issues": 170,
     "nexus_contributing_issues": 50,
     "motor_atlas_batches": 15,
     "motor_atlas_correction_files": 18,
     "motor_atlas_correction_applications": 250,
-    "unique_configurations": 1299,
+    "unique_configurations": 1305,
     "distinct_manufacturers": 51,
-    "configs_with_price": 693,
-    "configs_with_battery": 368,
-    "configs_with_power": 946,
+    "configs_with_price": 712,
+    "configs_with_battery": 382,
+    "configs_with_power": 955,
     "configs_with_at_own_weight": 39,
     "configs_with_conflicts": 21,
-    "configs_with_quarantine_notices": 240,
-    "average_completeness_score": 48.4,
+    "configs_with_quarantine_notices": 257,
+    "average_completeness_score": 48.7,
     "first100_families_total": 152,
     "first100_families_with_configs": 151,
     "first100_families_without_configs": 1,
@@ -286,6 +288,13 @@
         "existing_configs_enriched": 38,
         "market_observations_ingested": 29,
         "market_status_exceptions_count": 2
+      },
+      "r_int_017_integration": {
+        "present": true,
+        "configs_ingested": 6,
+        "existing_configs_enriched": 20,
+        "market_observations_ingested": 23,
+        "market_status_exceptions_count": 0
       }
     },
     "by_make": {
@@ -296,9 +305,9 @@
       "Renault": 58,
       "Audi": 57,
       "Peugeot": 53,
+      "Ford": 49,
       "Opel": 46,
       "Fiat": 44,
-      "Ford": 43,
       "Dacia": 37,
       "Citroen": 34,
       "Tesla": 34,
@@ -344,10 +353,10 @@
     "sqlite_table_counts": {
       "manufacturers": 51,
       "models": 286,
-      "configurations": 1299,
-      "spec_assertions": 3863,
-      "market_observations": 847,
-      "quarantine_notices": 569,
+      "configurations": 1305,
+      "spec_assertions": 3967,
+      "market_observations": 870,
+      "quarantine_notices": 626,
       "conflicts": 73,
       "family_gaps": 1,
       "identifier_observations": 0,
@@ -9495,11 +9504,11 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 68.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
+        "battery_usable_kwh": 65.2,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 14.2,
@@ -9514,7 +9523,9 @@
       "spec_provenance": {
         "electric_peak_power_kw": "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20",
         "wltp_consumption_kwh_100km": "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20",
-        "gross_vehicle_weight_kg": "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20"
+        "gross_vehicle_weight_kg": "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20",
+        "electric_continuous_power_kw": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
+        "battery_usable_kwh": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
       },
       "spec_assertions": [
         {
@@ -9534,21 +9545,71 @@
           "value": 2435.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 68.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 65.2,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
+        },
+        {
+          "field": "eu_leergewicht_incl_driver_kg",
+          "value": 1940.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-09-30",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwx1-003.pdf.coredownload.inline.pdf",
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
+          "note": "BMW DE X1/iX1 Preisliste (November 2026, Ausgabe 1 30.09.2026) Fahrzeuggrundpreis EUR 49,400 inkl. 19% MwSt, UVP ab Werk ohne Ueberfuehrung",
+          "source_ids": [
+            "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
+          ]
+        }
+      ],
       "provenance": [
-        "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20"
+        "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20",
+        "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
+          "reason": "Official BMW PDF Technische Werte: (Nenn-) 30-Minuten-Leistung 68 kW, Batterie netto 65.2 kWh, Leergewicht 1940 kg (incl. 75 kg driver), GVW corroborates existing spec; WLTP published as range only."
+        },
+        {
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
+          "reason": "xDrive30 footnote 7: electric drive up to 200 kW, temporary boost <10 s up to 230 kW; existing 225 kW peak retained."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "BMW_DE_PDF_2026_11",
+        "DE_UVP_PROMOTED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 60,
+      "completeness_score": 70,
       "identifiers": []
     },
     {
@@ -9566,11 +9627,11 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 110.0,
         "electric_peak_power_kw": 225.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
+        "battery_usable_kwh": 65.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 15.6,
@@ -9585,7 +9646,9 @@
       "spec_provenance": {
         "electric_peak_power_kw": "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30",
         "wltp_consumption_kwh_100km": "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30",
-        "gross_vehicle_weight_kg": "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30"
+        "gross_vehicle_weight_kg": "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30",
+        "electric_continuous_power_kw": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
+        "battery_usable_kwh": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
       },
       "spec_assertions": [
         {
@@ -9605,21 +9668,71 @@
           "value": 2580.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 110.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 65.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
+        },
+        {
+          "field": "eu_leergewicht_incl_driver_kg",
+          "value": 2085.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 56600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-09-30",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwx1-003.pdf.coredownload.inline.pdf",
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
+          "note": "BMW DE X1/iX1 Preisliste (November 2026, Ausgabe 1 30.09.2026) Fahrzeuggrundpreis EUR 56,600 inkl. 19% MwSt, UVP ab Werk ohne Ueberfuehrung",
+          "source_ids": [
+            "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
+          ]
+        }
+      ],
       "provenance": [
-        "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30"
+        "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30",
+        "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
+          "reason": "Official BMW PDF Technische Werte: (Nenn-) 30-Minuten-Leistung 110 kW, Batterie netto 65.0 kWh, Leergewicht 2085 kg (incl. 75 kg driver), GVW corroborates existing spec; WLTP published as range only."
+        },
+        {
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
+          "reason": "xDrive30 footnote 7: electric drive up to 200 kW, temporary boost <10 s up to 230 kW; existing 225 kW peak retained."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "BMW_DE_PDF_2026_11",
+        "DE_UVP_PROMOTED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 60,
+      "completeness_score": 70,
       "identifiers": []
     },
     {
@@ -15033,8 +15146,8 @@
         "electric_peak_power_kw": 157.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 73.0,
+        "battery_gross_kwh": 78.0,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 17.1,
         "measured_consumption_kwh_100km": null,
@@ -15050,7 +15163,9 @@
         "electric_peak_power_kw": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR",
         "wltp_consumption_kwh_100km": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR",
         "curb_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR",
-        "gross_vehicle_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR"
+        "gross_vehicle_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR",
+        "battery_usable_kwh": "R17:citroen.e-c5.de.pdf:210",
+        "battery_gross_kwh": "R17:citroen.e-c5.de.pdf:210"
       },
       "spec_assertions": [
         {
@@ -15082,21 +15197,95 @@
           "value": 2630.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 73.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:210"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 78.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:210"
+        },
+        {
+          "field": "de_plus_eur",
+          "value": 45190.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:210"
+        },
+        {
+          "field": "de_emeraude_eur",
+          "value": 47190.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:210"
+        },
+        {
+          "field": "de_max_eur",
+          "value": 49190.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:210"
+        },
+        {
+          "field": "de_team_d_eur",
+          "value": 50760.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:210"
+        },
+        {
+          "field": "de_prime_eur",
+          "value": 52190.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:210"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 42590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-06",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/10-26/Preisliste_C5_Aircross_06-10-2026-V2.pdf",
+          "source_id": "R17:citroen.e-c5.de.pdf:210",
+          "note": "Citroen DE e-C5 Aircross Elektro 210 Komfort-Range YOU entry UVP EUR 42,590 inkl. 19% MwSt zzgl. Ueberfuehrung (Stand 06.10.2026 V2)",
+          "source_ids": [
+            "R17:citroen.e-c5.de.pdf:210"
+          ]
+        }
+      ],
       "provenance": [
-        "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR"
+        "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR",
+        "R17:citroen.e-c5.de.pdf:210"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:citroen.e-c5.de.pdf:210",
+          "reason": "Official PDF: Elektro 210 Komfort-Range 157 kW max / 104 kW 30-min (corroborates existing spec), battery 73 netto / 78 brutto kWh, WLTP 17.0-17.7 kWh/100km range."
+        },
+        {
+          "source_id": "R17:citroen.e-c5.de.pdf:210",
+          "reason": "Full trim ladder staged: PLUS 45,190 / EMERAUDE 47,190 / MAX 49,190 / TEAM D 50,760 / PRIME 52,190. Hybrid/PHEV rows excluded from BEV config."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "CITROEN_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -15118,8 +15307,8 @@
         "electric_peak_power_kw": 170.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 97.0,
+        "battery_gross_kwh": 104.0,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 17.85,
         "measured_consumption_kwh_100km": null,
@@ -15135,7 +15324,9 @@
         "electric_peak_power_kw": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E230-LR",
         "wltp_consumption_kwh_100km": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E230-LR",
         "curb_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E230-LR",
-        "gross_vehicle_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E230-LR"
+        "gross_vehicle_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E230-LR",
+        "battery_usable_kwh": "R17:citroen.e-c5.de.pdf:230",
+        "battery_gross_kwh": "R17:citroen.e-c5.de.pdf:230"
       },
       "spec_assertions": [
         {
@@ -15167,21 +15358,89 @@
           "value": 2690.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E230-LR"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 97.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:230"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 104.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:230"
+        },
+        {
+          "field": "de_emeraude_eur",
+          "value": 51690.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:230"
+        },
+        {
+          "field": "de_max_eur",
+          "value": 53690.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:230"
+        },
+        {
+          "field": "de_team_d_eur",
+          "value": 55260.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:230"
+        },
+        {
+          "field": "de_prime_eur",
+          "value": 56690.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:citroen.e-c5.de.pdf:230"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-06",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.de/content/dam/citroen/germany/b2c/pricelists/10-26/Preisliste_C5_Aircross_06-10-2026-V2.pdf",
+          "source_id": "R17:citroen.e-c5.de.pdf:230",
+          "note": "Citroen DE e-C5 Aircross Elektro 230 Long-Range PLUS entry UVP EUR 49,690 inkl. 19% MwSt zzgl. Ueberfuehrung (Stand 06.10.2026 V2; YOU not offered)",
+          "source_ids": [
+            "R17:citroen.e-c5.de.pdf:230"
+          ]
+        }
+      ],
       "provenance": [
-        "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E230-LR"
+        "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E230-LR",
+        "R17:citroen.e-c5.de.pdf:230"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:citroen.e-c5.de.pdf:230",
+          "reason": "Official PDF: Elektro 230 Long-Range 170 kW max / 105 kW 30-min (corroborates existing spec), battery 97 netto / 104 brutto kWh, WLTP 17.8-18.5 kWh/100km range."
+        },
+        {
+          "source_id": "R17:citroen.e-c5.de.pdf:230",
+          "reason": "Full trim ladder staged: EMERAUDE 51,690 / MAX 53,690 / TEAM D 55,260 / PRIME 56,690. Hybrid/PHEV rows excluded from BEV config."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "CITROEN_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -23504,11 +23763,11 @@
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 62.0,
-        "electric_peak_power_kw": null,
+        "electric_peak_power_kw": 115.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 51.0,
+        "battery_gross_kwh": 54.0,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 15.1,
         "measured_consumption_kwh_100km": null,
@@ -23523,7 +23782,10 @@
         "electric_continuous_power_kw": "148:NX-148-8",
         "wltp_consumption_kwh_100km": "148:NX-148-8",
         "wltp_range_km": "148:NX-148-8",
-        "at_own_weight_kg": "148:NX-148-8"
+        "at_own_weight_kg": "148:NX-148-8",
+        "battery_usable_kwh": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
+        "battery_gross_kwh": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
+        "electric_peak_power_kw": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev"
       },
       "spec_assertions": [
         {
@@ -23561,6 +23823,36 @@
           "value": 25900.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:fiat.600e.icon.at"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 51.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 54.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 115.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev"
+        },
+        {
+          "field": "at_masse_fahrzeug_minimal_kg",
+          "value": 1520.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev"
+        },
+        {
+          "field": "at_la_prima_sport_listenpreis_eur",
+          "value": 37900.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev"
         }
       ],
       "conflicts": [],
@@ -23575,11 +23867,27 @@
           "source_ids": [
             "NEXUS #148"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 34900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
+          "note": "Fiat AT official Preisliste 2026-12-01 Listenpreis brutto EUR 34,900 inkl. NoVA (0%) + 20% MwSt + Fracht; Aktionspreis excluded",
+          "source_ids": [
+            "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev"
+          ]
         }
       ],
       "provenance": [
         "148:NX-148-8",
-        "NEXUS-334+335:fiat.600e.icon.at"
+        "NEXUS-334+335:fiat.600e.icon.at",
+        "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -23589,12 +23897,28 @@
         {
           "source_id": "NEXUS-334+335:fiat.600e.icon.at",
           "reason": "missing_reason=statutory_document_not_public: fiat.at HTML omits GVW; secondary KBA/CH rows excluded."
+        },
+        {
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
+          "reason": "Official fiat.at Preisliste (2026-12-01): 115 kW peak / 62 kW 30-min, battery 54 gross / 51 net kWh, WLTP 15.1 kWh/100km, range 409 km, Masse minimal 1,520 kg."
+        },
+        {
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
+          "reason": "missing_reason=official_preisliste_omits_gvw: https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf publishes no zulaessiges Gesamtgewicht; gross_vehicle_weight_kg stays NULL (no -75 kg subtraction, no secondary KBA/CH substitution)."
+        },
+        {
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
+          "reason": "LA PRIMA / SPORT Listenpreis EUR 37,900 staged as assertion (no PUBLIC_ONLY config target)."
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
-        "P1_AT_GVW_PDF_PENDING"
+        "P1_AT_GVW_PDF_PENDING",
+        "ROSETTA_R_INT_017",
+        "FIAT_AT_PDF_2026_12",
+        "AT_UVP_PROMOTED",
+        "P1_AT_GVW_STILL_NULL"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -23617,11 +23941,11 @@
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 62.0,
-        "electric_peak_power_kw": null,
+        "electric_peak_power_kw": 115.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 51.0,
+        "battery_gross_kwh": 54.0,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 15.1,
         "measured_consumption_kwh_100km": null,
@@ -23636,7 +23960,10 @@
         "electric_continuous_power_kw": "148:NX-148-7",
         "wltp_consumption_kwh_100km": "148:NX-148-7",
         "wltp_range_km": "148:NX-148-7",
-        "at_own_weight_kg": "148:NX-148-7"
+        "at_own_weight_kg": "148:NX-148-7",
+        "battery_usable_kwh": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
+        "battery_gross_kwh": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
+        "electric_peak_power_kw": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev"
       },
       "spec_assertions": [
         {
@@ -23674,6 +24001,36 @@
           "value": 25900.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:fiat.600e.pop.at"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 51.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 54.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 115.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev"
+        },
+        {
+          "field": "at_masse_fahrzeug_minimal_kg",
+          "value": 1520.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev"
+        },
+        {
+          "field": "at_la_prima_sport_listenpreis_eur",
+          "value": 37900.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev"
         }
       ],
       "conflicts": [],
@@ -23688,11 +24045,27 @@
           "source_ids": [
             "NEXUS #148"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 33400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
+          "note": "Fiat AT official Preisliste 2026-12-01 Listenpreis brutto EUR 33,400 inkl. NoVA (0%) + 20% MwSt + Fracht; Aktionspreis excluded",
+          "source_ids": [
+            "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev"
+          ]
         }
       ],
       "provenance": [
         "148:NX-148-7",
-        "NEXUS-334+335:fiat.600e.pop.at"
+        "NEXUS-334+335:fiat.600e.pop.at",
+        "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -23702,12 +24075,28 @@
         {
           "source_id": "NEXUS-334+335:fiat.600e.pop.at",
           "reason": "missing_reason=statutory_document_not_public: fiat.at HTML omits GVW; CH Pop/Cult edition excluded."
+        },
+        {
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
+          "reason": "Official fiat.at Preisliste (2026-12-01): 115 kW peak / 62 kW 30-min, battery 54 gross / 51 net kWh, WLTP 15.1 kWh/100km, range 406 km, Masse minimal 1,520 kg."
+        },
+        {
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
+          "reason": "missing_reason=official_preisliste_omits_gvw: https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf publishes no zulaessiges Gesamtgewicht; gross_vehicle_weight_kg stays NULL (no -75 kg subtraction, no secondary KBA/CH substitution)."
+        },
+        {
+          "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
+          "reason": "LA PRIMA / SPORT Listenpreis EUR 37,900 staged as assertion (no PUBLIC_ONLY config target)."
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
-        "P1_AT_GVW_PDF_PENDING"
+        "P1_AT_GVW_PDF_PENDING",
+        "ROSETTA_R_INT_017",
+        "FIAT_AT_PDF_2026_12",
+        "AT_UVP_PROMOTED",
+        "P1_AT_GVW_STILL_NULL"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -26794,6 +27183,686 @@
       "identifiers": []
     },
     {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "Ford",
+      "make_slug": "ford",
+      "model": "Explorer EV",
+      "model_slug": "explorer-ev",
+      "generation": "MY27.75",
+      "variant": "Premium Extended Range 77 kWh AWD (250 kW)",
+      "trim": null,
+      "model_year": 2027,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 119.0,
+        "electric_peak_power_kw": 250.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 77.0,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
+        "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 119.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 250.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 77.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_high_kwh_100km",
+          "value": 17.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_low_kwh_100km",
+          "value": 17.4,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "de_wltp_range_low_km",
+          "value": 503.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "de_wltp_range_high_km",
+          "value": 508.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "co2_wltp_gpkm",
+          "value": 0.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 56100.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 56,100 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026",
+          "source_ids": [
+            "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+          ]
+        }
+      ],
+      "provenance": [
+        "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+      ],
+      "source_kinds": [
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
+          "reason": "30-Minuten-Leistung 119 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
+          "reason": "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 17.5-17.4 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging)."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
+          "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 70,
+      "identifiers": []
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "Ford",
+      "make_slug": "ford",
+      "model": "Explorer EV",
+      "model_slug": "explorer-ev",
+      "generation": "MY27.75",
+      "variant": "Premium Extended Range 79 kWh RWD (210 kW)",
+      "trim": null,
+      "model_year": 2027,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 89.0,
+        "electric_peak_power_kw": 210.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 79.0,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
+        "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 89.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 210.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 79.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_high_kwh_100km",
+          "value": 15.7,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_low_kwh_100km",
+          "value": 15.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "de_wltp_range_low_km",
+          "value": 574.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "de_wltp_range_high_km",
+          "value": 578.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "co2_wltp_gpkm",
+          "value": 0.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 52100.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 52,100 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026",
+          "source_ids": [
+            "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+          ]
+        }
+      ],
+      "provenance": [
+        "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+      ],
+      "source_kinds": [
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
+          "reason": "30-Minuten-Leistung 89 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
+          "reason": "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 15.7-15.5 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging)."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
+          "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 70,
+      "identifiers": []
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "Ford",
+      "make_slug": "ford",
+      "model": "Explorer EV",
+      "model_slug": "explorer-ev",
+      "generation": "MY27.75",
+      "variant": "Premium Standard Range 58 kWh RWD (140 kW)",
+      "trim": null,
+      "model_year": 2027,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 70.0,
+        "electric_peak_power_kw": 140.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 58.0,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
+        "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 140.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 58.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_high_kwh_100km",
+          "value": 16.4,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_low_kwh_100km",
+          "value": 16.3,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "de_wltp_range_low_km",
+          "value": 405.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "de_wltp_range_high_km",
+          "value": 409.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "co2_wltp_gpkm",
+          "value": 0.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46100.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 46,100 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026",
+          "source_ids": [
+            "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+          ]
+        }
+      ],
+      "provenance": [
+        "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+      ],
+      "source_kinds": [
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
+          "reason": "30-Minuten-Leistung 70 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
+          "reason": "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 16.4-16.3 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging)."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
+          "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 70,
+      "identifiers": []
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "Ford",
+      "make_slug": "ford",
+      "model": "Explorer EV",
+      "model_slug": "explorer-ev",
+      "generation": "MY27.75",
+      "variant": "Select Extended Range 77 kWh AWD (250 kW)",
+      "trim": null,
+      "model_year": 2027,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 119.0,
+        "electric_peak_power_kw": 250.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 77.0,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
+        "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 119.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 250.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 77.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_high_kwh_100km",
+          "value": 17.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_low_kwh_100km",
+          "value": 16.4,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "de_wltp_range_low_km",
+          "value": 503.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "de_wltp_range_high_km",
+          "value": 542.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "co2_wltp_gpkm",
+          "value": 0.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 53,900 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026",
+          "source_ids": [
+            "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+          ]
+        }
+      ],
+      "provenance": [
+        "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+      ],
+      "source_kinds": [
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
+          "reason": "30-Minuten-Leistung 119 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
+          "reason": "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 17.5-16.4 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging)."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
+          "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 70,
+      "identifiers": []
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "Ford",
+      "make_slug": "ford",
+      "model": "Explorer EV",
+      "model_slug": "explorer-ev",
+      "generation": "MY27.75",
+      "variant": "Select Extended Range 79 kWh RWD (210 kW)",
+      "trim": null,
+      "model_year": 2027,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 89.0,
+        "electric_peak_power_kw": 210.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 79.0,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
+        "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 89.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 210.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 79.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_high_kwh_100km",
+          "value": 15.7,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_low_kwh_100km",
+          "value": 14.7,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "de_wltp_range_low_km",
+          "value": 574.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "de_wltp_range_high_km",
+          "value": 607.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "co2_wltp_gpkm",
+          "value": 0.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 49,900 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026",
+          "source_ids": [
+            "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+          ]
+        }
+      ],
+      "provenance": [
+        "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+      ],
+      "source_kinds": [
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
+          "reason": "30-Minuten-Leistung 89 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
+          "reason": "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 15.7-14.7 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging)."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
+          "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 70,
+      "identifiers": []
+    },
+    {
       "config_id": "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Ford",
@@ -26882,6 +27951,142 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_FORD_AT_PDF"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 70,
+      "identifiers": []
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "Ford",
+      "make_slug": "ford",
+      "model": "Explorer EV",
+      "model_slug": "explorer-ev",
+      "generation": "MY27.75",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "trim": null,
+      "model_year": 2027,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 70.0,
+        "electric_peak_power_kw": 140.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 58.0,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
+        "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 140.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 58.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_high_kwh_100km",
+          "value": 16.4,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "de_wltp_consumption_range_low_kwh_100km",
+          "value": 15.5,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "de_wltp_range_low_km",
+          "value": 405.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "de_wltp_range_high_km",
+          "value": 436.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "co2_wltp_gpkm",
+          "value": 0.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
+          "note": "Ford DE Preisliste DE20261120FordExplorer (MY2027.75) UVP EUR 39,900 inkl. 19% MwSt zzgl. Ueberfuehrung, gueltig ab 20.11.2026",
+          "source_ids": [
+            "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+          ]
+        }
+      ],
+      "provenance": [
+        "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+      ],
+      "source_kinds": [
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
+          "reason": "30-Minuten-Leistung 70 kW explicit in DE20261120 footnote (***): 70 kW @140 kW, 89 kW @210 kW, 119 kW @250 kW."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
+          "reason": "missing_reason=de_preisliste_omits_gvw_and_single_wltp: https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf has no weight table and publishes WLTP only as 16.4-15.5 kWh/100km range; gross_vehicle_weight_kg and wltp_consumption_kwh_100km stay NULL (zero averaging)."
+        },
+        {
+          "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
+          "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "FORD_DE_PDF_DE20261120",
+        "MY27_75_EDITION",
+        "DE_UVP_PROMOTED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -38187,6 +39392,277 @@
       "identifiers": []
     },
     {
+      "config_id": "kia.ev3.58-3-kwh-air.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV3",
+      "model_slug": "ev3",
+      "generation": null,
+      "variant": "(58,3 kWh) Air",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 150.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 58.3,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 14.9,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": 1725.0,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 2270.0
+      },
+      "spec_provenance": {
+        "wltp_consumption_kwh_100km": "147:NX-147-5",
+        "at_own_weight_kg": "147:NX-147-5",
+        "gross_vehicle_weight_kg": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev",
+        "battery_usable_kwh": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev",
+        "electric_peak_power_kw": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
+      },
+      "spec_assertions": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 14.9,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "147:NX-147-5"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1725.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "147:NX-147-5"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2270.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 58.3,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 150.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
+        },
+        {
+          "field": "eu_eg_leergewicht_incl_driver_range_low_kg",
+          "value": 1800.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
+        },
+        {
+          "field": "eu_eg_leergewicht_incl_driver_range_high_kg",
+          "value": 1920.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36190.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev",
+          "note": "Kia DE EV3 Preisliste (Stand 01.10.2026) Air 58.3 kWh FWD UVP EUR 36,190 inkl. 19% MwSt",
+          "source_ids": [
+            "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
+          ]
+        }
+      ],
+      "provenance": [
+        "147:NX-147-5",
+        "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev",
+          "reason": "Kia DE EV3 Preisliste: Air 58.3 kWh FWD GVW 2270 kg; EG-Leergewicht 1800-1920 kg incl. 75 kg driver staged (no subtraction)."
+        },
+        {
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev",
+          "reason": "Full DE ladder staged: 81.4 FWD Earth 43,890 / GT-Line 48,890; 81.4 AWD 195 kW Earth 47,080 / GT-Line 51,390 (GVW 2,480 kg); EV3 GT 215 kW ab 53,990 (HTML, separate model)."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "KIA_EV3_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED",
+        "P2_DE_GVW_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-air.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV3",
+      "model_slug": "ev3",
+      "generation": null,
+      "variant": "(81,4 kWh) Air",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 150.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 81.4,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 14.9,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": 1810.0,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 2355.0
+      },
+      "spec_provenance": {
+        "wltp_consumption_kwh_100km": "147:NX-147-6",
+        "at_own_weight_kg": "147:NX-147-6",
+        "gross_vehicle_weight_kg": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
+        "battery_usable_kwh": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
+        "electric_peak_power_kw": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev"
+      },
+      "spec_assertions": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 14.9,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "147:NX-147-6"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1810.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "147:NX-147-6"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2355.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 81.4,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 150.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev"
+        },
+        {
+          "field": "eu_eg_leergewicht_incl_driver_range_low_kg",
+          "value": 1885.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev"
+        },
+        {
+          "field": "eu_eg_leergewicht_incl_driver_range_high_kg",
+          "value": 2005.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 42340.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #147",
+          "source_ids": [
+            "NEXUS #147"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 41590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
+          "note": "Kia DE EV3 Preisliste (Stand 01.10.2026) Air 81.4 kWh FWD UVP EUR 41,590 inkl. 19% MwSt",
+          "source_ids": [
+            "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev"
+          ]
+        }
+      ],
+      "provenance": [
+        "147:NX-147-6",
+        "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
+          "reason": "Kia DE EV3 Preisliste: Air 81.4 kWh FWD GVW 2355 kg; EG-Leergewicht 1885-2005 kg incl. 75 kg driver staged (no subtraction)."
+        },
+        {
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
+          "reason": "Full DE ladder staged: 81.4 FWD Earth 43,890 / GT-Line 48,890; 81.4 AWD 195 kW Earth 47,080 / GT-Line 51,390 (GVW 2,480 kg); EV3 GT 215 kW ab 53,990 (HTML, separate model)."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "KIA_EV3_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED",
+        "P2_DE_GVW_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
       "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Kia",
@@ -38325,146 +39801,6 @@
       "identifiers": []
     },
     {
-      "config_id": "kia.ev3.81-4-kwh-air.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "Kia",
-      "make_slug": "kia",
-      "model": "EV3",
-      "model_slug": "ev3",
-      "generation": null,
-      "variant": "(81,4 kWh) Air",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 14.9,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": 1810.0,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "wltp_consumption_kwh_100km": "147:NX-147-6",
-        "at_own_weight_kg": "147:NX-147-6"
-      },
-      "spec_assertions": [
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 14.9,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "147:NX-147-6"
-        },
-        {
-          "field": "at_own_weight_kg",
-          "value": 1810.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "147:NX-147-6"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [
-        {
-          "market": "AT",
-          "price_value": 42340.0,
-          "currency": "EUR",
-          "price_basis": "observed_gross",
-          "price_date": null,
-          "source_id": "NEXUS #147",
-          "source_ids": [
-            "NEXUS #147"
-          ]
-        }
-      ],
-      "provenance": [
-        "147:NX-147-6"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 60,
-      "identifiers": []
-    },
-    {
-      "config_id": "kia.ev3.58-3-kwh-air.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "Kia",
-      "make_slug": "kia",
-      "model": "EV3",
-      "model_slug": "ev3",
-      "generation": null,
-      "variant": "(58,3 kWh) Air",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 14.9,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": 1725.0,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "wltp_consumption_kwh_100km": "147:NX-147-5",
-        "at_own_weight_kg": "147:NX-147-5"
-      },
-      "spec_assertions": [
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 14.9,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "147:NX-147-5"
-        },
-        {
-          "field": "at_own_weight_kg",
-          "value": 1725.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "147:NX-147-5"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "147:NX-147-5"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
-      "identifiers": []
-    },
-    {
       "config_id": "kia.ev3.58-3-kwh-earth.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Kia",
@@ -38480,7 +39816,7 @@
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": 58.3,
@@ -38493,12 +39829,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2270.0
       },
       "spec_provenance": {
         "battery_usable_kwh": "curated:136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW",
         "wltp_consumption_kwh_100km": "curated:136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW",
-        "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW"
+        "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW",
+        "gross_vehicle_weight_kg": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev",
+        "electric_peak_power_kw": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev"
       },
       "spec_assertions": [
         {
@@ -38530,22 +39868,79 @@
           "value": 17.1,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2270.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 150.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev"
+        },
+        {
+          "field": "eu_eg_leergewicht_incl_driver_range_low_kg",
+          "value": 1800.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev"
+        },
+        {
+          "field": "eu_eg_leergewicht_incl_driver_range_high_kg",
+          "value": 1920.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 38490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev",
+          "note": "Kia DE EV3 Preisliste (Stand 01.10.2026) Earth 58.3 kWh FWD UVP EUR 38,490 inkl. 19% MwSt",
+          "source_ids": [
+            "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev"
+          ]
+        }
+      ],
       "provenance": [
         "curated:136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW",
-        "136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW"
+        "136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW",
+        "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev",
+          "reason": "Kia DE EV3 Preisliste: Earth 58.3 kWh FWD GVW 2270 kg; EG-Leergewicht 1800-1920 kg incl. 75 kg driver staged (no subtraction)."
+        },
+        {
+          "source_id": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev",
+          "reason": "Full DE ladder staged: 81.4 FWD Earth 43,890 / GT-Line 48,890; 81.4 AWD 195 kW Earth 47,080 / GT-Line 51,390 (GVW 2,480 kg); EV3 GT 215 kW ab 53,990 (HTML, separate model)."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "KIA_EV3_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED",
+        "P2_DE_GVW_PROMOTED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 70,
       "identifiers": []
     },
     {
@@ -39398,12 +40793,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2660.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
         "battery_usable_kwh": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
-        "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE"
+        "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
+        "gross_vehicle_weight_kg": "R17:kia.ev6.gt.de.pdf"
       },
       "spec_assertions": [
         {
@@ -39429,6 +40825,36 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2660.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev6.gt.de.pdf"
+        },
+        {
+          "field": "eu_eg_leergewicht_incl_driver_min_kg",
+          "value": 2220.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev6.gt.de.pdf"
+        },
+        {
+          "field": "eu_eg_leergewicht_incl_driver_max_kg",
+          "value": 2295.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev6.gt.de.pdf"
+        },
+        {
+          "field": "launch_control_peak_kw",
+          "value": 478.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev6.gt.de.pdf"
+        },
+        {
+          "field": "de_uvp_pdf_eur",
+          "value": 69990.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:kia.ev6.gt.de.pdf"
         }
       ],
       "conflicts": [],
@@ -39463,7 +40889,8 @@
         }
       ],
       "provenance": [
-        "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE"
+        "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
+        "R17:kia.ev6.gt.de.pdf"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -39472,11 +40899,19 @@
         {
           "source_id": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
           "reason": "AT UVP 74,090; DE UVP 69,990."
+        },
+        {
+          "source_id": "R17:kia.ev6.gt.de.pdf",
+          "reason": "Kia DE EV6 GT Preisliste (Stand 08.06.2026): zulaessiges Gesamtgewicht 2,660 kg; EG-Leergewicht 2,220-2,295 kg incl. 75 kg driver staged; 448 kW (478 kW Launch Control) / 84 kWh / WLTP 20.9 / UVP 69,990 corroborated (https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6-GT-Pricelist.pdf)."
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_014",
-        "PUBLIC_ONLY_UNVERIFIED"
+        "PUBLIC_ONLY_UNVERIFIED",
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "KIA_EV6_GT_DE_PDF",
+        "P2_DE_GVW_PROMOTED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -41893,13 +43328,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2640.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
         "battery_usable_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
         "battery_gross_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
-        "wltp_consumption_kwh_100km": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+        "wltp_consumption_kwh_100km": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+        "gross_vehicle_weight_kg": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev"
       },
       "spec_assertions": [
         {
@@ -41943,6 +43379,30 @@
           "value": 6000.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:mg.im5.rwd"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2640.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev"
+        },
+        {
+          "field": "eu_leergewicht_2018_858_kg",
+          "value": 2210.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev"
+        },
+        {
+          "field": "eu_leergewicht_fahrfertig_kg",
+          "value": 2285.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev"
+        },
+        {
+          "field": "de_uvp_pdf_eur",
+          "value": 53990.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev"
         }
       ],
       "conflicts": [],
@@ -41961,7 +43421,8 @@
       ],
       "provenance": [
         "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
-        "NEXUS-334+335:mg.im5.rwd"
+        "NEXUS-334+335:mg.im5.rwd",
+        "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -41978,6 +43439,10 @@
         {
           "source_id": "NEXUS-334+335:mg.im5.rwd",
           "reason": "MG IM5 confirmed launched in DE (July 2026); GVW omitted on mgmotor.de overview (keep NULL); Hot Deals 6,000 EUR promo excluded from UVP."
+        },
+        {
+          "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev",
+          "reason": "MG IM5 DE official Preise/Ausstattung PDF (Stand Juli 2026, SAIC Motor Deutschland): zulaessiges Gesamtgewicht 2640 kg; EU-Leergewicht 2210 kg (fahrfertig 2285 kg) staged; UVP EUR 53,990 corroborated (https://media.mgmotor.eu/260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf)."
         }
       ],
       "evidence_flags": [
@@ -41985,7 +43450,10 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
-        "DE_LAUNCH_CONFIRMED_GVW_PENDING"
+        "DE_LAUNCH_CONFIRMED_GVW_PENDING",
+        "ROSETTA_R_INT_017",
+        "MG_IM5_DE_PDF_2026_07",
+        "P2_DE_GVW_PROMOTED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -42021,13 +43489,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2730.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
         "battery_usable_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
         "battery_gross_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
-        "wltp_consumption_kwh_100km": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES"
+        "wltp_consumption_kwh_100km": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
+        "gross_vehicle_weight_kg": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev"
       },
       "spec_assertions": [
         {
@@ -42065,6 +43534,30 @@
           "value": 6000.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:mg.im5.awd"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2730.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev"
+        },
+        {
+          "field": "eu_leergewicht_2018_858_kg",
+          "value": 2298.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev"
+        },
+        {
+          "field": "eu_leergewicht_fahrfertig_kg",
+          "value": 2373.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev"
+        },
+        {
+          "field": "de_uvp_pdf_eur",
+          "value": 58990.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev"
         }
       ],
       "conflicts": [],
@@ -42083,7 +43576,8 @@
       ],
       "provenance": [
         "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
-        "NEXUS-334+335:mg.im5.awd"
+        "NEXUS-334+335:mg.im5.awd",
+        "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -42100,6 +43594,10 @@
         {
           "source_id": "NEXUS-334+335:mg.im5.awd",
           "reason": "MG IM5 AWD confirmed launched in DE (July 2026); GVW omitted on mgmotor.de overview (keep NULL)."
+        },
+        {
+          "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev",
+          "reason": "MG IM5 DE official Preise/Ausstattung PDF (Stand Juli 2026, SAIC Motor Deutschland): zulaessiges Gesamtgewicht 2730 kg; EU-Leergewicht 2298 kg (fahrfertig 2373 kg) staged; UVP EUR 58,990 corroborated (https://media.mgmotor.eu/260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf)."
         }
       ],
       "evidence_flags": [
@@ -42107,7 +43605,10 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
-        "DE_LAUNCH_CONFIRMED_GVW_PENDING"
+        "DE_LAUNCH_CONFIRMED_GVW_PENDING",
+        "ROSETTA_R_INT_017",
+        "MG_IM5_DE_PDF_2026_07",
+        "P2_DE_GVW_PROMOTED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -69675,18 +71176,49 @@
           "source_ids": [
             "NEXUS #165"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_id": "R17:skoda.de.pdf:skoda.elroq.85.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Elroq 85 Selection (entry 85 trim) UVP EUR 46,890 inkl. 19% MwSt ab Importlager",
+          "source_ids": [
+            "R17:skoda.de.pdf:skoda.elroq.85.bev"
+          ]
         }
       ],
       "provenance": [
         "136:FIRST100-QWEN-A-SKODA-ELROQ-85-RW",
         "140:FIRST100-QWEN-A-SKODA-ELROQ-85-NMC",
-        "165:SKODA-AT-003"
+        "165:SKODA-AT-003",
+        "R17:skoda.de.pdf:skoda.elroq.85.bev"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.elroq.85.bev",
+          "reason": "Elroq 85 Selection (entry 85 trim) UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026)."
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.elroq.85.bev",
+          "reason": "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -69796,6 +71328,120 @@
       ],
       "quarantine_notices": [],
       "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "skoda.elroq.85x.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Elroq",
+      "model_slug": "elroq",
+      "generation": null,
+      "variant": "85x",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 220.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.6,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 2198.0,
+        "gross_vehicle_weight_kg": 2719.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
+        "wltp_consumption_kwh_100km": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
+        "curb_weight_kg": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
+        "gross_vehicle_weight_kg": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 220.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.6,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2198.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2719.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49190.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_id": "R17:skoda.de.pdf:skoda.elroq.85x.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Elroq 85x Selection (entry 85x trim) UVP EUR 49,190 inkl. 19% MwSt ab Importlager",
+          "source_ids": [
+            "R17:skoda.de.pdf:skoda.elroq.85x.bev"
+          ]
+        }
+      ],
+      "provenance": [
+        "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
+        "R17:skoda.de.pdf:skoda.elroq.85x.bev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
+          "reason": "Skoda Enyaq/Elroq 85x/RS continuous power retracted/withheld"
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.elroq.85x.bev",
+          "reason": "Elroq 85x Selection (entry 85x trim) UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026)."
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.elroq.85x.bev",
+          "reason": "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -70234,89 +71880,6 @@
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
-      "identifiers": []
-    },
-    {
-      "config_id": "skoda.elroq.85x.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "Skoda",
-      "make_slug": "skoda",
-      "model": "Elroq",
-      "model_slug": "elroq",
-      "generation": null,
-      "variant": "85x",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 220.0,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.6,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": 2198.0,
-        "gross_vehicle_weight_kg": 2719.0
-      },
-      "spec_provenance": {
-        "electric_peak_power_kw": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
-        "wltp_consumption_kwh_100km": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
-        "curb_weight_kg": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
-        "gross_vehicle_weight_kg": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 220.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 15.6,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
-        },
-        {
-          "field": "curb_weight_kg",
-          "value": 2198.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2719.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [
-        {
-          "source_id": "140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
-          "reason": "Skoda Enyaq/Elroq 85x/RS continuous power retracted/withheld"
-        }
-      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -72005,6 +73568,599 @@
       "identifiers": []
     },
     {
+      "config_id": "skoda.enyaq.85-suv.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq",
+      "model_slug": "enyaq",
+      "generation": null,
+      "variant": "85 (SUV)",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 89.0,
+        "electric_peak_power_kw": 210.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.3,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 2150.0,
+        "gross_vehicle_weight_kg": 2650.0
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "electric_peak_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 89.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 210.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.3,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2150.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2650.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85-suv.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq 85 Selection (entry 85 trim; Essence not offered) UVP EUR 50,990 inkl. 19% MwSt ab Importlager",
+          "source_ids": [
+            "R17:skoda.de.pdf:skoda.enyaq.85-suv.bev"
+          ]
+        }
+      ],
+      "provenance": [
+        "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "R17:skoda.de.pdf:skoda.enyaq.85-suv.bev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85-suv.bev",
+          "reason": "Enyaq 85 Selection (entry 85 trim; Essence not offered) UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026)."
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85-suv.bev",
+          "reason": "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "skoda.enyaq.85-selection-suv.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq",
+      "model_slug": "enyaq",
+      "generation": null,
+      "variant": "85 Selection (SUV)",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 89.0,
+        "electric_peak_power_kw": 210.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.3,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 2150.0,
+        "gross_vehicle_weight_kg": 2650.0
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "electric_peak_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 89.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 210.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.3,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2150.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2650.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85-selection-suv.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq 85 Selection UVP EUR 50,990 inkl. 19% MwSt ab Importlager",
+          "source_ids": [
+            "R17:skoda.de.pdf:skoda.enyaq.85-selection-suv.bev"
+          ]
+        }
+      ],
+      "provenance": [
+        "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "R17:skoda.de.pdf:skoda.enyaq.85-selection-suv.bev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85-selection-suv.bev",
+          "reason": "Enyaq 85 Selection UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026)."
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85-selection-suv.bev",
+          "reason": "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "skoda.enyaq.85x-suv.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq",
+      "model_slug": "enyaq",
+      "generation": null,
+      "variant": "85x (SUV)",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 220.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.6,
+        "measured_consumption_kwh_100km": 18.9,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 2218.0,
+        "gross_vehicle_weight_kg": 2750.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "measured_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 220.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.6,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        },
+        {
+          "field": "measured_consumption_kwh_100km",
+          "value": 18.9,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2218.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2750.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-suv.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq 85x Selection (entry 85x trim) UVP EUR 53,790 inkl. 19% MwSt ab Importlager",
+          "source_ids": [
+            "R17:skoda.de.pdf:skoda.enyaq.85x-suv.bev"
+          ]
+        }
+      ],
+      "provenance": [
+        "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "R17:skoda.de.pdf:skoda.enyaq.85x-suv.bev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+          "reason": "Skoda Enyaq/Elroq 85x/RS continuous power retracted/withheld"
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-suv.bev",
+          "reason": "Enyaq 85x Selection (entry 85x trim) UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026)."
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-suv.bev",
+          "reason": "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "skoda.enyaq.85x-selection-suv.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq",
+      "model_slug": "enyaq",
+      "generation": null,
+      "variant": "85x Selection (SUV)",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 220.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.5,
+        "measured_consumption_kwh_100km": 18.9,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 2218.0,
+        "gross_vehicle_weight_kg": 2750.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "measured_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 220.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.5,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        },
+        {
+          "field": "measured_consumption_kwh_100km",
+          "value": 18.9,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2218.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2750.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-selection-suv.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq 85x Selection UVP EUR 53,790 inkl. 19% MwSt ab Importlager",
+          "source_ids": [
+            "R17:skoda.de.pdf:skoda.enyaq.85x-selection-suv.bev"
+          ]
+        }
+      ],
+      "provenance": [
+        "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "R17:skoda.de.pdf:skoda.enyaq.85x-selection-suv.bev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+          "reason": "Skoda Enyaq/Elroq 85x/RS continuous power retracted/withheld"
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-selection-suv.bev",
+          "reason": "Enyaq 85x Selection UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026)."
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-selection-suv.bev",
+          "reason": "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "skoda.enyaq.coup-85.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq",
+      "model_slug": "enyaq",
+      "generation": null,
+      "variant": "Coupé 85",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 89.0,
+        "electric_peak_power_kw": 210.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.0,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 2155.0,
+        "gross_vehicle_weight_kg": 2650.0
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
+        "electric_peak_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
+        "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
+        "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
+        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 89.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 210.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2155.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2650.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.coup-85.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq Coupe 85 Selection (entry Coupe 85 trim) UVP EUR 53,690 inkl. 19% MwSt ab Importlager",
+          "source_ids": [
+            "R17:skoda.de.pdf:skoda.enyaq.coup-85.bev"
+          ]
+        }
+      ],
+      "provenance": [
+        "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
+        "R17:skoda.de.pdf:skoda.enyaq.coup-85.bev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.coup-85.bev",
+          "reason": "Enyaq Coupe 85 Selection (entry Coupe 85 trim) UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026)."
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.coup-85.bev",
+          "reason": "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
       "config_id": "skoda.enyaq.coup-85-selection.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
@@ -72756,176 +74912,6 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.enyaq.85-suv.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "Skoda",
-      "make_slug": "skoda",
-      "model": "Enyaq",
-      "model_slug": "enyaq",
-      "generation": null,
-      "variant": "85 (SUV)",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": 89.0,
-        "electric_peak_power_kw": 210.0,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.3,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": 2150.0,
-        "gross_vehicle_weight_kg": 2650.0
-      },
-      "spec_provenance": {
-        "electric_continuous_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "electric_peak_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 89.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-        },
-        {
-          "field": "electric_peak_power_kw",
-          "value": 210.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 15.3,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-        },
-        {
-          "field": "curb_weight_kg",
-          "value": 2150.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2650.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
-      "identifiers": []
-    },
-    {
-      "config_id": "skoda.enyaq.85-selection-suv.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "Skoda",
-      "make_slug": "skoda",
-      "model": "Enyaq",
-      "model_slug": "enyaq",
-      "generation": null,
-      "variant": "85 Selection (SUV)",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": 89.0,
-        "electric_peak_power_kw": 210.0,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.3,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": 2150.0,
-        "gross_vehicle_weight_kg": 2650.0
-      },
-      "spec_provenance": {
-        "electric_continuous_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "electric_peak_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 89.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-        },
-        {
-          "field": "electric_peak_power_kw",
-          "value": 210.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 15.3,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-        },
-        {
-          "field": "curb_weight_kg",
-          "value": 2150.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2650.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
-      "identifiers": []
-    },
-    {
       "config_id": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Skoda",
@@ -73099,271 +75085,6 @@
           "reason": "Skoda Enyaq/Elroq 85x/RS continuous power retracted/withheld"
         }
       ],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
-      "identifiers": []
-    },
-    {
-      "config_id": "skoda.enyaq.85x-suv.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "Skoda",
-      "make_slug": "skoda",
-      "model": "Enyaq",
-      "model_slug": "enyaq",
-      "generation": null,
-      "variant": "85x (SUV)",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 220.0,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.6,
-        "measured_consumption_kwh_100km": 18.9,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": 2218.0,
-        "gross_vehicle_weight_kg": 2750.0
-      },
-      "spec_provenance": {
-        "electric_peak_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "measured_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 220.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 15.6,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-        },
-        {
-          "field": "measured_consumption_kwh_100km",
-          "value": 18.9,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-        },
-        {
-          "field": "curb_weight_kg",
-          "value": 2218.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2750.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [
-        {
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-          "reason": "Skoda Enyaq/Elroq 85x/RS continuous power retracted/withheld"
-        }
-      ],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
-      "identifiers": []
-    },
-    {
-      "config_id": "skoda.enyaq.85x-selection-suv.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "Skoda",
-      "make_slug": "skoda",
-      "model": "Enyaq",
-      "model_slug": "enyaq",
-      "generation": null,
-      "variant": "85x Selection (SUV)",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 220.0,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.5,
-        "measured_consumption_kwh_100km": 18.9,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": 2218.0,
-        "gross_vehicle_weight_kg": 2750.0
-      },
-      "spec_provenance": {
-        "electric_peak_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "measured_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 220.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 15.5,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-        },
-        {
-          "field": "measured_consumption_kwh_100km",
-          "value": 18.9,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-        },
-        {
-          "field": "curb_weight_kg",
-          "value": 2218.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2750.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [
-        {
-          "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-          "reason": "Skoda Enyaq/Elroq 85x/RS continuous power retracted/withheld"
-        }
-      ],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
-      "identifiers": []
-    },
-    {
-      "config_id": "skoda.enyaq.coup-85.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "Skoda",
-      "make_slug": "skoda",
-      "model": "Enyaq",
-      "model_slug": "enyaq",
-      "generation": null,
-      "variant": "Coupé 85",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": 89.0,
-        "electric_peak_power_kw": 210.0,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.0,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": 2155.0,
-        "gross_vehicle_weight_kg": 2650.0
-      },
-      "spec_provenance": {
-        "electric_continuous_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
-        "electric_peak_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
-        "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
-        "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
-        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 89.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
-        },
-        {
-          "field": "electric_peak_power_kw",
-          "value": 210.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 15.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
-        },
-        {
-          "field": "curb_weight_kg",
-          "value": 2155.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2650.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -73681,23 +75402,54 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 57270.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-10-15",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-sportline.bev",
+          "note": "Skoda DE Preisliste (Stand 15.10.2026) Enyaq 85x Sportline UVP EUR 57,270 inkl. 19% MwSt ab Importlager",
+          "source_ids": [
+            "R17:skoda.de.pdf:skoda.enyaq.85x-sportline.bev"
+          ]
+        }
+      ],
       "provenance": [
-        "138:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SPORTLINE-RW"
+        "138:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SPORTLINE-RW",
+        "R17:skoda.de.pdf:skoda.enyaq.85x-sportline.bev"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
       "quarantine_notices": [
         {
           "source_id": "138:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SPORTLINE-RW",
           "reason": "Skoda Enyaq/Elroq 85x/RS continuous power retracted/withheld"
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-sportline.bev",
+          "reason": "Enyaq 85x Sportline UVP from official Skoda DE Preis- und Ausstattungsuebersicht (Stand 15.10.2026)."
+        },
+        {
+          "source_id": "R17:skoda.de.pdf:skoda.enyaq.85x-sportline.bev",
+          "reason": "missing_reason=js_gated_technical_data: battery netto kWh / 30-min power / GVW not published in the Preisliste; https://www.skoda-auto.de/modelle/enyaq/enyaq/enyaq-technische-details and https://kontaktcenter.skoda-auto.de/kataloge/enyaq/ are JS-gated -> battery_usable_kwh / electric_continuous_power_kw stay NULL."
         }
       ],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "SKODA_DE_PDF_2026_10",
+        "DE_UVP_PROMOTED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 45,
       "identifiers": []
     },
     {
