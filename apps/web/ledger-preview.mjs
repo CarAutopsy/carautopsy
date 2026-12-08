@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { loadInventory, filterRows, sortRows, CATALOGUE_SORT_KEYS, filterVisibleScenarios, lookupExactNationalCode, ROOT } from "./ledger-data.mjs";
 import { COST_SCOPE_NOTE, buildTcoComparison, renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, scenarioKey } from "./tco-compare.mjs";
 import { renderWorkspacePage } from "./financial-workspace.mjs";
+import { renderAppHeader, APP_SHELL_CSS, APP_SHELL_SCRIPT } from "./app-shell.mjs";
 import { buildSelectorIndex, getMakeOptions } from "./vehicle-selector.mjs";
 import { SUPPORTED_LOCALES, LOCALE_LABELS, resolveLocale, t } from "./i18n.mjs";
 import { THEME_CSS, THEMES, THEME_LABELS, THEME_STORAGE_KEY } from "./themes.mjs";
@@ -316,35 +317,21 @@ const populateMakes = preserveMake => {
   selMake.appendChild(ogAll);
   if (preserveMake && all.includes(preserveMake)) selMake.value = preserveMake;
 };
+const selMarket = document.getElementById("sel-market");
 const updateStatus = () => {
-  const m = selMake.value;
-  const mod = selModel.value;
-  const eng = selEngine.value;
-  btnGo.disabled = !eng;
-  if (eng) {
-    btnGo.textContent = t(locale, "btnOpenVehicle");
-    const rec = records.find(r => r.id === eng);
-    const market = (rec && Array.isArray(rec.offers) && rec.offers[0] && (rec.offers[0].country || rec.offers[0].market)) || "AT";
-    linkWs.href = "/ownership?select=" + encodeURIComponent(eng) + "&market=" + encodeURIComponent(market);
-    statusEl.textContent = rec ? ("Ready (" + rec.productionSpanLabel + "): " + rec.make + " " + rec.model + " — " + rec.engineLabel) : "Configuration selected";
-  } else if (m && mod) {
-    btnGo.textContent = "Show All " + m + " " + mod;
-    linkWs.href = "/ownership";
-    const list = records.filter(r => r.make === m && r.model === mod && (mode !== "new" || r.saleStatus === "ACTIVE_NEW"));
-    statusEl.textContent = list.length + " — " + m + " " + mod;
-  } else if (m) {
-    btnGo.textContent = "Show All " + m;
-    linkWs.href = "/ownership";
-    const list = records.filter(r => r.make === m && (mode !== "new" || r.saleStatus === "ACTIVE_NEW"));
-    statusEl.textContent = list.length + " — " + m;
-  } else {
-    btnGo.textContent = t(locale, "btnFindVehicle");
-    linkWs.href = "/ownership";
-    const scoped = records.filter(r => mode !== "new" || r.saleStatus === "ACTIVE_NEW");
-    const brands = new Set(scoped.map(r => r.make)).size;
-    statusEl.textContent = scoped.length + " / " + brands + " — " + t(locale, "phMake");
-  }
+  const rec = records.find(r => r.id === selEngine.value);
+  const markets = rec?.canonical === true && rec.tcoReady === true ? (rec.markets || []) : [];
+  const previous = selMarket.value;
+  fill(selMarket, "Select registration country", markets.map(code => ({value:code,label:code === "AT" ? "Austria (AT)" : "Germany (DE)"})), !markets.length);
+  if (markets.includes(previous)) selMarket.value = previous;
+  else if (markets.length === 1) selMarket.value = markets[0];
+  const ready = Boolean(rec && markets.includes(selMarket.value));
+  btnGo.disabled = !ready;
+  btnGo.textContent = "Calculate Ownership Cost";
+  linkWs.hidden = true;
+  statusEl.textContent = !rec ? "Select an exact vehicle." : !markets.length ? "Ownership calculation is not available for this configuration." : !ready ? "Choose the country of registration." : rec.make + " " + rec.model + " — " + rec.engineLabel;
 };
+selMarket.addEventListener("change", updateStatus);
 const syncYears = () => {
   const m = selMake.value; const mod = selModel.value;
   const { years, hasUnspecified } = getYearOptions(records, m, mod, mode);
@@ -491,18 +478,12 @@ selEngine.addEventListener("change", () => {
   if (rec) pushRecentVehicle(rec);
 });
 btnGo.addEventListener("click", () => {
+  const rec = records.find(r => r.id === selEngine.value);
+  if (btnGo.disabled || rec?.canonical !== true || rec.tcoReady !== true || !rec.markets.includes(selMarket.value)) return;
   persistCurrentState();
-  if (selEngine.value) {
-    const rec = records.find(r => r.id === selEngine.value);
-    if (rec) pushRecentVehicle(rec);
-    location.assign("/?q=" + encodeURIComponent(selEngine.value) + (locale !== "en" ? "&lang=" + encodeURIComponent(locale) : ""));
-    return;
-  }
-  const sp = new URLSearchParams();
-  if (selMake.value) sp.set("make", selMake.value);
-  if (selModel.value) sp.set("q", selModel.value);
-  if (locale !== "en") sp.set("lang", locale);
-  location.assign("/?" + sp.toString());
+  pushRecentVehicle(rec);
+  const params = new URLSearchParams({select:rec.id,market:selMarket.value,lang:locale});
+  location.assign("/ownership?" + params.toString());
 });
 for (const tab of document.querySelectorAll(".hero-tab")) {
   tab.addEventListener("click", () => {
@@ -539,7 +520,7 @@ function renderSelectorHero(data, preselectedMake = "", locale = "en") {
   const popOptions = popular.map(m => option(m, preselectedMake, m)).join("");
   const allOptions = all.map(m => option(m, preselectedMake && !popular.includes(preselectedMake) ? preselectedMake : "", m)).join("");
   const modeBar = `<div class="mode-bar"><div class="mode-group" role="group" aria-label="Vehicle age mode"><button type="button" class="mode-btn active" data-mode="new" aria-pressed="true">${escape(t(locale, "modeNew"))}</button><button type="button" class="mode-btn" data-mode="used" aria-pressed="false">${escape(t(locale, "modeUsed"))}</button></div><span id="sel-mode-hint" class="mode-hint">${escape(t(locale, "modeHintNew"))}</span></div>`;
-  return `<section class="selector-hero no-print" aria-label="Cascading vehicle selector"><div class="hero-tabs" role="tablist"><button type="button" class="hero-tab active" data-hero-tab="vehicle" role="tab" aria-selected="true">${escape(t(locale, "tabVehicle"))}</button><button type="button" class="hero-tab" data-hero-tab="keyword" role="tab" aria-selected="false">${escape(t(locale, "tabKeyword"))}</button></div><div class="hero-body">${modeBar}<div class="selector-steps"><label class="selector-step"><span class="step-head"><span class="step-num">1</span>${escape(t(locale, "stepMake"))}</span><select id="sel-make"><option value="">${escape(t(locale, "phMake"))}</option>${popular.length ? `<optgroup label="${escape(t(locale, "optgroupPopular"))}">${popOptions}</optgroup>` : ""}<optgroup label="${escape(t(locale, "optgroupAll"))}">${allOptions}</optgroup></select></label><label class="selector-step"><span class="step-head"><span class="step-num">2</span>${escape(t(locale, "stepModel"))}</span><select id="sel-model" disabled><option value="">${escape(t(locale, "phModel"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">3</span>${escape(t(locale, "stepYear"))}</span><select id="sel-year" disabled><option value="">${escape(t(locale, "phYear"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">4</span>${escape(t(locale, "stepType"))}</span><select id="sel-type" disabled><option value="">${escape(t(locale, "phType"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">5</span>${escape(t(locale, "stepEngine"))}</span><select id="sel-engine" disabled><option value="">${escape(t(locale, "phEngine"))}</option></select></label></div><div class="selector-actions"><span id="sel-summary" class="sel-status">${selectorRecords.filter(r => r.saleStatus === "ACTIVE_NEW").length}</span><div class="selector-cta-group"><button type="button" id="sel-go" class="btn-hero-primary" disabled>${escape(t(locale, "btnFindVehicle"))}</button><a href="/workspace" id="sel-workspace" class="btn-hero-secondary">${escape(t(locale, "btnWorkspace"))}</a></div></div><div id="sel-recent-bar" class="recent-bar is-empty"><strong>${escape(t(locale, "recentLabel"))}</strong><span id="sel-recent-list" style="display:flex;flex-wrap:wrap;gap:6px"></span><button type="button" id="sel-recent-clear" class="recent-clear">${escape(t(locale, "clearHistory"))}</button></div></div><script type="application/json" id="vehicle-selector-data">${json}</script><script type="module">${selectorClientScript}</script></section>`;
+  return `<section class="selector-hero no-print" aria-label="Cascading vehicle selector"><div class="hero-tabs" role="tablist"><button type="button" class="hero-tab active" data-hero-tab="vehicle" role="tab" aria-selected="true">${escape(t(locale, "tabVehicle"))}</button><button type="button" class="hero-tab" data-hero-tab="keyword" role="tab" aria-selected="false">${escape(t(locale, "tabKeyword"))}</button></div><div class="hero-body">${modeBar}<div class="selector-steps"><label class="selector-step"><span class="step-head"><span class="step-num">1</span>${escape(t(locale, "stepMake"))}</span><select id="sel-make"><option value="">${escape(t(locale, "phMake"))}</option>${popular.length ? `<optgroup label="${escape(t(locale, "optgroupPopular"))}">${popOptions}</optgroup>` : ""}<optgroup label="${escape(t(locale, "optgroupAll"))}">${allOptions}</optgroup></select></label><label class="selector-step"><span class="step-head"><span class="step-num">2</span>${escape(t(locale, "stepModel"))}</span><select id="sel-model" disabled><option value="">${escape(t(locale, "phModel"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">3</span>${escape(t(locale, "stepYear"))}</span><select id="sel-year" disabled><option value="">${escape(t(locale, "phYear"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">4</span>${escape(t(locale, "stepType"))}</span><select id="sel-type" disabled><option value="">${escape(t(locale, "phType"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">5</span>${escape(t(locale, "stepEngine"))}</span><select id="sel-engine" disabled><option value="">${escape(t(locale, "phEngine"))}</option></select></label></div><div class="selector-actions"><span id="sel-summary" class="sel-status">${selectorRecords.filter(r => r.saleStatus === "ACTIVE_NEW").length}</span><div class="selector-cta-group"><label>Registration country<select id="sel-market" disabled><option value="">Select registration country</option></select></label><button type="button" id="sel-go" class="btn-hero-primary" disabled>${escape(t(locale, "btnFindVehicle"))}</button><span id="sel-workspace" hidden></span></div></div><div id="sel-recent-bar" class="recent-bar is-empty"><strong>${escape(t(locale, "recentLabel"))}</strong><span id="sel-recent-list" style="display:flex;flex-wrap:wrap;gap:6px"></span><button type="button" id="sel-recent-clear" class="recent-clear">${escape(t(locale, "clearHistory"))}</button></div></div><script type="application/json" id="vehicle-selector-data">${json}</script><script type="module">${selectorClientScript}</script></section>`;
 }
 
 function renderComparatorSection(scenarios, ownerInternal = false) {
@@ -583,10 +564,10 @@ export function page(data, url, options = {}) {
     const calcRows = qParam ? filterRows(data.rows, qParam, makeParam, "", "", "", "") : [];
     const selectedRow = calcRows.length === 1 ? calcRows[0] : null;
     const spotlight = selectedRow
-      ? `<section class="spotlight-bar no-print" aria-label="Selected vehicle summary"><div><strong>${escape(selectedRow.name)}</strong><br><span class="muted">${escape(selectedRow.status)}</span></div><div class="spotlight-actions"><a href="/ownership?select=${encodeURIComponent(selectedRow.id)}" class="btn-hero-primary">Calculate Ownership Cost</a></div></section>`
+      ? `<section class="spotlight-bar no-print" aria-label="Selected vehicle summary"><div><strong>${escape(selectedRow.name)}</strong><br><span class="muted">${escape(selectedRow.status)}</span></div><div class="spotlight-actions"><span class="muted">Choose an exact engine configuration in the selector above.</span></div></section>`
       : "";
     const nav = `<nav class="top-nav no-print" aria-label="Primary navigation"><a href="/" class="nav-link active">Ownership Calculator</a><a href="/database" class="nav-link">Vehicle Database</a></nav>`;
-    return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy - Ownership Cost Calculator</title><style>${css}</style></head><body><header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">Vehicle Ownership Cost Calculator</span></div>${nav}</header><main><h1>Ownership Cost Calculator</h1><p class="muted">Select a vehicle below, then calculate its full ownership cost. All financial results are computed by the authoritative engine.</p>${renderSelectorHero(data, makeParam, locale)}${spotlight}</main></body></html>`;
+    return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy - Ownership Cost Calculator</title><style>${css}${APP_SHELL_CSS}</style></head><body>${renderAppHeader(locale)}${APP_SHELL_SCRIPT}<main><h1>Ownership Cost Calculator</h1><p class="muted">Select a vehicle below, then calculate its full ownership cost. All financial results are computed by the authoritative engine.</p>${renderSelectorHero(data, makeParam, locale)}${spotlight}</main></body></html>`;
   }
   const q = url.searchParams.get("q") ?? "";
   const make = url.searchParams.get("make") ?? "";
@@ -694,14 +675,33 @@ export function page(data, url, options = {}) {
   const isExactVehicleView = Boolean(q && rows.length === 1 && rows[0].id === q);
   const directoryDrawer = `<details class="directory-drawer no-print" id="directory-drawer"${filterActive && !isExactVehicleView ? " open" : ""}><summary>${escape(t(locale, "directorySummary"))} (${c.distinct_manufacturers} ${escape(t(locale, "kpiManufacturers").toLowerCase())} · ${Number(c.unique_configurations ?? 0).toLocaleString("en-US")} ${escape(t(locale, "kpiConfigurations").toLowerCase())} · ${c.tco_ready_count ?? 0} ${escape(t(locale, "kpiTcoReady"))})</summary><p class="muted" style="margin-top:10px">${c.distinct_manufacturers} manufacturers · ${c.unique_configurations} configurations (avg field coverage ${c.average_completeness_score}%) · ${c.configs_with_price} with price · ${c.configs_with_power} with power · ${c.configs_with_battery} with battery · ${c.tco_ready_count ?? 0} statutory TCO-ready (${c.tco_near_ready_count ?? 0} near-ready) · FIRST100 families: ${c.first100_families_with_configs ?? "UNKNOWN"} of ${c.first100_families_total ?? "UNKNOWN"} populated, ${c.family_gaps ?? "UNKNOWN"} unpopulated gaps</p><p class="note">Missing fields are never invented or coerced to zero. European commercial stock is separated from Historical and Non-European research records. ${scopeNote}</p><nav class="pills no-print" aria-label="Quick filters">${quickPills}</nav><form class="filters no-print" action="/" method="get" aria-label="Inventory filters"><label>Search / Code<input name="q" value="${escape(q)}" placeholder="Tesla, XPeng, AXK103, 1CO101, TSN:ABK…"></label><label>Segment<select name="segment"><option value="">All segments</option>${segments.map(x => option(x, segment)).join("")}</select></label><label>Manufacturer<select name="make"><option value="">All manufacturers</option>${makes.map(x => option(x, make)).join("")}</select></label><label>Powertrain<select name="powertrain"><option value="">All powertrains</option>${powertrains.map(x => option(x, powertrain)).join("")}</select></label><label>TCO Readiness<select name="tco"><option value="">All readiness</option>${option("scenario", tcoFilter, `${c.tco_scenario_count ?? "UNKNOWN"} EV Operating & Tax Scenarios`)}${option("ready", tcoFilter, "TCO Ready (AT / DE)")}${option("near-ready", tcoFilter, `Near TCO-Ready (${c.tco_near_ready_count ?? 0})`)}${option("missing", tcoFilter, "EU Missing Statutory Fields")}${option("research", tcoFilter, "Research Only (not TCO-ready)")}</select></label><label>Record type<select name="category"><option value="">All record types</option>${categories.map(x => option(x, category)).join("")}</select></label><label>Sort<select name="sort">${option("default", sort, "Default (make & model)")}${option("price_asc", sort, "Price (low to high)")}${option("power_desc", sort, "Power (high to low)")}${option("completeness_desc", sort, "Field coverage (high to low)")}</select></label><button type="submit">Apply</button></form></details>`;
   const spotlightBanner = isExactVehicleView
-    ? `<section class="spotlight-bar no-print" aria-label="Selected vehicle summary"><div><strong>${escape(rows[0].name)}</strong><br><span class="muted">${escape(rows[0].status)}</span></div><div class="spotlight-actions"><a href="/ownership?select=${encodeURIComponent(rows[0].id)}" class="btn-hero-secondary">${escape(t(locale, "btnWorkspace"))}</a><a href="${langUrl(locale)}" class="reset-filters">${escape(t(locale, "clearHistory"))}</a></div></section>`
+    ? `<section class="spotlight-bar no-print" aria-label="Selected vehicle summary"><div><strong>${escape(rows[0].name)}</strong><br><span class="muted">${escape(rows[0].status)}</span></div><div class="spotlight-actions"><a href="/?lang=${encodeURIComponent(locale)}" class="btn-hero-secondary">Select for ownership calculation</a><a href="${langUrl(locale)}" class="reset-filters">${escape(t(locale, "clearHistory"))}</a></div></section>`
     : "";
   const catalogueBlock = `<p class="result">${rows.length} matching records${showing}${resetLink}</p><section id="catalogue" role="region" aria-label="Vehicle catalogue">${sections || emptyState}</section>${pagination}`;
   const mainBody = isExactVehicleView
     ? `${renderSelectorHero(data, make, locale)}${spotlightBanner}${catalogueBlock}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario", "", ownerInternal)}${renderComparatorSection(data.tcoScenarios, ownerInternal)}`
     : `${renderSelectorHero(data, make, locale)}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario", "", ownerInternal)}${renderComparatorSection(data.tcoScenarios, ownerInternal)}${catalogueBlock}`;
 
-  return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — ${escape(t(locale, "pageTitle"))}</title><style>${css}</style></head><body><header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">${escape(t(locale, "headerTagline"))}</span></div><nav class="top-nav no-print" aria-label="Primary navigation">${langSwitcher}${themePicker}<a href="/" class="nav-link">Ownership Calculator</a><a href="/database" class="nav-link active">Vehicle Database</a></nav></header><main><h1>${escape(t(locale, "pageTitle"))}</h1>${mainBody}</main></body></html>`;
+  return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — ${escape(t(locale, "pageTitle"))}</title><style>${css}${APP_SHELL_CSS}</style></head><body>${renderAppHeader(locale,"database")}${APP_SHELL_SCRIPT}<main><h1>${escape(t(locale, "pageTitle"))}</h1>${mainBody}</main></body></html>`;
+}
+
+async function fetchCanonicalSelectorRows() {
+  const rows = [], ids = new Set();
+  let total = null;
+  for (let offset = 0; offset < 100000; offset += 100) {
+    const response = await fetch(ENGINE_BASE + "/vehicles?limit=100&offset=" + offset, {signal:AbortSignal.timeout(10000)});
+    if (!response.ok) throw Error("Engine catalogue unavailable");
+    const page = await response.json();
+    if (!Number.isInteger(page.total) || page.total < 0 || !Array.isArray(page.items) || page.offset !== offset) throw Error("Invalid engine catalogue page");
+    if (total === null) total = page.total;
+    if (total !== page.total || page.items.length !== Math.min(100,total-offset)) throw Error("Incomplete engine catalogue");
+    for (const item of page.items) {
+      if (typeof item.variant_id !== "string" || ids.has(item.variant_id)) throw Error("Invalid or duplicate canonical identity");
+      ids.add(item.variant_id); rows.push(item);
+    }
+    if (rows.length === total) return rows;
+  }
+  throw Error("Engine catalogue exceeded pagination bound");
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
@@ -738,22 +738,7 @@ if (isMain) {
     if (url.pathname === "/api/vehicle-selector") {
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       try {
-        const data = await loadInventory(ROOT, { allowOwnerInternal: false });
-        let rows = data.rows;
-        try {
-          const all = [];
-          let offset = 0;
-          while (true) {
-            const er = await fetch(ENGINE_BASE + "/vehicles?limit=100&offset=" + offset);
-            if (!er.ok) break;
-            const ej = await er.json();
-            const items = Array.isArray(ej.items) ? ej.items : [];
-            all.push(...items);
-            if (items.length < 100 || all.length >= (ej.total || 0)) break;
-            offset += 100;
-          }
-          if (all.length) rows = all;
-        } catch (e) { /* fallback to ledger rows */ }
+        const rows = await fetchCanonicalSelectorRows();
         const records = buildSelectorIndex(rows);
         res.writeHead(200);
         res.end(req.method === "HEAD" ? "" : JSON.stringify({ count: records.length, total_configurations: rows.length, records }));
@@ -771,6 +756,7 @@ if (isMain) {
         const params = new URLSearchParams();
         params.set("select", select);
         if (market) params.set("market", market);
+        if (url.searchParams.get("lang")) params.set("lang", resolveLocale(url.searchParams.get("lang")));
         res.writeHead(302, { Location: "/ownership?" + params.toString() });
         res.end();
         return;
@@ -783,7 +769,7 @@ if (isMain) {
       const single = url.pathname === "/ownership";
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.writeHead(200);
-      res.end(req.method === "HEAD" ? "" : renderWorkspacePage(single));
+      res.end(req.method === "HEAD" ? "" : renderWorkspacePage(single, resolveLocale(url.searchParams.get("lang"))));
       return;
     }
     if (url.pathname === "/database") {
@@ -796,20 +782,7 @@ if (isMain) {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     try {
       const data = await loadInventory(ROOT, { allowOwnerInternal: false });
-      try {
-        const all = [];
-        let offset = 0;
-        while (true) {
-          const er = await fetch(ENGINE_BASE + "/vehicles?limit=100&offset=" + offset);
-          if (!er.ok) break;
-          const ej = await er.json();
-          const items = Array.isArray(ej.items) ? ej.items : [];
-          all.push(...items);
-          if (items.length < 100 || all.length >= (ej.total || 0)) break;
-          offset += 100;
-        }
-        if (all.length) data.selectorRecords = all;
-      } catch (e) { console.error("selector fetch failed:", e && e.message); }
+      data.selectorRecords = await fetchCanonicalSelectorRows();
       res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false }));
     } catch (error) { console.error("Inventory load failed:", error); res.statusCode = 503; res.end("<!doctype html><h1>Vehicle inventory could not be loaded</h1><p>Check the local terminal for the missing or invalid source file.</p>"); }
   });
