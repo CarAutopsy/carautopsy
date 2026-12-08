@@ -16,7 +16,7 @@ console.error("ENGINE_BASE is", ENGINE_BASE);
 
 export function proxyEngine(req, res, url, engineBase = ENGINE_BASE) {
   const allowedGet = new Set(["/health", "/defaults", "/facets", "/vehicles"]);
-  const allowedPost = new Set(["/scenario", "/report", "/finance"]);
+  const allowedPost = new Set(["/scenario", "/report", "/finance", "/estimate-bev"]);
   const upstreamPath = url.pathname.slice("/engine".length) || "/";
   const isAllowedGet = req.method === "GET" && (allowedGet.has(upstreamPath) || upstreamPath.startsWith("/vehicles/"));
   const isAllowedPost = req.method === "POST" && allowedPost.has(upstreamPath);
@@ -312,7 +312,11 @@ const currentRecord = () => {
   const group = versionGroups[Number(selEngine.value)];
   if (selEngine.value === "" || !group) return null;
   if (group.records.length === 1) return group.records[0];
-  return group.records.find(r => r.id === detailSelect.value) || null;
+  const accepted=group.records.filter(r=>r.engineId&&r.tcoReady&&r.markets.includes(selMarket.value));
+  if(accepted.length===1)return accepted[0];
+  const offered=group.records.filter(r=>r.offerYears?.includes(Number(selYear.value)));
+  if(offered.length===1)return offered[0];
+  return null;
 };
 const updateStatus = () => {
   const rec = currentRecord();
@@ -322,7 +326,7 @@ const updateStatus = () => {
   btnGo.disabled = !ready;
   btnGo.textContent = calculable ? "Calculate Ownership Cost" : "View Ownership Analysis";
   linkWs.hidden = true;
-  statusEl.textContent = !rec ? (group ? "Several technical configurations share this name. Choose an exact configuration." : "Select an exact vehicle.") : !selMarket.value ? "Choose the country of registration." : !calculable ? "Vehicle found. Open its ownership analysis to see missing calculation inputs." : rec.make + " " + rec.model + " — " + rec.engineLabel;
+  statusEl.textContent = !rec ? (group ? "This version has conflicting identities. Search using a national vehicle code." : "Select an exact vehicle.") : !selMarket.value ? "Choose the country of registration." : !calculable ? "Vehicle found. Open its ownership analysis to see missing calculation inputs." : rec.make + " " + rec.model + " — " + rec.engineLabel;
 };
 selMarket.addEventListener("change", updateStatus);
 detailSelect.addEventListener("change", updateStatus);
@@ -356,8 +360,8 @@ const syncBodies = () => {
 const syncExact = () => {
   const group=selEngine.value===""?null:versionGroups[Number(selEngine.value)];
   const rows=group?.records||[];
-  detailWrap.hidden=rows.length<=1;
-  fill(detailSelect,"Choose exact configuration",rows.length>1?rows.map((r,i)=>({value:r.id,label:"Configuration "+(i+1)+(r.productionFrom?" — recorded model year "+r.productionFrom:" — year unspecified")+(r.engineId&&r.tcoReady?" · calculation available for supported market":" · identity or inputs incomplete")})):[],rows.length<=1);
+  detailWrap.hidden=true;
+  fill(detailSelect,"Choose exact configuration",[],true);
   updateStatus();
 };
 const syncEngines = () => {
@@ -784,7 +788,25 @@ if (isMain) {
         if (market==="DE" && !fields.get("Maximum permissible mass")) missing.push("Maximum permissible mass");
         if (!fields.get("Price ("+market+")")) missing.push("Market-specific acquisition offer");
         missing.push("Accepted exact engine configuration");
-        res.end(JSON.stringify({id:row.id,make:row.make,model:row.model,version:row.variant,market,missing}));
+        const inputs=row.estimateInputs;
+        let estimate=null;
+        if(inputs?.powertrain==="bev") {
+          const prices=inputs.prices.filter(p=>p.market===market && p.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+          const ref=market==="AT" && row.make==="Tesla" && row.model==="Model 3" && row.generation==="Highland" ? {
+            "Standard Range RWD":{power:88,mass:1847,cons:12.2},
+            "Long Range RWD":{power:90,mass:1822,cons:13.6},
+            "Long Range AWD":{power:153,mass:1899,cons:14.3},
+            "Performance":{power:190,mass:1929,cons:15.8}
+          }[row.variant]:null;
+          estimate={gross_price_eur:prices[0]?.price??null, price_date:prices[0]?.date??null,
+            own_weight_kg:inputs.ownWeight??(ref?ref.mass-75:inputs.curbWeight),
+            maximum_mass_kg:inputs.maxMass,continuous_power_kw:inputs.continuousPower??ref?.power??null,
+            consumption_kwh_100km:inputs.consumption??ref?.cons??null,
+            registration_date:new Date().toISOString().slice(0,10),
+            note:"Editable scenario assumptions, not verified registration values. Where used, Tesla reference motor powers are summed and MRO less 75 kg is a weight proxy; verify against the registration certificate. Recorded offer and consumption may refer to a different edition. German destination fees may be additional.",
+            reference:ref?"https://www.tesla.com/de_AT/support/maximum-30-minute-power-values":null};
+        }
+        res.end(JSON.stringify({id:row.id,make:row.make,model:row.model,version:row.variant,market,missing,estimate,powertrain:row.powertrain}));
       } catch(error) {res.writeHead(503);res.end(JSON.stringify({error:"Vehicle ledger unavailable."}));}
       return;
     }
