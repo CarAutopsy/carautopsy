@@ -259,7 +259,7 @@ applyHash();
 // Inline browser module for the 5-step Oponeo-style cascading vehicle selector.
 // No backticks or ${} inside so it embeds safely in the page template.
 const selectorClientScript = `
-import { getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, YEAR_UNSPECIFIED, TYPE_ALL } from "/vehicle-selector.mjs";
+import { getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, groupCommercialVersions, YEAR_UNSPECIFIED, TYPE_ALL } from "/vehicle-selector.mjs";
 import { t, translateTypeLabel, resolveLocale } from "/i18n.mjs";
 import { THEME_STORAGE_KEY, resolveTheme } from "/themes.mjs";
 const records = JSON.parse(document.getElementById("vehicle-selector-data").textContent || "[]");
@@ -267,6 +267,7 @@ let locale = resolveLocale(document.documentElement.lang || "en");
 const selMake = document.getElementById("sel-make");
 const selModel = document.getElementById("sel-model");
 const selYear = document.getElementById("sel-year");
+const selGen = document.getElementById("sel-generation");
 const selType = document.getElementById("sel-type");
 const selEngine = document.getElementById("sel-engine");
 const btnGo = document.getElementById("sel-go");
@@ -304,20 +305,26 @@ const populateMakes = preserveMake => {
   if (preserveMake && all.includes(preserveMake)) selMake.value = preserveMake;
 };
 const selMarket = document.getElementById("sel-market");
+const detailSelect = document.getElementById("sel-exact");
+const detailWrap = document.getElementById("sel-exact-wrap");
+let versionGroups = [];
+const currentRecord = () => {
+  const group = versionGroups[Number(selEngine.value)];
+  if (selEngine.value === "" || !group) return null;
+  if (group.records.length === 1) return group.records[0];
+  return group.records.find(r => r.id === detailSelect.value) || null;
+};
 const updateStatus = () => {
-  const rec = records.find(r => r.id === selEngine.value);
-  const markets = rec?.canonical === true && rec.tcoReady === true ? (rec.markets || []) : [];
-  const previous = selMarket.value;
-  fill(selMarket, "Select registration country", markets.map(code => ({value:code,label:code === "AT" ? "Austria (AT)" : "Germany (DE)"})), !markets.length);
-  if (markets.includes(previous)) selMarket.value = previous;
-  else if (markets.length === 1) selMarket.value = markets[0];
-  const ready = Boolean(rec && markets.includes(selMarket.value));
+  const rec = currentRecord();
+  const group = selEngine.value === "" ? null : versionGroups[Number(selEngine.value)];
+  const ready = Boolean(rec?.engineId && rec.canonical === true && rec.tcoReady === true && rec.markets.includes(selMarket.value));
   btnGo.disabled = !ready;
   btnGo.textContent = "Calculate Ownership Cost";
   linkWs.hidden = true;
-  statusEl.textContent = !rec ? "Select an exact vehicle." : !markets.length ? (rec.canonical ? "Engine inputs or a valid market offer are missing for this configuration." : "Vehicle found in the ledger. Exact engine mapping and acceptance are not yet established.") : !ready ? "Choose the country of registration." : rec.make + " " + rec.model + " — " + rec.engineLabel;
+  statusEl.textContent = !rec ? (group ? "Several technical configurations share this name. Choose an exact configuration." : "Select an exact vehicle.") : !selMarket.value ? "Choose the country of registration." : !ready ? "Vehicle found. Calculation is not available for this exact configuration and country." : rec.make + " " + rec.model + " — " + rec.engineLabel;
 };
 selMarket.addEventListener("change", updateStatus);
+detailSelect.addEventListener("change", updateStatus);
 const syncYears = () => {
   const m = selMake.value; const mod = selModel.value;
   const { years, hasUnspecified } = getYearOptions(records, m, mod, mode);
@@ -327,36 +334,52 @@ const syncYears = () => {
   if (items.length === 1) selYear.value = items[0].value;
   syncTypes();
 };
+const candidatesForYear = () => {
+  const m=selMake.value, mod=selModel.value, yr=selYear.value;
+  return getEngineOptions(records,m,mod,yr,TYPE_ALL,mode);
+};
+const generationKey = r => r.generation || "__UNKNOWN__";
+const bodyKey = r => r.bodyStyleKey || "__UNKNOWN__";
 const syncTypes = () => {
-  const m = selMake.value; const mod = selModel.value; const yr = selYear.value;
-  const { types, options, hasAllFallback } = getTypeOptions(records, m, mod, yr, mode);
-  const srcList = options && options.length ? options : types.map(v => ({ value: v, bodyStyleKey: null, generation: null }));
-  const items = srcList.map(opt => ({ value: opt.value, label: translateTypeLabel(locale, opt.bodyStyleKey, opt.generation, opt.value) }));
-  if (hasAllFallback) items.push({ value: TYPE_ALL, label: types.length ? t(locale, "typeAllOther") : t(locale, "typeAllConfigs") });
-  fill(selType, t(locale, "phType"), items, !yr);
-  if (items.length === 1) selType.value = items[0].value;
+  const generations = [...new Set(candidatesForYear().map(generationKey))].sort();
+  fill(selGen,"Select generation",generations.map(v=>({value:v,label:v==="__UNKNOWN__"?"Unspecified":v})),!selYear.value);
+  if(generations.length===1) selGen.value=generations[0];
+  syncBodies();
+};
+const syncBodies = () => {
+  const bodies=[...new Set(candidatesForYear().filter(r=>generationKey(r)===selGen.value).map(bodyKey))].sort();
+  fill(selType,"Select body type",bodies.map(v=>({value:v,label:v==="__UNKNOWN__"?"Unspecified":translateTypeLabel(locale,v,null,v)})),!selGen.value);
+  if(bodies.length===1) selType.value=bodies[0];
   syncEngines();
 };
-const syncEngines = () => {
-  const m = selMake.value; const mod = selModel.value; const yr = selYear.value; const tp = selType.value;
-  const matches = getEngineOptions(records, m, mod, yr, tp, mode);
-  const items = matches.map(r => ({ value: r.id, label: r.engineLabel }));
-  fill(selEngine, t(locale, "phEngine"), items, !tp);
-  if (items.length === 1) selEngine.value = items[0].value;
+const syncExact = () => {
+  const group=selEngine.value===""?null:versionGroups[Number(selEngine.value)];
+  const rows=group?.records||[];
+  detailWrap.hidden=rows.length<=1;
+  fill(detailSelect,"Choose exact configuration",rows.length>1?rows.map((r,i)=>({value:r.id,label:"Configuration "+(i+1)+(r.productionFrom?" — recorded model year "+r.productionFrom:" — year unspecified")+(r.engineId&&r.tcoReady?" · calculation available for supported market":" · identity or inputs incomplete")})):[],rows.length<=1);
   updateStatus();
+};
+const syncEngines = () => {
+  const matches=candidatesForYear().filter(r=>generationKey(r)===selGen.value&&bodyKey(r)===selType.value);
+  versionGroups=groupCommercialVersions(matches);
+  fill(selEngine,"Select vehicle version",versionGroups.map((g,i)=>({value:String(i),label:g.label})),!selType.value);
+  if(versionGroups.length===1) selEngine.value="0";
+  syncExact();
 };
 selMake.addEventListener("change", () => {
   const models = getModelOptions(records, selMake.value, mode);
   fill(selModel, t(locale, "phModel"), models, !selMake.value);
   fill(selYear, t(locale, "phYear"), [], true);
-  fill(selType, t(locale, "phType"), [], true);
+  fill(selGen, "Select generation", [], true);
+  fill(selType, "Select body type", [], true);
   fill(selEngine, t(locale, "phEngine"), [], true);
   if (models.length === 1) { selModel.value = models[0]; syncYears(); } else { updateStatus(); }
 });
 selModel.addEventListener("change", syncYears);
 selYear.addEventListener("change", syncTypes);
+selGen.addEventListener("change", syncBodies);
 selType.addEventListener("change", syncEngines);
-selEngine.addEventListener("change", updateStatus);
+selEngine.addEventListener("change", syncExact);
 for (const btn of document.querySelectorAll(".mode-btn")) {
   btn.addEventListener("click", () => {
     mode = btn.dataset.mode === "used" ? "used" : "new";
@@ -385,16 +408,16 @@ const recentClear = document.getElementById("sel-recent-clear");
 const loadJsonStorage = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; } };
 const saveJsonStorage = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
 const persistCurrentState = () => {
-  saveJsonStorage(LAST_KEY, { mode, make: selMake.value, model: selModel.value, year: selYear.value, type: selType.value, engine: selEngine.value });
+  saveJsonStorage(LAST_KEY, { mode, make: selMake.value, model: selModel.value, year: selYear.value, type: selType.value, generation: selGen.value, engine: currentRecord()?.id || "", market:selMarket.value });
 };
 const pushRecentVehicle = rec => {
   if (!rec) return;
   const entry = {
     id: rec.id, make: rec.make, model: rec.model,
     year: selYear.value || String(rec.productionFrom || ""),
-    type: selType.value || (rec.typeLabel || ""),
+    type: selType.value, generation:selGen.value, market:selMarket.value,
     mode,
-    label: rec.make + " " + rec.model + (selYear.value ? " (" + selYear.value + ")" : "") + (rec.priceLabel ? " · " + rec.priceLabel : "")
+    label: rec.make + " " + rec.model + " — " + rec.engineLabel
   };
   const prev = Array.isArray(loadJsonStorage(RECENT_KEY)) ? loadJsonStorage(RECENT_KEY) : [];
   const next = [entry, ...prev.filter(x => x && x.id !== entry.id)].slice(0, 6);
@@ -439,12 +462,12 @@ const applySavedSelection = st => {
       if (st.year && [...selYear.options].some(o => o.value === String(st.year))) {
         selYear.value = String(st.year);
         syncTypes();
-        if (st.type && [...selType.options].some(o => o.value === st.type)) {
-          selType.value = st.type;
-          syncEngines();
-          const engId = st.engine || st.id;
-          if (engId && [...selEngine.options].some(o => o.value === engId)) selEngine.value = engId;
-        }
+        if (st.generation && [...selGen.options].some(o=>o.value===st.generation)) { selGen.value=st.generation; syncBodies(); }
+        if (st.type && [...selType.options].some(o=>o.value===st.type)) { selType.value=st.type; syncEngines(); }
+        const id=st.engine||st.id;
+        const index=versionGroups.findIndex(g=>g.records.some(r=>r.id===id));
+        if(index>=0){selEngine.value=String(index);syncExact();if([...detailSelect.options].some(o=>o.value===id))detailSelect.value=id;}
+        if(["AT","DE"].includes(st.market))selMarket.value=st.market;
       }
     }
   }
@@ -457,18 +480,21 @@ if (recentClear) {
 selMake.addEventListener("change", () => { persistCurrentState(); });
 selModel.addEventListener("change", () => { persistCurrentState(); });
 selYear.addEventListener("change", () => { persistCurrentState(); });
-selType.addEventListener("change", () => { persistCurrentState(); });
+selGen.addEventListener("change", persistCurrentState);
+selType.addEventListener("change", persistCurrentState);
+selMarket.addEventListener("change", persistCurrentState);
+detailSelect.addEventListener("change", persistCurrentState);
 selEngine.addEventListener("change", () => {
   persistCurrentState();
-  const rec = records.find(r => r.id === selEngine.value);
+  const rec = currentRecord();
   if (rec) pushRecentVehicle(rec);
 });
 btnGo.addEventListener("click", () => {
-  const rec = records.find(r => r.id === selEngine.value);
-  if (btnGo.disabled || rec?.canonical !== true || rec.tcoReady !== true || !rec.markets.includes(selMarket.value)) return;
+  const rec = currentRecord();
+  if (btnGo.disabled || !rec?.engineId || rec.canonical !== true || rec.tcoReady !== true || !rec.markets.includes(selMarket.value)) return;
   persistCurrentState();
   pushRecentVehicle(rec);
-  const params = new URLSearchParams({select:rec.id,market:selMarket.value,lang:locale});
+  const params = new URLSearchParams({select:rec.engineId,market:selMarket.value,lang:locale});
   location.assign("/ownership?" + params.toString());
 });
 for (const tab of document.querySelectorAll(".hero-tab")) {
@@ -506,7 +532,7 @@ function renderSelectorHero(data, preselectedMake = "", locale = "en") {
   const popOptions = popular.map(m => option(m, preselectedMake, m)).join("");
   const allOptions = all.map(m => option(m, preselectedMake && !popular.includes(preselectedMake) ? preselectedMake : "", m)).join("");
   const modeBar = `<div class="mode-bar"><div class="mode-group" role="group" aria-label="Vehicle age mode"><button type="button" class="mode-btn active" data-mode="new" aria-pressed="true">${escape(t(locale, "modeNew"))}</button><button type="button" class="mode-btn" data-mode="used" aria-pressed="false">${escape(t(locale, "modeUsed"))}</button></div><span id="sel-mode-hint" class="mode-hint">${escape(t(locale, "modeHintNew"))}</span></div>`;
-  return `<section class="selector-hero no-print" aria-label="Cascading vehicle selector"><div class="hero-tabs" role="tablist"><button type="button" class="hero-tab active" data-hero-tab="vehicle" role="tab" aria-selected="true">${escape(t(locale, "tabVehicle"))}</button><button type="button" class="hero-tab" data-hero-tab="keyword" role="tab" aria-selected="false">${escape(t(locale, "tabKeyword"))}</button></div><div class="hero-body">${modeBar}<div class="selector-steps"><label class="selector-step"><span class="step-head"><span class="step-num">1</span>${escape(t(locale, "stepMake"))}</span><select id="sel-make"><option value="">${escape(t(locale, "phMake"))}</option>${popular.length ? `<optgroup label="${escape(t(locale, "optgroupPopular"))}">${popOptions}</optgroup>` : ""}<optgroup label="${escape(t(locale, "optgroupAll"))}">${allOptions}</optgroup></select></label><label class="selector-step"><span class="step-head"><span class="step-num">2</span>${escape(t(locale, "stepModel"))}</span><select id="sel-model" disabled><option value="">${escape(t(locale, "phModel"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">3</span>${escape(t(locale, "stepYear"))}</span><select id="sel-year" disabled><option value="">${escape(t(locale, "phYear"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">4</span>${escape(t(locale, "stepType"))}</span><select id="sel-type" disabled><option value="">${escape(t(locale, "phType"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">5</span>${escape(t(locale, "stepEngine"))}</span><select id="sel-engine" disabled><option value="">${escape(t(locale, "phEngine"))}</option></select></label></div><div class="selector-actions"><span id="sel-summary" class="sel-status">${selectorRecords.filter(r => r.saleStatus === "ACTIVE_NEW").length}</span><div class="selector-cta-group"><label>Registration country<select id="sel-market" disabled><option value="">Select registration country</option></select></label><button type="button" id="sel-go" class="btn-hero-primary" disabled>${escape(t(locale, "btnFindVehicle"))}</button><span id="sel-workspace" hidden></span></div></div><div id="sel-recent-bar" class="recent-bar is-empty"><strong>${escape(t(locale, "recentLabel"))}</strong><span id="sel-recent-list" style="display:flex;flex-wrap:wrap;gap:6px"></span><button type="button" id="sel-recent-clear" class="recent-clear">${escape(t(locale, "clearHistory"))}</button></div></div><script type="application/json" id="vehicle-selector-data">${json}</script><script type="module">${selectorClientScript}</script></section>`;
+  return `<section class="selector-hero no-print" aria-label="Cascading vehicle selector"><div class="hero-tabs" role="tablist"><button type="button" class="hero-tab active" data-hero-tab="vehicle" role="tab" aria-selected="true">${escape(t(locale, "tabVehicle"))}</button><button type="button" class="hero-tab" data-hero-tab="keyword" role="tab" aria-selected="false">${escape(t(locale, "tabKeyword"))}</button></div><div class="hero-body">${modeBar}<div class="selector-market"><label>Registration country<select id="sel-market"><option value="">Select registration country</option><option value="AT">Austria (AT)</option><option value="DE">Germany (DE)</option></select></label></div><div class="selector-steps" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="selector-step"><span class="step-head"><span class="step-num">1</span>${escape(t(locale, "stepMake"))}</span><select id="sel-make"><option value="">${escape(t(locale, "phMake"))}</option>${popular.length ? `<optgroup label="${escape(t(locale, "optgroupPopular"))}">${popOptions}</optgroup>` : ""}<optgroup label="${escape(t(locale, "optgroupAll"))}">${allOptions}</optgroup></select></label><label class="selector-step"><span class="step-head"><span class="step-num">2</span>${escape(t(locale, "stepModel"))}</span><select id="sel-model" disabled><option value="">${escape(t(locale, "phModel"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">3</span>${escape(t(locale, "stepYear"))}</span><select id="sel-year" disabled><option value="">${escape(t(locale, "phYear"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">4</span>Generation</span><select id="sel-generation" disabled><option value="">Select generation</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">5</span>Body type</span><select id="sel-type" disabled><option value="">${escape(t(locale, "phType"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">6</span>Vehicle version</span><select id="sel-engine" disabled><option value="">${escape(t(locale, "phEngine"))}</option></select></label></div><div id="sel-exact-wrap" hidden><label>Technical configuration<select id="sel-exact" disabled></select></label></div><div class="selector-actions"><span id="sel-summary" class="sel-status">Select an exact vehicle.</span><div class="selector-cta-group"><button type="button" id="sel-go" class="btn-hero-primary" disabled>Calculate Ownership Cost</button><span id="sel-workspace" hidden></span></div></div><div id="sel-recent-bar" class="recent-bar is-empty"><strong>${escape(t(locale, "recentLabel"))}</strong><span id="sel-recent-list" style="display:flex;flex-wrap:wrap;gap:6px"></span><button type="button" id="sel-recent-clear" class="recent-clear">${escape(t(locale, "clearHistory"))}</button></div></div><script type="application/json" id="vehicle-selector-data">${json}</script><script type="module">${selectorClientScript}</script></section>`;
 }
 
 function renderComparatorSection(scenarios, ownerInternal = false) {
