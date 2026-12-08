@@ -354,33 +354,64 @@ export function buildSelectorIndex(rows) {
 
 // Discovery and engine acceptance are separate concerns. Never replace the
 // consolidated ledger with the smaller engine catalogue or join by trim name.
+// Commercial labels never encode internal record type or duplicate year.
+export function commercialVersionLabel(value, generation) {
+  let label = cleanStr(value) || "Version unspecified";
+  if (generation) {
+    const prefix = "(" + generation + ")";
+    if (label.startsWith(prefix)) label = label.slice(prefix.length).trim();
+  }
+  return label.replace(/\bMY\s*20\d{2}\b/gi,"").replace(/\s+/g," ").trim() || "Version unspecified";
+}
 export function buildDiscoverySelectorIndex(ledgerRows, engineRows) {
-  const canonical = new Map();
+  const engines = new Map(), claimed = new Set(), result = [];
   for (const raw of Array.isArray(engineRows) ? engineRows : []) {
     const row = buildSelectorRecord(raw);
-    if (row?.canonical === true) canonical.set(row.id, row);
+    if (row?.canonical === true) engines.set(row.id, {raw,row});
   }
-  const discovery = new Map();
+  const key = value => String(value ?? "").trim().toLowerCase();
   for (const raw of Array.isArray(ledgerRows) ? ledgerRows : []) {
     const row = buildSelectorRecord(raw);
     if (!row) continue;
-    // The existing ledger is an internal research preview. Do not copy its
-    // prices or technical assertions into the combined selector response.
-    const variant = cleanStr(raw.variant) || cleanStr(raw.name) || row.model;
-    const label = [variant, row.productionFrom ? "MY " + row.productionFrom : "year unspecified", "ledger record"].join(" · ");
-    discovery.set(row.id, {...row, engineLabel:label, priceLabel:null, canonical:false, tcoReady:false, markets:[], scenarioKeys:[]});
+    const prefix = row.make + " " + row.model;
+    const fallback = String(raw.name ?? "").startsWith(prefix) ? String(raw.name).slice(prefix.length).trim() : raw.name;
+    const label = commercialVersionLabel(raw.variant || fallback, row.generation);
+    const candidates = [...new Set(raw.engineCandidateIds ?? [])].map(id=>engines.get(id)).filter(Boolean);
+    const exact = candidates.length === 1 ? candidates[0] : null;
+    // Catalogue provenance plus matching explicit identity dimensions. Missing
+    // year or generation is not treated as an exact match.
+    const mapped = exact && raw.identityStatus === "RESOLVED_CONFIGURATION" &&
+      row.productionFrom !== null && row.productionFrom === exact.row.productionFrom &&
+      row.generation && key(row.generation) === key(exact.row.generation) &&
+      key(row.make) === key(exact.row.make) && key(row.model) === key(exact.row.model) &&
+      key(row.powertrain) === key(exact.row.powertrain) &&
+      row.bodyStyleKey && row.bodyStyleKey === exact.row.bodyStyleKey;
+    if (mapped) claimed.add(exact.row.id);
+    result.push({...row, ledgerId:row.id, engineId:mapped ? exact.row.id : null,
+      engineLabel:label, priceLabel:null, canonical:Boolean(mapped),
+      tcoReady:Boolean(mapped && exact.row.tcoReady), markets:mapped ? exact.row.markets : [],
+      scenarioKeys:[], identityStatus:raw.identityStatus ?? "UNKNOWN"});
   }
-  // An exact identifier collision is kept as two entries unless a separately
-  // evidenced crosswalk exists. No name-based or prefix-based substitution.
-  for (const row of canonical.values()) {
-    if (discovery.has(row.id)) {
-      const ledger = discovery.get(row.id);
-      discovery.delete(row.id);
-      discovery.set("ledger:" + row.id, {...ledger,id:"ledger:" + row.id});
-    }
-    discovery.set(row.id, {...row, engineLabel:row.engineLabel + (row.tcoReady && row.markets.length ? " · calculator ready" : " · engine inputs incomplete")});
+  // An engine-only row remains discoverable; do not infer a ledger match.
+  for (const {raw,row} of engines.values()) {
+    if (claimed.has(row.id)) continue;
+    result.push({...row,id:result.some(r=>r.id===row.id) ? "engine:"+row.id : row.id,
+      ledgerId:null, engineId:row.id, engineLabel:commercialVersionLabel(raw.variant_name ?? raw.trim, row.generation)});
   }
-  return [...discovery.values()];
+  return result;
+}
+
+// Group display aliases without selecting a financial identity by label.
+// A group with multiple candidates requires explicit disambiguation.
+export function groupCommercialVersions(records) {
+  const groups = new Map();
+  for (const row of records) {
+    const label = row.engineLabel;
+    const key = label.toLowerCase().replace(/\s+/g," ").trim();
+    if (!groups.has(key)) groups.set(key,{label,records:[]});
+    groups.get(key).records.push(row);
+  }
+  return [...groups.values()].sort((a,b)=>a.label.localeCompare(b.label));
 }
 
 function filterByMode(records, mode = "all") {
