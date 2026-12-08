@@ -1,18 +1,20 @@
 import { defineConfig } from "@playwright/test";
 
+const port = Number(process.env.CARAUTOPSY_TEST_WEB_PORT || "3199");
+const baseURL = `http://127.0.0.1:${port}`;
 export default defineConfig({
   testDir: "./e2e",
   timeout: 45_000,
   fullyParallel: true,
   reporter: [["list"]],
   use: {
-    baseURL: "http://127.0.0.1:3199",
+    baseURL,
     ...(process.platform === "win32" ? { channel: "msedge" } : {}),
     trace: "retain-on-failure",
   },
   webServer: {
-    command: "npm run start -- -p 3199",
-    url: "http://127.0.0.1:3199",
+    command: `npm run start -- -p ${port}`,
+    url: baseURL,
     reuseExistingServer: true,
     timeout: 120_000,
   },
