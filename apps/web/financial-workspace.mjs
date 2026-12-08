@@ -681,8 +681,8 @@ const loadDefaults = async () => {
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "defaults failed");
   defaults = data;
-  el("fw-km").placeholder = String(data.annual_km_default);
-  el("fw-years").placeholder = String(data.horizon_years_default);
+  el("fw-km").value = String(data.annual_km_default ?? 15000);
+  if ([...el("fw-years").options].some(o => o.value === String(data.horizon_years_default))) el("fw-years").value = String(data.horizon_years_default);
   for (const loc of FW_CHARGING_LOCATIONS) {
     const rate = el("fw-rate-" + loc);
     rate.placeholder = Number(data.electricity_tariff_eur_kwh).toFixed(4);
@@ -720,6 +720,7 @@ const loadOwnership = async () => {
     const data=await response.json();
     if(!response.ok || data.id!==ledgerId) throw Error(data.error||"Exact vehicle could not be resolved.");
     el("fw-vehicle").textContent=[data.make,data.model,data.version,market].filter(Boolean).join(" · ");
+    await loadDefaults();
     status("Ownership total not available: "+data.missing.join("; ")+".",true);
     el("fw-output").textContent="The vehicle is in the ledger. A complete financial result requires the listed inputs and an accepted engine configuration.";
     return;
@@ -732,9 +733,10 @@ const loadOwnership = async () => {
   if (!item || item.variant_id !== id) throw Error("The engine did not return the exact selected vehicle.");
   const label = [item.make,item.model,item.variant_name].filter(Boolean).join(" ");
   el("fw-vehicle").textContent = label + " · " + market + " · " + (item.powertrain || "") + " · " + priceText(item,market);
+  el("fw-phev-share").closest("label").hidden = item.powertrain !== "phev";
+  await loadDefaults();
   if (!isEligible(item,market) || offerPriceCents(offerForMarket(item.offers,market),el("fw-basis").value) === null) throw Error("This exact vehicle is not eligible for ownership calculation in " + market + ".");
   ownershipVehicle = item;
-  await loadDefaults();
   ownershipReady = true; el("fw-calc").disabled = false;
   status("Selected vehicle ready. Enter your ownership assumptions.");
 };
@@ -854,7 +856,7 @@ ${single ? `<section class="fw-panel" id="fw-vehicle" aria-live="polite">Loading
 <label>Market<select id="fw-market"><option value="AT" selected>Austria (AT)</option><option value="DE">Germany (DE)</option></select></label>
 <label>Annual mileage (km)<input type="number" id="fw-km" min="1000" max="100000" step="1000" value="15000" inputmode="numeric"></label>
 <label>Ownership duration<select id="fw-years">${yearOptions}</select></label>
-<label>PHEV electric share (0–1, optional)<input type="number" id="fw-phev-share" min="0.01" max="0.99" step="0.01" placeholder="only for PHEV" inputmode="decimal"></label>
+<label>PHEV electric share (0–1, optional)<input type="number" id="fw-phev-share" min="0.01" max="0.99" step="0.01" value="0.5" inputmode="decimal"></label>
 </div>
 <div class="fw-charging">
 <label>Charging tariff<select id="fw-charge-mode"><option value="baseline" selected>Estimated scenario default</option><option value="custom">Custom weighted home / workplace / public split</option></select></label>
@@ -874,14 +876,14 @@ ${single ? `<section class="fw-panel" id="fw-vehicle" aria-live="polite">Loading
 <label id="fw-down-wrap" class="fw-hidden">Down payment (EUR)<input type="number" id="fw-down" min="0" step="100" value="0" inputmode="decimal"></label>
 <label id="fw-apr-wrap" class="fw-hidden">Interest rate APR (%)<input type="number" id="fw-apr" min="0" step="0.01" value="5.0" inputmode="decimal"></label>
 <label id="fw-term-wrap" class="fw-hidden">Loan term (months)<input type="number" id="fw-term" min="1" step="12" value="60" inputmode="numeric"></label>
-<label id="fw-residual-wrap">Residual value (% of price)<input type="number" id="fw-residual" min="0" max="100" step="1" placeholder="Enter expected resale percentage" inputmode="decimal"></label>
+<label id="fw-residual-wrap">Residual value (% of price)<input type="number" id="fw-residual" min="0" max="100" step="1" value="40" inputmode="decimal"></label>
 <label id="fw-fees-wrap">Acquisition fees (EUR)<input type="number" id="fw-fees" min="0" step="10" value="0" inputmode="decimal"></label>
-<label id="fw-lease-rental-wrap" class="fw-hidden">Monthly rental (EUR)<input type="number" id="fw-lease-rental" min="0" step="10" placeholder="required — no default" inputmode="decimal"></label>
+<label id="fw-lease-rental-wrap" class="fw-hidden">Monthly rental (EUR)<input type="number" id="fw-lease-rental" min="0" step="10" value="400" inputmode="decimal"></label>
 <label id="fw-lease-allowance-wrap" class="fw-hidden">Km allowance (km/year)<input type="number" id="fw-lease-allowance" min="0" step="1000" value="15000" inputmode="numeric"></label>
 <label id="fw-lease-excess-wrap" class="fw-hidden">Excess km charge (EUR/km)<input type="number" id="fw-lease-excess" min="0" step="0.01" value="0" inputmode="decimal"></label>
 </div>
 <p class="muted fw-hidden" id="fw-lease-term-note">Lease term equals the ownership horizon (the engine does not model early exit). Residual value is not modelled for an operating lease.</p>
-<p class="muted">Residual value, down payment, APR and fees are explicit user assumptions (USER_ASSUMPTION). Depreciation = acquisition price − residual value, computed by the engine.</p>
+<p class="muted">Editable illustrative scenario defaults: resale 40%, loan interest 5%, lease rental EUR 400/month, PHEV electric share 50%. These are assumptions, not manufacturer offers or resale forecasts. Down payment and fees default to zero; adjust to your contract. Depreciation = acquisition price − residual value, computed by the engine.</p>
 </section>
 
 ${single ? "" : `<section class="fw-panel no-print" aria-label="Vehicle search and selection">
