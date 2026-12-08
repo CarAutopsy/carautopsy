@@ -769,6 +769,25 @@ if (isMain) {
       }
       return;
     }
+    if (url.pathname === "/api/ownership-ledger") {
+      res.setHeader("Content-Type","application/json; charset=utf-8");
+      try {
+        const id=url.searchParams.get("id"), market=url.searchParams.get("market");
+        if (!id || !["AT","DE"].includes(market)) { res.writeHead(400); res.end(JSON.stringify({error:"Select a vehicle and registration country."})); return; }
+        const data=await loadInventory(ROOT,{allowOwnerInternal:false});
+        const row=data.rows.find(r=>r.id===id && r.category==="Vehicle configuration");
+        if (!row) {res.writeHead(404);res.end(JSON.stringify({error:"Exact ledger configuration not found."}));return;}
+        const fields=new Map(row.fields);
+        const missing=[];
+        if (!fields.get("Continuous electric power (30 min)") && row.powertrain==="bev") missing.push("Certified continuous motor power");
+        if (market==="AT" && !fields.get("AT own weight (Eigengewicht)")) missing.push("Austrian statutory own weight");
+        if (market==="DE" && !fields.get("Maximum permissible mass")) missing.push("Maximum permissible mass");
+        if (!fields.get("Price ("+market+")")) missing.push("Market-specific acquisition offer");
+        missing.push("Accepted exact engine configuration");
+        res.end(JSON.stringify({id:row.id,make:row.make,model:row.model,version:row.variant,market,missing}));
+      } catch(error) {res.writeHead(503);res.end(JSON.stringify({error:"Vehicle ledger unavailable."}));}
+      return;
+    }
     if (url.pathname === "/workspace") {
       const select = url.searchParams.get("select");
       const market = url.searchParams.get("market");
