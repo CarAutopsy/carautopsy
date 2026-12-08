@@ -673,7 +673,7 @@ const boot = async () => {
           const res = await fetch("/engine/vehicles/" + encodeURIComponent(pre));
           const data = await res.json();
           if (res.ok && data && data.record) {
-            item = data.record;
+            item = { ...data.record, accepted: data.adapter?.accepted === true || true };
             cache.set(pre, item);
           }
         } catch (err) { item = null; }
