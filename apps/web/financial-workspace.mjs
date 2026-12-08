@@ -663,12 +663,33 @@ const boot = async () => {
     await loadFacets();
     await search();
     const pre = new URLSearchParams(location.search).get("select");
-    if (pre && cache.has(pre)) {
-      const market = el("fw-market").value;
-      const item = cache.get(pre);
-      if (isEligible(item, market)) {
-        selected = normalizeSelection([...selected, fwKey(pre, market)]);
-        renderResults(); renderChips();
+    if (pre) {
+      let item = cache.get(pre);
+      if (!item) {
+        try {
+          const res = await fetch("/engine/vehicles/" + encodeURIComponent(pre));
+          const data = await res.json();
+          if (res.ok && data && data.record) {
+            item = data.record;
+            cache.set(pre, item);
+          }
+        } catch (err) { item = null; }
+      }
+      if (item) {
+        const market = el("fw-market").value;
+        if (isEligible(item, market)) {
+          if (selected.length < FW_MAX_COMPARE && !selected.includes(fwKey(pre, market))) {
+            selected = normalizeSelection([...selected, fwKey(pre, market)]);
+            renderResults(); renderChips();
+            status("Preselected " + pre + " for " + market + ".");
+          } else {
+            status("Preselect ignored: maximum " + FW_MAX_COMPARE + " vehicles already selected.", true);
+          }
+        } else {
+          status("Preselect unresolved or ineligible for " + market + ": " + pre, true);
+        }
+      } else {
+        status("Preselect unresolved: no exact engine record for " + pre, true);
       }
     }
   } catch (err) {
@@ -693,8 +714,17 @@ el("fw-sel-add").addEventListener("click", () => {
   const id = el("fw-sel-engine").value;
   if (!id) return;
   const key = fwKey(id, el("fw-market").value);
+  if (selected.length >= FW_MAX_COMPARE) {
+    status("Maximum " + FW_MAX_COMPARE + " vehicles: remove one before adding another.", true);
+    return;
+  }
+  if (selected.includes(key)) {
+    status(id + " is already selected.", true);
+    return;
+  }
   selected = normalizeSelection([...selected, key]);
-  renderResults(); renderChips();
+  columns = [];
+  renderResults(); renderChips(); renderOutput();
   status("Added " + id + " to comparison (" + selected.length + " / " + FW_MAX_COMPARE + ").");
 });
 el("fw-search").addEventListener("click", () => { search().catch(err => status(String(err.message || err), true)); });
@@ -716,7 +746,8 @@ el("fw-results").addEventListener("change", e => {
   if (box.checked) { if (selected.length < FW_MAX_COMPARE && !selected.includes(key)) selected.push(key); }
   else selected = selected.filter(k => k !== key);
   selected = normalizeSelection(selected);
-  renderResults(); renderChips();
+  columns = [];
+  renderResults(); renderChips(); renderOutput();
 });
 el("fw-market").addEventListener("change", () => {
   const market = el("fw-market").value;
@@ -726,8 +757,8 @@ el("fw-market").addEventListener("change", () => {
   columns = [];
   loadDefaults().then(() => { syncCascadeMake(); renderResults(); renderChips(); renderOutput(); status(dropped.length ? "Market switched to " + market + "; " + dropped.length + " selection(s) dropped: no explicit " + market + " offer (" + FW_NOT_AVAILABLE + ")." : "Market switched to " + market + ". Recalculate to refresh engine results."); }).catch(err => status(String(err.message || err), true));
 });
-el("fw-finance-type").addEventListener("change", () => { syncFinanceVisibility(); });
-el("fw-charge-mode").addEventListener("change", () => { syncChargingVisibility(); syncTariffNote(); });
+el("fw-finance-type").addEventListener("change", () => { syncFinanceVisibility(); columns = []; renderOutput(); });
+el("fw-charge-mode").addEventListener("change", () => { syncChargingVisibility(); syncTariffNote(); columns = []; renderOutput(); });
 for (const id of ["fw-share-home", "fw-share-workplace", "fw-share-public", "fw-rate-home", "fw-rate-workplace", "fw-rate-public"]) el(id).addEventListener("input", syncTariffNote);
 window.addEventListener("beforeprint", () => { renderOutput(); });
 boot();

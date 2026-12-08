@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "node ledger-preview.mjs",
-    "build": "node --check ledger-data.mjs && node --check ledger-preview.mjs && node --check financial-workspace.mjs",
+    "build": "node --check ledger-data.mjs && node --check ledger-preview.mjs && node --check financial-workspace.mjs && node --test tests/",
     "start": "node ledger-preview.mjs",
-    "lint": "biome lint ./src",
+    "lint": "biome lint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/",
     "test:e2e": "playwright test"
