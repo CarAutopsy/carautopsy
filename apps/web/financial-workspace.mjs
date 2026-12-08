@@ -8,6 +8,8 @@
 // Unavailable values stay null and render as "Not available" — never zero.
 
 import { THEME_CSS, THEMES, THEME_LABELS } from "./themes.mjs";
+import { renderAppHeader, APP_SHELL_CSS, APP_SHELL_SCRIPT } from "./app-shell.mjs";
+import { resolveLocale } from "./i18n.mjs";
 export { THEME_STORAGE_KEY, resolveTheme } from "./themes.mjs";
 export { buildSelectorIndex, getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, YEAR_UNSPECIFIED, TYPE_ALL } from "./vehicle-selector.mjs";
 export const FW_MAX_COMPARE = 6;
@@ -90,7 +92,7 @@ export function offerForMarket(offers, market) {
 // offer tagged with the selected market must exist. A foreign-market offer is
 // never silently reused (the engine's finance endpoint fails closed on it).
 export function isEligible(item, market) {
-  return Boolean(item && item.accepted === true && offerForMarket(item.offers, market) !== null);
+  return Boolean(item && item.accepted === true && item.quarantined !== true && item.restricted !== true && offerForMarket(item.offers, market) !== null);
 }
 
 export function offerPriceCents(offer, basis) {
@@ -363,7 +365,7 @@ export function renderFwDisclosures(state, columns) {
     const split = charging && charging.mode === "custom"
       ? FW_CHARGING_LOCATIONS.map(loc => `${FW_CHARGING_LABELS[loc]} ${charging.shares[loc]}% @ €${Number(charging.rates[loc]).toFixed(4)}/kWh`).join(", ")
       : "custom rate";
-    assumptions.push(`USER_ASSUMPTION — electricity tariff €${Number(state.electricityTariff).toFixed(4)}/kWh (weighted: ${split}) overrides the statutory pack default${state.baselineTariff != null ? ` of €${Number(state.baselineTariff).toFixed(4)}/kWh` : ""}. Statutory tax lines are untouched.`);
+    assumptions.push(`USER_ASSUMPTION — electricity tariff €${Number(state.electricityTariff).toFixed(4)}/kWh (weighted: ${split}) overrides the scenario default${state.baselineTariff != null ? ` of €${Number(state.baselineTariff).toFixed(4)}/kWh` : ""}. Statutory tax lines are untouched.`);
   }
   if (state.phevShare != null) assumptions.push(`USER_ASSUMPTION — PHEV electric distance share: ${state.phevShare}`);
   const fin = state.financeType;
@@ -416,6 +418,11 @@ let selectorRecords = [];
 let selected = [];
 let defaults = null;
 let columns = [];
+let ownershipVehicle = null;
+let inputRevision = 0;
+let pending = null;
+let ownershipReady = false;
+const invalidate = () => { inputRevision++; pending?.abort(); pending = null; columns = []; el("fw-print").disabled = true; if(singleMode) el("fw-calc").disabled = !ownershipReady; renderOutput(); };
 const num = id => { const raw = el(id).value.trim(); if (raw === "") return null; const n = Number(raw); return Number.isFinite(n) ? n : null; };
 const readState = () => {
   const market = requireFwMarket(el("fw-market").value);
@@ -475,10 +482,10 @@ const syncTariffNote = () => {
   const state = readState();
   const w = weightedTariff(state.charging);
   const note = el("fw-tariff-note");
-  if (state.charging.mode !== "custom") { note.textContent = defaults ? "Using statutory pack default: EUR " + Number(defaults.electricity_tariff_eur_kwh).toFixed(4) + "/kWh (" + defaults.electricity_tariff_provenance + ")." : "Using the statutory pack default tariff."; return; }
+  if (state.charging.mode !== "custom") { note.textContent = defaults ? "Using scenario default: EUR " + Number(defaults.electricity_tariff_eur_kwh).toFixed(4) + "/kWh (" + defaults.electricity_tariff_provenance + ")." : "Using the scenario default tariff."; return; }
   if (w.error) { note.textContent = w.error; return; }
   const override = isTariffOverride(w.tariff, state.baselineTariff);
-  note.textContent = "Weighted tariff: EUR " + w.tariff.toFixed(4) + "/kWh" + (override ? " — USER_ASSUMPTION (overrides the statutory default)" : " — equals the statutory default");
+  note.textContent = "Weighted tariff: EUR " + w.tariff.toFixed(4) + "/kWh" + (override ? " — USER_ASSUMPTION (overrides the scenario default)" : " — equals the scenario default");
 };
 const priceText = (item, market) => {
   const offer = offerForMarket(item.offers, market);
@@ -525,7 +532,7 @@ const renderOutput = () => {
   const state = readState();
   const out = el("fw-output");
   if (!columns.length) {
-    out.innerHTML = renderFwComparisonTable([], state, state.baselineTariff);
+    out.innerHTML = singleMode ? "<p>Configure your ownership assumptions and calculate the cost of this vehicle.</p>" : renderFwComparisonTable([], state, state.baselineTariff);
     return;
   }
   if (singleMode && columns.length) {
@@ -623,15 +630,21 @@ const calculate = async () => {
   const state = readState();
   const invalid = validateState(state);
   if (invalid) { status(invalid, true); return; }
-  if (!selected.length) { status("Select at least one eligible configuration first.", true); return; }
+  if (singleMode && (!ownershipReady || !ownershipVehicle)) { status("The selected vehicle is not ready for calculation.", true); return; }
+  if (!singleMode && !selected.length) { status("Select at least one eligible configuration first.", true); return; }
   const market = state.market;
-  const picked = selected.map(parseFwKey).filter(p => p && p.market === market);
+  const picked = singleMode ? [{variantId: ownershipVehicle.variant_id, market}] : selected.map(parseFwKey).filter(p => p && p.market === market);
   if (!picked.length) { status("No selected configuration belongs to market " + market + ".", true); return; }
+  pending?.abort();
+  const controller = new AbortController(); pending = controller;
+  const revision = ++inputRevision;
+  const nextColumns = [];
+  el("fw-print").disabled = true;
   el("fw-calc").disabled = true;
   status("Calculating with the Python engine (" + picked.length + " configuration" + (picked.length === 1 ? "" : "s") + ", " + market + ")…");
   columns = [];
   for (const p of picked) {
-    const item = cache.get(p.variantId);
+    const item = singleMode ? ownershipVehicle : cache.get(p.variantId);
     const label = item ? ((item.make || "") + " " + (item.model || "") + " " + (item.variant_name || "")).trim() : p.variantId;
     const column = { id: p.variantId, label, market, powertrain: item ? item.powertrain : null, tco: null, finance: null, costs: null, error: null, priceCents: null, basis: state.acquisitionBasis, packLabel: null, packStatus: null };
     try {
@@ -639,7 +652,7 @@ const calculate = async () => {
       if (!isEligible(item, market)) throw new Error("Configuration is not eligible for " + market + " (engine acceptance + explicit " + market + " offer required).");
       const offer = offerForMarket(item.offers, market);
       column.priceCents = offerPriceCents(offer, state.acquisitionBasis === "net" ? "net" : "gross");
-      const sRes = await fetch("/engine/scenario", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(buildScenarioPayload(state, p.variantId)) });
+      const sRes = await fetch("/engine/scenario", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(buildScenarioPayload(state, p.variantId)), signal:controller.signal });
       const sData = await sRes.json();
       if (!sRes.ok) throw new Error(sData.error || "scenario failed");
       column.tco = sData.tco;
@@ -647,7 +660,7 @@ const calculate = async () => {
       column.packStatus = sData.country_pack_status;
       const fin = buildFinancePayload(state, item);
       if (fin.error) throw new Error(fin.error);
-      const fRes = await fetch("/engine/finance", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(fin.payload) });
+      const fRes = await fetch("/engine/finance", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(fin.payload), signal:controller.signal });
       const fData = await fRes.json();
       if (!fRes.ok) throw new Error(fData.error || "finance failed");
       column.finance = fData.finance;
@@ -656,12 +669,16 @@ const calculate = async () => {
       column.error = String(err && err.message ? err.message : err);
       if (column.tco) column.costs = deriveDisplayCosts(column.tco, null, state.annualKm, state.years);
     }
-    columns.push(column);
+    if (revision !== inputRevision || controller.signal.aborted) return;
+    nextColumns.push(column);
   }
+  if (revision !== inputRevision || controller.signal.aborted) return;
+  columns = nextColumns; pending = null;
   renderOutput();
   const failed = columns.filter(c => c.error).length;
   status(failed ? "Calculated with " + failed + " configuration(s) unavailable (see Engine status row)." : "Engine calculation complete.", Boolean(failed));
   el("fw-calc").disabled = false;
+  el("fw-print").disabled = failed > 0 || !columns.length || columns.some(c => c.costs?.completeTotalEur == null);
 };
 const loadDefaults = async () => {
   try {
@@ -695,48 +712,49 @@ const loadFacets = async () => {
   fill("fw-powertrain", data.powertrains);
 };
 const singleMode = window.FW_SINGLE_MODE === true || location.pathname === "/ownership" || new URLSearchParams(location.search).get("single") === "1";
+const loadOwnership = async () => {
+  const params = new URLSearchParams(location.search);
+  const id = params.get("select"), market = params.get("market");
+  ownershipReady = false; ownershipVehicle = null;
+  el("fw-calc").disabled = true; el("fw-print").disabled = true;
+  el("fw-vehicle").textContent = "Loading selected vehicle…";
+  if (!id || !FW_MARKETS.includes(market)) throw Error("Choose an exact vehicle and registration country on the homepage.");
+  el("fw-market").value = market;
+  const response = await fetch("/engine/vehicles/" + encodeURIComponent(id) + "?country=" + encodeURIComponent(market), {signal:AbortSignal.timeout(10000)});
+  if (!response.ok) throw Error(response.status === 404 ? "This exact vehicle was not found." : "Vehicle service unavailable.");
+  const data = await response.json();
+  const item = data.summary;
+  if (!item || item.variant_id !== id) throw Error("The engine did not return the exact selected vehicle.");
+  const label = [item.make,item.model,item.variant_name].filter(Boolean).join(" ");
+  el("fw-vehicle").textContent = label + " · " + market + " · " + (item.powertrain || "") + " · " + priceText(item,market);
+  if (!isEligible(item,market) || offerPriceCents(offerForMarket(item.offers,market),el("fw-basis").value) === null) throw Error("This exact vehicle is not eligible for ownership calculation in " + market + ".");
+  ownershipVehicle = item;
+  await loadDefaults();
+  ownershipReady = true; el("fw-calc").disabled = false;
+  status("Selected vehicle ready. Enter your ownership assumptions.");
+};
 const boot = async () => {
-  if (singleMode) document.body.classList.add("fw-single");
   syncFinanceVisibility(); syncChargingVisibility();
   try {
-    await loadDefaults();
-    await loadFacets();
-    await search();
-    const pre = new URLSearchParams(location.search).get("select");
+    if (singleMode) { await loadOwnership(); return; }
+    await loadDefaults(); await loadFacets(); await search();
+    const params = new URLSearchParams(location.search);
+    const pre = params.get("select");
+    const market = params.get("market");
+    if (FW_MARKETS.includes(market)) { el("fw-market").value = market; await loadDefaults(); }
     if (pre) {
-      let item = cache.get(pre);
-      if (!item) {
-        try {
-          const res = await fetch("/engine/vehicles/" + encodeURIComponent(pre));
-          const data = await res.json();
-          if (res.ok && data && data.record) {
-            item = { ...data.record, accepted: data.adapter?.accepted === true };
-            cache.set(pre, item);
-          }
-        } catch (err) { item = null; }
-      }
-      if (item) {
-        const market = el("fw-market").value;
-        if (isEligible(item, market)) {
-          if (selected.length < FW_MAX_COMPARE && !selected.includes(fwKey(pre, market))) {
-            selected = normalizeSelection([...selected, fwKey(pre, market)]);
-            renderResults(); renderChips();
-            status("Preselected " + pre + " for " + market + ".");
-            const addLink = document.getElementById("fw-add-compare");
-            if (addLink) addLink.href = "/compare?select=" + encodeURIComponent(pre) + "&market=" + encodeURIComponent(market);
-          } else {
-            status("Preselect ignored: maximum " + FW_MAX_COMPARE + " vehicles already selected.", true);
-          }
-        } else {
-          status("Preselect unresolved or ineligible for " + market + ": " + pre, true);
-        }
-      } else {
-        status("Preselect unresolved: no exact engine record for " + pre, true);
-      }
+      const response = await fetch("/engine/vehicles/" + encodeURIComponent(pre) + "?country=" + el("fw-market").value);
+      const data = await response.json();
+      const item = data.summary;
+      if (response.ok && item?.variant_id === pre && isEligible(item,el("fw-market").value)) {
+        cache.set(pre,item); selected = normalizeSelection([fwKey(pre,el("fw-market").value)]);
+        renderResults(); renderChips();
+      } else status("Selected vehicle is unavailable.",true);
     }
   } catch (err) {
-    status("Engine unavailable: " + (err && err.message ? err.message : err) + ". Start the authoritative engine (python apps/api/engine_service.py) and reload.", true);
-    el("fw-calc").disabled = true;
+    status(String(err?.message || err), true);
+    el("fw-calc").disabled = true; el("fw-print").disabled = true;
+    if(singleMode && !ownershipVehicle) el("fw-vehicle").textContent = "Vehicle unavailable — change vehicle or retry.";
   }
 };
 el("fw-sel-make")?.addEventListener("change", () => {
@@ -772,7 +790,7 @@ el("fw-sel-add")?.addEventListener("click", () => {
 el("fw-search")?.addEventListener("click", () => { search().catch(err => status(String(err.message || err), true)); });
 el("fw-q")?.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); search().catch(err => status(String(err.message || err), true)); } });
 el("fw-calc").addEventListener("click", () => { calculate().catch(err => { status(String(err.message || err), true); el("fw-calc").disabled = false; }); });
-el("fw-print").addEventListener("click", () => { window.print(); });
+el("fw-print").addEventListener("click", () => { if (!el("fw-print").disabled) window.print(); });
 el("fw-clear")?.addEventListener("click", () => { selected = []; columns = []; renderResults(); renderChips(); renderOutput(); });
 el("fw-selection")?.addEventListener("click", e => {
   const btn = e.target.closest("[data-remove]");
@@ -792,6 +810,7 @@ el("fw-results")?.addEventListener("change", e => {
   renderResults(); renderChips(); renderOutput();
 });
 el("fw-market").addEventListener("change", () => {
+  if (singleMode) { const url = new URL(location.href); url.searchParams.set("market",el("fw-market").value); location.assign(url.href); return; }
   const market = el("fw-market").value;
   selected = normalizeSelection(selected.map(k => { const p = parseFwKey(k); return p ? fwKey(p.variantId, market) : null; }).filter(Boolean));
   const dropped = [];
@@ -799,27 +818,29 @@ el("fw-market").addEventListener("change", () => {
   columns = [];
   loadDefaults().then(() => { syncCascadeMake(); renderResults(); renderChips(); renderOutput(); status(dropped.length ? "Market switched to " + market + "; " + dropped.length + " selection(s) dropped: no explicit " + market + " offer (" + FW_NOT_AVAILABLE + ")." : "Market switched to " + market + ". Recalculate to refresh engine results."); }).catch(err => status(String(err.message || err), true));
 });
-el("fw-finance-type").addEventListener("change", () => { syncFinanceVisibility(); columns = []; renderOutput(); });
-el("fw-charge-mode").addEventListener("change", () => { syncChargingVisibility(); syncTariffNote(); columns = []; renderOutput(); });
-for (const id of ["fw-share-home", "fw-share-workplace", "fw-share-public", "fw-rate-home", "fw-rate-workplace", "fw-rate-public"]) el(id).addEventListener("input", syncTariffNote);
+el("fw-finance-type").addEventListener("change", () => { syncFinanceVisibility(); invalidate(); });
+el("fw-charge-mode").addEventListener("change", () => { syncChargingVisibility(); syncTariffNote(); invalidate(); });
+for (const id of ["fw-share-home", "fw-share-workplace", "fw-share-public", "fw-rate-home", "fw-rate-workplace", "fw-rate-public"]) el(id).addEventListener("input", () => { syncTariffNote(); invalidate(); });
+for (const id of ["fw-km","fw-years","fw-basis","fw-down","fw-apr","fw-term","fw-residual","fw-fees","fw-lease-rental","fw-lease-allowance","fw-lease-excess","fw-phev-share"]) el(id).addEventListener("input", invalidate);
 window.addEventListener("beforeprint", () => { renderOutput(); });
 boot();
 `;
 
-export function renderWorkspacePage(single = false) {
+export function renderWorkspacePage(single = false, locale = "en") {
+  locale = resolveLocale(locale);
   const yearOptions = Array.from({ length: FW_MAX_YEARS - FW_MIN_YEARS + 1 }, (_, i) => {
     const y = FW_MIN_YEARS + i;
     return `<option value="${y}"${y === 5 ? " selected" : ""}>${y} year${y === 1 ? "" : "s"}</option>`;
   }).join("");
   const chargingRows = FW_CHARGING_LOCATIONS.map(loc =>
     `<label>${FW_CHARGING_LABELS[loc]} share (%)<input type="number" id="fw-share-${loc}" min="0" max="100" step="1" value="${loc === "home" ? 80 : 10}" inputmode="decimal"></label>
-     <label>${FW_CHARGING_LABELS[loc]} rate (EUR/kWh)<input type="number" id="fw-rate-${loc}" min="0.0001" step="0.0001" inputmode="decimal" placeholder="statutory default"></label>`
+     <label>${FW_CHARGING_LABELS[loc]} rate (EUR/kWh)<input type="number" id="fw-rate-${loc}" min="0.0001" step="0.0001" inputmode="decimal" placeholder="scenario default"></label>`
   ).join("");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — Financial Workspace</title><style>${FW_CSS}</style></head><body>
-<header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">Financial Workspace — engine-backed ownership cost analysis</span></div><nav class="top-nav no-print" aria-label="Primary navigation"><select id="theme-select" class="theme-select" aria-label="Theme">${THEMES.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(THEME_LABELS[name])}</option>`).join("")}</select><a href="/" class="nav-link">← Vehicle Selector &amp; Database</a><a href="/workspace" class="nav-link active">Financial Workspace</a></nav></header>
+  return `<!doctype html><html lang="${escapeHtml(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — Financial Workspace</title><style>${FW_CSS}${APP_SHELL_CSS}</style></head><body>
+${renderAppHeader(locale)}${APP_SHELL_SCRIPT}
 <main>
 <h1>${single ? "Ownership Cost Report" : "Financial Workspace"}</h1>
-<p class="muted">Search the canonical catalogue, select up to ${FW_MAX_COMPARE} eligible configurations and compare them side by side for Austria (AT) or Germany (DE). Every statutory and financial result is computed by the authoritative Python engine; unavailable values stay “${FW_NOT_AVAILABLE}”.</p>
+${single ? `<section class="fw-panel" id="fw-vehicle" aria-live="polite">Loading selected vehicle…</section><p class="muted">Calculate the ownership cost of your selected vehicle.</p>` : `<p class="muted">Compare eligible configurations using engine-backed financial results.</p>`}
 <p class="note"><strong>Two cost scopes, never merged:</strong> ${escapeHtml(FW_OPERATING_SCOPE)} <em>vs.</em> ${escapeHtml(FW_COMPLETE_SCOPE)}</p>
 
 <section class="fw-panel no-print" aria-label="Scenario controls">
@@ -831,10 +852,10 @@ export function renderWorkspacePage(single = false) {
 <label>PHEV electric share (0–1, optional)<input type="number" id="fw-phev-share" min="0.01" max="0.99" step="0.01" placeholder="only for PHEV" inputmode="decimal"></label>
 </div>
 <div class="fw-charging">
-<label>Charging tariff<select id="fw-charge-mode"><option value="baseline" selected>Statutory pack default</option><option value="custom">Custom weighted home / workplace / public split</option></select></label>
+<label>Charging tariff<select id="fw-charge-mode"><option value="baseline" selected>Estimated scenario default</option><option value="custom">Custom weighted home / workplace / public split</option></select></label>
 <div id="fw-charging-custom" class="fw-hidden">
 <div class="fw-charging-grid">${chargingRows}</div>
-<p class="muted" style="margin:8px 0 0">Shares must sum to 100%. The weighted EUR/kWh rate is sent to the engine; any deviation from the statutory default is flagged USER_ASSUMPTION.</p>
+<p class="muted" style="margin:8px 0 0">Shares must sum to 100%. The weighted EUR/kWh rate is sent to the engine; any deviation from the scenario default is flagged USER_ASSUMPTION.</p>
 </div>
 <p class="muted" id="fw-tariff-note" style="margin:8px 0 0"></p>
 </div>
@@ -848,7 +869,7 @@ export function renderWorkspacePage(single = false) {
 <label id="fw-down-wrap" class="fw-hidden">Down payment (EUR)<input type="number" id="fw-down" min="0" step="100" value="0" inputmode="decimal"></label>
 <label id="fw-apr-wrap" class="fw-hidden">Interest rate APR (%)<input type="number" id="fw-apr" min="0" step="0.01" value="5.0" inputmode="decimal"></label>
 <label id="fw-term-wrap" class="fw-hidden">Loan term (months)<input type="number" id="fw-term" min="1" step="12" value="60" inputmode="numeric"></label>
-<label id="fw-residual-wrap">Residual value (% of price)<input type="number" id="fw-residual" min="0" max="100" step="1" value="0" inputmode="decimal"></label>
+<label id="fw-residual-wrap">Residual value (% of price)<input type="number" id="fw-residual" min="0" max="100" step="1" placeholder="Enter expected resale percentage" inputmode="decimal"></label>
 <label id="fw-fees-wrap">Acquisition fees (EUR)<input type="number" id="fw-fees" min="0" step="10" value="0" inputmode="decimal"></label>
 <label id="fw-lease-rental-wrap" class="fw-hidden">Monthly rental (EUR)<input type="number" id="fw-lease-rental" min="0" step="10" placeholder="required — no default" inputmode="decimal"></label>
 <label id="fw-lease-allowance-wrap" class="fw-hidden">Km allowance (km/year)<input type="number" id="fw-lease-allowance" min="0" step="1000" value="15000" inputmode="numeric"></label>
@@ -880,9 +901,9 @@ ${single ? "" : `<section class="fw-panel no-print" aria-label="Vehicle search a
 <ul id="fw-results" class="fw-results" aria-label="Search results"></ul>
 `}
 
-<div class="fw-actions no-print"><button type="button" id="fw-calc">Calculate</button><button type="button" id="fw-print">Print A4 report</button><a class="btn-hero-secondary" href="/">Change vehicle</a><a class="btn-hero-secondary" id="fw-add-compare" href="/compare">Add to comparison</a><span id="fw-status" class="fw-status" role="status"></span></div>
+<div class="fw-actions no-print"><button type="button" id="fw-calc"${single ? " disabled" : ""}>Calculate</button><button type="button" id="fw-print" disabled>Print A4 report</button><a class="btn-hero-secondary" href="/?lang=${encodeURIComponent(locale)}">Change vehicle</a><span id="fw-status" class="fw-status" role="status"></span></div>
 
-<section id="fw-output" aria-label="${single ? "Ownership cost breakdown" : "Comparison results"}">${renderFwComparisonTable([], { market: "AT", years: 5 }, null, single)}</section>
+<section id="fw-output" aria-label="${single ? "Ownership cost breakdown" : "Comparison results"}">${single ? "<p>Configure your ownership assumptions and calculate the cost of this vehicle.</p>" : renderFwComparisonTable([], { market: "AT", years: 5 }, null, false)}</section>
 </main>
 <script>window.FW_SINGLE_MODE = ${single ? 'true' : 'false'};</script><script type="module">${FW_CLIENT_SCRIPT}</script>
 </body></html>`;
