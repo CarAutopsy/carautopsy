@@ -20,21 +20,23 @@
     "OpenCode": 12
   },
   "tco_readiness_summary": {
-    "total": 1110,
+    "total": 1290,
     "counts_by_segment": {
-      "European commercial": 971,
-      "Historical research": 128,
+      "European commercial": 1093,
+      "Historical research": 186,
       "Non-European research": 11
     },
     "counts_by_tier": {
-      "NON_EU_OR_HISTORICAL_RESEARCH": 139,
-      "PARTIAL_MISSING_STATUTORY_FIELDS": 945,
+      "NON_EU_OR_HISTORICAL_RESEARCH": 197,
+      "PARTIAL_MISSING_STATUTORY_FIELDS": 1060,
       "TCO_READY_AT": 6,
       "TCO_READY_AT_AND_DE": 1,
-      "TCO_READY_DE": 19
+      "TCO_READY_DE": 26
     },
     "tco_ready_by_powertrain": {
-      "BEV": 26
+      "BEV": 28,
+      "HEV": 4,
+      "ICE": 1
     }
   },
   "ev_tco_scenarios_10_summary": {

@@ -1,21 +1,23 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1110,
+  "total_configurations": 1290,
   "counts_by_segment": {
-    "European commercial": 971,
-    "Historical research": 128,
+    "European commercial": 1093,
+    "Historical research": 186,
     "Non-European research": 11
   },
   "counts_by_tier": {
-    "NON_EU_OR_HISTORICAL_RESEARCH": 139,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 945,
+    "NON_EU_OR_HISTORICAL_RESEARCH": 197,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1060,
     "TCO_READY_AT": 6,
     "TCO_READY_AT_AND_DE": 1,
-    "TCO_READY_DE": 19
+    "TCO_READY_DE": 26
   },
   "tco_ready_by_powertrain": {
-    "BEV": 26
+    "BEV": 28,
+    "HEV": 4,
+    "ICE": 1
   },
   "entries": [
     {
@@ -515,6 +517,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
@@ -777,6 +780,214 @@
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "audi.a4.b9-8w-facelift-30-tdi-12v-mhev-historical.30-tdi-100-kw-s-tronic.fwd.my2024.mhev",
+      "make": "Audi",
+      "model": "A4",
+      "variant": "30 TDI (100 kW, S tronic)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "audi.a4.b9-8w-facelift-35-tdi-12v-mhev-historical.35-tdi-120-kw-s-tronic.fwd.my2024.mhev",
+      "make": "Audi",
+      "model": "A4",
+      "variant": "35 TDI (120 kW, S tronic)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "audi.a4.b9-8w-facelift-35-tfsi-12v-mhev-historical.35-tfsi-110-kw-s-tronic.fwd.my2024.mhev",
+      "make": "Audi",
+      "model": "A4",
+      "variant": "35 TFSI (110 kW, S tronic)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "audi.a4.b9-8w-facelift-40-tdi-12v-mhev-historical.40-tdi-fwd-quattro-150-kw-s-tronic.fwd-awd.my2024.mhev",
+      "make": "Audi",
+      "model": "A4",
+      "variant": "40 TDI FWD/quattro (150 kW, S tronic)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "audi.a4.b9-8w-facelift-40-tfsi-12v-mhev-historical.40-tfsi-150-kw-s-tronic.fwd.my2024.mhev",
+      "make": "Audi",
+      "model": "A4",
+      "variant": "40 TFSI (150 kW, S tronic)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "audi.a4.b9-8w-facelift-45-tfsi-quattro-12v-mhev-historical.45-tfsi-quattro-195-kw-s-tronic.awd.my2024.mhev",
+      "make": "Audi",
+      "model": "A4",
+      "variant": "45 TFSI quattro (195 kW, S tronic)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "audi.a4.b9-type-8w-kba-type-b8-pre-facelift-ice-g-tron-cng-discontinued-historical.1-4-tfsi-150-ps-2-0-tfsi-190-252-ps-2-0-tdi-122-150-190-ps-3-0-tdi-218-272-ps-2-0-tfsi-g-tron-cng-170-ps.fwd-awd.my2024.ice",
+      "make": "Audi",
+      "model": "A4",
+      "variant": "1.4 TFSI (150 PS), 2.0 TFSI (190/252 PS), 2.0 TDI (122/150/190 PS), 3.0 TDI (218/272 PS) & 2.0 TFSI g-tron CNG (170 PS)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "audi.a4.b9-type-8w-kba-type-b8-3-0-v6-tdi-discontinued-historical.45-tdi-quattro-170-kw-231-ps-50-tdi-quattro-210-kw-286-ps.awd.my2024.mhev",
+      "make": "Audi",
+      "model": "A4",
+      "variant": "45 TDI quattro (170 kW / 231 PS) & 50 TDI quattro (210 kW / 286 PS)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "audi.a4.b8-type-8k-facelift-discontinued-historical.b8-1-8-2-0-3-0-3-2-tfsi-120-272-ps-2-0-2-7-3-0-tdi-120-245-ps-s4-3-0-tfsi-333-ps-rs-4-avant-4-2-fsi-450-ps.fwd-awd.my2024.ice",
+      "make": "Audi",
+      "model": "A4",
+      "variant": "B8 1.8/2.0/3.0/3.2 TFSI (120–272 PS), 2.0/2.7/3.0 TDI (120–245 PS), S4 3.0 TFSI (333 PS) & RS 4 Avant 4.2 FSI (450 PS)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "audi.a4.b9-type-8w-kba-type-b8-s-rs-performance-models-discontinued-historical.s4-tfsi-260-kw-354-ps-s4-tdi-48v-mhev-255-251-kw-347-341-ps-rs-4-avant-331-346-kw-450-470-ps.awd.my2024.mhev",
+      "make": "Audi",
+      "model": "A4",
+      "variant": "S4 TFSI (260 kW / 354 PS), S4 TDI 48V MHEV (255/251 kW / 347/341 PS) & RS 4 Avant (331–346 kW / 450–470 PS)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
       ]
     },
     {
@@ -3136,6 +3347,75 @@
       ]
     },
     {
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev",
+      "make": "BYD",
+      "model": "Dolphin",
+      "variant": "Comfort (60.4 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev",
+      "make": "BYD",
+      "model": "Dolphin",
+      "variant": "Design (60.4 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.my2026.phev",
+      "make": "BYD",
+      "model": "Dolphin G DM-i",
+      "variant": "Active (DM Super Hybrid)",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
       "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
       "make": "BYD",
       "model": "Dolphin Surf",
@@ -3171,6 +3451,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
@@ -3178,6 +3459,75 @@
       ],
       "missing_de_fields": [
         "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Comfort (RWD 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
@@ -3242,16 +3592,85 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "fuel_consumption_l_100km",
         "combustion_power_kw",
-        "co2_wltp_gpkm",
-        "purchase_price_excl_vat_eur"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Comfort (RWD)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Design (AWD)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Excellence (AWD)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -4949,6 +5368,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -6951,6 +7371,48 @@
       ]
     },
     {
+      "config_id": "ford.e-tourneo-courier.v769.active-bev-100-kw.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "E-Tourneo Courier",
+      "variant": "Active BEV 100 kW",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "ford.e-tourneo-courier.v769.titanium-bev-100-kw.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "E-Tourneo Courier",
+      "variant": "Titanium BEV 100 kW",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
       "config_id": "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev",
       "make": "Ford",
       "model": "E-Tourneo Courier (V769, M1 Passenger)",
@@ -6962,14 +7424,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
@@ -6994,6 +7453,141 @@
       "missing_de_fields": [
         "de_eur_price",
         "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "ford.focus.deh-4th-gen-st-st-edition-discontinued-saarlouis-production-ended-2025-11-historical.st-2-3-ecoboost-206-kw-280-ps-6mt-7at-st-edition.fwd.my2024.ice",
+      "make": "Ford",
+      "model": "Focus",
+      "variant": "ST 2.3 EcoBoost (206 kW / 280 PS, 6MT & 7AT) & ST Edition",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "ford.focus.deh-4th-gen-facelift-discontinued-saarlouis-production-ended-2025-11-historical.1-0-ecoboost-74-kw-100-ps-92-kw-125-ps-6mt.fwd.my2024.ice",
+      "make": "Ford",
+      "model": "Focus",
+      "variant": "1.0 EcoBoost (74 kW / 100 PS & 92 kW / 125 PS, 6MT)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "ford.focus.deh-4th-gen-facelift-mild-hybrid-discontinued-saarlouis-production-ended-2025-11-historical.1-0-ecoboost-hybrid-92-kw-125-ps-114-kw-155-ps-6mt-7-speed-powershift-dct.fwd.my2024.mhev",
+      "make": "Ford",
+      "model": "Focus",
+      "variant": "1.0 EcoBoost Hybrid (92 kW / 125 PS & 114 kW / 155 PS, 6MT & 7-Speed PowerShift DCT)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.focus.deh-4th-gen-facelift-diesel-discontinued-saarlouis-production-ended-2025-11-historical.1-5-ecoblue-diesel-88-kw-120-ps-6mt-8at-85-kw-115-ps-8at.fwd.my2024.ice",
+      "make": "Ford",
+      "model": "Focus",
+      "variant": "1.5 EcoBlue Diesel (88 kW / 120 PS 6MT/8AT & 85 kW / 115 PS 8AT)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "ford.focus.deh-4th-gen-pre-facelift-2-0-diesel-discontinued-at-late-2021-facelift-historical.2-0-ecoblue-110-kw-150-ps-st-2-0-ecoblue-diesel-140-kw-190-ps.fwd.my2024.ice",
+      "make": "Ford",
+      "model": "Focus",
+      "variant": "2.0 EcoBlue (110 kW / 150 PS) & ST 2.0 EcoBlue Diesel (140 kW / 190 PS)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "ford.focus.dyb-3rd-gen-facelift-discontinued-historical.mk3-1-0-1-5-1-6-2-0-ecoboost-85-250-ps-1-5-1-6-2-0-tdci-95-185-ps-2-3-ecoboost-rs-awd-350-ps.fwd-awd.my2024.ice",
+      "make": "Ford",
+      "model": "Focus",
+      "variant": "Mk3 1.0/1.5/1.6/2.0 EcoBoost (85–250 PS), 1.5/1.6/2.0 TDCi (95–185 PS) & 2.3 EcoBoost RS AWD (350 PS)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -7063,10 +7657,245 @@
       ]
     },
     {
-      "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
+      "config_id": "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
       "make": "Ford",
-      "model": "Puma Gen-E (BX726)",
-      "variant": "Standard",
+      "model": "Puma",
+      "variant": "BlueCruise Edition 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.bluecruise-edition-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "BlueCruise Edition 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.st-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "ST 1.0 EcoBoost Hybrid 117 kW 7AT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.st-edition-1-0-ecoboost-hybrid-117-kw-7at.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "ST Edition 1.0 EcoBoost Hybrid 117 kW 7AT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "ST-Line 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "ST-Line 1.0 EcoBoost Hybrid 92 kW 6MT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.st-line-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "ST-Line 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "ST-Line X 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "ST-Line X 1.0 EcoBoost Hybrid 92 kW 6MT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.st-line-x-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "ST-Line X 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-114-kw-7at.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "Titanium 1.0 EcoBoost Hybrid 114 kW 7AT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-6mt.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "Titanium 1.0 EcoBoost Hybrid 92 kW 6MT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma.facelift-2024.titanium-1-0-ecoboost-hybrid-92-kw-7at.fwd.my2026.mhev",
+      "make": "Ford",
+      "model": "Puma",
+      "variant": "Titanium 1.0 EcoBoost Hybrid 92 kW 7AT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Black Edition (AT 46.8 kWh)",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -7083,6 +7912,318 @@
         "de_eur_price",
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "BlueCruise Edition (AT 46.8 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Gen-E (AT 46.8 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Gen-E Premium (AT 46.8 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Gen-E Premium (DE 43 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Gen-E Sound Edition (DE 43 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E (BX726)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+      "make": "Ford",
+      "model": "Tourneo Courier",
+      "variant": "Active 1.0 EcoBoost 92 kW 6MT",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+      "make": "Ford",
+      "model": "Tourneo Courier",
+      "variant": "Active 1.0 EcoBoost 92 kW 7AT",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+      "make": "Ford",
+      "model": "Tourneo Courier",
+      "variant": "Titanium 1.0 EcoBoost 92 kW 6MT",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "ford.tourneo-courier.v769.titanium-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+      "make": "Ford",
+      "model": "Tourneo Courier",
+      "variant": "Titanium 1.0 EcoBoost 92 kW 7AT",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
+      "make": "Ford",
+      "model": "Tourneo Courier",
+      "variant": "Trend 1.0 EcoBoost 92 kW 6MT",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "ford.tourneo-courier.v769.trend-1-0-ecoboost-92-kw-7at.fwd.my2026.ice",
+      "make": "Ford",
+      "model": "Tourneo Courier",
+      "variant": "Trend 1.0 EcoBoost 92 kW 7AT",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "forthing.4er.eu-2026.4-u-tour-phev-vollausstattung.fwd.my2026.phev",
+      "make": "Forthing",
+      "model": "4er",
+      "variant": "4 U-Tour PHEV (Vollausstattung)",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "forthing.4er.eu-2026.4-u-tour-petrol.fwd.my2026.ice",
+      "make": "Forthing",
+      "model": "4er",
+      "variant": "4 U-Tour (Petrol)",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw"
+      ],
+      "missing_de_fields": [
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -7105,6 +8246,89 @@
       ]
     },
     {
+      "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
+      "make": "Forthing",
+      "model": "5er",
+      "variant": "5 BEV (200 kW / 75 kWh LFP)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "forthing.5er.eu-2026.5-range-extender-reev.rwd.my2026.erev",
+      "make": "Forthing",
+      "model": "5er",
+      "variant": "5 Range Extender (REEV)",
+      "powertrain": "EREV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "forthing.5er.eu-2026.5-petrol.fwd.my2026.ice",
+      "make": "Forthing",
+      "model": "5er",
+      "variant": "5 (Petrol)",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw"
+      ],
+      "missing_de_fields": [
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "forthing.5er.eu-2026.5-phev.fwd.my2026.phev",
+      "make": "Forthing",
+      "model": "5er",
+      "variant": "5 PHEV",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
       "config_id": "forthing.5er-suv.vollausstattung.my2026.unknown",
       "make": "Forthing",
       "model": "5er (SUV)",
@@ -7120,6 +8344,24 @@
       ],
       "missing_de_fields": [
         "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "forthing.7er.eu-2026.7-range-extender-reev.rwd.my2026.erev",
+      "make": "Forthing",
+      "model": "7er",
+      "variant": "7 Range Extender (REEV)",
+      "powertrain": "EREV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
         "supported_powertrain"
       ]
     },
@@ -7140,6 +8382,48 @@
       "missing_de_fields": [
         "de_eur_price",
         "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "forthing.9er.eu-2026.9-phev-200-kw-34-9-kwh.fwd.my2026.phev",
+      "make": "Forthing",
+      "model": "9er",
+      "variant": "9 PHEV (200 kW / 34.9 kWh)",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "forthing.9er.eu-2026.9-hev-1-5l-turbo-gdi.fwd.my2026.hev",
+      "make": "Forthing",
+      "model": "9er",
+      "variant": "9 HEV (1.5L Turbo GDI)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -7296,6 +8580,528 @@
       ]
     },
     {
+      "config_id": "honda.cr-v.rs-rt-6th-gen-2023-present.cr-v-2-0-i-mmd-e-hev-2wd-elegance.fwd.my2026.hev",
+      "make": "Honda",
+      "model": "CR-V",
+      "variant": "CR-V 2.0 i-MMD e:HEV 2WD (Elegance)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.cr-v.rs-rt-6th-gen-plug-in-hybrid-2023-present.cr-v-2-0-i-mmd-e-phev-2wd-advance-tech.fwd.my2026.phev",
+      "make": "Honda",
+      "model": "CR-V",
+      "variant": "CR-V 2.0 i-MMD e:PHEV 2WD (Advance Tech)",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.cr-v.rt5-rt6-5th-gen-hybrid-discontinued-historical.cr-v-2-0-i-mmd-hybrid-2wd-awd.fwd-awd.my2024.hev",
+      "make": "Honda",
+      "model": "CR-V",
+      "variant": "CR-V 2.0 i-MMD Hybrid (2WD & AWD)",
+      "powertrain": "HEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.cr-v.rs-rt-6th-gen-2023-present.cr-v-2-0-i-mmd-e-hev-awd-elegance-advance.my2026.hev",
+      "make": "Honda",
+      "model": "CR-V",
+      "variant": "CR-V 2.0 i-MMD e:HEV AWD (Elegance, Advance)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.cr-v.rw1-rw2-5th-gen-petrol-turbo-discontinued-historical.cr-v-1-5-vtec-turbo-173-ps-6mt-2wd-awd-193-ps-cvt-awd.fwd-awd.my2024.ice",
+      "make": "Honda",
+      "model": "CR-V",
+      "variant": "CR-V 1.5 VTEC Turbo (173 PS 6MT 2WD/AWD & 193 PS CVT AWD)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.cr-v.rm-4th-gen-discontinued-historical.cr-v-1-6-i-dtec-120-160-ps-2-2-i-dtec-150-ps-2-0-i-vtec-155-ps.fwd-awd.my2024.ice",
+      "make": "Honda",
+      "model": "CR-V",
+      "variant": "CR-V 1.6 i-DTEC (120/160 PS), 2.2 i-DTEC (150 PS) & 2.0 i-VTEC (155 PS)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "honda.civic.fl-11th-gen-facelift-my2026-2025-10-present.2-0-i-mmd-e-hev-elegance-sport-advance.fwd.my2026.hev",
+      "make": "Honda",
+      "model": "Civic",
+      "variant": "2.0 i-MMD e:HEV (Elegance, Sport, Advance)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "honda.civic.fl5-11th-gen-type-r-discontinued-in-eu-historical.type-r-type-r-ultimate-edition-40-unit-eu-farewell-run.fwd.my2024.ice",
+      "make": "Honda",
+      "model": "Civic",
+      "variant": "Type R & Type R Ultimate Edition (40-unit EU farewell run)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.civic.fk-hatchback-fc-4-door-sedan-10th-gen-discontinued-historical.1-5-vtec-turbo-6mt-7-step-cvt.fwd.my2024.ice",
+      "make": "Honda",
+      "model": "Civic",
+      "variant": "1.5 VTEC Turbo (6MT & 7-Step CVT)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.civic.fl-11th-gen-pre-facelift-discontinued-historical.2-0-i-mmd-e-hev-pre-facelift.fwd.my2024.hev",
+      "make": "Honda",
+      "model": "Civic",
+      "variant": "2.0 i-MMD e:HEV (Pre-Facelift)",
+      "powertrain": "HEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.civic.fk8-10th-gen-type-r-discontinued-historical.type-r-fk8-base-gt.fwd.my2024.ice",
+      "make": "Honda",
+      "model": "Civic",
+      "variant": "Type R (FK8, Base & GT)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.civic.fk-10th-gen-hatchback-discontinued-historical.1-0-vtec-turbo-6mt-cvt.fwd.my2024.ice",
+      "make": "Honda",
+      "model": "Civic",
+      "variant": "1.0 VTEC Turbo (6MT & CVT)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.hr-v.rv-3rd-gen-facelift-my2025-2026-present.hr-v-1-5-i-mmd-e-hev-elegance-advance-advance-style-advance-style-plus-advance-sport.fwd.my2026.hev",
+      "make": "Honda",
+      "model": "HR-V",
+      "variant": "HR-V 1.5 i-MMD e:HEV (Elegance, Advance, Advance Style, Advance Style Plus, Advance Sport)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.hr-v.ru-facelift-2nd-gen-sport-discontinued-historical.hr-v-1-5-vtec-turbo-sport-6mt-cvt.fwd.my2024.ice",
+      "make": "Honda",
+      "model": "HR-V",
+      "variant": "HR-V 1.5 VTEC Turbo Sport (6MT & CVT)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.hr-v.rv-3rd-gen-pre-facelift-discontinued-historical.hr-v-1-5-i-mmd-e-hev-pre-facelift.fwd.my2024.hev",
+      "make": "Honda",
+      "model": "HR-V",
+      "variant": "HR-V 1.5 i-MMD e:HEV (Pre-Facelift)",
+      "powertrain": "HEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.hr-v.ru-2nd-gen-discontinued-historical.hr-v-1-5-i-vtec-6mt-cvt.fwd.my2024.ice",
+      "make": "Honda",
+      "model": "HR-V",
+      "variant": "HR-V 1.5 i-VTEC (6MT & CVT)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.hr-v.ru-2nd-gen-diesel-discontinued-historical.hr-v-1-6-i-dtec-6mt.fwd.my2024.ice",
+      "make": "Honda",
+      "model": "HR-V",
+      "variant": "HR-V 1.6 i-DTEC (6MT)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.hr-v.gh1-gh2-gh3-gh4-1st-gen-discontinued-historical.hr-v-1-6-1-6-vtec-2wd-real-time-4wd-3-door-5-door.fwd-awd.my2024.ice",
+      "make": "Honda",
+      "model": "HR-V",
+      "variant": "HR-V 1.6 & 1.6 VTEC (2WD & Real Time 4WD, 3-Door & 5-Door)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.jazz.gr-4th-gen-facelift-2023-present.1-5-i-mmd-e-hev-elegance-advance-advance-sport.fwd.my2026.hev",
+      "make": "Honda",
+      "model": "Jazz",
+      "variant": "1.5 i-MMD e:HEV (Elegance, Advance, Advance Sport)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.jazz.gr3-gr6-4th-gen-pre-facelift-discontinued-historical.crosstar-1-5-i-mmd-e-hev-109-ps.fwd.my2024.hev",
+      "make": "Honda",
+      "model": "Jazz",
+      "variant": "& Crosstar 1.5 i-MMD e:HEV (109 PS)",
+      "powertrain": "HEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.jazz.gk-3rd-gen-discontinued-historical.1-3-i-vtec-6mt-cvt.fwd.my2024.ice",
+      "make": "Honda",
+      "model": "Jazz",
+      "variant": "1.3 i-VTEC (6MT & CVT)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.jazz.gk-facelift-3rd-gen-dynamic-discontinued-historical.1-5-i-vtec-dynamic-6mt-cvt.fwd.my2024.ice",
+      "make": "Honda",
+      "model": "Jazz",
+      "variant": "1.5 i-VTEC Dynamic (6MT & CVT)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.jazz.gs-4th-gen-facelift-crosstar-2023-present.crosstar-1-5-i-mmd-e-hev-advance-crosstar.fwd.my2026.hev",
+      "make": "Honda",
+      "model": "Jazz",
+      "variant": "Crosstar 1.5 i-MMD e:HEV (Advance Crosstar)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.jazz.ge-gg-gp1-2nd-gen-hybrid-discontinued-historical.hybrid-1-3-ima-cvt.fwd.my2024.hev",
+      "make": "Honda",
+      "model": "Jazz",
+      "variant": "Hybrid 1.3 IMA (CVT)",
+      "powertrain": "HEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
       "config_id": "hyundai.kona.kona-ii-sx2-my26.elektro-go-64-8-kwh-150-kw-204-ps-k6eg2.unknown",
       "make": "Hyundai",
       "model": "Kona",
@@ -7410,6 +9216,273 @@
       ]
     },
     {
+      "config_id": "hyundai.i10.ac3-2020-2025.1-0-mpi-46-49-kw-5mt-amt-pure-smart-select-trend.fwd.hatchback.my2025.ice",
+      "make": "Hyundai",
+      "model": "i10",
+      "variant": "1.0 MPI (46/49 kW) 5MT/AMT Pure/Smart/Select/Trend",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "hyundai.i10.ac3-2020-2025.1-0-t-gdi-n-line-66-74-kw-5mt.fwd.hatchback.my2025.ice",
+      "make": "Hyundai",
+      "model": "i10",
+      "variant": "1.0 T-GDI N Line (66/74 kW) 5MT",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "hyundai.i10.ac3-2020-2025.1-2-mpi-58-62-kw-5mt-amt-trend-comfort-prime.fwd.hatchback.my2025.ice",
+      "make": "Hyundai",
+      "model": "i10",
+      "variant": "1.2 MPI (58/62 kW) 5MT/AMT Trend/Comfort/Prime",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "hyundai.i10.ia-2013-2019.historical-gen-life-comfort-style.fwd.hatchback.my2019.ice",
+      "make": "Hyundai",
+      "model": "i10",
+      "variant": "Historical Gen (Life/Comfort/Style)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "hyundai.i20.bc3-facelift-euro-6e.smart-line-1-0-t-gdi-6mt-b6bs1.fwd.hatchback.my2026.ice",
+      "make": "Hyundai",
+      "model": "i20",
+      "variant": "Smart Line 1.0 T-GDI 6MT (B6BS1)",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "hyundai.i20.bc3-facelift-euro-6e.go-1-0-t-gdi-6mt-b6bg1.fwd.hatchback.my2026.ice",
+      "make": "Hyundai",
+      "model": "i20",
+      "variant": "GO! 1.0 T-GDI 6MT (B6BG1)",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "hyundai.i20.bc3-facelift-euro-6e.go-1-0-t-gdi-7dct-b6bg2.fwd.hatchback.my2026.ice",
+      "make": "Hyundai",
+      "model": "i20",
+      "variant": "GO! 1.0 T-GDI 7DCT (B6BG2)",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "hyundai.i20.bc3-facelift-euro-6e.go-plus-1-0-t-gdi-7dct-b6bu2.fwd.hatchback.my2026.ice",
+      "make": "Hyundai",
+      "model": "i20",
+      "variant": "GO! Plus 1.0 T-GDI 7DCT (B6BU2)",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "hyundai.i20.bc3-facelift-euro-6e.select-1-0-t-gdi-6mt.fwd.hatchback.my2026.ice",
+      "make": "Hyundai",
+      "model": "i20",
+      "variant": "Select 1.0 T-GDI 6MT",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "hyundai.i20.bc3-pre-euro6e.1-0-t-gdi-74-88-kw-historical.fwd.hatchback.my2024.ice",
+      "make": "Hyundai",
+      "model": "i20",
+      "variant": "1.0 T-GDI 74/88 kW (Historical)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "hyundai.i20.bc3-i20-n.1-6-t-gdi-150-kw-n-historical.fwd.hatchback.my2024.ice",
+      "make": "Hyundai",
+      "model": "i20",
+      "variant": "1.6 T-GDI 150 kW N (Historical)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "hyundai.i20.gb-2014-2020.historical-gen-gb.fwd.hatchback.my2020.ice",
+      "make": "Hyundai",
+      "model": "i20",
+      "variant": "Historical Gen GB",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
       "config_id": "hyundai.i30.i30-pd-facelift-2025-2026-at-lineup.hatchback-1-0-t-gdi-6mt-74-kw-100-ps-c5bu2.unknown",
       "make": "Hyundai",
       "model": "i30",
@@ -7492,20 +9565,16 @@
       "variant": "BEV",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "jaecoo.5.hev.hev",
@@ -7519,13 +9588,29 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": [
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "jaecoo.7.phev-4x2.fwd.phev",
+      "make": "JAECOO",
+      "model": "7",
+      "variant": "PHEV 4X2",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
         "at_eur_price",
         "fuel_consumption_l_100km",
-        "combustion_power_kw",
         "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
@@ -7537,30 +9622,6 @@
       "model": "7",
       "variant": "HEV",
       "powertrain": "HEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "fuel_consumption_l_100km",
-        "combustion_power_kw",
-        "co2_wltp_gpkm"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
-      ]
-    },
-    {
-      "config_id": "jaecoo.7.phev-4x2.fwd.phev",
-      "make": "JAECOO",
-      "model": "7",
-      "variant": "PHEV 4X2",
-      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -7819,6 +9880,140 @@
       ]
     },
     {
+      "config_id": "kgm.actyon.gen1-2024.lux-dual-tech-hybrid.fwd.my2026.hev",
+      "make": "KGM",
+      "model": "Actyon",
+      "variant": "Lux Dual-Tech Hybrid",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "kgm.actyon.gen1-2024.bliss-1-5-t-gdi.fwd.my2026.ice",
+      "make": "KGM",
+      "model": "Actyon",
+      "variant": "Bliss 1.5 T-GDI",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "kgm.actyon.gen1-2024.core-1-5-t-gdi.fwd.my2026.ice",
+      "make": "KGM",
+      "model": "Actyon",
+      "variant": "Core 1.5 T-GDI",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "kgm.actyon.gen1-2024.lux-1-5-t-gdi.fwd.my2026.ice",
+      "make": "KGM",
+      "model": "Actyon",
+      "variant": "Lux 1.5 T-GDI",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "kgm.actyon.gen1-2024.1-5-gdi-turbo-allrad.awd.my2026.ice",
+      "make": "KGM",
+      "model": "Actyon",
+      "variant": "1.5 GDI Turbo Allrad",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "kgm.actyon.gen1-2024.dual-tech-hybrid.my2026.hev",
+      "make": "KGM",
+      "model": "Actyon",
+      "variant": "Dual-Tech Hybrid",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
       "config_id": "kgm.actyon-hybrid.1-5-gdi-t-204-ps-premium-edition-fwd.unknown",
       "make": "KGM",
       "model": "Actyon Hybrid",
@@ -7830,6 +10025,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -7849,6 +10045,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -7868,6 +10065,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -7887,6 +10085,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -7906,6 +10105,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -7925,6 +10125,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -7944,6 +10145,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -7963,6 +10165,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -7982,6 +10185,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -8001,6 +10205,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -8020,6 +10225,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -8039,6 +10245,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -8058,6 +10265,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -8273,6 +10481,278 @@
       ]
     },
     {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air 62.9 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air 84.0 kWh RWD (168 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Earth 63.0 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT 84.0 kWh AWD (448 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh RWD (168 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "kia.ev6.cv-pre-fl-2021-2024.pre-facelift-58-77-4-kwh-historical.rwd-awd.crossover-suv.my2024.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Pre-Facelift 58/77.4 kWh (Historical)",
+      "powertrain": "BEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "kia.niro.sg2.1-6-gdi-plug-in-hybrid-125-8-kw.fwd.crossover-suv.my2025.phev",
+      "make": "Kia",
+      "model": "Niro",
+      "variant": "1.6 GDI Plug-in Hybrid (125.8 kW)",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "kia.niro.sg2.1-6-gdi-plug-in-hybrid-134-6-kw.fwd.crossover-suv.my2024.phev",
+      "make": "Kia",
+      "model": "Niro",
+      "variant": "1.6 GDI Plug-in Hybrid (134.6 kW)",
+      "powertrain": "PHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev",
+      "make": "Kia",
+      "model": "Niro",
+      "variant": "EV 150 kW (64.8 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "kia.niro.sg2-2022-2026.core-titan-1-6-gdi-hybrid-101-5-kw.fwd.crossover-suv.my2026.hev",
+      "make": "Kia",
+      "model": "Niro",
+      "variant": "Core / Titan 1.6 GDI Hybrid (101.5 kW)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.niro.de-2016-2022.gen-1-historical.fwd.crossover-suv.my2022.hev",
+      "make": "Kia",
+      "model": "Niro",
+      "variant": "Gen 1 (Historical)",
+      "powertrain": "HEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
       "config_id": "kia.sportage.standard.hev",
       "make": "Kia",
       "model": "Sportage",
@@ -8447,6 +10927,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
@@ -8652,6 +11133,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -8739,10 +11221,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "fuel_consumption_l_100km",
         "combustion_power_kw",
-        "co2_wltp_gpkm",
-        "purchase_price_excl_vat_eur"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
@@ -8794,6 +11276,38 @@
       ]
     },
     {
+      "config_id": "mg.mg3.zp22-2025-2026.1-5-petrol-5mt-85-kw.fwd.hatchback.my2026.ice",
+      "make": "MG",
+      "model": "MG3",
+      "variant": "1.5 Petrol 5MT (85 kW)",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mg.mg3-hybrid.zp22-2024-2026.hybrid-143-kw-74-kw-ice.fwd.hatchback.my2026.hev",
+      "make": "MG",
+      "model": "MG3 Hybrid+",
+      "variant": "Hybrid+ (143 kW / 74 kW ICE)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "mg.mg4-ev-urban.comfort-standard-range.unknown",
       "make": "MG",
       "model": "MG4 EV Urban",
@@ -8805,6 +11319,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -8866,6 +11381,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
@@ -8931,10 +11447,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "fuel_consumption_l_100km",
         "combustion_power_kw",
-        "co2_wltp_gpkm",
-        "purchase_price_excl_vat_eur"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
@@ -9009,6 +11525,152 @@
       ]
     },
     {
+      "config_id": "mazda.3.bp-my2025-2026.2-5-e-skyactiv-g-140-mhev-6at.fwd.my2026.mhev",
+      "make": "Mazda",
+      "model": "3",
+      "variant": "2.5 e-Skyactiv G 140 MHEV 6AT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.3.bp-my2025-2026.2-5-e-skyactiv-g-140-mhev-6mt.fwd.my2026.mhev",
+      "make": "Mazda",
+      "model": "3",
+      "variant": "2.5 e-Skyactiv G 140 MHEV 6MT",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.3.bp-4th-gen-2021-present-my2025-2026.mazda3-2-0-e-skyactiv-x-186-m-hybrid-fwd-awd-6mt-6at.my2026.mhev",
+      "make": "Mazda",
+      "model": "3",
+      "variant": "Mazda3 2.0 e-Skyactiv X 186 M Hybrid (FWD & AWD, 6MT & 6AT)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.3.bk-1st-gen-2003-2009-bl-2nd-gen-2009-2013-discontinued-historical.mazda3-1-4-1-6-2-0-petrol-1-6-2-0-2-2-mz-cd-diesel-2-mzr-disi-turbo-mps.fwd.my2024.ice",
+      "make": "Mazda",
+      "model": "3",
+      "variant": "Mazda3 1.4/1.6/2.0 Petrol, 1.6/2.0/2.2 MZ-CD Diesel & 2. MZR DISI Turbo MPS",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "mazda.3.bm-bn-3rd-gen-discontinued-historical.mazda3-1-5-skyactiv-g-100-ps-2-0-skyactiv-g-120-165-ps-1-5-skyactiv-d-105-ps-2-2-skyactiv-d-150-ps.fwd.my2024.ice",
+      "make": "Mazda",
+      "model": "3",
+      "variant": "Mazda3 1.5 Skyactiv-G (100 PS), 2.0 Skyactiv-G (120/165 PS), 1.5 Skyactiv-D (105 PS) & 2.2 Skyactiv-D (150 PS)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "mazda.3.bp-4th-gen-early-diesel-spcci-discontinued-historical.mazda3-1-8-skyactiv-d-116-2-0-skyactiv-x-180-m-hybrid.fwd-awd.my2024.mhev",
+      "make": "Mazda",
+      "model": "3",
+      "variant": "Mazda3 1.8 Skyactiv-D 116 & 2.0 Skyactiv-X 180 M Hybrid",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.3.bp-4th-gen-launch-engines-discontinued-historical.mazda3-2-0-e-skyactiv-g-122-e-skyactiv-g-150-m-hybrid-fwd-awd.my2024.mhev",
+      "make": "Mazda",
+      "model": "3",
+      "variant": "Mazda3 2.0 e-Skyactiv G 122 & e-Skyactiv G 150 M Hybrid (FWD & AWD)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "mazda.cx-30.cx-30-dm-mj26-mj27.cx-30-g140-6mt-2wd-prime-line-stand-dec-2026.unknown",
       "make": "Mazda",
       "model": "CX-30",
@@ -9025,6 +11687,130 @@
       "missing_de_fields": [
         "de_eur_price",
         "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.cx-5.km-3rd-gen-2026-present.cx-5-2-5-e-skyactiv-g-141-awd-automatik.my2026.mhev",
+      "make": "Mazda",
+      "model": "CX-5",
+      "variant": "CX-5 2.5 e-Skyactiv G 141 AWD Automatik",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.cx-5.km-3rd-gen-2026-present.cx-5-2-5-e-skyactiv-g-141-fwd-automatik.my2026.mhev",
+      "make": "Mazda",
+      "model": "CX-5",
+      "variant": "CX-5 2.5 e-Skyactiv G 141 FWD Automatik",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.cx-5.kf-facelift-2nd-gen-discontinued-historical.cx-5-2-0-e-skyactiv-g-165-2wd-awd-6mt-6at.fwd-awd.my2024.mhev",
+      "make": "Mazda",
+      "model": "CX-5",
+      "variant": "CX-5 2.0 e-Skyactiv G 165 (2WD & AWD, 6MT & 6AT)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-5-e-skyactiv-g-194-2wd-awd-6at.fwd-awd.my2024.mhev",
+      "make": "Mazda",
+      "model": "CX-5",
+      "variant": "CX-5 2.5 e-Skyactiv G 194 (2WD & AWD, 6AT)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.cx-5.ke-1st-gen-discontinued-historical.cx-5-2-0-skyactiv-g-160-165-ps-2-2-skyactiv-d-150-175-ps.fwd-awd.my2024.ice",
+      "make": "Mazda",
+      "model": "CX-5",
+      "variant": "CX-5 2.0 Skyactiv-G (160/165 PS) & 2.2 Skyactiv-D (150/175 PS)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-2-skyactiv-d-150-skyactiv-d-184.fwd-awd.my2024.ice",
+      "make": "Mazda",
+      "model": "CX-5",
+      "variant": "CX-5 2.2 Skyactiv-D 150 & Skyactiv-D 184",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
       ]
     },
     {
@@ -10211,6 +12997,182 @@
       ]
     },
     {
+      "config_id": "mitsubishi.asx.rjb-2nd-gen-facelift-my2026-euro-6e-bis-fcm-renault-captur-cmf-b-sister.1-0-turbo-84-kw-115-ps-6-speed-manual.fwd.my2026.ice",
+      "make": "Mitsubishi",
+      "model": "ASX",
+      "variant": "1.0 Turbo (84 kW / 115 PS, 6-Speed Manual)",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "mitsubishi.asx.rjb-2nd-gen-facelift-my2025-2026-full-hybrid.1-8-hybrid-automatik-116-kw-158-ps.fwd.my2026.hev",
+      "make": "Mitsubishi",
+      "model": "ASX",
+      "variant": "1.8 Hybrid Automatik (116 kW / 158 PS)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "mitsubishi.asx.rjb-2nd-gen-facelift-my2026-euro-6e-bis-fcm.1-3-turbo-mild-hybrid-7-dct-104-kw-140-141-ps.fwd.my2026.mhev",
+      "make": "Mitsubishi",
+      "model": "ASX",
+      "variant": "1.3 Turbo Mild Hybrid 7-DCT (104 kW / 140–141 PS)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mitsubishi.asx.rjb-2nd-gen-launch-full-hybrid-discontinued-historical.1-6-hybrid-automatik-105-kw-143-ps.fwd.my2024.hev",
+      "make": "Mitsubishi",
+      "model": "ASX",
+      "variant": "1.6 Hybrid Automatik (105 kW / 143 PS)",
+      "powertrain": "HEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "mitsubishi.asx.rjb-2nd-gen-pre-facelift-plug-in-hybrid-discontinued-historical.1-6-plug-in-hybrid-automatik-117-kw-159-ps.fwd.my2024.phev",
+      "make": "Mitsubishi",
+      "model": "ASX",
+      "variant": "1.6 Plug-in Hybrid Automatik (117 kW / 159 PS)",
+      "powertrain": "PHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "mitsubishi.asx.rjb-2nd-gen-launch-early-facelift-petrol-mhev-discontinued-historical.1-0-turbo-67-kw-91-ps-1-3-turbo-mild-hybrid-103-kw-140-ps-116-kw-158-ps.fwd.my2024.mhev",
+      "make": "Mitsubishi",
+      "model": "ASX",
+      "variant": "1.0 Turbo (67 kW / 91 PS) & 1.3 Turbo Mild Hybrid (103 kW / 140 PS & 116 kW / 158 PS)",
+      "powertrain": "MHEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mitsubishi.asx.ga0-ga-w-1st-gen-original-mitsubishi-platform-discontinued-historical.1-6-mivec-116-117-ps-2-0-mivec-150-ps-2wd-4wd.fwd-awd.my2024.ice",
+      "make": "Mitsubishi",
+      "model": "ASX",
+      "variant": "1.6 MIVEC (116/117 PS) & 2.0 MIVEC (150 PS, 2WD & 4WD)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "mitsubishi.asx.ga0-ga-w-1st-gen-diesel-discontinued-historical.1-8-di-d-116-150-ps-1-6-di-d-114-ps-2-2-di-d-4wd-150-ps.fwd-awd.my2024.ice",
+      "make": "Mitsubishi",
+      "model": "ASX",
+      "variant": "1.8 DI-D (116/150 PS), 1.6 DI-D (114 PS) & 2.2 DI-D 4WD (150 PS)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
       "config_id": "nio.el6.long-range-100-kwh.unknown",
       "make": "NIO",
       "model": "EL6",
@@ -10327,6 +13289,90 @@
       ]
     },
     {
+      "config_id": "nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Advance 75 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Engage+ 75 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.evolve-75-kwh.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Evolve 75 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Engage+",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
       "config_id": "nissan.leaf-40kwh.leaf-40kwh.bev",
       "make": "Nissan",
       "model": "Leaf 40KWH",
@@ -10348,10 +13394,52 @@
       ]
     },
     {
-      "config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
-      "make": "OMODA",
-      "model": "5 Hybrid SHS (Comfort / Premium)",
-      "variant": "Standard",
+      "config_id": "nissan.x-trail.t33.acenta-e-power.fwd.my2026.hev",
+      "make": "Nissan",
+      "model": "X-Trail",
+      "variant": "Acenta e-POWER",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "nissan.x-trail.t33.n-connecta-e-power.fwd.my2026.hev",
+      "make": "Nissan",
+      "model": "X-Trail",
+      "variant": "N-Connecta e-POWER",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "nissan.x-trail.t33.acenta-e-4orce.awd.my2026.hev",
+      "make": "Nissan",
+      "model": "X-Trail",
+      "variant": "Acenta e-4ORCE",
       "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -10365,9 +13453,212 @@
         "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "nissan.x-trail.t33.n-connecta-e-4orce.awd.my2026.hev",
+      "make": "Nissan",
+      "model": "X-Trail",
+      "variant": "N-Connecta e-4ORCE",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "nissan.x-trail.t33.n-connecta-e-4orce-5s.awd.my2026.hev",
+      "make": "Nissan",
+      "model": "X-Trail",
+      "variant": "N-Connecta e-4ORCE 5S",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
         "de_eur_price",
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "nissan.x-trail.t33.n-connecta-e-4orce-7s.awd.my2026.hev",
+      "make": "Nissan",
+      "model": "X-Trail",
+      "variant": "N-Connecta e-4ORCE 7S",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "nissan.x-trail.t33.n-trek-e-4orce-5s.awd.my2026.hev",
+      "make": "Nissan",
+      "model": "X-Trail",
+      "variant": "N-Trek e-4ORCE 5S",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "nissan.x-trail.t33.n-trek-e-4orce-7s.awd.my2026.hev",
+      "make": "Nissan",
+      "model": "X-Trail",
+      "variant": "N-Trek e-4ORCE 7S",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "nissan.x-trail.t33.tekna-e-4orce-5s.awd.my2026.hev",
+      "make": "Nissan",
+      "model": "X-Trail",
+      "variant": "Tekna e-4ORCE 5S",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "nissan.x-trail.t33.tekna-e-4orce-7s.awd.my2026.hev",
+      "make": "Nissan",
+      "model": "X-Trail",
+      "variant": "Tekna e-4ORCE 7S",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+      "make": "OMODA",
+      "model": "5 EV",
+      "variant": "Exclusive 61 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
+      "make": "OMODA",
+      "model": "5 Hybrid SHS (Comfort / Premium)",
+      "variant": "Standard",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw"
+      ],
+      "missing_de_fields": [
         "engine_displacement_cm3"
       ]
     },
@@ -12026,6 +15317,328 @@
       ]
     },
     {
+      "config_id": "peugeot.308.p5-facelift-2025-2026.allure-plug-in-hybrid-195-e-dsc7.fwd.hatchback.my2026.phev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Allure Plug-in Hybrid 195 e-DSC7",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p5-facelift-2025-2026.allure-plus-plug-in-hybrid-195-e-dsc7.fwd.hatchback.my2026.phev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Allure Plus Plug-in Hybrid 195 e-DSC7",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p5-facelift-2025-2026.gt-exclusive-plug-in-hybrid-195-e-dsc7.fwd.hatchback.my2026.phev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "GT Exclusive Plug-in Hybrid 195 e-DSC7",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p5-facelift-2025-2026.gt-plug-in-hybrid-195-e-dsc7.fwd.hatchback.my2026.phev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "GT Plug-in Hybrid 195 e-DSC7",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Style Elektro 156 (55.4 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p5-facelift-2025-2026.allure-hybrid-145-e-dsc6.fwd.hatchback.my2026.hev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Allure Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p5-facelift-2025-2026.allure-plus-hybrid-145-e-dsc6.fwd.hatchback.my2026.hev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Allure Plus Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p5-facelift-2025-2026.gt-exclusive-hybrid-145-e-dsc6.fwd.hatchback.my2026.hev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "GT Exclusive Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p5-facelift-2025-2026.gt-hybrid-145-e-dsc6.fwd.hatchback.my2026.hev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "GT Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p5-facelift-2025-2026.style-hybrid-145-e-dsc6.fwd.hatchback.my2026.hev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Style Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p5-facelift-2025-2026.bluehdi-130-eat8.fwd.hatchback.my2026.ice",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "BlueHDi 130 EAT8",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.t9-p5-pre-fl-historical.historical-t9-pre-fl-p5.fwd.hatchback.my2024.ice",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Historical T9 / Pre-FL P5",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "peugeot.308-sw.p5-facelift-2025-2026.sw-plug-in-hybrid-195-e-dsc7.fwd.estate-station-wagon.my2026.phev",
+      "make": "Peugeot",
+      "model": "308 SW",
+      "variant": "SW Plug-in Hybrid 195 e-DSC7",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308-sw.p5-facelift-2025-2026.style-hybrid-145-e-dsc6.fwd.estate-station-wagon.my2026.hev",
+      "make": "Peugeot",
+      "model": "308 SW",
+      "variant": "Style Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308-sw.p5-facelift-2025-2026.sw-bluehdi-130-eat8.fwd.estate-station-wagon.my2026.ice",
+      "make": "Peugeot",
+      "model": "308 SW",
+      "variant": "SW BlueHDi 130 EAT8",
+      "powertrain": "ICE",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
       "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.elektrizitaet",
       "make": "Peugeot",
       "model": "5008 / E-5008",
@@ -12128,6 +15741,29 @@
       ],
       "missing_de_fields": [
         "de_eur_price",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+      "make": "Peugeot",
+      "model": "E-308 SW",
+      "variant": "SW Elektro 156 (55.4 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -12901,6 +16537,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -13074,6 +16711,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
@@ -13331,6 +16969,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
@@ -20181,6 +23820,173 @@
       ]
     },
     {
+      "config_id": "toyota.c-hr.ax20-my2025-2026-euro-6e.2-0-vvt-i-hybrid-awd-i.my2026.hev",
+      "make": "Toyota",
+      "model": "C-HR",
+      "variant": "2.0 VVT-i Hybrid AWD-i",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "toyota.c-hr.ax20-my2025-2026-euro-6e.2-0-vvt-i-hybrid-fwd-132-kw.my2026.hev",
+      "make": "Toyota",
+      "model": "C-HR",
+      "variant": "2.0 VVT-i Hybrid FWD (132 kW)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "toyota.c-hr.ax20-2nd-gen-2024-present.c-hr-1-8-vvt-i-hybrid.fwd.my2026.hev",
+      "make": "Toyota",
+      "model": "C-HR",
+      "variant": "C-HR 1.8 VVT-i Hybrid",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "toyota.c-hr.ax20-2nd-gen-2024-present.c-hr-2-0-vvt-i-plug-in-hybrid.fwd.my2026.phev",
+      "make": "Toyota",
+      "model": "C-HR",
+      "variant": "C-HR 2.0 VVT-i Plug-in Hybrid",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "toyota.c-hr.ax10-1st-gen-discontinued-historical.c-hr-1-2-turbo-2wd-6mt-4wd-cvt.fwd-awd.my2024.ice",
+      "make": "Toyota",
+      "model": "C-HR",
+      "variant": "C-HR 1.2 Turbo (2WD 6MT & 4WD CVT)",
+      "powertrain": "ICE",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "toyota.c-hr.ax10-1st-gen-discontinued-historical.c-hr-1-8-vvt-i-hybrid-122-ps.fwd.my2024.hev",
+      "make": "Toyota",
+      "model": "C-HR",
+      "variant": "C-HR 1.8 VVT-i Hybrid (122 PS)",
+      "powertrain": "HEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "toyota.c-hr.ax10-1st-gen-facelift-discontinued-historical.c-hr-2-0-vvt-i-hybrid-184-ps.fwd.my2024.hev",
+      "make": "Toyota",
+      "model": "C-HR",
+      "variant": "C-HR 2.0 VVT-i Hybrid (184 PS)",
+      "powertrain": "HEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "toyota.c-hr.ax20-2nd-gen-launch-specification-historical.c-hr-2-0-vvt-i-hybrid-197-ps-fwd-awd-i.my2024.hev",
+      "make": "Toyota",
+      "model": "C-HR",
+      "variant": "C-HR 2.0 VVT-i Hybrid (197 PS, FWD & AWD-i)",
+      "powertrain": "HEV",
+      "segment": "Historical research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
       "config_id": "toyota.corolla.standard.hev",
       "make": "Toyota",
       "model": "Corolla",
@@ -21233,6 +25039,51 @@
       "missing_de_fields": [
         "de_eur_price",
         "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "GTI",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "Trend 37 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {

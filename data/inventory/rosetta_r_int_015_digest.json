@@ -1,0 +1,809 @@
+{
+  "schema_version": "carautopsy.r_int_015_digest.v1",
+  "work_order": "ROSETTA R-INT-015 FIRST100 Final Nine",
+  "independent_of_submitter": true,
+  "independent_audit_sources": [
+    "NEXUS #332 and #333 independent intake reviews (realarchitekt, 2026-12-08T08:37Z)",
+    "Independent public corroboration of https://www.indimo.eu/?input=1&language=de",
+    "Estonia (dongfengmotor.ee) & Latvia (dongfengmotor.lv) Dongfeng Mage investigation"
+  ],
+  "summary": {
+    "raw_rows_evaluated": 54,
+    "new_configurations_emitted": 18,
+    "duplicate_or_availability_rows_prevented": 36,
+    "byd_configs": 9,
+    "forthing_configs": 9,
+    "market_status_exceptions_count": 2,
+    "staged_items_count": 5
+  },
+  "records": [
+    {
+      "source_id": "NEXUS-333:byd.dolphin.comfort",
+      "make": "BYD",
+      "model_raw": "Dolphin",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Comfort (60.4 kWh)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 150.0,
+        "battery_unspecified_kwh": 60.4
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0,
+        "at_promo_price_eur": 27490.0,
+        "de_promo_price_eur": 21240.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.byd.com/de",
+          "source_id": "NEXUS-333:byd.dolphin.de.comfort",
+          "note": "BYD DE UVP 33,990 (promo 21,240 staged)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "QWEN_333_BYD_BASELINE"
+      ],
+      "notices": [
+        "AT promo EUR 27,490 and DE promo EUR 21,240 separated from UVP; 60.4 kWh gross/net unspecified."
+      ]
+    },
+    {
+      "source_id": "NEXUS-333:byd.dolphin.design",
+      "make": "BYD",
+      "model_raw": "Dolphin",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Design (60.4 kWh)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 150.0,
+        "battery_unspecified_kwh": 60.4
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 35990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.byd.com/de",
+          "source_id": "NEXUS-333:byd.dolphin.de.design",
+          "note": "BYD DE UVP 35,990"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "QWEN_333_BYD_BASELINE"
+      ],
+      "notices": [
+        "AT Design battery split held without separate AT UVP proof."
+      ]
+    },
+    {
+      "source_id": "NEXUS-333:byd.dolphin-g-dmi.active",
+      "make": "BYD",
+      "model_raw": "Dolphin G DM-i",
+      "generation_raw": "DM-i-2026",
+      "variant_raw": "Active (DM Super Hybrid)",
+      "powertrain": "PHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 156.0
+      },
+      "assertions": {
+        "at_promo_price_eur": 19990.0,
+        "at_mandatory_package_eur": 690.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28990.0,
+          "price_basis": "manufacturer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.byd.com/de",
+          "source_id": "NEXUS-333:byd.dolphin-g-dmi.de.active",
+          "note": "DE official starting price EUR 28,990"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "QWEN_333_BYD_BASELINE",
+        "RESERVATION_CTA_ONLY_AT"
+      ],
+      "notices": [
+        "AT EUR 19,990 conditional promo (lease/insurance/trade-in bonuses) + EUR 690 Oesterreich-Paket staged; reservation CTA != delivered status."
+      ]
+    },
+    {
+      "source_id": "NEXUS-333:byd.seal.comfort",
+      "make": "BYD",
+      "model_raw": "Seal",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Comfort (RWD 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "battery_unspecified_kwh": 82.5
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0,
+        "de_promo_price_eur": 30990.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 47990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.byd.com/de",
+          "source_id": "NEXUS-333:byd.seal.de.comfort",
+          "note": "BYD Seal Comfort DE UVP 47,990 (promo 30,990 staged)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "QWEN_333_BYD_BASELINE"
+      ],
+      "notices": [
+        "82.5 kWh Blade LFP preserved without gross/net assumption."
+      ]
+    },
+    {
+      "source_id": "NEXUS-333:byd.seal.design",
+      "make": "BYD",
+      "model_raw": "Seal",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Design (RWD 230 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 230.0,
+        "battery_unspecified_kwh": 82.5,
+        "wltp_range_km": 570.0
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0,
+        "at_promo_price_eur": 39990.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.byd.com/de",
+          "source_id": "NEXUS-333:byd.seal.de.design",
+          "note": "BYD Seal Design DE UVP 49,990 (AT promo 39,990 staged)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "QWEN_333_BYD_BASELINE"
+      ],
+      "notices": [
+        "AT EUR 39,990 promotional price staged separately."
+      ]
+    },
+    {
+      "source_id": "NEXUS-333:byd.seal.excellence",
+      "make": "BYD",
+      "model_raw": "Seal",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 390.0,
+        "battery_unspecified_kwh": 82.5,
+        "wltp_range_km": 520.0
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.byd.com/de",
+          "source_id": "NEXUS-333:byd.seal.de.excellence",
+          "note": "BYD Seal Excellence AWD DE UVP 53,990"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "QWEN_333_BYD_BASELINE"
+      ],
+      "notices": []
+    },
+    {
+      "source_id": "NEXUS-333:byd.sealion-7.comfort",
+      "make": "BYD",
+      "model_raw": "Sealion 7",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Comfort (RWD)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "wltp_range_km": 482.0
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0,
+        "at_promo_price_eur": 42990.0,
+        "de_promo_price_eur": 34990.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.byd.com/de",
+          "source_id": "NEXUS-333:byd.sealion-7.de.comfort",
+          "note": "BYD Sealion 7 Comfort DE UVP 49,990 (AT/DE promos staged)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "QWEN_333_BYD_BASELINE"
+      ],
+      "notices": [
+        "AT promo EUR 42,990 and DE promo EUR 34,990 separated from UVP."
+      ]
+    },
+    {
+      "source_id": "NEXUS-333:byd.sealion-7.design",
+      "make": "BYD",
+      "model_raw": "Sealion 7",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Design (AWD)",
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "wltp_range_km": 456.0
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 55990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.byd.com/de",
+          "source_id": "NEXUS-333:byd.sealion-7.de.design",
+          "note": "BYD Sealion 7 Design DE UVP 55,990"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "QWEN_333_BYD_BASELINE"
+      ],
+      "notices": []
+    },
+    {
+      "source_id": "NEXUS-333:byd.sealion-7.excellence",
+      "make": "BYD",
+      "model_raw": "Sealion 7",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Excellence (AWD)",
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "wltp_range_km": 502.0
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 60990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.byd.com/de",
+          "source_id": "NEXUS-333:byd.sealion-7.de.excellence",
+          "note": "BYD Sealion 7 Excellence DE UVP 60,990"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "QWEN_333_BYD_BASELINE"
+      ],
+      "notices": []
+    },
+    {
+      "source_id": "NEXUS-332:DE_FORTHING_4_UTOUR_PETROL",
+      "make": "Forthing",
+      "model_raw": "4er",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Forthing 4 U-Tour (Petrol)",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "wltp_consumption_l_100km": 7.6
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 180.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 30995.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.indimo.eu/?input=1&language=de",
+          "source_id": "NEXUS-332:DE_FORTHING_4_UTOUR_PETROL",
+          "note": "IndiMO DE starting price EUR 30,995"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "GEMINI_332_INDIMO_DE"
+      ],
+      "notices": [
+        "IndiMO DE importer starting price distinct from exact trim OEM UVP."
+      ]
+    },
+    {
+      "source_id": "NEXUS-332:AT_DE_FORTHING_4_PHEV",
+      "make": "Forthing",
+      "model_raw": "4er",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Forthing 4 U-Tour PHEV (Vollausstattung)",
+      "powertrain": "PHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 173.0,
+        "battery_unspecified_kwh": 33.5
+      },
+      "assertions": {
+        "at_mandatory_package_eur": 899.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 40990.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.forthing.at/",
+          "source_id": "NEXUS-333:forthing.4er.at.u-tour-phev",
+          "note": "AT Forthing 4 PHEV EUR 40,990 (mandatory Oesterreich-Paket 899/999 separate)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36995.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.indimo.eu/?input=1&language=de",
+          "source_id": "NEXUS-332:DE_FORTHING_4_PHEV",
+          "note": "IndiMO DE starting price EUR 36,995"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "GEMINI_332_INDIMO_DE",
+        "MANDATORY_AT_PACKAGE_SEPARATE"
+      ],
+      "notices": [
+        "Mandatory Oesterreich-Paket (EUR 899/999) recorded separately."
+      ]
+    },
+    {
+      "source_id": "NEXUS-332:DE_FORTHING_5_PETROL",
+      "make": "Forthing",
+      "model_raw": "5er",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Forthing 5 (Petrol)",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "wltp_consumption_l_100km": 7.4
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 174.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29795.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.indimo.eu/?input=1&language=de",
+          "source_id": "NEXUS-332:DE_FORTHING_5_PETROL",
+          "note": "IndiMO DE starting price EUR 29,795"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "GEMINI_332_INDIMO_DE"
+      ],
+      "notices": []
+    },
+    {
+      "source_id": "NEXUS-332:DE_FORTHING_5_BEV",
+      "make": "Forthing",
+      "model_raw": "5er",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Forthing 5 BEV (200 kW / 75 kWh LFP)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 200.0,
+        "battery_unspecified_kwh": 75.0,
+        "wltp_range_km": 501.0
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 40995.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.indimo.eu/?input=1&language=de",
+          "source_id": "NEXUS-332:DE_FORTHING_5_BEV",
+          "note": "IndiMO DE starting price EUR 40,995"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "GEMINI_332_INDIMO_DE"
+      ],
+      "notices": [
+        "75 kWh LFP capacity basis (gross/net) unspecified."
+      ]
+    },
+    {
+      "source_id": "NEXUS-332:DE_FORTHING_5_PHEV",
+      "make": "Forthing",
+      "model_raw": "5er",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Forthing 5 PHEV",
+      "powertrain": "PHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33995.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.indimo.eu/?input=1&language=de",
+          "source_id": "NEXUS-332:DE_FORTHING_5_PHEV",
+          "note": "IndiMO DE Forthing 5 PHEV starting price EUR 33,995 (split from REEV)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "GEMINI_332_INDIMO_DE"
+      ],
+      "notices": [
+        "Split cleanly from Forthing 5 REEV per independent audit."
+      ]
+    },
+    {
+      "source_id": "NEXUS-332:AT_DE_FORTHING_5_REEV",
+      "make": "Forthing",
+      "model_raw": "5er",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Forthing 5 Range Extender (REEV)",
+      "powertrain": "EREV",
+      "drivetrain": "RWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 120.0,
+        "combustion_power_kw": 72.0,
+        "battery_unspecified_kwh": 28.4,
+        "wltp_consumption_kwh_100km": 17.9,
+        "wltp_consumption_l_100km": 0.6,
+        "wltp_range_km": 186.0
+      },
+      "assertions": {
+        "at_mandatory_package_eur": 899.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39990.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.forthing.at/",
+          "source_id": "NEXUS-333:forthing.5er.at.reev",
+          "note": "AT Forthing 5 REEV EUR 39,990 (Oesterreich-Paket separate)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 35995.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.indimo.eu/?input=1&language=de",
+          "source_id": "NEXUS-332:DE_FORTHING_5_REEV",
+          "note": "IndiMO DE Forthing 5 REEV starting price EUR 35,995"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "GEMINI_332_INDIMO_DE",
+        "MANDATORY_AT_PACKAGE_SEPARATE"
+      ],
+      "notices": [
+        "Series PHEV / REEV split cleanly from PHEV."
+      ]
+    },
+    {
+      "source_id": "NEXUS-332:AT_DE_FORTHING_7_REEV",
+      "make": "Forthing",
+      "model_raw": "7er",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Forthing 7 Range Extender (REEV)",
+      "powertrain": "EREV",
+      "drivetrain": "RWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 154.0,
+        "combustion_power_kw": 74.0,
+        "battery_unspecified_kwh": 28.4,
+        "wltp_range_km": 130.0
+      },
+      "assertions": {
+        "at_mandatory_package_eur": 899.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 40990.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.forthing.at/",
+          "source_id": "NEXUS-333:forthing.7er.at.reev",
+          "note": "AT Forthing 7 REEV EUR 40,990"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 37995.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.indimo.eu/?input=1&language=de",
+          "source_id": "NEXUS-332:DE_FORTHING_7_REEV",
+          "note": "IndiMO DE Forthing 7 REEV starting price EUR 37,995"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "GEMINI_332_INDIMO_DE",
+        "MANDATORY_AT_PACKAGE_SEPARATE"
+      ],
+      "notices": [
+        "Zero identity link established to CN Xinghai S7 from name similarity."
+      ]
+    },
+    {
+      "source_id": "NEXUS-332:AT_DE_FORTHING_9_HEV",
+      "make": "Forthing",
+      "model_raw": "9er",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Forthing 9 HEV (1.5L Turbo GDI)",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 130.0
+      },
+      "assertions": {
+        "at_mandatory_package_eur": 999.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 54990.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.forthing.at/",
+          "source_id": "NEXUS-333:forthing.9er.at.hev",
+          "note": "AT Forthing 9 HEV EUR 54,990 (Oesterreich-Paket separate)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 48995.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.indimo.eu/?input=1&language=de",
+          "source_id": "NEXUS-332:DE_FORTHING_9_HEV",
+          "note": "IndiMO DE Forthing 9 HEV starting price EUR 48,995"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "GEMINI_332_INDIMO_DE",
+        "MANDATORY_AT_PACKAGE_SEPARATE"
+      ],
+      "notices": [
+        "Split cleanly from Forthing 9 PHEV; zero identity link to Xinghai V9."
+      ]
+    },
+    {
+      "source_id": "NEXUS-332:AT_DE_FORTHING_9_PHEV",
+      "make": "Forthing",
+      "model_raw": "9er",
+      "generation_raw": "EU-2026",
+      "variant_raw": "Forthing 9 PHEV (200 kW / 34.9 kWh)",
+      "powertrain": "PHEV",
+      "drivetrain": "FWD",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "system_power_kw": 200.0,
+        "combustion_power_kw": 110.0,
+        "battery_unspecified_kwh": 34.9,
+        "wltp_consumption_kwh_100km": 17.5,
+        "wltp_consumption_l_100km": 1.6,
+        "wltp_range_km": 145.0
+      },
+      "assertions": {
+        "phev_electric_30min_candidate_kw": 55.0,
+        "at_pdf_jan_price_eur": 54990.0,
+        "at_mandatory_package_eur": 999.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 56990.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.forthing.at/",
+          "source_id": "NEXUS-333:forthing.9er.at.phev",
+          "note": "AT Forthing 9 PHEV web EUR 56,990 (Jan PDF 54,990 staged)"
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 52995.0,
+          "price_basis": "importer_starting_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.indimo.eu/?input=1&language=de",
+          "source_id": "NEXUS-332:DE_FORTHING_9_PHEV",
+          "note": "IndiMO DE Forthing 9 PHEV starting price EUR 52,995"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_015",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "GEMINI_332_INDIMO_DE",
+        "MANDATORY_AT_PACKAGE_SEPARATE"
+      ],
+      "notices": [
+        "55 kW PHEV continuous candidate staged (NOT BEV tax treatment); Jan PDF 54,990 vs later web 56,990 preserved."
+      ]
+    }
+  ],
+  "market_status_exceptions": [
+    {
+      "family": "Dongfeng Mage",
+      "make": "Dongfeng",
+      "at_de_distribution": "unconfirmed_official_channel",
+      "estonia_investigation": {
+        "channel": "dongfengmotor.ee (official Estonia importer)",
+        "observed_offers": "Dongfeng Mage Petrol/ICE listed from EUR 24,490 promo (regular EUR 25,590)",
+        "verified_via": "Web search corroboration 2026-12-08"
+      },
+      "latvia_investigation": {
+        "channel": "dongfengmotor.lv (official Latvia importer)",
+        "observed_offers": "Dongfeng Mage HEV listed from EUR 24,990 to EUR 27,990 by trim",
+        "verified_via": "Web search corroboration 2026-12-08"
+      },
+      "name_similarity_guard": "NO_IDENTITY_LINK_TO_FORTHING_OR_EU_MODELS"
+    },
+    {
+      "family": "BYD Dolphin G DM-i (AT)",
+      "make": "BYD",
+      "at_de_distribution": "reservation_cta_only_at",
+      "detail": "AT page shows refundable reservation CTA & EUR 19,990 conditional bonus price + EUR 690 Oesterreich-Paket; not proof of delivered status."
+    }
+  ]
+}

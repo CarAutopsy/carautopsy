@@ -44,6 +44,10 @@ ROSETTA_LOCAL_294_296_PATH = ROOT / "data/inventory/rosetta_local_294_296.json"
 ROSETTA_297_298_DIGEST_PATH = ROOT / "data/inventory/rosetta_297_298_digest.json"
 ROSETTA_R_INT_008_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_008_digest.json"
 ROSETTA_R_INT_010_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_010_digest.json"
+ROSETTA_R_INT_012_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_012_digest.json"
+ROSETTA_R_INT_013_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_013_digest.json"
+ROSETTA_R_INT_014_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_014_digest.json"
+ROSETTA_R_INT_015_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_015_digest.json"
 ROSETTA_ADEME_318_QUARANTINE_PATH = ROOT / "data/inventory/rosetta_ademe_318_quarantine.json"
 ROSETTA_XPENG_CHERY_REPORT_PATH = ROOT / "data/inventory/rosetta_xpeng_chery_report.json"
 ROSETTA_EU_274_REPORT_PATH = ROOT / "data/inventory/rosetta_eu_274_reconciliation.json"
@@ -1876,6 +1880,629 @@ def integrate_r_int_010(
     return [], stats
 
 
+def integrate_r_int_012(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    raw_counts: Counter[str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Integrate independently audited R-INT-012 NEXUS #304-#313 configurations and staged identifiers."""
+    stats: dict[str, Any] = {
+        "present": False,
+        "independent_reviewer": None,
+        "packets_processed": 0,
+        "configs_ingested": 0,
+        "active_ingested": 0,
+        "historical_ingested": 0,
+        "market_observations_ingested": 0,
+        "staged_identifier_observations": 0,
+    }
+    if not ROSETTA_R_INT_012_DIGEST_PATH.exists():
+        return [], stats
+    dig = json.loads(ROSETTA_R_INT_012_DIGEST_PATH.read_text(encoding="utf-8"))
+    if dig.get("independent_of_submitter") is not True:
+        raise ValueError("R-INT-012 digest refused: independent_of_submitter must be true")
+
+    stats["present"] = True
+    stats["independent_reviewer"] = dig.get("independent_reviewer")
+    stats["packets_processed"] = len(dig.get("packet_receipts") or [])
+
+    def _add_notice(entry: dict[str, Any], source_id: str, reason: str) -> None:
+        qn = {"source_id": source_id, "reason": reason}
+        if qn not in entry["quarantine_notices"]:
+            entry["quarantine_notices"].append(qn)
+
+    def _add_flag(entry: dict[str, Any], flag: str) -> None:
+        if flag not in entry["evidence_flags"]:
+            entry["evidence_flags"].append(flag)
+
+    def _add_assertion(entry: dict[str, Any], field: str, value: Any, source_kind: str, source_id: str) -> None:
+        if value is None:
+            return
+        a = {"field": field, "value": float(value), "source_kind": source_kind, "source_id": source_id}
+        if a not in entry["spec_assertions"]:
+            entry["spec_assertions"].append(a)
+
+    for rec in dig.get("records") or []:
+        src_id = rec.get("source_id") or f"NEXUS-{rec.get('nexus_issue')}:{rec.get('research_id')}"
+        specs = make_empty_specs()
+        for k, v in (rec.get("specs") or {}).items():
+            if v is not None and k in specs:
+                specs[k] = v
+        mos = list(rec.get("market_observations") or [])
+        first_mo = {**mos[0], "source_id": mos[0].get("source_id") or src_id} if mos else None
+        entry = add_observation_to_store(
+            store,
+            manifest_aliases,
+            source_kind="RESEARCH PACKET PUBLIC_ONLY",
+            source_id=src_id,
+            make_raw=rec.get("make"),
+            model_raw=rec.get("model_raw"),
+            generation_raw=rec.get("generation_raw"),
+            variant_raw=rec.get("variant_raw"),
+            trim_raw=None,
+            model_year=rec.get("model_year"),
+            powertrain_raw=rec.get("powertrain"),
+            drivetrain_raw=rec.get("drivetrain"),
+            body_style_raw=None,
+            specs=specs,
+            market_obs=first_mo,
+            evidence_flags=list(rec.get("flags") or []),
+            confidence="nexus_research",
+        )
+        if not entry:
+            continue
+        for extra_mo in mos[1:]:
+            add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="RESEARCH PACKET PUBLIC_ONLY",
+                source_id=src_id,
+                make_raw=rec.get("make"),
+                model_raw=rec.get("model_raw"),
+                generation_raw=rec.get("generation_raw"),
+                variant_raw=rec.get("variant_raw"),
+                trim_raw=None,
+                model_year=rec.get("model_year"),
+                powertrain_raw=rec.get("powertrain"),
+                drivetrain_raw=rec.get("drivetrain"),
+                body_style_raw=None,
+                specs=make_empty_specs(),
+                market_obs={**extra_mo, "source_id": extra_mo.get("source_id") or src_id},
+                evidence_flags=list(rec.get("flags") or []),
+                confidence="nexus_research",
+            )
+        for a_field, a_val in (rec.get("assertions") or {}).items():
+            _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+        for fl in rec.get("flags") or []:
+            _add_flag(entry, fl)
+        for notice in rec.get("notices") or []:
+            _add_notice(entry, src_id, notice)
+
+        stats["configs_ingested"] += 1
+        if rec.get("lifecycle_status") == "active":
+            stats["active_ingested"] += 1
+        else:
+            stats["historical_ingested"] += 1
+        stats["market_observations_ingested"] += len(mos)
+        raw_counts["r_int_012_records"] += 1
+
+    staged_obs = list(dig.get("staged_identifier_observations") or [])
+    stats["staged_identifier_observations"] = len(staged_obs)
+    raw_counts["r_int_012_staged_identifiers"] += len(staged_obs)
+    return staged_obs, stats
+
+
+def integrate_r_int_013(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    raw_counts: Counter[str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Integrate ROSETTA R-INT-013 reconciled records and enrichments (excluding #316 LOCAL_ONLY)."""
+    stats: dict[str, Any] = {
+        "present": False,
+        "isolation_316_enforced": True,
+        "configs_ingested": 0,
+        "existing_configs_enriched": 0,
+        "market_observations_ingested": 0,
+        "duplicate_observations_prevented": 0,
+    }
+    if not ROSETTA_R_INT_013_DIGEST_PATH.exists():
+        return [], stats
+    dig = json.loads(ROSETTA_R_INT_013_DIGEST_PATH.read_text(encoding="utf-8"))
+    if dig.get("independent_of_submitter") is not True:
+        raise ValueError("R-INT-013 digest refused: independent_of_submitter must be true")
+    iso = dig.get("isolation_316") or {}
+    if not iso.get("isolated") or iso.get("database_integrated"):
+        raise ValueError("R-INT-013 digest refused: NEXUS #316 must remain LOCAL_ONLY isolated")
+
+    stats["present"] = True
+    stats["duplicate_observations_prevented"] = int((dig.get("summary") or {}).get("duplicate_observations_prevented") or 0)
+
+    def _add_notice(entry: dict[str, Any], source_id: str, reason: str) -> None:
+        qn = {"source_id": source_id, "reason": reason}
+        if qn not in entry["quarantine_notices"]:
+            entry["quarantine_notices"].append(qn)
+
+    def _add_flag(entry: dict[str, Any], flag: str) -> None:
+        if flag not in entry["evidence_flags"]:
+            entry["evidence_flags"].append(flag)
+
+    def _add_assertion(entry: dict[str, Any], field: str, value: Any, source_kind: str, source_id: str) -> None:
+        if value is None:
+            return
+        a = {"field": field, "value": float(value), "source_kind": source_kind, "source_id": source_id}
+        if a not in entry["spec_assertions"]:
+            entry["spec_assertions"].append(a)
+
+    # 1. Enrich existing configurations (Gemini #317, PR #322/#323, Ford existing)
+    enriched_targets: set[str] = set()
+    for patch in dig.get("enrichments") or []:
+        tcid = patch.get("target_config_id")
+        entry = store.get(tcid)
+        if entry is None:
+            continue
+        src_id = patch.get("source_id") or "ROSETTA-R-INT-013"
+        if src_id not in entry["provenance"]:
+            entry["provenance"].append(src_id)
+        if "RESEARCH PACKET PUBLIC_ONLY" not in entry["source_kinds"]:
+            entry["source_kinds"].append("RESEARCH PACKET PUBLIC_ONLY")
+        for k, v in (patch.get("specs_fill") or {}).items():
+            if v is None or k not in entry["specs"]:
+                continue
+            if entry["specs"].get(k) is None:
+                entry["specs"][k] = v
+                entry["spec_provenance"][k] = src_id
+                entry.setdefault("_spec_ranks", {})[k] = 99
+            _add_assertion(entry, k, v, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+        for a_field, a_val in (patch.get("assertions") or {}).items():
+            _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+        for mo in patch.get("market_observations") or []:
+            if not mo or mo.get("price_value") is None:
+                continue
+            sid = mo.get("source_id") or src_id
+            mo_clean = {
+                **mo,
+                "source_id": sid,
+                "source_ids": mo.get("source_ids") or [sid],
+            }
+            dup = any(
+                m.get("market") == mo_clean.get("market")
+                and m.get("price_value") == mo_clean.get("price_value")
+                and (sid in (m.get("source_ids") or []) or m.get("source_id") == sid)
+                for m in entry["market_observations"]
+            )
+            if not dup:
+                entry["market_observations"].append(mo_clean)
+                stats["market_observations_ingested"] += 1
+        for fl in patch.get("flags") or []:
+            _add_flag(entry, fl)
+        for notice in patch.get("notices") or []:
+            _add_notice(entry, src_id, notice)
+        enriched_targets.add(tcid)
+        raw_counts["r_int_013_enrichments"] += 1
+
+    stats["existing_configs_enriched"] = len(enriched_targets)
+
+    # 2. Add reconciled unique configurations (Qwen #320 baseline + OMODA 5 EV)
+    ingested_cids: set[str] = set()
+    for rec in dig.get("records") or []:
+        src_id = rec.get("source_id") or "ROSETTA-R-INT-013"
+        specs = make_empty_specs()
+        for k, v in (rec.get("specs") or {}).items():
+            if v is not None and k in specs:
+                specs[k] = v
+        mos = list(rec.get("market_observations") or [])
+        first_mo = {**mos[0], "source_id": mos[0].get("source_id") or src_id} if mos else None
+        entry = add_observation_to_store(
+            store,
+            manifest_aliases,
+            source_kind="RESEARCH PACKET PUBLIC_ONLY",
+            source_id=src_id,
+            make_raw=rec.get("make"),
+            model_raw=rec.get("model_raw"),
+            generation_raw=rec.get("generation_raw"),
+            variant_raw=rec.get("variant_raw"),
+            trim_raw=None,
+            model_year=rec.get("model_year"),
+            powertrain_raw=rec.get("powertrain"),
+            drivetrain_raw=rec.get("drivetrain"),
+            body_style_raw=None,
+            specs=specs,
+            market_obs=first_mo,
+            evidence_flags=list(rec.get("flags") or []),
+            confidence="nexus_research",
+        )
+        if not entry:
+            continue
+        for extra_mo in mos[1:]:
+            add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="RESEARCH PACKET PUBLIC_ONLY",
+                source_id=src_id,
+                make_raw=rec.get("make"),
+                model_raw=rec.get("model_raw"),
+                generation_raw=rec.get("generation_raw"),
+                variant_raw=rec.get("variant_raw"),
+                trim_raw=None,
+                model_year=rec.get("model_year"),
+                powertrain_raw=rec.get("powertrain"),
+                drivetrain_raw=rec.get("drivetrain"),
+                body_style_raw=None,
+                specs=make_empty_specs(),
+                market_obs={**extra_mo, "source_id": extra_mo.get("source_id") or src_id},
+                evidence_flags=list(rec.get("flags") or []),
+                confidence="nexus_research",
+            )
+        for a_field, a_val in (rec.get("assertions") or {}).items():
+            _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+        for fl in rec.get("flags") or []:
+            _add_flag(entry, fl)
+        for notice in rec.get("notices") or []:
+            _add_notice(entry, src_id, notice)
+        ingested_cids.add(entry["config_id"])
+        stats["market_observations_ingested"] += len(mos)
+        raw_counts["r_int_013_records"] += 1
+
+    stats["configs_ingested"] = len(ingested_cids)
+    return [], stats
+
+
+def integrate_r_int_015(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    raw_counts: Counter[str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Integrate ROSETTA R-INT-015 BYD/Forthing records (excluding Dongfeng Mage AT/DE unconfirmed)."""
+    stats: dict[str, Any] = {
+        "present": False,
+        "configs_ingested": 0,
+        "market_observations_ingested": 0,
+        "duplicate_or_availability_rows_prevented": 0,
+        "market_status_exceptions_count": 0,
+    }
+    if not ROSETTA_R_INT_015_DIGEST_PATH.exists():
+        return [], stats
+    dig = json.loads(ROSETTA_R_INT_015_DIGEST_PATH.read_text(encoding="utf-8"))
+    if dig.get("independent_of_submitter") is not True:
+        raise ValueError("R-INT-015 digest refused: independent_of_submitter must be true")
+
+    stats["present"] = True
+    stats["duplicate_or_availability_rows_prevented"] = int(
+        (dig.get("summary") or {}).get("duplicate_or_availability_rows_prevented") or 0
+    )
+    stats["market_status_exceptions_count"] = len(dig.get("market_status_exceptions") or [])
+
+    def _add_notice(entry: dict[str, Any], source_id: str, reason: str) -> None:
+        qn = {"source_id": source_id, "reason": reason}
+        if qn not in entry["quarantine_notices"]:
+            entry["quarantine_notices"].append(qn)
+
+    def _add_flag(entry: dict[str, Any], flag: str) -> None:
+        if flag not in entry["evidence_flags"]:
+            entry["evidence_flags"].append(flag)
+
+    def _add_assertion(entry: dict[str, Any], field: str, value: Any, source_kind: str, source_id: str) -> None:
+        if value is None:
+            return
+        a = {"field": field, "value": float(value), "source_kind": source_kind, "source_id": source_id}
+        if a not in entry["spec_assertions"]:
+            entry["spec_assertions"].append(a)
+
+    ingested_cids: set[str] = set()
+    for rec in dig.get("records") or []:
+        src_id = rec.get("source_id") or "ROSETTA-R-INT-015"
+        specs = make_empty_specs()
+        for k, v in (rec.get("specs") or {}).items():
+            if v is not None and k in specs:
+                specs[k] = v
+        mos = list(rec.get("market_observations") or [])
+        first_mo = {**mos[0], "source_id": mos[0].get("source_id") or src_id} if mos else None
+        entry = add_observation_to_store(
+            store,
+            manifest_aliases,
+            source_kind="RESEARCH PACKET PUBLIC_ONLY",
+            source_id=src_id,
+            make_raw=rec.get("make"),
+            model_raw=rec.get("model_raw"),
+            generation_raw=rec.get("generation_raw"),
+            variant_raw=rec.get("variant_raw"),
+            trim_raw=None,
+            model_year=rec.get("model_year"),
+            powertrain_raw=rec.get("powertrain"),
+            drivetrain_raw=rec.get("drivetrain"),
+            body_style_raw=None,
+            specs=specs,
+            market_obs=first_mo,
+            evidence_flags=list(rec.get("flags") or []),
+            confidence="nexus_research",
+        )
+        if not entry:
+            continue
+        for extra_mo in mos[1:]:
+            add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="RESEARCH PACKET PUBLIC_ONLY",
+                source_id=src_id,
+                make_raw=rec.get("make"),
+                model_raw=rec.get("model_raw"),
+                generation_raw=rec.get("generation_raw"),
+                variant_raw=rec.get("variant_raw"),
+                trim_raw=None,
+                model_year=rec.get("model_year"),
+                powertrain_raw=rec.get("powertrain"),
+                drivetrain_raw=rec.get("drivetrain"),
+                body_style_raw=None,
+                specs=make_empty_specs(),
+                market_obs={**extra_mo, "source_id": extra_mo.get("source_id") or src_id},
+                evidence_flags=list(rec.get("flags") or []),
+                confidence="nexus_research",
+            )
+        for a_field, a_val in (rec.get("assertions") or {}).items():
+            _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+        for fl in rec.get("flags") or []:
+            _add_flag(entry, fl)
+        for notice in rec.get("notices") or []:
+            _add_notice(entry, src_id, notice)
+        ingested_cids.add(entry["config_id"])
+        stats["market_observations_ingested"] += len(mos)
+        raw_counts["r_int_015_records"] += 1
+
+    stats["configs_ingested"] = len(ingested_cids)
+    return [], stats
+
+
+def integrate_r_int_014(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    raw_counts: Counter[str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Integrate ROSETTA R-INT-014 mainstream reconciliation, UVP corrections, and statutory assertions."""
+    stats: dict[str, Any] = {
+        "present": False,
+        "configs_ingested": 0,
+        "existing_configs_enriched": 0,
+        "market_observations_ingested": 0,
+        "duplicate_observations_prevented": 0,
+    }
+    if not ROSETTA_R_INT_014_DIGEST_PATH.exists():
+        return [], stats
+    dig = json.loads(ROSETTA_R_INT_014_DIGEST_PATH.read_text(encoding="utf-8"))
+    if dig.get("independent_of_submitter") is not True:
+        raise ValueError("R-INT-014 digest refused: independent_of_submitter must be true")
+
+    stats["present"] = True
+    stats["duplicate_observations_prevented"] = int((dig.get("summary") or {}).get("duplicate_observations_prevented") or 0)
+
+    def _add_notice(entry: dict[str, Any], source_id: str, reason: str) -> None:
+        qn = {"source_id": source_id, "reason": reason}
+        if qn not in entry["quarantine_notices"]:
+            entry["quarantine_notices"].append(qn)
+
+    def _add_flag(entry: dict[str, Any], flag: str) -> None:
+        if flag not in entry["evidence_flags"]:
+            entry["evidence_flags"].append(flag)
+
+    def _add_assertion(entry: dict[str, Any], field: str, value: Any, source_kind: str, source_id: str) -> None:
+        if value is None:
+            return
+        a = {"field": field, "value": float(value), "source_kind": source_kind, "source_id": source_id}
+        if a not in entry["spec_assertions"]:
+            entry["spec_assertions"].append(a)
+
+    enriched_targets: set[str] = set()
+    for patch in dig.get("enrichments") or []:
+        tcid = patch.get("target_config_id")
+        entry = store.get(tcid)
+        if entry is None:
+            continue
+        src_id = patch.get("source_id") or "ROSETTA-R-INT-014"
+        if src_id not in entry["provenance"]:
+            entry["provenance"].append(src_id)
+        if "RESEARCH PACKET PUBLIC_ONLY" not in entry["source_kinds"]:
+            entry["source_kinds"].append("RESEARCH PACKET PUBLIC_ONLY")
+        for k, v in (patch.get("specs_fill") or {}).items():
+            if v is None or k not in entry["specs"]:
+                continue
+            if entry["specs"].get(k) is None:
+                entry["specs"][k] = v
+                entry["spec_provenance"][k] = src_id
+                entry.setdefault("_spec_ranks", {})[k] = 99
+            _add_assertion(entry, k, v, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+        for a_field, a_val in (patch.get("assertions") or {}).items():
+            _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+        for mo in patch.get("market_observations") or []:
+            if not mo or mo.get("price_value") is None:
+                continue
+            sid = mo.get("source_id") or src_id
+            mo_clean = {**mo, "source_id": sid, "source_ids": mo.get("source_ids") or [sid]}
+            dup = any(
+                m.get("market") == mo_clean.get("market")
+                and m.get("price_value") == mo_clean.get("price_value")
+                for m in entry["market_observations"]
+            )
+            if not dup:
+                entry["market_observations"].append(mo_clean)
+                stats["market_observations_ingested"] += 1
+        for fl in patch.get("flags") or []:
+            _add_flag(entry, fl)
+        for notice in patch.get("notices") or []:
+            _add_notice(entry, src_id, notice)
+        enriched_targets.add(tcid)
+        raw_counts["r_int_014_enrichments"] += 1
+
+    stats["existing_configs_enriched"] = len(enriched_targets)
+
+    ingested_cids: set[str] = set()
+    for rec in dig.get("records") or []:
+        src_id = rec.get("source_id") or "ROSETTA-R-INT-014"
+        specs = make_empty_specs()
+        for k, v in (rec.get("specs") or {}).items():
+            if v is not None and k in specs:
+                specs[k] = v
+        mos = list(rec.get("market_observations") or [])
+        first_mo = {**mos[0], "source_id": mos[0].get("source_id") or src_id} if mos else None
+        entry = add_observation_to_store(
+            store,
+            manifest_aliases,
+            source_kind="RESEARCH PACKET PUBLIC_ONLY",
+            source_id=src_id,
+            make_raw=rec.get("make"),
+            model_raw=rec.get("model_raw"),
+            generation_raw=rec.get("generation_raw"),
+            variant_raw=rec.get("variant_raw"),
+            trim_raw=None,
+            model_year=rec.get("model_year"),
+            powertrain_raw=rec.get("powertrain"),
+            drivetrain_raw=rec.get("drivetrain"),
+            body_style_raw=rec.get("body_style"),
+            specs=specs,
+            market_obs=first_mo,
+            evidence_flags=list(rec.get("flags") or []),
+            confidence="nexus_research",
+        )
+        if not entry:
+            continue
+        for extra_mo in mos[1:]:
+            add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="RESEARCH PACKET PUBLIC_ONLY",
+                source_id=src_id,
+                make_raw=rec.get("make"),
+                model_raw=rec.get("model_raw"),
+                generation_raw=rec.get("generation_raw"),
+                variant_raw=rec.get("variant_raw"),
+                trim_raw=None,
+                model_year=rec.get("model_year"),
+                powertrain_raw=rec.get("powertrain"),
+                drivetrain_raw=rec.get("drivetrain"),
+                body_style_raw=rec.get("body_style"),
+                specs=make_empty_specs(),
+                market_obs={**extra_mo, "source_id": extra_mo.get("source_id") or src_id},
+                evidence_flags=list(rec.get("flags") or []),
+                confidence="nexus_research",
+            )
+        for a_field, a_val in (rec.get("assertions") or {}).items():
+            _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+        for fl in rec.get("flags") or []:
+            _add_flag(entry, fl)
+        for notice in rec.get("notices") or []:
+            _add_notice(entry, src_id, notice)
+        ingested_cids.add(entry["config_id"])
+        stats["market_observations_ingested"] += len(mos)
+        raw_counts["r_int_014_records"] += 1
+
+    stats["configs_ingested"] = len(ingested_cids)
+    return [], stats
+
+
+def integrate_r_int_015(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    raw_counts: Counter[str],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Integrate ROSETTA R-INT-015 BYD/Forthing records (excluding Dongfeng Mage AT/DE unconfirmed)."""
+    stats: dict[str, Any] = {
+        "present": False,
+        "configs_ingested": 0,
+        "market_observations_ingested": 0,
+        "duplicate_or_availability_rows_prevented": 0,
+        "market_status_exceptions_count": 0,
+    }
+    if not ROSETTA_R_INT_015_DIGEST_PATH.exists():
+        return [], stats
+    dig = json.loads(ROSETTA_R_INT_015_DIGEST_PATH.read_text(encoding="utf-8"))
+    if dig.get("independent_of_submitter") is not True:
+        raise ValueError("R-INT-015 digest refused: independent_of_submitter must be true")
+
+    stats["present"] = True
+    stats["duplicate_or_availability_rows_prevented"] = int(
+        (dig.get("summary") or {}).get("duplicate_or_availability_rows_prevented") or 0
+    )
+    stats["market_status_exceptions_count"] = len(dig.get("market_status_exceptions") or [])
+
+    def _add_notice(entry: dict[str, Any], source_id: str, reason: str) -> None:
+        qn = {"source_id": source_id, "reason": reason}
+        if qn not in entry["quarantine_notices"]:
+            entry["quarantine_notices"].append(qn)
+
+    def _add_flag(entry: dict[str, Any], flag: str) -> None:
+        if flag not in entry["evidence_flags"]:
+            entry["evidence_flags"].append(flag)
+
+    def _add_assertion(entry: dict[str, Any], field: str, value: Any, source_kind: str, source_id: str) -> None:
+        if value is None:
+            return
+        a = {"field": field, "value": float(value), "source_kind": source_kind, "source_id": source_id}
+        if a not in entry["spec_assertions"]:
+            entry["spec_assertions"].append(a)
+
+    ingested_cids: set[str] = set()
+    for rec in dig.get("records") or []:
+        src_id = rec.get("source_id") or "ROSETTA-R-INT-015"
+        specs = make_empty_specs()
+        for k, v in (rec.get("specs") or {}).items():
+            if v is not None and k in specs:
+                specs[k] = v
+        mos = list(rec.get("market_observations") or [])
+        first_mo = {**mos[0], "source_id": mos[0].get("source_id") or src_id} if mos else None
+        entry = add_observation_to_store(
+            store,
+            manifest_aliases,
+            source_kind="RESEARCH PACKET PUBLIC_ONLY",
+            source_id=src_id,
+            make_raw=rec.get("make"),
+            model_raw=rec.get("model_raw"),
+            generation_raw=rec.get("generation_raw"),
+            variant_raw=rec.get("variant_raw"),
+            trim_raw=None,
+            model_year=rec.get("model_year"),
+            powertrain_raw=rec.get("powertrain"),
+            drivetrain_raw=rec.get("drivetrain"),
+            body_style_raw=None,
+            specs=specs,
+            market_obs=first_mo,
+            evidence_flags=list(rec.get("flags") or []),
+            confidence="nexus_research",
+        )
+        if not entry:
+            continue
+        for extra_mo in mos[1:]:
+            add_observation_to_store(
+                store,
+                manifest_aliases,
+                source_kind="RESEARCH PACKET PUBLIC_ONLY",
+                source_id=src_id,
+                make_raw=rec.get("make"),
+                model_raw=rec.get("model_raw"),
+                generation_raw=rec.get("generation_raw"),
+                variant_raw=rec.get("variant_raw"),
+                trim_raw=None,
+                model_year=rec.get("model_year"),
+                powertrain_raw=rec.get("powertrain"),
+                drivetrain_raw=rec.get("drivetrain"),
+                body_style_raw=None,
+                specs=make_empty_specs(),
+                market_obs={**extra_mo, "source_id": extra_mo.get("source_id") or src_id},
+                evidence_flags=list(rec.get("flags") or []),
+                confidence="nexus_research",
+            )
+        for a_field, a_val in (rec.get("assertions") or {}).items():
+            _add_assertion(entry, a_field, a_val, "RESEARCH PACKET PUBLIC_ONLY", src_id)
+        for fl in rec.get("flags") or []:
+            _add_flag(entry, fl)
+        for notice in rec.get("notices") or []:
+            _add_notice(entry, src_id, notice)
+        ingested_cids.add(entry["config_id"])
+        stats["market_observations_ingested"] += len(mos)
+        raw_counts["r_int_015_records"] += 1
+
+    stats["configs_ingested"] = len(ingested_cids)
+    return [], stats
+
+
 def link_rosetta_identifiers(
     configs_list: list[dict[str, Any]],
     manifest_aliases: dict[tuple[str, str], str],
@@ -2814,6 +3441,14 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     extra_code_obs.extend(r8_code_obs)
     r10_extra_obs, r_int_010_stats = integrate_r_int_010(store, manifest_aliases, raw_counts)
     extra_code_obs.extend(r10_extra_obs)
+    r12_extra_obs, r_int_012_stats = integrate_r_int_012(store, manifest_aliases, raw_counts)
+    extra_code_obs.extend(r12_extra_obs)
+    r13_extra_obs, r_int_013_stats = integrate_r_int_013(store, manifest_aliases, raw_counts)
+    extra_code_obs.extend(r13_extra_obs)
+    r14_extra_obs, r_int_014_stats = integrate_r_int_014(store, manifest_aliases, raw_counts)
+    extra_code_obs.extend(r14_extra_obs)
+    r15_extra_obs, r_int_015_stats = integrate_r_int_015(store, manifest_aliases, raw_counts)
+    extra_code_obs.extend(r15_extra_obs)
 
     # 5. Map FIRST100 families & identify P1 gaps (0 concrete configurations)
     f100 = json.loads(FIRST100_PATH.read_text(encoding="utf-8"))
@@ -2878,6 +3513,10 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     rosetta_summary["ademe_318_enrichment"] = ademe_318_stats
     rosetta_summary["r_int_008_integration"] = r_int_008_stats
     rosetta_summary["r_int_010_integration"] = r_int_010_stats
+    rosetta_summary["r_int_012_integration"] = r_int_012_stats
+    rosetta_summary["r_int_013_integration"] = r_int_013_stats
+    rosetta_summary["r_int_014_integration"] = r_int_014_stats
+    rosetta_summary["r_int_015_integration"] = r_int_015_stats
     by_make = Counter(c["make"] for c in configs_list)
     configs_with_price = sum(1 for c in configs_list if c["market_observations"])
     configs_with_battery = sum(1 for c in configs_list if any(c["specs"][k] is not None for k in ("battery_usable_kwh", "battery_gross_kwh", "battery_unspecified_kwh")))

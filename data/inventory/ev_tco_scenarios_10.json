@@ -230,7 +230,8 @@
         "NEXUS-301:p7plus-de-2026-11",
         "NEXUS-301:p7plus-at-2026-11",
         "NEXUS-301:p7plus-at-2026-07",
-        "NEXUS-301:p7plus-nl-2026-02"
+        "NEXUS-301:p7plus-nl-2026-02",
+        "CARAUTOPSY-PR323:b004a-p7plus:RWD Long Range"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -383,7 +384,8 @@
       },
       "source_ids": [
         "193:NX-193-3",
-        "NEXUS-301:g6-de-2026-10"
+        "NEXUS-301:g6-de-2026-10",
+        "CARAUTOPSY-PR323:b004a-dc-charging"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     }

@@ -1,0 +1,1737 @@
+{
+  "schema_version": "carautopsy.r_int_014_digest.v1",
+  "work_order": "ROSETTA R-INT-014 Final Mainstream Integration",
+  "independent_of_submitter": true,
+  "independent_audit_sources": [
+    "NEXUS #321-#331 published independent SENTINEL / intake reviews (realarchitekt, 2026-12-08T07:11Z-07:39Z)"
+  ],
+  "summary": {
+    "raw_rows_evaluated": 75,
+    "new_configurations_emitted": 43,
+    "existing_config_enrichments": 11,
+    "duplicate_observations_prevented": 32,
+    "staged_conflicts_count": 6
+  },
+  "records": [
+    {
+      "source_id": "NEXUS-322:HYU-I10-AC3-10MPI-46-49",
+      "make": "Hyundai",
+      "model_raw": "i10",
+      "generation_raw": "AC3 (2020-2025)",
+      "variant_raw": "1.0 MPI (46/49 kW) 5MT/AMT Pure/Smart/Select/Trend",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "discontinued",
+      "model_year": 2025,
+      "specs": {
+        "combustion_power_kw": 46.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 998.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "i10 AC3 discontinued production (stock only); 46/49 kW revisions grouped."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:HYU-I10-AC3-12MPI-58-62",
+      "make": "Hyundai",
+      "model_raw": "i10",
+      "generation_raw": "AC3 (2020-2025)",
+      "variant_raw": "1.2 MPI (58/62 kW) 5MT/AMT Trend/Comfort/Prime",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "discontinued",
+      "model_year": 2025,
+      "specs": {
+        "combustion_power_kw": 58.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1197.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "i10 AC3 1.2 MPI 58/62 kW emissions revisions grouped; discontinued."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:HYU-I10-AC3-10TGDI-66-74-NLINE",
+      "make": "Hyundai",
+      "model_raw": "i10",
+      "generation_raw": "AC3 (2020-2025)",
+      "variant_raw": "1.0 T-GDI N Line (66/74 kW) 5MT",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "discontinued",
+      "model_year": 2025,
+      "specs": {
+        "combustion_power_kw": 66.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 998.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "i10 AC3 N Line 66/74 kW discontinued."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:HYU-I10-IA-HIST-2013-2019",
+      "make": "Hyundai",
+      "model_raw": "i10",
+      "generation_raw": "IA (2013-2019)",
+      "variant_raw": "Historical Gen (Life/Comfort/Style)",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "discontinued",
+      "model_year": 2019,
+      "specs": {},
+      "assertions": {},
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "Historical IA generation (2013-2019)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:HYUNDAI_I20_BC3_SMARTLINE_10TGDI_6MT_AT",
+      "make": "Hyundai",
+      "model_raw": "i20",
+      "generation_raw": "BC3 Facelift (Euro 6e)",
+      "variant_raw": "Smart Line 1.0 T-GDI 6MT (B6BS1)",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 66.0,
+        "wltp_consumption_l_100km": 5.7
+      },
+      "assertions": {
+        "engine_displacement_cm3": 998.0,
+        "co2_wltp_gpkm": 129.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 19490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.hyundai.at/hyundai-i20",
+          "source_id": "NEXUS-329:HYUNDAI_I20_BC3_SMARTLINE_10TGDI_6MT_AT",
+          "note": "AT UVP 19,490 (promo 16,490 staged)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Hyundai i20 Stand 31.12.2026 validity date verified against 8 Dec capture."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:HYUNDAI_I20_BC3_GO_10TGDI_6MT_AT",
+      "make": "Hyundai",
+      "model_raw": "i20",
+      "generation_raw": "BC3 Facelift (Euro 6e)",
+      "variant_raw": "GO! 1.0 T-GDI 6MT (B6BG1)",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 66.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 998.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 20490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.hyundai.at/hyundai-i20",
+          "source_id": "NEXUS-329:HYUNDAI_I20_BC3_GO_10TGDI_6MT_AT",
+          "note": "AT UVP 20,490"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Hyundai i20 Stand 31.12.2026 validity date verified against 8 Dec capture."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:HYUNDAI_I20_BC3_GO_10TGDI_7DCT_AT",
+      "make": "Hyundai",
+      "model_raw": "i20",
+      "generation_raw": "BC3 Facelift (Euro 6e)",
+      "variant_raw": "GO! 1.0 T-GDI 7DCT (B6BG2)",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 66.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 998.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 20490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.hyundai.at/hyundai-i20",
+          "source_id": "NEXUS-329:HYUNDAI_I20_BC3_GO_10TGDI_7DCT_AT",
+          "note": "AT UVP 20,490"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Hyundai i20 Stand 31.12.2026 validity date verified against 8 Dec capture."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:HYUNDAI_I20_BC3_GOPLUS_10TGDI_7DCT_AT",
+      "make": "Hyundai",
+      "model_raw": "i20",
+      "generation_raw": "BC3 Facelift (Euro 6e)",
+      "variant_raw": "GO! Plus 1.0 T-GDI 7DCT (B6BU2)",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 66.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 998.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 22490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.hyundai.at/hyundai-i20",
+          "source_id": "NEXUS-329:HYUNDAI_I20_BC3_GOPLUS_10TGDI_7DCT_AT",
+          "note": "AT UVP 22,490"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Hyundai i20 Stand 31.12.2026 validity date verified against 8 Dec capture."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:HYUNDAI_I20_BC3_SELECT_10TGDI_6MT_DE",
+      "make": "Hyundai",
+      "model_raw": "i20",
+      "generation_raw": "BC3 Facelift (Euro 6e)",
+      "variant_raw": "Select 1.0 T-GDI 6MT",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 66.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 998.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 21950.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.hyundai.com/de/de/modelle/i20.html",
+          "source_id": "NEXUS-329:HYUNDAI_I20_BC3_SELECT_10TGDI_6MT_DE",
+          "note": "DE UVP 21,950"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Hyundai i20 Stand 31.12.2026 validity date verified against 8 Dec capture."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:HYU-I20-BC3-PRE6E-74-88-HIST",
+      "make": "Hyundai",
+      "model_raw": "i20",
+      "generation_raw": "BC3 Pre-Euro6e",
+      "variant_raw": "1.0 T-GDI 74/88 kW (Historical)",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "discontinued",
+      "model_year": 2024,
+      "specs": {},
+      "assertions": {},
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "Historical i20 configuration."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:HYU-I20N-BC3-16TGDI-150-HIST",
+      "make": "Hyundai",
+      "model_raw": "i20",
+      "generation_raw": "BC3 i20 N",
+      "variant_raw": "1.6 T-GDI 150 kW i20 N (Historical)",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "discontinued",
+      "model_year": 2024,
+      "specs": {},
+      "assertions": {},
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "Historical i20 configuration."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:HYU-I20-GB-HIST-2014-2020",
+      "make": "Hyundai",
+      "model_raw": "i20",
+      "generation_raw": "GB (2014-2020)",
+      "variant_raw": "Historical Gen GB",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "discontinued",
+      "model_year": 2020,
+      "specs": {},
+      "assertions": {},
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "Historical i20 configuration."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:KIA_EV6_CVPE_AIR_63KWH_RWD_AT_DE",
+      "make": "Kia",
+      "model_raw": "EV6",
+      "generation_raw": "CV PE (2025-2026)",
+      "variant_raw": "Air 62.9 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 125.0,
+        "battery_usable_kwh": 62.9,
+        "wltp_consumption_kwh_100km": 16.4
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0,
+        "electric_30min_kw_secondary_candidate": 42.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 49290.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/at/modelle/ev6/spezifikationen/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_AIR_63KWH_RWD_AT_DE",
+          "note": "AT UVP 49,290 (#329; 43,890 promo staged); DE UVP 44,990; secondary 42 kW 30-min staged."
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 44990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/de/modelle/ev6/entdecken/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_AIR_63KWH_RWD_AT_DE",
+          "note": "AT UVP 49,290 (#329; 43,890 promo staged); DE UVP 44,990; secondary 42 kW 30-min staged."
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "AT UVP 49,290 (#329; 43,890 promo staged); DE UVP 44,990; secondary 42 kW 30-min staged."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:KIA_EV6_CVPE_EARTH_63KWH_RWD_DE",
+      "make": "Kia",
+      "model_raw": "EV6",
+      "generation_raw": "CV PE (2025-2026)",
+      "variant_raw": "Earth 63.0 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 125.0,
+        "battery_usable_kwh": 62.9,
+        "wltp_consumption_kwh_100km": 16.4
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 47190.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/de/modelle/ev6/entdecken/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_EARTH_63KWH_RWD_DE",
+          "note": "DE UVP 47,190."
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "DE UVP 47,190."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_RWD_AT_DE",
+      "make": "Kia",
+      "model_raw": "EV6",
+      "generation_raw": "CV PE (2025-2026)",
+      "variant_raw": "Air 84.0 kWh RWD (168 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 168.0,
+        "battery_usable_kwh": 84.0,
+        "wltp_consumption_kwh_100km": 16.9
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 52890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/at/modelle/ev6/spezifikationen/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_RWD_AT_DE",
+          "note": "AT UVP 52,890 (#329; 47,490 promo staged); DE UVP 49,990."
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/de/modelle/ev6/entdecken/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_RWD_AT_DE",
+          "note": "AT UVP 52,890 (#329; 47,490 promo staged); DE UVP 49,990."
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "AT UVP 52,890 (#329; 47,490 promo staged); DE UVP 49,990."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_RWD_AT_DE",
+      "make": "Kia",
+      "model_raw": "EV6",
+      "generation_raw": "CV PE (2025-2026)",
+      "variant_raw": "GT-Line 84.0 kWh RWD (168 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 168.0,
+        "battery_usable_kwh": 84.0,
+        "wltp_consumption_kwh_100km": 16.9
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 57390.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/at/modelle/ev6/spezifikationen/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_RWD_AT_DE",
+          "note": "AT UVP 57,390; DE UVP 57,890."
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 57890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/de/modelle/ev6/entdecken/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_RWD_AT_DE",
+          "note": "AT UVP 57,390; DE UVP 57,890."
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "AT UVP 57,390; DE UVP 57,890."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE",
+      "make": "Kia",
+      "model_raw": "EV6",
+      "generation_raw": "CV PE (2025-2026)",
+      "variant_raw": "Air 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 239.0,
+        "battery_usable_kwh": 84.0,
+        "wltp_consumption_kwh_100km": 17.7
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/de/modelle/ev6/entdecken/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE",
+          "note": "DE UVP 53,990; AT 51,390 promo-only held (#331)."
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "DE UVP 53,990; AT 51,390 promo-only held (#331)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_AWD_AT_DE",
+      "make": "Kia",
+      "model_raw": "EV6",
+      "generation_raw": "CV PE (2025-2026)",
+      "variant_raw": "GT-Line 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 239.0,
+        "battery_usable_kwh": 84.0,
+        "wltp_consumption_kwh_100km": 17.7
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 61290.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/at/modelle/ev6/spezifikationen/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_AWD_AT_DE",
+          "note": "AT UVP 61,290; DE UVP 61,890."
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 61890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/de/modelle/ev6/entdecken/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_AWD_AT_DE",
+          "note": "AT UVP 61,290; DE UVP 61,890."
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "AT UVP 61,290; DE UVP 61,890."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
+      "make": "Kia",
+      "model_raw": "EV6",
+      "generation_raw": "CV PE (2025-2026)",
+      "variant_raw": "EV6 GT 84.0 kWh AWD (448 kW)",
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 448.0,
+        "battery_usable_kwh": 84.0,
+        "wltp_consumption_kwh_100km": 20.9
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 74090.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/at/modelle/ev6/spezifikationen/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
+          "note": "AT UVP 74,090; DE UVP 69,990."
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 69990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/de/modelle/ev6/entdecken/",
+          "source_id": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
+          "note": "AT UVP 74,090; DE UVP 69,990."
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "AT UVP 74,090; DE UVP 69,990."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:KIA-EV6-CV-PREFL-58-77KWH-HIST",
+      "make": "Kia",
+      "model_raw": "EV6",
+      "generation_raw": "CV Pre-FL (2021-2024)",
+      "variant_raw": "Pre-Facelift 58/77.4 kWh (Historical)",
+      "powertrain": "BEV",
+      "drivetrain": "RWD / AWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "discontinued",
+      "model_year": 2024,
+      "specs": {},
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "Historical pre-facelift EV6."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:KIA_NIRO_SG2_HYBRID_CORE_DE_AT",
+      "make": "Kia",
+      "model_raw": "Niro",
+      "generation_raw": "SG2 (2022-2026)",
+      "variant_raw": "Core / Titan 1.6 GDI Hybrid (101.5 kW)",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 68.4,
+        "system_power_kw": 101.5,
+        "wltp_consumption_l_100km": 4.6,
+        "battery_gross_kwh": 1.32
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 103.0,
+        "engine_displacement_cm3": 1580.0,
+        "fuel_consumption_card_l_100km": 4.5
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/de/modelle/niro-hybrid/entdecken/",
+          "source_id": "NEXUS-329:KIA_NIRO_SG2_HYBRID_CORE_DE_AT",
+          "note": "DE UVP 33,690; AT delisted on live Dec 2026 kia.com/at roster (#331)."
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "AT_DELISTED_PRESERVED"
+      ],
+      "notices": [
+        "Kia Niro absent from Dec 2026 AT lineup (#331), active in DE (#329/#330); 4.6 vs 4.5 l/100km press/card preserved."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:KIA-NIRO-SG2-16PHEV-125.8",
+      "make": "Kia",
+      "model_raw": "Niro",
+      "generation_raw": "SG2",
+      "variant_raw": "1.6 GDI Plug-in Hybrid (125.8 kW)",
+      "powertrain": "PHEV",
+      "drivetrain": "FWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "discontinued",
+      "model_year": 2025,
+      "specs": {
+        "combustion_power_kw": 68.4,
+        "system_power_kw": 125.8,
+        "battery_gross_kwh": 11.1,
+        "wltp_range_km": 65.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1580.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "Niro SG2 PHEV 125.8 kW revision separated from 134.6 kW."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:KIA-NIRO-SG2-16PHEV-134.6",
+      "make": "Kia",
+      "model_raw": "Niro",
+      "generation_raw": "SG2",
+      "variant_raw": "1.6 GDI Plug-in Hybrid (134.6 kW)",
+      "powertrain": "PHEV",
+      "drivetrain": "FWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "discontinued",
+      "model_year": 2024,
+      "specs": {
+        "combustion_power_kw": 68.4,
+        "system_power_kw": 134.6,
+        "battery_gross_kwh": 11.1,
+        "wltp_range_km": 65.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1580.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "Niro SG2 PHEV 134.6 kW earlier revision separated."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH",
+      "make": "Kia",
+      "model_raw": "Niro",
+      "generation_raw": "SG2",
+      "variant_raw": "Niro EV 150 kW (64.8 kWh)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "discontinued",
+      "model_year": 2025,
+      "specs": {
+        "electric_peak_power_kw": 150.0,
+        "battery_usable_kwh": 64.8,
+        "wltp_consumption_kwh_100km": 16.2,
+        "wltp_range_km": 460.0
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "Niro EV SG2 historical/AT-delisted preserved."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:KIA-NIRO-DE-GEN1-HIST-2016-2022",
+      "make": "Kia",
+      "model_raw": "Niro",
+      "generation_raw": "DE (2016-2022)",
+      "variant_raw": "Niro Gen 1 (Historical)",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "body_style": "Crossover SUV",
+      "lifecycle_status": "discontinued",
+      "model_year": 2022,
+      "specs": {},
+      "assertions": {},
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "Niro Gen 1 historical."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
+      "make": "Peugeot",
+      "model_raw": "E-308",
+      "generation_raw": "P51 Facelift",
+      "variant_raw": "Style Elektro 156 (55.4 kWh)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 115.0,
+        "electric_continuous_power_kw": 62.0,
+        "battery_gross_kwh": 58.4,
+        "battery_usable_kwh": 55.4
+      },
+      "assertions": {
+        "electric_continuous_power_kw": 62.0,
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 42635.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf",
+          "source_id": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
+          "note": "62 kW 30-min power confirmed (#327 AT PDF p.24 + #329); 1749-1884 kg EU mass range staged."
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "STATUTORY_30MIN_KW_CONFIRMED"
+      ],
+      "notices": [
+        "62 kW 30-min power confirmed (#327 AT PDF p.24 + #329); 1749-1884 kg EU mass range staged."
+      ]
+    },
+    {
+      "source_id": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE",
+      "make": "Peugeot",
+      "model_raw": "E-308 SW",
+      "generation_raw": "P52 Facelift",
+      "variant_raw": "SW Elektro 156 (55.4 kWh)",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Estate / Station Wagon",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "electric_peak_power_kw": 115.0,
+        "electric_continuous_power_kw": 62.0,
+        "battery_gross_kwh": 58.4,
+        "battery_usable_kwh": 55.4
+      },
+      "assertions": {
+        "electric_continuous_power_kw": 62.0,
+        "co2_wltp_gpkm": 0.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "STATUTORY_30MIN_KW_CONFIRMED"
+      ],
+      "notices": [
+        "62 kW 30-min power confirmed (#327 AT PDF p.24 + #330); 1783-1902 kg EU mass range staged."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:PEUGEOT_308_P51_HYBRID145_STYLE_DE_AT",
+      "make": "Peugeot",
+      "model_raw": "308",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "Style Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 100.0,
+        "system_power_kw": 107.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1199.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 34310.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/modelle/neuer-308.html",
+          "source_id": "NEXUS-329:PEUGEOT_308_P51_HYBRID145_STYLE_DE_AT",
+          "note": "DE UVP 34310.0"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-330:PEUGEOT_308_P51_HYBRID145_ALLURE_DE",
+      "make": "Peugeot",
+      "model_raw": "308",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "Allure Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 100.0,
+        "system_power_kw": 107.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1199.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36080.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/modelle/neuer-308.html",
+          "source_id": "NEXUS-330:PEUGEOT_308_P51_HYBRID145_ALLURE_DE",
+          "note": "DE UVP 36080.0"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-330:PEUGEOT_308_P51_HYBRID145_ALLURE_PLUS_DE",
+      "make": "Peugeot",
+      "model_raw": "308",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "Allure Plus Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 100.0,
+        "system_power_kw": 107.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1199.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 37140.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/modelle/neuer-308.html",
+          "source_id": "NEXUS-330:PEUGEOT_308_P51_HYBRID145_ALLURE_PLUS_DE",
+          "note": "DE UVP 37140.0"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-330:PEUGEOT_308_P51_HYBRID145_GT_DE",
+      "make": "Peugeot",
+      "model_raw": "308",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "GT Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 100.0,
+        "system_power_kw": 107.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1199.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 40900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/modelle/neuer-308.html",
+          "source_id": "NEXUS-330:PEUGEOT_308_P51_HYBRID145_GT_DE",
+          "note": "DE UVP 40900.0"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-330:PEUGEOT_308_P51_HYBRID145_GT_EXCLUSIVE_DE",
+      "make": "Peugeot",
+      "model_raw": "308",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "GT Exclusive Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 100.0,
+        "system_power_kw": 107.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1199.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 42320.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/modelle/neuer-308.html",
+          "source_id": "NEXUS-330:PEUGEOT_308_P51_HYBRID145_GT_EXCLUSIVE_DE",
+          "note": "DE UVP 42320.0"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-331:PEUGEOT_308SW_P52_HYBRID145_STYLE_DE",
+      "make": "Peugeot",
+      "model_raw": "308 SW",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "Style Hybrid 145 e-DSC6",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "body_style": "Estate / Station Wagon",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 100.0,
+        "system_power_kw": 107.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1199.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 35340.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/modelle/neuer-308.html",
+          "source_id": "NEXUS-331:PEUGEOT_308SW_P52_HYBRID145_STYLE_DE",
+          "note": "DE UVP 35340.0"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:PEUGEOT_308_P51_PHEV195_ALLURE_DE_AT",
+      "make": "Peugeot",
+      "model_raw": "308",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "Allure Plug-in Hybrid 195 e-DSC7",
+      "powertrain": "PHEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 110.0,
+        "system_power_kw": 143.0,
+        "battery_gross_kwh": 17.2,
+        "battery_usable_kwh": 14.6
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1598.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 41545.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/modelle/neuer-308.html",
+          "source_id": "NEXUS-329:PEUGEOT_308_P51_PHEV195_ALLURE_DE_AT",
+          "note": "DE UVP 41545.0"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-330:PEUGEOT_308_P51_PHEV195_ALLURE_PLUS_DE",
+      "make": "Peugeot",
+      "model_raw": "308",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "Allure Plus Plug-in Hybrid 195 e-DSC7",
+      "powertrain": "PHEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 110.0,
+        "system_power_kw": 143.0,
+        "battery_gross_kwh": 17.2,
+        "battery_usable_kwh": 14.6
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1598.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 42605.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/modelle/neuer-308.html",
+          "source_id": "NEXUS-330:PEUGEOT_308_P51_PHEV195_ALLURE_PLUS_DE",
+          "note": "DE UVP 42605.0"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-330:PEUGEOT_308_P51_PHEV195_GT_DE",
+      "make": "Peugeot",
+      "model_raw": "308",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "GT Plug-in Hybrid 195 e-DSC7",
+      "powertrain": "PHEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 110.0,
+        "system_power_kw": 143.0,
+        "battery_gross_kwh": 17.2,
+        "battery_usable_kwh": 14.6
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1598.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46355.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/modelle/neuer-308.html",
+          "source_id": "NEXUS-330:PEUGEOT_308_P51_PHEV195_GT_DE",
+          "note": "DE UVP 46355.0"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-330:PEUGEOT_308_P51_PHEV195_GT_EXCLUSIVE_DE",
+      "make": "Peugeot",
+      "model_raw": "308",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "GT Exclusive Plug-in Hybrid 195 e-DSC7",
+      "powertrain": "PHEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 110.0,
+        "system_power_kw": 143.0,
+        "battery_gross_kwh": 17.2,
+        "battery_usable_kwh": 14.6
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1598.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 48075.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/modelle/neuer-308.html",
+          "source_id": "NEXUS-330:PEUGEOT_308_P51_PHEV195_GT_EXCLUSIVE_DE",
+          "note": "DE UVP 48075.0"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-330:PEUGEOT_308SW_P52_PHEV195_EDSC7_AT_DE",
+      "make": "Peugeot",
+      "model_raw": "308 SW",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "SW Plug-in Hybrid 195 e-DSC7",
+      "powertrain": "PHEV",
+      "drivetrain": "FWD",
+      "body_style": "Estate / Station Wagon",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 110.0,
+        "system_power_kw": 143.0,
+        "battery_gross_kwh": 17.2,
+        "battery_usable_kwh": 14.6
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1598.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-329:PEUGEOT_308_P51_BLUEHDI130_EAT8_DE_AT",
+      "make": "Peugeot",
+      "model_raw": "308",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "BlueHDi 130 EAT8",
+      "powertrain": "ICE Diesel",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 96.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1499.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:PEU-308SW-P52-BLUEHDI130-EAT8",
+      "make": "Peugeot",
+      "model_raw": "308 SW",
+      "generation_raw": "P5 Facelift (2025-2026)",
+      "variant_raw": "SW BlueHDi 130 EAT8",
+      "powertrain": "ICE Diesel",
+      "drivetrain": "FWD",
+      "body_style": "Estate / Station Wagon",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 96.0
+      },
+      "assertions": {
+        "engine_displacement_cm3": 1499.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "Cross-trim WLTP ranges kept staged (no scalar collapse); PHEV 143 vs 144 kW discrepancy noted (#330)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:PEU-308-P5-PREFL-AND-T9-HIST",
+      "make": "Peugeot",
+      "model_raw": "308",
+      "generation_raw": "T9 / P5 Pre-FL (Historical)",
+      "variant_raw": "Historical T9 / Pre-FL P5",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "discontinued",
+      "model_year": 2024,
+      "specs": {},
+      "assertions": {},
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED",
+        "HISTORICAL_DISCONTINUED"
+      ],
+      "notices": [
+        "Historical Peugeot 308."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:MG-MG3-ZP22-HYBRIDPLUS-143",
+      "make": "MG",
+      "model_raw": "MG3 Hybrid+",
+      "generation_raw": "ZP22 (2024-2026)",
+      "variant_raw": "Hybrid+ (143 kW / 74 kW ICE)",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 74.0,
+        "system_power_kw": 143.0,
+        "battery_gross_kwh": 1.83,
+        "wltp_consumption_l_100km": 4.4
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 100.0,
+        "engine_displacement_cm3": 1498.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 21390.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.mgmotor.de/model/mg3",
+          "source_id": "NEXUS-322:MG-MG3-ZP22-HYBRIDPLUS-143",
+          "note": "DE UVP 21,390; AT promo 15,990 / 20,430 & dealer 23,930 held as non-UVP."
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": [
+        "143 vs 145 kW conflict & AT promo/dealer prices staged (#322/#326)."
+      ]
+    },
+    {
+      "source_id": "NEXUS-322:MG-MG3-ZP22-15PETROL-85-5MT",
+      "make": "MG",
+      "model_raw": "MG3",
+      "generation_raw": "ZP22 (2025-2026)",
+      "variant_raw": "1.5 Petrol 5MT (85 kW)",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "lifecycle_status": "active",
+      "model_year": 2026,
+      "specs": {
+        "combustion_power_kw": 85.0,
+        "wltp_consumption_l_100km": 6.1
+      },
+      "assertions": {
+        "co2_wltp_gpkm": 137.0,
+        "engine_displacement_cm3": 1498.0
+      },
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 18190.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.mgmotor.de/model/mg3",
+          "source_id": "NEXUS-322:MG-MG3-ZP22-15PETROL-85-5MT",
+          "note": "DE UVP 18,190"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "PUBLIC_ONLY_UNVERIFIED"
+      ],
+      "notices": []
+    }
+  ],
+  "enrichments": [
+    {
+      "target_config_id": "nissan.leaf-gen-3-ze2a-ab-03-2026-current-vs-gen-2-ze1-discontinued.leaf-gen-3-ze2a-engage-52-kwh-at-2026.bev",
+      "source_id": "NEXUS-328:R13-CONF-001",
+      "specs_fill": {},
+      "assertions": {
+        "at_uvp_gross_eur": 36990.0,
+        "at_promo_aktionspreis_eur": 32990.0
+      },
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 36990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.nissan.at/fahrzeuge/neuwagen/leaf.html",
+          "source_id": "NEXUS-328:R13-CONF-001",
+          "note": "Official AT UVP 36,990 confirmed (32,990 includes 2,000 action + 2,000 financing bonus)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_014",
+        "R13_CONF_001_UVP_CORRECTED"
+      ],
+      "notices": [
+        "R13-CONF-001 resolved (#328): Official AT UVP EUR 36,990 vs conditional promotional price EUR 32,990 (2,000 action + 2,000 financing bonus)."
+      ]
+    },
+    {
+      "target_config_id": "nissan.x-trail.t33.acenta-e-power.fwd.my2026.hev",
+      "source_id": "NEXUS-328:xtrail_ice_kw",
+      "specs_fill": {},
+      "assertions": {
+        "combustion_peak_power_kw_generator": 116.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014"
+      ],
+      "notices": [
+        "Nissan AT X-Trail PDF (#328): 1.5 VC-T generator combustion peak 116 kW (continuous generator kW not stated)."
+      ]
+    },
+    {
+      "target_config_id": "nissan.x-trail.t33.n-connecta-e-power.fwd.my2026.hev",
+      "source_id": "NEXUS-328:xtrail_ice_kw",
+      "specs_fill": {},
+      "assertions": {
+        "combustion_peak_power_kw_generator": 116.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014"
+      ],
+      "notices": [
+        "Nissan AT X-Trail PDF (#328): 1.5 VC-T generator combustion peak 116 kW (continuous generator kW not stated)."
+      ]
+    },
+    {
+      "target_config_id": "nissan.x-trail.t33.acenta-e-4orce.awd.my2026.hev",
+      "source_id": "NEXUS-328:xtrail_ice_kw",
+      "specs_fill": {},
+      "assertions": {
+        "combustion_peak_power_kw_generator": 116.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014"
+      ],
+      "notices": [
+        "Nissan AT X-Trail PDF (#328): 1.5 VC-T generator combustion peak 116 kW (continuous generator kW not stated)."
+      ]
+    },
+    {
+      "target_config_id": "nissan.x-trail.t33.n-connecta-e-4orce.awd.my2026.hev",
+      "source_id": "NEXUS-328:xtrail_ice_kw",
+      "specs_fill": {},
+      "assertions": {
+        "combustion_peak_power_kw_generator": 116.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014"
+      ],
+      "notices": [
+        "Nissan AT X-Trail PDF (#328): 1.5 VC-T generator combustion peak 116 kW (continuous generator kW not stated)."
+      ]
+    },
+    {
+      "target_config_id": "nissan.x-trail.t33.n-connecta-e-4orce-5s.awd.my2026.hev",
+      "source_id": "NEXUS-328:xtrail_ice_kw",
+      "specs_fill": {},
+      "assertions": {
+        "combustion_peak_power_kw_generator": 116.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014"
+      ],
+      "notices": [
+        "Nissan AT X-Trail PDF (#328): 1.5 VC-T generator combustion peak 116 kW (continuous generator kW not stated)."
+      ]
+    },
+    {
+      "target_config_id": "nissan.x-trail.t33.n-connecta-e-4orce-7s.awd.my2026.hev",
+      "source_id": "NEXUS-328:xtrail_ice_kw",
+      "specs_fill": {},
+      "assertions": {
+        "combustion_peak_power_kw_generator": 116.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014"
+      ],
+      "notices": [
+        "Nissan AT X-Trail PDF (#328): 1.5 VC-T generator combustion peak 116 kW (continuous generator kW not stated)."
+      ]
+    },
+    {
+      "target_config_id": "nissan.x-trail.t33.n-trek-e-4orce-5s.awd.my2026.hev",
+      "source_id": "NEXUS-328:xtrail_ice_kw",
+      "specs_fill": {},
+      "assertions": {
+        "combustion_peak_power_kw_generator": 116.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014"
+      ],
+      "notices": [
+        "Nissan AT X-Trail PDF (#328): 1.5 VC-T generator combustion peak 116 kW (continuous generator kW not stated)."
+      ]
+    },
+    {
+      "target_config_id": "nissan.x-trail.t33.n-trek-e-4orce-7s.awd.my2026.hev",
+      "source_id": "NEXUS-328:xtrail_ice_kw",
+      "specs_fill": {},
+      "assertions": {
+        "combustion_peak_power_kw_generator": 116.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014"
+      ],
+      "notices": [
+        "Nissan AT X-Trail PDF (#328): 1.5 VC-T generator combustion peak 116 kW (continuous generator kW not stated)."
+      ]
+    },
+    {
+      "target_config_id": "nissan.x-trail.t33.tekna-e-4orce-5s.awd.my2026.hev",
+      "source_id": "NEXUS-328:xtrail_ice_kw",
+      "specs_fill": {},
+      "assertions": {
+        "combustion_peak_power_kw_generator": 116.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014"
+      ],
+      "notices": [
+        "Nissan AT X-Trail PDF (#328): 1.5 VC-T generator combustion peak 116 kW (continuous generator kW not stated)."
+      ]
+    },
+    {
+      "target_config_id": "nissan.x-trail.t33.tekna-e-4orce-7s.awd.my2026.hev",
+      "source_id": "NEXUS-328:xtrail_ice_kw",
+      "specs_fill": {},
+      "assertions": {
+        "combustion_peak_power_kw_generator": 116.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_014"
+      ],
+      "notices": [
+        "Nissan AT X-Trail PDF (#328): 1.5 VC-T generator combustion peak 116 kW (continuous generator kW not stated)."
+      ]
+    }
+  ]
+}

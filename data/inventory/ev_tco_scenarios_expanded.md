@@ -1,6 +1,6 @@
 # Expanded European EV TCO Scenarios (R-INT-010 Wave 2)
 
-Scenarios: **20** · Markets: `{'AT': 7, 'DE': 13}` · Visibility: `{'INTERNAL': 6, 'PUBLIC_ONLY': 14}` · Distinct make+model families: **13**
+Scenarios: **20** · Markets: `{'AT': 7, 'DE': 13}` · Visibility: `{'INTERNAL': 7, 'PUBLIC_ONLY': 13}` · Distinct make+model families: **15**
 
 Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow_draft=True, country=market, scenario_registration_date="2026-01-15")` from evidenced inventory specs and offers only (zero fabrication).
 
@@ -21,10 +21,10 @@ Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow
 | 11 | `DE` | PUBLIC_ONLY | XPeng L03 Long Range (DE) | €38,600 | €0.00 | €0.00 | €4,341.60 | €7,416.90 | €11,758.50 | €195.97 | `wltp_combined` (`16.0`) | `DE@0.1.0-draft` |
 | 12 | `DE` | PUBLIC_ONLY | XPeng P7+ AWD Performance (DE) | €53,600 | €0.00 | €0.00 | €4,721.49 | €7,416.90 | €12,138.39 | €202.31 | `wltp_combined` (`17.4`) | `DE@0.1.0-draft` |
 | 13 | `DE` | PUBLIC_ONLY | XPeng X9 Long Range (FWD) (DE) | €81,600 | €0.00 | €0.00 | €5,427.00 | €7,416.90 | €12,843.90 | €214.06 | `wltp_combined` (`20.0`) | `DE@0.1.0-draft` |
-| 14 | `AT` | PUBLIC_ONLY | Skoda Elroq 85 (AT) | €53,850 | €0.00 | €2,491.20 | €4,777.50 | €7,344.00 | €14,612.70 | €243.54 | `real_world` (`18.2`) | `AT@1.2.0-draft` |
-| 15 | `DE` | PUBLIC_ONLY | Tesla Model Y Standard Range RWD (DE) | €39,990 | €0.00 | €0.00 | €3,554.68 | €7,416.90 | €10,971.58 | €182.86 | `wltp_combined` (`13.1`) | `DE@0.1.0-draft` |
-| 16 | `DE` | INTERNAL | Dacia Spring Journey Electric 80 (DE) | €19,400 | €0.00 | €0.00 | €3,446.15 | €7,416.90 | €10,863.05 | €181.05 | `wltp_combined` (`12.7`) | `DE@0.1.0-draft` |
-| 17 | `DE` | PUBLIC_ONLY | XPeng G6 RWD Long Range (DE) | €47,600 | €0.00 | €0.00 | €4,748.62 | €7,416.90 | €12,165.52 | €202.76 | `wltp_combined` (`17.5`) | `DE@0.1.0-draft` |
-| 18 | `DE` | PUBLIC_ONLY | XPeng G6 RWD Standard Range (DE) | €43,600 | €0.00 | €0.00 | €4,504.41 | €7,416.90 | €11,921.31 | €198.69 | `wltp_combined` (`16.6`) | `DE@0.1.0-draft` |
-| 19 | `DE` | PUBLIC_ONLY | XPeng G9 RWD Long Range (DE) | €63,600 | €0.00 | €0.00 | €5,047.11 | €7,416.90 | €12,464.01 | €207.73 | `wltp_combined` (`18.6`) | `DE@0.1.0-draft` |
-| 20 | `DE` | PUBLIC_ONLY | XPeng G9 RWD Standard Range (DE) | €59,600 | €0.00 | €0.00 | €4,992.84 | €7,416.90 | €12,409.74 | €206.83 | `wltp_combined` (`18.4`) | `DE@0.1.0-draft` |
+| 14 | `DE` | PUBLIC_ONLY | JAECOO 5 BEV (DE) | €32,400 | €0.00 | €0.00 | €4,477.28 | €7,416.90 | €11,894.18 | €198.24 | `wltp_combined` (`16.5`) | `DE@0.1.0-draft` |
+| 15 | `DE` | INTERNAL | OMODA 5 EV Exclusive 61 kWh (DE) | €36,900 | €0.00 | €0.00 | €4,314.47 | €7,416.90 | €11,731.36 | €195.52 | `wltp_combined` (`15.9`) | `DE@0.1.0-draft` |
+| 16 | `AT` | PUBLIC_ONLY | Skoda Elroq 85 (AT) | €53,850 | €0.00 | €2,491.20 | €4,777.50 | €7,344.00 | €14,612.70 | €243.54 | `real_world` (`18.2`) | `AT@1.2.0-draft` |
+| 17 | `DE` | PUBLIC_ONLY | Tesla Model Y Standard Range RWD (DE) | €39,990 | €0.00 | €0.00 | €3,554.68 | €7,416.90 | €10,971.58 | €182.86 | `wltp_combined` (`13.1`) | `DE@0.1.0-draft` |
+| 18 | `DE` | INTERNAL | Dacia Spring Journey Electric 80 (DE) | €19,400 | €0.00 | €0.00 | €3,446.15 | €7,416.90 | €10,863.05 | €181.05 | `wltp_combined` (`12.7`) | `DE@0.1.0-draft` |
+| 19 | `DE` | PUBLIC_ONLY | XPeng G6 RWD Long Range (DE) | €47,600 | €0.00 | €0.00 | €4,748.62 | €7,416.90 | €12,165.52 | €202.76 | `wltp_combined` (`17.5`) | `DE@0.1.0-draft` |
+| 20 | `DE` | PUBLIC_ONLY | XPeng G6 RWD Standard Range (DE) | €43,600 | €0.00 | €0.00 | €4,504.41 | €7,416.90 | €11,921.31 | €198.69 | `wltp_combined` (`16.6`) | `DE@0.1.0-draft` |

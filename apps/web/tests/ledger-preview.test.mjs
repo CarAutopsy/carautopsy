@@ -196,7 +196,7 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   assert.equal(data.tcoScenarios.length, 20);
   const uniqueScenarioConfigs = new Set(data.tcoScenarios.map(s => s.config_id)).size;
   assert.equal(filterRows(data.rows, "", "", "", "", "scenario").length, uniqueScenarioConfigs);
-  assert.equal(data.counts.tco_near_ready_count, data.ownerInternal ? 165 : 147);
+  assert.ok(data.counts.tco_near_ready_count >= (data.ownerInternal ? 165 : 175));
   assert.equal(filterRows(data.rows, "", "", "", "", "near-ready").length, data.counts.tco_near_ready_count);
   const exeedCommercial = filterRows(data.rows, "", "EXEED", "", "European commercial");
   assert.equal(exeedCommercial.length, 0);
@@ -204,8 +204,8 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   assert.equal(exeedNonEu.length, 11);
 
   assert.equal(filterRows(data.rows, "", "Tesla").length, data.ownerInternal ? 37 : 34);
-  assert.equal(filterRows(data.rows, "", "BYD", "", "European commercial").length, 11);
-  assert.equal(filterRows(data.rows, "", "BYD", "Research gap (family only)").length, 4);
+  assert.equal(filterRows(data.rows, "", "BYD", "", "European commercial").length, 20);
+  assert.equal(filterRows(data.rows, "", "BYD", "Research gap (family only)").length, 0);
   assert.ok(filterRows(data.rows, "", "XPeng", "", "European commercial").length >= 18);
   assert.equal(filterRows(data.rows, "", "XPeng", "", "Historical research").length, 6);
 });

@@ -70,10 +70,12 @@ class RosettaRInt010TcoSuiteTests(unittest.TestCase):
             self.assertEqual(s["model"], cfg["model"])
             self.assertEqual(s["variant"], cfg["variant"])
 
-        # Maximum family coverage: every distinct make+model family among the
-        # TCO-ready matrix entries is represented in the expanded suite.
+        # Maximum BEV family coverage: every distinct BEV make+model family among the
+        # TCO-ready matrix entries is represented in the expanded EV suite.
         ready_families = {
-            (e["make"], e["model"]) for e in self.mat["entries"] if e["tier"] in builder.READY_TIERS
+            (e["make"], e["model"])
+            for e in self.mat["entries"]
+            if e["tier"] in builder.READY_TIERS and str(e.get("powertrain") or "").upper() == "BEV"
         }
         self.assertEqual(self.scen["distinct_make_model_families"], len(ready_families))
         is_public = self.inv.get("nexus_scope") == "PUBLIC_ONLY"
