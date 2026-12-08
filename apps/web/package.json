@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node ledger-preview.mjs",
-    "build": "node --check ledger-data.mjs && node --check ledger-preview.mjs",
+    "build": "node --check ledger-data.mjs && node --check ledger-preview.mjs && node --check financial-workspace.mjs",
     "start": "node ledger-preview.mjs",
     "lint": "biome lint ./src",
     "typecheck": "next typegen && tsc --noEmit",
