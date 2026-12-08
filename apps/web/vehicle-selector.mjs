@@ -352,6 +352,37 @@ export function buildSelectorIndex(rows) {
   });
 }
 
+// Discovery and engine acceptance are separate concerns. Never replace the
+// consolidated ledger with the smaller engine catalogue or join by trim name.
+export function buildDiscoverySelectorIndex(ledgerRows, engineRows) {
+  const canonical = new Map();
+  for (const raw of Array.isArray(engineRows) ? engineRows : []) {
+    const row = buildSelectorRecord(raw);
+    if (row?.canonical === true) canonical.set(row.id, row);
+  }
+  const discovery = new Map();
+  for (const raw of Array.isArray(ledgerRows) ? ledgerRows : []) {
+    const row = buildSelectorRecord(raw);
+    if (!row) continue;
+    // The existing ledger is an internal research preview. Do not copy its
+    // prices or technical assertions into the combined selector response.
+    const variant = cleanStr(raw.variant) || cleanStr(raw.name) || row.model;
+    const label = [variant, row.productionFrom ? "MY " + row.productionFrom : "year unspecified", "ledger record"].join(" · ");
+    discovery.set(row.id, {...row, engineLabel:label, priceLabel:null, canonical:false, tcoReady:false, markets:[], scenarioKeys:[]});
+  }
+  // An exact identifier collision is kept as two entries unless a separately
+  // evidenced crosswalk exists. No name-based or prefix-based substitution.
+  for (const row of canonical.values()) {
+    if (discovery.has(row.id)) {
+      const ledger = discovery.get(row.id);
+      discovery.delete(row.id);
+      discovery.set("ledger:" + row.id, {...ledger,id:"ledger:" + row.id});
+    }
+    discovery.set(row.id, {...row, engineLabel:row.engineLabel + (row.tcoReady && row.markets.length ? " · calculator ready" : " · engine inputs incomplete")});
+  }
+  return [...discovery.values()];
+}
+
 function filterByMode(records, mode = "all") {
   const list = Array.isArray(records) ? records : [];
   if (mode === "new") {
