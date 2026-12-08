@@ -1,7 +1,7 @@
-import http from "node:http";
+﻿import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { loadInventory, filterRows, sortRows, CATALOGUE_SORT_KEYS, lookupExactNationalCode, ROOT } from "./ledger-data.mjs";
+import { loadInventory, filterRows, sortRows, CATALOGUE_SORT_KEYS, filterVisibleScenarios, lookupExactNationalCode, ROOT } from "./ledger-data.mjs";
 import { COST_SCOPE_NOTE, buildTcoComparison, renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, scenarioKey } from "./tco-compare.mjs";
 import { renderWorkspacePage } from "./financial-workspace.mjs";
 import { buildSelectorIndex, getMakeOptions } from "./vehicle-selector.mjs";
@@ -91,16 +91,17 @@ function renderCardCompareControls(row) {
   }).join("");
 }
 
-export function renderTcoScenariosPanel(scenarios, isOpen, activeMarket = "") {
-  if (!scenarios?.length) return "";
+export function renderTcoScenariosPanel(scenarios, isOpen, activeMarket = "", ownerInternal = false) {
+  const visibleScenarios = filterVisibleScenarios(scenarios, null, ownerInternal);
+  if (!visibleScenarios.length) return "";
   const normMarket = String(activeMarket ?? "").trim().toUpperCase();
-  const familyCount = new Set(scenarios.map(s => `${s.make ?? ""} ${s.model ?? ""}`.trim())).size;
-  const body = scenarios.map((s, idx) => {
+  const familyCount = new Set(visibleScenarios.map(s => `${s.make ?? ""} ${s.model ?? ""}`.trim())).size;
+  const body = visibleScenarios.map((s, idx) => {
     const opsOther = (s.maintenance_5y_eur + s.insurance_5y_eur + s.tyres_5y_eur + s.inspection_5y_eur).toFixed(2);
     const hiddenCls = normMarket && String(s.market ?? "").toUpperCase() !== normMarket ? ` class="is-hidden-market"` : "";
     return `<tr${hiddenCls} data-market="${escape(s.market)}"><td class="no-print"><input type="checkbox" class="cmp-toggle" data-config-id="${escape(s.config_id)}" data-scenario-key="${escape(scenarioKey(s))}" aria-label="Compare ${escape(s.label)} (${escape(s.market)})"></td><td>${idx + 1}</td><td>${escape(s.market)}</td><td><a href="${buildUrl({ q: s.config_id })}">${escape(s.label)}</a></td><td class="num">€${Number(s.list_price_eur).toLocaleString("en-US")}</td><td class="num">€${Number(s.motor_tax_horizon_eur).toFixed(2)}</td><td class="num">€${Number(s.energy_5y_eur).toFixed(2)}</td><td class="num">€${Number(opsOther).toLocaleString("en-US")}</td><td class="num"><strong>€${Number(s.total_5y_eur).toLocaleString("en-US")}</strong></td><td class="num">€${Number(s.monthly_eur).toFixed(2)}</td><td>${escape(s.consumption_basis)} (${escape(s.consumption_kwh_100km)})</td><td>${escape(s.country_pack)}</td></tr>`;
   }).join("");
-  return `<details class="tco-panel"${isOpen ? " open" : ""}><summary>First ${scenarios.length} Evidence-Supported European EV Operating &amp; Tax Cost Scenarios across ${familyCount} Model Families (${escape(COST_SCOPE_NOTE)} · AT &amp; DE draft statutory packs, 5y / 15,000 km yr)</summary><p class="muted" style="margin-top:8px">Calculated dynamically by <code>scripts/tco_engine.py</code> with <code>scenario_registration_date=2026-01-15</code>. Scope: <strong>${escape(COST_SCOPE_NOTE)}</strong> — vehicle purchase price, depreciation, and financing are excluded, so this is not a complete ownership TCO figure. Filter by explicit market (AT or DE) or tick up to 3 checkboxes to compare operating + tax costs below.</p><div class="km-buttons no-print" id="tco-market-filter" role="group" aria-label="TCO scenario market filter">${renderMarketFilterButtons(normMarket, scenarios)}</div><div class="table-scroll" style="overflow-x:auto"><table class="tco-table"><thead><tr><th class="no-print">Compare</th><th>#</th><th>Market</th><th>Configuration</th><th class="num">List Price (Ref.)</th><th class="num">5y Tax</th><th class="num">5y Energy</th><th class="num">Maint/Ins/Tyre/Insp</th><th class="num">5y Op. + Tax (excl. dep./fin.)</th><th class="num">Monthly Op. + Tax</th><th>Energy Basis</th><th>Pack</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
+  return `<details class="tco-panel"${isOpen ? " open" : ""}><summary>First ${visibleScenarios.length} Evidence-Supported European EV Operating &amp; Tax Cost Scenarios across ${familyCount} Model Families (${escape(COST_SCOPE_NOTE)} · AT &amp; DE draft statutory packs, 5y / 15,000 km yr)</summary><p class="muted" style="margin-top:8px">Calculated dynamically by <code>scripts/tco_engine.py</code> with <code>scenario_registration_date=2026-01-15</code>. Scope: <strong>${escape(COST_SCOPE_NOTE)}</strong> — vehicle purchase price, depreciation, and financing are excluded, so this is not a complete ownership TCO figure. Filter by explicit market (AT or DE) or tick up to 3 checkboxes to compare operating + tax costs below.</p><div class="km-buttons no-print" id="tco-market-filter" role="group" aria-label="TCO scenario market filter">${renderMarketFilterButtons(normMarket, visibleScenarios)}</div><div class="table-scroll" style="overflow-x:auto"><table class="tco-table"><thead><tr><th class="no-print">Compare</th><th>#</th><th>Market</th><th>Configuration</th><th class="num">List Price (Ref.)</th><th class="num">5y Tax</th><th class="num">5y Energy</th><th class="num">Maint/Ins/Tyre/Insp</th><th class="num">5y Op. + Tax (excl. dep./fin.)</th><th class="num">Monthly Op. + Tax</th><th>Energy Basis</th><th>Pack</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
 }
 
 // Inline browser module: no backticks or ${} inside so it embeds safely in the page template.
@@ -524,19 +525,39 @@ function renderSelectorHero(data, preselectedMake = "", locale = "en") {
   return `<section class="selector-hero no-print" aria-label="Cascading vehicle selector"><div class="hero-tabs" role="tablist"><button type="button" class="hero-tab active" data-hero-tab="vehicle" role="tab" aria-selected="true">${escape(t(locale, "tabVehicle"))}</button><button type="button" class="hero-tab" data-hero-tab="keyword" role="tab" aria-selected="false">${escape(t(locale, "tabKeyword"))}</button></div><div class="hero-body">${modeBar}<div class="selector-steps"><label class="selector-step"><span class="step-head"><span class="step-num">1</span>${escape(t(locale, "stepMake"))}</span><select id="sel-make"><option value="">${escape(t(locale, "phMake"))}</option>${popular.length ? `<optgroup label="${escape(t(locale, "optgroupPopular"))}">${popOptions}</optgroup>` : ""}<optgroup label="${escape(t(locale, "optgroupAll"))}">${allOptions}</optgroup></select></label><label class="selector-step"><span class="step-head"><span class="step-num">2</span>${escape(t(locale, "stepModel"))}</span><select id="sel-model" disabled><option value="">${escape(t(locale, "phModel"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">3</span>${escape(t(locale, "stepYear"))}</span><select id="sel-year" disabled><option value="">${escape(t(locale, "phYear"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">4</span>${escape(t(locale, "stepType"))}</span><select id="sel-type" disabled><option value="">${escape(t(locale, "phType"))}</option></select></label><label class="selector-step"><span class="step-head"><span class="step-num">5</span>${escape(t(locale, "stepEngine"))}</span><select id="sel-engine" disabled><option value="">${escape(t(locale, "phEngine"))}</option></select></label></div><div class="selector-actions"><span id="sel-summary" class="sel-status">${selectorRecords.filter(r => r.saleStatus === "ACTIVE_NEW").length}</span><div class="selector-cta-group"><button type="button" id="sel-go" class="btn-hero-primary" disabled>${escape(t(locale, "btnFindVehicle"))}</button><a href="/workspace" id="sel-workspace" class="btn-hero-secondary">${escape(t(locale, "btnWorkspace"))}</a></div></div><div id="sel-recent-bar" class="recent-bar is-empty"><strong>${escape(t(locale, "recentLabel"))}</strong><span id="sel-recent-list" style="display:flex;flex-wrap:wrap;gap:6px"></span><button type="button" id="sel-recent-clear" class="recent-clear">${escape(t(locale, "clearHistory"))}</button></div></div><script type="application/json" id="vehicle-selector-data">${json}</script><script type="module">${selectorClientScript}</script></section>`;
 }
 
-function renderComparatorSection(scenarios) {
-  if (!scenarios?.length) return "";
-  const json = JSON.stringify(scenarios).replace(/</g, "\\u003c");
-  return `<section class="tco-panel comparator" id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"><h2>Side-by-Side EV Operating &amp; Tax Cost Comparator</h2><p class="muted">Compare up to 3 scenario-verified EVs on 5-year operating + statutory tax costs only (energy, motor tax, maintenance, insurance, tyres, inspection). Purchase price, depreciation, and financing are excluded — not a complete ownership TCO figure. Mileage presets scale energy and tyres; any mileage other than 15,000 km/yr or a custom electricity tariff is flagged USER_ASSUMPTION.</p><div class="km-buttons no-print" id="tco-mileage" role="group" aria-label="Annual mileage presets">${renderMileageButtons(15000)}</div><div class="tariff-controls no-print" id="tco-tariff" role="group" aria-label="Electricity tariff adjustment">${renderTariffControls(null)}</div><div class="no-print"><button type="button" id="tco-clear-selection" class="clear-selection" disabled>Clear selection</button></div><div id="tco-comparator-body">${renderComparatorHtml(buildTcoComparison(scenarios, [], 15000))}</div></section><script type="application/json" id="tco-scenario-data">${json}</script><script type="module">${comparatorClientScript}</script>`;
+function renderComparatorSection(scenarios, ownerInternal = false) {
+  const visibleScenarios = filterVisibleScenarios(scenarios, null, ownerInternal);
+  if (!visibleScenarios.length) return "";
+  const json = JSON.stringify(visibleScenarios).replace(/</g, "\\u003c");
+  return `<section class="tco-panel comparator" id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"><h2>Side-by-Side EV Operating &amp; Tax Cost Comparator</h2><p class="muted">Compare up to 3 scenario-verified EVs on 5-year operating + statutory tax costs only (energy, motor tax, maintenance, insurance, tyres, inspection). Purchase price, depreciation, and financing are excluded — not a complete ownership TCO figure. Mileage presets scale energy and tyres; any mileage other than 15,000 km/yr or a custom electricity tariff is flagged USER_ASSUMPTION.</p><div class="km-buttons no-print" id="tco-mileage" role="group" aria-label="Annual mileage presets">${renderMileageButtons(15000)}</div><div class="tariff-controls no-print" id="tco-tariff" role="group" aria-label="Electricity tariff adjustment">${renderTariffControls(null)}</div><div class="no-print"><button type="button" id="tco-clear-selection" class="clear-selection" disabled>Clear selection</button></div><div id="tco-comparator-body">${renderComparatorHtml(buildTcoComparison(visibleScenarios, [], 15000))}</div></section><script type="application/json" id="tco-scenario-data">${json}</script><script type="module">${comparatorClientScript}</script>`;
 }
 
-function renderCatalogueCard(row, open) {
-  return `<details class="card" data-entry-id="${escape(row.id)}"${open ? " open" : ""}><summary><strong>${renderCardCompareControls(row)}${escape(row.name)}</strong><span>${escape(row.status)}</span></summary><dl class="details">${row.fields.length ? row.fields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("") : "<div><dt>Specifications</dt><dd>Not available in this record</dd></div>"}</dl>${row.auditFields?.length ? `<details class="audit"><summary>Provenance, conflicts &amp; safeguards (${row.auditFields.length})</summary><dl>${row.auditFields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl></details>` : ""}</details>`;
+function sanitizeRowForPublic(row, ownerInternal = false) {
+  if (ownerInternal || !Array.isArray(row?.fields)) return row;
+  const visibleMarkets = new Set(filterVisibleScenarios(row.tcoScenarios, null, false).map(s => s.market));
+  const fields = row.fields
+    .filter(([label]) => {
+      const m = /^5-Year EV Operating \+ Tax \((AT|DE),/.exec(String(label ?? ""));
+      return !m || visibleMarkets.has(m[1]);
+    })
+    .map(([label, val]) => {
+      if (label === "TCO readiness" && !visibleMarkets.size) {
+        return [label, String(val ?? "").replace(/\s*\(Scenario #[^)]*\)/g, "").trim()];
+      }
+      return [label, val];
+    });
+  return { ...row, fields };
+}
+
+function renderCatalogueCard(row, open, ownerInternal = false) {
+  const safeRow = sanitizeRowForPublic(row, ownerInternal);
+  return `<details class="card" data-entry-id="${escape(safeRow.id)}"${open ? " open" : ""}><summary><strong>${renderCardCompareControls(safeRow)}${escape(safeRow.name)}</strong><span>${escape(safeRow.status)}</span></summary><dl class="details">${safeRow.fields.length ? safeRow.fields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("") : "<div><dt>Specifications</dt><dd>Not available in this record</dd></div>"}</dl>${safeRow.auditFields?.length ? `<details class="audit"><summary>Provenance, conflicts &amp; safeguards (${safeRow.auditFields.length})</summary><dl>${safeRow.auditFields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl></details>` : ""}</details>`;
 }
 
 const CATALOGUE_PAGE_SIZE = 120;
 
-export function page(data, url) {
+export function page(data, url, options = {}) {
+  const ownerInternal = data?.ownerInternal === true && options?.allowOwnerInternal === true;
   const q = url.searchParams.get("q") ?? "";
   const make = url.searchParams.get("make") ?? "";
   const category = url.searchParams.get("category") ?? "";
@@ -549,7 +570,7 @@ export function page(data, url) {
 
   const makes = [...new Set(data.rows.map(row => row.make))].sort((a, b) => a.localeCompare(b));
   const powertrains = [...new Set(data.rows.map(row => row.powertrain).filter(Boolean))].sort();
-  const codeLookup = q.trim() ? lookupExactNationalCode(q, ROOT, data.ownerInternal) : { unmatchedRows: [] };
+  const codeLookup = q.trim() ? lookupExactNationalCode(q, ROOT, ownerInternal) : { unmatchedRows: [] };
   const extraUnmatched = codeLookup.unmatchedRows.filter(row =>
     (!make || row.make === make) &&
     (!category || row.category === category) &&
@@ -576,7 +597,7 @@ export function page(data, url) {
   if (sort !== "default") {
     // A global sort renders a flat list so the ordering is truly catalogue-wide
     // (null prices/power last) instead of being regrouped under make headings.
-    sections = visible.map(row => renderCatalogueCard(row, openCards)).join("");
+    sections = visible.map(row => renderCatalogueCard(row, openCards, ownerInternal)).join("");
   } else {
     const groupedByMake = new Map();
     for (const row of visible) {
@@ -589,7 +610,7 @@ export function page(data, url) {
     sections = [...groupedByMake].map(([brand, byModel]) => {
       const brandTotal = [...byModel.values()].reduce((acc, arr) => acc + arr.length, 0);
       const modelBlocks = [...byModel].map(([modName, items]) => {
-        const cards = items.map(row => renderCatalogueCard(row, openCards)).join("");
+        const cards = items.map(row => renderCatalogueCard(row, openCards, ownerInternal)).join("");
         return `<h3 class="model-head">${escape(modName)} <small class="muted">(${items.length})</small></h3>${cards}`;
       }).join("");
       return `<section><h2 class="make">${escape(brand)} <small class="muted">(${brandTotal})</small></h2>${modelBlocks}</section>`;
@@ -607,7 +628,7 @@ export function page(data, url) {
 
   const c = data.counts;
   const segCounts = c.segments ?? {};
-  const scopeNote = data.ownerInternal
+  const scopeNote = ownerInternal
     ? "Local owner-internal preview (includes LOCAL_ONLY receipts, CH/EU #314, DE #315/#316 staged SQLite lookup; do not publish externally)."
     : "Sanitized PUBLIC_ONLY export: S024 retracted issues, D-02 quarantined values, LOCAL_ONLY records, and non-allowlisted restricted national codes are excluded.";
 
@@ -647,8 +668,8 @@ export function page(data, url) {
     : "";
   const catalogueBlock = `<p class="result">${rows.length} matching records${showing}${resetLink}</p><section id="catalogue" role="region" aria-label="Vehicle catalogue">${sections || emptyState}</section>${pagination}`;
   const mainBody = isExactVehicleView
-    ? `${renderSelectorHero(data, make, locale)}${spotlightBanner}${catalogueBlock}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario")}${renderComparatorSection(data.tcoScenarios)}`
-    : `${renderSelectorHero(data, make, locale)}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario")}${renderComparatorSection(data.tcoScenarios)}${catalogueBlock}`;
+    ? `${renderSelectorHero(data, make, locale)}${spotlightBanner}${catalogueBlock}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario", "", ownerInternal)}${renderComparatorSection(data.tcoScenarios, ownerInternal)}`
+    : `${renderSelectorHero(data, make, locale)}${directoryDrawer}${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario", "", ownerInternal)}${renderComparatorSection(data.tcoScenarios, ownerInternal)}${catalogueBlock}`;
 
   return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — ${escape(t(locale, "pageTitle"))}</title><style>${css}</style></head><body><header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">${escape(t(locale, "headerTagline"))}</span></div><nav class="top-nav no-print" aria-label="Primary navigation">${langSwitcher}${themePicker}<a href="${langUrl(locale)}" class="nav-link active">${escape(t(locale, "navDatabase"))}</a><a href="/workspace" class="nav-link">${escape(t(locale, "navWorkspace"))}</a></nav></header><main><h1>${escape(t(locale, "pageTitle"))}</h1>${mainBody}</main></body></html>`;
 }
@@ -706,7 +727,7 @@ if (isMain) {
     }
     if (url.pathname !== "/") { res.writeHead(302, { Location: "/" }); res.end(); return; }
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    try { const data = await loadInventory(); res.end(req.method === "HEAD" ? "" : page(data, url)); }
+    try { const data = await loadInventory(ROOT, { allowOwnerInternal: false }); res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false })); }
     catch (error) { console.error("Inventory load failed:", error); res.statusCode = 503; res.end("<!doctype html><h1>Vehicle inventory could not be loaded</h1><p>Check the local terminal for the missing or invalid source file.</p>"); }
   });
   server.on("error", error => { console.error(error.message); process.exitCode = 1; });
