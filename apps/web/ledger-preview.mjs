@@ -323,6 +323,8 @@ const updateStatus = () => {
   btnGo.disabled = !eng;
   if (eng) {
     btnGo.textContent = t(locale, "btnOpenVehicle");
+    const rec = records.find(r => r.id === eng);
+    const market = (rec && Array.isArray(rec.offers) && rec.offers[0] && (rec.offers[0].country || rec.offers[0].market)) || "AT";
     linkWs.href = "/ownership?select=" + encodeURIComponent(eng) + "&market=" + encodeURIComponent(market);
     const rec = records.find(r => r.id === eng);
     statusEl.textContent = rec ? ("Ready (" + rec.productionSpanLabel + "): " + rec.make + " " + rec.model + " — " + rec.engineLabel) : "Configuration selected";
