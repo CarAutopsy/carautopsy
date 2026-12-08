@@ -213,6 +213,16 @@ class TcoKnownAnswerTests(unittest.TestCase):
                     calculate_tco(_phev_variant(), taxes, _defaults(defaults, phev_electric_share=share),
                                   inspections, allow_draft=True, country="AT")
 
+    def test_phev_share_non_numeric_fails_closed(self):
+        """The engine itself refuses numeric strings, bools and non-finite shares."""
+        taxes, defaults, inspections = self.at
+        for share in ("0.6", True, [0.6], float("nan"), float("inf")):
+            with self.subTest(share=share):
+                with self.assertRaises(ValueError) as ctx:
+                    calculate_tco(_phev_variant(), taxes, _defaults(defaults, phev_electric_share=share),
+                                  inspections, allow_draft=True, country="AT")
+                self.assertIn("phev_electric_share must be numeric", str(ctx.exception))
+
     def test_phev_dual_energy_known_answer(self):
         taxes, defaults, inspections = self.at
         result = calculate_tco(_phev_variant(), taxes, _defaults(defaults, phev_electric_share=0.6),
@@ -726,6 +736,32 @@ class TcoServiceKnownAnswerTests(unittest.TestCase):
                 finally:
                     record["offers"][0]["list_price_minor"] = 3500000
 
+    def test_http_sub_cent_net_price_rejected_with_basis_specific_message(self):
+        """A sub-cent net price passes the adapter gate, so the finance layer
+        must refuse it over HTTP with basis-specific wording (PR #321
+        approval observations 2 and 3)."""
+        with _registered(_at_service_bev()):
+            record = es._variant_by_id("service-at-bev-001")
+            base = {"type": "cash", "variant_id": "service-at-bev-001", "country": "AT",
+                    "annual_km": 15000, "years": 5, "horizon_months": 60,
+                    "resale_cents": 1800000, "acquisition_basis": "net"}
+            record["offers"][0]["purchase_price_excl_vat_eur"] = 30000.005
+            try:
+                status, body = self.service.post("/finance", base)
+                self.assertEqual(status, 422, body)
+                self.assertIn("net acquisition price", body["error"])
+                self.assertIn("whole number of cents", body["error"])
+            finally:
+                record["offers"][0]["purchase_price_excl_vat_eur"] = 30000.0
+            # A well-formed two-decimal net price is accepted to the exact cent.
+            record["offers"][0]["purchase_price_excl_vat_eur"] = 29999.99
+            try:
+                status, body = self.service.post("/finance", base)
+                self.assertEqual(status, 200, body)
+                self.assertEqual(body["finance"]["components"]["depreciation"], 1199999)
+            finally:
+                record["offers"][0]["purchase_price_excl_vat_eur"] = 30000.0
+
     def test_finance_layer_rejects_bad_prices_with_basis_specific_messages(self):
         """The finance layer itself validates the basis price it selects."""
         record = _at_service_bev()
@@ -744,7 +780,8 @@ class TcoServiceKnownAnswerTests(unittest.TestCase):
                 base = {"type": "cash", "variant_id": record["variant_id"], "country": "AT",
                         "annual_km": 15000, "years": 5, "horizon_months": 60,
                         "resale_cents": 1800000}
-                for bad_net in (0, 0.0, -5, -0.01, float("nan"), float("inf"), "abc", True, [30000], None):
+                for bad_net in (0, 0.0, -5, -0.01, 30000.005, "30000.005",
+                                float("nan"), float("inf"), "abc", True, [30000], None):
                     record["offers"][0]["purchase_price_excl_vat_eur"] = bad_net
                     with self.subTest(basis="net", value=bad_net):
                         with self.assertRaises(ValueError) as ctx:
@@ -934,6 +971,8 @@ class TcoServiceKnownAnswerTests(unittest.TestCase):
                 thread.start()
             for thread in threads:
                 thread.join(timeout=60)
+            for thread in threads:
+                self.assertFalse(thread.is_alive(), "worker thread did not finish")
             self.assertFalse(errors, errors)
             for index, (km, tariff) in enumerate(cases):
                 status, body = results[index]
@@ -952,10 +991,6 @@ class TcoServiceKnownAnswerTests(unittest.TestCase):
     def test_scenario_unknown_variant_fails_closed(self):
         with self.assertRaises(ValueError):
             es._calculate_scenario({"annual_km": 15000, "years": 5, "country": "AT"})
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 if __name__ == "__main__":

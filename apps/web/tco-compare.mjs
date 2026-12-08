@@ -44,8 +44,24 @@ const validAnnualKm = value =>
 
 export const escapeHtml = input => String(input ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+const REQUIRED_TCO_COST_FIELDS = [
+  "energy_5y_eur",
+  "tyres_5y_eur",
+  "motor_tax_horizon_eur",
+  "maintenance_5y_eur",
+  "insurance_5y_eur",
+  "inspection_5y_eur",
+];
+
 export function scaleTcoScenarioByMileage(scenario, annualKm = TCO_BASELINE_ANNUAL_KM) {
   requireMarket(scenario?.market);
+  // Fail closed: a missing/NaN/non-numeric cost field must never surface as a
+  // NaN price in the comparator, on the baseline path either.
+  for (const field of REQUIRED_TCO_COST_FIELDS) {
+    if (!Number.isFinite(scenario?.[field])) {
+      throw new Error(`TCO scenario ${scenario?.config_id ?? "(unknown config_id)"} has missing or non-finite ${field}: ${JSON.stringify(scenario?.[field])}; refusing to compute costs`);
+    }
+  }
   const km = validAnnualKm(annualKm);
   if (km === TCO_BASELINE_ANNUAL_KM) {
     return {
@@ -174,8 +190,9 @@ const money = value => `€${Number(value).toLocaleString("en-US", { minimumFrac
 
 export function renderMarketFilterButtons(activeMarket = "", scenarios = []) {
   const list = Array.isArray(scenarios) ? scenarios : [];
-  const atCount = list.filter(s => s?.market === "AT").length;
-  const deCount = list.filter(s => s?.market === "DE").length;
+  const marketOf = s => String(s?.market ?? "").trim().toUpperCase();
+  const atCount = list.filter(s => marketOf(s) === "AT").length;
+  const deCount = list.filter(s => marketOf(s) === "DE").length;
   const norm = typeof activeMarket === "string" && activeMarket.trim() ? requireMarket(activeMarket) : "";
   const defs = [
     ["", `All (${list.length})`, "Show all EV operating & tax scenarios"],

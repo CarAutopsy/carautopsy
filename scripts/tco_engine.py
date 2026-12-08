@@ -238,10 +238,10 @@ def calculate_tco(
         elec_share = d.get("phev_electric_share")
         if elec_share is None:
             raise ValueError("Cannot calculate TCO: PHEV scenario requires an explicit electric-distance share (phev_electric_share)")
-        try:
-            share = float(elec_share)
-        except (TypeError, ValueError) as exc:
-            raise ValueError("Cannot calculate TCO: phev_electric_share must be numeric") from exc
+        if (isinstance(elec_share, bool) or not isinstance(elec_share, (int, float))
+                or not _is_finite_number(elec_share)):
+            raise ValueError("Cannot calculate TCO: phev_electric_share must be numeric")
+        share = float(elec_share)
         if not (0.0 < share < 1.0):
             raise ValueError("Cannot calculate TCO: phev_electric_share must be between 0 and 1")
         cons_e = (calc_v.get("energy") or {}).get("consumption_wh_km") or {}

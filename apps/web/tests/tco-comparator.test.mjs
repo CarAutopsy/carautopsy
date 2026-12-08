@@ -113,6 +113,52 @@ test("scaleTcoScenarioByMileage invalid mileage fails safely back to baseline", 
   assert.equal(scaleTcoScenarioByMileage(r5, 100000).isUserAssumption, true);
 });
 
+test("renderMarketFilterButtons normalizes lowercase/whitespace scenario markets before counting", () => {
+  const mixed = [
+    { market: "at" }, { market: " AT " }, { market: "de" }, { market: " de " },
+    { market: "CH" }, { market: "" }, {},
+  ];
+  const html = renderMarketFilterButtons("", mixed);
+  assert.ok(html.includes("All (7)"));
+  assert.ok(html.includes("Austria (AT) (2)"));
+  assert.ok(html.includes("Germany (DE) (2)"));
+
+  // activeMarket is normalized too: " de " activates the DE button
+  const activeDe = renderMarketFilterButtons(" de ", mixed);
+  assert.ok(activeDe.includes('class="mkt-btn active" data-market="DE" aria-pressed="true"'));
+  assert.ok(!activeDe.includes('data-market="AT" aria-pressed="true"'));
+
+  // Canonical uppercase data keeps identical counts
+  const canonical = renderMarketFilterButtons("AT", [{ market: "AT" }, { market: "AT" }, { market: "DE" }]);
+  assert.ok(canonical.includes("Austria (AT) (2)"));
+  assert.ok(canonical.includes("Germany (DE) (1)"));
+  assert.ok(canonical.includes('class="mkt-btn active" data-market="AT"'));
+});
+
+test("scaleTcoScenarioByMileage fails closed on missing/NaN/non-numeric cost fields", () => {
+  const requiredFields = [
+    "energy_5y_eur", "tyres_5y_eur", "motor_tax_horizon_eur",
+    "maintenance_5y_eur", "insurance_5y_eur", "inspection_5y_eur",
+  ];
+  for (const field of requiredFields) {
+    for (const bad of [undefined, null, NaN, Infinity, "1234.5", true, {}]) {
+      const broken = { ...r5, [field]: bad };
+      for (const km of [15000, 20000]) {
+        assert.throws(
+          () => scaleTcoScenarioByMileage(broken, km),
+          new RegExp(`missing or non-finite ${field}`),
+          `${field}=${String(bad)} at ${km} km/yr must throw, not produce NaN`
+        );
+      }
+    }
+    const missing = { ...r5 };
+    delete missing[field];
+    assert.throws(() => scaleTcoScenarioByMileage(missing, 20000), new RegExp(`missing or non-finite ${field}`));
+  }
+  // A fully numeric scenario still scales cleanly (guard is not over-broad)
+  assert.equal(scaleTcoScenarioByMileage(r5, 20000).monthly_eur, 253.9);
+});
+
 test("buildTcoComparison selects at most 3 in selection order and computes deltas vs cheapest", () => {
   const cmp = buildTcoComparison(scenarios, [de3.config_id, r5.config_id, ev3.config_id, id3.config_id]);
   assert.equal(cmp.rows.length, 3);

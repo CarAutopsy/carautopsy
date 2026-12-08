@@ -457,7 +457,13 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
                 raise ValueError("net acquisition price must be a number of euros (VAT-exclusive)") from exc
             if not math.isfinite(net_val) or net_val <= 0:
                 raise ValueError("net acquisition price must be positive and finite")
-            payload = dict(payload, cash_price_cents=int(round(net_val * 100)))
+            # Sub-cent precision is not a well-formed euro price: refuse it
+            # instead of silently rounding (PR #321 approval observation 3).
+            # The tolerance absorbs float representation error only.
+            net_cents = net_val * 100
+            if abs(net_cents - round(net_cents)) > 1e-6:
+                raise ValueError("net acquisition price must be a whole number of cents (VAT-exclusive)")
+            payload = dict(payload, cash_price_cents=int(round(net_cents)))
         elif basis == "gross":
             gross_cents = offer.get("list_price_minor")
             if gross_cents is None:
