@@ -40,15 +40,14 @@
     }
   },
   "ev_tco_scenarios_10_summary": {
-    "count": 6,
+    "count": 5,
     "markets": {
-      "AT": 3,
+      "AT": 2,
       "DE": 3
     },
     "config_ids": [
       "skoda.elroq.85.bev",
       "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
-      "tesla.model-y.juniper.standard-rwd.my2025.bev",
       "skoda.elroq.60.bev",
       "tesla.model-3.highland.standard-rwd.my2023.bev",
       "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev"

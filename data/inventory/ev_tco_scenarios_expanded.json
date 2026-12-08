@@ -11,13 +11,13 @@
   "selection_rule": "Up to 20 distinct (config_id, market) European commercial BEV pairs whose readiness tier is TCO_READY_AT / TCO_READY_DE / TCO_READY_AT_AND_DE; AT-ready pairs first, then DE-ready pairs, ordered by editorial brand popularity, one scenario per (make, model) family in the first pass, remaining slots filled with the next unused pairs.",
   "scenarios_count": 20,
   "markets": {
-    "AT": 3,
-    "DE": 17
+    "AT": 2,
+    "DE": 18
   },
   "visibility_counts": {
     "PUBLIC_ONLY": 20
   },
-  "distinct_make_model_families": 18,
+  "distinct_make_model_families": 17,
   "distinct_make_model_family_list": [
     "BMW iX1",
     "Citroen C3 Aircross",
@@ -31,7 +31,6 @@
     "Skoda Elroq",
     "Skoda Enyaq",
     "Tesla Model 3",
-    "Tesla Model Y",
     "XPeng G6",
     "XPeng G9",
     "XPeng L03",
@@ -39,49 +38,6 @@
     "XPeng X9"
   ],
   "scenarios": [
-    {
-      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
-      "market": "AT",
-      "label": "Tesla Model Y Standard Range RWD (AT)",
-      "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_AT_AND_DE",
-      "consumption_kwh_100km": 13.1,
-      "consumption_basis": "wltp_combined",
-      "list_price_eur": 39990.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 44.23,
-      "motor_tax_horizon_eur": 2653.8,
-      "energy_5y_eur": 3438.75,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 94.0,
-      "total_5y_eur": 13436.55,
-      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 223.94,
-      "operating_5y_excl_list_eur": 13436.55,
-      "country_pack": "AT@1.2.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "STATUTORY",
-        "motor_tax": "STATUTORY",
-        "energy": "UNSOURCED_DEFAULT",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "UNSOURCED_DEFAULT"
-      },
-      "source_ids": [
-        "catalog:tesla.model-y.hinterradantrieb.rwd.json",
-        "281:tesla.model-y.juniper.standard-rwd",
-        "281:tesla.model-y.juniper.standard-rwd:m1"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
-    },
     {
       "config_id": "skoda.elroq.60.bev",
       "market": "AT",
@@ -884,6 +840,48 @@
       "source_ids": [
         "281:tesla.model-3.highland.long-range-rwd",
         "NEXUS-334:tesla.model-3.highland.long-range-rwd.my2024.bev:de_uvp"
+      ],
+      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
+    },
+    {
+      "config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
+      "market": "DE",
+      "label": "Tesla Model 3 Performance (DE)",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Performance",
+      "powertrain": "BEV",
+      "visibility": "PUBLIC_ONLY",
+      "readiness_tier": "TCO_READY_DE",
+      "consumption_kwh_100km": 17.9,
+      "consumption_basis": "real_world",
+      "list_price_eur": 58490.0,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 5.67,
+      "motor_tax_horizon_eur": 0.0,
+      "energy_5y_eur": 4857.16,
+      "maintenance_5y_eur": 750,
+      "insurance_5y_eur": 4500,
+      "tyres_5y_eur": 2000.0,
+      "inspection_5y_eur": 166.9,
+      "total_5y_eur": 12274.07,
+      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
+      "monthly_eur": 204.57,
+      "operating_5y_excl_list_eur": 12274.06,
+      "country_pack": "DE@0.1.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": {
+        "nova": "UNSOURCED_DEFAULT",
+        "motor_tax": "STATUTORY",
+        "energy": "MARKET_ESTIMATE",
+        "maintenance": "UNSOURCED_DEFAULT",
+        "insurance": "UNSOURCED_DEFAULT",
+        "tyres": "UNSOURCED_DEFAULT",
+        "inspection": "MARKET_ESTIMATE"
+      },
+      "source_ids": [
+        "281:tesla.model-3.highland.performance",
+        "NEXUS-334:tesla.model-3.highland.performance.awd.my2024.bev:de_uvp"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     }

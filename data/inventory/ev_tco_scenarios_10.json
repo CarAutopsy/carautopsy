@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "scenarios_count": 6,
+  "scenarios_count": 5,
   "markets": {
-    "AT": 3,
+    "AT": 2,
     "DE": 3
   },
   "visibility_counts": {
-    "PUBLIC_ONLY": 6
+    "PUBLIC_ONLY": 5
   },
   "scenarios": [
     {
@@ -90,46 +90,6 @@
         "NEXUS-301:p7plus-at-2026-07",
         "NEXUS-301:p7plus-nl-2026-02",
         "CARAUTOPSY-PR323:b004a-p7plus:RWD Long Range"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
-    },
-    {
-      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
-      "label": "Tesla Model Y Juniper SR RWD (AT)",
-      "market": "AT",
-      "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Standard Range RWD",
-      "visibility": "PUBLIC_ONLY",
-      "consumption_kwh_100km": 13.1,
-      "consumption_basis": "wltp_combined",
-      "list_price_eur": 39990.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 44.23,
-      "motor_tax_horizon_eur": 2653.8,
-      "energy_5y_eur": 3438.75,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 94.0,
-      "total_5y_eur": 13436.55,
-      "monthly_eur": 223.94,
-      "operating_5y_excl_list_eur": 13436.55,
-      "country_pack": "AT@1.2.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "STATUTORY",
-        "motor_tax": "STATUTORY",
-        "energy": "UNSOURCED_DEFAULT",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "UNSOURCED_DEFAULT"
-      },
-      "source_ids": [
-        "catalog:tesla.model-y.hinterradantrieb.rwd.json",
-        "281:tesla.model-y.juniper.standard-rwd",
-        "281:tesla.model-y.juniper.standard-rwd:m1"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },

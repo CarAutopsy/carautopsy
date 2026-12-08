@@ -185,13 +185,31 @@ function renderComparatorSection(scenarios, ownerInternal = false) {
   return `<section class="tco-panel comparator" id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"><h2>Side-by-Side EV Operating &amp; Tax Cost Comparator</h2><p class="muted">Compare up to 3 scenario-verified EVs on 5-year operating + statutory tax costs only (energy, motor tax, maintenance, insurance, tyres, inspection). Purchase price, depreciation, and financing are excluded — not a complete ownership TCO figure. Mileage presets scale energy and tyres; any mileage other than 15,000 km/yr or a custom electricity tariff is flagged USER_ASSUMPTION.</p><div class="km-buttons no-print" id="tco-mileage" role="group" aria-label="Annual mileage presets">${renderMileageButtons(15000)}</div><div class="tariff-controls no-print" id="tco-tariff" role="group" aria-label="Electricity tariff adjustment">${renderTariffControls(null)}</div><div class="no-print"><button type="button" id="tco-clear-selection" class="clear-selection" disabled>Clear selection</button></div><div id="tco-comparator-body">${renderComparatorHtml(buildTcoComparison(visibleScenarios, [], 15000))}</div></section><script type="application/json" id="tco-scenario-data">${json}</script><script type="module">${comparatorClientScript}</script>`;
 }
 
+function sanitizeRowForPublic(row, ownerInternal = false) {
+  if (ownerInternal || !Array.isArray(row?.fields)) return row;
+  const visibleMarkets = new Set(filterVisibleScenarios(row.tcoScenarios, null, false).map(s => s.market));
+  const fields = row.fields
+    .filter(([label]) => {
+      const m = /^5-Year EV Operating \+ Tax \((AT|DE),/.exec(String(label ?? ""));
+      return !m || visibleMarkets.has(m[1]);
+    })
+    .map(([label, val]) => {
+      if (label === "TCO readiness" && !visibleMarkets.size) {
+        return [label, String(val ?? "").replace(/\s*\(Scenario #[^)]*\)/g, "").trim()];
+      }
+      return [label, val];
+    });
+  return { ...row, fields };
+}
+
 function renderCatalogueCard(row, open, ownerInternal = false) {
-  return `<details class="card" data-entry-id="${escape(row.id)}"${open ? " open" : ""}><summary><strong>${renderCardCompareControls(row, ownerInternal)}${escape(row.name)}</strong><span>${escape(row.status)}</span></summary><dl class="details">${row.fields.length ? row.fields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("") : "<div><dt>Specifications</dt><dd>Not available in this record</dd></div>"}</dl>${row.auditFields?.length ? `<details class="audit"><summary>Provenance, conflicts &amp; safeguards (${row.auditFields.length})</summary><dl>${row.auditFields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl></details>` : ""}</details>`;
+  const safeRow = sanitizeRowForPublic(row, ownerInternal);
+  return `<details class="card" data-entry-id="${escape(safeRow.id)}"${open ? " open" : ""}><summary><strong>${renderCardCompareControls(safeRow, ownerInternal)}${escape(safeRow.name)}</strong><span>${escape(safeRow.status)}</span></summary><dl class="details">${safeRow.fields.length ? safeRow.fields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("") : "<div><dt>Specifications</dt><dd>Not available in this record</dd></div>"}</dl>${safeRow.auditFields?.length ? `<details class="audit"><summary>Provenance, conflicts &amp; safeguards (${safeRow.auditFields.length})</summary><dl>${safeRow.auditFields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl></details>` : ""}</details>`;
 }
 
 const CATALOGUE_PAGE_SIZE = 120;
 
-export function page(data, url) {
+export function page(data, url, options = {}) {
   const q = url.searchParams.get("q") ?? "";
   const make = url.searchParams.get("make") ?? "";
   const category = url.searchParams.get("category") ?? "";
@@ -227,7 +245,7 @@ export function page(data, url) {
   const visible = paginate ? sorted.slice((pageNum - 1) * CATALOGUE_PAGE_SIZE, pageNum * CATALOGUE_PAGE_SIZE) : sorted;
   const openCards = rows.length <= 25;
 
-  const ownerInternal = data?.ownerInternal === true && process.env?.CARAUTOPSY_OWNER_INTERNAL_PREVIEW === "1";
+  const ownerInternal = data?.ownerInternal === true && options?.allowOwnerInternal === true;
   const pageScenarios = filterVisibleScenarios(data.tcoScenarios, null, ownerInternal);
   const scenarioCountDisplay = Array.isArray(data.tcoScenarios) && data.tcoScenarios.length > 0
     ? pageScenarios.length
@@ -315,7 +333,7 @@ if (isMain) {
     }
     if (url.pathname !== "/") { res.writeHead(302, { Location: "/" }); res.end(); return; }
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    try { const data = await loadInventory(); res.end(req.method === "HEAD" ? "" : page(data, url)); }
+    try { const data = await loadInventory(ROOT, { allowOwnerInternal: false }); res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false })); }
     catch (error) { console.error("Inventory load failed:", error); res.statusCode = 503; res.end("<!doctype html><h1>Vehicle inventory could not be loaded</h1><p>Check the local terminal for the missing or invalid source file.</p>"); }
   });
   server.on("error", error => { console.error(error.message); process.exitCode = 1; });

@@ -178,12 +178,18 @@ class RInt017IntakeTests(unittest.TestCase):
         self.assertTrue(delta_path.exists(), "rosetta_r_int_017_field_delta.json must exist")
         delta = json.loads(delta_path.read_text(encoding="utf-8"))
         self.assertEqual(delta.get("counts"), {"de_gvw": 6, "de_uvp": 15, "at_uvp": 2, "total_reconciled_observations": 23})
-        required = {"config_id", "market", "model_year", "field", "value", "unit", "price_basis", "source_url", "document_edition", "source_locator", "evidence_status"}
+        required = {
+            "config_id", "market", "model_year", "identity_binding_status", "field",
+            "value", "unit", "price_basis", "source_url", "document_edition",
+            "source_locator", "evidence_status",
+        }
         for group in ("de_gvw_observations", "de_uvp_observations", "at_uvp_observations"):
             for item in delta[group]:
                 self.assertEqual(set(item.keys()), required)
                 self.assertEqual(item["evidence_status"], "PROMOTED_PUBLIC_ONLY")
                 self.assertTrue(str(item["source_url"]).startswith("https://"))
+                self.assertIn("->", item["source_locator"])
+                self.assertIn(item["identity_binding_status"], ("EXACT_MODEL_YEAR_BOUND", "EXACT_VARIANT_TRIM_BOUND_MODEL_YEAR_UNSPECIFIED"))
 
 
 if __name__ == "__main__":

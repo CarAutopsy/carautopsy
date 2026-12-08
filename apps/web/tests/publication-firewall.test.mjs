@@ -120,13 +120,15 @@ for (const mode of ["expanded", "fallback"]) {
   });
 }
 
-test("changing artifact scope metadata alone cannot activate ownerInternal preview", async () => {
+test("changing artifact scope metadata OR env flag alone cannot activate ownerInternal on public loader or page", async () => {
   const { tmpDir, invDir, invDoc, publicSample, injected } = await buildAdversarialFixture("expanded");
+  const prevEnv = process.env.CARAUTOPSY_OWNER_INTERNAL_PREVIEW;
   try {
+    process.env.CARAUTOPSY_OWNER_INTERNAL_PREVIEW = "1";
     invDoc.scope = "RESEARCH_CONSOLIDATED_OWNER_INTERNAL";
     await writeFile(path.join(invDir, "consolidated_vehicle_inventory.json"), JSON.stringify(invDoc), "utf8");
 
-    // Unauthenticated / default load stays PUBLIC_ONLY despite tampered metadata
+    // Default public loader ignores BOTH tampered inv.scope AND CARAUTOPSY_OWNER_INTERNAL_PREVIEW=1
     const unauthData = await loadInventory(tmpDir);
     assert.equal(unauthData.ownerInternal, false);
     assert.equal(unauthData.tcoScenarios.length, publicSample.length);
@@ -135,12 +137,34 @@ test("changing artifact scope metadata alone cannot activate ownerInternal previ
       assert.ok(!html.includes(bad.label));
     }
 
-    // Even if page() is passed spoofed ownerInternal=true without env flag, HTML stays fail-closed
-    const spoofHtml = page({ ...unauthData, ownerInternal: true, tcoScenarios: [...publicSample, ...injected] }, new URL("http://127.0.0.1/"));
+    // Even if spoofed ownerInternal=true and precomputed row.fields internal lines are passed to page()
+    // without explicit trusted { allowOwnerInternal: true }, page() strips leaked fields & scenarios.
+    const leakedRow = {
+      id: "leak.test.bev",
+      make: "Test",
+      model: "Leak",
+      name: "Leak Test",
+      category: "Vehicle configuration",
+      status: "Test",
+      tcoReady: true,
+      tcoScenarios: [injected[0]],
+      fields: [
+        ["TCO readiness", "TCO_READY_AT (Scenario #AT Verified)"],
+        ["5-Year EV Operating + Tax (AT, excl. dep./fin.)", "€99,999 total INTERNAL_LEAK"],
+      ],
+    };
+    const spoofHtml = page(
+      { ...unauthData, ownerInternal: true, rows: [leakedRow], tcoScenarios: [...publicSample, ...injected] },
+      new URL("http://127.0.0.1/"),
+    );
     for (const bad of injected) {
       assert.ok(!spoofHtml.includes(bad.label));
     }
+    assert.ok(!spoofHtml.includes("INTERNAL_LEAK"));
+    assert.ok(!spoofHtml.includes("Scenario #AT Verified"));
   } finally {
+    if (prevEnv === undefined) delete process.env.CARAUTOPSY_OWNER_INTERNAL_PREVIEW;
+    else process.env.CARAUTOPSY_OWNER_INTERNAL_PREVIEW = prevEnv;
     await rm(tmpDir, { recursive: true, force: true });
   }
 });

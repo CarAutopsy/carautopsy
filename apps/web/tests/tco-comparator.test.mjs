@@ -27,7 +27,7 @@ const synAt = syntheticFixture.scenarios[0];
 const de3 = scenarios.find(s => s.config_id === "tesla.model-3.highland.standard-rwd.my2023.bev");
 const elroq60 = scenarios.find(s => s.config_id === "skoda.elroq.60.bev");
 const elroq85 = scenarios.find(s => s.config_id === "skoda.elroq.85.bev");
-const myAt = scenarios.find(s => s.config_id === "tesla.model-y.juniper.standard-rwd.my2025.bev");
+const p7p = scenarios.find(s => s.config_id === "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev");
 
 test("scaleTcoScenarioByMileage baseline 15000 returns exact statutory engine numbers", () => {
   const scaled = scaleTcoScenarioByMileage(elroq60);
@@ -161,7 +161,7 @@ test("scaleTcoScenarioByMileage fails closed on missing/NaN/non-numeric cost fie
 });
 
 test("buildTcoComparison selects at most 3 in selection order and computes deltas vs cheapest", () => {
-  const cmp = buildTcoComparison(scenarios, [de3.config_id, elroq60.config_id, elroq85.config_id, myAt.config_id]);
+  const cmp = buildTcoComparison(scenarios, [de3.config_id, elroq60.config_id, elroq85.config_id, p7p.config_id]);
   assert.equal(cmp.rows.length, 3);
   assert.deepEqual(cmp.rows.map(r => r.config_id), [de3.config_id, elroq60.config_id, elroq85.config_id]);
   assert.equal(cmp.summary.count, 3);
@@ -266,8 +266,8 @@ test("renderComparatorHtml smoke: UTF-8 EUR/dot, cost-scope disclosure, escaping
 test("preview page wires comparator, checkboxes, hash script without starting a server", async () => {
   const panel = renderTcoScenariosPanel(expandedScenarios, true);
   assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 20);
-  assert.ok(panel.includes(`data-config-id="${myAt.config_id}"`));
-  assert.ok(panel.includes(`data-scenario-key="${myAt.config_id}::AT"`));
+  assert.ok(panel.includes(`data-config-id="${elroq85.config_id}"`));
+  assert.ok(panel.includes(`data-scenario-key="${elroq85.config_id}::AT"`));
   assert.ok(panel.includes('id="tco-market-filter"'));
   assert.ok(panel.includes("Austria (AT)"));
   assert.ok(panel.includes("Germany (DE)"));
@@ -287,7 +287,7 @@ test("preview page wires comparator, checkboxes, hash script without starting a 
   assert.ok(html.includes('from "/tco-compare.mjs"'));
   assert.ok(html.includes("parseFilterHash(location.hash)"));
   assert.ok(html.includes("parseTcoMarketHash(location.hash)"));
-  assert.ok(html.includes(`class="cmp-toggle" data-config-id="${myAt.config_id}" data-scenario-key="${myAt.config_id}::AT"`));
+  assert.ok(html.includes(`class="cmp-toggle" data-config-id="${elroq85.config_id}" data-scenario-key="${elroq85.config_id}::AT"`));
 
   const jsonBlock = html.split('id="tco-scenario-data">')[1].split("</script>")[0];
   assert.ok(!jsonBlock.includes("<"));
@@ -328,11 +328,11 @@ test("10-scenario fallback loads cleanly when expanded scenarios file is absent"
     }
     const fallbackData = await loadInventory(tmpDir);
     assert.equal(fallbackData.tcoScenarioSource, "fallback_10");
-    assert.equal(fallbackData.tcoScenarios.length, 6);
-    assert.equal(fallbackData.counts.tco_scenario_count, 6);
+    assert.equal(fallbackData.tcoScenarios.length, 5);
+    assert.equal(fallbackData.counts.tco_scenario_count, 5);
     assert.ok(fallbackData.tcoScenarios.every(s => s.visibility === "PUBLIC_ONLY"));
     const html = page(fallbackData, new URL("http://127.0.0.1/?tco=scenario"));
-    assert.ok(html.includes("First 6 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
+    assert.ok(html.includes("First 5 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
   } finally {
     await rm(tmpDir, { recursive: true, force: true });
   }

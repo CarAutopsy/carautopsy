@@ -357,10 +357,10 @@ export async function loadInventory(root = ROOT, options = {}) {
   const tcoScenarioSource = expandedScenariosDoc ? "expanded" : (fallbackScenariosDoc ? "fallback_10" : "none");
   const nearReadyDoc = await readOptional("data/inventory/tco_near_ready_queue.json", root);
 
-  // Fail-closed: changing artifact metadata alone (inv.scope) never activates owner-internal mode;
-  // an explicit trusted process opt-in or programmatic option is also required.
-  const ownerInternalOptIn = options?.allowOwnerInternal === true || process.env?.CARAUTOPSY_OWNER_INTERNAL_PREVIEW === "1";
-  const ownerInternal = inv.scope === "RESEARCH_CONSOLIDATED_OWNER_INTERNAL" && ownerInternalOptIn;
+  // Fail-closed: neither artifact metadata (inv.scope) nor process environment variables
+  // alone can enable owner-internal mode. Explicit trusted programmatic opt-in
+  // (`options.allowOwnerInternal === true`) is mandatory for owner-only local inspection.
+  const ownerInternal = inv.scope === "RESEARCH_CONSOLIDATED_OWNER_INTERNAL" && options?.allowOwnerInternal === true;
   const configIdSet = new Set(inv.configurations.map(cfg => cfg.config_id));
   const rawScenarios = filterVisibleScenarios(tcoScenariosDoc?.scenarios ?? [], configIdSet, ownerInternal);
   const tcoEntryById = new Map((tcoMatrix?.entries ?? []).map(e => [e.config_id, e]));

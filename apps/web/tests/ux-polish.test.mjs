@@ -7,7 +7,7 @@ import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 
 const data = await loadInventory();
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
-const sampleAt = scenarios.find(s => s.config_id === "tesla.model-y.juniper.standard-rwd.my2025.bev");
+const sampleAt = scenarios.find(s => s.config_id === "skoda.elroq.85.bev");
 const scenarioPage = page(data, new URL("http://127.0.0.1/?tco=scenario"));
 
 test("responsive and print media rules are present in rendered page CSS", () => {

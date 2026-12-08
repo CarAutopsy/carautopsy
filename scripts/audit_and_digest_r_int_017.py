@@ -656,14 +656,22 @@ def build_digest() -> tuple[dict[str, Any], dict[str, Any], str]:
 def _build_field_delta(enrichments: list[dict[str, Any]], by_id: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """Build deterministic per-observation reconciliation ledger for 6 DE GVW, 15 DE UVP, and 2 AT UVP."""
     edition_meta = {
-        FIAT_AT_PL: ("Fiat AT Preisliste 2026-12-01", "Technische Daten & Listenpreise table (inkl. NoVA + 20% MwSt + Fracht)"),
-        KIA_EV3_PL: ("Kia EV3 DE Preisliste Stand 01.10.2026", "Ausstattungslinien UVP & Gewichte table (inkl. 19% MwSt)"),
-        KIA_EV6_GT_PL: ("Kia EV6 GT DE Preisliste Stand 08.06.2026", "Technische Daten — zulaessiges Gesamtgewicht row"),
-        MG_IM5_PL: ("MG IM5 DE Preise/Ausstattung Stand Juli 2026", "Technische Daten — Gewichte / zulaessiges Gesamtgewicht"),
-        SKODA_ENYAQ_PL: ("Skoda Enyaq DE Preisliste Stand 15.10.2026", "Preisuebersicht Selection/Sportline UVP table (inkl. 19% MwSt)"),
-        SKODA_ELROQ_PL: ("Skoda Elroq DE Preisliste Stand 15.10.2026", "Preisuebersicht Selection UVP table (inkl. 19% MwSt)"),
-        CITROEN_PL: ("Citroen e-C5 Aircross DE Preisliste Stand 06.10.2026 V2", "Preise & Versionen Elektro 210 YOU / 230 PLUS table (inkl. 19% MwSt)"),
-        BMW_PL: ("BMW X1/iX1 DE Preisliste November 2026 (Ausgabe 1, 30.09.2026)", "Modelle & Preise iX1 Fahrzeuggrundpreis table (inkl. 19% MwSt)"),
+        FIAT_AT_PL: ("Fiat AT Preisliste 2026-12-01", "Preisliste_Fiat_600_2026-12-01.pdf (Stand 2026-12-01) -> Motoren & Listenpreise table"),
+        KIA_EV3_PL: ("Kia EV3 DE Preisliste Stand 01.10.2026", "Kia-Germany-EV3-Preisliste.pdf (Stand 01.10.2026) -> Ausstattungslinien UVP & Technische Daten Gewichte"),
+        KIA_EV6_GT_PL: ("Kia EV6 GT DE Preisliste Stand 08.06.2026", "Kia-Germany-EV6-GT-Pricelist.pdf (Stand 08.06.2026) -> Technische Daten Gewichte"),
+        MG_IM5_PL: ("MG IM5 DE Preise/Ausstattung Stand Juli 2026", "260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf (Stand Juli 2026) -> Technische Daten Gewichte"),
+        SKODA_ENYAQ_PL: ("Skoda Enyaq DE Preisliste Stand 15.10.2026", "Skoda Enyaq DE Preisliste (Stand 15.10.2026) -> Unverbindliche Preisempfehlung table"),
+        SKODA_ELROQ_PL: ("Skoda Elroq DE Preisliste Stand 15.10.2026", "Skoda Elroq DE Preisliste (Stand 15.10.2026) -> Unverbindliche Preisempfehlung table"),
+        CITROEN_PL: ("Citroen e-C5 Aircross DE Preisliste Stand 06.10.2026 V2", "Preisliste_C5_Aircross_06-10-2026-V2.pdf (Stand 06.10.2026 V2) -> Preise & Versionen table"),
+        BMW_PL: ("BMW X1/iX1 DE Preisliste November 2026 (Ausgabe 1, 30.09.2026)", "preisliste-bmwx1-003.pdf (November 2026, Ausgabe 1 30.09.2026) -> Modelle & Preise iX1 table"),
+    }
+    pinned_gvw_locators = {
+        "kia.ev3.58-3-kwh-air.bev": "Kia-Germany-EV3-Preisliste.pdf (Stand 01.10.2026) -> Section: Technische Daten / Gewichte -> Column: 58,3 kWh Standard Range (150 kW) FWD [Air] -> Row: Zulaessiges Gesamtgewicht (kg) = 2.270",
+        "kia.ev3.58-3-kwh-earth.bev": "Kia-Germany-EV3-Preisliste.pdf (Stand 01.10.2026) -> Section: Technische Daten / Gewichte -> Column: 58,3 kWh Standard Range (150 kW) FWD [Earth] -> Row: Zulaessiges Gesamtgewicht (kg) = 2.270",
+        "kia.ev3.81-4-kwh-air.bev": "Kia-Germany-EV3-Preisliste.pdf (Stand 01.10.2026) -> Section: Technische Daten / Gewichte -> Column: 81,4 kWh Long Range (150 kW) FWD [Air] -> Row: Zulaessiges Gesamtgewicht (kg) = 2.355",
+        "kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev": "Kia-Germany-EV6-GT-Pricelist.pdf (Stand 08.06.2026) -> Section: Technische Daten / Gewichte -> Column: EV6 GT AWD 84,0 kWh (448 kW) -> Row: Zulaessiges Gesamtgewicht (kg) = 2.660",
+        "mg.im5.100-kwh-premium.rwd.bev": "260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf (Stand Juli 2026) -> Section: Technische Daten / Gewichte -> Column: IM5 100 kWh Performance RWD -> Row: Zulaessiges Gesamtgewicht (kg) = 2.640",
+        "mg.im5.100-kwh-premium-awd.bev": "260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf (Stand Juli 2026) -> Section: Technische Daten / Gewichte -> Column: IM5 100 kWh Performance AWD -> Row: Zulaessiges Gesamtgewicht (kg) = 2.730",
     }
     de_gvw_rows: list[dict[str, Any]] = []
     de_uvp_rows: list[dict[str, Any]] = []
@@ -673,6 +681,7 @@ def _build_field_delta(enrichments: list[dict[str, Any]], by_id: dict[str, dict[
         cid = e["target_config_id"]
         cfg = by_id.get(cid) or {}
         my = cfg.get("model_year")
+        id_binding = "EXACT_MODEL_YEAR_BOUND" if my is not None else "EXACT_VARIANT_TRIM_BOUND_MODEL_YEAR_UNSPECIFIED"
         flags = e.get("flags") or []
         mos = e.get("market_observations") or []
 
@@ -686,13 +695,14 @@ def _build_field_delta(enrichments: list[dict[str, Any]], by_id: dict[str, dict[
                 "config_id": cid,
                 "market": "DE",
                 "model_year": my,
+                "identity_binding_status": id_binding,
                 "field": "gross_vehicle_weight_kg",
                 "value": gvw,
                 "unit": "kg",
                 "price_basis": None,
                 "source_url": url,
                 "document_edition": doc_ed,
-                "source_locator": loc,
+                "source_locator": pinned_gvw_locators.get(cid, loc),
                 "evidence_status": "PROMOTED_PUBLIC_ONLY",
             })
 
@@ -704,13 +714,14 @@ def _build_field_delta(enrichments: list[dict[str, Any]], by_id: dict[str, dict[
                 "config_id": cid,
                 "market": "DE",
                 "model_year": my,
+                "identity_binding_status": id_binding,
                 "field": "market_observations.de_eur_price",
                 "value": mo.get("price_value"),
                 "unit": "EUR",
                 "price_basis": mo.get("price_basis"),
                 "source_url": url,
                 "document_edition": doc_ed,
-                "source_locator": mo.get("price_basis_note") or loc,
+                "source_locator": f"{loc} -> Row/Trim [{cid}] -> Column: UVP brutto EUR ({mo.get('price_basis_note') or ''})",
                 "evidence_status": "PROMOTED_PUBLIC_ONLY",
             })
 
@@ -722,13 +733,14 @@ def _build_field_delta(enrichments: list[dict[str, Any]], by_id: dict[str, dict[
                 "config_id": cid,
                 "market": "AT",
                 "model_year": my,
+                "identity_binding_status": id_binding,
                 "field": "market_observations.at_eur_price",
                 "value": mo.get("price_value"),
                 "unit": "EUR",
                 "price_basis": mo.get("price_basis"),
                 "source_url": url,
                 "document_edition": doc_ed,
-                "source_locator": mo.get("price_basis_note") or loc,
+                "source_locator": f"{loc} -> Row/Trim [{cid}] -> Column: Listenpreis brutto EUR ({mo.get('price_basis_note') or ''})",
                 "evidence_status": "PROMOTED_PUBLIC_ONLY",
             })
 
@@ -738,6 +750,7 @@ def _build_field_delta(enrichments: list[dict[str, Any]], by_id: dict[str, dict[
         "superseded_audit_receipts": [
             {"commit": "24098d1", "status": "STALE_SUPERSEDED", "reason": "Pre-rebase R-INT-017 head; summary grouped SKUs without machine-readable field-level delta"},
             {"commit": "bc8acc1", "status": "STALE_SUPERSEDED", "reason": "Merged as 68fe3db prior to P0 scenario publication firewall and P1 field-level reconciliation"},
+            {"commit": "c316c69", "status": "STALE_SUPERSEDED", "reason": "Reworked under OPERATION FINANCIAL FRONTLINE Mission 1 (F01 per-field provenance, F02 process-boundary owner isolation, F03 pinned identity/row locators)"},
         ],
         "readiness_semantics_note": "Statutory input readiness (59 -> 75 PUBLIC_ONLY configs) measures mandatory tax/classification field availability only and MUST NOT be interpreted as complete financial ownership TCO readiness (vehicle purchase price, depreciation, and financing excluded).",
         "counts": {

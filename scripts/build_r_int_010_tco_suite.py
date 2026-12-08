@@ -29,6 +29,7 @@ for p in (str(ROOT), str(SCRIPTS)):
         sys.path.insert(0, p)
 
 import tco_engine  # noqa: E402
+from build_r_int_009_artifacts import _pick_eu_offer as _pick_clean_offer, filter_public_source_ids, scenario_field_eligibility  # noqa: E402
 
 INV_PATH = ROOT / "data/inventory/consolidated_vehicle_inventory.json"
 MATRIX_PATH = ROOT / "data/inventory/tco_readiness_matrix.json"
@@ -115,10 +116,12 @@ def pick_eu_offer(cfg: dict[str, Any], country: str) -> dict[str, Any] | None:
     return None
 
 
-def scenario_visibility(cfg: dict[str, Any]) -> str:
-    """Classify scenario visibility from the configuration's source kinds."""
-    kinds = {str(k) for k in (cfg.get("source_kinds") or [])}
-    return "PUBLIC_ONLY" if "NEXUS PUBLIC_ONLY" in kinds else "INTERNAL"
+def scenario_visibility(cfg: dict[str, Any], market: str | None = None, offer: dict[str, Any] | None = None) -> str:
+    """Classify scenario visibility using per-selected-field public authorization when market is given."""
+    if market is None:
+        return "PUBLIC_ONLY" if filter_public_source_ids(cfg.get("provenance")) and "NEXUS PUBLIC_ONLY" in {str(k) for k in (cfg.get("source_kinds") or [])} else "INTERNAL"
+    ok, _ = scenario_field_eligibility(cfg, market, offer if offer is not None else pick_eu_offer(cfg, market))
+    return "PUBLIC_ONLY" if ok else "INTERNAL"
 
 
 def build_engine_payload(
@@ -182,8 +185,9 @@ def candidate_pairs(
     Strictly derived from the readiness matrix: only entries whose segment is
     ``European commercial``, whose tier is one of ``READY_TIERS``, whose
     powertrain is BEV and whose per-market ready flag is set produce a
-    candidate pair. When ``public_only`` is true, only configurations whose
-    evidence visibility is explicitly ``PUBLIC_ONLY`` are eligible.
+    candidate pair. When ``public_only`` is true, every selected field
+    (offer, consumption, GVW, AT own weight/power) must pass field-level
+    ``PUBLIC_ONLY`` provenance authorization.
     """
     pairs: list[tuple[dict[str, Any], str]] = []
     for entry in matrix.get("entries") or []:
@@ -191,14 +195,15 @@ def candidate_pairs(
             continue
         if entry.get("tier") not in READY_TIERS or entry.get("powertrain") != "BEV":
             continue
-        if public_only:
-            cfg = (by_id or {}).get(entry["config_id"])
-            if not cfg or scenario_visibility(cfg) != "PUBLIC_ONLY":
+        for market_flag, market in (("at_ready", "AT"), ("de_ready", "DE")):
+            if not entry.get(market_flag):
                 continue
-        if entry.get("at_ready"):
-            pairs.append((entry, "AT"))
-        if entry.get("de_ready"):
-            pairs.append((entry, "DE"))
+            if public_only:
+                cfg = (by_id or {}).get(entry["config_id"])
+                offer = _pick_clean_offer(cfg, market) if cfg else None
+                if not cfg or scenario_visibility(cfg, market, offer) != "PUBLIC_ONLY":
+                    continue
+            pairs.append((entry, market))
     return pairs
 
 
@@ -264,9 +269,13 @@ def build_scenarios(matrix: dict[str, Any], inv: dict[str, Any]) -> dict[str, An
     for entry, market in select_scenarios(matrix, by_id=by_id, public_only=is_public):
         cfg = by_id[entry["config_id"]]
         sp = cfg.get("specs") or {}
-        offer = pick_eu_offer(cfg, market)
+        offer = _pick_clean_offer(cfg, market) if is_public else pick_eu_offer(cfg, market)
         if not offer:
             raise RuntimeError(f"Missing {market}/EUR offer for TCO-ready scenario {entry['config_id']}")
+        visibility = scenario_visibility(cfg, market, offer)
+        if is_public and visibility != "PUBLIC_ONLY":
+            raise RuntimeError(f"Field-level provenance unauthorized for PUBLIC_ONLY scenario {entry['config_id']} ({market})")
+        emitted_source_ids = (filter_public_source_ids(cfg.get("provenance")) if is_public else (cfg.get("provenance") or []))[:5]
         list_eur = float(offer["price_value"])
         cons_basis = "real_world" if sp.get("measured_consumption_kwh_100km") else "wltp_combined"
         cons_kwh = sp.get("measured_consumption_kwh_100km") or sp.get("wltp_consumption_kwh_100km")
@@ -288,7 +297,7 @@ def build_scenarios(matrix: dict[str, Any], inv: dict[str, Any]) -> dict[str, An
             "model": cfg["model"],
             "variant": cfg["variant"],
             "powertrain": "BEV",
-            "visibility": scenario_visibility(cfg),
+            "visibility": visibility,
             "readiness_tier": entry["tier"],
             "consumption_kwh_100km": float(cons_kwh),
             "consumption_basis": cons_basis,
@@ -313,7 +322,7 @@ def build_scenarios(matrix: dict[str, Any], inv: dict[str, Any]) -> dict[str, An
             "country_pack": res["country_pack"],
             "country_pack_status": taxes.get("status"),
             "cost_provenance": res["cost_provenance"],
-            "source_ids": (cfg.get("provenance") or [])[:5],
+            "source_ids": emitted_source_ids,
             "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total.",
         })
 
