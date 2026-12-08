@@ -566,6 +566,65 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
     return {"finance": result, "vehicle": vehicle, "engine_version": ENGINE_VERSION}
 
 
+def _estimate_bev(payload: dict[str, Any]) -> dict[str, Any]:
+    """Explicit M1 BEV scenario, separate from accepted catalogue calculations."""
+    from datetime import date
+    _validate_scenario_bounds(payload)
+    country = str(payload.get("country", "")).upper()
+    if country not in SUPPORTED_COUNTRIES:
+        raise ValueError("Select AT or DE")
+    def positive(name, upper):
+        value = payload.get(name)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 < value <= upper:
+            raise ValueError(f"{name} must be positive and within the supported scenario range")
+        return value
+    price = positive("gross_price_eur", 1000000)
+    weight = positive("own_weight_kg", 3500)
+    mass = positive("maximum_mass_kg", 3500)
+    power = positive("continuous_power_kw", 1000)
+    consumption = positive("consumption_kwh_100km", 100)
+    if weight > mass:
+        raise ValueError("Own weight must not exceed maximum permissible mass")
+    reg = date.fromisoformat(str(payload.get("registration_date", "")))
+    if not isinstance(payload.get("identity"), dict):
+        raise ValueError("Scenario vehicle identity required")
+    identity = payload["identity"]
+    # No catalogue record is altered or marked accepted. These are scenario inputs.
+    offer = {"country": country, "currency": "EUR", "list_price_minor": round(price * 100),
+             "purchase_price_excl_vat_eur": round(price / (1.2 if country == "AT" else 1.19), 2)}
+    v = {"variant_id": None, "identity": {**identity, "powertrain": "bev", "vehicle_class": "M1"},
+         "dimensions": {"own_weight_kg": weight, "max_permissible_mass_kg": mass},
+         "performance": {"electric_motor_continuous_power_w": power * 1000},
+         "energy": {"consumption_wh_km": {"wltp_combined": consumption * 10}},
+         "emissions": {"co2_wltp_gpkm": 0}, "offers": [offer],
+         "provenance": {"confidence": "USER_ASSUMPTION"}}
+    taxes, defaults0, inspections = country_config(country)
+    defaults = copy.deepcopy(defaults0)
+    years = int(payload["years"])
+    km = int(payload["annual_km"])
+    defaults["annual_km_default"] = km
+    defaults["horizon_years_default"] = years
+    if payload.get("electricity_tariff") is not None:
+        defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
+    tco = calculate_tco(v, taxes, defaults, inspections, allow_draft=True, country=country,
+                        scenario_registration_date=reg.isoformat())
+    finance = dict(payload.get("finance") or {})
+    for field in ("variant_id", "tco_vehicle_id", "tco_operating_cents", "tco_horizon_months"):
+        finance.pop(field, None)
+    basis = finance.get("acquisition_basis", "gross")
+    if basis not in ("gross", "net"):
+        raise ValueError("Unsupported acquisition basis")
+    finance.update(identity=identity, country=country, horizon_months=years*12, horizon_km=km*years,
+                   operating_cents=round(tco["total_5y_eur"]*100),
+                   cash_price_cents=offer["list_price_minor"] if basis == "gross" else round(offer["purchase_price_excl_vat_eur"]*100))
+    result = _finance(finance)
+    return {"tco": tco, "finance": result["finance"], "country_pack": tco["country_pack"],
+            "country_pack_status": taxes.get("status"), "estimate": True,
+            "assumptions": {k: payload[k] for k in ("gross_price_eur", "own_weight_kg", "maximum_mass_kg",
+                "continuous_power_kw", "consumption_kwh_100km", "registration_date")},
+            "engine_version": ENGINE_VERSION}
+
+
 def _report(payload: dict[str, Any]) -> dict[str, Any]:
     _validate_scenario_bounds(payload)
     country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
@@ -825,6 +884,11 @@ class Handler(BaseHTTPRequestHandler):
             payload = _read_body(self)
             if parsed.path == "/scenario":
                 _json(self, 200, _calculate_scenario(payload))
+            elif parsed.path == "/estimate-bev":
+                if self.client_address[0] not in ("127.0.0.1", "::1"):
+                    _json(self, 403, {"error": "Local scenario only"})
+                    return
+                _json(self, 200, _estimate_bev(payload))
             elif parsed.path == "/report":
                 _json(self, 200, _report(payload))
             elif parsed.path == "/finance":
