@@ -5,7 +5,7 @@ import { loadInventory, filterRows, sortRows, CATALOGUE_SORT_KEYS, filterVisible
 import { COST_SCOPE_NOTE, buildTcoComparison, renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, scenarioKey } from "./tco-compare.mjs";
 import { renderWorkspacePage } from "./financial-workspace.mjs";
 import { renderAppHeader, APP_SHELL_CSS, APP_SHELL_SCRIPT } from "./app-shell.mjs";
-import { buildSelectorIndex, getMakeOptions } from "./vehicle-selector.mjs";
+import { buildSelectorIndex, buildDiscoverySelectorIndex, getMakeOptions } from "./vehicle-selector.mjs";
 import { SUPPORTED_LOCALES, LOCALE_LABELS, resolveLocale, t } from "./i18n.mjs";
 import { THEME_CSS, THEMES, THEME_LABELS, THEME_STORAGE_KEY } from "./themes.mjs";
 
@@ -315,7 +315,7 @@ const updateStatus = () => {
   btnGo.disabled = !ready;
   btnGo.textContent = "Calculate Ownership Cost";
   linkWs.hidden = true;
-  statusEl.textContent = !rec ? "Select an exact vehicle." : !markets.length ? "Ownership calculation is not available for this configuration." : !ready ? "Choose the country of registration." : rec.make + " " + rec.model + " — " + rec.engineLabel;
+  statusEl.textContent = !rec ? "Select an exact vehicle." : !markets.length ? (rec.canonical ? "Engine inputs or a valid market offer are missing for this configuration." : "Vehicle found in the ledger. Exact engine mapping and acceptance are not yet established.") : !ready ? "Choose the country of registration." : rec.make + " " + rec.model + " — " + rec.engineLabel;
 };
 selMarket.addEventListener("change", updateStatus);
 const syncYears = () => {
@@ -500,7 +500,7 @@ if (selMake.value) {
 `;
 
 function renderSelectorHero(data, preselectedMake = "", locale = "en") {
-  const selectorRecords = buildSelectorIndex(Array.isArray(data.selectorRecords) ? data.selectorRecords : data.rows);
+  const selectorRecords = buildDiscoverySelectorIndex(data.rows, data.selectorRecords ?? []);
   const { popular, all } = getMakeOptions(selectorRecords, "new");
   const json = JSON.stringify(selectorRecords).replace(/</g, "\\u003c");
   const popOptions = popular.map(m => option(m, preselectedMake, m)).join("");
@@ -725,10 +725,12 @@ if (isMain) {
     if (url.pathname === "/api/vehicle-selector") {
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       try {
-        const rows = await fetchCanonicalSelectorRows();
-        const records = buildSelectorIndex(rows);
+        const data = await loadInventory(ROOT, { allowOwnerInternal: false });
+        let rows = [];
+        try { rows = await fetchCanonicalSelectorRows(); } catch (error) { console.error("Engine selector unavailable:", error.message); }
+        const records = buildDiscoverySelectorIndex(data.rows, rows);
         res.writeHead(200);
-        res.end(req.method === "HEAD" ? "" : JSON.stringify({ count: records.length, total_configurations: rows.length, records }));
+        res.end(req.method === "HEAD" ? "" : JSON.stringify({ count: records.length, total_configurations: data.counts.unique_configurations, engine_configurations: rows.length, records }));
       } catch (error) {
         console.error("Vehicle selector index failed:", error);
         res.writeHead(503);
@@ -761,7 +763,7 @@ if (isMain) {
     }
     if (url.pathname === "/database") {
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      try { const data = await loadInventory(ROOT, { allowOwnerInternal: false }); res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false, databaseView: true })); }
+      try { const data = await loadInventory(ROOT, { allowOwnerInternal: false }); try { data.selectorRecords = await fetchCanonicalSelectorRows(); } catch { data.selectorRecords = []; } res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false, databaseView: true })); }
       catch (error) { console.error("Inventory load failed:", error); res.statusCode = 503; res.end("<!doctype html><h1>Vehicle inventory could not be loaded</h1>"); }
       return;
     }
@@ -769,7 +771,7 @@ if (isMain) {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     try {
       const data = await loadInventory(ROOT, { allowOwnerInternal: false });
-      data.selectorRecords = await fetchCanonicalSelectorRows();
+      try { data.selectorRecords = await fetchCanonicalSelectorRows(); } catch (error) { data.selectorRecords = []; console.error("Engine selector unavailable:", error.message); }
       res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false }));
     } catch (error) { console.error("Inventory load failed:", error); res.statusCode = 503; res.end("<!doctype html><h1>Vehicle inventory could not be loaded</h1><p>Check the local terminal for the missing or invalid source file.</p>"); }
   });
