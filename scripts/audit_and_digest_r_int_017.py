@@ -41,6 +41,7 @@ INV_PATH = ROOT / "data/inventory/consolidated_vehicle_inventory.json"
 OUT_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_017_digest.json"
 OUT_STAGED_PATH = ROOT / "data/inventory/rosetta_r_int_017_staged_observations.json"
 OUT_AUDIT_MD_PATH = ROOT / "data/inventory/rosetta_r_int_017_audit.md"
+OUT_FIELD_DELTA_PATH = ROOT / "data/inventory/rosetta_r_int_017_field_delta.json"
 
 # ---------------------------------------------------------------------------
 # Primary sources fetched live on 2026-12-08 (official OEM AT/DE only)
@@ -652,16 +653,165 @@ def build_digest() -> tuple[dict[str, Any], dict[str, Any], str]:
     return digest, staged_doc, "\n".join(md_lines) + "\n"
 
 
+def _build_field_delta(enrichments: list[dict[str, Any]], by_id: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Build deterministic per-observation reconciliation ledger for 6 DE GVW, 15 DE UVP, and 2 AT UVP."""
+    edition_meta = {
+        FIAT_AT_PL: ("Fiat AT Preisliste 2026-12-01", "Technische Daten & Listenpreise table (inkl. NoVA + 20% MwSt + Fracht)"),
+        KIA_EV3_PL: ("Kia EV3 DE Preisliste Stand 01.10.2026", "Ausstattungslinien UVP & Gewichte table (inkl. 19% MwSt)"),
+        KIA_EV6_GT_PL: ("Kia EV6 GT DE Preisliste Stand 08.06.2026", "Technische Daten — zulaessiges Gesamtgewicht row"),
+        MG_IM5_PL: ("MG IM5 DE Preise/Ausstattung Stand Juli 2026", "Technische Daten — Gewichte / zulaessiges Gesamtgewicht"),
+        SKODA_ENYAQ_PL: ("Skoda Enyaq DE Preisliste Stand 15.10.2026", "Preisuebersicht Selection/Sportline UVP table (inkl. 19% MwSt)"),
+        SKODA_ELROQ_PL: ("Skoda Elroq DE Preisliste Stand 15.10.2026", "Preisuebersicht Selection UVP table (inkl. 19% MwSt)"),
+        CITROEN_PL: ("Citroen e-C5 Aircross DE Preisliste Stand 06.10.2026 V2", "Preise & Versionen Elektro 210 YOU / 230 PLUS table (inkl. 19% MwSt)"),
+        BMW_PL: ("BMW X1/iX1 DE Preisliste November 2026 (Ausgabe 1, 30.09.2026)", "Modelle & Preise iX1 Fahrzeuggrundpreis table (inkl. 19% MwSt)"),
+    }
+    de_gvw_rows: list[dict[str, Any]] = []
+    de_uvp_rows: list[dict[str, Any]] = []
+    at_uvp_rows: list[dict[str, Any]] = []
+
+    for e in enrichments:
+        cid = e["target_config_id"]
+        cfg = by_id.get(cid) or {}
+        my = cfg.get("model_year")
+        flags = e.get("flags") or []
+        mos = e.get("market_observations") or []
+
+        if "P2_DE_GVW_PROMOTED" in flags:
+            gvw = (e.get("specs_fill") or {}).get("gross_vehicle_weight_kg")
+            url = (mos[0].get("source_url") if mos else None) or (
+                MG_IM5_PL if cid.startswith("mg.im5") else KIA_EV6_GT_PL
+            )
+            doc_ed, loc = edition_meta[url]
+            de_gvw_rows.append({
+                "config_id": cid,
+                "market": "DE",
+                "model_year": my,
+                "field": "gross_vehicle_weight_kg",
+                "value": gvw,
+                "unit": "kg",
+                "price_basis": None,
+                "source_url": url,
+                "document_edition": doc_ed,
+                "source_locator": loc,
+                "evidence_status": "PROMOTED_PUBLIC_ONLY",
+            })
+
+        if "DE_UVP_PROMOTED" in flags:
+            mo = next((m for m in mos if m.get("market") == "DE"), {})
+            url = mo.get("source_url")
+            doc_ed, loc = edition_meta[url]
+            de_uvp_rows.append({
+                "config_id": cid,
+                "market": "DE",
+                "model_year": my,
+                "field": "market_observations.de_eur_price",
+                "value": mo.get("price_value"),
+                "unit": "EUR",
+                "price_basis": mo.get("price_basis"),
+                "source_url": url,
+                "document_edition": doc_ed,
+                "source_locator": mo.get("price_basis_note") or loc,
+                "evidence_status": "PROMOTED_PUBLIC_ONLY",
+            })
+
+        if "AT_UVP_PROMOTED" in flags:
+            mo = next((m for m in mos if m.get("market") == "AT"), {})
+            url = mo.get("source_url")
+            doc_ed, loc = edition_meta[url]
+            at_uvp_rows.append({
+                "config_id": cid,
+                "market": "AT",
+                "model_year": my,
+                "field": "market_observations.at_eur_price",
+                "value": mo.get("price_value"),
+                "unit": "EUR",
+                "price_basis": mo.get("price_basis"),
+                "source_url": url,
+                "document_edition": doc_ed,
+                "source_locator": mo.get("price_basis_note") or loc,
+                "evidence_status": "PROMOTED_PUBLIC_ONLY",
+            })
+
+    return {
+        "schema_version": "carautopsy.r_int_017_field_delta.v1",
+        "work_order": "ROSETTA R-INT-017 + OPERATION FIREWALL P1 Reconciliation",
+        "superseded_audit_receipts": [
+            {"commit": "24098d1", "status": "STALE_SUPERSEDED", "reason": "Pre-rebase R-INT-017 head; summary grouped SKUs without machine-readable field-level delta"},
+            {"commit": "bc8acc1", "status": "STALE_SUPERSEDED", "reason": "Merged as 68fe3db prior to P0 scenario publication firewall and P1 field-level reconciliation"},
+        ],
+        "readiness_semantics_note": "Statutory input readiness (59 -> 75 PUBLIC_ONLY configs) measures mandatory tax/classification field availability only and MUST NOT be interpreted as complete financial ownership TCO readiness (vehicle purchase price, depreciation, and financing excluded).",
+        "counts": {
+            "de_gvw": len(de_gvw_rows),
+            "de_uvp": len(de_uvp_rows),
+            "at_uvp": len(at_uvp_rows),
+            "total_reconciled_observations": len(de_gvw_rows) + len(de_uvp_rows) + len(at_uvp_rows),
+        },
+        "de_gvw_observations": de_gvw_rows,
+        "de_uvp_observations": de_uvp_rows,
+        "at_uvp_observations": at_uvp_rows,
+    }
+
+
 def main() -> int:
-    digest, staged_doc, md_text = build_digest()
+    inv = json.loads(INV_PATH.read_text(encoding="utf-8"))
+    by_id = {c["config_id"]: c for c in inv["configurations"]}
+    digest, staged_doc, _ = build_digest()
+    field_delta = _build_field_delta(digest["enrichments"], by_id)
+
+    md_lines = [
+        "# OPERATION ROSETTA R-INT-017 — Reconciled Gap-Fill Audit & Field-Level Delta",
+        "",
+        "> **Audit Notice:** Previous PR #330 audit receipts against `24098d1` and `bc8acc1` are **STALE / SUPERSEDED** by this OPERATION FIREWALL exact-head reconciliation.",
+        "> **Readiness Semantics:** Statutory input readiness (`59 -> 75` PUBLIC_ONLY configs) measures statutory operating/tax input availability only — it is **NOT** complete financial ownership TCO readiness.",
+        "",
+        f"- **Enrichments**: `{len(digest['enrichments'])}` target patches (`{digest['summary']['de_gvw_promoted']}` DE GVW + `{digest['summary']['de_uvp_promoted']}` DE UVP + `{digest['summary']['at_uvp_promoted']}` AT UVP; `{digest['summary']['specs_hygiene_fills']}` spec hygiene fills).",
+        f"- **New records**: `{len(digest['records'])}` Ford Explorer EV DE MY2027.75 ladder records (DE20261120, gueltig ab 20.11.2026).",
+        "- **Machine-readable field delta**: `data/inventory/rosetta_r_int_017_field_delta.json` (`6` DE GVW + `15` DE UVP + `2` AT UVP = `23` individual observations).",
+        "- **Hard boundaries**: Fiat 600e AT GVW NULL; Ford DE GVW/consumption NULL (no averaging, C8 no cross-edition binding); EV6 Dauerleistung NULL (42 kW secondary excluded); Skoda battery/30-min NULL (JS-gated); Hyundai Kona DE ladder staged (AT-trim mismatch); R-INT-016 AT P1 boundary unchanged; zero -75 kg subtraction; zero promo/bonus UVP.",
+        "",
+        "## Individual DE GVW Promotions (6 / 6)",
+        "",
+        "| # | Config ID | Model Year | GVW (kg) | Document Edition |",
+        "|---:|---|---:|---:|---|",
+    ]
+    for idx, r in enumerate(field_delta["de_gvw_observations"], 1):
+        md_lines.append(f"| {idx} | `{r['config_id']}` | {r['model_year']} | {int(r['value'])} | {r['document_edition']} |")
+    md_lines.extend([
+        "",
+        "## Individual DE UVP Promotions (15 / 15)",
+        "",
+        "| # | Config ID | Model Year | DE UVP (EUR) | Price Basis | Document Edition |",
+        "|---:|---|---:|---:|---|---|",
+    ])
+    for idx, r in enumerate(field_delta["de_uvp_observations"], 1):
+        md_lines.append(f"| {idx} | `{r['config_id']}` | {r['model_year']} | {int(r['value']):,} | `{r['price_basis']}` | {r['document_edition']} |")
+    md_lines.extend([
+        "",
+        "## Individual AT UVP Promotions (2 / 2)",
+        "",
+        "| # | Config ID | Model Year | AT UVP (EUR) | Price Basis | Document Edition |",
+        "|---:|---|---:|---:|---|---|",
+    ])
+    for idx, r in enumerate(field_delta["at_uvp_observations"], 1):
+        md_lines.append(f"| {idx} | `{r['config_id']}` | {r['model_year']} | {int(r['value']):,} | `{r['price_basis']}` | {r['document_edition']} |")
+    md_lines.extend(["", "## Staged / blocked fetches (exact URLs)", ""])
+    for s in staged_doc["staged_items"]:
+        md_lines.append(f"- **{s['id']}** ({s['type']}): {s['detail']}")
+        if s.get("source_url"):
+            md_lines.append(f"  - source_url: {s['source_url']}")
+        md_lines.append(f"  - missing_reason: {s['missing_reason']}")
+    md_lines.append("")
+
     OUT_DIGEST_PATH.write_text(json.dumps(digest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     OUT_STAGED_PATH.write_text(json.dumps(staged_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    OUT_AUDIT_MD_PATH.write_text(md_text, encoding="utf-8", newline="\n")
+    OUT_FIELD_DELTA_PATH.write_text(json.dumps(field_delta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    OUT_AUDIT_MD_PATH.write_text("\n".join(md_lines), encoding="utf-8", newline="\n")
     s = digest["summary"]
     print(
         f"audit_and_digest_r_int_017: rows={s['oem_rows_evaluated']} enrichments={s['enrichments_emitted']} "
         f"records={s['new_records_emitted']} de_gvw={s['de_gvw_promoted']} de_uvp={s['de_uvp_promoted']} "
-        f"at_uvp={s['at_uvp_promoted']} hygiene_fills={s['specs_hygiene_fills']} staged={s['staged_items_count']}"
+        f"at_uvp={s['at_uvp_promoted']} hygiene_fills={s['specs_hygiene_fills']} staged={s['staged_items_count']} "
+        f"field_delta={field_delta['counts']['total_reconciled_observations']}"
     )
     return 0
 

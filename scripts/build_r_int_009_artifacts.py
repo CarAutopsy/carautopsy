@@ -450,11 +450,15 @@ def evaluate_tco_readiness(inv: dict[str, Any]) -> dict[str, Any]:
 
 def run_10_ev_tco_scenarios(inv: dict[str, Any]) -> dict[str, Any]:
     by_id = {c["config_id"]: c for c in inv.get("configurations", [])}
+    is_public = inv.get("nexus_scope") == "PUBLIC_ONLY"
     packs = {c: tco_engine.load_country_config(ROOT, c) for c in ("AT", "DE")}
     scenarios: list[dict[str, Any]] = []
 
     for cid, market, label in _active_scenario_targets(inv):
         cfg = by_id[cid]
+        visibility = "PUBLIC_ONLY" if "NEXUS PUBLIC_ONLY" in (cfg.get("source_kinds") or []) else "INTERNAL"
+        if is_public and visibility != "PUBLIC_ONLY":
+            continue
         sp = cfg["specs"]
         offer = _pick_eu_offer(cfg, market)
         if not offer:
@@ -512,6 +516,7 @@ def run_10_ev_tco_scenarios(inv: dict[str, Any]) -> dict[str, Any]:
             "make": cfg["make"],
             "model": cfg["model"],
             "variant": cfg["variant"],
+            "visibility": visibility,
             "consumption_kwh_100km": float(cons_kwh),
             "consumption_basis": cons_basis,
             "list_price_eur": res["list_price_eur"],
@@ -542,6 +547,7 @@ def run_10_ev_tco_scenarios(inv: dict[str, Any]) -> dict[str, Any]:
         "generated_at": "2026-12-07",
         "scenarios_count": len(scenarios),
         "markets": dict(Counter(s["market"] for s in scenarios)),
+        "visibility_counts": dict(sorted(Counter(s["visibility"] for s in scenarios).items())),
         "scenarios": scenarios,
     }
 

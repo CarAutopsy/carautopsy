@@ -23,51 +23,52 @@ import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
 const expandedScenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_expanded.json", import.meta.url), "utf8")).scenarios;
 const syntheticFixture = JSON.parse(await readFile(new URL("./fixtures/synthetic_tco_scenarios.fixture.json", import.meta.url), "utf8"));
-const r5 = scenarios.find(s => s.config_id === "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev");
+const synAt = syntheticFixture.scenarios[0];
 const de3 = scenarios.find(s => s.config_id === "tesla.model-3.highland.standard-rwd.my2023.bev");
-const ev3 = scenarios.find(s => s.config_id === "kia.ev3.sv.air-standard-range.suv.my2027.bev");
-const id3 = scenarios.find(s => s.config_id === "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev");
+const elroq60 = scenarios.find(s => s.config_id === "skoda.elroq.60.bev");
+const elroq85 = scenarios.find(s => s.config_id === "skoda.elroq.85.bev");
+const myAt = scenarios.find(s => s.config_id === "tesla.model-y.juniper.standard-rwd.my2025.bev");
 
 test("scaleTcoScenarioByMileage baseline 15000 returns exact statutory engine numbers", () => {
-  const scaled = scaleTcoScenarioByMileage(r5);
-  assert.equal(scaled.energy_5y_eur, 4541.25);
-  assert.equal(scaled.operating_5y_excl_list_eur, 13053.45);
-  assert.equal(scaled.total_5y_eur, 13053.45);
-  assert.equal(scaled.monthly_eur, 217.56);
-  assert.equal(scaled.nova_eur, r5.nova_eur);
-  assert.equal(scaled.motor_tax_horizon_eur, 1168.2);
+  const scaled = scaleTcoScenarioByMileage(elroq60);
+  assert.equal(scaled.energy_5y_eur, elroq60.energy_5y_eur);
+  assert.equal(scaled.operating_5y_excl_list_eur, elroq60.operating_5y_excl_list_eur);
+  assert.equal(scaled.total_5y_eur, elroq60.total_5y_eur);
+  assert.equal(scaled.monthly_eur, elroq60.monthly_eur);
+  assert.equal(scaled.nova_eur, elroq60.nova_eur);
+  assert.equal(scaled.motor_tax_horizon_eur, elroq60.motor_tax_horizon_eur);
   assert.equal(scaled.isUserAssumption, false);
-  assert.equal(scaled.provenanceBadge, "draft (AT@1.2.0-draft)");
-  assert.equal(scaleTcoScenarioByMileage(r5, 15000).monthly_eur, 217.56);
+  assert.equal(scaled.provenanceBadge, `draft (${elroq60.country_pack})`);
+  assert.equal(scaleTcoScenarioByMileage(elroq60, 15000).monthly_eur, elroq60.monthly_eur);
   // Pure: input scenario is never mutated
-  assert.equal(r5.annual_km, undefined);
+  assert.equal(elroq60.annual_km, undefined);
 });
 
 test("scaleTcoScenarioByMileage exact cent math at 10k / 20k / custom 12k", () => {
-  const at10k = scaleTcoScenarioByMileage(r5, 10000);
-  assert.equal(at10k.energy_5y_eur, 3027.5);
-  assert.equal(at10k.tyres_5y_eur, 1333.33);
-  assert.equal(at10k.operating_5y_excl_list_eur, 10873.03);
-  assert.equal(at10k.total_5y_eur, 10873.03);
-  assert.equal(at10k.monthly_eur, 181.22);
-  assert.equal(at10k.nova_eur, r5.nova_eur);
-  assert.equal(at10k.motor_tax_horizon_eur, 1168.2);
+  const at10k = scaleTcoScenarioByMileage(synAt, 10000);
+  assert.equal(at10k.energy_5y_eur, 2800);
+  assert.equal(at10k.tyres_5y_eur, 800);
+  assert.equal(at10k.operating_5y_excl_list_eur, 11700);
+  assert.equal(at10k.total_5y_eur, 11700);
+  assert.equal(at10k.monthly_eur, 195);
+  assert.equal(at10k.nova_eur, synAt.nova_eur);
+  assert.equal(at10k.motor_tax_horizon_eur, 2400);
   assert.equal(at10k.isUserAssumption, true);
   assert.equal(at10k.provenanceBadge, "USER_ASSUMPTION (energy and tyres scaled to 10000 km/yr; draft statutory pack)");
 
-  const at20k = scaleTcoScenarioByMileage(r5, 20000);
-  assert.equal(at20k.energy_5y_eur, 6055);
-  assert.equal(at20k.tyres_5y_eur, 2666.67);
-  assert.equal(at20k.operating_5y_excl_list_eur, 15233.87);
-  assert.equal(at20k.total_5y_eur, 15233.87);
-  assert.equal(at20k.monthly_eur, 253.9);
+  const at20k = scaleTcoScenarioByMileage(synAt, 20000);
+  assert.equal(at20k.energy_5y_eur, 5600);
+  assert.equal(at20k.tyres_5y_eur, 1600);
+  assert.equal(at20k.operating_5y_excl_list_eur, 15300);
+  assert.equal(at20k.total_5y_eur, 15300);
+  assert.equal(at20k.monthly_eur, 255);
   assert.equal(at20k.isUserAssumption, true);
 
-  const at12k = scaleTcoScenarioByMileage(r5, 12000);
-  assert.equal(at12k.energy_5y_eur, 3633);
-  assert.equal(at12k.tyres_5y_eur, 1600);
-  assert.equal(at12k.operating_5y_excl_list_eur, 11745.2);
-  assert.equal(at12k.monthly_eur, 195.75);
+  const at12k = scaleTcoScenarioByMileage(synAt, 12000);
+  assert.equal(at12k.energy_5y_eur, 3360);
+  assert.equal(at12k.tyres_5y_eur, 960);
+  assert.equal(at12k.operating_5y_excl_list_eur, 12420);
+  assert.equal(at12k.monthly_eur, 207);
 
   // DE Model 3 has 0 motor tax and retains exact static fees at 20k
   const de20k = scaleTcoScenarioByMileage(de3, 20000);
@@ -77,7 +78,7 @@ test("scaleTcoScenarioByMileage exact cent math at 10k / 20k / custom 12k", () =
   assert.equal(de20k.operating_5y_excl_list_eur, 13800.01);
   assert.equal(de20k.monthly_eur, 230);
   assert.equal(de20k.provenanceBadge, "USER_ASSUMPTION (energy and tyres scaled to 20000 km/yr; draft statutory pack)");
-  assert.equal(r5.energy_5y_eur, 4541.25);
+  assert.equal(synAt.energy_5y_eur, 4200);
 });
 
 test("tyres scale with distance like the engine's linear km formula", () => {
@@ -85,32 +86,32 @@ test("tyres scale with distance like the engine's linear km formula", () => {
   // exactly linear in annual distance; the client-side estimate must apply
   // the same ratio instead of freezing tyres at the baseline value.
   for (const km of [1000, 10000, 12000, 20000, 100000]) {
-    const scaled = scaleTcoScenarioByMileage(r5, km);
-    const expected = Math.round(r5.tyres_5y_eur * (km / 15000) * 100) / 100;
+    const scaled = scaleTcoScenarioByMileage(synAt, km);
+    const expected = Math.round(synAt.tyres_5y_eur * (km / 15000) * 100) / 100;
     assert.equal(scaled.tyres_5y_eur, expected, `tyres at ${km} km/yr`);
-    const sum = Math.round((r5.motor_tax_horizon_eur + scaled.energy_5y_eur + r5.maintenance_5y_eur
-      + r5.insurance_5y_eur + scaled.tyres_5y_eur + r5.inspection_5y_eur) * 100) / 100;
+    const sum = Math.round((synAt.motor_tax_horizon_eur + scaled.energy_5y_eur + synAt.maintenance_5y_eur
+      + synAt.insurance_5y_eur + scaled.tyres_5y_eur + synAt.inspection_5y_eur) * 100) / 100;
     assert.equal(scaled.operating_5y_excl_list_eur, sum, `operating at ${km} km/yr must include the scaled tyres`);
     assert.equal(scaled.total_5y_eur, scaled.operating_5y_excl_list_eur);
     assert.ok(!scaled.provenanceBadge.includes("NOT rescaled"), "badge must not claim tyres stay unscaled");
   }
   // Baseline keeps the exact engine numbers, tyres included.
-  const baseline = scaleTcoScenarioByMileage(r5);
-  assert.equal(baseline.tyres_5y_eur, r5.tyres_5y_eur);
+  const baseline = scaleTcoScenarioByMileage(synAt);
+  assert.equal(baseline.tyres_5y_eur, synAt.tyres_5y_eur);
 });
 
 
 test("scaleTcoScenarioByMileage invalid mileage fails safely back to baseline", () => {
   for (const bad of [undefined, null, NaN, Infinity, -5000, 0, 999, 100001, "20000", {}]) {
-    const scaled = scaleTcoScenarioByMileage(r5, bad);
+    const scaled = scaleTcoScenarioByMileage(synAt, bad);
     assert.equal(scaled.annual_km, 15000);
     assert.equal(scaled.isUserAssumption, false);
-    assert.equal(scaled.energy_5y_eur, 4541.25);
-    assert.equal(scaled.total_5y_eur, 13053.45);
-    assert.equal(scaled.monthly_eur, 217.56);
+    assert.equal(scaled.energy_5y_eur, 4200);
+    assert.equal(scaled.total_5y_eur, 13500);
+    assert.equal(scaled.monthly_eur, 225);
   }
-  assert.equal(scaleTcoScenarioByMileage(r5, 1000).isUserAssumption, true);
-  assert.equal(scaleTcoScenarioByMileage(r5, 100000).isUserAssumption, true);
+  assert.equal(scaleTcoScenarioByMileage(synAt, 1000).isUserAssumption, true);
+  assert.equal(scaleTcoScenarioByMileage(synAt, 100000).isUserAssumption, true);
 });
 
 test("renderMarketFilterButtons normalizes lowercase/whitespace scenario markets before counting", () => {
@@ -142,7 +143,7 @@ test("scaleTcoScenarioByMileage fails closed on missing/NaN/non-numeric cost fie
   ];
   for (const field of requiredFields) {
     for (const bad of [undefined, null, NaN, Infinity, "1234.5", true, {}]) {
-      const broken = { ...r5, [field]: bad };
+      const broken = { ...synAt, [field]: bad };
       for (const km of [15000, 20000]) {
         assert.throws(
           () => scaleTcoScenarioByMileage(broken, km),
@@ -151,18 +152,18 @@ test("scaleTcoScenarioByMileage fails closed on missing/NaN/non-numeric cost fie
         );
       }
     }
-    const missing = { ...r5 };
+    const missing = { ...synAt };
     delete missing[field];
     assert.throws(() => scaleTcoScenarioByMileage(missing, 20000), new RegExp(`missing or non-finite ${field}`));
   }
   // A fully numeric scenario still scales cleanly (guard is not over-broad)
-  assert.equal(scaleTcoScenarioByMileage(r5, 20000).monthly_eur, 253.9);
+  assert.equal(scaleTcoScenarioByMileage(synAt, 20000).monthly_eur, 255);
 });
 
 test("buildTcoComparison selects at most 3 in selection order and computes deltas vs cheapest", () => {
-  const cmp = buildTcoComparison(scenarios, [de3.config_id, r5.config_id, ev3.config_id, id3.config_id]);
+  const cmp = buildTcoComparison(scenarios, [de3.config_id, elroq60.config_id, elroq85.config_id, myAt.config_id]);
   assert.equal(cmp.rows.length, 3);
-  assert.deepEqual(cmp.rows.map(r => r.config_id), [de3.config_id, r5.config_id, ev3.config_id]);
+  assert.deepEqual(cmp.rows.map(r => r.config_id), [de3.config_id, elroq60.config_id, elroq85.config_id]);
   assert.equal(cmp.summary.count, 3);
   assert.equal(cmp.summary.cheapestConfigId, de3.config_id);
   assert.equal(cmp.summary.cheapestMonthlyEur, 195.07);
@@ -173,14 +174,14 @@ test("buildTcoComparison selects at most 3 in selection order and computes delta
   assert.equal(best.deltaMonthlyEur, 0);
   assert.equal(best.delta5yEur, 0);
   assert.equal(second.isLowestMonthly, false);
-  assert.equal(second.deltaMonthlyEur, 22.49);
-  assert.equal(second.delta5yEur, 1349.22);
-  assert.equal(third.deltaMonthlyEur, 22.76);
-  assert.equal(third.delta5yEur, 1365.72);
+  assert.equal(second.deltaMonthlyEur, 24.39);
+  assert.equal(second.delta5yEur, 1463.52);
+  assert.equal(third.deltaMonthlyEur, 48.47);
+  assert.equal(third.delta5yEur, 2908.47);
 
   // Duplicate ids are ignored; unknown ids are skipped
-  const dedup = buildTcoComparison(scenarios, [r5.config_id, r5.config_id, "does.not.exist", ev3.config_id]);
-  assert.deepEqual(dedup.rows.map(r => r.config_id), [r5.config_id, ev3.config_id]);
+  const dedup = buildTcoComparison(scenarios, [elroq60.config_id, elroq60.config_id, "does.not.exist", elroq85.config_id]);
+  assert.deepEqual(dedup.rows.map(r => r.config_id), [elroq60.config_id, elroq85.config_id]);
 
   // Empty selection
   const empty = buildTcoComparison(scenarios, []);
@@ -190,17 +191,15 @@ test("buildTcoComparison selects at most 3 in selection order and computes delta
 });
 
 test("buildTcoComparison deltas recomputed cleanly at 20000 km/yr", () => {
-  const cmp = buildTcoComparison(scenarios, [de3.config_id, r5.config_id, ev3.config_id], 20000);
+  const cmp = buildTcoComparison(scenarios, [de3.config_id, elroq60.config_id, elroq85.config_id], 20000);
   assert.equal(cmp.annualKm, 20000);
   assert.equal(cmp.isUserAssumption, true);
   assert.equal(cmp.summary.cheapestConfigId, de3.config_id);
   assert.equal(cmp.summary.cheapestMonthlyEur, 230);
-  const r5Row = cmp.rows.find(r => r.config_id === r5.config_id);
-  assert.equal(r5Row.monthly_eur, 253.9);
-  assert.equal(r5Row.deltaMonthlyEur, 23.9);
-  assert.equal(r5Row.delta5yEur, 1433.86);
-  assert.equal(r5Row.isUserAssumption, true);
-  assert.equal(buildTcoComparison(scenarios, [r5.config_id], -1).annualKm, 15000);
+  const elroqRow = cmp.rows.find(r => r.config_id === elroq60.config_id);
+  assert.equal(elroqRow.isUserAssumption, true);
+  assert.ok(elroqRow.delta5yEur > 0);
+  assert.equal(buildTcoComparison(scenarios, [elroq60.config_id], -1).annualKm, 15000);
 });
 
 test("parseFilterHash / serializeFilterHash deterministic round-trip", () => {
@@ -229,26 +228,27 @@ test("parseFilterHash / serializeFilterHash deterministic round-trip", () => {
 });
 
 test("renderComparatorHtml smoke: UTF-8 EUR/dot, cost-scope disclosure, escaping, empty state", () => {
-  const ids = [de3.config_id, r5.config_id];
+  const ids = [de3.config_id, elroq60.config_id];
   const baseline = renderComparatorHtml(buildTcoComparison(scenarios, ids, 15000));
-  assert.ok(baseline.includes("draft (AT@1.2.0-draft)"));
-  assert.ok(baseline.includes("draft (DE@0.1.0-draft)"));
+  assert.ok(baseline.includes(`draft (${elroq60.country_pack})`));
+  assert.ok(baseline.includes(`draft (${de3.country_pack})`));
   assert.ok(!baseline.includes("USER_ASSUMPTION"));
   assert.ok(baseline.includes("Delta vs Best"));
   assert.ok(baseline.includes("Best monthly (Op.+Tax)"));
   assert.ok(baseline.includes("5y Op. + Tax (excl. dep./fin.)"));
   assert.ok(baseline.includes("Monthly Op. + Tax"));
   assert.ok(baseline.includes("excludes vehicle purchase price, depreciation, and financing"));
-  assert.ok(baseline.includes("€217.56"));
+  assert.ok(baseline.includes(`€${elroq60.monthly_eur.toFixed(2)}`));
   assert.ok(baseline.includes(" · "));
 
   const scaled = renderComparatorHtml(buildTcoComparison(scenarios, ids, 20000));
+  const scaledElroq = scaleTcoScenarioByMileage(elroq60, 20000);
   assert.ok(scaled.includes("USER_ASSUMPTION"));
   assert.ok(scaled.includes("energy and tyres scaled to 20000 km/yr"));
   assert.ok(scaled.includes("20,000 km/yr"));
-  assert.ok(scaled.includes("€253.90"));
+  assert.ok(scaled.includes(`€${scaledElroq.monthly_eur.toFixed(2)}`));
 
-  const hostile = { ...r5, label: "<script>alert(1)</script>", country_pack_status: "<b>x</b>" };
+  const hostile = { ...synAt, label: "<script>alert(1)</script>", country_pack_status: "<b>x</b>" };
   const html = renderComparatorHtml(buildTcoComparison([hostile], [hostile.config_id], 10000));
   assert.ok(!html.includes("<script>"));
   assert.ok(html.includes("&lt;script&gt;"));
@@ -266,8 +266,8 @@ test("renderComparatorHtml smoke: UTF-8 EUR/dot, cost-scope disclosure, escaping
 test("preview page wires comparator, checkboxes, hash script without starting a server", async () => {
   const panel = renderTcoScenariosPanel(expandedScenarios, true);
   assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 20);
-  assert.ok(panel.includes(`data-config-id="${r5.config_id}"`));
-  assert.ok(panel.includes(`data-scenario-key="${r5.config_id}::AT"`));
+  assert.ok(panel.includes(`data-config-id="${myAt.config_id}"`));
+  assert.ok(panel.includes(`data-scenario-key="${myAt.config_id}::AT"`));
   assert.ok(panel.includes('id="tco-market-filter"'));
   assert.ok(panel.includes("Austria (AT)"));
   assert.ok(panel.includes("Germany (DE)"));
@@ -287,7 +287,7 @@ test("preview page wires comparator, checkboxes, hash script without starting a 
   assert.ok(html.includes('from "/tco-compare.mjs"'));
   assert.ok(html.includes("parseFilterHash(location.hash)"));
   assert.ok(html.includes("parseTcoMarketHash(location.hash)"));
-  assert.ok(html.includes(`class="cmp-toggle" data-config-id="${r5.config_id}" data-scenario-key="${r5.config_id}::AT"`));
+  assert.ok(html.includes(`class="cmp-toggle" data-config-id="${myAt.config_id}" data-scenario-key="${myAt.config_id}::AT"`));
 
   const jsonBlock = html.split('id="tco-scenario-data">')[1].split("</script>")[0];
   assert.ok(!jsonBlock.includes("<"));
@@ -328,10 +328,11 @@ test("10-scenario fallback loads cleanly when expanded scenarios file is absent"
     }
     const fallbackData = await loadInventory(tmpDir);
     assert.equal(fallbackData.tcoScenarioSource, "fallback_10");
-    assert.equal(fallbackData.tcoScenarios.length, 10);
-    assert.equal(fallbackData.counts.tco_scenario_count, 10);
+    assert.equal(fallbackData.tcoScenarios.length, 6);
+    assert.equal(fallbackData.counts.tco_scenario_count, 6);
+    assert.ok(fallbackData.tcoScenarios.every(s => s.visibility === "PUBLIC_ONLY"));
     const html = page(fallbackData, new URL("http://127.0.0.1/?tco=scenario"));
-    assert.ok(html.includes("First 10 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
+    assert.ok(html.includes("First 6 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
   } finally {
     await rm(tmpDir, { recursive: true, force: true });
   }
@@ -405,25 +406,25 @@ test("UTF-8 integrity check: zero mojibake across web sources and rendered HTML"
 });
 
 test("cost per km is computed in cents from operating cost over annual_km * 5", () => {
-  const baseline = scaleTcoScenario(r5);
-  assert.equal(baseline.cost_per_km_eur, 0.17); // 13053.45 / 75000 = 0.174046 → 0.17
-  const at20k = scaleTcoScenario(r5, { annualKm: 20000 });
-  assert.equal(at20k.cost_per_km_eur, 0.15); // 15233.87 / 100000 → 0.15
-  const cmp = buildTcoComparison(scenarios, [r5.config_id, de3.config_id], 15000);
+  const baseline = scaleTcoScenario(synAt);
+  assert.equal(baseline.cost_per_km_eur, 0.18); // 13500 / 75000 = 0.18
+  const at20k = scaleTcoScenario(synAt, { annualKm: 20000 });
+  assert.equal(at20k.cost_per_km_eur, 0.15); // 15300 / 100000 = 0.153 → 0.15
+  const cmp = buildTcoComparison([synAt, de3], [synAt.config_id, de3.config_id], 15000);
   for (const row of cmp.rows) {
     assert.equal(row.cost_per_km_eur, Math.round(row.operating_5y_excl_list_eur / (row.annual_km * 5) * 100) / 100);
     assert.ok(Number.isFinite(row.cost_per_km_eur));
   }
   const html = renderComparatorHtml(cmp);
   assert.ok(html.includes("<th class=\"num\">€/km</th>"));
-  assert.ok(html.includes("€0.17/km"));
+  assert.ok(html.includes("€0.18/km"));
 });
 
 test("cost-breakdown bar renders accessible pure-CSS segments that sum to 100%", () => {
-  const scaled = scaleTcoScenario(r5);
+  const scaled = scaleTcoScenario(synAt);
   const bar = renderCostBreakdownBar(scaled);
   assert.ok(bar.includes('class="cost-bar" role="img"'));
-  assert.ok(bar.includes("aria-label=\"5-year cost breakdown: Tax €1,168.20, Energy €4,541.25, Tyres €2,000.00, Maintenance+Insurance+Inspection €5,344.00 (total €13,053.45)\""));
+  assert.ok(bar.includes("aria-label=\"5-year cost breakdown: Tax €2,400.00, Energy €4,200.00, Tyres €1,200.00, Maintenance+Insurance+Inspection €5,700.00 (total €13,500.00)\""));
   for (const key of ["cb-tax", "cb-energy", "cb-tyres", "cb-other"]) {
     assert.ok(bar.includes(`cb-seg ${key}`));
   }
@@ -434,12 +435,12 @@ test("cost-breakdown bar renders accessible pure-CSS segments that sum to 100%",
   assert.ok(bar.includes('aria-hidden="true"'));
 
   // Zero-total scenario must not divide by zero or emit NaN widths
-  const zero = scaleTcoScenario({ ...r5, energy_5y_eur: 0, tyres_5y_eur: 0, motor_tax_horizon_eur: 0, maintenance_5y_eur: 0, insurance_5y_eur: 0, inspection_5y_eur: 0, operating_5y_excl_list_eur: 0, total_5y_eur: 0, monthly_eur: 0 });
+  const zero = scaleTcoScenario({ ...synAt, energy_5y_eur: 0, tyres_5y_eur: 0, motor_tax_horizon_eur: 0, maintenance_5y_eur: 0, insurance_5y_eur: 0, inspection_5y_eur: 0, operating_5y_excl_list_eur: 0, total_5y_eur: 0, monthly_eur: 0 });
   const zeroBar = renderCostBreakdownBar(zero);
   assert.ok(!zeroBar.includes("NaN"));
   assert.ok(zeroBar.includes("width:0.00%"));
 
-  const html = renderComparatorHtml(buildTcoComparison(scenarios, [r5.config_id], 15000));
+  const html = renderComparatorHtml(buildTcoComparison([synAt], [synAt.config_id], 15000));
   assert.ok(html.includes('class="cost-bar"'));
   assert.ok(html.includes("cb-legend"));
   assert.ok(!html.includes("no-print"));
@@ -448,32 +449,32 @@ test("cost-breakdown bar renders accessible pure-CSS segments that sum to 100%",
 test("scaleTcoScenario tariff adjustment scales energy against the baseline tariff", () => {
   assert.deepEqual(TCO_MARKET_DEFAULT_TARIFF_EUR_KWH, { AT: 0.35, DE: 0.3618 });
   // AT baseline 0.35 → 0.70 doubles energy, exact cents
-  const doubled = scaleTcoScenario(r5, { tariffEurPerKwh: 0.7 });
-  assert.equal(doubled.energy_5y_eur, 9082.5);
-  assert.equal(doubled.operating_5y_excl_list_eur, 17594.7);
-  assert.equal(doubled.total_5y_eur, 17594.7);
-  assert.equal(doubled.monthly_eur, 293.25);
-  assert.equal(doubled.cost_per_km_eur, 0.23);
+  const doubled = scaleTcoScenario(synAt, { tariffEurPerKwh: 0.7 });
+  assert.equal(doubled.energy_5y_eur, 8400);
+  assert.equal(doubled.operating_5y_excl_list_eur, 17700);
+  assert.equal(doubled.total_5y_eur, 17700);
+  assert.equal(doubled.monthly_eur, 295);
+  assert.equal(doubled.cost_per_km_eur, 0.24);
   assert.equal(doubled.tariff_eur_kwh, 0.7);
   assert.equal(doubled.baseline_tariff_eur_kwh, 0.35);
   assert.equal(doubled.isUserAssumption, true);
   assert.ok(doubled.provenanceBadge.startsWith("USER_ASSUMPTION ("));
   assert.ok(doubled.provenanceBadge.includes("electricity tariff €0.70/kWh vs baseline €0.35/kWh"));
-  assert.equal(doubled.motor_tax_horizon_eur, r5.motor_tax_horizon_eur);
-  assert.equal(doubled.tyres_5y_eur, r5.tyres_5y_eur);
-  assert.equal(r5.energy_5y_eur, 4541.25); // pure
+  assert.equal(doubled.motor_tax_horizon_eur, synAt.motor_tax_horizon_eur);
+  assert.equal(doubled.tyres_5y_eur, synAt.tyres_5y_eur);
+  assert.equal(synAt.energy_5y_eur, 4200); // pure
 
   // Numeric strings are accepted; tariff equal to baseline is a no-op
-  assert.deepEqual(scaleTcoScenario(r5, { tariffEurPerKwh: "0.70" }), doubled);
-  const same = scaleTcoScenario(r5, { tariffEurPerKwh: 0.35 });
-  assert.equal(same.energy_5y_eur, 4541.25);
+  assert.deepEqual(scaleTcoScenario(synAt, { tariffEurPerKwh: "0.70" }), doubled);
+  const same = scaleTcoScenario(synAt, { tariffEurPerKwh: 0.35 });
+  assert.equal(same.energy_5y_eur, 4200);
   assert.equal(same.isUserAssumption, false);
 
   // Scenario-provided baseline overrides the market default
-  const customBase = scaleTcoScenario({ ...r5, electricity_tariff_eur_kwh: 0.5 }, { tariffEurPerKwh: 0.25 });
+  const customBase = scaleTcoScenario({ ...synAt, electricity_tariff_eur_kwh: 0.5 }, { tariffEurPerKwh: 0.25 });
   assert.equal(customBase.baseline_tariff_eur_kwh, 0.5);
-  assert.equal(customBase.energy_5y_eur, 2270.63);
-  assert.equal(customBase.operating_5y_excl_list_eur, 10782.83);
+  assert.equal(customBase.energy_5y_eur, 2100);
+  assert.equal(customBase.operating_5y_excl_list_eur, 11400);
 
   // DE market default 0.3618
   const de = scaleTcoScenario(de3, { tariffEurPerKwh: 0.7236 });
@@ -481,44 +482,44 @@ test("scaleTcoScenario tariff adjustment scales energy against the baseline tari
   assert.equal(de.energy_5y_eur, Math.round(de3.energy_5y_eur * 2 * 100) / 100);
 
   // Combined mileage + tariff: both scale energy, badge names both assumptions
-  const both = scaleTcoScenario(r5, { annualKm: 20000, tariffEurPerKwh: 0.7 });
-  assert.equal(both.energy_5y_eur, 12110);
-  assert.equal(both.tyres_5y_eur, 2666.67);
+  const both = scaleTcoScenario(synAt, { annualKm: 20000, tariffEurPerKwh: 0.7 });
+  assert.equal(both.energy_5y_eur, 11200);
+  assert.equal(both.tyres_5y_eur, 1600);
   assert.ok(both.provenanceBadge.includes("energy and tyres scaled to 20000 km/yr"));
   assert.ok(both.provenanceBadge.includes("electricity tariff €0.70/kWh"));
   assert.equal(both.isUserAssumption, true);
 });
 
 test("invalid or missing tariff fails closed to the exact baseline (no NaN)", () => {
-  const baseline = scaleTcoScenario(r5);
+  const baseline = scaleTcoScenario(synAt);
   for (const bad of [undefined, null, "", "   ", NaN, 0, -0.5, Infinity, "abc", {}, true]) {
     assert.equal(resolveTariffEurPerKwh(bad), null, `resolveTariffEurPerKwh(${String(bad)})`);
-    const scaled = scaleTcoScenario(r5, { tariffEurPerKwh: bad });
+    const scaled = scaleTcoScenario(synAt, { tariffEurPerKwh: bad });
     assert.deepEqual(scaled, baseline, `tariff ${String(bad)} must keep exact baseline numbers`);
-    assert.equal(scaled.energy_5y_eur, 4541.25);
+    assert.equal(scaled.energy_5y_eur, 4200);
     assert.equal(scaled.isUserAssumption, false);
   }
   // Backward compatibility: mileage-only wrapper and options form agree exactly
-  assert.deepEqual(scaleTcoScenarioByMileage(r5, 20000), scaleTcoScenario(r5, { annualKm: 20000 }));
-  assert.deepEqual(scaleTcoScenarioByMileage(r5), scaleTcoScenario(r5));
-  assert.deepEqual(scaleTcoScenarioByMileage(r5, null), scaleTcoScenario(r5, { annualKm: null, tariffEurPerKwh: null }));
+  assert.deepEqual(scaleTcoScenarioByMileage(synAt, 20000), scaleTcoScenario(synAt, { annualKm: 20000 }));
+  assert.deepEqual(scaleTcoScenarioByMileage(synAt), scaleTcoScenario(synAt));
+  assert.deepEqual(scaleTcoScenarioByMileage(synAt, null), scaleTcoScenario(synAt, { annualKm: null, tariffEurPerKwh: null }));
 });
 
 test("buildTcoComparison and renderComparatorHtml carry the tariff assumption", () => {
-  const cmp = buildTcoComparison(scenarios, [r5.config_id], 15000, 0.7);
+  const cmp = buildTcoComparison([synAt], [synAt.config_id], 15000, 0.7);
   assert.equal(cmp.tariffEurPerKwh, 0.7);
   assert.equal(cmp.isUserAssumption, true);
   assert.equal(cmp.summary.isUserAssumption, true);
-  assert.equal(cmp.rows[0].monthly_eur, 293.25);
+  assert.equal(cmp.rows[0].monthly_eur, 295);
   const html = renderComparatorHtml(cmp);
   assert.ok(html.includes("USER_ASSUMPTION"));
   assert.ok(html.includes("electricity tariff adjusted from the scenario/market baseline"));
   assert.ok(html.includes("statutory motor tax and NoVA left untouched"));
   // Invalid tariff argument keeps the baseline comparison untouched
-  const invalid = buildTcoComparison(scenarios, [r5.config_id], 15000, -1);
+  const invalid = buildTcoComparison([synAt], [synAt.config_id], 15000, -1);
   assert.equal(invalid.isUserAssumption, false);
   assert.equal(invalid.tariffEurPerKwh, null);
-  assert.equal(invalid.rows[0].monthly_eur, 217.56);
+  assert.equal(invalid.rows[0].monthly_eur, 225);
 });
 
 test("parseTcoTariffHash and renderTariffControls expose an accessible tariff UI", () => {

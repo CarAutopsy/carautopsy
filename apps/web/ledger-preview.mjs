@@ -1,7 +1,7 @@
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { loadInventory, filterRows, sortRows, CATALOGUE_SORT_KEYS, lookupExactNationalCode, ROOT } from "./ledger-data.mjs";
+import { loadInventory, filterRows, sortRows, CATALOGUE_SORT_KEYS, lookupExactNationalCode, filterVisibleScenarios, ROOT } from "./ledger-data.mjs";
 import { COST_SCOPE_NOTE, buildTcoComparison, renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, scenarioKey } from "./tco-compare.mjs";
 const escape = input => String(input ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const option = (value, selected, label = value) => `<option value="${escape(value)}"${value === selected ? " selected" : ""}>${escape(label)}</option>`;
@@ -16,8 +16,9 @@ function buildUrl(paramsObj) {
   return qs ? `/?${qs}` : "/";
 }
 
-function renderCardCompareControls(row) {
-  const scenarios = Array.isArray(row.tcoScenarios) ? row.tcoScenarios : (row.tcoScenario ? [row.tcoScenario] : []);
+function renderCardCompareControls(row, ownerInternal = false) {
+  const raw = Array.isArray(row.tcoScenarios) ? row.tcoScenarios : (row.tcoScenario ? [row.tcoScenario] : []);
+  const scenarios = filterVisibleScenarios(raw, null, ownerInternal);
   if (!scenarios.length) return "";
   if (scenarios.length === 1) {
     const key = scenarioKey(scenarios[0]);
@@ -29,16 +30,17 @@ function renderCardCompareControls(row) {
   }).join("");
 }
 
-export function renderTcoScenariosPanel(scenarios, isOpen, activeMarket = "") {
-  if (!scenarios?.length) return "";
+export function renderTcoScenariosPanel(scenarios, isOpen, activeMarket = "", ownerInternal = false) {
+  const visibleScenarios = filterVisibleScenarios(scenarios, null, ownerInternal);
+  if (!visibleScenarios.length) return "";
   const normMarket = String(activeMarket ?? "").trim().toUpperCase();
-  const familyCount = new Set(scenarios.map(s => `${s.make ?? ""} ${s.model ?? ""}`.trim())).size;
-  const body = scenarios.map((s, idx) => {
+  const familyCount = new Set(visibleScenarios.map(s => `${s.make ?? ""} ${s.model ?? ""}`.trim())).size;
+  const body = visibleScenarios.map((s, idx) => {
     const opsOther = (s.maintenance_5y_eur + s.insurance_5y_eur + s.tyres_5y_eur + s.inspection_5y_eur).toFixed(2);
     const hiddenCls = normMarket && String(s.market ?? "").toUpperCase() !== normMarket ? ` class="is-hidden-market"` : "";
     return `<tr${hiddenCls} data-market="${escape(s.market)}"><td class="no-print"><input type="checkbox" class="cmp-toggle" data-config-id="${escape(s.config_id)}" data-scenario-key="${escape(scenarioKey(s))}" aria-label="Compare ${escape(s.label)} (${escape(s.market)})"></td><td>${idx + 1}</td><td>${escape(s.market)}</td><td><a href="${buildUrl({ q: s.config_id })}">${escape(s.label)}</a></td><td class="num">€${Number(s.list_price_eur).toLocaleString("en-US")}</td><td class="num">€${Number(s.motor_tax_horizon_eur).toFixed(2)}</td><td class="num">€${Number(s.energy_5y_eur).toFixed(2)}</td><td class="num">€${Number(opsOther).toLocaleString("en-US")}</td><td class="num"><strong>€${Number(s.total_5y_eur).toLocaleString("en-US")}</strong></td><td class="num">€${Number(s.monthly_eur).toFixed(2)}</td><td>${escape(s.consumption_basis)} (${escape(s.consumption_kwh_100km)})</td><td>${escape(s.country_pack)}</td></tr>`;
   }).join("");
-  return `<details class="tco-panel"${isOpen ? " open" : ""}><summary>First ${scenarios.length} Evidence-Supported European EV Operating &amp; Tax Cost Scenarios across ${familyCount} Model Families (${escape(COST_SCOPE_NOTE)} · AT &amp; DE draft statutory packs, 5y / 15,000 km yr)</summary><p class="muted" style="margin-top:8px">Calculated dynamically by <code>scripts/tco_engine.py</code> with <code>scenario_registration_date=2026-01-15</code>. Scope: <strong>${escape(COST_SCOPE_NOTE)}</strong> — vehicle purchase price, depreciation, and financing are excluded, so this is not a complete ownership TCO figure. Filter by explicit market (AT or DE) or tick up to 3 checkboxes to compare operating + tax costs below.</p><div class="km-buttons no-print" id="tco-market-filter" role="group" aria-label="TCO scenario market filter">${renderMarketFilterButtons(normMarket, scenarios)}</div><div class="table-scroll" style="overflow-x:auto"><table class="tco-table"><thead><tr><th class="no-print">Compare</th><th>#</th><th>Market</th><th>Configuration</th><th class="num">List Price (Ref.)</th><th class="num">5y Tax</th><th class="num">5y Energy</th><th class="num">Maint/Ins/Tyre/Insp</th><th class="num">5y Op. + Tax (excl. dep./fin.)</th><th class="num">Monthly Op. + Tax</th><th>Energy Basis</th><th>Pack</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
+  return `<details class="tco-panel"${isOpen ? " open" : ""}><summary>First ${visibleScenarios.length} Evidence-Supported European EV Operating &amp; Tax Cost Scenarios across ${familyCount} Model Families (${escape(COST_SCOPE_NOTE)} · AT &amp; DE draft statutory packs, 5y / 15,000 km yr)</summary><p class="muted" style="margin-top:8px">Calculated dynamically by <code>scripts/tco_engine.py</code> with <code>scenario_registration_date=2026-01-15</code>. Scope: <strong>${escape(COST_SCOPE_NOTE)}</strong> — vehicle purchase price, depreciation, and financing are excluded, so this is not a complete ownership TCO figure. Filter by explicit market (AT or DE) or tick up to 3 checkboxes to compare operating + tax costs below.</p><div class="km-buttons no-print" id="tco-market-filter" role="group" aria-label="TCO scenario market filter">${renderMarketFilterButtons(normMarket, visibleScenarios)}</div><div class="table-scroll" style="overflow-x:auto"><table class="tco-table"><thead><tr><th class="no-print">Compare</th><th>#</th><th>Market</th><th>Configuration</th><th class="num">List Price (Ref.)</th><th class="num">5y Tax</th><th class="num">5y Energy</th><th class="num">Maint/Ins/Tyre/Insp</th><th class="num">5y Op. + Tax (excl. dep./fin.)</th><th class="num">Monthly Op. + Tax</th><th>Energy Basis</th><th>Pack</th></tr></thead><tbody>${body}</tbody></table></div></details>`;
 }
 
 // Inline browser module: no backticks or ${} inside so it embeds safely in the page template.
@@ -176,14 +178,15 @@ window.addEventListener("beforeprint", () => { for (const d of document.querySel
 applyHash();
 `;
 
-function renderComparatorSection(scenarios) {
-  if (!scenarios?.length) return "";
-  const json = JSON.stringify(scenarios).replace(/</g, "\\u003c");
-  return `<section class="tco-panel comparator" id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"><h2>Side-by-Side EV Operating &amp; Tax Cost Comparator</h2><p class="muted">Compare up to 3 scenario-verified EVs on 5-year operating + statutory tax costs only (energy, motor tax, maintenance, insurance, tyres, inspection). Purchase price, depreciation, and financing are excluded — not a complete ownership TCO figure. Mileage presets scale energy and tyres; any mileage other than 15,000 km/yr or a custom electricity tariff is flagged USER_ASSUMPTION.</p><div class="km-buttons no-print" id="tco-mileage" role="group" aria-label="Annual mileage presets">${renderMileageButtons(15000)}</div><div class="tariff-controls no-print" id="tco-tariff" role="group" aria-label="Electricity tariff adjustment">${renderTariffControls(null)}</div><div class="no-print"><button type="button" id="tco-clear-selection" class="clear-selection" disabled>Clear selection</button></div><div id="tco-comparator-body">${renderComparatorHtml(buildTcoComparison(scenarios, [], 15000))}</div></section><script type="application/json" id="tco-scenario-data">${json}</script><script type="module">${comparatorClientScript}</script>`;
+function renderComparatorSection(scenarios, ownerInternal = false) {
+  const visibleScenarios = filterVisibleScenarios(scenarios, null, ownerInternal);
+  if (!visibleScenarios.length) return "";
+  const json = JSON.stringify(visibleScenarios).replace(/</g, "\\u003c");
+  return `<section class="tco-panel comparator" id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"><h2>Side-by-Side EV Operating &amp; Tax Cost Comparator</h2><p class="muted">Compare up to 3 scenario-verified EVs on 5-year operating + statutory tax costs only (energy, motor tax, maintenance, insurance, tyres, inspection). Purchase price, depreciation, and financing are excluded — not a complete ownership TCO figure. Mileage presets scale energy and tyres; any mileage other than 15,000 km/yr or a custom electricity tariff is flagged USER_ASSUMPTION.</p><div class="km-buttons no-print" id="tco-mileage" role="group" aria-label="Annual mileage presets">${renderMileageButtons(15000)}</div><div class="tariff-controls no-print" id="tco-tariff" role="group" aria-label="Electricity tariff adjustment">${renderTariffControls(null)}</div><div class="no-print"><button type="button" id="tco-clear-selection" class="clear-selection" disabled>Clear selection</button></div><div id="tco-comparator-body">${renderComparatorHtml(buildTcoComparison(visibleScenarios, [], 15000))}</div></section><script type="application/json" id="tco-scenario-data">${json}</script><script type="module">${comparatorClientScript}</script>`;
 }
 
-function renderCatalogueCard(row, open) {
-  return `<details class="card" data-entry-id="${escape(row.id)}"${open ? " open" : ""}><summary><strong>${renderCardCompareControls(row)}${escape(row.name)}</strong><span>${escape(row.status)}</span></summary><dl class="details">${row.fields.length ? row.fields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("") : "<div><dt>Specifications</dt><dd>Not available in this record</dd></div>"}</dl>${row.auditFields?.length ? `<details class="audit"><summary>Provenance, conflicts &amp; safeguards (${row.auditFields.length})</summary><dl>${row.auditFields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl></details>` : ""}</details>`;
+function renderCatalogueCard(row, open, ownerInternal = false) {
+  return `<details class="card" data-entry-id="${escape(row.id)}"${open ? " open" : ""}><summary><strong>${renderCardCompareControls(row, ownerInternal)}${escape(row.name)}</strong><span>${escape(row.status)}</span></summary><dl class="details">${row.fields.length ? row.fields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("") : "<div><dt>Specifications</dt><dd>Not available in this record</dd></div>"}</dl>${row.auditFields?.length ? `<details class="audit"><summary>Provenance, conflicts &amp; safeguards (${row.auditFields.length})</summary><dl>${row.auditFields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl></details>` : ""}</details>`;
 }
 
 const CATALOGUE_PAGE_SIZE = 120;
@@ -224,11 +227,16 @@ export function page(data, url) {
   const visible = paginate ? sorted.slice((pageNum - 1) * CATALOGUE_PAGE_SIZE, pageNum * CATALOGUE_PAGE_SIZE) : sorted;
   const openCards = rows.length <= 25;
 
+  const ownerInternal = data?.ownerInternal === true && process.env?.CARAUTOPSY_OWNER_INTERNAL_PREVIEW === "1";
+  const pageScenarios = filterVisibleScenarios(data.tcoScenarios, null, ownerInternal);
+  const scenarioCountDisplay = Array.isArray(data.tcoScenarios) && data.tcoScenarios.length > 0
+    ? pageScenarios.length
+    : (data.counts?.tco_scenario_count ?? "UNKNOWN");
   let sections;
   if (sort !== "default") {
     // A global sort renders a flat list so the ordering is truly catalogue-wide
     // (null prices/power last) instead of being regrouped under make headings.
-    sections = visible.map(row => renderCatalogueCard(row, openCards)).join("");
+    sections = visible.map(row => renderCatalogueCard(row, openCards, ownerInternal)).join("");
   } else {
     const groupedByMake = new Map();
     for (const row of visible) {
@@ -241,7 +249,7 @@ export function page(data, url) {
     sections = [...groupedByMake].map(([brand, byModel]) => {
       const brandTotal = [...byModel.values()].reduce((acc, arr) => acc + arr.length, 0);
       const modelBlocks = [...byModel].map(([modName, items]) => {
-        const cards = items.map(row => renderCatalogueCard(row, openCards)).join("");
+        const cards = items.map(row => renderCatalogueCard(row, openCards, ownerInternal)).join("");
         return `<h3 class="model-head">${escape(modName)} <small class="muted">(${items.length})</small></h3>${cards}`;
       }).join("");
       return `<section><h2 class="make">${escape(brand)} <small class="muted">(${brandTotal})</small></h2>${modelBlocks}</section>`;
@@ -259,7 +267,7 @@ export function page(data, url) {
 
   const c = data.counts;
   const segCounts = c.segments ?? {};
-  const scopeNote = data.ownerInternal
+  const scopeNote = ownerInternal
     ? "Local owner-internal preview (includes LOCAL_ONLY receipts, CH/EU #314, DE #315/#316 staged SQLite lookup; do not publish externally)."
     : "Sanitized PUBLIC_ONLY export: S024 retracted issues, D-02 quarantined values, LOCAL_ONLY records, and non-allowlisted restricted national codes are excluded.";
 
@@ -268,7 +276,7 @@ export function page(data, url) {
     [`European Commercial (${segCounts["European commercial"] ?? "—"})`, buildUrl({ segment: "European commercial" }), segment === "European commercial"],
     [`Historical Research (${segCounts["Historical research"] ?? "—"})`, buildUrl({ segment: "Historical research" }), segment === "Historical research"],
     [`Non-European Research (${segCounts["Non-European research"] ?? "—"})`, buildUrl({ segment: "Non-European research" }), segment === "Non-European research"],
-    [`${c.tco_scenario_count ?? "UNKNOWN"} EV Op. + Tax Scenarios`, buildUrl({ tco: "scenario" }), tcoFilter === "scenario"],
+    [`${scenarioCountDisplay} EV Op. + Tax Scenarios`, buildUrl({ tco: "scenario" }), tcoFilter === "scenario"],
     [`TCO Ready (${c.tco_ready_count ?? 0})`, buildUrl({ tco: "ready", segment: "European commercial" }), tcoFilter === "ready"],
     ["Tesla", buildUrl({ make: "Tesla", segment: "European commercial" }), make === "Tesla"],
     ["BYD", buildUrl({ make: "BYD", segment: "European commercial" }), make === "BYD"],
@@ -283,7 +291,7 @@ export function page(data, url) {
   ].filter(([, value]) => value);
   const emptyState = `<div class="empty-state" role="status"><h2>No matching vehicles</h2><p>${activeFilters.length ? "No records match the active filters:" : "No records are available in this view."}</p>${activeFilters.length ? `<ul>${activeFilters.map(([name, value]) => `<li><strong>${escape(name)}:</strong> ${escape(value)}</li>`).join("")}</ul>` : ""}<a href="/" id="reset-filters" class="reset-filters">Reset all filters</a></div>`;
 
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — Consolidated vehicle database</title><style>${css}</style></head><body><header><span class="brand">CarAutopsy</span><span class="tagline">Evidence-Backed European Vehicle Inventory &amp; TCO Readiness</span></header><main><h1>Consolidated vehicle database</h1><p class="muted">Backed by consolidated inventory across MOTOR ATLAS, canonical catalogue, approximate candidates, ${c.nexus_eligible_issues} eligible NEXUS issues, and ${(c.sqlite_table_counts?.identifier_observations ?? 0).toLocaleString("en-US")} staged national/EU identifier observations.</p><p class="note">Missing fields are never invented or coerced to zero. European commercial stock is separated from Historical and Non-European research records. ${scopeNote}</p><nav class="pills no-print" aria-label="Quick filters">${quickPills}</nav><form class="filters no-print" action="/" method="get" aria-label="Inventory filters"><label>Search / Code<input name="q" value="${escape(q)}" placeholder="Tesla, XPeng, AXK103, 1CO101, TSN:ABK…"></label><label>Segment<select name="segment"><option value="">All segments</option>${segments.map(x => option(x, segment)).join("")}</select></label><label>Manufacturer<select name="make"><option value="">All manufacturers</option>${makes.map(x => option(x, make)).join("")}</select></label><label>Powertrain<select name="powertrain"><option value="">All powertrains</option>${powertrains.map(x => option(x, powertrain)).join("")}</select></label><label>TCO Readiness<select name="tco"><option value="">All readiness</option>${option("scenario", tcoFilter, `${c.tco_scenario_count ?? "UNKNOWN"} EV Operating & Tax Scenarios`)}${option("ready", tcoFilter, "TCO Ready (AT / DE)")}${option("near-ready", tcoFilter, `Near TCO-Ready (${c.tco_near_ready_count ?? 0})`)}${option("missing", tcoFilter, "EU Missing Statutory Fields")}${option("research", tcoFilter, "Research Only (not TCO-ready)")}</select></label><label>Record type<select name="category"><option value="">All record types</option>${categories.map(x => option(x, category)).join("")}</select></label><label>Sort<select name="sort">${option("default", sort, "Default (make & model)")}${option("price_asc", sort, "Price (low to high)")}${option("power_desc", sort, "Power (high to low)")}${option("completeness_desc", sort, "Field coverage (high to low)")}</select></label><button type="submit">Apply</button></form><p class="muted">${c.distinct_manufacturers} manufacturers · ${c.unique_configurations} configurations (avg field coverage ${c.average_completeness_score}%) · ${c.configs_with_price} with price · ${c.configs_with_power} with power · ${c.configs_with_battery} with battery · ${c.tco_ready_count ?? 0} statutory TCO-ready (${c.tco_near_ready_count ?? 0} near-ready) · FIRST100 families: ${c.first100_families_with_configs ?? "UNKNOWN"} of ${c.first100_families_total ?? "UNKNOWN"} populated, ${c.family_gaps ?? "UNKNOWN"} unpopulated gaps</p>${renderTcoScenariosPanel(data.tcoScenarios, tcoFilter === "scenario")}${renderComparatorSection(data.tcoScenarios)}<p class="result">${rows.length} matching records${showing}${resetLink}</p><section id="catalogue" role="region" aria-label="Vehicle catalogue">${sections || emptyState}</section>${pagination}</main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — Consolidated vehicle database</title><style>${css}</style></head><body><header><span class="brand">CarAutopsy</span><span class="tagline">Evidence-Backed European Vehicle Inventory &amp; TCO Readiness</span></header><main><h1>Consolidated vehicle database</h1><p class="muted">Backed by consolidated inventory across MOTOR ATLAS, canonical catalogue, approximate candidates, ${c.nexus_eligible_issues} eligible NEXUS issues, and ${(c.sqlite_table_counts?.identifier_observations ?? 0).toLocaleString("en-US")} staged national/EU identifier observations.</p><p class="note">Missing fields are never invented or coerced to zero. European commercial stock is separated from Historical and Non-European research records. ${scopeNote}</p><nav class="pills no-print" aria-label="Quick filters">${quickPills}</nav><form class="filters no-print" action="/" method="get" aria-label="Inventory filters"><label>Search / Code<input name="q" value="${escape(q)}" placeholder="Tesla, XPeng, AXK103, 1CO101, TSN:ABK…"></label><label>Segment<select name="segment"><option value="">All segments</option>${segments.map(x => option(x, segment)).join("")}</select></label><label>Manufacturer<select name="make"><option value="">All manufacturers</option>${makes.map(x => option(x, make)).join("")}</select></label><label>Powertrain<select name="powertrain"><option value="">All powertrains</option>${powertrains.map(x => option(x, powertrain)).join("")}</select></label><label>TCO Readiness<select name="tco"><option value="">All readiness</option>${option("scenario", tcoFilter, `${scenarioCountDisplay} EV Operating & Tax Scenarios`)}${option("ready", tcoFilter, "TCO Ready (AT / DE)")}${option("near-ready", tcoFilter, `Near TCO-Ready (${c.tco_near_ready_count ?? 0})`)}${option("missing", tcoFilter, "EU Missing Statutory Fields")}${option("research", tcoFilter, "Research Only (not TCO-ready)")}</select></label><label>Record type<select name="category"><option value="">All record types</option>${categories.map(x => option(x, category)).join("")}</select></label><label>Sort<select name="sort">${option("default", sort, "Default (make & model)")}${option("price_asc", sort, "Price (low to high)")}${option("power_desc", sort, "Power (high to low)")}${option("completeness_desc", sort, "Field coverage (high to low)")}</select></label><button type="submit">Apply</button></form><p class="muted">${c.distinct_manufacturers} manufacturers · ${c.unique_configurations} configurations (avg field coverage ${c.average_completeness_score}%) · ${c.configs_with_price} with price · ${c.configs_with_power} with power · ${c.configs_with_battery} with battery · ${c.tco_ready_count ?? 0} statutory TCO-ready (${c.tco_near_ready_count ?? 0} near-ready) · FIRST100 families: ${c.first100_families_with_configs ?? "UNKNOWN"} of ${c.first100_families_total ?? "UNKNOWN"} populated, ${c.family_gaps ?? "UNKNOWN"} unpopulated gaps</p>${renderTcoScenariosPanel(pageScenarios, tcoFilter === "scenario", "", ownerInternal)}${renderComparatorSection(pageScenarios, ownerInternal)}<p class="result">${rows.length} matching records${showing}${resetLink}</p><section id="catalogue" role="region" aria-label="Vehicle catalogue">${sections || emptyState}</section>${pagination}</main></body></html>`;
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;

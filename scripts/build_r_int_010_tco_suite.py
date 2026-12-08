@@ -171,13 +171,19 @@ def scenario_label(cfg: dict[str, Any], market: str) -> str:
     return f"{cfg['make']} {cfg['model']} {cfg['variant']} ({market})"
 
 
-def candidate_pairs(matrix: dict[str, Any]) -> list[tuple[dict[str, Any], str]]:
+def candidate_pairs(
+    matrix: dict[str, Any],
+    by_id: dict[str, dict[str, Any]] | None = None,
+    *,
+    public_only: bool = False,
+) -> list[tuple[dict[str, Any], str]]:
     """Every (matrix entry, market) pair that is genuinely TCO-ready.
 
     Strictly derived from the readiness matrix: only entries whose segment is
     ``European commercial``, whose tier is one of ``READY_TIERS``, whose
     powertrain is BEV and whose per-market ready flag is set produce a
-    candidate pair.
+    candidate pair. When ``public_only`` is true, only configurations whose
+    evidence visibility is explicitly ``PUBLIC_ONLY`` are eligible.
     """
     pairs: list[tuple[dict[str, Any], str]] = []
     for entry in matrix.get("entries") or []:
@@ -185,6 +191,10 @@ def candidate_pairs(matrix: dict[str, Any]) -> list[tuple[dict[str, Any], str]]:
             continue
         if entry.get("tier") not in READY_TIERS or entry.get("powertrain") != "BEV":
             continue
+        if public_only:
+            cfg = (by_id or {}).get(entry["config_id"])
+            if not cfg or scenario_visibility(cfg) != "PUBLIC_ONLY":
+                continue
         if entry.get("at_ready"):
             pairs.append((entry, "AT"))
         if entry.get("de_ready"):
@@ -204,7 +214,12 @@ def _candidate_sort_key(pair: tuple[dict[str, Any], str]) -> tuple:
     )
 
 
-def select_scenarios(matrix: dict[str, Any]) -> list[tuple[dict[str, Any], str]]:
+def select_scenarios(
+    matrix: dict[str, Any],
+    by_id: dict[str, dict[str, Any]] | None = None,
+    *,
+    public_only: bool = False,
+) -> list[tuple[dict[str, Any], str]]:
     """Select up to ``MAX_SCENARIOS`` distinct (config_id, market) ready pairs.
 
     AT pairs come first (AT is the primary statutory market), then DE pairs;
@@ -213,7 +228,10 @@ def select_scenarios(matrix: dict[str, Any]) -> list[tuple[dict[str, Any], str]]
     covers as many distinct families as possible; a second pass fills any
     remaining slots with the highest-priority still-unused pairs.
     """
-    candidates = sorted(candidate_pairs(matrix), key=_candidate_sort_key)
+    candidates = sorted(
+        candidate_pairs(matrix, by_id=by_id, public_only=public_only),
+        key=_candidate_sort_key,
+    )
     selected: list[tuple[dict[str, Any], str]] = []
     used_pairs: set[tuple[str, str]] = set()
     used_families: set[tuple[str, str]] = set()
@@ -239,10 +257,11 @@ def select_scenarios(matrix: dict[str, Any]) -> list[tuple[dict[str, Any], str]]
 def build_scenarios(matrix: dict[str, Any], inv: dict[str, Any]) -> dict[str, Any]:
     """Compute every selected scenario live via ``tco_engine.calculate_tco``."""
     by_id = {c["config_id"]: c for c in inv.get("configurations") or []}
+    is_public = inv.get("nexus_scope") == "PUBLIC_ONLY"
     packs = {c: tco_engine.load_country_config(ROOT, c) for c in ("AT", "DE")}
     scenarios: list[dict[str, Any]] = []
 
-    for entry, market in select_scenarios(matrix):
+    for entry, market in select_scenarios(matrix, by_id=by_id, public_only=is_public):
         cfg = by_id[entry["config_id"]]
         sp = cfg.get("specs") or {}
         offer = pick_eu_offer(cfg, market)
@@ -301,6 +320,8 @@ def build_scenarios(matrix: dict[str, Any], inv: dict[str, Any]) -> dict[str, An
     pairs = [(s["config_id"], s["market"]) for s in scenarios]
     if len(pairs) != len(set(pairs)):
         raise RuntimeError("Duplicate (config_id, market) scenario pair in expanded suite")
+    if is_public and any(s.get("visibility") != "PUBLIC_ONLY" for s in scenarios):
+        raise RuntimeError("Non-PUBLIC_ONLY scenario selected during PUBLIC_ONLY build")
     if not 18 <= len(scenarios) <= MAX_SCENARIOS:
         raise RuntimeError(f"Expected 18-{MAX_SCENARIOS} expanded scenarios, found {len(scenarios)}")
     families = sorted({f"{s['make']} {s['model']}" for s in scenarios})

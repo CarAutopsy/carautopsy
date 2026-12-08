@@ -173,6 +173,18 @@ class RInt017IntakeTests(unittest.TestCase):
         self.assertEqual(self.conn.execute("PRAGMA integrity_check").fetchall(), [("ok",)])
         self.assertEqual(self.conn.execute("PRAGMA foreign_key_check").fetchall(), [])
 
+    def test_field_level_delta_reconciles_all_23_observations(self) -> None:
+        delta_path = ROOT / "data/inventory/rosetta_r_int_017_field_delta.json"
+        self.assertTrue(delta_path.exists(), "rosetta_r_int_017_field_delta.json must exist")
+        delta = json.loads(delta_path.read_text(encoding="utf-8"))
+        self.assertEqual(delta.get("counts"), {"de_gvw": 6, "de_uvp": 15, "at_uvp": 2, "total_reconciled_observations": 23})
+        required = {"config_id", "market", "model_year", "field", "value", "unit", "price_basis", "source_url", "document_edition", "source_locator", "evidence_status"}
+        for group in ("de_gvw_observations", "de_uvp_observations", "at_uvp_observations"):
+            for item in delta[group]:
+                self.assertEqual(set(item.keys()), required)
+                self.assertEqual(item["evidence_status"], "PROMOTED_PUBLIC_ONLY")
+                self.assertTrue(str(item["source_url"]).startswith("https://"))
+
 
 if __name__ == "__main__":
     unittest.main()

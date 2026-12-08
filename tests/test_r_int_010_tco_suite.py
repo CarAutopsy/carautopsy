@@ -37,10 +37,14 @@ class RosettaRInt010TcoSuiteTests(unittest.TestCase):
         pairs = [(s["config_id"], s["market"]) for s in scenarios]
         self.assertEqual(len(pairs), len(set(pairs)))
 
+        is_public = self.inv.get("nexus_scope") == "PUBLIC_ONLY"
         visibility = [s["visibility"] for s in scenarios]
         self.assertTrue(set(visibility) <= set(builder.VISIBILITY_DEFINITION))
-        self.assertIn("INTERNAL", visibility)
         self.assertIn("PUBLIC_ONLY", visibility)
+        if is_public:
+            self.assertEqual(set(visibility), {"PUBLIC_ONLY"})
+        else:
+            self.assertIn("INTERNAL", visibility)
         self.assertEqual(self.scen["visibility_counts"], dict(sorted(Counter(visibility).items())))
         self.assertEqual(self.scen["markets"], dict(sorted(Counter(s["market"] for s in scenarios).items())))
 
@@ -70,15 +74,16 @@ class RosettaRInt010TcoSuiteTests(unittest.TestCase):
             self.assertEqual(s["model"], cfg["model"])
             self.assertEqual(s["variant"], cfg["variant"])
 
-        # Maximum BEV family coverage: every distinct BEV make+model family among the
+        # Maximum BEV family coverage: every eligible BEV make+model family among the
         # TCO-ready matrix entries is represented in the expanded EV suite.
         ready_families = {
             (e["make"], e["model"])
             for e in self.mat["entries"]
-            if e["tier"] in builder.READY_TIERS and str(e.get("powertrain") or "").upper() == "BEV"
+            if e["tier"] in builder.READY_TIERS
+            and str(e.get("powertrain") or "").upper() == "BEV"
+            and (not is_public or builder.scenario_visibility(self.cfg_by_id[e["config_id"]]) == "PUBLIC_ONLY")
         }
         self.assertEqual(self.scen["distinct_make_model_families"], min(builder.MAX_SCENARIOS, len(ready_families)))
-        is_public = self.inv.get("nexus_scope") == "PUBLIC_ONLY"
         self.assertGreaterEqual(self.scen["distinct_make_model_families"], 13 if is_public else 15)
 
     def test_expanded_scenarios_recompute_live_match_engine(self) -> None:

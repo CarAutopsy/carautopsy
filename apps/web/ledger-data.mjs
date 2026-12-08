@@ -41,6 +41,37 @@ const field = (label, value, unit = "") => {
   return v === null ? null : [label, unit ? `${v} ${unit}` : String(v)];
 };
 const details = (...rows) => rows.filter(Boolean);
+export const PUBLIC_EXPORT_RIGHTS_ALLOWLIST = new Set([
+  "CC BY 4.0",
+  "CC BY 4.0 (EEA type-approval microdata)",
+  "CC0 1.0",
+  "DL_DE_BY_2_0",
+]);
+
+export function isPublicScenario(scenario) {
+  return Boolean(
+    scenario
+    && typeof scenario === "object"
+    && !Array.isArray(scenario)
+    && scenario.visibility === "PUBLIC_ONLY"
+  );
+}
+
+export function filterVisibleScenarios(scenarios, configIdSet = null, ownerInternal = false) {
+  if (!Array.isArray(scenarios)) return [];
+  const allowInternal = ownerInternal === true;
+  return scenarios.filter(s => {
+    if (!s || typeof s !== "object" || Array.isArray(s)) return false;
+    if (typeof s.config_id !== "string" || !s.config_id) return false;
+    if (configIdSet instanceof Set && !configIdSet.has(s.config_id)) return false;
+    return allowInternal || isPublicScenario(s);
+  });
+}
+
+export function exportPublicScenarios(scenarios, configIdSet = null) {
+  return filterVisibleScenarios(scenarios, configIdSet, false);
+}
+
 const restricted = record => Boolean(record?.extensions?.quarantine) || record?.restricted === true || /retract|quarantin|held/i.test(String(record?.status ?? ""));
 const privateRecord = record => /LOCAL_ONLY/i.test(String(record?.privacy_scope ?? record?.scope ?? ""));
 const knownRetracted = identity => /^(skoda|škoda)$/i.test(String(identity?.make)) && /enyaq|elroq/i.test(String(identity?.model)) && /85\s*x|\bRS\b/i.test(combine(identity?.variant_name, identity?.variant, identity?.trim, identity?.powertrain_name));
@@ -182,12 +213,6 @@ export function consolidatedRow(cfg) {
     CH_TG: "CH Typengenehmigung",
     EU_TYPE_APPROVAL_TVV: "EU Type Approval",
   };
-  const PUBLIC_EXPORT_RIGHTS_ALLOWLIST = new Set([
-    "CC BY 4.0",
-    "CC BY 4.0 (EEA type-approval microdata)",
-    "CC0 1.0",
-    "DL_DE_BY_2_0",
-  ]);
   const ownerInternal = Boolean(cfg._ownerInternal);
   const visibleIdentifiers = (cfg.identifiers ?? []).filter(ident => {
     if (ownerInternal) return true;
@@ -218,7 +243,8 @@ export function consolidatedRow(cfg) {
   );
 
   const tcoEntry = cfg._tcoEntry ?? null;
-  const tcoScenarios = Array.isArray(cfg._tcoScenarios) ? cfg._tcoScenarios : (cfg._tcoScenario ? [cfg._tcoScenario] : []);
+  const rawRowScenarios = Array.isArray(cfg._tcoScenarios) ? cfg._tcoScenarios : (cfg._tcoScenario ? [cfg._tcoScenario] : []);
+  const tcoScenarios = ownerInternal ? rawRowScenarios : rawRowScenarios.filter(isPublicScenario);
   const tcoScenario = tcoScenarios[0] ?? null;
   const tcoNearReady = cfg._tcoNearReady ?? null;
   const segment = tcoEntry?.segment ?? classifySegmentFallback(cfg);
@@ -319,7 +345,7 @@ function gapRow(gap) {
   };
 }
 
-export async function loadInventory(root = ROOT) {
+export async function loadInventory(root = ROOT, options = {}) {
   const inv = await read("data/inventory/consolidated_vehicle_inventory.json", root);
   if (!Array.isArray(inv.configurations) || !Array.isArray(inv.family_gaps)) {
     throw Error("Invalid consolidated vehicle inventory");
@@ -331,9 +357,12 @@ export async function loadInventory(root = ROOT) {
   const tcoScenarioSource = expandedScenariosDoc ? "expanded" : (fallbackScenariosDoc ? "fallback_10" : "none");
   const nearReadyDoc = await readOptional("data/inventory/tco_near_ready_queue.json", root);
 
-  const ownerInternal = inv.scope === "RESEARCH_CONSOLIDATED_OWNER_INTERNAL";
+  // Fail-closed: changing artifact metadata alone (inv.scope) never activates owner-internal mode;
+  // an explicit trusted process opt-in or programmatic option is also required.
+  const ownerInternalOptIn = options?.allowOwnerInternal === true || process.env?.CARAUTOPSY_OWNER_INTERNAL_PREVIEW === "1";
+  const ownerInternal = inv.scope === "RESEARCH_CONSOLIDATED_OWNER_INTERNAL" && ownerInternalOptIn;
   const configIdSet = new Set(inv.configurations.map(cfg => cfg.config_id));
-  const rawScenarios = (tcoScenariosDoc?.scenarios ?? []).filter(s => configIdSet.has(s.config_id));
+  const rawScenarios = filterVisibleScenarios(tcoScenariosDoc?.scenarios ?? [], configIdSet, ownerInternal);
   const tcoEntryById = new Map((tcoMatrix?.entries ?? []).map(e => [e.config_id, e]));
   const tcoScenariosById = new Map();
   for (const s of rawScenarios) {
@@ -479,7 +508,8 @@ export function lookupExactNationalCode(query, root = ROOT, ownerInternal = fals
     const matchedConfigIds = new Set();
     const unmatchedByObs = new Map();
     for (const r of rows) {
-      if (!ownerInternal && r.public_export_allowed !== 1) continue;
+      const rights = clean(r.rights_status);
+      if (!ownerInternal && (r.public_export_allowed !== 1 || rights === null || !PUBLIC_EXPORT_RIGHTS_ALLOWLIST.has(rights))) continue;
       if (r.config_id) {
         matchedConfigIds.add(r.config_id);
       } else if (!unmatchedByObs.has(r.observation_id)) {
