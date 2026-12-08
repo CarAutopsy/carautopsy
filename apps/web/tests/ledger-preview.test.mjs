@@ -209,3 +209,4 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   assert.ok(filterRows(data.rows, "", "XPeng", "", "European commercial").length >= 18);
   assert.equal(filterRows(data.rows, "", "XPeng", "", "Historical research").length, 6);
 });
+

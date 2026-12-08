@@ -275,7 +275,7 @@ test("preview page wires comparator, checkboxes, hash script without starting a 
 
   const data = await loadInventory();
   assert.equal(data.tcoScenarioSource, "expanded");
-  const html = page(data, new URL("http://127.0.0.1/?tco=scenario"));
+  const html = page(data, new URL("http://127.0.0.1/database?tco=scenario"));
   assert.ok(html.includes('id="tco-comparator"'));
   assert.ok(html.includes("Side-by-Side EV Operating &amp; Tax Cost Comparator"));
   assert.ok(html.includes("Purchase price, depreciation, and financing are excluded"));
@@ -314,7 +314,7 @@ test("expanded 20-scenario multi-market comparison, market filter & near-ready f
   const nearReadyRows = filterRows(data.rows, "", "", "", "", "near-ready");
   assert.equal(nearReadyRows.length, data.counts.tco_near_ready_count);
   assert.ok(nearReadyRows.every(r => r.tcoNearReady && r.tcoNearReady.missing_count >= 1));
-  const nrPage = page(data, new URL("http://127.0.0.1/?tco=near-ready"));
+  const nrPage = page(data, new URL("http://127.0.0.1/database?tco=near-ready"));
   assert.ok(nrPage.includes("Near TCO-ready blocker"));
 });
 
@@ -331,7 +331,7 @@ test("10-scenario fallback loads cleanly when expanded scenarios file is absent"
     assert.equal(fallbackData.tcoScenarios.length, 5);
     assert.equal(fallbackData.counts.tco_scenario_count, 5);
     assert.ok(fallbackData.tcoScenarios.every(s => s.visibility === "PUBLIC_ONLY"));
-    const html = page(fallbackData, new URL("http://127.0.0.1/?tco=scenario"));
+    const html = page(fallbackData, new URL("http://127.0.0.1/database?tco=scenario"));
     assert.ok(html.includes("First 5 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
   } finally {
     await rm(tmpDir, { recursive: true, force: true });
@@ -396,7 +396,7 @@ test("UTF-8 integrity check: zero mojibake across web sources and rendered HTML"
     }
   }
   const data = await loadInventory();
-  const fullHtml = page(data, new URL("http://127.0.0.1/?tco=scenario"));
+  const fullHtml = page(data, new URL("http://127.0.0.1/database?tco=scenario"));
   assert.ok(fullHtml.includes("€"));
   assert.ok(fullHtml.includes("·"));
   assert.ok(fullHtml.includes("—"));
@@ -549,7 +549,7 @@ test("parseTcoTariffHash and renderTariffControls expose an accessible tariff UI
 
 test("clear-selection button and tariff controls are wired in the page and client script", async () => {
   const data = await loadInventory();
-  const html = page(data, new URL("http://127.0.0.1/?tco=scenario"));
+  const html = page(data, new URL("http://127.0.0.1/database?tco=scenario"));
   assert.ok(html.includes('<button type="button" id="tco-clear-selection" class="clear-selection" disabled>Clear selection</button>'));
   assert.ok(html.includes('id="tco-tariff" role="group" aria-label="Electricity tariff adjustment"'));
   assert.ok(html.includes('id="tco-tariff-input"'));
@@ -564,3 +564,4 @@ test("clear-selection button and tariff controls are wired in the page and clien
   assert.ok(clearBlock.includes("box.checked = false"));
   assert.ok(clearBlock.includes("render(); writeHash()"));
 });
+

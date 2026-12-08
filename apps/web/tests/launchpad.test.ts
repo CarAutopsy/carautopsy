@@ -399,13 +399,13 @@ const previewCounts = {
 const previewData = { rows: [], ownerInternal: false, tcoScenarios: [], counts: previewCounts };
 
 test("preview summary reads FIRST100 coverage and TCO counts from the payload, not a baseline", () => {
-  const html = page(previewData, new URL("http://127.0.0.1/"));
+  const html = page(previewData, new URL("http://127.0.0.1/database"));
   assert.ok(html.includes("20 EV Op. + Tax Scenarios"));
   assert.ok(html.includes("1 statutory TCO-ready (5 near-ready)"));
   assert.ok(html.includes("FIRST100 families: 93 of 100 populated, 7 unpopulated gaps"));
   const sparse = page(
     { ...previewData, counts: { ...previewCounts, tco_scenario_count: undefined, first100_families_total: undefined, first100_families_with_configs: undefined, family_gaps: undefined } },
-    new URL("http://127.0.0.1/"),
+    new URL("http://127.0.0.1/database"),
   );
   assert.ok(sparse.includes("UNKNOWN EV Op. + Tax Scenarios"));
   assert.ok(!sparse.includes("10 EV Op. + Tax Scenarios"));
@@ -413,13 +413,14 @@ test("preview summary reads FIRST100 coverage and TCO counts from the payload, n
 });
 
 test("preview offers a Research Only readiness option with a clean deep link and empty state", () => {
-  const html = page(previewData, new URL("http://127.0.0.1/?tco=research"));
+  const html = page(previewData, new URL("http://127.0.0.1/database?tco=research"));
   assert.ok(html.includes('<option value="research" selected>Research Only (not TCO-ready)</option>'));
   assert.ok(html.includes('class="empty-state" role="status"'));
   assert.ok(html.includes("<strong>TCO readiness:</strong> Research Only (not TCO-ready)"));
   assert.ok(html.includes('<a href="/" id="reset-filters" class="reset-filters">Reset all filters</a>'));
-  const combined = page(previewData, new URL("http://127.0.0.1/?tco=research&make=Tesla&segment=European+commercial"));
+  const combined = page(previewData, new URL("http://127.0.0.1/database?tco=research&make=Tesla&segment=European+commercial"));
   assert.ok(combined.includes("<strong>Make:</strong> Tesla"));
   assert.ok(combined.includes("<strong>Segment:</strong> European commercial"));
   assert.ok(combined.includes("<strong>TCO readiness:</strong> Research Only (not TCO-ready)"));
 });
+

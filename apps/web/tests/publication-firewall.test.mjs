@@ -93,7 +93,7 @@ for (const mode of ["expanded", "fallback"]) {
       assert.equal(data.counts.tco_scenario_count, publicSample.length);
       assert.ok(data.tcoScenarios.every(s => s.visibility === "PUBLIC_ONLY"));
 
-      const html = page(data, new URL("http://127.0.0.1/?tco=scenario"));
+      const html = page(data, new URL("http://127.0.0.1/database?tco=scenario"));
       const jsonBlock = html.split('id="tco-scenario-data">')[1].split("</script>")[0];
       const embedded = JSON.parse(jsonBlock);
       assert.equal(embedded.length, publicSample.length);
@@ -132,7 +132,7 @@ test("changing artifact scope metadata OR env flag alone cannot activate ownerIn
     const unauthData = await loadInventory(tmpDir);
     assert.equal(unauthData.ownerInternal, false);
     assert.equal(unauthData.tcoScenarios.length, publicSample.length);
-    const html = page(unauthData, new URL("http://127.0.0.1/?owner=1&tco=scenario"));
+    const html = page(unauthData, new URL("http://127.0.0.1/database?owner=1&tco=scenario"));
     for (const bad of injected) {
       assert.ok(!html.includes(bad.label));
     }
@@ -155,7 +155,7 @@ test("changing artifact scope metadata OR env flag alone cannot activate ownerIn
     };
     const spoofHtml = page(
       { ...unauthData, ownerInternal: true, rows: [leakedRow], tcoScenarios: [...publicSample, ...injected] },
-      new URL("http://127.0.0.1/"),
+      new URL("http://127.0.0.1/database"),
     );
     for (const bad of injected) {
       assert.ok(!spoofHtml.includes(bad.label));
@@ -221,3 +221,4 @@ test("SQLite lookupExactNationalCode enforces PUBLIC_EXPORT_RIGHTS_ALLOWLIST eve
     await rm(tmpDir, { recursive: true, force: true });
   }
 });
+

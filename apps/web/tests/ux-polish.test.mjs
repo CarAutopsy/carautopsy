@@ -8,7 +8,7 @@ import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 const data = await loadInventory();
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
 const sampleAt = scenarios.find(s => s.config_id === "skoda.elroq.85.bev");
-const scenarioPage = page(data, new URL("http://127.0.0.1/?tco=scenario"));
+const scenarioPage = page(data, new URL("http://127.0.0.1/database?tco=scenario"));
 
 test("responsive and print media rules are present in rendered page CSS", () => {
   assert.ok(scenarioPage.includes("@media(max-width:768px)"));
@@ -49,7 +49,7 @@ test("filter pills expose toggle semantics with aria-pressed", () => {
   assert.equal(pills.filter(p => p.includes('aria-pressed="true"')).length, 1);
   const active = pills.find(p => p.includes('aria-pressed="true"'));
   assert.ok(active.includes("pill active"));
-  const allPage = page(data, new URL("http://127.0.0.1/"));
+  const allPage = page(data, new URL("http://127.0.0.1/database"));
   assert.ok(allPage.includes('aria-pressed="true"'));
 });
 
@@ -85,7 +85,7 @@ test("compare checkboxes name the vehicle and market; panels are labelled region
 });
 
 test("zero-match filtering renders an empty state naming active filters with a reset control", () => {
-  const url = new URL("http://127.0.0.1/?q=zzz-no-such-vehicle&make=Tesla&segment=European+commercial&powertrain=BEV");
+  const url = new URL("http://127.0.0.1/database?q=zzz-no-such-vehicle&make=Tesla&segment=European+commercial&powertrain=BEV");
   const html = page(data, url);
   assert.ok(html.includes("0 matching records"));
   assert.ok(html.includes('class="empty-state" role="status"'));
@@ -103,7 +103,7 @@ test("zero-match filtering renders an empty state naming active filters with a r
 });
 
 test("empty state escapes hostile filter values and print keeps USER_ASSUMPTION disclosure", () => {
-  const hostile = page(data, new URL("http://127.0.0.1/?q=%3Cscript%3Ealert(1)%3C/script%3E"));
+  const hostile = page(data, new URL("http://127.0.0.1/database?q=%3Cscript%3Ealert(1)%3C/script%3E"));
   assert.ok(hostile.includes('class="empty-state"'));
   assert.ok(!hostile.includes("<script>alert(1)</script>"));
   assert.ok(hostile.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
@@ -147,7 +147,7 @@ test("filter bar exposes a sort select and the page renders a globally sorted fl
   for (const key of CATALOGUE_SORT_KEYS) {
     assert.ok(scenarioPage.includes(`<option value="${key}"`));
   }
-  const sortedPage = page(data, new URL("http://127.0.0.1/?sort=price_asc"));
+  const sortedPage = page(data, new URL("http://127.0.0.1/database?sort=price_asc"));
   assert.ok(sortedPage.includes('<option value="price_asc" selected>'));
   const renderedIds = [...sortedPage.matchAll(/data-entry-id="([^"]+)"/g)].map(m => m[1]);
   const expected = sortRows(data.rows, "price_asc").slice(0, 120).map(r => r.id);
@@ -158,25 +158,25 @@ test("filter bar exposes a sort select and the page renders a globally sorted fl
   assert.ok(firstNull > 0);
   assert.ok(sortedAll.slice(0, firstNull).every(r => typeof r.price === "number" && r.price > 0));
   assert.ok(sortedAll.slice(firstNull).every(r => r.price == null));
-  const powerPage = page(data, new URL("http://127.0.0.1/?sort=power_desc"));
+  const powerPage = page(data, new URL("http://127.0.0.1/database?sort=power_desc"));
   const powerIds = [...powerPage.matchAll(/data-entry-id="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(powerIds, sortRows(data.rows, "power_desc").slice(0, 120).map(r => r.id));
   // Unknown sort keys fall back to the default grouped view
-  const bogus = page(data, new URL("http://127.0.0.1/?sort=bogus"));
+  const bogus = page(data, new URL("http://127.0.0.1/database?sort=bogus"));
   assert.ok(bogus.includes('<option value="default" selected>'));
 });
 
 test("reset filters link appears whenever any filter or sort is active", () => {
-  const tesla = page(data, new URL("http://127.0.0.1/?make=Tesla"));
+  const tesla = page(data, new URL("http://127.0.0.1/database?make=Tesla"));
   assert.ok(tesla.includes('id="reset-filters"'));
   assert.ok(tesla.includes("Reset filters"));
   assert.ok(tesla.includes('href="/" id="reset-filters"'));
-  const sorted = page(data, new URL("http://127.0.0.1/?sort=power_desc"));
+  const sorted = page(data, new URL("http://127.0.0.1/database?sort=power_desc"));
   assert.ok(sorted.includes('id="reset-filters"'));
-  const unfiltered = page(data, new URL("http://127.0.0.1/"));
+  const unfiltered = page(data, new URL("http://127.0.0.1/database"));
   assert.ok(!unfiltered.includes('id="reset-filters"'));
   // Exactly one reset control per page (empty state owns it when nothing matches)
-  const zero = page(data, new URL("http://127.0.0.1/?q=zzz-no-such-vehicle"));
+  const zero = page(data, new URL("http://127.0.0.1/database?q=zzz-no-such-vehicle"));
   assert.equal((zero.match(/id="reset-filters"/g) ?? []).length, 1);
   assert.equal((tesla.match(/id="reset-filters"/g) ?? []).length, 1);
 });
@@ -187,7 +187,7 @@ test("pagination renders only for the unfiltered catalogue, deterministically", 
   const totalPages = Math.ceil(total / 120);
   const cards = html => (html.match(/data-entry-id="/g) ?? []).length;
 
-  const home = page(data, new URL("http://127.0.0.1/"));
+  const home = page(data, new URL("http://127.0.0.1/database"));
   assert.ok(home.includes(`Showing 1–120 of ${total}`));
   assert.ok(home.includes(`${total} matching records`));
   assert.ok(home.includes('class="pagination no-print" aria-label="Catalogue pagination"'));
@@ -196,37 +196,37 @@ test("pagination renders only for the unfiltered catalogue, deterministically", 
   assert.ok(home.includes('<span class="disabled" aria-disabled="true">← Prev</span>'));
   assert.equal(cards(home), 120);
 
-  const p2 = page(data, new URL("http://127.0.0.1/?page=2"));
+  const p2 = page(data, new URL("http://127.0.0.1/database?page=2"));
   assert.ok(p2.includes(`Showing 121–240 of ${total}`));
   assert.ok(p2.includes('href="/" rel="prev"'));
   assert.ok(p2.includes('href="/?page=3" rel="next"'));
   assert.equal(cards(p2), 120);
 
   // Out-of-range and invalid page params clamp deterministically
-  const clamp = page(data, new URL("http://127.0.0.1/?page=99999"));
+  const clamp = page(data, new URL("http://127.0.0.1/database?page=99999"));
   assert.ok(clamp.includes(`Page ${totalPages} of ${totalPages}`));
   assert.ok(clamp.includes(`Showing ${(totalPages - 1) * 120 + 1}–${total} of ${total}`));
   for (const bad of ["0", "-3", "abc", ""]) {
-    const html = page(data, new URL(`http://127.0.0.1/?page=${bad}`));
+    const html = page(data, new URL(`http://127.0.0.1/database?page=${bad}`));
     assert.ok(html.includes("Showing 1–120 of "), `page=${bad} must fall back to page 1`);
   }
 
   // Narrowing filters keep the full result set: no pagination, no sliced cards
   const teslaRows = filterRows(data.rows, "", "Tesla");
-  const tesla = page(data, new URL("http://127.0.0.1/?make=Tesla"));
+  const tesla = page(data, new URL("http://127.0.0.1/database?make=Tesla"));
   assert.ok(!tesla.includes('class="pagination'));
   assert.equal(cards(tesla), teslaRows.length);
-  const nearReady = page(data, new URL("http://127.0.0.1/?tco=near-ready"));
+  const nearReady = page(data, new URL("http://127.0.0.1/database?tco=near-ready"));
   assert.ok(!nearReady.includes('class="pagination'));
   assert.equal(cards(nearReady), data.counts.tco_near_ready_count);
   assert.ok(data.counts.tco_near_ready_count > 120); // proves filtered views bypass the 120 cap
   // page param is ignored when a narrowing filter is active
-  const teslaP2 = page(data, new URL("http://127.0.0.1/?make=Tesla&page=2"));
+  const teslaP2 = page(data, new URL("http://127.0.0.1/database?make=Tesla&page=2"));
   assert.equal(cards(teslaP2), teslaRows.length);
   assert.ok(!teslaP2.includes('class="pagination'));
 
   // Sort + pagination compose: page 2 of the sorted list, links preserve sort
-  const sortedP2 = page(data, new URL("http://127.0.0.1/?sort=price_asc&page=2"));
+  const sortedP2 = page(data, new URL("http://127.0.0.1/database?sort=price_asc&page=2"));
   const sortedIds = [...sortedP2.matchAll(/data-entry-id="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(sortedIds, sortRows(data.rows, "price_asc").slice(120, 240).map(r => r.id));
   assert.ok(sortedP2.includes('href="/?sort=price_asc" rel="prev"'));
@@ -247,3 +247,4 @@ test("tariff controls, clear button and cost bar stay accessible and print-safe"
   assert.ok(scenarioPage.includes("button:focus-visible"));
   assert.ok(scenarioPage.includes("input:focus-visible"));
 });
+
