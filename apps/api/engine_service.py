@@ -605,7 +605,10 @@ def _estimate_bev(payload: dict[str, Any]) -> dict[str, Any]:
     defaults["annual_km_default"] = km
     defaults["horizon_years_default"] = years
     if payload.get("electricity_tariff") is not None:
-        defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
+        tariff = payload["electricity_tariff"]
+        if isinstance(tariff, bool) or not isinstance(tariff, (float, int)) or not math.isfinite(tariff) or not 0 <= tariff <= 10:
+            raise ValueError("Electricity tariff must be between 0 and 10 EUR/kWh")
+        defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(tariff)
     tco = calculate_tco(v, taxes, defaults, inspections, allow_draft=True, country=country,
                         scenario_registration_date=reg.isoformat())
     finance = dict(payload.get("finance") or {})
