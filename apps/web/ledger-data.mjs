@@ -271,6 +271,17 @@ export function consolidatedRow(cfg) {
 
   return {
     id: cfg.config_id,
+    variant: clean(cfg.variant) ?? clean(cfg.trim),
+    modelYear: cfg.model_year ?? null,
+    modelYearTo: cfg.production_to ?? null,
+    generation: clean(cfg.generation),
+    bodyStyle: clean(cfg.body_style),
+    identityStatus: cfg.identity_status,
+    // Exact catalogue provenance is a candidate crosswalk, not name matching.
+    // Restricted/unresolved observations must never authorize calculations.
+    engineCandidateIds: cfg.identity_status === "RESOLVED_CONFIGURATION" && !(cfg.quarantine_notices ?? []).length && !(cfg.conflicts ?? []).length
+      ? (cfg.provenance ?? []).filter(p => typeof p === "string" && /^catalog:[a-zA-Z0-9._-]+\.json$/.test(p)).map(p => p.slice(8,-5))
+      : [],
     make: safeMake(cfg.make),
     model: clean(cfg.model) ?? "Other",
     name,
