@@ -78,10 +78,10 @@ test("compare checkboxes name the vehicle and market; panels are labelled region
   for (const s of scenarios) {
     assert.ok(panel.includes(`aria-label="Compare ${s.label} (${s.market})"`));
   }
-  assert.ok(scenarioPage.includes('id="tco-comparator" role="region" aria-label="Side-by-Side EV TCO Comparator"'));
+  assert.ok(scenarioPage.includes('id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"'));
   assert.ok(scenarioPage.includes('id="catalogue" role="region" aria-label="Vehicle catalogue"'));
-  // Scenario-verified vehicle cards keep descriptive compare labels
-  assert.ok(scenarioPage.includes(`class="cmp-toggle" data-config-id="${r5.config_id}" aria-label="Compare `));
+  // Scenario-verified vehicle cards keep descriptive compare labels and explicit market keys
+  assert.ok(scenarioPage.includes(`class="cmp-toggle" data-config-id="${r5.config_id}" data-scenario-key="${r5.config_id}::AT" aria-label="Compare `));
 });
 
 test("zero-match filtering renders an empty state naming active filters with a reset control", () => {

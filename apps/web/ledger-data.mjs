@@ -5,7 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { projectLedger } from "./src/lib/ledger-browse.mjs";
 
-export { scaleTcoScenarioByMileage, buildTcoComparison, parseFilterHash, parseTcoMarketHash, serializeFilterHash, scenarioKey, filterTcoScenariosByMarket } from "./tco-compare.mjs";
+export { SUPPORTED_TCO_MARKETS, requireMarket, scaleTcoScenarioByMileage, buildTcoComparison, parseFilterHash, parseTcoMarketHash, serializeFilterHash, scenarioKey, filterTcoScenariosByMarket } from "./tco-compare.mjs";
 
 export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = async (relative, root = ROOT) => JSON.parse(await readFile(path.join(root, relative), "utf8"));
@@ -218,22 +218,29 @@ export function consolidatedRow(cfg) {
   );
 
   const tcoEntry = cfg._tcoEntry ?? null;
-  const tcoScenario = cfg._tcoScenario ?? null;
+  const tcoScenarios = Array.isArray(cfg._tcoScenarios) ? cfg._tcoScenarios : (cfg._tcoScenario ? [cfg._tcoScenario] : []);
+  const tcoScenario = tcoScenarios[0] ?? null;
+  const tcoNearReady = cfg._tcoNearReady ?? null;
   const segment = tcoEntry?.segment ?? classifySegmentFallback(cfg);
   const tcoTier = tcoEntry?.tier ?? (segment !== "European commercial" ? "NON_EU_OR_HISTORICAL_RESEARCH" : "PARTIAL_MISSING_STATUTORY_FIELDS");
   const tcoReady = Boolean(tcoEntry?.at_ready || tcoEntry?.de_ready);
+  const scenarioMarkets = tcoScenarios.map(sc => sc.market).join("/");
   const tcoFields = details(
     field("Market segment", segment),
-    field("TCO readiness", tcoScenario ? `${tcoTier} (Scenario #${tcoScenario.market} Verified)` : tcoTier),
+    field("TCO readiness", tcoScenarios.length ? `${tcoTier} (Scenario #${scenarioMarkets} Verified)` : tcoTier),
+    tcoNearReady
+      ? ["Near TCO-ready blocker", `${tcoNearReady.market}: missing ${tcoNearReady.missing_count} field(s) (${tcoNearReady.missing_fields.join(", ")})`]
+      : null,
     tcoEntry?.missing_at_fields?.length && segment === "European commercial" && !tcoEntry.at_ready
       ? ["Missing AT statutory inputs", tcoEntry.missing_at_fields.join(", ")]
       : null,
     tcoEntry?.missing_de_fields?.length && segment === "European commercial" && !tcoEntry.de_ready
       ? ["Missing DE statutory inputs", tcoEntry.missing_de_fields.join(", ")]
       : null,
-    tcoScenario
-      ? [`5-Year EV TCO (${tcoScenario.market})`, `€${Number(tcoScenario.total_5y_eur).toLocaleString("en-US")} total · €${Number(tcoScenario.monthly_eur).toLocaleString("en-US")}/mo operating · Tax €${Number(tcoScenario.motor_tax_horizon_eur).toLocaleString("en-US")} · Energy €${Number(tcoScenario.energy_5y_eur).toLocaleString("en-US")} (${tcoScenario.consumption_basis}) · Pack ${tcoScenario.country_pack}`]
-      : null
+    ...tcoScenarios.map(sc => [
+      `5-Year EV Operating + Tax (${sc.market}, excl. dep./fin.)`,
+      `€${Number(sc.total_5y_eur).toLocaleString("en-US")} total · €${Number(sc.monthly_eur).toLocaleString("en-US")}/mo operating+tax · Tax €${Number(sc.motor_tax_horizon_eur).toLocaleString("en-US")} · Energy €${Number(sc.energy_5y_eur).toLocaleString("en-US")} (${sc.consumption_basis}) · Pack ${sc.country_pack}`,
+    ])
   );
 
   return {
@@ -247,6 +254,8 @@ export function consolidatedRow(cfg) {
     tcoTier,
     tcoReady,
     tcoScenario,
+    tcoScenarios,
+    tcoNearReady,
     completeness: cfg.completeness_score ?? 0,
     status: [summaryBits.join(" · "), segment !== "European commercial" ? segment : null].filter(Boolean).join(" · "),
     identifierCodes,
@@ -292,6 +301,8 @@ function gapRow(gap) {
     tcoTier: "GAP_UNPOPULATED",
     tcoReady: false,
     tcoScenario: null,
+    tcoScenarios: [],
+    tcoNearReady: null,
     completeness: 0,
     status: `${rankLabel} · No concrete configuration yet`,
     identifierCodes: [],
@@ -310,16 +321,46 @@ export async function loadInventory(root = ROOT) {
     throw Error("Invalid consolidated vehicle inventory");
   }
   const tcoMatrix = await readOptional("data/inventory/tco_readiness_matrix.json", root);
-  const tcoScenariosDoc = await readOptional("data/inventory/ev_tco_scenarios_10.json", root);
-  const tcoEntryById = new Map((tcoMatrix?.entries ?? []).map(e => [e.config_id, e]));
-  const tcoScenarioById = new Map((tcoScenariosDoc?.scenarios ?? []).map(s => [s.config_id, s]));
+  const expandedScenariosDoc = await readOptional("data/inventory/ev_tco_scenarios_expanded.json", root);
+  const fallbackScenariosDoc = expandedScenariosDoc ? null : await readOptional("data/inventory/ev_tco_scenarios_10.json", root);
+  const tcoScenariosDoc = expandedScenariosDoc ?? fallbackScenariosDoc;
+  const tcoScenarioSource = expandedScenariosDoc ? "expanded" : (fallbackScenariosDoc ? "fallback_10" : "none");
+  const nearReadyDoc = await readOptional("data/inventory/tco_near_ready_queue.json", root);
 
   const ownerInternal = inv.scope === "RESEARCH_CONSOLIDATED_OWNER_INTERNAL";
+  const configIdSet = new Set(inv.configurations.map(cfg => cfg.config_id));
+  const rawScenarios = (tcoScenariosDoc?.scenarios ?? []).filter(s => configIdSet.has(s.config_id));
+  const tcoEntryById = new Map((tcoMatrix?.entries ?? []).map(e => [e.config_id, e]));
+  const tcoScenariosById = new Map();
+  for (const s of rawScenarios) {
+    if (!tcoScenariosById.has(s.config_id)) tcoScenariosById.set(s.config_id, []);
+    tcoScenariosById.get(s.config_id).push(s);
+  }
+  const nearReadyById = new Map();
+  for (const item of nearReadyDoc?.entries ?? []) {
+    if (!configIdSet.has(item.config_id)) continue;
+    const prev = nearReadyById.get(item.config_id);
+    if (!prev || (item.missing_count ?? 99) < (prev.missing_count ?? 99)) {
+      nearReadyById.set(item.config_id, {
+        market: item.market,
+        missing_count: item.missing_count,
+        missing_fields: item.missing_fields ?? [],
+        research_priority: item.research_priority ?? null,
+      });
+    }
+  }
+  const tcoScenarioMarkets = rawScenarios.reduce((acc, s) => {
+    const m = String(s.market ?? "").trim().toUpperCase();
+    if (m) acc[m] = (acc[m] ?? 0) + 1;
+    return acc;
+  }, {});
+
   const configs = inv.configurations.map(cfg => consolidatedRow({
     ...cfg,
     _ownerInternal: ownerInternal,
     _tcoEntry: tcoEntryById.get(cfg.config_id) ?? null,
-    _tcoScenario: tcoScenarioById.get(cfg.config_id) ?? null,
+    _tcoScenarios: tcoScenariosById.get(cfg.config_id) ?? [],
+    _tcoNearReady: nearReadyById.get(cfg.config_id) ?? null,
   }));
   const gaps = inv.family_gaps.map(gapRow);
   const rows = [...configs, ...gaps];
@@ -330,7 +371,8 @@ export async function loadInventory(root = ROOT) {
     ownerInternal,
     summary: inv.summary,
     safeguards: inv.safeguards,
-    tcoScenarios: tcoScenariosDoc?.scenarios ?? [],
+    tcoScenarios: rawScenarios,
+    tcoScenarioSource,
     counts: {
       unique_configurations: inv.summary.unique_configurations,
       distinct_manufacturers: inv.summary.distinct_manufacturers,
@@ -346,7 +388,9 @@ export async function loadInventory(root = ROOT) {
       segments: tcoMatrix?.counts_by_segment ?? null,
       tco_tiers: tcoMatrix?.counts_by_tier ?? null,
       tco_ready_count: configs.filter(r => r.tcoReady).length,
-      tco_scenario_count: (tcoScenariosDoc?.scenarios ?? []).length,
+      tco_scenario_count: rawScenarios.length,
+      tco_scenario_markets: tcoScenarioMarkets,
+      tco_near_ready_count: nearReadyById.size,
     },
   };
 }
@@ -362,6 +406,7 @@ export function filterRows(rows, query = "", make = "", category = "", segment =
     if (powertrain && row.powertrain !== powertrain) return false;
     if (tcoFilter === "scenario" && !row.tcoScenario) return false;
     if (tcoFilter === "ready" && !row.tcoReady) return false;
+    if (tcoFilter === "near-ready" && !row.tcoNearReady) return false;
     if (tcoFilter === "missing" && (row.tcoReady || row.segment !== "European commercial")) return false;
     if (!tokens.length) return true;
     const codes = row.identifierCodes ?? [];

@@ -1,7 +1,8 @@
 {
   "schema_version": "carautopsy.first100_public_research_dispatch.v1",
-  "generated_at": "2026-12-08T00:14:41Z",
+  "generated_at": "2026-12-08T00:43:43Z",
   "privacy_scope": "PUBLIC_ONLY",
+  "frozen_dispatch_reference": "NEXUS-Intel-Hub/nexus#303",
   "total_families": 41,
   "chinese_oem_families": 20,
   "chinese_oem_assignee": "Cline",
@@ -14,6 +15,33 @@
   "counts_by_inventory_state": {
     "ALIAS_RECONCILED_PARTIAL": 12,
     "UNPOPULATED_GAP": 29
+  },
+  "dynamic_backlog_reconciliation": {
+    "frozen_dispatch_family_count": 41,
+    "dynamic_backlog_count": 43,
+    "count_delta": 2,
+    "additional_dynamic_families": [
+      {
+        "canonical_family": "Ford Explorer EV",
+        "make": "Ford",
+        "priority": "P1",
+        "public_only_submissions": [
+          "NEXUS #147"
+        ],
+        "classification": "GENUINE_PUBLIC_ONLY_GAP_SCOPE_DELTA",
+        "reason": "Absent from exported sanitized inventory (populated only in non-public workspace sources not publishable externally); public submission NEXUS #147 lacks extracted public configuration data.",
+        "disposition": "Track separately in dynamic PUBLIC_ONLY backlog without mutating the frozen NEXUS #303 41-family snapshot."
+      },
+      {
+        "canonical_family": "VW ID.Buzz",
+        "make": "Volkswagen",
+        "priority": "P1",
+        "public_only_submissions": [],
+        "classification": "GENUINE_PUBLIC_ONLY_GAP_SCOPE_DELTA",
+        "reason": "Absent from exported sanitized inventory (populated only in non-public workspace sources not publishable externally) with zero public-scope submissions.",
+        "disposition": "Track separately in dynamic PUBLIC_ONLY backlog without mutating the frozen NEXUS #303 41-family snapshot."
+      }
+    ]
   },
   "families": [
     {
@@ -923,9 +951,11 @@
       ],
       "missing_tco_critical_fields": [
         "AT:at_eur_price",
+        "AT:fuel_consumption_l_100km",
         "AT:combustion_power_kw",
         "AT:co2_wltp_gpkm",
         "DE:de_eur_price",
+        "DE:fuel_consumption_l_100km",
         "DE:co2_wltp_gpkm",
         "DE:engine_displacement_cm3"
       ],
@@ -1067,7 +1097,7 @@
       "model": "5",
       "chinese_oem": true,
       "inventory_state": "ALIAS_RECONCILED_PARTIAL",
-      "reconciled_public_config_count": 2,
+      "reconciled_public_config_count": 1,
       "missing_configurations": "2 alias-reconciled configs linked (OMODA 5 Hybrid SHS variants); missing OMODA 5 EV (61 kWh) & 1.6 T-GDI ICE trims + AT/DE retail prices.",
       "existing_research_submissions": [
         "NEXUS #193",
@@ -1107,9 +1137,11 @@
       ],
       "missing_tco_critical_fields": [
         "AT:at_eur_price",
+        "AT:fuel_consumption_l_100km",
         "AT:combustion_power_kw",
         "AT:co2_wltp_gpkm",
         "DE:de_eur_price",
+        "DE:fuel_consumption_l_100km",
         "DE:co2_wltp_gpkm",
         "DE:engine_displacement_cm3"
       ],
@@ -1135,9 +1167,11 @@
       ],
       "missing_tco_critical_fields": [
         "AT:at_eur_price",
+        "AT:fuel_consumption_l_100km",
         "AT:combustion_power_kw",
         "AT:co2_wltp_gpkm",
         "DE:de_eur_price",
+        "DE:fuel_consumption_l_100km",
         "DE:co2_wltp_gpkm",
         "DE:engine_displacement_cm3"
       ],
