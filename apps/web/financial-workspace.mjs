@@ -283,13 +283,13 @@ function provenanceBadge(column, state, baselineTariff) {
 
 // Side-by-side comparison: one column per configuration (max six), every
 // column carries its explicit market identity. Metrics are rows.
-export function renderFwComparisonTable(columns, state, baselineTariff) {
+export function renderFwComparisonTable(columns, state, baselineTariff, single = false) {
   const cols = Array.isArray(columns) ? columns.slice(0, FW_MAX_COMPARE) : [];
   if (!cols.length) {
     return `<p class="muted">Select up to ${FW_MAX_COMPARE} eligible configurations below, then press <strong>Calculate</strong>. All costs are computed by the Python engine for the selected market, mileage and horizon.</p>`;
   }
   const withCosts = cols.filter(c => c.costs && c.costs.completeTotalEur !== null);
-  const best = withCosts.length ? withCosts.reduce((a, b) => (b.costs.monthlyEur < a.costs.monthlyEur ? b : a)) : null;
+  const best = single ? null : (withCosts.length ? withCosts.reduce((a, b) => (b.costs.monthlyEur < a.costs.monthlyEur ? b : a)) : null);
   const head = cols.map(c => `<th>${escapeHtml(c.label)}<br><span class="fw-market-badge">${escapeHtml(requireFwMarket(c.market))}</span> <span class="muted">${escapeHtml(c.powertrain ?? "")}</span></th>`).join("");
   const cell = (c, fn) => {
     if (c.error && !c.costs) return `<td class="num na">${FW_NOT_AVAILABLE}</td>`;
@@ -657,7 +657,7 @@ const loadFacets = async () => {
   fill("fw-make", data.makes);
   fill("fw-powertrain", data.powertrains);
 };
-const singleMode = location.pathname === "/ownership" || new URLSearchParams(location.search).get("single") === "1";
+const singleMode = window.FW_SINGLE_MODE === true || location.pathname === "/ownership" || new URLSearchParams(location.search).get("single") === "1";
 const boot = async () => {
   if (singleMode) document.body.classList.add("fw-single");
   syncFinanceVisibility(); syncChargingVisibility();
@@ -685,6 +685,8 @@ const boot = async () => {
             selected = normalizeSelection([...selected, fwKey(pre, market)]);
             renderResults(); renderChips();
             status("Preselected " + pre + " for " + market + ".");
+            const addLink = document.getElementById("fw-add-compare");
+            if (addLink) addLink.href = "/compare?select=" + encodeURIComponent(pre) + "&market=" + encodeURIComponent(market);
           } else {
             status("Preselect ignored: maximum " + FW_MAX_COMPARE + " vehicles already selected.", true);
           }
@@ -767,7 +769,7 @@ window.addEventListener("beforeprint", () => { renderOutput(); });
 boot();
 `;
 
-export function renderWorkspacePage() {
+export function renderWorkspacePage(single = false) {
   const yearOptions = Array.from({ length: FW_MAX_YEARS - FW_MIN_YEARS + 1 }, (_, i) => {
     const y = FW_MIN_YEARS + i;
     return `<option value="${y}"${y === 5 ? " selected" : ""}>${y} year${y === 1 ? "" : "s"}</option>`;
@@ -779,7 +781,7 @@ export function renderWorkspacePage() {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — Financial Workspace</title><style>${FW_CSS}</style></head><body>
 <header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">Financial Workspace — engine-backed ownership cost analysis</span></div><nav class="top-nav no-print" aria-label="Primary navigation"><select id="theme-select" class="theme-select" aria-label="Theme">${THEMES.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(THEME_LABELS[name])}</option>`).join("")}</select><a href="/" class="nav-link">← Vehicle Selector &amp; Database</a><a href="/workspace" class="nav-link active">Financial Workspace</a></nav></header>
 <main>
-<h1>Financial Workspace</h1>
+<h1>${single ? "Ownership Cost Report" : "Financial Workspace"}</h1>
 <p class="muted">Search the canonical catalogue, select up to ${FW_MAX_COMPARE} eligible configurations and compare them side by side for Austria (AT) or Germany (DE). Every statutory and financial result is computed by the authoritative Python engine; unavailable values stay “${FW_NOT_AVAILABLE}”.</p>
 <p class="note"><strong>Two cost scopes, never merged:</strong> ${escapeHtml(FW_OPERATING_SCOPE)} <em>vs.</em> ${escapeHtml(FW_COMPLETE_SCOPE)}</p>
 
@@ -819,7 +821,7 @@ export function renderWorkspacePage() {
 <p class="muted">Residual value, down payment, APR and fees are explicit user assumptions (USER_ASSUMPTION). Depreciation = acquisition price − residual value, computed by the engine.</p>
 </section>
 
-<section class="fw-panel no-print" aria-label="Vehicle search and selection">
+${single ? "" : `<section class="fw-panel no-print" aria-label="Vehicle search and selection">
 <h2>Vehicle selector &amp; comparison</h2>
 <div class="fw-selector-box">
 <div class="fw-selector-steps">
@@ -839,12 +841,12 @@ export function renderWorkspacePage() {
 <div class="fw-actions"><button type="button" id="fw-search">Search</button><span id="fw-count" class="muted">0 / ${FW_MAX_COMPARE} selected</span><button type="button" id="fw-clear" disabled>Clear selection</button></div>
 <div id="fw-selection" class="fw-chips" aria-label="Selected configurations"></div>
 <ul id="fw-results" class="fw-results" aria-label="Search results"></ul>
-</section>
+`}
 
-<div class="fw-actions no-print"><button type="button" id="fw-calc">Calculate</button><button type="button" id="fw-print">Print A4 report</button><a class="btn-hero-secondary" href="/">Change vehicle</a><a class="btn-hero-secondary" href="/compare">Add to comparison</a><span id="fw-status" class="fw-status" role="status"></span></div>
+<div class="fw-actions no-print"><button type="button" id="fw-calc">Calculate</button><button type="button" id="fw-print">Print A4 report</button><a class="btn-hero-secondary" href="/">Change vehicle</a><a class="btn-hero-secondary" id="fw-add-compare" href="/compare">Add to comparison</a><span id="fw-status" class="fw-status" role="status"></span></div>
 
-<section id="fw-output" aria-label="Comparison results">${renderFwComparisonTable([], { market: "AT", years: 5 }, null)}</section>
+<section id="fw-output" aria-label="${single ? "Ownership cost breakdown" : "Comparison results"}">${renderFwComparisonTable([], { market: "AT", years: 5 }, null, single)}</section>
 </main>
-<script type="module">${FW_CLIENT_SCRIPT}</script>
+<script>window.FW_SINGLE_MODE = ${single ? 'true' : 'false'};</script><script type="module">${FW_CLIENT_SCRIPT}</script>
 </body></html>`;
 }

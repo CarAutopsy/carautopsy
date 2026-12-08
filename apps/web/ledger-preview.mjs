@@ -748,9 +748,10 @@ if (isMain) {
       return;
     }
     if (url.pathname === "/workspace" || url.pathname === "/ownership" || url.pathname === "/compare") {
+      const single = url.pathname === "/ownership";
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.writeHead(200);
-      res.end(req.method === "HEAD" ? "" : renderWorkspacePage());
+      res.end(req.method === "HEAD" ? "" : renderWorkspacePage(single));
       return;
     }
     if (url.pathname === "/database") {
