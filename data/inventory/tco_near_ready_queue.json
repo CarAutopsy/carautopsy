@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 219,
+    "total_entries": 206,
     "by_market": {
-      "AT": 57,
-      "DE": 162
+      "AT": 63,
+      "DE": 143
     },
     "by_missing_count": {
-      "1": 67,
-      "2": 152
+      "1": 40,
+      "2": 166
     },
-    "one_field_away": 67,
-    "two_fields_away": 152
+    "one_field_away": 40,
+    "two_fields_away": 166
   },
   "at_near_ready": [
     {
@@ -156,7 +156,7 @@
       "variant": "Long Range AWD",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -177,7 +177,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
@@ -188,7 +188,7 @@
       "variant": "Long Range RWD",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -209,7 +209,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
@@ -220,7 +220,7 @@
       "variant": "Performance",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -241,7 +241,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
@@ -444,7 +444,7 @@
       "variant": "Techno E-Tech elektrisch 220",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -465,7 +465,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 3,
       "research_priority": "P2"
     },
@@ -476,7 +476,7 @@
       "variant": "Evolution E-Tech elektrisch 120 Urban Range",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -497,7 +497,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 3,
       "research_priority": "P2"
     },
@@ -540,7 +540,7 @@
       "variant": "Evolution E-Tech elektrisch 120 Urban Range",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -561,7 +561,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 3,
       "research_priority": "P2"
     },
@@ -956,7 +956,7 @@
       "variant": "60 (SUV)",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -977,7 +977,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 4,
       "research_priority": "P2"
     },
@@ -1148,7 +1148,7 @@
       "variant": "Coupé 85 Selection",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -1169,7 +1169,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 4,
       "research_priority": "P2"
     },
@@ -1238,13 +1238,141 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air 62.9 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air 84.0 kWh RWD (168 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh RWD (168 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
       "make": "Peugeot",
       "model": "2008 / E-2008",
       "variant": "ë- ELEKTRO 156 (51 kWh)",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -1265,7 +1393,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
@@ -1372,7 +1500,7 @@
       "variant": "ë- Elektro 113PS Extended Range",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -1393,7 +1521,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 12,
       "research_priority": "P2"
     },
@@ -1404,7 +1532,7 @@
       "variant": "ë- Elektro 113PS Standard Range",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -1425,7 +1553,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 12,
       "research_priority": "P2"
     },
@@ -1523,6 +1651,70 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 14,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Advance 75 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 17,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.evolve-75-kwh.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Evolve 75 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 17,
       "research_priority": "P2"
     },
     {
@@ -1848,6 +2040,31 @@
   ],
   "de_near_ready": [
     {
+      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "ID.3 Neo Trend",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
       "make": "Volkswagen",
       "model": "ID.3",
@@ -1870,81 +2087,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range AWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range RWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Performance",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
       "research_priority": "P1"
     },
     {
@@ -2048,56 +2190,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev",
-      "make": "Renault",
-      "model": "Megane E-Tech",
-      "variant": "Techno E-Tech elektrisch 220",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 4 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
       "make": "Renault",
       "model": "Renault 4 E-Tech",
@@ -2141,56 +2233,6 @@
           "blocks_market": "DE",
           "description": "Official German list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.my2026.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -2448,31 +2490,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.elroq.60.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "60",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.elroq.85.bev",
       "make": "Skoda",
       "model": "Elroq",
@@ -2523,60 +2540,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.elroq.rs.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "RS",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "60",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "skoda.enyaq.60-suv.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "60 (SUV)",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -2773,31 +2740,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.coup-85-selection.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "Coupé 85 Selection",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -2823,156 +2765,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.rs-suv.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "RS (SUV)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "Air Standard Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 62.9 kWh RWD (125 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 84.0 kWh AWD (239 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 84.0 kWh RWD (168 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Earth 63.0 kWh RWD (125 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev",
       "make": "Kia",
       "model": "EV6",
@@ -2995,156 +2787,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "GT-Line 84.0 kWh RWD (168 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "ë- ELEKTRO 156 (51 kWh)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA 200 elektrisch (MMA, 800V)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA 250 elektrisch (MMA, 800V)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA 350 4MATIC elektrisch (MMA, 800V)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
       "research_priority": "P1"
     },
     {
@@ -3198,56 +2840,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "citroen.c3-aircross.elektro-113ps-extended-range.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "ë- Elektro 113PS Extended Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "citroen.c3-aircross.elektro-113ps-standard-range.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "ë- Elektro 113PS Standard Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "citroen.c5-aircross.elektro-210-standard-range.bev",
       "make": "Citroen",
       "model": "C5 Aircross",
@@ -3295,81 +2887,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
-      "make": "Nissan",
-      "model": "Leaf",
-      "variant": "Advance 75 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 17,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
-      "make": "Nissan",
-      "model": "Leaf",
-      "variant": "Engage+ 75 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 17,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "nissan.leaf.gen3-2026.evolve-75-kwh.fwd.my2026.bev",
-      "make": "Nissan",
-      "model": "Leaf",
-      "variant": "Evolve 75 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 17,
       "research_priority": "P1"
     },
     {
@@ -3602,6 +3119,166 @@
           "blocks_market": "DE",
           "description": "Official German list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "GTX 4MOTION KR (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "GTX 4MOTION LR (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pro 79 kWh KR (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pro LR 86 kWh (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pure 58 kWh KR (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
@@ -5112,6 +4789,102 @@
           "blocks_market": "AT+DE",
           "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
           "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 77 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 79 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -6693,6 +6466,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "ID.3 Neo Trend",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
       "make": "Volkswagen",
       "model": "ID.3",
@@ -6715,81 +6513,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range AWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range RWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Performance",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
       "research_priority": "P1"
     },
     {
@@ -6893,56 +6616,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev",
-      "make": "Renault",
-      "model": "Megane E-Tech",
-      "variant": "Techno E-Tech elektrisch 220",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 4 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
       "make": "Renault",
       "model": "Renault 4 E-Tech",
@@ -6986,56 +6659,6 @@
           "blocks_market": "DE",
           "description": "Official German list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.my2026.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -7293,31 +6916,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.elroq.60.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "60",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.elroq.85.bev",
       "make": "Skoda",
       "model": "Elroq",
@@ -7368,60 +6966,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.elroq.rs.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "RS",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "60",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "skoda.enyaq.60-suv.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "60 (SUV)",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -7618,31 +7166,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.coup-85-selection.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "Coupé 85 Selection",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -7668,156 +7191,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.rs-suv.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "RS (SUV)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "Air Standard Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 62.9 kWh RWD (125 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 84.0 kWh AWD (239 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 84.0 kWh RWD (168 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Earth 63.0 kWh RWD (125 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev",
       "make": "Kia",
       "model": "EV6",
@@ -7840,156 +7213,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "GT-Line 84.0 kWh RWD (168 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "ë- ELEKTRO 156 (51 kWh)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA 200 elektrisch (MMA, 800V)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA 250 elektrisch (MMA, 800V)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA 350 4MATIC elektrisch (MMA, 800V)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
       "research_priority": "P1"
     },
     {
@@ -8043,56 +7266,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "citroen.c3-aircross.elektro-113ps-extended-range.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "ë- Elektro 113PS Extended Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "citroen.c3-aircross.elektro-113ps-standard-range.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "ë- Elektro 113PS Standard Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "citroen.c5-aircross.elektro-210-standard-range.bev",
       "make": "Citroen",
       "model": "C5 Aircross",
@@ -8140,81 +7313,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
-      "make": "Nissan",
-      "model": "Leaf",
-      "variant": "Advance 75 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 17,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
-      "make": "Nissan",
-      "model": "Leaf",
-      "variant": "Engage+ 75 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 17,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "nissan.leaf.gen3-2026.evolve-75-kwh.fwd.my2026.bev",
-      "make": "Nissan",
-      "model": "Leaf",
-      "variant": "Evolve 75 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 17,
       "research_priority": "P1"
     },
     {
@@ -8274,7 +7372,7 @@
       "variant": "Long Range AWD",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -8295,7 +7393,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
@@ -8306,7 +7404,7 @@
       "variant": "Long Range RWD",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -8327,7 +7425,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
@@ -8338,7 +7436,7 @@
       "variant": "Performance",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -8359,7 +7457,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
@@ -8562,7 +7660,7 @@
       "variant": "Techno E-Tech elektrisch 220",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -8583,7 +7681,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 3,
       "research_priority": "P2"
     },
@@ -8594,7 +7692,7 @@
       "variant": "Evolution E-Tech elektrisch 120 Urban Range",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -8615,7 +7713,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 3,
       "research_priority": "P2"
     },
@@ -8658,7 +7756,7 @@
       "variant": "Evolution E-Tech elektrisch 120 Urban Range",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -8679,7 +7777,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 3,
       "research_priority": "P2"
     },
@@ -9074,7 +8172,7 @@
       "variant": "60 (SUV)",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -9095,7 +8193,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 4,
       "research_priority": "P2"
     },
@@ -9266,7 +8364,7 @@
       "variant": "Coupé 85 Selection",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -9287,7 +8385,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 4,
       "research_priority": "P2"
     },
@@ -9356,13 +8454,141 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air 62.9 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air 84.0 kWh RWD (168 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh RWD (168 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
       "make": "Peugeot",
       "model": "2008 / E-2008",
       "variant": "ë- ELEKTRO 156 (51 kWh)",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -9383,7 +8609,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
@@ -9490,7 +8716,7 @@
       "variant": "ë- Elektro 113PS Extended Range",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -9511,7 +8737,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 12,
       "research_priority": "P2"
     },
@@ -9522,7 +8748,7 @@
       "variant": "ë- Elektro 113PS Standard Range",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -9543,7 +8769,7 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 12,
       "research_priority": "P2"
     },
@@ -9641,6 +8867,70 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 14,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Advance 75 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 17,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.evolve-75-kwh.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Evolve 75 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 17,
       "research_priority": "P2"
     },
     {
@@ -10143,6 +9433,166 @@
           "blocks_market": "DE",
           "description": "Official German list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "GTX 4MOTION KR (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "GTX 4MOTION LR (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pro 79 kWh KR (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pro LR 86 kWh (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pure 58 kWh KR (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
@@ -11653,6 +11103,102 @@
           "blocks_market": "AT+DE",
           "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
           "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 77 kWh RWD (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 79 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,

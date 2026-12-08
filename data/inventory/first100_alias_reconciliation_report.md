@@ -5,7 +5,7 @@
 - **Target Families Evaluated**: **12**
 - **Resolved via Verified Alias (`RESOLVED_VIA_ALIAS`)**: **12** families (**45** concrete configurations)
 - **Unpopulated (`UNPOPULATED_KEEP_GAP`)**: **0** families
-- **Inventory Family Gaps Before / After Alias Reconciliation**: **4** -> **4**
+- **Inventory Family Gaps Before / After Alias Reconciliation**: **1** -> **1**
 
 ## 1. Per-Family Alias Reconciliation Matrix
 

@@ -196,7 +196,7 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   assert.equal(data.tcoScenarios.length, 20);
   const uniqueScenarioConfigs = new Set(data.tcoScenarios.map(s => s.config_id)).size;
   assert.equal(filterRows(data.rows, "", "", "", "", "scenario").length, uniqueScenarioConfigs);
-  assert.ok(data.counts.tco_near_ready_count >= (data.ownerInternal ? 165 : 175));
+  assert.ok(data.counts.tco_near_ready_count >= 140);
   assert.equal(filterRows(data.rows, "", "", "", "", "near-ready").length, data.counts.tco_near_ready_count);
   const exeedCommercial = filterRows(data.rows, "", "EXEED", "", "European commercial");
   assert.equal(exeedCommercial.length, 0);

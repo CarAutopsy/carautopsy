@@ -11,16 +11,16 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | Canonical catalogue records ingested (excl. 2 incomplete identity) | 122 |
 | Owner-approved approximate candidates ingested | 10 |
 | Eligible NEXUS observations ingested (PUBLIC_ONLY; 50 contributing / 170 eligible issues) | 595 |
-| **Unique consolidated vehicle configurations** | **1290** |
+| **Unique consolidated vehicle configurations** | **1299** |
 | Distinct manufacturers | 51 |
-| Configurations with market price observation(s) | 678 |
-| Configurations with power data | 937 |
-| Configurations with battery data | 359 |
+| Configurations with market price observation(s) | 693 |
+| Configurations with power data | 946 |
+| Configurations with battery data | 368 |
 | Configurations with AT statutory Eigengewicht | 39 |
 | Configurations with cross-source field conflicts flagged | 21 |
-| Configurations carrying quarantine/retraction notices | 204 |
-| Average configuration completeness score | 48.2 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 1290 configs · 3772 assertions · 818 prices |
+| Configurations carrying quarantine/retraction notices | 240 |
+| Average configuration completeness score | 48.4 / 100 |
+| SQLite database (`data/inventory/carautopsy.db`) | 1299 configs · 3863 assertions · 847 prices |
 
 ## 2. Safeguards Preserved
 
@@ -36,13 +36,13 @@ Total consolidated Tesla configurations: **34**
 
 | Config ID | Model | Variant | Battery (Usable / Gross) | Power (30m Cont / Peak) | AT Eigengewicht | Markets / Prices | Sources |
 |---|---|---|---|---|---|---|---|
-| `tesla.model-3.highland.long-range-awd.my2023.bev` | Model 3 | Long Range AWD | 79.0 / 83.0 kWh | — / 366.0 kW | — | AT €49,990 | 1 |
+| `tesla.model-3.highland.long-range-awd.my2023.bev` | Model 3 | Long Range AWD | 79.0 / 83.0 kWh | — / 366.0 kW | — | AT €49,990, DE €49,990 | 2 |
 | `tesla.model-3.pre-highland.long-range-awd.my2021.bev` | Model 3 | Long Range AWD | 75.0 / 82.0 kWh | — / 338.0 kW | — | DE €58,990 | 1 |
-| `tesla.model-3.highland.long-range-rwd.my2024.bev` | Model 3 | Long Range RWD | 79.0 / 83.0 kWh | — / 208.0 kW | — | AT €44,990 | 1 |
-| `tesla.model-3.highland.performance.awd.my2024.bev` | Model 3 | Performance | 79.0 / 83.0 kWh | — / 338.0 kW | — | AT €59,990 | 1 |
+| `tesla.model-3.highland.long-range-rwd.my2024.bev` | Model 3 | Long Range RWD | 79.0 / 83.0 kWh | — / 208.0 kW | — | AT €44,990, DE €44,990 | 2 |
+| `tesla.model-3.highland.performance.awd.my2024.bev` | Model 3 | Performance | 79.0 / 83.0 kWh | — / 338.0 kW | — | AT €59,990, DE €58,490 | 2 |
 | `tesla.model-3.pre-highland.performance.awd.my2021.bev` | Model 3 | Performance | 75.0 / 82.0 kWh | — / 338.0 kW | — | DE €64,990 | 1 |
 | `tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev` | Model 3 | Standard Range Plus | 55.0 / 60.0 kWh | — / 208.0 kW | — | DE €45,560 | 1 |
-| `tesla.model-3.highland.standard-rwd.my2023.bev` | Model 3 | Standard Range RWD | 60.0 / 64.5 kWh | — / 208.0 kW | — | AT €36,990, DE €36,990 | 2 |
+| `tesla.model-3.highland.standard-rwd.my2023.bev` | Model 3 | Standard Range RWD | 60.0 / 64.5 kWh | — / 208.0 kW | — | AT €36,990, DE €36,990 | 3 |
 | `tesla.model-3.highland.standard-rwd.bev` | Model 3 | Standard Range RWD | 60.0 / 64.5 kWh | 88.0 / — kW | — | AT €37,970 | 5 |
 | `tesla.model-3.standard-rwd.bev` | Model 3 | Standard Range RWD | — / — kWh | — / 208.0 kW | — | AT €36,990 | 1 |
 | `tesla.model-3.highland.long-range-awd.bev` | Model 3 | Long Range AWD | — / — kWh | 153.0 / — kW | — | — | 1 |
@@ -61,11 +61,11 @@ Total consolidated Tesla configurations: **34**
 | `tesla.model-x.palladium.plaid.awd.my2021.bev` | Model X | Plaid | 95.0 / 100.0 kWh | — / 750.0 kW | — | AT €119,990 | 1 |
 | `tesla.model-y.juniper.long-range-awd.my2025.bev` | Model Y | Long Range AWD | 79.0 / 83.0 kWh | — / 338.0 kW | — | AT €54,990 | 1 |
 | `tesla.model-y.pre-juniper.long-range-awd.my2021.bev` | Model Y | Long Range AWD | 79.0 / 82.0 kWh | — / 338.0 kW | — | DE €55,990 | 1 |
-| `tesla.model-y.juniper.long-range-rwd.bev` | Model Y | Long Range RWD (Maximum Range) | — / — kWh | 114.0 / 220.0 kW | 1953.0 kg | AT €50,990 | 5 |
+| `tesla.model-y.juniper.long-range-rwd.bev` | Model Y | Long Range RWD (Maximum Range) | — / — kWh | 114.0 / 220.0 kW | 1953.0 kg | AT €50,990 | 6 |
 | `tesla.model-y.juniper.long-range-rwd.my2025.bev` | Model Y | Long Range RWD (Maximum Range) | 79.0 / 83.0 kWh | — / 220.0 kW | — | AT €49,990 | 1 |
 | `tesla.model-y.juniper.performance.awd.my2025.bev` | Model Y | Performance | 79.0 / 83.0 kWh | — / 338.0 kW | — | AT €62,990 | 1 |
 | `tesla.model-y.pre-juniper.performance.awd.my2021.bev` | Model Y | Performance | 79.0 / 82.0 kWh | — / 338.0 kW | — | DE €65,990 | 1 |
-| `tesla.model-y.juniper.standard-rwd.bev` | Model Y | Standard Range RWD | — / — kWh | 114.0 / 220.0 kW | 1981.0 kg | AT €40,990, AT €40,990 | 7 |
+| `tesla.model-y.juniper.standard-rwd.bev` | Model Y | Standard Range RWD | — / — kWh | 114.0 / 220.0 kW | 1981.0 kg | AT €40,990, AT €40,990 | 8 |
 | `tesla.model-y.juniper.standard-rwd.my2025.bev` | Model Y | Standard Range RWD | 60.0 / 64.5 kWh | 114.0 / 220.0 kW | 1906.0 kg | AT €39,990, AT €39,990, DE €39,990 | 3 |
 | `tesla.model-y.pre-juniper.standard-rwd.my2021.bev` | Model Y | Standard Range RWD | 60.0 / 64.5 kWh | — / 220.0 kW | — | DE €45,990 | 1 |
 | `tesla.model-y.pre-juniper.long-range-awd.my2024.bev` | Model Y | Long Range AWD | 75.0 / 79.0 kWh | — / 255.0 kW | — | — | 1 |
@@ -76,7 +76,7 @@ Total consolidated Tesla configurations: **34**
 | Manufacturer | Configurations |
 |---|---:|
 | Skoda | 242 |
-| Volkswagen | 118 |
+| Volkswagen | 123 |
 | BMW | 62 |
 | Mercedes-Benz | 58 |
 | Renault | 58 |
@@ -84,7 +84,7 @@ Total consolidated Tesla configurations: **34**
 | Peugeot | 53 |
 | Opel | 46 |
 | Fiat | 44 |
-| Ford | 39 |
+| Ford | 43 |
 | Dacia | 37 |
 | Citroen | 34 |
 | Tesla | 34 |
@@ -127,14 +127,11 @@ Total consolidated Tesla configurations: **34**
 | Maxus | 1 |
 | Polestar | 1 |
 
-## 5. P1 Research Gaps: FIRST100 Families with 0 Concrete Configurations (4 of 152)
+## 5. P1 Research Gaps: FIRST100 Families with 0 Concrete Configurations (1 of 152)
 
 | Target Rank | Family | Ledger Status | Sources Cited |
 |---:|---|---|---:|
 | — | Dongfeng Mage | researched | 1 |
-| — | Ford Explorer EV | researched | 2 |
-| — | MG3 Hybrid+ | researched | 1 |
-| — | VW ID.Buzz | researched | 1 |
 
 ## 6. ROSETTA National & EU Identifier Crosswalk Summary
 

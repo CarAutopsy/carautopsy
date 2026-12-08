@@ -77,7 +77,7 @@ class RosettaRInt010TcoSuiteTests(unittest.TestCase):
             for e in self.mat["entries"]
             if e["tier"] in builder.READY_TIERS and str(e.get("powertrain") or "").upper() == "BEV"
         }
-        self.assertEqual(self.scen["distinct_make_model_families"], len(ready_families))
+        self.assertEqual(self.scen["distinct_make_model_families"], min(builder.MAX_SCENARIOS, len(ready_families)))
         is_public = self.inv.get("nexus_scope") == "PUBLIC_ONLY"
         self.assertGreaterEqual(self.scen["distinct_make_model_families"], 13 if is_public else 15)
 

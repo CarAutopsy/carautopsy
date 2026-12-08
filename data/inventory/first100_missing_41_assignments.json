@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_missing_families": 43,
-  "remaining_open_gaps": 4,
+  "total_missing_families": 41,
+  "remaining_open_gaps": 1,
   "non_overlapping_verified": true,
   "counts_by_assignee": {
-    "Cline": 12,
+    "Cline": 10,
     "DeepSeek": 10,
     "Gemini": 9,
     "OpenCode": 12
@@ -82,23 +82,6 @@
       ]
     },
     {
-      "canonical_family": "Ford Explorer EV",
-      "make": "Ford",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "source_count": 2,
-      "assignee": "Cline",
-      "track": "CL-EU-PRIMARY",
-      "priority": "P1",
-      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
-      ]
-    },
-    {
       "canonical_family": "Hyundai i10",
       "make": "Hyundai",
       "target_rank": null,
@@ -166,23 +149,6 @@
       "action": "Integrated via R-INT-013 (Qwen #320 baseline vs Gemini #319 / DeepSeek #318); conflicts staged for follow-up",
       "missing_mandatory_fields": [
         "AT statutory Eigengewicht / continuous 30-min power / unresolved UVP conflicts"
-      ]
-    },
-    {
-      "canonical_family": "VW ID.Buzz",
-      "make": "Volkswagen",
-      "target_rank": null,
-      "ledger_status": "researched",
-      "source_count": 1,
-      "assignee": "Cline",
-      "track": "CL-EU-PRIMARY",
-      "priority": "P1",
-      "action": "Acquire official AT/DE brochure/price PDF (SHA-256 pinned, primary OEM specs + UVP)",
-      "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
       ]
     },
     {
@@ -414,19 +380,16 @@
     },
     {
       "canonical_family": "MG3 Hybrid+",
-      "make": "MG3",
+      "make": "MG",
       "target_rank": null,
-      "ledger_status": "researched",
-      "source_count": 1,
+      "ledger_status": "reconciled_via_r_int_014",
+      "source_count": 2,
       "assignee": "Gemini",
       "track": "GM-ASIA-EU",
-      "priority": "P2",
-      "action": "Verify AT/EU importer status, official retail price, and homologation specs without fabrication",
+      "priority": "P1",
+      "action": "Integrated via R-INT-014 (NEXUS #321-#331); remaining statutory mass/price fields staged for follow-up",
       "missing_mandatory_fields": [
-        "at_homologated_eigengewicht_kg (COC/Typenschein basis)",
-        "dated AT official list price with NoVA basis",
-        "maintenance / insurance / depreciation statutory inputs",
-        "verified real-world consumption (exact-configuration)"
+        "AT statutory Eigengewicht / GVW / verified net NoVA base"
       ]
     },
     {
