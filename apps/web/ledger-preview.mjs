@@ -11,6 +11,7 @@ import { THEME_CSS, THEMES, THEME_LABELS, THEME_STORAGE_KEY } from "./themes.mjs
 // Same-origin bridge to the authoritative Python engine. The workspace never
 // calculates statutory/financial figures itself; it forwards to this service.
 export const ENGINE_BASE = process.env.CARAUTOPSY_ENGINE_URL || "http://127.0.0.1:8000";
+console.error("ENGINE_BASE is", ENGINE_BASE);
 
 export function proxyEngine(req, res, url, engineBase = ENGINE_BASE) {
   const allowedGet = new Set(["/health", "/defaults", "/facets", "/vehicles"]);
@@ -736,10 +737,25 @@ if (isMain) {
     if (url.pathname === "/api/vehicle-selector") {
       res.setHeader("Content-Type", "application/json; charset=utf-8");
       try {
-        const data = await loadInventory();
-        const records = buildSelectorIndex(data.rows);
+        const data = await loadInventory(ROOT, { allowOwnerInternal: false });
+        let rows = data.rows;
+        try {
+          const all = [];
+          let offset = 0;
+          while (true) {
+            const er = await fetch(ENGINE_BASE + "/vehicles?limit=100&offset=" + offset);
+            if (!er.ok) break;
+            const ej = await er.json();
+            const items = Array.isArray(ej.items) ? ej.items : [];
+            all.push(...items);
+            if (items.length < 100 || all.length >= (ej.total || 0)) break;
+            offset += 100;
+          }
+          if (all.length) rows = all;
+        } catch (e) { /* fallback to ledger rows */ }
+        const records = buildSelectorIndex(rows);
         res.writeHead(200);
-        res.end(req.method === "HEAD" ? "" : JSON.stringify({ count: records.length, total_configurations: data.counts?.unique_configurations ?? data.rows.length, records }));
+        res.end(req.method === "HEAD" ? "" : JSON.stringify({ count: records.length, total_configurations: rows.length, records }));
       } catch (error) {
         console.error("Vehicle selector index failed:", error);
         res.writeHead(503);
@@ -780,12 +796,19 @@ if (isMain) {
     try {
       const data = await loadInventory(ROOT, { allowOwnerInternal: false });
       try {
-        const er = await fetch(ENGINE_BASE + "/vehicles?limit=1000");
-        if (er.ok) {
+        const all = [];
+        let offset = 0;
+        while (true) {
+          const er = await fetch(ENGINE_BASE + "/vehicles?limit=100&offset=" + offset);
+          if (!er.ok) break;
           const ej = await er.json();
-          if (Array.isArray(ej.items)) data.selectorRecords = ej.items;
+          const items = Array.isArray(ej.items) ? ej.items : [];
+          all.push(...items);
+          if (items.length < 100 || all.length >= (ej.total || 0)) break;
+          offset += 100;
         }
-      } catch (e) { /* keep ledger fallback */ }
+        if (all.length) data.selectorRecords = all;
+      } catch (e) { console.error("selector fetch failed:", e && e.message); }
       res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false }));
     } catch (error) { console.error("Inventory load failed:", error); res.statusCode = 503; res.end("<!doctype html><h1>Vehicle inventory could not be loaded</h1><p>Check the local terminal for the missing or invalid source file.</p>"); }
   });
