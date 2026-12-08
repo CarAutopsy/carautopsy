@@ -212,7 +212,9 @@ export function buildSelectorRecord(source) {
       engineLabel: engineParts.join(" · "),
       powertrain: powertrain ?? "",
       priceLabel,
-      tcoReady: Boolean(source.accepted),
+      canonical: true,
+      tcoReady: source.accepted === true && source.quarantined !== true,
+      markets: [...new Set(offers.filter(o => o && ["AT","DE"].includes(String(o.country ?? o.market).toUpperCase()) && ((Number.isInteger(o.list_price_minor) && o.list_price_minor > 0) || (typeof o.purchase_price_excl_vat_eur === "number" && Number.isFinite(o.purchase_price_excl_vat_eur) && o.purchase_price_excl_vat_eur > 0))).map(o => String(o.country ?? o.market).toUpperCase()))],
       scenarioKeys: [],
       category: "Catalogue variant",
     };
