@@ -298,7 +298,7 @@ export function renderOwnershipReport(column, state) {
     <div class="fw-panel"><h2>Total ownership cost</h2><p class="muted" style="font-size:24px;font-weight:700">${money(total)}</p></div>
     <div class="fw-panel"><h2>Cost per kilometre</h2><p class="muted" style="font-size:24px;font-weight:700">${money(perKm)}</p></div>
   </div>`;
-  const breakdown = `<table class="tco-table fw-table"><thead><tr><th>Cost component</th><th class="num">Monthly</th><th class="num">Total over period</th></tr></thead><tbody>
+  const breakdown = `<h2>Ownership cost breakdown</h2><table class="tco-table fw-table"><thead><tr><th>Cost component</th><th class="num">Monthly</th><th class="num">Total over period</th></tr></thead><tbody>
     <tr><th scope="row">Depreciation</th><td class="num">${money(costs.depreciationEur === null ? null : (costs.depreciationEur / (state.years * 12)))}</td><td class="num">${money(costs.depreciationEur)}</td></tr>
     <tr><th scope="row">Financing / lease charges</th><td class="num">${money(costs.financingEur === null ? null : (costs.financingEur / (state.years * 12)))}</td><td class="num">${money(costs.financingEur)}</td></tr>
     <tr><th scope="row">Energy / fuel</th><td class="num">${money(costs.operatingTotalEur === null ? null : ((costs.operatingTotalEur - (costs.depreciationEur ?? 0) - (costs.financingEur ?? 0)) / (state.years * 12)))}</td><td class="num">${money(costs.operatingTotalEur)}</td></tr>
