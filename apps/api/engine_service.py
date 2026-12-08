@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlparse, unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
@@ -803,7 +803,7 @@ class Handler(BaseHTTPRequestHandler):
                 offset = max(0, int(qs.get("offset", ["0"])[0]))
                 _json(self, 200, {"items": items[offset:offset + limit], "total": len(items), "offset": offset, "limit": limit})
             elif parsed.path.startswith("/vehicles/"):
-                variant_id = parsed.path[len("/vehicles/"):]
+                variant_id = unquote(parsed.path[len("/vehicles/"):])
                 record = _variant_by_id(variant_id)
                 if record is None:
                     _json(self, 404, {"error": "not found"})
