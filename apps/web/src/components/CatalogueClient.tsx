@@ -2,8 +2,21 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import type { EngineCoverage, EngineVehicle } from "../lib/engine";
-import { buildCatalogueParams, summarizeCoverage } from "../lib/inventory";
+import type { EngineCoverage, EngineVehicle, EngineVehicleDetail } from "../lib/engine";
+import {
+  buildCatalogueParams,
+  firstOfferPriceLabel,
+  isCatalogueSort,
+  marketPriceLabels,
+  photoUrlFromDetail,
+  sortCatalogueItems,
+  specStrip,
+  summarizeCoverage,
+  tcoReadinessBadge,
+  vehicleMonogram,
+  type CatalogueSort,
+} from "../lib/inventory";
+import { MarketPrices, SpecStrip, StatusPill, VehiclePhoto } from "./Ui";
 
 const PAGE_SIZE = 24;
 
@@ -20,7 +33,15 @@ type Props = {
   initialBodyStyle?: string;
   initialQuery?: string;
   initialPage?: number;
+  initialSort?: string;
 };
+
+const SORT_OPTIONS: Array<{ value: CatalogueSort; label: string }> = [
+  { value: "default", label: "Recommended (calculation-ready first)" },
+  { value: "price_asc", label: "Price (lowest first)" },
+  { value: "power_desc", label: "Power (highest first)" },
+  { value: "completeness_desc", label: "Data completeness" },
+];
 
 function statusLabel(item: EngineVehicle): string {
   if (item.accepted) return "Calculation-ready";
@@ -35,6 +56,7 @@ export default function CatalogueClient({
   initialBodyStyle = "",
   initialQuery = "",
   initialPage = 0,
+  initialSort = "default",
 }: Props) {
   const [items, setItems] = useState<EngineVehicle[]>([]);
   const [facets, setFacets] = useState<Facets>(EMPTY_FACETS);
@@ -51,6 +73,8 @@ export default function CatalogueClient({
   const [selected, setSelected] = useState<string[]>([]);
   const [page, setPage] = useState(initialPage > 0 ? initialPage : 0);
   const [total, setTotal] = useState(0);
+  const [sort, setSort] = useState<CatalogueSort>(isCatalogueSort(initialSort) ? initialSort : "default");
+  const [details, setDetails] = useState<Record<string, EngineVehicleDetail>>({});
 
   const loadFacets = useCallback((signal: AbortSignal) => {
     setFacetStatus("loading");
@@ -143,13 +167,40 @@ export default function CatalogueClient({
     return () => controller.abort();
   }, [loadVehicles]);
 
+  // Spec/photo enrichment for calculation-ready cards. Failures degrade
+  // silently to the list payload; a missing detail never blocks the card.
+  useEffect(() => {
+    const controller = new AbortController();
+    const targets = items.filter((item) => item.accepted && !item.quarantined);
+    if (targets.length === 0) return;
+    Promise.all(
+      targets.map(async (item) => {
+        try {
+          const res = await fetch(`/api/vehicles/${encodeURIComponent(item.variant_id)}`, {
+            signal: controller.signal,
+            cache: "no-store",
+          });
+          if (!res.ok) return null;
+          return [item.variant_id, (await res.json()) as EngineVehicleDetail] as const;
+        } catch {
+          return null;
+        }
+      }),
+    ).then((entries) => {
+      if (controller.signal.aborted) return;
+      const fetched = Object.fromEntries(entries.filter((entry) => entry !== null));
+      if (Object.keys(fetched).length > 0) setDetails((current) => ({ ...current, ...fetched }));
+    });
+    return () => controller.abort();
+  }, [items]);
+
   const buildUrl = useCallback(
     (pageOverride: number) => {
-      const params = buildCatalogueParams({ q: query, make, model, year, powertrain, body_style: bodyStyle, page: pageOverride });
+      const params = buildCatalogueParams({ q: query, make, model, year, powertrain, body_style: bodyStyle, page: pageOverride, sort });
       const qs = params.toString();
       return qs ? `/catalogue/configurations?${qs}` : "/catalogue/configurations";
     },
-    [query, make, model, year, powertrain, bodyStyle],
+    [query, make, model, year, powertrain, bodyStyle, sort],
   );
 
   // Keep the address bar shareable; pagination pushes history so browser
@@ -168,6 +219,8 @@ export default function CatalogueClient({
       setYear(params.get("year") ?? "");
       setPowertrain(params.get("powertrain") ?? "");
       setBodyStyle(params.get("body_style") ?? "");
+      const urlSort = params.get("sort");
+      setSort(isCatalogueSort(urlSort) ? urlSort : "default");
       const parsed = Number.parseInt(params.get("page") ?? "0", 10);
       setPage(Number.isFinite(parsed) && parsed > 0 ? parsed : 0);
     }
@@ -189,8 +242,20 @@ export default function CatalogueClient({
     loadFacets(new AbortController().signal);
   }
 
+  function resetFilters() {
+    setQuery("");
+    setMake("");
+    setModel("");
+    setYear("");
+    setPowertrain("");
+    setBodyStyle("");
+    setSort("default");
+    setPage(0);
+  }
+
   const counts = summarizeCoverage(coverage);
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const sortedItems = sortCatalogueItems(items, sort, details);
 
   function toggle(id: string) {
     setSelected((current) =>
@@ -277,6 +342,24 @@ export default function CatalogueClient({
           </select>
         </label>
       </section>
+      <div className="catalogue-toolbar">
+        <label className="catalogue-sort">
+          Sort by
+          <select
+            className="input"
+            data-testid="catalogue-sort"
+            value={sort}
+            onChange={(e) => { if (isCatalogueSort(e.target.value)) setSort(e.target.value); }}
+          >
+            {SORT_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>{option.label}</option>
+            ))}
+          </select>
+        </label>
+        <button type="button" className="button button-secondary" data-testid="catalogue-reset-filters" onClick={resetFilters}>
+          Reset filters
+        </button>
+      </div>
       <section className="card">
         <h2>Inventory status</h2>
         <p className="muted small">
@@ -284,19 +367,31 @@ export default function CatalogueClient({
         </p>
       </section>
       {loading && <p className="muted">Loading variants...</p>}
-      {items.some((item) => item.accepted) && (
+      {sortedItems.length > 0 && (
         <section className="vehicle-card-grid">
-          {items.filter((item) => item.accepted).map((item) => (
-            <a key={item.variant_id} className="vehicle-card" href={`/vehicles/${encodeURIComponent(item.variant_id)}`}>
-              <div className="vehicle-card-photo" aria-hidden="true">Photo pending rights clearance</div>
-              <div className="vehicle-card-body">
-                <h3>{item.make} {item.model}</h3>
-                <p className="muted small">{item.variant_name}</p>
-                <p className="muted small">{item.powertrain} · {item.body_style}</p>
-                <p className="muted small">{(() => { const o = (item.offers?.[0] || {}) as Record<string, unknown>; return o.list_price_minor ? `${(Number(o.list_price_minor) / 100).toLocaleString("de-AT")} EUR` : "Price unavailable"; })()}</p>
-              </div>
-            </a>
-          ))}
+          {sortedItems.map((item) => {
+            const badge = tcoReadinessBadge(item);
+            const prices = marketPriceLabels(item.offers);
+            const detail = details[item.variant_id];
+            const chips = specStrip(detail?.record ?? { identity: { powertrain: item.powertrain } });
+            const name = item.make && item.model ? `${item.make} ${item.model}` : "Vehicle";
+            return (
+              <a key={item.variant_id} className="vehicle-card" href={`/vehicles/${encodeURIComponent(item.variant_id)}`}>
+                <VehiclePhoto
+                  photoUrl={photoUrlFromDetail(detail)}
+                  monogram={vehicleMonogram(item.make, item.model)}
+                  alt={name}
+                />
+                <div className="vehicle-card-body">
+                  <StatusPill label={badge.label} tone={badge.tone} />
+                  <h3>{item.make && item.model ? name : `${item.make || "Vehicle"} — incomplete identity`}</h3>
+                  <p className="muted small">{item.variant_name}</p>
+                  <SpecStrip chips={chips} />
+                  <MarketPrices at={prices.at} de={prices.de} fallback={firstOfferPriceLabel(item.offers)} />
+                </div>
+              </a>
+            );
+          })}
         </section>
       )}
       <section className="table-wrap">
@@ -313,7 +408,7 @@ export default function CatalogueClient({
             </tr>
           </thead>
           <tbody>
-            {items.map((item) => (
+            {sortedItems.map((item) => (
               <tr key={item.variant_id} data-variant-id={item.variant_id}>
                 <th scope="row">
                   <a href={`/vehicles/${encodeURIComponent(item.variant_id)}`}>{item.make && item.model ? `${item.make} ${item.model} ${item.variant_name || ""}` : `${item.make || "Vehicle"} — incomplete identity`}</a>

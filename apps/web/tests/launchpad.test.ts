@@ -3,7 +3,19 @@ import { test } from "node:test";
 import { businessEstimate } from "../src/lib/business.ts";
 import { estimateOwnership } from "../src/app/estimate/ownership.mjs";
 import { formatEur, loanPayment, recalculate, type Baseline, type Vehicle } from "../src/lib/vehicle.ts";
-import { buildCatalogueParams, cardFromDetail, humanizeFieldPath, summarizeCoverage } from "../src/lib/inventory.ts";
+import {
+  buildCatalogueParams,
+  cardFromDetail,
+  firstOfferPriceLabel,
+  humanizeFieldPath,
+  marketPriceLabels,
+  photoUrlFromDetail,
+  sortCatalogueItems,
+  specStrip,
+  summarizeCoverage,
+  tcoReadinessBadge,
+  vehicleMonogram,
+} from "../src/lib/inventory.ts";
 
 const baseline: Baseline = {
   annualKm: 15000,
@@ -153,4 +165,139 @@ test("vehicle detail payload maps to a customer card without leaking internals",
   assert.equal(cardFromDetail({ record: { identity: {} } }), null);
   assert.equal(cardFromDetail({ record: { variant_id: "x", identity: {} } }), null);
   assert.equal(cardFromDetail(null), null);
+});
+
+test("readiness pill never inflates held or unverified records", () => {
+  assert.deepEqual(tcoReadinessBadge({ accepted: true }), { label: "Calculation-ready", tone: "ready" });
+  assert.deepEqual(tcoReadinessBadge({ accepted: false }), { label: "Research Only", tone: "research" });
+  assert.deepEqual(tcoReadinessBadge({}), { label: "Research Only", tone: "research" });
+  assert.deepEqual(tcoReadinessBadge({ accepted: true, quarantined: true }), { label: "Quarantined", tone: "held" });
+  assert.deepEqual(
+    tcoReadinessBadge({ accepted: false, tco_ready_markets: ["AT", "DE"] }),
+    { label: "Research Only", tone: "research" },
+  );
+});
+
+test("readiness pill shows explicit per-market TCO readiness only when accepted", () => {
+  assert.equal(tcoReadinessBadge({ accepted: true, tco_ready_markets: ["AT", "DE"] }).label, "AT + DE TCO Ready");
+  assert.equal(tcoReadinessBadge({ accepted: true, tco_ready_markets: ["at"] }).label, "AT TCO Ready");
+  assert.equal(tcoReadinessBadge({ accepted: true, tco_ready_markets: ["DE"] }).label, "DE TCO Ready");
+  assert.equal(tcoReadinessBadge({ accepted: true, tco_ready_markets: ["CH", 7, null] }).label, "Calculation-ready");
+  assert.equal(tcoReadinessBadge({ accepted: true, tco_ready_markets: "AT" }).label, "Calculation-ready");
+});
+
+test("AT / DE price labels use country-tagged offers and never render zero or invented prices", () => {
+  const labels = marketPriceLabels([
+    { country: "AT", list_price_minor: 3999000 },
+    { market: "DE", purchase_price_excl_vat_eur: 35000 },
+  ]);
+  assert.match(labels.at?.replace(/\u00a0/g, " ") ?? "", /39\.990/);
+  assert.equal(labels.de?.replace(/[\u00a0\u202f]/g, " "), "35 000 EUR net");
+  assert.deepEqual(marketPriceLabels([{ country: "AT", list_price_minor: 0 }]), { at: null, de: null });
+  assert.deepEqual(marketPriceLabels([{ country: "DE", list_price_minor: -5 }]), { at: null, de: null });
+  assert.deepEqual(marketPriceLabels([{ list_price_minor: 100000 }]), { at: null, de: null });
+  assert.deepEqual(marketPriceLabels(null), { at: null, de: null });
+  assert.deepEqual(marketPriceLabels(["malformed", null]), { at: null, de: null });
+});
+
+test("first-offer fallback price stays null-safe", () => {
+  assert.match(firstOfferPriceLabel([{ list_price_minor: 2500000 }])?.replace(/\u00a0/g, " ") ?? "", /25\.000/);
+  assert.equal(firstOfferPriceLabel([{ list_price_minor: 0 }]), null);
+  assert.equal(firstOfferPriceLabel([]), null);
+  assert.equal(firstOfferPriceLabel(undefined), null);
+});
+
+test("spec strip formats available metrics and omits missing ones cleanly", () => {
+  const chips = specStrip({
+    identity: { powertrain: "bev" },
+    energy: { battery_usable_wh: 60000, range_m: { wltp: 430000 } },
+    performance: { power_w: 208000 },
+  });
+  assert.deepEqual(chips, [
+    { label: "Powertrain", value: "Battery electric" },
+    { label: "Battery", value: "60 kWh" },
+    { label: "WLTP range", value: "430 km" },
+    { label: "Power", value: "208 kW" },
+  ]);
+  const partial = specStrip({ identity: { powertrain: "ice_diesel" }, energy: { battery_usable_wh: null }, performance: {} });
+  assert.deepEqual(partial, [{ label: "Powertrain", value: "Diesel" }]);
+  assert.deepEqual(specStrip(null), []);
+  assert.deepEqual(specStrip({}), []);
+});
+
+test("spec strip falls back to gross battery and combustion power without inventing values", () => {
+  const chips = specStrip({
+    energy: { battery_usable_wh: null, battery_gross_wh: 79000 },
+    performance: { power_w: null, combustion_engine_power_w: 110000 },
+  });
+  assert.deepEqual(chips, [
+    { label: "Battery", value: "79 kWh" },
+    { label: "Power", value: "110 kW" },
+  ]);
+  assert.deepEqual(specStrip({ energy: { battery_usable_wh: 0 }, performance: { power_w: -1 } }), []);
+});
+
+test("monogram derives from real identity and never fabricates one", () => {
+  assert.equal(vehicleMonogram("Tesla", "Model 3"), "TM");
+  assert.equal(vehicleMonogram("VW", "ID.3"), "VI");
+  assert.equal(vehicleMonogram(null, null), "—");
+  assert.equal(vehicleMonogram("", "  "), "—");
+});
+
+test("photo url requires a reviewed licence and a local asset path", () => {
+  const detail = (media: unknown) => ({ record: { extensions: { media } } });
+  assert.equal(
+    photoUrlFromDetail(detail({ licence_status: "REVIEWED", photo_url: "/media/vehicles/x/front.jpg" })),
+    "/media/vehicles/x/front.jpg",
+  );
+  assert.equal(photoUrlFromDetail(detail({ licence_status: "UNVERIFIED", photo_url: "/media/x.jpg" })), null);
+  assert.equal(photoUrlFromDetail(detail({ licence_status: "REVIEWED", photo_url: "https://cdn.example/x.jpg" })), null);
+  assert.equal(photoUrlFromDetail(detail({ licence_status: "REVIEWED", photo_url: "//cdn.example/x.jpg" })), null);
+  assert.equal(photoUrlFromDetail(detail({ licence_status: "REVIEWED" })), null);
+  assert.equal(photoUrlFromDetail({ record: {} }), null);
+  assert.equal(photoUrlFromDetail(null), null);
+});
+
+const sortItems = [
+  { variant_id: "b.no-price", accepted: true, offers: [], missing_mandatory_inputs: [], unavailable_fields: [] },
+  { variant_id: "a.cheap", accepted: true, offers: [{ list_price_minor: 2000000 }], missing_mandatory_inputs: [], unavailable_fields: [] },
+  { variant_id: "c.dear", accepted: true, offers: [{ list_price_minor: 5000000 }], missing_mandatory_inputs: [], unavailable_fields: [] },
+  { variant_id: "d.held", accepted: true, quarantined: true, offers: [{ list_price_minor: 1000000 }], missing_mandatory_inputs: [], unavailable_fields: [] },
+];
+
+test("default sort preserves the engine order", () => {
+  assert.deepEqual(sortCatalogueItems(sortItems, "default").map((item) => item.variant_id), sortItems.map((item) => item.variant_id));
+});
+
+test("price sort is null-safe: missing prices sort last, never as zero", () => {
+  const sorted = sortCatalogueItems(sortItems, "price_asc").map((item) => item.variant_id);
+  assert.deepEqual(sorted, ["d.held", "a.cheap", "c.dear", "b.no-price"]);
+});
+
+test("power sort uses detail records and puts missing power last", () => {
+  const details = {
+    "a.cheap": { record: { performance: { power_w: 150000 } } },
+    "c.dear": { record: { performance: { power_w: 250000 } } },
+  };
+  const sorted = sortCatalogueItems(sortItems, "power_desc", details).map((item) => item.variant_id);
+  assert.deepEqual(sorted, ["c.dear", "a.cheap", "b.no-price", "d.held"]);
+  assert.deepEqual(sortCatalogueItems(sortItems, "power_desc").map((item) => item.variant_id), ["a.cheap", "b.no-price", "c.dear", "d.held"]);
+});
+
+test("completeness sort ranks held records last and tolerates missing field lists", () => {
+  const items = [
+    { variant_id: "x.held", accepted: true, quarantined: true, missing_mandatory_inputs: [], unavailable_fields: [] },
+    { variant_id: "y.gaps", accepted: false, missing_mandatory_inputs: ["offers.0.list_price_minor"], unavailable_fields: ["energy.range_m.wltp"] },
+    { variant_id: "z.full", accepted: true, missing_mandatory_inputs: [], unavailable_fields: [] },
+    { variant_id: "w.sparse" },
+  ];
+  const sorted = sortCatalogueItems(items, "completeness_desc").map((item) => item.variant_id);
+  assert.deepEqual(sorted, ["w.sparse", "z.full", "y.gaps", "x.held"]);
+});
+
+test("catalogue query builder carries a non-default sort and rejects unknown values", () => {
+  assert.equal(buildCatalogueParams({ sort: "price_asc" }).get("sort"), "price_asc");
+  assert.equal(buildCatalogueParams({ sort: "default" }).get("sort"), null);
+  assert.equal(buildCatalogueParams({ sort: "bogus" }).get("sort"), null);
+  assert.equal(buildCatalogueParams({}).get("sort"), null);
 });
