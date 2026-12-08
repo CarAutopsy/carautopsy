@@ -5,13 +5,12 @@ import Link from "next/link";
 import type { EngineCoverage, EngineVehicle, EngineVehicleDetail } from "../lib/engine";
 import {
   buildCatalogueParams,
-  filterByTcoReadiness,
   firstOfferPriceLabel,
   isCatalogueSort,
   isTcoReadinessFilter,
   marketPriceLabels,
   photoUrlFromDetail,
-  sortCatalogueItems,
+  queryAuthoritativeCatalogue,
   specStrip,
   summarizeCoverage,
   tcoReadinessBadge,
@@ -271,8 +270,25 @@ export default function CatalogueClient({
   }
 
   const counts = summarizeCoverage(coverage);
+  // SSOT projection helper: filter + global sort across the full fetched
+  // catalogue before pagination slicing. Missing metrics stay null (never 0).
+  // The API already paginates; we apply the SSOT filter/sort deterministically
+  // to the fetched set and avoid double-slicing (page handled by API offset).
+  const catalogueProjection = queryAuthoritativeCatalogue(
+    items,
+    {
+      query,
+      make,
+      market: "",
+      readinessState: tcoReadiness,
+      sortBy: sort,
+      page: 0,
+      pageSize: Math.max(items.length, PAGE_SIZE),
+    },
+    details,
+  );
+  const sortedItems = catalogueProjection.items;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const sortedItems = sortCatalogueItems(filterByTcoReadiness(items, tcoReadiness), sort, details);
   const readinessLabel = TCO_READINESS_OPTIONS.find((option) => option.value === tcoReadiness)?.label ?? "All vehicles";
   const activeFilters = ([
     ["Search", query],

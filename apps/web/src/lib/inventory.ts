@@ -109,6 +109,57 @@ function readyMarketsOf(value: unknown): string[] {
   return [...new Set(markets)];
 }
 
+/**
+ * SSOT catalogue readiness states (customer-facing projection):
+ * - RESEARCH_OBSERVATION: observed/researched record; not a statutory input and
+ *   not engine-accepted. Missing evidence stays visible, never inflated.
+ * - STATUTORY_INPUT_READY: upstream evidence marks statutory inputs ready for a
+ *   market (e.g. TCO readiness matrix / explicit ready markets) but this is NOT
+ *   the same as an engine-accepted calculation result.
+ * - ENGINE_ACCEPTED: the engine adapter/service accepted the record for
+ *   calculation (accepted===true, not quarantined). This reflects engine
+ *   acceptance, not browser-side tax math.
+ */
+export type CatalogueReadinessState =
+  | "RESEARCH_OBSERVATION"
+  | "STATUTORY_INPUT_READY"
+  | "ENGINE_ACCEPTED";
+
+export type CatalogueReadinessInput = {
+  accepted?: boolean;
+  quarantined?: boolean;
+  tco_ready_markets?: unknown;
+  // Upstream (matrix/ledger-derived) signals; may be absent on engine API rows.
+  tcoReady?: boolean;
+  tco_ready?: boolean;
+  statutory_input_ready?: boolean;
+  tcoTier?: string | null;
+  missing_mandatory_inputs?: unknown;
+};
+
+/**
+ * Classify readiness without computing statutory tax. Engine acceptance is
+ * driven only by the engine/adapter acceptance signal. Statutory input readiness
+ * is driven only by explicit upstream readiness signals.
+ */
+export function classifyCatalogueReadiness(item: CatalogueReadinessInput): CatalogueReadinessState {
+  if (item.quarantined === true) return "RESEARCH_OBSERVATION";
+  if (item.accepted === true) return "ENGINE_ACCEPTED";
+
+  const explicitStatutoryReady =
+    item.statutory_input_ready === true ||
+    item.tcoReady === true ||
+    item.tco_ready === true;
+  const hasReadyMarkets = readyMarketsOf(item.tco_ready_markets).length > 0;
+  const tier = typeof item.tcoTier === "string" ? item.tcoTier.toUpperCase() : "";
+  const tierReady = tier.includes("READY") && !tier.includes("NOT") && !tier.includes("MISSING");
+
+  if (explicitStatutoryReady || hasReadyMarkets || tierReady) {
+    return "STATUTORY_INPUT_READY";
+  }
+  return "RESEARCH_OBSERVATION";
+}
+
 // Readiness is never inflated: held (quarantined) and unaccepted records are
 // always research-only, and per-market "TCO Ready" labels appear only when
 // the payload carries explicit ready markets. Without them an accepted
@@ -149,6 +200,34 @@ export function filterByTcoReadiness<T extends { accepted?: boolean; quarantined
   if (filter === "ready") return items.filter(isReady);
   if (filter === "research") return items.filter((item) => !isReady(item));
   return [];
+}
+
+export const CATALOGUE_READINESS_FILTERS = [
+  "all",
+  "RESEARCH_OBSERVATION",
+  "STATUTORY_INPUT_READY",
+  "ENGINE_ACCEPTED",
+] as const;
+
+export type CatalogueReadinessFilter = (typeof CATALOGUE_READINESS_FILTERS)[number];
+
+export function isCatalogueReadinessFilter(value: unknown): value is CatalogueReadinessFilter {
+  return typeof value === "string" && (CATALOGUE_READINESS_FILTERS as readonly string[]).includes(value);
+}
+
+export function matchesCatalogueReadiness(
+  item: CatalogueReadinessInput,
+  filter: CatalogueReadinessFilter | TcoReadinessFilter | "all",
+): boolean {
+  if (filter === "all") return true;
+  // Back-compat for existing UI filter values.
+  if (filter === "ready") return classifyCatalogueReadiness(item) === "ENGINE_ACCEPTED";
+  if (filter === "research") return classifyCatalogueReadiness(item) !== "ENGINE_ACCEPTED";
+  if (filter === "RESEARCH_OBSERVATION" || filter === "STATUTORY_INPUT_READY" || filter === "ENGINE_ACCEPTED") {
+    return classifyCatalogueReadiness(item) === filter;
+  }
+  // Fail closed for unknown values.
+  return false;
 }
 
 function offerRecord(offer: unknown): Record<string, unknown> | null {
@@ -335,6 +414,240 @@ export function humanizeFieldPath(path: string): string {
   const last = segments[segments.length - 1] || path;
   const cleaned = last.replace(/_/g, " ").trim();
   return cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : "Field";
+}
+
+export type CatalogueSearchableItem = SortableItem & {
+  make?: string | null;
+  model?: string | null;
+  variant_name?: string | null;
+  generation?: string | null;
+  powertrain?: string | null;
+  body_style?: string | null;
+  model_year_from?: number | string | null;
+  model_year_to?: number | string | null;
+  tco_ready_markets?: unknown;
+  tcoReady?: boolean;
+  tco_ready?: boolean;
+  statutory_input_ready?: boolean;
+  tcoTier?: string | null;
+  privacy_scope?: unknown;
+  scope?: unknown;
+};
+
+export type CatalogueQueryOptions = {
+  query?: string;
+  make?: string;
+  market?: string;
+  readinessState?: CatalogueReadinessFilter | TcoReadinessFilter | "all";
+  sortBy?: CatalogueSort;
+  page?: number;
+  pageSize?: number;
+};
+
+export type CatalogueQueryResult<T extends CatalogueSearchableItem> = {
+  items: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+  // Unified metadata for the authoritative projection.
+  metadata: {
+    authoritative: true;
+    projection: "PUBLIC_ONLY_AUTHORITATIVE_CATALOGUE";
+    scope: "PUBLIC_ONLY";
+    query: string;
+    make: string;
+    market: string;
+    readinessState: CatalogueReadinessFilter | TcoReadinessFilter | "all";
+    sortBy: CatalogueSort;
+    totalBeforePagination: number;
+    pageCount: number;
+  };
+};
+
+function normalizeText(value: unknown): string {
+  return typeof value === "string" ? value.trim().toLowerCase() : "";
+}
+
+function includesQuery(item: CatalogueSearchableItem, query: string): boolean {
+  const q = normalizeText(query);
+  if (!q) return true;
+  const haystack = [
+    item.variant_id,
+    item.make,
+    item.model,
+    item.variant_name,
+    item.generation,
+    item.powertrain,
+    item.body_style,
+  ]
+    .map(normalizeText)
+    .filter(Boolean)
+    .join(" ");
+  return haystack.includes(q);
+}
+
+function matchesMake(item: CatalogueSearchableItem, make: string): boolean {
+  const needle = normalizeText(make);
+  if (!needle) return true;
+  return normalizeText(item.make) === needle;
+}
+
+function hasMarket(item: CatalogueSearchableItem, market: string): boolean {
+  const needle = typeof market === "string" ? market.trim().toUpperCase() : "";
+  if (!needle) return true;
+  const readyMarkets = readyMarketsOf(item.tco_ready_markets);
+  if (readyMarkets.includes(needle as (typeof READY_MARKETS)[number])) return true;
+  const offers = Array.isArray(item.offers) ? item.offers : [];
+  return offers.some((entry) => {
+    const offer = offerRecord(entry);
+    return offer ? offerCountry(offer) === needle : false;
+  });
+}
+
+function isPublicOnlyEligible(item: CatalogueSearchableItem): boolean {
+  // Fail closed for explicit non-public scopes. Engine API rows carry no scope
+  // field and are treated as the public catalogue projection.
+  const scope = item.privacy_scope ?? item.scope;
+  if (typeof scope === "string") {
+    const normalized = scope.trim().toUpperCase();
+    if (!normalized) return true;
+    if (normalized.includes("LOCAL_ONLY") || normalized.includes("PRIVATE") || normalized.includes("INTERNAL")) {
+      return false;
+    }
+    return normalized.includes("PUBLIC");
+  }
+  if (Array.isArray(scope)) {
+    const normalized = scope.map((v) => String(v).trim().toUpperCase());
+    if (normalized.some((v) => v.includes("LOCAL_ONLY") || v.includes("PRIVATE"))) return false;
+    return normalized.length === 0 ? true : normalized.some((v) => v.includes("PUBLIC"));
+  }
+  return true;
+}
+
+function compareNullableNumber(a: number | null, b: number | null, direction: "asc" | "desc"): number {
+  // Missing values always sort last; null/undefined are never coerced to 0.
+  if (a === null && b === null) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return direction === "asc" ? a - b : b - a;
+}
+
+function sortMetricPrice(item: CatalogueSearchableItem): number | null {
+  const list = Array.isArray(item.offers) ? item.offers : [];
+  for (const entry of list) {
+    const offer = offerRecord(entry);
+    if (!offer) continue;
+    const minor = finite(offer.list_price_minor);
+    if (minor !== null && minor > 0) return minor / 100;
+    const net = finite(offer.purchase_price_excl_vat_eur);
+    if (net !== null && net > 0) return net;
+  }
+  return null;
+}
+
+function sortMetricPower(detail: unknown): number | null {
+  const performance = record(record(record(detail)?.record)?.performance);
+  const watts = performance ? finite(performance.power_w) : null;
+  return watts !== null && watts > 0 ? watts : null;
+}
+
+export function sortCatalogueItemsGlobal<T extends CatalogueSearchableItem>(
+  items: T[],
+  sort: CatalogueSort,
+  details?: Record<string, unknown>,
+): T[] {
+  const next = [...items];
+  const byId = (a: T, b: T) => String(a.variant_id).localeCompare(String(b.variant_id));
+  if (sort === "price_asc") {
+    next.sort((a, b) => compareNullableNumber(sortMetricPrice(a), sortMetricPrice(b), "asc") || byId(a, b));
+  } else if (sort === "power_desc") {
+    next.sort(
+      (a, b) =>
+        compareNullableNumber(sortMetricPower(details?.[a.variant_id]), sortMetricPower(details?.[b.variant_id]), "desc") ||
+        byId(a, b),
+    );
+  } else if (sort === "completeness_desc") {
+    // Deterministic completeness ordering over the full set. Held/quarantined and
+    // missing inputs sort last; missing counts never become "more complete".
+    const completeness = (item: T) => {
+      const missingMandatory = listLength(item.missing_mandatory_inputs);
+      const missingUnavailable = listLength(item.unavailable_fields);
+      const quarantinedPenalty = item.quarantined === true ? 1 : 0;
+      const unknownPenalty = missingMandatory > 0 || missingUnavailable > 0 ? 0 : 0;
+      // Higher score = better completeness.
+      return -(quarantinedPenalty * 1_000_000 + missingMandatory * 1_000 + missingUnavailable + unknownPenalty);
+    };
+    next.sort((a, b) => compareNullableNumber(completeness(a), completeness(b), "desc") || byId(a, b));
+  } else {
+    // default: preserve accepted-first then stable id (engine order compatible).
+    next.sort((a, b) => {
+      const aReady = a.accepted === true && a.quarantined !== true ? 0 : 1;
+      const bReady = b.accepted === true && b.quarantined !== true ? 0 : 1;
+      return aReady - bReady || byId(a, b);
+    });
+  }
+  return next;
+}
+
+/**
+ * Global authoritative catalogue query: filter + sort across the FULL catalogue
+ * BEFORE pagination slicing. Missing numeric metrics sort last and are never
+ * coerced to zero. Only PUBLIC_ONLY-eligible records are exposed.
+ */
+export function queryAuthoritativeCatalogue<T extends CatalogueSearchableItem>(
+  items: T[],
+  options: CatalogueQueryOptions = {},
+  details?: Record<string, unknown>,
+): CatalogueQueryResult<T> {
+  const query = options.query ?? "";
+  const make = options.make ?? "";
+  const market = options.market ?? "";
+  const readinessState = options.readinessState ?? "all";
+  const sortBy = isCatalogueSort(options.sortBy) ? options.sortBy : "default";
+  const pageSizeRaw = typeof options.pageSize === "number" && Number.isFinite(options.pageSize) ? Math.floor(options.pageSize) : items.length || 1;
+  const pageSize = Math.max(1, pageSizeRaw);
+  const requestedPage = typeof options.page === "number" && Number.isFinite(options.page) ? Math.floor(options.page) : 0;
+
+  // 1) Scope/filter over full catalogue.
+  const filtered = items.filter((item) => {
+    if (!isPublicOnlyEligible(item)) return false;
+    if (!matchesMake(item, make)) return false;
+    if (!hasMarket(item, market)) return false;
+    if (!includesQuery(item, query)) return false;
+    if (!matchesCatalogueReadiness(item, readinessState)) return false;
+    return true;
+  });
+
+  // 2) Global sort over full filtered set (before pagination).
+  const sorted = sortCatalogueItemsGlobal(filtered, sortBy, details);
+
+  // 3) Pagination slice last.
+  const total = sorted.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.min(Math.max(0, requestedPage), totalPages - 1);
+  const start = page * pageSize;
+  const paged = sorted.slice(start, start + pageSize);
+
+  return {
+    items: paged,
+    total,
+    page,
+    pageSize,
+    totalPages,
+    metadata: {
+      authoritative: true,
+      projection: "PUBLIC_ONLY_AUTHORITATIVE_CATALOGUE",
+      scope: "PUBLIC_ONLY",
+      query: query.trim(),
+      make: make.trim(),
+      market: market.trim().toUpperCase(),
+      readinessState,
+      sortBy,
+      totalBeforePagination: total,
+      pageCount: paged.length,
+    },
+  };
 }
 
 // Stable query builder for /catalogue deep links; omits empty values and
