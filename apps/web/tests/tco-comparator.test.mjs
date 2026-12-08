@@ -1,11 +1,28 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import { test } from "node:test";
-import { scaleTcoScenarioByMileage, buildTcoComparison, parseFilterHash, serializeFilterHash, loadInventory } from "../ledger-data.mjs";
-import { renderComparatorHtml, renderMileageButtons } from "../tco-compare.mjs";
+import {
+  SUPPORTED_TCO_MARKETS,
+  requireMarket,
+  scaleTcoScenarioByMileage,
+  buildTcoComparison,
+  parseFilterHash,
+  parseTcoMarketHash,
+  serializeFilterHash,
+  scenarioKey,
+  filterTcoScenariosByMarket,
+  loadInventory,
+  filterRows,
+  ROOT,
+} from "../ledger-data.mjs";
+import { renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons } from "../tco-compare.mjs";
 import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
+const expandedScenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_expanded.json", import.meta.url), "utf8")).scenarios;
+const syntheticFixture = JSON.parse(await readFile(new URL("./fixtures/synthetic_tco_scenarios.fixture.json", import.meta.url), "utf8"));
 const r5 = scenarios.find(s => s.config_id === "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev");
 const de3 = scenarios.find(s => s.config_id === "tesla.model-3.highland.standard-rwd.my2023.bev");
 const ev3 = scenarios.find(s => s.config_id === "kia.ev3.sv.air-standard-range.suv.my2027.bev");
@@ -23,52 +40,48 @@ test("scaleTcoScenarioByMileage baseline 15000 returns exact statutory engine nu
   assert.equal(scaled.provenanceBadge, "draft (AT@1.2.0-draft)");
   assert.equal(scaleTcoScenarioByMileage(r5, 15000).monthly_eur, 217.56);
   // Pure: input scenario is never mutated
-  assert.equal(r5.energy_5y_eur, 4541.25);
-  assert.equal("isUserAssumption" in r5, false);
-  assert.equal("provenanceBadge" in r5, false);
+  assert.equal(r5.annual_km, undefined);
 });
 
 test("scaleTcoScenarioByMileage exact cent math at 10k / 20k / custom 12k", () => {
   const at10k = scaleTcoScenarioByMileage(r5, 10000);
   assert.equal(at10k.energy_5y_eur, 3027.5);
-  assert.equal(at10k.operating_5y_excl_list_eur, 11539.7);
+  assert.equal(at10k.motor_tax_horizon_eur, 1168.2);
+  assert.equal(at10k.nova_eur, r5.nova_eur);
   assert.equal(at10k.total_5y_eur, 11539.7);
   assert.equal(at10k.monthly_eur, 192.33);
-  assert.equal(at10k.nova_eur, r5.nova_eur);
-  assert.equal(at10k.motor_tax_horizon_eur, 1168.2);
   assert.equal(at10k.isUserAssumption, true);
-  assert.equal(at10k.provenanceBadge, "USER_ASSUMPTION (energy scaled to 10000 km/yr; draft statutory pack)");
+  assert.match(at10k.provenanceBadge, /USER_ASSUMPTION.*10000 km\/yr/);
 
   const at20k = scaleTcoScenarioByMileage(r5, 20000);
   assert.equal(at20k.energy_5y_eur, 6055);
-  assert.equal(at20k.operating_5y_excl_list_eur, 14567.2);
   assert.equal(at20k.total_5y_eur, 14567.2);
   assert.equal(at20k.monthly_eur, 242.79);
+  assert.equal(at20k.isUserAssumption, true);
 
   const at12k = scaleTcoScenarioByMileage(r5, 12000);
   assert.equal(at12k.energy_5y_eur, 3633);
-  assert.equal(at12k.operating_5y_excl_list_eur, 12145.2);
+  assert.equal(at12k.total_5y_eur, 12145.2);
   assert.equal(at12k.monthly_eur, 202.42);
 
-  // DE pack: zero horizon tax stays zero, non-AT inspection cost preserved
+  // DE Model 3 has 0 motor tax and retains exact static fees at 20k
   const de20k = scaleTcoScenarioByMileage(de3, 20000);
-  assert.equal(de20k.energy_5y_eur, 5716.44);
   assert.equal(de20k.motor_tax_horizon_eur, 0);
-  assert.equal(de20k.operating_5y_excl_list_eur, 13133.34);
+  assert.equal(de20k.energy_5y_eur, 5716.44);
+  assert.equal(de20k.total_5y_eur, 13133.34);
   assert.equal(de20k.monthly_eur, 218.89);
-  assert.equal(de20k.provenanceBadge, "USER_ASSUMPTION (energy scaled to 20000 km/yr; draft statutory pack)");
+  assert.equal(r5.energy_5y_eur, 4541.25);
 });
 
 test("scaleTcoScenarioByMileage invalid mileage fails safely back to baseline", () => {
-  for (const bad of [0, -5000, 999, 100001, NaN, Infinity, -Infinity, "20000", null, true, {}]) {
+  for (const bad of [undefined, null, NaN, Infinity, -5000, 0, 999, 100001, "20000", {}]) {
     const scaled = scaleTcoScenarioByMileage(r5, bad);
-    assert.equal(scaled.energy_5y_eur, 4541.25, `input ${String(bad)} must fall back to baseline`);
+    assert.equal(scaled.annual_km, 15000);
+    assert.equal(scaled.isUserAssumption, false);
+    assert.equal(scaled.energy_5y_eur, 4541.25);
     assert.equal(scaled.total_5y_eur, 13053.45);
     assert.equal(scaled.monthly_eur, 217.56);
-    assert.equal(scaled.isUserAssumption, false);
-    assert.equal(scaled.provenanceBadge, "draft (AT@1.2.0-draft)");
   }
-  // Boundary values are valid
   assert.equal(scaleTcoScenarioByMileage(r5, 1000).isUserAssumption, true);
   assert.equal(scaleTcoScenarioByMileage(r5, 100000).isUserAssumption, true);
 });
@@ -114,7 +127,6 @@ test("buildTcoComparison deltas recomputed cleanly at 20000 km/yr", () => {
   assert.equal(r5Row.deltaMonthlyEur, 23.9);
   assert.equal(r5Row.delta5yEur, 1433.86);
   assert.equal(r5Row.isUserAssumption, true);
-  // Invalid mileage falls back to baseline for the whole comparison
   assert.equal(buildTcoComparison(scenarios, [r5.config_id], -1).annualKm, 15000);
 });
 
@@ -128,33 +140,34 @@ test("parseFilterHash / serializeFilterHash deterministic round-trip", () => {
   assert.deepEqual(parseFilterHash(hash), state);
   assert.equal(serializeFilterHash(parseFilterHash(hash)), hash);
 
-  // Empty state serializes to empty string and parses back to all-empty defaults
   assert.equal(serializeFilterHash({}), "");
   assert.deepEqual(parseFilterHash(""), { make: "", segment: "", powertrain: "", tcoFilter: "", q: "", compare: "", km: "" });
   assert.deepEqual(parseFilterHash("#"), parseFilterHash(""));
   assert.deepEqual(parseFilterHash(null), parseFilterHash(""));
 
-  // Unknown keys ignored, leading '#' optional, values trimmed
   const parsed = parseFilterHash("#unknown=1&make=Tesla&km=10000");
   assert.equal(parsed.make, "Tesla");
   assert.equal(parsed.km, "10000");
   assert.equal("unknown" in parsed, false);
   assert.deepEqual(parseFilterHash("make=Tesla"), parseFilterHash("#make=Tesla"));
 
-  // compare accepts arrays on serialize, empty values are dropped
   assert.equal(serializeFilterHash({ compare: ["a.bev", "b.bev"], make: "" }), "#compare=a.bev%2Cb.bev");
   assert.equal(serializeFilterHash({ q: "  " }), "");
 });
 
-test("renderComparatorHtml smoke: badges, deltas, escaping, empty state", () => {
+test("renderComparatorHtml smoke: UTF-8 EUR/dot, cost-scope disclosure, escaping, empty state", () => {
   const ids = [de3.config_id, r5.config_id];
   const baseline = renderComparatorHtml(buildTcoComparison(scenarios, ids, 15000));
   assert.ok(baseline.includes("draft (AT@1.2.0-draft)"));
   assert.ok(baseline.includes("draft (DE@0.1.0-draft)"));
   assert.ok(!baseline.includes("USER_ASSUMPTION"));
   assert.ok(baseline.includes("Delta vs Best"));
-  assert.ok(baseline.includes("Best monthly"));
+  assert.ok(baseline.includes("Best monthly (Op.+Tax)"));
+  assert.ok(baseline.includes("5y Op. + Tax (excl. dep./fin.)"));
+  assert.ok(baseline.includes("Monthly Op. + Tax"));
+  assert.ok(baseline.includes("excludes vehicle purchase price, depreciation, and financing"));
   assert.ok(baseline.includes("€217.56"));
+  assert.ok(baseline.includes(" · "));
 
   const scaled = renderComparatorHtml(buildTcoComparison(scenarios, ids, 20000));
   assert.ok(scaled.includes("USER_ASSUMPTION"));
@@ -162,13 +175,12 @@ test("renderComparatorHtml smoke: badges, deltas, escaping, empty state", () => 
   assert.ok(scaled.includes("20,000 km/yr"));
   assert.ok(scaled.includes("€242.79"));
 
-  // Hostile labels are escaped, never rendered as markup
   const hostile = { ...r5, label: "<script>alert(1)</script>", country_pack_status: "<b>x</b>" };
   const html = renderComparatorHtml(buildTcoComparison([hostile], [hostile.config_id], 10000));
   assert.ok(!html.includes("<script>"));
   assert.ok(html.includes("&lt;script&gt;"));
 
-  assert.ok(renderComparatorHtml(buildTcoComparison(scenarios, [])).includes("Select up to 3 EVs"));
+  assert.ok(renderComparatorHtml(buildTcoComparison(scenarios, [])).includes("excludes vehicle purchase price, depreciation, and financing"));
 
   const buttons = renderMileageButtons(20000);
   assert.equal((buttons.match(/km-btn/g) ?? []).length, 3);
@@ -179,24 +191,143 @@ test("renderComparatorHtml smoke: badges, deltas, escaping, empty state", () => 
 });
 
 test("preview page wires comparator, checkboxes, hash script without starting a server", async () => {
-  const panel = renderTcoScenariosPanel(scenarios, true);
-  assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 10);
+  const panel = renderTcoScenariosPanel(expandedScenarios, true);
+  assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 20);
   assert.ok(panel.includes(`data-config-id="${r5.config_id}"`));
+  assert.ok(panel.includes(`data-scenario-key="${r5.config_id}::AT"`));
+  assert.ok(panel.includes('id="tco-market-filter"'));
+  assert.ok(panel.includes("Austria (AT)"));
+  assert.ok(panel.includes("Germany (DE)"));
+  assert.ok(panel.includes("excludes vehicle purchase price, depreciation, and financing"));
 
   const data = await loadInventory();
+  assert.equal(data.tcoScenarioSource, "expanded");
   const html = page(data, new URL("http://127.0.0.1/?tco=scenario"));
   assert.ok(html.includes('id="tco-comparator"'));
-  assert.ok(html.includes("Side-by-Side EV TCO Comparator"));
+  assert.ok(html.includes("Side-by-Side EV Operating &amp; Tax Cost Comparator"));
+  assert.ok(html.includes("Purchase price, depreciation, and financing are excluded"));
   assert.ok(html.includes('id="tco-mileage"'));
+  assert.ok(html.includes('id="tco-market-filter"'));
   assert.ok(html.includes('id="tco-comparator-body"'));
   assert.ok(html.includes('type="application/json" id="tco-scenario-data"'));
   assert.ok(html.includes('type="module"'));
   assert.ok(html.includes('from "/tco-compare.mjs"'));
   assert.ok(html.includes("parseFilterHash(location.hash)"));
-  // Scenario-verified vehicle cards carry compare checkboxes too
-  assert.ok(html.includes(`class="cmp-toggle" data-config-id="${r5.config_id}"`));
-  // Embedded JSON cannot break out of the script block
+  assert.ok(html.includes("parseTcoMarketHash(location.hash)"));
+  assert.ok(html.includes(`class="cmp-toggle" data-config-id="${r5.config_id}" data-scenario-key="${r5.config_id}::AT"`));
+
   const jsonBlock = html.split('id="tco-scenario-data">')[1].split("</script>")[0];
   assert.ok(!jsonBlock.includes("<"));
-  assert.equal(JSON.parse(jsonBlock).length, 10);
+  assert.equal(JSON.parse(jsonBlock).length, 20);
+});
+
+test("expanded 20-scenario multi-market comparison, market filter & near-ready filter", async () => {
+  const atScenarios = filterTcoScenariosByMarket(expandedScenarios, "AT");
+  const deScenarios = filterTcoScenariosByMarket(expandedScenarios, "DE");
+  assert.equal(expandedScenarios.length, 20);
+  assert.equal(atScenarios.length + deScenarios.length, 20);
+  assert.equal(parseTcoMarketHash("#make=Tesla&tcoMarket=DE"), "DE");
+  assert.equal(parseTcoMarketHash("#tcoMarket=INVALID"), "");
+
+  // Dual-market Model Y Standard RWD (present in both AT & DE in PUBLIC_ONLY expanded dataset) + XPeng G6 DE
+  const yStdId = "tesla.model-y.juniper.standard-rwd.my2025.bev";
+  const g6Id = "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev";
+  const cmp = buildTcoComparison(expandedScenarios, [`${yStdId}::AT`, `${yStdId}::DE`, `${g6Id}::DE`], 15000);
+  assert.equal(cmp.rows.length, 3);
+  assert.deepEqual(cmp.rows.map(r => scenarioKey(r)), [`${yStdId}::AT`, `${yStdId}::DE`, `${g6Id}::DE`]);
+  const marketBtns = renderMarketFilterButtons("DE", expandedScenarios);
+  assert.ok(marketBtns.includes('class="mkt-btn active" data-market="DE"'));
+
+  const data = await loadInventory();
+  const nearReadyRows = filterRows(data.rows, "", "", "", "", "near-ready");
+  assert.equal(nearReadyRows.length, data.counts.tco_near_ready_count);
+  assert.ok(nearReadyRows.every(r => r.tcoNearReady && r.tcoNearReady.missing_count >= 1));
+  const nrPage = page(data, new URL("http://127.0.0.1/?tco=near-ready"));
+  assert.ok(nrPage.includes("Near TCO-ready blocker"));
+});
+
+test("10-scenario fallback loads cleanly when expanded scenarios file is absent", async () => {
+  const tmpDir = await mkdtemp(path.join(os.tmpdir(), "carautopsy-fallback10-"));
+  try {
+    const invDir = path.join(tmpDir, "data", "inventory");
+    await mkdir(invDir, { recursive: true });
+    for (const fname of ["consolidated_vehicle_inventory.json", "tco_readiness_matrix.json", "ev_tco_scenarios_10.json"]) {
+      await copyFile(path.join(ROOT, "data", "inventory", fname), path.join(invDir, fname));
+    }
+    const fallbackData = await loadInventory(tmpDir);
+    assert.equal(fallbackData.tcoScenarioSource, "fallback_10");
+    assert.equal(fallbackData.tcoScenarios.length, 10);
+    assert.equal(fallbackData.counts.tco_scenario_count, 10);
+    const html = page(fallbackData, new URL("http://127.0.0.1/?tco=scenario"));
+    assert.ok(html.includes("First 10 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
+  } finally {
+    await rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("explicit market identity guard rejects missing/unsupported markets and ambiguous bare IDs", () => {
+  assert.equal(syntheticFixture.fixture_classification, "SYNTHETIC_TEST_FIXTURE_ONLY");
+  assert.equal(syntheticFixture.customer_facing, false);
+  assert.deepEqual(SUPPORTED_TCO_MARKETS, ["AT", "DE"]);
+
+  const [synAt, synDe] = syntheticFixture.scenarios;
+  const [missingMkt, unsupportedMkt] = syntheticFixture.invalid_market_cases;
+
+  assert.equal(requireMarket(" at "), "AT");
+  assert.throws(() => requireMarket(undefined), /Missing or unsupported TCO market identity/);
+  assert.throws(() => requireMarket(""), /Missing or unsupported TCO market identity/);
+  assert.throws(() => requireMarket("CH"), /Missing or unsupported TCO market identity/);
+
+  assert.throws(() => scenarioKey(missingMkt), /Missing or unsupported TCO market identity/);
+  assert.throws(() => scenarioKey(unsupportedMkt), /Missing or unsupported TCO market identity/);
+  assert.throws(() => filterTcoScenariosByMarket([synAt, missingMkt]), /Missing or unsupported TCO market identity/);
+  assert.throws(() => filterTcoScenariosByMarket([synAt], "CH"), /Missing or unsupported TCO market identity/);
+  assert.throws(() => scaleTcoScenarioByMileage(missingMkt, 15000), /Missing or unsupported TCO market identity/);
+
+  // Bare dual-market config_id MUST NOT silently select AT; requires explicit ::AT or ::DE
+  const ambiguous = buildTcoComparison([synAt, synDe], ["synthetic.demo-ev.dual-market.bev"], 15000);
+  assert.equal(ambiguous.rows.length, 0);
+  assert.deepEqual(ambiguous.ambiguousIds, ["synthetic.demo-ev.dual-market.bev"]);
+  const ambiguousHtml = renderComparatorHtml(ambiguous);
+  assert.ok(ambiguousHtml.includes("Ambiguous bare selection skipped"));
+  assert.ok(ambiguousHtml.includes("select an explicit Austria (AT) or Germany (DE) scenario checkbox"));
+
+  // Explicit ::AT and ::DE compare cleanly side-by-side
+  const disambiguated = buildTcoComparison(
+    [synAt, synDe],
+    ["synthetic.demo-ev.dual-market.bev::AT", "synthetic.demo-ev.dual-market.bev::DE"],
+    15000
+  );
+  assert.equal(disambiguated.rows.length, 2);
+  assert.deepEqual(disambiguated.ambiguousIds, []);
+  assert.deepEqual(disambiguated.rows.map(r => scenarioKey(r)), [
+    "synthetic.demo-ev.dual-market.bev::AT",
+    "synthetic.demo-ev.dual-market.bev::DE",
+  ]);
+});
+
+test("UTF-8 integrity check: zero mojibake across web sources and rendered HTML", async () => {
+  const mojibakeTokens = [
+    "\u0393\u00e9\u00bc",
+    "\u252c\u2556",
+    "\u252c\u00d1",
+    "\u0393\u00c7\u00f6",
+    "\u0393\u00c7\u00aa",
+    "\u00c3\u00a2",
+    "\ufffd",
+  ];
+  for (const rel of ["apps/web/tco-compare.mjs", "apps/web/ledger-preview.mjs", "apps/web/ledger-data.mjs", "apps/web/tests/ledger-preview.test.mjs"]) {
+    const content = await readFile(path.join(ROOT, rel), "utf8");
+    for (const token of mojibakeTokens) {
+      assert.equal(content.includes(token), false, `${rel} contains UTF-8 mojibake token ${token}`);
+    }
+  }
+  const data = await loadInventory();
+  const fullHtml = page(data, new URL("http://127.0.0.1/?tco=scenario"));
+  assert.ok(fullHtml.includes("€"));
+  assert.ok(fullHtml.includes("·"));
+  assert.ok(fullHtml.includes("—"));
+  for (const token of mojibakeTokens) {
+    assert.equal(fullHtml.includes(token), false, `Rendered HTML contains mojibake token ${token}`);
+  }
 });

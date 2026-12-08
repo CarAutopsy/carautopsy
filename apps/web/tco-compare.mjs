@@ -1,4 +1,4 @@
-// Browser-safe pure helpers for the interactive EV TCO comparator.
+// Browser-safe pure helpers for the interactive EV operating & tax cost comparator.
 // No Node-only imports: this module is also served verbatim to the browser.
 
 export const TCO_BASELINE_ANNUAL_KM = 15000;
@@ -6,6 +6,35 @@ export const TCO_MIN_ANNUAL_KM = 1000;
 export const TCO_MAX_ANNUAL_KM = 100000;
 export const TCO_MAX_COMPARE = 3;
 export const TCO_MILEAGE_PRESETS = [10000, 15000, 20000];
+export const SUPPORTED_TCO_MARKETS = Object.freeze(["AT", "DE"]);
+export const COST_SCOPE_NOTE = "5y operating + statutory tax only (excludes vehicle purchase price, depreciation, and financing)";
+
+export function requireMarket(market) {
+  const norm = typeof market === "string" ? market.trim().toUpperCase() : "";
+  if (!SUPPORTED_TCO_MARKETS.includes(norm)) {
+    throw new Error(`Missing or unsupported TCO market identity: ${JSON.stringify(market)} (expected one of ${SUPPORTED_TCO_MARKETS.join(", ")})`);
+  }
+  return norm;
+}
+
+export function scenarioKey(scenario) {
+  const configId = typeof scenario?.config_id === "string" ? scenario.config_id.trim() : "";
+  if (!configId) {
+    throw new Error("Missing scenario config_id for TCO scenarioKey");
+  }
+  return `${configId}::${requireMarket(scenario?.market)}`;
+}
+
+export function filterTcoScenariosByMarket(scenarios, market = "") {
+  const list = Array.isArray(scenarios) ? scenarios : [];
+  for (const s of list) {
+    requireMarket(s?.market);
+  }
+  const norm = typeof market === "string" ? market.trim() : "";
+  if (!norm) return list;
+  const validMarket = requireMarket(norm);
+  return list.filter(s => requireMarket(s?.market) === validMarket);
+}
 
 const round2 = value => Math.round(value * 100) / 100;
 const validAnnualKm = value =>
@@ -16,6 +45,7 @@ const validAnnualKm = value =>
 export const escapeHtml = input => String(input ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 export function scaleTcoScenarioByMileage(scenario, annualKm = TCO_BASELINE_ANNUAL_KM) {
+  requireMarket(scenario?.market);
   const km = validAnnualKm(annualKm);
   if (km === TCO_BASELINE_ANNUAL_KM) {
     return {
@@ -46,12 +76,32 @@ export function scaleTcoScenarioByMileage(scenario, annualKm = TCO_BASELINE_ANNU
 export function buildTcoComparison(scenarios, selectedIds, annualKm = TCO_BASELINE_ANNUAL_KM) {
   const km = validAnnualKm(annualKm);
   const list = Array.isArray(scenarios) ? scenarios : [];
+  for (const s of list) {
+    scenarioKey(s);
+  }
   const ids = Array.isArray(selectedIds) ? selectedIds : [];
   const picked = [];
+  const ambiguousIds = [];
   for (const id of ids) {
     if (picked.length >= TCO_MAX_COMPARE) break;
-    const match = list.find(s => s?.config_id === id);
-    if (match && !picked.some(p => p.config_id === id)) picked.push(match);
+    const token = typeof id === "string" ? id.trim() : "";
+    if (!token) continue;
+    let match = null;
+    if (token.includes("::")) {
+      const [cfgPart, marketPart] = token.split("::", 2);
+      const validMarket = requireMarket(marketPart);
+      const canonicalKey = `${cfgPart}::${validMarket}`;
+      match = list.find(s => scenarioKey(s) === canonicalKey) ?? null;
+    } else {
+      const matches = list.filter(s => s?.config_id === token);
+      if (matches.length === 1) {
+        match = matches[0];
+      } else if (matches.length > 1) {
+        if (!ambiguousIds.includes(token)) ambiguousIds.push(token);
+        continue;
+      }
+    }
+    if (match && !picked.some(p => scenarioKey(p) === scenarioKey(match))) picked.push(match);
   }
   const scaled = picked.map(s => scaleTcoScenarioByMileage(s, km));
   const cheapest = scaled.length ? scaled.reduce((a, b) => (b.monthly_eur < a.monthly_eur ? b : a)) : null;
@@ -65,10 +115,13 @@ export function buildTcoComparison(scenarios, selectedIds, annualKm = TCO_BASELI
     annualKm: km,
     isUserAssumption: km !== TCO_BASELINE_ANNUAL_KM,
     rows,
+    ambiguousIds,
     summary: {
       count: rows.length,
       annualKm: km,
       isUserAssumption: km !== TCO_BASELINE_ANNUAL_KM,
+      costScope: COST_SCOPE_NOTE,
+      ambiguousIds,
       cheapestConfigId: cheapest?.config_id ?? null,
       cheapestLabel: cheapest?.label ?? null,
       cheapestMonthlyEur: cheapest?.monthly_eur ?? null,
@@ -92,6 +145,13 @@ export function parseFilterHash(hashString) {
   return state;
 }
 
+export function parseTcoMarketHash(hashString) {
+  if (typeof hashString !== "string") return "";
+  const raw = hashString.startsWith("#") ? hashString.slice(1) : hashString;
+  const val = (new URLSearchParams(raw).get("tcoMarket") ?? "").trim().toUpperCase();
+  return SUPPORTED_TCO_MARKETS.includes(val) ? val : "";
+}
+
 export function serializeFilterHash(state = {}) {
   const params = new URLSearchParams();
   for (const key of HASH_KEYS) {
@@ -106,6 +166,22 @@ export function serializeFilterHash(state = {}) {
 
 const money = value => `€${Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
+export function renderMarketFilterButtons(activeMarket = "", scenarios = []) {
+  const list = Array.isArray(scenarios) ? scenarios : [];
+  const atCount = list.filter(s => s?.market === "AT").length;
+  const deCount = list.filter(s => s?.market === "DE").length;
+  const norm = typeof activeMarket === "string" && activeMarket.trim() ? requireMarket(activeMarket) : "";
+  const defs = [
+    ["", `All (${list.length})`, "Show all EV operating & tax scenarios"],
+    ["AT", `Austria (AT) (${atCount})`, "Filter EV operating & tax scenarios to Austria"],
+    ["DE", `Germany (DE) (${deCount})`, "Filter EV operating & tax scenarios to Germany"],
+  ];
+  return defs.map(([code, label, aria]) => {
+    const active = norm === code;
+    return `<button type="button" class="mkt-btn${active ? " active" : ""}" data-market="${code}" aria-pressed="${active}" aria-label="${escapeHtml(aria)}">${escapeHtml(label)}</button>`;
+  }).join("");
+}
+
 export function renderMileageButtons(annualKm = TCO_BASELINE_ANNUAL_KM) {
   const km = validAnnualKm(annualKm);
   return TCO_MILEAGE_PRESETS.map(preset =>
@@ -115,8 +191,12 @@ export function renderMileageButtons(annualKm = TCO_BASELINE_ANNUAL_KM) {
 
 export function renderComparatorHtml(comparison) {
   const rows = comparison?.rows ?? [];
+  const ambiguousIds = comparison?.ambiguousIds ?? [];
+  const ambiguousNote = ambiguousIds.length
+    ? `<p class="note">Ambiguous bare selection skipped (${escapeHtml(ambiguousIds.join(", "))}): select an explicit Austria (AT) or Germany (DE) scenario checkbox.</p>`
+    : "";
   if (!rows.length) {
-    return `<p class="muted">Select up to ${TCO_MAX_COMPARE} EVs (checkboxes in the scenario table or on scenario-verified vehicle cards) to compare them side-by-side.</p>`;
+    return `${ambiguousNote}<p class="muted">Select up to ${TCO_MAX_COMPARE} EVs (checkboxes in the scenario table or on scenario-verified vehicle cards) to compare 5-year operating + statutory tax costs (${escapeHtml(COST_SCOPE_NOTE)}).</p>`;
   }
   const summary = comparison.summary;
   const body = rows.map(row => {
@@ -125,12 +205,12 @@ export function renderComparatorHtml(comparison) {
       ? `<span class="badge-assumption" title="${escapeHtml(row.provenanceBadge)}">USER_ASSUMPTION</span>`
       : `<span class="badge-baseline">${escapeHtml(row.provenanceBadge)}</span>`;
     const delta = row.isLowestMonthly
-      ? `<span class="best">Best monthly</span>`
+      ? `<span class="best">Best monthly (Op.+Tax)</span>`
       : `+${money(row.deltaMonthlyEur)}/mo · +${money(row.delta5yEur)} 5y`;
     return `<tr><td>${escapeHtml(row.label)}<br>${badge}</td><td>${escapeHtml(row.market)}</td><td class="num">${money(row.list_price_eur)}</td><td class="num">${money(row.motor_tax_horizon_eur)}</td><td class="num">${money(row.energy_5y_eur)}</td><td class="num">${money(opsOther)}</td><td class="num"><strong>${money(row.total_5y_eur)}</strong></td><td class="num">${money(row.monthly_eur)}</td><td class="num">${delta}</td></tr>`;
   }).join("");
   const assumptionNote = comparison.isUserAssumption
     ? `<p class="note">USER_ASSUMPTION: energy scaled to ${comparison.annualKm.toLocaleString("en-US")} km/yr; statutory motor tax and NoVA left untouched. Not a statutory engine result.</p>`
     : "";
-  return `${assumptionNote}<p class="muted">${summary.count} vehicle${summary.count === 1 ? "" : "s"} · ${comparison.annualKm.toLocaleString("en-US")} km/yr · Cheapest monthly: ${escapeHtml(summary.cheapestLabel)} (${money(summary.cheapestMonthlyEur)}/mo)</p><div class="table-scroll" style="overflow-x:auto"><table class="tco-table"><thead><tr><th>Vehicle</th><th>Market</th><th class="num">List Price</th><th class="num">5y Tax</th><th class="num">5y Energy</th><th class="num">Maint/Ins/Tyres/Insp</th><th class="num">5y Operating+Tax Total</th><th class="num">Monthly EUR</th><th class="num">Delta vs Best</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  return `${ambiguousNote}${assumptionNote}<p class="muted">${summary.count} vehicle${summary.count === 1 ? "" : "s"} · ${comparison.annualKm.toLocaleString("en-US")} km/yr · Lowest monthly operating + tax: ${escapeHtml(summary.cheapestLabel)} (${money(summary.cheapestMonthlyEur)}/mo) · Scope: ${escapeHtml(COST_SCOPE_NOTE)}</p><div class="table-scroll" style="overflow-x:auto"><table class="tco-table"><thead><tr><th>Vehicle</th><th>Market</th><th class="num">List Price (Ref.)</th><th class="num">5y Tax</th><th class="num">5y Energy</th><th class="num">Maint/Ins/Tyres/Insp</th><th class="num">5y Op. + Tax (excl. dep./fin.)</th><th class="num">Monthly Op. + Tax</th><th class="num">Delta vs Best</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
