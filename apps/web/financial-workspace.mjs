@@ -702,7 +702,7 @@ const boot = async () => {
     el("fw-calc").disabled = true;
   }
 };
-el("fw-sel-make").addEventListener("change", () => {
+el("fw-sel-make")?.addEventListener("change", () => {
   const models = getModelOptions(selectorRecords, el("fw-sel-make").value);
   fillSelect(el("fw-sel-model"), "Select model…", models, !el("fw-sel-make").value);
   fillSelect(el("fw-sel-year"), "Select year…", [], true);
@@ -711,11 +711,11 @@ el("fw-sel-make").addEventListener("change", () => {
   el("fw-sel-add").disabled = true;
   if (models.length === 1) { el("fw-sel-model").value = models[0]; syncCascadeYears(); }
 });
-el("fw-sel-model").addEventListener("change", syncCascadeYears);
-el("fw-sel-year").addEventListener("change", syncCascadeTypes);
-el("fw-sel-type").addEventListener("change", syncCascadeEngines);
-el("fw-sel-engine").addEventListener("change", () => { el("fw-sel-add").disabled = !el("fw-sel-engine").value; });
-el("fw-sel-add").addEventListener("click", () => {
+el("fw-sel-model")?.addEventListener("change", syncCascadeYears);
+el("fw-sel-year")?.addEventListener("change", syncCascadeTypes);
+el("fw-sel-type")?.addEventListener("change", syncCascadeEngines);
+el("fw-sel-engine")?.addEventListener("change", () => { if (el("fw-sel-add")) el("fw-sel-add").disabled = !el("fw-sel-engine").value; });
+el("fw-sel-add")?.addEventListener("click", () => {
   const id = el("fw-sel-engine").value;
   if (!id) return;
   const key = fwKey(id, el("fw-market").value);
@@ -732,19 +732,19 @@ el("fw-sel-add").addEventListener("click", () => {
   renderResults(); renderChips(); renderOutput();
   status("Added " + id + " to comparison (" + selected.length + " / " + FW_MAX_COMPARE + ").");
 });
-el("fw-search").addEventListener("click", () => { search().catch(err => status(String(err.message || err), true)); });
+el("fw-search")?.addEventListener("click", () => { search().catch(err => status(String(err.message || err), true)); });
 el("fw-q").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); search().catch(err => status(String(err.message || err), true)); } });
 el("fw-calc").addEventListener("click", () => { calculate().catch(err => { status(String(err.message || err), true); el("fw-calc").disabled = false; }); });
 el("fw-print").addEventListener("click", () => { window.print(); });
-el("fw-clear").addEventListener("click", () => { selected = []; columns = []; renderResults(); renderChips(); renderOutput(); });
-el("fw-selection").addEventListener("click", e => {
+el("fw-clear")?.addEventListener("click", () => { selected = []; columns = []; renderResults(); renderChips(); renderOutput(); });
+el("fw-selection")?.addEventListener("click", e => {
   const btn = e.target.closest("[data-remove]");
   if (!btn) return;
   selected = selected.filter(k => k !== btn.dataset.remove);
   columns = columns.filter(c => fwKey(c.id, c.market) !== btn.dataset.remove);
   renderResults(); renderChips(); renderOutput();
 });
-el("fw-results").addEventListener("change", e => {
+el("fw-results")?.addEventListener("change", e => {
   const box = e.target.closest(".fw-select");
   if (!box) return;
   const key = box.dataset.key;
