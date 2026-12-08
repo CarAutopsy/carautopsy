@@ -532,6 +532,7 @@ const renderOutput = () => {
   }
 };
 const search = async () => {
+  if (singleMode) return;
   const params = new URLSearchParams();
   const q = el("fw-q").value.trim();
   const make = el("fw-make").value;
@@ -677,6 +678,7 @@ const loadDefaults = async () => {
   } catch (e) { console.error("loadDefaults fail", e); throw e; }
 };
 const loadFacets = async () => {
+  if (singleMode) return;
   const res = await fetch("/engine/facets");
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "facets failed");
