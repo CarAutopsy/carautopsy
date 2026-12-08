@@ -277,6 +277,9 @@ export function consolidatedRow(cfg) {
     generation: clean(cfg.generation),
     bodyStyle: clean(cfg.body_style),
     identityStatus: cfg.identity_status,
+    // Offer dates establish discovery in a sale year, not a production span.
+    offerYears: [...new Set((cfg.market_observations ?? []).filter(o => /^(uvp_gross|oem_list_price_brutto_eur)$/i.test(o.price_basis ?? "") && Number.isFinite(o.price_value) && o.price_value > 0).map(o => Number(String(o.price_date ?? "").slice(0,4))).filter(y => y >= 1900 && y <= 2100))],
+    catalogueSourceIds: (cfg.provenance ?? []).filter(p => typeof p === "string" && /^catalog:[a-zA-Z0-9._-]+\\.json$/.test(p)).map(p => p.slice(8,-5)),
     // Exact catalogue provenance is a candidate crosswalk, not name matching.
     // Restricted/unresolved observations must never authorize calculations.
     engineCandidateIds: cfg.identity_status === "RESOLVED_CONFIGURATION" && !(cfg.quarantine_notices ?? []).length && !(cfg.conflicts ?? []).length
