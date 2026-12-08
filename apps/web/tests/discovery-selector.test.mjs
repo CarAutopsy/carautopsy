@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildDiscoverySelectorIndex, getEngineOptions } from "../vehicle-selector.mjs";
+import { buildDiscoverySelectorIndex, getEngineOptions, groupCommercialVersions } from "../vehicle-selector.mjs";
 
 const ledger = ["Long Range AWD","Long Range RWD","Performance","Standard Range RWD"].map((name,i)=>({
   id:"ledger-model3-"+i,make:"Tesla",model:"Model 3",name:"Tesla Model 3 "+name,modelYear:2024,generation:"Highland",bodyStyle:"sedan",powertrain:"bev",tcoReady:true,price:59990,fields:[]
@@ -16,6 +16,7 @@ test("all ledger Model 3 variants remain discoverable in addition to the engine 
     assert.equal(row.tcoReady,false);
     assert.deepEqual(row.markets,[]);
     assert.equal(row.priceLabel,null);
+    assert.ok(!/ledger record|MY 2024/.test(row.engineLabel));
   }
   assert.equal(rows.find(r=>r.id==="engine-rwd").tcoReady,false);
 });
@@ -28,4 +29,9 @@ test("same display name cannot authorize a different ledger identity",()=>{
   const rows=buildDiscoverySelectorIndex(ledger,[{...engine[0],variant_id:"accepted-rwd",variant_name:"Standard Range RWD",accepted:true,offers:[{country:"AT",list_price_minor:3999000}]}]);
   assert.equal(rows.find(r=>r.id==="ledger-model3-3").tcoReady,false);
   assert.deepEqual(rows.find(r=>r.id==="accepted-rwd").markets,["AT"]);
+});
+
+test("commercial groups retain exact candidates without guessing identity",()=>{
+ const groups=groupCommercialVersions([{id:"a",engineLabel:"Long Range"},{id:"b",engineLabel:"Long Range"}]);
+ assert.equal(groups.length,1); assert.equal(groups[0].records.length,2);
 });
