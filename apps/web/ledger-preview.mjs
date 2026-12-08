@@ -264,20 +264,6 @@ import { t, translateTypeLabel, resolveLocale } from "/i18n.mjs";
 import { THEME_STORAGE_KEY, resolveTheme } from "/themes.mjs";
 const records = JSON.parse(document.getElementById("vehicle-selector-data").textContent || "[]");
 let locale = resolveLocale(document.documentElement.lang || "en");
-const themeSel = document.getElementById("theme-select");
-const applyTheme = name => {
-  const valid = resolveTheme(name);
-  if (valid === "light") document.documentElement.removeAttribute("data-theme");
-  else document.documentElement.setAttribute("data-theme", valid);
-  if (themeSel) themeSel.value = valid;
-  try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch {}
-};
-if (themeSel) {
-  let savedTheme = "light";
-  try { savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light"; } catch {}
-  applyTheme(savedTheme);
-  themeSel.addEventListener("change", () => applyTheme(themeSel.value));
-}
 const selMake = document.getElementById("sel-make");
 const selModel = document.getElementById("sel-model");
 const selYear = document.getElementById("sel-year");
