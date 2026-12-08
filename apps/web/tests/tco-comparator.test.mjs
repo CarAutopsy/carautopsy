@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { scaleTcoScenarioByMileage, buildTcoComparison, parseFilterHash, serializeFilterHash, loadInventory } from "../ledger-data.mjs";
-import { renderComparatorHtml, renderMileageButtons } from "../tco-compare.mjs";
+import { scaleTcoScenarioByMileage, buildTcoComparison, parseFilterHash, parseTcoMarketHash, serializeFilterHash, scenarioKey, filterTcoScenariosByMarket, loadInventory, filterRows } from "../ledger-data.mjs";
+import { renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons } from "../tco-compare.mjs";
 import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
+const expandedScenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_expanded.json", import.meta.url), "utf8")).scenarios;
 const r5 = scenarios.find(s => s.config_id === "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev");
 const de3 = scenarios.find(s => s.config_id === "tesla.model-3.highland.standard-rwd.my2023.bev");
 const ev3 = scenarios.find(s => s.config_id === "kia.ev3.sv.air-standard-range.suv.my2027.bev");
@@ -179,24 +180,55 @@ test("renderComparatorHtml smoke: badges, deltas, escaping, empty state", () => 
 });
 
 test("preview page wires comparator, checkboxes, hash script without starting a server", async () => {
-  const panel = renderTcoScenariosPanel(scenarios, true);
-  assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 10);
+  const panel = renderTcoScenariosPanel(expandedScenarios, true);
+  assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 20);
   assert.ok(panel.includes(`data-config-id="${r5.config_id}"`));
+  assert.ok(panel.includes('id="tco-market-filter"'));
+  assert.ok(panel.includes("Austria (AT)"));
+  assert.ok(panel.includes("Germany (DE)"));
 
   const data = await loadInventory();
   const html = page(data, new URL("http://127.0.0.1/?tco=scenario"));
   assert.ok(html.includes('id="tco-comparator"'));
   assert.ok(html.includes("Side-by-Side EV TCO Comparator"));
   assert.ok(html.includes('id="tco-mileage"'));
+  assert.ok(html.includes('id="tco-market-filter"'));
   assert.ok(html.includes('id="tco-comparator-body"'));
   assert.ok(html.includes('type="application/json" id="tco-scenario-data"'));
   assert.ok(html.includes('type="module"'));
   assert.ok(html.includes('from "/tco-compare.mjs"'));
   assert.ok(html.includes("parseFilterHash(location.hash)"));
+  assert.ok(html.includes("parseTcoMarketHash(location.hash)"));
   // Scenario-verified vehicle cards carry compare checkboxes too
   assert.ok(html.includes(`class="cmp-toggle" data-config-id="${r5.config_id}"`));
   // Embedded JSON cannot break out of the script block
   const jsonBlock = html.split('id="tco-scenario-data">')[1].split("</script>")[0];
   assert.ok(!jsonBlock.includes("<"));
-  assert.equal(JSON.parse(jsonBlock).length, 10);
+  assert.equal(JSON.parse(jsonBlock).length, 20);
+});
+
+test("expanded 20-scenario multi-market comparison, market filter & near-ready filter", async () => {
+  const atScenarios = filterTcoScenariosByMarket(expandedScenarios, "AT");
+  const deScenarios = filterTcoScenariosByMarket(expandedScenarios, "DE");
+  assert.equal(expandedScenarios.length, 20);
+  assert.equal(atScenarios.length + deScenarios.length, 20);
+  assert.equal(parseTcoMarketHash("#make=Tesla&tcoMarket=DE"), "DE");
+  assert.equal(parseTcoMarketHash("#tcoMarket=INVALID"), "");
+
+  // Dual-market AT vs DE side-by-side comparison for the same Model Y config + XPeng G6 DE
+  const yId = "tesla.model-y.juniper.long-range-awd.my2025.bev";
+  const g6Id = "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev";
+  const cmp = buildTcoComparison(expandedScenarios, [`${yId}::AT`, `${yId}::DE`, `${g6Id}::DE`], 15000);
+  assert.equal(cmp.rows.length, 3);
+  assert.deepEqual(cmp.rows.map(r => scenarioKey(r)), [`${yId}::AT`, `${yId}::DE`, `${g6Id}::DE`]);
+  const marketBtns = renderMarketFilterButtons("DE", expandedScenarios);
+  assert.ok(marketBtns.includes('class="mkt-btn active" data-market="DE"'));
+
+  // Near-ready filter surfaces queue entries & blocker fields in HTML
+  const data = await loadInventory();
+  const nearReadyRows = filterRows(data.rows, "", "", "", "", "near-ready");
+  assert.equal(nearReadyRows.length, data.counts.tco_near_ready_count);
+  assert.ok(nearReadyRows.every(r => r.tcoNearReady && r.tcoNearReady.missing_count >= 1));
+  const nrPage = page(data, new URL("http://127.0.0.1/?tco=near-ready"));
+  assert.ok(nrPage.includes("Near TCO-ready blocker"));
 });

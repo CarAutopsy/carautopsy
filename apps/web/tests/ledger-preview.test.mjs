@@ -131,7 +131,7 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   // R-INT-007: CNY formatting, Chery 1CO101 CH_TG lookup, DE_KBA_HHN_PARTIAL lookup, XPeng deduplication
   const tiggo7 = filterRows(data.rows, "Tiggo 7", "Chery");
   assert.ok(tiggo7.length >= 1);
-  assert.ok(tiggo7.some(r => r.fields.some(([k, v]) => k === "Price (CN)" && v.includes("CN¥69,900") && !v.includes("€69,900"))));
+  assert.ok(tiggo7.some(r => r.fields.some(([k, v]) => k === "Price (CN)" && v.includes("CN┬Ñ69,900") && !v.includes("Γé¼69,900"))));
 
   if (data.ownerInternal) {
     const chery1co101 = lookupExactNationalCode("1CO101", ROOT, data.ownerInternal);
@@ -170,7 +170,7 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   assert.ok(filterRows(data.rows, "P7+", "XPeng", "Vehicle configuration").length === 3);
   assert.equal(filterRows(data.rows, "G9L", "XPeng", "Vehicle configuration").length, 4);
 
-  // R-INT-008: Original P7 NOK/SEK formatting, P7+ separation, L03 EREV vs BEV, EXEED CN¥199,900, AXK103 & 1JC201 lookup
+  // R-INT-008: Original P7 NOK/SEK formatting, P7+ separation, L03 EREV vs BEV, EXEED CN┬Ñ199,900, AXK103 & 1JC201 lookup
   const p7Orig = filterRows(data.rows, "Wing Edition", "XPeng", "Vehicle configuration");
   assert.equal(p7Orig.length, 1);
   assert.ok(p7Orig[0].status.includes("SEK 799,900"));
@@ -182,8 +182,8 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
 
   const exeedEx7 = filterRows(data.rows, "Exlantix ET (export) EREV", "EXEED");
   assert.equal(exeedEx7.length, 1);
-  assert.ok(exeedEx7[0].status.includes("CN¥199,900"), `Expected CN¥ in summary pill: ${exeedEx7[0].status}`);
-  assert.ok(exeedEx7[0].fields.some(([k, v]) => k === "Price (CN)" && v.includes("CN¥199,900")));
+  assert.ok(exeedEx7[0].status.includes("CN┬Ñ199,900"), `Expected CN┬Ñ in summary pill: ${exeedEx7[0].status}`);
+  assert.ok(exeedEx7[0].fields.some(([k, v]) => k === "Price (CN)" && v.includes("CN┬Ñ199,900")));
 
   if (data.ownerInternal) {
     const xpengAxk103 = lookupExactNationalCode("AXK103", ROOT, data.ownerInternal);
@@ -192,9 +192,12 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
     assert.ok(jaecoo1jc201.matchedConfigIds.length >= 1, "1JC201 should match JAECOO 8 PHEV");
   }
 
-  // R-INT-009: Segment isolation, Tesla/BYD/XPeng browsing, TCO readiness & 10 EV scenarios
-  assert.equal(data.tcoScenarios.length, 10);
-  assert.equal(filterRows(data.rows, "", "", "", "", "scenario").length, 10);
+  // R-INT-009 / R-INT-010: Segment isolation, Tesla/BYD/XPeng browsing, TCO readiness & 20 EV scenarios + near-ready queue
+  assert.equal(data.tcoScenarios.length, 20);
+  const uniqueScenarioConfigs = new Set(data.tcoScenarios.map(s => s.config_id)).size;
+  assert.equal(filterRows(data.rows, "", "", "", "", "scenario").length, uniqueScenarioConfigs);
+  assert.ok(data.counts.tco_near_ready_count >= 150);
+  assert.equal(filterRows(data.rows, "", "", "", "", "near-ready").length, data.counts.tco_near_ready_count);
   const exeedCommercial = filterRows(data.rows, "", "EXEED", "", "European commercial");
   assert.equal(exeedCommercial.length, 0);
   const exeedNonEu = filterRows(data.rows, "", "EXEED", "", "Non-European research");

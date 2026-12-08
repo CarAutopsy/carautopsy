@@ -1,0 +1,1151 @@
+{
+  "schema_version": "carautopsy.first100_public_research_dispatch.v1",
+  "generated_at": "2026-12-08T00:14:41Z",
+  "privacy_scope": "PUBLIC_ONLY",
+  "total_families": 41,
+  "chinese_oem_families": 20,
+  "chinese_oem_assignee": "Cline",
+  "counts_by_agent": {
+    "Cline": 20,
+    "DeepSeek": 10,
+    "Gemini": 9,
+    "OpenCode": 2
+  },
+  "counts_by_inventory_state": {
+    "ALIAS_RECONCILED_PARTIAL": 12,
+    "UNPOPULATED_GAP": 29
+  },
+  "families": [
+    {
+      "canonical_family": "Hyundai i20",
+      "sales_priority_rank": "#18 (FIRST100 Core, P0)",
+      "target_rank_numeric": 18,
+      "priority_tier": "P0",
+      "manufacturer": "Hyundai",
+      "model": "i20",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — P0 gap; need full active EU 1.2 MPI / 1.0 T-GDI / mHEV / N Line trims with AT & DE pricing.",
+      "existing_research_submissions": [
+        "NEXUS #141"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "hyundai.at & hyundai.de official 2025/2026 Preisliste & Technische Daten PDFs (SHA-256 pinned)",
+        "Hyundai Motor Europe WLTP / CoC Eigengewicht, CO2 g/km, displacement_cc, trim UVPs"
+      ],
+      "assigned_research_agent": "Gemini"
+    },
+    {
+      "canonical_family": "BYD Dolphin",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "BYD",
+      "model": "Dolphin",
+      "chinese_oem": true,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU trims (Active / Boost / Comfort / Design; 44.9 kWh LFP & 60.4 kWh Blade BEV).",
+      "existing_research_submissions": [
+        "NEXUS #193",
+        "NEXUS #195",
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
+        "battery_usable_kwh + peak_power_kw",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
+        "BYD Europe CoC / WLTP spec tables & ADAC Fahrzeugkatalog cross-check"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "BYD Dolphin G DM-i",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "BYD",
+      "model": "Dolphin G DM-i",
+      "chinese_oem": true,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — verify EU homologation/commercial launch status and official AT/DE PHEV trims if marketed in EU.",
+      "existing_research_submissions": [
+        "NEXUS #193"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
+        "BYD Europe CoC / WLTP spec tables & ADAC Fahrzeugkatalog cross-check"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "BYD Seal",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "BYD",
+      "model": "Seal",
+      "chinese_oem": true,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU trims (Design RWD 82.5 kWh 230 kW, Excellence AWD 82.5 kWh 390 kW, Comfort if offered).",
+      "existing_research_submissions": [
+        "NEXUS #193"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
+        "battery_usable_kwh + peak_power_kw",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
+        "BYD Europe CoC / WLTP spec tables & ADAC Fahrzeugkatalog cross-check"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "BYD Sealion 7",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "BYD",
+      "model": "Sealion 7",
+      "chinese_oem": true,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU trims (Comfort RWD 82.5 kWh, Design AWD 82.5 kWh, Excellence AWD 91.3 kWh).",
+      "existing_research_submissions": [
+        "NEXUS #193"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
+        "battery_usable_kwh + peak_power_kw",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
+        "BYD Europe CoC / WLTP spec tables & ADAC Fahrzeugkatalog cross-check"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "Hyundai i10",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "Hyundai",
+      "model": "i10",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU ICE (1.0 MPI / 1.2 MPI / N Line, MT & AMT) trims.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#170"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "hyundai.at & hyundai.de official 2025/2026 Preisliste & Technische Daten PDFs (SHA-256 pinned)",
+        "Hyundai Motor Europe WLTP / CoC Eigengewicht, CO2 g/km, displacement_cc, trim UVPs"
+      ],
+      "assigned_research_agent": "Gemini"
+    },
+    {
+      "canonical_family": "Kia EV6",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "Kia",
+      "model": "EV6",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active MY2025 facelift EU trims (63 kWh RWD, 84 kWh RWD, 84 kWh AWD, GT).",
+      "existing_research_submissions": [
+        "NEXUS #165",
+        "NEXUS #169"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
+        "battery_usable_kwh + peak_power_kw",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "kia.com/at & kia.com/de official MY2025/MY2026 price list & technical data PDFs (EV6 facelift + Niro HEV/PHEV/EV, SHA-256 pinned)",
+        "Kia Europe CoC / WLTP continuous 30-min kW (BEV), battery usable kWh & AT Eigengewicht_kg"
+      ],
+      "assigned_research_agent": "Gemini"
+    },
+    {
+      "canonical_family": "Kia Niro",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "Kia",
+      "model": "Niro",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need full active EU tri-powertrain lineup (Niro HEV, Niro PHEV, Niro EV 64.8 kWh).",
+      "existing_research_submissions": [
+        "FareGraph/nexus#170",
+        "NEXUS #162"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "kia.com/at & kia.com/de official MY2025/MY2026 price list & technical data PDFs (EV6 facelift + Niro HEV/PHEV/EV, SHA-256 pinned)",
+        "Kia Europe CoC / WLTP continuous 30-min kW (BEV), battery usable kWh & AT Eigengewicht_kg"
+      ],
+      "assigned_research_agent": "Gemini"
+    },
+    {
+      "canonical_family": "Peugeot 308 / 308 SW / e-308",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "Peugeot",
+      "model": "308 / 308 SW / e-308",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need Hatchback & SW bodies across Hybrid 136/145, Plug-in Hybrid 180/195, and E-308 54/58 kWh trims.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#170",
+        "NEXUS #162"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "peugeot.at & peugeot.de official price list & technical brochure PDFs (308, 308 SW & E-308, SHA-256 pinned)",
+        "Stellantis EU CoC / WLTP technical sheets (30-min BEV kW, Hybrid/PHEV CO2/cc, AT Eigengewicht_kg)"
+      ],
+      "assigned_research_agent": "Gemini"
+    },
+    {
+      "canonical_family": "VW ID. Polo",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "Volkswagen",
+      "model": "VW ID. Polo",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — verify official VW EU production/preorder status (ID. Polo / ID.2all production naming); supply official specs only when published.",
+      "existing_research_submissions": [
+        "NEXUS #151"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
+        "battery_usable_kwh + peak_power_kw",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "Official Volkswagen AT/DE price list & technical specification PDFs (SHA-256 pinned)",
+        "EU CoC / WLTP homologation technical sheet & ADAC verification"
+      ],
+      "assigned_research_agent": "Gemini"
+    },
+    {
+      "canonical_family": "Audi A4",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Audi",
+      "model": "A4",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero active consolidated configs (legacy B9 discontinued / superseded by Audi A5 in EU — document active vs historical status + final EU ICE/TFSI/TDI trims).",
+      "existing_research_submissions": [
+        "NEXUS #182"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "audi.at & audi.de official technical data / price PDF (if A4 successor A5 replaced B9/B10 in market, record historical EU status explicitly)",
+        "EU CoC / WLTP homologation sheets (kW, CO2 g/km, displacement_cc, Eigengewicht_kg)"
+      ],
+      "assigned_research_agent": "DeepSeek"
+    },
+    {
+      "canonical_family": "Ford Focus",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Ford",
+      "model": "Focus",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need final active/closing EU MY2025 1.0 EcoBoost Hybrid / 1.5 EcoBlue / ST trims + Estate variants.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#172"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "ford.at & ford.de official price list + brochure PDF (SHA-256 pinned; UVP inkl. NoVA & MwSt in AT, inkl. MwSt in DE)",
+        "Ford Europe WLTP / CoC mass in running order & consumption sheets"
+      ],
+      "assigned_research_agent": "DeepSeek"
+    },
+    {
+      "canonical_family": "Honda CR-V",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Honda",
+      "model": "CR-V",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU e:HEV 2WD/AWD & e:PHEV Advance Tech trims.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#172"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "honda.at & honda.de official price list & technical brochure PDFs (e:HEV / e:PHEV / e:Ny1 data, SHA-256 pinned)",
+        "Honda Europe WLTP CO2 g/km, displacement_cc, Eigengewicht_kg & ADAC cross-check"
+      ],
+      "assigned_research_agent": "DeepSeek"
+    },
+    {
+      "canonical_family": "Honda Civic",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Honda",
+      "model": "Civic",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU e:HEV (Elegance / Sport / Advance) & Type R trims.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#172"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "honda.at & honda.de official price list & technical brochure PDFs (e:HEV / e:PHEV / e:Ny1 data, SHA-256 pinned)",
+        "Honda Europe WLTP CO2 g/km, displacement_cc, Eigengewicht_kg & ADAC cross-check"
+      ],
+      "assigned_research_agent": "DeepSeek"
+    },
+    {
+      "canonical_family": "Honda HR-V",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Honda",
+      "model": "HR-V",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU e:HEV (Elegance / Advance / Advance Style / Plus) trims.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#172"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "honda.at & honda.de official price list & technical brochure PDFs (e:HEV / e:PHEV / e:Ny1 data, SHA-256 pinned)",
+        "Honda Europe WLTP CO2 g/km, displacement_cc, Eigengewicht_kg & ADAC cross-check"
+      ],
+      "assigned_research_agent": "DeepSeek"
+    },
+    {
+      "canonical_family": "Honda Jazz",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Honda",
+      "model": "Jazz",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU e:HEV & Crosstar trims.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#172",
+        "NEXUS #177"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "honda.at & honda.de official price list & technical brochure PDFs (e:HEV / e:PHEV / e:Ny1 data, SHA-256 pinned)",
+        "Honda Europe WLTP CO2 g/km, displacement_cc, Eigengewicht_kg & ADAC cross-check"
+      ],
+      "assigned_research_agent": "DeepSeek"
+    },
+    {
+      "canonical_family": "Mazda 3",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Mazda",
+      "model": "3",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU Hatchback & Fastback trims (e-Skyactiv G 140 / e-Skyactiv X 186, MT/AT, FWD/AWD).",
+      "existing_research_submissions": [
+        "FareGraph/nexus#172"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "mazda.at & mazda.de official Preisliste & Technische Daten PDFs (SHA-256 pinned)",
+        "Mazda Europe WLTP CO2 g/km, displacement_cc, Eigengewicht_kg & NoVA calculation basis"
+      ],
+      "assigned_research_agent": "DeepSeek"
+    },
+    {
+      "canonical_family": "Mazda CX-5",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Mazda",
+      "model": "CX-5",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU e-Skyactiv G / Skyactiv-D / MY2025-2026 trims (Centre-Line / Exclusive-Line / Homura / Takumi).",
+      "existing_research_submissions": [
+        "FareGraph/nexus#172"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "mazda.at & mazda.de official Preisliste & Technische Daten PDFs (SHA-256 pinned)",
+        "Mazda Europe WLTP CO2 g/km, displacement_cc, Eigengewicht_kg & NoVA calculation basis"
+      ],
+      "assigned_research_agent": "DeepSeek"
+    },
+    {
+      "canonical_family": "Mitsubishi ASX",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Mitsubishi",
+      "model": "ASX",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU MY2024/2025 facelift trims (1.0 MPI-T, 1.3 DI-T mHEV, 1.6 Full Hybrid).",
+      "existing_research_submissions": [
+        "FareGraph/nexus#172"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "mitsubishi-motors.at & mitsubishi-motors.de official price list & technical data PDFs (SHA-256 pinned)",
+        "Mitsubishi Europe WLTP / CoC specifications (mass in running order, CO2 g/km, displacement_cc)"
+      ],
+      "assigned_research_agent": "DeepSeek"
+    },
+    {
+      "canonical_family": "Toyota C-HR",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Toyota",
+      "model": "C-HR",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active MY2025 EU Hybrid 140, Hybrid 200 (FWD/AWD-i) & Plug-in Hybrid 220 trims.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#170",
+        "NEXUS #162",
+        "NEXUS #177"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "toyota.at & toyota.de official Preisliste & Technische Daten PDFs (C-HR HEV & PHEV, SHA-256 pinned)",
+        "Toyota Europe CoC / WLTP specifications & ADAC technical verification"
+      ],
+      "assigned_research_agent": "DeepSeek"
+    },
+    {
+      "canonical_family": "Dongfeng Mage",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Dongfeng",
+      "model": "Mage",
+      "chinese_oem": true,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — verify official EU/AT/DE commercial availability and complete ICE/HEV/EV trim lineup.",
+      "existing_research_submissions": [
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "Official AT/DE importer press/retail price list & technical sheet (verify EU active distributor status first; no fabrication if absent)",
+        "EU WVTA / WLTP homologation record or KBA/ADAC verified spec sheet"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "Forthing 4er",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Forthing",
+      "model": "4er",
+      "chinese_oem": true,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — confirm EU importer nomenclature (Forthing U-Tour / 4) and full active AT/DE trim & powertrain lineup.",
+      "existing_research_submissions": [
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "Official AT/DE importer (e.g. Indimo / Denzel / official EU distributor) retail price list & technical sheet; verify market availability explicitly",
+        "EU CoC / WLTP homologation specifications & ADAC technical verification"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "Forthing 5er",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Forthing",
+      "model": "5er",
+      "chinese_oem": true,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — confirm EU importer nomenclature (Forthing Friday / T5 EVO / 5) and official EU homologated trims.",
+      "existing_research_submissions": [
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "Official AT/DE importer (e.g. Indimo / Denzel / official EU distributor) retail price list & technical sheet; verify market availability explicitly",
+        "EU CoC / WLTP homologation specifications & ADAC technical verification"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "Forthing 7er",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Forthing",
+      "model": "7er",
+      "chinese_oem": true,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — confirm EU importer nomenclature (Xinghai S7 / 7) and official AT/DE retail availability.",
+      "existing_research_submissions": [
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "Official AT/DE importer (e.g. Indimo / Denzel / official EU distributor) retail price list & technical sheet; verify market availability explicitly",
+        "EU CoC / WLTP homologation specifications & ADAC technical verification"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "Forthing 9er",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Forthing",
+      "model": "9er",
+      "chinese_oem": true,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — confirm EU importer nomenclature (Forthing V9 / U-Tour V9) and official AT/DE availability.",
+      "existing_research_submissions": [
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "Official AT/DE importer (e.g. Indimo / Denzel / official EU distributor) retail price list & technical sheet; verify market availability explicitly",
+        "EU CoC / WLTP homologation specifications & ADAC technical verification"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "KGM Actyon",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "KGM",
+      "model": "Actyon",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — verify AT/DE MY2025/2026 commercial launch trims (1.5 T-GDI ICE / Hybrid).",
+      "existing_research_submissions": [
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "kgm-motors.at / kgm-motors.de (Astara) official price list & technical brochure PDFs (SHA-256 pinned)",
+        "EU CoC / WLTP mass in running order, CO2 g/km, displacement_cc & kW ratings"
+      ],
+      "assigned_research_agent": "Gemini"
+    },
+    {
+      "canonical_family": "MG3 Hybrid+",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "MG",
+      "model": "MG3 Hybrid+",
+      "chinese_oem": true,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need all active EU trims (Standard / Comfort / Luxury 1.5 Hybrid+ 143 kW).",
+      "existing_research_submissions": [
+        "NEXUS #195"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "mgmotor.at & mgmotor.de (SAIC Motor) official retail price list & technical specification PDFs (SHA-256 pinned)",
+        "MG Europe CoC / WLTP datasheets (30-min continuous kW for BEVs, CO2/cc/power for Hybrid+/PHEV, Eigengewicht_kg)"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "Nissan Leaf",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Nissan",
+      "model": "Leaf",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — document EU run-out Leaf ZE1 (39 kWh / 59 kWh) vs incoming MY2026 Leaf EV EU status without mixing generations.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#170"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
+        "battery_usable_kwh + peak_power_kw",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "nissan.at & nissan.de official price list & technical brochure PDFs (Leaf Gen2/Gen3 status & X-Trail e-POWER/e-4ORCE, SHA-256 pinned)",
+        "Nissan Europe CoC / WLTP sheets & ADAC Fahrzeugkatalog cross-check"
+      ],
+      "assigned_research_agent": "Gemini"
+    },
+    {
+      "canonical_family": "Nissan X-Trail",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "target_rank_numeric": null,
+      "priority_tier": "P2",
+      "manufacturer": "Nissan",
+      "model": "X-Trail",
+      "chinese_oem": false,
+      "inventory_state": "UNPOPULATED_GAP",
+      "reconciled_public_config_count": 0,
+      "missing_configurations": "Zero consolidated configs — need active EU T33 trims (mHEV 163 / e-POWER 204 FWD / e-4ORCE 213 AWD, 5-seat & 7-seat).",
+      "existing_research_submissions": [
+        "NEXUS #165",
+        "NEXUS #169"
+      ],
+      "missing_tco_critical_fields": [
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
+        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
+        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
+        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+      ],
+      "suggested_authoritative_sources": [
+        "nissan.at & nissan.de official price list & technical brochure PDFs (Leaf Gen2/Gen3 status & X-Trail e-POWER/e-4ORCE, SHA-256 pinned)",
+        "Nissan Europe CoC / WLTP sheets & ADAC Fahrzeugkatalog cross-check"
+      ],
+      "assigned_research_agent": "Gemini"
+    },
+    {
+      "canonical_family": "BYD Seal U / Seal U DM-i",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "BYD",
+      "model": "Seal U / Seal U DM-i",
+      "chinese_oem": true,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 2,
+      "missing_configurations": "Zero active consolidated configs — full active EU MY2025/MY2026 trim & powertrain lineup required.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#170",
+        "NEXUS #193",
+        "NEXUS #195",
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:fuel_consumption_l_100km",
+        "AT:combustion_power_kw",
+        "AT:co2_wltp_gpkm",
+        "AT:purchase_price_excl_vat_eur",
+        "DE:de_eur_price",
+        "DE:fuel_consumption_l_100km",
+        "DE:co2_wltp_gpkm",
+        "DE:engine_displacement_cm3"
+      ],
+      "suggested_authoritative_sources": [
+        "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
+        "BYD Europe CoC / WLTP spec tables & ADAC Fahrzeugkatalog cross-check"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "BYD Shark",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "BYD",
+      "model": "Shark",
+      "chinese_oem": true,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 1,
+      "missing_configurations": "Zero active consolidated configs — full active EU MY2025/MY2026 trim & powertrain lineup required.",
+      "existing_research_submissions": [
+        "NEXUS #193"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:fuel_consumption_l_100km",
+        "AT:combustion_power_kw",
+        "AT:co2_wltp_gpkm",
+        "AT:purchase_price_excl_vat_eur",
+        "DE:de_eur_price",
+        "DE:fuel_consumption_l_100km",
+        "DE:co2_wltp_gpkm",
+        "DE:engine_displacement_cm3"
+      ],
+      "suggested_authoritative_sources": [
+        "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
+        "BYD Europe CoC / WLTP spec tables & ADAC Fahrzeugkatalog cross-check"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "Ford Puma",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "Ford",
+      "model": "Puma",
+      "chinese_oem": false,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 1,
+      "missing_configurations": "1 alias-reconciled config linked (Puma Gen-E BEV); missing mild-hybrid EcoBoost mHEV (125/155 PS) & ST Powershift trims plus DE pricing.",
+      "existing_research_submissions": [
+        "NEXUS #159"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:consumption_kwh_100km",
+        "AT:electric_continuous_power_kw",
+        "AT:at_own_weight_kg",
+        "AT:gross_vehicle_weight_kg",
+        "DE:de_eur_price",
+        "DE:consumption_kwh_100km",
+        "DE:gross_vehicle_weight_kg"
+      ],
+      "suggested_authoritative_sources": [
+        "ford.at & ford.de official price list + brochure PDF (SHA-256 pinned; UVP inkl. NoVA & MwSt in AT, inkl. MwSt in DE)",
+        "Ford Europe WLTP / CoC mass in running order & consumption sheets"
+      ],
+      "assigned_research_agent": "OpenCode"
+    },
+    {
+      "canonical_family": "Ford Tourneo Courier / E-Tourneo Courier",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "Ford",
+      "model": "Tourneo Courier / E-Tourneo Courier",
+      "chinese_oem": false,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 1,
+      "missing_configurations": "1 alias-reconciled config linked (E-Tourneo Courier BEV); missing ICE 1.0 EcoBoost trims + AT/DE retail prices, Eigengewicht & battery/power specs.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#172"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:at_eur_price",
+        "AT:consumption_kwh_100km",
+        "AT:electric_continuous_power_kw",
+        "AT:at_own_weight_kg",
+        "AT:gross_vehicle_weight_kg",
+        "DE:de_eur_price",
+        "DE:consumption_kwh_100km",
+        "DE:gross_vehicle_weight_kg"
+      ],
+      "suggested_authoritative_sources": [
+        "ford.at & ford.de official price list + brochure PDF (SHA-256 pinned; UVP inkl. NoVA & MwSt in AT, inkl. MwSt in DE)",
+        "Ford Europe WLTP / CoC mass in running order & consumption sheets"
+      ],
+      "assigned_research_agent": "OpenCode"
+    },
+    {
+      "canonical_family": "JAECOO 8",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "JAECOO",
+      "model": "8",
+      "chinese_oem": true,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 1,
+      "missing_configurations": "1 alias-reconciled config linked (JAECOO 8 SHS PHEV AWD); missing standalone SHS trims + AT/DE official pricing, CO2, displacement & mass specs.",
+      "existing_research_submissions": [
+        "NEXUS #193"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:at_eur_price",
+        "AT:combustion_power_kw",
+        "AT:co2_wltp_gpkm",
+        "DE:de_eur_price",
+        "DE:co2_wltp_gpkm",
+        "DE:engine_displacement_cm3"
+      ],
+      "suggested_authoritative_sources": [
+        "jaecoo.de / jaecoo.at (Chery Europe) official EU specification & retail price PDFs (SHA-256 pinned)",
+        "EU WVTA / WLTP hybrid SHS homologation specifications (electric + ICE combined & own weight)"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "MG HS",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "MG",
+      "model": "HS",
+      "chinese_oem": true,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 1,
+      "missing_configurations": "1 alias-reconciled config linked (MG HS PHEV); missing pure petrol HS 1.5T MT/DCT + Hybrid+ trims and separated Comfort/Luxury trim records.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#170",
+        "NEXUS #195",
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:fuel_consumption_l_100km",
+        "AT:combustion_power_kw",
+        "AT:co2_wltp_gpkm",
+        "AT:purchase_price_excl_vat_eur",
+        "DE:de_eur_price",
+        "DE:fuel_consumption_l_100km",
+        "DE:co2_wltp_gpkm",
+        "DE:engine_displacement_cm3"
+      ],
+      "suggested_authoritative_sources": [
+        "mgmotor.at & mgmotor.de (SAIC Motor) official retail price list & technical specification PDFs (SHA-256 pinned)",
+        "MG Europe CoC / WLTP datasheets (30-min continuous kW for BEVs, CO2/cc/power for Hybrid+/PHEV, Eigengewicht_kg)"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "MG ZS",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "MG",
+      "model": "ZS",
+      "chinese_oem": true,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 1,
+      "missing_configurations": "1 alias-reconciled config linked (MG ZS Hybrid+); missing separated Select/Comfort/Luxury trims, Legacy ZS EV / petrol trims & DE/AT complete specs.",
+      "existing_research_submissions": [
+        "FareGraph/nexus#170",
+        "NEXUS #195"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:fuel_consumption_l_100km",
+        "AT:combustion_power_kw",
+        "AT:co2_wltp_gpkm",
+        "AT:purchase_price_excl_vat_eur",
+        "DE:de_eur_price",
+        "DE:fuel_consumption_l_100km",
+        "DE:co2_wltp_gpkm",
+        "DE:engine_displacement_cm3"
+      ],
+      "suggested_authoritative_sources": [
+        "mgmotor.at & mgmotor.de (SAIC Motor) official retail price list & technical specification PDFs (SHA-256 pinned)",
+        "MG Europe CoC / WLTP datasheets (30-min continuous kW for BEVs, CO2/cc/power for Hybrid+/PHEV, Eigengewicht_kg)"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "MG4 EV",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "MG",
+      "model": "MG4 EV",
+      "chinese_oem": true,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 3,
+      "missing_configurations": "3 alias-reconciled configs linked (MG4 EV Urban MY2026); missing Standard/Comfort/Luxury/XPower & Trophy Extended Range 77 kWh EU trims + continuous kW/AT mass.",
+      "existing_research_submissions": [
+        "NEXUS #195",
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:at_eur_price",
+        "AT:supported_powertrain",
+        "DE:de_eur_price",
+        "DE:supported_powertrain",
+        "AT:electric_continuous_power_kw",
+        "AT:at_own_weight_kg",
+        "AT:gross_vehicle_weight_kg",
+        "DE:gross_vehicle_weight_kg"
+      ],
+      "suggested_authoritative_sources": [
+        "mgmotor.at & mgmotor.de (SAIC Motor) official retail price list & technical specification PDFs (SHA-256 pinned)",
+        "MG Europe CoC / WLTP datasheets (30-min continuous kW for BEVs, CO2/cc/power for Hybrid+/PHEV, Eigengewicht_kg)"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "MGS5 EV",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "MG",
+      "model": "MGS5 EV",
+      "chinese_oem": true,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 3,
+      "missing_configurations": "3 alias-reconciled configs linked (MGS5 EV); missing separated SE/Trophy/Luxury AT+DE trims and AT statutory Eigengewicht / continuous kW.",
+      "existing_research_submissions": [
+        "NEXUS #195",
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:at_eur_price",
+        "AT:electric_continuous_power_kw",
+        "AT:at_own_weight_kg",
+        "AT:gross_vehicle_weight_kg",
+        "DE:de_eur_price",
+        "DE:gross_vehicle_weight_kg"
+      ],
+      "suggested_authoritative_sources": [
+        "mgmotor.at & mgmotor.de (SAIC Motor) official retail price list & technical specification PDFs (SHA-256 pinned)",
+        "MG Europe CoC / WLTP datasheets (30-min continuous kW for BEVs, CO2/cc/power for Hybrid+/PHEV, Eigengewicht_kg)"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "OMODA 5",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "OMODA",
+      "model": "5",
+      "chinese_oem": true,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 2,
+      "missing_configurations": "2 alias-reconciled configs linked (OMODA 5 Hybrid SHS variants); missing OMODA 5 EV (61 kWh) & 1.6 T-GDI ICE trims + AT/DE retail prices.",
+      "existing_research_submissions": [
+        "NEXUS #193",
+        "NEXUS #195",
+        "NEXUS #197"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:at_eur_price",
+        "AT:fuel_consumption_l_100km",
+        "AT:combustion_power_kw",
+        "AT:co2_wltp_gpkm",
+        "DE:de_eur_price",
+        "DE:fuel_consumption_l_100km",
+        "DE:co2_wltp_gpkm",
+        "DE:engine_displacement_cm3"
+      ],
+      "suggested_authoritative_sources": [
+        "omoda.de / omoda.at (Chery Europe) official EU specification & retail price PDFs (SHA-256 pinned)",
+        "EU WVTA / WLTP SHS hybrid/PHEV homologation specs (CO2 g/km, displacement_cc, mass in running order)"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "OMODA 7",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "OMODA",
+      "model": "7",
+      "chinese_oem": true,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 1,
+      "missing_configurations": "1 alias-reconciled config linked (OMODA 7 SHS PHEV); missing separated trim levels, official AT/DE UVPs & full statutory mass/CO2 fields.",
+      "existing_research_submissions": [
+        "NEXUS #193",
+        "NEXUS #195"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:at_eur_price",
+        "AT:combustion_power_kw",
+        "AT:co2_wltp_gpkm",
+        "DE:de_eur_price",
+        "DE:co2_wltp_gpkm",
+        "DE:engine_displacement_cm3"
+      ],
+      "suggested_authoritative_sources": [
+        "omoda.de / omoda.at (Chery Europe) official EU specification & retail price PDFs (SHA-256 pinned)",
+        "EU WVTA / WLTP SHS hybrid/PHEV homologation specs (CO2 g/km, displacement_cc, mass in running order)"
+      ],
+      "assigned_research_agent": "Cline"
+    },
+    {
+      "canonical_family": "OMODA 9",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
+      "target_rank_numeric": null,
+      "priority_tier": "P1",
+      "manufacturer": "OMODA",
+      "model": "9",
+      "chinese_oem": true,
+      "inventory_state": "ALIAS_RECONCILED_PARTIAL",
+      "reconciled_public_config_count": 1,
+      "missing_configurations": "1 alias-reconciled config linked (OMODA 9 SHS AWD PHEV); missing separated EU trims, official AT/DE UVPs & full statutory mass/CO2 fields.",
+      "existing_research_submissions": [
+        "NEXUS #193"
+      ],
+      "missing_tco_critical_fields": [
+        "AT:at_eur_price",
+        "AT:combustion_power_kw",
+        "AT:co2_wltp_gpkm",
+        "DE:de_eur_price",
+        "DE:co2_wltp_gpkm",
+        "DE:engine_displacement_cm3"
+      ],
+      "suggested_authoritative_sources": [
+        "omoda.de / omoda.at (Chery Europe) official EU specification & retail price PDFs (SHA-256 pinned)",
+        "EU WVTA / WLTP SHS hybrid/PHEV homologation specs (CO2 g/km, displacement_cc, mass in running order)"
+      ],
+      "assigned_research_agent": "Cline"
+    }
+  ]
+}
