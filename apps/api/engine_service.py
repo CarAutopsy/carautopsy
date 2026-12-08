@@ -187,6 +187,34 @@ def _customer_record(record: dict[str, Any]) -> dict[str, Any]:
     return projected
 
 
+def _vehicle_summary(record: dict[str, Any], country: str | None = None) -> dict[str, Any]:
+    identity = record.get("identity") or {}
+    adapted = _adapted(record, country)
+    price = record.get("price") if isinstance(record.get("price"), dict) else {}
+    offers = record.get("offers") if isinstance(record.get("offers"), list) else []
+    return {
+        "variant_id": record.get("variant_id"),
+        "make": identity.get("make"),
+        "model": identity.get("model"),
+        "variant_name": identity.get("variant_name") or identity.get("variant"),
+        "generation": identity.get("generation"),
+        "model_year_from": identity.get("model_year_from"),
+        "model_year_to": identity.get("model_year_to"),
+        "powertrain": identity.get("powertrain"),
+        "vehicle_class": identity.get("vehicle_class"),
+        "body_style": identity.get("body_style"),
+        "price_tier": price.get("price_tier") or record.get("price_tier"),
+        "offers": offers,
+        "accepted": adapted["accepted"],
+        "missing_mandatory_inputs": adapted["missing_mandatory_inputs"],
+        "approximate_fields": adapted["approximate_fields"],
+        "unavailable_fields": adapted["unavailable_fields"],
+        "owner_decision_fields": adapted["owner_decision_fields"],
+        "validation_failures": adapted["validation_failures"],
+        "quarantined": bool((record.get("extensions") or {}).get("quarantine")),
+    }
+
+
 def _search_variants(query: str, make: str, model: str, year: str, powertrain: str, body_style: str = "") -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for record in VARIANTS:
@@ -213,30 +241,7 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
                                 ("make", "model", "variant_name", "generation")).lower()
             if query.lower() not in haystack and query.lower() not in str(record.get("variant_id") or "").lower():
                 continue
-        adapted = _adapted(record)
-        price = record.get("price") if isinstance(record.get("price"), dict) else {}
-        offers = record.get("offers") if isinstance(record.get("offers"), list) else []
-        out.append({
-            "variant_id": record.get("variant_id"),
-            "make": identity.get("make"),
-            "model": identity.get("model"),
-            "variant_name": identity.get("variant_name") or identity.get("variant"),
-            "generation": identity.get("generation"),
-            "model_year_from": identity.get("model_year_from"),
-            "model_year_to": identity.get("model_year_to"),
-            "powertrain": identity.get("powertrain"),
-            "vehicle_class": identity.get("vehicle_class"),
-            "body_style": identity.get("body_style"),
-            "price_tier": price.get("price_tier") or record.get("price_tier"),
-            "offers": offers,
-            "accepted": adapted["accepted"],
-            "missing_mandatory_inputs": adapted["missing_mandatory_inputs"],
-            "approximate_fields": adapted["approximate_fields"],
-            "unavailable_fields": adapted["unavailable_fields"],
-            "owner_decision_fields": adapted["owner_decision_fields"],
-            "validation_failures": adapted["validation_failures"],
-            "quarantined": bool((record.get("extensions") or {}).get("quarantine")),
-        })
+        out.append(_vehicle_summary(record))
     out.sort(key=lambda item: (not item.get("accepted", False), str(item.get("variant_id") or "")))
     return out
 
@@ -803,8 +808,12 @@ class Handler(BaseHTTPRequestHandler):
                 if record is None:
                     _json(self, 404, {"error": "not found"})
                     return
-                adapted = _adapted(record)
-                _json(self, 200, {"record": _customer_record(record), "adapter": adapted})
+                country = parse_qs(parsed.query).get("country", [None])[0]
+                if country is not None and country not in ("AT", "DE"):
+                    _json(self, 422, {"error": "unsupported country"})
+                    return
+                adapted = _adapted(record, country)
+                _json(self, 200, {"record": _customer_record(record), "adapter": adapted, "summary": _vehicle_summary(record, country)})
             else:
                 _json(self, 404, {"error": "not found"})
         except Exception as exc:
