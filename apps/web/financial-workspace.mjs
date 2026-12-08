@@ -283,6 +283,30 @@ function provenanceBadge(column, state, baselineTariff) {
 
 // Side-by-side comparison: one column per configuration (max six), every
 // column carries its explicit market identity. Metrics are rows.
+
+export function renderOwnershipReport(column, state) {
+  const c = column && column.costs ? column : { costs: null };
+  const costs = c.costs || {};
+  const money = v => (typeof v === "number" && Number.isFinite(v)) ? "EUR " + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "Not available";
+  const monthly = costs.monthlyEur;
+  const annual = costs.annualEur;
+  const total = costs.completeTotalEur;
+  const perKm = costs.eurPerKm;
+  const headline = `<div class="fw-grid">
+    <div class="fw-panel"><h2>Monthly ownership cost</h2><p class="muted" style="font-size:24px;font-weight:700">${money(monthly)}</p></div>
+    <div class="fw-panel"><h2>Annual ownership cost</h2><p class="muted" style="font-size:24px;font-weight:700">${money(annual)}</p></div>
+    <div class="fw-panel"><h2>Total ownership cost</h2><p class="muted" style="font-size:24px;font-weight:700">${money(total)}</p></div>
+    <div class="fw-panel"><h2>Cost per kilometre</h2><p class="muted" style="font-size:24px;font-weight:700">${money(perKm)}</p></div>
+  </div>`;
+  const breakdown = `<table class="tco-table fw-table"><thead><tr><th>Cost component</th><th class="num">Monthly</th><th class="num">Total over period</th></tr></thead><tbody>
+    <tr><th scope="row">Depreciation</th><td class="num">${money(costs.depreciationEur === null ? null : (costs.depreciationEur / (state.years * 12)))}</td><td class="num">${money(costs.depreciationEur)}</td></tr>
+    <tr><th scope="row">Financing / lease charges</th><td class="num">${money(costs.financingEur === null ? null : (costs.financingEur / (state.years * 12)))}</td><td class="num">${money(costs.financingEur)}</td></tr>
+    <tr><th scope="row">Energy / fuel</th><td class="num">${money(costs.operatingTotalEur === null ? null : ((costs.operatingTotalEur - (costs.depreciationEur ?? 0) - (costs.financingEur ?? 0)) / (state.years * 12)))}</td><td class="num">${money(costs.operatingTotalEur)}</td></tr>
+    <tr><th scope="row">Total economic ownership cost</th><td class="num"><strong>${money(monthly)}</strong></td><td class="num"><strong>${money(total)}</strong></td></tr>
+  </tbody></table>`;
+  return headline + breakdown;
+}
+
 export function renderFwComparisonTable(columns, state, baselineTariff, single = false) {
   const cols = Array.isArray(columns) ? columns.slice(0, FW_MAX_COMPARE) : [];
   if (!cols.length) {
@@ -501,7 +525,11 @@ const renderOutput = () => {
     out.innerHTML = renderFwComparisonTable([], state, state.baselineTariff);
     return;
   }
-  out.innerHTML = renderFwComparisonTable(columns, state, state.baselineTariff) + renderFwDisclosures(state, columns);
+  if (singleMode && columns.length) {
+    out.innerHTML = renderOwnershipReport(columns[0], state) + renderFwDisclosures(state, columns);
+  } else {
+    out.innerHTML = renderFwComparisonTable(columns, state, state.baselineTariff) + renderFwDisclosures(state, columns);
+  }
 };
 const search = async () => {
   const params = new URLSearchParams();
@@ -632,6 +660,7 @@ const calculate = async () => {
   el("fw-calc").disabled = false;
 };
 const loadDefaults = async () => {
+  try {
   const market = el("fw-market").value;
   const res = await fetch("/engine/defaults?country=" + market);
   const data = await res.json();
@@ -645,6 +674,7 @@ const loadDefaults = async () => {
     if (rate.value.trim() === "") rate.value = Number(data.electricity_tariff_eur_kwh).toFixed(4);
   }
   syncTariffNote();
+  } catch (e) { console.error("loadDefaults fail", e); throw e; }
 };
 const loadFacets = async () => {
   const res = await fetch("/engine/facets");
