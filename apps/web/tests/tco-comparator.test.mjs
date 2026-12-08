@@ -17,7 +17,7 @@ import {
   filterRows,
   ROOT,
 } from "../ledger-data.mjs";
-import { renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons } from "../tco-compare.mjs";
+import { renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, renderCostBreakdownBar, scaleTcoScenario, resolveTariffEurPerKwh, parseTcoTariffHash, TCO_MARKET_DEFAULT_TARIFF_EUR_KWH } from "../tco-compare.mjs";
 import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
@@ -402,4 +402,164 @@ test("UTF-8 integrity check: zero mojibake across web sources and rendered HTML"
   for (const token of mojibakeTokens) {
     assert.equal(fullHtml.includes(token), false, `Rendered HTML contains mojibake token ${token}`);
   }
+});
+
+test("cost per km is computed in cents from operating cost over annual_km * 5", () => {
+  const baseline = scaleTcoScenario(r5);
+  assert.equal(baseline.cost_per_km_eur, 0.17); // 13053.45 / 75000 = 0.174046 → 0.17
+  const at20k = scaleTcoScenario(r5, { annualKm: 20000 });
+  assert.equal(at20k.cost_per_km_eur, 0.15); // 15233.87 / 100000 → 0.15
+  const cmp = buildTcoComparison(scenarios, [r5.config_id, de3.config_id], 15000);
+  for (const row of cmp.rows) {
+    assert.equal(row.cost_per_km_eur, Math.round(row.operating_5y_excl_list_eur / (row.annual_km * 5) * 100) / 100);
+    assert.ok(Number.isFinite(row.cost_per_km_eur));
+  }
+  const html = renderComparatorHtml(cmp);
+  assert.ok(html.includes("<th class=\"num\">€/km</th>"));
+  assert.ok(html.includes("€0.17/km"));
+});
+
+test("cost-breakdown bar renders accessible pure-CSS segments that sum to 100%", () => {
+  const scaled = scaleTcoScenario(r5);
+  const bar = renderCostBreakdownBar(scaled);
+  assert.ok(bar.includes('class="cost-bar" role="img"'));
+  assert.ok(bar.includes("aria-label=\"5-year cost breakdown: Tax €1,168.20, Energy €4,541.25, Tyres €2,000.00, Maintenance+Insurance+Inspection €5,344.00 (total €13,053.45)\""));
+  for (const key of ["cb-tax", "cb-energy", "cb-tyres", "cb-other"]) {
+    assert.ok(bar.includes(`cb-seg ${key}`));
+  }
+  const widths = [...bar.matchAll(/width:([\d.]+)%/g)].map(m => Number(m[1]));
+  assert.equal(widths.length, 4);
+  assert.ok(Math.abs(widths.reduce((a, b) => a + b, 0) - 100) < 0.05);
+  assert.ok(!bar.includes("NaN"));
+  assert.ok(bar.includes('aria-hidden="true"'));
+
+  // Zero-total scenario must not divide by zero or emit NaN widths
+  const zero = scaleTcoScenario({ ...r5, energy_5y_eur: 0, tyres_5y_eur: 0, motor_tax_horizon_eur: 0, maintenance_5y_eur: 0, insurance_5y_eur: 0, inspection_5y_eur: 0, operating_5y_excl_list_eur: 0, total_5y_eur: 0, monthly_eur: 0 });
+  const zeroBar = renderCostBreakdownBar(zero);
+  assert.ok(!zeroBar.includes("NaN"));
+  assert.ok(zeroBar.includes("width:0.00%"));
+
+  const html = renderComparatorHtml(buildTcoComparison(scenarios, [r5.config_id], 15000));
+  assert.ok(html.includes('class="cost-bar"'));
+  assert.ok(html.includes("cb-legend"));
+  assert.ok(!html.includes("no-print"));
+});
+
+test("scaleTcoScenario tariff adjustment scales energy against the baseline tariff", () => {
+  assert.deepEqual(TCO_MARKET_DEFAULT_TARIFF_EUR_KWH, { AT: 0.35, DE: 0.3618 });
+  // AT baseline 0.35 → 0.70 doubles energy, exact cents
+  const doubled = scaleTcoScenario(r5, { tariffEurPerKwh: 0.7 });
+  assert.equal(doubled.energy_5y_eur, 9082.5);
+  assert.equal(doubled.operating_5y_excl_list_eur, 17594.7);
+  assert.equal(doubled.total_5y_eur, 17594.7);
+  assert.equal(doubled.monthly_eur, 293.25);
+  assert.equal(doubled.cost_per_km_eur, 0.23);
+  assert.equal(doubled.tariff_eur_kwh, 0.7);
+  assert.equal(doubled.baseline_tariff_eur_kwh, 0.35);
+  assert.equal(doubled.isUserAssumption, true);
+  assert.ok(doubled.provenanceBadge.startsWith("USER_ASSUMPTION ("));
+  assert.ok(doubled.provenanceBadge.includes("electricity tariff €0.70/kWh vs baseline €0.35/kWh"));
+  assert.equal(doubled.motor_tax_horizon_eur, r5.motor_tax_horizon_eur);
+  assert.equal(doubled.tyres_5y_eur, r5.tyres_5y_eur);
+  assert.equal(r5.energy_5y_eur, 4541.25); // pure
+
+  // Numeric strings are accepted; tariff equal to baseline is a no-op
+  assert.deepEqual(scaleTcoScenario(r5, { tariffEurPerKwh: "0.70" }), doubled);
+  const same = scaleTcoScenario(r5, { tariffEurPerKwh: 0.35 });
+  assert.equal(same.energy_5y_eur, 4541.25);
+  assert.equal(same.isUserAssumption, false);
+
+  // Scenario-provided baseline overrides the market default
+  const customBase = scaleTcoScenario({ ...r5, electricity_tariff_eur_kwh: 0.5 }, { tariffEurPerKwh: 0.25 });
+  assert.equal(customBase.baseline_tariff_eur_kwh, 0.5);
+  assert.equal(customBase.energy_5y_eur, 2270.63);
+  assert.equal(customBase.operating_5y_excl_list_eur, 10782.83);
+
+  // DE market default 0.3618
+  const de = scaleTcoScenario(de3, { tariffEurPerKwh: 0.7236 });
+  assert.equal(de.baseline_tariff_eur_kwh, 0.3618);
+  assert.equal(de.energy_5y_eur, Math.round(de3.energy_5y_eur * 2 * 100) / 100);
+
+  // Combined mileage + tariff: both scale energy, badge names both assumptions
+  const both = scaleTcoScenario(r5, { annualKm: 20000, tariffEurPerKwh: 0.7 });
+  assert.equal(both.energy_5y_eur, 12110);
+  assert.equal(both.tyres_5y_eur, 2666.67);
+  assert.ok(both.provenanceBadge.includes("energy and tyres scaled to 20000 km/yr"));
+  assert.ok(both.provenanceBadge.includes("electricity tariff €0.70/kWh"));
+  assert.equal(both.isUserAssumption, true);
+});
+
+test("invalid or missing tariff fails closed to the exact baseline (no NaN)", () => {
+  const baseline = scaleTcoScenario(r5);
+  for (const bad of [undefined, null, "", "   ", NaN, 0, -0.5, Infinity, "abc", {}, true]) {
+    assert.equal(resolveTariffEurPerKwh(bad), null, `resolveTariffEurPerKwh(${String(bad)})`);
+    const scaled = scaleTcoScenario(r5, { tariffEurPerKwh: bad });
+    assert.deepEqual(scaled, baseline, `tariff ${String(bad)} must keep exact baseline numbers`);
+    assert.equal(scaled.energy_5y_eur, 4541.25);
+    assert.equal(scaled.isUserAssumption, false);
+  }
+  // Backward compatibility: mileage-only wrapper and options form agree exactly
+  assert.deepEqual(scaleTcoScenarioByMileage(r5, 20000), scaleTcoScenario(r5, { annualKm: 20000 }));
+  assert.deepEqual(scaleTcoScenarioByMileage(r5), scaleTcoScenario(r5));
+  assert.deepEqual(scaleTcoScenarioByMileage(r5, null), scaleTcoScenario(r5, { annualKm: null, tariffEurPerKwh: null }));
+});
+
+test("buildTcoComparison and renderComparatorHtml carry the tariff assumption", () => {
+  const cmp = buildTcoComparison(scenarios, [r5.config_id], 15000, 0.7);
+  assert.equal(cmp.tariffEurPerKwh, 0.7);
+  assert.equal(cmp.isUserAssumption, true);
+  assert.equal(cmp.summary.isUserAssumption, true);
+  assert.equal(cmp.rows[0].monthly_eur, 293.25);
+  const html = renderComparatorHtml(cmp);
+  assert.ok(html.includes("USER_ASSUMPTION"));
+  assert.ok(html.includes("electricity tariff adjusted from the scenario/market baseline"));
+  assert.ok(html.includes("statutory motor tax and NoVA left untouched"));
+  // Invalid tariff argument keeps the baseline comparison untouched
+  const invalid = buildTcoComparison(scenarios, [r5.config_id], 15000, -1);
+  assert.equal(invalid.isUserAssumption, false);
+  assert.equal(invalid.tariffEurPerKwh, null);
+  assert.equal(invalid.rows[0].monthly_eur, 217.56);
+});
+
+test("parseTcoTariffHash and renderTariffControls expose an accessible tariff UI", () => {
+  assert.equal(parseTcoTariffHash("#tariff=0.4"), 0.4);
+  assert.equal(parseTcoTariffHash("#make=Tesla&tariff=0.45&km=20000"), 0.45);
+  assert.equal(parseTcoTariffHash("tariff=0.3"), 0.3);
+  for (const bad of ["", "#", "#tariff=", "#tariff=abc", "#tariff=0", "#tariff=-1", "#tariff=NaN", null]) {
+    assert.equal(parseTcoTariffHash(bad), null, `parseTcoTariffHash(${String(bad)})`);
+  }
+  const controls = renderTariffControls(null);
+  assert.ok(controls.includes('id="tco-tariff-input"'));
+  assert.ok(controls.includes('type="number"'));
+  assert.ok(controls.includes('aria-label="Custom electricity tariff in euro per kWh (leave empty for baseline)"'));
+  const buttons = controls.match(/<button[^>]*>/g) ?? [];
+  assert.equal(buttons.length, 3); // baseline + 2 presets
+  for (const btn of buttons) {
+    assert.ok(btn.includes('type="button"'));
+    assert.ok(/aria-pressed="(true|false)"/.test(btn));
+  }
+  assert.equal(buttons.filter(b => b.includes('aria-pressed="true"')).length, 1);
+  assert.ok(controls.includes('class="tariff-btn active" data-tariff="" aria-pressed="true"'));
+  const active = renderTariffControls(0.3);
+  assert.ok(active.includes('class="tariff-btn active" data-tariff="0.3" aria-pressed="true"'));
+  assert.ok(active.includes('value="0.3"'));
+  assert.ok(renderTariffControls(-5).includes('class="tariff-btn active" data-tariff=""'));
+});
+
+test("clear-selection button and tariff controls are wired in the page and client script", async () => {
+  const data = await loadInventory();
+  const html = page(data, new URL("http://127.0.0.1/?tco=scenario"));
+  assert.ok(html.includes('<button type="button" id="tco-clear-selection" class="clear-selection" disabled>Clear selection</button>'));
+  assert.ok(html.includes('id="tco-tariff" role="group" aria-label="Electricity tariff adjustment"'));
+  assert.ok(html.includes('id="tco-tariff-input"'));
+  assert.ok(html.includes('document.getElementById("tco-clear-selection")'));
+  assert.ok(html.includes('document.getElementById("tco-tariff")'));
+  assert.ok(html.includes("parseTcoTariffHash(location.hash)"));
+  assert.ok(html.includes("buildTcoComparison(scenarios, selected, km, tariff)"));
+  // Clear handler empties the selection, unchecks every toggle and rewrites the hash
+  const clearBlock = html.split('clearBtn.addEventListener("click"')[1].split("});")[0];
+  assert.ok(clearBlock.includes("selected = []"));
+  assert.ok(clearBlock.includes('document.querySelectorAll(".cmp-toggle")'));
+  assert.ok(clearBlock.includes("box.checked = false"));
+  assert.ok(clearBlock.includes("render(); writeHash()"));
 });
