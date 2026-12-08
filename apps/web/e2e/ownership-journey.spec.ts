@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 type SelectorRecord = {
   id: string; make: string; model: string; productionFrom: number | null;
-  typeLabel: string | null; canonical: boolean; tcoReady: boolean;
+  typeLabel: string | null; generation: string | null; bodyStyleKey: string | null; engineLabel: string; engineId: string; canonical: boolean; tcoReady: boolean;
   markets: string[]; saleStatus: string;
 };
 
@@ -16,12 +16,14 @@ async function chooseVehicle(page: Page, market: string) {
   await page.locator("#sel-make").selectOption(rec.make);
   await page.locator("#sel-model").selectOption(rec.model);
   await page.locator("#sel-year").selectOption(rec.productionFrom === null ? "__UNSPECIFIED__" : String(rec.productionFrom));
-  await page.locator("#sel-type").selectOption(rec.typeLabel || "__ALL__");
-  await page.locator("#sel-engine").selectOption(rec.id);
+  await page.locator("#sel-generation").selectOption(rec.generation || "__UNKNOWN__");
+  await page.locator("#sel-type").selectOption(rec.bodyStyleKey || "__UNKNOWN__");
+  await page.locator("#sel-engine").selectOption({label:rec.engineLabel});
+  if(await page.locator("#sel-exact").isVisible()) await page.locator("#sel-exact").selectOption(rec.id);
   await page.locator("#sel-market").selectOption(market);
   await expect(page.locator("#sel-go")).toBeEnabled();
   await page.locator("#sel-go").click();
-  await expect(page).toHaveURL(url => url.pathname === "/ownership" && url.searchParams.get("select") === rec.id && url.searchParams.get("market") === market);
+  await expect(page).toHaveURL(url => url.pathname === "/ownership" && url.searchParams.get("select") === rec.engineId && url.searchParams.get("market") === market);
   await expect(page.locator("#fw-vehicle")).toContainText(rec.make);
   await expect(page.locator("#fw-vehicle")).toContainText(rec.model);
   await expect(page.locator("#fw-calc")).toBeEnabled();
@@ -46,8 +48,8 @@ for (const market of ["AT","DE"]) {
     const [scenario,finance] = await Promise.all([scenarioPromise,financePromise]);
     expect(scenario.ok(), await scenario.text()).toBe(true);
     expect(finance.ok(), await finance.text()).toBe(true);
-    expect(scenario.request().postDataJSON().variant_id).toBe(rec.id);
-    expect(finance.request().postDataJSON().variant_id).toBe(rec.id);
+    expect(scenario.request().postDataJSON().variant_id).toBe(rec.engineId);
+    expect(finance.request().postDataJSON().variant_id).toBe(rec.engineId);
     expect(finance.request().postDataJSON().country).toBe(market);
     const tco = (await scenario.json()).tco;
     const total = (await finance.json()).finance.totals.economic_cost_cents / 100;
