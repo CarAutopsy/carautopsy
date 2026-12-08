@@ -225,6 +225,35 @@ def calculate_tco(
             raise ValueError("Cannot calculate TCO: finite positive BEV consumption is required")
         wh = float(raw_consumption)
         energy = wh / 1000 * km * d["electricity"]["default_tariff_eur_kwh"] * years
+    elif pt == "phev":
+        # PHEV accounts for both electric and combustion consumption via an
+        # explicit scenario profile (electric share). If evidence is absent,
+        # the scenario is unsupported (fail closed).
+        elec_share = d.get("phev_electric_share")
+        if elec_share is None:
+            raise ValueError("Cannot calculate TCO: PHEV scenario requires an explicit electric-distance share (phev_electric_share)")
+        try:
+            share = float(elec_share)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Cannot calculate TCO: phev_electric_share must be numeric") from exc
+        if not (0.0 < share < 1.0):
+            raise ValueError("Cannot calculate TCO: phev_electric_share must be between 0 and 1")
+        cons_e = (calc_v.get("energy") or {}).get("consumption_wh_km") or {}
+        raw_e = cons_e.get("real_world") or cons_e.get("wltp_combined")
+        if (isinstance(raw_e, bool) or not isinstance(raw_e, (int, float)) or
+                not _is_finite_number(raw_e) or raw_e <= 0):
+            raise ValueError("Cannot calculate TCO: finite positive PHEV electric consumption is required")
+        cons_f = ((calc_v.get("extensions") or {}).get("fuel_consumption_l_100km") or {})
+        raw_f = cons_f.get("real_world") or cons_f.get("wltp_combined")
+        if (isinstance(raw_f, bool) or not isinstance(raw_f, (int, float)) or
+                not math.isfinite(raw_f) or raw_f <= 0):
+            raise ValueError("Cannot calculate TCO: finite positive PHEV fuel consumption is required")
+        wh = float(raw_e)
+        l100 = float(raw_f)
+        electric_km = km * share
+        fuel_km = km * (1.0 - share)
+        energy = (wh / 1000 * electric_km * d["electricity"]["default_tariff_eur_kwh"] * years +
+                  l100 / 100 * fuel_km * d["fuel"]["petrol_eur_l"] * years)
     else:
         cons = ((calc_v.get("extensions") or {}).get("fuel_consumption_l_100km") or {})
         raw_consumption = cons.get("real_world") or cons.get("wltp_combined")
@@ -242,8 +271,14 @@ def calculate_tco(
     due_dates = adapter.inspection_due_dates(calc_v, i, start, period_end)
     inspection = i["defaults"]["average_cost_eur"] * len(due_dates)
     schedule_path = "rules.intervals_years" if "intervals_years" in i["rules"] else "rules.intervals_months"
-    energy_path = ("electricity.default_tariff_eur_kwh" if pt == "bev" else
-                   "fuel.diesel_eur_l" if pt == "ice_diesel" else "fuel.petrol_eur_l")
+    if pt == "bev":
+        energy_path = "electricity.default_tariff_eur_kwh"
+    elif pt == "phev":
+        energy_path = "electricity.default_tariff_eur_kwh+fuel.petrol_eur_l"
+    elif pt == "ice_diesel":
+        energy_path = "fuel.diesel_eur_l"
+    else:
+        energy_path = "fuel.petrol_eur_l"
     cost_provenance = {
         **adapter.tax_provenance(t),
         "energy": prov.class_of(d, energy_path),

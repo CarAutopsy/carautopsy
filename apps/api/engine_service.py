@@ -336,7 +336,7 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
     if not adapted["accepted"]:
         raise ValueError("vehicle is not calculation-ready: " + ", ".join(adapted["missing_mandatory_inputs"]))
     tco_input = adapted["tco_input"]
-    defaults = dict(defaults0)
+    defaults = copy.deepcopy(defaults0)
     if payload.get("annual_km") is not None:
         defaults["annual_km_default"] = int(payload["annual_km"])
     if payload.get("years") is not None:
@@ -390,7 +390,7 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             taxes, defaults0, inspections = country_config(payload.get("country") or COUNTRY_DEFAULT)
             annual_km = int(payload.get("annual_km") or defaults0.get("annual_km_default") or 15000)
             years = int(payload.get("years") or defaults0.get("horizon_years_default") or 5)
-            defaults = dict(defaults0)
+            defaults = copy.deepcopy(defaults0)
             defaults["annual_km_default"] = annual_km
             defaults["horizon_years_default"] = years
             adapted = _adapted(record)
@@ -412,12 +412,13 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
     if record is not None:
         offer = None
         offers = record.get("offers") if isinstance(record.get("offers"), list) else []
+        requested_country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
         for candidate in offers:
-            if isinstance(candidate, dict) and candidate.get("country") == "AT":
+            if isinstance(candidate, dict) and str(candidate.get("country") or "").upper() == requested_country:
                 offer = candidate
                 break
-        if offer is None and offers:
-            offer = offers[0]
+        if offer is None:
+            raise ValueError(f"no offer for requested country {requested_country}")
         if offer is not None:
             gross_cents = offer.get("list_price_minor")
             net_cents = int(round(float(offer.get("purchase_price_excl_vat_eur") or 0) * 100))
@@ -499,7 +500,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
     annual_km = int(payload.get("annual_km") or defaults0.get("annual_km_default") or 15000)
     years = int(payload.get("years") or defaults0.get("horizon_years_default") or 5)
     horizon_km = annual_km * years
-    defaults = dict(defaults0)
+    defaults = copy.deepcopy(defaults0)
     defaults["annual_km_default"] = annual_km
     defaults["horizon_years_default"] = years
     if payload.get("electricity_tariff") is not None:
