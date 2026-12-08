@@ -57,7 +57,8 @@
    "missing": [
     "Standard Range WLTP combined range value in the 2026-10 DE edition"
    ],
-   "reason": "the Reichweite row on p.3 prints only 525 (Long) and 510 (Perf); no Std value at x~334; B003's wall-to-wall arithmetic used 'G6 Std 480 km' - re-check the 480 provenance (g6-no-2024-01 candidate) before ledger ingestion"
+   "reason": "the Reichweite row on p.3 prints only 525 (Long) and 510 (Perf); no Std value at x~334; B003's wall-to-wall arithmetic used 'G6 Std 480 km' - re-check the 480 provenance (g6-no-2024-01 candidate) before ledger ingestion",
+   "status": "RESOLVED+RETRACTED 2026-12-08: the Std value exists as a two-line cell '480 (18-Zoll Raeder)' / '470 (20-Zoll Raeder)' in g6-de-2026-10 p.3; the batch-3 binder grouping missed it; B002's 480-on-18-inch provenance confirmed"
   }
  ]
 }
