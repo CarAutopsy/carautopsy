@@ -747,7 +747,7 @@ if (isMain) {
       }
       return;
     }
-    if (url.pathname === "/workspace") {
+    if (url.pathname === "/workspace" || url.pathname === "/ownership" || url.pathname === "/compare") {
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.writeHead(200);
       res.end(req.method === "HEAD" ? "" : renderWorkspacePage());
