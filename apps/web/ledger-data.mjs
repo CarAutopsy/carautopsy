@@ -277,6 +277,15 @@ export function consolidatedRow(cfg) {
     generation: clean(cfg.generation),
     bodyStyle: clean(cfg.body_style),
     identityStatus: cfg.identity_status,
+    estimateInputs: {
+      powertrain: cfg.powertrain,
+      prices: (cfg.market_observations ?? []).filter(o => o.currency === "EUR" && ["uvp_gross","oem_list_price_brutto_eur","historical_list_price"].includes(o.price_basis) && positive(o.price_value)).map(o=>({market:o.market??o.country, price:o.price_value, date:o.price_date})),
+      consumption: positive(s.measured_consumption_kwh_100km) ?? positive(s.wltp_consumption_kwh_100km) ?? null,
+      continuousPower: positive(s.electric_continuous_power_kw) ?? null,
+      ownWeight: positive(s.at_own_weight_kg) ?? null,
+      curbWeight: positive(s.curb_weight_kg) ?? null,
+      maxMass: positive(s.gross_vehicle_weight_kg) ?? null,
+    },
     // Offer dates establish discovery in a sale year, not a production span.
     offerYears: [...new Set((cfg.market_observations ?? []).filter(o => /^(uvp_gross|oem_list_price_brutto_eur)$/i.test(o.price_basis ?? "") && Number.isFinite(o.price_value) && o.price_value > 0).map(o => Number(String(o.price_date ?? "").slice(0,4))).filter(y => y >= 1900 && y <= 2100))],
     catalogueSourceIds: (cfg.provenance ?? []).filter(p => typeof p === "string" && /^catalog:[a-zA-Z0-9._-]+\\.json$/.test(p)).map(p => p.slice(8,-5)),
