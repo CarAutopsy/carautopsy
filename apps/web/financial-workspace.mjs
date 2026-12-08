@@ -712,7 +712,18 @@ const loadOwnership = async () => {
   ownershipReady = false; ownershipVehicle = null;
   el("fw-calc").disabled = true; el("fw-print").disabled = true;
   el("fw-vehicle").textContent = "Loading selected vehicle…";
-  if (!id || !FW_MARKETS.includes(market)) throw Error("Choose an exact vehicle and registration country on the homepage.");
+  const ledgerId=params.get("ledger");
+  if ((!id && !ledgerId) || !FW_MARKETS.includes(market)) throw Error("Choose an exact vehicle and registration country on the homepage.");
+  if(ledgerId && !id) {
+    el("fw-market").value=market;
+    const response=await fetch("/api/ownership-ledger?"+new URLSearchParams({id:ledgerId,market}),{signal:AbortSignal.timeout(10000)});
+    const data=await response.json();
+    if(!response.ok || data.id!==ledgerId) throw Error(data.error||"Exact vehicle could not be resolved.");
+    el("fw-vehicle").textContent=[data.make,data.model,data.version,market].filter(Boolean).join(" · ");
+    status("Ownership total not available: "+data.missing.join("; ")+".",true);
+    el("fw-output").textContent="The vehicle is in the ledger. A complete financial result requires the listed inputs and an accepted engine configuration.";
+    return;
+  }
   el("fw-market").value = market;
   const response = await fetch("/engine/vehicles/" + encodeURIComponent(id) + "?country=" + encodeURIComponent(market), {signal:AbortSignal.timeout(10000)});
   if (!response.ok) throw Error(response.status === 404 ? "This exact vehicle was not found." : "Vehicle service unavailable.");
