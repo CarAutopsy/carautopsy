@@ -573,6 +573,19 @@ const CATALOGUE_PAGE_SIZE = 120;
 
 export function page(data, url, options = {}) {
   const ownerInternal = data?.ownerInternal === true && options?.allowOwnerInternal === true;
+  const databaseView = url.pathname === "/database" || options?.databaseView === true;
+  if (!databaseView) {
+    const locale = resolveLocale(url.searchParams.get("lang"));
+    const makeParam = url.searchParams.get("make") ?? "";
+    const qParam = url.searchParams.get("q") ?? "";
+    const calcRows = qParam ? filterRows(data.rows, qParam, makeParam, "", "", "", "") : [];
+    const selectedRow = calcRows.length === 1 ? calcRows[0] : null;
+    const spotlight = selectedRow
+      ? `<section class="spotlight-bar no-print" aria-label="Selected vehicle summary"><div><strong>${escape(selectedRow.name)}</strong><br><span class="muted">${escape(selectedRow.status)}</span></div><div class="spotlight-actions"><a href="/workspace?select=${encodeURIComponent(selectedRow.id)}" class="btn-hero-primary">Calculate Ownership Cost</a></div></section>`
+      : "";
+    const nav = `<nav class="top-nav no-print" aria-label="Primary navigation"><a href="/" class="nav-link active">Ownership Calculator</a><a href="/workspace" class="nav-link">Compare Cars</a><a href="/database" class="nav-link">Vehicle Database</a></nav>`;
+    return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy - Ownership Cost Calculator</title><style>${css}</style></head><body><header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">Vehicle Ownership Cost Calculator</span></div>${nav}</header><main><h1>Ownership Cost Calculator</h1><p class="muted">Select a vehicle below, then calculate its full ownership cost. All financial results are computed by the authoritative engine.</p>${renderSelectorHero(data, makeParam, locale)}${spotlight}</main></body></html>`;
+  }
   const q = url.searchParams.get("q") ?? "";
   const make = url.searchParams.get("make") ?? "";
   const category = url.searchParams.get("category") ?? "";
