@@ -388,7 +388,7 @@ export function buildDiscoverySelectorIndex(ledgerRows, engineRows) {
       row.bodyStyleKey && row.bodyStyleKey === exact.row.bodyStyleKey;
     if (mapped) claimed.add(exact.row.id);
     result.push({...row, ledgerId:row.id, engineId:mapped ? exact.row.id : null,
-      engineLabel:label, priceLabel:null, canonical:Boolean(mapped),
+      engineLabel:label, priceLabel:null, yearEvidenceOnly:true, productionTo:normalizeYear(raw.modelYearTo), canonical:Boolean(mapped),
       tcoReady:Boolean(mapped && exact.row.tcoReady), markets:mapped ? exact.row.markets : [],
       scenarioKeys:[], identityStatus:raw.identityStatus ?? "UNKNOWN"});
   }
@@ -444,6 +444,7 @@ export function getModelOptions(records, make, mode = "all") {
 
 function spanYearsForRecord(rec) {
   if (rec.productionFrom === null) return [];
+  if (rec.yearEvidenceOnly && rec.productionTo === null) return [rec.productionFrom];
   const end = rec.productionTo !== null ? Math.min(rec.productionTo, CURRENT_MODEL_YEAR + 1) : CURRENT_MODEL_YEAR;
   if (end < rec.productionFrom) return [rec.productionFrom];
   const years = [];
@@ -453,9 +454,10 @@ function spanYearsForRecord(rec) {
 
 function matchesYear(rec, yearToken) {
   if (!yearToken) return false;
-  if (yearToken === YEAR_UNSPECIFIED) return true;
+  if (yearToken === YEAR_UNSPECIFIED) return rec.yearEvidenceOnly ? rec.productionFrom === null : true;
   const yr = normalizeYear(yearToken);
   if (yr === null || rec.productionFrom === null) return false;
+  if (rec.yearEvidenceOnly && rec.productionTo === null) return yr === rec.productionFrom;
   const end = rec.productionTo !== null ? rec.productionTo : CURRENT_MODEL_YEAR;
   return yr >= rec.productionFrom && yr <= Math.max(rec.productionFrom, end);
 }
