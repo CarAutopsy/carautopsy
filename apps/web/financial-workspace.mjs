@@ -7,6 +7,9 @@
 // payloads, converts engine results into display units and renders HTML.
 // Unavailable values stay null and render as "Not available" — never zero.
 
+import { THEME_CSS, THEMES, THEME_LABELS } from "./themes.mjs";
+export { THEME_STORAGE_KEY, resolveTheme } from "./themes.mjs";
+export { buildSelectorIndex, getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, YEAR_UNSPECIFIED, TYPE_ALL } from "./vehicle-selector.mjs";
 export const FW_MAX_COMPARE = 6;
 export const FW_MARKETS = Object.freeze(["AT", "DE"]);
 export const FW_MARKET_LABELS = Object.freeze({ AT: "Austria (AT)", DE: "Germany (DE)" });
@@ -358,15 +361,30 @@ ${unavailable.length ? `<p><strong>Unavailable / failed closed:</strong></p><ul>
 </section>`;
 }
 
-const FW_CSS = `*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#172623;font:15px/1.5 system-ui,sans-serif}header{background:#142323;color:#fff;padding:18px max(20px,calc((100vw - 1220px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:20px;font-weight:700}.tagline{font-size:13px;color:#b8d4cc}header a{color:#b8d4cc}main{max-width:1220px;margin:auto;padding:24px 20px 60px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}h2{font-size:18px;margin:0 0 8px}p{margin:0 0 12px}.muted{color:#536762}.note{padding:10px 12px;border-left:3px solid #48b395;background:#e8f4ef}.fw-panel{background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:16px;margin:16px 0}.fw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}label{display:grid;gap:5px;font-weight:600;font-size:13px;min-width:0}input,select,button{font:inherit;border:1px solid #b6cac3;border-radius:6px;padding:9px;min-width:0;width:100%;background:#fff;color:#172623}button{background:#48b395;cursor:pointer;font-weight:700;width:auto;padding:9px 18px}button:disabled{opacity:.5;cursor:default}a{color:#1b6a58}.fw-results{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-height:340px;overflow-y:auto}.fw-results li{display:flex;gap:10px;align-items:center;border:1px solid #e0e9e5;border-radius:8px;padding:8px 10px;background:#fff}.fw-results input[type=checkbox]{width:auto}.fw-results .fw-item-name{font-weight:650}.fw-results .fw-item-meta{font-size:12px;color:#536762}.fw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.fw-chip{display:inline-flex;align-items:center;gap:6px;background:#142323;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}.fw-chip button{background:none;border:none;color:#fff;padding:0 2px;font-size:14px}.fw-market-badge{display:inline-block;background:#e8f4ef;color:#245247;border:1px solid #b6cac3;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700}.badge-assumption{display:inline-block;background:#8a4b00;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700}.badge-baseline{display:inline-block;background:#e8f4ef;color:#245247;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:600}.best{color:#1b6a58;font-weight:700}.fw-error{color:#8a1d1d;font-size:12px}.na{color:#7d938c}.table-scroll{overflow-x:auto;max-width:100%}.tco-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.tco-table th,.tco-table td{padding:8px 10px;border-bottom:1px solid #e6eeec;text-align:left}.tco-table th.num,.tco-table td.num{text-align:right}.fw-table thead th{min-width:150px}.fw-disclosures{background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:16px;margin:16px 0;font-size:13px}.fw-disclosures ul{margin:6px 0 12px;padding-left:20px}.fw-disclosures li{margin:3px 0}.fw-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.fw-status{font-weight:600}.fw-status.error{color:#8a1d1d}.fw-charging{border:1px dashed #b6cac3;border-radius:8px;padding:10px;margin-top:10px}.fw-charging-grid{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:10px}.fw-hidden{display:none}@media(max-width:768px){.fw-grid{grid-template-columns:1fr 1fr}.fw-charging-grid{grid-template-columns:1fr}main{padding:16px 12px 48px}}@media print{@page{size:A4;margin:12mm}.no-print{display:none!important}body{background:#fff;color:#000;font-size:11px}header{background:#fff;color:#000;padding:0 0 6px}header a{color:#000}.tagline{color:#333}main{max-width:none;padding:0}.fw-panel,.fw-disclosures{border:none;padding:0;margin:8px 0;break-inside:avoid}.table-scroll{overflow:visible}.tco-table{font-size:9.5px}.tco-table th,.tco-table td{padding:4px 5px}.fw-table thead th{min-width:0}.note{border-left:3px solid #000;background:#fff}.badge-assumption,.badge-baseline,.fw-market-badge{background:#fff;color:#000;border:1px solid #000}.fw-disclosures{font-size:9.5px}a{color:#000;text-decoration:none}}`;
+const FW_CSS = `${THEME_CSS}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}h1,h2,h3{color:var(--text)}header{background:var(--header-bg);color:var(--header-text);padding:15px max(20px,calc((100vw - 1240px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--header-accent)}.brand-wrap{display:flex;align-items:center;gap:12px}.brand{font-size:21px;font-weight:800;letter-spacing:-.02em}.tagline{font-size:13px;color:var(--header-muted)}.top-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.nav-link{display:inline-flex;align-items:center;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:650;text-decoration:none;color:var(--header-text);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}.nav-link.active,.nav-link:hover{background:var(--header-accent);color:var(--accent-text);border-color:var(--header-accent)}.theme-select{width:auto;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);color:var(--header-text);border:1px solid rgba(255,255,255,.22);cursor:pointer}.theme-select option{background:var(--surface);color:var(--text)}main{max-width:1240px;margin:auto;padding:24px 20px 64px}h1{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.02em;margin:0 0 6px}h2{font-size:18px;margin:0 0 10px}p{margin:0 0 12px}.muted{color:var(--muted)}.note{padding:11px 14px;border-left:4px solid var(--note-border);background:var(--note-bg);border-radius:0 8px 8px 0;font-size:13px}.fw-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;margin:16px 0;box-shadow:var(--shadow)}.fw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.fw-selector-box{background:var(--surface-alt);border:1px solid var(--border-soft);border-radius:10px;padding:14px;margin-bottom:14px}.fw-selector-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end}.step-head{display:flex;align-items:center;gap:6px}.step-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--secondary);color:var(--secondary-text);font-size:11px;font-weight:800}.btn-primary{background:var(--primary);color:var(--primary-text);border-color:var(--primary)}label{display:grid;gap:5px;font-weight:600;font-size:13px;min-width:0}input,select,button{font:inherit;border:1px solid var(--border);border-radius:8px;padding:9px 10px;min-width:0;width:100%;background:var(--surface);color:var(--text)}button{background:var(--accent);color:var(--accent-text);border-color:var(--accent);cursor:pointer;font-weight:700;width:auto;padding:9px 18px}button:disabled{opacity:.5;cursor:default}a{color:var(--primary)}.fw-results{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;max-height:340px;overflow-y:auto}.fw-results li{display:flex;gap:10px;align-items:center;border:1px solid var(--border-soft);border-radius:8px;padding:8px 10px;background:var(--surface)}.fw-results input[type=checkbox]{width:auto}.fw-results .fw-item-name{font-weight:650}.fw-results .fw-item-meta{font-size:12px;color:var(--muted)}.fw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.fw-chip{display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:var(--primary-text);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}.fw-chip button{background:none;border:none;color:var(--primary-text);padding:0 2px;font-size:14px}.fw-market-badge{display:inline-block;background:var(--note-bg);color:var(--secondary);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700}.badge-assumption{display:inline-block;background:#9a3412;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700}.badge-baseline{display:inline-block;background:var(--note-bg);color:var(--secondary);border-radius:4px;padding:1px 6px;font-size:11px;font-weight:600}.best{color:var(--secondary);font-weight:700}.fw-error{color:#ef4444;font-size:12px}.na{color:var(--muted)}.table-scroll{overflow-x:auto;max-width:100%}.tco-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.tco-table th,.tco-table td{padding:8px 10px;border-bottom:1px solid var(--border-soft);text-align:left}.tco-table th.num,.tco-table td.num{text-align:right}.fw-table thead th{min-width:150px}.fw-disclosures{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;margin:16px 0;font-size:13px}.fw-disclosures ul{margin:6px 0 12px;padding-left:20px}.fw-disclosures li{margin:3px 0}.fw-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.fw-status{font-weight:600}.fw-status.error{color:#ef4444}.fw-charging{border:1px dashed var(--border);border-radius:8px;padding:10px;margin-top:10px}.fw-charging-grid{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:10px}.fw-hidden{display:none}@media(max-width:980px){.fw-selector-steps{grid-template-columns:1fr 1fr}}@media(max-width:768px){.fw-selector-steps{grid-template-columns:1fr}.fw-grid{grid-template-columns:1fr 1fr}.fw-charging-grid{grid-template-columns:1fr}main{padding:16px 12px 48px}}@media print{@page{size:A4;margin:12mm}.no-print{display:none!important}body{background:#fff;color:#000;font-size:11px}header{background:#fff;color:#000;padding:0 0 6px;border-bottom:1px solid #000}header a{color:#000}.tagline{color:#333}main{max-width:none;padding:0}.fw-panel,.fw-disclosures{border:none;padding:0;margin:8px 0;break-inside:avoid;box-shadow:none}.table-scroll{overflow:visible}.tco-table{font-size:9.5px}.tco-table th,.tco-table td{padding:4px 5px}.fw-table thead th{min-width:0}.note{border-left:3px solid #000;background:#fff}.badge-assumption,.badge-baseline,.fw-market-badge{background:#fff;color:#000;border:1px solid #000}.fw-disclosures{font-size:9.5px}a{color:#000;text-decoration:none}}`;
 
 // Inline browser module: no backticks or ${} inside so it embeds safely in the
 // page template. All engine traffic goes through the same-origin /engine proxy.
 const FW_CLIENT_SCRIPT = `
-import { FW_MAX_COMPARE, FW_MARKETS, FW_MARKET_LABELS, FW_MIN_YEARS, FW_MAX_YEARS, FW_CHARGING_LOCATIONS, FW_NOT_AVAILABLE, escapeHtml, requireFwMarket, fwKey, parseFwKey, normalizeSelection, offerForMarket, offerPriceCents, isEligible, weightedTariff, isTariffOverride, buildScenarioPayload, buildFinancePayload, deriveDisplayCosts, renderFwComparisonTable, renderFwDisclosures } from "/financial-workspace.mjs";
+import { FW_MAX_COMPARE, FW_MARKETS, FW_MARKET_LABELS, FW_MIN_YEARS, FW_MAX_YEARS, FW_CHARGING_LOCATIONS, FW_NOT_AVAILABLE, escapeHtml, requireFwMarket, fwKey, parseFwKey, normalizeSelection, offerForMarket, offerPriceCents, isEligible, weightedTariff, isTariffOverride, buildScenarioPayload, buildFinancePayload, deriveDisplayCosts, renderFwComparisonTable, renderFwDisclosures, buildSelectorIndex, getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, YEAR_UNSPECIFIED, TYPE_ALL, THEME_STORAGE_KEY, resolveTheme } from "/financial-workspace.mjs";
 const el = id => document.getElementById(id);
 const status = (msg, isError) => { const s = el("fw-status"); s.textContent = msg; s.classList.toggle("error", Boolean(isError)); };
+const themeSel = el("theme-select");
+const applyTheme = name => {
+  const valid = resolveTheme(name);
+  if (valid === "light") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", valid);
+  if (themeSel) themeSel.value = valid;
+  try { localStorage.setItem(THEME_STORAGE_KEY, valid); } catch {}
+};
+if (themeSel) {
+  let savedTheme = "light";
+  try { savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light"; } catch {}
+  applyTheme(savedTheme);
+  themeSel.addEventListener("change", () => applyTheme(themeSel.value));
+}
 const cache = new Map();
+let selectorRecords = [];
 let selected = [];
 let defaults = null;
 let columns = [];
@@ -490,14 +508,81 @@ const search = async () => {
   if (q) params.set("q", q);
   if (make) params.set("make", make);
   if (powertrain) params.set("powertrain", powertrain);
-  params.set("limit", "100");
+  params.set("limit", "250");
   status("Searching the canonical catalogue…");
   const res = await fetch("/engine/vehicles?" + params.toString());
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "vehicle search failed");
   for (const item of data.items || []) cache.set(item.variant_id, item);
+  syncCascadeMake();
   status((data.total ?? 0) + " catalogue configurations match; eligible ones are selectable for " + el("fw-market").value + ".");
   renderResults(); renderChips();
+};
+const fillSelect = (select, placeholder, items, keepDisabled) => {
+  select.innerHTML = "";
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = placeholder;
+  select.appendChild(first);
+  for (const item of items) {
+    const opt = document.createElement("option");
+    opt.value = typeof item === "string" ? item : item.value;
+    opt.textContent = typeof item === "string" ? item : item.label;
+    select.appendChild(opt);
+  }
+  select.disabled = Boolean(keepDisabled || items.length === 0);
+};
+const syncCascadeMake = () => {
+  const market = el("fw-market").value;
+  const eligibleItems = [...cache.values()].filter(item => isEligible(item, market));
+  selectorRecords = buildSelectorIndex(eligibleItems);
+  const { popular, all } = getMakeOptions(selectorRecords);
+  const selMake = el("fw-sel-make");
+  const prev = selMake.value;
+  selMake.innerHTML = "<option value=\\"\\">Select brand…</option>";
+  if (popular.length) {
+    const og = document.createElement("optgroup");
+    og.label = "Popular brands";
+    for (const m of popular) { const o = document.createElement("option"); o.value = m; o.textContent = m; og.appendChild(o); }
+    selMake.appendChild(og);
+  }
+  const ogAll = document.createElement("optgroup");
+  ogAll.label = "All eligible brands";
+  for (const m of all) { const o = document.createElement("option"); o.value = m; o.textContent = m; ogAll.appendChild(o); }
+  selMake.appendChild(ogAll);
+  if (all.includes(prev)) { selMake.value = prev; } else {
+    fillSelect(el("fw-sel-model"), "Select model…", [], true);
+    fillSelect(el("fw-sel-year"), "Select year…", [], true);
+    fillSelect(el("fw-sel-type"), "Select type…", [], true);
+    fillSelect(el("fw-sel-engine"), "Select engine…", [], true);
+    el("fw-sel-add").disabled = true;
+  }
+};
+const syncCascadeYears = () => {
+  const m = el("fw-sel-make").value; const mod = el("fw-sel-model").value;
+  const { years, hasUnspecified } = getYearOptions(selectorRecords, m, mod);
+  const items = years.map(y => ({ value: String(y), label: String(y) }));
+  if (hasUnspecified) items.push({ value: YEAR_UNSPECIFIED, label: years.length ? "All / Year unspecified" : "Year unspecified" });
+  fillSelect(el("fw-sel-year"), "Select year…", items, !m || !mod);
+  if (items.length === 1) el("fw-sel-year").value = items[0].value;
+  syncCascadeTypes();
+};
+const syncCascadeTypes = () => {
+  const m = el("fw-sel-make").value; const mod = el("fw-sel-model").value; const yr = el("fw-sel-year").value;
+  const { types, hasAllFallback } = getTypeOptions(selectorRecords, m, mod, yr);
+  const items = types.map(t => ({ value: t, label: t }));
+  if (hasAllFallback) items.push({ value: TYPE_ALL, label: types.length ? "All body types" : "All configurations" });
+  fillSelect(el("fw-sel-type"), "Select type…", items, !yr);
+  if (items.length === 1) el("fw-sel-type").value = items[0].value;
+  syncCascadeEngines();
+};
+const syncCascadeEngines = () => {
+  const m = el("fw-sel-make").value; const mod = el("fw-sel-model").value; const yr = el("fw-sel-year").value; const tp = el("fw-sel-type").value;
+  const matches = getEngineOptions(selectorRecords, m, mod, yr, tp);
+  const items = matches.map(r => ({ value: r.id, label: r.engineLabel }));
+  fillSelect(el("fw-sel-engine"), "Select engine / trim…", items, !tp);
+  if (items.length === 1) el("fw-sel-engine").value = items[0].value;
+  el("fw-sel-add").disabled = !el("fw-sel-engine").value;
 };
 const calculate = async () => {
   const state = readState();
@@ -577,11 +662,41 @@ const boot = async () => {
     await loadDefaults();
     await loadFacets();
     await search();
+    const pre = new URLSearchParams(location.search).get("select");
+    if (pre && cache.has(pre)) {
+      const market = el("fw-market").value;
+      const item = cache.get(pre);
+      if (isEligible(item, market)) {
+        selected = normalizeSelection([...selected, fwKey(pre, market)]);
+        renderResults(); renderChips();
+      }
+    }
   } catch (err) {
     status("Engine unavailable: " + (err && err.message ? err.message : err) + ". Start the authoritative engine (python apps/api/engine_service.py) and reload.", true);
     el("fw-calc").disabled = true;
   }
 };
+el("fw-sel-make").addEventListener("change", () => {
+  const models = getModelOptions(selectorRecords, el("fw-sel-make").value);
+  fillSelect(el("fw-sel-model"), "Select model…", models, !el("fw-sel-make").value);
+  fillSelect(el("fw-sel-year"), "Select year…", [], true);
+  fillSelect(el("fw-sel-type"), "Select type…", [], true);
+  fillSelect(el("fw-sel-engine"), "Select engine / trim…", [], true);
+  el("fw-sel-add").disabled = true;
+  if (models.length === 1) { el("fw-sel-model").value = models[0]; syncCascadeYears(); }
+});
+el("fw-sel-model").addEventListener("change", syncCascadeYears);
+el("fw-sel-year").addEventListener("change", syncCascadeTypes);
+el("fw-sel-type").addEventListener("change", syncCascadeEngines);
+el("fw-sel-engine").addEventListener("change", () => { el("fw-sel-add").disabled = !el("fw-sel-engine").value; });
+el("fw-sel-add").addEventListener("click", () => {
+  const id = el("fw-sel-engine").value;
+  if (!id) return;
+  const key = fwKey(id, el("fw-market").value);
+  selected = normalizeSelection([...selected, key]);
+  renderResults(); renderChips();
+  status("Added " + id + " to comparison (" + selected.length + " / " + FW_MAX_COMPARE + ").");
+});
 el("fw-search").addEventListener("click", () => { search().catch(err => status(String(err.message || err), true)); });
 el("fw-q").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); search().catch(err => status(String(err.message || err), true)); } });
 el("fw-calc").addEventListener("click", () => { calculate().catch(err => { status(String(err.message || err), true); el("fw-calc").disabled = false; }); });
@@ -609,7 +724,7 @@ el("fw-market").addEventListener("change", () => {
   const dropped = [];
   selected = selected.filter(k => { const p = parseFwKey(k); const item = cache.get(p.variantId); const ok = !item || isEligible(item, market); if (!ok) dropped.push(p.variantId); return ok; });
   columns = [];
-  loadDefaults().then(() => { renderResults(); renderChips(); renderOutput(); status(dropped.length ? "Market switched to " + market + "; " + dropped.length + " selection(s) dropped: no explicit " + market + " offer (" + FW_NOT_AVAILABLE + ")." : "Market switched to " + market + ". Recalculate to refresh engine results."); }).catch(err => status(String(err.message || err), true));
+  loadDefaults().then(() => { syncCascadeMake(); renderResults(); renderChips(); renderOutput(); status(dropped.length ? "Market switched to " + market + "; " + dropped.length + " selection(s) dropped: no explicit " + market + " offer (" + FW_NOT_AVAILABLE + ")." : "Market switched to " + market + ". Recalculate to refresh engine results."); }).catch(err => status(String(err.message || err), true));
 });
 el("fw-finance-type").addEventListener("change", () => { syncFinanceVisibility(); });
 el("fw-charge-mode").addEventListener("change", () => { syncChargingVisibility(); syncTariffNote(); });
@@ -628,7 +743,7 @@ export function renderWorkspacePage() {
      <label>${FW_CHARGING_LABELS[loc]} rate (EUR/kWh)<input type="number" id="fw-rate-${loc}" min="0.0001" step="0.0001" inputmode="decimal" placeholder="statutory default"></label>`
   ).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — Financial Workspace</title><style>${FW_CSS}</style></head><body>
-<header><span class="brand">CarAutopsy</span><span class="tagline">Financial Workspace — engine-backed ownership cost analysis</span><a href="/">← Catalogue</a></header>
+<header><div class="brand-wrap"><span class="brand">CarAutopsy</span><span class="tagline">Financial Workspace — engine-backed ownership cost analysis</span></div><nav class="top-nav no-print" aria-label="Primary navigation"><select id="theme-select" class="theme-select" aria-label="Theme">${THEMES.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(THEME_LABELS[name])}</option>`).join("")}</select><a href="/" class="nav-link">← Vehicle Selector &amp; Database</a><a href="/workspace" class="nav-link active">Financial Workspace</a></nav></header>
 <main>
 <h1>Financial Workspace</h1>
 <p class="muted">Search the canonical catalogue, select up to ${FW_MAX_COMPARE} eligible configurations and compare them side by side for Austria (AT) or Germany (DE). Every statutory and financial result is computed by the authoritative Python engine; unavailable values stay “${FW_NOT_AVAILABLE}”.</p>
@@ -671,9 +786,19 @@ export function renderWorkspacePage() {
 </section>
 
 <section class="fw-panel no-print" aria-label="Vehicle search and selection">
-<h2>Vehicle search &amp; selection</h2>
+<h2>Vehicle selector &amp; comparison</h2>
+<div class="fw-selector-box">
+<div class="fw-selector-steps">
+<label><span class="step-head"><span class="step-num">1</span>Brand / Marke</span><select id="fw-sel-make"><option value="">Select brand…</option></select></label>
+<label><span class="step-head"><span class="step-num">2</span>Model</span><select id="fw-sel-model" disabled><option value="">Select model…</option></select></label>
+<label><span class="step-head"><span class="step-num">3</span>Year</span><select id="fw-sel-year" disabled><option value="">Select year…</option></select></label>
+<label><span class="step-head"><span class="step-num">4</span>Type</span><select id="fw-sel-type" disabled><option value="">Select type…</option></select></label>
+<label><span class="step-head"><span class="step-num">5</span>Engine / Trim</span><select id="fw-sel-engine" disabled><option value="">Select engine…</option></select></label>
+</div>
+<div class="fw-actions" style="margin-bottom:0"><button type="button" id="fw-sel-add" class="btn-primary" disabled>Add Vehicle to Comparison</button><span class="muted" style="font-size:12px">Populated from engine-accepted configurations with explicit market pricing</span></div>
+</div>
 <div class="fw-grid">
-<label>Search<input id="fw-q" placeholder="make, model, variant…"></label>
+<label>Keyword filter<input id="fw-q" placeholder="make, model, variant…"></label>
 <label>Make<select id="fw-make"><option value="">All</option></select></label>
 <label>Powertrain<select id="fw-powertrain"><option value="">All</option></select></label>
 </div>
