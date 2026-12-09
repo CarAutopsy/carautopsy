@@ -259,7 +259,7 @@ applyHash();
 // Inline browser module for the 5-step Oponeo-style cascading vehicle selector.
 // No backticks or ${} inside so it embeds safely in the page template.
 const selectorClientScript = `
-import { getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, groupCommercialVersions, suppressMissingBodyShadows, YEAR_UNSPECIFIED, TYPE_ALL } from "/vehicle-selector.mjs";
+import { getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, groupCommercialVersions, suppressMissingBodyShadows, getDiscoveryYearOptions, YEAR_UNSPECIFIED, TYPE_ALL } from "/vehicle-selector.mjs";
 import { t, translateTypeLabel, resolveLocale } from "/i18n.mjs";
 import { THEME_STORAGE_KEY, resolveTheme } from "/themes.mjs";
 const records = JSON.parse(document.getElementById("vehicle-selector-data").textContent || "[]");
@@ -326,15 +326,16 @@ const updateStatus = () => {
   btnGo.disabled = !ready;
   btnGo.textContent = calculable ? "Calculate Ownership Cost" : "View Ownership Analysis";
   linkWs.hidden = true;
-  statusEl.textContent = !rec ? (group ? "This version has conflicting identities. Search using a national vehicle code." : "Select an exact vehicle.") : !selMarket.value ? "Choose the country of registration." : !calculable ? "Vehicle found. Open its ownership analysis to see missing calculation inputs." : rec.make + " " + rec.model + " — " + rec.engineLabel;
+  const yearGap = mode === "used" && getDiscoveryYearOptions(records,selMake.value,selModel.value,mode).gapYears.includes(Number(selYear.value));
+  statusEl.textContent = yearGap ? "This production year is within the recorded generation span, but its exact specifications are not yet linked. Search by national vehicle code or choose a documented year." : !rec ? (group ? "This version has conflicting identities. Search using a national vehicle code." : "Select an exact vehicle.") : !selMarket.value ? "Choose the country of registration." : !calculable ? "Vehicle found. Open its ownership analysis to see missing calculation inputs." : rec.make + " " + rec.model + " — " + rec.engineLabel;
 };
 selMarket.addEventListener("change", updateStatus);
 detailSelect.addEventListener("change", updateStatus);
 const syncYears = () => {
   const m = selMake.value; const mod = selModel.value;
-  const { years, hasUnspecified } = getYearOptions(records, m, mod, mode);
+  const { years, hasUnspecified } = getDiscoveryYearOptions(records, m, mod, mode);
   const items = years.map(y => ({ value: String(y), label: String(y) }));
-  if (hasUnspecified) items.push({ value: YEAR_UNSPECIFIED, label: years.length ? t(locale, "yearAllUnspecified") : t(locale, "yearUnspecified") });
+  if (hasUnspecified) items.push({ value: YEAR_UNSPECIFIED, label: "Year not recorded" });
   fill(selYear, t(locale, "phYear"), items, !m || !mod);
   if (items.length === 1) selYear.value = items[0].value;
   syncTypes();
@@ -347,7 +348,7 @@ const generationKey = r => r.generation || "__UNKNOWN__";
 const bodyKey = r => r.bodyStyleKey || "__UNKNOWN__";
 const syncTypes = () => {
   const generations = [...new Set(candidatesForYear().map(generationKey))].sort();
-  fill(selGen,"Select generation",generations.map(v=>({value:v,label:v==="__UNKNOWN__"?"Unspecified":v})),!selYear.value);
+  fill(selGen,"Select generation",generations.map(v=>({value:v,label:v==="__UNKNOWN__"?"Unspecified":v})),!selYear.value || !generations.length);
   if(generations.length===1) selGen.value=generations[0];
   syncBodies();
 };
