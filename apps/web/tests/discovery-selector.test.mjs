@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildDiscoverySelectorIndex, getEngineOptions, groupCommercialVersions } from "../vehicle-selector.mjs";
+import { buildDiscoverySelectorIndex, getEngineOptions, groupCommercialVersions, suppressMissingBodyShadows } from "../vehicle-selector.mjs";
 
 const ledger = ["Long Range AWD","Long Range RWD","Performance","Standard Range RWD"].map((name,i)=>({
   id:"ledger-model3-"+i,make:"Tesla",model:"Model 3",name:"Tesla Model 3 "+name,modelYear:2024,generation:"Highland",bodyStyle:"sedan",powertrain:"bev",tcoReady:true,price:59990,fields:[]
@@ -35,4 +35,22 @@ test("same display name cannot authorize a different ledger identity",()=>{
 test("commercial groups retain exact candidates without guessing identity",()=>{
  const groups=groupCommercialVersions([{id:"a",engineLabel:"Long Range"},{id:"b",engineLabel:"Long Range"}]);
  assert.equal(groups.length,1); assert.equal(groups[0].records.length,2);
+});
+
+test("missing body shadow does not create an extra Model Y body type",()=>{
+  const base={make:"Tesla",model:"Model Y",generation:"Juniper",powertrain:"bev",engineLabel:"Standard Range RWD"};
+  const complete={...base,id:"documented",bodyStyleKey:"suv",canonical:false,tcoReady:false};
+  const shadow={...base,id:"shadow",bodyStyleKey:null,canonical:false,tcoReady:false};
+  const rows=[complete,shadow];
+  assert.deepEqual(suppressMissingBodyShadows(rows),[complete]);
+  assert.equal(rows.length,2);
+});
+test("distinct versions and canonical records are not removed as missing-body shadows",()=>{
+  const base={make:"Tesla",model:"Model Y",generation:"Juniper",powertrain:"bev",engineLabel:"Standard Range RWD"};
+  const documented={...base,id:"suv",bodyStyleKey:"suv"};
+  const unique={...base,id:"unique",engineLabel:"Long Range AWD",bodyStyleKey:null};
+  const accepted={...base,id:"accepted",bodyStyleKey:null,canonical:true,tcoReady:true};
+  const historical={...base,id:"historical",generation:"Pre-Juniper",bodyStyleKey:null};
+  const rows=[documented,unique,accepted,historical];
+  assert.deepEqual(suppressMissingBodyShadows(rows),rows);
 });
