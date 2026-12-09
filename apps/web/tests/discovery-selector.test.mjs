@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildDiscoverySelectorIndex, getEngineOptions, groupCommercialVersions, suppressMissingBodyShadows } from "../vehicle-selector.mjs";
+import { buildDiscoverySelectorIndex, getEngineOptions, groupCommercialVersions, suppressMissingBodyShadows, getDiscoveryYearOptions } from "../vehicle-selector.mjs";
 
 const ledger = ["Long Range AWD","Long Range RWD","Performance","Standard Range RWD"].map((name,i)=>({
   id:"ledger-model3-"+i,make:"Tesla",model:"Model 3",name:"Tesla Model 3 "+name,modelYear:2024,generation:"Highland",bodyStyle:"sedan",powertrain:"bev",tcoReady:true,price:59990,fields:[]
@@ -53,4 +53,10 @@ test("distinct versions and canonical records are not removed as missing-body sh
   const historical={...base,id:"historical",generation:"Pre-Juniper",bodyStyleKey:null};
   const rows=[documented,unique,accepted,historical];
   assert.deepEqual(suppressMissingBodyShadows(rows),rows);
+});
+
+test("used generation gap years are discoverable without fabricating exact configurations",()=>{
+ const rows=[2021,2024].map(y=>({make:"Tesla",model:"Model Y",generation:"Pre-Juniper",productionFrom:y,productionTo:null,yearEvidenceOnly:true,offerYears:[],saleStatus:"DISCONTINUED"}));
+ assert.deepEqual(getDiscoveryYearOptions(rows,"Tesla","Model Y","used"),{years:[2024,2023,2022,2021],gapYears:[2023,2022],hasUnspecified:false});
+ assert.deepEqual(getEngineOptions(rows,"Tesla","Model Y","2022","__ALL__","used"),[]);
 });
