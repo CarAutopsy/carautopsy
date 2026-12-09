@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import json
 import math
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 from enum import Enum
+from pathlib import Path
 from types import MappingProxyType
 from typing import Any, Callable, Iterable, Mapping
 
@@ -157,6 +159,8 @@ class TemporalInterval:
             value = getattr(self, label)
             if isinstance(value, bool) or not isinstance(value, int) or value < 0:
                 raise ValueError(f"{label} must be a non-negative integer")
+        if self.start_status is EndpointState.OPEN_CONFIRMED:
+            raise ValueError("open start boundary is unsupported")
         if self.start_status is EndpointState.CLOSED:
             _require_date(self.start, "start")
         elif self.start is not None:
@@ -241,11 +245,20 @@ class TemporalInterval:
         if self.start_status is EndpointState.UNKNOWN or self.end_status is EndpointState.UNKNOWN:
             return Applicability.POSSIBLE
         if self.start_status is EndpointState.OPEN_CONFIRMED or self.end_status is EndpointState.OPEN_CONFIRMED:
-            # An open-confirmed interval is certain only through the observation
-            # that confirmed it. Beyond that it remains possible, never infinite.
+            # An open-confirmed endpoint is certain only through an exact,
+            # certain lower bound and the observation that confirmed it. A
+            # coarse start cannot supply an exact boundary, and an entirely
+            # open start is rejected at construction.
+            if self.start_status is not EndpointState.CLOSED:
+                return Applicability.POSSIBLE
+            if (self.start_precision or self.precision) is not TemporalPrecision.DAY:
+                return Applicability.POSSIBLE
+            if self.start_uncertainty_days:
+                return Applicability.POSSIBLE
             if (self.observed_at is not None
                     and as_of <= self.observed_at
-                    and (lower is None or as_of >= lower)):
+                    and lower is not None
+                    and as_of >= lower):
                 return Applicability.CERTAIN
             return Applicability.POSSIBLE
         if (self.start_precision or self.precision) is not TemporalPrecision.DAY:
@@ -463,6 +476,7 @@ class Assertion:
     temporal: TemporalInterval | None = None
     evidence_review_status: str = "unreviewed"
     permitted_use: str = "none"
+    rights_label: str = "public"
 
     def __post_init__(self) -> None:
         if self.value is None:
@@ -531,6 +545,7 @@ class CanonicalSelection:
     supporting_evidence_ids: tuple[str, ...] = field(default_factory=tuple)
     selected_value: Any = None
     rationale: str = ""
+    policy_digest: str = ""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "selected_assertion_ids", tuple(self.selected_assertion_ids))
@@ -583,6 +598,14 @@ def _scope_reasons(assertion: Assertion, scope: ResolutionScope | None) -> list[
     return reasons
 
 
+def _allowed_uses(permitted_use: str) -> tuple[str, ...]:
+    if permitted_use == "calculation":
+        return ("calculation",)
+    if permitted_use == "all":
+        return ("calculation", "all")
+    return ()
+
+
 def _pair_status(left: Assertion, right: Assertion) -> str:
     # Scope must be explicit on both sides; two missing values are not "equal".
     if left.field != right.field:
@@ -613,17 +636,15 @@ def _pair_status(left: Assertion, right: Assertion) -> str:
         return "not_applicable"
     if left.unit != right.unit:
         return "incompatible_units"
-    if left.evidence_review_status not in {"reviewed", "approved", "verified"}:
+    eligible_review = {"reviewed", "approved", "verified"}
+    if (left.evidence_review_status not in eligible_review
+            or right.evidence_review_status not in eligible_review):
         return "not_applicable"
-    if right.evidence_review_status not in {"reviewed", "approved", "verified"}:
-        return "not_applicable"
-    if left.evidence_review_status != right.evidence_review_status:
-        return "not_applicable"
-    if left.permitted_use not in {"calculation", "analysis", "all"}:
-        return "not_applicable"
-    if right.permitted_use not in {"calculation", "analysis", "all"}:
-        return "not_applicable"
-    if left.permitted_use != right.permitted_use:
+    # Eligible review tiers do not partition a physical metric: reviewed and
+    # approved assertions from the same exact scope must be compared.
+    left_uses = {"calculation", "all"} & set(_allowed_uses(left.permitted_use))
+    right_uses = {"calculation", "all"} & set(_allowed_uses(right.permitted_use))
+    if not left_uses or not right_uses or not (left_uses & right_uses):
         return "not_applicable"
 
     overlap = _temporal_overlap(left.temporal, right.temporal)
@@ -659,6 +680,7 @@ def _validate_canonical(
     contradictory_pairs: list[PairComparison],
     semantic_pairs: list[PairComparison],
     scope: ResolutionScope,
+    unresolved_pairs: tuple[PairComparison, ...] = (),
 ) -> tuple[bool, list[str], tuple[str, ...]]:
     if canonical is None:
         return False, ["no_canonical_selection"], ()
@@ -724,6 +746,8 @@ def _validate_canonical(
         reasons.append("selected_assertion_not_in_support")
     if contradictory_pairs or semantic_pairs:
         reasons.append("new_contradictory_evidence")
+    if unresolved_pairs:
+        reasons.append("unresolved_comparability_blocks_canonical")
     if reasons:
         return False, reasons, ()
     return True, [], support
@@ -807,8 +831,13 @@ def reconcile_assertions(
             else:
                 semantic_pairs.append(pair)
 
+    unresolved_pairs = tuple(
+        pair for pair in not_applicable_pairs + possible_overlap_pairs
+        if pair.left_id in {item.assertion_id for item in eligible}
+        and pair.right_id in {item.assertion_id for item in eligible}
+    )
     canonical_valid, canonical_reasons, support = _validate_canonical(
-        canonical, eligible, contradictory_pairs, semantic_pairs, scope
+        canonical, eligible, contradictory_pairs, semantic_pairs, scope, unresolved_pairs
     )
 
     if contradictory_pairs:
@@ -830,7 +859,8 @@ def reconcile_assertions(
     else:
         status = "not_comparable"
 
-    if canonical is not None and not canonical_valid and (contradictory_pairs or semantic_pairs):
+    if (canonical is not None and not canonical_valid
+            and (contradictory_pairs or semantic_pairs or unresolved_pairs)):
         status = "canonical_invalidated"
 
     resolved_value: Any = None
@@ -880,6 +910,8 @@ class TechnicalIdentityConfidence(str, Enum):
     USER_CONFIRMED_DOCUMENTED = "user_confirmed_documented"
     USER_CONFIRMED_UNDOCUMENTED = "user_confirmed_undocumented"
     PROVISIONAL = "provisional"
+    # T4 audit label only. It never authorizes a verified calculation.
+    LEGACY_PRESUMED = "legacy_presumed"
 
 
 class FinancialReadiness(str, Enum):
@@ -935,10 +967,26 @@ class VehicleStatus:
     optional_inputs_missing: frozenset[str] = field(default_factory=frozenset)
     rights_ok: bool = True
     user_assumptions_available: bool = False
+    # T6/Mission D: when supplied, visibility is derived from these offers.
+    # The explicit field is retained only for prior isolated test fixtures.
+    offer_evidence: tuple["OfferEvidence", ...] = ()
 
     def __post_init__(self) -> None:
         if not _is_explicit(self.subject_id):
             raise ValueError("subject_id is required")
+        for offer in self.offer_evidence:
+            if not isinstance(offer, OfferEvidence):
+                raise ValueError("offer_evidence must contain OfferEvidence records")
+
+    @property
+    def visibility_source(self) -> str:
+        return "scoped_offers" if self.offer_evidence else "fixture_label"
+
+    @property
+    def effective_commercial_visibility(self) -> CommercialVisibility:
+        if self.offer_evidence:
+            return derive_commercial_visibility(self.offer_evidence)
+        return self.commercial_visibility
 
     @property
     def financial_calculation_mode(self) -> str:
@@ -953,6 +1001,12 @@ class VehicleStatus:
     @property
     def financial_readiness(self) -> FinancialReadiness:
         if not self.rights_ok:
+            return FinancialReadiness.BLOCKED_RIGHTS
+        if (self.technical_identity_confidence
+                is TechnicalIdentityConfidence.LEGACY_PRESUMED):
+            # T4: a legacy label is an audit disposition, never an authority.
+            return FinancialReadiness.BLOCKED_UNRESOLVED_IDENTITY
+        if self.effective_commercial_visibility is not CommercialVisibility.VISIBLE:
             return FinancialReadiness.BLOCKED_RIGHTS
         if self.calculation_scope is CalculationScope.OPERATING_ONLY:
             return FinancialReadiness.BLOCKED_UNSUPPORTED_MODE
@@ -1248,6 +1302,13 @@ def financial_handoff(
 
     if not status.rights_ok:
         blocked_reasons.append("financial_readiness=blocked_rights")
+    if (status.technical_identity_confidence
+            is TechnicalIdentityConfidence.LEGACY_PRESUMED):
+        blocked_reasons.append("financial_readiness=blocked_unresolved_identity")
+    if status.effective_commercial_visibility is not CommercialVisibility.VISIBLE:
+        blocked_reasons.append(
+            "commercial_visibility=" + status.effective_commercial_visibility.value
+        )
     if scope is CalculationScope.OPERATING_ONLY:
         blocked_reasons.append("operating_only_execution_unsupported")
     if not assumption:
@@ -1317,3 +1378,628 @@ def financial_handoff(
         "blocked_reasons": [],
         "global_promotion": False,
     }
+
+
+# =========================================================================
+# T4-T9 and T10-T17: isolated contract extensions. No engine, database,
+# catalogue or publication path is used here.
+# =========================================================================
+
+def _canonical_json(value: Any) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
+
+
+def canonical_json_digest(value: Any) -> str:
+    return hashlib.sha256(_canonical_json(value).encode("utf-8")).hexdigest()
+
+
+# --- T5: pinned registries -------------------------------------------------
+
+EVIDENCE_CLASSES: Mapping[str, str] = MappingProxyType({
+    "statutory": "evidence-statutory-v1",
+    "oem_primary": "evidence-oem-primary-v1",
+    "oem_secondary": "evidence-oem-secondary-v1",
+    "third_party": "evidence-third-party-v1",
+    "user_supplied": "evidence-user-supplied-v1",
+    "legacy": "evidence-legacy-v1",
+})
+
+SEMANTIC_TYPES: Mapping[str, str] = MappingProxyType({
+    "statutory_continuous_power": "semantic-statutory-power-v1",
+    "statutory_mass": "semantic-statutory-mass-v1",
+    "actual_mass": "semantic-actual-mass-v1",
+    "registered_aggregate_power": "semantic-registered-aggregate-power-v1",
+    "per_motor_power": "semantic-per-motor-power-v1",
+    "wltp_consumption": "semantic-wltp-consumption-v1",
+    "price": "semantic-price-v1",
+    "identifier": "semantic-identifier-v1",
+})
+
+RIGHTS_CLASSES: Mapping[str, str] = MappingProxyType({
+    "public": "rights-public-v1",
+    "user_supplied": "rights-user-supplied-v1",
+    "restricted": "rights-restricted-v1",
+    "hidden": "rights-hidden-v1",
+})
+
+REGISTRIES: Mapping[str, Mapping[str, str]] = MappingProxyType({
+    "evidence": EVIDENCE_CLASSES,
+    "semantics": SEMANTIC_TYPES,
+    "rights": RIGHTS_CLASSES,
+    "tolerance": TOLERANCE_POLICIES,
+    "freshness": FRESHNESS_POLICIES,
+})
+
+
+def registry_digest(name: str) -> str:
+    try:
+        registry = REGISTRIES[name]
+    except KeyError as exc:
+        raise ValueError(f"unknown registry: {name}") from exc
+    return canonical_json_digest({
+        "name": name,
+        "entries": sorted((key, str(value)) for key, value in registry.items()),
+    })
+
+
+def all_registries_digest() -> str:
+    return canonical_json_digest({
+        name: registry_digest(name) for name in sorted(REGISTRIES)
+    })
+
+
+def verify_registries(reference_digest: str) -> None:
+    """Reject an unauthorized registry change (immutable proxies + digest)."""
+    if not _is_explicit(reference_digest):
+        raise ValueError("registry reference digest is required")
+    if reference_digest != all_registries_digest():
+        raise ValueError("registry digest mismatch")
+
+
+# --- T4: legacy preservation ----------------------------------------------
+
+@dataclass(frozen=True)
+class LegacyScenarioRecord:
+    source_id: str
+    input_digest: str
+    output_digest: str
+    classification: TechnicalIdentityConfidence = TechnicalIdentityConfidence.LEGACY_PRESUMED
+    verified_authorized: bool = False
+
+    def __post_init__(self) -> None:
+        if not _is_explicit(self.source_id):
+            raise ValueError("legacy source_id is required")
+        if self.verified_authorized:
+            raise ValueError("LEGACY_PRESUMED cannot authorize verified calculation")
+
+
+def preserve_legacy_scenario(
+    source_id: str, inputs: Mapping[str, Any], outputs: Mapping[str, Any]
+) -> LegacyScenarioRecord:
+    """Preserve an accepted legacy pair byte-for-byte by digest, without promotion."""
+    return LegacyScenarioRecord(
+        source_id=source_id,
+        input_digest=canonical_json_digest(inputs),
+        output_digest=canonical_json_digest(outputs),
+    )
+
+
+# --- T6: public rights projection and Mission D offer visibility ---------
+
+@dataclass(frozen=True)
+class OfferEvidence:
+    subject_id: str
+    market: str
+    as_of: date
+    rights_label: str
+    interval: TemporalInterval | None = None
+    source_id: str = ""
+    price_eur: Decimal | None = None
+
+    def __post_init__(self) -> None:
+        if not _is_explicit(self.subject_id) or not _is_explicit(self.market):
+            raise ValueError("offer subject and market are required")
+        _require_date(self.as_of, "as_of")
+        if self.rights_label not in RIGHTS_CLASSES:
+            raise ValueError("unknown offer rights class")
+
+    def is_publicly_visible(self) -> bool:
+        if self.rights_label not in {"public", "user_supplied"}:
+            return False
+        if self.interval is None:
+            return False
+        return self.interval.classify(self.as_of) is Applicability.CERTAIN
+
+
+def derive_commercial_visibility(offers: Iterable[OfferEvidence]) -> CommercialVisibility:
+    items = tuple(offers)
+    if not items:
+        return CommercialVisibility.HIDDEN
+    if any(item.is_publicly_visible() for item in items):
+        return CommercialVisibility.VISIBLE
+    if any(item.rights_label in {"restricted", "hidden"} for item in items):
+        return CommercialVisibility.RESTRICTED
+    return CommercialVisibility.HIDDEN
+
+
+@dataclass(frozen=True)
+class PublicProjection:
+    values: tuple[tuple[str, str], ...]
+    labels: tuple[str, ...]
+    source_ids: tuple[str, ...]
+    assertion_ids: tuple[str, ...]
+    diagnostics: tuple[str, ...]
+    digest: str
+
+
+_PUBLIC_ALLOWED_FIELDS = frozenset({
+    "continuous_power_kw", "own_weight_kg", "maximum_mass_kg", "battery_capacity_kwh",
+    "range_km", "consumption_kwh_100km", "commercial_name", "market",
+})
+
+
+def project_public(
+    assertions: Iterable[Assertion],
+    rights_by_source: Mapping[str, str] | None = None,
+    blockers: Iterable[str] = (),
+) -> PublicProjection:
+    """Project only rights-cleared data; never leak restricted derived output."""
+    rights = dict(rights_by_source or {})
+    values: list[tuple[str, str]] = []
+    labels: list[str] = []
+    sources: list[str] = []
+    ids: list[str] = []
+    for assertion in sorted(assertions, key=lambda item: item.assertion_id):
+        source_rights = rights.get(assertion.source_id, assertion.rights_label)
+        if source_rights not in {"public", "user_supplied"}:
+            continue
+        if assertion.field not in _PUBLIC_ALLOWED_FIELDS:
+            continue
+        values.append((assertion.field, str(assertion.normalized_value())))
+        labels.append(assertion.measurement_basis or "")
+        if _is_explicit(assertion.source_id):
+            sources.append(assertion.source_id)
+        ids.append(assertion.assertion_id)
+    diagnostics = tuple(sorted(
+        blocker for blocker in blockers
+        if "restricted" not in blocker.casefold() and "hidden" not in blocker.casefold()
+    ))
+    values_tuple = tuple(sorted(values))
+    return PublicProjection(
+        values=values_tuple,
+        labels=tuple(sorted(labels)),
+        source_ids=tuple(sorted(sources)),
+        assertion_ids=tuple(sorted(ids)),
+        diagnostics=diagnostics,
+        digest=canonical_json_digest({
+            "values": values_tuple,
+            "labels": sorted(labels),
+            "sources": sorted(sources),
+            "ids": sorted(ids),
+            "diagnostics": diagnostics,
+        }),
+    )
+
+
+# --- T7: user disambiguation ----------------------------------------------
+
+@dataclass(frozen=True)
+class UserDisambiguation:
+    subject_id: str
+    option_ids: tuple[str, ...]
+    selected_option_id: str | None
+    documented: bool
+    receipt_id: str
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "option_ids", tuple(self.option_ids))
+        if not _is_explicit(self.subject_id) or not _is_explicit(self.receipt_id):
+            raise ValueError("disambiguation subject and receipt are required")
+        if len(self.option_ids) < 1 or len(set(self.option_ids)) != len(self.option_ids):
+            raise ValueError("disambiguation options must be unique and non-empty")
+        if (self.selected_option_id is not None
+                and self.selected_option_id not in self.option_ids):
+            raise ValueError("selected option is not in the offered options")
+
+
+def resolve_user_disambiguation(
+    record: UserDisambiguation,
+) -> tuple[TechnicalIdentityConfidence, str | None]:
+    """User input is scenario-local; it never becomes VERIFIED_EXACT."""
+    if record.selected_option_id is None:
+        return TechnicalIdentityConfidence.PROVISIONAL, None
+    confidence = (
+        TechnicalIdentityConfidence.USER_CONFIRMED_DOCUMENTED if record.documented
+        else TechnicalIdentityConfidence.USER_CONFIRMED_UNDOCUMENTED
+    )
+    return confidence, record.selected_option_id
+
+
+IDENTITY_CONFIDENCE_TIERS: tuple[TechnicalIdentityConfidence, ...] = (
+    TechnicalIdentityConfidence.VERIFIED_EXACT,
+    TechnicalIdentityConfidence.USER_CONFIRMED_DOCUMENTED,
+    TechnicalIdentityConfidence.USER_CONFIRMED_UNDOCUMENTED,
+    TechnicalIdentityConfidence.PROVISIONAL,
+)
+
+
+# --- T8: historical price gaps and supersession ---------------------------
+
+@dataclass(frozen=True)
+class HistoricalPriceGap:
+    subject_id: str
+    market: str
+    as_of: date
+    price_eur: Decimal | None = None
+    source_id: str = ""
+
+    @property
+    def price_is_unknown(self) -> bool:
+        return self.price_eur is None
+
+    def __post_init__(self) -> None:
+        if not _is_explicit(self.subject_id) or not _is_explicit(self.market):
+            raise ValueError("price gap subject and market are required")
+        _require_date(self.as_of, "as_of")
+        if self.price_eur is not None and self.price_eur < 0:
+            raise ValueError("price cannot be negative")
+
+
+@dataclass(frozen=True)
+class SupersessionEvent:
+    event_id: str
+    subject_id: str
+    replaces_assertion_id: str
+    effective_date: date
+    reason: str
+
+    def __post_init__(self) -> None:
+        for label in ("event_id", "subject_id", "replaces_assertion_id", "reason"):
+            if not _is_explicit(getattr(self, label)):
+                raise ValueError(f"{label} is required")
+        _require_date(self.effective_date, "effective_date")
+
+
+def append_supersession(
+    events: Iterable[SupersessionEvent], event: SupersessionEvent
+) -> tuple[SupersessionEvent, ...]:
+    result = tuple(events) + (event,)
+    if len({item.event_id for item in result}) != len(result):
+        raise ValueError("duplicate supersession event_id")
+    return result
+
+
+def project_historical_price(
+    gap: HistoricalPriceGap,
+    visibility: CommercialVisibility,
+    events: tuple[SupersessionEvent, ...] = (),
+) -> dict[str, Any]:
+    """An unknown price stays unknown; commercial visibility is unchanged."""
+    return {
+        "subject_id": gap.subject_id,
+        "market": gap.market,
+        "as_of": gap.as_of.isoformat(),
+        "price_eur": None if gap.price_is_unknown else gap.price_eur,
+        "price_known": not gap.price_is_unknown,
+        "commercial_visibility": visibility.value,
+        "supersession_events": tuple(
+            event.event_id for event in sorted(events, key=lambda item: item.event_id)
+        ),
+    }
+
+
+# --- T9 / T12: oracle manifest, receipts and parity -----------------------
+
+ORACLE_MANIFEST_PATH = Path(__file__).with_name("oracle_manifest.json")
+
+
+def load_oracle_manifest() -> dict[str, Any]:
+    return json.loads(ORACLE_MANIFEST_PATH.read_text(encoding="utf-8"))
+
+
+def verify_oracle_manifest() -> dict[str, Any]:
+    manifest = load_oracle_manifest()
+    expected_ids = tuple(
+        case["case_id"] for case in sorted(manifest["cases"], key=lambda item: item["case_id"])
+    )
+    if len(expected_ids) != len(set(expected_ids)):
+        raise ValueError("duplicate oracle case_id")
+    fixture_hashes = manifest["fixture_hashes"]
+    for name, expected in sorted(fixture_hashes.items()):
+        path = Path(__file__).with_name(name)
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual != expected:
+            raise ValueError(f"fixture hash mismatch: {name}")
+    return {
+        "manifest_digest": canonical_json_digest(manifest),
+        "case_ids": expected_ids,
+        "reviewers": tuple(
+            str(item.get("reviewer", "")) for item in manifest["reviewer_receipts"]
+        ),
+    }
+
+
+def scenario_parity_receipt(
+    status: VehicleStatus,
+    payload: Mapping[str, Any],
+    binding: ScenarioBinding,
+    handoff_result: Mapping[str, Any],
+    evidence_ids: Iterable[str] = (),
+    canonical: CanonicalSelection | None = None,
+) -> dict[str, Any]:
+    evidence = tuple(sorted(set(evidence_ids)))
+    return {
+        "input_digest": canonical_json_digest({
+            "subject_id": status.subject_id,
+            "payload": payload,
+            "binding": {
+                "subject_id": binding.subject_id,
+                "acquisition_mode": binding.acquisition_mode.value,
+                "registration_date": binding.registration_date.isoformat(),
+                "ownership_start": binding.ownership_start.isoformat(),
+            },
+        }),
+        "output_digest": canonical_json_digest(handoff_result),
+        "evidence_digest": canonical_json_digest(evidence),
+        "evidence_ids": evidence,
+        "policy_version": canonical.policy_version if canonical is not None else "",
+        "policy_digest": (
+            canonical.policy_digest if canonical is not None
+            and canonical.policy_digest else all_registries_digest()
+        ),
+        "engine_version": handoff_result.get("engine_result", {}).get("engine_version"),
+    }
+
+
+def verify_scenario_parity(left: Mapping[str, Any], right: Mapping[str, Any]) -> bool:
+    for key in ("input_digest", "output_digest", "evidence_digest", "policy_digest"):
+        if left.get(key) != right.get(key):
+            return False
+    return True
+
+
+# --- T10: deterministic canonical selection -------------------------------
+
+def select_canonical(
+    assertions: Iterable[Assertion],
+    scope: ResolutionScope,
+    *,
+    selection_id: str,
+    reviewer: str,
+    rationale: str,
+) -> CanonicalSelection | None:
+    """Select deterministically from eligible assertions only."""
+    result = reconcile_assertions(assertions, scope=scope)
+    if result["status"] not in {
+        "identical", "within_tolerance", "unresolved_within_tolerance", "single_assertion"
+    }:
+        return None
+    if result["contradictory_pairs"] or result["semantic_mismatch_pairs"]:
+        return None
+    if result["possible_overlap_pairs"]:
+        return None
+    eligible = sorted(
+        (item for item in assertions if item.assertion_id in result["eligible_assertion_ids"]),
+        key=lambda item: item.assertion_id,
+    )
+    if not eligible:
+        return None
+    support = sorted({
+        item.assertion_id for item in eligible
+    } | {
+        item.source_id for item in eligible if _is_explicit(item.source_id)
+    })
+    selected = eligible[0]
+    policy = tolerance_for_field(scope.field, selected.unit)
+    return CanonicalSelection(
+        selection_id=selection_id,
+        subject_id=scope.subject_id,
+        field=scope.field,
+        selected_assertion_ids=(selected.assertion_id,),
+        policy_version=policy.version,
+        reviewer=reviewer,
+        reviewed_at=scope.context.knowledge_as_of,
+        supporting_evidence_ids=tuple(support),
+        selected_value=selected.normalized_value(),
+        rationale=rationale,
+        policy_digest=policy_digest(policy),
+    )
+
+
+# --- T11: replay and live freshness expiry --------------------------------
+
+@dataclass(frozen=True)
+class ReplayReceipt:
+    scope: ResolutionScope
+    result_digest: str
+    case_id: str
+
+
+def reconcile_and_digest(
+    assertions: Iterable[Assertion],
+    scope: ResolutionScope,
+    canonical: CanonicalSelection | None = None,
+) -> str:
+    return canonical_json_digest(reconcile_assertions(assertions, canonical, scope=scope))
+
+
+def record_replay(
+    assertions: Iterable[Assertion],
+    scope: ResolutionScope,
+    case_id: str,
+    canonical: CanonicalSelection | None = None,
+) -> ReplayReceipt:
+    return ReplayReceipt(scope, reconcile_and_digest(assertions, scope, canonical), case_id)
+
+
+def replay_matches(
+    receipt: ReplayReceipt,
+    assertions: Iterable[Assertion],
+    canonical: CanonicalSelection | None = None,
+) -> bool:
+    return receipt.result_digest == reconcile_and_digest(assertions, receipt.scope, canonical)
+
+
+def live_freshness_expired(interval: TemporalInterval, context: EvaluationContext) -> bool:
+    """Live evidence expires against the trusted evaluation date."""
+    return not interval.is_fresh(context)
+
+
+# --- T13: synthetic regeneration and incremental equivalence --------------
+
+@dataclass(frozen=True)
+class SyntheticUpdateEvent:
+    event_id: str
+    assertion_id: str
+    action: str
+    effective_date: date
+
+    def __post_init__(self) -> None:
+        if not _is_explicit(self.event_id) or not _is_explicit(self.assertion_id):
+            raise ValueError("event id and assertion id are required")
+        if self.action not in {"add", "remove"}:
+            raise ValueError("update action must be add or remove")
+        _require_date(self.effective_date, "effective_date")
+
+
+def regenerate_synthetic(
+    initial: Iterable[Assertion], events: Iterable[SyntheticUpdateEvent]
+) -> tuple[str, ...]:
+    state = {item.assertion_id for item in initial}
+    for event in sorted(events, key=lambda item: (item.effective_date, item.event_id)):
+        if event.action == "add":
+            state.add(event.assertion_id)
+        else:
+            state.discard(event.assertion_id)
+    return tuple(sorted(state))
+
+
+def incremental_update(
+    current_ids: Iterable[str], event: SyntheticUpdateEvent
+) -> tuple[str, ...]:
+    state = set(current_ids)
+    if event.action == "add":
+        state.add(event.assertion_id)
+    else:
+        state.discard(event.assertion_id)
+    return tuple(sorted(state))
+
+
+def incremental_equivalence(
+    initial: Iterable[Assertion], events: Iterable[SyntheticUpdateEvent]
+) -> bool:
+    ordered = sorted(events, key=lambda item: (item.effective_date, item.event_id))
+    state = tuple(sorted(item.assertion_id for item in initial))
+    for event in ordered:
+        state = incremental_update(state, event)
+    return state == regenerate_synthetic(initial, ordered)
+
+
+# --- T14: conditional Austrian statutory mass derivation ------------------
+
+@dataclass(frozen=True)
+class MassEvidence:
+    country: str
+    mro_kg: Decimal
+    measurement_basis: str
+    source_id: str
+    registration_document_complete: bool = False
+    documented_adjustment_kg: Decimal | None = None
+
+    def __post_init__(self) -> None:
+        if not self.mro_kg.is_finite() or self.mro_kg <= 0:
+            raise ValueError("MRO must be positive and finite")
+        if (self.documented_adjustment_kg is not None
+                and not self.documented_adjustment_kg.is_finite()):
+            raise ValueError("documented adjustment must be finite")
+
+
+def derive_austrian_statutory_mass(evidence: MassEvidence) -> Decimal | None:
+    """Never subtract 75 kg from a generic MRO value.
+
+    A conditional adjustment is permitted only from a complete Austrian
+    registration-document entry that documents the adjustment itself.
+    """
+    if evidence.country.upper() != "AT":
+        return None
+    if evidence.measurement_basis != "registration_document":
+        return None
+    if not evidence.registration_document_complete:
+        return None
+    adjustment = evidence.documented_adjustment_kg
+    if adjustment is None or adjustment < 0 or adjustment >= evidence.mro_kg:
+        return None
+    return evidence.mro_kg - adjustment
+
+
+# --- T15: per-motor ratings are not registered aggregate power ------------
+
+@dataclass(frozen=True)
+class MotorRating:
+    motor_id: str
+    continuous_power_kw: Decimal
+    measurement_basis: str = "per_motor"
+
+    def __post_init__(self) -> None:
+        if not _is_explicit(self.motor_id):
+            raise ValueError("motor_id is required")
+        if not self.continuous_power_kw.is_finite() or self.continuous_power_kw <= 0:
+            raise ValueError("motor power must be positive and finite")
+
+
+def aggregate_continuous_power(
+    motors: Iterable[MotorRating],
+    registered_aggregate: Assertion | None = None,
+) -> Decimal | None:
+    """Per-motor ratings never become a verified registered aggregate."""
+    if registered_aggregate is None:
+        return None
+    if registered_aggregate.field != "continuous_power_kw":
+        return None
+    if registered_aggregate.measurement_basis != "registered_aggregate":
+        return None
+    return registered_aggregate.normalized_value()
+
+
+# --- T16: distinct technical rows with identical commercial names ---------
+
+@dataclass(frozen=True)
+class TechnicalReferenceRow:
+    reference_id: str
+    commercial_name: str
+    wltp_kwh_100km: Decimal
+    source_id: str
+
+    def __post_init__(self) -> None:
+        if not _is_explicit(self.reference_id) or not _is_explicit(self.commercial_name):
+            raise ValueError("reference id and commercial name are required")
+        if not self.wltp_kwh_100km.is_finite() or self.wltp_kwh_100km <= 0:
+            raise ValueError("WLTP consumption must be positive and finite")
+
+
+def preserve_reference_rows(rows: Iterable[TechnicalReferenceRow]) -> tuple[TechnicalReferenceRow, ...]:
+    items = tuple(sorted(rows, key=lambda item: item.reference_id))
+    if len({item.reference_id for item in items}) != len(items):
+        raise ValueError("duplicate technical reference_id")
+    return items
+
+
+# --- T17: no statutory default from missing catalogue evidence ------------
+
+def registration_document_default(
+    field_name: str,
+    evidence_source: str,
+    value: Any,
+    registration_document_complete: bool = False,
+) -> Any:
+    """Statutory defaults apply only to missing registration-document fields.
+
+    Missing catalogue evidence is unknown and must never be filled here.
+    """
+    if evidence_source != "registration_document":
+        return None
+    if not registration_document_complete:
+        return None
+    if not _is_explicit(field_name):
+        return None
+    return value

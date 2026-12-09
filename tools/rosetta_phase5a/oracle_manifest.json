@@ -1,0 +1,35 @@
+{
+  "schema_version": "phase5a-oracle-manifest-v1",
+  "architecture_authority": "issue-342",
+  "execution_authority": "issue-344",
+  "scope": "isolated synthetic fixtures only; no real database, catalogue, engine replacement or publication",
+  "cases": [
+    {"case_id": "T4-LEGACY-PRESUMED", "expectation": "legacy pair preserved by digest; verified calculation never authorized"},
+    {"case_id": "T5-PINNED-REGISTRIES", "expectation": "registries immutable; unauthorized revision digest rejected"},
+    {"case_id": "T6-PUBLIC-RIGHTS", "expectation": "restricted values, labels, sources, ids and diagnostics absent from public projection"},
+    {"case_id": "T7-IDENTITY-TIERS", "expectation": "documented, undocumented and provisional user choices are scenario-local; never verified exact"},
+    {"case_id": "T8-PRICE-GAPS", "expectation": "unknown price remains unknown; commercial visibility preserved; supersession events appended"},
+    {"case_id": "T9-ORACLE", "expectation": "manifest hashes and reviewer receipts present and verifiable"},
+    {"case_id": "T10-CANONICAL-PERMUTATIONS", "expectation": "deterministic eligible canonical selection across every permutation"},
+    {"case_id": "T11-REPLAY-FRESHNESS", "expectation": "historical replay reproducible; live freshness expires against trusted date"},
+    {"case_id": "T12-PARITY", "expectation": "canonical input, output, evidence and policy revisions digest-verified"},
+    {"case_id": "T13-REGENERATION", "expectation": "synthetic regeneration and incremental updates logically equivalent"},
+    {"case_id": "T14-AT-MASS", "expectation": "75 kg subtraction only from documented AT registration evidence; never generic MRO"},
+    {"case_id": "T15-MOTOR-POWER", "expectation": "per-motor ratings never become registered aggregate continuous power"},
+    {"case_id": "T16-DISTINCT-ROWS", "expectation": "identical commercial names with different WLTP remain distinct technical rows"},
+    {"case_id": "T17-STATUTORY-DEFAULT", "expectation": "missing catalogue evidence never triggers registration-document statutory default"},
+    {"case_id": "MISSION-D-STATUS", "expectation": "visibility derived from scoped offers; identity separate from financial readiness; unsupported modes blocked"},
+    {"case_id": "RESIDUAL-MIXED-REVIEW", "expectation": "reviewed/approved and calculation/all assertions still compare; canonical attempt blocked"}
+  ],
+  "fixture_hashes": {
+    "oracle_fixtures.json": "6b225296e53d0a4e579c835892eafd3d1362cd426d6fe94855e6f3384b2b5c22"
+  },
+  "reviewer_receipts": [
+    {
+      "reviewer": "DeepSeek",
+      "head": "74fa69d53c109d5acf52d03ce390f3b8278b2cc8",
+      "verdict": "PASS",
+      "scope": "R-A..R-D foundational corrections; exact-head independent review"
+    }
+  ]
+}

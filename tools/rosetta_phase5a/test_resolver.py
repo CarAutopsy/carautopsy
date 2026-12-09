@@ -28,19 +28,54 @@ from resolver import (  # noqa: E402
     EndpointState,
     EvaluationContext,
     FinancialReadiness,
+    HistoricalPriceGap,
+    IDENTITY_CONFIDENCE_TIERS,
+    LegacyScenarioRecord,
+    MassEvidence,
+    MotorRating,
+    OfferEvidence,
+    PublicProjection,
     ResolutionScope,
+    ReplayReceipt,
     ScenarioBinding,
+    SupersessionEvent,
+    SyntheticUpdateEvent,
     TechnicalIdentityConfidence,
+    TechnicalReferenceRow,
     TemporalDomain,
     TemporalInterval,
     TemporalOverlap,
     TemporalPrecision,
     TemporalState,
+    UserDisambiguation,
     VehicleStatus,
+    aggregate_continuous_power,
+    all_registries_digest,
+    append_supersession,
+    canonical_json_digest,
+    derive_austrian_statutory_mass,
+    derive_commercial_visibility,
     financial_handoff,
+    incremental_equivalence,
+    live_freshness_expired,
+    load_oracle_manifest,
+    preserve_legacy_scenario,
+    preserve_reference_rows,
+    project_historical_price,
+    project_public,
+    reconcile_and_digest,
     reconcile_assertions,
+    record_replay,
+    registration_document_default,
+    replay_matches,
+    scenario_parity_receipt,
+    select_canonical,
     temporal_overlap,
     tolerance_for_field,
+    verify_oracle_manifest,
+    verify_registries,
+    verify_scenario_parity,
+    resolve_user_disambiguation,
 )
 
 EFFECTIVE = date(2026, 6, 1)
@@ -1480,6 +1515,403 @@ class EngineResponseValidationTests(unittest.TestCase):
         self.assertFalse(result["verified_calculation"])
         self.assertFalse(result["global_promotion"])
         self.assertIsNone(result["engine_result"]["tco"]["variant_id"])
+
+
+class ResidualCorrectionTests(unittest.TestCase):
+    def mixed_assertions(self):
+        return [
+            A("m1", "subject", "continuous_power_kw", 110, "kW", "statutory", "src1",
+              evidence_review_status="reviewed", permitted_use="calculation"),
+            A("m2", "subject", "continuous_power_kw", 114, "kW", "statutory", "src2",
+              evidence_review_status="approved", permitted_use="all"),
+        ]
+
+    def canonical(self):
+        return CanonicalSelection(
+            selection_id="mixed-canonical",
+            subject_id="subject",
+            field="continuous_power_kw",
+            selected_assertion_ids=("m1",),
+            policy_version="continuous_power_kw-exact-v1",
+            reviewer="independent-reviewer",
+            reviewed_at=date(2026, 1, 1),
+            supporting_evidence_ids=("m1", "src1"),
+            rationale="attempted promotion of one mixed-status assertion",
+        )
+
+    def test_mixed_eligible_review_and_use_still_contradict(self):
+        for permutation in itertools.permutations(self.mixed_assertions()):
+            with self.subTest(order=[item.assertion_id for item in permutation]):
+                result = reconcile_assertions(
+                    list(permutation), scope=scope_for("continuous_power_kw")
+                )
+                self.assertEqual(result["status"], "contradictory")
+                self.assertEqual(len(result["contradictory_pairs"]), 1)
+                self.assertEqual(result["not_applicable_pairs"], [])
+                self.assertEqual(result["eligible_assertion_ids"], ["m1", "m2"])
+
+    def test_mixed_eligible_review_and_use_block_canonical(self):
+        for permutation in itertools.permutations(self.mixed_assertions()):
+            with self.subTest(order=[item.assertion_id for item in permutation]):
+                result = reconcile_assertions(
+                    list(permutation), canonical=self.canonical(),
+                    scope=scope_for("continuous_power_kw"),
+                )
+                self.assertEqual(result["status"], "canonical_invalidated")
+                self.assertFalse(result["canonical_valid"])
+                self.assertIsNone(result["resolved_value"])
+
+    def test_mixed_review_identical_positive_control(self):
+        assertions = [
+            A("i1", "subject", "continuous_power_kw", 110, "kW", "statutory", "src1",
+              evidence_review_status="reviewed", permitted_use="calculation"),
+            A("i2", "subject", "continuous_power_kw", 110, "kW", "statutory", "src2",
+              evidence_review_status="verified", permitted_use="all"),
+        ]
+        result = reconcile_assertions(assertions, scope=scope_for("continuous_power_kw"))
+        self.assertEqual(result["status"], "identical")
+        self.assertEqual(result["resolved_value"], Decimal("110"))
+        self.assertEqual(result["supporting_evidence_ids"], ("i1", "i2", "src1", "src2"))
+
+    def test_open_confirmed_coarse_start_is_not_certain(self):
+        interval = TemporalInterval(
+            domain=TemporalDomain.TECHNICAL_APPLICABILITY,
+            start=date(2026, 3, 1), end=None,
+            start_status=EndpointState.CLOSED,
+            end_status=EndpointState.OPEN_CONFIRMED,
+            precision=TemporalPrecision.MONTH,
+            observed_at=date(2026, 6, 1),
+            freshness_policy_version="freshness-v1",
+        )
+        self.assertEqual(interval.classify(date(2026, 3, 15)), Applicability.POSSIBLE)
+        self.assertEqual(interval.classify(date(2026, 6, 1)), Applicability.POSSIBLE)
+
+    def test_open_confirmed_exact_start_remains_certain_through_observation(self):
+        interval = TemporalInterval(
+            domain=TemporalDomain.TECHNICAL_APPLICABILITY,
+            start=date(2026, 3, 1), end=None,
+            start_status=EndpointState.CLOSED,
+            end_status=EndpointState.OPEN_CONFIRMED,
+            precision=TemporalPrecision.DAY,
+            observed_at=date(2026, 6, 1),
+            freshness_policy_version="freshness-v1",
+        )
+        self.assertEqual(interval.classify(date(2026, 4, 1)), Applicability.CERTAIN)
+        self.assertEqual(interval.classify(date(2026, 7, 1)), Applicability.POSSIBLE)
+
+    def test_unsupported_open_start_boundary_rejected(self):
+        with self.assertRaises(ValueError):
+            TemporalInterval(
+                domain=TemporalDomain.TECHNICAL_APPLICABILITY,
+                start=None, end=date(2026, 12, 31),
+                start_status=EndpointState.OPEN_CONFIRMED,
+                end_status=EndpointState.CLOSED,
+                precision=TemporalPrecision.DAY,
+            )
+
+
+class T4ToT9ContractTests(unittest.TestCase):
+    def test_t4_legacy_presumed_never_authorizes_verified_calculation(self):
+        record = preserve_legacy_scenario(
+            "legacy-fixture-001",
+            {"identity": {"make": "Synthetic", "model": "Legacy"}, "gross_price_eur": 41000},
+            {"economic_cost_cents": 3600000, "verified_calculation": False},
+        )
+        self.assertEqual(record.classification, TechnicalIdentityConfidence.LEGACY_PRESUMED)
+        self.assertFalse(record.verified_authorized)
+        self.assertEqual(len(record.input_digest), 64)
+        self.assertEqual(len(record.output_digest), 64)
+        status = make_status(technical_identity_confidence=record.classification,
+                             user_assumptions_available=True)
+        spy = SpyEngine(valid_engine_response())
+        result = financial_handoff(
+            status, scenario_payload=tesla_scenario(), binding=TESLA_BINDING,
+            assumption=True, engine=spy,
+        )
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("financial_readiness=blocked_unresolved_identity",
+                      result["blocked_reasons"])
+        self.assertEqual(spy.calls, [])
+
+    def test_t5_registries_are_pinned_and_immutable(self):
+        import resolver
+
+        digest = all_registries_digest()
+        verify_registries(digest)
+        with self.assertRaises(ValueError):
+            verify_registries("unauthorized-registry-revision")
+        for registry in (resolver.EVIDENCE_CLASSES, resolver.SEMANTIC_TYPES,
+                         resolver.RIGHTS_CLASSES, resolver.TOLERANCE_POLICIES,
+                         resolver.FRESHNESS_POLICIES):
+            with self.subTest(registry=registry):
+                with self.assertRaises(TypeError):
+                    registry["unauthorized"] = "evil"
+        self.assertEqual(all_registries_digest(), digest)
+
+    def test_t6_commercial_visibility_derived_from_scoped_offers(self):
+        visible = make_status(offer_evidence=(OfferEvidence(
+            "tesla-model-y", "AT", date(2026, 6, 1), "public", COMMON_INTERVAL, "offer-1"
+        ),))
+        self.assertEqual(visible.visibility_source, "scoped_offers")
+        self.assertEqual(visible.effective_commercial_visibility,
+                         CommercialVisibility.VISIBLE)
+        restricted = make_status(offer_evidence=(OfferEvidence(
+            "tesla-model-y", "AT", date(2026, 6, 1), "restricted", COMMON_INTERVAL, "offer-2"
+        ),))
+        self.assertEqual(restricted.effective_commercial_visibility,
+                         CommercialVisibility.RESTRICTED)
+        expired = make_status(offer_evidence=(OfferEvidence(
+            "tesla-model-y", "AT", date(2030, 6, 1), "public", COMMON_INTERVAL, "offer-3"
+        ),))
+        self.assertEqual(expired.effective_commercial_visibility, CommercialVisibility.HIDDEN)
+
+    def test_t6_restricted_evidence_never_reaches_public_projection(self):
+        assertions = [
+            A("pub-1", "subject", "continuous_power_kw", 110, "kW", "statutory", "public-src",
+              rights_label="public"),
+            A("priv-1", "subject", "own_weight_kg", 1906, "kg", "statutory", "secret-source",
+              rights_label="restricted"),
+        ]
+        projection = project_public(
+            assertions, {"secret-source": "restricted"},
+            blockers=["public-blocker", "restricted-source-present"],
+        )
+        rendered = repr(projection)
+        for secret in ("1906", "priv-1", "secret-source", "restricted-source-present"):
+            self.assertNotIn(secret, rendered)
+        self.assertIn("110", rendered)
+        self.assertIn("public-blocker", rendered)
+
+    def test_t7_all_identity_tiers_and_scenario_local_user_input(self):
+        documented = UserDisambiguation("subject", ("a", "b"), "a", True, "receipt-1")
+        undocumented = UserDisambiguation("subject", ("a", "b"), "b", False, "receipt-2")
+        unresolved = UserDisambiguation("subject", ("a", "b"), None, True, "receipt-3")
+        self.assertEqual(resolve_user_disambiguation(documented),
+                         (TechnicalIdentityConfidence.USER_CONFIRMED_DOCUMENTED, "a"))
+        self.assertEqual(resolve_user_disambiguation(undocumented),
+                         (TechnicalIdentityConfidence.USER_CONFIRMED_UNDOCUMENTED, "b"))
+        self.assertEqual(resolve_user_disambiguation(unresolved),
+                         (TechnicalIdentityConfidence.PROVISIONAL, None))
+        self.assertEqual(len(IDENTITY_CONFIDENCE_TIERS), 4)
+        self.assertNotIn(TechnicalIdentityConfidence.LEGACY_PRESUMED,
+                         IDENTITY_CONFIDENCE_TIERS)
+        status = make_status(
+            technical_identity_confidence=TechnicalIdentityConfidence.USER_CONFIRMED_UNDOCUMENTED,
+            user_assumptions_available=True,
+        )
+        self.assertEqual(status.financial_readiness, FinancialReadiness.READY)
+
+    def test_t8_unknown_historical_price_stays_unknown_and_visibility_preserved(self):
+        gap = HistoricalPriceGap("subject", "AT", date(2023, 6, 1), None, "")
+        event = SupersessionEvent("ev-2", "subject", "old-1", date(2024, 1, 1), "superseded")
+        older = SupersessionEvent("ev-1", "subject", "old-0", date(2023, 1, 1), "superseded")
+        events = append_supersession((), event)
+        events = append_supersession(events, older)
+        projection = project_historical_price(gap, CommercialVisibility.VISIBLE, events)
+        self.assertIsNone(projection["price_eur"])
+        self.assertFalse(projection["price_known"])
+        self.assertEqual(projection["commercial_visibility"], "visible")
+        self.assertEqual(projection["supersession_events"], ("ev-1", "ev-2"))
+        with self.assertRaises(ValueError):
+            append_supersession(events, event)
+
+    def test_t9_oracle_manifest_has_reviewer_receipts_and_fixture_hashes(self):
+        manifest = load_oracle_manifest()
+        self.assertIn("T4-LEGACY-PRESUMED",
+                      [case["case_id"] for case in manifest["cases"]])
+        verified = verify_oracle_manifest()
+        self.assertEqual(len(verified["case_ids"]), len(set(verified["case_ids"])))
+        self.assertTrue(any("DeepSeek" in reviewer for reviewer in verified["reviewers"]))
+        self.assertEqual(len(verified["manifest_digest"]), 64)
+
+
+class T10ToT17ContractTests(unittest.TestCase):
+    def eligible_range_assertions(self):
+        return [
+            A("p1", "subject", "range_km", 100, "km", "statutory", "src1"),
+            A("p2", "subject", "range_km", 104, "km", "statutory", "src2"),
+            A("p3", "subject", "range_km", 999, "km", "statutory", "src3",
+              permitted_use="analysis"),
+        ]
+
+    def test_t10_canonical_selection_is_permutation_deterministic(self):
+        results = set()
+        for permutation in itertools.permutations(self.eligible_range_assertions()):
+            selection = select_canonical(
+                list(permutation), scope_for("range_km"),
+                selection_id="canon-det", reviewer="independent-reviewer",
+                rationale="deterministic range selection",
+            )
+            self.assertIsNotNone(selection)
+            self.assertEqual(selection.selected_assertion_ids, ("p1",))
+            results.add((
+                selection.selection_id, selection.selected_value,
+                selection.supporting_evidence_ids, selection.policy_version,
+            ))
+            outcome = reconcile_assertions(
+                list(permutation), canonical=selection, scope=scope_for("range_km")
+            )
+            self.assertEqual(outcome["status"], "resolved_by_canonical")
+            self.assertEqual(outcome["resolved_value"], Decimal("100"))
+            self.assertEqual(outcome["eligible_assertion_ids"], ["p1", "p2"])
+        self.assertEqual(len(results), 1)
+
+    def test_t10_canonical_never_selected_from_ineligible_assertion(self):
+        for permutation in itertools.permutations(self.eligible_range_assertions()):
+            forced = CanonicalSelection(
+                selection_id="forced", subject_id="subject", field="range_km",
+                selected_assertion_ids=("p3",), policy_version="range_km-v1",
+                reviewer="independent-reviewer", reviewed_at=date(2026, 1, 1),
+                supporting_evidence_ids=("p3", "src3"),
+                rationale="attempted ineligible selection",
+            )
+            result = reconcile_assertions(
+                list(permutation), canonical=forced, scope=scope_for("range_km")
+            )
+            self.assertFalse(result["canonical_valid"])
+            self.assertIsNone(result["resolved_value"])
+
+    def test_t11_replay_reproducibility_and_live_expiry(self):
+        assertions = [A("x1", "subject", "range_km", 100, "km", "statutory", "src1")]
+        receipt = record_replay(assertions, scope_for("range_km"), "replay-1")
+        self.assertTrue(replay_matches(receipt, assertions))
+        future_scope = scope_for(
+            "range_km",
+            context=EvaluationContext(
+                effective_date=date(2027, 6, 1), knowledge_as_of=date(2027, 6, 1),
+                assessment_mode="live", trusted_today=date(2027, 6, 1),
+            ),
+        )
+        future_receipt = record_replay(assertions, future_scope, "replay-future")
+        self.assertNotEqual(receipt.result_digest, future_receipt.result_digest)
+        self.assertTrue(replay_matches(future_receipt, assertions))
+        self.assertTrue(live_freshness_expired(
+            COMMON_INTERVAL, future_scope.context
+        ))
+        self.assertFalse(live_freshness_expired(COMMON_INTERVAL, CONTEXT))
+
+    def test_t12_scenario_parity_includes_evidence_and_policy(self):
+        status = make_status()
+        payload = tesla_scenario()
+        result = financial_handoff(
+            status, scenario_payload=payload, binding=TESLA_BINDING,
+            assumption=True, engine=SpyEngine(),
+        )
+        self.assertEqual(result["status"], "ready")
+        first = scenario_parity_receipt(
+            status, payload, TESLA_BINDING, result, ("evidence-1",)
+        )
+        second = scenario_parity_receipt(
+            status, payload, TESLA_BINDING, result, ("evidence-1",)
+        )
+        changed = scenario_parity_receipt(
+            status, payload, TESLA_BINDING, result, ("evidence-2",)
+        )
+        self.assertTrue(verify_scenario_parity(first, second))
+        self.assertFalse(verify_scenario_parity(first, changed))
+        self.assertEqual(first["output_digest"], canonical_json_digest(result))
+        self.assertEqual(len(first["policy_digest"]), 64)
+
+    def test_t13_synthetic_regeneration_matches_incremental_updates(self):
+        initial = [
+            A("s1", "subject", "range_km", 100, "km", "statutory", "src1"),
+            A("s2", "subject", "range_km", 104, "km", "statutory", "src2"),
+        ]
+        events = (
+            SyntheticUpdateEvent("e1", "s3", "add", date(2026, 3, 1)),
+            SyntheticUpdateEvent("e2", "s2", "remove", date(2026, 4, 1)),
+        )
+        self.assertTrue(incremental_equivalence(initial, events))
+        self.assertEqual(tuple(sorted(
+            item.assertion_id for item in initial
+        )), ("s1", "s2"))
+
+    def test_t14_conditional_austrian_mass_derivation(self):
+        generic = MassEvidence("AT", Decimal("1906"), "mro", "generic-source")
+        self.assertIsNone(derive_austrian_statutory_mass(generic))
+        registration = MassEvidence(
+            "AT", Decimal("1906"), "registration_document", "reg-doc",
+            registration_document_complete=True,
+        )
+        self.assertIsNone(derive_austrian_statutory_mass(registration))
+        conditional = MassEvidence(
+            "AT", Decimal("1906"), "registration_document", "reg-doc",
+            registration_document_complete=True,
+            documented_adjustment_kg=Decimal("75"),
+        )
+        self.assertEqual(derive_austrian_statutory_mass(conditional), Decimal("1831"))
+
+    def test_t15_per_motor_power_never_becomes_aggregate(self):
+        motors = (
+            MotorRating("front", Decimal("110")),
+            MotorRating("rear", Decimal("110")),
+        )
+        self.assertIsNone(aggregate_continuous_power(motors))
+        per_motor = A("m", "subject", "continuous_power_kw", 110, "kW", "per_motor", "src")
+        self.assertIsNone(aggregate_continuous_power(motors, per_motor))
+        registered = A("r", "subject", "continuous_power_kw", 110, "kW",
+                       "registered_aggregate", "src")
+        self.assertEqual(aggregate_continuous_power(motors, registered), Decimal("110"))
+
+    def test_t16_distinct_reference_rows_with_identical_commercial_names(self):
+        rows = (
+            TechnicalReferenceRow("ref-a", "Standard RWD", Decimal("14.0"), "src-a"),
+            TechnicalReferenceRow("ref-b", "Standard RWD", Decimal("14.5"), "src-b"),
+        )
+        preserved = preserve_reference_rows(rows)
+        self.assertEqual(len(preserved), 2)
+        self.assertEqual({item.reference_id for item in preserved}, {"ref-a", "ref-b"})
+        with self.assertRaises(ValueError):
+            preserve_reference_rows(rows + (rows[0],))
+
+    def test_t17_missing_catalogue_evidence_never_triggers_default(self):
+        self.assertIsNone(registration_document_default(
+            "continuous_power_kw", "catalogue_missing", 110
+        ))
+        self.assertIsNone(registration_document_default(
+            "continuous_power_kw", "registration_document", 110, False
+        ))
+        self.assertEqual(registration_document_default(
+            "continuous_power_kw", "registration_document", 110, True
+        ), 110)
+
+
+class MissionDStatusContractTests(unittest.TestCase):
+    def test_rights_and_visibility_block_handoff_without_engine_call(self):
+        hidden = make_status(offer_evidence=(OfferEvidence(
+            "tesla-model-y", "AT", date(2030, 6, 1), "public", COMMON_INTERVAL, "offer-hidden"
+        ),))
+        spy = SpyEngine(valid_engine_response())
+        result = financial_handoff(
+            hidden, scenario_payload=tesla_scenario(), binding=TESLA_BINDING,
+            assumption=True, engine=spy,
+        )
+        self.assertEqual(result["status"], "blocked")
+        self.assertIn("commercial_visibility=hidden", result["blocked_reasons"])
+        self.assertEqual(spy.calls, [])
+
+    def test_identity_resolution_remains_separate_from_financial_readiness(self):
+        status = make_status(
+            technical_identity_confidence=TechnicalIdentityConfidence.PROVISIONAL,
+            user_assumptions_available=True,
+        )
+        self.assertEqual(status.financial_readiness, FinancialReadiness.READY)
+        self.assertEqual(status.effective_commercial_visibility, CommercialVisibility.VISIBLE)
+        self.assertFalse(status.can_calculate_verified())
+
+    def test_unsupported_modes_remain_explicitly_blocked(self):
+        for status in (
+            make_status(calculation_scope=CalculationScope.OPERATING_ONLY),
+            make_status(technical_identity_confidence=TechnicalIdentityConfidence.LEGACY_PRESUMED),
+        ):
+            with self.subTest(status=status):
+                spy = SpyEngine(valid_engine_response())
+                result = financial_handoff(
+                    status, scenario_payload=tesla_scenario(), binding=TESLA_BINDING,
+                    assumption=True, engine=spy,
+                )
+                self.assertEqual(result["status"], "blocked")
+                self.assertEqual(spy.calls, [])
 
 
 if __name__ == "__main__":
