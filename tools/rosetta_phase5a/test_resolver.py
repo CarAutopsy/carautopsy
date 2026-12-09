@@ -59,6 +59,7 @@ from resolver import (  # noqa: E402
     derive_commercial_visibility,
     financial_handoff,
     incremental_equivalence,
+    policy_digest,
     live_freshness_expired,
     load_oracle_manifest,
     preserve_legacy_scenario,
@@ -175,6 +176,7 @@ USED_BINDING = ScenarioBinding(
 def make_status(**overrides) -> VehicleStatus:
     values = dict(
         subject_id="tesla-model-y",
+        market="AT",
         commercial_visibility=CommercialVisibility.VISIBLE,
         technical_identity_confidence=TechnicalIdentityConfidence.PROVISIONAL,
         acquisition_mode=AcquisitionMode.NEW,
@@ -568,6 +570,7 @@ class AssertionReconciliationTests(unittest.TestCase):
             reviewer="independent-reviewer", reviewed_at=date(2026, 1, 1),
             selected_value=100, supporting_evidence_ids=("q1", "src1"),
             rationale="reviewed range measurement",
+            policy_digest=policy_digest(tolerance_for_field("range_km")),
         )
         result = reconcile_assertions(assertions, canonical=canonical, scope=scope_for("range_km"))
         self.assertEqual(result["status"], "resolved_by_canonical")
@@ -658,6 +661,7 @@ class AssertionReconciliationTests(unittest.TestCase):
             reviewer="reviewer", reviewed_at=date(2026, 1, 1),
             selected_value=100, supporting_evidence_ids=("e1", "src1"),
             rationale="reviewed range measurement",
+            policy_digest=policy_digest(tolerance_for_field("range_km")),
         )
         result = reconcile_assertions(assertions, canonical=canonical, scope=scope_for("range_km"))
         self.assertEqual(result["canonical_value"], Decimal("100"))
@@ -808,6 +812,7 @@ class EligibleCanonicalSelectionTests(unittest.TestCase):
             field="range_km",
             selected_assertion_ids=(selected,),
             policy_version="range_km-v1",
+            policy_digest=policy_digest(tolerance_for_field("range_km")),
             reviewer="independent-reviewer",
             reviewed_at=date(2026, 1, 1),
             supporting_evidence_ids=(selected,),
@@ -864,6 +869,15 @@ class EligibleCanonicalSelectionTests(unittest.TestCase):
             A("b", "subject", "range_km", 104, "km", "statutory", "src2"),
         ]
         canonical = self.canonical("a", supporting_evidence_ids=("a", "src1"))
+        canonical = CanonicalSelection(
+            selection_id=canonical.selection_id, subject_id=canonical.subject_id,
+            field=canonical.field, selected_assertion_ids=canonical.selected_assertion_ids,
+            policy_version=canonical.policy_version,
+            policy_digest=policy_digest(tolerance_for_field("range_km")),
+            reviewer=canonical.reviewer, reviewed_at=canonical.reviewed_at,
+            supporting_evidence_ids=canonical.supporting_evidence_ids,
+            selected_value=canonical.selected_value, rationale=canonical.rationale,
+        )
         result = reconcile_assertions(assertions, canonical=canonical, scope=scope_for("range_km"))
         self.assertEqual(result["status"], "resolved_by_canonical")
         self.assertEqual(result["resolved_value"], Decimal("100"))
@@ -909,6 +923,15 @@ class EligibleCanonicalSelectionTests(unittest.TestCase):
     def test_r_b_canonical_selected_value_is_normalized(self):
         assertions = [A("a", "subject", "range_km", 100, "km", "statutory", "src1")]
         canonical = self.canonical("a", selected_value=100)
+        canonical = CanonicalSelection(
+            selection_id=canonical.selection_id, subject_id=canonical.subject_id,
+            field=canonical.field, selected_assertion_ids=canonical.selected_assertion_ids,
+            policy_version=canonical.policy_version,
+            policy_digest=policy_digest(tolerance_for_field("range_km")),
+            reviewer=canonical.reviewer, reviewed_at=canonical.reviewed_at,
+            supporting_evidence_ids=canonical.supporting_evidence_ids,
+            selected_value=canonical.selected_value, rationale=canonical.rationale,
+        )
         result = reconcile_assertions(assertions, canonical=canonical, scope=scope_for("range_km"))
         self.assertTrue(result["canonical_valid"])
         self.assertEqual(result["resolved_value"], Decimal("100"))
@@ -1717,6 +1740,14 @@ class T4ToT9ContractTests(unittest.TestCase):
         self.assertEqual(projection.values, ())
         self.assertEqual(projection.assertion_ids, ())
         self.assertEqual(projection.digest, canonical_json_digest({}))
+
+    def test_t6_unhashable_blockers_are_filtered(self):
+        assertion = A("pub-1", "subject", "continuous_power_kw", 110, "kW", "statutory",
+                      "public-src", rights_label="public")
+        projection = project_public([assertion], {"public-src": "public"},
+                                    blockers=[[1, 2], "public_inputs_complete"],
+                                    publication_authorized=True)
+        self.assertEqual(projection.diagnostics, ("public_inputs_complete",))
 
     def test_t6_missing_source_rights_are_not_permission(self):
         assertion = A("pub-1", "subject", "continuous_power_kw", 110, "kW", "statutory",

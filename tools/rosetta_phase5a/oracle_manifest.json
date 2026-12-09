@@ -13,8 +13,8 @@
     "RESIDUAL-MIXED-REVIEW"
   ],
   "implementation_hashes": {
-    "resolver.py": "f7a06689b7e806a778060be419987e5c0992653b753d33df26dddc8d7de1fefb",
-    "test_resolver.py": "4b0ece25c05f545917195ebe29e9d403541e022a451b5fdf7c532bf20316755c"
+    "resolver.py": "6467b2a16c0724237d6740af3eaaa4afd5d207e72e2ec41ce07dfab9b1493f8a",
+    "test_resolver.py": "40cd99d6689551600067b126b4736e0fe306e9b16a4e0bec491672ca55a0be2f"
   },
   "cases": [
     {"case_id": "T4-LEGACY-PRESUMED", "expectation": "legacy pair preserved by digest; verified calculation never authorized"},

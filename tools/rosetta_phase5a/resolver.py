@@ -722,8 +722,8 @@ def _validate_canonical(
         policy = tolerance_for_field(canonical.field, selected[0].unit)
         if canonical.policy_version != policy.version:
             reasons.append("wrong_tolerance_policy")
-        if (canonical.policy_digest
-                and canonical.policy_digest != policy_digest(policy)):
+        if (not canonical.policy_digest
+                or canonical.policy_digest != policy_digest(policy)):
             reasons.append("wrong_tolerance_policy_digest")
         if any(item.tolerance_policy != policy.version for item in selected):
             reasons.append("selected_assertion_policy_mismatch")
@@ -1008,7 +1008,7 @@ class VehicleStatus:
             return CommercialVisibility.HIDDEN
         return derive_commercial_visibility(
             self.offer_evidence, subject_id=self.subject_id,
-            market=self.market or None,
+            market=self.market,
         )
 
     @property
@@ -1633,7 +1633,8 @@ def project_public(
             sources.append(assertion.source_id)
         ids.append(assertion.assertion_id)
     diagnostics = tuple(sorted(
-        blocker for blocker in blockers if blocker in PUBLIC_DIAGNOSTIC_CODES
+        blocker for blocker in blockers
+        if isinstance(blocker, str) and blocker in PUBLIC_DIAGNOSTIC_CODES
     ))
     values_tuple = tuple(sorted(values))
     return PublicProjection(
@@ -1839,11 +1840,22 @@ def scenario_parity_receipt(
             "unit": item.unit,
             "measurement_basis": item.measurement_basis,
             "source_id": item.source_id,
+            "rights_label": item.rights_label,
+            "evidence_review_status": item.evidence_review_status,
+            "permitted_use": item.permitted_use,
             "tolerance_policy": item.tolerance_policy,
             "technical_identity": item.technical_identity,
             "revision": item.revision,
             "market": item.market,
             "equipment": item.equipment,
+            "depends_on": item.depends_on,
+            "temporal": None if item.temporal is None else {
+                "domain": item.temporal.domain.value,
+                "start": None if item.temporal.start is None else item.temporal.start.isoformat(),
+                "end": None if item.temporal.end is None else item.temporal.end.isoformat(),
+                "start_status": item.temporal.start_status.value,
+                "end_status": item.temporal.end_status.value,
+            },
         }
         for item in assertions
     ))
@@ -1889,7 +1901,7 @@ def verify_scenario_parity(left: Mapping[str, Any], right: Mapping[str, Any]) ->
     }
     if not required.issubset(left.keys()) or not required.issubset(right.keys()):
         return False
-    if any(left.get(key) is None or right.get(key) is None for key in required):
+    if any(not left.get(key) or not right.get(key) for key in required):
         return False
     return all(left.get(key) == right.get(key) for key in required)
 
