@@ -312,6 +312,8 @@ def _defaults(country: str | None) -> dict[str, Any]:
 def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
     annual_km = payload.get("annual_km")
     if annual_km is not None:
+        if isinstance(annual_km, bool):
+            raise ValueError("annual_km must be a whole number")
         if isinstance(annual_km, float) and not annual_km.is_integer():
             raise ValueError("annual_km must be a whole number")
         if isinstance(annual_km, str):
@@ -329,6 +331,8 @@ def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
             raise ValueError(f"annual_km must be between {MIN_ANNUAL_KM} and {MAX_ANNUAL_KM}")
     years = payload.get("years")
     if years is not None:
+        if isinstance(years, bool):
+            raise ValueError("years must be a whole number")
         if isinstance(years, float) and not years.is_integer():
             raise ValueError("years must be a whole number")
         if isinstance(years, str):
@@ -586,6 +590,16 @@ def _estimate_bev(payload: dict[str, Any]) -> dict[str, Any]:
     if weight > mass:
         raise ValueError("Own weight must not exceed maximum permissible mass")
     reg = date.fromisoformat(str(payload.get("registration_date", "")))
+    raw_ownership = payload.get("ownership_start")
+    if raw_ownership is None or raw_ownership == "":
+        ownership_date = reg
+    else:
+        try:
+            ownership_date = date.fromisoformat(str(raw_ownership)[:10])
+        except ValueError as exc:
+            raise ValueError("ownership_start must be an ISO date") from exc
+    if ownership_date < reg:
+        raise ValueError("ownership_start must not be before first registration date")
     if not isinstance(payload.get("identity"), dict):
         raise ValueError("Scenario vehicle identity required")
     identity = payload["identity"]
@@ -610,6 +624,7 @@ def _estimate_bev(payload: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("Electricity tariff must be between 0 and 10 EUR/kWh")
         defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(tariff)
     tco = calculate_tco(v, taxes, defaults, inspections, allow_draft=True, country=country,
+                        ownership_start=ownership_date.isoformat(),
                         scenario_registration_date=reg.isoformat())
     finance = dict(payload.get("finance") or {})
     for field in ("variant_id", "tco_vehicle_id", "tco_operating_cents", "tco_horizon_months"):

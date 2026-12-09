@@ -110,10 +110,7 @@ class ManualEstimateContract(unittest.TestCase):
         # Intentionally red until implemented or used mode explicitly rejected.
         p = scenario()
         p.update(registration_date="2023-06-01", ownership_start="2026-12-09")
-        try:
-            result = es._estimate_bev(p)
-        except ValueError:
-            return  # unsupported used estimate is allowed to fail closed
+        result = es._estimate_bev(p)
         self.assertEqual(result["tco"]["ownership_start"], "2026-12-09")
         self.assertEqual(result["tco"]["first_registration_date"], "2023-06-01")
 
