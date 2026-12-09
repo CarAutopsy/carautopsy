@@ -4,6 +4,18 @@
   "execution_authority": "issue-344",
   "scope": "isolated synthetic fixtures only; no real database, catalogue, engine replacement or publication",
   "expected_head": "a78d3da5c2009c76aa1f1068baed2187f1a15a56",
+  "expected_case_ids": [
+    "T4-LEGACY-PRESUMED", "T5-PINNED-REGISTRIES", "T6-PUBLIC-RIGHTS",
+    "T7-IDENTITY-TIERS", "T8-PRICE-GAPS", "T9-ORACLE",
+    "T10-CANONICAL-PERMUTATIONS", "T11-REPLAY-FRESHNESS", "T12-PARITY",
+    "T13-REGENERATION", "T14-AT-MASS", "T15-MOTOR-POWER",
+    "T16-DISTINCT-ROWS", "T17-STATUTORY-DEFAULT", "MISSION-D-STATUS",
+    "RESIDUAL-MIXED-REVIEW"
+  ],
+  "implementation_hashes": {
+    "resolver.py": "f7a06689b7e806a778060be419987e5c0992653b753d33df26dddc8d7de1fefb",
+    "test_resolver.py": "4b0ece25c05f545917195ebe29e9d403541e022a451b5fdf7c532bf20316755c"
+  },
   "cases": [
     {"case_id": "T4-LEGACY-PRESUMED", "expectation": "legacy pair preserved by digest; verified calculation never authorized"},
     {"case_id": "T5-PINNED-REGISTRIES", "expectation": "registries immutable; unauthorized revision digest rejected"},

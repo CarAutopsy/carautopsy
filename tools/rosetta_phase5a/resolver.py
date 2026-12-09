@@ -477,6 +477,7 @@ class Assertion:
     evidence_review_status: str = "unreviewed"
     permitted_use: str = "none"
     rights_label: str = "public"
+    depends_on: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if self.value is None:
@@ -993,32 +994,18 @@ class VehicleStatus:
     def __post_init__(self) -> None:
         if not _is_explicit(self.subject_id):
             raise ValueError("subject_id is required")
-        if not self.offer_evidence:
-            object.__setattr__(self, "offer_evidence", (
-                OfferEvidence(
-                    subject_id=self.subject_id,
-                    market=self.market or "AT",
-                    as_of=FIXTURE_OFFER_AS_OF,
-                    rights_label=(
-                        "public" if self.commercial_visibility is CommercialVisibility.VISIBLE
-                        else self.commercial_visibility.value
-                    ),
-                    interval=FIXTURE_OFFER_INTERVAL,
-                    source_id="fixture-visibility-offer",
-                ),
-            ))
         for offer in self.offer_evidence:
             if not isinstance(offer, OfferEvidence):
                 raise ValueError("offer_evidence must contain OfferEvidence records")
 
     @property
     def visibility_source(self) -> str:
-        return ("fixture_offer" if any(
-            item.source_id == "fixture-visibility-offer" for item in self.offer_evidence
-        ) else "scoped_offers")
+        return "scoped_offers" if self.offer_evidence else "no_offer_evidence"
 
     @property
     def effective_commercial_visibility(self) -> CommercialVisibility:
+        if not self.offer_evidence:
+            return CommercialVisibility.HIDDEN
         return derive_commercial_visibility(
             self.offer_evidence, subject_id=self.subject_id,
             market=self.market or None,
@@ -1042,8 +1029,6 @@ class VehicleStatus:
                 is TechnicalIdentityConfidence.LEGACY_PRESUMED):
             # T4: a legacy label is an audit disposition, never an authority.
             return FinancialReadiness.BLOCKED_UNRESOLVED_IDENTITY
-        if self.effective_commercial_visibility is not CommercialVisibility.VISIBLE:
-            return FinancialReadiness.BLOCKED_RIGHTS
         if self.calculation_scope is CalculationScope.OPERATING_ONLY:
             return FinancialReadiness.BLOCKED_UNSUPPORTED_MODE
         if self.user_assumptions_available:
@@ -1341,10 +1326,6 @@ def financial_handoff(
     if (status.technical_identity_confidence
             is TechnicalIdentityConfidence.LEGACY_PRESUMED):
         blocked_reasons.append("financial_readiness=blocked_unresolved_identity")
-    if status.effective_commercial_visibility is not CommercialVisibility.VISIBLE:
-        blocked_reasons.append(
-            "commercial_visibility=" + status.effective_commercial_visibility.value
-        )
     if scope is CalculationScope.OPERATING_ONLY:
         blocked_reasons.append("operating_only_execution_unsupported")
     if not assumption:
@@ -1421,8 +1402,28 @@ def financial_handoff(
 # catalogue or publication path is used here.
 # =========================================================================
 
+def _json_safe(value: Any) -> Any:
+    if value is None or isinstance(value, (str, bool, int)):
+        return value
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ValueError("non-finite float is not canonical")
+        return value
+    if isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValueError("non-finite Decimal is not canonical")
+        return str(value)
+    if isinstance(value, date):
+        return value.isoformat()
+    if isinstance(value, Mapping):
+        return {str(key): _json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple, set, frozenset)):
+        return [_json_safe(item) for item in value]
+    raise ValueError("unsupported canonical value type")
+
+
 def _canonical_json(value: Any) -> str:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
+    return json.dumps(_json_safe(value), sort_keys=True, separators=(",", ":"))
 
 
 def canonical_json_digest(value: Any) -> str:
@@ -1602,20 +1603,27 @@ def project_public(
     assertions: Iterable[Assertion],
     rights_by_source: Mapping[str, str] | None = None,
     blockers: Iterable[str] = (),
+    *,
+    publication_authorized: bool = False,
 ) -> PublicProjection:
-    """Project only rights-cleared data; never leak restricted derived output."""
+    """Project only explicitly authorized, rights-cleared data."""
+    if not publication_authorized:
+        return PublicProjection((), (), (), (), (), canonical_json_digest({}))
     rights = dict(rights_by_source or {})
     values: list[tuple[str, str]] = []
     labels: list[str] = []
     sources: list[str] = []
     ids: list[str] = []
-    allowed_rights = {"public", "user_supplied"}
+    allowed_rights = {"public"}
     for assertion in sorted(assertions, key=lambda item: item.assertion_id):
-        source_rights = rights.get(assertion.source_id, assertion.rights_label)
-        # Fail closed if either the assertion or its source is not cleared.
-        # A permissive source map cannot override a restrictive assertion.
+        source_rights = rights.get(assertion.source_id)
+        # Missing source rights are not permission.
+        if source_rights is None:
+            continue
         if (assertion.rights_label not in allowed_rights
                 or source_rights not in allowed_rights):
+            continue
+        if any(rights.get(dep) != "public" for dep in assertion.depends_on):
             continue
         if assertion.field not in _PUBLIC_ALLOWED_FIELDS:
             continue
@@ -1762,27 +1770,46 @@ def load_oracle_manifest() -> dict[str, Any]:
 
 def verify_oracle_manifest() -> dict[str, Any]:
     manifest = load_oracle_manifest()
-    expected_ids = tuple(
+    if not manifest.get("cases"):
+        raise ValueError("oracle manifest has no cases")
+    expected_case_ids = tuple(manifest.get("expected_case_ids", ()))
+    actual_case_ids = tuple(
         case["case_id"] for case in sorted(manifest["cases"], key=lambda item: item["case_id"])
     )
-    if len(expected_ids) != len(set(expected_ids)):
+    if not expected_case_ids or set(actual_case_ids) != set(expected_case_ids):
+        raise ValueError("oracle manifest case coverage is incomplete")
+    if len(actual_case_ids) != len(set(actual_case_ids)):
         raise ValueError("duplicate oracle case_id")
+    if not manifest.get("reviewer_receipts"):
+        raise ValueError("oracle manifest has no reviewer receipts")
     expected_head = manifest.get("expected_head")
-    if _is_explicit(expected_head):
-        for receipt in manifest["reviewer_receipts"]:
-            if receipt.get("head") != expected_head:
-                raise ValueError("oracle reviewer receipt is not bound to the reviewed head")
-            if "T4-T17" not in str(receipt.get("scope", "")):
-                raise ValueError("oracle reviewer receipt does not cover T4-T17")
-    fixture_hashes = manifest["fixture_hashes"]
-    for name, expected in sorted(fixture_hashes.items()):
+    if not _is_explicit(expected_head):
+        raise ValueError("oracle manifest expected_head is required")
+    if not manifest.get("fixture_hashes"):
+        raise ValueError("oracle manifest has no fixture hashes")
+    for receipt in manifest["reviewer_receipts"]:
+        if receipt.get("verdict") != "PASS":
+            raise ValueError("oracle reviewer receipt is not PASS")
+        if receipt.get("head") != expected_head:
+            raise ValueError("oracle reviewer receipt is not bound to the reviewed head")
+        if "T4-T17" not in str(receipt.get("scope", "")):
+            raise ValueError("oracle reviewer receipt does not cover T4-T17")
+        if receipt.get("reviewer") not in {"DeepSeek"}:
+            raise ValueError("oracle reviewer is not an independent reviewer")
+    for name, expected in sorted(manifest["fixture_hashes"].items()):
         path = Path(__file__).with_name(name)
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         if actual != expected:
             raise ValueError(f"fixture hash mismatch: {name}")
+    implementation_hashes = manifest.get("implementation_hashes", {})
+    for name, expected in sorted(implementation_hashes.items()):
+        path = Path(__file__).with_name(name)
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual != expected:
+            raise ValueError(f"implementation hash mismatch: {name}")
     return {
         "manifest_digest": canonical_json_digest(manifest),
-        "case_ids": expected_ids,
+        "case_ids": actual_case_ids,
         "reviewers": tuple(
             str(item.get("reviewer", "")) for item in manifest["reviewer_receipts"]
         ),
@@ -1794,10 +1821,37 @@ def scenario_parity_receipt(
     payload: Mapping[str, Any],
     binding: ScenarioBinding,
     handoff_result: Mapping[str, Any],
+    *,
+    assertions: Iterable[Assertion] = (),
+    source_artifacts: Mapping[str, Any] | None = None,
+    engine_version: str | None = None,
+    country_pack: str | None = None,
     evidence_ids: Iterable[str] = (),
     canonical: CanonicalSelection | None = None,
 ) -> dict[str, Any]:
     evidence = tuple(sorted(set(evidence_ids)))
+    assertion_records = tuple(sorted(
+        {
+            "assertion_id": item.assertion_id,
+            "subject_id": item.subject_id,
+            "field": item.field,
+            "value": item.normalized_value(),
+            "unit": item.unit,
+            "measurement_basis": item.measurement_basis,
+            "source_id": item.source_id,
+            "tolerance_policy": item.tolerance_policy,
+            "technical_identity": item.technical_identity,
+            "revision": item.revision,
+            "market": item.market,
+            "equipment": item.equipment,
+        }
+        for item in assertions
+    ))
+    pack = (country_pack or handoff_result.get("country_pack")
+            or handoff_result.get("engine_result", {}).get("country_pack"))
+    engine = engine_version or handoff_result.get("engine_result", {}).get("engine_version")
+    if not _is_explicit(pack) or not _is_explicit(engine):
+        raise ValueError("engine version and country pack are required for parity")
     return {
         "input_digest": canonical_json_digest({
             "subject_id": status.subject_id,
@@ -1809,9 +1863,13 @@ def scenario_parity_receipt(
                 "ownership_start": binding.ownership_start.isoformat(),
             },
         }),
+        "assertion_digest": canonical_json_digest(assertion_records),
+        "source_artifact_digest": canonical_json_digest(source_artifacts or {}),
         "output_digest": canonical_json_digest(handoff_result),
         "evidence_digest": canonical_json_digest(evidence),
         "evidence_ids": evidence,
+        "engine_version": engine,
+        "country_pack": pack,
         "policy_version": canonical.policy_version if canonical is not None else "",
         "policy_digest": (
             canonical.policy_digest
@@ -1820,15 +1878,20 @@ def scenario_parity_receipt(
             if canonical is not None
             else all_registries_digest()
         ),
-        "engine_version": handoff_result.get("engine_result", {}).get("engine_version"),
     }
 
 
 def verify_scenario_parity(left: Mapping[str, Any], right: Mapping[str, Any]) -> bool:
-    for key in ("input_digest", "output_digest", "evidence_digest", "policy_digest"):
-        if left.get(key) != right.get(key):
-            return False
-    return True
+    required = {
+        "input_digest", "assertion_digest", "source_artifact_digest",
+        "output_digest", "evidence_digest", "engine_version", "country_pack",
+        "policy_digest",
+    }
+    if not required.issubset(left.keys()) or not required.issubset(right.keys()):
+        return False
+    if any(left.get(key) is None or right.get(key) is None for key in required):
+        return False
+    return all(left.get(key) == right.get(key) for key in required)
 
 
 # --- T10: deterministic canonical selection -------------------------------
@@ -1837,17 +1900,18 @@ def select_canonical(
     assertions: Iterable[Assertion],
     scope: ResolutionScope,
     *,
+    selected_assertion_id: str,
     selection_id: str,
     reviewer: str,
     rationale: str,
 ) -> CanonicalSelection | None:
-    """Select deterministically from eligible assertions only."""
+    """Validate an independently reviewed explicit canonical decision.
+
+    There is no automatic first-ID or lowest-value selection. A reviewed
+    decision is required whenever values are not already identical.
+    """
     assertions = tuple(assertions)
     result = reconcile_assertions(assertions, scope=scope)
-    if result["status"] not in {
-        "identical", "within_tolerance", "unresolved_within_tolerance", "single_assertion"
-    }:
-        return None
     if result["contradictory_pairs"] or result["semantic_mismatch_pairs"]:
         return None
     if result["possible_overlap_pairs"]:
@@ -1856,15 +1920,23 @@ def select_canonical(
         (item for item in assertions if item.assertion_id in result["eligible_assertion_ids"]),
         key=lambda item: item.assertion_id,
     )
-    if not eligible:
+    by_id = {item.assertion_id: item for item in eligible}
+    if selected_assertion_id not in by_id:
+        return None
+    selected = by_id[selected_assertion_id]
+    # Nonidentical values within tolerance cannot be resolved without the
+    # externally reviewed decision supplied by selected_assertion_id.
+    values = {item.normalized_value() for item in eligible}
+    if len(values) > 1 and result["status"] not in {"within_tolerance", "unresolved_within_tolerance"}:
+        return None
+    policy = tolerance_for_field(scope.field, selected.unit)
+    if selected.tolerance_policy != policy.version:
         return None
     support = sorted({
         item.assertion_id for item in eligible
     } | {
         item.source_id for item in eligible if _is_explicit(item.source_id)
     })
-    selected = eligible[0]
-    policy = tolerance_for_field(scope.field, selected.unit)
     return CanonicalSelection(
         selection_id=selection_id,
         subject_id=scope.subject_id,
@@ -1970,6 +2042,31 @@ def incremental_equivalence(
     return state == regenerate_synthetic(initial, ordered)
 
 
+def regenerate_synthetic_records(
+    initial: Iterable[Assertion], events: Iterable[SyntheticUpdateEvent]
+) -> tuple[tuple[str, str], ...]:
+    state = {
+        (item.assertion_id, str(item.normalized_value())) for item in initial
+    }
+    for event in sorted(events, key=lambda item: (item.effective_date, item.event_id)):
+        if event.action == "add":
+            state.add((event.assertion_id, "added"))
+        else:
+            state = {row for row in state if row[0] != event.assertion_id}
+    return tuple(sorted(state))
+
+
+def incremental_update_records(
+    current: Iterable[tuple[str, str]], event: SyntheticUpdateEvent
+) -> tuple[tuple[str, str], ...]:
+    state = set(current)
+    if event.action == "add":
+        state.add((event.assertion_id, "added"))
+    else:
+        state = {row for row in state if row[0] != event.assertion_id}
+    return tuple(sorted(state))
+
+
 # --- T14: conditional Austrian statutory mass derivation ------------------
 
 @dataclass(frozen=True)
@@ -2028,13 +2125,24 @@ class MotorRating:
 def aggregate_continuous_power(
     motors: Iterable[MotorRating],
     registered_aggregate: Assertion | None = None,
+    *,
+    applicable: bool = True,
+    rights_ok: bool = True,
 ) -> Decimal | None:
     """Per-motor ratings never become a verified registered aggregate."""
+    if not applicable or not rights_ok:
+        return None
     if registered_aggregate is None:
         return None
     if registered_aggregate.field != "continuous_power_kw":
         return None
     if registered_aggregate.measurement_basis != "registered_aggregate":
+        return None
+    if registered_aggregate.rights_label != "public":
+        return None
+    if registered_aggregate.evidence_review_status not in {"reviewed", "approved", "verified"}:
+        return None
+    if registered_aggregate.permitted_use not in {"calculation", "all"}:
         return None
     return registered_aggregate.normalized_value()
 
@@ -2069,6 +2177,9 @@ def registration_document_default(
     evidence_source: str,
     value: Any,
     registration_document_complete: bool = False,
+    *,
+    country_pack_rule_id: str | None = None,
+    missing_entry_proof: str | None = None,
 ) -> Any:
     """Statutory defaults apply only to missing registration-document fields.
 
@@ -2079,5 +2190,7 @@ def registration_document_default(
     if not registration_document_complete:
         return None
     if not _is_explicit(field_name):
+        return None
+    if not _is_explicit(country_pack_rule_id) or not _is_explicit(missing_entry_proof):
         return None
     return value

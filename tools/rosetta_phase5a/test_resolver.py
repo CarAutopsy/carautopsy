@@ -27,6 +27,8 @@ from resolver import (  # noqa: E402
     CommercialVisibility,
     EndpointState,
     EvaluationContext,
+    FIXTURE_OFFER_AS_OF,
+    FIXTURE_OFFER_INTERVAL,
     FinancialReadiness,
     HistoricalPriceGap,
     IDENTITY_CONFIDENCE_TIERS,
@@ -182,6 +184,15 @@ def make_status(**overrides) -> VehicleStatus:
         user_assumptions_available=True,
     )
     values.update(overrides)
+    if "offer_evidence" not in values:
+        values["offer_evidence"] = (OfferEvidence(
+            values.get("subject_id", "tesla-model-y"),
+            "AT",
+            FIXTURE_OFFER_AS_OF,
+            "public",
+            FIXTURE_OFFER_INTERVAL,
+            "fixture-visibility-offer",
+        ),)
     return VehicleStatus(**values)
 
 
@@ -1679,8 +1690,10 @@ class T4ToT9ContractTests(unittest.TestCase):
               rights_label="restricted"),
         ]
         projection = project_public(
-            assertions, {"secret-source": "restricted"},
+            assertions,
+            {"public-src": "public", "secret-source": "restricted"},
             blockers=["public_inputs_complete", "secret-source-123 unavailable"],
+            publication_authorized=True,
         )
         rendered = repr(projection)
         for secret in ("1906", "priv-1", "secret-source", "secret-source-123"):
@@ -1691,10 +1704,32 @@ class T4ToT9ContractTests(unittest.TestCase):
     def test_t6_permissive_source_map_cannot_override_restrictive_assertion(self):
         assertion = A("priv", "subject", "range_km", 1906, "km", "statutory", "secret-src",
                       rights_label="restricted")
-        projection = project_public([assertion], {"secret-src": "public"})
+        projection = project_public([assertion], {"secret-src": "public"},
+                                    publication_authorized=True)
         rendered = repr(projection)
         for secret in ("1906", "priv", "secret-src"):
             self.assertNotIn(secret, rendered)
+
+    def test_t6_missing_publication_authorization_returns_empty_projection(self):
+        assertion = A("pub-1", "subject", "continuous_power_kw", 110, "kW", "statutory",
+                      "public-src", rights_label="public")
+        projection = project_public([assertion], {"public-src": "public"})
+        self.assertEqual(projection.values, ())
+        self.assertEqual(projection.assertion_ids, ())
+        self.assertEqual(projection.digest, canonical_json_digest({}))
+
+    def test_t6_missing_source_rights_are_not_permission(self):
+        assertion = A("pub-1", "subject", "continuous_power_kw", 110, "kW", "statutory",
+                      "public-src", rights_label="public")
+        projection = project_public([assertion], {}, publication_authorized=True)
+        self.assertEqual(projection.values, ())
+
+    def test_t6_user_supplied_scenario_data_is_not_public(self):
+        assertion = A("user-1", "subject", "continuous_power_kw", 110, "kW", "statutory",
+                      "user-src", rights_label="user_supplied")
+        projection = project_public([assertion], {"user-src": "user_supplied"},
+                                    publication_authorized=True)
+        self.assertEqual(projection.values, ())
 
     def test_t7_all_identity_tiers_and_scenario_local_user_input(self):
         documented = UserDisambiguation("subject", ("a", "b"), "a", True, "receipt-1")
@@ -1753,6 +1788,7 @@ class T10ToT17ContractTests(unittest.TestCase):
         for permutation in itertools.permutations(self.eligible_range_assertions()):
             selection = select_canonical(
                 iter(list(permutation)), scope_for("range_km"),
+                selected_assertion_id="p1",
                 selection_id="canon-det", reviewer="independent-reviewer",
                 rationale="deterministic range selection",
             )
@@ -1824,6 +1860,28 @@ class T10ToT17ContractTests(unittest.TestCase):
         ))
         self.assertFalse(live_freshness_expired(COMMON_INTERVAL, CONTEXT))
 
+    def test_t12_changed_assertion_content_invalidates_parity(self):
+        status = make_status()
+        payload = tesla_scenario()
+        result = financial_handoff(
+            status, scenario_payload=payload, binding=TESLA_BINDING,
+            assumption=True, engine=SpyEngine(),
+        )
+        assertions = (A("a", "subject", "range_km", 100, "km", "statutory", "src1"),)
+        changed = (A("a", "subject", "range_km", 104, "km", "statutory", "src1"),)
+        first = scenario_parity_receipt(
+            status, payload, TESLA_BINDING, result, assertions=assertions,
+            evidence_ids=("evidence-1",),
+        )
+        second = scenario_parity_receipt(
+            status, payload, TESLA_BINDING, result, assertions=changed,
+            evidence_ids=("evidence-1",),
+        )
+        self.assertFalse(verify_scenario_parity(first, second))
+
+    def test_t12_scenario_parity_requires_complete_receipt(self):
+        self.assertFalse(verify_scenario_parity({}, {}))
+
     def test_t12_scenario_parity_includes_evidence_and_policy(self):
         status = make_status()
         payload = tesla_scenario()
@@ -1833,13 +1891,13 @@ class T10ToT17ContractTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "ready")
         first = scenario_parity_receipt(
-            status, payload, TESLA_BINDING, result, ("evidence-1",)
+            status, payload, TESLA_BINDING, result, evidence_ids=("evidence-1",)
         )
         second = scenario_parity_receipt(
-            status, payload, TESLA_BINDING, result, ("evidence-1",)
+            status, payload, TESLA_BINDING, result, evidence_ids=("evidence-1",)
         )
         changed = scenario_parity_receipt(
-            status, payload, TESLA_BINDING, result, ("evidence-2",)
+            status, payload, TESLA_BINDING, result, evidence_ids=("evidence-2",)
         )
         self.assertTrue(verify_scenario_parity(first, second))
         self.assertFalse(verify_scenario_parity(first, changed))
@@ -1919,7 +1977,8 @@ class T10ToT17ContractTests(unittest.TestCase):
             "continuous_power_kw", "registration_document", 110, False
         ))
         self.assertEqual(registration_document_default(
-            "continuous_power_kw", "registration_document", 110, True
+            "continuous_power_kw", "registration_document", 110, True,
+            country_pack_rule_id="at-pack-v1", missing_entry_proof="entry-123"
         ), 110)
 
 
@@ -1951,25 +2010,38 @@ class MissionDStatusContractTests(unittest.TestCase):
                 status = make_status(market="AT", offer_evidence=(offer,))
                 self.assertNotEqual(status.effective_commercial_visibility,
                                     CommercialVisibility.VISIBLE)
-                spy = SpyEngine(valid_engine_response())
-                result = financial_handoff(
-                    status, scenario_payload=tesla_scenario(), binding=TESLA_BINDING,
-                    assumption=True, engine=spy,
-                )
-                self.assertEqual(result["status"], "blocked")
-                self.assertEqual(spy.calls, [])
+
+    def test_no_synthetic_offer_leaves_visibility_hidden_but_financial_path_independent(self):
+        status = VehicleStatus(
+            subject_id="tesla-model-y",
+            commercial_visibility=CommercialVisibility.VISIBLE,
+            technical_identity_confidence=TechnicalIdentityConfidence.PROVISIONAL,
+            acquisition_mode=AcquisitionMode.USED,
+            calculation_scope=CalculationScope.FULL_OWNERSHIP,
+            market="AT",
+            user_assumptions_available=True,
+        )
+        self.assertEqual(status.visibility_source, "no_offer_evidence")
+        self.assertEqual(status.effective_commercial_visibility, CommercialVisibility.HIDDEN)
+        payload = tesla_scenario()
+        payload.update(registration_date="2023-06-01", ownership_start="2026-12-09")
+        spy = SpyEngine()
+        result = financial_handoff(
+            status, scenario_payload=payload, binding=USED_BINDING,
+            assumption=True, engine=spy,
+        )
+        self.assertEqual(result["status"], "ready")
+        self.assertEqual(len(spy.calls), 1)
 
     def test_rights_and_visibility_block_handoff_without_engine_call(self):
-        hidden = make_status(offer_evidence=(OfferEvidence(
-            "tesla-model-y", "AT", date(2030, 6, 1), "public", COMMON_INTERVAL, "offer-hidden"
-        ),))
+        status = make_status(rights_ok=False)
         spy = SpyEngine(valid_engine_response())
         result = financial_handoff(
-            hidden, scenario_payload=tesla_scenario(), binding=TESLA_BINDING,
+            status, scenario_payload=tesla_scenario(), binding=TESLA_BINDING,
             assumption=True, engine=spy,
         )
         self.assertEqual(result["status"], "blocked")
-        self.assertIn("commercial_visibility=hidden", result["blocked_reasons"])
+        self.assertIn("financial_readiness=blocked_rights", result["blocked_reasons"])
         self.assertEqual(spy.calls, [])
 
     def test_identity_resolution_remains_separate_from_financial_readiness(self):
