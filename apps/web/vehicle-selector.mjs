@@ -498,6 +498,32 @@ export function getYearOptions(records, make, model, mode = "new") {
   };
 }
 
+// Discovery years and exact technical applicability are separate. A bounded
+// gap between dated records of the same generation can be searched, but cannot
+// authorize a calculation or imply that adjacent variants are identical.
+export function getDiscoveryYearOptions(records, make, model, mode = "new") {
+  const base = getYearOptions(records, make, model, mode);
+  const known = new Set(base.years);
+  const gaps = new Set();
+  if (mode === "used") {
+    const groups = new Map();
+    for (const r of filterByMode(records, mode)) {
+      if (r.make !== normalizeMake(make) || r.model !== cleanStr(model) || !r.generation) continue;
+      const year = normalizeYear(r.productionFrom);
+      if (year === null) continue;
+      if (!groups.has(r.generation)) groups.set(r.generation, []);
+      groups.get(r.generation).push(year);
+    }
+    for (const years of groups.values()) {
+      for (let y = Math.min(...years); y <= Math.max(...years); y++) {
+        if (!known.has(y)) gaps.add(y);
+      }
+    }
+  }
+  const years = [...new Set([...known, ...gaps])].sort((a,b)=>b-a);
+  return {years, gapYears:[...gaps].sort((a,b)=>b-a), hasUnspecified:base.hasUnspecified && years.length===0};
+}
+
 export function getTypeOptions(records, make, model, yearToken, mode = "new") {
   const targetMake = normalizeMake(make);
   const targetModel = cleanStr(model);
