@@ -259,7 +259,7 @@ applyHash();
 // Inline browser module for the 5-step Oponeo-style cascading vehicle selector.
 // No backticks or ${} inside so it embeds safely in the page template.
 const selectorClientScript = `
-import { getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, groupCommercialVersions, YEAR_UNSPECIFIED, TYPE_ALL } from "/vehicle-selector.mjs";
+import { getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, groupCommercialVersions, suppressMissingBodyShadows, YEAR_UNSPECIFIED, TYPE_ALL } from "/vehicle-selector.mjs";
 import { t, translateTypeLabel, resolveLocale } from "/i18n.mjs";
 import { THEME_STORAGE_KEY, resolveTheme } from "/themes.mjs";
 const records = JSON.parse(document.getElementById("vehicle-selector-data").textContent || "[]");
@@ -351,9 +351,10 @@ const syncTypes = () => {
   if(generations.length===1) selGen.value=generations[0];
   syncBodies();
 };
+const generationCandidates = () => suppressMissingBodyShadows(candidatesForYear().filter(r=>generationKey(r)===selGen.value));
 const syncBodies = () => {
-  const bodies=[...new Set(candidatesForYear().filter(r=>generationKey(r)===selGen.value).map(bodyKey))].sort();
-  fill(selType,"Select body type",bodies.map(v=>({value:v,label:v==="__UNKNOWN__"?"Unspecified":translateTypeLabel(locale,v,null,v)})),!selGen.value);
+  const bodies=[...new Set(generationCandidates().map(bodyKey))].sort();
+  fill(selType,"Select body type",bodies.map(v=>({value:v,label:v==="__UNKNOWN__"?"Body type not recorded":translateTypeLabel(locale,v,null,v)})),!selGen.value);
   if(bodies.length===1) selType.value=bodies[0];
   syncEngines();
 };
@@ -365,7 +366,7 @@ const syncExact = () => {
   updateStatus();
 };
 const syncEngines = () => {
-  const matches=candidatesForYear().filter(r=>generationKey(r)===selGen.value&&bodyKey(r)===selType.value);
+  const matches=generationCandidates().filter(r=>bodyKey(r)===selType.value);
   versionGroups=groupCommercialVersions(matches);
   fill(selEngine,"Select vehicle version",versionGroups.map((g,i)=>({value:String(i),label:g.label})),!selType.value);
   if(versionGroups.length===1) selEngine.value="0";
