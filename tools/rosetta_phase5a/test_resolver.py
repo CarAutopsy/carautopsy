@@ -1390,6 +1390,41 @@ class EngineResponseValidationTests(unittest.TestCase):
         self.assertEqual(result["status"], "ready")
         self.assertEqual(result["ownership_cost_eur"], Decimal("37009.80"))
 
+    def test_r_d_stateful_get_cannot_change_reported_cost(self):
+        class StatefulTotals(dict):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.reads = 0
+
+            def get(self, key, default=None):
+                if key == "economic_cost_cents":
+                    self.reads += 1
+                    return 3700980 if self.reads == 1 else -100
+                return super().get(key, default)
+
+        response = valid_engine_response()
+        response["finance"]["totals"] = StatefulTotals(response["finance"]["totals"])
+        result = self.run_response(response)
+        self.assertEqual(result["status"], "ready")
+        self.assertEqual(result["ownership_cost_eur"], Decimal("37009.80"))
+
+    def test_r_d_uncopyable_payload_is_blocked(self):
+        import threading
+
+        payload = tesla_scenario()
+        payload["note"] = threading.Lock()
+        spy = SpyEngine(valid_engine_response())
+        result = financial_handoff(
+            make_status(),
+            scenario_payload=payload,
+            binding=TESLA_BINDING,
+            assumption=True,
+            engine=spy,
+        )
+        self.assertEqual(result["status"], "blocked")
+        self.assertEqual(spy.calls, [])
+        self.assertIn("uncopyable_scenario_payload", result["blocked_reasons"])
+
     def test_r_d_engine_cannot_mutate_validated_baseline(self):
         def mutating_engine(payload):
             payload["finance"]["resale_cents"] = 1

@@ -1119,8 +1119,13 @@ def _validate_scenario_payload(
 
     if reasons:
         return None, reasons
-    # Deep-copy so an engine call cannot mutate the validated baseline.
-    return copy.deepcopy(dict(payload)), []
+    # Deep-copy so an engine call cannot mutate the validated baseline. An
+    # uncopyable extra value is rejected, never raised to the caller.
+    try:
+        validated = copy.deepcopy(dict(payload))
+    except Exception:
+        return None, ["uncopyable_scenario_payload"]
+    return validated, []
 
 
 def _blocked(
@@ -1151,6 +1156,7 @@ def _validate_engine_response(
     binding: ScenarioBinding,
     years: int,
     annual_km: int,
+    economic_out: dict[str, int] | None = None,
 ) -> str | None:
     try:
         if not isinstance(result, Mapping):
@@ -1219,6 +1225,8 @@ def _validate_engine_response(
         # Both totals are the same convergence figure for a cash scenario.
         if cash_flow != economic:
             return "invalid_engine_receipt"
+        if economic_out is not None:
+            economic_out["cents"] = economic
         return None
     except Exception:
         return "invalid_engine_response"
@@ -1285,14 +1293,16 @@ def financial_handoff(
     except Exception:
         return _blocked(mode, scope, ["engine_rejected_request"])
 
-    validation_error = _validate_engine_response(engine_result, binding, years, annual_km)
+    validated_cents: dict[str, int] = {}
+    validation_error = _validate_engine_response(
+        engine_result, binding, years, annual_km, economic_out=validated_cents
+    )
     if validation_error is not None:
         return _blocked(mode, scope, [validation_error])
 
-    # Use .get() exactly as validation did; never re-read through __getitem__,
-    # which a custom mapping could implement differently (TOCTOU).
-    validated_totals = engine_result.get("finance").get("totals")
-    ownership_cost = Decimal(validated_totals.get("economic_cost_cents")) / Decimal(100)
+    # Report the exact cents value captured during validation. No mapping is
+    # re-read here: a stateful .get()/__getitem__ cannot change the result.
+    ownership_cost = Decimal(validated_cents["cents"]) / Decimal(100)
     return {
         "status": "ready",
         "calculation_mode": "assumption_scenario",
