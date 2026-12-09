@@ -51,7 +51,9 @@ const specColumns = ["electric_continuous_power_kw","electric_peak_power_kw","ba
 export function readLedger() {
  const dir = new URL("../../data/inventory/", import.meta.url);
  const checked = (name, hash) => {
-  const bytes = readFileSync(new URL(name,dir));
+  let bytes = readFileSync(new URL(name,dir));
+  // Windows Git checkouts may use CRLF for tracked JSON text.
+  if(name.endsWith(".json")&&gitBlobHash(bytes)!==hash)bytes=Buffer.from(bytes.toString("utf8").replace(/\r\n/g,"\n"),"utf8");
   if (gitBlobHash(bytes)!==hash) throw Error("Inventory snapshot differs from the reviewed checkout.");
   return bytes;
  };
@@ -114,7 +116,7 @@ function browser(refs,fields,groupMap){
  const specLabels=[['electric_continuous_power_kw','Recorded continuous power (kW)'],['electric_peak_power_kw','Peak power (kW)'],['battery_usable_kwh','Usable battery (kWh)'],['battery_gross_kwh','Gross battery (kWh)'],['battery_unspecified_kwh','Battery capacity — basis unknown (kWh)'],['wltp_consumption_kwh_100km','WLTP consumption (kWh/100 km)'],['measured_consumption_kwh_100km','Measured consumption (kWh/100 km)'],['wltp_range_km','WLTP range (km)'],['measured_range_km','Measured range (km)'],['at_own_weight_kg','Recorded Austrian own weight (kg)'],['curb_weight_kg','Recorded curb weight (kg)'],['gross_vehicle_weight_kg','Recorded maximum mass (kg)']];
  function renderLedger(){
   ledgerSelected=null;$('ledger-copy').disabled=true;$('ledger-detail').hidden=true;$('ledger-select').replaceChildren();$('ledger-select').disabled=true;
-  if(!ledger){$('ledger-summary').textContent=ledgerError||'Loading the existing SQLite inventory…';return;}
+  if(!ledger){$('ledger-summary').textContent=ledgerError||'Loading the existing SQLite inventory…';$('ledger-note').textContent='';return;}
   $('ledger-summary').textContent=ledger.teslaCount+' Tesla records in '+ledger.groups.length+' reconciled groups · '+ledger.total.toLocaleString('en-AT')+' total inventory records · '+(ledger.run?.run_id||'snapshot')+' · '+ledger.unresolved.length+' unresolved Tesla observation(s).';
   const g=ledger.groups.find(g=>g.id===groupMap[$('reference').value]);
   if(!g){$('ledger-note').textContent=$('reference').value?'No reconciled ledger record for this reference family. Manual estimate remains available.':'Choose a reference version to inspect its actual ledger records.';return;}
@@ -125,7 +127,7 @@ function browser(refs,fields,groupMap){
   if(exact.length===1){$('ledger-select').value=exact[0].config_id;showLedgerRecord();}
  }
  function showLedgerRecord(){
-  resetVehicle();ledgerSelected=ledger?.records.find(r=>r.config_id===$('ledger-select').value)||null;
+  ledgerSelected=ledger?.records.find(r=>r.config_id===$('ledger-select').value)||null;
   const r=ledgerSelected;$('ledger-detail').hidden=!r;$('ledger-copy').disabled=true;if(!r)return;
   $('ledger-record-id').textContent=r.config_id;
   $('ledger-record-status').textContent=(r.model_year===Number($('year').value)?'Recorded year matches selection.':'Different or unknown recorded year — reference only.')+' '+r.identity_status+' · '+r.source_count+' sources · '+r.conflict_count+' conflicts · '+r.quarantine_count+' safeguards. Not a verified technical or financial identity.';
@@ -136,7 +138,7 @@ function browser(refs,fields,groupMap){
   $('ledger-conflicts').replaceChildren(...r.conflicts.map(c=>item(c.field_name,String(c.kept_value??'unknown')+' vs '+String(c.conflicting_value??'unknown'))));
   $('ledger-copy').disabled=!(r.model_year===Number($('year').value)&&r.identity_status==='RESOLVED_CONFIGURATION'&&r.quarantine_count===0);
  }
- $('ledger-select').addEventListener('change',showLedgerRecord);
+ $('ledger-select').addEventListener('change',()=>{resetVehicle();showLedgerRecord();});
  $('ledger-copy').addEventListener('click',()=>{
   const r=ledgerSelected;if(!r||$('ledger-copy').disabled)return;
   const disputed=new Set(r.conflicts.map(c=>c.field_name));const links=[['continuous_power_kw','electric_continuous_power_kw'],['maximum_mass_kg','gross_vehicle_weight_kg'],['consumption_kwh_100km','wltp_consumption_kwh_100km']];
