@@ -259,7 +259,7 @@ applyHash();
 // Inline browser module for the 5-step Oponeo-style cascading vehicle selector.
 // No backticks or ${} inside so it embeds safely in the page template.
 const selectorClientScript = `
-import { getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, groupCommercialVersions, suppressMissingBodyShadows, getDiscoveryYearOptions, YEAR_UNSPECIFIED, TYPE_ALL } from "/vehicle-selector.mjs";
+import { getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, groupCommercialVersions, suppressMissingBodyShadows, getDiscoveryYearOptions, getHistoricalDiscoveryOptions, commercialVersionLabel, YEAR_UNSPECIFIED, TYPE_ALL } from "/vehicle-selector.mjs";
 import { t, translateTypeLabel, resolveLocale } from "/i18n.mjs";
 import { THEME_STORAGE_KEY, resolveTheme } from "/themes.mjs";
 const records = JSON.parse(document.getElementById("vehicle-selector-data").textContent || "[]");
@@ -275,12 +275,12 @@ const linkWs = document.getElementById("sel-workspace");
 const statusEl = document.getElementById("sel-summary");
 const modeHintEl = document.getElementById("sel-mode-hint");
 let mode = "new";
-const fill = (select, placeholder, items, keepDisabled) => {
+const fill = (select, placeholder, items, keepDisabled, omitSingleton = false) => {
   select.innerHTML = "";
   const first = document.createElement("option");
   first.value = "";
   first.textContent = placeholder;
-  select.appendChild(first);
+  if (!omitSingleton || items.length !== 1) select.appendChild(first);
   for (const item of items) {
     const opt = document.createElement("option");
     opt.value = typeof item === "string" ? item : item.value;
@@ -311,12 +311,9 @@ let versionGroups = [];
 const currentRecord = () => {
   const group = versionGroups[Number(selEngine.value)];
   if (selEngine.value === "" || !group) return null;
+  if (group.records.some(r=>r.discoveryOnly)) return null;
   if (group.records.length === 1) return group.records[0];
-  const accepted=group.records.filter(r=>r.engineId&&r.tcoReady&&r.markets.includes(selMarket.value));
-  if(accepted.length===1)return accepted[0];
-  const offered=group.records.filter(r=>r.offerYears?.includes(Number(selYear.value)));
-  if(offered.length===1)return offered[0];
-  return null;
+  return group.records.find(r=>r.id===detailSelect.value) || null;
 };
 const updateStatus = () => {
   const rec = currentRecord();
@@ -327,7 +324,7 @@ const updateStatus = () => {
   btnGo.textContent = calculable ? "Calculate Ownership Cost" : "View Ownership Analysis";
   linkWs.hidden = true;
   const yearGap = mode === "used" && getDiscoveryYearOptions(records,selMake.value,selModel.value,mode).gapYears.includes(Number(selYear.value));
-  statusEl.textContent = yearGap ? "This production year is within the recorded generation span, but its exact specifications are not yet linked. Search by national vehicle code or choose a documented year." : !rec ? (group ? "This version has conflicting identities. Search using a national vehicle code." : "Select an exact vehicle.") : !selMarket.value ? "Choose the country of registration." : !calculable ? "Vehicle found. Open its ownership analysis to see missing calculation inputs." : rec.make + " " + rec.model + " — " + rec.engineLabel;
+  statusEl.textContent = yearGap ? "Generation and reference versions shown from adjacent documented years only. Exact specifications for this year are not yet linked; search by national vehicle code. Calculation unavailable." : !rec ? (group ? "Choose the documented technical configuration below, or search using a national vehicle code." : "Select an exact vehicle.") : !selMarket.value ? "Choose the country of registration." : !calculable ? "Vehicle found. Open its ownership analysis to see missing calculation inputs." : rec.make + " " + rec.model + " — " + rec.engineLabel;
 };
 selMarket.addEventListener("change", updateStatus);
 detailSelect.addEventListener("change", updateStatus);
@@ -342,39 +339,44 @@ const syncYears = () => {
 };
 const candidatesForYear = () => {
   const m=selMake.value, mod=selModel.value, yr=selYear.value;
-  return getEngineOptions(records,m,mod,yr,TYPE_ALL,mode);
+  return getHistoricalDiscoveryOptions(records,m,mod,yr,mode);
 };
 const generationKey = r => r.generation || "__UNKNOWN__";
 const bodyKey = r => r.bodyStyleKey || "__UNKNOWN__";
 const syncTypes = () => {
   const generations = [...new Set(candidatesForYear().map(generationKey))].sort();
-  fill(selGen,"Select generation",generations.map(v=>({value:v,label:v==="__UNKNOWN__"?"Unspecified":v})),!selYear.value || !generations.length);
+  fill(selGen,"Select generation",generations.map(v=>({value:v,label:v==="__UNKNOWN__"?"Unspecified":v})),!selYear.value || !generations.length,true);
   if(generations.length===1) selGen.value=generations[0];
   syncBodies();
 };
 const generationCandidates = () => suppressMissingBodyShadows(candidatesForYear().filter(r=>generationKey(r)===selGen.value));
 const syncBodies = () => {
   const bodies=[...new Set(generationCandidates().map(bodyKey))].sort();
-  fill(selType,"Select body type",bodies.map(v=>({value:v,label:v==="__UNKNOWN__"?"Body type not recorded":translateTypeLabel(locale,v,null,v)})),!selGen.value);
+  fill(selType,"Select body type",bodies.map(v=>({value:v,label:v==="__UNKNOWN__"?"Body type not recorded":translateTypeLabel(locale,v,null,v)})),!selGen.value,true);
   if(bodies.length===1) selType.value=bodies[0];
   syncEngines();
 };
 const syncExact = () => {
   const group=selEngine.value===""?null:versionGroups[Number(selEngine.value)];
   const rows=group?.records||[];
-  detailWrap.hidden=true;
-  fill(detailSelect,"Choose exact configuration",[],true);
+  const ambiguous=rows.length>1 && !rows.some(r=>r.discoveryOnly);
+  detailWrap.hidden=!ambiguous;
+  const options=ambiguous ? rows.map((r,i)=>({value:r.id,label:[r.productionFrom || "Year not recorded",r.category || "Configuration",r.tcoReady ? "Engine-ready" : "Research only", "Record "+(i+1)].join(" · ")})) : [];
+  fill(detailSelect,"Choose exact configuration",options,!ambiguous);
   updateStatus();
 };
 const syncEngines = () => {
   const matches=generationCandidates().filter(r=>bodyKey(r)===selType.value);
   versionGroups=groupCommercialVersions(matches);
-  fill(selEngine,"Select vehicle version",versionGroups.map((g,i)=>({value:String(i),label:g.label})),!selType.value);
+  fill(selEngine,"Select vehicle version",versionGroups.map((g,i)=>({value:String(i),label:g.label+(g.records.some(r=>r.discoveryOnly)?" (reference only)":"")})),!selType.value,true);
   if(versionGroups.length===1) selEngine.value="0";
   syncExact();
 };
 selMake.addEventListener("change", () => {
   const models = getModelOptions(records, selMake.value, mode);
+  versionGroups=[];
+  detailWrap.hidden=true;
+  fill(detailSelect,"Choose exact configuration",[],true);
   fill(selModel, t(locale, "phModel"), models, !selMake.value);
   fill(selYear, t(locale, "phYear"), [], true);
   fill(selGen, "Select generation", [], true);
@@ -440,7 +442,7 @@ const renderRecentChips = () => {
     const chip = document.createElement("button");
     chip.type = "button";
     chip.className = "recent-chip";
-    chip.textContent = item.label;
+    chip.textContent = commercialVersionLabel(item.label);
     chip.addEventListener("click", () => applySavedSelection(item));
     recentList.appendChild(chip);
   }

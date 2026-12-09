@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildDiscoverySelectorIndex, getEngineOptions, groupCommercialVersions, suppressMissingBodyShadows, getDiscoveryYearOptions } from "../vehicle-selector.mjs";
+import { buildDiscoverySelectorIndex, getEngineOptions, groupCommercialVersions, suppressMissingBodyShadows, getDiscoveryYearOptions, getHistoricalDiscoveryOptions, commercialVersionLabel } from "../vehicle-selector.mjs";
 
 const ledger = ["Long Range AWD","Long Range RWD","Performance","Standard Range RWD"].map((name,i)=>({
   id:"ledger-model3-"+i,make:"Tesla",model:"Model 3",name:"Tesla Model 3 "+name,modelYear:2024,generation:"Highland",bodyStyle:"sedan",powertrain:"bev",tcoReady:true,price:59990,fields:[]
@@ -56,7 +56,24 @@ test("distinct versions and canonical records are not removed as missing-body sh
 });
 
 test("used generation gap years are discoverable without fabricating exact configurations",()=>{
- const rows=[2021,2024].map(y=>({make:"Tesla",model:"Model Y",generation:"Pre-Juniper",productionFrom:y,productionTo:null,yearEvidenceOnly:true,offerYears:[],saleStatus:"DISCONTINUED"}));
+ const rows=[2021,2024].map(y=>({id:"y"+y,make:"Tesla",model:"Model Y",generation:"Pre-Juniper",bodyStyleKey:"suv",engineLabel:"Long Range AWD",productionFrom:y,productionTo:null,yearEvidenceOnly:true,offerYears:[],saleStatus:"DISCONTINUED",engineId:"engine"+y,tcoReady:true,canonical:true,markets:["AT"]}));
  assert.deepEqual(getDiscoveryYearOptions(rows,"Tesla","Model Y","used"),{years:[2024,2023,2022,2021],gapYears:[2023,2022],hasUnspecified:false});
- assert.deepEqual(getEngineOptions(rows,"Tesla","Model Y","2022","__ALL__","used"),[]);
+ for (const year of ["2022","2023"]) {
+   assert.deepEqual(getEngineOptions(rows,"Tesla","Model Y",year,"__ALL__","used"),[]);
+   const discovery=getHistoricalDiscoveryOptions(rows,"Tesla","Model Y",year,"used");
+   assert.ok(discovery.length>0);
+   assert.deepEqual([...new Set(discovery.map(r=>r.generation))],["Pre-Juniper"]);
+   assert.deepEqual([...new Set(discovery.map(r=>r.bodyStyleKey))],["suv"]);
+   assert.ok(discovery.every(r=>r.discoveryOnly&&!r.tcoReady&&!r.canonical&&!r.engineId&&!r.ledgerId&&!r.markets.length));
+ }
+ assert.deepEqual(getHistoricalDiscoveryOptions(rows,"Tesla","Model Y","2020","used"),[]);
+});
+
+test("drivetrain aliases group without merging distinct trims or technical records",()=>{
+ const labels=["Hinterradantrieb","RWD","Rear-wheel drive","Long Range Hinterradantrieb","Long Range RWD","Standard Range RWD","Allradantrieb","AWD","Frontantrieb","FWD"];
+ const groups=groupCommercialVersions(labels.map((engineLabel,i)=>({id:String(i),engineLabel})));
+ assert.deepEqual(groups.map(g=>g.label).sort(),["AWD","FWD","Long Range RWD","RWD","Standard Range RWD"].sort());
+ assert.equal(groups.find(g=>g.label==="RWD").records.length,3);
+ assert.equal(commercialVersionLabel("Long Range Heckantrieb"),"Long Range RWD");
+ assert.equal(groups.reduce((sum,g)=>sum+g.records.length,0),labels.length);
 });

@@ -361,7 +361,11 @@ export function commercialVersionLabel(value, generation) {
     const prefix = "(" + generation + ")";
     if (label.startsWith(prefix)) label = label.slice(prefix.length).trim();
   }
-  return label.replace(/\bMY\s*20\d{2}\b/gi,"").replace(/\s+/g," ").trim() || "Version unspecified";
+  return label.replace(/\bMY\s*20\d{2}\b/gi,"")
+    .replace(/\b(?:Hinterradantrieb|Heckantrieb|rear[-\s]+wheel[-\s]+drive|RWD)\b/gi,"RWD")
+    .replace(/\b(?:Allradantrieb|all[-\s]+wheel[-\s]+drive|AWD)\b/gi,"AWD")
+    .replace(/\b(?:Frontantrieb|Vorderradantrieb|front[-\s]+wheel[-\s]+drive|FWD)\b/gi,"FWD")
+    .replace(/\s+/g," ").trim() || "Version unspecified";
 }
 export function buildDiscoverySelectorIndex(ledgerRows, engineRows) {
   const engines = new Map(), claimed = new Set(), result = [];
@@ -410,7 +414,7 @@ export function buildDiscoverySelectorIndex(ledgerRows, engineRows) {
 export function suppressMissingBodyShadows(records) {
   const rows = Array.isArray(records) ? records : [];
   const norm = value => String(value ?? "").trim().toLowerCase().replace(/\s+/g," ");
-  const key = row => JSON.stringify([row.make,row.model,row.generation,row.powertrain,row.engineLabel].map(norm));
+  const key = row => JSON.stringify([row.make,row.model,row.generation,row.powertrain,commercialVersionLabel(row.engineLabel,row.generation)].map(norm));
   const documented = new Set(rows.filter(r => r.bodyStyleKey && norm(r.engineLabel) && r.generation).map(key));
   return rows.filter(r => r.bodyStyleKey || r.canonical === true || !r.generation || !norm(r.engineLabel) || !documented.has(key(r)));
 }
@@ -418,7 +422,7 @@ export function suppressMissingBodyShadows(records) {
 export function groupCommercialVersions(records) {
   const groups = new Map();
   for (const row of records) {
-    const label = row.engineLabel;
+    const label = commercialVersionLabel(row.engineLabel, row.generation);
     const key = label.toLowerCase().replace(/\s+/g," ").trim();
     if (!groups.has(key)) groups.set(key,{label,records:[]});
     groups.get(key).records.push(row);
@@ -574,4 +578,35 @@ export function getEngineOptions(records, make, model, yearToken, typeToken, mod
     if (priceDiff !== 0) return priceDiff;
     return a.engineLabel.localeCompare(b.engineLabel);
   });
+}
+
+/** Generation discovery only. Adjacent-year observations are not exact-year
+ * specifications and must never carry an engine or ledger handoff identity. */
+export function getHistoricalDiscoveryOptions(records, make, model, yearToken, mode = "new") {
+  const exact = getEngineOptions(records, make, model, yearToken, TYPE_ALL, mode);
+  if (exact.length || mode !== "used") return exact;
+  const year = normalizeYear(yearToken);
+  if (year === null) return [];
+  const groups = new Map();
+  for (const row of filterByMode(records, mode)) {
+    if (row.make !== normalizeMake(make) || row.model !== cleanStr(model) ||
+        !row.generation || normalizeYear(row.productionFrom) === null) continue;
+    if (!groups.has(row.generation)) groups.set(row.generation, []);
+    groups.get(row.generation).push(row);
+  }
+  const references = [];
+  for (const rows of groups.values()) {
+    if (!rows.some(r => r.productionFrom < year) || !rows.some(r => r.productionFrom > year)) continue;
+    // Keep only commercial labels and observed body types, never technical inputs.
+    for (const row of rows) {
+      references.push({
+        id: "reference:" + year + ":" + row.id, make: row.make, model: row.model,
+        generation: row.generation, bodyStyleKey: row.bodyStyleKey,
+        powertrain: row.powertrain, engineLabel: commercialVersionLabel(row.engineLabel, row.generation),
+        discoveryOnly: true, canonical: false, tcoReady: false, markets: [],
+        offerYears: [], engineId: null, ledgerId: null, priceLabel: null
+      });
+    }
+  }
+  return references;
 }
