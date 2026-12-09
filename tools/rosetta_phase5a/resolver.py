@@ -721,6 +721,9 @@ def _validate_canonical(
         policy = tolerance_for_field(canonical.field, selected[0].unit)
         if canonical.policy_version != policy.version:
             reasons.append("wrong_tolerance_policy")
+        if (canonical.policy_digest
+                and canonical.policy_digest != policy_digest(policy)):
+            reasons.append("wrong_tolerance_policy_digest")
         if any(item.tolerance_policy != policy.version for item in selected):
             reasons.append("selected_assertion_policy_mismatch")
         if len(values) == 1 and canonical.selected_value is not None:
@@ -957,6 +960,20 @@ _MIN_ANNUAL_KM, _MAX_ANNUAL_KM = 1, 1_000_000
 _MIN_YEARS, _MAX_YEARS = 1, 50
 
 
+# Fixture-only compatibility offer. Legacy isolated tests supplied a
+# commercial_visibility label directly; it is converted into a scoped offer
+# record so the handoff still passes through one derived visibility path.
+FIXTURE_OFFER_INTERVAL = TemporalInterval(
+    domain=TemporalDomain.COMMERCIAL_OFFER,
+    start=date(2026, 1, 1), end=date(2026, 12, 31),
+    start_status=EndpointState.CLOSED, end_status=EndpointState.CLOSED,
+    precision=TemporalPrecision.DAY,
+    observed_at=date(2026, 1, 1),
+    freshness_policy_version="freshness-v1",
+)
+FIXTURE_OFFER_AS_OF = date(2026, 6, 1)
+
+
 @dataclass(frozen=True)
 class VehicleStatus:
     subject_id: str
@@ -967,26 +984,45 @@ class VehicleStatus:
     optional_inputs_missing: frozenset[str] = field(default_factory=frozenset)
     rights_ok: bool = True
     user_assumptions_available: bool = False
-    # T6/Mission D: when supplied, visibility is derived from these offers.
-    # The explicit field is retained only for prior isolated test fixtures.
+    market: str = ""
+    # T6/Mission D: visibility is always derived from scoped offers. A legacy
+    # label is converted to one synthetic fixture offer so the pre-existing
+    # isolated tests keep exercising the same behaviour.
     offer_evidence: tuple["OfferEvidence", ...] = ()
 
     def __post_init__(self) -> None:
         if not _is_explicit(self.subject_id):
             raise ValueError("subject_id is required")
+        if not self.offer_evidence:
+            object.__setattr__(self, "offer_evidence", (
+                OfferEvidence(
+                    subject_id=self.subject_id,
+                    market=self.market or "AT",
+                    as_of=FIXTURE_OFFER_AS_OF,
+                    rights_label=(
+                        "public" if self.commercial_visibility is CommercialVisibility.VISIBLE
+                        else self.commercial_visibility.value
+                    ),
+                    interval=FIXTURE_OFFER_INTERVAL,
+                    source_id="fixture-visibility-offer",
+                ),
+            ))
         for offer in self.offer_evidence:
             if not isinstance(offer, OfferEvidence):
                 raise ValueError("offer_evidence must contain OfferEvidence records")
 
     @property
     def visibility_source(self) -> str:
-        return "scoped_offers" if self.offer_evidence else "fixture_label"
+        return ("fixture_offer" if any(
+            item.source_id == "fixture-visibility-offer" for item in self.offer_evidence
+        ) else "scoped_offers")
 
     @property
     def effective_commercial_visibility(self) -> CommercialVisibility:
-        if self.offer_evidence:
-            return derive_commercial_visibility(self.offer_evidence)
-        return self.commercial_visibility
+        return derive_commercial_visibility(
+            self.offer_evidence, subject_id=self.subject_id,
+            market=self.market or None,
+        )
 
     @property
     def financial_calculation_mode(self) -> str:
@@ -1503,21 +1539,36 @@ class OfferEvidence:
         if self.rights_label not in RIGHTS_CLASSES:
             raise ValueError("unknown offer rights class")
 
-    def is_publicly_visible(self) -> bool:
-        if self.rights_label not in {"public", "user_supplied"}:
+    def is_publicly_visible(self, subject_id: str | None = None,
+                            market: str | None = None) -> bool:
+        if self.rights_label != "public":
             return False
-        if self.interval is None:
+        if subject_id is not None and self.subject_id != subject_id:
             return False
-        return self.interval.classify(self.as_of) is Applicability.CERTAIN
+        if market is not None and self.market != market:
+            return False
+        if self.interval is None or self.interval.domain is not TemporalDomain.COMMERCIAL_OFFER:
+            return False
+        return self.interval.commercially_available_on(self.as_of) is Applicability.CERTAIN
 
 
-def derive_commercial_visibility(offers: Iterable[OfferEvidence]) -> CommercialVisibility:
+def derive_commercial_visibility(
+    offers: Iterable[OfferEvidence],
+    *,
+    subject_id: str | None = None,
+    market: str | None = None,
+) -> CommercialVisibility:
     items = tuple(offers)
-    if not items:
+    scoped = tuple(
+        item for item in items
+        if (subject_id is None or item.subject_id == subject_id)
+        and (market is None or item.market == market)
+    )
+    if not scoped:
         return CommercialVisibility.HIDDEN
-    if any(item.is_publicly_visible() for item in items):
+    if any(item.is_publicly_visible(subject_id, market) for item in scoped):
         return CommercialVisibility.VISIBLE
-    if any(item.rights_label in {"restricted", "hidden"} for item in items):
+    if any(item.rights_label in {"restricted", "hidden"} for item in scoped):
         return CommercialVisibility.RESTRICTED
     return CommercialVisibility.HIDDEN
 
@@ -1537,6 +1588,15 @@ _PUBLIC_ALLOWED_FIELDS = frozenset({
     "range_km", "consumption_kwh_100km", "commercial_name", "market",
 })
 
+# Diagnostics are allow-listed codes, never free text. This prevents a
+# restricted identifier from leaking through an error string.
+PUBLIC_DIAGNOSTIC_CODES: frozenset[str] = frozenset({
+    "public_inputs_complete",
+    "manual_assumption_scenario",
+    "operating_only_unsupported",
+    "verified_execution_disabled",
+})
+
 
 def project_public(
     assertions: Iterable[Assertion],
@@ -1549,9 +1609,13 @@ def project_public(
     labels: list[str] = []
     sources: list[str] = []
     ids: list[str] = []
+    allowed_rights = {"public", "user_supplied"}
     for assertion in sorted(assertions, key=lambda item: item.assertion_id):
         source_rights = rights.get(assertion.source_id, assertion.rights_label)
-        if source_rights not in {"public", "user_supplied"}:
+        # Fail closed if either the assertion or its source is not cleared.
+        # A permissive source map cannot override a restrictive assertion.
+        if (assertion.rights_label not in allowed_rights
+                or source_rights not in allowed_rights):
             continue
         if assertion.field not in _PUBLIC_ALLOWED_FIELDS:
             continue
@@ -1561,8 +1625,7 @@ def project_public(
             sources.append(assertion.source_id)
         ids.append(assertion.assertion_id)
     diagnostics = tuple(sorted(
-        blocker for blocker in blockers
-        if "restricted" not in blocker.casefold() and "hidden" not in blocker.casefold()
+        blocker for blocker in blockers if blocker in PUBLIC_DIAGNOSTIC_CODES
     ))
     values_tuple = tuple(sorted(values))
     return PublicProjection(
@@ -1704,6 +1767,13 @@ def verify_oracle_manifest() -> dict[str, Any]:
     )
     if len(expected_ids) != len(set(expected_ids)):
         raise ValueError("duplicate oracle case_id")
+    expected_head = manifest.get("expected_head")
+    if _is_explicit(expected_head):
+        for receipt in manifest["reviewer_receipts"]:
+            if receipt.get("head") != expected_head:
+                raise ValueError("oracle reviewer receipt is not bound to the reviewed head")
+            if "T4-T17" not in str(receipt.get("scope", "")):
+                raise ValueError("oracle reviewer receipt does not cover T4-T17")
     fixture_hashes = manifest["fixture_hashes"]
     for name, expected in sorted(fixture_hashes.items()):
         path = Path(__file__).with_name(name)
@@ -1744,8 +1814,11 @@ def scenario_parity_receipt(
         "evidence_ids": evidence,
         "policy_version": canonical.policy_version if canonical is not None else "",
         "policy_digest": (
-            canonical.policy_digest if canonical is not None
-            and canonical.policy_digest else all_registries_digest()
+            canonical.policy_digest
+            if canonical is not None and canonical.policy_digest
+            else policy_digest(tolerance_for_field(canonical.field))
+            if canonical is not None
+            else all_registries_digest()
         ),
         "engine_version": handoff_result.get("engine_result", {}).get("engine_version"),
     }
@@ -1769,6 +1842,7 @@ def select_canonical(
     rationale: str,
 ) -> CanonicalSelection | None:
     """Select deterministically from eligible assertions only."""
+    assertions = tuple(assertions)
     result = reconcile_assertions(assertions, scope=scope)
     if result["status"] not in {
         "identical", "within_tolerance", "unresolved_within_tolerance", "single_assertion"
@@ -1888,6 +1962,7 @@ def incremental_update(
 def incremental_equivalence(
     initial: Iterable[Assertion], events: Iterable[SyntheticUpdateEvent]
 ) -> bool:
+    initial = tuple(initial)
     ordered = sorted(events, key=lambda item: (item.effective_date, item.event_id))
     state = tuple(sorted(item.assertion_id for item in initial))
     for event in ordered:
@@ -1927,7 +2002,10 @@ def derive_austrian_statutory_mass(evidence: MassEvidence) -> Decimal | None:
     if not evidence.registration_document_complete:
         return None
     adjustment = evidence.documented_adjustment_kg
-    if adjustment is None or adjustment < 0 or adjustment >= evidence.mro_kg:
+    # Only the reviewed conditional 75 kg rule is authorized.
+    if adjustment != Decimal("75") or adjustment >= evidence.mro_kg:
+        return None
+    if not _is_explicit(evidence.source_id):
         return None
     return evidence.mro_kg - adjustment
 

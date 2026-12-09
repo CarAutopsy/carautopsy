@@ -41,6 +41,7 @@ executable and use synthetic fixtures only.
 - Verified execution disabled; operating-only explicitly unsupported: `VehicleStatus.can_calculate_verified`, `test_r_c_operating_only_explicitly_blocked`, `test_p0_2_manual_estimate_promotion_blocked`
 - Engine response validation: provenance, receipt, totals, exact int cents, sanitized exceptions, validated-cost capture: `_validate_engine_response`, `EngineResponseValidationTests`
 - Commercial visibility derived from scoped offers (`OfferEvidence`, `derive_commercial_visibility`, `VehicleStatus.effective_commercial_visibility`), including hidden/restricted blocking without engine call: `test_t6_commercial_visibility_derived_from_scoped_offers`, `test_rights_and_visibility_block_handoff_without_engine_call`
+- Offers must match subject, market and commercial domain: `test_offers_must_match_subject_market_and_commercial_domain`
 - Identity resolution remains separate from financial readability: `test_identity_resolution_remains_separate_from_financial_readiness`, `test_unsupported_modes_remain_explicitly_blocked`
 - Tesla regression EUR 37,009.80, `verified_calculation=false`, no promotion: `test_stage_c_financial_handoff_assumption_scenario_37009_80`, `test_r_d_actual_engine_tesla_regression`
 
@@ -54,7 +55,9 @@ executable and use synthetic fixtures only.
 
 ## T6 - Public rights projection
 - Restricted values, labels, source names, identifiers and diagnostics are absent from public projection: `project_public`, `test_t6_restricted_evidence_never_reaches_public_projection`
-- Derived outputs only digest rights-cleared material: `PublicProjection.digest`, same test
+- Diagnostics are allow-listed codes, not free text: `PUBLIC_DIAGNOSTIC_CODES`, same test
+- A permissive source map cannot override a restrictive assertion label: `test_t6_permissive_source_map_cannot_override_restrictive_assertion`
+- Derived outputs only digest rights-cleared material: `PublicProjection.digest`, same tests
 
 ## T7 - User disambiguation
 - Documented, undocumented and provisional choices map to the four approved tiers: `resolve_user_disambiguation`, `IDENTITY_CONFIDENCE_TIERS`, `test_t7_all_identity_tiers_and_scenario_local_user_input`
@@ -69,6 +72,7 @@ executable and use synthetic fixtures only.
 
 ## T10 - Deterministic canonical selection
 - Deterministic selection across every permutation; only eligible assertions: `select_canonical`, `test_t10_canonical_selection_is_permutation_deterministic`
+- One-shot iterables are materialized before repeated use: `select_canonical`, `incremental_equivalence`, `test_t10_canonical_selection_is_permutation_deterministic`, `test_t13_synthetic_regeneration_matches_incremental_updates`
 - Ineligible assertion cannot be forced as canonical: `test_t10_canonical_never_selected_from_ineligible_assertion`
 
 ## T11 - Replay and live freshness
@@ -76,12 +80,14 @@ executable and use synthetic fixtures only.
 
 ## T12 - Canonical engine parity
 - Input, output, evidence and policy revision digests: `scenario_parity_receipt`, `verify_scenario_parity`, `test_t12_scenario_parity_includes_evidence_and_policy`
+- Forged canonical policy digest is rejected and never carried into parity receipts: `_validate_canonical`, `test_t12_forged_policy_digest_is_rejected`
 
 ## T13 - Synthetic regeneration equivalence
 - Synthetic regeneration equals incremental update: `SyntheticUpdateEvent`, `regenerate_synthetic`, `incremental_update`, `incremental_equivalence`, `test_t13_synthetic_regeneration_matches_incremental_updates`
 
 ## T14 - Conditional Austrian statutory mass
 - 75 kg subtraction only from complete documented Austrian registration evidence; never generic MRO: `MassEvidence`, `derive_austrian_statutory_mass`, `test_t14_conditional_austrian_mass_derivation`
+- The 75 kg adjustment is pinned and requires a source identifier: `test_t14_conditional_austrian_mass_derivation` extended cases
 
 ## T15 - Per-motor ratings
 - Per-motor ratings never become registered aggregate continuous power: `MotorRating`, `aggregate_continuous_power`, `test_t15_per_motor_power_never_becomes_aggregate`

@@ -3,6 +3,7 @@
   "architecture_authority": "issue-342",
   "execution_authority": "issue-344",
   "scope": "isolated synthetic fixtures only; no real database, catalogue, engine replacement or publication",
+  "expected_head": "394006faff986cac04f95e34f8762288c8865308",
   "cases": [
     {"case_id": "T4-LEGACY-PRESUMED", "expectation": "legacy pair preserved by digest; verified calculation never authorized"},
     {"case_id": "T5-PINNED-REGISTRIES", "expectation": "registries immutable; unauthorized revision digest rejected"},
@@ -27,9 +28,9 @@
   "reviewer_receipts": [
     {
       "reviewer": "DeepSeek",
-      "head": "74fa69d53c109d5acf52d03ce390f3b8278b2cc8",
+      "head": "394006faff986cac04f95e34f8762288c8865308",
       "verdict": "PASS",
-      "scope": "R-A..R-D foundational corrections; exact-head independent review"
+      "scope": "R-A..R-D foundational corrections; T4-T17 isolated contracts; exact-head independent audit"
     }
   ]
 }

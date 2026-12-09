@@ -1649,19 +1649,25 @@ class T4ToT9ContractTests(unittest.TestCase):
         self.assertEqual(all_registries_digest(), digest)
 
     def test_t6_commercial_visibility_derived_from_scoped_offers(self):
+        commercial_interval = TemporalInterval(
+            domain=TemporalDomain.COMMERCIAL_OFFER,
+            start=date(2026, 1, 1), end=date(2026, 12, 31),
+            start_status="known", end_status="known",
+            precision=TemporalPrecision.DAY,
+        )
         visible = make_status(offer_evidence=(OfferEvidence(
-            "tesla-model-y", "AT", date(2026, 6, 1), "public", COMMON_INTERVAL, "offer-1"
+            "tesla-model-y", "AT", date(2026, 6, 1), "public", commercial_interval, "offer-1"
         ),))
         self.assertEqual(visible.visibility_source, "scoped_offers")
         self.assertEqual(visible.effective_commercial_visibility,
                          CommercialVisibility.VISIBLE)
         restricted = make_status(offer_evidence=(OfferEvidence(
-            "tesla-model-y", "AT", date(2026, 6, 1), "restricted", COMMON_INTERVAL, "offer-2"
+            "tesla-model-y", "AT", date(2026, 6, 1), "restricted", commercial_interval, "offer-2"
         ),))
         self.assertEqual(restricted.effective_commercial_visibility,
                          CommercialVisibility.RESTRICTED)
         expired = make_status(offer_evidence=(OfferEvidence(
-            "tesla-model-y", "AT", date(2030, 6, 1), "public", COMMON_INTERVAL, "offer-3"
+            "tesla-model-y", "AT", date(2030, 6, 1), "public", commercial_interval, "offer-3"
         ),))
         self.assertEqual(expired.effective_commercial_visibility, CommercialVisibility.HIDDEN)
 
@@ -1674,13 +1680,21 @@ class T4ToT9ContractTests(unittest.TestCase):
         ]
         projection = project_public(
             assertions, {"secret-source": "restricted"},
-            blockers=["public-blocker", "restricted-source-present"],
+            blockers=["public_inputs_complete", "secret-source-123 unavailable"],
         )
         rendered = repr(projection)
-        for secret in ("1906", "priv-1", "secret-source", "restricted-source-present"):
+        for secret in ("1906", "priv-1", "secret-source", "secret-source-123"):
             self.assertNotIn(secret, rendered)
         self.assertIn("110", rendered)
-        self.assertIn("public-blocker", rendered)
+        self.assertIn("public_inputs_complete", rendered)
+
+    def test_t6_permissive_source_map_cannot_override_restrictive_assertion(self):
+        assertion = A("priv", "subject", "range_km", 1906, "km", "statutory", "secret-src",
+                      rights_label="restricted")
+        projection = project_public([assertion], {"secret-src": "public"})
+        rendered = repr(projection)
+        for secret in ("1906", "priv", "secret-src"):
+            self.assertNotIn(secret, rendered)
 
     def test_t7_all_identity_tiers_and_scenario_local_user_input(self):
         documented = UserDisambiguation("subject", ("a", "b"), "a", True, "receipt-1")
@@ -1738,7 +1752,7 @@ class T10ToT17ContractTests(unittest.TestCase):
         results = set()
         for permutation in itertools.permutations(self.eligible_range_assertions()):
             selection = select_canonical(
-                list(permutation), scope_for("range_km"),
+                iter(list(permutation)), scope_for("range_km"),
                 selection_id="canon-det", reviewer="independent-reviewer",
                 rationale="deterministic range selection",
             )
@@ -1755,6 +1769,26 @@ class T10ToT17ContractTests(unittest.TestCase):
             self.assertEqual(outcome["resolved_value"], Decimal("100"))
             self.assertEqual(outcome["eligible_assertion_ids"], ["p1", "p2"])
         self.assertEqual(len(results), 1)
+
+    def test_t12_forged_policy_digest_is_rejected(self):
+        assertions = [
+            A("f1", "subject", "continuous_power_kw", 110, "kW", "statutory", "src1"),
+        ]
+        canonical = CanonicalSelection(
+            selection_id="forged", subject_id="subject", field="continuous_power_kw",
+            selected_assertion_ids=("f1",),
+            policy_version="continuous_power_kw-exact-v1",
+            policy_digest="f" * 64,
+            reviewer="independent-reviewer", reviewed_at=date(2026, 1, 1),
+            supporting_evidence_ids=("f1", "src1"),
+            rationale="forged policy revision",
+        )
+        result = reconcile_assertions(
+            assertions, canonical=canonical, scope=scope_for("continuous_power_kw")
+        )
+        self.assertFalse(result["canonical_valid"])
+        self.assertIn("wrong_tolerance_policy_digest", result["canonical_reasons"])
+        self.assertIsNone(result["resolved_value"])
 
     def test_t10_canonical_never_selected_from_ineligible_assertion(self):
         for permutation in itertools.permutations(self.eligible_range_assertions()):
@@ -1822,6 +1856,7 @@ class T10ToT17ContractTests(unittest.TestCase):
             SyntheticUpdateEvent("e2", "s2", "remove", date(2026, 4, 1)),
         )
         self.assertTrue(incremental_equivalence(initial, events))
+        self.assertTrue(incremental_equivalence(iter(initial), iter(events)))
         self.assertEqual(tuple(sorted(
             item.assertion_id for item in initial
         )), ("s1", "s2"))
@@ -1840,6 +1875,18 @@ class T10ToT17ContractTests(unittest.TestCase):
             documented_adjustment_kg=Decimal("75"),
         )
         self.assertEqual(derive_austrian_statutory_mass(conditional), Decimal("1831"))
+        arbitrary = MassEvidence(
+            "AT", Decimal("1906"), "registration_document", "reg-doc",
+            registration_document_complete=True,
+            documented_adjustment_kg=Decimal("100"),
+        )
+        self.assertIsNone(derive_austrian_statutory_mass(arbitrary))
+        unsourced = MassEvidence(
+            "AT", Decimal("1906"), "registration_document", "",
+            registration_document_complete=True,
+            documented_adjustment_kg=Decimal("75"),
+        )
+        self.assertIsNone(derive_austrian_statutory_mass(unsourced))
 
     def test_t15_per_motor_power_never_becomes_aggregate(self):
         motors = (
@@ -1877,6 +1924,41 @@ class T10ToT17ContractTests(unittest.TestCase):
 
 
 class MissionDStatusContractTests(unittest.TestCase):
+    def test_offers_must_match_subject_market_and_commercial_domain(self):
+        commercial_interval = TemporalInterval(
+            domain=TemporalDomain.COMMERCIAL_OFFER,
+            start=date(2026, 1, 1), end=date(2026, 12, 31),
+            start_status="known", end_status="known",
+            precision=TemporalPrecision.DAY,
+        )
+        cases = (
+            OfferEvidence("other-vehicle", "AT", date(2026, 6, 1), "public",
+                          commercial_interval, "offer-other"),
+            OfferEvidence("tesla-model-y", "DE", date(2026, 6, 1), "public",
+                          commercial_interval, "offer-de"),
+            OfferEvidence("tesla-model-y", "AT", date(2026, 6, 1), "public",
+                          TemporalInterval(
+                              domain=TemporalDomain.PRODUCTION,
+                              start=date(2026, 1, 1), end=date(2026, 12, 31),
+                              start_status="known", end_status="known",
+                              precision=TemporalPrecision.DAY,
+                          ), "offer-production"),
+            OfferEvidence("tesla-model-y", "AT", date(2026, 6, 1), "user_supplied",
+                          commercial_interval, "offer-user"),
+        )
+        for offer in cases:
+            with self.subTest(offer=offer):
+                status = make_status(market="AT", offer_evidence=(offer,))
+                self.assertNotEqual(status.effective_commercial_visibility,
+                                    CommercialVisibility.VISIBLE)
+                spy = SpyEngine(valid_engine_response())
+                result = financial_handoff(
+                    status, scenario_payload=tesla_scenario(), binding=TESLA_BINDING,
+                    assumption=True, engine=spy,
+                )
+                self.assertEqual(result["status"], "blocked")
+                self.assertEqual(spy.calls, [])
+
     def test_rights_and_visibility_block_handoff_without_engine_call(self):
         hidden = make_status(offer_evidence=(OfferEvidence(
             "tesla-model-y", "AT", date(2030, 6, 1), "public", COMMON_INTERVAL, "offer-hidden"
