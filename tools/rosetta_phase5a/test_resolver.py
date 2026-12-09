@@ -1390,6 +1390,24 @@ class EngineResponseValidationTests(unittest.TestCase):
         self.assertEqual(result["status"], "ready")
         self.assertEqual(result["ownership_cost_eur"], Decimal("37009.80"))
 
+    def test_r_d_int_subclass_cents_cannot_lie_about_sign(self):
+        class Evil(int):
+            def __lt__(self, other):
+                return False
+
+            def __ge__(self, other):
+                return True
+
+            def __ne__(self, other):
+                return False
+
+        response = valid_engine_response()
+        response["finance"]["totals"] = {
+            "economic_cost_cents": Evil(-100),
+            "cash_flow_cents": Evil(-100),
+        }
+        self.assert_blocked_invalid(response)
+
     def test_r_d_stateful_get_cannot_change_reported_cost(self):
         class StatefulTotals(dict):
             def __init__(self, *args, **kwargs):

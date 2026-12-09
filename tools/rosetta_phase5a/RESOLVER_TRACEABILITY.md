@@ -71,7 +71,7 @@ is modified.
 - Incorrect estimate label rejected: `test_r_d_incorrect_estimate_label_rejected`
 - Assumption-scenario provenance required (USER_ASSUMPTION, variant_id None, scenario registration source): `test_r_d_incorrect_provenance_rejected`
 - Scenario receipt must match the handoff (identity, registration, ownership, horizon, inputs): `test_r_d_scenario_receipt_must_match_handoff`
-- Nonfinite, boolean, float or malformed cents rejected: `test_r_d_nonfinite_or_mislabelled_numeric_cents_rejected`
+- Nonfinite, boolean, float, int-subclass or malformed cents rejected: `test_r_d_nonfinite_or_mislabelled_numeric_cents_rejected`, `test_r_d_int_subclass_cents_cannot_lie_about_sign`
 - Engine exceptions are sanitized, no internal exception text: `test_r_d_engine_exception_is_sanitized`
 - Provenance field must be present and explicit; totals must reconcile (economic >= operating, cash flow = economic, no negative totals); boolean receipt fields rejected; the exact validated cents are captured during validation and reported, so neither `__getitem__` nor a stateful `.get()` can change the reported cost; engine cannot mutate the validated baseline; uncopyable payloads block instead of raising: `test_r_d_missing_variant_id_field_rejected`, `test_r_d_inconsistent_and_negative_totals_rejected`, `test_r_d_boolean_receipt_fields_rejected`, `test_r_d_validated_cost_is_reported_not_reread`, `test_r_d_stateful_get_cannot_change_reported_cost`, `test_r_d_uncopyable_payload_is_blocked`, `test_r_d_engine_cannot_mutate_validated_baseline`
 - No catalogue promotion: `test_r_d_valid_response_accepted_without_promotion`, `test_r_d_actual_engine_tesla_regression`

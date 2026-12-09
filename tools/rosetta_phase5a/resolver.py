@@ -1148,7 +1148,9 @@ def _blocked(
 
 
 def _finite_cents(value: Any) -> bool:
-    return isinstance(value, int) and not isinstance(value, bool)
+    # Exact int only: an int subclass can override comparisons and lie about
+    # sign/equality during receipt validation.
+    return type(value) is int
 
 
 def _validate_engine_response(
@@ -1226,7 +1228,7 @@ def _validate_engine_response(
         if cash_flow != economic:
             return "invalid_engine_receipt"
         if economic_out is not None:
-            economic_out["cents"] = economic
+            economic_out["cents"] = int(economic)
         return None
     except Exception:
         return "invalid_engine_response"
