@@ -404,6 +404,17 @@ export function buildDiscoverySelectorIndex(ledgerRows, engineRows) {
 
 // Group display aliases without selecting a financial identity by label.
 // A group with multiple candidates requires explicit disambiguation.
+// Suppress incomplete discovery shadows only within the already filtered
+// make/model/year/generation context. Never transfer specs, prices, rights,
+// national identifiers or engine acceptance between records.
+export function suppressMissingBodyShadows(records) {
+  const rows = Array.isArray(records) ? records : [];
+  const norm = value => String(value ?? "").trim().toLowerCase().replace(/\s+/g," ");
+  const key = row => JSON.stringify([row.make,row.model,row.generation,row.powertrain,row.engineLabel].map(norm));
+  const documented = new Set(rows.filter(r => r.bodyStyleKey && norm(r.engineLabel) && r.generation).map(key));
+  return rows.filter(r => r.bodyStyleKey || r.canonical === true || !r.generation || !norm(r.engineLabel) || !documented.has(key(r)));
+}
+
 export function groupCommercialVersions(records) {
   const groups = new Map();
   for (const row of records) {
