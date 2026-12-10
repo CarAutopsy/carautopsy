@@ -4,7 +4,7 @@ Scenarios: **20** · Markets: `{'AT': 6, 'DE': 14}` · Visibility: `{'INTERNAL':
 
 Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow_draft=True, country=market, scenario_registration_date="2026-01-15")` from evidenced inventory specs and offers only (zero fabrication).
 
-**`total_5y_eur` = 5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0).**
+**`total_5y_eur` = 5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.1).**
 
 | # | Market | Visibility | Vehicle | List Price | NOVA | 5y Tax | 5y Energy | 5y Maint/Ins/Tyres/Insp | 5y Operating + Tax Total | Monthly | Energy Basis | Pack |
 |---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|

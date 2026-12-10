@@ -96,6 +96,10 @@ class CountryAdapter(ABC):
     def recurring_tax_monthly(self, vehicle, taxes):
         """Recurring vehicle tax per month, in pack currency."""
 
+    def recurring_tax_at(self, vehicle, taxes, start):
+        """Monthly rate at the start of ownership."""
+        return self.recurring_tax_monthly(vehicle, taxes)
+
     @abstractmethod
     def assert_publishable(self, taxes):
         """Raise unless the tax pack may back a production publication."""

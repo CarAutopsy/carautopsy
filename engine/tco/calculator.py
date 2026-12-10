@@ -7,7 +7,7 @@ SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from tco_engine import calculate_tco, load_country_config  # noqa: E402
+from tco_engine import ENGINE_VERSION, calculate_tco, load_country_config  # noqa: E402
 
 from engine.countries import get_adapter  # noqa: E402
 
@@ -59,7 +59,7 @@ class TCOEngine:
             country=adapter.code,
             scenario_registration_date=scenario_registration_date,
         )
-        result["engine_version"] = "0.5.0"
+        result["engine_version"] = ENGINE_VERSION
         result["outputs"] = {
             "nova_eur": result["nova_eur"],
             "monthly_motor_tax_eur": result["motor_tax_monthly_eur"],

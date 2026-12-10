@@ -8,7 +8,7 @@ Generated via `scripts/tco_engine.py` (`allow_draft=True`, `scenario_registratio
 | 2 | `AT` | Kia EV3 Air Standard Range (AT) | €37,490 | €1,237.20 | €4,488.75 | €7,344.00 | €13,069.95 | €217.83 | `real_world` (`17.1`) | `AT@1.2.0-draft` |
 | 3 | `AT` | VW ID.3 Style 79 kWh (AT) | €48,490 | €1,843.80 | €4,725.00 | €7,344.00 | €13,912.80 | €231.88 | `real_world` (`18.0`) | `AT@1.2.0-draft` |
 | 4 | `AT` | Renault Scenic E-Tech Iconic 220 (AT) | €50,490 | €1,548.60 | €5,407.50 | €7,344.00 | €14,300.10 | €238.34 | `real_world` (`20.6`) | `AT@1.2.0-draft` |
-| 5 | `AT` | Skoda Elroq 85 (AT) | €53,850 | €2,491.20 | €4,777.50 | €7,344.00 | €14,612.70 | €243.54 | `real_world` (`18.2`) | `AT@1.2.0-draft` |
+| 5 | `AT` | Skoda Elroq 85 (AT) | €53,850 | €2,491.50 | €4,777.50 | €7,344.00 | €14,613.00 | €243.55 | `real_world` (`18.2`) | `AT@1.2.0-draft` |
 | 6 | `DE` | XPeng P7+ Oct 2026 LR RWD (DE) | €49,600 | €0.00 | €4,450.14 | €7,416.90 | €11,867.04 | €197.78 | `wltp_combined` (`16.4`) | `DE@0.1.0-draft` |
 | 7 | `AT` | Tesla Model Y Juniper SR RWD (AT) | €39,990 | €2,653.80 | €3,438.75 | €7,344.00 | €13,436.55 | €223.94 | `wltp_combined` (`13.1`) | `AT@1.2.0-draft` |
 | 8 | `AT` | Skoda Elroq 60 (AT) | €51,050 | €1,860.00 | €3,963.75 | €7,344.00 | €13,167.75 | €219.46 | `wltp_combined` (`15.1`) | `AT@1.2.0-draft` |
