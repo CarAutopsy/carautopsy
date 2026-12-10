@@ -85,6 +85,7 @@ def _variant(row: sqlite3.Row, offers: list[dict], provenance: dict) -> dict:
     return {
         "schema_version": "1.0.0",
         "variant_id": row["ca_id"],
+        # TODO: leave status as record_status until publication workflow is approved.
         "status": row["record_status"],
         "identity": {
             "make": row["make"],
@@ -93,10 +94,12 @@ def _variant(row: sqlite3.Row, offers: list[dict], provenance: dict) -> dict:
             "model_slug": row["model_slug"],
             "generation": row["generation"],
             "generation_slug": row["generation_slug"],
+            # TODO: leave variant_name as variant_slug until canonical label mapping is approved.
             "variant_name": row["variant_slug"],
             "variant_slug": row["variant_slug"],
             "trim": row["trim_label"],
-            "model_year_from": None,
+            "model_year_from": int(row["prod_from"][:4]),
+            "model_year_to": int(row["prod_to"][:4]) if row["prod_to"] else None,
             "production_from": row["prod_from"],
             "production_to": row["prod_to"],
             "production_span_status": row["prod_span_status"],

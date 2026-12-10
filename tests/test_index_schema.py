@@ -201,6 +201,43 @@ class TestIndexSchema:
             for rel in files1:
                 assert (out1 / rel).read_bytes() == (out2 / rel).read_bytes()
 
+    def test_g_model_year_from_to(self):
+        with tempfile.TemporaryDirectory() as td:
+            db = Path(td) / "t.db"
+            out = Path(td) / "out"
+            conn = make_db(db)
+            conn.execute(
+                "INSERT INTO vehicle_config (ca_id, make, make_slug, model, model_slug, generation, "
+                "generation_slug, variant_slug, trim_label, powertrain, drivetrain, prod_from, prod_to, "
+                "record_status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                ("ca.test.model-a.gen1.rwd", "test", "test", "Model A", "model-a", "Gen1", "gen1",
+                 "rwd", "Gen1 RWD", "bev", "RWD", "2023-01", "2025-06", "engine_accepted"),
+            )
+            conn.execute(
+                "INSERT INTO vehicle_config (ca_id, make, make_slug, model, model_slug, generation, "
+                "generation_slug, variant_slug, trim_label, powertrain, drivetrain, prod_from, prod_to, "
+                "record_status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                ("ca.test.model-a.gen2.rwd", "test", "test", "Model A", "model-a", "Gen2", "gen2",
+                 "rwd", "Gen2 RWD", "bev", "RWD", "2025-01", None, "engine_accepted"),
+            )
+            conn.execute(
+                "INSERT INTO market_offer (ca_id, market, tco_ready, valid_from) VALUES (?,?,?,?)",
+                ("ca.test.model-a.gen1.rwd", "AT", 1, "2023-01-01"),
+            )
+            conn.execute(
+                "INSERT INTO market_offer (ca_id, market, tco_ready, valid_from) VALUES (?,?,?,?)",
+                ("ca.test.model-a.gen2.rwd", "AT", 1, "2025-01-01"),
+            )
+            conn.commit()
+            conn.close()
+            build(db, out)
+            first = json.loads((out / "variants" / "ca.test.model-a.gen1.rwd.json").read_text(encoding="utf-8"))
+            second = json.loads((out / "variants" / "ca.test.model-a.gen2.rwd.json").read_text(encoding="utf-8"))
+            assert first["identity"]["model_year_from"] == 2023
+            assert first["identity"]["model_year_to"] == 2025
+            assert second["identity"]["model_year_from"] == 2025
+            assert second["identity"]["model_year_to"] is None
+
     def test_f_exported_key_structure_matches_template(self):
         with tempfile.TemporaryDirectory() as td:
             db = Path(td) / "t.db"
@@ -208,14 +245,16 @@ class TestIndexSchema:
             conn = make_db(db)
             conn.execute(
                 "INSERT INTO vehicle_config (ca_id, make, make_slug, model, model_slug, generation, "
-                "generation_slug, variant_slug, trim_label, powertrain, drivetrain, prod_from, record_status) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "generation_slug, variant_slug, trim_label, powertrain, drivetrain, prod_from, record_status, "
+                "electric_motor_continuous_power_w, own_weight_kg, battery_usable_wh) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 ("ca.test.model-a.gen1.rwd", "test", "test", "Model A", "model-a", "Gen1", "gen1",
-                 "rwd", "Gen1 RWD", "bev", "RWD", "2023-01", "engine_accepted"),
+                 "rwd", "Gen1 RWD", "bev", "RWD", "2023-01", "engine_accepted", 100000, 1500, 50000),
             )
             conn.execute(
-                "INSERT INTO market_offer (ca_id, market, tco_ready, valid_from) VALUES (?,?,?,?)",
-                ("ca.test.model-a.gen1.rwd", "AT", 1, "2023-01-01"),
+                "INSERT INTO market_offer (ca_id, market, tco_ready, valid_from, list_price_gross_minor) "
+                "VALUES (?,?,?,?,?)",
+                ("ca.test.model-a.gen1.rwd", "AT", 1, "2023-01-01", 12345),
             )
             conn.commit()
             conn.close()
