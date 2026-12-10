@@ -15,8 +15,8 @@
     "DE": 14
   },
   "visibility_counts": {
-    "INTERNAL": 9,
-    "PUBLIC_ONLY": 11
+    "INTERNAL": 10,
+    "PUBLIC_ONLY": 10
   },
   "distinct_make_model_families": 20,
   "distinct_make_model_family_list": [
@@ -91,7 +91,7 @@
       "model": "Model Y",
       "variant": "Standard Range RWD",
       "powertrain": "BEV",
-      "visibility": "PUBLIC_ONLY",
+      "visibility": "INTERNAL",
       "readiness_tier": "TCO_READY_AT_AND_DE",
       "consumption_kwh_100km": 13.1,
       "consumption_basis": "wltp_combined",

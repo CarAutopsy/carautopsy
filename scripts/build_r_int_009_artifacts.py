@@ -165,13 +165,7 @@ PUBLIC_ONLY_FALLBACK_SCENARIO = (
 
 
 def _active_scenario_targets(inv: dict[str, Any]) -> list[tuple[str, str, str]]:
-    by_id = {c["config_id"]: c for c in inv.get("configurations", [])}
-    lrawd = by_id.get(PUBLIC_ONLY_FALLBACK_SCENARIO[0]) or {}
-    if inv.get("nexus_scope") == "PUBLIC_ONLY" or not (lrawd.get("specs") or {}).get("electric_continuous_power_kw"):
-        return [
-            PUBLIC_ONLY_FALLBACK_SCENARIO[1] if cid == PUBLIC_ONLY_FALLBACK_SCENARIO[0] else (cid, mkt, lbl)
-            for cid, mkt, lbl in EV_TCO_SCENARIO_TARGETS
-        ]
+    # No permissive fallback: every target must be explicitly verified.
     return list(EV_TCO_SCENARIO_TARGETS)
 
 EU_MARKETS = frozenset({"AT", "DE", "EU", "NL", "FR", "IT", "ES", "NO", "SE", "CH"})

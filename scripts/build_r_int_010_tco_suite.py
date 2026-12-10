@@ -280,7 +280,7 @@ def build_scenarios(matrix: dict[str, Any], inv: dict[str, Any]) -> dict[str, An
             "model": cfg["model"],
             "variant": cfg["variant"],
             "powertrain": "BEV",
-            "visibility": scenario_visibility(cfg),
+            "visibility": scenario_visibility(cfg, market, offer),
             "readiness_tier": entry["tier"],
             "consumption_kwh_100km": float(cons_kwh),
             "consumption_basis": cons_basis,
