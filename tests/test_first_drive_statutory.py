@@ -22,8 +22,8 @@ def vehicle(powertrain="bev", registered="2026-01-01", kw=150, kg=2000, co2=130,
         "emissions": {"co2_wltp_gpkm": co2 if powertrain != "phev" else 999,
                       "co2_wltp_weighted_combined_gpkm": co2},
         "offers": [{"country": "AT", "currency": "EUR", "purchase_price_excl_vat_eur": net}],
-        "energy": {"consumption_wh_km": {"wltp_combined": 180}},
-        "extensions": {"fuel_consumption_l_100km": {"real_world": 6}},
+        "energy": {"consumption_wh_km": {"wltp_combined": 180, "electric_mode": 180}},
+        "extensions": {"fuel_consumption_l_100km": {"real_world": 6, "charge_sustaining": 6}},
     }
 
 
@@ -36,6 +36,7 @@ class FirstDriveStatutoryTests(unittest.TestCase):
         defaults = copy.deepcopy(self.defaults)
         defaults.update(horizon_years_default=1, annual_km_default=annual_km)
         defaults["electricity"]["default_tariff_eur_kwh"] = 0.18
+        defaults.setdefault("phev_electric_share", 0.5)
         return calculate_tco(v, self.taxes, defaults, self.inspections, allow_draft=True, **kwargs)
 
     def period(self, v, start, end):
