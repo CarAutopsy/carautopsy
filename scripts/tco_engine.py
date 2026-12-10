@@ -17,6 +17,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from engine import provenance as prov  # noqa: E402
+from engine.field_provenance import claims_verified, evidence_findings, requires_field_provenance  # noqa: E402
 from engine.countries import _statutory, get_adapter  # noqa: E402
 from engine.countries._statutory import anniversary  # noqa: E402
 from engine.countries.at import motor_monthly, nova, select_at_offer  # noqa: E402,F401  (tax functions re-exported)
@@ -186,8 +187,6 @@ def _bev_grid_consumption(energy):
     wh = consumption.get(source)
     if isinstance(wh, bool) or not isinstance(wh, (int, float)) or not _is_finite_number(wh) or wh <= 0:
         raise ValueError("Cannot calculate TCO: finite positive BEV consumption is required")
-    # Legacy real-world values continue to be priced as supplied. Any loss
-    # adjustment requires an explicit battery-side measurement.
     boundary = energy.get("consumption_boundary", "grid" if source == "wltp_combined" else None)
     loss = energy.get("charging_loss_fraction")
     if boundary is None and "consumption_boundary" not in energy and loss is None:
@@ -217,6 +216,7 @@ def calculate_tco(
     tyre_size=None,
     insurance_includes_motor_tax=False,
     maintenance_includes_tyres=False,
+    require_verified_fields=False,
 ):
     """Horizon TCO for one vehicle.
 
@@ -227,6 +227,11 @@ def calculate_tco(
     """
     if not isinstance(insurance_includes_motor_tax, bool) or not isinstance(maintenance_includes_tyres, bool):
         raise ValueError("Cannot calculate TCO: cost bundle flags must be booleans")
+    findings = evidence_findings(
+        v, verified=require_verified_fields or requires_field_provenance(v), market=country,
+    )
+    if findings:
+        raise ValueError("TCO input rejected: " + "; ".join(findings))
     adapter = get_adapter(country)
     adapter.validate_market_config(t, d, i)
     if t.get("status") == "draft" and not allow_draft:
@@ -255,48 +260,6 @@ def calculate_tco(
     if pt == "bev":
         wh = _bev_grid_consumption(calc_v.get("energy") or {})
         energy = wh / 1000 * km * d["electricity"]["default_tariff_eur_kwh"] * years
-    elif pt == "phev":
-        # PHEV energy model (PR #321 re-audit finding 5): a generic WLTP
-        # combined fuel or electricity figure blends charge-depleting and
-        # charge-sustaining operation, so it is NOT evidence of the
-        # charge-sustaining fuel consumption, and NOT evidence of the
-        # electric-mode consumption either. Both mode-specific values must be
-        # present explicitly (the catalogue adapter maps them only with
-        # per-field provenance); if they are absent the scenario is an
-        # unsupported PHEV and the engine fails closed instead of inventing
-        # values.
-        elec_share = d.get("phev_electric_share")
-        if elec_share is None:
-            raise ValueError("Cannot calculate TCO: PHEV scenario requires an explicit electric-distance share (phev_electric_share)")
-        if (isinstance(elec_share, bool) or not isinstance(elec_share, (int, float))
-                or not _is_finite_number(elec_share)):
-            raise ValueError("Cannot calculate TCO: phev_electric_share must be numeric")
-        share = float(elec_share)
-        if not (0.0 < share < 1.0):
-            raise ValueError("Cannot calculate TCO: phev_electric_share must be between 0 and 1")
-        cons_e = (calc_v.get("energy") or {}).get("consumption_wh_km") or {}
-        raw_e = cons_e.get("electric_mode")
-        cons_f = ((calc_v.get("extensions") or {}).get("fuel_consumption_l_100km") or {})
-        raw_f = cons_f.get("charge_sustaining")
-        missing = []
-        if (isinstance(raw_e, bool) or not isinstance(raw_e, (int, float)) or
-                not _is_finite_number(raw_e) or raw_e <= 0):
-            missing.append("electric-mode consumption (energy.consumption_wh_km.electric_mode)")
-        if (isinstance(raw_f, bool) or not isinstance(raw_f, (int, float)) or
-                not _is_finite_number(raw_f) or raw_f <= 0):
-            missing.append("charge-sustaining fuel consumption (extensions.fuel_consumption_l_100km.charge_sustaining)")
-        if missing:
-            raise ValueError(
-                "Cannot calculate TCO: unsupported PHEV scenario; missing explicit "
-                + " and ".join(missing)
-                + "; generic WLTP combined values are neither charge-sustaining nor electric-mode evidence"
-            )
-        wh = float(raw_e)
-        l100 = float(raw_f)
-        electric_km = km * share
-        fuel_km = km * (1.0 - share)
-        energy = (wh / 1000 * electric_km * d["electricity"]["default_tariff_eur_kwh"] * years +
-                  l100 / 100 * fuel_km * d["fuel"]["petrol_eur_l"] * years)
     else:
         cons = ((calc_v.get("extensions") or {}).get("fuel_consumption_l_100km") or {})
         raw_consumption = cons.get("real_world") or cons.get("wltp_combined")
@@ -321,21 +284,11 @@ def calculate_tco(
     due_dates = adapter.inspection_due_dates(calc_v, i, start, period_end)
     inspection = i["defaults"]["average_cost_eur"] * len(due_dates)
     schedule_path = "rules.intervals_years" if "intervals_years" in i["rules"] else "rules.intervals_months"
-    if pt == "bev":
-        energy_path = "electricity.default_tariff_eur_kwh"
-    elif pt == "phev":
-        energy_path = "electricity.default_tariff_eur_kwh"
-    elif pt == "ice_diesel":
-        energy_path = "fuel.diesel_eur_l"
-    else:
-        energy_path = "fuel.petrol_eur_l"
+    energy_path = ("electricity.default_tariff_eur_kwh" if pt == "bev" else
+                   "fuel.diesel_eur_l" if pt == "ice_diesel" else "fuel.petrol_eur_l")
     cost_provenance = {
         **adapter.tax_provenance(t),
-        # A PHEV burns both energies, so its energy line inherits the weakest
-        # provenance of the electricity tariff and the petrol price (re-audit
-        # finding 5: provenance must track petrol as well as electricity).
-        "energy": (prov.weakest(prov.class_of(d, energy_path), prov.class_of(d, "fuel.petrol_eur_l"))
-                   if pt == "phev" else prov.class_of(d, energy_path)),
+        "energy": prov.class_of(d, energy_path),
         "maintenance": prov.class_of(d, f"maintenance.{key}"),
         "insurance": prov.class_of(d, f"insurance_proxy.{key}"),
         "tyres": prov.weakest(prov.class_of(d, "tyres.replacement_interval_km"),
@@ -366,7 +319,7 @@ def calculate_tco(
         "first_registration_date_source": date_source,
         "scenario_registration_date": scenario_iso,
         "fuel_type": fuel_type,
-        "power_kw": round((_power_watts(calc_v, pt) or 0) / 1000, 1),
+        "power_kw": round((calc_v.get("performance", {}).get("power_w") or 0) / 1000, 1),
         "co2_gkm": calc_v.get("emissions", {}).get("co2_wltp_gpkm"),
         "list_price_eur": round(list_price_minor / 100, 2) if list_price_minor is not None else None,
         "nova_eur": n, "motor_tax_monthly_eur": monthly_tax,

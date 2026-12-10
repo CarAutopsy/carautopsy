@@ -22,6 +22,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 import catalog_quality  # noqa: E402
+from engine.field_provenance import evidence_findings  # noqa: E402
 
 TARGET_FAMILIES = 100
 TARGET_CONFIGURATIONS = 1000
@@ -50,6 +51,7 @@ def _record_verified_price(record: dict[str, Any]) -> bool:
         verification.get("price_precision") == "variant_level"
         and isinstance(verification.get("purchase_price_excl_vat_eur"), (int, float))
         and verification.get("tco_ready") is True
+        and not evidence_findings(record, verified=True, market=(record.get('market') or ((record.get('offers') or [{}])[0].get('market'))))
     )
 
 
@@ -58,6 +60,7 @@ def _record_verified_spec(record: dict[str, Any], coverage: dict[str, Any],
     return (
         not coverage.get("critical_missing_fields")
         and confidence.get("tier") in VERIFIED_CONFIDENCE
+        and not evidence_findings(record, verified=True, market=(record.get('market') or ((record.get('offers') or [{}])[0].get('market'))))
     )
 
 
@@ -117,7 +120,7 @@ def build_manifest(*, catalog_dir: Path = ROOT / "catalog" / "variants",
         if _record_verified_price(record):
             verified_price_ids.add(variant_id)
             family["verified_prices"] += 1
-        if record.get("tco_ready") is True:
+        if record.get("tco_ready") is True and not evidence_findings(record, verified=True, market=(record.get('market') or ((record.get('offers') or [{}])[0].get('market')))):
             tco_ready_ids.add(variant_id)
             family["tco_ready"] += 1
         if record.get("deduplication_role") != "duplicate":

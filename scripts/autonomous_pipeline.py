@@ -205,14 +205,14 @@ else:
     # Both full-pipeline and standalone publication share the same fail-closed
     # catalog gate. Do not calculate or publish a partial catalog.
     assert_tax_pack_publishable(taxes)
-    readiness_findings = validate_catalog_readiness(ROOT / "catalog" / "variants", taxes)
+    readiness_findings = validate_catalog_readiness(ROOT / "catalog" / "variants", taxes, require_verified_fields=True)
     if readiness_findings:
         details = "; ".join(
             str(item["variant_id"]) + ": " + ", ".join(item["issues"])
             for item in readiness_findings
         )
         raise SystemExit("TCO publication blocked: catalog records are not calculation-ready: " + details)
-    analyze = lambda vehicle: calculate_tco(vehicle, taxes, defaults, inspections)
+    analyze = lambda vehicle: calculate_tco(vehicle, taxes, defaults, inspections, require_verified_fields=True)
 
 audit_failures_this_run = 0
 research_failures_this_run = 0
