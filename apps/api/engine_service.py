@@ -384,7 +384,6 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
         "currency": (tco_input.get("offers") or [{}])[0].get("currency") if isinstance(tco_input, dict) else None,
         "defaults": defaults,
         "adapted_provenance": sorted({p.get("source_url") for p in (adapted.get("provenance") or []) if isinstance(p, dict) and p.get("source_url")}),
-        "calculation_scope": "scenario",
     }
     import hashlib as _hl
     from scripts.tco_publication import canonical_bytes as _cb
@@ -745,18 +744,29 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                 # economic cost (PR #321 re-audit finding 2).
                 report_vehicles.append(vehicle)
         report["vehicles"] = report_vehicles
+    _first_vid = variant_ids[0] if variant_ids else None
+    _first_record = _variant_by_id(_first_vid) if _first_vid else None
+    _first_adapted = _adapted(_first_record, country) if _first_record is not None else {}
+    _first_tco = _first_adapted.get("tco_input") if isinstance(_first_adapted, dict) else None
     report_scenario_identity = {
-        "canonical_vehicles": variant_ids,
-        "market": country,
+        "canonical_vehicle": {"variant_id": _first_vid, "market": country},
         "catalogue_revision": CATALOG_REVISION,
         "engine_version": ENGINE_VERSION,
         "engine_commit": ENGINE_COMMIT,
-        "annual_km": annual_km,
-        "years": years,
-        "horizon_km": horizon_km,
-        "ownership_start": ownership_start,
+        "country": country,
+        "country_pack_status": taxes.get("status"),
+        "registration_date": (_first_tco.get("registration") or {}).get("first_registration_date") if isinstance(_first_tco, dict) else None,
         "scenario_registration_date": scenario_registration_date,
-        "calculation_scope": "report",
+        "ownership_start": ownership_start,
+        "years": years,
+        "annual_km": annual_km,
+        "electricity_tariff": defaults.get("electricity", {}).get("default_tariff_eur_kwh"),
+        "phev_electric_share": defaults.get("phev_electric_share"),
+        "purchase_price": (_first_tco.get("offers") or [{}])[0].get("purchase_price_excl_vat_eur") if isinstance(_first_tco, dict) else None,
+        "list_price_minor": (_first_tco.get("offers") or [{}])[0].get("list_price_minor") if isinstance(_first_tco, dict) else None,
+        "currency": (_first_tco.get("offers") or [{}])[0].get("currency") if isinstance(_first_tco, dict) else None,
+        "defaults": defaults,
+        "adapted_provenance": sorted({p.get("source_url") for p in (_first_adapted.get("provenance") or []) if isinstance(p, dict) and p.get("source_url")}),
     }
     import hashlib as _hl
     from scripts.tco_publication import canonical_bytes as _cb
