@@ -1,0 +1,26 @@
+{
+  "source_rows": 120,
+  "emitted": 120,
+  "skipped_missing_id_or_tan": 0,
+  "by_match_status": {
+    "UNMATCHED": 63,
+    "AMBIGUOUS": 52,
+    "CANDIDATE": 5
+  },
+  "by_make": {
+    "VOLKSWAGEN, VW": 44,
+    "Seat": 16,
+    "Kia": 6,
+    "Skoda": 54
+  },
+  "with_identity_map_binding": 0,
+  "distinct_observation_ids": 120,
+  "artifact_sha256": "818f2c5c683b912865123e1e84a8056f914afdf560c5cd08e7317d34a591410d",
+  "shards": [
+    {
+      "file": "eu-002.jsonl",
+      "rows": 120,
+      "bytes": 198596
+    }
+  ]
+}

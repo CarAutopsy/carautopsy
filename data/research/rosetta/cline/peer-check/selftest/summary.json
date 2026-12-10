@@ -1,0 +1,17 @@
+﻿{
+    "schema_version":  "rosetta-peer-sample-selftest-2",
+    "purpose":  "tooling self-test against the Cline frozen corpus; NOT a peer verification",
+    "auditor_lane":  "cline",
+    "peer_lane":  "opencode",
+    "peer_frozen_commit":  "645bcb1ecd073ae77b676855d680110981ae1ffc",
+    "peer_manifest_sha256":  "b4e5ddbefc552a9a458287ee238194ed2b2670af15aa6307bfa0eca2daae733c",
+    "eligible_unique_assertions":  128811,
+    "coarse_half_size":  64441,
+    "fine_half_size":  64445,
+    "sampled_total":  65002,
+    "coverage_ratio":  "50.5%",
+    "high_risk_total":  33618,
+    "strata_count":  175,
+    "validator_simulation":  "15/15 checks passed (peer-check/validate-selftest.mjs)",
+    "note":  "full sample deterministically regenerable: node peer-check/sampler.mjs --peer-dir \u003cfrozen cline dir\u003e --audited-lane cline --out \u003cdir\u003e"
+}

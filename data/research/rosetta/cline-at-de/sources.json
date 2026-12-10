@@ -1,0 +1,51 @@
+{
+  "schema_version": "rosetta-sources-1",
+  "lane": "cline-at-de",
+  "sources": [
+    {
+      "source_id": "kba-fz-hersteller-handelsnamen-pkw-bestand",
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "publisher": "Kraftfahrt-Bundesamt (KBA) via Mobilithek / GovData",
+      "title": "FZ Hersteller Handelsnamen Pkw (KBA stock statistics by manufacturer, trade name and Typschluessel)",
+      "url": "https://www.govdata.de/web/guest/daten/-/details/fz-hersteller-handelsnamen-pkw",
+      "mobilithek_url": "https://mobilithek.info//offers/923564609877446656",
+      "csv_download_url": "https://das-kba-statistikportal.hub.arcgis.com/api/download/v1/items/d277ec18ff1e442597c9411d7c1aaeaa/csv%3Flayers=0",
+      "ttl_metadata": "https://www.govdata.de/ckan/dataset/fz-hersteller-handelsnamen-pkw.ttl",
+      "release": "KBA-FZ-HHN-PKW-2026-01-26 (dataset modified 2026-01-26; CSV staged 2026-12-08)",
+      "retrieved_at": "2026-12-08",
+      "artifact_bytes": 65366675,
+      "artifact_sha256": "03bd9f85e384b2b8bcd0e7d80b5f755eca568e9ad1c45e7fb3fe512e7fedc468",
+      "rights": {
+        "status": "DL_DE_BY_2_0",
+        "basis": "dct:license <http://dcat-ap.de/def/licenses/dl-by-de/2.0> on every distribution in the official TTL metadata; Datenlizenz Deutschland Namensnennung 2.0",
+        "customer_facing_use": "CLEARED with attribution"
+      },
+      "columns": "Berichtszeitpunkt, Hersteller, Handelsname, Typschluessel (TSN), Bundesland, Anzahl, ZS Anzahl, ObjectId",
+      "hsn_available": false,
+      "scope_note": "Registration stock statistics (Bestand) aggregated by Berichtszeitpunkt x Hersteller x Handelsname x TSN x Bundesland. This is NOT the homologation register: TSN is present, HSN is not, and per #310 stock statistics are not a full homologation register and zeros/missing codes are not join keys."
+    },
+    {
+      "source_id": "bmimi-nationaler-code-information",
+      "country": "AT",
+      "system": "AT_NATCODE",
+      "publisher": "Bundesministerium fuer Innovation, Mobilitaet und Infrastruktur (BMIMI)",
+      "title": "Nationaler Code (information page only)",
+      "url": "https://www.bmimi.gv.at/themen/verkehr/strasse/fahrzeuge/fahrzeugtechnik/natcode.html",
+      "retrieved_at": "2026-12-08",
+      "rights": {
+        "status": "NO_DATASET_PUBLISHED",
+        "basis": "The BMIMI page describes the Nationaler Code (6-digit codes assigned by EUROTAX on behalf of the ministry, transmitted by ~90% of manufacturers/importers to the Genehmigungsdatenbank) but offers NO download. PR #313 records AT Natcode evidence as EUROTAX_RESTRICTED. data.gv.at search yields no Natcode dataset (SPA search returned no results in automated inspection).",
+        "customer_facing_use": "NOT APPLICABLE (no data)",
+        "shortfall": "EXPLICIT SHORTFALL: zero AT_NATCODE observations collected - no lawful bulk source is accessible. The official register lives in the Genehmigungsdatenbank with Eurotax-held code assignment; bulk access requires a licence decision by the owner (see reconciliation in this directory)."
+      }
+    }
+  ],
+  "retrieval_failures": [
+    {
+      "source": "AT Nationaler Code bulk register (Genehmigungsdatenbank / Eurotax assignment)",
+      "attempted": "2026-12-08",
+      "failure": "No lawful bulk source exists: BMIMI publishes an information page without downloads; the code assignment is delegated to EUROTAX and PR #313 records the AT Natcode evidence class as EUROTAX_RESTRICTED; data.gv.at automated search produced no Natcode dataset. Zero AT_NATCODE observations collected; explicit shortfall recorded instead of fabricated codes."
+    }
+  ]
+}
