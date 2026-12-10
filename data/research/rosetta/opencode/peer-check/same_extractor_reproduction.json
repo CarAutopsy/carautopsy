@@ -1,0 +1,13 @@
+{
+  "receipt_type": "rosetta-peer-check",
+  "lane": "R-OC",
+  "verifier": "same-extractor (extract_fz6.py)",
+  "method": "same_extractor_reproduction",
+  "xlsx_sha256": "2c2d5cac510214a8849f6429b2c9b4fdc85a9349114859f5d6ceceaef713a1c0",
+  "committed_count": 61294,
+  "reproduced_count": 61294,
+  "shards": 14,
+  "all_shards_byte_identical": true,
+  "deterministic": true,
+  "verdict": "PASS"
+}

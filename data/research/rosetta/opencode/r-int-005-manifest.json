@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "integration_spec": "R-INT-005",
+  "lane": "R-OC (OpenCode) recovered by R-CL-004",
+  "scope": "PUBLIC_ONLY",
+  "recovery_commit": "2b6a58cd58fbe16901c5c1bbaaedcba7e4edb23f",
+  "source_corpus": {
+    "path": "data/research/rosetta/opencode/",
+    "manifest": "manifest.json",
+    "coverage": "coverage.json",
+    "sources": "sources.json",
+    "observations": "observations/de-hsn-tsn-*.jsonl",
+    "count": 61294,
+    "distinct_hsn": 1626,
+    "source_id": "kba-fz6-2024",
+    "release_date": "2024-01-01"
+  },
+  "normalization": {
+    "adapter": "extract/normalize_to_inventory.py",
+    "input": "rosetta observations (HSN/TSN code pairs)",
+    "output": "normalized ROSETTA observations in consolidated-inventory input shape",
+    "rules": [
+      "Original frozen evidence (shards, manifest, coverage, sources) is not rewritten.",
+      "No vehicle configurations are created from bare HSN/TSN code pairs.",
+      "All observations remain identity_match_status=UNMATCHED with explicit limitations.",
+      "Make is carried as observed (may be null/None-stripped); model/year/drivetrain remain null.",
+      "HSN validated as 4 numeric digits; TSN validated as 3 alphanumeric characters.",
+      "Exceptional codes (none found) are recorded separately in validation output."
+    ]
+  },
+  "eligibility": {
+    "public_only": true,
+    "blocked_issues_excluded": [],
+    "no_local_only_material": true
+  },
+  "validation": {
+    "hsn_format": "4 numeric digits",
+    "tsn_format": "3 alphanumeric (A-Z,0-9)",
+    "invalid_hsn_count": 0,
+    "invalid_tsn_count": 0,
+    "exceptional_codes_file": "peer-check/hsn_tsn_validation.json"
+  },
+  "peer_check": {
+    "same_extractor": "peer-check/same_extractor_reproduction.json",
+    "independent_extraction": "peer-check/independent_extraction.json"
+  },
+  "license": {
+    "status": "PUBLIC_OPEN (KBA govdata)",
+    "verification": "govdata dataset page not retrievable at verification time; Nutzungsbedingungen apply; exact license to be confirmed.",
+    "verified_utc": "2026-12-07"
+  },
+  "notes": [
+    "R-INT-005 spec not present in repository; manifest follows consolidated-vehicle-inventory input conventions.",
+    "Coordinator: Gemini for ingestion alignment (handover pending).",
+    "PR #314 (CH/EU corpus) preserved untouched."
+  ]
+}

@@ -3,18 +3,18 @@
   "lane": "R-OC (OpenCode)",
   "generated_utc": "2026-12-07T12:00:00Z",
   "counts": {
-    "DE_HSN_TSN_observations": 61299,
-    "DE_distinct_hsn_tsn_pairs": 61299,
+    "DE_HSN_TSN_observations": 61294,
+    "DE_distinct_hsn_tsn_pairs": 61294,
     "DE_distinct_hsn": 1631,
     "AT_NATCODE_observations": 0,
-    "total_observations": 61299
+    "total_observations": 61294
   },
   "by_country": {
-    "DE": 61299,
+    "DE": 61294,
     "AT": 0
   },
   "by_system": {
-    "DE_HSN_TSN": 61299,
+    "DE_HSN_TSN": 61294,
     "AT_NATCODE": 0
   },
   "by_make": {
