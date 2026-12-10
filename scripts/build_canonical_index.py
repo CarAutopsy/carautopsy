@@ -128,7 +128,7 @@ def _variant(row: sqlite3.Row, offers: list[dict], provenance: dict) -> dict:
             "co2_wltp_gpkm": row["co2_wltp_gpkm"],
         },
         "registration": {
-            "first_registration_date": None,
+            "first_registration_date": f"{row['prod_from'][:4]}-01-01",
         },
         "offers": offers,
         "price_tier": first_offer["uncertainty"] if first_offer is not None else "unknown",
@@ -170,6 +170,14 @@ def build(db_path: Path, out_dir: Path) -> None:
             if not offers:
                 continue
             provenance = _field_provenance(conn, ca_id)
+            provenance.setdefault("registration.first_registration_date", {
+                "status": "approximate",
+                "confidence": "estimated",
+                "limitation": "model-year Jan-1 convention; engine scenario_registration_date governs",
+                "source_url": None,
+                "source_date": None,
+                "market": None,
+            })
             variant = _variant(row, offers, provenance)
 
             variant_path = out_variants / f"{ca_id}.json"

@@ -237,6 +237,8 @@ class TestIndexSchema:
             assert first["identity"]["model_year_to"] == 2025
             assert second["identity"]["model_year_from"] == 2025
             assert second["identity"]["model_year_to"] is None
+            assert first["registration"]["first_registration_date"] == "2023-01-01"
+            assert first["field_provenance"]["registration.first_registration_date"]["status"] == "approximate"
 
     def test_f_exported_key_structure_matches_template(self):
         with tempfile.TemporaryDirectory() as td:
