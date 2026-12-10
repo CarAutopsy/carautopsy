@@ -9,10 +9,70 @@ Produces:
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+
+PUBLIC_SOURCE_ID_RE = re.compile(
+    r"^(?:\d+(?::.*)?|NEXUS(?:[\s#-]+\d+).*|R-INT-0(?:08|10|12|13|14|15|16|17).*|ROSETTA-R-INT-\d+.*|R17:.*|CARAUTOPSY-PR32[23].*)$",
+    re.I,
+)
+RESTRICTED_SOURCE_TOKENS = (
+    "atlas", "candidate", "catalog", "curated", "eurotax",
+    "owner_internal", "local_only", "restricted",
+)
+
+
+def is_public_source_id(source_id: Any) -> bool:
+    if not isinstance(source_id, str):
+        return False
+    s = source_id.strip()
+    if not s:
+        return False
+    low = s.lower()
+    if any(tok in low for tok in RESTRICTED_SOURCE_TOKENS):
+        return False
+    if re.search(r"\b316\b", s):
+        return False
+    return bool(PUBLIC_SOURCE_ID_RE.match(s))
+
+
+def filter_public_source_ids(source_ids: list[Any] | None) -> list[str]:
+    return [str(sid).strip() for sid in (source_ids or []) if is_public_source_id(sid)]
+
+
+def scenario_field_eligibility(
+    cfg: dict[str, Any],
+    market: str,
+    offer: dict[str, Any] | None = None,
+) -> tuple[bool, str]:
+    kinds = {str(k) for k in (cfg.get("source_kinds") or [])}
+    if "NEXUS PUBLIC_ONLY" not in kinds:
+        return False, "missing_nexus_public_only_kind"
+    sp = cfg.get("specs") or {}
+    prov = cfg.get("spec_provenance") or {}
+    if not offer:
+        return False, "missing_offer"
+    offer_sids = list(offer.get("source_ids") or ([offer.get("source_id")] if offer.get("source_id") else []))
+    if not offer_sids or not all(is_public_source_id(s) for s in offer_sids):
+        return False, f"unauthorized_offer_provenance:{offer_sids}"
+    cons_field = "measured_consumption_kwh_100km" if sp.get("measured_consumption_kwh_100km") else "wltp_consumption_kwh_100km"
+    if not is_public_source_id(prov.get(cons_field)):
+        return False, f"unauthorized_consumption_provenance:{cons_field}:{prov.get(cons_field)}"
+    if not is_public_source_id(prov.get("gross_vehicle_weight_kg")):
+        return False, f"unauthorized_gvw_provenance:{prov.get('gross_vehicle_weight_kg')}"
+    if market == "AT":
+        if not is_public_source_id(prov.get("at_own_weight_kg")):
+            return False, f"unauthorized_at_own_weight_provenance:{prov.get('at_own_weight_kg')}"
+        pwr_field = "electric_continuous_power_kw" if sp.get("electric_continuous_power_kw") else "electric_peak_power_kw"
+        if not is_public_source_id(prov.get(pwr_field)):
+            return False, f"unauthorized_at_power_provenance:{pwr_field}:{prov.get(pwr_field)}"
+    if not filter_public_source_ids(cfg.get("provenance")):
+        return False, "no_public_provenance_ids"
+    return True, "ok"
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"

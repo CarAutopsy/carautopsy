@@ -115,10 +115,21 @@ def pick_eu_offer(cfg: dict[str, Any], country: str) -> dict[str, Any] | None:
     return None
 
 
-def scenario_visibility(cfg: dict[str, Any]) -> str:
-    """Classify scenario visibility from the configuration's source kinds."""
-    kinds = {str(k) for k in (cfg.get("source_kinds") or [])}
-    return "PUBLIC_ONLY" if "NEXUS PUBLIC_ONLY" in kinds else "INTERNAL"
+def scenario_visibility(cfg: dict[str, Any], market: str | None = None, offer: dict[str, Any] | None = None) -> str:
+    """Classify scenario visibility using per-selected-field public authorization."""
+    if market is None:
+        try:
+            from build_r_int_009_artifacts import filter_public_source_ids
+        except Exception:
+            from scripts.build_r_int_009_artifacts import filter_public_source_ids
+        kinds = {str(k) for k in (cfg.get("source_kinds") or [])}
+        return "PUBLIC_ONLY" if "NEXUS PUBLIC_ONLY" in kinds and filter_public_source_ids(cfg.get("provenance")) else "INTERNAL"
+    try:
+        from build_r_int_009_artifacts import scenario_field_eligibility
+    except Exception:
+        from scripts.build_r_int_009_artifacts import scenario_field_eligibility
+    ok, _ = scenario_field_eligibility(cfg, market, offer)
+    return "PUBLIC_ONLY" if ok else "INTERNAL"
 
 
 def build_engine_payload(
