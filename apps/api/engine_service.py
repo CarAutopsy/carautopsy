@@ -194,6 +194,39 @@ def _customer_record(record: dict[str, Any]) -> dict[str, Any]:
     return projected
 
 
+def _vehicle_summary(record: dict[str, Any], country: str | None = None) -> dict[str, Any]:
+    """Exact vehicle summary consumed by the recovered single-car handoff (PR #340).
+
+    Identity fields are never inferred from a different record or market; the
+    market-specific offer list and adaptation status are reported as-is.
+    """
+    identity = record.get("identity") or {}
+    adapted = _adapted(record, country)
+    price = record.get("price") if isinstance(record.get("price"), dict) else {}
+    offers = record.get("offers") if isinstance(record.get("offers"), list) else []
+    return {
+        "variant_id": record.get("variant_id"),
+        "make": identity.get("make"),
+        "model": identity.get("model"),
+        "variant_name": identity.get("variant_name") or identity.get("variant"),
+        "generation": identity.get("generation"),
+        "model_year_from": identity.get("model_year_from"),
+        "model_year_to": identity.get("model_year_to"),
+        "powertrain": identity.get("powertrain"),
+        "vehicle_class": identity.get("vehicle_class"),
+        "body_style": identity.get("body_style"),
+        "price_tier": price.get("price_tier") or record.get("price_tier"),
+        "offers": offers,
+        "accepted": adapted["accepted"],
+        "missing_mandatory_inputs": adapted["missing_mandatory_inputs"],
+        "approximate_fields": adapted["approximate_fields"],
+        "unavailable_fields": adapted["unavailable_fields"],
+        "owner_decision_fields": adapted["owner_decision_fields"],
+        "validation_failures": adapted["validation_failures"],
+        "quarantined": bool((record.get("extensions") or {}).get("quarantine")),
+    }
+
+
 def _search_variants(query: str, make: str, model: str, year: str, powertrain: str, body_style: str = "") -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for record in VARIANTS:
@@ -883,6 +916,20 @@ class Handler(BaseHTTPRequestHandler):
                 _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "engine_commit": ENGINE_COMMIT, "catalog_revision": CATALOG_REVISION, "country_pack_status": taxes.get("status")})
             elif parsed.path == "/coverage":
                 _json(self, 200, _coverage())
+            elif parsed.path == "/defaults":
+                qs = parse_qs(parsed.query)
+                country = str(qs.get("country", [COUNTRY_DEFAULT])[0] or COUNTRY_DEFAULT).upper()
+                if country not in SUPPORTED_COUNTRIES:
+                    raise ValueError("Select AT or DE")
+                taxes, defaults, _ = country_config(country)
+                _json(self, 200, {
+                    "country": country,
+                    "annual_km_default": defaults.get("annual_km_default"),
+                    "horizon_years_default": defaults.get("horizon_years_default"),
+                    "electricity_tariff_eur_kwh": (defaults.get("electricity") or {}).get("default_tariff_eur_kwh"),
+                    "country_pack_status": taxes.get("status"),
+                    "engine_version": ENGINE_VERSION,
+                })
             elif parsed.path == "/facets":
                 qs = parse_qs(parsed.query)
                 make_filter = qs.get("make", [""])[0].strip().lower()
@@ -913,8 +960,16 @@ class Handler(BaseHTTPRequestHandler):
                 if record is None:
                     _json(self, 404, {"error": "not found"})
                     return
-                adapted = _adapted(record)
-                _json(self, 200, {"record": _customer_record(record), "adapter": adapted})
+                qs = parse_qs(parsed.query)
+                country = str(qs.get("country", [COUNTRY_DEFAULT])[0] or COUNTRY_DEFAULT).upper()
+                if country not in SUPPORTED_COUNTRIES:
+                    raise ValueError("Select AT or DE")
+                adapted = _adapted(record, country)
+                _json(self, 200, {
+                    "record": _customer_record(record),
+                    "adapter": adapted,
+                    "summary": _vehicle_summary(record, country),
+                })
             else:
                 _json(self, 404, {"error": "not found"})
         except Exception as exc:

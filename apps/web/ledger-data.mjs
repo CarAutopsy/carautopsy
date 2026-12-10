@@ -276,6 +276,24 @@ export function consolidatedRow(cfg) {
 
   return {
     id: cfg.config_id,
+    variant: variant ?? null,
+    modelYear: cfg.model_year ?? null,
+    modelYearTo: cfg.production_to ?? null,
+    generation: gen ?? null,
+    bodyStyle: clean(cfg.body_style) ?? null,
+    identityStatus: cfg.identity_status ?? null,
+    // Exact-record scenario inputs for the recovered single-car handoff (PR #340).
+    // Only observations attached to this configuration are exposed; nothing is
+    // borrowed from another model, year, variant or market.
+    estimateInputs: {
+      powertrain: cfg.powertrain,
+      prices: (cfg.market_observations ?? []).filter(o => o.currency === "EUR" && ["uvp_gross", "oem_list_price_brutto_eur", "historical_list_price"].includes(o.price_basis) && positive(o.price_value)).map(o => ({ market: o.market ?? o.country, price: o.price_value, date: o.price_date })),
+      consumption: positive(s.measured_consumption_kwh_100km) ?? positive(s.wltp_consumption_kwh_100km) ?? null,
+      continuousPower: positive(s.electric_continuous_power_kw) ?? null,
+      ownWeight: positive(s.at_own_weight_kg) ?? null,
+      curbWeight: positive(s.curb_weight_kg) ?? null,
+      maxMass: positive(s.gross_vehicle_weight_kg) ?? null,
+    },
     make: safeMake(cfg.make),
     model: clean(cfg.model) ?? "Other",
     name,
