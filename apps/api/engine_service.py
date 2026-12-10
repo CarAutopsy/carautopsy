@@ -365,7 +365,32 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
         ownership_start=ownership_start,
         scenario_registration_date=scenario_registration_date,
     )
+    scenario_identity = {
+        "canonical_vehicle": {"variant_id": variant_id, "market": country},
+        "catalogue_revision": CATALOG_REVISION,
+        "engine_version": ENGINE_VERSION,
+        "engine_commit": ENGINE_COMMIT,
+        "country": country,
+        "country_pack_status": taxes.get("status"),
+        "registration_date": (tco_input.get("registration") or {}).get("first_registration_date") if isinstance(tco_input, dict) else None,
+        "scenario_registration_date": scenario_registration_date,
+        "ownership_start": ownership_start,
+        "years": int(defaults.get("horizon_years_default") or 0),
+        "annual_km": int(defaults.get("annual_km_default") or 0),
+        "electricity_tariff": defaults.get("electricity", {}).get("default_tariff_eur_kwh"),
+        "phev_electric_share": defaults.get("phev_electric_share"),
+        "purchase_price": (tco_input.get("offers") or [{}])[0].get("purchase_price_excl_vat_eur") if isinstance(tco_input, dict) else None,
+        "list_price_minor": (tco_input.get("offers") or [{}])[0].get("list_price_minor") if isinstance(tco_input, dict) else None,
+        "currency": (tco_input.get("offers") or [{}])[0].get("currency") if isinstance(tco_input, dict) else None,
+        "defaults": defaults,
+        "adapted_provenance": sorted({p.get("source_url") for p in (adapted.get("provenance") or []) if isinstance(p, dict) and p.get("source_url")}),
+        "calculation_scope": "scenario",
+    }
+    import hashlib as _hl
+    from scripts.tco_publication import canonical_bytes as _cb
+    scenario_id = "SCN-" + _hl.sha256(_cb(scenario_identity)).hexdigest()[:16]
     return {
+        "scenario_id": scenario_id,
         "variant_id": result.get("variant_id"),
         "adapter": {
             "accepted": adapted["accepted"],
@@ -720,9 +745,25 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                 # economic cost (PR #321 re-audit finding 2).
                 report_vehicles.append(vehicle)
         report["vehicles"] = report_vehicles
+    report_scenario_identity = {
+        "canonical_vehicles": variant_ids,
+        "market": country,
+        "catalogue_revision": CATALOG_REVISION,
+        "engine_version": ENGINE_VERSION,
+        "engine_commit": ENGINE_COMMIT,
+        "annual_km": annual_km,
+        "years": years,
+        "horizon_km": horizon_km,
+        "ownership_start": ownership_start,
+        "scenario_registration_date": scenario_registration_date,
+        "calculation_scope": "report",
+    }
+    import hashlib as _hl
+    from scripts.tco_publication import canonical_bytes as _cb
+    report_scenario_id = "SCN-" + _hl.sha256(_cb(report_scenario_identity)).hexdigest()[:16]
     report = finalize(report)
     html = render_html(report)
-    return {"report": report, "html": html, "mode": mode, "mode_reasons": reasons}
+    return {"scenario_id": report_scenario_id, "report": report, "html": html, "mode": mode, "mode_reasons": reasons}
 
 
 class Handler(BaseHTTPRequestHandler):
