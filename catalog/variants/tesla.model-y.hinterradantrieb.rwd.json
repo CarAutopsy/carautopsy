@@ -20,7 +20,7 @@
   "performance": {
     "electric_motor_continuous_power_w": 114000,
     "electric_motor_peak_power_w": 220000,
-    "drive": "fwd"
+    "drive": "rwd"
   },
   "energy": {
     "battery_usable_wh": 60000,
@@ -173,7 +173,7 @@
       "source_date": "2026-12-06",
       "confidence": "medium",
       "market": "AT",
-      "limitation": "single ADAC Ecotest vehicle; OeAMTC independently measured 20,7 kWh/100 km under winter conditions (5 Grad, Test-Reichweite 302 km) — cold-weather deviation documented; standardized ADAC Ecotest value used for cross-vehicle comparability"
+      "limitation": "ADAC AT6613, Model Y Standard RWD, report dated 2026-07-17, pp. 1 and 16: 16.4 kWh/100 km including charging losses, 438 km tested range, test vehicle first registered 2026-04-20. Test protocol effective 2026-02-01; not comparable without qualification to earlier protocols. Independent OeAMTC Standard RWD winter test reports 20.7 kWh/100 km at 5 C. Conditional measured scenario only; no statutory mass equivalence, universal model-year applicability or publication rights inferred."
     },
     "energy.consumption_wh_km.wltp_combined": {
       "status": "verified",
