@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
 
 from engine.countries._statutory import parse_iso_date  # noqa: E402
 from engine.countries.at import nova_price_base, select_at_offer  # noqa: E402
-from engine.field_provenance import evidence_findings, requires_field_provenance  # noqa: E402
+from engine.field_provenance import claims_verified, evidence_findings, requires_field_provenance  # noqa: E402
 
 DEFAULT_CATALOG = ROOT / "catalog" / "variants"
 SUPPORTED_POWERTRAINS = {"bev", "ice_petrol", "ice_diesel", "hev", "phev"}
@@ -82,7 +82,7 @@ def validate_variant_readiness(
     """
     if mode not in ("calculation", "model"):
         raise ValueError(f"Unsupported readiness mode: {mode!r}")
-    issues = evidence_findings(record, verified=require_verified_fields or requires_field_provenance(record))
+    issues = evidence_findings(record, verified=require_verified_fields or claims_verified(record))
     identity = record.get("identity")
     if not isinstance(identity, dict):
         issues.append("identity must be an object")

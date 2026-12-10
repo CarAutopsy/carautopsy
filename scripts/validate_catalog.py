@@ -94,7 +94,7 @@ def validate_catalog(
             errors.append(f"{path}: {location}: {error.message}")
 
         errors.extend(_validate_battery_capacities(record, path))
-        errors.extend(f"{path}: {finding}" for finding in evidence_findings(record, verified=requires_field_provenance(record)))
+        errors.extend(f"{path}: {finding}" for finding in evidence_findings(record, verified=claims_verified(record)))
 
         variant_id = record.get("variant_id")
         if isinstance(variant_id, str) and variant_id:

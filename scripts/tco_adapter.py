@@ -38,12 +38,18 @@ FIELD_MAP: tuple[tuple[str, tuple[str, ...], bool, str], ...] = (
     ("performance.electric_motor_continuous_power_w", ("performance.electric_motor_continuous_power_w",), True, "positive_number"),
     ("performance.combustion_engine_power_w", ("performance.combustion_engine_power_w",), True, "positive_number"),
     ("emissions.co2_wltp_gpkm", ("emissions.co2_wltp_gpkm",), True, "nonnegative_number"),
+    ("emissions.co2_wltp_weighted_combined_gpkm", ("emissions.co2_wltp_weighted_combined_gpkm",), False, "nonnegative_number"),
+    ("emissions.co2_wltp_weighted_combined_gpkm", ("emissions.co2_wltp_weighted_combined_gpkm",), False, "nonnegative_number"),
     ("energy.consumption_wh_km.real_world", ("energy.consumption_wh_km.real_world",), True, "positive_number"),
     ("energy.consumption_wh_km.wltp_combined", ("energy.consumption_wh_km.wltp_combined",), False, "positive_number"),
+    ("energy.consumption_wh_km.electric_mode", ("energy.consumption_wh_km.electric_mode",), False, "positive_number"),
+    ("extensions.fuel_consumption_l_100km.charge_sustaining", ("extensions.fuel_consumption_l_100km.charge_sustaining",), False, "positive_number"),
     ("extensions.fuel_consumption_l_100km.real_world", ("extensions.fuel_consumption_l_100km.real_world",), True, "positive_number"),
     ("extensions.fuel_consumption_l_100km.wltp_combined", ("extensions.fuel_consumption_l_100km.wltp_combined",), False, "positive_number"),
     ("offers.0.purchase_price_excl_vat_eur", ("offers.0.purchase_price_excl_vat_eur",), True, "positive_number"),
     ("offers.0.list_price_minor", ("offers.0.list_price_minor",), False, "nonnegative_number"),
+    ("offers.0.country", ("offers.0.country", "offers.0.market",), False, "string"),
+    ("offers.0.currency", ("offers.0.currency",), False, "string"),
     ("provenance.confidence", ("provenance.confidence",), False, "string"),
 )
 
@@ -151,7 +157,10 @@ def _field_provenance(record: dict[str, Any], engine_path: str, offer_index: int
         annotation = {}
     price = record.get("price") if isinstance(record.get("price"), dict) else {}
     price_tier = price.get("price_tier")
-    if engine_path == "offers.0.purchase_price_excl_vat_eur" and price_tier == "approximate":
+    if engine_path in ("offers.0.country", "offers.0.currency"):
+        # Offer-inherent metadata: the offer document is its own evidence.
+        status = "verified"
+    elif engine_path == "offers.0.purchase_price_excl_vat_eur" and price_tier == "approximate":
         status = "approximate"
     elif annotation.get("status") in EVIDENCE_STATUSES:
         status = annotation["status"]
