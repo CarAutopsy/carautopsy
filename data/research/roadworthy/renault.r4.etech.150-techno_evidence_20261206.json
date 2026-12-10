@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "evidence_id": "ROADWORTHY-III-renault.r4.etech.150-techno",
+  "operation": "OPERATION ROADWORTHY III batch (deterministic composer pipeline)",
+  "collected_utc": "2026-12-06T23:30:00Z",
+  "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01; AT price from committed atlas batch",
+  "subject": "renault.r4.etech.150-techno",
+  "primary_sources": [
+    {
+      "source_id": "AT-PL",
+      "publisher": "manufacturer Austria (via committed atlas batch record)",
+      "title": "AT price document for r4-at-techno-electric-150",
+      "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+      "retrieved_at": "2026-10-16",
+      "rights": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+      "downstream_record": "data/research/motor_atlas_mistral_b003_20261203.json record_id r4-at-techno-electric-150",
+      "note": "prices documented by the atlas extraction; the atlas batch blob sha256 is recorded in the trial spec"
+    },
+    {
+      "source_id": "ADAC-TEST",
+      "publisher": "ADAC e.V.",
+      "title": "ADAC Autotest: Renault R4 E-Tech Electric 150 Comfort Range 52 kWh Iconic (at6541)",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6541-renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic/renault-r4-e-tech-electric-150-comfort-range-52-kwh-iconic.pdf",
+      "sha256_of_pdf": "ef01f552e1135654ff1770093e0ca51f4f72feb5956bd882305b946b3e16aeb8",
+      "extraction_capture": "data/research/captures/roadworthy_adac_at6541_renault_r4_extract.txt",
+      "rights": "factual technical-data quotation from a published club test"
+    }
+  ],
+  "fields": {
+    "identity.powertrain": {
+      "value": "bev",
+      "source": "atlas batch record + ADAC electric drive",
+      "transform": "enum -> bev",
+      "evidence_status": "verified"
+    },
+    "identity.vehicle_class": {
+      "value": "M1",
+      "basis": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+      "evidence_status": "verified"
+    },
+    "registration.first_registration_date": {
+      "value": "SCENARIO",
+      "scenario_value": "2026-12-06",
+      "basis": "operation scenario: new vehicle",
+      "evidence_status": "scenario"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "value": 1980,
+      "source": "atlas GVW",
+      "evidence_status": "verified",
+      "limitation": "EXACT cross-check: ADAC test car 1.537+443 = 1.980 kg = AT-doc GVW 1.980 kg (same powertrain configuration; ADAC test trim is the German-market Iconic ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â equipment equivalent)"
+    },
+    "dimensions.own_weight_kg": {
+      "value": 1537,
+      "source": "ADAC Autotest: Renault R4 E-Tech Electric 150 Comfort Range 52 kWh Iconic (at6541) Leergewicht/Zuladung (test car)",
+      "evidence_status": "approximate",
+      "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "value": 78000,
+      "source": "AT price list Dauerleistung 78 kW (b003) = ADAC 'Dauerleistung nach Fahrzeugschein 78 kW' (at6541) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â double-sourced",
+      "evidence_status": "verified",
+      "note": "peak separate per retraction #153 rule"
+    },
+    "performance.drive": {
+      "value": "fwd",
+      "source": "ADAC at6541 'Frontantrieb'",
+      "evidence_status": "verified",
+      "note": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
+    },
+    "performance.electric_motor_peak_power_w": {
+      "value": 110000,
+      "source": "ADAC 'Maximale Leistung' / atlas",
+      "evidence_status": "verified",
+      "note": "documentation only; not an adapter or engine input"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "value": 151,
+      "source": "atlas b003 wltp 15,1 = ADAC Motorvarianten 52-kWh column 15,1 (consistent)",
+      "evidence_status": "verified"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "value": 170,
+      "source": "ADAC Ecotest 17,0 kWh/100 km incl. charging losses (Reichweite 349 km)",
+      "evidence_status": "approximate",
+      "limitation": "single ADAC Ecotest vehicle; includes charging losses"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "value": 0,
+      "basis": "BEV tailpipe CO2 = 0; convention per eea-2887803",
+      "evidence_status": "verified"
+    },
+    "purchase_price_excl_vat_eur": {
+      "value": 28991.67,
+      "source": "AT-PL via r4-at-techno-electric-150 (netto documented)",
+      "evidence_status": "verified",
+      "vat_basis": "AT UPE brutto inkl. 20% MwSt, NoVA-Satz 0% laut Dokument; netto documented by the source",
+      "price_date": "2026-10-16"
+    },
+    "list_price_minor": {
+      "value": 3479000,
+      "source": "AT-PL brutto via atlas",
+      "evidence_status": "verified"
+    },
+    "energy.battery_usable_wh": {
+      "value": 52000,
+      "source": "ADAC Batteriegröße nutzbar",
+      "evidence_status": "verified",
+      "limitation": "ADAC 'BatteriegrÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸e gesamt/nutzbar 55,2 kWh/52 kWh' = atlas battery 52 (usable) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â consistent"
+    },
+    "energy.battery_gross_wh": {
+      "value": 55200,
+      "source": "ADAC Batteriegröße gesamt",
+      "evidence_status": "verified",
+      "limitation": "ADAC 'BatteriegrÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸e gesamt/nutzbar 55,2 kWh/52 kWh' = atlas battery 52 (usable) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â consistent"
+    },
+    "warranty": {
+      "vehicle_years": null,
+      "vehicle_km": null,
+      "battery_years": 8,
+      "battery_km": 160000,
+      "battery_soh_threshold_pct": 70,
+      "source": "ADAC 'Garantie/garantierte KapazitÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¤t 8 Jahre, 160.00 km, 70 %' ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â battery warranty; vehicle warranty undocumented -> null",
+      "evidence_status": "verified",
+      "limitation": "battery warranty only where vehicle terms undocumented"
+    }
+  },
+  "open_items": [
+    "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight approximate)",
+    "AT pack VERIFIED gate (G-01..G-25; #280 unmerged) and DATA-RIGHTS clearance remain publication blockers"
+  ]
+}
