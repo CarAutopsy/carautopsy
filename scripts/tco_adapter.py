@@ -48,7 +48,18 @@ FIELD_MAP: tuple[tuple[str, tuple[str, ...], bool, str], ...] = (
 )
 
 BEV_ONLY = ("performance.electric_motor_continuous_power_w", "energy.consumption_wh_km.real_world")
+PHEV_EVIDENCE_ONLY = (
+    "emissions.co2_wltp_weighted_combined_gpkm",
+    "energy.consumption_wh_km.electric_mode",
+    "extensions.fuel_consumption_l_100km.charge_sustaining",
+)
 ICE_ONLY = ("performance.combustion_engine_power_w", "extensions.fuel_consumption_l_100km.real_world")
+# The VAT-exclusive purchase price is the statutory NoVA base; only NoVA-liable
+# powertrains require it (BEV is NoVA-exempt, so a gross-only offer stays
+# calculation-ready and the selected acquisition basis decides which price is
+# validated, PR #321 re-audit finding 3).
+NOVA_BASE_ONLY = ("offers.0.purchase_price_excl_vat_eur",)
+NOVA_LIABLE_POWERTRAINS = {"ice_petrol", "ice_diesel", "hev", "phev"}
 
 
 class AdapterError(RuntimeError):
@@ -82,12 +93,29 @@ def _get(record: dict[str, Any], path: str) -> Any:
 
 def _set(target: dict[str, Any], path: str, value: Any) -> None:
     parts = path.split(".")
-    current = target
-    for part in parts[:-1]:
-        if part not in current or not isinstance(current[part], dict):
-            current[part] = {}
-        current = current[part]
-    current[parts[-1]] = value
+    current: Any = target
+    for index, part in enumerate(parts):
+        is_last = index == len(parts) - 1
+        if part.isdigit():
+            # numeric segment: container must be a list (engine contract,
+            # e.g. "offers.0.purchase_price_excl_vat_eur" -> offers: [ {...} ])
+            if not isinstance(current, list):
+                raise AdapterError("INVALID_INPUT")
+            while len(current) <= int(part):
+                current.append({})
+            if is_last:
+                current[int(part)] = value
+                return
+            current = current[int(part)]
+        else:
+            if is_last:
+                current[part] = value
+                return
+            nxt = parts[index + 1]
+            default: Any = [] if nxt.isdigit() else {}
+            if not isinstance(current.get(part), type(default)):
+                current[part] = default
+            current = current[part]
 
 
 def _valid_value(kind: str, value: Any) -> bool:
@@ -112,9 +140,13 @@ def _valid_value(kind: str, value: Any) -> bool:
     return False
 
 
-def _field_provenance(record: dict[str, Any], engine_path: str) -> dict[str, Any]:
+def _field_provenance(record: dict[str, Any], engine_path: str, offer_index: int = 0) -> dict[str, Any]:
     annotations = record.get("field_provenance")
-    annotation = annotations.get(engine_path) if isinstance(annotations, dict) else None
+    annotation = None
+    if isinstance(annotations, dict):
+        annotation = annotations.get(engine_path)
+        if not isinstance(annotation, dict) and offer_index and engine_path.startswith("offers.0."):
+            annotation = annotations.get(f"offers.{offer_index}.{engine_path[len('offers.0.'):]} ", None) if False else annotations.get(f"offers.{offer_index}.{engine_path[len('offers.0.'):]}")
     if not isinstance(annotation, dict):
         annotation = {}
     price = record.get("price") if isinstance(record.get("price"), dict) else {}
@@ -140,13 +172,41 @@ def _field_provenance(record: dict[str, Any], engine_path: str) -> dict[str, Any
 def _applicable_mandatory(engine_path: str, powertrain: str | None) -> bool:
     if engine_path in BEV_ONLY:
         return powertrain == "bev"
+    if engine_path in PHEV_EVIDENCE_ONLY:
+        return powertrain == "phev"
+    if engine_path in NOVA_BASE_ONLY:
+        return powertrain in NOVA_LIABLE_POWERTRAINS
     if engine_path in ICE_ONLY:
         return powertrain in {"ice_petrol", "ice_diesel", "hev", "phev"}
     return True
 
 
-def adapt_record(record: dict[str, Any]) -> dict[str, Any]:
-    """Produce a report for one record; never mutate the input."""
+def _select_offer_index(record: dict[str, Any], country: str | None) -> int:
+    """Index of the first offer tagged with ``country`` (country or market).
+
+    ``0`` when no country is requested or no offer carries the tag, which
+    keeps the historical first-offer behaviour for unscoped callers.
+    """
+    if not isinstance(country, str) or not country.strip():
+        return 0
+    code = country.strip().upper()
+    offers = record.get("offers")
+    if not isinstance(offers, list):
+        return 0
+    for index, offer in enumerate(offers):
+        if isinstance(offer, dict) and str(offer.get("country") or offer.get("market") or "").upper() == code:
+            return index
+    return 0
+
+
+def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str, Any]:
+    """Produce a report for one record; never mutate the input.
+
+    With ``country``, the mapped offer is the first offer tagged with that
+    country or market, so a foreign-market offer never feeds another market's
+    calculation (PR #321 re-audit finding 8). Without ``country`` the first
+    offer is mapped, as before.
+    """
     variant_id = record.get("variant_id") if isinstance(record, dict) else None
     if not isinstance(record, dict):
         return {
@@ -159,6 +219,7 @@ def adapt_record(record: dict[str, Any]) -> dict[str, Any]:
         }
 
     powertrain = _get(record, "identity.powertrain")
+    offer_index = _select_offer_index(record, country)
     mapped: dict[str, Any] = {}
     provenance: list[dict[str, Any]] = []
     mapped_fields: list[str] = []
@@ -167,10 +228,16 @@ def adapt_record(record: dict[str, Any]) -> dict[str, Any]:
     approximate: list[str] = []
     unavailable: list[str] = []
     owner_decision: list[str] = []
-    validation_failures = evidence_findings(record, verified=requires_field_provenance(record))
+    # Strict independent-provenance gating applies only to records that claim
+    # verified status. Proposed catalogue candidates keep their source-URL
+    # provenance for adapter acceptance (no fabricated artifact bindings).
+    validation_failures = evidence_findings(record, verified=claims_verified(record))
 
     for engine_path, sources, mandatory, kind in FIELD_MAP:
-        raw = next((_get(record, source) for source in sources if _get(record, source) is not None), None)
+        read_sources = sources
+        if offer_index and engine_path.startswith("offers.0."):
+            read_sources = tuple(source.replace("offers.0.", f"offers.{offer_index}.") for source in sources)
+        raw = next((_get(record, source) for source in read_sources if _get(record, source) is not None), None)
         applicable = _applicable_mandatory(engine_path, powertrain if isinstance(powertrain, str) else None)
         if raw is None:
             unmapped.append(engine_path)
@@ -184,7 +251,7 @@ def adapt_record(record: dict[str, Any]) -> dict[str, Any]:
             if mandatory and applicable:
                 missing.append(engine_path)
             continue
-        prov = _field_provenance(record, engine_path)
+        prov = _field_provenance(record, engine_path, offer_index)
         if prov["status"] == "owner_decision_required":
             owner_decision.append(engine_path)
             unmapped.append(engine_path)

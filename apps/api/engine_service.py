@@ -69,9 +69,17 @@ def _load_catalogue() -> tuple[list[dict[str, Any]], str, list[str]]:
             continue
         seen.add(variant_id)
         records.append(record)
-    revision = hashlib.sha256(
-        json.dumps(sorted(item["variant_id"] for item in records), sort_keys=True).encode("utf-8")
-    ).hexdigest()[:16]
+    # Content-sensitive revision: canonicalise every accepted record (sorted
+    # keys, compact separators, stable record order) so that any change to
+    # prices, weights, power, energy, identity or provenance invalidates the
+    # revision, while whitespace or JSON key ordering alone does not.
+    canonical = json.dumps(
+        sorted(records, key=lambda r: r.get("variant_id", "")),
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+    revision = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
     return records, revision, errors
 
 
