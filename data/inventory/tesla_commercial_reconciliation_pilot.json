@@ -1,0 +1,580 @@
+{
+  "schema_version": 1,
+  "scope": "PUBLIC_ONLY",
+  "purpose": "NON_AUTHORITATIVE_COMMERCIAL_RECONCILIATION_PILOT",
+  "source_inventory_git_blob": "bfb8b12f40f46919001c73ee0aadda19c48f9dbb",
+  "source_records": 24,
+  "by_model": {
+    "Model 3": 13,
+    "Model Y": 11
+  },
+  "commercial_groups": [
+    {
+      "commercial_group_id": "tesla.model-3.highland.base_rwd",
+      "model": "Model 3",
+      "generation": "Highland",
+      "commercial_label": "RWD",
+      "classification": "CURRENT_NAME_CANDIDATE_GROUP",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-3.highland.standard-rwd.bev",
+          "model": "Model 3",
+          "raw_variant": "Standard Range RWD",
+          "recorded_model_year": null,
+          "recorded_body_style": null,
+          "recorded_drivetrain": null,
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 1,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        },
+        {
+          "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+          "model": "Model 3",
+          "raw_variant": "Standard Range RWD",
+          "recorded_model_year": 2023,
+          "recorded_body_style": "sedan",
+          "recorded_drivetrain": "RWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 2,
+          "conflict_count": 0,
+          "quarantine_notice_count": 1
+        },
+        {
+          "config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
+          "model": "Model 3",
+          "raw_variant": "Standard Range RWD",
+          "recorded_model_year": 2026,
+          "recorded_body_style": "sedan",
+          "recorded_drivetrain": null,
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 0,
+          "conflict_count": 0,
+          "quarantine_notice_count": 1
+        }
+      ],
+      "pair_review": [
+        {
+          "left": "tesla.model-3.highland.standard-rwd.bev",
+          "right": "tesla.model-3.highland.standard-rwd.my2023.bev",
+          "differing_nonnull_spec_fields": [],
+          "disposition": "NO_MERGE_WITHOUT_EXACT_IDENTITY"
+        },
+        {
+          "left": "tesla.model-3.highland.standard-rwd.bev",
+          "right": "tesla.model-3.highland.standard-rwd.my2026.bev",
+          "differing_nonnull_spec_fields": [],
+          "disposition": "NO_MERGE_WITHOUT_EXACT_IDENTITY"
+        },
+        {
+          "left": "tesla.model-3.highland.standard-rwd.my2023.bev",
+          "right": "tesla.model-3.highland.standard-rwd.my2026.bev",
+          "differing_nonnull_spec_fields": [],
+          "disposition": "NO_MERGE_WITHOUT_EXACT_IDENTITY"
+        }
+      ]
+    },
+    {
+      "commercial_group_id": "tesla.model-3.highland.lr_awd",
+      "model": "Model 3",
+      "generation": "Highland",
+      "commercial_label": "Premium Long Range AWD",
+      "classification": "CURRENT_NAME_CANDIDATE_GROUP",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-3.highland.long-range-awd.bev",
+          "model": "Model 3",
+          "raw_variant": "Long Range AWD",
+          "recorded_model_year": null,
+          "recorded_body_style": null,
+          "recorded_drivetrain": null,
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 0,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        },
+        {
+          "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
+          "model": "Model 3",
+          "raw_variant": "Long Range AWD",
+          "recorded_model_year": 2023,
+          "recorded_body_style": "sedan",
+          "recorded_drivetrain": "AWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 2,
+          "conflict_count": 0,
+          "quarantine_notice_count": 1
+        }
+      ],
+      "pair_review": [
+        {
+          "left": "tesla.model-3.highland.long-range-awd.bev",
+          "right": "tesla.model-3.highland.long-range-awd.my2023.bev",
+          "differing_nonnull_spec_fields": [],
+          "disposition": "NO_MERGE_WITHOUT_EXACT_IDENTITY"
+        }
+      ]
+    },
+    {
+      "commercial_group_id": "tesla.model-3.highland.lr_rwd",
+      "model": "Model 3",
+      "generation": "Highland",
+      "commercial_label": "Premium Long Range RWD",
+      "classification": "CURRENT_NAME_CANDIDATE_GROUP",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-3.highland.long-range-rwd.bev",
+          "model": "Model 3",
+          "raw_variant": "Long Range RWD",
+          "recorded_model_year": null,
+          "recorded_body_style": null,
+          "recorded_drivetrain": null,
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 0,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        },
+        {
+          "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
+          "model": "Model 3",
+          "raw_variant": "Long Range RWD",
+          "recorded_model_year": 2024,
+          "recorded_body_style": "sedan",
+          "recorded_drivetrain": "RWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 2,
+          "conflict_count": 0,
+          "quarantine_notice_count": 1
+        }
+      ],
+      "pair_review": [
+        {
+          "left": "tesla.model-3.highland.long-range-rwd.bev",
+          "right": "tesla.model-3.highland.long-range-rwd.my2024.bev",
+          "differing_nonnull_spec_fields": [],
+          "disposition": "NO_MERGE_WITHOUT_EXACT_IDENTITY"
+        }
+      ]
+    },
+    {
+      "commercial_group_id": "tesla.model-3.highland.performance",
+      "model": "Model 3",
+      "generation": "Highland",
+      "commercial_label": "Performance AWD",
+      "classification": "CURRENT_NAME_CANDIDATE_GROUP",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
+          "model": "Model 3",
+          "raw_variant": "Performance",
+          "recorded_model_year": 2024,
+          "recorded_body_style": "sedan",
+          "recorded_drivetrain": "AWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 2,
+          "conflict_count": 0,
+          "quarantine_notice_count": 1
+        },
+        {
+          "config_id": "tesla.model-3.highland.performance.bev",
+          "model": "Model 3",
+          "raw_variant": "Performance",
+          "recorded_model_year": null,
+          "recorded_body_style": null,
+          "recorded_drivetrain": null,
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 0,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        }
+      ],
+      "pair_review": [
+        {
+          "left": "tesla.model-3.highland.performance.awd.my2024.bev",
+          "right": "tesla.model-3.highland.performance.bev",
+          "differing_nonnull_spec_fields": [],
+          "disposition": "NO_MERGE_WITHOUT_EXACT_IDENTITY"
+        }
+      ]
+    },
+    {
+      "commercial_group_id": "tesla.model-3.pre-highland.lr_awd",
+      "model": "Model 3",
+      "generation": "Pre-Highland",
+      "commercial_label": "Long Range AWD",
+      "classification": "HISTORICAL_COMMERCIAL_FAMILY",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-3.pre-highland.long-range-awd.my2021.bev",
+          "model": "Model 3",
+          "raw_variant": "Long Range AWD",
+          "recorded_model_year": 2021,
+          "recorded_body_style": "sedan",
+          "recorded_drivetrain": "AWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 1,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        }
+      ],
+      "pair_review": []
+    },
+    {
+      "commercial_group_id": "tesla.model-3.pre-highland.performance",
+      "model": "Model 3",
+      "generation": "Pre-Highland",
+      "commercial_label": "Performance AWD",
+      "classification": "HISTORICAL_COMMERCIAL_FAMILY",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-3.pre-highland.performance.awd.my2021.bev",
+          "model": "Model 3",
+          "raw_variant": "Performance",
+          "recorded_model_year": 2021,
+          "recorded_body_style": "sedan",
+          "recorded_drivetrain": "AWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 1,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        }
+      ],
+      "pair_review": []
+    },
+    {
+      "commercial_group_id": "tesla.model-3.pre-highland.sr_plus",
+      "model": "Model 3",
+      "generation": "Pre-Highland",
+      "commercial_label": "Standard Range Plus",
+      "classification": "HISTORICAL_COMMERCIAL_FAMILY",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev",
+          "model": "Model 3",
+          "raw_variant": "Standard Range Plus",
+          "recorded_model_year": 2021,
+          "recorded_body_style": "sedan",
+          "recorded_drivetrain": "RWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 1,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        }
+      ],
+      "pair_review": []
+    },
+    {
+      "commercial_group_id": "tesla.model-y.juniper.base_rwd",
+      "model": "Model Y",
+      "generation": "Juniper",
+      "commercial_label": "RWD",
+      "classification": "CURRENT_NAME_CANDIDATE_GROUP",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-y.juniper.standard-rwd.bev",
+          "model": "Model Y",
+          "raw_variant": "Standard Range RWD",
+          "recorded_model_year": null,
+          "recorded_body_style": null,
+          "recorded_drivetrain": null,
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 2,
+          "conflict_count": 1,
+          "quarantine_notice_count": 1
+        },
+        {
+          "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+          "model": "Model Y",
+          "raw_variant": "Standard Range RWD",
+          "recorded_model_year": 2025,
+          "recorded_body_style": "SUV",
+          "recorded_drivetrain": "RWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 3,
+          "conflict_count": 1,
+          "quarantine_notice_count": 0
+        }
+      ],
+      "pair_review": [
+        {
+          "left": "tesla.model-y.juniper.standard-rwd.bev",
+          "right": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+          "differing_nonnull_spec_fields": [
+            "at_own_weight_kg",
+            "wltp_range_km"
+          ],
+          "disposition": "KEEP_DISTINCT_PENDING_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "commercial_group_id": "tesla.model-y.juniper.lr_awd",
+      "model": "Model Y",
+      "generation": "Juniper",
+      "commercial_label": "Premium Long Range AWD",
+      "classification": "CURRENT_NAME_CANDIDATE_GROUP",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+          "model": "Model Y",
+          "raw_variant": "Long Range AWD",
+          "recorded_model_year": 2025,
+          "recorded_body_style": "suv",
+          "recorded_drivetrain": "AWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 1,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        }
+      ],
+      "pair_review": []
+    },
+    {
+      "commercial_group_id": "tesla.model-y.juniper.lr_rwd",
+      "model": "Model Y",
+      "generation": "Juniper",
+      "commercial_label": "Premium Long Range RWD",
+      "classification": "CURRENT_NAME_CANDIDATE_GROUP",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
+          "model": "Model Y",
+          "raw_variant": "Long Range RWD (Maximum Range)",
+          "recorded_model_year": null,
+          "recorded_body_style": null,
+          "recorded_drivetrain": null,
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 1,
+          "conflict_count": 0,
+          "quarantine_notice_count": 1
+        },
+        {
+          "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+          "model": "Model Y",
+          "raw_variant": "Long Range RWD (Maximum Range)",
+          "recorded_model_year": 2025,
+          "recorded_body_style": "suv",
+          "recorded_drivetrain": "RWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 1,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        }
+      ],
+      "pair_review": [
+        {
+          "left": "tesla.model-y.juniper.long-range-rwd.bev",
+          "right": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+          "differing_nonnull_spec_fields": [
+            "wltp_consumption_kwh_100km",
+            "wltp_range_km"
+          ],
+          "disposition": "KEEP_DISTINCT_PENDING_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "commercial_group_id": "tesla.model-y.juniper.performance",
+      "model": "Model Y",
+      "generation": "Juniper",
+      "commercial_label": "Performance AWD",
+      "classification": "CURRENT_NAME_CANDIDATE_GROUP",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+          "model": "Model Y",
+          "raw_variant": "Performance",
+          "recorded_model_year": 2025,
+          "recorded_body_style": "suv",
+          "recorded_drivetrain": "AWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 1,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        }
+      ],
+      "pair_review": []
+    },
+    {
+      "commercial_group_id": "tesla.model-y.pre-juniper.base_rwd",
+      "model": "Model Y",
+      "generation": "Pre-Juniper",
+      "commercial_label": "Standard Range RWD",
+      "classification": "HISTORICAL_COMMERCIAL_FAMILY",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
+          "model": "Model Y",
+          "raw_variant": "Standard Range RWD",
+          "recorded_model_year": 2021,
+          "recorded_body_style": "suv",
+          "recorded_drivetrain": "RWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 1,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        },
+        {
+          "config_id": "tesla.model-y.pre-juniper.standard-rwd.my2024.bev",
+          "model": "Model Y",
+          "raw_variant": "Standard Range RWD",
+          "recorded_model_year": 2024,
+          "recorded_body_style": "SUV",
+          "recorded_drivetrain": "RWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 0,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        }
+      ],
+      "pair_review": [
+        {
+          "left": "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
+          "right": "tesla.model-y.pre-juniper.standard-rwd.my2024.bev",
+          "differing_nonnull_spec_fields": [
+            "battery_gross_kwh",
+            "battery_usable_kwh"
+          ],
+          "disposition": "KEEP_DISTINCT_PENDING_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "commercial_group_id": "tesla.model-y.pre-juniper.lr_awd",
+      "model": "Model Y",
+      "generation": "Pre-Juniper",
+      "commercial_label": "Long Range AWD",
+      "classification": "HISTORICAL_COMMERCIAL_FAMILY",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
+          "model": "Model Y",
+          "raw_variant": "Long Range AWD",
+          "recorded_model_year": 2021,
+          "recorded_body_style": "suv",
+          "recorded_drivetrain": "AWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 1,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        },
+        {
+          "config_id": "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
+          "model": "Model Y",
+          "raw_variant": "Long Range AWD",
+          "recorded_model_year": 2024,
+          "recorded_body_style": "SUV",
+          "recorded_drivetrain": "AWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 0,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        }
+      ],
+      "pair_review": [
+        {
+          "left": "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
+          "right": "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
+          "differing_nonnull_spec_fields": [
+            "battery_gross_kwh",
+            "battery_usable_kwh",
+            "electric_peak_power_kw"
+          ],
+          "disposition": "KEEP_DISTINCT_PENDING_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "commercial_group_id": "tesla.model-y.pre-juniper.performance",
+      "model": "Model Y",
+      "generation": "Pre-Juniper",
+      "commercial_label": "Performance AWD",
+      "classification": "HISTORICAL_COMMERCIAL_FAMILY",
+      "production_from": null,
+      "production_to": null,
+      "technical_resolution": "UNVERIFIED",
+      "members": [
+        {
+          "config_id": "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
+          "model": "Model Y",
+          "raw_variant": "Performance",
+          "recorded_model_year": 2021,
+          "recorded_body_style": "suv",
+          "recorded_drivetrain": "AWD",
+          "identity_status": "RESOLVED_CONFIGURATION",
+          "market_observation_count": 1,
+          "conflict_count": 0,
+          "quarantine_notice_count": 0
+        }
+      ],
+      "pair_review": []
+    }
+  ],
+  "unresolved_observations": [
+    {
+      "config_id": "tesla.model-3.standard-rwd.bev",
+      "model": "Model 3",
+      "raw_variant": "Standard Range RWD",
+      "recorded_model_year": null,
+      "recorded_body_style": null,
+      "recorded_drivetrain": null,
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "market_observation_count": 1,
+      "conflict_count": 0,
+      "quarantine_notice_count": 0
+    }
+  ],
+  "summary": {
+    "groups": 14,
+    "current_name_candidate_groups": 8,
+    "historical_groups": 6,
+    "unresolved": 1,
+    "technical_merges": 0,
+    "financial_promotions": 0
+  },
+  "limitations": [
+    "Candidate grouping only; not an offer authorization or technical identity resolution.",
+    "No production interval inferred from model years or offer dates.",
+    "No technical specifications, prices, identifiers or engine readiness transferred between records.",
+    "Requires market-specific OEM offer evidence and exact technical linkage before runtime adoption."
+  ]
+}

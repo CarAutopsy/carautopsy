@@ -926,6 +926,11 @@ class Handler(BaseHTTPRequestHandler):
             payload = _read_body(self)
             if parsed.path == "/scenario":
                 _json(self, 200, _calculate_scenario(payload))
+            elif parsed.path == "/estimate-bev":
+                # Loopback-only synthetic M1 BEV scenario. All inputs remain
+                # USER_ASSUMPTION; no catalogue record is read, altered or
+                # promoted. Recovered from PR #349's Phase 5a contract.
+                _json(self, 200, _estimate_bev(payload))
             elif parsed.path == "/report":
                 _json(self, 200, _report(payload))
             elif parsed.path == "/finance":
