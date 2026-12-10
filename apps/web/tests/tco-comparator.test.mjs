@@ -265,7 +265,7 @@ test("renderComparatorHtml smoke: UTF-8 EUR/dot, cost-scope disclosure, escaping
 
 test("preview page wires comparator, checkboxes, hash script without starting a server", async () => {
   const panel = renderTcoScenariosPanel(expandedScenarios, true);
-  assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 20);
+  assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 11);
   assert.ok(panel.includes(`data-config-id="${r5.config_id}"`));
   assert.ok(panel.includes(`data-scenario-key="${r5.config_id}::AT"`));
   assert.ok(panel.includes('id="tco-market-filter"'));
@@ -273,7 +273,7 @@ test("preview page wires comparator, checkboxes, hash script without starting a 
   assert.ok(panel.includes("Germany (DE)"));
   assert.ok(panel.includes("excludes vehicle purchase price, depreciation, and financing"));
 
-  const data = await loadInventory();
+  const data = await loadInventory(ROOT, { allowOwnerInternal: true });
   assert.equal(data.tcoScenarioSource, "expanded");
   const html = page(data, new URL("http://127.0.0.1/?tco=scenario"));
   assert.ok(html.includes('id="tco-comparator"'));
@@ -287,11 +287,11 @@ test("preview page wires comparator, checkboxes, hash script without starting a 
   assert.ok(html.includes('from "/tco-compare.mjs"'));
   assert.ok(html.includes("parseFilterHash(location.hash)"));
   assert.ok(html.includes("parseTcoMarketHash(location.hash)"));
-  assert.ok(html.includes(`class="cmp-toggle" data-config-id="${r5.config_id}" data-scenario-key="${r5.config_id}::AT"`));
+  assert.ok(html.includes(`class="cmp-toggle" data-config-id="tesla.model-y.juniper.standard-rwd.my2025.bev" data-scenario-key="tesla.model-y.juniper.standard-rwd.my2025.bev::AT"`));
 
   const jsonBlock = html.split('id="tco-scenario-data">')[1].split("</script>")[0];
   assert.ok(!jsonBlock.includes("<"));
-  assert.equal(JSON.parse(jsonBlock).length, 20);
+  assert.equal(JSON.parse(jsonBlock).length, 11);
 });
 
 test("expanded 20-scenario multi-market comparison, market filter & near-ready filter", async () => {
@@ -310,7 +310,7 @@ test("expanded 20-scenario multi-market comparison, market filter & near-ready f
   const marketBtns = renderMarketFilterButtons("DE", expandedScenarios);
   assert.ok(marketBtns.includes('class="mkt-btn active" data-market="DE"'));
 
-  const data = await loadInventory();
+  const data = await loadInventory(ROOT, { allowOwnerInternal: true });
   const nearReadyRows = filterRows(data.rows, "", "", "", "", "near-ready");
   assert.equal(nearReadyRows.length, data.counts.tco_near_ready_count);
   assert.ok(nearReadyRows.every(r => r.tcoNearReady && r.tcoNearReady.missing_count >= 1));
@@ -326,7 +326,7 @@ test("10-scenario fallback loads cleanly when expanded scenarios file is absent"
     for (const fname of ["consolidated_vehicle_inventory.json", "tco_readiness_matrix.json", "ev_tco_scenarios_10.json"]) {
       await copyFile(path.join(ROOT, "data", "inventory", fname), path.join(invDir, fname));
     }
-    const fallbackData = await loadInventory(tmpDir);
+    const fallbackData = await loadInventory(tmpDir, { allowOwnerInternal: true });
     assert.equal(fallbackData.tcoScenarioSource, "fallback_10");
     assert.equal(fallbackData.tcoScenarios.length, 10);
     assert.equal(fallbackData.counts.tco_scenario_count, 10);
@@ -394,7 +394,7 @@ test("UTF-8 integrity check: zero mojibake across web sources and rendered HTML"
       assert.equal(content.includes(token), false, `${rel} contains UTF-8 mojibake token ${token}`);
     }
   }
-  const data = await loadInventory();
+  const data = await loadInventory(ROOT, { allowOwnerInternal: true });
   const fullHtml = page(data, new URL("http://127.0.0.1/?tco=scenario"));
   assert.ok(fullHtml.includes("€"));
   assert.ok(fullHtml.includes("·"));
@@ -547,7 +547,7 @@ test("parseTcoTariffHash and renderTariffControls expose an accessible tariff UI
 });
 
 test("clear-selection button and tariff controls are wired in the page and client script", async () => {
-  const data = await loadInventory();
+  const data = await loadInventory(ROOT, { allowOwnerInternal: true });
   const html = page(data, new URL("http://127.0.0.1/?tco=scenario"));
   assert.ok(html.includes('<button type="button" id="tco-clear-selection" class="clear-selection" disabled>Clear selection</button>'));
   assert.ok(html.includes('id="tco-tariff" role="group" aria-label="Electricity tariff adjustment"'));

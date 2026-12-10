@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { loadInventory, filterRows, lookupExactNationalCode, ROOT, canonicalRow, atlasRow, consolidatedRow } from "../ledger-data.mjs";
 
 test("consolidated inventory merges all eligible research and canonical sources", async () => {
-  const data = await loadInventory();
+  const data = await loadInventory(ROOT, { allowOwnerInternal: true });
   assert.ok(data.counts.unique_configurations >= 900);
   assert.ok(data.counts.nexus_eligible_issues >= 150);
   assert.ok(data.counts.motor_atlas_correction_applications > 0);
@@ -59,7 +59,7 @@ test("restricted canonical values are withheld and null measurements are absent"
 });
 
 test("ROSETTA identifiers are searchable via filterRows with rights and match status", async () => {
-  const data = await loadInventory();
+  const data = await loadInventory(ROOT, { allowOwnerInternal: true });
 
   if (data.ownerInternal) {
     const natMatches = filterRows(data.rows, "267620");

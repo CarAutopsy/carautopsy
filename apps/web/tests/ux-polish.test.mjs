@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { loadInventory, sortRows, filterRows, CATALOGUE_SORT_KEYS } from "../ledger-data.mjs";
+import { loadInventory, sortRows, filterRows, CATALOGUE_SORT_KEYS, ROOT } from "../ledger-data.mjs";
 import { renderComparatorHtml, renderMileageButtons, buildTcoComparison } from "../tco-compare.mjs";
 import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 
-const data = await loadInventory();
+const data = await loadInventory(ROOT, { allowOwnerInternal: true });
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
 const r5 = scenarios.find(s => s.config_id === "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev");
 const scenarioPage = page(data, new URL("http://127.0.0.1/?tco=scenario"));
