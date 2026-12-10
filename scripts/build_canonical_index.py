@@ -53,16 +53,20 @@ def _field_provenance(conn: sqlite3.Connection, ca_id: str) -> dict:
     return result
 
 
-def _offers(conn: sqlite3.Connection, ca_id: str) -> list[dict]:
+def _offers(conn, ca_id):
     rows = conn.execute(
         "SELECT market, currency, list_price_gross_minor, list_price_net_minor, vat_rate, "
-        "vat_basis, price_tier, valid_from, source_url, source_licence, availability "
+        "vat_basis, price_tier, valid_from, source_url, source_licence, availability, offer_label "
         "FROM market_offer WHERE ca_id = ? AND tco_ready = 1 "
         "ORDER BY market, offer_label, valid_from",
         (ca_id,),
     ).fetchall()
     result = []
     for row in rows:
+        if row["price_tier"] == "unknown" or row["list_price_gross_minor"] is None:
+            raise ValueError(
+                f"{ca_id}: tco_ready offer has unknown price_tier or missing list_price_gross_minor"
+            )
         result.append({
             "currency": row["currency"],
             "market": row["market"],
@@ -72,10 +76,13 @@ def _offers(conn: sqlite3.Connection, ca_id: str) -> list[dict]:
             ),
             "list_price_minor": row["list_price_gross_minor"],
             "price_date": row["valid_from"],
+            "price_as_of": row["valid_from"],
             "vat_basis": row["vat_basis"],
             "source_url": row["source_url"],
             "license": row["source_licence"],
             "uncertainty": row["price_tier"],
+            "availability": row["availability"],
+            "vat_rate": row["vat_rate"],
         })
     return result
 
@@ -179,6 +186,37 @@ def build(db_path: Path, out_dir: Path) -> None:
                 "market": None,
             })
             variant = _variant(row, offers, provenance)
+
+            sources = []
+            seen = set()
+            for fp in provenance.values():
+                url = fp.get("source_url")
+                if not url or url in seen:
+                    continue
+                seen.add(url)
+                conf = fp.get("confidence")
+                if conf in {"official_authority", "official_manufacturer"}:
+                    mapped = "official"
+                elif conf in {"club_test", "dealer_document"}:
+                    mapped = "medium"
+                else:
+                    mapped = "low"
+                sources.append({
+                    "name": url,
+                    "url": url,
+                    "retrieved": fp.get("source_date"),
+                    "confidence": mapped,
+                    "role": "field_evidence",
+                })
+            sources.sort(key=lambda item: item["url"])
+            variant["provenance"]["sources"] = sources
+            if sources:
+                variant["provenance"]["confidence"] = confidence_tier(
+                    {"provenance": {"sources": sources, "reviewed_by": None}}
+                )["tier"]
+            else:
+                variant["provenance"]["confidence"] = "low"
+            variant["warranty"] = {}
 
             variant_path = out_variants / f"{ca_id}.json"
             variant_path.write_text(
