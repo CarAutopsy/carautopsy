@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
 
 from engine.countries._statutory import parse_iso_date  # noqa: E402
 from engine.countries.at import nova_price_base, select_at_offer  # noqa: E402
+from engine.field_provenance import evidence_findings, requires_field_provenance  # noqa: E402
 
 DEFAULT_CATALOG = ROOT / "catalog" / "variants"
 SUPPORTED_POWERTRAINS = {"bev", "ice_petrol", "ice_diesel", "hev", "phev"}
@@ -69,6 +70,7 @@ def validate_variant_readiness(
     *,
     mode: str = "calculation",
     scenario_registration_date: str | date | None = None,
+    require_verified_fields: bool = False,
 ) -> list[str]:
     """Return all readiness findings; malformed nested data never aborts a catalog scan.
 
@@ -80,7 +82,7 @@ def validate_variant_readiness(
     """
     if mode not in ("calculation", "model"):
         raise ValueError(f"Unsupported readiness mode: {mode!r}")
-    issues: list[str] = []
+    issues = evidence_findings(record, verified=require_verified_fields or requires_field_provenance(record))
     identity = record.get("identity")
     if not isinstance(identity, dict):
         issues.append("identity must be an object")
@@ -208,6 +210,7 @@ def validate_catalog_readiness(
     *,
     mode: str = "calculation",
     scenario_registration_date: str | date | None = None,
+    require_verified_fields: bool = False,
 ) -> list[dict[str, Any]]:
     """Return findings for each JSON record without inventing defaults."""
     if mode not in ("calculation", "model"):
@@ -232,6 +235,7 @@ def validate_catalog_readiness(
             taxes,
             mode=mode,
             scenario_registration_date=scenario_registration_date,
+            require_verified_fields=require_verified_fields,
         )
         if issues:
             variant_id = record.get("variant_id")
