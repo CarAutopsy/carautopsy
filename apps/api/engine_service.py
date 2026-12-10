@@ -288,6 +288,8 @@ def _coverage() -> dict[str, Any]:
 def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
     annual_km = payload.get("annual_km")
     if annual_km is not None:
+        if isinstance(annual_km, bool):
+            raise ValueError("annual_km must be a whole number")
         if isinstance(annual_km, float) and not annual_km.is_integer():
             raise ValueError("annual_km must be a whole number")
         if isinstance(annual_km, str):
@@ -305,6 +307,8 @@ def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
             raise ValueError(f"annual_km must be between {MIN_ANNUAL_KM} and {MAX_ANNUAL_KM}")
     years = payload.get("years")
     if years is not None:
+        if isinstance(years, bool):
+            raise ValueError("years must be a whole number")
         if isinstance(years, float) and not years.is_integer():
             raise ValueError("years must be a whole number")
         if isinstance(years, str):
@@ -564,6 +568,86 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
         raise ValueError(f"unknown finance type: {kind}")
     vehicle = vehicle_from_finance(result, vehicle_id=str(payload.get("vehicle_id") or kind), identity=identity, mode="SYNTHETIC_SCENARIO", horizon_km=int(payload.get("horizon_km") or 15000 * horizon // 12))
     return {"finance": result, "vehicle": vehicle, "engine_version": ENGINE_VERSION}
+
+
+def _estimate_bev(payload: dict[str, Any]) -> dict[str, Any]:
+    """Explicit synthetic M1 BEV scenario, separate from accepted catalogue calculations.
+
+    Recovered from PR #345 (24d127b1d1d86d279e6cb857074ee564fe81bb1c) and
+    adapted to the surviving engine on this lane. No catalogue record is
+    altered or promoted: every input is a user assumption.
+    """
+    from datetime import date
+
+    _validate_scenario_bounds(payload)
+    country = str(payload.get("country", "")).upper()
+    if country not in SUPPORTED_COUNTRIES:
+        raise ValueError("Select AT or DE")
+
+    def positive(name: str, upper: float) -> float:
+        value = payload.get(name)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 < value <= upper:
+            raise ValueError(f"{name} must be positive and within the supported scenario range")
+        return value
+
+    price = positive("gross_price_eur", 1000000)
+    weight = positive("own_weight_kg", 3500)
+    mass = positive("maximum_mass_kg", 3500)
+    power = positive("continuous_power_kw", 1000)
+    consumption = positive("consumption_kwh_100km", 100)
+    if weight > mass:
+        raise ValueError("Own weight must not exceed maximum permissible mass")
+    reg = date.fromisoformat(str(payload.get("registration_date", "")))
+    raw_ownership = payload.get("ownership_start")
+    if raw_ownership is None or raw_ownership == "":
+        ownership_date = reg
+    else:
+        try:
+            ownership_date = date.fromisoformat(str(raw_ownership)[:10])
+        except ValueError as exc:
+            raise ValueError("ownership_start must be an ISO date") from exc
+    if ownership_date < reg:
+        raise ValueError("ownership_start must not be before first registration date")
+    if not isinstance(payload.get("identity"), dict):
+        raise ValueError("Scenario vehicle identity required")
+    identity = payload["identity"]
+    offer = {"country": country, "currency": "EUR", "list_price_minor": round(price * 100),
+             "purchase_price_excl_vat_eur": round(price / (1.2 if country == "AT" else 1.19), 2)}
+    v = {"variant_id": None, "identity": {**identity, "powertrain": "bev", "vehicle_class": "M1"},
+         "dimensions": {"own_weight_kg": weight, "max_permissible_mass_kg": mass},
+         "performance": {"electric_motor_continuous_power_w": power * 1000},
+         "energy": {"consumption_wh_km": {"wltp_combined": consumption * 10}},
+         "emissions": {"co2_wltp_gpkm": 0}, "offers": [offer],
+         "provenance": {"confidence": "USER_ASSUMPTION"}}
+    taxes, defaults0, inspections = country_config(country)
+    defaults = copy.deepcopy(defaults0)
+    years = int(payload["years"])
+    km = int(payload["annual_km"])
+    defaults["annual_km_default"] = km
+    defaults["horizon_years_default"] = years
+    if payload.get("electricity_tariff") is not None:
+        tariff = payload["electricity_tariff"]
+        if isinstance(tariff, bool) or not isinstance(tariff, (float, int)) or not math.isfinite(tariff) or not 0 <= tariff <= 10:
+            raise ValueError("Electricity tariff must be between 0 and 10 EUR/kWh")
+        defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(tariff)
+    tco = calculate_tco(v, taxes, defaults, inspections, allow_draft=True, country=country,
+                        ownership_start=ownership_date.isoformat(),
+                        scenario_registration_date=reg.isoformat())
+    finance = dict(payload.get("finance") or {})
+    for field in ("variant_id", "tco_vehicle_id", "tco_operating_cents", "tco_horizon_months"):
+        finance.pop(field, None)
+    basis = finance.get("acquisition_basis", "gross")
+    if basis not in ("gross", "net"):
+        raise ValueError("Unsupported acquisition basis")
+    finance.update(identity=identity, country=country, horizon_months=years * 12, horizon_km=km * years,
+                   operating_cents=round(tco["total_5y_eur"] * 100),
+                   cash_price_cents=offer["list_price_minor"] if basis == "gross" else round(offer["purchase_price_excl_vat_eur"] * 100))
+    result = _finance(finance)
+    return {"tco": tco, "finance": result["finance"], "country_pack": tco["country_pack"],
+            "country_pack_status": taxes.get("status"), "estimate": True,
+            "assumptions": {k: payload[k] for k in ("gross_price_eur", "own_weight_kg", "maximum_mass_kg",
+                            "continuous_power_kw", "consumption_kwh_100km", "registration_date")},
+            "engine_version": ENGINE_VERSION}
 
 
 def _report(payload: dict[str, Any]) -> dict[str, Any]:
