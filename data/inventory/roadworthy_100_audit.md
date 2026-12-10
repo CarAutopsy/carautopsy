@@ -1,6 +1,6 @@
 # ROADWORTHY 100 Audit — Mission 4 (CarAutopsy Financial Frontline)
 
-Engine `0.5.0` · scenario registration date `2026-01-15` · target **100** genuinely engine-accepted configs.
+Engine `0.5.1` · scenario registration date `2026-01-15` · target **100** genuinely engine-accepted configs.
 
 Every statutory-ready configuration is tested live via `tco_engine.calculate_tco` (`allow_draft=True`) for each market the readiness matrix marks ready, using only evidenced inventory specs/offers (zero fabrication). Provenance purity distinguishes public NEXUS / research-packet PUBLIC_ONLY evidence from internal Canonical / MOTOR ATLAS / approximate evidence.
 

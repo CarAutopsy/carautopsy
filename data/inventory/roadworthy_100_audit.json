@@ -1135,7 +1135,7 @@
     }
   ],
   "deterministic": true,
-  "engine_version": "0.5.0",
+  "engine_version": "0.5.1",
   "generated_at": "2026-12-08",
   "method": {
     "bev_payload": "scripts/build_r_int_010_tco_suite.build_engine_payload",
@@ -3451,10 +3451,10 @@
         "country_pack_status": "draft",
         "energy_5y_eur": 4777.5,
         "list_price_eur": 53850.0,
-        "monthly_eur": 243.54,
-        "motor_tax_horizon_eur": 2491.2,
+        "monthly_eur": 243.55,
+        "motor_tax_horizon_eur": 2491.5,
         "nova_eur": 0.0,
-        "total_5y_eur": 14612.7
+        "total_5y_eur": 14613.0
       },
       "internal_consumed_fields": [],
       "make": "Skoda",
