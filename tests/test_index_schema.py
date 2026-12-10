@@ -76,6 +76,12 @@ class TestIndexSchema:
             assert query(2025) == ["ca.test.model-a.gen1.rwd", "ca.test.model-a.gen2.rwd"]
             assert query(2024) == ["ca.test.model-a.gen1.rwd"]
             assert query(2026) == ["ca.test.model-a.gen2.rwd"]
+            selector = [r[0] for r in conn.execute(
+                "SELECT ca_id FROM v_selector WHERE market = 'AT' "
+                "AND prod_from <= '2025-12' AND (prod_to IS NULL OR prod_to >= '2025-01') "
+                "ORDER BY ca_id"
+            ).fetchall()]
+            assert selector == ["ca.test.model-a.gen1.rwd", "ca.test.model-a.gen2.rwd"]
             conn.close()
 
     def test_c_constraints(self):
@@ -89,28 +95,58 @@ class TestIndexSchema:
                 prod_from="2023-01", record_status="research",
             )
 
-            def insert(ca_id, prod_from="2023-01", prod_to="2025-06", own_weight=None):
+            def insert(**overrides):
+                values = dict(
+                    ca_id="ca.test.model-a.gen1.rwd",
+                    make=base["make"],
+                    make_slug=base["make_slug"],
+                    model=base["model"],
+                    model_slug=base["model_slug"],
+                    generation=base["generation"],
+                    generation_slug=base["generation_slug"],
+                    variant_slug=base["variant_slug"],
+                    trim_label=base["trim_label"],
+                    powertrain=base["powertrain"],
+                    drivetrain=base["drivetrain"],
+                    prod_from="2023-01",
+                    prod_to="2025-06",
+                    record_status=base["record_status"],
+                    own_weight_kg=None,
+                    battery_usable_wh=None,
+                )
+                values.update(overrides)
                 conn.execute(
                     "INSERT INTO vehicle_config (ca_id, make, make_slug, model, model_slug, generation, "
                     "generation_slug, variant_slug, trim_label, powertrain, drivetrain, prod_from, prod_to, "
-                    "record_status, own_weight_kg) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (ca_id, base["make"], base["make_slug"], base["model"], base["model_slug"],
-                     base["generation"], base["generation_slug"], base["variant_slug"],
-                     base["trim_label"], base["powertrain"], base["drivetrain"],
-                     prod_from, prod_to, base["record_status"], own_weight),
+                    "record_status, own_weight_kg, battery_usable_wh) "
+                    "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (values["ca_id"], values["make"], values["make_slug"], values["model"],
+                     values["model_slug"], values["generation"], values["generation_slug"],
+                     values["variant_slug"], values["trim_label"], values["powertrain"],
+                     values["drivetrain"], values["prod_from"], values["prod_to"],
+                     values["record_status"], values["own_weight_kg"],
+                     values["battery_usable_wh"]),
                 )
                 conn.commit()
 
             import pytest
             with pytest.raises(sqlite3.IntegrityError):
-                insert("CA.TEST.MODEL-A.GEN1.RWD")
+                insert(ca_id="CA.TEST.MODEL-A.GEN1.RWD")
             with pytest.raises(sqlite3.IntegrityError):
-                insert("ca.test.model-a.gen1.rwd", prod_from="2025-06", prod_to="2023-01")
-            insert("ca.test.model-a.gen1.rwd")
+                insert(prod_from="2025-06", prod_to="2023-01")
+            insert()
             with pytest.raises(sqlite3.IntegrityError):
-                insert("ca.test.model-a.gen1.rwd.v2")
+                insert(ca_id="ca.test.model-a.gen1.rwd.dup")
             with pytest.raises(sqlite3.IntegrityError):
-                insert("ca.test.model-a.gen2.rwd", own_weight=-1)
+                insert(ca_id="ca.test.model-a.gen1.rwd2", variant_slug="rwd2", own_weight_kg=-1)
+            with pytest.raises(sqlite3.IntegrityError):
+                insert(ca_id="ca.test.model-a.gen1.rwd3", variant_slug="rwd3", powertrain="invalid")
+            with pytest.raises(sqlite3.IntegrityError):
+                insert(ca_id="ca.test.model-a.gen1.rwd4", variant_slug="rwd4", drivetrain="XXX")
+            with pytest.raises(sqlite3.IntegrityError):
+                insert(ca_id="ca.test.model-a.gen1.rwd5", variant_slug="rwd5", prod_from="2023-1")
+            with pytest.raises(sqlite3.IntegrityError):
+                insert(ca_id="ca.test.model-a.gen1.rwd6", variant_slug="rwd6", battery_usable_wh=0)
             conn.close()
 
     def test_d_research_row_not_exported(self):
@@ -188,3 +224,19 @@ class TestIndexSchema:
             exported = json.loads((out / "variants" / "ca.test.model-a.gen1.rwd.json").read_text(encoding="utf-8"))
 
             assert set(exported.keys()) == set(template.keys())
+            for section in ("identity", "performance", "energy", "dimensions"):
+                assert set(template[section].keys()).issubset(set(exported[section].keys()))
+            assert set(template["offers"][0].keys()).issubset(set(exported["offers"][0].keys()))
+            assert set(template["price"].keys()).issubset(set(exported["price"].keys()))
+
+            def check_types(obj):
+                if isinstance(obj, dict):
+                    for key, value in obj.items():
+                        if value is not None and (key.endswith("_w") or key.endswith("_wh") or key.endswith("_minor")):
+                            assert isinstance(value, int), (key, value)
+                        check_types(value)
+                elif isinstance(obj, list):
+                    for item in obj:
+                        check_types(item)
+
+            check_types(exported)

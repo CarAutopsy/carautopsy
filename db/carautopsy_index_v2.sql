@@ -142,7 +142,7 @@ SELECT ca_id, record_status, prod_span_status,
   (own_weight_kg IS NULL)                     AS missing_own_weight,
   (max_permissible_mass_kg IS NULL)           AS missing_gvw,
   (battery_usable_wh IS NULL)                 AS missing_battery,
-  (wltp_wh_km IS NULL)                       AS missing_wltp,
+  (wltp_wh_km IS NULL)                        AS missing_wltp,
   (SELECT COUNT(*) FROM market_offer m WHERE m.ca_id = vehicle_config.ca_id) AS offer_rows
 FROM vehicle_config;
 
