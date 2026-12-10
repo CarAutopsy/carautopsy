@@ -4,9 +4,9 @@
   "generated_utc": "2026-12-07T12:00:00Z",
   "by_country": {
     "DE": {
-      "observations": 61299,
-      "distinct_codes": 61299,
-      "unmatched": 61299,
+      "observations": 61294,
+      "distinct_codes": 61294,
+      "unmatched": 61294,
       "matched": 0,
       "ambiguous": 0,
       "no_code": 0
@@ -21,7 +21,7 @@
     }
   },
   "by_system": {
-    "DE_HSN_TSN": 61299,
+    "DE_HSN_TSN": 61294,
     "AT_NATCODE": 0
   },
   "by_make": {
@@ -1644,7 +1644,7 @@
   "exact_match": 0,
   "candidate": 0,
   "ambiguous": 0,
-  "unmatched": 61299,
+  "unmatched": 61294,
   "no_code": 0,
   "notes": [
     "DE observations unmatched (no model/year in source).",

@@ -5,7 +5,7 @@
   "counts": {
     "DE_HSN_TSN_observations": 61294,
     "DE_distinct_hsn_tsn_pairs": 61294,
-    "DE_distinct_hsn": 1631,
+    "DE_distinct_hsn": 1626,
     "AT_NATCODE_observations": 0,
     "total_observations": 61294
   },
@@ -1100,7 +1100,6 @@
     "NUERNB.HERCULESWERKE": 64,
     "NUFFIELD (UK)": 1,
     "NUOVA-INNOCENTI (I)": 3,
-    "None": 5,
     "OBERL.STAHL-U.FZ-BAU": 9,
     "OBERLICHTENAU FORST.": 2,
     "OCKENFELS": 1,
@@ -1702,8 +1701,8 @@
     },
     {
       "path": "observations/de-hsn-tsn-0013.jsonl",
-      "sha256": "5162f0922e84e25199348df4c32bcd3e0c0b5a160256b5479429ae47a7d73250",
-      "rows": 2559
+      "sha256": "29152fc9d389722f0703e41eae24887b193dac8f96fd1b6e0f57e4588effe722",
+      "rows": 2554
     }
   ],
   "input_artifact": {
