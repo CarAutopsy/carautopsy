@@ -6,26 +6,12 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
+import sys
 from pathlib import Path
 
-TEMPLATE_KEYS = [
-    "schema_version",
-    "variant_id",
-    "status",
-    "identity",
-    "performance",
-    "energy",
-    "dimensions",
-    "emissions",
-    "registration",
-    "offers",
-    "price_tier",
-    "price",
-    "warranty",
-    "extensions",
-    "field_provenance",
-    "provenance",
-]
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from catalog_quality import confidence_tier  # noqa: E402
 
 
 def _connect(db_path: Path) -> sqlite3.Connection:

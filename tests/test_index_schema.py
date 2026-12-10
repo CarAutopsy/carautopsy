@@ -300,6 +300,51 @@ class TestIndexSchema:
             with pytest.raises(ValueError):
                 build(db, out)
 
+    def test_i_provenance_sources_and_confidence(self):
+        with tempfile.TemporaryDirectory() as td:
+            db = Path(td) / "t.db"
+            out = Path(td) / "out"
+            conn = make_db(db)
+            conn.execute(
+                "INSERT INTO vehicle_config (ca_id, make, make_slug, model, model_slug, generation, "
+                "generation_slug, variant_slug, trim_label, powertrain, drivetrain, prod_from, record_status) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                ("ca.test.model-a.gen1.rwd", "test", "test", "Model A", "model-a", "Gen1", "gen1",
+                 "rwd", "Gen1 RWD", "bev", "RWD", "2023-01", "engine_accepted"),
+            )
+            conn.execute(
+                "INSERT INTO market_offer (ca_id, market, tco_ready, valid_from, price_tier, list_price_gross_minor) "
+                "VALUES (?,?,?,?,?,?)",
+                ("ca.test.model-a.gen1.rwd", "AT", 1, "2023-01-01", "approximate", 12345),
+            )
+            conn.execute(
+                "INSERT INTO field_provenance (ca_id, field_name, status, confidence, source_url, source_date, market) "
+                "VALUES (?,?,?,?,?,?,?)",
+                ("ca.test.model-a.gen1.rwd", "identity.make", "verified", "official_authority",
+                 "https://example.test/b", "2026-02-02", "AT"),
+            )
+            conn.execute(
+                "INSERT INTO field_provenance (ca_id, field_name, status, confidence, source_url, source_date, market) "
+                "VALUES (?,?,?,?,?,?,?)",
+                ("ca.test.model-a.gen1.rwd", "identity.model", "verified", "club_test",
+                 "https://example.test/a", "2026-01-01", "AT"),
+            )
+            conn.commit()
+            conn.close()
+            build(db, out)
+            exported = json.loads((out / "variants" / "ca.test.model-a.gen1.rwd.json").read_text(encoding="utf-8"))
+            sources = exported["provenance"]["sources"]
+            assert len(sources) == 2
+            assert [s["url"] for s in sources] == sorted(["https://example.test/a", "https://example.test/b"])
+            assert sources[0]["confidence"] == "medium"
+            assert sources[1]["confidence"] == "official"
+            assert exported["provenance"]["confidence"] in {"low", "medium", "high", "official"}
+            assert exported["provenance"]["confidence"] is not None
+            # determinism
+            out2 = Path(td) / "out2"
+            build(db, out2)
+            assert (out / "variants" / "ca.test.model-a.gen1.rwd.json").read_bytes() == (out2 / "variants" / "ca.test.model-a.gen1.rwd.json").read_bytes()
+
     def test_f_exported_key_structure_matches_template(self):
         with tempfile.TemporaryDirectory() as td:
             db = Path(td) / "t.db"
@@ -317,6 +362,12 @@ class TestIndexSchema:
                 "INSERT INTO market_offer (ca_id, market, tco_ready, valid_from, price_tier, list_price_gross_minor) "
                 "VALUES (?,?,?,?,?,?)",
                 ("ca.test.model-a.gen1.rwd", "AT", 1, "2023-01-01", "approximate", 12345),
+            )
+            conn.execute(
+                "INSERT INTO field_provenance (ca_id, field_name, status, confidence, source_url, source_date, market) "
+                "VALUES (?,?,?,?,?,?,?)",
+                ("ca.test.model-a.gen1.rwd", "identity.make", "verified", "official_authority",
+                 "https://example.test/source", "2026-01-01", "AT"),
             )
             conn.commit()
             conn.close()
