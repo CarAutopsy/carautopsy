@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import hashlib
 import os
 import stat
 import json
@@ -132,11 +133,18 @@ def engine(chronos_root: Path, records: list[dict], work: Path):
     """
     evidence.verify_pin(chronos_root)
     tree = work / "engine"
-    shutil.copytree(chronos_root, tree, ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__"))
+    tree.mkdir(parents=True, exist_ok=True)
+    # Tracked files only: untracked or ignored local files can never reach the engine copy.
+    tracked = subprocess.run(["git", "-C", str(chronos_root), "ls-files", "-z"], capture_output=True, check=True).stdout
+    for name in filter(None, tracked.decode("utf-8").split("\0")):
+        source = Path(chronos_root) / name
+        if source.is_file():
+            (tree / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, tree / name)
     # The service asks git for its commit: point it at the pin's own git dir, so it reports the real pinned head.
     git_dir = subprocess.run(["git", "-C", str(chronos_root), "rev-parse", "--absolute-git-dir"], capture_output=True,
                              text=True, check=True).stdout.strip()
-    env = {**os.environ, "GIT_DIR": git_dir, "GIT_WORK_TREE": str(tree)}
+    env = {**os.environ, "GIT_DIR": git_dir, "GIT_WORK_TREE": str(tree), "GIT_OPTIONAL_LOCKS": "0"}  # read-only for the pin
     variants = tree / "catalog" / "variants"
     shutil.rmtree(variants)
     variants.mkdir(parents=True)
@@ -236,9 +244,8 @@ def synthetic_control(chronos_root: Path, work: Path) -> dict:
     result = {"label": "SYNTHETIC CONTROL - RECEIPTS PROPOSED, NOT ACCEPTED", "ca_id": ca_id, "gate_findings": findings,
               "register_padding": "retraction hash lists padded with synthetic digests in a throwaway copy"}
     selector = work / "selector.sqlite3"
-    gate_file = Path(chronos_root) / "engine" / "field_provenance.py"
-    exporter.build_selector_index(master, selector, as_of=AS_OF, verdicts={(ca_id, "AT"): verdict},
-                                  register_path=register, gate_path=gate_file, artifact_root=art)
+    exporter.build_selector_index(master, selector, as_of=AS_OF, chronos_root=chronos_root, register_path=register,
+                                  artifact_root=art)
     sel = sqlite3.connect(selector)
     sel.row_factory = sqlite3.Row
     result["selector_row"] = dict(sel.execute("SELECT * FROM selector WHERE ca_id = ? AND market = 'AT'", (ca_id,)).fetchone())
@@ -350,6 +357,7 @@ def main(argv=None) -> int:
     tmp = tempfile.mkdtemp(prefix="trident-")
     try:
         work = Path(tmp)
+        digest_before = hashlib.sha256(Path(args.inventory).read_bytes()).hexdigest()
         candidates = candidate_report(args.inventory)
         report = {"as_of": AS_OF.isoformat(), "chronos_head": evidence.CHRONOS_HEAD, "candidates": candidates}
         (work / "control").mkdir()
@@ -365,13 +373,24 @@ def main(argv=None) -> int:
                 journeys.append(estimate_journey(args.chronos_root, work / f"j{number}", candidate,
                                                  country=candidate["market"], price_eur=price, price_note=note))
         report["user_assumption_journeys"] = journeys
+        report["inventory_sha256"] = {"before": digest_before,
+                                      "after": hashlib.sha256(Path(args.inventory).read_bytes()).hexdigest()}
     finally:
         rmtree(Path(tmp))
+    control = report["synthetic_control"]
+    failures = [name for name, ok in control.get("checks", {}).items() if not ok]
+    if control.get("gate_findings") or "checks" not in control:
+        failures.append("control: gate findings or no engine run")
+    if report["inventory_sha256"]["before"] != report["inventory_sha256"]["after"]:
+        failures.append("inventory changed")
+    if any(j.get("http") not in (200, None) for j in report["user_assumption_journeys"]):
+        failures.append("user-assumption journey failed")
+    report["failures"] = failures
     text = json.dumps(report, indent=2, sort_keys=True, default=str)
     if args.out:
         args.out.write_text(text + "\n", encoding="utf-8")
     print(text)
-    return 0
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":

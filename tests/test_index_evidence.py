@@ -138,93 +138,97 @@ class Evidence(unittest.TestCase):
             evidence.register_artifact(conn, self.art, "../outside", edition="e", captured_utc="x")
 
 
-    def verdict_selector(self, ca_id, entries, *, verdict=None, market="AT", mutate=None):
-        """Issue a gate verdict, optionally change the world, then build the selector and read the flag."""
+    def selector_flag(self, ca_id, entries, *, market="AT", register_entries=None, register_edit=None, map_identity=True):
+        """Build the selector, which itself reruns the pinned gate, and read the flag."""
         conn = index_db.connect(self.master, readonly=True)
         mapped = conn.execute("SELECT 1 FROM snapshot_refs WHERE ca_id = ?", (ca_id,)).fetchone()
         conn.close()
-        if not mapped:
+        if map_identity and not mapped:
             trident_trial._synthetic_reviewed_mapping(self.master, ca_id)
-        register = evidence.register_with(self.base, entries, self.tmp / "register.json", synthetic_pad=True)
-        gate_file = Path(ROOT) / "engine" / "field_provenance.py"
-        verdict = verdict or evidence.issue_verdict(self.gate, self.master, ca_id, market, chronos_root=Path(ROOT),
-                                                    register_path=register, artifact_root=self.art, as_of=AS_OF)
-        if mutate:
-            mutate(register)
+        register = evidence.register_with(self.base, entries if register_entries is None else register_entries,
+                                          self.tmp / "register.json", synthetic_pad=True)
+        if register_edit:
+            register_edit(register)
         path = self.tmp / "sel.sqlite3"
-        exporter.build_selector_index(self.master, path, as_of=AS_OF, verdicts={(ca_id, market): verdict},
-                                      register_path=register, gate_path=gate_file, artifact_root=self.art)
-        conn = sqlite3.connect(path)
-        return verdict, conn.execute("SELECT verified_eligible FROM selector WHERE ca_id = ? AND market = ?",
-                                     (ca_id, market)).fetchone()[0]
+        exporter.build_selector_index(self.master, path, as_of=AS_OF, chronos_root=Path(ROOT), register_path=register,
+                                      artifact_root=self.art)
+        return sqlite3.connect(path).execute("SELECT verified_eligible FROM selector WHERE ca_id = ? AND market = ?",
+                                             (ca_id, market)).fetchone()[0]
 
-    def test_verified_flag_follows_an_actual_gate_verdict(self):
+    def test_verified_flag_follows_the_gate_run_by_the_selector(self):
         ca_id, entries = self.vehicle()
-        verdict, flag = self.verdict_selector(ca_id, entries)
-        self.assertEqual((verdict["findings"], flag), ([], 1))
+        self.assertEqual(self.selector_flag(ca_id, entries), 1)
 
-    def test_a_verdict_with_findings_never_verifies(self):
+    def test_no_receipt_means_no_verification_whatever_the_caller_supplies(self):
         ca_id, entries = self.vehicle()
-        register = evidence.register_with(self.base, {}, self.tmp / "raw.json", synthetic_pad=True)
-        verdict = evidence.issue_verdict(self.gate, self.master, ca_id, "AT", chronos_root=Path(ROOT),
-                                         register_path=register, artifact_root=self.art, as_of=AS_OF)
-        self.assertTrue(verdict["findings"])
-        self.assertEqual(self.verdict_selector(ca_id, entries, verdict=verdict)[1], 0)
+        self.assertEqual(self.selector_flag(ca_id, entries, register_entries={}), 0)
 
-    def test_every_stale_binding_invalidates_the_verdict(self):
+    def test_a_forged_or_stale_report_cannot_raise_the_flag(self):
         ca_id, entries = self.vehicle()
-        verdict, _ = self.verdict_selector(ca_id, entries)
-        cases = {"record": {"record_sha256": "0" * 64}, "market": {"market": "DE"}, "mode": {"mode": "internal"},
-                 "register": {"register_sha256": "0" * 64}, "gate": {"gate_sha256": "0" * 64},
-                 "artifacts": {"artifact_sha256": ["0" * 64]}, "snapshot": {"snapshot_sha256": ["0" * 64]},
-                 "ca_id": {"ca_id": "ca.999999999999"}, "findings": {"findings": ["x"]}, "kind": {"kind": "other"}}
-        for name, change in cases.items():
-            with self.subTest(name):
-                self.assertEqual(self.verdict_selector(ca_id, entries, verdict={**verdict, **change})[1], 0)
-        extra = {**verdict, "caller_says_verified": True}
-        self.assertEqual(self.verdict_selector(ca_id, entries, verdict=extra)[1], 0)
+        register = evidence.register_with(self.base, entries, self.tmp / "register.json", synthetic_pad=True)
+        report = evidence.issue_verdict(self.gate, self.master, ca_id, "AT", chronos_root=Path(ROOT),
+                                        register_path=register, artifact_root=self.art, as_of=AS_OF)
+        self.assertEqual(report["findings"], [])
+        trident_trial._synthetic_reviewed_mapping(self.master, ca_id)
+        path = self.tmp / "sel.sqlite3"
+        with self.assertRaises(TypeError):
+            exporter.build_selector_index(self.master, path, as_of=AS_OF, verdicts={(ca_id, "AT"): report})
+        self.assertEqual(self.selector_flag(ca_id, entries, register_entries={}), 0)  # same report, no receipts
 
-    def test_changed_world_after_the_verdict_makes_it_stale(self):
+    def test_changed_world_is_seen_because_the_gate_reruns(self):
         ca_id, entries = self.vehicle()
-        verdict, _ = self.verdict_selector(ca_id, entries)
-        # register changed (for example a new retraction): same verdict, different register bytes
-        def new_retraction(register):
+        self.assertEqual(self.selector_flag(ca_id, entries), 1)
+        def new_retraction(register):  # a retraction of this very artifact appears in the register
             data = json.loads(register.read_text())
-            data["incident"] = 99
+            digest = exporter.record_artifacts(self.record(ca_id))[0]
+            data["retracted"][0]["artifact_sha256"].append(digest)
+            data["retracted"][0]["source_ids"].append("S999-NEW")
             register.write_text(json.dumps(data))
-        self.assertEqual(self.verdict_selector(ca_id, entries, verdict=verdict, mutate=new_retraction)[1], 0)
-        # artifact bytes changed
+        self.assertEqual(self.selector_flag(ca_id, entries, register_edit=new_retraction), 0)
         (self.art / "synthetic" / "a.txt").write_text("changed", encoding="utf-8")
-        self.assertEqual(self.verdict_selector(ca_id, entries, verdict=verdict)[1], 0)
+        self.assertEqual(self.selector_flag(ca_id, entries), 0)
 
-    def test_a_changed_record_makes_the_verdict_stale(self):
+    def test_a_changed_record_is_refused_by_the_gate(self):
         ca_id, entries = self.vehicle()
-        verdict, _ = self.verdict_selector(ca_id, entries)
         conn = index_db.connect(self.master)
-        conn.execute("UPDATE vehicle_config SET record_status = 'published' WHERE ca_id = ?", (ca_id,))
+        conn.execute("UPDATE market_offer SET list_price_gross_minor = 3900000 WHERE ca_id = ?", (ca_id,))
         conn.close()
-        self.assertEqual(self.verdict_selector(ca_id, entries, verdict=verdict)[1], 0)
+        self.assertEqual(self.selector_flag(ca_id, entries), 0)
+
+    def test_the_selector_refuses_a_tree_that_is_not_the_pin(self):
+        ca_id, entries = self.vehicle()
+        with self.assertRaisesRegex(evidence.EvidenceError, "HOLD"):
+            exporter.build_selector_index(self.master, self.tmp / "s.sqlite3", as_of=AS_OF, chronos_root=self.tmp,
+                                          register_path=self.base, artifact_root=self.art)
 
     def test_no_reviewed_mapping_no_verification(self):
         ca_id, entries = self.vehicle()
-        register = evidence.register_with(self.base, entries, self.tmp / "register.json", synthetic_pad=True)
-        verdict = evidence.issue_verdict(self.gate, self.master, ca_id, "AT", chronos_root=Path(ROOT),
-                                         register_path=register, artifact_root=self.art, as_of=AS_OF)
-        path = self.tmp / "sel.sqlite3"
-        exporter.build_selector_index(self.master, path, as_of=AS_OF, verdicts={(ca_id, "AT"): verdict},
-                                      register_path=register, gate_path=Path(ROOT) / "engine" / "field_provenance.py",
-                                      artifact_root=self.art)
-        self.assertEqual(sqlite3.connect(path).execute("SELECT verified_eligible FROM selector").fetchone()[0], 0)
+        self.assertEqual(self.selector_flag(ca_id, entries, map_identity=False), 0)
 
     def test_register_copies_never_land_in_the_repository_or_pad_real_receipts(self):
         _, entries = self.vehicle()
-        with self.assertRaisesRegex(evidence.EvidenceError, "inside the repository"):
+        with self.assertRaisesRegex(evidence.EvidenceError, "temporary directory"):
             evidence.register_with(self.base, entries, Path(ROOT) / "data" / "research" / "copy.json")
-        with self.assertRaisesRegex(evidence.EvidenceError, "inside the repository"):
+        with self.assertRaisesRegex(evidence.EvidenceError, "temporary directory"):
             evidence.register_with(self.base, entries, self.base)
         with self.assertRaisesRegex(evidence.EvidenceError, "synthetic receipts only"):
             evidence.register_with(self.base, {"real-receipt-1": {"claim_sha256": "0" * 64, "dependency_ids": []}},
                                    self.tmp / "x.json", synthetic_pad=True)
+
+    def test_a_register_outside_the_temp_directory_is_refused(self):
+        _, entries = self.vehicle()
+        with self.assertRaisesRegex(evidence.EvidenceError, "temporary directory"):
+            evidence.register_with(self.base, entries, Path.home() / "register.json")
+
+    def test_a_binding_cannot_be_rewritten_after_insert(self):
+        ca_id, _ = self.vehicle()
+        conn = index_db.connect(self.master)
+        for column, value in (("artifact_ref", "synthetic/other.txt"), ("artifact_sha256", "b" * 64), ("edition", "e9"),
+                              ("rights_status", "open"), ("local_only", 0), ("source_licence", "CC0 1.0")):
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "immutable|exceed"):
+                conn.execute(f"UPDATE source_assertions SET {column} = ? WHERE ca_id = ? AND artifact_ref IS NOT NULL",
+                             (value, ca_id))
+        conn.close()
 
     def test_proposals_are_labelled_and_never_written_to_the_repository_register(self):
         ca_id, entries = self.vehicle()

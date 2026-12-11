@@ -19,54 +19,15 @@ import json
 import sqlite3
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_canonical_index as exporter  # noqa: E402
 import index_db  # noqa: E402
 
-# CHRONOS #354 head and the digest of the gate file this module was written against.
-CHRONOS_HEAD = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
-GATE_SHA256 = "334f430d56cc2b85e7d11fdcd5d2c85ebf381166878bdf08070e08b17c99dce8"
 PROPOSAL_NOTICE = "PROPOSED receipts. Not accepted until a reviewer other than the author adds them to the register."
-
-
-class EvidenceError(RuntimeError):
-    pass
-
-
-def verify_pin(chronos_root: Path) -> str:
-    """HOLD unless ``chronos_root`` is the declared CHRONOS head with a clean tree. Returns the head."""
-    root = Path(chronos_root)
-
-    def git(*args):
-        done = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
-        if done.returncode:
-            raise EvidenceError(f"HOLD: {root} is not a git checkout of the declared CHRONOS pin")
-        return done.stdout.strip()
-
-    head = git("rev-parse", "HEAD")
-    if head != CHRONOS_HEAD:
-        raise EvidenceError(f"HOLD: CHRONOS tree is at {head[:12]}, declared pin is {CHRONOS_HEAD[:12]}")
-    if git("status", "--porcelain", "--untracked-files=all"):
-        raise EvidenceError("HOLD: CHRONOS tree has uncommitted or untracked changes")
-    load_gate(root)  # the gate file digest too
-    return head
-
-
-def load_gate(chronos_root: Path):
-    """The pinned CHRONOS field-provenance module; refuses any other file."""
-    path = Path(chronos_root) / "engine" / "field_provenance.py"
-    try:
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    except OSError as error:
-        raise EvidenceError(f"CHRONOS gate not found at {path}") from error
-    if digest != GATE_SHA256:
-        raise EvidenceError(f"CHRONOS gate digest {digest[:12]} is not the pinned {GATE_SHA256[:12]}")
-    spec = importlib.util.spec_from_file_location("chronos_field_provenance", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+from chronos_gate import CHRONOS_HEAD, GATE_SHA256, EvidenceError, load_gate, verify_pin  # noqa: E402,F401
 
 
 def _inside(root: Path, ref: str) -> Path:
@@ -144,8 +105,11 @@ def register_with(base_register: Path, entries: dict, target: Path, *, synthetic
     evidence and never written back to the repository.
     """
     base_register, target = Path(base_register).resolve(), Path(target).resolve()
-    if target == base_register or target.is_relative_to(base_register.parents[2]):
-        raise EvidenceError("refusing to write a register inside the repository tree")
+    temp = Path(tempfile.gettempdir()).resolve()
+    if (target == base_register or target.is_relative_to(base_register.parents[2])
+            or not target.is_relative_to(temp)):
+        raise EvidenceError("a synthetic or proposed register may only be written inside the repository-external "
+                            "temporary directory, never inside the repository tree")
     if synthetic_pad and not all(str(key).startswith(("synthetic-", "test-")) for key in entries):
         raise EvidenceError("padding is for synthetic receipts only")
     register = json.loads(base_register.read_text(encoding="utf-8"))
@@ -165,10 +129,10 @@ def register_with(base_register: Path, entries: dict, target: Path, *, synthetic
 
 def issue_verdict(gate, master: Path, ca_id: str, market: str, *, chronos_root: Path, register_path: Path,
                   artifact_root: Path, as_of, mode: str = "public", local: bool = False) -> dict:
-    """Run the CHRONOS gate on the record the exporter builds now and report what it said.
+    """Run the CHRONOS gate on the record the exporter builds now and report what it said (a transcript).
 
-    The verdict records the gate's findings and the fingerprints it applies to. It carries no authority:
-    ``build_canonical_index.verdict_applies`` recomputes every binding, so a stale or foreign verdict is ignored.
+    Informational only. ``build_selector_index`` never reads a verdict: it reruns the gate itself, so a stale,
+    forged or foreign report cannot raise ``verified_eligible``.
     """
     conn = index_db.connect(master, readonly=True)
     try:

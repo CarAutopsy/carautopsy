@@ -622,54 +622,16 @@ def record_artifacts(record: dict) -> list[str]:
                    if isinstance(entry, dict) and entry.get("artifact_sha256")})
 
 
-def _artifact_bytes_match(record: dict, root) -> bool:
-    """Every bound artifact still has exactly the registered bytes on disk."""
-    root = Path(root).resolve()
-    for entry in record.get("field_provenance", {}).values():
-        if not isinstance(entry, dict) or not entry.get("artifact_ref"):
-            continue
-        path = (root / entry["artifact_ref"]).resolve()
-        if root not in path.parents or not path.is_file() or _file_sha256(path) != entry["artifact_sha256"]:
-            return False
-    return True
-
-
-VERDICT_KEYS = ("kind", "ca_id", "market", "mode", "record_sha256", "findings", "register_sha256", "gate_sha256",
-                "chronos_head", "artifact_sha256", "snapshot_sha256")
-
-
-def verdict_applies(verdict: dict, record: dict, market: str, mode: str, snapshots: list[str], files: dict) -> bool:
-    """True only if ``verdict`` is an acceptance by the CHRONOS gate of exactly this record, now.
-
-    Every binding is recomputed here from the current record and the current register and gate files; the
-    verdict itself carries no authority. Any change in the record, market, mode, artifacts, mapped snapshots,
-    register bytes or gate bytes makes a stored verdict stale.
-    """
-    try:
-        return (set(verdict) == set(VERDICT_KEYS) and verdict["kind"] == "chronos_gate_verdict"
-                and verdict["findings"] == [] and verdict["ca_id"] == record["variant_id"]
-                and verdict["market"] == market and verdict["mode"] == mode
-                and verdict["record_sha256"] == record_digest(record)
-                and verdict["artifact_sha256"] == record_artifacts(record)
-                and bool(verdict["artifact_sha256"])
-                and verdict["snapshot_sha256"] == snapshots
-                and verdict["register_sha256"] == _file_sha256(files["register"])
-                and verdict["gate_sha256"] == _file_sha256(files["gate"])
-                and _artifact_bytes_match(record, files["artifacts"]))
-    except (KeyError, TypeError, OSError):
-        return False
-
-
-def eligibility(conn, row, market: str, mode: str, local: bool, as_of: date, verdicts=None,
-                files=None) -> dict | None:
+def eligibility(conn, row, market: str, mode: str, local: bool, as_of: date, gate=None) -> dict | None:
     """Independent eligibility facts for one configuration and market.
 
     ``None`` when the configuration may not be shown at all (identity labels
     without rights). No fact implies another and none is stored: each is
-    computed from the master's rows. ``verified_eligible`` is 1 only when a gate
-    verdict (see ``verdict_applies``) matches the record this build exports now
-    and every earlier state holds. This module never judges evidence itself and
-    never accepts a bare flag: without a matching verdict it is 0.
+    computed from the master's rows. ``verified_eligible`` is 1 only when the
+    pinned CHRONOS gate, run here on the record this build exports now, returns
+    no findings and every earlier state holds. ``gate`` is built by
+    ``chronos_gate`` from a clean declared pin; nothing the caller supplies
+    (flag, set or verdict) can raise it, and without a gate it is 0.
     """
     identity, why = _identity_evidence(conn, row, market, mode, local)
     if identity is None:
@@ -694,14 +656,10 @@ def eligibility(conn, row, market: str, mode: str, local: bool, as_of: date, ver
         "SELECT 1 FROM vehicle_identifiers WHERE ca_id = ? AND market = ? AND mapping_status = 'accepted'",
         (row["ca_id"], market)).fetchone()))
     verified = 0
-    verdict = (verdicts or {}).get((row["ca_id"], market))
-    if (verdict is not None and mapped and exact and not missing and not open_conflict
-            and level in ("confirmed_orderable", "indicative") and not withheld and files):
+    if (gate is not None and mapped and exact and not missing and not open_conflict
+            and level in ("confirmed_orderable", "indicative") and not withheld):
         record, _ = _engine_record(conn, row, market, mode, local, as_of)
-        snapshots = sorted(r[0] for r in conn.execute(
-            "SELECT DISTINCT snapshot_sha256 FROM snapshot_refs WHERE ca_id = ? AND mapping_status = 'accepted'",
-            (row["ca_id"],)))
-        verified = int(record is not None and verdict_applies(verdict, record, market, mode, snapshots, files))
+        verified = int(record is not None and not gate.findings(record, market))
     return {
         "discovered": 1,
         "inventory_mapped": mapped,
@@ -724,9 +682,8 @@ SELECTOR_COLUMNS = ("market", "ca_id", "make_slug", "model_slug", "generation_sl
 
 
 def build_selector_index(master: Path, index_path: Path, *, as_of: date, mode: str = "public",
-                         allow_internal: bool = False, allow_local_only: bool = False, verdicts=None,
-                         register_path: Path | None = None, gate_path: Path | None = None,
-                         artifact_root: Path | None = None) -> int:
+                         allow_internal: bool = False, allow_local_only: bool = False, chronos_root: Path | None = None,
+                         register_path: Path | None = None, artifact_root: Path | None = None) -> int:
     """Rebuild the disposable selector database atomically.
 
     Every BEV the identity rights allow is listed with its separate states; a
@@ -737,9 +694,13 @@ def build_selector_index(master: Path, index_path: Path, *, as_of: date, mode: s
         raise ValueError("internal mode requires allow_internal")
     if allow_local_only and mode != "internal":
         raise ValueError("LOCAL_ONLY evidence is internal only")
-    if verdicts and (register_path is None or gate_path is None or artifact_root is None):
-        raise ValueError("verdicts need the register, gate and artifact files they were issued against")
-    files = {"register": register_path, "gate": gate_path, "artifacts": artifact_root} if verdicts else None
+    gate = None
+    if chronos_root is not None:
+        if register_path is None or artifact_root is None:
+            raise ValueError("verification needs the register and artifact root")
+        import chronos_gate
+        chronos_gate.verify_pin(chronos_root)  # HOLD (raises) on any tree that is not the clean declared pin
+        gate = chronos_gate.RunningGate(chronos_root, register_path, artifact_root)
     index_path = _refuse_catalog(index_path)
     if index_path == Path(master).resolve():
         raise ValueError("the projection may not overwrite the master")
@@ -752,7 +713,7 @@ def build_selector_index(master: Path, index_path: Path, *, as_of: date, mode: s
         for row in conn.execute("SELECT * FROM vehicle_config WHERE lifecycle_status = 'active' AND powertrain = 'bev'"
                                 " ORDER BY ca_id").fetchall():
             for market in MARKETS:
-                facts = eligibility(conn, row, market, mode, allow_local_only, as_of, verdicts, files)
+                facts = eligibility(conn, row, market, mode, allow_local_only, as_of, gate)
                 if facts is None:
                     continue
                 production = conn.execute("SELECT * FROM production_interval WHERE ca_id = ?", (row["ca_id"],)).fetchall()

@@ -56,8 +56,16 @@ class PinHold(unittest.TestCase):
                      "HOLD: pinned CHRONOS tree not provided; TRIDENT acceptance needs these tests (set TRIDENT_ACCEPTANCE=1)")
 class EndToEnd(unittest.TestCase):
     def test_synthetic_control_runs_selector_engine_and_report(self):
+        import hashlib
+        import subprocess
+        git_dir = subprocess.run(["git", "-C", ROOT, "rev-parse", "--absolute-git-dir"], capture_output=True,
+                                 text=True, check=True).stdout.strip()
+        index = Path(git_dir) / "index"
+        before = hashlib.sha256(index.read_bytes()).hexdigest()
         with tempfile.TemporaryDirectory() as tmp:
             result = trial.synthetic_control(Path(ROOT), Path(tmp))
+        self.assertEqual(hashlib.sha256(index.read_bytes()).hexdigest(), before)  # the pin's git index is untouched
+        self.assertEqual(evidence.verify_pin(Path(ROOT)), evidence.CHRONOS_HEAD)  # and its tree is still clean
         self.assertEqual(result["gate_findings"], [])
         self.assertEqual((result["selector_row"]["verified_eligible"], result["selector_row"]["commercial"]),
                          (1, "confirmed_orderable"))

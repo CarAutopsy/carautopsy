@@ -127,8 +127,7 @@ none implies another.
 
 * **Rights inheritance (0006):** an assertion bound to an artifact is never more open or less local than the artifact, on INSERT and
   UPDATE; the exporter clamps again. Artifacts register as `unknown` and local-only. `bind_field` inherits; callers cannot widen.
-* **Verdicts:** `index_evidence.issue_verdict` records what the pinned gate said; `verdict_applies` recomputes every binding. Any change
-  to the record, register, gate file or artifact bytes makes it stale.
+* **Verification:** `build_selector_index` runs the pinned CHRONOS gate itself (clean declared pin enforced, gate digest checked) on the record it exports now; there is no verdict, flag or set input. `index_evidence.issue_verdict` is a diagnostic transcript only.
 * **Offers:** offers that differ in anything but their id compete (as in the engine's `select_offer`); invalid or future dates price
   nothing. A freshness window for indicative prices is an owner policy decision and is not invented here.
 * **Trial:** the driver HOLDs on any tree that is not the clean declared pin; the control hands the selector row's record to the engine;

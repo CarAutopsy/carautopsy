@@ -228,17 +228,15 @@ class Export(unittest.TestCase):
         self.assertEqual(rows[(full, "AT")]["statutory_complete"], 1)
         self.assertEqual(rows[(full, "AT")]["verified_eligible"], 0)  # only the CHRONOS gate can say so
         path = self.tmp / "verified.sqlite3"
-        with self.assertRaises(TypeError):  # a bare (ca_id, market) flag set is no longer an input
-            exporter.build_selector_index(self.master, path, as_of=AS_OF, verified={(full, "AT")})
-        with self.assertRaisesRegex(ValueError, "register, gate and artifact"):
-            exporter.build_selector_index(self.master, path, as_of=AS_OF, verdicts={(full, "AT"): {}})
-        files = self.tmp / "f.txt"
-        files.write_text("x")
-        forged = {key: None for key in exporter.VERDICT_KEYS} | {"kind": "chronos_gate_verdict", "findings": []}
-        exporter.build_selector_index(self.master, path, as_of=AS_OF, verdicts={(full, "AT"): forged},
-                                      register_path=files, gate_path=files, artifact_root=self.tmp)
-        conn = sqlite3.connect(path)
-        self.assertEqual({v for (v,) in conn.execute("SELECT verified_eligible FROM selector")}, {0})
+        for forged in ({"verified": {(full, "AT")}}, {"verdicts": {(full, "AT"): {"findings": []}}}):
+            with self.assertRaises(TypeError):  # no caller-supplied flag, set or verdict exists as an input
+                exporter.build_selector_index(self.master, path, as_of=AS_OF, **forged)
+        with self.assertRaisesRegex(ValueError, "register and artifact"):
+            exporter.build_selector_index(self.master, path, as_of=AS_OF, chronos_root=self.tmp)
+        import index_evidence
+        with self.assertRaisesRegex(index_evidence.EvidenceError, "HOLD"):  # not the declared pin: refuses to run
+            exporter.build_selector_index(self.master, path, as_of=AS_OF, chronos_root=self.tmp,
+                                          register_path=self.tmp / "r.json", artifact_root=self.tmp)
 
     def test_unknown_production_start_exports_without_a_date(self):
         ca_id = complete(self.master, prod_from=None, prod_span_status="unknown")
