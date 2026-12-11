@@ -182,6 +182,7 @@ const syncMarketRows = () => {
   }
 };
 let comparisonRevision = 0;
+let pinnedRevision = null;
 const refreshComparison = async () => {
   const revision = ++comparisonRevision;
   if (!selected.length) { panel.innerHTML = renderComparatorHtml(null); return; }
@@ -189,12 +190,16 @@ const refreshComparison = async () => {
   const query = new URLSearchParams({ ids: selected.join(","), km: String(km) });
   if (tariff !== null) query.set("tariff", String(tariff));
   try {
+    if (pinnedRevision) query.set("rev", pinnedRevision);
     const response = await fetch("/api/compare?" + query);
-    if (!response.ok) throw Error("unavailable");
+    if (!response.ok) throw Object.assign(Error("unavailable"), { stale: response.status === 409 });
     const comparison = await response.json();
+    pinnedRevision = pinnedRevision || comparison.scenarioRevision;
     if (revision === comparisonRevision) panel.innerHTML = renderComparatorHtml(comparison);
-  } catch {
-    if (revision === comparisonRevision) panel.innerHTML = '<p class="note">Comparison unavailable: the calculation engine did not respond.</p>';
+  } catch (error) {
+    if (revision === comparisonRevision) panel.innerHTML = error.stale
+      ? '<p class="note">Comparison unavailable: the scenario data changed. Reload the page.</p>'
+      : '<p class="note">Comparison unavailable: the calculation engine did not respond.</p>';
   }
 };
 const render = () => {
@@ -776,7 +781,7 @@ if (isMain) {
       try {
         const data = await loadInventory(ROOT, { allowOwnerInternal: false });
         res.end(JSON.stringify(await engineComparison(ENGINE_BASE, data.tcoScenarios, url.searchParams)));
-      } catch (error) { console.error("Comparison failed:", error.message); res.statusCode = 503; res.end(JSON.stringify({ error: "comparison unavailable" })); }
+      } catch (error) { console.error("Comparison failed:", error.message); res.statusCode = error.stale ? 409 : 503; res.end(JSON.stringify({ error: "comparison unavailable" })); }
       return;
     }
     if (url.pathname.startsWith("/engine/")) {

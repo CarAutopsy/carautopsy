@@ -15,6 +15,8 @@ root = Path(sys.argv[1]).resolve()
 inventory = {c["config_id"]: c for c in json.loads((root / comparison.INVENTORY).read_text(encoding="utf-8"))["configurations"]}
 rows = {f"{r['config_id']}::{r['market']}": r for r in a["rows"]}
 comparison.load_scenarios = lambda root=None: (rows, "2026-01-15", "fixture")
+comparison.scenario_field_eligibility = lambda *args: (True, "fixture")
+comparison._authorize = lambda *args: None
 try:
     print(json.dumps(comparison.compare(list(rows), a["km"], a["tariff"], root)))
 except ValueError as error:

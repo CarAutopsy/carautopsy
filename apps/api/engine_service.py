@@ -1083,10 +1083,11 @@ class Handler(BaseHTTPRequestHandler):
             if parsed.path == "/scenario":
                 _json(self, 200, _calculate_scenario(payload))
             elif parsed.path == "/compare-scenarios":
-                if set(payload) - {"ids", "annual_km", "tariff_eur_kwh"}:
+                if set(payload) - {"ids", "annual_km", "tariff_eur_kwh", "revision"}:
                     _json(self, 400, {"error": "only scenario ids and assumptions are accepted"})
                     return
-                _json(self, 200, compare_scenarios(payload.get("ids"), payload.get("annual_km"), payload.get("tariff_eur_kwh")))
+                _json(self, 200, compare_scenarios(payload.get("ids"), payload.get("annual_km"), payload.get("tariff_eur_kwh"),
+                                              expected_revision=payload.get("revision")))
             elif parsed.path == "/year-projection":
                 _json(self, 200, _year_projection(payload))
             elif parsed.path == "/estimate-bev":

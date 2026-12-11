@@ -4,6 +4,11 @@ The server resolves each scenario by ID from the repository. Stored figures are
 shown unchanged as a historical reference. Changed assumptions rerun
 ``tco_engine.calculate_tco``; there is no scaling model here. A scenario the
 engine cannot reproduce at its baseline is never recalculated.
+
+The price behind a scenario is selected by ``engine.market_offer.select_offer``.
+Competing observations select nothing: the stored figures stay a historical
+reference that is neither recalculated nor ranked. Publication rights of the
+selected fields are checked again on every request.
 """
 from __future__ import annotations
 
@@ -19,7 +24,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts")]
 
 import tco_engine  # noqa: E402
-from build_r_int_010_tco_suite import build_engine_payload, pick_eu_offer  # noqa: E402
+from build_r_int_009_artifacts import scenario_field_eligibility  # noqa: E402
+from build_r_int_010_tco_suite import build_engine_payload  # noqa: E402
+from engine.market_offer import select_offer  # noqa: E402
 
 SOURCES = ("data/inventory/ev_tco_scenarios_expanded.json", "data/inventory/ev_tco_scenarios_10.json")
 INVENTORY = "data/inventory/consolidated_vehicle_inventory.json"
@@ -28,7 +35,7 @@ EVIDENCE_LABEL = ("Indicative only: draft statutory pack and an observed price t
 RESULT_FIELDS = ("list_price_eur", "nova_eur", "motor_tax_monthly_eur", "motor_tax_horizon_eur",
                  "energy_5y_eur", "maintenance_5y_eur", "insurance_5y_eur", "tyres_5y_eur",
                  "inspection_5y_eur", "total_5y_eur", "monthly_eur")
-REPRODUCED = ("total_5y_eur", "motor_tax_horizon_eur", "energy_5y_eur", "tyres_5y_eur", "inspection_5y_eur")
+REPRODUCED = ("list_price_eur", "total_5y_eur", "motor_tax_horizon_eur", "energy_5y_eur", "tyres_5y_eur", "inspection_5y_eur")
 
 
 def load_scenarios(root: Path = ROOT) -> tuple[dict[str, dict], str | None, str | None]:
@@ -54,8 +61,35 @@ def _tariff(value: Any) -> float | None:
     return number
 
 
+def _observations(configuration, market: str) -> list[dict]:
+    return [item for item in (configuration or {}).get("market_observations") or []
+            if str(item.get("market") or "").upper() == market and item.get("currency") == "EUR"
+            and type(item.get("price_value")) in (int, float) and item["price_value"] > 0]
+
+
+def _selection(configuration, market: str) -> tuple[dict | None, str]:
+    """``(observation, status)``; no observation unless exactly one may price."""
+    observations = _observations(configuration, market)
+    offers = [{**item, "country": market, "list_price_minor": round(item["price_value"] * 100)}
+              for item in observations]
+    chosen = select_offer({"offers": offers}, market)
+    return (None if chosen["index"] is None else observations[chosen["index"]]), chosen["status"]
+
+
+def _authorize(stored, configuration) -> None:
+    """Refuse to disclose figures whose price evidence is not publicly authorized now."""
+    behind = [item for item in _observations(configuration, stored["market"])
+              if item["price_value"] == stored.get("list_price_eur")]
+    if not behind or not all(scenario_field_eligibility(configuration, stored["market"], item)[0] for item in behind):
+        raise ValueError(f"scenario is not authorized for publication: {stored.get('config_id')}::{stored['market']}")
+
+
 def _engine_run(row, configuration, registered, taxes, defaults, inspections):
-    offer = pick_eu_offer(configuration, row["market"])
+    offer, status = _selection(configuration, row["market"])
+    if offer is None:
+        raise ValueError(f"no single price observation can be selected ({status})")
+    if not scenario_field_eligibility(configuration, row["market"], offer)[0]:
+        raise ValueError("the selected price observation is not authorized for publication")
     payload = build_engine_payload(configuration, row["market"], float(offer["price_value"]),
                                    row["consumption_basis"], row["consumption_kwh_100km"])
     return tco_engine.calculate_tco(payload, taxes, defaults, inspections, allow_draft=True,
@@ -76,6 +110,9 @@ def _row(stored, registered, configuration, annual_km, tariff, root) -> dict[str
     reference = {**stored, "annual_km": base_km, "isUserAssumption": False, "recomputeBlocked": None,
                  "provenanceBadge": f"Historical reference · {stored.get('country_pack')}",
                  "cost_per_km_eur": round(stored["total_5y_eur"] / (base_km * years), 2)}
+    if _selection(configuration, stored["market"])[1] == "ambiguous":
+        return {**reference, "recomputeBlocked": "competing price observations; no offer is selected",
+                "provenanceBadge": "Historical reference · indicative, ambiguous price evidence"}
     if km == base_km and rate == base_tariff:
         return reference
     try:
@@ -100,18 +137,26 @@ def _row(stored, registered, configuration, annual_km, tariff, root) -> dict[str
             "cost_per_km_eur": round(result["total_5y_eur"] / (km * years), 2)}
 
 
-def compare(ids: list[str], annual_km: Any = None, tariff: Any = None, root: Path = ROOT) -> dict[str, Any]:
+def compare(ids: list[str], annual_km: Any = None, tariff: Any = None, root: Path = ROOT,
+            expected_revision: Any = None) -> dict[str, Any]:
     if not isinstance(ids, list) or len(ids) > 3 or not all(isinstance(item, str) for item in ids):
         raise ValueError("ids must list at most three scenario keys")
     if annual_km is not None and (type(annual_km) is not int or not 1000 <= annual_km <= 100000):
         raise ValueError("annual_km must be a whole number from 1000 to 100000")
     rate = _tariff(tariff)
-    stored, registered, revision = load_scenarios(root)
+    stored, registered, scenarios_digest = load_scenarios(root)
+    # The revision binds the scenarios and the price evidence they select from.
+    raw = (root / INVENTORY).read_bytes()
+    revision = hashlib.sha256(f"{scenarios_digest}:".encode() + raw.replace(b"\r\n", b"\n")).hexdigest()[:16]
+    if expected_revision is not None and expected_revision != revision:
+        raise ValueError("stale scenario revision")
     unknown = [key for key in ids if key not in stored]
     if unknown:
         raise ValueError(f"unknown or non-public scenario: {unknown[0]}")
-    inventory = json.loads((root / INVENTORY).read_text(encoding="utf-8"))["configurations"] if ids else []
+    inventory = json.loads(raw)["configurations"] if ids else []
     configurations = {item["config_id"]: item for item in inventory}
+    for key in ids:
+        _authorize(stored[key], configurations.get(stored[key]["config_id"]))
     rows = [_row(stored[key], registered, configurations.get(stored[key]["config_id"]), annual_km, rate, root)
             for key in ids]
     # Rows are ranked only when all of them rest on the same assumptions.
