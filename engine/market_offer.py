@@ -35,9 +35,6 @@ def offer_validity(offer: dict[str, Any], today: date | None = None) -> str:
     return "current" if start and end else "unconfirmed"
 
 
-_RESTRICTED = ("research_only", "no redistribution", "restricted")
-
-
 def _priced_for(offer: Any, code: str) -> bool:
     """Structural eligibility: EUR, a positive price and unambiguous market tags."""
     if not isinstance(offer, dict) or offer.get("currency") != "EUR":
@@ -47,17 +44,14 @@ def _priced_for(offer: Any, code: str) -> bool:
                                or _positive(offer.get("purchase_price_excl_vat_eur")))
 
 
-def _price(offer: dict[str, Any]):
-    return repr((offer.get("list_price_minor"), offer.get("purchase_price_excl_vat_eur")))
-
-
 def select_offer(record: Any, country: str, today: date | None = None) -> dict[str, Any]:
     """``{index, status, orderable}`` for one market.
 
-    A single supported current offer is preferred over unconfirmed ones.
-    Competing prices at the same level are ``ambiguous`` and price nothing.
-    ``orderable`` needs a current window, a stated availability and no
-    research-only or restricted terms; a window alone is not availability.
+    A current offer is preferred over unconfirmed ones. Exact duplicates count
+    once; any other competing evidence at the same level, even at the same
+    price, is ``ambiguous`` and prices nothing. ``orderable`` is always False:
+    confirmed orderability needs positive rights and availability proof from the
+    canonical master, which does not exist yet.
     """
     code = str(country or "").strip().upper()
     offers = record.get("offers") if isinstance(record, dict) else None
@@ -70,13 +64,9 @@ def select_offer(record: Any, country: str, today: date | None = None) -> dict[s
             found[validity].append((index, offer))
     for status in ("current", "unconfirmed"):
         if found[status]:
-            if len({_price(offer) for _, offer in found[status]}) > 1:
+            if len({repr(sorted(offer.items())) for _, offer in found[status]}) > 1:
                 return {"index": None, "status": "ambiguous", "orderable": False}
-            index, offer = found[status][0]
-            terms = str(offer.get("license") or "").lower()
-            orderable = (status == "current" and offer.get("availability") in ("available", "available_to_order")
-                         and bool(terms) and not any(word in terms for word in _RESTRICTED))
-            return {"index": index, "status": status, "orderable": orderable}
+            return {"index": found[status][0][0], "status": status, "orderable": False}
     return {"index": None, "status": "none", "orderable": False}
 
 
@@ -96,10 +86,8 @@ def offer_evidence(record: Any, country: str, today: date | None = None) -> dict
     """What a calculation receipt must say about the price it used."""
     chosen = select_offer(record, country, today)
     offer = record["offers"][chosen["index"]] if chosen["index"] is not None else {}
-    confirmed = chosen["status"] == "current" and chosen["orderable"]
     return {
-        "validity": chosen["status"], "orderable": chosen["orderable"], "indicative": not confirmed,
+        "validity": chosen["status"], "orderable": False, "indicative": True,
         "price_observed_on": offer.get("price_date") or offer.get("price_as_of"),
-        "limitation": None if confirmed else
-        "Indicative scenario: the price is not confirmed as current or orderable.",
+        "limitation": "Indicative scenario: the price is not confirmed as current or orderable.",
     }

@@ -977,16 +977,14 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
     import hashlib as _hl
     from scripts.tco_publication import canonical_bytes as _cb
     report_scenario_id = "SCN-" + _hl.sha256(_cb(report_scenario_identity)).hexdigest()[:16]
+    # Offer evidence is report content: it is inside the hash and every rendering.
+    evidence = [{"variant_id": item.get("variant_id"), **offer_evidence(item, country)} for item in records]
+    report["limitations"] = list(report.get("limitations") or []) + [
+        f"{item['variant_id']}: {item['limitation']} Offer validity: {item['validity']}. "
+        f"Price observed: {item['price_observed_on'] or 'not recorded'}."
+        for item in evidence if item["indicative"]]
     report = finalize(report)
     html = render_html(report)
-    evidence = [{"variant_id": item.get("variant_id"), **offer_evidence(item, country)} for item in records]
-    notices = "".join(
-        f"<p role=\"note\">{item['variant_id']}: {item['limitation']} "
-        f"Price observed: {item['price_observed_on'] or 'not recorded'}.</p>"
-        for item in evidence if item["indicative"])
-    if notices:
-        head, tag, tail = html.partition("</body>")
-        html = head + notices + tag + tail
     return {"scenario_id": report_scenario_id, "report": report, "html": html, "mode": mode,
             "mode_reasons": reasons, "offer_evidence": evidence}
 

@@ -65,13 +65,13 @@ class OfferValidityTests(unittest.TestCase):
             self.assertEqual(status["status"], "none" if expected == "expired" else expected)
             self.assertFalse(status["orderable"])  # a window alone is not availability
 
-    def test_orderability_needs_window_availability_and_rights(self):
-        window = {"valid_from": "2026-01-01", "valid_to": "2026-12-31", "license": "public price list"}
-        def status(*offers):
-            return market_orderability({"offers": list(offers)}, TODAY)["AT"]
-        self.assertTrue(status(offer(availability="available_to_order", **window))["orderable"])
-        self.assertFalse(status(offer(availability="available_to_order",
-                                      **{**window, "license": "RESEARCH_ONLY"}))["orderable"])
+    def test_nothing_is_orderable_without_master_proof(self):
+        window = {"valid_from": "2026-01-01", "valid_to": "2026-12-31", "license": "any text"}
+        record_ = {"offers": [offer(availability="available_to_order", **window)]}
+        self.assertEqual(market_orderability(record_, TODAY)["AT"], {"status": "current", "orderable": False})
+
+    def test_bad_offers_never_price(self):
+        window = {"valid_from": "2026-01-01", "valid_to": "2026-12-31"}
         for bad in ({"availability": "withdrawn"}, {"currency": "CHF"}, {"list_price_minor": 0}, {"market": "DE"}):
             with self.subTest(bad=bad):
                 self.assertIsNone(eligible_offer_index({"offers": [offer(**{**window, **bad})]}, "AT", TODAY))
@@ -81,6 +81,10 @@ class OfferValidityTests(unittest.TestCase):
         old = offer(price_date="2026-12-01")
         old["list_price_minor"] = 1
         self.assertEqual(eligible_offer_index({"offers": [old, offer(**window)]}, "AT", TODAY), 1)
+        twin = [offer(**window), offer(**window)]
+        self.assertEqual(eligible_offer_index({"offers": twin}, "AT", TODAY), 0)
+        twin[1]["price_date"] = "2026-11-01"  # same price, different evidence
+        self.assertIsNone(eligible_offer_index({"offers": twin}, "AT", TODAY))
         other = offer(**window)
         other["list_price_minor"] += 100
         record_ = {"offers": [offer(**window), other]}
