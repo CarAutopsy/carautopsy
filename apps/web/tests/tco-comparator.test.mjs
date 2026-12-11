@@ -265,9 +265,11 @@ test("renderComparatorHtml smoke: UTF-8 EUR/dot, cost-scope disclosure, escaping
 
 test("preview page wires comparator, checkboxes, hash script without starting a server", async () => {
   const panel = renderTcoScenariosPanel(expandedScenarios, true);
-  assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 11);
-  assert.ok(panel.includes(`data-config-id="${r5.config_id}"`));
-  assert.ok(panel.includes(`data-scenario-key="${r5.config_id}::AT"`));
+  assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 10);
+  const shown = expandedScenarios.find(s => s.visibility === "PUBLIC_ONLY");
+  assert.ok(panel.includes(`data-config-id="${shown.config_id}"`));
+  assert.ok(panel.includes(`data-scenario-key="${shown.config_id}::${shown.market}"`));
+  assert.ok(!panel.includes(r5.config_id), "internal scenario must not render");
   assert.ok(panel.includes('id="tco-market-filter"'));
   assert.ok(panel.includes("Austria (AT)"));
   assert.ok(panel.includes("Germany (DE)"));
@@ -287,11 +289,11 @@ test("preview page wires comparator, checkboxes, hash script without starting a 
   assert.ok(html.includes('from "/tco-compare.mjs"'));
   assert.ok(html.includes("parseFilterHash(location.hash)"));
   assert.ok(html.includes("parseTcoMarketHash(location.hash)"));
-  assert.ok(html.includes(`class="cmp-toggle" data-config-id="tesla.model-y.juniper.standard-rwd.my2025.bev" data-scenario-key="tesla.model-y.juniper.standard-rwd.my2025.bev::AT"`));
+  assert.ok(!html.includes(`data-scenario-key="tesla.model-y.juniper.standard-rwd.my2025.bev::AT"`), "internal scenario must not be comparable");
 
   const jsonBlock = html.split('id="tco-scenario-data">')[1].split("</script>")[0];
   assert.ok(!jsonBlock.includes("<"));
-  assert.equal(JSON.parse(jsonBlock).length, 11);
+  assert.equal(JSON.parse(jsonBlock).length, 10);
 });
 
 test("expanded 20-scenario multi-market comparison, market filter & near-ready filter", async () => {

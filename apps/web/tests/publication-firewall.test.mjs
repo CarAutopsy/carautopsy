@@ -221,3 +221,11 @@ test("SQLite lookupExactNationalCode enforces PUBLIC_EXPORT_RIGHTS_ALLOWLIST eve
     await rm(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("public view strips unauthorized source_ids; owner view keeps them", () => {
+  const source_ids = ["catalog:private.json", "NEXUS #101", "atlas:x.json", "NEXUS #316", "102"];
+  const scenario = { config_id: "a", visibility: "PUBLIC_ONLY", source_ids };
+  assert.deepEqual(exportPublicScenarios([scenario])[0].source_ids, ["NEXUS #101", "102"]);
+  assert.deepEqual(filterVisibleScenarios([scenario], null, true)[0].source_ids, source_ids);
+  assert.equal(source_ids.length, 5);
+});

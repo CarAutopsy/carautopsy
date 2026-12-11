@@ -43,6 +43,12 @@ def filter_public_source_ids(source_ids: list[Any] | None) -> list[str]:
     return [str(sid).strip() for sid in (source_ids or []) if is_public_source_id(sid)]
 
 
+def disclosed_source_ids(visibility: str, source_ids: list[Any] | None) -> list[str]:
+    """Source references to emit: a public scenario names public identifiers only."""
+    ids = filter_public_source_ids(source_ids) if visibility == "PUBLIC_ONLY" else list(source_ids or [])
+    return ids[:5]
+
+
 def scenario_field_eligibility(
     cfg: dict[str, Any],
     market: str,
@@ -561,6 +567,7 @@ def run_10_ev_tco_scenarios(inv: dict[str, Any]) -> dict[str, Any]:
             country=market,
             scenario_registration_date="2026-01-15",
         )
+        visibility = "PUBLIC_ONLY" if scenario_field_eligibility(cfg, market, offer)[0] else "INTERNAL"
         scenarios.append({
             "config_id": cid,
             "label": label,
@@ -568,7 +575,7 @@ def run_10_ev_tco_scenarios(inv: dict[str, Any]) -> dict[str, Any]:
             "make": cfg["make"],
             "model": cfg["model"],
             "variant": cfg["variant"],
-            "visibility": "PUBLIC_ONLY" if scenario_field_eligibility(cfg, market, offer)[0] else "INTERNAL",
+            "visibility": visibility,
             "consumption_kwh_100km": float(cons_kwh),
             "consumption_basis": cons_basis,
             "list_price_eur": res["list_price_eur"],
@@ -590,7 +597,7 @@ def run_10_ev_tco_scenarios(inv: dict[str, Any]) -> dict[str, Any]:
             "country_pack": res["country_pack"],
             "country_pack_status": t.get("status"),
             "cost_provenance": res["cost_provenance"],
-            "source_ids": cfg.get("provenance", [])[:5],
+            "source_ids": disclosed_source_ids(visibility, cfg.get("provenance")),
             "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total.",
         })
 

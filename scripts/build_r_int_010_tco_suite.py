@@ -244,6 +244,10 @@ def select_scenarios(matrix: dict[str, Any]) -> list[tuple[dict[str, Any], str]]
     return selected
 def build_scenarios(matrix: dict[str, Any], inv: dict[str, Any]) -> dict[str, Any]:
     """Compute every selected scenario live via ``tco_engine.calculate_tco``."""
+    try:
+        from build_r_int_009_artifacts import disclosed_source_ids
+    except ImportError:
+        from scripts.build_r_int_009_artifacts import disclosed_source_ids
     by_id = {c["config_id"]: c for c in inv.get("configurations") or []}
     packs = {c: tco_engine.load_country_config(ROOT, c) for c in ("AT", "DE")}
     scenarios: list[dict[str, Any]] = []
@@ -300,7 +304,7 @@ def build_scenarios(matrix: dict[str, Any], inv: dict[str, Any]) -> dict[str, An
             "country_pack": res["country_pack"],
             "country_pack_status": taxes.get("status"),
             "cost_provenance": res["cost_provenance"],
-            "source_ids": (cfg.get("provenance") or [])[:5],
+            "source_ids": disclosed_source_ids(scenario_visibility(cfg, market, offer), cfg.get("provenance")),
             "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total.",
         })
 

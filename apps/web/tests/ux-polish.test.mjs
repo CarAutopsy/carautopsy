@@ -75,13 +75,16 @@ test("mileage buttons are semantic buttons with aria-pressed and descriptive lab
 
 test("compare checkboxes name the vehicle and market; panels are labelled regions", () => {
   const panel = renderTcoScenariosPanel(scenarios, true);
+  const shown = scenarios.filter(s => s.visibility === "PUBLIC_ONLY");
+  assert.equal(shown.length, 5);
   for (const s of scenarios) {
-    assert.ok(panel.includes(`aria-label="Compare ${s.label} (${s.market})"`));
+    assert.equal(panel.includes(`aria-label="Compare ${s.label} (${s.market})"`), s.visibility === "PUBLIC_ONLY", s.label);
   }
   assert.ok(scenarioPage.includes('id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"'));
   assert.ok(scenarioPage.includes('id="catalogue" role="region" aria-label="Vehicle catalogue"'));
   // Scenario-verified vehicle cards keep descriptive compare labels and explicit market keys
-  assert.ok(scenarioPage.includes(`class="cmp-toggle" data-config-id="${r5.config_id}" data-scenario-key="${r5.config_id}::AT" aria-label="Compare `));
+  assert.ok(scenarioPage.includes(`class="cmp-toggle" data-config-id="skoda.elroq.60.bev" data-scenario-key="skoda.elroq.60.bev::AT" aria-label="Compare `));
+  assert.ok(!scenarioPage.includes(`data-scenario-key="${r5.config_id}::AT"`));
 });
 
 test("zero-match filtering renders an empty state naming active filters with a reset control", () => {

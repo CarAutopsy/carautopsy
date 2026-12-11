@@ -57,15 +57,30 @@ export function isPublicScenario(scenario) {
   );
 }
 
+// Mirrors is_public_source_id in scripts/build_r_int_009_artifacts.py.
+const PUBLIC_SOURCE_ID = /^(?:\d+(?::.*)?|NEXUS(?:[\s#-]+\d+).*|R-INT-0(?:08|10|12|13|14|15|16|17).*|ROSETTA-R-INT-\d+.*|R17:.*|CARAUTOPSY-PR32[23].*)$/i;
+const RESTRICTED_SOURCE_TOKEN = /atlas|candidate|catalog|curated|eurotax|owner_internal|local_only|restricted/i;
+
+export function isPublicSourceId(sourceId) {
+  if (typeof sourceId !== "string") return false;
+  const id = sourceId.trim();
+  return PUBLIC_SOURCE_ID.test(id) && !RESTRICTED_SOURCE_TOKEN.test(id) && !/\b316\b/.test(id);
+}
+
+const publicDisclosure = scenario => Array.isArray(scenario.source_ids)
+  ? { ...scenario, source_ids: scenario.source_ids.filter(isPublicSourceId) }
+  : { ...scenario, source_ids: [] };
+
 export function filterVisibleScenarios(scenarios, configIdSet = null, ownerInternal = false) {
   if (!Array.isArray(scenarios)) return [];
   const allowInternal = ownerInternal === true;
-  return scenarios.filter(s => {
+  const visible = scenarios.filter(s => {
     if (!s || typeof s !== "object" || Array.isArray(s)) return false;
     if (typeof s.config_id !== "string" || !s.config_id) return false;
     if (configIdSet instanceof Set && !configIdSet.has(s.config_id)) return false;
     return allowInternal || isPublicScenario(s);
   });
+  return allowInternal ? visible : visible.map(publicDisclosure);
 }
 
 export function exportPublicScenarios(scenarios, configIdSet = null) {

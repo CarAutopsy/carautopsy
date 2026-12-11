@@ -86,6 +86,29 @@ class PublicationIsolationTests(unittest.TestCase):
                     out = r009.run_10_ev_tco_scenarios({"configurations": [cfg]})
                 self.assertEqual(out["scenarios"][0]["visibility"], expected)
 
+    def test_public_scenarios_disclose_only_public_source_ids(self):
+        mixed = ["catalog:private.json", PUBLIC, "atlas:x.json", "NEXUS #316", "102"]
+        self.assertEqual(r009.disclosed_source_ids("PUBLIC_ONLY", mixed), [PUBLIC, "102"])
+        self.assertEqual(r009.disclosed_source_ids("INTERNAL", mixed), mixed)
+        inventory = json.loads((ROOT / "data/inventory/consolidated_vehicle_inventory.json")
+                               .read_text(encoding="utf-8"))
+        cfg = copy.deepcopy(next(c for c in inventory["configurations"]
+                                 if c["config_id"] == "skoda.elroq.60.bev"))
+        cfg["provenance"] = mixed
+        with mock.patch.object(r009, "_active_scenario_targets",
+                               return_value=[(cfg["config_id"], "AT", "x")]):
+            out = r009.run_10_ev_tco_scenarios({"configurations": [cfg]})
+        self.assertEqual(out["scenarios"][0]["visibility"], "PUBLIC_ONLY")
+        self.assertEqual(out["scenarios"][0]["source_ids"], [PUBLIC, "102"])
+
+    def test_committed_public_scenarios_name_no_restricted_sources(self):
+        for name in ("ev_tco_scenarios_10.json", "ev_tco_scenarios_expanded.json"):
+            document = json.loads((ROOT / "data/inventory" / name).read_text(encoding="utf-8"))
+            for scenario in document["scenarios"]:
+                if scenario["visibility"] == "PUBLIC_ONLY":
+                    for source in scenario["source_ids"]:
+                        self.assertNotRegex(source, r"(?i)catalog|atlas|candidate|restricted|local_only")
+
     def test_committed_fallback_file_labels(self):
         document = json.loads((ROOT / "data/inventory/ev_tco_scenarios_10.json")
                               .read_text(encoding="utf-8"))
