@@ -33,7 +33,7 @@ test("consolidated inventory merges all eligible research and canonical sources"
 
   const m3sr26 = teslaResolved.find(r => r.id === "tesla.model-3.highland.standard-rwd.my2026.bev");
   assert.ok(m3sr26);
-  assert.ok(m3sr26.auditFields.some(([k, v]) => k === "Safeguard notice" && v.includes("tesla.model-3.highland.rwd-60.json")));
+  assert.ok(m3sr26.auditFields.some(([k, v]) => k === "Safeguard notice" && v.includes("source withheld")));
 
   const myMax = teslaResolved.find(r => r.id === "tesla.model-y.juniper.long-range-rwd.bev");
   assert.ok(myMax);

@@ -13,6 +13,7 @@ import hashlib
 import os
 import json
 import math
+import re
 import subprocess
 import sys
 import threading
@@ -36,6 +37,7 @@ from engine.report.assemble import finalize, vehicle_from_tco  # noqa: E402
 from engine.report.render_html import render_html  # noqa: E402
 from engine.report import validate as report_validate  # noqa: E402
 from engine.finance import cash_purchase, lease, loan, vehicle_from_finance  # noqa: E402
+from engine.market_offer import eligible_offer_index  # noqa: E402
 
 VARIANT_DIR = ROOT / "catalog" / "variants"
 ALLOWED_ORIGINS = {"http://localhost:3000", "http://127.0.0.1:3000"}
@@ -140,8 +142,23 @@ def country_config(country: str | None) -> tuple[Any, Any, Any]:
     return _COUNTRY_CACHE[code]
 
 
+_INTERNAL_REF = re.compile(r"^\s*(?:atlas|catalog|candidate|curated|eurotax):", re.IGNORECASE)
+
+
+def _public_refs(value: Any) -> Any:
+    """Drop internal provenance references from anything sent to a client."""
+    if isinstance(value, dict):
+        return {key: _public_refs(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_public_refs(item) for item in value
+                if not (isinstance(item, str) and _INTERNAL_REF.match(item))]
+    if isinstance(value, str) and _INTERNAL_REF.match(value):
+        return None
+    return value
+
+
 def _json(handler: BaseHTTPRequestHandler, status: int, payload: Any) -> None:
-    body = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    body = json.dumps(_public_refs(payload), ensure_ascii=False, sort_keys=True).encode("utf-8")
     handler.send_response(status)
     handler.send_header("Content-Type", "application/json; charset=utf-8")
     handler.send_header("Content-Length", str(len(body)))
@@ -508,11 +525,10 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
     if record is not None:
         offers = record.get("offers") if isinstance(record.get("offers"), list) else []
         requested_country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
-        offer = next((candidate for candidate in offers
-                      if isinstance(candidate, dict)
-                      and str(candidate.get("country") or candidate.get("market") or "").upper() == requested_country), None)
-        if offer is None:
+        offer_index = eligible_offer_index(record, requested_country)
+        if offer_index is None:
             raise ValueError(f"no offer for requested country {requested_country}")
+        offer = offers[offer_index]
         basis = str(payload.get("acquisition_basis") or "gross").lower()
         if basis in ("net", "net_vat_eligible", "business_vat_eligible"):
             raw_net = offer.get("purchase_price_excl_vat_eur")

@@ -250,15 +250,19 @@ export function consolidatedRow(cfg) {
       .filter(Boolean)
   )];
 
+  // The public view names public source identifiers only, in the data itself.
+  const mayName = id => ownerInternal || isPublicSourceId(id);
+  const ref = id => (mayName(id) ? id : "source withheld");
+  const namedSources = cfg.provenance.filter(mayName);
   const auditFields = details(
-    field("Sources", `${cfg.provenance.length} (${cfg.provenance.join(", ")})`),
+    field("Sources", `${cfg.provenance.length}${namedSources.length ? ` (${namedSources.join(", ")})` : ""}`),
     ...(cfg.conflicts ?? []).map(c => [
       `Conflict (${c.field})`,
-      `Kept ${c.kept_value} (${c.kept_source}) vs ${c.conflicting_value} (${c.conflicting_source})`,
+      `Kept ${c.kept_value} (${ref(c.kept_source)}) vs ${c.conflicting_value} (${ref(c.conflicting_source)})`,
     ]),
     ...(cfg.quarantine_notices ?? []).map(q => [
       "Safeguard notice",
-      `${q.reason} (${q.source_id})`,
+      `${q.reason} (${ref(q.source_id)})`,
     ]),
     field("Evidence flags", cfg.evidence_flags?.length ? cfg.evidence_flags.join(", ") : null)
   );

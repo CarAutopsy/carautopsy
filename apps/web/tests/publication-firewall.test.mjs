@@ -229,3 +229,10 @@ test("public view strips unauthorized source_ids; owner view keeps them", () => 
   assert.deepEqual(filterVisibleScenarios([scenario], null, true)[0].source_ids, source_ids);
   assert.equal(source_ids.length, 5);
 });
+
+test("public inventory data carries no internal provenance references", async () => {
+  const data = await loadInventory();
+  const blob = JSON.stringify(data);
+  assert.equal(data.ownerInternal, false);
+  assert.doesNotMatch(blob, /(?:atlas|catalog|candidate|curated|eurotax):[\w/]/i);
+});

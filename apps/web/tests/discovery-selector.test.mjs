@@ -27,7 +27,7 @@ test("engine outage preserves discovery without permitting calculation",()=>{
   assert.ok(rows.every(r=>!r.canonical&&!r.tcoReady&&!r.markets.length));
 });
 test("same display name cannot authorize a different ledger identity",()=>{
-  const rows=buildDiscoverySelectorIndex(ledger,[{...engine[0],variant_id:"accepted-rwd",variant_name:"Standard Range RWD",accepted:true,offers:[{country:"AT",list_price_minor:3999000}]}]);
+  const rows=buildDiscoverySelectorIndex(ledger,[{...engine[0],variant_id:"accepted-rwd",variant_name:"Standard Range RWD",accepted:true,offers:[{country:"AT",currency:"EUR",list_price_minor:3999000}]}]);
   assert.equal(rows.find(r=>r.id==="ledger-model3-3").tcoReady,false);
   assert.deepEqual(rows.find(r=>r.id==="accepted-rwd").markets,["AT"]);
 });

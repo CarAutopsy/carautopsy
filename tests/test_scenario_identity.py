@@ -1,9 +1,11 @@
 """Deterministic scenario identity tests (ROADWORTHY IV addendum C, Task 1)."""
 from __future__ import annotations
 
+import copy
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -36,7 +38,23 @@ def report_id(payload):
 ENDPOINTS = (("scenario", scenario_id), ("report", report_id))
 
 
+_REAL_LOOKUP = es._variant_by_id
+
+
+def with_synthetic_german_offer(variant_id):
+    """Test-only DE offer; the catalogue has none and is not modified."""
+    record = copy.deepcopy(_REAL_LOOKUP(variant_id))
+    if record is not None:
+        record["offers"].append(dict(record["offers"][0], country="DE", market="DE"))
+    return record
+
+
 class ScenarioIdentityTests(unittest.TestCase):
+    def setUp(self):
+        patcher = mock.patch.object(es, "_variant_by_id", with_synthetic_german_offer)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_identical_effective_inputs_produce_identical_ids(self):
         defaults = es.country_config("AT")[1]
         implicit = {"variant_id": VEHICLE, "country": "AT"}

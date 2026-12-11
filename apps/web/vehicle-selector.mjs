@@ -214,7 +214,7 @@ export function buildSelectorRecord(source) {
       priceLabel,
       canonical: true,
       tcoReady: source.accepted === true && source.quarantined !== true,
-      markets: [...new Set(offers.filter(o => o && ["AT","DE"].includes(String(o.country ?? o.market).toUpperCase()) && ((Number.isInteger(o.list_price_minor) && o.list_price_minor > 0) || (typeof o.purchase_price_excl_vat_eur === "number" && Number.isFinite(o.purchase_price_excl_vat_eur) && o.purchase_price_excl_vat_eur > 0))).map(o => String(o.country ?? o.market).toUpperCase()))],
+      markets: [...new Set(offers.filter(o => o && o.currency === "EUR" && (!o.country || !o.market || String(o.country).toUpperCase() === String(o.market).toUpperCase()) && ["AT","DE"].includes(String(o.country ?? o.market).toUpperCase()) && ((Number.isInteger(o.list_price_minor) && o.list_price_minor > 0) || (typeof o.purchase_price_excl_vat_eur === "number" && Number.isFinite(o.purchase_price_excl_vat_eur) && o.purchase_price_excl_vat_eur > 0))).map(o => String(o.country ?? o.market).toUpperCase()))],
       scenarioKeys: [],
       category: "Catalogue variant",
     };

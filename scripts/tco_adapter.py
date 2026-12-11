@@ -20,6 +20,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 from validate_tco_readiness import SUPPORTED_POWERTRAINS  # noqa: E402
+from engine.market_offer import eligible_offer_index  # noqa: E402
 from engine.field_provenance import claims_verified, evidence_findings, requires_field_provenance  # noqa: E402
 
 EVIDENCE_STATUSES = ("verified", "approximate", "unavailable", "owner_decision_required")
@@ -189,31 +190,12 @@ def _applicable_mandatory(engine_path: str, powertrain: str | None) -> bool:
     return True
 
 
-def _select_offer_index(record: dict[str, Any], country: str | None) -> int:
-    """Index of the first offer tagged with ``country`` (country or market).
-
-    ``0`` when no country is requested or no offer carries the tag, which
-    keeps the historical first-offer behaviour for unscoped callers.
-    """
-    if not isinstance(country, str) or not country.strip():
-        return 0
-    code = country.strip().upper()
-    offers = record.get("offers")
-    if not isinstance(offers, list):
-        return 0
-    for index, offer in enumerate(offers):
-        if isinstance(offer, dict) and str(offer.get("country") or offer.get("market") or "").upper() == code:
-            return index
-    return 0
-
-
 def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str, Any]:
     """Produce a report for one record; never mutate the input.
 
-    With ``country``, the mapped offer is the first offer tagged with that
-    country or market, so a foreign-market offer never feeds another market's
-    calculation (PR #321 re-audit finding 8). Without ``country`` the first
-    offer is mapped, as before.
+    With ``country``, only an eligible EUR offer for that market is mapped; if
+    there is none, no offer field is mapped and the record is not accepted.
+    Without ``country`` (catalogue listing) the first offer is mapped.
     """
     variant_id = record.get("variant_id") if isinstance(record, dict) else None
     if not isinstance(record, dict):
@@ -227,7 +209,9 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
         }
 
     powertrain = _get(record, "identity.powertrain")
-    offer_index = _select_offer_index(record, country)
+    scoped = isinstance(country, str) and bool(country.strip())
+    eligible = eligible_offer_index(record, country) if scoped else 0
+    offer_index = eligible or 0
     mapped: dict[str, Any] = {}
     provenance: list[dict[str, Any]] = []
     mapped_fields: list[str] = []
@@ -243,6 +227,8 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
 
     for engine_path, sources, mandatory, kind in FIELD_MAP:
         read_sources = sources
+        if eligible is None and engine_path.startswith("offers.0."):
+            continue
         if offer_index and engine_path.startswith("offers.0."):
             read_sources = tuple(source.replace("offers.0.", f"offers.{offer_index}.") for source in sources)
         raw = next((_get(record, source) for source in read_sources if _get(record, source) is not None), None)
@@ -273,6 +259,9 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
         mapped_fields.append(engine_path)
         provenance.append({"field": engine_path, **prov})
 
+    if eligible is None:
+        # Applies to every powertrain: a missing market price is never optional.
+        missing.append("offers.eligible_market_offer")
     accepted = not missing and not validation_failures
     return {
         "variant_id": variant_id,
