@@ -328,10 +328,17 @@ test("10-scenario fallback loads cleanly when expanded scenarios file is absent"
     }
     const fallbackData = await loadInventory(tmpDir, { allowOwnerInternal: true });
     assert.equal(fallbackData.tcoScenarioSource, "fallback_10");
-    assert.equal(fallbackData.tcoScenarios.length, 10);
-    assert.equal(fallbackData.counts.tco_scenario_count, 10);
+    // Only the five scenarios whose selected fields are public may load.
+    assert.deepEqual(fallbackData.tcoScenarios.map(s => s.config_id).sort(), [
+      "skoda.elroq.60.bev",
+      "skoda.elroq.85.bev",
+      "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+    ]);
+    assert.equal(fallbackData.counts.tco_scenario_count, 5);
     const html = page(fallbackData, new URL("http://127.0.0.1/?tco=scenario"));
-    assert.ok(html.includes("First 10 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
+    assert.ok(html.includes("First 5 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
   } finally {
     await rm(tmpDir, { recursive: true, force: true });
   }

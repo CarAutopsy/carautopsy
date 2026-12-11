@@ -1,8 +1,8 @@
 """Deterministic scenario identity tests (ROADWORTHY IV addendum C, Task 1)."""
 from __future__ import annotations
 
-import json
 import sys
+import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,33 +11,69 @@ sys.path.insert(0, str(ROOT / "apps" / "api"))
 
 import engine_service as es  # noqa: E402
 
-
-def _scenario(payload):
-    return es._calculate_scenario(payload)
-
-
-def test_identical_inputs_produce_identical_ids():
-    p = {"variant_id": "renault.5.etech.52kwh-150", "country": "AT", "annual_km": 15000, "years": 5}
-    a = _scenario(p)
-    b = _scenario(p)
-    assert a["scenario_id"] == b["scenario_id"]
-    assert a["scenario_id"].startswith("SCN-")
-
-
-def test_key_ordering_does_not_change_identity():
-    p1 = {"variant_id": "renault.5.etech.52kwh-150", "country": "AT", "annual_km": 15000, "years": 5}
-    p2 = {"years": 5, "annual_km": 15000, "country": "AT", "variant_id": "renault.5.etech.52kwh-150"}
-    assert _scenario(p1)["scenario_id"] == _scenario(p2)["scenario_id"]
+VEHICLE = "renault.5.etech.52kwh-150"
+BASE = {"variant_id": VEHICLE, "country": "AT", "annual_km": 15000, "years": 5}
+CHANGES = (
+    {"variant_id": "alfa-romeo.junior.elettrica"},
+    {"country": "DE"},
+    {"annual_km": 16000},
+    {"years": 4},
+    {"electricity_tariff": 0.41},
+    {"scenario_registration_date": "2026-03-01"},
+    {"ownership_start": "2027-01-01"},
+)
+FINANCE = {"type": "cash", "resale_cents": 1000000}
 
 
-def test_changed_input_changes_identity():
-    base = {"variant_id": "renault.5.etech.52kwh-150", "country": "AT", "annual_km": 15000, "years": 5}
-    changed = dict(base, annual_km=16000)
-    assert _scenario(base)["scenario_id"] != _scenario(changed)["scenario_id"]
+def scenario_id(payload):
+    return es._calculate_scenario(payload)["scenario_id"]
 
 
-def test_report_preserves_scenario_id():
-    payload = {"variant_ids": ["renault.5.etech.52kwh-150"], "country": "AT", "annual_km": 15000, "years": 5}
-    res = es._report(payload)
-    assert "scenario_id" in res
-    assert res["scenario_id"].startswith("SCN-")
+def report_id(payload):
+    return es._report(payload)["scenario_id"]
+
+
+ENDPOINTS = (("scenario", scenario_id), ("report", report_id))
+
+
+class ScenarioIdentityTests(unittest.TestCase):
+    def test_identical_effective_inputs_produce_identical_ids(self):
+        defaults = es.country_config("AT")[1]
+        implicit = {"variant_id": VEHICLE, "country": "AT"}
+        explicit = dict(implicit, annual_km=defaults["annual_km_default"],
+                        years=defaults["horizon_years_default"])
+        for name, ident in ENDPOINTS:
+            with self.subTest(endpoint=name):
+                self.assertTrue(ident(BASE).startswith("SCN-"))
+                self.assertEqual(ident(BASE), ident(dict(BASE)))
+                self.assertEqual(ident(implicit), ident(explicit))
+
+    def test_key_ordering_does_not_change_identity(self):
+        reordered = dict(reversed(list(BASE.items())))
+        for name, ident in ENDPOINTS:
+            with self.subTest(endpoint=name):
+                self.assertEqual(ident(BASE), ident(reordered))
+
+    def test_changed_effective_inputs_change_identity(self):
+        for name, ident in ENDPOINTS:
+            for change in CHANGES:
+                with self.subTest(endpoint=name, change=change):
+                    self.assertNotEqual(ident(BASE), ident({**BASE, **change}))
+
+    def test_additional_report_vehicle_changes_identity(self):
+        two = {**BASE, "variant_ids": [VEHICLE, "alfa-romeo.junior.elettrica"]}
+        self.assertNotEqual(report_id(BASE), report_id(two))
+
+    def test_report_finance_terms_change_identity(self):
+        first = {**BASE, "finance": FINANCE}
+        second = {**BASE, "finance": dict(FINANCE, resale_cents=2000000)}
+        self.assertNotEqual(report_id(first), report_id(second))
+
+    def test_scenario_and_report_agree_for_identical_effective_inputs(self):
+        for change in ({},) + CHANGES:
+            with self.subTest(change=change):
+                self.assertEqual(scenario_id({**BASE, **change}), report_id({**BASE, **change}))
+
+
+if __name__ == "__main__":
+    unittest.main()

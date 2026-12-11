@@ -55,6 +55,8 @@ def scenario_field_eligibility(
     prov = cfg.get("spec_provenance") or {}
     if not offer:
         return False, "missing_offer"
+    if str(offer.get("market") or "").upper() != market:
+        return False, "offer_market_mismatch"
     offer_sids = list(offer.get("source_ids") or ([offer.get("source_id")] if offer.get("source_id") else []))
     if not offer_sids or not all(is_public_source_id(s) for s in offer_sids):
         return False, f"unauthorized_offer_provenance:{offer_sids}"
@@ -566,6 +568,7 @@ def run_10_ev_tco_scenarios(inv: dict[str, Any]) -> dict[str, Any]:
             "make": cfg["make"],
             "model": cfg["model"],
             "variant": cfg["variant"],
+            "visibility": "PUBLIC_ONLY" if scenario_field_eligibility(cfg, market, offer)[0] else "INTERNAL",
             "consumption_kwh_100km": float(cons_kwh),
             "consumption_basis": cons_basis,
             "list_price_eur": res["list_price_eur"],

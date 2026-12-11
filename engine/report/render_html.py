@@ -35,7 +35,9 @@ class RenderRefused(ValueError):
 CSS = """
 @page { size: A4; margin: 12mm 14mm 12mm 14mm; }
 * { box-sizing: border-box; }
-body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: #111;
+/* No contextual alternates or tabular figures: some fonts (Inter) swap dashes, digits and
+   punctuation for private-use glyphs, which garbles labels and amounts in the PDF text. */
+body { font-variant-ligatures: no-contextual; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: #111;
        margin: 0; padding: 0 24px; line-height: 1.4; font-size: 14px; }
 /* The page frame is a table: browsers repeat thead/tfoot on every printed page,
    so the labels and the report ID/hash appear on each A4 page without overlap. */
@@ -48,7 +50,7 @@ h1 { font-size: 22px; margin: 8px 0; } h2 { font-size: 17px; margin: 20px 0 8px;
 h3 { font-size: 14px; margin: 14px 0 6px; }
 table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 12px; }
 th, td { border: 1px solid #bbb; padding: 3px 6px; text-align: left; vertical-align: top; }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.num, th.num { text-align: right; }
 .mode { display: inline-block; padding: 2px 8px; border: 2px solid #111; font-weight: 700; }
 figure { margin: 10px 0 16px; break-inside: avoid; page-break-inside: avoid; }
 figcaption { font-weight: 600; margin-bottom: 4px; }

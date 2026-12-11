@@ -43,7 +43,7 @@
         "catalog:renault.5.etech.52kwh-150.json"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total.",
-      "visibility": "PUBLIC_ONLY"
+      "visibility": "INTERNAL"
     },
     {
       "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
@@ -82,7 +82,7 @@
         "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total.",
-      "visibility": "PUBLIC_ONLY"
+      "visibility": "INTERNAL"
     },
     {
       "config_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
@@ -120,7 +120,7 @@
         "catalog:volkswagen.id3.neo.79-style.json"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total.",
-      "visibility": "PUBLIC_ONLY"
+      "visibility": "INTERNAL"
     },
     {
       "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
@@ -158,7 +158,7 @@
         "catalog:renault.scenic.etech.220-long-range-iconic.json"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total.",
-      "visibility": "PUBLIC_ONLY"
+      "visibility": "INTERNAL"
     },
     {
       "config_id": "skoda.elroq.85.bev",
@@ -281,7 +281,7 @@
         "281:tesla.model-y.juniper.standard-rwd:m1"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total.",
-      "visibility": "PUBLIC_ONLY"
+      "visibility": "INTERNAL"
     },
     {
       "config_id": "skoda.elroq.60.bev",
