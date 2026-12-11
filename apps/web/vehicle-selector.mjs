@@ -501,8 +501,10 @@ export function getYearOptions(records, make, model, mode = "new") {
 export function getDiscoveryYearOptions(records, make, model, mode = "new") {
   const base = getYearOptions(records, make, model, mode);
   const matching = filterByMode(records, mode).filter(r => r.make === normalizeMake(make) && r.model === cleanStr(model));
-  const possibleYears = base.years.filter(year => !matching.some(r => r.yearGroups?.[year] === "match"));
-  return { ...base, possibleYears };
+  const groupsFor = year => matching.map(r => r.yearGroups?.[year]).filter(Boolean);
+  const possibleYears = base.years.filter(year => !groupsFor(year).includes("match") && groupsFor(year).includes("possible"));
+  const modelYears = base.years.filter(year => groupsFor(year).length && groupsFor(year).every(group => group === "model_year"));
+  return { ...base, possibleYears, modelYears };
 }
 
 export function getTypeOptions(records, make, model, yearToken, mode = "new") {

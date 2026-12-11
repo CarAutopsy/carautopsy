@@ -28,7 +28,7 @@ class TemporalIntegrationTests(unittest.TestCase):
         self.assertEqual(matching(open_from_2025("2026-12-01")), [2025, 2026])
 
     def test_unknown_end_covers_only_the_start_year_as_possible(self):
-        identity = {"model_year_from": 2024, "model_year_to": None}
+        identity = {"production": {"from": "2024"}}
         self.assertEqual(matching(identity), [2024])
         self.assertEqual(year_applicability(identity, 2024, TODAY), "possible")
 

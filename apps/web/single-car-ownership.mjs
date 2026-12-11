@@ -346,8 +346,8 @@ selMarket.addEventListener("change", updateStatus);
 detailSelect.addEventListener("change", updateStatus);
 const syncYears = () => {
   const m = selMake.value; const mod = selModel.value;
-  const { years, hasUnspecified, possibleYears } = getDiscoveryYearOptions(records, m, mod, mode);
-  const items = years.map(y => ({ value: String(y), label: possibleYears.includes(y) ? y + " (possible match)" : String(y) }));
+  const { years, hasUnspecified, possibleYears, modelYears } = getDiscoveryYearOptions(records, m, mod, mode);
+  const items = years.map(y => ({ value: String(y), label: possibleYears.includes(y) ? y + " (possible match)" : modelYears.includes(y) ? y + " (model year)" : String(y) }));
   if (hasUnspecified) items.push({ value: YEAR_UNSPECIFIED, label: "Production year unknown" });
   fill(selYear, t(locale, "phYear"), items, !m || !mod);
   syncTypes();

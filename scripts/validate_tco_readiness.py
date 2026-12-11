@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from engine.registration import is_instance_record  # noqa: E402
+from engine.registration import decide, is_instance_record  # noqa: E402
 from engine.countries._statutory import parse_iso_date  # noqa: E402
 from engine.countries.at import nova_price_base, select_at_offer  # noqa: E402
 from engine.field_provenance import claims_verified, evidence_findings, requires_field_provenance  # noqa: E402
@@ -72,6 +72,8 @@ def validate_variant_readiness(
     mode: str = "calculation",
     scenario_registration_date: str | date | None = None,
     require_verified_fields: bool = False,
+    ownership_start: str | date | None = None,
+    hypothetical_registration: bool = False,
 ) -> list[str]:
     """Return all readiness findings; malformed nested data never aborts a catalog scan.
 
@@ -113,23 +115,19 @@ def validate_variant_readiness(
     ):
         issues.append("identity.model_year_from must not exceed identity.model_year_to")
 
-    raw_registration_date = _value(record, "registration.first_registration_date")
-    record_date = _date_value(record)
-    if raw_registration_date is not None and record_date is None:
-        issues.append("registration.first_registration_date must be a valid ISO date")
-    scenario_date = None
-    if scenario_registration_date is not None:
-        scenario_date = _parse_iso_date(scenario_registration_date)
-        if scenario_date is None:
-            issues.append("scenario_registration_date must be a valid ISO date")
-    # Only an instance record's own date counts (D2).
-    if is_instance_record(record):
-        registration_date = record_date
-        if record_date and scenario_date and record_date != scenario_date:
-            issues.append("scenario_registration_date conflicts with the observed vehicle")
+    # Same date policy as the engine and API (D2).
+    registration_date = None
+    try:
+        context = decide(record, scenario_registration_date, ownership_start,
+                         hypothetical=hypothetical_registration)
+    except ValueError as error:
+        message = str(error)
+        issues.append(message if message.startswith("scenario_registration_date") else f"registration: {message}")
+        if is_instance_record(record):  # keep checking rules against the observed date
+            registration_date = _date_value(record)
     else:
-        registration_date = scenario_date
-        if mode == "calculation" and scenario_registration_date is None:
+        registration_date = _parse_iso_date(context["first_registration_date"])
+        if mode == "calculation" and registration_date is None:
             issues.append("registration.first_registration_date")
 
     mass_path = "dimensions.max_permissible_mass_kg"

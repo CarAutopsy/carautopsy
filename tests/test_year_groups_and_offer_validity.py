@@ -36,8 +36,8 @@ class YearGroupTests(unittest.TestCase):
                    record("old", model_year_from=2020, model_year_to=2021)]
         page = self.page("2025", records)
         self.assertEqual([(i["variant_id"], i["year_group"]) for i in page["items"]],
-                         [("closed", "possible"), ("open-end", "possible")])
-        self.assertEqual((page["total"], page["match_total"], page["possible_total"]), (2, 0, 2))
+                         [("closed", "model_year"), ("open-end", "model_year")])
+        self.assertEqual((page["total"], page["match_total"], page["possible_total"]), (2, 0, 0))
         self.assertEqual({i["variant_id"] for i in page["year_unknown"]["items"]}, {"no-start", "end-only"})
         self.assertEqual([i["variant_id"] for i in self.page("2026", records)["items"]], ["closed"])
 

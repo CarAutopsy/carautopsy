@@ -269,7 +269,7 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
             group = year_group(identity, target)
             if group == "excluded":
                 continue
-            applicability = None if group == "unknown" else year_applicability(identity, target)
+            applicability = None if group in ("unknown", "model_year") else year_applicability(identity, target)
         if query:
             haystack = " ".join(str(identity.get(k) or "") for k in
                                 ("make", "model", "variant_name", "generation")).lower()
@@ -323,6 +323,7 @@ def _vehicle_page(items: list[dict[str, Any]], limit: int, offset: int, unknown_
     return {
         "items": matched[offset:offset + limit], "total": len(matched), "offset": offset, "limit": limit,
         "match_total": sum(1 for item in matched if item.get("year_group") == "match"),
+        "model_year_total": sum(1 for item in matched if item.get("year_group") == "model_year"),
         "possible_total": sum(1 for item in matched if item.get("year_group") == "possible"),
         "year_unknown": {"items": unknown[unknown_offset:unknown_offset + limit], "total": len(unknown),
                          "offset": unknown_offset, "limit": limit},
@@ -701,17 +702,10 @@ def _estimate_bev(payload: dict[str, Any]) -> dict[str, Any]:
     consumption = positive("consumption_kwh_100km", 100)
     if weight > mass:
         raise ValueError("Own weight must not exceed maximum permissible mass")
-    reg = date.fromisoformat(str(payload.get("registration_date", "")))
-    raw_ownership = payload.get("ownership_start")
-    if raw_ownership is None or raw_ownership == "":
-        ownership_date = reg
-    else:
-        try:
-            ownership_date = date.fromisoformat(str(raw_ownership)[:10])
-        except ValueError as exc:
-            raise ValueError("ownership_start must be an ISO date") from exc
-    if ownership_date < reg:
-        raise ValueError("ownership_start must not be before first registration date")
+    context = registration.decide({}, str(payload.get("registration_date", "")), payload.get("ownership_start"),
+                                  basis="customer_assumption")
+    reg = date.fromisoformat(context["first_registration_date"])
+    ownership_date = date.fromisoformat(context["ownership_start"])
     if not isinstance(payload.get("identity"), dict):
         raise ValueError("Scenario vehicle identity required")
     identity = payload["identity"]
@@ -948,7 +942,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
         "country": country,
         "country_pack_status": taxes.get("status"),
         "registration_context": contexts[0],
-        "ownership_start": ownership_start,
+        "ownership_start": contexts[0]["ownership_start"],
         "years": years,
         "annual_km": annual_km,
         "electricity_tariff": defaults.get("electricity", {}).get("default_tariff_eur_kwh"),

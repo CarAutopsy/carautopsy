@@ -17,7 +17,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from engine import provenance as prov  # noqa: E402
-from engine.registration import is_instance_record
+from engine.registration import decide
 from engine.field_provenance import claims_verified, evidence_findings, requires_field_provenance  # noqa: E402
 from engine.countries import _statutory, get_adapter  # noqa: E402
 from engine.countries._statutory import anniversary  # noqa: E402
@@ -150,30 +150,26 @@ def _parse_ownership_start(value):
     raise ValueError(f"Cannot calculate TCO: invalid ownership_start {value!r}")
 
 
-def _with_scenario_registration_date(v, scenario_registration_date, hypothetical=False):
-    """Bind the registration date under the one contract (D2), in memory only.
+def _with_scenario_registration_date(v, scenario_registration_date, hypothetical=False, ownership_start=None):
+    """Bind the registration date under ``engine.registration.decide``, in memory only.
 
-    A model-level record's own date is ignored. An instance record's observed
-    date governs; a different scenario date needs ``hypothetical``.
+    A model-level record's own date is ignored.
     Returns ``(effective_vehicle, observed_date_iso, scenario_date_iso)``.
     """
-    scenario = None
-    if scenario_registration_date is not None:
-        parsed = _statutory.parse_iso_date(scenario_registration_date)
-        if parsed is None:
-            raise ValueError("Cannot calculate TCO: invalid scenario_registration_date")
-        scenario = parsed.isoformat()
+    try:
+        context = decide(v, scenario_registration_date, ownership_start, hypothetical=hypothetical)
+    except ValueError as error:
+        message = str(error)
+        if message.startswith("scenario_registration_date must"):
+            message = "invalid scenario_registration_date"
+        raise ValueError(f"Cannot calculate TCO: {message}") from None
     if not isinstance(v, dict):
-        return v, None, scenario
+        return v, None, context["first_registration_date"]
+    if context["basis"] == "observed_instance":
+        return v, context["first_registration_date"], None
     registration = dict(v.get("registration") or {})
-    if is_instance_record(v):
-        parsed = _statutory.parse_iso_date(registration.get("first_registration_date"))
-        observed = parsed.isoformat() if parsed else None
-        if scenario is None or scenario == observed:
-            return v, observed, None
-        if not hypothetical:
-            raise ValueError("Cannot calculate TCO: scenario date conflicts with the observed vehicle")
     registration.pop("first_registration_date", None)
+    scenario = context["first_registration_date"]
     if scenario is not None:
         registration["first_registration_date"] = scenario
     return {**v, "registration": registration}, None, scenario
@@ -247,7 +243,7 @@ def calculate_tco(
     if t.get("status") == "draft" and not allow_draft:
         raise ValueError(f"{adapter.name} tax pack is draft; TCO publication is disabled pending legal verification")
     calc_v, observed_iso, scenario_iso = _with_scenario_registration_date(
-        v, scenario_registration_date, hypothetical_registration)
+        v, scenario_registration_date, hypothetical_registration, ownership_start)
     if tyre_size is not None:
         # Size describes the scenario, while the pack still supplies the cost.
         parse_tyre_size(tyre_size)

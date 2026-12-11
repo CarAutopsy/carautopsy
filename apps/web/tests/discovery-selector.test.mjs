@@ -57,7 +57,7 @@ test("distinct versions and canonical records are not removed as missing-body sh
 
 test("used generation gap years are discoverable without fabricating exact configurations",()=>{
  const rows=[2021,2024].map(y=>({id:"y"+y,make:"Tesla",model:"Model Y",generation:"Pre-Juniper",bodyStyleKey:"suv",engineLabel:"Long Range AWD",productionFrom:y,productionTo:null,yearGroups:{[y]:"possible"},yearEvidenceOnly:true,offerYears:[],saleStatus:"DISCONTINUED",engineId:"engine"+y,tcoReady:true,canonical:true,markets:["AT"]}));
- assert.deepEqual(getDiscoveryYearOptions(rows,"Tesla","Model Y","used"),{years:[2024,2021],hasUnspecified:false,possibleYears:[2024,2021]});
+ assert.deepEqual(getDiscoveryYearOptions(rows,"Tesla","Model Y","used"),{years:[2024,2021],hasUnspecified:false,possibleYears:[2024,2021],modelYears:[]});
  for (const year of ["2022","2023"]) {
    assert.deepEqual(getEngineOptions(rows,"Tesla","Model Y",year,"__ALL__","used"),[]);
    const discovery=getHistoricalDiscoveryOptions(rows,"Tesla","Model Y",year,"used");

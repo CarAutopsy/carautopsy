@@ -47,8 +47,8 @@ def _point(value: Any):
 
 def production_interval(identity: dict[str, Any], today: date):
     """The production interval stated by ``identity``; ``None`` without a start."""
-    stated = identity.get("production") if isinstance(identity.get("production"), dict) else {
-        "from": identity.get("model_year_from"), "to": identity.get("model_year_to")}
+    # Model-year labels are not production evidence; see model_years().
+    stated = identity.get("production") if isinstance(identity.get("production"), dict) else {}
     start = _point(stated.get("from"))
     if start is None:
         return None
@@ -78,26 +78,37 @@ def production_interval(identity: dict[str, Any], today: date):
     return interval
 
 
-def year_group(identity: dict[str, Any], year: int, today: date | None = None) -> str:
-    """Discovery group: ``match``, ``possible``, ``unknown`` or ``excluded``.
+def model_years(identity: dict[str, Any]) -> list[int]:
+    """Years named by the commercial model-year label; never production evidence."""
+    first, last = identity.get("model_year_from"), identity.get("model_year_to")
+    if type(first) is not int or not 1886 <= first <= 9999:
+        return []
+    last = last if type(last) is int and first <= last <= first + 50 else first
+    return list(range(first, last + 1))
 
-    Only a resolver result of ``certain`` is a ``match``; year or month precision
-    and model-year labels stay ``possible``. ``unknown`` has no usable start.
+
+def year_group(identity: dict[str, Any], year: int, today: date | None = None) -> str:
+    """Discovery group: ``match``, ``possible``, ``model_year``, ``unknown`` or ``excluded``.
+
+    Only a resolver result of ``certain`` is a ``match``. Without production
+    evidence a record is found by its model-year label and says so.
     """
     today = today or date.today()
-    interval = production_interval(identity, today)
-    if interval is None:
-        return "unknown"
+    if production_interval(identity, today) is None:
+        labelled = model_years(identity)
+        if not labelled:
+            return "unknown"
+        return "model_year" if year in labelled else "excluded"
     result = year_applicability(identity, year, today)
     return {"none": "excluded", "certain": "match"}.get(result, "possible")
 
 
 def year_groups(identity: dict[str, Any], today: date | None = None) -> dict[str, str]:
-    """Every year this span covers, with its group; empty when the start is unknown."""
+    """Every discoverable year with its group; empty when nothing states one."""
     today = today or date.today()
     interval = production_interval(identity, today)
     if interval is None:
-        return {}
+        return {str(year): "model_year" for year in model_years(identity)}
     last = interval.end.year if interval.end else (
         today.year if interval.end_status.value == "open_confirmed" else interval.start.year)
     first = max(interval.start.year, last - 150)
