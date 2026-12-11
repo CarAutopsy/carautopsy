@@ -21,7 +21,7 @@ const exactEngineItem = () => {
     "item = next(x for x in items if x.get('accepted') and any(o.get('country') == 'AT' for o in (x.get('offers') or [])))",
     "print(json.dumps(item, ensure_ascii=False))",
   ].join("\n");
-  return JSON.parse(execFileSync("python", ["-c", code], { cwd: ROOT, encoding: "utf8" }));
+  return JSON.parse(execFileSync("python3", ["-c", code], { cwd: ROOT, encoding: "utf8" }));
 };
 
 test("exact variant + market key round-trips without substitution", () => {
