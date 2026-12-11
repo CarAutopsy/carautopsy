@@ -460,8 +460,9 @@ export function getModelOptions(records, make, mode = "all") {
 }
 
 function spanYearsForRecord(rec) {
-  if (rec.productionFrom === null) return rec.offerYears ?? [];
-  if (rec.productionTo === null) return [...new Set([rec.productionFrom,...(rec.offerYears ?? [])])];
+  // A price date is not a production year, so offer years never extend a span.
+  if (rec.productionFrom === null) return [];
+  if (rec.productionTo === null) return [rec.productionFrom];
   const end = rec.productionTo;
   if (end < rec.productionFrom) return [rec.productionFrom];
   const years = [];
@@ -471,10 +472,9 @@ function spanYearsForRecord(rec) {
 
 function matchesYear(rec, yearToken) {
   if (!yearToken) return false;
-  if (yearToken === YEAR_UNSPECIFIED) return rec.yearEvidenceOnly ? rec.productionFrom === null : true;
+  if (yearToken === YEAR_UNSPECIFIED) return rec.productionFrom === null;
   const yr = normalizeYear(yearToken);
   if (yr === null) return false;
-  if (rec.offerYears?.includes(yr)) return true;
   if (rec.productionFrom === null) return false;
   if (rec.productionTo === null) return yr === rec.productionFrom;
   const end = rec.productionTo;
@@ -526,7 +526,7 @@ export function getDiscoveryYearOptions(records, make, model, mode = "new") {
     }
   }
   const years = [...new Set([...known, ...gaps])].sort((a,b)=>b-a);
-  return {years, gapYears:[...gaps].sort((a,b)=>b-a), hasUnspecified:base.hasUnspecified && years.length===0};
+  return {years, gapYears:[...gaps].sort((a,b)=>b-a), hasUnspecified:base.hasUnspecified};
 }
 
 export function getTypeOptions(records, make, model, yearToken, mode = "new") {

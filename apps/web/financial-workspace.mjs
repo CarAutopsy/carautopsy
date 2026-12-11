@@ -611,7 +611,7 @@ const syncCascadeYears = () => {
   const m = el("fw-sel-make").value; const mod = el("fw-sel-model").value;
   const { years, hasUnspecified } = getYearOptions(selectorRecords, m, mod);
   const items = years.map(y => ({ value: String(y), label: String(y) }));
-  if (hasUnspecified) items.push({ value: YEAR_UNSPECIFIED, label: years.length ? "All / Year unspecified" : "Year unspecified" });
+  if (hasUnspecified) items.push({ value: YEAR_UNSPECIFIED, label: "Production year unknown" });
   fillSelect(el("fw-sel-year"), "Select year…", items, !m || !mod);
   if (items.length === 1) el("fw-sel-year").value = items[0].value;
   syncCascadeTypes();

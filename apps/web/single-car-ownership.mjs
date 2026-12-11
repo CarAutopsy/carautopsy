@@ -332,9 +332,9 @@ const syncYears = () => {
   const m = selMake.value; const mod = selModel.value;
   const { years, hasUnspecified } = getDiscoveryYearOptions(records, m, mod, mode);
   const items = years.map(y => ({ value: String(y), label: String(y) }));
-  if (hasUnspecified) items.push({ value: YEAR_UNSPECIFIED, label: "Year not recorded" });
+  if (hasUnspecified) items.push({ value: YEAR_UNSPECIFIED, label: "Production year unknown" });
   fill(selYear, t(locale, "phYear"), items, !m || !mod);
-  if (items.length === 1) selYear.value = items[0].value;
+  if (items.length === 1 && items[0].value !== YEAR_UNSPECIFIED) selYear.value = items[0].value;
   syncTypes();
 };
 const candidatesForYear = () => {

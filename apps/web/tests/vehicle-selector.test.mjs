@@ -172,10 +172,11 @@ test("production spans match 2026 in New mode and expose discontinued models onl
   assert.equal(usedEngines2021.length, 1);
   assert.equal(usedEngines2021[0].id, "tesla.model-3.pre-highland.long-range-awd.my2021.bev");
 
-  // Unspecified fallback works cleanly
-  const allUnspecified = getEngineOptions(index, "Tesla", "Model 3", YEAR_UNSPECIFIED, TYPE_ALL, "new");
-  assert.equal(allUnspecified.length, 3);
-  assert.equal(allUnspecified[0].tcoReady, true);
+  // The unknown-year group holds only records without a start year, never year matches.
+  const unknown = getEngineOptions(index, "Tesla", "Model 3", YEAR_UNSPECIFIED, TYPE_ALL, "new");
+  assert.equal(unknown.length, 1);
+  assert.ok(unknown.every(r => r.productionFrom === null));
+  assert.equal(newYears.years.length, 2);
 });
 
 test("buildSelectorRecord supports canonical /engine/vehicles items", () => {

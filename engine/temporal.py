@@ -78,6 +78,21 @@ def production_interval(identity: dict[str, Any], today: date):
     return interval
 
 
+def year_group(identity: dict[str, Any], year: int, today: date | None = None) -> str:
+    """Discovery group: ``match``, ``possible``, ``unknown`` or ``excluded``.
+
+    ``match`` has an evidenced end covering the year; ``possible`` is the start
+    year of a span whose end is unknown; ``unknown`` has no usable start.
+    """
+    today = today or date.today()
+    interval = production_interval(identity, today)
+    if interval is None:
+        return "unknown"
+    if year_applicability(identity, year, today) == "none":
+        return "excluded"
+    return "possible" if interval.end_status.value == "unknown" else "match"
+
+
 def year_applicability(identity: dict[str, Any], year: int, today: date | None = None) -> str:
     """``certain``, ``possible`` or ``none`` for production in ``year``."""
     today = today or date.today()

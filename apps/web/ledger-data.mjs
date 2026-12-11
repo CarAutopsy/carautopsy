@@ -183,9 +183,6 @@ const classifySegmentFallback = cfg => {
   if (["pre-highland", "pre-juniper", "original", "facelift-2016", "historical", "2023-2024", "2025 historical"].some(k => genLow.includes(k))) {
     return "Historical research";
   }
-  if (typeof cfg.model_year === "number" && cfg.model_year <= 2024 && !genLow.includes("highland")) {
-    return "Historical research";
-  }
   return "European commercial";
 };
 

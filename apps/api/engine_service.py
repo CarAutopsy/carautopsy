@@ -37,9 +37,9 @@ from engine.report.assemble import finalize, vehicle_from_tco  # noqa: E402
 from engine.report.render_html import render_html  # noqa: E402
 from engine.report import validate as report_validate  # noqa: E402
 from engine.finance import cash_purchase, lease, loan, vehicle_from_finance  # noqa: E402
-from engine.market_offer import eligible_offer_index  # noqa: E402
+from engine.market_offer import eligible_offer_index, market_orderability  # noqa: E402
 from engine import registration  # noqa: E402
-from engine.temporal import year_applicability  # noqa: E402
+from engine.temporal import year_applicability, year_group  # noqa: E402
 
 VARIANT_DIR = ROOT / "catalog" / "variants"
 ALLOWED_ORIGINS = {"http://localhost:3000", "http://127.0.0.1:3000"}
@@ -258,15 +258,16 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
             continue
         if body_style and str(identity.get("body_style") or "").lower() != body_style.lower():
             continue
-        applicability = None
+        applicability = group = None
         if year:
             try:
                 target = int(year)
             except ValueError:
                 continue
-            applicability = year_applicability(identity, target)
-            if applicability == "none":
+            group = year_group(identity, target)
+            if group == "excluded":
                 continue
+            applicability = None if group == "unknown" else year_applicability(identity, target)
         if query:
             haystack = " ".join(str(identity.get(k) or "") for k in
                                 ("make", "model", "variant_name", "generation")).lower()
@@ -284,6 +285,8 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
             "model_year_from": identity.get("model_year_from"),
             "model_year_to": identity.get("model_year_to"),
             "year_applicability": applicability,
+            "year_group": group,
+            "orderability": market_orderability(record),
             "powertrain": identity.get("powertrain"),
             "vehicle_class": identity.get("vehicle_class"),
             "body_style": identity.get("body_style"),
@@ -297,8 +300,22 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
             "validation_failures": adapted["validation_failures"],
             "quarantined": bool((record.get("extensions") or {}).get("quarantine")),
         })
-    out.sort(key=lambda item: (not item.get("accepted", False), str(item.get("variant_id") or "")))
+    out.sort(key=lambda item: (item.get("year_group") == "possible", not item.get("accepted", False),
+                               str(item.get("variant_id") or "")))
     return out
+
+
+def _vehicle_page(items: list[dict[str, Any]], limit: int, offset: int, unknown_offset: int = 0) -> dict[str, Any]:
+    """Page year matches and year-unknown records separately; they never mix."""
+    matched = [item for item in items if item.get("year_group") != "unknown"]
+    unknown = [item for item in items if item.get("year_group") == "unknown"]
+    return {
+        "items": matched[offset:offset + limit], "total": len(matched), "offset": offset, "limit": limit,
+        "match_total": sum(1 for item in matched if item.get("year_group") == "match"),
+        "possible_total": sum(1 for item in matched if item.get("year_group") == "possible"),
+        "year_unknown": {"items": unknown[unknown_offset:unknown_offset + limit], "total": len(unknown),
+                         "offset": unknown_offset, "limit": limit},
+    }
 
 
 def _coverage() -> dict[str, Any]:
@@ -1004,7 +1021,8 @@ class Handler(BaseHTTPRequestHandler):
                 )
                 limit = max(1, min(int(qs.get("limit", ["50"])[0]), 100))
                 offset = max(0, int(qs.get("offset", ["0"])[0]))
-                _json(self, 200, {"items": items[offset:offset + limit], "total": len(items), "offset": offset, "limit": limit})
+                unknown_offset = max(0, int(qs.get("unknown_offset", ["0"])[0]))
+                _json(self, 200, _vehicle_page(items, limit, offset, unknown_offset))
             elif parsed.path.startswith("/vehicles/"):
                 variant_id = parsed.path[len("/vehicles/"):]
                 record = _variant_by_id(variant_id)
