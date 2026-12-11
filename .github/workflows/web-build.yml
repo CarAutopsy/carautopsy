@@ -41,18 +41,21 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "26"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Install frontend packages
         run: npm install --no-audit --no-fund
       - name: Start engine service
         working-directory: .
         run: |
-          python3 apps/api/engine_service.py --host 127.0.0.1 --port 8000 >/tmp/engine_service.log 2>&1 &
+          python apps/api/engine_service.py --host 127.0.0.1 --port 8000 >/tmp/engine_service.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health >/dev/null && break; sleep 1; done
           curl -sf http://127.0.0.1:8000/health >/dev/null
           echo "Engine commit: $(curl -s http://127.0.0.1:8000/health)"
       - name: Python engine regression tests
         working-directory: .
-        run: python3 tests/test_engine_service_convergence.py
+        run: python tests/test_engine_service_convergence.py
       - name: Type-check
         run: npm run typecheck
       - name: Lint
