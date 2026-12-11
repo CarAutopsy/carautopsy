@@ -32,6 +32,8 @@ class Refused(Exception):
 class Gateway:
     def __init__(self, work: Path, engine_url: str, chronos_root: Path | None = None, expected_commit: str | None = None):
         self.work, self.engine_url, self.chronos_root = Path(work), engine_url.rstrip("/"), chronos_root
+        if not expected_commit:
+            raise SystemExit("a declared engine commit is mandatory: the gateway will not run against an unpinned engine")
         self.expected_commit = expected_commit  # the engine that answers must report exactly this commit
         self.master, self.selector = self.work / "shadow_master.sqlite3", self.work / "selector.sqlite3"
         self.manifest = json.loads((self.work / "manifest.json").read_text())
@@ -77,7 +79,7 @@ class Gateway:
     def price_refs(side, market):
         obs = [o for o in side["observations"] if o["market"] == market and o["currency"] == "EUR"]
         values = sorted({o["price_value"] for o in obs if o["price_basis"] in GROSS_LIST})
-        return {"observations": obs, "prefill": values[0] if len(values) == 1 else None, "ambiguous": len(values) > 1,
+        return {"prefill": values[0] if len(values) == 1 else None, "ambiguous": len(values) > 1,
                 "candidates": values,
                 "note": ("one recognised gross list value (inventory observation, unaccepted)" if len(values) == 1 else
                          "competing gross list values: the operator must choose one" if values else
@@ -190,7 +192,7 @@ class Gateway:
         bad = []
         fin_ok = lambda cond, name: bad.append(name) if not cond else None
         finite = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
-        fin_ok(self.expected_commit is None or health.get("engine_commit") == self.expected_commit, self.CHECK_NAMES[0])
+        fin_ok(health.get("engine_commit") == self.expected_commit, self.CHECK_NAMES[0])
         try:
             tco, f_all = resp["tco"], resp["finance"]
             f = f_all["display"]
@@ -213,9 +215,18 @@ class Gateway:
             price_c = round(nums["gross_price_eur"] * 100)
             residual_c = round(price_c * fin["residual_pct"] / 100)
             comp, flows, tot = f_all["components"], f_all["flows"], f_all["totals"]
-            ok = abs((f_all["residual"].get("value_cents") or -1) - residual_c) <= 1 and abs(comp.get("depreciation", -1) - (price_c - residual_c)) <= 1
+            cents = lambda v: finite(v) and float(v) == int(v)
+            c0 = lambda k: comp.get(k, 0)  # an absent component is zero, a present one must be whole cents
+            near = lambda a_, b_: abs(a_ - b_) <= 1  # rounding policy: one cent per engine rounding step
+            shown_c = lambda k: None if f.get(k) is None else round(f[k] * 100)
+            res = f_all["residual"].get("value_cents")
+            ok = (set(comp) <= {"operating", "depreciation", "interest", "fees"} and "operating" in comp and "depreciation" in comp
+                  and all(cents(v) for v in comp.values()) and cents(res) and near(res, residual_c)
+                  and near(comp["depreciation"], price_c - residual_c) and near(shown_c("depreciationEur"), comp["depreciation"])
+                  and near(comp["operating"], round(tco["total_5y_eur"] * 100)))
             if fin["type"] == "cash":
-                ok = ok and any(x.get("kind") == "cash_price" and x.get("amount_cents") == price_c for x in flows)
+                ok = (ok and c0("interest") == 0 and c0("fees") == 0 and shown_c("interestEur") in (None, 0) and shown_c("feesEur") in (None, 0)
+                      and any(x.get("kind") == "cash_price" and x.get("amount_cents") == price_c for x in flows))
             else:
                 down_c, term = fin["down_payment_cents"], fin["term_months"]
                 inst = [x for x in flows if x.get("kind") == "instalment"]
@@ -224,11 +235,12 @@ class Gateway:
                 pmt = principal / term if r == 0 else principal * r / (1 - (1 + r) ** -term)
                 interest = term * pmt - principal
                 ok = (ok and any(x.get("kind") == "down_payment" and x.get("amount_cents") == down_c for x in flows) and len(inst) == term
-                      and len(f_all.get("schedule") or []) == term and abs(comp.get("interest", -10**9) / 100 - interest) < 1.0)
+                      and len(f_all.get("schedule") or []) == term and abs(c0("interest") / 100 - interest) < 1.0
+                      and near(shown_c("interestEur") or 0, c0("interest")) and near(shown_c("feesEur") or 0, c0("fees")))
             fin_ok(ok, self.CHECK_NAMES[7])
             parts = comp.get("operating", 0) + comp.get("depreciation", 0) + comp.get("interest", 0) + comp.get("fees", 0)
             months = f["horizonMonths"]
-            fin_ok(abs(tot.get("economic_cost_cents", -1) - parts) <= 1 and abs(f["completeTotalEur"] * 100 - parts) <= 1
+            fin_ok(cents(tot.get("economic_cost_cents")) and abs(tot["economic_cost_cents"] - parts) <= 1 and abs(f["completeTotalEur"] * 100 - parts) <= 1
                    and abs(f["monthlyEur"] - f["completeTotalEur"] / months) < 0.011 and abs(f["eurPerKm"] - f["completeTotalEur"] / f["horizonKm"]) < 0.006, self.CHECK_NAMES[8])
         except (KeyError, TypeError, ValueError, ZeroDivisionError):
             bad.append("response is malformed")
@@ -340,7 +352,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("workspace", type=Path); ap.add_argument("engine_url"); ap.add_argument("port", type=int)
     ap.add_argument("--chronos-root", type=Path, default=None)
-    ap.add_argument("--expected-commit", default=None, help="the engine commit the responding service must report")
+    ap.add_argument("--expected-commit", required=True, help="the engine commit the responding service must report")
     a = ap.parse_args(argv)
     Gateway(a.workspace, a.engine_url, a.chronos_root, a.expected_commit).serve(a.port).serve_forever()
 

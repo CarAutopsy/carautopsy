@@ -61,3 +61,10 @@ evidence, required identity reconciliation and country-specific statutory requir
 - Limit: the engine does not echo annual km, years, tariff or loan terms, so these are verified through their effects, not through an echo.
 - The page shows a result only while its request fingerprint equals the current inputs; superseded or out-of-order replies are ignored; fetch failures show "Network failure" and no figures. Journeys 21-24 cover this (24 total).
 - Not run here: the legacy Playwright spec `e2e/site.spec.ts` (Chromium headless shell is not installed in this workspace and cannot be downloaded through the proxy). It tests the legacy ledger preview, not this calculator. Run it on the runner VM.
+
+### Second corrective pass (GPT disposition on 81adf64b)
+
+- The declared engine commit is mandatory (gateway constructor and `--expected-commit` refuse to run without it). The health endpoint's commit is self-reported by the engine process, not an authenticated service identity; it is a mismatch detector only.
+- Residual value must be present and whole cents (zero is checked explicitly, never defaulted). Components may only be operating, depreciation, interest, fees; operating must equal the TCO total, and displayed depreciation, interest and fees must match their components. Cash answers with any interest or fees are refused.
+- Rounding policy: one cent tolerance per engine rounding step; loan interest is compared with the annuity formula within 1 EUR over the whole term; loan horizon equals years x 12 and the instalment and schedule counts must equal the term.
+- `/configs` no longer serves raw price observations; only derived references (prefill, candidates, note) are served.

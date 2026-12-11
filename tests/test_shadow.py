@@ -56,7 +56,7 @@ class _Engine(BaseHTTPRequestHandler):
         if mode == "wrong_reg":
             reg = "2000-01-01"
         display = {"horizonMonths": months, "horizonKm": km * years, "operatingTotalEur": total + (5 if mode == "wrong_total" else 0), "completeTotalEur": complete,
-                   "monthlyEur": round(complete / months, 2), "eurPerKm": round(complete / (km * years), 2), "operatingMonthlyEur": 1, "operatingEurPerKm": 0.1,
+                   "monthlyEur": round(complete / months, 2), "eurPerKm": round(complete / (km * years), 2), 
                    "depreciationEur": dep_c / 100, "interestEur": interest_c / 100 if interest_c else None, "feesEur": None}
         if mode == "nan":
             display["monthlyEur"] = float("nan")
@@ -72,6 +72,21 @@ class _Engine(BaseHTTPRequestHandler):
                 "finance": {"display": display, "flows": flows, "schedule": schedule, "residual": {"value_cents": residual_c},
                             "components": {"operating": op_c, "depreciation": dep_c, **({"interest": interest_c} if interest_c else {})},
                             "totals": {"economic_cost_cents": econ_c}}}
+        if mode == "zero_residual_missing":
+            body["finance"]["residual"] = {}
+            body["finance"]["components"]["depreciation"] = price_c
+        if mode == "component_mismatch":
+            body["finance"]["components"]["operating"] += 5000
+            body["finance"]["totals"]["economic_cost_cents"] += 5000
+            body["finance"]["display"]["completeTotalEur"] += 50
+        if mode == "display_dep":
+            body["finance"]["display"]["depreciationEur"] += 100
+        if mode == "cash_interest":
+            body["finance"]["components"]["interest"] = 900
+            body["finance"]["totals"]["economic_cost_cents"] += 900
+            body["finance"]["display"]["completeTotalEur"] += 9
+        if mode == "loan_display_interest":
+            body["finance"]["display"]["interestEur"] += 7
         if mode == "malformed":
             del body["finance"]["components"]
         data = json.dumps(body).encode()  # NaN is emitted as the JSON token NaN, as a broken engine might
@@ -202,7 +217,8 @@ class GatewayTests(Base):
     def test_altered_or_incomplete_engine_answers_are_refused(self):
         loan = {"type": "loan", "residual_pct": 50, "down_payment_eur": 5000, "rate_pct": 4.5, "term_months": 48}
         cases = [("wrong_reg", None), ("wrong_total", None), ("drop_assumptions", None), ("wrong_market", None), ("bad_residual", None),
-                 ("bad_totals", None), ("malformed", None), ("nan", None), ("bad_term", loan)]
+                 ("bad_totals", None), ("malformed", None), ("nan", None), ("bad_term", loan), ("zero_residual_missing", None), ("component_mismatch", None),
+                 ("display_dep", None), ("cash_interest", None), ("loan_display_interest", loan)]
         for mode, finance in cases:
             STUB["mode"] = mode
             body = self.request(**({"finance": finance} if finance else {}))
@@ -221,6 +237,19 @@ class GatewayTests(Base):
         self.start_gateway(commit="not-the-pin")
         code, b = http(self.base, "/estimate", self.request())
         self.assertEqual(code, 502); self.assertIn("declared pin", b["error"]); self.assertNotIn("tco", b)
+
+    def test_configs_never_serve_raw_observations(self):
+        code, b = http(self.base, "/configs")
+        self.assertEqual(code, 200)
+        self.assertNotIn("observations", json.dumps(b))
+        self.assertEqual(len(b["items"]), sum(1 for _ in b["items"]))
+
+    def test_zero_residual_is_honoured_and_pin_is_mandatory(self):
+        STUB["mode"] = "ok"
+        code, b = http(self.base, "/estimate", self.request(finance={"type": "cash", "residual_pct": 0}))
+        self.assertEqual(code, 200, b)
+        with self.assertRaises(SystemExit):
+            shadow_gateway.Gateway(self.ws, "http://127.0.0.1:1")
 
     def test_boundaries(self):
         self.assertEqual(http(self.base, "/estimate", {"junk": "x" * 70000})[0], 413)
