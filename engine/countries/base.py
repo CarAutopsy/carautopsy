@@ -69,18 +69,13 @@ class CountryAdapter(ABC):
     def purchase_costs(self, vehicle, taxes):
         """Return the one-off tax and the list price in minor currency units.
 
-        The list price comes from an offer tagged with this adapter's country
-        when one exists, so a foreign-market offer never prices this market's
-        result (PR #321 re-audit finding 8: DE offer selection). Records
-        without any country-tagged offer keep the historical first-offer
-        behaviour.
+        The list price comes only from a EUR offer tagged with this adapter's
+        country. A foreign or untagged offer never prices this market.
         """
         one_off = self.one_off_taxes(vehicle, taxes)
-        offers = vehicle.get("offers") or []
-        if not isinstance(offers, list):
-            offers = []
-        matches = self._country_offers(vehicle)
-        chosen = (matches[:1] or offers[:1] or [None])[0]
+        matches = [offer for offer in self._country_offers(vehicle)
+                   if offer.get("currency") in (None, "EUR")]
+        chosen = matches[0] if matches else None
         list_price_minor = (chosen.get("list_price_minor") or 0) if chosen else None
         return one_off, list_price_minor
 
@@ -95,6 +90,10 @@ class CountryAdapter(ABC):
     @abstractmethod
     def recurring_tax_monthly(self, vehicle, taxes):
         """Recurring vehicle tax per month, in pack currency."""
+
+    def recurring_tax_at(self, vehicle, taxes, start):
+        """Monthly rate at the start of ownership."""
+        return self.recurring_tax_monthly(vehicle, taxes)
 
     @abstractmethod
     def assert_publishable(self, taxes):

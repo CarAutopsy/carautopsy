@@ -13,6 +13,7 @@ import hashlib
 import os
 import json
 import math
+import re
 import subprocess
 import sys
 import threading
@@ -36,6 +37,11 @@ from engine.report.assemble import finalize, vehicle_from_tco  # noqa: E402
 from engine.report.render_html import render_html  # noqa: E402
 from engine.report import validate as report_validate  # noqa: E402
 from engine.finance import cash_purchase, lease, loan, vehicle_from_finance  # noqa: E402
+from engine.market_offer import eligible_offer_index, market_orderability, offer_evidence  # noqa: E402
+from engine import registration  # noqa: E402
+from engine.comparison import compare as compare_scenarios  # noqa: E402
+from engine.assumptions import apply_assumptions, display_costs, resale_from_percent  # noqa: E402
+from engine.temporal import year_applicability, year_group, year_groups  # noqa: E402
 
 VARIANT_DIR = ROOT / "catalog" / "variants"
 ALLOWED_ORIGINS = {"http://localhost:3000", "http://127.0.0.1:3000"}
@@ -69,9 +75,17 @@ def _load_catalogue() -> tuple[list[dict[str, Any]], str, list[str]]:
             continue
         seen.add(variant_id)
         records.append(record)
-    revision = hashlib.sha256(
-        json.dumps(sorted(item["variant_id"] for item in records), sort_keys=True).encode("utf-8")
-    ).hexdigest()[:16]
+    # Content-sensitive revision: canonicalise every accepted record (sorted
+    # keys, compact separators, stable record order) so that any change to
+    # prices, weights, power, energy, identity or provenance invalidates the
+    # revision, while whitespace or JSON key ordering alone does not.
+    canonical = json.dumps(
+        sorted(records, key=lambda r: r.get("variant_id", "")),
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+    revision = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
     return records, revision, errors
 
 
@@ -132,8 +146,23 @@ def country_config(country: str | None) -> tuple[Any, Any, Any]:
     return _COUNTRY_CACHE[code]
 
 
+_INTERNAL_REF = re.compile(r"^\s*(?:atlas|catalog|candidate|curated|eurotax):", re.IGNORECASE)
+
+
+def _public_refs(value: Any) -> Any:
+    """Drop internal provenance references from anything sent to a client."""
+    if isinstance(value, dict):
+        return {key: _public_refs(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_public_refs(item) for item in value
+                if not (isinstance(item, str) and _INTERNAL_REF.match(item))]
+    if isinstance(value, str) and _INTERNAL_REF.match(value):
+        return None
+    return value
+
+
 def _json(handler: BaseHTTPRequestHandler, status: int, payload: Any) -> None:
-    body = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    body = json.dumps(_public_refs(payload), ensure_ascii=False, sort_keys=True).encode("utf-8")
     handler.send_response(status)
     handler.send_header("Content-Type", "application/json; charset=utf-8")
     handler.send_header("Content-Length", str(len(body)))
@@ -186,6 +215,39 @@ def _customer_record(record: dict[str, Any]) -> dict[str, Any]:
     return projected
 
 
+def _vehicle_summary(record: dict[str, Any], country: str | None = None) -> dict[str, Any]:
+    """Exact vehicle summary consumed by the recovered single-car handoff (PR #340).
+
+    Identity fields are never inferred from a different record or market; the
+    market-specific offer list and adaptation status are reported as-is.
+    """
+    identity = record.get("identity") or {}
+    adapted = _adapted(record, country)
+    price = record.get("price") if isinstance(record.get("price"), dict) else {}
+    offers = record.get("offers") if isinstance(record.get("offers"), list) else []
+    return {
+        "variant_id": record.get("variant_id"),
+        "make": identity.get("make"),
+        "model": identity.get("model"),
+        "variant_name": identity.get("variant_name") or identity.get("variant"),
+        "generation": identity.get("generation"),
+        "model_year_from": identity.get("model_year_from"),
+        "model_year_to": identity.get("model_year_to"),
+        "powertrain": identity.get("powertrain"),
+        "vehicle_class": identity.get("vehicle_class"),
+        "body_style": identity.get("body_style"),
+        "price_tier": price.get("price_tier") or record.get("price_tier"),
+        "offers": offers,
+        "accepted": adapted["accepted"],
+        "missing_mandatory_inputs": adapted["missing_mandatory_inputs"],
+        "approximate_fields": adapted["approximate_fields"],
+        "unavailable_fields": adapted["unavailable_fields"],
+        "owner_decision_fields": adapted["owner_decision_fields"],
+        "validation_failures": adapted["validation_failures"],
+        "quarantined": bool((record.get("extensions") or {}).get("quarantine")),
+    }
+
+
 def _search_variants(query: str, make: str, model: str, year: str, powertrain: str, body_style: str = "") -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for record in VARIANTS:
@@ -198,15 +260,16 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
             continue
         if body_style and str(identity.get("body_style") or "").lower() != body_style.lower():
             continue
+        applicability = group = None
         if year:
             try:
                 target = int(year)
             except ValueError:
                 continue
-            lo = identity.get("model_year_from")
-            hi = identity.get("model_year_to") or lo
-            if lo is not None and not (int(lo) <= target <= int(hi)):
+            group = year_group(identity, target)
+            if group == "excluded":
                 continue
+            applicability = None if group in ("unknown", "model_year") else year_applicability(identity, target)
         if query:
             haystack = " ".join(str(identity.get(k) or "") for k in
                                 ("make", "model", "variant_name", "generation")).lower()
@@ -223,6 +286,10 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
             "generation": identity.get("generation"),
             "model_year_from": identity.get("model_year_from"),
             "model_year_to": identity.get("model_year_to"),
+            "year_applicability": applicability,
+            "year_group": group,
+            "year_groups": year_groups(identity),
+            "orderability": market_orderability(record),
             "powertrain": identity.get("powertrain"),
             "vehicle_class": identity.get("vehicle_class"),
             "body_style": identity.get("body_style"),
@@ -236,8 +303,31 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
             "validation_failures": adapted["validation_failures"],
             "quarantined": bool((record.get("extensions") or {}).get("quarantine")),
         })
-    out.sort(key=lambda item: (not item.get("accepted", False), str(item.get("variant_id") or "")))
+    out.sort(key=lambda item: (item.get("year_group") == "possible", not item.get("accepted", False),
+                               str(item.get("variant_id") or "")))
     return out
+
+
+def _year_projection(payload: dict[str, Any]) -> dict[str, Any]:
+    """Year groups for picker records the catalogue does not hold (ledger rows)."""
+    records = payload.get("records")
+    if not isinstance(records, list) or len(records) > 20000:
+        raise ValueError("records must be a list")
+    return {"projection": {str(item.get("id")): year_groups(item) for item in records if isinstance(item, dict)}}
+
+
+def _vehicle_page(items: list[dict[str, Any]], limit: int, offset: int, unknown_offset: int = 0) -> dict[str, Any]:
+    """Page year matches and year-unknown records separately; they never mix."""
+    matched = [item for item in items if item.get("year_group") != "unknown"]
+    unknown = [item for item in items if item.get("year_group") == "unknown"]
+    return {
+        "items": matched[offset:offset + limit], "total": len(matched), "offset": offset, "limit": limit,
+        "match_total": sum(1 for item in matched if item.get("year_group") == "match"),
+        "model_year_total": sum(1 for item in matched if item.get("year_group") == "model_year"),
+        "possible_total": sum(1 for item in matched if item.get("year_group") == "possible"),
+        "year_unknown": {"items": unknown[unknown_offset:unknown_offset + limit], "total": len(unknown),
+                         "offset": unknown_offset, "limit": limit},
+    }
 
 
 def _coverage() -> dict[str, Any]:
@@ -280,6 +370,8 @@ def _coverage() -> dict[str, Any]:
 def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
     annual_km = payload.get("annual_km")
     if annual_km is not None:
+        if isinstance(annual_km, bool):
+            raise ValueError("annual_km must be a whole number")
         if isinstance(annual_km, float) and not annual_km.is_integer():
             raise ValueError("annual_km must be a whole number")
         if isinstance(annual_km, str):
@@ -297,6 +389,8 @@ def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
             raise ValueError(f"annual_km must be between {MIN_ANNUAL_KM} and {MAX_ANNUAL_KM}")
     years = payload.get("years")
     if years is not None:
+        if isinstance(years, bool):
+            raise ValueError("years must be a whole number")
         if isinstance(years, float) and not years.is_integer():
             raise ValueError("years must be a whole number")
         if isinstance(years, str):
@@ -322,7 +416,18 @@ def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
             raise ValueError("ownership_start must be an ISO date") from exc
 
 
+def _bind_registration(record: dict[str, Any], tco_input: dict[str, Any], payload: dict[str, Any]):
+    """Return ``(tco_input, context, scenario_date)`` under the one date contract."""
+    context = registration.resolve(record, payload)
+    # resolve() already enforced hypothetical mode for an observed vehicle.
+    if context["basis"] != "customer_assumption":
+        return tco_input, context, None
+    bound = {key: value for key, value in tco_input.items() if key != "registration"}
+    return bound, context, context["first_registration_date"]
+
+
 def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
+    payload = apply_assumptions(payload)
     _validate_scenario_bounds(payload)
     country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
     taxes, defaults0, inspections = country_config(country)
@@ -345,8 +450,8 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
         defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
     if payload.get("phev_electric_share") is not None:
         defaults["phev_electric_share"] = float(payload["phev_electric_share"])
-    ownership_start = payload.get("ownership_start")
-    scenario_registration_date = payload.get("scenario_registration_date")
+    tco_input, context, scenario_registration_date = _bind_registration(record, tco_input, payload)
+    ownership_start = context["ownership_start"]
     result = calculate_tco(
         tco_input,
         taxes,
@@ -357,7 +462,30 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
         ownership_start=ownership_start,
         scenario_registration_date=scenario_registration_date,
     )
+    scenario_identity = {
+        "canonical_vehicle": {"variant_id": variant_id, "market": country},
+        "catalogue_revision": CATALOG_REVISION,
+        "engine_version": ENGINE_VERSION,
+        "engine_commit": ENGINE_COMMIT,
+        "country": country,
+        "country_pack_status": taxes.get("status"),
+        "registration_context": context,
+        "ownership_start": ownership_start,
+        "years": int(defaults.get("horizon_years_default") or 0),
+        "annual_km": int(defaults.get("annual_km_default") or 0),
+        "electricity_tariff": defaults.get("electricity", {}).get("default_tariff_eur_kwh"),
+        "phev_electric_share": defaults.get("phev_electric_share"),
+        "purchase_price": (tco_input.get("offers") or [{}])[0].get("purchase_price_excl_vat_eur") if isinstance(tco_input, dict) else None,
+        "list_price_minor": (tco_input.get("offers") or [{}])[0].get("list_price_minor") if isinstance(tco_input, dict) else None,
+        "currency": (tco_input.get("offers") or [{}])[0].get("currency") if isinstance(tco_input, dict) else None,
+        "defaults": defaults,
+        "adapted_provenance": sorted({p.get("source_url") for p in (adapted.get("provenance") or []) if isinstance(p, dict) and p.get("source_url")}),
+    }
+    import hashlib as _hl
+    from scripts.tco_publication import canonical_bytes as _cb
+    scenario_id = "SCN-" + _hl.sha256(_cb(scenario_identity)).hexdigest()[:16]
     return {
+        "scenario_id": scenario_id,
         "variant_id": result.get("variant_id"),
         "adapter": {
             "accepted": adapted["accepted"],
@@ -366,6 +494,9 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
             "provenance": adapted["provenance"],
         },
         "tco": result,
+        "display": display_costs(result.get("total_5y_eur"), None, payload.get("annual_km") or 15000,
+                                 payload.get("years") or 5),
+        "offer_evidence": offer_evidence(record, country),
         "engine_version": ENGINE_VERSION,
         "country_pack": result.get("country_pack"),
         "country_pack_status": taxes.get("status"),
@@ -373,6 +504,7 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def _finance(payload: dict[str, Any]) -> dict[str, Any]:
+    payload = apply_assumptions(payload)
     kind = str(payload.get("type") or "cash").lower()
     horizon = 48 if payload.get("horizon_months") is None else int(payload["horizon_months"])
     discount = int(payload.get("discount_rate_bp") or 0)
@@ -411,12 +543,12 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
                 defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
             if payload.get("phev_electric_share") is not None:
                 defaults["phev_electric_share"] = float(payload["phev_electric_share"])
-            ownership_start = payload.get("ownership_start")
-            scenario_registration_date = payload.get("scenario_registration_date")
             adapted = _adapted(record, country)
             if not adapted["accepted"]:
                 raise ValueError("vehicle is not calculation-ready")
-            tco_result = calculate_tco(adapted["tco_input"], taxes, defaults, inspections, allow_draft=True, country=country, ownership_start=ownership_start, scenario_registration_date=scenario_registration_date)
+            tco_input, context, scenario_registration_date = _bind_registration(record, adapted["tco_input"], payload)
+            ownership_start = context["ownership_start"]
+            tco_result = calculate_tco(tco_input, taxes, defaults, inspections, allow_draft=True, country=country, ownership_start=ownership_start, scenario_registration_date=scenario_registration_date)
             if tco_result.get("total_5y_eur") is None:
                 raise ValueError("required operating costs are missing")
             computed_operating_cents = int(round(float(tco_result["total_5y_eur"]) * 100))
@@ -439,11 +571,10 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
     if record is not None:
         offers = record.get("offers") if isinstance(record.get("offers"), list) else []
         requested_country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
-        offer = next((candidate for candidate in offers
-                      if isinstance(candidate, dict)
-                      and str(candidate.get("country") or candidate.get("market") or "").upper() == requested_country), None)
-        if offer is None:
+        offer_index = eligible_offer_index(record, requested_country)
+        if offer_index is None:
             raise ValueError(f"no offer for requested country {requested_country}")
+        offer = offers[offer_index]
         basis = str(payload.get("acquisition_basis") or "gross").lower()
         if basis in ("net", "net_vat_eligible", "business_vat_eligible"):
             raw_net = offer.get("purchase_price_excl_vat_eur")
@@ -492,6 +623,8 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
         }
     if payload.get("cash_price_cents") is None:
         raise ValueError("cash_price_cents is required")
+    if payload.get("residual_pct") is not None:
+        payload = dict(payload, resale_cents=resale_from_percent(int(payload["cash_price_cents"]), payload["residual_pct"]))
     if kind == "cash":
         result = cash_purchase(
             cash_price_cents=int(payload["cash_price_cents"]),
@@ -530,8 +663,89 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
         )
     else:
         raise ValueError(f"unknown finance type: {kind}")
+    operating = payload.get("operating_cents")
+    years = int(payload.get("years") or max(1, horizon // 12))
+    display = display_costs(None if operating is None else int(operating) / 100, result,
+                            payload.get("annual_km") or int(payload.get("horizon_km") or 15000 * years) // years, years)
     vehicle = vehicle_from_finance(result, vehicle_id=str(payload.get("vehicle_id") or kind), identity=identity, mode="SYNTHETIC_SCENARIO", horizon_km=int(payload.get("horizon_km") or 15000 * horizon // 12))
-    return {"finance": result, "vehicle": vehicle, "engine_version": ENGINE_VERSION}
+    evidence = None
+    if payload.get("variant_id"):
+        evidence = offer_evidence(_variant_by_id(payload["variant_id"]),
+                                  str(payload.get("country") or COUNTRY_DEFAULT).upper())
+    return {"finance": {**result, "display": display}, "vehicle": vehicle, "engine_version": ENGINE_VERSION, "offer_evidence": evidence}
+
+
+def _estimate_bev(payload: dict[str, Any]) -> dict[str, Any]:
+    """Explicit synthetic M1 BEV scenario, separate from accepted catalogue calculations.
+
+    Recovered from PR #345 (24d127b1d1d86d279e6cb857074ee564fe81bb1c) and
+    adapted to the surviving engine on this lane. No catalogue record is
+    altered or promoted: every input is a user assumption.
+    """
+    from datetime import date
+
+    _validate_scenario_bounds(payload)
+    country = str(payload.get("country", "")).upper()
+    if country not in SUPPORTED_COUNTRIES:
+        raise ValueError("Select AT or DE")
+
+    def positive(name: str, upper: float) -> float:
+        value = payload.get(name)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 < value <= upper:
+            raise ValueError(f"{name} must be positive and within the supported scenario range")
+        return value
+
+    price = positive("gross_price_eur", 1000000)
+    weight = positive("own_weight_kg", 3500)
+    mass = positive("maximum_mass_kg", 3500)
+    power = positive("continuous_power_kw", 1000)
+    consumption = positive("consumption_kwh_100km", 100)
+    if weight > mass:
+        raise ValueError("Own weight must not exceed maximum permissible mass")
+    context = registration.decide({}, str(payload.get("registration_date", "")), payload.get("ownership_start"),
+                                  basis="customer_assumption")
+    reg = date.fromisoformat(context["first_registration_date"])
+    ownership_date = date.fromisoformat(context["ownership_start"])
+    if not isinstance(payload.get("identity"), dict):
+        raise ValueError("Scenario vehicle identity required")
+    identity = payload["identity"]
+    offer = {"country": country, "currency": "EUR", "list_price_minor": round(price * 100),
+             "purchase_price_excl_vat_eur": round(price / (1.2 if country == "AT" else 1.19), 2)}
+    v = {"variant_id": None, "identity": {**identity, "powertrain": "bev", "vehicle_class": "M1"},
+         "dimensions": {"own_weight_kg": weight, "max_permissible_mass_kg": mass},
+         "performance": {"electric_motor_continuous_power_w": power * 1000},
+         "energy": {"consumption_wh_km": {"wltp_combined": consumption * 10}},
+         "emissions": {"co2_wltp_gpkm": 0}, "offers": [offer],
+         "provenance": {"confidence": "USER_ASSUMPTION"}}
+    taxes, defaults0, inspections = country_config(country)
+    defaults = copy.deepcopy(defaults0)
+    years = int(payload["years"])
+    km = int(payload["annual_km"])
+    defaults["annual_km_default"] = km
+    defaults["horizon_years_default"] = years
+    if payload.get("electricity_tariff") is not None:
+        tariff = payload["electricity_tariff"]
+        if isinstance(tariff, bool) or not isinstance(tariff, (float, int)) or not math.isfinite(tariff) or not 0 <= tariff <= 10:
+            raise ValueError("Electricity tariff must be between 0 and 10 EUR/kWh")
+        defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(tariff)
+    tco = calculate_tco(v, taxes, defaults, inspections, allow_draft=True, country=country,
+                        ownership_start=ownership_date.isoformat(),
+                        scenario_registration_date=reg.isoformat())
+    finance = dict(payload.get("finance") or {})
+    for field in ("variant_id", "tco_vehicle_id", "tco_operating_cents", "tco_horizon_months"):
+        finance.pop(field, None)
+    basis = finance.get("acquisition_basis", "gross")
+    if basis not in ("gross", "net"):
+        raise ValueError("Unsupported acquisition basis")
+    finance.update(identity=identity, country=country, horizon_months=years * 12, horizon_km=km * years, annual_km=km, years=years,
+                   operating_cents=round(tco["total_5y_eur"] * 100),
+                   cash_price_cents=offer["list_price_minor"] if basis == "gross" else round(offer["purchase_price_excl_vat_eur"] * 100))
+    result = _finance(finance)
+    return {"tco": tco, "finance": result["finance"], "country_pack": tco["country_pack"],
+            "country_pack_status": taxes.get("status"), "estimate": True,
+            "assumptions": {k: payload[k] for k in ("gross_price_eur", "own_weight_kg", "maximum_mass_kg",
+                            "continuous_power_kw", "consumption_kwh_100km", "registration_date")},
+            "engine_version": ENGINE_VERSION}
 
 
 def _report(payload: dict[str, Any]) -> dict[str, Any]:
@@ -559,6 +773,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
         defaults["phev_electric_share"] = float(payload["phev_electric_share"])
     ownership_start = payload.get("ownership_start")
     scenario_registration_date = payload.get("scenario_registration_date")
+    contexts = []
     for variant_id in variant_ids:
         record = _variant_by_id(variant_id)
         if record is None:
@@ -568,15 +783,17 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("vehicle is not calculation-ready: " + ", ".join(adapted["missing_mandatory_inputs"]))
         records.append(record)
         adapted_records.append(adapted)
+        tco_input, context, bound_date = _bind_registration(record, adapted["tco_input"], payload)
+        contexts.append(context)
         tco_result = calculate_tco(
-            adapted["tco_input"],
+            tco_input,
             taxes,
             defaults,
             inspections,
             allow_draft=True,
             country=country,
-            ownership_start=ownership_start,
-            scenario_registration_date=scenario_registration_date,
+            ownership_start=context["ownership_start"],
+            scenario_registration_date=bound_date,
         )
         tco_results.append(tco_result)
     raw_inputs = payload.get("inputs")
@@ -669,6 +886,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                     ("phev_electric_share", payload.get("phev_electric_share")),
                     ("ownership_start", ownership_start),
                     ("scenario_registration_date", scenario_registration_date),
+                    ("registration_context", payload.get("registration_context")),
                 ):
                     if finance_payload.get(key) is None and value is not None:
                         finance_payload[key] = value
@@ -712,9 +930,63 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                 # economic cost (PR #321 re-audit finding 2).
                 report_vehicles.append(vehicle)
         report["vehicles"] = report_vehicles
+    _first_vid = variant_ids[0] if variant_ids else None
+    _first_record = _variant_by_id(_first_vid) if _first_vid else None
+    _first_adapted = _adapted(_first_record, country) if _first_record is not None else {}
+    _first_tco = _first_adapted.get("tco_input") if isinstance(_first_adapted, dict) else None
+    report_scenario_identity = {
+        "canonical_vehicle": {"variant_id": _first_vid, "market": country},
+        "catalogue_revision": CATALOG_REVISION,
+        "engine_version": ENGINE_VERSION,
+        "engine_commit": ENGINE_COMMIT,
+        "country": country,
+        "country_pack_status": taxes.get("status"),
+        "registration_context": contexts[0],
+        "ownership_start": contexts[0]["ownership_start"],
+        "years": years,
+        "annual_km": annual_km,
+        "electricity_tariff": defaults.get("electricity", {}).get("default_tariff_eur_kwh"),
+        "phev_electric_share": defaults.get("phev_electric_share"),
+        "purchase_price": (_first_tco.get("offers") or [{}])[0].get("purchase_price_excl_vat_eur") if isinstance(_first_tco, dict) else None,
+        "list_price_minor": (_first_tco.get("offers") or [{}])[0].get("list_price_minor") if isinstance(_first_tco, dict) else None,
+        "currency": (_first_tco.get("offers") or [{}])[0].get("currency") if isinstance(_first_tco, dict) else None,
+        "defaults": defaults,
+        "adapted_provenance": sorted({p.get("source_url") for p in (_first_adapted.get("provenance") or []) if isinstance(p, dict) and p.get("source_url")}),
+    }
+    # Further vehicles and finance terms are added only when present, so a
+    # single-vehicle report without finance keeps the /scenario identity.
+    if len(variant_ids) > 1:
+        report_scenario_identity["additional_vehicles"] = [
+            {
+                "variant_id": vid,
+                "registration": adapted["tco_input"].get("registration"),
+                "offer": (adapted["tco_input"].get("offers") or [{}])[0],
+                "adapted_provenance": sorted({p.get("source_url") for p in (adapted.get("provenance") or []) if isinstance(p, dict) and p.get("source_url")}),
+            }
+            for vid, adapted in zip(variant_ids[1:], adapted_records[1:])
+        ]
+    if isinstance(finance, dict) and finance.get("type"):
+        # Restating a value the report already binds is not a different input.
+        bound = {"country": country, "annual_km": annual_km, "years": years, "horizon_months": years * 12,
+                 "electricity_tariff": payload.get("electricity_tariff"),
+                 "phev_electric_share": payload.get("phev_electric_share"),
+                 "ownership_start": ownership_start, "scenario_registration_date": scenario_registration_date}
+        terms = {k: v for k, v in finance.items() if v is not None and not (k in bound and v == bound[k])}
+        terms["type"] = str(terms["type"]).lower()
+        report_scenario_identity["finance"] = terms
+    import hashlib as _hl
+    from scripts.tco_publication import canonical_bytes as _cb
+    report_scenario_id = "SCN-" + _hl.sha256(_cb(report_scenario_identity)).hexdigest()[:16]
+    # Offer evidence is report content: it is inside the hash and every rendering.
+    evidence = [{"variant_id": item.get("variant_id"), **offer_evidence(item, country)} for item in records]
+    report["limitations"] = list(report.get("limitations") or []) + [
+        f"{item['variant_id']}: {item['limitation']} Offer validity: {item['validity']}. "
+        f"Price observed: {item['price_observed_on'] or 'not recorded'}."
+        for item in evidence if item["indicative"]]
     report = finalize(report)
     html = render_html(report)
-    return {"report": report, "html": html, "mode": mode, "mode_reasons": reasons}
+    return {"scenario_id": report_scenario_id, "report": report, "html": html, "mode": mode,
+            "mode_reasons": reasons, "offer_evidence": evidence}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -740,6 +1012,20 @@ class Handler(BaseHTTPRequestHandler):
                 _json(self, 200, {"status": "ok", "engine_version": ENGINE_VERSION, "engine_commit": ENGINE_COMMIT, "catalog_revision": CATALOG_REVISION, "country_pack_status": taxes.get("status")})
             elif parsed.path == "/coverage":
                 _json(self, 200, _coverage())
+            elif parsed.path == "/defaults":
+                qs = parse_qs(parsed.query)
+                country = str(qs.get("country", [COUNTRY_DEFAULT])[0] or COUNTRY_DEFAULT).upper()
+                if country not in SUPPORTED_COUNTRIES:
+                    raise ValueError("Select AT or DE")
+                taxes, defaults, _ = country_config(country)
+                _json(self, 200, {
+                    "country": country,
+                    "annual_km_default": defaults.get("annual_km_default"),
+                    "horizon_years_default": defaults.get("horizon_years_default"),
+                    "electricity_tariff_eur_kwh": (defaults.get("electricity") or {}).get("default_tariff_eur_kwh"),
+                    "country_pack_status": taxes.get("status"),
+                    "engine_version": ENGINE_VERSION,
+                })
             elif parsed.path == "/facets":
                 qs = parse_qs(parsed.query)
                 make_filter = qs.get("make", [""])[0].strip().lower()
@@ -753,25 +1039,38 @@ class Handler(BaseHTTPRequestHandler):
                 _json(self, 200, {"makes": makes, "models": models, "body_styles": body_styles, "powertrains": powertrains})
             elif parsed.path == "/vehicles":
                 qs = parse_qs(parsed.query)
+                year = qs.get("year", [""])[0]
+                if year and not (len(year) == 4 and year.isdecimal()):
+                    _json(self, 400, {"error": "year must be a four-digit number"})
+                    return
                 items = _search_variants(
                     qs.get("q", [""])[0],
                     qs.get("make", [""])[0],
                     qs.get("model", [""])[0],
-                    qs.get("year", [""])[0],
+                    year,
                     qs.get("powertrain", [""])[0],
                     qs.get("body_style", [""])[0],
                 )
                 limit = max(1, min(int(qs.get("limit", ["50"])[0]), 100))
                 offset = max(0, int(qs.get("offset", ["0"])[0]))
-                _json(self, 200, {"items": items[offset:offset + limit], "total": len(items), "offset": offset, "limit": limit})
+                unknown_offset = max(0, int(qs.get("unknown_offset", ["0"])[0]))
+                _json(self, 200, _vehicle_page(items, limit, offset, unknown_offset))
             elif parsed.path.startswith("/vehicles/"):
                 variant_id = parsed.path[len("/vehicles/"):]
                 record = _variant_by_id(variant_id)
                 if record is None:
                     _json(self, 404, {"error": "not found"})
                     return
-                adapted = _adapted(record)
-                _json(self, 200, {"record": _customer_record(record), "adapter": adapted})
+                qs = parse_qs(parsed.query)
+                country = str(qs.get("country", [COUNTRY_DEFAULT])[0] or COUNTRY_DEFAULT).upper()
+                if country not in SUPPORTED_COUNTRIES:
+                    raise ValueError("Select AT or DE")
+                adapted = _adapted(record, country)
+                _json(self, 200, {
+                    "record": _customer_record(record),
+                    "adapter": adapted,
+                    "summary": _vehicle_summary(record, country),
+                })
             else:
                 _json(self, 404, {"error": "not found"})
         except Exception as exc:
@@ -783,6 +1082,19 @@ class Handler(BaseHTTPRequestHandler):
             payload = _read_body(self)
             if parsed.path == "/scenario":
                 _json(self, 200, _calculate_scenario(payload))
+            elif parsed.path == "/compare-scenarios":
+                if set(payload) - {"ids", "annual_km", "tariff_eur_kwh", "revision"}:
+                    _json(self, 400, {"error": "only scenario ids and assumptions are accepted"})
+                    return
+                _json(self, 200, compare_scenarios(payload.get("ids"), payload.get("annual_km"), payload.get("tariff_eur_kwh"),
+                                              expected_revision=payload.get("revision")))
+            elif parsed.path == "/year-projection":
+                _json(self, 200, _year_projection(payload))
+            elif parsed.path == "/estimate-bev":
+                # Loopback-only synthetic M1 BEV scenario. All inputs remain
+                # USER_ASSUMPTION; no catalogue record is read, altered or
+                # promoted. Recovered from PR #349's Phase 5a contract.
+                _json(self, 200, _estimate_bev(payload))
             elif parsed.path == "/report":
                 _json(self, 200, _report(payload))
             elif parsed.path == "/finance":

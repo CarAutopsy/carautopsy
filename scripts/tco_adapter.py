@@ -20,6 +20,9 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 from validate_tco_readiness import SUPPORTED_POWERTRAINS  # noqa: E402
+from engine.market_offer import eligible_offer_index  # noqa: E402
+from engine.registration import is_instance_record  # noqa: E402
+from engine.field_provenance import claims_verified, evidence_findings, requires_field_provenance  # noqa: E402
 
 EVIDENCE_STATUSES = ("verified", "approximate", "unavailable", "owner_decision_required")
 
@@ -31,36 +34,23 @@ FIELD_MAP: tuple[tuple[str, tuple[str, ...], bool, str], ...] = (
     ("identity.variant_name", ("identity.variant_name", "identity.variant"), False, "string"),
     ("identity.powertrain", ("identity.powertrain",), True, "powertrain"),
     ("identity.vehicle_class", ("identity.vehicle_class",), True, "string"),
-    ("registration.first_registration_date", ("registration.first_registration_date",), True, "date"),
+    ("registration.first_registration_date", ("registration.first_registration_date",), False, "date"),
     ("dimensions.max_permissible_mass_kg", ("dimensions.max_permissible_mass_kg",), True, "positive_number"),
     ("dimensions.own_weight_kg", ("dimensions.own_weight_kg",), True, "positive_number"),
     ("performance.electric_motor_continuous_power_w", ("performance.electric_motor_continuous_power_w",), True, "positive_number"),
     ("performance.combustion_engine_power_w", ("performance.combustion_engine_power_w",), True, "positive_number"),
     ("emissions.co2_wltp_gpkm", ("emissions.co2_wltp_gpkm",), True, "nonnegative_number"),
-    # PHEV tax inputs and dual-energy evidence (PR #321 re-audit finding 5):
-    # the weighted combined CO2 value feeds the PHEV tax schedules, and the
-    # mode-specific consumption values are the only accepted PHEV energy
-    # evidence. All three are optional and PHEV-scoped; a generic WLTP
-    # combined value is never mapped as charge-sustaining or electric-mode
-    # evidence, so a PHEV without them stays unsupported (fail closed).
     ("emissions.co2_wltp_weighted_combined_gpkm", ("emissions.co2_wltp_weighted_combined_gpkm",), False, "nonnegative_number"),
     ("energy.consumption_wh_km.real_world", ("energy.consumption_wh_km.real_world",), True, "positive_number"),
     ("energy.consumption_wh_km.wltp_combined", ("energy.consumption_wh_km.wltp_combined",), False, "positive_number"),
-    # PHEV dual-energy evidence (PR #321 re-audit finding 5): a generic WLTP
-    # combined value blends charge-depleting and charge-sustaining operation
-    # and is never mapped as charge-sustaining or electric-mode evidence.
-    # These mode-specific fields are optional and PHEV-only; a PHEV without
-    # them stays unsupported in the engine (fail closed).
     ("energy.consumption_wh_km.electric_mode", ("energy.consumption_wh_km.electric_mode",), False, "positive_number"),
     ("extensions.fuel_consumption_l_100km.charge_sustaining", ("extensions.fuel_consumption_l_100km.charge_sustaining",), False, "positive_number"),
     ("extensions.fuel_consumption_l_100km.real_world", ("extensions.fuel_consumption_l_100km.real_world",), True, "positive_number"),
     ("extensions.fuel_consumption_l_100km.wltp_combined", ("extensions.fuel_consumption_l_100km.wltp_combined",), False, "positive_number"),
-    # The mapped offer carries its market tag and currency so the engine's
-    # offer selection (and the AT/EUR offer contract) sees the requested market.
-    ("offers.0.country", ("offers.0.country", "offers.0.market",), False, "string"),
-    ("offers.0.currency", ("offers.0.currency",), False, "string"),
     ("offers.0.purchase_price_excl_vat_eur", ("offers.0.purchase_price_excl_vat_eur",), True, "positive_number"),
     ("offers.0.list_price_minor", ("offers.0.list_price_minor",), False, "nonnegative_number"),
+    ("offers.0.country", ("offers.0.country", "offers.0.market",), False, "string"),
+    ("offers.0.currency", ("offers.0.currency",), False, "string"),
     ("provenance.confidence", ("provenance.confidence",), False, "string"),
 )
 
@@ -163,12 +153,15 @@ def _field_provenance(record: dict[str, Any], engine_path: str, offer_index: int
     if isinstance(annotations, dict):
         annotation = annotations.get(engine_path)
         if not isinstance(annotation, dict) and offer_index and engine_path.startswith("offers.0."):
-            annotation = annotations.get(f"offers.{offer_index}.{engine_path[len('offers.0.'):]}", None)
+            annotation = annotations.get(f"offers.{offer_index}.{engine_path[len('offers.0.'):]}")
     if not isinstance(annotation, dict):
         annotation = {}
     price = record.get("price") if isinstance(record.get("price"), dict) else {}
     price_tier = price.get("price_tier")
-    if engine_path == "offers.0.purchase_price_excl_vat_eur" and price_tier == "approximate":
+    if engine_path in ("offers.0.country", "offers.0.currency"):
+        # Offer-inherent metadata: the offer document is its own evidence.
+        status = "verified"
+    elif engine_path == "offers.0.purchase_price_excl_vat_eur" and price_tier == "approximate":
         status = "approximate"
     elif annotation.get("status") in EVIDENCE_STATUSES:
         status = annotation["status"]
@@ -198,31 +191,12 @@ def _applicable_mandatory(engine_path: str, powertrain: str | None) -> bool:
     return True
 
 
-def _select_offer_index(record: dict[str, Any], country: str | None) -> int:
-    """Index of the first offer tagged with ``country`` (country or market).
-
-    ``0`` when no country is requested or no offer carries the tag, which
-    keeps the historical first-offer behaviour for unscoped callers.
-    """
-    if not isinstance(country, str) or not country.strip():
-        return 0
-    code = country.strip().upper()
-    offers = record.get("offers")
-    if not isinstance(offers, list):
-        return 0
-    for index, offer in enumerate(offers):
-        if isinstance(offer, dict) and str(offer.get("country") or offer.get("market") or "").upper() == code:
-            return index
-    return 0
-
-
 def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str, Any]:
     """Produce a report for one record; never mutate the input.
 
-    With ``country``, the mapped offer is the first offer tagged with that
-    country or market, so a foreign-market offer never feeds another market's
-    calculation (PR #321 re-audit finding 8). Without ``country`` the first
-    offer is mapped, as before.
+    With ``country``, only an eligible EUR offer for that market is mapped; if
+    there is none, no offer field is mapped and the record is not accepted.
+    Without ``country`` (catalogue listing) the first offer is mapped.
     """
     variant_id = record.get("variant_id") if isinstance(record, dict) else None
     if not isinstance(record, dict):
@@ -236,7 +210,9 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
         }
 
     powertrain = _get(record, "identity.powertrain")
-    offer_index = _select_offer_index(record, country)
+    scoped = isinstance(country, str) and bool(country.strip())
+    eligible = eligible_offer_index(record, country) if scoped else 0
+    offer_index = eligible or 0
     mapped: dict[str, Any] = {}
     provenance: list[dict[str, Any]] = []
     mapped_fields: list[str] = []
@@ -245,10 +221,18 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
     approximate: list[str] = []
     unavailable: list[str] = []
     owner_decision: list[str] = []
-    validation_failures: list[str] = []
+    # Strict independent-provenance gating applies only to records that claim
+    # verified status. Proposed catalogue candidates keep their source-URL
+    # provenance for adapter acceptance (no fabricated artifact bindings).
+    validation_failures = evidence_findings(record, verified=claims_verified(record))
 
     for engine_path, sources, mandatory, kind in FIELD_MAP:
         read_sources = sources
+        if eligible is None and engine_path.startswith("offers.0."):
+            continue
+        if engine_path == "registration.first_registration_date" and not is_instance_record(record):
+            # A model-level date is a catalogue convention, never an input.
+            continue
         if offer_index and engine_path.startswith("offers.0."):
             read_sources = tuple(source.replace("offers.0.", f"offers.{offer_index}.") for source in sources)
         raw = next((_get(record, source) for source in read_sources if _get(record, source) is not None), None)
@@ -276,9 +260,14 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
         if prov["status"] == "approximate":
             approximate.append(engine_path)
         _set(mapped, engine_path, raw)
+        if engine_path == "registration.first_registration_date":
+            mapped["registration"]["record_level"] = "instance"
         mapped_fields.append(engine_path)
         provenance.append({"field": engine_path, **prov})
 
+    if eligible is None:
+        # Applies to every powertrain: a missing market price is never optional.
+        missing.append("offers.eligible_market_offer")
     accepted = not missing and not validation_failures
     return {
         "variant_id": variant_id,

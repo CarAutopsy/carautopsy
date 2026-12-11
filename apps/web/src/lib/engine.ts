@@ -1,7 +1,8 @@
 import { cardFromDetail, type VehicleCard } from "./inventory";
 
-export const ENGINE_URL =
-  process.env.CARAUTOPSY_ENGINE_URL || "http://100.77.22.45:8000";
+// Explicit configuration only: no hardcoded private runner address. When the
+// variable is absent the engine is treated as unavailable (fail closed).
+export const ENGINE_URL: string | undefined = process.env.CARAUTOPSY_ENGINE_URL;
 
 export type EngineVehicle = {
   variant_id: string;
@@ -103,6 +104,9 @@ export class EngineHttpError extends Error {
 }
 
 export async function engineFetch(path: string, init?: RequestInit): Promise<Response> {
+  if (!ENGINE_URL) {
+    throw new EngineUnavailableError();
+  }
   return fetch(`${ENGINE_URL}${path}`, {
     ...init,
     headers: { "Content-Type": "application/json", ...(init?.headers || {}) },

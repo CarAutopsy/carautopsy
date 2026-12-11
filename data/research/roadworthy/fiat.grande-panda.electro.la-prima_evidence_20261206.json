@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "evidence_id": "ROADWORTHY-III-fiat.grande-panda.electro.la-prima",
+  "operation": "OPERATION ROADWORTHY III batch (deterministic composer pipeline)",
+  "collected_utc": "2026-12-06T23:30:00Z",
+  "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01; AT price from committed atlas batch",
+  "subject": "fiat.grande-panda.electro.la-prima",
+  "primary_sources": [
+    {
+      "source_id": "AT-PL",
+      "publisher": "manufacturer Austria (via committed atlas batch record)",
+      "title": "AT price document for fiat-grande-panda-at-elektro-la-prima",
+      "url": "https://www.vogl-auto.at/app/uploads/2026/01/fiat-grande-panda-preisliste-at-nova-2026-vogl-auto.pdf",
+      "retrieved_at": "2026-01-01",
+      "rights": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+      "downstream_record": "data/research/motor_atlas_mistral_b007_20261204.json record_id fiat-grande-panda-at-elektro-la-prima",
+      "note": "prices documented by the atlas extraction; the atlas batch blob sha256 is recorded in the trial spec"
+    },
+    {
+      "source_id": "ADAC-TEST",
+      "publisher": "ADAC e.V.",
+      "title": "ADAC Autotest: Fiat Grande Panda Electric LA PRIMA 44 kWh (at6526)",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6526-fiat-grande-panda-electric-la-prima/fiat-grande-panda-electric-la-prima.pdf",
+      "sha256_of_pdf": "c805c8e212b775490a6934f9b840a4d629cd91187f41db8e5455e5b59252fbeb",
+      "extraction_capture": "data/research/captures/roadworthy_adac_at6526_fiat_grande_panda_extract.txt",
+      "rights": "factual technical-data quotation from a published club test"
+    }
+  ],
+  "fields": {
+    "identity.powertrain": {
+      "value": "bev",
+      "source": "atlas batch record + ADAC electric drive",
+      "transform": "enum -> bev",
+      "evidence_status": "verified"
+    },
+    "identity.vehicle_class": {
+      "value": "M1",
+      "basis": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+      "evidence_status": "verified"
+    },
+    "registration.first_registration_date": {
+      "value": "SCENARIO",
+      "scenario_value": "2026-12-06",
+      "basis": "operation scenario: new vehicle",
+      "evidence_status": "scenario"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "value": 1985,
+      "source": "documented Leergewicht+Zuladung sum (ADAC)",
+      "evidence_status": "approximate",
+      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 1.554+431 = 1.985 kg); atlas GVW empty; single source ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â derived tier"
+    },
+    "dimensions.own_weight_kg": {
+      "value": 1554,
+      "source": "ADAC Autotest: Fiat Grande Panda Electric LA PRIMA 44 kWh (at6526) Leergewicht/Zuladung (test car)",
+      "evidence_status": "approximate",
+      "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "value": 53000,
+      "source": "ADAC 'Dauerleistung nach Fahrzeugschein 53 kW' (at6526) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â the T2 atlas gap filled from the registration-document lane",
+      "evidence_status": "verified",
+      "note": "peak separate per retraction #153 rule"
+    },
+    "performance.drive": {
+      "value": "fwd",
+      "source": "ADAC at6526 'Frontantrieb'",
+      "evidence_status": "verified",
+      "note": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
+    },
+    "performance.electric_motor_peak_power_w": {
+      "value": 83000,
+      "source": "ADAC 'Maximale Leistung' / atlas",
+      "evidence_status": "verified",
+      "note": "documentation only; not an adapter or engine input"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "value": 168,
+      "source": "ADAC Motorvarianten 'lt. Hersteller (WLTP) 16,8 kWh' (both columns); atlas WLTP empty",
+      "evidence_status": "verified"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "value": 198,
+      "source": "ADAC Ecotest 19,8 kWh/100 km incl. charging losses (Reichweite 253 km)",
+      "evidence_status": "approximate",
+      "limitation": "single ADAC Ecotest vehicle; includes charging losses"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "value": 0,
+      "basis": "BEV tailpipe CO2 = 0; convention per eea-2887803",
+      "evidence_status": "verified"
+    },
+    "purchase_price_excl_vat_eur": {
+      "value": 23666.67,
+      "source": "AT-PL via fiat-grande-panda-at-elektro-la-prima (netto documented)",
+      "evidence_status": "verified",
+      "vat_basis": "AT Richtpreis inkl. NoVA, 20% MwSt., Frachtkosten; Elektro-Zeile 313.1SE.1.000 LA PRIMA: netto 23.666,67 EUR, brutto 28.400 EUR (Paarbildung exakt: 23.666,67 x 1,2 = 28.400); KORREKTUR: die im Atlas b007 vermerkte netto 19.400 gehoert zur Hybrid-LA-PRIMA-Zeile 325.1SK.1.000 (Kreuzzeilen-Kontamination im Atlas-Extrakt, per PDF-Verifikation fbcefbd04e96fa8bb2cbffcf4109fe222eec4890cbce850f5948fde9d9fef476 ausgeschlossen)",
+      "price_date": "2026-01-01"
+    },
+    "list_price_minor": {
+      "value": 2840000,
+      "source": "AT-PL brutto via atlas",
+      "evidence_status": "verified"
+    },
+    "energy.battery_usable_wh": {
+      "value": 43800,
+      "source": "ADAC Batteriegröße nutzbar",
+      "evidence_status": "verified",
+      "limitation": "ADAC 'BatteriegrÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸e gesamt/nutzbar 44 kWh/43,8 kWh'; atlas battery 44 ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â consistent"
+    },
+    "energy.battery_gross_wh": {
+      "value": 44000,
+      "source": "ADAC Batteriegröße gesamt",
+      "evidence_status": "verified",
+      "limitation": "ADAC 'BatteriegrÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸e gesamt/nutzbar 44 kWh/43,8 kWh'; atlas battery 44 ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â consistent"
+    },
+    "warranty": {
+      "vehicle_years": null,
+      "vehicle_km": null,
+      "battery_years": 8,
+      "battery_km": 160000,
+      "battery_soh_threshold_pct": 70,
+      "source": "ADAC 'Garantie/garantierte KapazitÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¤t 8 Jahre, 160.000 km/70%' ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â battery warranty; vehicle warranty undocumented -> null",
+      "evidence_status": "verified",
+      "limitation": "battery warranty only where vehicle terms undocumented"
+    }
+  },
+  "open_items": [
+    "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight approximate)",
+    "AT pack VERIFIED gate (G-01..G-25; #280 unmerged) and DATA-RIGHTS clearance remain publication blockers"
+  ]
+}

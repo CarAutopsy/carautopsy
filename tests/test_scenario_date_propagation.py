@@ -23,7 +23,7 @@ def vehicle(pt, first, country):
     v = {
         "variant_id": f"{country}-{pt}",
         "identity": {"make": "T", "model": "C", "powertrain": pt, "vehicle_class": "M1"},
-        "registration": {"first_registration_date": first},
+        "registration": {"record_level": "instance", "first_registration_date": first},
         "performance": {"power_w": 100000, "combustion_engine_power_w": 140000,
                         "electric_motor_continuous_power_w": 60000},
         "dimensions": {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000},
@@ -101,15 +101,15 @@ class ScenarioDatePropagation(unittest.TestCase):
         self.assertEqual(r["inspection_due_dates"][0], "2028-06-01")  # first HU after 36 months
         self.assertEqual(r["ownership_start"], "2025-06-01")
 
-    def test_observed_date_wins_over_scenario(self):
+    def test_conflicting_scenario_date_is_refused_for_an_observed_vehicle(self):
         for country, pt, first, _ in CASES:
             with self.subTest(country=country, pt=pt):
                 kw = self.scenario_kw(country, pt)
                 plain = self.calc(country, vehicle(pt, first, country), **kw)
-                with_scenario = self.calc(country, vehicle(pt, first, country),
-                                          scenario_registration_date="2029-01-01", **kw)
-                self.assertEqual(plain, with_scenario)
-                self.assertEqual(with_scenario["first_registration_date_source"], "observed")
+                self.assertEqual(plain["first_registration_date_source"], "observed")
+                with self.assertRaisesRegex(ValueError, "conflicts with the observed vehicle"):
+                    self.calc(country, vehicle(pt, first, country),
+                              scenario_registration_date="2029-01-01", **kw)
 
     def test_no_date_refuses(self):
         for country in ("AT", "DE"):

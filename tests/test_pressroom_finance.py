@@ -110,8 +110,12 @@ class ModeTests(unittest.TestCase):
         self.assertEqual(M.classify(draft([]))[0], "BLOCKED")
         accepted = [_input("cash_price", 1, cls="STATUTORY", status="ACCEPTED", origin="country_pack")]
         mode, reasons = M.classify(draft(accepted))
-        self.assertEqual(mode, "BLOCKED")
-        self.assertIn("field_provenance_gate_absent", reasons[0])
+        # With the #280 gate now present in the checkout, the absent-gate
+        # blocker no longer fires; the verified path is still refused because
+        # the country pack is draft in this checkout.
+        self.assertEqual(mode, "CONDITIONAL_SCENARIO")
+        self.assertTrue(any("verified path disabled" in r or "verified path" in r for r in reasons)
+                        or any("country pack" in r for r in reasons))
 
     def test_non_string_country_fails_closed(self):
         self.assertIsNone(V.pack_digest(V.ROOT, 42))

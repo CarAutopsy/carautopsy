@@ -10,6 +10,8 @@ import sys
 import unittest
 from pathlib import Path
 
+from tests.catalogue_baseline import A08_CURATED_IDS, ROADWORTHY_III_IDS
+
 ROOT = Path(__file__).resolve().parents[1]
 VARIANTS = ROOT / "catalog" / "variants"
 PROPOSAL = ROOT / "docs" / "research" / "eea-mass-correction-proposal-20261130.json"
@@ -45,11 +47,12 @@ class MassRepairTests(unittest.TestCase):
 
     def test_no_remaining_inverted_pair_and_curated_records_unchanged(self):
         files = sorted(VARIANTS.glob("*.json"))
-        self.assertEqual(len(files), 124)
         eea = [path for path in files if path.name.startswith("eea-")]
         current = [path for path in files if not path.name.startswith("eea-")]
         self.assertEqual(len(eea), 114)
-        self.assertEqual(len(current), 10)
+        self.assertEqual({_load(path)["variant_id"] for path in current},
+                         A08_CURATED_IDS | ROADWORTHY_III_IDS)
+        self.assertEqual(len(files), 114 + len(A08_CURATED_IDS) + len(ROADWORTHY_III_IDS))
         for path in eea:
             record = _load(path)
             self.assertIsNone(record["dimensions"]["max_permissible_mass_kg"])
@@ -62,11 +65,19 @@ class MassRepairTests(unittest.TestCase):
             self.assertNotIn("mass_in_running_order_kg", record.get("dimensions", {}))
             self.assertNotIn("test_mass_kg", record.get("dimensions", {}))
 
+    def test_recovery_records_are_not_promoted(self):
+        records = {r["variant_id"]: r for r in map(_load, VARIANTS.glob("*.json"))}
+        for variant_id in sorted(ROADWORTHY_III_IDS):
+            record = records[variant_id]
+            self.assertEqual(record["status"], "proposed", variant_id)
+            self.assertNotEqual(record.get("tco_ready"), True, variant_id)
+            self.assertNotEqual((record.get("gate") or {}).get("passed"), True, variant_id)
+
     def test_readiness_still_fails_closed_for_all_records(self):
         sys.path.insert(0, str(ROOT))
         from scripts.validate_tco_readiness import validate_catalog_readiness
 
-        findings = validate_catalog_readiness()
+        findings = validate_catalog_readiness(scenario_registration_date="2026-01-15")
         self.assertEqual(len(findings), 119)
         self.assertTrue(all(item["issues"] for item in findings))
         self.assertFalse(any(

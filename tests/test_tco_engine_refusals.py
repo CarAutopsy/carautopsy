@@ -24,7 +24,7 @@ def vehicle(pt):
     v = {
         "variant_id": "refusal-fixture",
         "identity": {"make": "Test", "model": "Car", "powertrain": pt, "vehicle_class": "M1"},
-        "registration": {"first_registration_date": "2026-01-15"},
+        "registration": {"record_level": "instance", "first_registration_date": "2026-01-15"},
         "performance": {"combustion_engine_power_w": 140000, "electric_motor_continuous_power_w": 60000},
         "dimensions": {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000},
         "emissions": {"co2_wltp_gpkm": 180, "co2_wltp_weighted_combined_gpkm": 30},

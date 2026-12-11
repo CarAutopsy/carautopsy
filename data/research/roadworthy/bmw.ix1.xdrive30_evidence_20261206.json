@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "evidence_id": "ROADWORTHY-III-bmw.ix1.xdrive30",
+  "operation": "OPERATION ROADWORTHY III batch (deterministic composer pipeline)",
+  "collected_utc": "2026-12-06T23:30:00Z",
+  "collector": "Cline (agent); ADAC PDF extraction via pdfplumber on architekt-vm-01; AT price from committed atlas batch",
+  "subject": "bmw.ix1.xdrive30",
+  "primary_sources": [
+    {
+      "source_id": "AT-PL",
+      "publisher": "manufacturer Austria (via committed atlas batch record)",
+      "title": "AT price document for ix1-at-bev-306",
+      "url": "atlas://b014/ix1-at-bev-306#pricing (BMW AT PDF-Preisliste, source X1 Fahrzeugpreise-Tabelle)",
+      "retrieved_at": "2026-12-04",
+      "rights": "OEM price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+      "downstream_record": "data/research/motor_atlas_mistral_b014_20261204.json record_id ix1-at-bev-306",
+      "note": "prices documented by the atlas extraction; the atlas batch blob sha256 is recorded in the trial spec"
+    },
+    {
+      "source_id": "ADAC-TEST",
+      "publisher": "ADAC e.V.",
+      "title": "ADAC Autotest: BMW iX1 xDrive30 (at6312)",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6312-bmw-ix1-xdrive30/bmw-ix1-xdrive30.pdf",
+      "sha256_of_pdf": "4eaf9ed46f1d51c14807edc79252732dc9dee52ff1020e3e0ca618d6ea8ebc5a",
+      "extraction_capture": "data/research/captures/roadworthy_adac_at6312_bmw_ix1_extract.txt",
+      "rights": "factual technical-data quotation from a published club test"
+    }
+  ],
+  "fields": {
+    "identity.powertrain": {
+      "value": "bev",
+      "source": "atlas batch record + ADAC electric drive",
+      "transform": "enum -> bev",
+      "evidence_status": "verified"
+    },
+    "identity.vehicle_class": {
+      "value": "M1",
+      "basis": "KFG M1; convention per pilot_set_v2 and eea-2887803",
+      "evidence_status": "verified"
+    },
+    "registration.first_registration_date": {
+      "value": "SCENARIO",
+      "scenario_value": "2026-12-06",
+      "basis": "operation scenario: new vehicle",
+      "evidence_status": "scenario"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "value": 2580,
+      "source": "documented Leergewicht+Zuladung sum (ADAC)",
+      "evidence_status": "approximate",
+      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car 2.085+495 = 2.580 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier; xDrive30 is the ONLY electric iX1 variant (ADAC) Ã¢â‚¬â€ exact configuration match"
+    },
+    "dimensions.own_weight_kg": {
+      "value": 2085,
+      "source": "ADAC Autotest: BMW iX1 xDrive30 (at6312) Leergewicht/Zuladung (test car)",
+      "evidence_status": "approximate",
+      "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "value": 94000,
+      "source": "ADAC 'Dauerleistung nach Fahrzeugschein 94 kW' (at6312) for the xDrive30 Ã¢â‚¬â€ the T2 atlas gap filled from the registration-document lane",
+      "evidence_status": "verified",
+      "note": "peak separate per retraction #153 rule"
+    },
+    "performance.drive": {
+      "value": "awd",
+      "source": "ADAC at6312 'Allradantrieb' (xDrive30; xDrive = BMW all-wheel drive)",
+      "evidence_status": "verified",
+      "note": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
+    },
+    "performance.electric_motor_peak_power_w": {
+      "value": 230000,
+      "source": "ADAC 'Maximale Leistung' / atlas",
+      "evidence_status": "verified",
+      "note": "documentation only; not an adapter or engine input"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "value": 171,
+      "source": "ADAC main sheet 'Verbrauch pro 100 km (WLTP) 17,1 kWh' for the tested xDrive30; atlas wltp 15,6 deviates Ã¢â‚¬â€ CONFLICT_PRESERVED (atlas value likely a different-spec extraction; ADAC main sheet is the tested configuration)",
+      "evidence_status": "verified"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "value": 199,
+      "source": "ADAC Ecotest 19,9 kWh/100 km incl. charging losses (Reichweite 377 km)",
+      "evidence_status": "approximate",
+      "limitation": "single ADAC Ecotest vehicle; includes charging losses"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "value": 0,
+      "basis": "BEV tailpipe CO2 = 0; convention per eea-2887803",
+      "evidence_status": "verified"
+    },
+    "purchase_price_excl_vat_eur": {
+      "value": 47330.0,
+      "source": "AT-PL via ix1-at-bev-306 (netto documented)",
+      "evidence_status": "verified",
+      "vat_basis": "BMW AT PDF-Preisliste: Listenpreis exkl. MwSt. und NoVA 47.330,00 EUR (netto documented by the source); brutto derived (47.330 x 1,2 = 56.796, NoVA-Spalte wortgetreu 0%)",
+      "price_date": "2026-12-04"
+    },
+    "list_price_minor": {
+      "value": 5679600,
+      "source": "AT-PL brutto via atlas",
+      "evidence_status": "verified"
+    },
+    "energy.battery_usable_wh": {
+      "value": 64700,
+      "source": "ADAC Batteriegröße nutzbar",
+      "evidence_status": "verified",
+      "limitation": "ADAC 'BatteriegrÃƒÂ¶ÃƒÅ¸e gesamt/nutzbar 66,4 kWh/64,7 kWh'; atlas battery empty Ã¢â‚¬â€ no conflict"
+    },
+    "energy.battery_gross_wh": {
+      "value": 66400,
+      "source": "ADAC Batteriegröße gesamt",
+      "evidence_status": "verified",
+      "limitation": "ADAC 'BatteriegrÃƒÂ¶ÃƒÅ¸e gesamt/nutzbar 66,4 kWh/64,7 kWh'; atlas battery empty Ã¢â‚¬â€ no conflict"
+    },
+    "warranty": {
+      "vehicle_years": null,
+      "vehicle_km": null,
+      "battery_years": 8,
+      "battery_km": 160000,
+      "battery_soh_threshold_pct": null,
+      "source": "ADAC 'Garantie/garantierte KapazitÃƒÂ¤t 8 Jahre, 160.000 km' Ã¢â‚¬â€ battery warranty without printed SoH threshold (BMW publishes none in the ADAC table); vehicle warranty undocumented -> null",
+      "evidence_status": "verified",
+      "limitation": "battery warranty only where vehicle terms undocumented"
+    }
+  },
+  "open_items": [
+    "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight approximate)",
+    "AT pack VERIFIED gate (G-01..G-25; #280 unmerged) and DATA-RIGHTS clearance remain publication blockers"
+  ]
+}
