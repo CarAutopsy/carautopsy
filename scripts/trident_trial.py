@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import os
+import stat
 import json
 import shutil
 import socket
@@ -41,10 +43,10 @@ SEVEN = (
     ("tesla.model-y.juniper.standard-rwd.my2025.bev", "AT", "verified attempt + USER_ASSUMPTION"),
     ("tesla.model-3.highland.long-range-rwd.my2024.bev", "DE", "USER_ASSUMPTION"),
     ("tesla.model-3.highland.standard-rwd.my2023.bev", "DE", "negative"),
-    ("xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev", "AT", "control"),
-    ("xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev", "AT", "control"),
-    ("byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev", "AT", "negative control"),
-    ("byd.sealion-7.eu-2026.comfort-rwd.my2026.bev", "AT", "negative control"),
+    ("xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev", "DE", "control"),
+    ("xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev", "DE", "control"),
+    ("byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev", "DE", "negative control"),
+    ("byd.sealion-7.eu-2026.comfort-rwd.my2026.bev", "DE", "negative control"),
 )
 STATUTORY = ("at_own_weight_kg", "gross_vehicle_weight_kg", "electric_continuous_power_kw", "wltp_consumption_kwh_100km")
 BINDINGS = {"dimensions.own_weight_kg": ("1800", "at_statutory_eigengewicht_kg"),
@@ -75,18 +77,34 @@ def candidate_report(inventory: Path) -> list[dict]:
                 raise Trial(f"candidate {config_id} is not in the inventory")
             conflicts = conn.execute("SELECT field_name, kept_value, conflicting_value FROM conflicts WHERE config_id = ?",
                                      (config_id,)).fetchall()
-            offers = conn.execute("SELECT market, price_value, price_basis, price_date FROM market_observations"
+            offers = conn.execute("SELECT market, price_value, currency, price_basis, price_date FROM market_observations"
                                   " WHERE config_id = ?", (config_id,)).fetchall()
             missing = [name for name in STATUTORY if row[name] is None]
             out.append({"config_id": config_id, "market": market, "role": role,
                         "values": {name: row[name] for name in STATUTORY},
                         "missing_for_user_assumption": missing,
                         "indicative_prices": [dict(o) for o in offers if o["market"] == market],
+                        "observations_all_markets": [dict(o) for o in offers],
                         "conflicts": [dict(c) for c in conflicts],
                         "verified": "no: no accepted artifact-bound receipt exists (register has 0 accepted fields)"})
         return out
     finally:
         conn.close()
+
+
+def rmtree(path: Path) -> None:
+    """Remove a tree even when read-only or briefly locked (Windows), without hiding a real failure."""
+    def retry(func, target, error):
+        os.chmod(target, stat.S_IWRITE)
+        func(target)
+    for attempt in range(5):
+        try:
+            shutil.rmtree(path, onexc=retry)
+            return
+        except OSError:
+            if attempt == 4:
+                raise
+            time.sleep(0.5)
 
 
 def _free_port() -> int:
@@ -108,13 +126,17 @@ def _call(port: int, path: str, payload: dict | None = None):
 
 @contextlib.contextmanager
 def engine(chronos_root: Path, records: list[dict], work: Path):
-    """A throwaway copy of the pinned engine serving exactly ``records`` as its catalogue."""
+    """A throwaway copy of the pinned engine serving exactly ``records`` as its catalogue.
+
+    Refuses (HOLD) any tree that is not the clean declared pin, so a wrong checkout can never be mistaken for it.
+    """
+    evidence.verify_pin(chronos_root)
     tree = work / "engine"
     shutil.copytree(chronos_root, tree, ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__"))
-    # The service asks git for its commit; the copy gets an empty throwaway repository (the pin is recorded in the report).
-    subprocess.run(["git", "init", "-q"], cwd=tree, check=True)
-    subprocess.run(["git", "-c", "user.email=trial@example.test", "-c", "user.name=trial", "commit", "-q",
-                    "--allow-empty", "-m", "throwaway"], cwd=tree, check=True)
+    # The service asks git for its commit: point it at the pin's own git dir, so it reports the real pinned head.
+    git_dir = subprocess.run(["git", "-C", str(chronos_root), "rev-parse", "--absolute-git-dir"], capture_output=True,
+                             text=True, check=True).stdout.strip()
+    env = {**os.environ, "GIT_DIR": git_dir, "GIT_WORK_TREE": str(tree)}
     variants = tree / "catalog" / "variants"
     shutil.rmtree(variants)
     variants.mkdir(parents=True)
@@ -122,7 +144,7 @@ def engine(chronos_root: Path, records: list[dict], work: Path):
         (variants / f"{record['variant_id']}.json").write_text(json.dumps(record, sort_keys=True), encoding="utf-8")
     port = _free_port()
     process = subprocess.Popen([sys.executable, str(tree / "apps" / "api" / "engine_service.py"), "--port", str(port)],
-                               cwd=tree, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+                               cwd=tree, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     try:
         for _ in range(100):
             if process.poll() is not None:
@@ -137,6 +159,22 @@ def engine(chronos_root: Path, records: list[dict], work: Path):
     finally:
         process.terminate()
         process.wait(timeout=10)
+        process.stderr.close()
+
+
+def _synthetic_reviewed_mapping(master: Path, ca_id: str) -> None:
+    """SYNTHETIC reviewed mapping (snapshot ref and exact identifier) so the control meets every earlier state."""
+    conn = index_db.connect(master)
+    try:
+        sha = "5" * 64
+        conn.execute("INSERT INTO research_snapshots (snapshot_sha256, label, reviewed_by) VALUES (?, ?, ?)",
+                     (sha, "SYNTHETIC CONTROL snapshot", "synthetic-fixture"))
+        conn.execute("INSERT INTO snapshot_refs (snapshot_sha256, config_id, row_sha256, mapping_status, ca_id)"
+                     " VALUES (?, 'test.control', ?, 'accepted', ?)", (sha, "6" * 64, ca_id))
+        conn.execute("INSERT INTO vehicle_identifiers (namespace, market, code, ca_id, source_edition, mapping_status)"
+                     " VALUES ('AT_TYPE_CODE', 'AT', 'SYNTHETIC-1', ?, 'synthetic-1', 'accepted')", (ca_id,))
+    finally:
+        conn.close()
 
 
 def synthetic_control(chronos_root: Path, work: Path) -> dict:
@@ -170,7 +208,7 @@ def synthetic_control(chronos_root: Path, work: Path) -> dict:
                      " valid_to, valid_from_basis, availability, source_url, source_licence, rights_status, tco_ready)"
                      " VALUES (?, 'AT', 'EUR', 4000000, 'approximate', '2026-01-01', '2026-12-31', 'stated',"
                      " 'orderable', 'https://example.test', 'CC0 1.0', 'open', 1)", (ca_id,))
-        evidence.register_artifact(conn, art, "synthetic/control.txt", edition="synthetic-1", captured_utc="2026-12-11",
+        evidence.register_artifact(conn, art, "synthetic/control.txt", edition="synthetic-1", captured_utc="2026-12-11", local_only=False,
                                    rights_status="open", note="SYNTHETIC CONTROL")
         identity = evidence.identity_of(master, ca_id)
         entries = {}
@@ -178,30 +216,43 @@ def synthetic_control(chronos_root: Path, work: Path) -> dict:
             entries |= evidence.bind_field(
                 conn, gate, ca_id=ca_id, market="AT", field_path=path, value=exporter.FIELDS[path](float(value)),
                 identity=identity, artifact_ref="synthetic/control.txt", locator=f"line {number + 1}",
-                measurement_basis=basis, receipt_id=f"synthetic-{number}", rights_status="open", source_licence="CC0 1.0",
+                measurement_basis=basis, receipt_id=f"synthetic-{number}", source_licence="CC0 1.0",
                 source_url="https://example.test", source_date="2026-12-11")
         entries |= evidence.bind_field(
             conn, gate, ca_id=ca_id, market="AT", field_path="offers.0.list_price_minor", value=4000000,
             identity=identity, artifact_ref="synthetic/control.txt", locator="price", measurement_basis="list_price",
-            receipt_id="synthetic-price", rights_status="open", source_licence="CC0 1.0", source_url="https://example.test",
+            receipt_id="synthetic-price", source_licence="CC0 1.0", source_url="https://example.test",
             source_date="2026-12-11")
     finally:
         conn.close()
+    _synthetic_reviewed_mapping(master, ca_id)
     out = work / "published"
     exporter.build_v21(master, out, mode="public", as_of=AS_OF)
-    record = json.loads((exporter.index_publish.load(out) / "variants" / "AT" / f"{ca_id}.json").read_text())
     register = evidence.register_with(chronos_root / "data" / "research" / "RETRACTED_EVIDENCE_MANIFEST.json", entries,
                                       work / "register.json", synthetic_pad=True)
-    findings = evidence.gate_findings(gate, record, "AT", register, art)
+    verdict = evidence.issue_verdict(gate, master, ca_id, "AT", chronos_root=chronos_root, register_path=register,
+                                     artifact_root=art, as_of=AS_OF)
+    findings = verdict["findings"]
     result = {"label": "SYNTHETIC CONTROL - RECEIPTS PROPOSED, NOT ACCEPTED", "ca_id": ca_id, "gate_findings": findings,
               "register_padding": "retraction hash lists padded with synthetic digests in a throwaway copy"}
     selector = work / "selector.sqlite3"
-    exporter.build_selector_index(master, selector, as_of=AS_OF, verified={(ca_id, "AT")} if not findings else None)
+    gate_file = Path(chronos_root) / "engine" / "field_provenance.py"
+    exporter.build_selector_index(master, selector, as_of=AS_OF, verdicts={(ca_id, "AT"): verdict},
+                                  register_path=register, gate_path=gate_file, artifact_root=art)
     sel = sqlite3.connect(selector)
     sel.row_factory = sqlite3.Row
     result["selector_row"] = dict(sel.execute("SELECT * FROM selector WHERE ca_id = ? AND market = 'AT'", (ca_id,)).fetchone())
-    if findings:
+    if findings or not result["selector_row"]["verified_eligible"]:
         return result
+    # Handoff: the engine is given the record the SELECTOR ROW points at (its ca_id and market), read from the
+    # published generation. Nothing is rebuilt or copied by hand except the single labelled verification flag.
+    row = result["selector_row"]
+    published = exporter.index_publish.load(out) / "variants" / row["market"] / f"{row['ca_id']}.json"
+    record = json.loads(published.read_text())
+    result["handoff"] = {"selector_ca_id": row["ca_id"], "record_file": published.relative_to(out).as_posix(),
+                         "record_sha256_matches_verdict": exporter.record_digest(record) == verdict["record_sha256"],
+                         "record_price_minor": record["offers"][0]["list_price_minor"],
+                         "selector_price_minor": row["price_minor"]}
     record["verification_status"] = "verified"
     # The pinned engine reads the register from its own tree; the throwaway copy gets the proposed one.
     with engine(chronos_root, [record], work) as port:
@@ -220,11 +271,52 @@ def synthetic_control(chronos_root: Path, work: Path) -> dict:
             status, body = _call(port, path, payload)
             steps[name] = {"http": status, "body": body}
         result["engine"] = steps
+    result["checks"] = validate_control(result)
     return result
 
 
+def validate_control(result: dict) -> dict:
+    """Product-level checks on the control's engine output; a 200 alone proves nothing."""
+    steps, handoff = result["engine"], result["handoff"]
+    scenario = steps["scenario"]["body"]
+    operating = steps["finance"]["body"]["finance"]["components"]["operating"]
+    depreciation = steps["finance"]["body"]["finance"]["components"]["depreciation"]
+    total = scenario["tco"]["total_5y_eur"]
+    checks = {
+        "all_http_200": all(step["http"] == 200 for step in steps.values()),
+        "engine_used_the_selector_record": scenario["variant_id"] == handoff["selector_ca_id"],
+        "record_matches_verdict": handoff["record_sha256_matches_verdict"],
+        "price_selector_equals_record": handoff["record_price_minor"] == handoff["selector_price_minor"],
+        "finance_depreciation_is_price_minus_resale": depreciation == handoff["selector_price_minor"] - round(
+            handoff["selector_price_minor"] * FINANCE_ASSUMPTIONS["residual_pct"] / 100),
+        "finance_operating_equals_scenario_total": operating == round(total * 100),
+        "more_km_costs_more": steps["km_20000"]["body"]["tco"]["total_5y_eur"] > total,
+        "dearer_electricity_costs_more": steps["tariff_0_40"]["body"]["tco"]["total_5y_eur"] > total,
+        "report_is_conditional_not_verified": steps["report"]["body"]["mode"] == "CONDITIONAL_SCENARIO",
+    }
+    return checks
+
+
+LIST_PRICE_BASES = ("canonical_list_price", "uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur")  # gross, VAT-inclusive
+
+
+def single_list_price(candidate: dict) -> tuple[float | None, str]:
+    """The one gross list price for the candidate's market, or why there is none. Never picks the first row."""
+    market = candidate["market"]
+    found = [o for o in candidate["observations_all_markets"] if o["market"] == market]
+    if not found:
+        return None, f"inventory holds no {market} price observation (it holds: {sorted({o['market'] for o in candidate['observations_all_markets']}) or 'none'})"
+    listed = [o for o in found if o["price_basis"] in LIST_PRICE_BASES and o["currency"] == "EUR"]
+    if len(listed) != len(found):
+        return None, "a price observation is not a gross EUR list price: " + ", ".join(sorted({o["price_basis"] for o in found}))
+    values = {o["price_value"] for o in listed}
+    if len(values) != 1:
+        return None, f"competing {market} list prices {sorted(values)}"
+    return float(values.pop()), f"{len(listed)} agreeing observation(s), bases {sorted({o['price_basis'] for o in listed})}"
+
+
 def estimate_journey(chronos_root: Path, work: Path, candidate: dict, *, country: str, price_eur: float,
-                     tariff: float | None = None) -> dict:
+                     price_note: str = "", tariff: float | None = None) -> dict:
     """USER_ASSUMPTION journey for a real inventory candidate: every number below is stated by the caller."""
     values = candidate["values"]
     missing = [name for name in STATUTORY if values[name] is None]
@@ -241,7 +333,11 @@ def estimate_journey(chronos_root: Path, work: Path, candidate: dict, *, country
         payload["electricity_tariff"] = tariff
     with engine(chronos_root, [], work / "estimate-engine") as port:
         status, body = _call(port, "/estimate-bev", payload)
-    return {"config_id": candidate["config_id"], "label": "USER_ASSUMPTION", "http": status, "inputs": payload, "body": body}
+    return {"config_id": candidate["config_id"], "label": "USER_ASSUMPTION", "http": status, "inputs": payload,
+            "input_receipt": {"supplied_by": "trial operator, copied from the inventory snapshot; NOT customer-supplied",
+                              "own_weight": "inventory at_own_weight_kg, not statutory evidence",
+                              "price": price_note},
+            "body": body}
 
 
 def main(argv=None) -> int:
@@ -250,7 +346,9 @@ def main(argv=None) -> int:
     parser.add_argument("--inventory", type=Path, default=Path(__file__).resolve().parents[1] / "data/inventory/carautopsy.db")
     parser.add_argument("--out", type=Path, default=None, help="write the full JSON transcript here")
     args = parser.parse_args(argv)
-    with tempfile.TemporaryDirectory(prefix="trident-") as tmp:
+    evidence.verify_pin(args.chronos_root)
+    tmp = tempfile.mkdtemp(prefix="trident-")
+    try:
         work = Path(tmp)
         candidates = candidate_report(args.inventory)
         report = {"as_of": AS_OF.isoformat(), "chronos_head": evidence.CHRONOS_HEAD, "candidates": candidates}
@@ -259,14 +357,16 @@ def main(argv=None) -> int:
         journeys = []
         for number, candidate in enumerate(candidates):
             if candidate["role"] in ("verified attempt + USER_ASSUMPTION", "USER_ASSUMPTION") or "control" in candidate["role"]:
-                prices = candidate["indicative_prices"]
-                if not prices:
-                    journeys.append({"config_id": candidate["config_id"], "refused": "no indicative price for the market"})
+                price, note = single_list_price(candidate)
+                if price is None:
+                    journeys.append({"config_id": candidate["config_id"], "market": candidate["market"], "refused": note})
                     continue
                 (work / f"j{number}").mkdir()
                 journeys.append(estimate_journey(args.chronos_root, work / f"j{number}", candidate,
-                                                 country=candidate["market"], price_eur=float(prices[0]["price_value"])))
+                                                 country=candidate["market"], price_eur=price, price_note=note))
         report["user_assumption_journeys"] = journeys
+    finally:
+        rmtree(Path(tmp))
     text = json.dumps(report, indent=2, sort_keys=True, default=str)
     if args.out:
         args.out.write_text(text + "\n", encoding="utf-8")

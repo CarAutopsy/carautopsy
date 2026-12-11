@@ -104,7 +104,7 @@ none implies another.
 | `commercial` | `confirmed_orderable` (stated current window and availability), `indicative` (dated price nothing contradicts), `none` | `market_offer` |
 | `assumption_calculable` | an explicit-assumption (`/estimate-bev`, `USER_ASSUMPTION`) run is possible | BEV in AT or DE |
 | `statutory_complete` | statutory fields present as selected assertions | `source_assertions` |
-| `verified_eligible` | the CHRONOS gate accepted the exported record | passed in by the caller; 0 otherwise |
+| `verified_eligible` | a CHRONOS gate verdict matches the record exported now (record digest, market, mode, artifacts and their bytes, mapped snapshots, register bytes, gate bytes) and every earlier state holds | recomputed on every build; a bare flag is not an input; 0 otherwise |
 
 * Eligibility is computed in Python from stored facts, not stored and not a SQL view (deviation from the plan, which said "view").
 * Orderability no longer gates calculation. An `indicative` price reaches the record, labelled; it is never `confirmed_orderable`.
@@ -122,3 +122,14 @@ none implies another.
 * Statutory vs engineering mandatory fields: the adapter requires own weight, gross mass, continuous power, CO2, real-world
   consumption and powertrain/class for **DE** as well; whether each is statutory there is for the country-pack owner to confirm.
 * Inventory ids (`...my2025.bev`) join technical configuration and model year (A5). Nothing is merged: all 34 Tesla `no_match` records stay.
+
+### WO-1d corrections after the independent HOLD (T1-T5)
+
+* **Rights inheritance (0006):** an assertion bound to an artifact is never more open or less local than the artifact, on INSERT and
+  UPDATE; the exporter clamps again. Artifacts register as `unknown` and local-only. `bind_field` inherits; callers cannot widen.
+* **Verdicts:** `index_evidence.issue_verdict` records what the pinned gate said; `verdict_applies` recomputes every binding. Any change
+  to the record, register, gate file or artifact bytes makes it stale.
+* **Offers:** offers that differ in anything but their id compete (as in the engine's `select_offer`); invalid or future dates price
+  nothing. A freshness window for indicative prices is an owner policy decision and is not invented here.
+* **Trial:** the driver HOLDs on any tree that is not the clean declared pin; the control hands the selector row's record to the engine;
+  `register_with` refuses repository destinations and non-synthetic padding.

@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import index_evidence as evidence
 import trident_trial as trial
 
 ROOT = os.environ.get("CARAUTOPSY_CHRONOS_ROOT")
@@ -13,14 +14,46 @@ INVENTORY = Path(__file__).resolve().parents[1] / "data" / "inventory" / "caraut
 class Candidates(unittest.TestCase):
     @unittest.skipUnless(INVENTORY.is_file(), "inventory not present")
     def test_all_seven_are_read_without_touching_the_inventory(self):
-        before = INVENTORY.stat().st_mtime_ns
+        import hashlib
+        before = hashlib.sha256(INVENTORY.read_bytes()).hexdigest()
         report = trial.candidate_report(INVENTORY)
         self.assertEqual(len(report), 7)
-        self.assertEqual(INVENTORY.stat().st_mtime_ns, before)
+        self.assertEqual(hashlib.sha256(INVENTORY.read_bytes()).hexdigest(), before)
+        self.assertEqual({c["market"] for c in report if c["config_id"].startswith(("xpeng", "byd"))}, {"DE"})
         self.assertTrue(all(c["verified"].startswith("no:") for c in report))
 
 
-@unittest.skipUnless(ROOT and (Path(ROOT) / "apps" / "api" / "engine_service.py").is_file(), "pinned CHRONOS tree not provided")
+class PriceRule(unittest.TestCase):
+    def candidate(self, *obs):
+        return {"market": "DE", "observations_all_markets": [
+            {"market": m, "price_value": v, "currency": "EUR", "price_basis": b} for m, v, b in obs]}
+
+    def test_a_single_agreeing_list_price_only(self):
+        self.assertEqual(trial.single_list_price(self.candidate(("DE", 40000.0, "uvp_gross")))[0], 40000.0)
+        self.assertEqual(trial.single_list_price(self.candidate(("DE", 40000.0, "uvp_gross"),
+                                                                ("DE", 40000.0, "canonical_list_price")))[0], 40000.0)
+        for obs in ((("AT", 1.0, "uvp_gross"),), (("DE", 1.0, "uvp_gross"), ("DE", 2.0, "uvp_gross")),
+                    (("DE", 1.0, "lease_rate"),), ()):
+            self.assertIsNone(trial.single_list_price(self.candidate(*obs))[0])
+
+
+class PinHold(unittest.TestCase):
+    def test_acceptance_run_requires_the_pin(self):
+        """TRIDENT_ACCEPTANCE=1 turns a missing pin into a failure instead of a silent skip."""
+        if os.environ.get("TRIDENT_ACCEPTANCE") == "1":
+            self.assertTrue(ROOT, "HOLD: CARAUTOPSY_CHRONOS_ROOT is not set")
+            evidence.verify_pin(Path(ROOT))
+
+    def test_a_tree_that_is_not_the_declared_pin_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(evidence.EvidenceError, "HOLD"):
+                evidence.verify_pin(Path(tmp))
+        with self.assertRaisesRegex(evidence.EvidenceError, "HOLD"):
+            evidence.verify_pin(Path(__file__).resolve().parents[1])  # this repository is not the CHRONOS pin
+
+
+@unittest.skipUnless(ROOT and (Path(ROOT) / "apps" / "api" / "engine_service.py").is_file(),
+                     "HOLD: pinned CHRONOS tree not provided; TRIDENT acceptance needs these tests (set TRIDENT_ACCEPTANCE=1)")
 class EndToEnd(unittest.TestCase):
     def test_synthetic_control_runs_selector_engine_and_report(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -28,10 +61,8 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(result["gate_findings"], [])
         self.assertEqual((result["selector_row"]["verified_eligible"], result["selector_row"]["commercial"]),
                          (1, "confirmed_orderable"))
-        self.assertTrue(all(step["http"] == 200 for step in result["engine"].values()), result["engine"].keys())
-        self.assertIn("CONDITIONAL_SCENARIO", result["engine"]["report"]["body"]["html"])
-        scenario = result["engine"]["scenario"]["body"]["tco"]["total_5y_eur"]
-        self.assertGreater(result["engine"]["km_20000"]["body"]["tco"]["total_5y_eur"], scenario)
+        self.assertEqual({k: v for k, v in result["checks"].items() if not v}, {})
+        self.assertTrue(result["handoff"]["record_sha256_matches_verdict"])
 
     @unittest.skipUnless(INVENTORY.is_file(), "inventory not present")
     def test_model_y_user_assumption_is_labelled_and_never_verified(self):

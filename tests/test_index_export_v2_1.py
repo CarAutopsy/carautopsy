@@ -228,10 +228,17 @@ class Export(unittest.TestCase):
         self.assertEqual(rows[(full, "AT")]["statutory_complete"], 1)
         self.assertEqual(rows[(full, "AT")]["verified_eligible"], 0)  # only the CHRONOS gate can say so
         path = self.tmp / "verified.sqlite3"
-        exporter.build_selector_index(self.master, path, as_of=AS_OF, verified={(full, "AT")})
+        with self.assertRaises(TypeError):  # a bare (ca_id, market) flag set is no longer an input
+            exporter.build_selector_index(self.master, path, as_of=AS_OF, verified={(full, "AT")})
+        with self.assertRaisesRegex(ValueError, "register, gate and artifact"):
+            exporter.build_selector_index(self.master, path, as_of=AS_OF, verdicts={(full, "AT"): {}})
+        files = self.tmp / "f.txt"
+        files.write_text("x")
+        forged = {key: None for key in exporter.VERDICT_KEYS} | {"kind": "chronos_gate_verdict", "findings": []}
+        exporter.build_selector_index(self.master, path, as_of=AS_OF, verdicts={(full, "AT"): forged},
+                                      register_path=files, gate_path=files, artifact_root=self.tmp)
         conn = sqlite3.connect(path)
-        self.assertEqual(dict(conn.execute("SELECT ca_id, verified_eligible FROM selector WHERE market = 'AT'").fetchall()),
-                         {bare: 0, full: 1})
+        self.assertEqual({v for (v,) in conn.execute("SELECT verified_eligible FROM selector")}, {0})
 
     def test_unknown_production_start_exports_without_a_date(self):
         ca_id = complete(self.master, prod_from=None, prod_span_status="unknown")
@@ -284,7 +291,7 @@ class Export(unittest.TestCase):
         conn = index_db.connect(self.master)
         field = "energy.battery_usable_wh"
         insert(conn, "evidence_artifacts", artifact_ref="test/a.txt", sha256="a" * 64, edition="e1",
-               captured_utc="2026-12-11")
+               captured_utc="2026-12-11", rights_status="open", local_only=0)
         binding = dict(artifact_ref="test/a.txt", artifact_sha256="a" * 64, edition="e1", locator="p1",
                        identity_sha256="b" * 64, measurement_basis="test", acceptance_receipt="r1")
         insert(conn, "source_assertions", ca_id=ca_id, field_name=field, value_text="60000", market="AT",
@@ -326,6 +333,82 @@ class Export(unittest.TestCase):
     def test_legacy_path_and_master_never_mix(self):
         with self.assertRaisesRegex(ValueError, "only v2.0"):
             exporter.build(self.master, self.out)
+
+
+
+class ArtifactRights(unittest.TestCase):
+    """WO-1d T1: an assertion is never more open or less local than its artifact (direct SQL, no helper)."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.master = master(self.tmp)
+        self.ca_id = index_db.mint(self.master)
+        self.conn = index_db.connect(self.master)
+        self.addCleanup(self.conn.close)
+        from index_fixtures import config
+        config(self.conn, self.ca_id)
+
+    def artifact(self, ref, rights="unknown", local_only=1):
+        insert(self.conn, "evidence_artifacts", artifact_ref=ref, sha256="a" * 64, edition="e1", captured_utc="x",
+               rights_status=rights, local_only=local_only)
+
+    def bound(self, ref, **values):
+        base = dict(ca_id=self.ca_id, field_name="energy.battery_usable_wh", value_text="1", status="approximate",
+                    confidence="estimated", artifact_ref=ref, artifact_sha256="a" * 64, edition="e1",
+                    rights_status="open", source_licence="CC0 1.0", source_url="https://example.test", local_only=0)
+        return insert(self.conn, "source_assertions", **{**base, **values})
+
+    def test_open_nonlocal_assertion_on_a_closed_artifact_is_refused(self):
+        for number, (rights, local_only) in enumerate((("unknown", 1), ("restricted", 0), ("research_only", 0),
+                                                        ("open", 1))):
+            ref = f"t/{number}.txt"
+            self.artifact(ref, rights, local_only)
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "exceed its artifact"):
+                self.bound(ref)
+
+    def test_a_narrower_assertion_is_allowed_and_update_cannot_widen_it(self):
+        self.artifact("t/ok.txt", "attribution", 0)
+        assertion_id = self.bound("t/ok.txt", rights_status="restricted", local_only=1)
+        for column, value in (("rights_status", "open"), ("local_only", 0)):
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "exceed its artifact|immutable"):
+                self.conn.execute(f"UPDATE source_assertions SET {column} = ? WHERE assertion_id = ?", (value, assertion_id))
+
+    def test_exporter_clamps_even_when_the_triggers_were_removed(self):
+        self.artifact("t/x.txt", "restricted", 1)
+        self.conn.execute("DROP TRIGGER trg_sa_rights_insert")
+        self.bound("t/x.txt", status="approximate")
+        rows = exporter._assertions(self.conn, "SELECT * FROM source_assertions WHERE ca_id = ?", (self.ca_id,))
+        self.assertEqual((rows[0]["rights_status"], rows[0]["local_only"]), ("restricted", 1))
+        self.assertFalse(exporter._usable(rows[0], "public", False))
+
+
+class OfferAmbiguity(unittest.TestCase):
+    """WO-1d T3: same price and dates but a different source, licence or terms is still a competing offer."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.master = master(self.tmp)
+
+    def level(self, *offers):
+        self.count = getattr(self, "count", 0) + 1
+        ca_id = complete(self.master, f"amb{self.count}", offers=offers)
+        conn = index_db.connect(self.master, readonly=True)
+        try:
+            return exporter._commercial(conn, ca_id, "AT", AS_OF)[0]
+        finally:
+            conn.close()
+
+    def test_same_price_and_dates_with_a_different_label_source_or_licence_compete(self):
+        self.assertEqual(self.level({}, {"offer_label": "b"}), "ambiguous")
+        self.assertEqual(self.level({}, {"offer_label": "b", "source_url": "https://example.test/other"}), "ambiguous")
+        self.assertEqual(self.level({}, {"offer_label": "b", "source_licence": "CC-BY 4.0"}), "ambiguous")
+        self.assertEqual(self.level({}, {"offer_label": "b", "rights_status": "restricted"}), "ambiguous")
+
+    def test_a_single_offer_stays_unambiguous_and_future_observations_price_nothing(self):
+        self.assertEqual(self.level({}), "confirmed_orderable")
+        self.assertEqual(self.level({"observed_at": "2027-01-01"}), "none")  # observation in the future
 
 
 if __name__ == "__main__":

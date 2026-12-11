@@ -57,7 +57,7 @@ class Migration(Case):
     def test_at1_lossless_idempotent_and_verified(self):
         path = self.legacy()
         before = self.counts(path)
-        self.assertEqual(index_db.migrate(path), [1, 2, 3, 4, 5])
+        self.assertEqual(index_db.migrate(path), [1, 2, 3, 4, 5, 6])
         self.assertEqual(index_db.migrate(path), [])
         self.assertEqual(self.counts(path), before)
         conn = self.open(path)
@@ -147,7 +147,7 @@ class UnknownStart(Case):
     def test_every_row_reference_and_history_entry_survives(self):
         path, active = self.before_0003()
         objects, rows, history = self.dump(path)
-        self.assertEqual(index_db.migrate(path), [3, 4, 5])
+        self.assertEqual(index_db.migrate(path), [3, 4, 5, 6])
         after_objects, after_rows, after_history = self.dump(path)
         self.assertLessEqual(set(objects), set(after_objects))
         for table, values in rows.items():  # 0004 only appends defaulted columns
@@ -204,7 +204,7 @@ class UnknownStart(Case):
         objects, rows, history = self.dump(path)
         self.assertEqual((objects, history), (state[0], state[2]))
         self.assertEqual(rows["vehicle_config"], state[1]["vehicle_config"])
-        self.assertEqual(index_db.migrate(path), [3, 4, 5])
+        self.assertEqual(index_db.migrate(path), [3, 4, 5, 6])
         self.assertNotEqual(index_db.mint(path), issued)
 
 

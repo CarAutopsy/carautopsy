@@ -289,6 +289,29 @@ def _value(assertion, kind):
     return kind(number)
 
 
+_RANK = {"open": 4, "attribution": 3, "research_only": 2, "unknown": 1, "restricted": 0}
+
+
+def _assertions(conn, sql: str, params: tuple) -> list[dict]:
+    """Selected assertions with rights clamped to their artifact's (defence in depth behind trigger 0006).
+
+    A bound assertion is never more open or less local than its artifact; an artifact that cannot be found
+    makes the row restricted and local-only.
+    """
+    out = []
+    for raw in conn.execute(sql, params):
+        a = dict(raw)
+        if a.get("artifact_ref") is not None:
+            artifact = conn.execute("SELECT rights_status, local_only FROM evidence_artifacts WHERE artifact_ref = ?",
+                                    (a["artifact_ref"],)).fetchone()
+            rights, local_only = (artifact["rights_status"], artifact["local_only"]) if artifact else ("restricted", 1)
+            if _RANK.get(a["rights_status"], 0) > _RANK.get(rights, 0):
+                a["rights_status"] = rights
+            a["local_only"] = int(bool(a["local_only"]) or bool(local_only))
+        out.append(a)
+    return out
+
+
 def _usable(row, mode: str, local: bool) -> bool:
     """Rights test for an assertion, offer or production interval."""
     if mode == "public":
@@ -308,12 +331,16 @@ def _commercial(conn, ca_id: str, market: str, as_of: date):
         "SELECT * FROM market_offer WHERE ca_id = ? AND market = ? AND offer_kind = 'list_cash'"
         " AND currency = 'EUR' AND price_tier <> 'unknown' AND list_price_gross_minor > 0"
         " AND availability NOT IN ('discontinued','used_only') AND valid_from <= ? AND (valid_to IS NULL OR valid_to >= ?)"
-        " ORDER BY offer_id", (ca_id, market, as_of.isoformat(), as_of.isoformat()))]
+        " AND date(valid_from) IS valid_from AND (valid_to IS NULL OR date(valid_to) IS valid_to)"
+        " AND (observed_at IS NULL OR (date(observed_at) IS observed_at AND observed_at <= ?))"
+        " ORDER BY offer_id", (ca_id, market, as_of.isoformat(), as_of.isoformat(), as_of.isoformat()))]
     confirmed = [row for row in rows if index_db.confirmed_orderable(row, as_of)]
     pool, level = (confirmed, "confirmed_orderable") if confirmed else (rows, "indicative")
     if not pool:
         return "none", None
-    if len({(r["list_price_gross_minor"], r["valid_from"], r["valid_to"]) for r in pool}) > 1:
+    # Like the engine's select_offer: any two offers that differ in anything but their id compete. Offers are
+    # never merged on price and dates alone, because source, rights, tier and terms are part of the offer.
+    if len({tuple(r[key] for key in r.keys() if key != "offer_id") for r in pool}) > 1:
         return "ambiguous", None
     return level, pool[0]
 
@@ -355,8 +382,8 @@ def _identity_evidence(conn, row, market: str, mode: str, local: bool):
         ("generation", "generation"), ("generation_slug", "generation_slug"), ("variant_slug", "variant_slug"),
         ("variant_name", "variant_slug"), ("trim", "trim_label"), ("body_style", "body_style"),
         ("powertrain", "powertrain"), ("vehicle_class", "vehicle_class"), ("drivetrain", "drivetrain"))}
-    selected = {a["field_name"]: a for a in conn.execute(
-        "SELECT * FROM source_assertions WHERE ca_id = ? AND is_selected = 1 AND field_name LIKE 'identity.%'"
+    selected = {a["field_name"]: a for a in _assertions(
+        conn, "SELECT * FROM source_assertions WHERE ca_id = ? AND is_selected = 1 AND field_name LIKE 'identity.%'"
         " AND (market IS NULL OR market = ?)", (row["ca_id"], market))}
     provenance = {}
     for field, value in labels.items():
@@ -405,8 +432,8 @@ def _engine_record(conn, row, market: str, mode: str, local: bool, as_of: date):
     if conn.execute("SELECT 1 FROM snapshot_refs WHERE ca_id = ? AND conflict_open = 1"
                     " AND mapping_status = 'accepted'", (row["ca_id"],)).fetchone():
         return None, "unresolved inventory conflict"
-    selected = {a["field_name"]: a for a in conn.execute(
-        "SELECT * FROM source_assertions WHERE ca_id = ? AND is_selected = 1"
+    selected = {a["field_name"]: a for a in _assertions(
+        conn, "SELECT * FROM source_assertions WHERE ca_id = ? AND is_selected = 1"
         " AND status NOT IN ('conflict','unknown') AND (market IS NULL OR market = ?)",
         (row["ca_id"], market)) if _usable(a, mode, local)}
     record = {
@@ -570,8 +597,8 @@ def _is_selector(path: Path) -> bool:
 
 
 def _statutory_missing(conn, row, market: str, mode: str, local: bool) -> list[str]:
-    selected = {a["field_name"]: a for a in conn.execute(
-        "SELECT * FROM source_assertions WHERE ca_id = ? AND is_selected = 1"
+    selected = {a["field_name"]: a for a in _assertions(
+        conn, "SELECT * FROM source_assertions WHERE ca_id = ? AND is_selected = 1"
         " AND status NOT IN ('conflict','unknown') AND (market IS NULL OR market = ?)",
         (row["ca_id"], market)) if _usable(a, mode, local)}
     return [field for field in MANDATORY
@@ -579,14 +606,70 @@ def _statutory_missing(conn, row, market: str, mode: str, local: bool) -> list[s
             or (field in BASIS and a["measurement_basis"] != BASIS[field])]
 
 
-def eligibility(conn, row, market: str, mode: str, local: bool, as_of: date, verified=None) -> dict | None:
+def record_digest(record: dict) -> str:
+    """SHA-256 of the canonical JSON of a record (same canonical form as the CHRONOS fingerprint)."""
+    data = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
+def _file_sha256(path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def record_artifacts(record: dict) -> list[str]:
+    """Sorted distinct artifact hashes a record's field provenance binds."""
+    return sorted({entry["artifact_sha256"] for entry in record.get("field_provenance", {}).values()
+                   if isinstance(entry, dict) and entry.get("artifact_sha256")})
+
+
+def _artifact_bytes_match(record: dict, root) -> bool:
+    """Every bound artifact still has exactly the registered bytes on disk."""
+    root = Path(root).resolve()
+    for entry in record.get("field_provenance", {}).values():
+        if not isinstance(entry, dict) or not entry.get("artifact_ref"):
+            continue
+        path = (root / entry["artifact_ref"]).resolve()
+        if root not in path.parents or not path.is_file() or _file_sha256(path) != entry["artifact_sha256"]:
+            return False
+    return True
+
+
+VERDICT_KEYS = ("kind", "ca_id", "market", "mode", "record_sha256", "findings", "register_sha256", "gate_sha256",
+                "chronos_head", "artifact_sha256", "snapshot_sha256")
+
+
+def verdict_applies(verdict: dict, record: dict, market: str, mode: str, snapshots: list[str], files: dict) -> bool:
+    """True only if ``verdict`` is an acceptance by the CHRONOS gate of exactly this record, now.
+
+    Every binding is recomputed here from the current record and the current register and gate files; the
+    verdict itself carries no authority. Any change in the record, market, mode, artifacts, mapped snapshots,
+    register bytes or gate bytes makes a stored verdict stale.
+    """
+    try:
+        return (set(verdict) == set(VERDICT_KEYS) and verdict["kind"] == "chronos_gate_verdict"
+                and verdict["findings"] == [] and verdict["ca_id"] == record["variant_id"]
+                and verdict["market"] == market and verdict["mode"] == mode
+                and verdict["record_sha256"] == record_digest(record)
+                and verdict["artifact_sha256"] == record_artifacts(record)
+                and bool(verdict["artifact_sha256"])
+                and verdict["snapshot_sha256"] == snapshots
+                and verdict["register_sha256"] == _file_sha256(files["register"])
+                and verdict["gate_sha256"] == _file_sha256(files["gate"])
+                and _artifact_bytes_match(record, files["artifacts"]))
+    except (KeyError, TypeError, OSError):
+        return False
+
+
+def eligibility(conn, row, market: str, mode: str, local: bool, as_of: date, verdicts=None,
+                files=None) -> dict | None:
     """Independent eligibility facts for one configuration and market.
 
     ``None`` when the configuration may not be shown at all (identity labels
     without rights). No fact implies another and none is stored: each is
-    computed from the master's rows. ``verified`` is the set of
-    ``(ca_id, market)`` the CHRONOS evidence gate accepted; this module never
-    judges evidence itself, so without it ``verified_eligible`` is 0.
+    computed from the master's rows. ``verified_eligible`` is 1 only when a gate
+    verdict (see ``verdict_applies``) matches the record this build exports now
+    and every earlier state holds. This module never judges evidence itself and
+    never accepts a bare flag: without a matching verdict it is 0.
     """
     identity, why = _identity_evidence(conn, row, market, mode, local)
     if identity is None:
@@ -605,20 +688,31 @@ def eligibility(conn, row, market: str, mode: str, local: bool, as_of: date, ver
                                       " AND mapping_status = 'accepted'", (row["ca_id"],)).fetchone())
     if open_conflict:
         reasons.append("unresolved inventory conflict")
+    mapped = int(bool(conn.execute(
+        "SELECT 1 FROM snapshot_refs WHERE ca_id = ? AND mapping_status = 'accepted'", (row["ca_id"],)).fetchone()))
+    exact = int(bool(conn.execute(
+        "SELECT 1 FROM vehicle_identifiers WHERE ca_id = ? AND market = ? AND mapping_status = 'accepted'",
+        (row["ca_id"], market)).fetchone()))
+    verified = 0
+    verdict = (verdicts or {}).get((row["ca_id"], market))
+    if (verdict is not None and mapped and exact and not missing and not open_conflict
+            and level in ("confirmed_orderable", "indicative") and not withheld and files):
+        record, _ = _engine_record(conn, row, market, mode, local, as_of)
+        snapshots = sorted(r[0] for r in conn.execute(
+            "SELECT DISTINCT snapshot_sha256 FROM snapshot_refs WHERE ca_id = ? AND mapping_status = 'accepted'",
+            (row["ca_id"],)))
+        verified = int(record is not None and verdict_applies(verdict, record, market, mode, snapshots, files))
     return {
         "discovered": 1,
-        "inventory_mapped": int(bool(conn.execute(
-            "SELECT 1 FROM snapshot_refs WHERE ca_id = ? AND mapping_status = 'accepted'", (row["ca_id"],)).fetchone())),
-        "exact_identity": int(bool(conn.execute(
-            "SELECT 1 FROM vehicle_identifiers WHERE ca_id = ? AND market = ? AND mapping_status = 'accepted'",
-            (row["ca_id"], market)).fetchone())),
+        "inventory_mapped": mapped,
+        "exact_identity": exact,
         "commercial": "none" if withheld and mode == "public" else level,
         "offer_id": None if offer is None or withheld else offer["offer_id"],
         "price_minor": None if offer is None or withheld else offer["list_price_gross_minor"],
         "price_observed": None if offer is None or withheld else (offer["observed_at"] or offer["valid_from"]),
         "statutory_complete": int(not missing and not open_conflict),
         "assumption_calculable": int(row["powertrain"] == "bev" and market in MARKETS),
-        "verified_eligible": int(bool(verified and (row["ca_id"], market) in verified)),
+        "verified_eligible": verified,
         "reasons": "; ".join(reasons) if mode == "internal" else "",
     }
 
@@ -630,7 +724,9 @@ SELECTOR_COLUMNS = ("market", "ca_id", "make_slug", "model_slug", "generation_sl
 
 
 def build_selector_index(master: Path, index_path: Path, *, as_of: date, mode: str = "public",
-                         allow_internal: bool = False, allow_local_only: bool = False, verified=None) -> int:
+                         allow_internal: bool = False, allow_local_only: bool = False, verdicts=None,
+                         register_path: Path | None = None, gate_path: Path | None = None,
+                         artifact_root: Path | None = None) -> int:
     """Rebuild the disposable selector database atomically.
 
     Every BEV the identity rights allow is listed with its separate states; a
@@ -641,6 +737,9 @@ def build_selector_index(master: Path, index_path: Path, *, as_of: date, mode: s
         raise ValueError("internal mode requires allow_internal")
     if allow_local_only and mode != "internal":
         raise ValueError("LOCAL_ONLY evidence is internal only")
+    if verdicts and (register_path is None or gate_path is None or artifact_root is None):
+        raise ValueError("verdicts need the register, gate and artifact files they were issued against")
+    files = {"register": register_path, "gate": gate_path, "artifacts": artifact_root} if verdicts else None
     index_path = _refuse_catalog(index_path)
     if index_path == Path(master).resolve():
         raise ValueError("the projection may not overwrite the master")
@@ -653,7 +752,7 @@ def build_selector_index(master: Path, index_path: Path, *, as_of: date, mode: s
         for row in conn.execute("SELECT * FROM vehicle_config WHERE lifecycle_status = 'active' AND powertrain = 'bev'"
                                 " ORDER BY ca_id").fetchall():
             for market in MARKETS:
-                facts = eligibility(conn, row, market, mode, allow_local_only, as_of, verified)
+                facts = eligibility(conn, row, market, mode, allow_local_only, as_of, verdicts, files)
                 if facts is None:
                     continue
                 production = conn.execute("SELECT * FROM production_interval WHERE ca_id = ?", (row["ca_id"],)).fetchall()
