@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+test.use({ baseURL: "http://127.0.0.1:3198" });
+
 type SelectorRecord = {
   id: string; make: string; model: string; productionFrom: number | null;
   typeLabel: string | null; generation: string | null; bodyStyleKey: string | null; engineLabel: string; engineId: string; canonical: boolean; tcoReady: boolean;
