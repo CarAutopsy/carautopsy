@@ -9,7 +9,10 @@
     "lint": "biome lint ./src",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "shadow:build": "next build",
+    "shadow:start": "next start",
+    "journeys": "node e2e/first-drive-journeys.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

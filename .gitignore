@@ -58,3 +58,4 @@ data/index/
 
 # WO-1d: local evidence artifacts (hashes go in the register, bytes stay local)
 data/evidence-artifacts/
+.shadow/

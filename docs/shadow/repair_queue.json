@@ -1,0 +1,5556 @@
+{
+ "common": {
+  "needed_for_strict_verification": [
+   "own weight (statutory Eigengewicht)",
+   "maximum permissible mass",
+   "continuous power (30-minute rating)",
+   "real-world (measured) consumption",
+   "CO2 (WLTP)"
+  ],
+  "registry_state": "evidence artifact registry empty; the pinned register accepts 0 fields; every identifier table in the inventory snapshot is empty"
+ },
+ "count": 77,
+ "country_statutory_requirements": {
+  "AT": [
+   "own weight: statutory Eigengewicht from the Austrian registration basis (type approval / Typenschein / official database), not curb weight minus a driver allowance",
+   "maximum permissible mass from the same registration basis",
+   "continuous power: homologated 30-minute rating, not peak or brochure rated power",
+   "CO2 (WLTP) for the NoVA/motor-tax basis",
+   "gross list price with a stated date and basis, with its source rights cleared",
+   "the AT country pack is still draft in the pinned engine"
+  ],
+  "DE": [
+   "the pinned CHRONOS field-provenance basis table is AT-labelled only, so a verified German own weight is unreachable until a DE country-profile is designed (out of scope here)",
+   "German registration data (HSN/TSN, Fahrzeugschein/COC) for mass and continuous power: retained DE observations are not statutory evidence",
+   "gross list price with a stated date and basis, with its source rights cleared",
+   "CO2 (WLTP) and the DE tax basis"
+  ]
+ },
+ "inventory_sha256": "e8847e1f9f84186b12075c4ce002b18943617686dbb87ca54c9c2c1ce1dfdebc",
+ "note": "Names only. No value was invented, no operator assumption promoted, nothing verified.",
+ "priority_order": [
+  "Tesla",
+  "XPeng",
+  "BYD",
+  "OMODA",
+  "JAECOO"
+ ],
+ "queue": [
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000019",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.highland.long-range-awd.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "continuous power"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 1,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000010",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "indicative",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 1,
+   "rank": 2,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000020",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.highland.long-range-rwd.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "continuous power"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 3,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000012",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "indicative",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 1,
+   "rank": 4,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000013",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "indicative",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 1,
+   "rank": 5,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": null,
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "inventory states no drivetrain, so it is not in the MASTER; the drivetrain must be established from primary evidence",
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": false,
+   "inventory_config_id": "tesla.model-3.highland.performance.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "continuous power"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 6,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000017",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.highland.standard-rwd.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "continuous power",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 7,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000016",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 1,
+   "rank": 8,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000021",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 1,
+   "quarantine_notices": 1,
+   "rank": 9,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000011",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.pre-highland.long-range-awd.my2021.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 10,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000014",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.pre-highland.performance.awd.my2021.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 11,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000015",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 12,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000018",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-3.standard-rwd.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 13,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000022",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-s.facelift-2016.100d.awd.my2017.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 14,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000023",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-s.facelift-2016.75d.awd.my2016.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 15,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000025",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-s.facelift-2016.p100d.awd.my2016.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 16,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000024",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-s.palladium.dual-motor-awd.my2021.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 17,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000026",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-s.palladium.plaid.awd.my2021.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 18,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000027",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-x.original-2016.100d.awd.my2017.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 19,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000028",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-x.original-2016.75d.awd.my2016.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 20,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000030",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-x.original-2016.p100d.awd.my2017.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 21,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000029",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-x.palladium.dual-motor-awd.my2021.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 22,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000031",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-x.palladium.plaid.awd.my2021.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 23,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000032",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 24,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "maximum permissible mass",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000034",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-y.juniper.long-range-rwd.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "maximum permissible mass",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "maximum permissible mass",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "own weight (statutory)",
+    "continuous power",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 1,
+   "rank": 25,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000035",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 26,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000036",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 27,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "maximum permissible mass",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000038",
+   "conflicting_observations": [
+    "inventory conflict row: at_own_weight_kg"
+   ],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-y.juniper.standard-rwd.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "maximum permissible mass"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "indicative",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "maximum permissible mass",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "own weight (statutory)",
+    "continuous power",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 1,
+   "rank": 28,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000039",
+   "conflicting_observations": [
+    "inventory conflict row: wltp_consumption_kwh_100km"
+   ],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "indicative",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 29,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000033",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 30,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000041",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 31,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000037",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 32,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000040",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 33,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000042",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "tesla.model-y.pre-juniper.standard-rwd.my2024.bev",
+   "make": "Tesla",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 1,
+   "quarantine_notices": 0,
+   "rank": 34,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000043",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 5,
+   "rank": 35,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000044",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 9,
+   "rank": 36,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000045",
+   "conflicting_observations": [
+    "inventory conflict row: wltp_range_km"
+   ],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "indicative",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 1,
+   "rank": 37,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000046",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g9.oct-2025-historical.awd-performance.my2025.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 3,
+   "rank": 38,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000048",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 3,
+   "rank": 39,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000050",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.my2025.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 3,
+   "rank": 40,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000047",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 7,
+   "rank": 41,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000049",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 7,
+   "rank": 42,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000051",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "indicative",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 7,
+   "rank": 43,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000052",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 2,
+   "quarantine_notices": 2,
+   "rank": 44,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000053",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 2,
+   "quarantine_notices": 2,
+   "rank": 45,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000054",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 2,
+   "quarantine_notices": 2,
+   "rank": 46,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000056",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 2,
+   "quarantine_notices": 0,
+   "rank": 47,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000055",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "indicative",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 0,
+   "rank": 48,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000057",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 5,
+   "rank": 49,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000059",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.l03.d03v.performance-ultra.awd.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 5,
+   "rank": 50,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000058",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.l03.d03v.performance.awd.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 5,
+   "rank": 51,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000060",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "indicative",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 5,
+   "rank": 52,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000064",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 16,
+   "rank": 53,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000065",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 16,
+   "rank": 54,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000066",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "indicative",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 13,
+   "rank": 55,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000061",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.p7.original-2023-2024.awd-performance.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 3,
+   "rank": 56,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000062",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.p7.original-2023-2024.rwd-long-range.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 3,
+   "rank": 57,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000063",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.p7.original-2023-2024.wing-edition.awd.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass"
+   ],
+   "priority": 2,
+   "quarantine_notices": 1,
+   "rank": 58,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000067",
+   "conflicting_observations": [
+    "inventory conflict row: battery_gross_kwh"
+   ],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 23,
+   "rank": 59,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000068",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 19,
+   "rank": 60,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000069",
+   "conflicting_observations": [
+    "inventory conflict row: wltp_consumption_kwh_100km"
+   ],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+   "make": "XPeng",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "indicative",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 2,
+   "quarantine_notices": 13,
+   "rank": 61,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "maximum permissible mass",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": null,
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "inventory states no drivetrain, so it is not in the MASTER; the drivetrain must be established from primary evidence",
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": false,
+   "inventory_config_id": "byd.atto-2.active.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "maximum permissible mass",
+      "continuous power",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": null
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "maximum permissible mass",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "own weight (statutory)",
+    "WLTP consumption"
+   ],
+   "priority": 3,
+   "quarantine_notices": 0,
+   "rank": 62,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": null,
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "inventory states no drivetrain, so it is not in the MASTER; the drivetrain must be established from primary evidence",
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": false,
+   "inventory_config_id": "byd.atto-2.standard.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": null
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 0,
+   "rank": 63,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "CO2"
+   ],
+   "ca_id": null,
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "inventory states no drivetrain, so it is not in the MASTER; the drivetrain must be established from primary evidence",
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": false,
+   "inventory_config_id": "byd.atto-3.ev-design.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "WLTP consumption"
+   ],
+   "priority": 3,
+   "quarantine_notices": 0,
+   "rank": 64,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": null,
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "inventory states no drivetrain, so it is not in the MASTER; the drivetrain must be established from primary evidence",
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": false,
+   "inventory_config_id": "byd.dolphin-surf.active-30-kwh.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (observations exist but none has a recognised gross list basis)"
+     ],
+     "price_state": "observations exist but none has a recognised gross list basis",
+     "selector": null
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 0,
+   "rank": 65,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": null,
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "inventory states no drivetrain, so it is not in the MASTER; the drivetrain must be established from primary evidence",
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": false,
+   "inventory_config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 0,
+   "rank": 66,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000001",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 1,
+   "rank": 67,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000002",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 1,
+   "rank": 68,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000005",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 1,
+   "rank": 69,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000003",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 1,
+   "rank": 70,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000004",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 0,
+   "rank": 71,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000006",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 1,
+   "rank": 72,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000007",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 0,
+   "rank": 73,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000008",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 0,
+   "rank": 74,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "maximum permissible mass",
+    "continuous power",
+    "WLTP consumption",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": null,
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "inventory states no drivetrain, so it is not in the MASTER; the drivetrain must be established from primary evidence",
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": false,
+   "inventory_config_id": "byd.tang.standard.bev",
+   "make": "BYD",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "maximum permissible mass",
+      "continuous power",
+      "WLTP consumption",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [],
+   "priority": 3,
+   "quarantine_notices": 0,
+   "rank": 75,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": "ca.000000000009",
+   "conflicting_observations": [],
+   "identity_reconciliation_required": [
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration"
+   ],
+   "in_master": true,
+   "inventory_config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+   "make": "OMODA",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    },
+    "DE": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power"
+     ],
+     "price_state": "present (unaccepted observation)",
+     "selector": {
+      "assumption_calculable": 1,
+      "commercial": "none",
+      "discovered": 1,
+      "exact_identity": 0,
+      "inventory_mapped": 0,
+      "statutory_complete": 0,
+      "verified_eligible": 0
+     }
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 4,
+   "quarantine_notices": 1,
+   "rank": 76,
+   "verified_eligible": 0
+  },
+  {
+   "absent_in_inventory": [
+    "own weight (statutory)",
+    "continuous power",
+    "real-world consumption",
+    "CO2"
+   ],
+   "ca_id": null,
+   "conflicting_observations": [
+    "DE: competing gross list prices [32400.0, 35400.0]"
+   ],
+   "identity_reconciliation_required": [
+    "inventory states no drivetrain, so it is not in the MASTER; the drivetrain must be established from primary evidence",
+    "no accepted vehicle identifier (AT type code or DE HSN/TSN) with an edition and no competing claim; every identifier table in the inventory snapshot is empty",
+    "snapshot mapping is unresolved: a reviewer must accept the inventory-to-MASTER mapping for this configuration",
+    "DE: competing list prices indicate more than one trim or edition under one record; split or choose with evidence"
+   ],
+   "in_master": false,
+   "inventory_config_id": "jaecoo.5.bev.bev",
+   "make": "JAECOO",
+   "markets": {
+    "AT": {
+     "competing_gross_prices": [],
+     "country_statutory_requirements": "see country_statutory_requirements.AT",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (absent)"
+     ],
+     "price_state": "absent",
+     "selector": null
+    },
+    "DE": {
+     "competing_gross_prices": [
+      32400.0,
+      35400.0
+     ],
+     "country_statutory_requirements": "see country_statutory_requirements.DE",
+     "missing_mandatory_engine_inputs": [
+      "own weight (statutory)",
+      "continuous power",
+      "gross price (ambiguous: competing gross list values)"
+     ],
+     "price_state": "ambiguous: competing gross list values",
+     "selector": null
+    }
+   },
+   "missing_primary_evidence": [
+    "own weight (statutory Eigengewicht): no registered artifact, no accepted receipt",
+    "maximum permissible mass: no registered artifact, no accepted receipt",
+    "continuous power (30-minute rating): no registered artifact, no accepted receipt",
+    "real-world (measured) consumption: no registered artifact, no accepted receipt",
+    "CO2 (WLTP): no registered artifact, no accepted receipt"
+   ],
+   "needed_for_strict_verification": "see common.needed_for_strict_verification",
+   "present_but_unaccepted_inputs": [
+    "maximum permissible mass",
+    "WLTP consumption"
+   ],
+   "priority": 5,
+   "quarantine_notices": 1,
+   "rank": 77,
+   "verified_eligible": 0
+  }
+ ],
+ "schema": "carautopsy.first-drive.repair-queue/1"
+}
