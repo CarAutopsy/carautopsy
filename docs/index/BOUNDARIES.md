@@ -91,3 +91,34 @@ PR #354 is not merged. Nothing here imports it. WO-1d must pin head
 - `market_offer.valid_from` is still required; `valid_from_basis` says whether it
   was stated or is only the observation date.
 - No production cutover: synthetic and shadow copies only.
+
+## WO-1d (OPERATION TRIDENT): five separate states, one trust authority
+
+A selector row is one active BEV configuration in one market. Five facts are stored or derived **independently**;
+none implies another.
+
+| State | Meaning | Source |
+|---|---|---|
+| `discovered` | the configuration exists in the master | `vehicle_config` |
+| `inventory_mapped` / `exact_identity` | accepted snapshot reference; accepted identifier row for this market | reconciliation, `vehicle_identifiers` |
+| `commercial` | `confirmed_orderable` (stated current window and availability), `indicative` (dated price nothing contradicts), `none` | `market_offer` |
+| `assumption_calculable` | an explicit-assumption (`/estimate-bev`, `USER_ASSUMPTION`) run is possible | BEV in AT or DE |
+| `statutory_complete` | statutory fields present as selected assertions | `source_assertions` |
+| `verified_eligible` | the CHRONOS gate accepted the exported record | passed in by the caller; 0 otherwise |
+
+* Eligibility is computed in Python from stored facts, not stored and not a SQL view (deviation from the plan, which said "view").
+* Orderability no longer gates calculation. An `indicative` price reaches the record, labelled; it is never `confirmed_orderable`.
+* The master does **not** import CHRONOS. The authoritative gate (`engine/field_provenance.py`, pinned by digest in
+  `scripts/index_evidence.py`) runs in the trial driver. There is no second trust authority: `evidence_artifacts` (migration
+  0005) stores artifact hashes only, refuses assertions that cite an unregistered artifact, and accepts nothing.
+* Receipts are only ever *proposed* (`index_evidence.write_proposal`). A reviewer other than the author adds them to the register.
+* Artifact bytes stay local (`data/evidence-artifacts/`, git-ignored). Publication policy for manufacturer or club evidence is on HOLD.
+
+### Findings against the pinned CHRONOS head (not changed here)
+
+* The `BASIS` table has only AT-labelled values (`at_statutory_eigengewicht_kg`), so a DE verified own-weight claim cannot pass.
+* The pinned register fails `_register_complete` (a retraction lists more source ids than hashes), so the gate refuses every verified
+  claim until the register is repaired. The synthetic control pads a throwaway copy; the repository register is untouched.
+* Statutory vs engineering mandatory fields: the adapter requires own weight, gross mass, continuous power, CO2, real-world
+  consumption and powertrain/class for **DE** as well; whether each is statutory there is for the country-pack owner to confirm.
+* Inventory ids (`...my2025.bev`) join technical configuration and model year (A5). Nothing is merged: all 34 Tesla `no_match` records stay.

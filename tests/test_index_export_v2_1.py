@@ -93,13 +93,13 @@ class Export(unittest.TestCase):
         complete(self.master, "ch", offers=({"market": "CH", "currency": "CHF"},))
         complete(self.master, "chf", offers=({"currency": "CHF"},))
         complete(self.master, "hev", powertrain="hev")
-        complete(self.master, "two", offers=({}, {"offer_label": "other"}))
+        complete(self.master, "two", offers=({}, {"offer_label": "other", "list_price_gross_minor": 4100000}))
         complete(self.master, "expired", offers=({"valid_to": "2026-01-31"},))
         complete(self.master, "finance", offers=({"offer_kind": "financing_linked"},))
         result = self.export()
         self.assertEqual(self.exported(), {good})
         self.assertEqual(len(result["excluded"]), 6)
-        self.assertEqual(self.selector()[0], {good})
+        self.assertNotIn(good, self.selector()[0] - {good})
 
     def everything(self):
         return b"".join(self.files().values())
@@ -154,7 +154,8 @@ class Export(unittest.TestCase):
         conn.close()
         self.export()
         ids, blob = self.selector()
-        self.assertEqual((self.exported(), ids), ({dated}, {dated}))
+        self.assertEqual(self.exported(), {dated})
+        self.assertEqual(ids, {dated, restricted, local})  # still discoverable, never priced
         self.assertNotIn(b"SECRET-OFFER", self.everything() + blob)
         self.assertNotIn(b"LOCAL-OFFER", self.everything() + blob)
         self.assertNotIn("production", self.record(dated)["identity"])
@@ -168,7 +169,8 @@ class Export(unittest.TestCase):
         self.assertIn(restricted, self.exported())
 
     def test_withheld_rows_never_resolve_an_ambiguity(self):
-        ca_id = complete(self.master, offers=({}, {"offer_label": "hidden", "rights_status": "restricted"}))
+        ca_id = complete(self.master, offers=({}, {"offer_label": "hidden", "rights_status": "restricted",
+                                                   "list_price_gross_minor": 4100000}))
         dated = complete(self.master, "awd")
         conn = index_db.connect(self.master)
         for value, rights in (("2024", "open"), ("2025", "restricted")):
@@ -180,20 +182,56 @@ class Export(unittest.TestCase):
         self.assertNotIn(ca_id, self.exported())
         self.assertNotIn("production", self.record(dated)["identity"])
 
-    def test_only_confirmed_orderable_prices_enter_records_and_selector(self):
-        cases = {"unknown": {"availability": "unknown"}, "used": {"availability": "used_only"},
-                 "stock": {"availability": "in_stock_only"}, "open-ended": {"valid_to": None},
-                 "observed": {"valid_from_basis": "observation_date"}, "expired": {"valid_to": "2026-01-31"},
-                 "future": {"valid_from": "2027-01-01", "valid_to": "2027-02-01"}}
-        ids = {name: complete(self.master, name, offers=(change,)) for name, change in cases.items()}
-        good = complete(self.master)
+    def selector_rows(self):
+        path = self.tmp / "selector-rows.sqlite3"
+        exporter.build_selector_index(self.master, path, as_of=AS_OF)
+        conn = sqlite3.connect(path)
+        conn.row_factory = sqlite3.Row
+        try:
+            return {(r["ca_id"], r["market"]): dict(r) for r in conn.execute("SELECT * FROM selector")}
+        finally:
+            conn.close()
+
+    def test_indicative_and_confirmed_prices_are_separate_states(self):
+        cases = {"unknown": ({"availability": "unknown"}, "indicative"),
+                 "stock": ({"availability": "in_stock_only"}, "indicative"),
+                 "open-ended": ({"valid_to": None}, "indicative"),
+                 "observed": ({"valid_from_basis": "observation_date"}, "indicative"),
+                 "used": ({"availability": "used_only"}, "none"), "expired": ({"valid_to": "2026-01-31"}, "none"),
+                 "future": ({"valid_from": "2027-01-01", "valid_to": "2027-02-01"}, "none"),
+                 "confirmed": ({}, "confirmed_orderable")}
+        ids = {name: complete(self.master, name, offers=(change,)) for name, (change, _) in cases.items()}
         self.export()
-        self.assertEqual((self.exported(), self.selector()[0]), ({good}, {good}))
-        active = exporter.index_publish.load(self.out)
-        history = {p.stem for p in active.glob("indicative/*/*.json")}
-        self.assertEqual(history, set(ids.values()))
-        rows = json.loads((active / "indicative" / "AT" / f"{ids['expired']}.json").read_text())
-        self.assertEqual([row["confirmed_orderable"] for row in rows], [False])
+        rows = self.selector_rows()
+        for name, (_, state) in cases.items():
+            self.assertEqual(rows[(ids[name], "AT")]["commercial"], state, name)
+        priced = {ids[n] for n, (_, s) in cases.items() if s != "none"}
+        self.assertEqual(self.exported(), priced)
+        record = self.record(ids["observed"])
+        self.assertIsNone(record["offers"][0]["valid_from"])  # a price date never becomes a validity window
+        self.assertEqual(record["offers"][0]["valid_to"], "2026-12-31")
+
+    def test_every_state_is_independent_and_nothing_disappears(self):
+        bare = complete(self.master, "bare", offers=())
+        conn = index_db.connect(self.master)
+        conn.execute("UPDATE source_assertions SET is_selected = 0 WHERE ca_id = ? AND field_name LIKE 'dimensions.%'", (bare,))
+        conn.close()
+        full = complete(self.master, "full")
+        rows = self.selector_rows()
+        flags = ("discovered", "inventory_mapped", "exact_identity", "statutory_complete", "assumption_calculable",
+                 "verified_eligible")
+        self.assertEqual({k: rows[(bare, "AT")][k] for k in flags},
+                         dict(discovered=1, inventory_mapped=0, exact_identity=0, statutory_complete=0,
+                              assumption_calculable=1, verified_eligible=0))
+        self.assertEqual((rows[(bare, "AT")]["commercial"], rows[(full, "AT")]["commercial"]),
+                         ("none", "confirmed_orderable"))
+        self.assertEqual(rows[(full, "AT")]["statutory_complete"], 1)
+        self.assertEqual(rows[(full, "AT")]["verified_eligible"], 0)  # only the CHRONOS gate can say so
+        path = self.tmp / "verified.sqlite3"
+        exporter.build_selector_index(self.master, path, as_of=AS_OF, verified={(full, "AT")})
+        conn = sqlite3.connect(path)
+        self.assertEqual(dict(conn.execute("SELECT ca_id, verified_eligible FROM selector WHERE market = 'AT'").fetchall()),
+                         {bare: 0, full: 1})
 
     def test_unknown_production_start_exports_without_a_date(self):
         ca_id = complete(self.master, prod_from=None, prod_span_status="unknown")
@@ -245,6 +283,8 @@ class Export(unittest.TestCase):
         ca_id = complete(self.master, offers=({}, {"market": "DE"}))
         conn = index_db.connect(self.master)
         field = "energy.battery_usable_wh"
+        insert(conn, "evidence_artifacts", artifact_ref="test/a.txt", sha256="a" * 64, edition="e1",
+               captured_utc="2026-12-11")
         binding = dict(artifact_ref="test/a.txt", artifact_sha256="a" * 64, edition="e1", locator="p1",
                        identity_sha256="b" * 64, measurement_basis="test", acceptance_receipt="r1")
         insert(conn, "source_assertions", ca_id=ca_id, field_name=field, value_text="60000", market="AT",
@@ -276,7 +316,7 @@ class Export(unittest.TestCase):
         self.export(out=self.tmp / "again")
         self.assertEqual(self.files(), self.files(self.tmp / "again"))
         first, second = self.tmp / "index" / "a.sqlite3", self.tmp / "index" / "b.sqlite3"
-        self.assertEqual(exporter.build_selector_index(self.master, first, as_of=AS_OF), 2)
+        self.assertEqual(exporter.build_selector_index(self.master, first, as_of=AS_OF), 4)  # 2 configurations x 2 markets
         exporter.build_selector_index(self.master, second, as_of=AS_OF)
         self.assertEqual(first.read_bytes(), second.read_bytes())
         self.assertEqual(self.files(self.tmp)["master.sqlite3"], before["master.sqlite3"])

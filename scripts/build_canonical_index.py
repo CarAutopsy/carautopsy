@@ -297,39 +297,55 @@ def _usable(row, mode: str, local: bool) -> bool:
     return local or not row["local_only"]
 
 
-def _market_offer(conn, ca_id: str, market: str, mode: str, local: bool, as_of: date):
-    """``(offer, reason)``: the one confirmed orderable new-car list price, or none.
+def _commercial(conn, ca_id: str, market: str, as_of: date):
+    """``(level, offer)`` before any rights filtering.
 
-    Competition is decided before rights filtering, so withholding one of two
-    offers can never make the other look unambiguous.
+    ``confirmed_orderable``: stated current window and availability.
+    ``indicative``: a dated price observation that nothing contradicts; never
+    promoted. ``ambiguous``: competing prices at the best level price nothing.
     """
     rows = [row for row in conn.execute(
         "SELECT * FROM market_offer WHERE ca_id = ? AND market = ? AND offer_kind = 'list_cash'"
-        " AND currency = 'EUR' ORDER BY offer_id", (ca_id, market))
-        if index_db.confirmed_orderable(row, as_of)]
-    if len(rows) != 1:
-        return None, "no confirmed orderable offer" if not rows else "competing offers"
-    offer = rows[0]
-    if not offer["tco_ready"] or offer["price_tier"] == "unknown" or offer["list_price_gross_minor"] is None:
-        return None, "offer is not calculation ready"
+        " AND currency = 'EUR' AND price_tier <> 'unknown' AND list_price_gross_minor > 0"
+        " AND availability NOT IN ('discontinued','used_only') AND valid_from <= ? AND (valid_to IS NULL OR valid_to >= ?)"
+        " ORDER BY offer_id", (ca_id, market, as_of.isoformat(), as_of.isoformat()))]
+    confirmed = [row for row in rows if index_db.confirmed_orderable(row, as_of)]
+    pool, level = (confirmed, "confirmed_orderable") if confirmed else (rows, "indicative")
+    if not pool:
+        return "none", None
+    if len({(r["list_price_gross_minor"], r["valid_from"], r["valid_to"]) for r in pool}) > 1:
+        return "ambiguous", None
+    return level, pool[0]
+
+
+def _market_offer(conn, ca_id: str, market: str, mode: str, local: bool, as_of: date):
+    """``(offer, reason)``: the one priced offer for a record, or none.
+
+    Competition is decided before rights filtering, so withholding one of two
+    offers can never make the other look unambiguous. Whether the price is
+    confirmed orderable is a separate fact, see ``_commercial``.
+    """
+    level, offer = _commercial(conn, ca_id, market, as_of)
+    if offer is None:
+        return None, "competing offers" if level == "ambiguous" else "no eligible offer"
     if not _usable(offer, mode, local):
         return None, "offer may not be exported"
     return offer, None
 
 
 def _indicative(conn, ca_id: str, market: str, mode: str, local: bool, as_of: date) -> list[dict]:
-    """Price observations that are not confirmed orderable: history, never a record."""
+    """Other price observations: history beside the record, never inside it."""
+    chosen = _commercial(conn, ca_id, market, as_of)[1]
     return [{
         "offer_id": str(row["offer_id"]), "offer_label": row["offer_label"], "offer_kind": row["offer_kind"],
         "currency": row["currency"], "list_price_minor": row["list_price_gross_minor"],
         "availability": row["availability"], "observed_at": row["observed_at"],
         "valid_from": row["valid_from"] if row["valid_from_basis"] == "stated" else None,
         "valid_to": row["valid_to"], "price_tier": row["price_tier"], "source_url": row["source_url"],
-        "license": row["source_licence"], "confirmed_orderable": False,
+        "license": row["source_licence"], "confirmed_orderable": index_db.confirmed_orderable(row, as_of),
     } for row in conn.execute("SELECT * FROM market_offer WHERE ca_id = ? AND market = ? ORDER BY offer_id",
                               (ca_id, market))
-        if _usable(row, mode, local) and not (row["offer_kind"] == "list_cash" and row["currency"] == "EUR"
-                                              and index_db.confirmed_orderable(row, as_of))]
+        if _usable(row, mode, local) and not (chosen is not None and row["offer_id"] == chosen["offer_id"])]
 
 
 def _identity_evidence(conn, row, market: str, mode: str, local: bool):
@@ -360,6 +376,25 @@ def _identity_evidence(conn, row, market: str, mode: str, local: bool):
     return provenance, None
 
 
+def _identity_block(conn, row, mode: str, local: bool) -> dict:
+    """The record's ``identity`` object: labels plus a single rights-cleared production interval."""
+    identity = {key: row[key] for key in ("make", "make_slug", "model", "model_slug", "generation",
+                                          "generation_slug", "variant_slug", "body_style", "powertrain",
+                                          "vehicle_class")}
+    identity.update(trim=row["trim_label"], variant_name=row["variant_slug"])
+    identity = {key: value for key, value in identity.items() if value is not None}
+    production = conn.execute("SELECT * FROM production_interval WHERE ca_id = ? ORDER BY interval_id",
+                              (row["ca_id"],)).fetchall()
+    # Ambiguity is judged on all intervals; rights only on the single survivor.
+    if len(production) == 1 and production[0]["from_state"] == "closed" and _usable(production[0], mode, local):
+        p = production[0]
+        identity["production"] = {key: value for key, value in (
+            ("from", p["from_value"]), ("to", p["to_value"]), ("end_status", p["to_state"]),
+            ("observed_at", p["observed_at"]), ("freshness_policy_version", p["freshness_policy_version"]),
+        ) if value is not None}
+    return identity
+
+
 def _engine_record(conn, row, market: str, mode: str, local: bool, as_of: date):
     """``(record, reason)`` for one market in the engine's shape; no registration date.
 
@@ -376,27 +411,14 @@ def _engine_record(conn, row, market: str, mode: str, local: bool, as_of: date):
         (row["ca_id"], market)) if _usable(a, mode, local)}
     record = {
         "schema_version": "1.0.0", "variant_id": row["ca_id"], "status": row["record_status"],
-        "identity": {key: row[key] for key in ("make", "make_slug", "model", "model_slug", "generation",
-                                               "generation_slug", "variant_slug", "body_style",
-                                               "powertrain", "vehicle_class")},
+        "identity": _identity_block(conn, row, mode, local),
         "performance": {"drive": row["drivetrain"].lower()}, "energy": {"consumption_wh_km": {}},
         "dimensions": {}, "emissions": {}, "offers": [], "field_provenance": {},
     }
-    record["identity"].update(trim=row["trim_label"], variant_name=row["variant_slug"])
-    record["identity"] = {key: value for key, value in record["identity"].items() if value is not None}
     identity, reason = _identity_evidence(conn, row, market, mode, local)
     if identity is None:
         return None, reason
     record["field_provenance"].update(identity)
-    production = conn.execute("SELECT * FROM production_interval WHERE ca_id = ? ORDER BY interval_id",
-                              (row["ca_id"],)).fetchall()
-    # Ambiguity is judged on all intervals; rights only on the single survivor.
-    if len(production) == 1 and production[0]["from_state"] == "closed" and _usable(production[0], mode, local):
-        p = production[0]
-        record["identity"]["production"] = {key: value for key, value in (
-            ("from", p["from_value"]), ("to", p["to_value"]), ("end_status", p["to_state"]),
-            ("observed_at", p["observed_at"]), ("freshness_policy_version", p["freshness_policy_version"]),
-        ) if value is not None}
     sources = {}
     for field, kind in FIELDS.items():
         assertion = selected.get(field)
@@ -512,8 +534,8 @@ def build_v21(master: Path, out_dir: Path, *, mode: str, as_of: date,
                 reasons.setdefault(row["ca_id"], {})[market] = reason
             else:
                 files[f"variants/{market}/{row['ca_id']}.json"] = _encode(record)
-        for row in conn.execute("SELECT * FROM vehicle_config WHERE record_status IN ('engine_accepted','published')"
-                                " AND lifecycle_status = 'active' AND powertrain = 'bev' AND NOT EXISTS (SELECT 1 FROM snapshot_refs r"
+        for row in conn.execute("SELECT * FROM vehicle_config WHERE lifecycle_status = 'active' AND powertrain = 'bev'"
+                                " AND NOT EXISTS (SELECT 1 FROM snapshot_refs r"
                                 " WHERE r.ca_id = vehicle_config.ca_id AND r.conflict_open = 1"
                                 " AND r.mapping_status = 'accepted') ORDER BY ca_id").fetchall():
             for market in MARKETS:
@@ -547,8 +569,78 @@ def _is_selector(path: Path) -> bool:
         return False
 
 
-def build_selector_index(master: Path, index_path: Path, *, as_of: date) -> int:
-    """Rebuild the disposable selector database (public rights only) atomically."""
+def _statutory_missing(conn, row, market: str, mode: str, local: bool) -> list[str]:
+    selected = {a["field_name"]: a for a in conn.execute(
+        "SELECT * FROM source_assertions WHERE ca_id = ? AND is_selected = 1"
+        " AND status NOT IN ('conflict','unknown') AND (market IS NULL OR market = ?)",
+        (row["ca_id"], market)) if _usable(a, mode, local)}
+    return [field for field in MANDATORY
+            if (a := selected.get(field)) is None or _value(a, FIELDS[field]) is None
+            or (field in BASIS and a["measurement_basis"] != BASIS[field])]
+
+
+def eligibility(conn, row, market: str, mode: str, local: bool, as_of: date, verified=None) -> dict | None:
+    """Independent eligibility facts for one configuration and market.
+
+    ``None`` when the configuration may not be shown at all (identity labels
+    without rights). No fact implies another and none is stored: each is
+    computed from the master's rows. ``verified`` is the set of
+    ``(ca_id, market)`` the CHRONOS evidence gate accepted; this module never
+    judges evidence itself, so without it ``verified_eligible`` is 0.
+    """
+    identity, why = _identity_evidence(conn, row, market, mode, local)
+    if identity is None:
+        return None
+    level, offer = _commercial(conn, row["ca_id"], market, as_of)
+    withheld = offer is not None and not _usable(offer, mode, local)
+    missing = _statutory_missing(conn, row, market, mode, local)
+    reasons = []
+    if level == "none" or withheld:
+        reasons.append("no price reference" if not withheld else "price reference withheld")
+    if level == "ambiguous":
+        reasons.append("competing prices")
+    if missing:
+        reasons.append("statutory evidence missing: " + ", ".join(missing))
+    open_conflict = bool(conn.execute("SELECT 1 FROM snapshot_refs WHERE ca_id = ? AND conflict_open = 1"
+                                      " AND mapping_status = 'accepted'", (row["ca_id"],)).fetchone())
+    if open_conflict:
+        reasons.append("unresolved inventory conflict")
+    return {
+        "discovered": 1,
+        "inventory_mapped": int(bool(conn.execute(
+            "SELECT 1 FROM snapshot_refs WHERE ca_id = ? AND mapping_status = 'accepted'", (row["ca_id"],)).fetchone())),
+        "exact_identity": int(bool(conn.execute(
+            "SELECT 1 FROM vehicle_identifiers WHERE ca_id = ? AND market = ? AND mapping_status = 'accepted'",
+            (row["ca_id"], market)).fetchone())),
+        "commercial": "none" if withheld and mode == "public" else level,
+        "offer_id": None if offer is None or withheld else offer["offer_id"],
+        "price_minor": None if offer is None or withheld else offer["list_price_gross_minor"],
+        "price_observed": None if offer is None or withheld else (offer["observed_at"] or offer["valid_from"]),
+        "statutory_complete": int(not missing and not open_conflict),
+        "assumption_calculable": int(row["powertrain"] == "bev" and market in MARKETS),
+        "verified_eligible": int(bool(verified and (row["ca_id"], market) in verified)),
+        "reasons": "; ".join(reasons) if mode == "internal" else "",
+    }
+
+
+SELECTOR_COLUMNS = ("market", "ca_id", "make_slug", "model_slug", "generation_slug", "make", "model", "generation",
+                    "trim_label", "drivetrain", "record_status", "production_from", "production_to", "end_status",
+                    "discovered", "inventory_mapped", "exact_identity", "commercial", "offer_id", "price_minor",
+                    "price_observed", "statutory_complete", "assumption_calculable", "verified_eligible", "reasons")
+
+
+def build_selector_index(master: Path, index_path: Path, *, as_of: date, mode: str = "public",
+                         allow_internal: bool = False, allow_local_only: bool = False, verified=None) -> int:
+    """Rebuild the disposable selector database atomically.
+
+    Every BEV the identity rights allow is listed with its separate states; a
+    missing later state never removes it. A row is never evidence of eligibility
+    beyond its own flags.
+    """
+    if mode not in ("public", "internal") or (mode == "internal" and not allow_internal):
+        raise ValueError("internal mode requires allow_internal")
+    if allow_local_only and mode != "internal":
+        raise ValueError("LOCAL_ONLY evidence is internal only")
     index_path = _refuse_catalog(index_path)
     if index_path == Path(master).resolve():
         raise ValueError("the projection may not overwrite the master")
@@ -558,15 +650,21 @@ def build_selector_index(master: Path, index_path: Path, *, as_of: date) -> int:
     conn = _require_master(master)
     try:
         rows = []
-        for row, _, record, _ in _records(conn, "public", False, as_of):
-            if record is None:
-                continue
-            production = record["identity"].get("production", {})
-            for offer in record["offers"]:
-                rows.append((offer["country"], row["make_slug"], row["model_slug"], row["generation_slug"],
-                             row["ca_id"], row["make"], row["model"], row["generation"], row["trim_label"],
-                             row["drivetrain"], production.get("from"), production.get("to"),
-                             production.get("end_status", "unknown"), offer["offer_id"]))
+        for row in conn.execute("SELECT * FROM vehicle_config WHERE lifecycle_status = 'active' AND powertrain = 'bev'"
+                                " ORDER BY ca_id").fetchall():
+            for market in MARKETS:
+                facts = eligibility(conn, row, market, mode, allow_local_only, as_of, verified)
+                if facts is None:
+                    continue
+                production = conn.execute("SELECT * FROM production_interval WHERE ca_id = ?", (row["ca_id"],)).fetchall()
+                p = production[0] if len(production) == 1 and _usable(production[0], mode, allow_local_only) else None
+                rows.append((market, row["ca_id"], row["make_slug"], row["model_slug"], row["generation_slug"],
+                             row["make"], row["model"], row["generation"], row["trim_label"], row["drivetrain"],
+                             row["record_status"], p and p["from_value"], p and p["to_value"],
+                             p["to_state"] if p else "unknown", facts["discovered"], facts["inventory_mapped"],
+                             facts["exact_identity"], facts["commercial"], facts["offer_id"], facts["price_minor"],
+                             facts["price_observed"], facts["statutory_complete"], facts["assumption_calculable"],
+                             facts["verified_eligible"], facts["reasons"]))
     finally:
         conn.close()
     index_path.parent.mkdir(parents=True, exist_ok=True)
@@ -574,11 +672,9 @@ def build_selector_index(master: Path, index_path: Path, *, as_of: date) -> int:
     temporary.unlink(missing_ok=True)
     out = sqlite3.connect(str(temporary))
     try:
-        out.execute("CREATE TABLE selector (market TEXT, make_slug TEXT, model_slug TEXT, generation_slug TEXT,"
-                    " ca_id TEXT, make TEXT, model TEXT, generation TEXT, trim_label TEXT, drivetrain TEXT,"
-                    " production_from TEXT, production_to TEXT, end_status TEXT, offer_id INTEGER,"
-                    " PRIMARY KEY (market, ca_id))")
-        out.executemany("INSERT INTO selector VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", sorted(rows, key=lambda r: r[:5]))
+        out.execute(f"CREATE TABLE selector ({', '.join(SELECTOR_COLUMNS)}, PRIMARY KEY (market, ca_id))")
+        out.executemany(f"INSERT INTO selector VALUES ({','.join('?' * len(SELECTOR_COLUMNS))})",
+                        sorted(rows, key=lambda r: r[:2]))
         out.commit()
     finally:
         out.close()
@@ -603,7 +699,9 @@ def main(argv=None) -> None:
                            allow_internal=args.allow_internal, allow_local_only=args.allow_local_only)
         print(f"exported {result['exported']}, excluded {len(result['excluded'])}")
     if args.index:
-        print("selector rows:", build_selector_index(args.db, args.index, as_of=args.as_of))
+        print("selector rows:", build_selector_index(args.db, args.index, as_of=args.as_of, mode=args.mode,
+                                                 allow_internal=args.allow_internal,
+                                                 allow_local_only=args.allow_local_only))
 
 
 if __name__ == "__main__":
