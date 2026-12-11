@@ -366,7 +366,7 @@ def calculate_tco(
         "first_registration_date_source": date_source,
         "scenario_registration_date": scenario_iso,
         "fuel_type": fuel_type,
-        "power_kw": round((calc_v.get("performance", {}).get("power_w") or 0) / 1000, 1),
+        "power_kw": round((_power_watts(calc_v, pt) or 0) / 1000, 1),
         "co2_gkm": calc_v.get("emissions", {}).get("co2_wltp_gpkm"),
         "list_price_eur": round(list_price_minor / 100, 2) if list_price_minor is not None else None,
         "nova_eur": n, "motor_tax_monthly_eur": monthly_tax,

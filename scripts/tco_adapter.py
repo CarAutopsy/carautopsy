@@ -39,7 +39,6 @@ FIELD_MAP: tuple[tuple[str, tuple[str, ...], bool, str], ...] = (
     ("performance.combustion_engine_power_w", ("performance.combustion_engine_power_w",), True, "positive_number"),
     ("emissions.co2_wltp_gpkm", ("emissions.co2_wltp_gpkm",), True, "nonnegative_number"),
     ("emissions.co2_wltp_weighted_combined_gpkm", ("emissions.co2_wltp_weighted_combined_gpkm",), False, "nonnegative_number"),
-    ("emissions.co2_wltp_weighted_combined_gpkm", ("emissions.co2_wltp_weighted_combined_gpkm",), False, "nonnegative_number"),
     ("energy.consumption_wh_km.real_world", ("energy.consumption_wh_km.real_world",), True, "positive_number"),
     ("energy.consumption_wh_km.wltp_combined", ("energy.consumption_wh_km.wltp_combined",), False, "positive_number"),
     ("energy.consumption_wh_km.electric_mode", ("energy.consumption_wh_km.electric_mode",), False, "positive_number"),
@@ -152,7 +151,7 @@ def _field_provenance(record: dict[str, Any], engine_path: str, offer_index: int
     if isinstance(annotations, dict):
         annotation = annotations.get(engine_path)
         if not isinstance(annotation, dict) and offer_index and engine_path.startswith("offers.0."):
-            annotation = annotations.get(f"offers.{offer_index}.{engine_path[len('offers.0.'):]} ", None) if False else annotations.get(f"offers.{offer_index}.{engine_path[len('offers.0.'):]}")
+            annotation = annotations.get(f"offers.{offer_index}.{engine_path[len('offers.0.'):]}")
     if not isinstance(annotation, dict):
         annotation = {}
     price = record.get("price") if isinstance(record.get("price"), dict) else {}
