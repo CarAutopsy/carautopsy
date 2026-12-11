@@ -42,6 +42,13 @@ class FirstDriveStatutoryTests(unittest.TestCase):
     def period(self, v, start, end):
         return motor_tax_for_period(v, self.taxes, date.fromisoformat(start), date.fromisoformat(end))
 
+    def test_power_kw_falls_back_to_powertrain_specific_power(self):
+        for powertrain in ("bev", "ice_petrol"):
+            with self.subTest(powertrain=powertrain):
+                v = vehicle(powertrain)
+                del v["performance"]["power_w"]
+                self.assertEqual(self.run_engine(v)["power_kw"], 150.0)
+
     def test_fd_nova_commercial_rounding(self):
         # G09:REG-01..15; D08:REG-14/15; D09:A-01..07; D07:REG-17.
         cases = [
