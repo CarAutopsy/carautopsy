@@ -1,0 +1,23 @@
+{
+  "source_rows": 154,
+  "emitted": 154,
+  "skipped_missing_id_or_tan": 0,
+  "by_match_status": {
+    "AMBIGUOUS": 141,
+    "EXACT_EVIDENCE": 13
+  },
+  "by_make": {
+    "Skoda": 145,
+    "Nissan": 9
+  },
+  "with_identity_map_binding": 154,
+  "distinct_observation_ids": 154,
+  "artifact_sha256": "1ea0eeb2d647f96871a02dda4baa7375364067112c3c1b0638302db57b460995",
+  "shards": [
+    {
+      "file": "eu-001.jsonl",
+      "rows": 154,
+      "bytes": 323865
+    }
+  ]
+}

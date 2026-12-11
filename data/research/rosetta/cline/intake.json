@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "lane": "R-CL-001/R-CL-002 (Cline — CH + EU primary collection)",
+  "issue": 312,
+  "parent_issue": 310,
+  "frozen_commit": "645bcb1ecd073ae77b676855d680110981ae1ffc",
+  "branch": "research/rosetta-cline-ch-eu",
+  "draft_pr": 314,
+  "manifest_json_sha256": "5f4bedf1ec56817f1f6cb399c97b3d1e9fadd3501c8813b7e23b799fbcb9f972",
+  "sources": [
+    {
+      "source_id": "astra-tas-personenwagen",
+      "country": "CH",
+      "system": "CH_TG",
+      "release": "TAS-PW-2026-12-04",
+      "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+      "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+      "customer_facing_use": "NOT CLEARED",
+      "note": "raw artifact staged outside git; observations carry full source_ref per row"
+    },
+    {
+      "source_id": "eea-at-2018-wltp",
+      "country": "EU",
+      "system": "EU_TYPE_APPROVAL_TVV",
+      "release": "EEA CO2 microdata 2018 (staged extract, harvested 2026-11-21)",
+      "staged_path": "docs/data-sources/sample/eea_at_2018_wltp_sample.tsv",
+      "rights_status": "CC-BY-4.0-EEA"
+    },
+    {
+      "source_id": "eea-at-2017-120",
+      "country": "EU",
+      "system": "EU_TYPE_APPROVAL_TVV",
+      "release": "EEA CO2 microdata 2017 (staged 120-record extract)",
+      "staged_path": "docs/data-sources/sample/eea_at_120.tsv",
+      "rights_status": "CC-BY-4.0-EEA"
+    }
+  ],
+  "identifier_observations": {
+    "format": "JSONL, one observation object per line, conforming to issue #310 field contract",
+    "location": "observations/*.jsonl in this directory (authoritative shard list and per-file sha256: manifest.json.shards)",
+    "counts": {
+      "CH_TG": 128608,
+      "EU_TYPE_APPROVAL_TVV": 274,
+      "total": 128882
+    },
+    "shards": 39,
+    "shard_bounds": "max 10,000 rows and max 5 MiB per file",
+    "observation_id_scheme": {
+      "CH_TG": "CH_TG_<swiss type approval number>",
+      "EU_TYPE_APPROVAL_TVV": "EU_TVV_<dataset_year>_<member_state>_<EEA record ID>"
+    }
+  },
+  "coverage": {
+    "ch": {
+      "complete_for_pinned_release": true,
+      "denominator_rows_in_release": 128608,
+      "makes": 170,
+      "rows_with_eu_type_approval_number": 126696,
+      "identity_match_status": {
+        "CANDIDATE": 8330,
+        "AMBIGUOUS": 33486,
+        "UNMATCHED": 86792
+      },
+      "candidate_snapshot_note": "candidate_config_ids were computed against the 972-configuration consolidated inventory snapshot at base 2259627079d551efee05326a72a432de99987e36. R-INT-003 (PR #313) grew the inventory to 1,077 configurations; recompute-candidates.mjs re-derives candidates against any newer snapshot WITHOUT modifying the frozen shards."
+    },
+    "eu": {
+      "complete": false,
+      "bulk_release_status": "BLOCKED - eea.europa.eu unreachable on 2026-12-07 from workstation and runner VM; staged extracts only",
+      "identity_match_status": {
+        "EXACT_EVIDENCE": 13,
+        "CANDIDATE": 5,
+        "AMBIGUOUS": 193,
+        "UNMATCHED": 63
+      }
+    }
+  },
+  "limitations": [
+    "CH rights: OGD-CH-ATTRIBUTION-REQUIRED; portal terms page 403 to automated access; commercial reuse conditions unconfirmed - corpus NOT cleared for customer-facing display (draft official letter prepared in astra-commercial-reuse-research.md, not sent).",
+    "EU bulk release not retrieved (access failure recorded in sources.json.retrieval_failures); EU observations limited to staged extracts.",
+    "Nine blank-category Personenwagen rows are special-purpose vehicles (Kawasaki Mule, Prinoth groomers) - dispositions in reconciliation.json; never consume as M1 configuration evidence.",
+    "model_year is never derived from approval or registration data.",
+    "No electric-motor or battery fields exist in TAS Personenwagen; consumption/emission values require TAS_Emission.csv (88 MB, owner-gated). See tas-enrichment-analysis.md.",
+    "Peer verification (mandatory >=50% random redundancy vs #311) PENDING the OpenCode frozen manifest; tooling ready in peer-check/."
+  ]
+}

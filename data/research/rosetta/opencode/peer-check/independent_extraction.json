@@ -1,0 +1,22 @@
+{
+  "receipt_type": "rosetta-peer-check",
+  "lane": "R-OC",
+  "verifier": "R-CL-004 (independent regex reader)",
+  "xlsx_sha256": "2c2d5cac510214a8849f6429b2c9b4fdc85a9349114859f5d6ceceaef713a1c0",
+  "xlsx_sha256_expected": "2c2d5cac510214a8849f6429b2c9b4fdc85a9349114859f5d6ceceaef713a1c0",
+  "xlsx_sha_match": true,
+  "committed_count": 61294,
+  "independent_count": 61294,
+  "distinct_committed": 61294,
+  "distinct_independent": 61294,
+  "missing_from_independent": 0,
+  "extra_in_independent": 0,
+  "byte_set_equal": true,
+  "hsn_invalid_count": 0,
+  "tsn_invalid_count": 0,
+  "junk_rows_excluded": 0,
+  "junk_rows": [],
+  "hsn_invalid_samples": [],
+  "tsn_invalid_samples": [],
+  "verdict": "PASS"
+}
