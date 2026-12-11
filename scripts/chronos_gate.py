@@ -55,12 +55,47 @@ def load_gate(chronos_root: Path):
 
 
 
-class RunningGate:
-    """Runs the authoritative CHRONOS ``evidence_findings`` on a record; holds no verdict and no state."""
+class PinnedGate:
+    """The real verification path: the declared pin's own gate, its own tracked register and its own artifact root.
+
+    No register or artifact path can be supplied. ``verify_pin`` has already shown the tree is the clean declared
+    commit, so the register bytes are exactly the reviewed, committed ones; a substituted register cannot be passed in.
+    """
+
+    synthetic = False
+
+    def __init__(self, chronos_root: Path):
+        verify_pin(chronos_root)
+        self.root = Path(chronos_root).resolve()
+        self.module = load_gate(self.root)
+        self.register_path, self.artifact_root = self.module.REGISTER, self.module.ARTIFACT_ROOT
+        if not (Path(self.register_path).resolve().is_relative_to(self.root)
+                and Path(self.artifact_root).resolve().is_relative_to(self.root)):
+            raise EvidenceError("HOLD: the gate does not use this tree's register and artifacts")
+        tracked = subprocess.run(["git", "-C", str(self.root), "ls-files", "--error-unmatch",
+                                  str(Path(self.register_path).resolve().relative_to(self.root))],
+                                 capture_output=True).returncode == 0
+        if not tracked:
+            raise EvidenceError("HOLD: the register is not a tracked file of the pin")
+        self.register_sha256 = hashlib.sha256(Path(self.register_path).read_bytes()).hexdigest()
+        self.head = CHRONOS_HEAD
+
+    def findings(self, record: dict, market: str) -> list[str]:
+        return self.module.evidence_findings(record, verified=True, market=market, register_path=self.register_path,
+                                             artifact_root=self.artifact_root)
+
+
+class SyntheticGate:
+    """TEST-ONLY: the pinned gate against a caller-supplied temporary register. Never authority for real data."""
+
+    synthetic = True
 
     def __init__(self, chronos_root: Path, register_path: Path, artifact_root: Path):
+        verify_pin(chronos_root)
         self.module = load_gate(chronos_root)
         self.register_path, self.artifact_root = Path(register_path), Path(artifact_root)
+        if self.register_path.resolve() == Path(self.module.REGISTER).resolve():
+            raise EvidenceError("the synthetic gate must not be given the real register")
 
     def findings(self, record: dict, market: str) -> list[str]:
         return self.module.evidence_findings(record, verified=True, market=market, register_path=self.register_path,

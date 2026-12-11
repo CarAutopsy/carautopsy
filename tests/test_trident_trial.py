@@ -67,8 +67,9 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(hashlib.sha256(index.read_bytes()).hexdigest(), before)  # the pin's git index is untouched
         self.assertEqual(evidence.verify_pin(Path(ROOT)), evidence.CHRONOS_HEAD)  # and its tree is still clean
         self.assertEqual(result["gate_findings"], [])
-        self.assertEqual((result["selector_row"]["verified_eligible"], result["selector_row"]["commercial"]),
-                         (1, "confirmed_orderable"))
+        self.assertEqual((result["selector_row"]["verified_eligible"], result["synthetic_gate_passed"],
+                          result["projection"], result["selector_row"]["commercial"]),
+                         (0, 1, "SYNTHETIC_TEST_ONLY", "confirmed_orderable"))  # never a real verified flag
         self.assertEqual({k: v for k, v in result["checks"].items() if not v}, {})
         self.assertTrue(result["handoff"]["record_sha256_matches_verdict"])
 

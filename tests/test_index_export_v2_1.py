@@ -231,12 +231,11 @@ class Export(unittest.TestCase):
         for forged in ({"verified": {(full, "AT")}}, {"verdicts": {(full, "AT"): {"findings": []}}}):
             with self.assertRaises(TypeError):  # no caller-supplied flag, set or verdict exists as an input
                 exporter.build_selector_index(self.master, path, as_of=AS_OF, **forged)
-        with self.assertRaisesRegex(ValueError, "register and artifact"):
-            exporter.build_selector_index(self.master, path, as_of=AS_OF, chronos_root=self.tmp)
         import index_evidence
         with self.assertRaisesRegex(index_evidence.EvidenceError, "HOLD"):  # not the declared pin: refuses to run
-            exporter.build_selector_index(self.master, path, as_of=AS_OF, chronos_root=self.tmp,
-                                          register_path=self.tmp / "r.json", artifact_root=self.tmp)
+            exporter.build_selector_index(self.master, path, as_of=AS_OF, chronos_root=self.tmp)
+        with self.assertRaises(TypeError):  # no register or artifact root can be supplied to the real path
+            exporter.build_selector_index(self.master, path, as_of=AS_OF, register_path=self.tmp / "r.json")
 
     def test_unknown_production_start_exports_without_a_date(self):
         ca_id = complete(self.master, prod_from=None, prod_span_status="unknown")
@@ -379,6 +378,29 @@ class ArtifactRights(unittest.TestCase):
         rows = exporter._assertions(self.conn, "SELECT * FROM source_assertions WHERE ca_id = ?", (self.ca_id,))
         self.assertEqual((rows[0]["rights_status"], rows[0]["local_only"]), ("restricted", 1))
         self.assertFalse(exporter._usable(rows[0], "public", False))
+
+
+class ExactIdentity(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.master = master(self.tmp)
+
+    def flags(self, *ids):
+        path = self.tmp / "s.sqlite3"
+        exporter.build_selector_index(self.master, path, as_of=AS_OF)
+        return {r[0]: r[1] for r in sqlite3.connect(path).execute("SELECT ca_id, exact_identity FROM selector WHERE market='AT'")}
+
+    def test_a_shared_or_out_of_window_identifier_is_not_exact(self):
+        one, two, late = (complete(self.master, name) for name in ("a", "b", "c"))
+        conn = index_db.connect(self.master)
+        def ident(ca_id, **kw):
+            insert(conn, "vehicle_identifiers", namespace="AT_TYPE_CODE", market="AT", code=kw.pop("code", "X1"), ca_id=ca_id,
+                   source_edition="e1", mapping_status="accepted", **kw)
+        ident(one); ident(two)  # two configurations claim the same code
+        ident(late, code="Y9", effective_from="2027-01-01")
+        conn.close()
+        self.assertEqual(self.flags(one, two, late), {one: 0, two: 0, late: 0})
 
 
 class OfferAmbiguity(unittest.TestCase):

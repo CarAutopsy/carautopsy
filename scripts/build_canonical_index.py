@@ -589,7 +589,8 @@ def _is_selector(path: Path) -> bool:
     try:
         conn = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)
         try:
-            return [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")] == ["selector"]
+            tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+            return "selector" in tables and tables <= {"selector", "projection", "synthetic_gate_result"}
         finally:
             conn.close()
     except sqlite3.DatabaseError:
@@ -652,9 +653,16 @@ def eligibility(conn, row, market: str, mode: str, local: bool, as_of: date, gat
         reasons.append("unresolved inventory conflict")
     mapped = int(bool(conn.execute(
         "SELECT 1 FROM snapshot_refs WHERE ca_id = ? AND mapping_status = 'accepted'", (row["ca_id"],)).fetchone()))
+    # Exact means: an accepted identifier valid on the date, with a stated edition, that no other configuration
+    # also claims (same namespace, market, code, HSN and TSN). A bare accepted row is not enough.
     exact = int(bool(conn.execute(
-        "SELECT 1 FROM vehicle_identifiers WHERE ca_id = ? AND market = ? AND mapping_status = 'accepted'",
-        (row["ca_id"], market)).fetchone()))
+        "SELECT 1 FROM vehicle_identifiers v WHERE v.ca_id = ? AND v.market = ? AND v.mapping_status = 'accepted'"
+        " AND v.source_edition <> '' AND (v.effective_from IS NULL OR v.effective_from <= ?)"
+        " AND (v.effective_to IS NULL OR v.effective_to >= ?)"
+        " AND NOT EXISTS (SELECT 1 FROM vehicle_identifiers o WHERE o.mapping_status = 'accepted'"
+        "   AND o.namespace = v.namespace AND o.market = v.market AND o.code IS v.code AND o.hsn IS v.hsn"
+        "   AND o.tsn IS v.tsn AND o.ca_id IS NOT v.ca_id)",
+        (row["ca_id"], market, as_of.isoformat(), as_of.isoformat())).fetchone()))
     verified = 0
     if (gate is not None and mapped and exact and not missing and not open_conflict
             and level in ("confirmed_orderable", "indicative") and not withheld):
@@ -682,25 +690,35 @@ SELECTOR_COLUMNS = ("market", "ca_id", "make_slug", "model_slug", "generation_sl
 
 
 def build_selector_index(master: Path, index_path: Path, *, as_of: date, mode: str = "public",
-                         allow_internal: bool = False, allow_local_only: bool = False, chronos_root: Path | None = None,
-                         register_path: Path | None = None, artifact_root: Path | None = None) -> int:
-    """Rebuild the disposable selector database atomically.
+                         allow_internal: bool = False, allow_local_only: bool = False,
+                         chronos_root: Path | None = None) -> int:
+    """Rebuild the disposable selector database atomically (the real path).
 
-    Every BEV the identity rights allow is listed with its separate states; a
-    missing later state never removes it. A row is never evidence of eligibility
-    beyond its own flags.
+    ``verified_eligible`` can only come from the declared CHRONOS pin's own gate, tracked register and artifact root
+    (``chronos_gate.PinnedGate``); no register, artifact root, flag or verdict can be supplied. Without a pin it is 0.
     """
+    import chronos_gate
+    gate = chronos_gate.PinnedGate(chronos_root) if chronos_root is not None else None
+    return _build_selector(master, index_path, as_of, mode, allow_internal, allow_local_only, gate)
+
+
+def build_synthetic_selector_index(master: Path, index_path: Path, *, as_of: date, chronos_root: Path,
+                                   register_path: Path, artifact_root: Path) -> int:
+    """TEST-ONLY projection against a temporary synthetic register.
+
+    The result is marked ``SYNTHETIC_TEST_ONLY`` and its ``verified_eligible`` column is always 0; the synthetic gate
+    outcome goes to a separate ``synthetic_gate_result`` table that no consumer of the real selector reads.
+    """
+    import chronos_gate
+    gate = chronos_gate.SyntheticGate(chronos_root, register_path, artifact_root)
+    return _build_selector(master, index_path, as_of, "public", False, False, gate)
+
+
+def _build_selector(master, index_path, as_of, mode, allow_internal, allow_local_only, gate) -> int:
     if mode not in ("public", "internal") or (mode == "internal" and not allow_internal):
         raise ValueError("internal mode requires allow_internal")
     if allow_local_only and mode != "internal":
         raise ValueError("LOCAL_ONLY evidence is internal only")
-    gate = None
-    if chronos_root is not None:
-        if register_path is None or artifact_root is None:
-            raise ValueError("verification needs the register and artifact root")
-        import chronos_gate
-        chronos_gate.verify_pin(chronos_root)  # HOLD (raises) on any tree that is not the clean declared pin
-        gate = chronos_gate.RunningGate(chronos_root, register_path, artifact_root)
     index_path = _refuse_catalog(index_path)
     if index_path == Path(master).resolve():
         raise ValueError("the projection may not overwrite the master")
@@ -710,12 +728,16 @@ def build_selector_index(master: Path, index_path: Path, *, as_of: date, mode: s
     conn = _require_master(master)
     try:
         rows = []
+        synthetic_results = []
         for row in conn.execute("SELECT * FROM vehicle_config WHERE lifecycle_status = 'active' AND powertrain = 'bev'"
                                 " ORDER BY ca_id").fetchall():
             for market in MARKETS:
                 facts = eligibility(conn, row, market, mode, allow_local_only, as_of, gate)
                 if facts is None:
                     continue
+                if gate is not None and gate.synthetic:
+                    synthetic_results.append((market, row["ca_id"], facts["verified_eligible"]))
+                    facts["verified_eligible"] = 0
                 production = conn.execute("SELECT * FROM production_interval WHERE ca_id = ?", (row["ca_id"],)).fetchall()
                 p = production[0] if len(production) == 1 and _usable(production[0], mode, allow_local_only) else None
                 rows.append((market, row["ca_id"], row["make_slug"], row["model_slug"], row["generation_slug"],
@@ -735,11 +757,59 @@ def build_selector_index(master: Path, index_path: Path, *, as_of: date, mode: s
         out.execute(f"CREATE TABLE selector ({', '.join(SELECTOR_COLUMNS)}, PRIMARY KEY (market, ca_id))")
         out.executemany(f"INSERT INTO selector VALUES ({','.join('?' * len(SELECTOR_COLUMNS))})",
                         sorted(rows, key=lambda r: r[:2]))
+        out.execute("CREATE TABLE projection (kind TEXT NOT NULL, pin_head TEXT, register_sha256 TEXT)")
+        if gate is not None and gate.synthetic:
+            out.execute("INSERT INTO projection VALUES ('SYNTHETIC_TEST_ONLY', NULL, NULL)")
+            out.execute("CREATE TABLE synthetic_gate_result (market TEXT, ca_id TEXT, passed INTEGER)")
+            out.executemany("INSERT INTO synthetic_gate_result VALUES (?, ?, ?)", synthetic_results)
+        else:
+            out.execute("INSERT INTO projection VALUES ('real', ?, ?)",
+                        (gate.head if gate else None, gate.register_sha256 if gate else None))
         out.commit()
     finally:
         out.close()
     os.replace(temporary, index_path)
     return len(rows)
+
+
+
+
+def current_selector_row(master: Path, index_path: Path, ca_id: str, market: str, *, as_of: date,
+                         chronos_root: Path | None = None, mode: str = "public") -> dict:
+    """Consume one row of a real selector only while it is current.
+
+    The row is rebuilt from the master and the pin at consumption time; a stored projection that differs (a changed
+    master, register or artifact, another pin) is stale and raises. A synthetic projection is refused outright.
+    """
+    import tempfile
+    conn = sqlite3.connect(str(index_path))
+    conn.row_factory = sqlite3.Row
+    try:
+        kind = conn.execute("SELECT kind FROM projection").fetchone()
+        if kind is None or kind["kind"] != "real":
+            raise ValueError("not a real selector projection")
+        stored = conn.execute("SELECT * FROM selector WHERE ca_id = ? AND market = ?", (ca_id, market)).fetchone()
+    finally:
+        conn.close()
+    with tempfile.TemporaryDirectory() as tmp:
+        fresh_path = Path(tmp) / "fresh.sqlite3"
+        build_selector_index(master, fresh_path, as_of=as_of, mode=mode, allow_internal=mode == "internal",
+                             chronos_root=chronos_root)
+        fresh_conn = sqlite3.connect(str(fresh_path))
+        fresh_conn.row_factory = sqlite3.Row
+        try:
+            fresh = fresh_conn.execute("SELECT * FROM selector WHERE ca_id = ? AND market = ?", (ca_id, market)).fetchone()
+            fresh_meta = tuple(fresh_conn.execute("SELECT pin_head, register_sha256 FROM projection").fetchone())
+        finally:
+            fresh_conn.close()
+    conn = sqlite3.connect(str(index_path))
+    try:
+        stored_meta = conn.execute("SELECT pin_head, register_sha256 FROM projection").fetchone()
+    finally:
+        conn.close()
+    if fresh is None or stored is None or dict(fresh) != dict(stored) or tuple(stored_meta) != fresh_meta:
+        raise ValueError("stale selector projection")
+    return dict(fresh)
 
 
 def main(argv=None) -> None:

@@ -132,3 +132,12 @@ none implies another.
   nothing. A freshness window for indicative prices is an owner policy decision and is not invented here.
 * **Trial:** the driver HOLDs on any tree that is not the clean declared pin; the control hands the selector row's record to the engine;
   `register_with` refuses repository destinations and non-synthetic padding.
+
+### Real vs synthetic verification (WO-1d)
+
+* `build_selector_index(..., chronos_root=)` is the only path that can set `verified_eligible`. It binds to the declared pin's own tracked
+  register and artifact root (`chronos_gate.PinnedGate`); no register, artifact root, flag or verdict can be supplied.
+* `build_synthetic_selector_index` is test-only: its projection is marked `SYNTHETIC_TEST_ONLY`, `verified_eligible` stays 0, and the
+  synthetic outcome lives in `synthetic_gate_result`. The synthetic gate refuses the real register.
+* `current_selector_row` rebuilds at consumption and raises on a stale or synthetic projection.
+* `exact_identity` requires an accepted identifier valid on the date, with an edition, that no other configuration also claims.

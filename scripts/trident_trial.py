@@ -244,12 +244,15 @@ def synthetic_control(chronos_root: Path, work: Path) -> dict:
     result = {"label": "SYNTHETIC CONTROL - RECEIPTS PROPOSED, NOT ACCEPTED", "ca_id": ca_id, "gate_findings": findings,
               "register_padding": "retraction hash lists padded with synthetic digests in a throwaway copy"}
     selector = work / "selector.sqlite3"
-    exporter.build_selector_index(master, selector, as_of=AS_OF, chronos_root=chronos_root, register_path=register,
-                                  artifact_root=art)
+    exporter.build_synthetic_selector_index(master, selector, as_of=AS_OF, chronos_root=chronos_root,
+                                            register_path=register, artifact_root=art)
     sel = sqlite3.connect(selector)
     sel.row_factory = sqlite3.Row
     result["selector_row"] = dict(sel.execute("SELECT * FROM selector WHERE ca_id = ? AND market = 'AT'", (ca_id,)).fetchone())
-    if findings or not result["selector_row"]["verified_eligible"]:
+    result["projection"] = sel.execute("SELECT kind FROM projection").fetchone()[0]
+    result["synthetic_gate_passed"] = sel.execute(
+        "SELECT passed FROM synthetic_gate_result WHERE ca_id = ? AND market = 'AT'", (ca_id,)).fetchone()[0]
+    if findings or not result["synthetic_gate_passed"]:
         return result
     # Handoff: the engine is given the record the SELECTOR ROW points at (its ca_id and market), read from the
     # published generation. Nothing is rebuilt or copied by hand except the single labelled verification flag.

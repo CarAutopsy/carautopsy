@@ -150,10 +150,12 @@ class Evidence(unittest.TestCase):
         if register_edit:
             register_edit(register)
         path = self.tmp / "sel.sqlite3"
-        exporter.build_selector_index(self.master, path, as_of=AS_OF, chronos_root=Path(ROOT), register_path=register,
-                                      artifact_root=self.art)
-        return sqlite3.connect(path).execute("SELECT verified_eligible FROM selector WHERE ca_id = ? AND market = ?",
-                                             (ca_id, market)).fetchone()[0]
+        exporter.build_synthetic_selector_index(self.master, path, as_of=AS_OF, chronos_root=Path(ROOT),
+                                                register_path=register, artifact_root=self.art)
+        conn = sqlite3.connect(path)
+        self.assertEqual(conn.execute("SELECT DISTINCT verified_eligible FROM selector").fetchall(), [(0,)])  # never real
+        return conn.execute("SELECT passed FROM synthetic_gate_result WHERE ca_id = ? AND market = ?",
+                            (ca_id, market)).fetchone()[0]
 
     def test_verified_flag_follows_the_gate_run_by_the_selector(self):
         ca_id, entries = self.vehicle()
@@ -173,6 +175,9 @@ class Evidence(unittest.TestCase):
         path = self.tmp / "sel.sqlite3"
         with self.assertRaises(TypeError):
             exporter.build_selector_index(self.master, path, as_of=AS_OF, verdicts={(ca_id, "AT"): report})
+        with self.assertRaises(TypeError):  # the real path takes no register or artifact root at all
+            exporter.build_selector_index(self.master, path, as_of=AS_OF, chronos_root=Path(ROOT),
+                                          register_path=register, artifact_root=self.art)
         self.assertEqual(self.selector_flag(ca_id, entries, register_entries={}), 0)  # same report, no receipts
 
     def test_changed_world_is_seen_because_the_gate_reruns(self):
@@ -198,8 +203,51 @@ class Evidence(unittest.TestCase):
     def test_the_selector_refuses_a_tree_that_is_not_the_pin(self):
         ca_id, entries = self.vehicle()
         with self.assertRaisesRegex(evidence.EvidenceError, "HOLD"):
-            exporter.build_selector_index(self.master, self.tmp / "s.sqlite3", as_of=AS_OF, chronos_root=self.tmp,
-                                          register_path=self.base, artifact_root=self.art)
+            exporter.build_selector_index(self.master, self.tmp / "s.sqlite3", as_of=AS_OF, chronos_root=self.tmp)
+
+    def real(self, name="real.sqlite3"):
+        path = self.tmp / name
+        exporter.build_selector_index(self.master, path, as_of=AS_OF, chronos_root=Path(ROOT))
+        return path
+
+    def test_forged_register_and_matching_artifact_never_verify_on_the_real_path(self):
+        """Genuine pinned CHRONOS code, a fabricated acceptance register and a matching artifact."""
+        ca_id, entries = self.vehicle()
+        trident_trial._synthetic_reviewed_mapping(self.master, ca_id)
+        # the forgery passes the genuine gate as a labelled synthetic fixture...
+        self.assertEqual(self.selector_flag(ca_id, entries), 1)
+        # ...but the real path binds to the pin's own tracked register, which holds no such receipts
+        conn = sqlite3.connect(self.real())
+        self.assertEqual(conn.execute("SELECT DISTINCT verified_eligible FROM selector").fetchall(), [(0,)])
+        self.assertEqual(conn.execute("SELECT kind FROM projection").fetchone()[0], "real")
+        # the artifact tree and the forged register stay outside the pin
+        self.assertFalse((Path(ROOT) / "data" / "sources" / "synthetic").exists())
+
+    def test_the_synthetic_gate_cannot_use_the_real_register(self):
+        from chronos_gate import SyntheticGate
+        with self.assertRaisesRegex(evidence.EvidenceError, "real register"):
+            SyntheticGate(Path(ROOT), self.base, self.art)
+
+    def test_a_synthetic_projection_is_marked_and_never_consumed_as_real(self):
+        ca_id, entries = self.vehicle()
+        self.selector_flag(ca_id, entries)
+        synthetic = self.tmp / "sel.sqlite3"
+        self.assertEqual(sqlite3.connect(synthetic).execute("SELECT kind FROM projection").fetchone()[0],
+                         "SYNTHETIC_TEST_ONLY")
+        with self.assertRaisesRegex(ValueError, "not a real"):
+            exporter.current_selector_row(self.master, synthetic, ca_id, "AT", as_of=AS_OF, chronos_root=Path(ROOT))
+
+    def test_a_stale_real_projection_is_refused_at_consumption(self):
+        ca_id, entries = self.vehicle()
+        trident_trial._synthetic_reviewed_mapping(self.master, ca_id)
+        path = self.real()
+        row = exporter.current_selector_row(self.master, path, ca_id, "AT", as_of=AS_OF, chronos_root=Path(ROOT))
+        self.assertEqual(row["ca_id"], ca_id)
+        conn = index_db.connect(self.master)
+        conn.execute("UPDATE market_offer SET list_price_gross_minor = 3900000 WHERE ca_id = ?", (ca_id,))
+        conn.close()
+        with self.assertRaisesRegex(ValueError, "stale"):
+            exporter.current_selector_row(self.master, path, ca_id, "AT", as_of=AS_OF, chronos_root=Path(ROOT))
 
     def test_no_reviewed_mapping_no_verification(self):
         ca_id, entries = self.vehicle()
