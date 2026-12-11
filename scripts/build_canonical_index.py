@@ -1,17 +1,50 @@
 #!/usr/bin/env python3
-"""Deterministic exporter for the CarAutopsy canonical vehicle index (v2.0)."""
+"""Deterministic exporter for the CarAutopsy canonical vehicle index.
+
+``build`` is the unchanged v2.0 library path (#356) and refuses any other schema.
+A v2.1 master is exported only by ``build_v21`` (public or internal mode), and
+``build_selector_index`` writes the disposable selector database. The command
+line accepts only a v2.1 master.
+"""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import math
+import os
 import sqlite3
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from catalog_quality import confidence_tier  # noqa: E402
+import index_db  # noqa: E402
+import index_publish  # noqa: E402
+
+# Same licences as PUBLIC_EXPORT_RIGHTS_ALLOWLIST in apps/web/ledger-data.mjs.
+PUBLIC_RIGHTS = ("open", "attribution")
+PUBLIC_LICENCES = ("CC BY 4.0", "CC BY 4.0 (EEA type-approval microdata)", "CC0 1.0", "DL_DE_BY_2_0")
+MARKETS = ("AT", "DE")
+# Engine path -> type. A value is exported only from the selected assertion.
+FIELDS = {
+    "dimensions.own_weight_kg": int, "dimensions.max_permissible_mass_kg": int,
+    "performance.electric_motor_continuous_power_w": int, "performance.electric_motor_peak_power_w": int,
+    "energy.consumption_wh_km.real_world": float, "energy.consumption_wh_km.wltp_combined": float,
+    "energy.battery_usable_wh": int, "energy.battery_gross_wh": int, "emissions.co2_wltp_gpkm": float,
+}
+MANDATORY = ("dimensions.own_weight_kg", "dimensions.max_permissible_mass_kg",
+             "performance.electric_motor_continuous_power_w", "energy.consumption_wh_km.real_world",
+             "emissions.co2_wltp_gpkm")  # required by the CHRONOS adapter, also for a BEV
+# A different measure never substitutes for these (names as in the CHRONOS gate).
+BASIS = {"dimensions.own_weight_kg": "at_statutory_eigengewicht_kg",
+         "performance.electric_motor_continuous_power_w": "homologated_30_min_w"}
+# Stored evidence binding, passed through unchanged (names of the CHRONOS gate).
+BINDING = ("artifact_ref", "artifact_sha256", "edition", "locator", "identity_sha256",
+           "measurement_basis", "acceptance_receipt")
 
 
 def _connect(db_path: Path) -> sqlite3.Connection:
@@ -143,9 +176,15 @@ def _variant(row: sqlite3.Row, offers: list[dict], provenance: dict) -> dict:
     }
 
 
+def _schema_version(conn) -> str:
+    return conn.execute("SELECT value FROM schema_meta WHERE key = 'schema_version'").fetchone()[0]
+
+
 def build(db_path: Path, out_dir: Path) -> None:
     conn = _connect(db_path)
     try:
+        if _schema_version(conn) != "2.0.0":
+            raise ValueError("build() exports only v2.0 databases; use build_v21 for the master")
         configs = conn.execute(
             "SELECT * FROM vehicle_config "
             "WHERE record_status IN ('engine_accepted','published') "
@@ -240,12 +279,331 @@ def build(db_path: Path, out_dir: Path) -> None:
         conn.close()
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Build canonical vehicle index v2")
-    parser.add_argument("--db", required=True, help="Path to SQLite database")
-    parser.add_argument("--out-dir", default="catalog", help="Output directory")
-    args = parser.parse_args()
-    build(Path(args.db), Path(args.out_dir))
+def _value(assertion, kind):
+    try:
+        number = float(assertion["value_text"])
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(number) or number < 0 or (kind is int and number != int(number)):
+        return None
+    return kind(number)
+
+
+def _usable(row, mode: str, local: bool) -> bool:
+    """Rights test for an assertion, offer or production interval."""
+    if mode == "public":
+        return (row["rights_status"] in PUBLIC_RIGHTS and row["source_licence"] in PUBLIC_LICENCES
+                and bool(row["source_url"]) and not row["local_only"])
+    return local or not row["local_only"]
+
+
+def _market_offer(conn, ca_id: str, market: str, mode: str, local: bool, as_of: date):
+    """``(offer, reason)``: the one confirmed orderable new-car list price, or none.
+
+    Competition is decided before rights filtering, so withholding one of two
+    offers can never make the other look unambiguous.
+    """
+    rows = [row for row in conn.execute(
+        "SELECT * FROM market_offer WHERE ca_id = ? AND market = ? AND offer_kind = 'list_cash'"
+        " AND currency = 'EUR' ORDER BY offer_id", (ca_id, market))
+        if index_db.confirmed_orderable(row, as_of)]
+    if len(rows) != 1:
+        return None, "no confirmed orderable offer" if not rows else "competing offers"
+    offer = rows[0]
+    if not offer["tco_ready"] or offer["price_tier"] == "unknown" or offer["list_price_gross_minor"] is None:
+        return None, "offer is not calculation ready"
+    if not _usable(offer, mode, local):
+        return None, "offer may not be exported"
+    return offer, None
+
+
+def _indicative(conn, ca_id: str, market: str, mode: str, local: bool, as_of: date) -> list[dict]:
+    """Price observations that are not confirmed orderable: history, never a record."""
+    return [{
+        "offer_id": str(row["offer_id"]), "offer_label": row["offer_label"], "offer_kind": row["offer_kind"],
+        "currency": row["currency"], "list_price_minor": row["list_price_gross_minor"],
+        "availability": row["availability"], "observed_at": row["observed_at"],
+        "valid_from": row["valid_from"] if row["valid_from_basis"] == "stated" else None,
+        "valid_to": row["valid_to"], "price_tier": row["price_tier"], "source_url": row["source_url"],
+        "license": row["source_licence"], "confirmed_orderable": False,
+    } for row in conn.execute("SELECT * FROM market_offer WHERE ca_id = ? AND market = ? ORDER BY offer_id",
+                              (ca_id, market))
+        if _usable(row, mode, local) and not (row["offer_kind"] == "list_cash" and row["currency"] == "EUR"
+                                              and index_db.confirmed_orderable(row, as_of))]
+
+
+def _identity_evidence(conn, row, market: str, mode: str, local: bool):
+    """``(provenance, reason)``. Every emitted label needs a matching authorised assertion."""
+    labels = {f"identity.{name}": row[column] for name, column in (
+        ("make", "make"), ("make_slug", "make_slug"), ("model", "model"), ("model_slug", "model_slug"),
+        ("generation", "generation"), ("generation_slug", "generation_slug"), ("variant_slug", "variant_slug"),
+        ("variant_name", "variant_slug"), ("trim", "trim_label"), ("body_style", "body_style"),
+        ("powertrain", "powertrain"), ("vehicle_class", "vehicle_class"), ("drivetrain", "drivetrain"))}
+    selected = {a["field_name"]: a for a in conn.execute(
+        "SELECT * FROM source_assertions WHERE ca_id = ? AND is_selected = 1 AND field_name LIKE 'identity.%'"
+        " AND (market IS NULL OR market = ?)", (row["ca_id"], market))}
+    provenance = {}
+    for field, value in labels.items():
+        if value is None:
+            continue
+        assertion = selected.get(field)
+        if mode == "internal":
+            if assertion is not None and assertion["local_only"] and not local:
+                return None, f"LOCAL_ONLY identity field: {field}"
+            if assertion is None:
+                continue
+        elif assertion is None or not _usable(assertion, mode, local):
+            return None, f"missing public rights for identity field: {field}"
+        if assertion["status"] in ("conflict", "unknown") or assertion["value_text"] != value:
+            return None, f"identity field not supported by its evidence: {field}"
+        provenance[field] = _provenance(assertion, row["ca_id"])
+    return provenance, None
+
+
+def _engine_record(conn, row, market: str, mode: str, local: bool, as_of: date):
+    """``(record, reason)`` for one market in the engine's shape; no registration date.
+
+    One record per market: the engine gate binds every field to the record's market.
+    """
+    if row["powertrain"] != "bev":
+        return None, "not a BEV"
+    if conn.execute("SELECT 1 FROM snapshot_refs WHERE ca_id = ? AND conflict_open = 1"
+                    " AND mapping_status = 'accepted'", (row["ca_id"],)).fetchone():
+        return None, "unresolved inventory conflict"
+    selected = {a["field_name"]: a for a in conn.execute(
+        "SELECT * FROM source_assertions WHERE ca_id = ? AND is_selected = 1"
+        " AND status NOT IN ('conflict','unknown') AND (market IS NULL OR market = ?)",
+        (row["ca_id"], market)) if _usable(a, mode, local)}
+    record = {
+        "schema_version": "1.0.0", "variant_id": row["ca_id"], "status": row["record_status"],
+        "identity": {key: row[key] for key in ("make", "make_slug", "model", "model_slug", "generation",
+                                               "generation_slug", "variant_slug", "body_style",
+                                               "powertrain", "vehicle_class")},
+        "performance": {"drive": row["drivetrain"].lower()}, "energy": {"consumption_wh_km": {}},
+        "dimensions": {}, "emissions": {}, "offers": [], "field_provenance": {},
+    }
+    record["identity"].update(trim=row["trim_label"], variant_name=row["variant_slug"])
+    record["identity"] = {key: value for key, value in record["identity"].items() if value is not None}
+    identity, reason = _identity_evidence(conn, row, market, mode, local)
+    if identity is None:
+        return None, reason
+    record["field_provenance"].update(identity)
+    production = conn.execute("SELECT * FROM production_interval WHERE ca_id = ? ORDER BY interval_id",
+                              (row["ca_id"],)).fetchall()
+    # Ambiguity is judged on all intervals; rights only on the single survivor.
+    if len(production) == 1 and production[0]["from_state"] == "closed" and _usable(production[0], mode, local):
+        p = production[0]
+        record["identity"]["production"] = {key: value for key, value in (
+            ("from", p["from_value"]), ("to", p["to_value"]), ("end_status", p["to_state"]),
+            ("observed_at", p["observed_at"]), ("freshness_policy_version", p["freshness_policy_version"]),
+        ) if value is not None}
+    sources = {}
+    for field, kind in FIELDS.items():
+        assertion = selected.get(field)
+        value = None if assertion is None else _value(assertion, kind)
+        if value is None or (field in BASIS and assertion["measurement_basis"] != BASIS[field]):
+            continue
+        target = record
+        *parents, leaf = field.split(".")
+        for part in parents:
+            target = target[part]
+        target[leaf] = value
+        record["field_provenance"][field] = _provenance(assertion, row["ca_id"])
+        if assertion["source_url"]:
+            sources[assertion["source_url"]] = assertion
+    missing = [field for field in MANDATORY if field not in record["field_provenance"]]
+    if missing:
+        return None, "missing selected evidence: " + ", ".join(missing)
+    offer, reason = _market_offer(conn, row["ca_id"], market, mode, local, as_of)
+    if offer is None:
+        return None, reason
+    net = offer["list_price_net_minor"]
+    record["offers"].append({
+        "offer_id": str(offer["offer_id"]), "offer_label": offer["offer_label"], "market": market,
+        "country": market, "currency": "EUR", "list_price_minor": offer["list_price_gross_minor"],
+        "purchase_price_excl_vat_eur": None if net is None else net / 100,
+        "valid_from": offer["valid_from"] if offer["valid_from_basis"] == "stated" else None,
+        "valid_to": offer["valid_to"], "price_date": offer["observed_at"] or offer["valid_from"],
+        "availability": offer["availability"], "vat_basis": offer["vat_basis"], "vat_rate": offer["vat_rate"],
+        "source_url": offer["source_url"], "license": offer["source_licence"], "uncertainty": offer["price_tier"],
+    })
+    for key in ("list_price_minor", "purchase_price_excl_vat_eur"):
+        value = record["offers"][0][key]
+        if value is None:
+            continue
+        path = f"offers.0.{key}"
+        entry = {"status": "approximate", "source_url": offer["source_url"],
+                 "source_date": offer["observed_at"] or offer["valid_from"], "market": market,
+                 "confidence": "estimated", "limitation": "observed price; see offer validity"}
+        # A price binding applies only to exactly this value in exactly this market.
+        bound = selected.get(path)
+        if bound is not None and bound["market"] == market and _value(bound, float) == value:
+            entry = _provenance(bound, row["ca_id"])
+        record["field_provenance"][path] = entry
+    for path in ("identity.powertrain", "identity.vehicle_class"):  # internal records only
+        record["field_provenance"].setdefault(path, {
+            "status": "approximate", "source_url": None, "source_date": None, "market": None,
+            "confidence": "estimated", "limitation": "master identity record; no per-field source"})
+    record["field_provenance"]["variant_id"] = {
+        "status": "approximate", "source_url": None, "source_date": None, "market": None,
+        "confidence": "estimated", "limitation": "internal permanent identifier"}
+    ranks = {"official_authority": "official", "official_manufacturer": "official",
+             "club_test": "medium", "dealer_document": "medium"}
+    record["provenance"] = {"reviewed_by": None, "sources": [
+        {"name": url, "url": url, "retrieved": a["source_date"], "role": "field_evidence",
+         "confidence": ranks.get(a["confidence"], "low")} for url, a in sorted(sources.items())]}
+    tier = confidence_tier({"provenance": record["provenance"]})["tier"] if sources else "low"
+    record["provenance"]["confidence"] = tier if tier in ("low", "medium", "high", "official") else "low"
+    return record, None
+
+
+def _provenance(assertion, ca_id: str) -> dict:
+    entry = {key: assertion[key] for key in ("status", "source_url", "source_date", "confidence",
+                                             "market", "limitation")}
+    entry.update({key: assertion[key] for key in BINDING if assertion[key] is not None})
+    if assertion["artifact_sha256"] is not None:
+        entry["variant_id"] = ca_id
+    return entry
+
+
+def _encode(value) -> bytes:
+    return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def _records(conn, mode: str, local: bool, as_of: date):
+    for row in conn.execute("SELECT * FROM vehicle_config WHERE record_status IN ('engine_accepted','published')"
+                            " AND lifecycle_status = 'active' ORDER BY ca_id").fetchall():
+        for market in MARKETS:
+            yield row, market, *_engine_record(conn, row, market, mode, local, as_of)
+
+
+def _refuse_catalog(target: Path) -> Path:
+    target = Path(target).resolve()
+    catalog = (ROOT / "catalog").resolve()
+    if target == catalog or catalog in target.parents or target in catalog.parents:
+        raise ValueError("v2.1 exports never write into or over catalog/; publication is not authorized")
+    return target
+
+
+def _require_master(master: Path) -> sqlite3.Connection:
+    conn = index_db.connect(master, readonly=True)
+    if _schema_version(conn) != "2.1.0" or index_db._applied(conn).keys() != dict(index_db._migration_files()).keys():
+        conn.close()
+        raise ValueError("a migrated v2.1 master is required")
+    conn.execute("BEGIN")  # one consistent view for the whole export
+    return conn
+
+
+def build_v21(master: Path, out_dir: Path, *, mode: str, as_of: date,
+              allow_internal: bool = False, allow_local_only: bool = False) -> dict:
+    """Export engine records. The output directory is replaced as a whole."""
+    if mode not in ("public", "internal"):
+        raise ValueError("mode must be public or internal")
+    if mode == "internal" and not allow_internal:
+        raise ValueError("internal mode requires allow_internal")
+    if allow_local_only and mode != "internal":
+        raise ValueError("LOCAL_ONLY evidence is internal only")
+    out_dir = _refuse_catalog(out_dir)
+    files, reasons = {}, {}
+    conn = _require_master(master)
+    try:
+        for row, market, record, reason in _records(conn, mode, allow_local_only, as_of):
+            if record is None:
+                reasons.setdefault(row["ca_id"], {})[market] = reason
+            else:
+                files[f"variants/{market}/{row['ca_id']}.json"] = _encode(record)
+        for row in conn.execute("SELECT * FROM vehicle_config WHERE record_status IN ('engine_accepted','published')"
+                                " AND lifecycle_status = 'active' AND powertrain = 'bev' AND NOT EXISTS (SELECT 1 FROM snapshot_refs r"
+                                " WHERE r.ca_id = vehicle_config.ca_id AND r.conflict_open = 1"
+                                " AND r.mapping_status = 'accepted') ORDER BY ca_id").fetchall():
+            for market in MARKETS:
+                if _identity_evidence(conn, row, market, mode, allow_local_only)[0] is None:
+                    continue
+                history = _indicative(conn, row["ca_id"], market, mode, allow_local_only, as_of)
+                if history:
+                    files[f"indicative/{market}/{row['ca_id']}.json"] = _encode(history)
+    finally:
+        conn.close()
+    records = [name for name in files if name.startswith("variants/")]
+    exported = {name.rsplit("/", 1)[1][:-5] for name in records}
+    excluded = {ca_id: "; ".join(f"{m}: {r}" for m, r in sorted(why.items()))
+                for ca_id, why in reasons.items() if ca_id not in exported}
+    manifest = {"mode": mode, "as_of": as_of.isoformat(), "local_only_included": allow_local_only}
+    # Exclusion reasons can name restricted evidence, so only internal output lists them.
+    if mode == "internal":
+        manifest["excluded"] = excluded
+    index_publish.publish(out_dir, files, manifest)
+    return {"exported": len(records), "excluded": excluded}
+
+
+def _is_selector(path: Path) -> bool:
+    try:
+        conn = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)
+        try:
+            return [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")] == ["selector"]
+        finally:
+            conn.close()
+    except sqlite3.DatabaseError:
+        return False
+
+
+def build_selector_index(master: Path, index_path: Path, *, as_of: date) -> int:
+    """Rebuild the disposable selector database (public rights only) atomically."""
+    index_path = _refuse_catalog(index_path)
+    if index_path == Path(master).resolve():
+        raise ValueError("the projection may not overwrite the master")
+    index_db._guard(index_path)  # never over a research inventory
+    if index_path.exists() and not _is_selector(index_path):
+        raise ValueError("refusing to replace a file that is not a selector index")
+    conn = _require_master(master)
+    try:
+        rows = []
+        for row, _, record, _ in _records(conn, "public", False, as_of):
+            if record is None:
+                continue
+            production = record["identity"].get("production", {})
+            for offer in record["offers"]:
+                rows.append((offer["country"], row["make_slug"], row["model_slug"], row["generation_slug"],
+                             row["ca_id"], row["make"], row["model"], row["generation"], row["trim_label"],
+                             row["drivetrain"], production.get("from"), production.get("to"),
+                             production.get("end_status", "unknown"), offer["offer_id"]))
+    finally:
+        conn.close()
+    index_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = index_path.with_name(index_path.name + ".tmp")
+    temporary.unlink(missing_ok=True)
+    out = sqlite3.connect(str(temporary))
+    try:
+        out.execute("CREATE TABLE selector (market TEXT, make_slug TEXT, model_slug TEXT, generation_slug TEXT,"
+                    " ca_id TEXT, make TEXT, model TEXT, generation TEXT, trim_label TEXT, drivetrain TEXT,"
+                    " production_from TEXT, production_to TEXT, end_status TEXT, offer_id INTEGER,"
+                    " PRIMARY KEY (market, ca_id))")
+        out.executemany("INSERT INTO selector VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", sorted(rows, key=lambda r: r[:5]))
+        out.commit()
+    finally:
+        out.close()
+    os.replace(temporary, index_path)
+    return len(rows)
+
+
+def main(argv=None) -> None:
+    parser = argparse.ArgumentParser(description="Export from the CarAutopsy v2.1 master")
+    parser.add_argument("--db", required=True, type=Path, help="Path to the v2.1 master")
+    parser.add_argument("--out-dir", type=Path, help="Export directory (never under catalog/)")
+    parser.add_argument("--index", type=Path, help="Disposable selector database to rebuild")
+    parser.add_argument("--mode", choices=["public", "internal"], default="public")
+    parser.add_argument("--allow-internal", action="store_true")
+    parser.add_argument("--allow-local-only", action="store_true")
+    parser.add_argument("--as-of", type=date.fromisoformat, default=date.today())
+    args = parser.parse_args(argv)
+    if not args.out_dir and not args.index:
+        parser.error("give --out-dir and/or --index")
+    if args.out_dir:
+        result = build_v21(args.db, args.out_dir, mode=args.mode, as_of=args.as_of,
+                           allow_internal=args.allow_internal, allow_local_only=args.allow_local_only)
+        print(f"exported {result['exported']}, excluded {len(result['excluded'])}")
+    if args.index:
+        print("selector rows:", build_selector_index(args.db, args.index, as_of=args.as_of))
 
 
 if __name__ == "__main__":

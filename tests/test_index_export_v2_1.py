@@ -1,0 +1,292 @@
+"""WO-1c AT-6..AT-9, AT-13: public and internal export, projections."""
+import json
+import shutil
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+from index_fixtures import AS_OF, ROOT, assertion, complete, digest, index_db, insert, master, offer
+import build_canonical_index as exporter  # noqa: E402
+
+
+class Export(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.master = master(self.tmp)
+        self.out = self.tmp / "out"
+
+    def export(self, mode="public", out=None, **options):
+        return exporter.build_v21(self.master, out or self.out, mode=mode, as_of=AS_OF, **options)
+
+    def files(self, out=None):
+        out = out or self.out
+        if (out / "CURRENT").is_file():
+            out = exporter.index_publish.load(out)
+        return {p.relative_to(out).as_posix(): p.read_bytes() for p in sorted(out.rglob("*")) if p.is_file()}
+
+    def exported(self):
+        return {p.stem for p in exporter.index_publish.load(self.out).glob("variants/*/*.json")}
+
+    def record(self, ca_id, market="AT"):
+        path = exporter.index_publish.load(self.out) / "variants" / market / f"{ca_id}.json"
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def test_at6_only_allowlisted_rights_and_licences_export(self):
+        ids = {rights: complete(self.master, rights.replace("_", "-"),
+                                rights={"rights_status": rights, "source_licence": "CC0 1.0"})
+               for rights in ("open", "attribution", "research_only", "restricted", "unknown")}
+        complete(self.master, "bad-licence", rights={"source_licence": "all rights reserved"})
+        complete(self.master, "no-url", rights={"source_url": None})
+        self.export()
+        self.assertEqual(self.exported(), {ids["open"], ids["attribution"]})
+        everything = b"".join(self.files().values())
+        for rights in ("research_only", "restricted", "unknown"):
+            self.assertNotIn(ids[rights].encode(), everything)
+
+    def test_at7_internal_needs_flags_and_never_touches_catalog(self):
+        plain = complete(self.master, rights={"rights_status": "restricted"})
+        local = complete(self.master, "awd", rights={})
+        conn = index_db.connect(self.master)
+        field = "dimensions.max_permissible_mass_kg"
+        conn.execute("UPDATE source_assertions SET is_selected = 0 WHERE ca_id = ? AND field_name = ?", (local, field))
+        insert(conn, "source_assertions", ca_id=local, field_name=field, value_text="2400", status="approximate",
+               confidence="estimated", local_only=1, is_selected=1)
+        conn.close()
+        with self.assertRaisesRegex(ValueError, "allow_internal"):
+            self.export("internal")
+        with self.assertRaisesRegex(ValueError, "internal only"):
+            self.export("public", allow_local_only=True)
+        for target in (ROOT / "catalog", ROOT / "catalog" / "variants", ROOT):
+            with self.assertRaisesRegex(ValueError, "catalog"):
+                self.export("internal", target, allow_internal=True)
+        self.export("internal", allow_internal=True)
+        self.assertEqual(self.exported(), {plain})
+        self.export("internal", allow_internal=True, allow_local_only=True)
+        self.assertEqual(self.exported(), {plain, local})
+
+    def test_at8_withdrawn_files_disappear_and_manifest_matches(self):
+        keep, drop = complete(self.master), complete(self.master, "awd")
+        self.export()
+        self.assertEqual(self.exported(), {keep, drop})
+        conn = index_db.connect(self.master)
+        index_db.retire(conn, drop)
+        conn.close()
+        self.export()
+        self.assertEqual(self.exported(), {keep})
+        files = self.files()
+        listed = json.loads(files.pop("manifest.json"))["files"]
+        active = exporter.index_publish.load(self.out)
+        self.assertEqual(listed, {name: digest(active / name) for name in files})
+        self.assertFalse(list(self.out.rglob(f"{drop}.json")))
+
+    def test_unrelated_directory_is_never_replaced(self):
+        (self.out / "keep").mkdir(parents=True)
+        (self.out / "keep" / "me.txt").write_text("x")
+        with self.assertRaisesRegex(ValueError, "not an export"):
+            self.export()
+        self.assertTrue((self.out / "keep" / "me.txt").exists())
+
+    def test_at9_market_currency_powertrain_and_offer_guards(self):
+        good = complete(self.master)
+        complete(self.master, "ch", offers=({"market": "CH", "currency": "CHF"},))
+        complete(self.master, "chf", offers=({"currency": "CHF"},))
+        complete(self.master, "hev", powertrain="hev")
+        complete(self.master, "two", offers=({}, {"offer_label": "other"}))
+        complete(self.master, "expired", offers=({"valid_to": "2026-01-31"},))
+        complete(self.master, "finance", offers=({"offer_kind": "financing_linked"},))
+        result = self.export()
+        self.assertEqual(self.exported(), {good})
+        self.assertEqual(len(result["excluded"]), 6)
+        self.assertEqual(self.selector()[0], {good})
+
+    def everything(self):
+        return b"".join(self.files().values())
+
+    def selector(self):
+        path = self.tmp / "selector.sqlite3"
+        exporter.build_selector_index(self.master, path, as_of=AS_OF)
+        conn = sqlite3.connect(path)
+        try:
+            return {row[0] for row in conn.execute("SELECT ca_id FROM selector")}, path.read_bytes()
+        finally:
+            conn.close()
+
+    def reselect(self, ca_id, field, value, **overrides):
+        conn = index_db.connect(self.master)
+        conn.execute("UPDATE source_assertions SET is_selected = 0 WHERE ca_id = ? AND field_name = ?", (ca_id, field))
+        assertion(conn, ca_id, field, value, **overrides)
+        conn.close()
+
+    def test_restricted_identity_withheld_despite_authorized_numerics(self):
+        good = complete(self.master)
+        bad = complete(self.master, "awd", trim_label="SECRET-TRIM")
+        self.reselect(bad, "identity.trim", "SECRET-TRIM", rights_status="restricted")
+        self.export()
+        ids, blob = self.selector()
+        self.assertEqual((self.exported(), ids), ({good}, {good}))
+        self.assertNotIn(b"SECRET-TRIM", self.everything() + blob)
+
+    def test_labels_must_equal_their_evidence(self):
+        for number, (column, field) in enumerate((("model", "identity.model"), ("trim_label", "identity.trim"),
+                                                  ("body_style", "identity.body_style"))):
+            ca_id = complete(self.master, f"v{number}", **{column: "SECRET-LABEL"})
+            self.reselect(ca_id, field, "Public Label")
+        missing = complete(self.master, "none", trim_label="SECRET-LABEL")
+        conn = index_db.connect(self.master)
+        conn.execute("UPDATE source_assertions SET is_selected = 0 WHERE ca_id = ? AND field_name = 'identity.trim'",
+                     (missing,))
+        conn.close()
+        self.export()
+        ids, blob = self.selector()
+        self.assertEqual((self.exported(), ids), (set(), set()))
+        self.assertNotIn(b"SECRET-LABEL", self.everything() + blob)
+
+    def test_restricted_or_local_only_offers_and_intervals_stay_out(self):
+        restricted = complete(self.master, offers=({"rights_status": "restricted", "offer_label": "SECRET-OFFER"},))
+        local = complete(self.master, "awd", offers=({"local_only": 1, "offer_label": "LOCAL-OFFER"},))
+        dated = complete(self.master, "dated")
+        conn = index_db.connect(self.master)
+        insert(conn, "production_interval", ca_id=dated, from_state="closed", from_value="1999", from_precision="year",
+               to_state="unknown", evidence_ref="test", rights_status="open", source_licence="CC0 1.0",
+               source_url="https://example.test", local_only=1)
+        conn.close()
+        self.export()
+        ids, blob = self.selector()
+        self.assertEqual((self.exported(), ids), ({dated}, {dated}))
+        self.assertNotIn(b"SECRET-OFFER", self.everything() + blob)
+        self.assertNotIn(b"LOCAL-OFFER", self.everything() + blob)
+        self.assertNotIn("production", self.record(dated)["identity"])
+        self.export("internal", allow_internal=True)
+        self.assertNotIn(b"LOCAL-OFFER", self.everything())
+        self.assertNotIn("production", self.record(dated)["identity"])
+        self.export("internal", allow_internal=True, allow_local_only=True)
+        self.assertIn(b"LOCAL-OFFER", self.everything())
+        self.assertEqual(self.record(dated)["identity"]["production"]["from"], "1999")
+        self.assertIn(local, self.exported())
+        self.assertIn(restricted, self.exported())
+
+    def test_withheld_rows_never_resolve_an_ambiguity(self):
+        ca_id = complete(self.master, offers=({}, {"offer_label": "hidden", "rights_status": "restricted"}))
+        dated = complete(self.master, "awd")
+        conn = index_db.connect(self.master)
+        for value, rights in (("2024", "open"), ("2025", "restricted")):
+            insert(conn, "production_interval", ca_id=dated, from_state="closed", from_value=value,
+                   from_precision="year", to_state="unknown", evidence_ref="test", rights_status=rights,
+                   source_licence="CC0 1.0", source_url="https://example.test")
+        conn.close()
+        self.export()
+        self.assertNotIn(ca_id, self.exported())
+        self.assertNotIn("production", self.record(dated)["identity"])
+
+    def test_only_confirmed_orderable_prices_enter_records_and_selector(self):
+        cases = {"unknown": {"availability": "unknown"}, "used": {"availability": "used_only"},
+                 "stock": {"availability": "in_stock_only"}, "open-ended": {"valid_to": None},
+                 "observed": {"valid_from_basis": "observation_date"}, "expired": {"valid_to": "2026-01-31"},
+                 "future": {"valid_from": "2027-01-01", "valid_to": "2027-02-01"}}
+        ids = {name: complete(self.master, name, offers=(change,)) for name, change in cases.items()}
+        good = complete(self.master)
+        self.export()
+        self.assertEqual((self.exported(), self.selector()[0]), ({good}, {good}))
+        active = exporter.index_publish.load(self.out)
+        history = {p.stem for p in active.glob("indicative/*/*.json")}
+        self.assertEqual(history, set(ids.values()))
+        rows = json.loads((active / "indicative" / "AT" / f"{ids['expired']}.json").read_text())
+        self.assertEqual([row["confirmed_orderable"] for row in rows], [False])
+
+    def test_unknown_production_start_exports_without_a_date(self):
+        ca_id = complete(self.master, prod_from=None, prod_span_status="unknown")
+        self.export()
+        self.assertNotIn("production", self.record(ca_id)["identity"])
+        self.assertEqual(self.selector()[0], {ca_id})
+
+    def test_engine_record_contract(self):
+        ca_id = complete(self.master, offers=({}, {"market": "DE"}))
+        self.export()
+        record = self.record(ca_id)
+        self.assertNotIn("registration", record)
+        self.assertNotIn("model_year_from", record["identity"])
+        self.assertNotIn("tco_ready", json.dumps(record))
+        self.assertEqual([o["country"] for o in record["offers"]], ["AT"])
+        self.assertEqual([o["country"] for o in self.record(ca_id, "DE")["offers"]], ["DE"])
+        self.assertEqual(record["offers"][0]["valid_to"], "2026-12-31")
+        self.assertEqual(record["offers"][0]["valid_from"], "2026-01-01")
+        for path in ("variant_id", "identity.powertrain", "identity.vehicle_class", "dimensions.own_weight_kg",
+                     "energy.consumption_wh_km.real_world", "offers.0.list_price_minor"):
+            self.assertIn(path, record["field_provenance"])
+        from jsonschema import Draft202012Validator
+        schema = json.loads((ROOT / "schemas/vehicle-variant.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual([e.message for e in Draft202012Validator(schema).iter_errors(record)], [])
+
+    def test_production_interval_needs_public_rights(self):
+        ids = {}
+        for variant, rights in (("rwd", "open"), ("awd", "restricted")):
+            ids[rights] = complete(self.master, variant)
+            conn = index_db.connect(self.master)
+            insert(conn, "production_interval", ca_id=ids[rights], from_state="closed", from_value="2025",
+                   from_precision="year", to_state="unknown", evidence_ref="test", rights_status=rights,
+                   source_licence="CC0 1.0", source_url="https://example.test")
+            conn.close()
+        self.export()
+        read = lambda key: self.record(ids[key])["identity"]
+        self.assertEqual(read("open")["production"]["from"], "2025")
+        self.assertNotIn("production", read("restricted"))
+
+    def test_selector_build_never_overwrites_another_database(self):
+        other = self.tmp / "other.sqlite3"
+        other.write_bytes(b"keep me")
+        for target in (other, self.tmp / "carautopsy.db"):
+            with self.assertRaises((ValueError, index_db.MasterError)):
+                exporter.build_selector_index(self.master, target, as_of=AS_OF)
+        self.assertEqual(other.read_bytes(), b"keep me")
+
+    def test_evidence_applies_only_to_its_market_and_keeps_its_binding(self):
+        ca_id = complete(self.master, offers=({}, {"market": "DE"}))
+        conn = index_db.connect(self.master)
+        field = "energy.battery_usable_wh"
+        binding = dict(artifact_ref="test/a.txt", artifact_sha256="a" * 64, edition="e1", locator="p1",
+                       identity_sha256="b" * 64, measurement_basis="test", acceptance_receipt="r1")
+        insert(conn, "source_assertions", ca_id=ca_id, field_name=field, value_text="60000", market="AT",
+               status="approximate", confidence="estimated", source_url="https://example.test",
+               rights_status="open", source_licence="CC0 1.0", is_selected=1, **binding)
+        conn.close()
+        self.export()
+        entry = self.record(ca_id)["field_provenance"][field]
+        self.assertEqual({k: entry[k] for k in binding}, binding)
+        self.assertEqual((entry["variant_id"], entry["market"]), (ca_id, "AT"))
+        self.assertNotIn(field, self.record(ca_id, "DE")["field_provenance"])
+        self.assertNotIn("battery_usable_wh", self.record(ca_id, "DE")["energy"])
+
+    def test_wrong_weight_or_power_basis_never_substitutes(self):
+        ca_id = complete(self.master)
+        conn = index_db.connect(self.master)
+        conn.execute("UPDATE source_assertions SET is_selected = 0 WHERE field_name = 'dimensions.own_weight_kg'")
+        insert(conn, "source_assertions", ca_id=ca_id, field_name="dimensions.own_weight_kg", value_text="1900",
+               status="approximate", confidence="estimated", measurement_basis="eu_mro", source_url="https://example.test",
+               rights_status="open", source_licence="CC0 1.0", is_selected=1)
+        conn.close()
+        self.assertIn("dimensions.own_weight_kg", self.export()["excluded"][ca_id])
+
+    def test_at13_deterministic_exports_and_disposable_index(self):
+        complete(self.master)
+        complete(self.master, "awd")
+        before = self.files(self.tmp)
+        self.export()
+        self.export(out=self.tmp / "again")
+        self.assertEqual(self.files(), self.files(self.tmp / "again"))
+        first, second = self.tmp / "index" / "a.sqlite3", self.tmp / "index" / "b.sqlite3"
+        self.assertEqual(exporter.build_selector_index(self.master, first, as_of=AS_OF), 2)
+        exporter.build_selector_index(self.master, second, as_of=AS_OF)
+        self.assertEqual(first.read_bytes(), second.read_bytes())
+        self.assertEqual(self.files(self.tmp)["master.sqlite3"], before["master.sqlite3"])
+        with self.assertRaisesRegex(ValueError, "overwrite the master"):
+            exporter.build_selector_index(self.master, self.master, as_of=AS_OF)
+
+    def test_legacy_path_and_master_never_mix(self):
+        with self.assertRaisesRegex(ValueError, "only v2.0"):
+            exporter.build(self.master, self.out)
+
+
+if __name__ == "__main__":
+    unittest.main()
