@@ -39,6 +39,7 @@ from engine.report import validate as report_validate  # noqa: E402
 from engine.finance import cash_purchase, lease, loan, vehicle_from_finance  # noqa: E402
 from engine.market_offer import eligible_offer_index  # noqa: E402
 from engine import registration  # noqa: E402
+from engine.temporal import year_applicability  # noqa: E402
 
 VARIANT_DIR = ROOT / "catalog" / "variants"
 ALLOWED_ORIGINS = {"http://localhost:3000", "http://127.0.0.1:3000"}
@@ -257,14 +258,14 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
             continue
         if body_style and str(identity.get("body_style") or "").lower() != body_style.lower():
             continue
+        applicability = None
         if year:
             try:
                 target = int(year)
             except ValueError:
                 continue
-            lo = identity.get("model_year_from")
-            hi = identity.get("model_year_to") or lo
-            if lo is not None and not (int(lo) <= target <= int(hi)):
+            applicability = year_applicability(identity, target)
+            if applicability == "none":
                 continue
         if query:
             haystack = " ".join(str(identity.get(k) or "") for k in
@@ -282,6 +283,7 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
             "generation": identity.get("generation"),
             "model_year_from": identity.get("model_year_from"),
             "model_year_to": identity.get("model_year_to"),
+            "year_applicability": applicability,
             "powertrain": identity.get("powertrain"),
             "vehicle_class": identity.get("vehicle_class"),
             "body_style": identity.get("body_style"),

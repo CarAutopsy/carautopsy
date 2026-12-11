@@ -1,0 +1,24 @@
+{
+  "country": "AT",
+  "registration_date": "2027-01-01",
+  "ownership_start": "2027-01-01",
+  "gross_price_eur": 41970,
+  "own_weight_kg": 1906,
+  "maximum_mass_kg": 2416,
+  "continuous_power_kw": 110,
+  "consumption_kwh_100km": 14.0,
+  "annual_km": 15000,
+  "years": 5,
+  "electricity_tariff": 0.3,
+  "identity": {
+    "make": "Tesla",
+    "model": "Model Y",
+    "variant_name": "Standard RWD"
+  },
+  "finance": {
+    "type": "cash",
+    "acquisition_basis": "gross",
+    "resale_cents": 1800000,
+    "fees_cents": 0
+  }
+}

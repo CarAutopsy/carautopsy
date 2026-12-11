@@ -134,8 +134,8 @@ const deriveSaleStatus = ({ id, generation, segment, productionFrom, productionT
     priceYear < CURRENT_MODEL_YEAR - 1;
 
   if (isHistoricalSegment || hasMarker || onlyHistoricalPrice || agedOut) {
-    const endYear = productionToExplicit ?? (productionFrom !== null ? Math.min(productionFrom, 2024) : 2024);
-    return { saleStatus: SALE_STATUS.DISCONTINUED, productionTo: endYear };
+    // An end year is evidence or unknown; it is never invented (D3).
+    return { saleStatus: SALE_STATUS.DISCONTINUED, productionTo: productionToExplicit };
   }
   return { saleStatus: SALE_STATUS.ACTIVE_NEW, productionTo: productionToExplicit };
 };
@@ -147,7 +147,8 @@ const formatSpanLabel = (productionFrom, productionTo, saleStatus) => {
     }
     return productionFrom ? `${productionFrom} (discontinued)` : "Discontinued";
   }
-  return productionFrom ? `${productionFrom}–present` : "Active model";
+  if (productionFrom && productionTo) return `${productionFrom}–${productionTo}`;
+  return productionFrom ? `from ${productionFrom} (end not recorded)` : "Active model";
 };
 
 /**
@@ -460,8 +461,8 @@ export function getModelOptions(records, make, mode = "all") {
 
 function spanYearsForRecord(rec) {
   if (rec.productionFrom === null) return rec.offerYears ?? [];
-  if (rec.yearEvidenceOnly && rec.productionTo === null) return [...new Set([rec.productionFrom,...(rec.offerYears ?? [])])];
-  const end = rec.productionTo !== null ? Math.min(rec.productionTo, CURRENT_MODEL_YEAR + 1) : CURRENT_MODEL_YEAR;
+  if (rec.productionTo === null) return [...new Set([rec.productionFrom,...(rec.offerYears ?? [])])];
+  const end = rec.productionTo;
   if (end < rec.productionFrom) return [rec.productionFrom];
   const years = [];
   for (let y = rec.productionFrom; y <= end; y += 1) years.push(y);
@@ -475,8 +476,8 @@ function matchesYear(rec, yearToken) {
   if (yr === null) return false;
   if (rec.offerYears?.includes(yr)) return true;
   if (rec.productionFrom === null) return false;
-  if (rec.yearEvidenceOnly && rec.productionTo === null) return yr === rec.productionFrom;
-  const end = rec.productionTo !== null ? rec.productionTo : CURRENT_MODEL_YEAR;
+  if (rec.productionTo === null) return yr === rec.productionFrom;
+  const end = rec.productionTo;
   return yr >= rec.productionFrom && yr <= Math.max(rec.productionFrom, end);
 }
 

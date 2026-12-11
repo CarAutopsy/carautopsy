@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   POPULAR_MAKES,
-  CURRENT_MODEL_YEAR,
   SALE_STATUS,
   YEAR_UNSPECIFIED,
   TYPE_ALL,
@@ -133,12 +132,12 @@ test("buildSelectorIndex deduplicates shadow rows and assigns production spans a
   assert.equal(lrawd.productionTo, null);
   assert.equal(lrawd.saleStatus, SALE_STATUS.ACTIVE_NEW);
   assert.equal(lrawd.priceYear, 2026);
-  assert.equal(lrawd.productionSpanLabel, "2023–present");
+  assert.equal(lrawd.productionSpanLabel, "from 2023 (end not recorded)");
 
   const disc = index.find(r => r.id === "tesla.model-3.pre-highland.long-range-awd.my2021.bev");
   assert.equal(disc.saleStatus, SALE_STATUS.DISCONTINUED);
   assert.equal(disc.productionFrom, 2021);
-  assert.equal(disc.productionTo, 2021);
+  assert.equal(disc.productionTo, null);
 });
 
 test("production spans match 2026 in New mode and expose discontinued models only in Used mode", () => {
@@ -151,9 +150,9 @@ test("production spans match 2026 in New mode and expose discontinued models onl
   const models = getModelOptions(index, "tesla", "new");
   assert.deepEqual(models, ["Model 3"]);
 
-  // In NEW mode: active 2023 Highland matches 2026, 2025, 2024, 2023; 2021 Pre-Highland is excluded.
+  // An unrecorded end covers only the start year (D3); 2021 Pre-Highland is excluded.
   const newYears = getYearOptions(index, "Tesla", "Model 3", "new");
-  assert.deepEqual(newYears.years, [CURRENT_MODEL_YEAR, 2025, 2024, 2023]);
+  assert.deepEqual(newYears.years, [2025, 2023]);
   assert.equal(newYears.years.includes(2021), false);
   assert.equal(newYears.hasUnspecified, true);
 
@@ -161,16 +160,12 @@ test("production spans match 2026 in New mode and expose discontinued models onl
   const usedYears = getYearOptions(index, "Tesla", "Model 3", "used");
   assert.equal(usedYears.years.includes(2021), true);
 
-  // Selecting 2026 in NEW mode returns the 2023–present Long Range AWD AND 2025 RWD,
-  // with NO spurious "All body types / other" fallback when all trims share a body type.
-  const types2026 = getTypeOptions(index, "Tesla", "Model 3", "2026", "new");
-  assert.deepEqual(types2026.types, ["Sedan (Highland)"]);
-  assert.equal(types2026.hasAllFallback, false);
-  const engines2026 = getEngineOptions(index, "Tesla", "Model 3", "2026", "Sedan (Highland)", "new");
-  assert.deepEqual(
-    engines2026.map(e => e.id),
-    ["tesla.model-3.highland.long-range-awd.my2023.bev", "tesla.model-3.highland.rwd.my2025.bev"],
-  );
+  // 2025 returns only the 2025 record; the 2023 record is not stretched forward.
+  const types2025 = getTypeOptions(index, "Tesla", "Model 3", "2025", "new");
+  assert.deepEqual(types2025.types, ["Sedan (Highland)"]);
+  assert.equal(types2025.hasAllFallback, false);
+  const engines2025 = getEngineOptions(index, "Tesla", "Model 3", "2025", "Sedan (Highland)", "new");
+  assert.deepEqual(engines2025.map(e => e.id), ["tesla.model-3.highland.rwd.my2025.bev"]);
 
   // Selecting 2021 in USED mode finds Pre-Highland.
   const usedEngines2021 = getEngineOptions(index, "Tesla", "Model 3", "2021", "Sedan (Pre-Highland)", "used");
