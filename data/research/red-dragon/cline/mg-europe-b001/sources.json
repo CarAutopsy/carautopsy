@@ -1,0 +1,16 @@
+{
+  "schema_version": "dragon-mg-sources-1",
+  "packet": "DRAGON-MG-EUROPE-B001 (lane kickoff, non-overlapping with XPENG/Chery/BYD)",
+  "rationale": "MG (SAIC) identified as next uncovered high-volume Chinese EV family in the Grand Ledger: 8 configurations, zero prior NEXUS submissions (Leapmotor+smart covered by closed #197 from another lane; BYD excluded per owner instruction). MG is the highest-volume Chinese brand in Europe.",
+  "ledger_targets": ["mg.mg4-ev-urban.luxury-design-edition.bev", "mg.mg4-ev-urban.comfort-standard-range.unknown", "mg.mg4-ev-urban.comfort-long-range.unknown", "mg.mgs5-ev.comfort-standard-range.bev", "mg.mgs5-ev.comfort-long-range.bev", "mg.mgs5-ev.luxury-long-range.bev", "mg.hs-phev-comfort-luxury.standard.phev", "mg.zs-hybrid-select-comfort-luxury.standard.hev"],
+  "sources": [
+    { "id": "mg4-urban-at-12.26", "url": "https://media.mgmotor.eu/MG4-Urban_Brochure_EU_AT-12.26-WEB.pdf", "sha256": "efcc839bad14a54f4c15f42fecdf13e14eccbc7d8d12ed0cde136d281986510a", "bytes": 2540316, "pages": 40, "market": "AT", "language": "de", "edition": "12.26 brochure", "issuer": "MG Motor Europe via mgmotor.at brochure page (media.mgmotor.eu)" },
+    { "id": "mg4-mce-at-10.26", "url": "https://media.mgmotor.eu/MG4-MCE_Brochure_EU_Digital_AT-10.26WEBNew-compressed.pdf", "sha256": "919591a2373eb4e6eabc5868695762156d41f4e9d2b24601893cc93fe58e2589", "bytes": 3033429, "pages": 40, "market": "AT", "edition": "10.26 (MG4 MCE)" },
+    { "id": "mgs5ev-at-7.26", "url": "https://media.mgmotor.eu/EU-Brochure-MGS5EV-7.26_AT-WEB.pdf", "sha256": "a3f9db02b73fc672733ea8ef53c3d121de38283b1ce555367db73a8fbd47d708", "bytes": 3122257, "pages": 48, "market": "AT", "edition": "7.26" },
+    { "id": "mg-hs-range-at-7.26", "url": "https://media.mgmotor.eu/MG-HS-Range-Broschuere_AT_7.26.pdf", "sha256": "609fce01c7812664f8dadf265a936adaf7de3008e8156a8dbabf7ca951af8cde", "bytes": 1964457, "pages": 32, "market": "AT", "edition": "7.26" },
+    { "id": "mg-zs-range-7.26", "url": "https://media.mgmotor.eu/MG-ZS-Range-Broschuere-7.26-WEB.pdf", "sha256": "16b52149d4c4f88fabebe024123d7ab25b8079f01ed26507d052168b9d413320", "bytes": 1785110, "pages": 25, "market": "EU-wide (7.26)" },
+    { "id": "mg-im5-preise-de-2026-08-19", "url": "https://media.mgmotor.eu/260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf", "sha256": "eeac8b4f4ba2e14147c6133b0b73c01ac502e794f9a21f426a13d243cc77b738", "bytes": 2094787, "pages": 5, "market": "DE", "currency": "EUR", "document_type": "Preise und Ausstattung (price + equipment list)" },
+    { "id": "mg-im6-preise-de-2026-08-19", "url": "https://media.mgmotor.eu/260819_MG_IM6_Preise_Ausstattung_DE_DS.pdf", "sha256": "d4f8b98130e76f02d3df13ab7b72ce898f993315a4613d1c07cac6e203348706", "bytes": 1988377, "pages": 5, "market": "DE", "document_type": "Preise und Ausstattung" }
+  ],
+  "retrieved_utc": "2026-12-07T17:00Z-17:15Z window (filesystem evidence; measured, not constructed)"
+}
