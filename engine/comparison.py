@@ -1,108 +1,135 @@
-"""Side-by-side operating-cost comparison over stored engine scenarios.
+"""Side-by-side comparison of stored scenarios.
 
-Energy and tyres are linear in distance and energy is linear in the tariff;
-tax, maintenance, insurance and inspection do not change with either.
+The server resolves each scenario by ID from the repository. Stored figures are
+shown unchanged as a historical reference. Changed assumptions rerun
+``tco_engine.calculate_tco``; there is no scaling model here. A scenario the
+engine cannot reproduce at its baseline is never recalculated.
 """
 from __future__ import annotations
 
+import copy
+import hashlib
+import json
 import math
+import sys
+from pathlib import Path
 from typing import Any
 
-BASELINE_KM = 15000
-MARKET_TARIFF = {"AT": 0.35, "DE": 0.3618}  # country-packs/<market>/defaults.yaml
-FIELDS = ("energy_5y_eur", "tyres_5y_eur", "motor_tax_horizon_eur", "maintenance_5y_eur",
-          "insurance_5y_eur", "inspection_5y_eur")
-COST_SCOPE = "5y operating + statutory tax only (excludes vehicle purchase price, depreciation, and financing)"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts")]
+
+import tco_engine  # noqa: E402
+from build_r_int_010_tco_suite import build_engine_payload, pick_eu_offer  # noqa: E402
+
+SOURCES = ("data/inventory/ev_tco_scenarios_expanded.json", "data/inventory/ev_tco_scenarios_10.json")
+INVENTORY = "data/inventory/consolidated_vehicle_inventory.json"
+EVIDENCE_LABEL = ("Indicative only: draft statutory pack and an observed price that is not confirmed "
+                  "as current or orderable.")
+RESULT_FIELDS = ("list_price_eur", "nova_eur", "motor_tax_monthly_eur", "motor_tax_horizon_eur",
+                 "energy_5y_eur", "maintenance_5y_eur", "insurance_5y_eur", "tyres_5y_eur",
+                 "inspection_5y_eur", "total_5y_eur", "monthly_eur")
+REPRODUCED = ("total_5y_eur", "motor_tax_horizon_eur", "energy_5y_eur", "tyres_5y_eur", "inspection_5y_eur")
 
 
-def _finite(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+def load_scenarios(root: Path = ROOT) -> tuple[dict[str, dict], str | None, str | None]:
+    """``(rows by "config_id::market", scenario registration date, revision)``."""
+    for name in SOURCES:
+        path = root / name
+        if path.is_file():
+            raw = path.read_bytes()
+            document = json.loads(raw)
+            rows = {f"{row['config_id']}::{row['market']}": row for row in document["scenarios"]
+                    if row.get("visibility") == "PUBLIC_ONLY"}
+            digest = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()[:16]
+            return rows, document.get("scenario_registration_date"), digest
+    return {}, None, None
 
 
-def _round2(value: float) -> float:
-    return math.floor(value * 100 + 0.5) / 100
+def _tariff(value: Any) -> float | None:
+    if value is None or value == "":
+        return None
+    number = float(value)
+    if not 0 < number < 10:
+        raise ValueError("electricity tariff must be a positive EUR/kWh value")
+    return number
 
 
-def _km(value: Any) -> int:
-    return value if _finite(value) and 1000 <= value <= 100000 else BASELINE_KM
+def _engine_run(row, configuration, registered, taxes, defaults, inspections):
+    offer = pick_eu_offer(configuration, row["market"])
+    payload = build_engine_payload(configuration, row["market"], float(offer["price_value"]),
+                                   row["consumption_basis"], row["consumption_kwh_100km"])
+    return tco_engine.calculate_tco(payload, taxes, defaults, inspections, allow_draft=True,
+                                    country=row["market"], scenario_registration_date=registered)
 
 
-def _tariff(value: Any):
-    if isinstance(value, str) and value.strip():
-        try:
-            value = float(value.strip())
-        except ValueError:
-            return None
-    return value if _finite(value) and value > 0 else None
+def _row(stored, registered, configuration, annual_km, tariff, root) -> dict[str, Any]:
+    for field in (*REPRODUCED, "maintenance_5y_eur", "insurance_5y_eur", "monthly_eur"):
+        value = stored.get(field)
+        if type(value) not in (int, float) or not math.isfinite(value):
+            raise ValueError(f"TCO scenario {stored.get('config_id')} has missing or non-finite {field}; refusing to show costs")
+    taxes, defaults, inspections = tco_engine.load_country_config(root, stored["market"])
+    base_km = defaults["annual_km_default"]
+    base_tariff = defaults["electricity"]["default_tariff_eur_kwh"]
+    km = base_km if annual_km is None else annual_km
+    rate = base_tariff if tariff is None else tariff
+    years = int(defaults["horizon_years_default"])
+    reference = {**stored, "annual_km": base_km, "isUserAssumption": False, "recomputeBlocked": None,
+                 "provenanceBadge": f"Historical reference · {stored.get('country_pack')}",
+                 "cost_per_km_eur": round(stored["total_5y_eur"] / (base_km * years), 2)}
+    if km == base_km and rate == base_tariff:
+        return reference
+    try:
+        if configuration is None or not registered:
+            raise ValueError("the scenario inputs are no longer available")
+        baseline = _engine_run(stored, configuration, registered, taxes, defaults, inspections)
+        if any(baseline[field] != stored.get(field) for field in REPRODUCED):
+            raise ValueError("the engine does not reproduce the stored figures")
+        changed = copy.deepcopy(defaults)
+        changed["annual_km_default"] = km
+        changed["electricity"]["default_tariff_eur_kwh"] = rate
+        result = _engine_run(stored, configuration, registered, taxes, changed, inspections)
+    except (ValueError, KeyError, TypeError) as error:
+        return {**reference, "recomputeBlocked": str(error),
+                "provenanceBadge": "Historical reference · recalculation blocked"}
+    parts = ([f"{km} km/yr"] if km != base_km else []) + ([f"EUR {rate}/kWh"] if rate != base_tariff else [])
+    return {**stored, **{field: result[field] for field in RESULT_FIELDS}, "annual_km": km,
+            "operating_5y_excl_list_eur": result["total_5y_eur"], "isUserAssumption": True,
+            "recomputeBlocked": None, **({"tariff_eur_kwh": rate, "baseline_tariff_eur_kwh": base_tariff}
+                                         if rate != base_tariff else {}),
+            "provenanceBadge": f"USER_ASSUMPTION ({'; '.join(parts)}); engine recalculation, draft pack",
+            "cost_per_km_eur": round(result["total_5y_eur"] / (km * years), 2)}
 
 
-def _operating(row: dict[str, Any]) -> float:
-    return _round2(sum(row[field] for field in ("motor_tax_horizon_eur", "energy_5y_eur", "maintenance_5y_eur",
-                                                "insurance_5y_eur", "tyres_5y_eur", "inspection_5y_eur")))
-
-
-def _money_per_kwh(value: float) -> str:
-    text = f"{value:,.4f}".rstrip("0")
-    return f"€{text}{'0' * (2 - len(text.split('.')[1]))}/kWh" if len(text.split(".")[1]) < 2 else f"€{text}/kWh"
-
-
-def scale_scenario(scenario: dict[str, Any], annual_km: Any = BASELINE_KM, tariff: Any = None) -> dict[str, Any]:
-    market = str(scenario.get("market") or "").strip().upper()
-    if market not in MARKET_TARIFF:
-        raise ValueError(f"Missing or unsupported TCO market identity: {scenario.get('market')!r}")
-    for field in FIELDS:
-        if not _finite(scenario.get(field)):
-            raise ValueError(f"TCO scenario {scenario.get('config_id', '(unknown config_id)')} has missing or "
-                             f"non-finite {field}; refusing to compute costs")
-    km = int(_km(annual_km))
-    row = {**scenario, "annual_km": km}
-    if km == BASELINE_KM:
-        stored = scenario.get("operating_5y_excl_list_eur")
-        operating = stored if _finite(stored) else _operating(scenario)
-        row.update(isUserAssumption=False,
-                   provenanceBadge=f"{scenario.get('country_pack_status')} ({scenario.get('country_pack')})")
-    else:
-        ratio = km / BASELINE_KM
-        row.update(energy_5y_eur=_round2(scenario["energy_5y_eur"] * ratio),
-                   tyres_5y_eur=_round2(scenario["tyres_5y_eur"] * ratio))
-        operating = _operating(row)
-        row.update(operating_5y_excl_list_eur=operating, total_5y_eur=operating,
-                   monthly_eur=_round2(operating / 60), isUserAssumption=True,
-                   provenanceBadge=f"USER_ASSUMPTION (energy and tyres scaled to {km} km/yr; draft statutory pack)")
-    custom = _tariff(tariff)
-    baseline = _tariff(scenario.get("electricity_tariff_eur_kwh")) or MARKET_TARIFF[market]
-    if custom is not None and custom != baseline:
-        row["energy_5y_eur"] = _round2(row["energy_5y_eur"] * (custom / baseline))
-        operating = _operating(row)
-        parts = ([f"energy and tyres scaled to {km} km/yr"] if km != BASELINE_KM else []) + [
-            f"electricity tariff {_money_per_kwh(custom)} vs baseline {_money_per_kwh(baseline)}"]
-        row.update(operating_5y_excl_list_eur=operating, total_5y_eur=operating,
-                   monthly_eur=_round2(operating / 60), tariff_eur_kwh=custom, baseline_tariff_eur_kwh=baseline,
-                   isUserAssumption=True,
-                   provenanceBadge=f"USER_ASSUMPTION ({'; '.join(parts)}; draft statutory pack)")
-    row["cost_per_km_eur"] = _round2(operating / (km * 5))
-    row["other_ops_5y_eur"] = _round2(row["maintenance_5y_eur"] + row["insurance_5y_eur"]
-                                      + row["tyres_5y_eur"] + row["inspection_5y_eur"])
-    return row
-
-
-def compare(scenarios: list[dict[str, Any]], annual_km: Any = BASELINE_KM, tariff: Any = None) -> dict[str, Any]:
-    km, custom = int(_km(annual_km)), _tariff(tariff)
-    scaled = [scale_scenario(item, km, custom) for item in scenarios]
-    cheapest = min(scaled, key=lambda row: row["monthly_eur"]) if scaled else None
-    rows = [{**row,
-             "deltaMonthlyEur": _round2(row["monthly_eur"] - cheapest["monthly_eur"]),
-             "delta5yEur": _round2(row["total_5y_eur"] - cheapest["total_5y_eur"]),
-             "isLowestMonthly": row["monthly_eur"] == cheapest["monthly_eur"]} for row in scaled]
-    assumed = km != BASELINE_KM or any(row["isUserAssumption"] for row in rows)
+def compare(ids: list[str], annual_km: Any = None, tariff: Any = None, root: Path = ROOT) -> dict[str, Any]:
+    if not isinstance(ids, list) or len(ids) > 3 or not all(isinstance(item, str) for item in ids):
+        raise ValueError("ids must list at most three scenario keys")
+    if annual_km is not None and (type(annual_km) is not int or not 1000 <= annual_km <= 100000):
+        raise ValueError("annual_km must be a whole number from 1000 to 100000")
+    rate = _tariff(tariff)
+    stored, registered, revision = load_scenarios(root)
+    unknown = [key for key in ids if key not in stored]
+    if unknown:
+        raise ValueError(f"unknown or non-public scenario: {unknown[0]}")
+    inventory = json.loads((root / INVENTORY).read_text(encoding="utf-8"))["configurations"] if ids else []
+    configurations = {item["config_id"]: item for item in inventory}
+    rows = [_row(stored[key], registered, configurations.get(stored[key]["config_id"]), annual_km, rate, root)
+            for key in ids]
+    # Rows are ranked only when all of them rest on the same assumptions.
+    comparable = bool(rows) and not any(row["recomputeBlocked"] for row in rows)
+    cheapest = min(rows, key=lambda row: row["monthly_eur"]) if comparable else None
+    for row in rows:
+        row["deltaMonthlyEur"] = round(row["monthly_eur"] - cheapest["monthly_eur"], 2) if cheapest else None
+        row["delta5yEur"] = round(row["total_5y_eur"] - cheapest["total_5y_eur"], 2) if cheapest else None
+        row["isLowestMonthly"] = bool(cheapest) and row["monthly_eur"] == cheapest["monthly_eur"]
+    km = annual_km if annual_km is not None else (rows[0]["annual_km"] if rows else 15000)
     return {
-        "annualKm": km, "tariffEurPerKwh": custom, "isUserAssumption": assumed, "rows": rows,
-        "summary": {
-            "count": len(rows), "annualKm": km, "tariffEurPerKwh": custom, "isUserAssumption": assumed,
-            "costScope": COST_SCOPE,
-            "cheapestConfigId": cheapest and cheapest.get("config_id"),
-            "cheapestLabel": cheapest and cheapest.get("label"),
-            "cheapestMonthlyEur": cheapest and cheapest["monthly_eur"],
-            "cheapestTotal5yEur": cheapest and cheapest["total_5y_eur"],
-        },
+        "annualKm": km, "tariffEurPerKwh": rate, "scenarioRevision": revision,
+        "evidenceLabel": EVIDENCE_LABEL, "isUserAssumption": any(row["isUserAssumption"] for row in rows),
+        "rows": rows,
+        "summary": {"count": len(rows), "annualKm": km,
+                    "isUserAssumption": any(row["isUserAssumption"] for row in rows),
+                    "cheapestConfigId": cheapest and cheapest["config_id"],
+                    "cheapestLabel": cheapest and cheapest["label"],
+                    "cheapestMonthlyEur": cheapest and cheapest["monthly_eur"],
+                    "cheapestTotal5yEur": cheapest and cheapest["total_5y_eur"]},
     }

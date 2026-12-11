@@ -1091,10 +1091,10 @@ class Handler(BaseHTTPRequestHandler):
             if parsed.path == "/scenario":
                 _json(self, 200, _calculate_scenario(payload))
             elif parsed.path == "/compare-scenarios":
-                rows = payload.get("rows")
-                if not isinstance(rows, list) or len(rows) > 3 or not all(isinstance(r, dict) for r in rows):
-                    raise ValueError("rows must be a list of at most three scenarios")
-                _json(self, 200, compare_scenarios(rows, payload.get("annual_km"), payload.get("tariff_eur_kwh")))
+                if set(payload) - {"ids", "annual_km", "tariff_eur_kwh"}:
+                    _json(self, 400, {"error": "only scenario ids and assumptions are accepted"})
+                    return
+                _json(self, 200, compare_scenarios(payload.get("ids"), payload.get("annual_km"), payload.get("tariff_eur_kwh")))
             elif parsed.path == "/year-projection":
                 _json(self, 200, _year_projection(payload))
             elif parsed.path == "/estimate-bev":
