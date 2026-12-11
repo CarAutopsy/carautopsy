@@ -1047,11 +1047,15 @@ class Handler(BaseHTTPRequestHandler):
                 _json(self, 200, {"makes": makes, "models": models, "body_styles": body_styles, "powertrains": powertrains})
             elif parsed.path == "/vehicles":
                 qs = parse_qs(parsed.query)
+                year = qs.get("year", [""])[0]
+                if year and not (len(year) == 4 and year.isdecimal()):
+                    _json(self, 400, {"error": "year must be a four-digit number"})
+                    return
                 items = _search_variants(
                     qs.get("q", [""])[0],
                     qs.get("make", [""])[0],
                     qs.get("model", [""])[0],
-                    qs.get("year", [""])[0],
+                    year,
                     qs.get("powertrain", [""])[0],
                     qs.get("body_style", [""])[0],
                 )
