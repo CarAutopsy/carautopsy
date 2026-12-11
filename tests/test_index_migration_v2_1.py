@@ -57,7 +57,7 @@ class Migration(Case):
     def test_at1_lossless_idempotent_and_verified(self):
         path = self.legacy()
         before = self.counts(path)
-        self.assertEqual(index_db.migrate(path), [1, 2])
+        self.assertEqual(index_db.migrate(path), [1, 2, 3, 4])
         self.assertEqual(index_db.migrate(path), [])
         self.assertEqual(self.counts(path), before)
         conn = self.open(path)
@@ -111,6 +111,101 @@ class Migration(Case):
         for path in (ROOT / "data/inventory/carautopsy.db", self.tmp / "carautopsy.db"):
             with self.assertRaises(index_db.MasterError):
                 index_db.connect(path)
+
+
+class UnknownStart(Case):
+    """0003 (M5): controlled rebuild so a production start may be unknown."""
+
+    def before_0003(self):
+        files = [item for item in index_db._migration_files() if item[0] <= 2]
+        with mock.patch.object(index_db, "_migration_files", lambda: files):
+            path = master(self.tmp)
+            first, second = complete(path), complete(path, "awd")
+        conn = index_db.connect(path)
+        generation = insert(conn, "generations", make_slug="test", model_slug="model-a", generation_slug="gen1",
+                            name="Gen1")
+        version = insert(conn, "commercial_versions", generation_id=generation, family_key="a", name="a")
+        insert(conn, "commercial_technical_links", commercial_id=version, ca_id=first, market="AT",
+               match_status="accepted", evidence_ref="test")
+        insert(conn, "vehicle_identifiers", namespace="OTHER", market="AT", code="007", ca_id=first,
+               source_edition="test", mapping_status="accepted")
+        index_db.retire(conn, first, superseded_by=second)
+        conn.close()
+        return path, second
+
+    def dump(self, path):
+        conn = sqlite3.connect(path)
+        try:
+            objects = dict(conn.execute("SELECT name, sql FROM sqlite_master WHERE sql IS NOT NULL"))
+            rows = {name: conn.execute(f"SELECT * FROM {name} ORDER BY rowid").fetchall()
+                    for name, sql in objects.items() if sql.startswith("CREATE TABLE") and name != "schema_migrations"}
+            history = conn.execute("SELECT * FROM schema_migrations ORDER BY version").fetchall()
+            return objects, rows, history
+        finally:
+            conn.close()
+
+    def test_every_row_reference_and_history_entry_survives(self):
+        path, active = self.before_0003()
+        objects, rows, history = self.dump(path)
+        self.assertEqual(index_db.migrate(path), [3, 4])
+        after_objects, after_rows, after_history = self.dump(path)
+        self.assertEqual(set(after_objects), set(objects))
+        for table, values in rows.items():  # 0004 only appends defaulted columns
+            width = len(values[0]) if values else 0
+            self.assertEqual([row[:width] for row in after_rows[table]], values, table)
+        self.assertEqual(after_history[:len(history)], history)
+        conn = self.open(path)
+        self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+        self.assertEqual(conn.execute("PRAGMA foreign_key_check").fetchall(), [])
+        self.assertEqual(conn.execute("PRAGMA foreign_keys").fetchone()[0], 1)
+        self.refused(conn, "DELETE FROM vehicle_config WHERE ca_id = ?", active)
+        self.refused(conn, "UPDATE vehicle_config SET ca_id = 'ca.x' WHERE ca_id = ?", active)
+        self.refused(conn, "UPDATE vehicle_config SET prod_from = '2025-13' WHERE ca_id = ?", active)
+        self.refused(conn, "UPDATE vehicle_config SET prod_from = NULL, prod_span_status = 'verified'"
+                           " WHERE ca_id = ?", active)
+        self.refused(conn, "INSERT INTO commercial_technical_links (commercial_id, ca_id, market, match_status,"
+                           " evidence_ref) VALUES (1, 'ca.absent', 'AT', 'accepted', 'x')")
+        conn.close()
+        unknown = index_db.mint(path)
+        conn = self.open(path)
+        config(conn, unknown, "unknown", prod_from=None, prod_span_status="unknown", record_status="research")
+        self.assertIsNone(conn.execute("SELECT prod_from FROM vehicle_config WHERE ca_id = ?", (unknown,)).fetchone()[0])
+
+    def test_failure_rolls_back_to_the_exact_prior_state(self):
+        path, _ = self.before_0003()
+        state = self.dump(path)
+        real = index_db._verify
+
+        def fail_after_rebuild(conn):
+            real(conn)
+            if conn.in_transaction:
+                raise index_db.MasterError("injected after rebuild")
+
+        with mock.patch.object(index_db, "_verify", fail_after_rebuild), \
+                self.assertRaisesRegex(index_db.MasterError, "injected"):
+            index_db.migrate(path)
+        self.assertEqual(self.dump(path), state)
+
+    def test_unverifiable_backup_stops_the_migration(self):
+        path, _ = self.before_0003()
+        state = self.dump(path)
+        with mock.patch.object(index_db, "_row_counts", side_effect=[{"a": 1}, {"a": 2}]), \
+                self.assertRaisesRegex(index_db.MasterError, "every row"):
+            index_db.migrate(path)
+        self.assertEqual(self.dump(path), state)
+
+    def test_rollback_after_commit_restores_the_pre_migration_backup(self):
+        path, _ = self.before_0003()
+        state = self.dump(path)
+        index_db.migrate(path)
+        issued = index_db.mint(path)
+        manifest = sorted((self.tmp / "backups").glob("*.manifest.json"))[0]
+        index_db.restore(manifest, path)
+        objects, rows, history = self.dump(path)
+        self.assertEqual((objects, history), (state[0], state[2]))
+        self.assertEqual(rows["vehicle_config"], state[1]["vehicle_config"])
+        self.assertEqual(index_db.migrate(path), [3, 4])
+        self.assertNotEqual(index_db.mint(path), issued)
 
 
 class Identity(Case):

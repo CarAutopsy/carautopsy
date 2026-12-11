@@ -14,7 +14,13 @@ SOURCE = "https://example.test/source"
 VALUES = (("dimensions.own_weight_kg", "1800", "at_statutory_eigengewicht_kg"),
           ("dimensions.max_permissible_mass_kg", "2300", None),
           ("performance.electric_motor_continuous_power_w", "100000", "homologated_30_min_w"),
-          ("energy.consumption_wh_km.real_world", "170", None))
+          ("energy.consumption_wh_km.real_world", "170", None),
+          ("emissions.co2_wltp_gpkm", "0", None))
+IDENTITY = (("make", "make"), ("make_slug", "make_slug"), ("model", "model"), ("model_slug", "model_slug"),
+            ("generation", "generation"), ("generation_slug", "generation_slug"), ("variant_slug", "variant_slug"),
+            ("variant_name", "variant_slug"), ("trim", "trim_label"), ("body_style", "body_style"),
+            ("powertrain", "powertrain"), ("vehicle_class", "vehicle_class"), ("drivetrain", "drivetrain"))
+ORDERABLE = dict(valid_from_basis="stated", availability="orderable", valid_to="2026-12-31")
 
 
 def insert(conn, table, **values):
@@ -61,15 +67,12 @@ def complete(path, variant="rwd", *, rights=None, offers=({},), **config_overrid
         config(conn, ca_id, variant, **config_overrides)
         for field, value, basis in VALUES:
             assertion(conn, ca_id, field, value, measurement_basis=basis, **(rights or {}))
-        identity_values = (("identity.make", "test"), ("identity.model", "Model A"),
-                          ("identity.generation", "Gen1"), ("identity.variant_name", variant),
-                          ("identity.drivetrain", "RWD"), ("identity.body_style", None),
-                          ("identity.make_slug", "test"), ("identity.model_slug", "model-a"),
-                          ("identity.generation_slug", "gen1"), ("identity.variant_slug", variant))
-        for field, value in identity_values:
-            assertion(conn, ca_id, field, value, **(rights or {}))
+        row = dict(conn.execute("SELECT * FROM vehicle_config WHERE ca_id = ?", (ca_id,)).fetchone())
+        for name, column in IDENTITY:
+            if row[column] is not None:
+                assertion(conn, ca_id, f"identity.{name}", row[column], **(rights or {}))
         for item in offers:
-            offer(conn, ca_id, **{**(rights or {}), **item})
+            offer(conn, ca_id, **{**ORDERABLE, **(rights or {}), **item})
     finally:
         conn.close()
     return ca_id

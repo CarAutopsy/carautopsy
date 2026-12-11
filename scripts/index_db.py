@@ -182,6 +182,27 @@ def _invalid_legacy_dates(conn: sqlite3.Connection) -> int:
         "          OR (valid_to IS NOT NULL AND date(valid_to) IS NOT valid_to))").fetchone()[0]
 
 
+def _row_counts(conn: sqlite3.Connection) -> dict:
+    names = [row[0] for row in conn.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")]
+    return {name: conn.execute(f'SELECT COUNT(*) FROM "{name}"').fetchone()[0] for name in names}
+
+
+def _verify_backup(manifest: Path, live: sqlite3.Connection) -> None:
+    """Before a migration: the backup must be the file it claims and hold every row."""
+    info = json.loads(manifest.read_text(encoding="utf-8"))
+    source = manifest.parent / info["database"]
+    if _sha256(source) != info["sha256"]:
+        raise MasterError("pre-migration backup digest mismatch")
+    copy = _open(source.resolve(), readonly=True)
+    try:
+        _verify(copy)
+        if _row_counts(copy) != _row_counts(live):
+            raise MasterError("pre-migration backup does not hold every row")
+    finally:
+        copy.close()
+
+
 def _applied(conn: sqlite3.Connection) -> dict[int, str]:
     if not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'schema_migrations'").fetchone():
         return {}
@@ -220,10 +241,18 @@ def _migrate(path: Path) -> list[int]:
         pending = [item for item in _migration_files() if item[0] not in applied]
         if legacy and not applied:
             _require_frozen_v2(conn)
+        issuing = conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'ca_issuance'").fetchone()
+        if issuing and not _hwm_log(path).exists():
+            raise MasterError("issuance log is missing; restore it or use restore with minimum_high_water")
         if pending and legacy:
-            _backup(path, path.parent / "backups")
+            _verify_backup(_backup(path, path.parent / "backups"), conn)
         conn.execute("PRAGMA journal_mode = WAL")
         for version, file in pending:
+            script = file.read_text(encoding="utf-8")
+            # A table rebuild needs foreign keys off, which only works outside a
+            # transaction; _verify checks them before the commit.
+            if script.startswith("-- carautopsy:rebuild"):
+                conn.execute("PRAGMA foreign_keys = OFF")
             with transaction(conn):
                 if version in _applied(conn):
                     continue
@@ -231,19 +260,17 @@ def _migrate(path: Path) -> list[int]:
                              " name TEXT NOT NULL, sha256 TEXT NOT NULL,"
                              " applied_utc TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')))")
                 if not (version == 1 and legacy):
-                    for statement in _statements(file.read_text(encoding="utf-8")):
+                    for statement in _statements(script):
                         conn.execute(statement)
                 if version == 2 and _invalid_legacy_dates(conn):
                     raise MasterError("existing rows hold invalid calendar dates; fix them before migrating")
                 _verify(conn)
                 conn.execute("INSERT INTO schema_migrations (version, name, sha256) VALUES (?, ?, ?)",
                              (version, file.name, checksum(file)))
+            conn.execute("PRAGMA foreign_keys = ON")
             done.append(version)
-        if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'ca_issuance'").fetchone():
-            if 2 in done:  # issuance starts with this migration
-                _log_high_water(path, max(high_water(conn), _logged_high_water(path)))
-            elif not _hwm_log(path).exists():
-                raise MasterError("issuance log is missing; restore it or use restore with minimum_high_water")
+        if 2 in done:  # issuance starts with this migration
+            _log_high_water(path, max(high_water(conn), _logged_high_water(path)))
     finally:
         conn.close()
     return done

@@ -57,13 +57,17 @@ configuration that supersedes the old one.
 ## Export rules
 
 - Public: rights `open`/`attribution`, an allowlisted licence, a source URL, not
-  LOCAL_ONLY. Identity labels (make, model, trim, body, drivetrain) have no
-  per-field rights and are exported as master identity.
+  LOCAL_ONLY. This applies to numbers, offers, production intervals and every
+  identity label; a label is emitted only if a selected assertion states exactly
+  that value.
+- Competing offers or intervals are judged before rights filtering.
+- Records and the selector require a confirmed orderable offer: stated start and
+  end covering the export date, availability `orderable`, `list_cash`, EUR.
+  Other price observations go to `indicative/`, flagged `confirmed_orderable: false`.
+- One record per market (AT, DE). BEV only. No currency conversion, no registration date.
 - Internal: `--allow-internal`; LOCAL_ONLY also needs `--allow-local-only`.
-- BEV, AT/DE, EUR, `list_cash`, exactly one current offer per market. No currency
-  conversion. No registration date.
-- Nothing is written under `catalog/`. A directory is replaced by two renames, so
-  a reader can briefly find it absent; an interrupted run can leave a `.export-*` folder.
+- Nothing is written under `catalog/`. `<out>/CURRENT` names the active
+  generation; read it with `index_publish.load`.
 - `build()` remains the unchanged v2.0 library path and refuses a v2.1 master.
 
 ## Dependencies pinned for WO-1d
@@ -79,10 +83,11 @@ PR #354 is not merged. Nothing here imports it. WO-1d must pin head
 | `engine/market_offer.py` | offer selection; competing offers stay ambiguous |
 | Tesla crosswalk fixtures | the 34 `no_match` identities stay unresolved |
 
-## Open decisions
+## Migrations and open points
 
-- v2.0 requires `vehicle_config.prod_from` (month) and `market_offer.valid_from`.
-  Offers record `valid_from_basis`; a configuration with no evidenced start month
-  cannot be created without a placeholder, so WO-1d must leave it unresolved until
-  the owner decides (a table rebuild would remove the requirement).
+- `0003` (owner GO 2026-12-11) rebuilds `vehicle_config` so `prod_from` may be NULL,
+  only with `prod_span_status = 'unknown'`. No placeholder dates.
+- `0004` adds `local_only` to offers and production intervals.
+- `market_offer.valid_from` is still required; `valid_from_basis` says whether it
+  was stated or is only the observation date.
 - No production cutover: synthetic and shadow copies only.
