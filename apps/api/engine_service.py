@@ -38,6 +38,7 @@ from engine.report.render_html import render_html  # noqa: E402
 from engine.report import validate as report_validate  # noqa: E402
 from engine.finance import cash_purchase, lease, loan, vehicle_from_finance  # noqa: E402
 from engine.market_offer import eligible_offer_index  # noqa: E402
+from engine import registration  # noqa: E402
 
 VARIANT_DIR = ROOT / "catalog" / "variants"
 ALLOWED_ORIGINS = {"http://localhost:3000", "http://127.0.0.1:3000"}
@@ -384,6 +385,15 @@ def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
             raise ValueError("ownership_start must be an ISO date") from exc
 
 
+def _bind_registration(record: dict[str, Any], tco_input: dict[str, Any], payload: dict[str, Any]):
+    """Return ``(tco_input, context, scenario_date)`` under the one date contract."""
+    context = registration.resolve(record, payload)
+    if context["basis"] != "customer_assumption":
+        return tco_input, context, None
+    bound = {key: value for key, value in tco_input.items() if key != "registration"}
+    return bound, context, context["first_registration_date"]
+
+
 def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
     _validate_scenario_bounds(payload)
     country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
@@ -407,8 +417,8 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
         defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
     if payload.get("phev_electric_share") is not None:
         defaults["phev_electric_share"] = float(payload["phev_electric_share"])
-    ownership_start = payload.get("ownership_start")
-    scenario_registration_date = payload.get("scenario_registration_date")
+    tco_input, context, scenario_registration_date = _bind_registration(record, tco_input, payload)
+    ownership_start = context["ownership_start"]
     result = calculate_tco(
         tco_input,
         taxes,
@@ -426,8 +436,7 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
         "engine_commit": ENGINE_COMMIT,
         "country": country,
         "country_pack_status": taxes.get("status"),
-        "registration_date": (tco_input.get("registration") or {}).get("first_registration_date") if isinstance(tco_input, dict) else None,
-        "scenario_registration_date": scenario_registration_date,
+        "registration_context": context,
         "ownership_start": ownership_start,
         "years": int(defaults.get("horizon_years_default") or 0),
         "annual_km": int(defaults.get("annual_km_default") or 0),
@@ -497,12 +506,12 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
                 defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
             if payload.get("phev_electric_share") is not None:
                 defaults["phev_electric_share"] = float(payload["phev_electric_share"])
-            ownership_start = payload.get("ownership_start")
-            scenario_registration_date = payload.get("scenario_registration_date")
             adapted = _adapted(record, country)
             if not adapted["accepted"]:
                 raise ValueError("vehicle is not calculation-ready")
-            tco_result = calculate_tco(adapted["tco_input"], taxes, defaults, inspections, allow_draft=True, country=country, ownership_start=ownership_start, scenario_registration_date=scenario_registration_date)
+            tco_input, context, scenario_registration_date = _bind_registration(record, adapted["tco_input"], payload)
+            ownership_start = context["ownership_start"]
+            tco_result = calculate_tco(tco_input, taxes, defaults, inspections, allow_draft=True, country=country, ownership_start=ownership_start, scenario_registration_date=scenario_registration_date)
             if tco_result.get("total_5y_eur") is None:
                 raise ValueError("required operating costs are missing")
             computed_operating_cents = int(round(float(tco_result["total_5y_eur"]) * 100))
@@ -724,6 +733,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
         defaults["phev_electric_share"] = float(payload["phev_electric_share"])
     ownership_start = payload.get("ownership_start")
     scenario_registration_date = payload.get("scenario_registration_date")
+    contexts = []
     for variant_id in variant_ids:
         record = _variant_by_id(variant_id)
         if record is None:
@@ -733,15 +743,17 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("vehicle is not calculation-ready: " + ", ".join(adapted["missing_mandatory_inputs"]))
         records.append(record)
         adapted_records.append(adapted)
+        tco_input, context, bound_date = _bind_registration(record, adapted["tco_input"], payload)
+        contexts.append(context)
         tco_result = calculate_tco(
-            adapted["tco_input"],
+            tco_input,
             taxes,
             defaults,
             inspections,
             allow_draft=True,
             country=country,
-            ownership_start=ownership_start,
-            scenario_registration_date=scenario_registration_date,
+            ownership_start=context["ownership_start"],
+            scenario_registration_date=bound_date,
         )
         tco_results.append(tco_result)
     raw_inputs = payload.get("inputs")
@@ -834,6 +846,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                     ("phev_electric_share", payload.get("phev_electric_share")),
                     ("ownership_start", ownership_start),
                     ("scenario_registration_date", scenario_registration_date),
+                    ("registration_context", payload.get("registration_context")),
                 ):
                     if finance_payload.get(key) is None and value is not None:
                         finance_payload[key] = value
@@ -888,8 +901,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
         "engine_commit": ENGINE_COMMIT,
         "country": country,
         "country_pack_status": taxes.get("status"),
-        "registration_date": (_first_tco.get("registration") or {}).get("first_registration_date") if isinstance(_first_tco, dict) else None,
-        "scenario_registration_date": scenario_registration_date,
+        "registration_context": contexts[0],
         "ownership_start": ownership_start,
         "years": years,
         "annual_km": annual_km,

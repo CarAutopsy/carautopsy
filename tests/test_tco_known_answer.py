@@ -446,6 +446,8 @@ class _HttpService:
         return f"http://{host}:{port}"
 
     def post(self, path, payload):
+        if "variant_id" in payload:
+            payload = {"scenario_registration_date": "2026-01-15", **payload}
         request = urllib.request.Request(
             self.url + path,
             data=json.dumps(payload).encode("utf-8"),
@@ -779,7 +781,7 @@ class TcoServiceKnownAnswerTests(unittest.TestCase):
             with _registered(record):
                 base = {"type": "cash", "variant_id": record["variant_id"], "country": "AT",
                         "annual_km": 15000, "years": 5, "horizon_months": 60,
-                        "resale_cents": 1800000}
+                        "resale_cents": 1800000, "scenario_registration_date": "2026-01-15"}
                 for bad_net in (0, 0.0, -5, -0.01, 30000.005, "30000.005",
                                 float("nan"), float("inf"), "abc", True, [30000], None):
                     record["offers"][0]["purchase_price_excl_vat_eur"] = bad_net

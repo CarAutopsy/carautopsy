@@ -15,6 +15,7 @@ from tco_adapter import adapt_record  # noqa: E402
 
 BASE = "renault.5.etech.52kwh-150"
 NO_OFFER = "no offer|calculation-ready"
+DATED = {"scenario_registration_date": "2026-01-15"}
 
 
 def offer(market, gross=3000000, currency="EUR"):
@@ -37,7 +38,7 @@ class MarketIsolationTests(unittest.TestCase):
         return record
 
     def assert_all_endpoints_reject(self, variant_id, country):
-        base = {"variant_id": variant_id, "country": country}
+        base = {"variant_id": variant_id, "country": country, **DATED}
         for name, call in (("scenario", lambda: es._calculate_scenario(base)),
                            ("report", lambda: es._report(base)),
                            ("finance", lambda: es._finance({**base, "type": "cash", "resale_cents": 1}))):
@@ -54,13 +55,13 @@ class MarketIsolationTests(unittest.TestCase):
     def test_de_only_vehicle_in_at(self):
         self.add("synthetic.de", offer("DE"))
         self.assert_all_endpoints_reject("synthetic.de", "AT")
-        self.assertEqual(es._calculate_scenario({"variant_id": "synthetic.de", "country": "DE"})
+        self.assertEqual(es._calculate_scenario({"variant_id": "synthetic.de", "country": "DE", **DATED})
                          ["tco"]["list_price_eur"], 30000.0)
 
     def test_each_market_uses_its_own_offer(self):
         self.add("synthetic.both", offer("AT", 3100000), offer("DE", 2900000))
         for country, price in (("AT", 31000.0), ("DE", 29000.0)):
-            payload = {"variant_id": "synthetic.both", "country": country}
+            payload = {"variant_id": "synthetic.both", "country": country, **DATED}
             self.assertEqual(es._calculate_scenario(payload)["tco"]["list_price_eur"], price)
             finance = es._finance({**payload, "type": "cash", "resale_cents": 1})
             self.assertIn(str(int(price * 100)), json.dumps(finance))
@@ -80,7 +81,7 @@ class MarketIsolationTests(unittest.TestCase):
         self.add("synthetic.at", offer("AT"))
         for order in (["synthetic.de", "synthetic.at"], ["synthetic.at", "synthetic.de"]):
             with self.subTest(order=order), self.assertRaisesRegex(ValueError, NO_OFFER):
-                es._report({"variant_ids": order, "country": "DE"})
+                es._report({"variant_ids": order, "country": "DE", **DATED})
 
     def test_user_supplied_price_estimate_still_works_and_is_labelled(self):
         result = es._estimate_bev({

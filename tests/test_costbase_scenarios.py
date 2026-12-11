@@ -35,6 +35,7 @@ class CostbaseScenarioTests(unittest.TestCase):
         env["VARIANT_FILE"] = "tests/fixtures/tco_adapter/end_to_end.json"
         env["SCENARIO"] = "central"
         env["ANNUAL_KM"] = "10000"
+        env["REGISTRATION_DATE"] = "2026-01-15"
         env["YEARS"] = "5"
         out1 = subprocess.check_output([sys.executable, "scripts/costbase_scenario.py"], cwd=ROOT, env=env, text=True)
         env["ANNUAL_KM"] = "20000"

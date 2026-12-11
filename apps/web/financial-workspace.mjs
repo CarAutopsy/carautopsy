@@ -155,7 +155,18 @@ export function buildScenarioPayload(state, variantId) {
   };
   if (state.electricityTariff != null) payload.electricity_tariff = state.electricityTariff;
   if (state.phevShare != null) payload.phev_electric_share = state.phevShare;
+  addRegistrationContext(payload, state);
   return payload;
+}
+
+// The customer's stated dates are passed through; the engine validates them.
+function addRegistrationContext(payload, state) {
+  if (!state.registrationDate) return;
+  payload.registration_context = {
+    first_registration_date: state.registrationDate,
+    ownership_start: state.ownershipStart || state.registrationDate,
+    basis: "customer_assumption",
+  };
 }
 
 const eurToCents = value => Math.round(value * 100);
@@ -191,6 +202,7 @@ export function buildFinancePayload(state, item) {
   };
   if (state.electricityTariff != null) payload.electricity_tariff = state.electricityTariff;
   if (state.phevShare != null) payload.phev_electric_share = state.phevShare;
+  addRegistrationContext(payload, state);
   if (kind === "cash" || kind === "loan") {
     if (residualPct === null || residualPct < 0 || residualPct > 100) {
       return { error: "Residual value must be an explicit percentage between 0 and 100 of the acquisition price." };
@@ -429,6 +441,7 @@ const readState = () => {
   };
   return {
     market, annualKm, years, charging,
+    registrationDate: el("fw-registration").value, ownershipStart: el("fw-ownership-start").value,
     financeType: el("fw-finance-type").value,
     acquisitionBasis: el("fw-basis").value,
     downPaymentEur: num("fw-down"),
@@ -868,7 +881,8 @@ el("fw-finance-type").addEventListener("change", () => { syncFinanceVisibility()
 el("fw-charge-mode").addEventListener("change", () => { syncChargingVisibility(); syncTariffNote(); invalidate(); });
 for (const id of ["fw-share-home", "fw-share-workplace", "fw-share-public", "fw-rate-home", "fw-rate-workplace", "fw-rate-public"]) el(id).addEventListener("input", () => { syncTariffNote(); invalidate(); });
 for(const key of estimateKeys)el("fw-est-"+key)?.addEventListener("input",invalidate);
-for (const id of ["fw-km","fw-years","fw-basis","fw-down","fw-apr","fw-term","fw-residual","fw-fees","fw-lease-rental","fw-lease-allowance","fw-lease-excess","fw-phev-share"]) el(id).addEventListener("input", invalidate);
+for (const id of ["fw-registration","fw-ownership-start"]) el(id).value = new Date().toISOString().slice(0,10);
+for (const id of ["fw-registration","fw-ownership-start","fw-km","fw-years","fw-basis","fw-down","fw-apr","fw-term","fw-residual","fw-fees","fw-lease-rental","fw-lease-allowance","fw-lease-excess","fw-phev-share"]) el(id).addEventListener("input", invalidate);
 window.addEventListener("beforeprint", () => { renderOutput(); });
 boot();
 `;
@@ -907,6 +921,8 @@ ${single ? `<section class="fw-panel" id="fw-vehicle" aria-live="polite">Loading
 <label>Market<select id="fw-market"><option value="AT" selected>Austria (AT)</option><option value="DE">Germany (DE)</option></select></label>
 <label>Annual mileage (km)<input type="number" id="fw-km" min="1000" max="100000" step="1000" value="15000" inputmode="numeric"></label>
 <label>Ownership duration<select id="fw-years">${yearOptions}</select></label>
+<label>Assumed first registration<input type="date" id="fw-registration"></label>
+<label>Ownership start<input type="date" id="fw-ownership-start"></label>
 <label>PHEV electric share (0–1, optional)<input type="number" id="fw-phev-share" min="0.01" max="0.99" step="0.01" value="0.5" inputmode="decimal"></label>
 </div>
 <div class="fw-charging">

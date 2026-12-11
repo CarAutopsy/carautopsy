@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "apps" / "api"))
 import engine_service as es  # noqa: E402
 
 VEHICLE = "renault.5.etech.52kwh-150"
-BASE = {"variant_id": VEHICLE, "country": "AT", "annual_km": 15000, "years": 5}
+BASE = {"scenario_registration_date": "2026-01-15", "variant_id": VEHICLE, "country": "AT", "annual_km": 15000, "years": 5}
 CHANGES = (
     {"variant_id": "alfa-romeo.junior.elettrica"},
     {"country": "DE"},
@@ -57,7 +57,7 @@ class ScenarioIdentityTests(unittest.TestCase):
 
     def test_identical_effective_inputs_produce_identical_ids(self):
         defaults = es.country_config("AT")[1]
-        implicit = {"variant_id": VEHICLE, "country": "AT"}
+        implicit = {"variant_id": VEHICLE, "country": "AT", "scenario_registration_date": "2026-01-15"}
         explicit = dict(implicit, annual_km=defaults["annual_km_default"],
                         years=defaults["horizon_years_default"])
         for name, ident in ENDPOINTS:

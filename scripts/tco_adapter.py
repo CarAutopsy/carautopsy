@@ -21,6 +21,7 @@ if str(SCRIPTS) not in sys.path:
 
 from validate_tco_readiness import SUPPORTED_POWERTRAINS  # noqa: E402
 from engine.market_offer import eligible_offer_index  # noqa: E402
+from engine.registration import is_instance_record  # noqa: E402
 from engine.field_provenance import claims_verified, evidence_findings, requires_field_provenance  # noqa: E402
 
 EVIDENCE_STATUSES = ("verified", "approximate", "unavailable", "owner_decision_required")
@@ -33,7 +34,7 @@ FIELD_MAP: tuple[tuple[str, tuple[str, ...], bool, str], ...] = (
     ("identity.variant_name", ("identity.variant_name", "identity.variant"), False, "string"),
     ("identity.powertrain", ("identity.powertrain",), True, "powertrain"),
     ("identity.vehicle_class", ("identity.vehicle_class",), True, "string"),
-    ("registration.first_registration_date", ("registration.first_registration_date",), True, "date"),
+    ("registration.first_registration_date", ("registration.first_registration_date",), False, "date"),
     ("dimensions.max_permissible_mass_kg", ("dimensions.max_permissible_mass_kg",), True, "positive_number"),
     ("dimensions.own_weight_kg", ("dimensions.own_weight_kg",), True, "positive_number"),
     ("performance.electric_motor_continuous_power_w", ("performance.electric_motor_continuous_power_w",), True, "positive_number"),
@@ -228,6 +229,9 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
     for engine_path, sources, mandatory, kind in FIELD_MAP:
         read_sources = sources
         if eligible is None and engine_path.startswith("offers.0."):
+            continue
+        if engine_path == "registration.first_registration_date" and not is_instance_record(record):
+            # A model-level date is a catalogue convention, never an input.
             continue
         if offer_index and engine_path.startswith("offers.0."):
             read_sources = tuple(source.replace("offers.0.", f"offers.{offer_index}.") for source in sources)

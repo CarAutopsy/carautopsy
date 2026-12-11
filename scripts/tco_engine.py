@@ -350,8 +350,8 @@ def calculate_tco(
                          ("insurance", insurance), ("tyres", tyres), ("inspection", inspection), ("total", total)):
         if not math.isfinite(value):
             raise ValueError(f"Cannot calculate TCO: {label} cost is not finite")
-    # Only an independently evidenced registration date implies an observed production year.
-    production_year = int(observed_iso[:4]) if observed_iso else None
+    # A registration date never establishes a production year (D2).
+    production_year = None
     effective_registration_date = observed_iso or scenario_iso
     date_source = "observed" if observed_iso else ("scenario" if scenario_iso else None)
     fuel_type = {
