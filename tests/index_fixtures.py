@@ -61,6 +61,13 @@ def complete(path, variant="rwd", *, rights=None, offers=({},), **config_overrid
         config(conn, ca_id, variant, **config_overrides)
         for field, value, basis in VALUES:
             assertion(conn, ca_id, field, value, measurement_basis=basis, **(rights or {}))
+        identity_values = (("identity.make", "test"), ("identity.model", "Model A"),
+                          ("identity.generation", "Gen1"), ("identity.variant_name", variant),
+                          ("identity.drivetrain", "RWD"), ("identity.body_style", None),
+                          ("identity.make_slug", "test"), ("identity.model_slug", "model-a"),
+                          ("identity.generation_slug", "gen1"), ("identity.variant_slug", variant))
+        for field, value in identity_values:
+            assertion(conn, ca_id, field, value, **(rights or {}))
         for item in offers:
             offer(conn, ca_id, **{**(rights or {}), **item})
     finally:

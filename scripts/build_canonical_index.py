@@ -39,6 +39,11 @@ FIELDS = {
 }
 MANDATORY = ("dimensions.own_weight_kg", "dimensions.max_permissible_mass_kg",
              "performance.electric_motor_continuous_power_w", "energy.consumption_wh_km.real_world")
+# Identity fields that must carry a selected, publicly authorized source assertion
+# before they may be exported in public mode (M1, adversarial audit).
+IDENTITY_FIELDS = ("identity.make", "identity.model", "identity.generation", "identity.variant_name",
+                   "identity.drivetrain", "identity.body_style", "identity.make_slug", "identity.model_slug",
+                   "identity.generation_slug", "identity.variant_slug")
 # A different measure never substitutes for these (names as in the CHRONOS gate).
 BASIS = {"dimensions.own_weight_kg": "at_statutory_eigengewicht_kg",
          "performance.electric_motor_continuous_power_w": "homologated_30_min_w"}
@@ -319,6 +324,11 @@ def _engine_record(conn, row, mode: str, local: bool, as_of: date):
     selected = {a["field_name"]: a for a in conn.execute(
         "SELECT * FROM source_assertions WHERE ca_id = ? AND is_selected = 1 AND status <> 'conflict'",
         (row["ca_id"],)) if _usable(a, mode, local)}
+    if mode == "public":
+        for field in IDENTITY_FIELDS:
+            assertion = selected.get(field)
+            if assertion is None or not _usable(assertion, mode, local):
+                return None, "missing public rights for identity field: " + field
     record = {
         "schema_version": "1.0.0", "variant_id": row["ca_id"], "status": row["record_status"],
         "identity": {key: row[key] for key in ("make", "make_slug", "model", "model_slug", "generation",

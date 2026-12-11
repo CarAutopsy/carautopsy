@@ -91,6 +91,29 @@ class Export(unittest.TestCase):
         self.assertEqual(self.exported(), {good})
         self.assertEqual(len(result["excluded"]), 6)
 
+    def test_restricted_identity_withheld_despite_authorized_numerics(self):
+        import index_fixtures
+        ca_id = index_db.mint(self.master)
+        conn = index_db.connect(self.master)
+        try:
+            index_fixtures.config(conn, ca_id)
+            for field, value, basis in index_fixtures.VALUES:
+                index_fixtures.assertion(conn, ca_id, field, value, measurement_basis=basis,
+                                        rights_status="open", source_licence="CC0 1.0")
+            for field, value in (("identity.make", "test"), ("identity.model", "Model A"),
+                                ("identity.generation", "Gen1"), ("identity.variant_name", "rwd"),
+                                ("identity.drivetrain", "RWD"), ("identity.make_slug", "test"),
+                                ("identity.model_slug", "model-a"), ("identity.generation_slug", "gen1"),
+                                ("identity.variant_slug", "rwd")):
+                index_fixtures.assertion(conn, ca_id, field, value, rights_status="restricted",
+                                        source_licence="CC0 1.0")
+            index_fixtures.offer(conn, ca_id)
+        finally:
+            conn.close()
+        self.export()
+        self.assertNotIn(ca_id, self.exported())
+        self.assertIn(ca_id, self.export()["excluded"])
+
     def test_engine_record_contract(self):
         ca_id = complete(self.master, offers=({"valid_to": "2026-12-31"}, {"market": "DE"}))
         self.export()
