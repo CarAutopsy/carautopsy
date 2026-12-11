@@ -219,7 +219,10 @@ CREATE TABLE source_assertions (
   FOREIGN KEY (snapshot_sha256, config_id) REFERENCES snapshot_refs(snapshot_sha256, config_id) ON DELETE RESTRICT,
   CHECK ((snapshot_sha256 IS NULL) = (config_id IS NULL))
 );
-CREATE UNIQUE INDEX idx_sa_selected ON source_assertions (ca_id, field_name) WHERE is_selected = 1;
+-- One selection per field and market. NULL market means "every market" and
+-- excludes any market-specific selection of the same field.
+CREATE UNIQUE INDEX idx_sa_selected ON source_assertions (ca_id, field_name, ifnull(market, ''))
+  WHERE is_selected = 1;
 CREATE INDEX idx_sa_field ON source_assertions (ca_id, field_name);
 INSERT INTO source_assertions (ca_id, field_name, value_text, market, status, confidence,
                                source_url, source_sha256, source_date, limitation)
@@ -228,7 +231,8 @@ INSERT INTO source_assertions (ca_id, field_name, value_text, market, status, co
 CREATE TRIGGER trg_sa_replace BEFORE INSERT ON source_assertions
 WHEN EXISTS (SELECT 1 FROM source_assertions WHERE assertion_id = NEW.assertion_id)
      OR (NEW.is_selected = 1 AND EXISTS (SELECT 1 FROM source_assertions
-         WHERE ca_id = NEW.ca_id AND field_name = NEW.field_name AND is_selected = 1))
+         WHERE ca_id = NEW.ca_id AND field_name = NEW.field_name AND is_selected = 1
+           AND (market IS NEW.market OR market IS NULL OR NEW.market IS NULL)))
 BEGIN SELECT RAISE(ABORT, 'assertion exists or field already has a selection'); END;
 CREATE TRIGGER trg_sa_update BEFORE UPDATE OF ca_id, field_name, value_text, unit, market, status, confidence,
   source_url, source_sha256, source_date, limitation, rights_status, source_licence, local_only, snapshot_sha256,
@@ -237,10 +241,28 @@ CREATE TRIGGER trg_sa_update BEFORE UPDATE OF ca_id, field_name, value_text, uni
 BEGIN SELECT RAISE(ABORT, 'source assertions are immutable; only the selection may change'); END;
 CREATE TRIGGER trg_sa_select BEFORE UPDATE OF is_selected ON source_assertions
 WHEN NEW.is_selected = 1 AND EXISTS (SELECT 1 FROM source_assertions
-     WHERE ca_id = NEW.ca_id AND field_name = NEW.field_name AND is_selected = 1 AND assertion_id <> NEW.assertion_id)
+     WHERE ca_id = NEW.ca_id AND field_name = NEW.field_name AND is_selected = 1
+           AND (market IS NEW.market OR market IS NULL OR NEW.market IS NULL) AND assertion_id <> NEW.assertion_id)
 BEGIN SELECT RAISE(ABORT, 'field already has a selection'); END;
 CREATE TRIGGER trg_sa_delete BEFORE DELETE ON source_assertions
 BEGIN SELECT RAISE(ABORT, 'source assertions are immutable'); END;
+-- Evidence may cite a snapshot row only while that row is accepted for this ca_id.
+CREATE TRIGGER trg_sa_owner BEFORE INSERT ON source_assertions
+WHEN NEW.snapshot_sha256 IS NOT NULL AND NOT EXISTS (SELECT 1 FROM snapshot_refs
+     WHERE snapshot_sha256 = NEW.snapshot_sha256 AND config_id = NEW.config_id
+       AND mapping_status = 'accepted' AND ca_id = NEW.ca_id)
+BEGIN SELECT RAISE(ABORT, 'snapshot reference is not accepted for this ca_id'); END;
+CREATE TRIGGER trg_sa_reselect BEFORE UPDATE OF is_selected ON source_assertions
+WHEN NEW.is_selected = 1 AND NEW.snapshot_sha256 IS NOT NULL AND NOT EXISTS (SELECT 1 FROM snapshot_refs
+     WHERE snapshot_sha256 = NEW.snapshot_sha256 AND config_id = NEW.config_id
+       AND mapping_status = 'accepted' AND ca_id = NEW.ca_id)
+BEGIN SELECT RAISE(ABORT, 'snapshot reference is no longer accepted'); END;
+CREATE TRIGGER trg_ref_superseded AFTER UPDATE OF mapping_status ON snapshot_refs
+WHEN NEW.mapping_status = 'superseded'
+BEGIN
+  UPDATE source_assertions SET is_selected = 0
+   WHERE snapshot_sha256 = NEW.snapshot_sha256 AND config_id = NEW.config_id AND is_selected = 1;
+END;
 -- Rights never widen relative to the referenced observation.
 CREATE TRIGGER trg_sa_rights BEFORE INSERT ON source_assertions
 WHEN NEW.snapshot_sha256 IS NOT NULL AND

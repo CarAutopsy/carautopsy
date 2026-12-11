@@ -50,8 +50,10 @@ def read_snapshot(inventory: Path, expected_sha256: str) -> dict[str, dict]:
                 rights = rights if rights in RIGHTS_RANK else "unknown"
                 if config_id not in strictest or RIGHTS_RANK[rights] < RIGHTS_RANK[strictest[config_id]]:
                     strictest[config_id] = rights
+            # Identifier-link rights say nothing about field values. They may only
+            # narrow: without field-level proof a row is never above "unknown".
             for config_id, rights in strictest.items():
-                if config_id in rows:
+                if config_id in rows and RIGHTS_RANK[rights] < RIGHTS_RANK["unknown"]:
                     rows[config_id]["rights"] = rights
         return rows
     finally:

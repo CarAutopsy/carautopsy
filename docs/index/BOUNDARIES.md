@@ -27,6 +27,14 @@ of observation rows. The row digest covers the `configurations` row only.
 - Restore burns every number issued after the backup. If the log is missing it
   refuses until `--minimum-high-water` is given. If log, master and later
   manifests are all lost, only the operator knows that number.
+- `ops` and `use` lock files beside the master serialise migrate, mint, backup and
+  restore. Restore and migrate are refused while any `index_db.connect` connection
+  is open. Programs opening the file directly are not covered.
+- Evidence may cite a snapshot row only while it is accepted for the same `ca_id`;
+  superseding the reference deselects it. Selection is per field and market.
+- Inventory rows carry no field-level rights, so evidence citing a snapshot is at
+  most `unknown` and cannot be published until such a binding exists.
+- A missing or corrupt issuance log stops minting.
 - Close every connection before restoring. The previous file is kept as
   `<master>.pre-restore`. Rollback of a migration is a restore; no down-migrations.
 - Supersession names an active successor. Retired ids are never reactivated.

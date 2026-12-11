@@ -12,6 +12,7 @@ import json
 import os
 import shutil
 import sqlite3
+import time
 from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
@@ -33,6 +34,50 @@ def _guard(path: Path) -> Path:
     return path
 
 
+# ------------------------------------------------------------------ locking
+# SQLite's own file locks, on two empty sidecar databases, work on Linux and
+# Windows alike. "ops" serialises migrate, mint, backup and restore. "use" is
+# held shared by every open master connection and exclusively by migrate and
+# restore. Code that opens the file without this module is not covered.
+LOCK_TIMEOUT = 5.0
+
+
+def _lock(path: Path, name: str, *, exclusive: bool, timeout: float | None = None) -> sqlite3.Connection:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = sqlite3.connect(f"{path}.{name}.lock", isolation_level=None,
+                             timeout=LOCK_TIMEOUT if timeout is None else timeout)
+    try:
+        handle.execute("BEGIN EXCLUSIVE" if exclusive else "BEGIN")
+        handle.execute("SELECT COUNT(*) FROM sqlite_master").fetchone()
+    except sqlite3.OperationalError as error:
+        handle.close()
+        raise MasterError(f"the master is in use ({name} lock): {error}") from error
+    return handle
+
+
+@contextmanager
+def _locked(path: Path, *, replacing: bool):
+    ops = _lock(path, "ops", exclusive=True)
+    try:
+        use = _lock(path, "use", exclusive=replacing)
+        try:
+            yield
+        finally:
+            use.close()
+    finally:
+        ops.close()
+
+
+class _Connection(sqlite3.Connection):
+    use_lock: sqlite3.Connection | None = None
+
+    def close(self) -> None:
+        super().close()
+        if self.use_lock is not None:
+            self.use_lock.close()
+            self.use_lock = None
+
+
 def connect(path: Path = MASTER, *, readonly: bool = False) -> sqlite3.Connection:
     """The one way to open a master: foreign keys on.
 
@@ -40,14 +85,31 @@ def connect(path: Path = MASTER, *, readonly: bool = False) -> sqlite3.Connectio
     REPLACE is blocked by BEFORE INSERT guards in the v2.1 migration instead.
     """
     path = _guard(path)
+    use = _lock(path, "use", exclusive=False)
+    try:
+        conn = _open(path, readonly=readonly)
+    except BaseException:
+        use.close()
+        raise
+    conn.use_lock = use
+    return conn
+
+
+def _open(path: Path, *, readonly: bool = False) -> _Connection:
+    """Open without taking the use lock; callers hold it already."""
     if readonly:
-        conn = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True, isolation_level=None)
+        conn = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True, isolation_level=None, factory=_Connection)
     else:
         path.parent.mkdir(parents=True, exist_ok=True)
-        conn = sqlite3.connect(str(path), isolation_level=None, timeout=30)
-        conn.execute("PRAGMA synchronous = FULL")
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
+        conn = sqlite3.connect(str(path), isolation_level=None, timeout=30, factory=_Connection)
+    try:
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON")
+        if not readonly:
+            conn.execute("PRAGMA synchronous = FULL")
+    except BaseException:
+        conn.close()  # an open handle would block replacing the file on Windows
+        raise
     return conn
 
 
@@ -140,8 +202,13 @@ def migrate(path: Path = MASTER) -> list[int]:
     committed migration is restoring that backup; there are no down-migrations.
     """
     path = _guard(path)
+    with _locked(path, replacing=True):
+        return _migrate(path)
+
+
+def _migrate(path: Path) -> list[int]:
     existed = path.exists() and path.stat().st_size > 0
-    conn = connect(path)
+    conn = _open(path)
     done: list[int] = []
     try:
         applied = _applied(conn)
@@ -154,7 +221,7 @@ def migrate(path: Path = MASTER) -> list[int]:
         if legacy and not applied:
             _require_frozen_v2(conn)
         if pending and legacy:
-            backup(path, path.parent / "backups")
+            _backup(path, path.parent / "backups")
         conn.execute("PRAGMA journal_mode = WAL")
         for version, file in pending:
             with transaction(conn):
@@ -172,6 +239,11 @@ def migrate(path: Path = MASTER) -> list[int]:
                 conn.execute("INSERT INTO schema_migrations (version, name, sha256) VALUES (?, ?, ?)",
                              (version, file.name, checksum(file)))
             done.append(version)
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'ca_issuance'").fetchone():
+            if 2 in done:  # issuance starts with this migration
+                _log_high_water(path, max(high_water(conn), _logged_high_water(path)))
+            elif not _hwm_log(path).exists():
+                raise MasterError("issuance log is missing; restore it or use restore with minimum_high_water")
     finally:
         conn.close()
     return done
@@ -182,13 +254,16 @@ def _hwm_log(path: Path) -> Path:
     return path.with_name(path.name + ".issuance")
 
 
-def _logged_high_water(path: Path) -> int:
+def _logged_high_water(path: Path, *, tolerate_corrupt: bool = False) -> int:
     """Highest sequence ever reserved, from the append-only sidecar log."""
     log = _hwm_log(path)
     if not log.exists():
         return 0
-    marks = [int(line) for line in log.read_text(encoding="ascii").split("\n")[:-1] if line.isdigit()]
-    return max(marks, default=0)
+    # An unterminated last line is a torn write whose row never committed.
+    lines = log.read_bytes().split(b"\n")[:-1]
+    if not tolerate_corrupt and not all(line.isdigit() for line in lines):
+        raise MasterError("issuance log is corrupt; restore with minimum_high_water")
+    return max((int(line) for line in lines if line.isdigit()), default=0)
 
 
 def _log_high_water(path: Path, seq: int) -> None:
@@ -231,8 +306,15 @@ def mint(path: Path = MASTER) -> str:
     crash or an older database copy burns numbers and never reissues one.
     """
     path = _guard(path)
-    conn = connect(path)
+    with _locked(path, replacing=False):
+        return _mint(path)
+
+
+def _mint(path: Path) -> str:
+    conn = _open(path)
     try:
+        if not _hwm_log(path).exists():
+            raise MasterError("issuance log is missing; restore it or use restore with minimum_high_water")
         with transaction(conn):
             _burn_through(conn, _logged_high_water(path))
             seq = high_water(conn) + 1
@@ -256,11 +338,12 @@ def retire(conn: sqlite3.Connection, ca_id: str, *, superseded_by: str | None = 
 def select_assertion(conn: sqlite3.Connection, assertion_id: int) -> None:
     """Make one observation the selected value of its field; others are kept."""
     with transaction(conn):
-        row = conn.execute("SELECT ca_id, field_name FROM source_assertions WHERE assertion_id = ?",
+        row = conn.execute("SELECT ca_id, field_name, market FROM source_assertions WHERE assertion_id = ?",
                            (assertion_id,)).fetchone()
         if row is None:
             raise MasterError("unknown assertion")
-        conn.execute("UPDATE source_assertions SET is_selected = 0 WHERE ca_id = ? AND field_name = ?", tuple(row))
+        conn.execute("UPDATE source_assertions SET is_selected = 0 WHERE ca_id = ?1 AND field_name = ?2"
+                     " AND (market IS ?3 OR market IS NULL OR ?3 IS NULL)", tuple(row))
         conn.execute("UPDATE source_assertions SET is_selected = 1 WHERE assertion_id = ?", (assertion_id,))
 
 
@@ -309,16 +392,25 @@ def _fsync(path: Path) -> None:
         os.close(handle)
 
 
-def _write_json(path: Path, value: dict) -> None:
+def _write_text(path: Path, text: str) -> None:
     temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(json.dumps(value, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    temporary.write_bytes(text.encode("utf-8"))
     _fsync(temporary)
-    os.replace(temporary, path)
+    _replace(temporary, path)
+
+
+def _write_json(path: Path, value: dict) -> None:
+    _write_text(path, json.dumps(value, sort_keys=True, indent=2) + "\n")
 
 
 def backup(path: Path, directory: Path) -> Path:
     """Consistent copy plus manifest (digest, high-water mark). Returns the manifest."""
-    path, directory = _guard(path), Path(directory)
+    path = _guard(path)
+    with _locked(path, replacing=False):
+        return _backup(path, Path(directory))
+
+
+def _backup(path: Path, directory: Path) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     number = 1
     while (directory / f"{path.stem}.{number:04d}.sqlite3").exists():
@@ -326,12 +418,12 @@ def backup(path: Path, directory: Path) -> Path:
     target = directory / f"{path.stem}.{number:04d}.sqlite3"
     temporary = target.with_name(target.name + ".tmp")
     temporary.unlink(missing_ok=True)
-    conn = connect(path)
+    conn = _open(path)
     try:
         conn.execute("VACUUM INTO ?", (str(temporary),))
     finally:
         conn.close()
-    copy = connect(temporary, readonly=True)
+    copy = _open(temporary, readonly=True)
     try:
         _verify(copy)
         issued = bool(copy.execute("SELECT 1 FROM sqlite_master WHERE name = 'ca_issuance'").fetchone())
@@ -350,23 +442,40 @@ def backup(path: Path, directory: Path) -> Path:
 def restore(manifest: Path, path: Path = MASTER, *, minimum_high_water: int | None = None) -> dict:
     """Restore a backup, burning every number issued after it.
 
-    No other process may have the master open. The replacement is prepared and
+    Refused while any connection made by this module is open. The replacement is prepared and
     verified aside, then renamed over the master, so a crash leaves either the
     old or the restored database.
     """
-    path, manifest = _guard(path), Path(manifest)
+    path = _guard(path)
+    with _locked(path, replacing=True):
+        return _restore(Path(manifest), path, minimum_high_water)
+
+
+def _replace(source: Path, target: Path) -> None:
+    """Atomic rename; Windows scanners can hold a file briefly, so retry."""
+    for attempt in range(20):
+        try:
+            return os.replace(source, target)
+        except PermissionError as error:
+            if attempt == 19:
+                raise MasterError(f"{target.name} is held open by another program") from error
+            time.sleep(0.1)
+
+
+def _restore(manifest: Path, path: Path, minimum_high_water: int | None) -> dict:
     info = json.loads(manifest.read_text(encoding="utf-8"))
     source = manifest.parent / info["database"]
     if _sha256(source) != info["sha256"]:
         raise MasterError("backup digest mismatch")
     if not _hwm_log(path).exists() and minimum_high_water is None:
         raise MasterError("issuance log is missing; state minimum_high_water so no ca_id can be reissued")
-    marks = [info["high_water"], _logged_high_water(path), minimum_high_water or 0]
+    logged = _logged_high_water(path, tolerate_corrupt=minimum_high_water is not None)
+    marks = [info["high_water"], logged, minimum_high_water or 0]
     marks += [json.loads(item.read_text(encoding="utf-8"))["high_water"]
               for item in manifest.parent.glob("*.manifest.json")]
     if path.exists():
         try:
-            old = connect(path)
+            old = _open(path)
             try:
                 marks.append(high_water(old))
                 # Fold any WAL into the old file so none can be replayed onto the new one.
@@ -394,10 +503,15 @@ def restore(manifest: Path, path: Path = MASTER, *, minimum_high_water: int | No
     finally:
         conn.close()
     _fsync(temporary)
-    _log_high_water(path, max(marks))
+    if minimum_high_water is not None and _hwm_log(path).exists():
+        # keep the unreadable log as evidence and start a clean one
+        shutil.copy2(_hwm_log(path), _hwm_log(path).with_name(_hwm_log(path).name + ".previous"))
+        _write_text(_hwm_log(path), f"{max(marks)}\n")
+    else:
+        _log_high_water(path, max(marks))
     for suffix in ("-wal", "-shm", "-journal"):
         path.with_name(path.name + suffix).unlink(missing_ok=True)
-    os.replace(temporary, path)
+    _replace(temporary, path)
     _fsync(path.parent)
     return {"high_water": max(marks), "burned": burned}
 

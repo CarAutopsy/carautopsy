@@ -205,7 +205,7 @@ class Identity(Case):
         holder = index_db.connect(path)
         holder.execute("BEGIN")
         holder.execute("SELECT * FROM vehicle_config").fetchall()
-        with mock.patch.object(index_db.sqlite3, "connect", lambda *a, **k: _quick(*a, **k)):
+        with mock.patch.object(index_db, "LOCK_TIMEOUT", 0.1):
             with self.assertRaisesRegex(index_db.MasterError, "in use"):
                 index_db.restore(manifest, path)
         holder.close()
@@ -213,14 +213,6 @@ class Identity(Case):
         index_db.restore(manifest, path)
         conn = self.open(path)
         self.assertEqual(conn.execute("SELECT COUNT(*) FROM vehicle_config").fetchone()[0], 1)
-
-
-_connect = sqlite3.connect
-
-
-def _quick(*args, **kwargs):
-    kwargs["timeout"] = 0.1
-    return _connect(*args, **kwargs)
 
 
 class Data(Case):
@@ -331,8 +323,11 @@ class Boundaries(Case):
         conn = self.open(path)
         with self.assertRaisesRegex(sqlite3.IntegrityError, "wider"):
             assertion(conn, ca_id, "energy.battery_usable_wh", "1", snapshot_sha256=self.pin, config_id="test.a")
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "wider"):  # a link's rights prove no field rights
+            assertion(conn, ca_id, "energy.battery_usable_wh", "1", snapshot_sha256=self.pin, config_id="test.a",
+                      rights_status="research_only")
         assertion(conn, ca_id, "energy.battery_usable_wh", "1", snapshot_sha256=self.pin, config_id="test.a",
-                  rights_status="research_only")
+                  rights_status="unknown")
         self.refused(conn, "UPDATE snapshot_refs SET row_sha256 = ?", "1" * 64)
         self.refused(conn, "DELETE FROM snapshot_refs")
         self.refused(conn, "UPDATE snapshot_refs SET conflict_open = 0 WHERE config_id = 'test.b'")
@@ -350,6 +345,41 @@ class Boundaries(Case):
         self.assertEqual((result["snapshot_recorded"], result["changed_rows"], result["orphaned_references"]),
                          (False, ["test.a"], ["test.b", "test.c"]))
         self.assertEqual(digest(path), before)
+
+    def test_evidence_needs_an_accepted_reference_owned_by_the_same_id(self):
+        path = master(self.tmp)
+        ca_id, manifest = self.manifest(path)
+        other = complete(path, "awd", record_status="research")
+        index_reconcile.record_manifest(path, self.inventory, manifest)
+        conn = self.open(path)
+        cite = dict(snapshot_sha256=self.pin, rights_status="unknown", is_selected=0)
+        for owner, config_id in ((other, "test.a"), (ca_id, "test.b"), (ca_id, "test.c")):
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "not accepted for this ca_id"):
+                assertion(conn, owner, "energy.battery_usable_wh", "1", config_id=config_id, **cite)
+        kept = assertion(conn, ca_id, "energy.battery_usable_wh", "1", config_id="test.a",
+                         **{**cite, "is_selected": 1})
+        conn.execute("UPDATE snapshot_refs SET mapping_status = 'superseded' WHERE config_id = 'test.a'")
+        self.assertEqual(conn.execute("SELECT is_selected FROM source_assertions WHERE assertion_id = ?",
+                                      (kept,)).fetchone()[0], 0)
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "no longer accepted"):
+            index_db.select_assertion(conn, kept)
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "not accepted"):
+            assertion(conn, ca_id, "energy.battery_usable_wh", "2", config_id="test.a", **cite)
+
+    def test_selection_is_per_market(self):
+        path = master(self.tmp)
+        ca_id = complete(path)
+        conn = self.open(path)
+        field = "energy.battery_usable_wh"
+        assertion(conn, ca_id, field, "1", market="AT")
+        assertion(conn, ca_id, field, "2", market="DE")
+        for market in ("AT", None):
+            with self.assertRaises(REFUSED, msg=str(market)):
+                assertion(conn, ca_id, field, "3", market=market)
+        every = assertion(conn, ca_id, field, "4", is_selected=0)
+        index_db.select_assertion(conn, every)
+        self.assertEqual([r[0] for r in conn.execute(
+            "SELECT value_text FROM source_assertions WHERE field_name = ? AND is_selected = 1", (field,))], ["4"])
 
     def test_open_conflict_blocks_promotion(self):
         path = master(self.tmp)
