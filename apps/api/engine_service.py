@@ -885,6 +885,27 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
         "defaults": defaults,
         "adapted_provenance": sorted({p.get("source_url") for p in (_first_adapted.get("provenance") or []) if isinstance(p, dict) and p.get("source_url")}),
     }
+    # Further vehicles and finance terms are added only when present, so a
+    # single-vehicle report without finance keeps the /scenario identity.
+    if len(variant_ids) > 1:
+        report_scenario_identity["additional_vehicles"] = [
+            {
+                "variant_id": vid,
+                "registration": adapted["tco_input"].get("registration"),
+                "offer": (adapted["tco_input"].get("offers") or [{}])[0],
+                "adapted_provenance": sorted({p.get("source_url") for p in (adapted.get("provenance") or []) if isinstance(p, dict) and p.get("source_url")}),
+            }
+            for vid, adapted in zip(variant_ids[1:], adapted_records[1:])
+        ]
+    if isinstance(finance, dict) and finance.get("type"):
+        # Restating a value the report already binds is not a different input.
+        bound = {"country": country, "annual_km": annual_km, "years": years, "horizon_months": years * 12,
+                 "electricity_tariff": payload.get("electricity_tariff"),
+                 "phev_electric_share": payload.get("phev_electric_share"),
+                 "ownership_start": ownership_start, "scenario_registration_date": scenario_registration_date}
+        terms = {k: v for k, v in finance.items() if v is not None and not (k in bound and v == bound[k])}
+        terms["type"] = str(terms["type"]).lower()
+        report_scenario_identity["finance"] = terms
     import hashlib as _hl
     from scripts.tco_publication import canonical_bytes as _cb
     report_scenario_id = "SCN-" + _hl.sha256(_cb(report_scenario_identity)).hexdigest()[:16]

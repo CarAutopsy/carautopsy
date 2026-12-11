@@ -69,6 +69,18 @@ class ScenarioIdentityTests(unittest.TestCase):
         second = {**BASE, "finance": dict(FINANCE, resale_cents=2000000)}
         self.assertNotEqual(report_id(first), report_id(second))
 
+    def test_every_additional_report_vehicle_counts(self):
+        second, third = "alfa-romeo.junior.elettrica", "bmw.ix1.xdrive30"
+        ids = [report_id({**BASE, "variant_ids": [VEHICLE, other]}) for other in (second, third)]
+        self.assertNotEqual(ids[0], ids[1])
+
+    def test_equivalent_finance_terms_keep_identity(self):
+        plain = {**BASE, "finance": FINANCE}
+        restated = {**BASE, "finance": {"resale_cents": 1000000, "type": "CASH",
+                                        "horizon_months": 60, "country": "AT", "discount_rate_bp": None}}
+        self.assertEqual(report_id(plain), report_id(restated))
+        self.assertNotEqual(report_id(plain), report_id(BASE))
+
     def test_scenario_and_report_agree_for_identical_effective_inputs(self):
         for change in ({},) + CHANGES:
             with self.subTest(change=change):
