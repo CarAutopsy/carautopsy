@@ -10,7 +10,6 @@ if str(SCRIPTS) not in sys.path:
 from tco_engine import ENGINE_VERSION, calculate_tco, load_country_config  # noqa: E402
 
 from engine.countries import get_adapter  # noqa: E402
-from engine.registration import is_instance_record
 
 
 def _load_variant_by_id_or_alias(variants_dir: Path, variant_id: str) -> dict:
@@ -51,9 +50,6 @@ class TCOEngine:
         defaults["annual_km_default"] = annual_km
         defaults["horizon_years_default"] = years
         variant = _load_variant_by_id_or_alias(self.repo_root / "catalog" / "variants", variant_id)
-        if not is_instance_record(variant):
-            # Same contract as the service: a model-level date is never an input.
-            variant = {key: value for key, value in variant.items() if key != "registration"}
         # Draft packs are rejected by default; no legacy zero-tax fallback.
         result = calculate_tco(
             variant,

@@ -1,3 +1,4 @@
+import os
 import json, math, subprocess, sys, re
 from pathlib import Path
 from datetime import datetime, timezone
@@ -30,7 +31,8 @@ if readiness_findings:
         for item in readiness_findings
     )
     raise SystemExit("TCO publication blocked: catalog records are not calculation-ready: " + details)
-tco = lambda vehicle: calculate_tco(vehicle, taxes, defaults, inspections, require_verified_fields=True)
+tco = lambda vehicle: calculate_tco(vehicle, taxes, defaults, inspections, require_verified_fields=True,
+    scenario_registration_date=os.environ.get("SCENARIO_REGISTRATION_DATE"))
 
 results = []
 for p in sorted((ROOT / "catalog" / "variants").glob("*.json")):

@@ -54,7 +54,7 @@ def _bev_variant():
     return {
         "variant_id": "synthetic-bev-001",
         "identity": {"make": "Test", "model": "BEV", "variant_name": "Base", "powertrain": "bev", "vehicle_class": "M1"},
-        "registration": {"first_registration_date": "2026-01-15"},
+        "registration": {"record_level": "instance", "first_registration_date": "2026-01-15"},
         "energy": {"consumption_wh_km": {"wltp_combined": 150.0}},
         "emissions": {"co2_wltp_gpkm": 0},
         "dimensions": {"max_permissible_mass_kg": 2000, "own_weight_kg": 1800},
@@ -69,7 +69,7 @@ def _ice_variant():
     return {
         "variant_id": "synthetic-ice-001",
         "identity": {"make": "Test", "model": "ICE", "variant_name": "Base", "powertrain": "ice_petrol", "vehicle_class": "M1"},
-        "registration": {"first_registration_date": "2026-01-15"},
+        "registration": {"record_level": "instance", "first_registration_date": "2026-01-15"},
         "extensions": {"fuel_consumption_l_100km": {"wltp_combined": 6.5}},
         "emissions": {"co2_wltp_gpkm": 120},
         "dimensions": {"max_permissible_mass_kg": 1800, "own_weight_kg": 1400},
@@ -85,7 +85,7 @@ def _phev_variant():
     return {
         "variant_id": "synthetic-phev-001",
         "identity": {"make": "Test", "model": "PHEV", "variant_name": "Base", "powertrain": "phev", "vehicle_class": "M1"},
-        "registration": {"first_registration_date": "2026-01-15"},
+        "registration": {"record_level": "instance", "first_registration_date": "2026-01-15"},
         "energy": {"consumption_wh_km": {"electric_mode": 180.0}},
         "emissions": {"co2_wltp_gpkm": 30, "co2_wltp_weighted_combined_gpkm": 30},
         "dimensions": {"max_permissible_mass_kg": 2000, "own_weight_kg": 1800},
@@ -265,7 +265,7 @@ class TcoKnownAnswerTests(unittest.TestCase):
         taxes, defaults, inspections = self.de
         v = _bev_variant()
         v["variant_id"] = "synthetic-de-bev-001"
-        v["registration"] = {"first_registration_date": "2025-06-01"}  # inside § 3d
+        v["registration"] = {"record_level": "instance", "first_registration_date": "2025-06-01"}  # inside § 3d
         v["offers"] = [{"country": "DE", "market": "DE", "currency": "EUR",
                         "list_price_minor": 4000000, "purchase_price_excl_vat_eur": 34000}]
         result = calculate_tco(v, taxes, _defaults(defaults), inspections, allow_draft=True, country="DE")
@@ -341,7 +341,7 @@ def _service_record(variant_id, country="AT", first="2026-01-15", list_price_min
         "variant_id": variant_id,
         "identity": {"make": "Test", "model": "ServiceCar", "variant_name": "Base",
                      "powertrain": powertrain, "vehicle_class": "M1"},
-        "registration": {"first_registration_date": first},
+        "registration": {"record_level": "instance", "first_registration_date": first},
         "performance": {"power_w": 100000, "electric_motor_continuous_power_w": 100000,
                         "combustion_engine_power_w": 100000},
         "dimensions": {"own_weight_kg": 1800, "max_permissible_mass_kg": 2000},
@@ -424,6 +424,8 @@ def _de_service_record(variant_id="service-de-bev-001"):
 @contextmanager
 def _registered(*records):
     added = list(records)
+    for record in added:  # catalogue entries are model-level
+        (record.get("registration") or {}).pop("record_level", None)
     es.VARIANTS.extend(added)
     try:
         yield added

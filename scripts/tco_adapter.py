@@ -260,6 +260,8 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
         if prov["status"] == "approximate":
             approximate.append(engine_path)
         _set(mapped, engine_path, raw)
+        if engine_path == "registration.first_registration_date":
+            mapped["registration"]["record_level"] = "instance"
         mapped_fields.append(engine_path)
         provenance.append({"field": engine_path, **prov})
 

@@ -407,6 +407,7 @@ def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
 def _bind_registration(record: dict[str, Any], tco_input: dict[str, Any], payload: dict[str, Any]):
     """Return ``(tco_input, context, scenario_date)`` under the one date contract."""
     context = registration.resolve(record, payload)
+    # resolve() already enforced hypothetical mode for an observed vehicle.
     if context["basis"] != "customer_assumption":
         return tco_input, context, None
     bound = {key: value for key, value in tco_input.items() if key != "registration"}

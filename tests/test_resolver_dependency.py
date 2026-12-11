@@ -31,19 +31,5 @@ class ResolverDependencyTests(unittest.TestCase):
             self.load_from(Path.unlink)
 
 
-class LegacyCalculatorRegistrationTests(unittest.TestCase):
-    def test_model_level_date_is_not_used(self):
-        from engine.tco.calculator import TCOEngine
-        seen = {}
-
-        def capture(vehicle, *args, **kwargs):
-            seen.update(vehicle)
-            raise ValueError("captured")
-
-        with mock.patch("engine.tco.calculator.calculate_tco", capture), self.assertRaisesRegex(ValueError, "captured"):
-            TCOEngine(ROOT).calculate("renault.5.etech.52kwh-150", "AT", 15000, 5)
-        self.assertNotIn("registration", seen)
-
-
 if __name__ == "__main__":
     unittest.main()

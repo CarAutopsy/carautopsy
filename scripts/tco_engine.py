@@ -17,6 +17,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from engine import provenance as prov  # noqa: E402
+from engine.registration import is_instance_record
 from engine.field_provenance import claims_verified, evidence_findings, requires_field_provenance  # noqa: E402
 from engine.countries import _statutory, get_adapter  # noqa: E402
 from engine.countries._statutory import anniversary  # noqa: E402
@@ -149,25 +150,33 @@ def _parse_ownership_start(value):
     raise ValueError(f"Cannot calculate TCO: invalid ownership_start {value!r}")
 
 
-def _with_scenario_registration_date(v, scenario_registration_date):
-    """Apply an explicit scenario date in memory only when no evidenced date exists.
+def _with_scenario_registration_date(v, scenario_registration_date, hypothetical=False):
+    """Bind the registration date under the one contract (D2), in memory only.
 
-    Returns ``(effective_vehicle, observed_date_iso, scenario_date_iso)`` so callers
-    can distinguish observed registration records from hypothetical scenario dates.
+    A model-level record's own date is ignored. An instance record's observed
+    date governs; a different scenario date needs ``hypothetical``.
+    Returns ``(effective_vehicle, observed_date_iso, scenario_date_iso)``.
     """
-    existing = (v.get("registration") or {}).get("first_registration_date") if isinstance(v, dict) else None
-    if existing is not None:
-        parsed_observed = _statutory.parse_iso_date(existing)
-        return v, (parsed_observed.isoformat() if parsed_observed else None), None
-    if scenario_registration_date is None:
-        return v, None, None
-    parsed_scenario = _statutory.parse_iso_date(scenario_registration_date)
-    if parsed_scenario is None:
-        raise ValueError("Cannot calculate TCO: invalid scenario_registration_date")
-    iso_date = parsed_scenario.isoformat()
+    scenario = None
+    if scenario_registration_date is not None:
+        parsed = _statutory.parse_iso_date(scenario_registration_date)
+        if parsed is None:
+            raise ValueError("Cannot calculate TCO: invalid scenario_registration_date")
+        scenario = parsed.isoformat()
+    if not isinstance(v, dict):
+        return v, None, scenario
     registration = dict(v.get("registration") or {})
-    registration["first_registration_date"] = iso_date
-    return {**v, "registration": registration}, None, iso_date
+    if is_instance_record(v):
+        parsed = _statutory.parse_iso_date(registration.get("first_registration_date"))
+        observed = parsed.isoformat() if parsed else None
+        if scenario is None or scenario == observed:
+            return v, observed, None
+        if not hypothetical:
+            raise ValueError("Cannot calculate TCO: scenario date conflicts with the observed vehicle")
+    registration.pop("first_registration_date", None)
+    if scenario is not None:
+        registration["first_registration_date"] = scenario
+    return {**v, "registration": registration}, None, scenario
 
 
 def _power_watts(vehicle, powertrain):
@@ -217,6 +226,7 @@ def calculate_tco(
     insurance_includes_motor_tax=False,
     maintenance_includes_tyres=False,
     require_verified_fields=False,
+    hypothetical_registration=False,
 ):
     """Horizon TCO for one vehicle.
 
@@ -236,7 +246,8 @@ def calculate_tco(
     adapter.validate_market_config(t, d, i)
     if t.get("status") == "draft" and not allow_draft:
         raise ValueError(f"{adapter.name} tax pack is draft; TCO publication is disabled pending legal verification")
-    calc_v, observed_iso, scenario_iso = _with_scenario_registration_date(v, scenario_registration_date)
+    calc_v, observed_iso, scenario_iso = _with_scenario_registration_date(
+        v, scenario_registration_date, hypothetical_registration)
     if tyre_size is not None:
         # Size describes the scenario, while the pack still supplies the cost.
         parse_tyre_size(tyre_size)

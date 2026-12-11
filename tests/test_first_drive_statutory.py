@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def vehicle(powertrain="bev", registered="2026-01-01", kw=150, kg=2000, co2=130, net=30000):
     return {
         "identity": {"powertrain": powertrain, "vehicle_class": "M1"},
-        "registration": {"first_registration_date": registered},
+        "registration": {"record_level": "instance", "first_registration_date": registered},
         "performance": {"power_w": 999999, "combustion_engine_power_w": kw * 1000,
                         "electric_motor_continuous_power_w": kw * 1000},
         "dimensions": {"own_weight_kg": kg, "max_permissible_mass_kg": 3500},

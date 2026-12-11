@@ -24,6 +24,6 @@ jobs:
           path: reports/catalog-quality.json
           if-no-files-found: warn
       - name: Report TCO calculation readiness
-        run: python scripts/validate_tco_readiness.py
+        run: python scripts/validate_tco_readiness.py --mode model
       - name: Compile pipeline, candidate, prompt and retrieval modules
         run: python -m compileall -q scripts tests

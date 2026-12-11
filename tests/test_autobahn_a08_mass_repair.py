@@ -77,7 +77,7 @@ class MassRepairTests(unittest.TestCase):
         sys.path.insert(0, str(ROOT))
         from scripts.validate_tco_readiness import validate_catalog_readiness
 
-        findings = validate_catalog_readiness()
+        findings = validate_catalog_readiness(scenario_registration_date="2026-01-15")
         self.assertEqual(len(findings), 119)
         self.assertTrue(all(item["issues"] for item in findings))
         self.assertFalse(any(

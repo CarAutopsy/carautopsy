@@ -1,3 +1,4 @@
+import os
 import json, math, os, re, subprocess, sys
 from pathlib import Path
 from datetime import datetime, timezone
@@ -212,7 +213,8 @@ else:
             for item in readiness_findings
         )
         raise SystemExit("TCO publication blocked: catalog records are not calculation-ready: " + details)
-    analyze = lambda vehicle: calculate_tco(vehicle, taxes, defaults, inspections, require_verified_fields=True)
+    analyze = lambda vehicle: calculate_tco(vehicle, taxes, defaults, inspections, require_verified_fields=True,
+                                          scenario_registration_date=os.environ.get("SCENARIO_REGISTRATION_DATE"))
 
 audit_failures_this_run = 0
 research_failures_this_run = 0
