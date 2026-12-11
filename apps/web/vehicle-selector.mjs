@@ -203,6 +203,7 @@ export function buildSelectorRecord(source) {
       year: productionFrom,
       productionFrom,
       productionTo,
+      yearGroups: source.year_groups ?? source.yearGroups ?? {},
       productionSpanLabel: formatSpanLabel(productionFrom, productionTo, saleStatus),
       saleStatus,
       priceYear,
@@ -296,6 +297,7 @@ export function buildSelectorRecord(source) {
     year: productionFrom,
     productionFrom,
     productionTo,
+    yearGroups: source.year_groups ?? source.yearGroups ?? {},
     productionSpanLabel: formatSpanLabel(productionFrom, productionTo, saleStatus),
     saleStatus,
     priceYear,
@@ -459,26 +461,17 @@ export function getModelOptions(records, make, mode = "all") {
   return [...models].sort((a, b) => a.localeCompare(b));
 }
 
+// Years and their groups come from the engine (rec.yearGroups). Without them a
+// record is "production year unknown"; the browser never derives a span.
 function spanYearsForRecord(rec) {
-  // A price date is not a production year, so offer years never extend a span.
-  if (rec.productionFrom === null) return [];
-  if (rec.productionTo === null) return [rec.productionFrom];
-  const end = rec.productionTo;
-  if (end < rec.productionFrom) return [rec.productionFrom];
-  const years = [];
-  for (let y = rec.productionFrom; y <= end; y += 1) years.push(y);
-  return years;
+  return Object.keys(rec.yearGroups ?? {}).map(Number);
 }
 
 function matchesYear(rec, yearToken) {
   if (!yearToken) return false;
-  if (yearToken === YEAR_UNSPECIFIED) return rec.productionFrom === null;
-  const yr = normalizeYear(yearToken);
-  if (yr === null) return false;
-  if (rec.productionFrom === null) return false;
-  if (rec.productionTo === null) return yr === rec.productionFrom;
-  const end = rec.productionTo;
-  return yr >= rec.productionFrom && yr <= Math.max(rec.productionFrom, end);
+  const years = spanYearsForRecord(rec);
+  if (yearToken === YEAR_UNSPECIFIED) return years.length === 0;
+  return years.includes(normalizeYear(yearToken));
 }
 
 export function getYearOptions(records, make, model, mode = "new") {
@@ -503,30 +496,13 @@ export function getYearOptions(records, make, model, mode = "new") {
   };
 }
 
-// Discovery years and exact technical applicability are separate. A bounded
-// gap between dated records of the same generation can be searched, but cannot
-// authorize a calculation or imply that adjacent variants are identical.
+// Years where every record is only a possible match are listed as such. Years
+// are never interpolated between records (D3).
 export function getDiscoveryYearOptions(records, make, model, mode = "new") {
   const base = getYearOptions(records, make, model, mode);
-  const known = new Set(base.years);
-  const gaps = new Set();
-  if (mode === "used") {
-    const groups = new Map();
-    for (const r of filterByMode(records, mode)) {
-      if (r.make !== normalizeMake(make) || r.model !== cleanStr(model) || !r.generation) continue;
-      const year = normalizeYear(r.productionFrom);
-      if (year === null) continue;
-      if (!groups.has(r.generation)) groups.set(r.generation, []);
-      groups.get(r.generation).push(year);
-    }
-    for (const years of groups.values()) {
-      for (let y = Math.min(...years); y <= Math.max(...years); y++) {
-        if (!known.has(y)) gaps.add(y);
-      }
-    }
-  }
-  const years = [...new Set([...known, ...gaps])].sort((a,b)=>b-a);
-  return {years, gapYears:[...gaps].sort((a,b)=>b-a), hasUnspecified:base.hasUnspecified};
+  const matching = filterByMode(records, mode).filter(r => r.make === normalizeMake(make) && r.model === cleanStr(model));
+  const possibleYears = base.years.filter(year => !matching.some(r => r.yearGroups?.[year] === "match"));
+  return { ...base, possibleYears };
 }
 
 export function getTypeOptions(records, make, model, yearToken, mode = "new") {

@@ -81,16 +81,28 @@ def production_interval(identity: dict[str, Any], today: date):
 def year_group(identity: dict[str, Any], year: int, today: date | None = None) -> str:
     """Discovery group: ``match``, ``possible``, ``unknown`` or ``excluded``.
 
-    ``match`` has an evidenced end covering the year; ``possible`` is the start
-    year of a span whose end is unknown; ``unknown`` has no usable start.
+    Only a resolver result of ``certain`` is a ``match``; year or month precision
+    and model-year labels stay ``possible``. ``unknown`` has no usable start.
     """
     today = today or date.today()
     interval = production_interval(identity, today)
     if interval is None:
         return "unknown"
-    if year_applicability(identity, year, today) == "none":
-        return "excluded"
-    return "possible" if interval.end_status.value == "unknown" else "match"
+    result = year_applicability(identity, year, today)
+    return {"none": "excluded", "certain": "match"}.get(result, "possible")
+
+
+def year_groups(identity: dict[str, Any], today: date | None = None) -> dict[str, str]:
+    """Every year this span covers, with its group; empty when the start is unknown."""
+    today = today or date.today()
+    interval = production_interval(identity, today)
+    if interval is None:
+        return {}
+    last = interval.end.year if interval.end else (
+        today.year if interval.end_status.value == "open_confirmed" else interval.start.year)
+    first = max(interval.start.year, last - 150)
+    groups = {str(year): year_group(identity, year, today) for year in range(first, last + 1)}
+    return {year: group for year, group in groups.items() if group in ("match", "possible")}
 
 
 def year_applicability(identity: dict[str, Any], year: int, today: date | None = None) -> str:

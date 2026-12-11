@@ -323,18 +323,16 @@ const updateStatus = () => {
   btnGo.disabled = !ready;
   btnGo.textContent = calculable ? "Calculate Ownership Cost" : "View Ownership Analysis";
   linkWs.hidden = true;
-  const yearGap = mode === "used" && getDiscoveryYearOptions(records,selMake.value,selModel.value,mode).gapYears.includes(Number(selYear.value));
-  statusEl.textContent = yearGap ? "Generation and reference versions shown from adjacent documented years only. Exact specifications for this year are not yet linked; search by national vehicle code. Calculation unavailable." : !rec ? (group ? "Choose the documented technical configuration below, or search using a national vehicle code." : "Select an exact vehicle.") : !selMarket.value ? "Choose the country of registration." : !calculable ? "Vehicle found. Open its ownership analysis to see missing calculation inputs." : rec.make + " " + rec.model + " — " + rec.engineLabel;
+  statusEl.textContent = !rec ? (group ? "Choose the documented technical configuration below, or search using a national vehicle code." : "Select an exact vehicle.") : !selMarket.value ? "Choose the country of registration." : !calculable ? "Vehicle found. Open its ownership analysis to see missing calculation inputs." : rec.make + " " + rec.model + " — " + rec.engineLabel;
 };
 selMarket.addEventListener("change", updateStatus);
 detailSelect.addEventListener("change", updateStatus);
 const syncYears = () => {
   const m = selMake.value; const mod = selModel.value;
-  const { years, hasUnspecified } = getDiscoveryYearOptions(records, m, mod, mode);
-  const items = years.map(y => ({ value: String(y), label: String(y) }));
+  const { years, hasUnspecified, possibleYears } = getDiscoveryYearOptions(records, m, mod, mode);
+  const items = years.map(y => ({ value: String(y), label: possibleYears.includes(y) ? y + " (possible match)" : String(y) }));
   if (hasUnspecified) items.push({ value: YEAR_UNSPECIFIED, label: "Production year unknown" });
   fill(selYear, t(locale, "phYear"), items, !m || !mod);
-  if (items.length === 1 && items[0].value !== YEAR_UNSPECIFIED) selYear.value = items[0].value;
   syncTypes();
 };
 const candidatesForYear = () => {
@@ -539,7 +537,8 @@ if (selMake.value) {
 `;
 
 function renderSelectorHero(data, preselectedMake = "", locale = "en") {
-  const selectorRecords = buildDiscoverySelectorIndex(data.rows, data.selectorRecords ?? []);
+  const selectorRecords = buildDiscoverySelectorIndex(data.rows, data.selectorRecords ?? [])
+    .map(r => ({ ...r, yearGroups: data.yearProjection?.[r.id] ?? r.yearGroups ?? {} }));
   const { popular, all } = getMakeOptions(selectorRecords, "new");
   const json = JSON.stringify(selectorRecords).replace(/</g, "\\u003c");
   const popOptions = popular.map(m => option(m, preselectedMake, m)).join("");
@@ -710,6 +709,21 @@ export function page(data, url, options = {}) {
   return `<!doctype html><html lang="${escape(locale)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — ${escape(t(locale, "pageTitle"))}</title><style>${css}${APP_SHELL_CSS}</style></head><body>${renderAppHeader(locale,"database")}${APP_SHELL_SCRIPT}<main><h1>${escape(t(locale, "pageTitle"))}</h1>${mainBody}</main></body></html>`;
 }
 
+// The engine decides which years each picker record covers. On failure every
+// record stays "production year unknown".
+async function fetchYearProjection(rows, selectorRows) {
+  const records = buildDiscoverySelectorIndex(rows, selectorRows)
+    .map(r => ({ id: r.id, model_year_from: r.productionFrom, model_year_to: r.productionTo }));
+  try {
+    const response = await fetch(ENGINE_BASE + "/year-projection", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ records }), signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw Error("Engine year projection unavailable");
+    return (await response.json()).projection;
+  } catch (error) {
+    console.error("Year projection unavailable:", error.message);
+    return {};
+  }
+}
+
 async function fetchCanonicalSelectorRows() {
   const rows = [], ids = new Set();
   let total = null;
@@ -767,7 +781,8 @@ if (isMain) {
         const data = await loadInventory(ROOT, { allowOwnerInternal: false });
         let rows = [];
         try { rows = await fetchCanonicalSelectorRows(); } catch (error) { console.error("Engine selector unavailable:", error.message); }
-        const records = buildDiscoverySelectorIndex(data.rows, rows);
+        const projection = await fetchYearProjection(data.rows, rows);
+        const records = buildDiscoverySelectorIndex(data.rows, rows).map(r => ({ ...r, yearGroups: projection[r.id] ?? {} }));
         res.writeHead(200);
         res.end(req.method === "HEAD" ? "" : JSON.stringify({ count: records.length, total_configurations: data.counts.unique_configurations, engine_configurations: rows.length, records }));
       } catch (error) {
@@ -836,7 +851,7 @@ if (isMain) {
     }
     if (url.pathname === "/database") {
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      try { const data = await loadInventory(ROOT, { allowOwnerInternal: false }); try { data.selectorRecords = await fetchCanonicalSelectorRows(); } catch { data.selectorRecords = []; } res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false, databaseView: true })); }
+      try { const data = await loadInventory(ROOT, { allowOwnerInternal: false }); try { data.selectorRecords = await fetchCanonicalSelectorRows(); } catch { data.selectorRecords = []; } data.yearProjection = await fetchYearProjection(data.rows, data.selectorRecords); res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false, databaseView: true })); }
       catch (error) { console.error("Inventory load failed:", error); res.statusCode = 503; res.end("<!doctype html><h1>Vehicle inventory could not be loaded</h1>"); }
       return;
     }
@@ -845,6 +860,7 @@ if (isMain) {
     try {
       const data = await loadInventory(ROOT, { allowOwnerInternal: false });
       try { data.selectorRecords = await fetchCanonicalSelectorRows(); } catch (error) { data.selectorRecords = []; console.error("Engine selector unavailable:", error.message); }
+      data.yearProjection = await fetchYearProjection(data.rows, data.selectorRecords);
       res.end(req.method === "HEAD" ? "" : page(data, url, { allowOwnerInternal: false }));
     } catch (error) { console.error("Inventory load failed:", error); res.statusCode = 503; res.end("<!doctype html><h1>Vehicle inventory could not be loaded</h1><p>Check the local terminal for the missing or invalid source file.</p>"); }
   });

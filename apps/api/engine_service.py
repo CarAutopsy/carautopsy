@@ -37,9 +37,9 @@ from engine.report.assemble import finalize, vehicle_from_tco  # noqa: E402
 from engine.report.render_html import render_html  # noqa: E402
 from engine.report import validate as report_validate  # noqa: E402
 from engine.finance import cash_purchase, lease, loan, vehicle_from_finance  # noqa: E402
-from engine.market_offer import eligible_offer_index, market_orderability  # noqa: E402
+from engine.market_offer import eligible_offer_index, market_orderability, offer_evidence  # noqa: E402
 from engine import registration  # noqa: E402
-from engine.temporal import year_applicability, year_group  # noqa: E402
+from engine.temporal import year_applicability, year_group, year_groups  # noqa: E402
 
 VARIANT_DIR = ROOT / "catalog" / "variants"
 ALLOWED_ORIGINS = {"http://localhost:3000", "http://127.0.0.1:3000"}
@@ -286,6 +286,7 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
             "model_year_to": identity.get("model_year_to"),
             "year_applicability": applicability,
             "year_group": group,
+            "year_groups": year_groups(identity),
             "orderability": market_orderability(record),
             "powertrain": identity.get("powertrain"),
             "vehicle_class": identity.get("vehicle_class"),
@@ -303,6 +304,14 @@ def _search_variants(query: str, make: str, model: str, year: str, powertrain: s
     out.sort(key=lambda item: (item.get("year_group") == "possible", not item.get("accepted", False),
                                str(item.get("variant_id") or "")))
     return out
+
+
+def _year_projection(payload: dict[str, Any]) -> dict[str, Any]:
+    """Year groups for picker records the catalogue does not hold (ledger rows)."""
+    records = payload.get("records")
+    if not isinstance(records, list) or len(records) > 20000:
+        raise ValueError("records must be a list")
+    return {"projection": {str(item.get("id")): year_groups(item) for item in records if isinstance(item, dict)}}
 
 
 def _vehicle_page(items: list[dict[str, Any]], limit: int, offset: int, unknown_offset: int = 0) -> dict[str, Any]:
@@ -481,6 +490,7 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
             "provenance": adapted["provenance"],
         },
         "tco": result,
+        "offer_evidence": offer_evidence(record, country),
         "engine_version": ENGINE_VERSION,
         "country_pack": result.get("country_pack"),
         "country_pack_status": taxes.get("status"),
@@ -645,7 +655,11 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
     else:
         raise ValueError(f"unknown finance type: {kind}")
     vehicle = vehicle_from_finance(result, vehicle_id=str(payload.get("vehicle_id") or kind), identity=identity, mode="SYNTHETIC_SCENARIO", horizon_km=int(payload.get("horizon_km") or 15000 * horizon // 12))
-    return {"finance": result, "vehicle": vehicle, "engine_version": ENGINE_VERSION}
+    evidence = None
+    if payload.get("variant_id"):
+        evidence = offer_evidence(_variant_by_id(payload["variant_id"]),
+                                  str(payload.get("country") or COUNTRY_DEFAULT).upper())
+    return {"finance": result, "vehicle": vehicle, "engine_version": ENGINE_VERSION, "offer_evidence": evidence}
 
 
 def _estimate_bev(payload: dict[str, Any]) -> dict[str, Any]:
@@ -959,7 +973,16 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
     report_scenario_id = "SCN-" + _hl.sha256(_cb(report_scenario_identity)).hexdigest()[:16]
     report = finalize(report)
     html = render_html(report)
-    return {"scenario_id": report_scenario_id, "report": report, "html": html, "mode": mode, "mode_reasons": reasons}
+    evidence = [{"variant_id": item.get("variant_id"), **offer_evidence(item, country)} for item in records]
+    notices = "".join(
+        f"<p role=\"note\">{item['variant_id']}: {item['limitation']} "
+        f"Price observed: {item['price_observed_on'] or 'not recorded'}.</p>"
+        for item in evidence if item["indicative"])
+    if notices:
+        head, tag, tail = html.partition("</body>")
+        html = head + notices + tag + tail
+    return {"scenario_id": report_scenario_id, "report": report, "html": html, "mode": mode,
+            "mode_reasons": reasons, "offer_evidence": evidence}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -1051,6 +1074,8 @@ class Handler(BaseHTTPRequestHandler):
             payload = _read_body(self)
             if parsed.path == "/scenario":
                 _json(self, 200, _calculate_scenario(payload))
+            elif parsed.path == "/year-projection":
+                _json(self, 200, _year_projection(payload))
             elif parsed.path == "/estimate-bev":
                 # Loopback-only synthetic M1 BEV scenario. All inputs remain
                 # USER_ASSUMPTION; no catalogue record is read, altered or

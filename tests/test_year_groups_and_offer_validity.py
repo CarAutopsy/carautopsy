@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "apps" / "api"))
 
 import engine_service as es  # noqa: E402
-from engine.market_offer import eligible_offer_index, market_orderability  # noqa: E402
+from engine.market_offer import eligible_offer_index, market_orderability, offer_evidence  # noqa: E402
 
 TODAY = date(2026, 12, 11)
 
@@ -36,8 +36,8 @@ class YearGroupTests(unittest.TestCase):
                    record("old", model_year_from=2020, model_year_to=2021)]
         page = self.page("2025", records)
         self.assertEqual([(i["variant_id"], i["year_group"]) for i in page["items"]],
-                         [("closed", "match"), ("open-end", "possible")])
-        self.assertEqual((page["total"], page["match_total"], page["possible_total"]), (2, 1, 1))
+                         [("closed", "possible"), ("open-end", "possible")])
+        self.assertEqual((page["total"], page["match_total"], page["possible_total"]), (2, 0, 2))
         self.assertEqual({i["variant_id"] for i in page["year_unknown"]["items"]}, {"no-start", "end-only"})
         self.assertEqual([i["variant_id"] for i in self.page("2026", records)["items"]], ["closed"])
 
@@ -61,7 +61,37 @@ class OfferValidityTests(unittest.TestCase):
         cases = (({"valid_from": "2026-01-01", "valid_to": "2026-12-31"}, "current"),
                  ({"price_date": "2026-12-01"}, "unconfirmed"), ({"valid_to": "2026-01-01"}, "expired"))
         for window, expected in cases:
-            self.assertEqual(market_orderability({"offers": [offer(**window)]}, TODAY), {"AT": expected})
+            status = market_orderability({"offers": [offer(**window)]}, TODAY)["AT"]
+            self.assertEqual(status["status"], "none" if expected == "expired" else expected)
+            self.assertFalse(status["orderable"])  # a window alone is not availability
+
+    def test_orderability_needs_window_availability_and_rights(self):
+        window = {"valid_from": "2026-01-01", "valid_to": "2026-12-31", "license": "public price list"}
+        def status(*offers):
+            return market_orderability({"offers": list(offers)}, TODAY)["AT"]
+        self.assertTrue(status(offer(availability="available_to_order", **window))["orderable"])
+        self.assertFalse(status(offer(availability="available_to_order",
+                                      **{**window, "license": "RESEARCH_ONLY"}))["orderable"])
+        for bad in ({"availability": "withdrawn"}, {"currency": "CHF"}, {"list_price_minor": 0}, {"market": "DE"}):
+            with self.subTest(bad=bad):
+                self.assertIsNone(eligible_offer_index({"offers": [offer(**{**window, **bad})]}, "AT", TODAY))
+
+    def test_current_offer_wins_and_competing_prices_are_ambiguous(self):
+        window = {"valid_from": "2026-01-01", "valid_to": "2026-12-31"}
+        old = offer(price_date="2026-12-01")
+        old["list_price_minor"] = 1
+        self.assertEqual(eligible_offer_index({"offers": [old, offer(**window)]}, "AT", TODAY), 1)
+        other = offer(**window)
+        other["list_price_minor"] += 100
+        record_ = {"offers": [offer(**window), other]}
+        self.assertEqual(market_orderability(record_, TODAY)["AT"]["status"], "ambiguous")
+        self.assertIsNone(eligible_offer_index(record_, "AT", TODAY))
+
+    def test_unconfirmed_price_is_labelled_indicative(self):
+        evidence = offer_evidence({"offers": [offer(price_date="2026-12-01")]}, "AT", TODAY)
+        self.assertTrue(evidence["indicative"])
+        self.assertEqual(evidence["price_observed_on"], "2026-12-01")
+        self.assertIn("not confirmed", evidence["limitation"])
 
 
 if __name__ == "__main__":

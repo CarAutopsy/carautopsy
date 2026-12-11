@@ -613,7 +613,6 @@ const syncCascadeYears = () => {
   const items = years.map(y => ({ value: String(y), label: String(y) }));
   if (hasUnspecified) items.push({ value: YEAR_UNSPECIFIED, label: "Production year unknown" });
   fillSelect(el("fw-sel-year"), "Select year…", items, !m || !mod);
-  if (items.length === 1) el("fw-sel-year").value = items[0].value;
   syncCascadeTypes();
 };
 const syncCascadeTypes = () => {
@@ -630,7 +629,6 @@ const syncCascadeEngines = () => {
   const matches = getEngineOptions(selectorRecords, m, mod, yr, tp);
   const items = matches.map(r => ({ value: r.id, label: r.engineLabel }));
   fillSelect(el("fw-sel-engine"), "Select engine / trim…", items, !tp);
-  if (items.length === 1) el("fw-sel-engine").value = items[0].value;
   el("fw-sel-add").disabled = !el("fw-sel-engine").value;
 };
 const estimateKeys = ["gross_price_eur","own_weight_kg","maximum_mass_kg","continuous_power_kw","consumption_kwh_100km","registration_date"];

@@ -141,7 +141,9 @@ test("buildSelectorIndex deduplicates shadow rows and assigns production spans a
 });
 
 test("production spans match 2026 in New mode and expose discontinued models only in Used mode", () => {
-  const index = buildSelectorIndex(SAMPLE_LEDGER_ROWS);
+  // yearGroups stands in for the engine's year projection.
+  const index = buildSelectorIndex(SAMPLE_LEDGER_ROWS).map(r => ({ ...r, yearGroups: Object.fromEntries(
+    r.productionFrom === null ? [] : Array.from({ length: (r.productionTo ?? r.productionFrom) - r.productionFrom + 1 }, (_, i) => [r.productionFrom + i, "possible"])) }));
 
   const makes = getMakeOptions(index, "new");
   assert.equal(makes.popular[0], POPULAR_MAKES[0]); // Volkswagen first

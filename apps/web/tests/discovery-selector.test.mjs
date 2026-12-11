@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { buildDiscoverySelectorIndex, getEngineOptions, groupCommercialVersions, suppressMissingBodyShadows, getDiscoveryYearOptions, getHistoricalDiscoveryOptions, commercialVersionLabel } from "../vehicle-selector.mjs";
 
 const ledger = ["Long Range AWD","Long Range RWD","Performance","Standard Range RWD"].map((name,i)=>({
-  id:"ledger-model3-"+i,make:"Tesla",model:"Model 3",name:"Tesla Model 3 "+name,modelYear:2024,generation:"Highland",bodyStyle:"sedan",powertrain:"bev",tcoReady:true,price:59990,fields:[]
+  id:"ledger-model3-"+i,make:"Tesla",model:"Model 3",name:"Tesla Model 3 "+name,modelYear:2024,yearGroups:{2024:"possible"},generation:"Highland",bodyStyle:"sedan",powertrain:"bev",tcoReady:true,price:59990,fields:[]
 }));
-const engine = [{variant_id:"engine-rwd",make:"Tesla",model:"Model 3",variant_name:"RWD",generation:"Highland",body_style:"sedan",model_year_from:2026,powertrain:"bev",accepted:false,offers:[]}];
+const engine = [{variant_id:"engine-rwd",make:"Tesla",model:"Model 3",variant_name:"RWD",generation:"Highland",body_style:"sedan",model_year_from:2026,year_groups:{2026:"possible"},powertrain:"bev",accepted:false,offers:[]}];
 
 test("all ledger Model 3 variants remain discoverable in addition to the engine catalogue",()=>{
   const rows=buildDiscoverySelectorIndex(ledger,engine);
@@ -56,8 +56,8 @@ test("distinct versions and canonical records are not removed as missing-body sh
 });
 
 test("used generation gap years are discoverable without fabricating exact configurations",()=>{
- const rows=[2021,2024].map(y=>({id:"y"+y,make:"Tesla",model:"Model Y",generation:"Pre-Juniper",bodyStyleKey:"suv",engineLabel:"Long Range AWD",productionFrom:y,productionTo:null,yearEvidenceOnly:true,offerYears:[],saleStatus:"DISCONTINUED",engineId:"engine"+y,tcoReady:true,canonical:true,markets:["AT"]}));
- assert.deepEqual(getDiscoveryYearOptions(rows,"Tesla","Model Y","used"),{years:[2024,2023,2022,2021],gapYears:[2023,2022],hasUnspecified:false});
+ const rows=[2021,2024].map(y=>({id:"y"+y,make:"Tesla",model:"Model Y",generation:"Pre-Juniper",bodyStyleKey:"suv",engineLabel:"Long Range AWD",productionFrom:y,productionTo:null,yearGroups:{[y]:"possible"},yearEvidenceOnly:true,offerYears:[],saleStatus:"DISCONTINUED",engineId:"engine"+y,tcoReady:true,canonical:true,markets:["AT"]}));
+ assert.deepEqual(getDiscoveryYearOptions(rows,"Tesla","Model Y","used"),{years:[2024,2021],hasUnspecified:false,possibleYears:[2024,2021]});
  for (const year of ["2022","2023"]) {
    assert.deepEqual(getEngineOptions(rows,"Tesla","Model Y",year,"__ALL__","used"),[]);
    const discovery=getHistoricalDiscoveryOptions(rows,"Tesla","Model Y",year,"used");
