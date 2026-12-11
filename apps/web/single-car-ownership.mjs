@@ -2,7 +2,8 @@ import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { loadInventory, filterRows, sortRows, CATALOGUE_SORT_KEYS, filterVisibleScenarios, lookupExactNationalCode, ROOT } from "./ledger-data.mjs";
-import { COST_SCOPE_NOTE, buildTcoComparison, renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, scenarioKey } from "./tco-compare.mjs";
+import { COST_SCOPE_NOTE, renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, scenarioKey } from "./tco-compare.mjs";
+import { engineComparison } from "./compare-api.mjs";
 import { renderWorkspacePage } from "./financial-workspace.mjs";
 import { renderAppHeader, APP_SHELL_CSS, APP_SHELL_SCRIPT } from "./app-shell.mjs";
 import { buildSelectorIndex, buildDiscoverySelectorIndex, getMakeOptions } from "./vehicle-selector.mjs";
@@ -123,7 +124,7 @@ export function renderTcoScenariosPanel(scenarios, isOpen, activeMarket = "", ow
 
 // Inline browser module: no backticks or ${} inside so it embeds safely in the page template.
 const comparatorClientScript = `
-import { buildTcoComparison, parseFilterHash, parseTcoMarketHash, parseTcoTariffHash, serializeFilterHash, renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons } from "/tco-compare.mjs";
+import { parseFilterHash, parseTcoMarketHash, parseTcoTariffHash, serializeFilterHash, renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons } from "/tco-compare.mjs";
 const scenarios = JSON.parse(document.getElementById("tco-scenario-data").textContent);
 const form = document.querySelector("form.filters");
 const panel = document.getElementById("tco-comparator-body");
@@ -180,9 +181,24 @@ const syncMarketRows = () => {
     tr.classList.toggle("is-hidden-market", hide);
   }
 };
+let comparisonRevision = 0;
+const refreshComparison = async () => {
+  const revision = ++comparisonRevision;
+  if (!selected.length) { panel.innerHTML = renderComparatorHtml(null); return; }
+  const query = new URLSearchParams({ ids: selected.join(","), km: String(km) });
+  if (tariff !== null) query.set("tariff", String(tariff));
+  try {
+    const response = await fetch("/api/compare?" + query);
+    if (!response.ok) throw Error("unavailable");
+    const comparison = await response.json();
+    if (revision === comparisonRevision) panel.innerHTML = renderComparatorHtml(comparison);
+  } catch {
+    if (revision === comparisonRevision) panel.innerHTML = '<p class="note">Comparison unavailable: the calculation engine did not respond.</p>';
+  }
+};
 const render = () => {
   mileageWrap.innerHTML = renderMileageButtons(km);
-  panel.innerHTML = renderComparatorHtml(buildTcoComparison(scenarios, selected, km, tariff));
+  refreshComparison();
   syncMarketRows();
   syncTariffControls();
   syncToggles();
@@ -551,7 +567,7 @@ function renderComparatorSection(scenarios, ownerInternal = false) {
   const visibleScenarios = filterVisibleScenarios(scenarios, null, ownerInternal);
   if (!visibleScenarios.length) return "";
   const json = JSON.stringify(visibleScenarios).replace(/</g, "\\u003c");
-  return `<section class="tco-panel comparator" id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"><h2>Side-by-Side EV Operating &amp; Tax Cost Comparator</h2><p class="muted">Compare up to 3 scenario-verified EVs on 5-year operating + statutory tax costs only (energy, motor tax, maintenance, insurance, tyres, inspection). Purchase price, depreciation, and financing are excluded — not a complete ownership TCO figure. Mileage presets scale energy and tyres; any mileage other than 15,000 km/yr or a custom electricity tariff is flagged USER_ASSUMPTION.</p><div class="km-buttons no-print" id="tco-mileage" role="group" aria-label="Annual mileage presets">${renderMileageButtons(15000)}</div><div class="tariff-controls no-print" id="tco-tariff" role="group" aria-label="Electricity tariff adjustment">${renderTariffControls(null)}</div><div class="no-print"><button type="button" id="tco-clear-selection" class="clear-selection" disabled>Clear selection</button></div><div id="tco-comparator-body">${renderComparatorHtml(buildTcoComparison(visibleScenarios, [], 15000))}</div></section><script type="application/json" id="tco-scenario-data">${json}</script><script type="module">${comparatorClientScript}</script>`;
+  return `<section class="tco-panel comparator" id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"><h2>Side-by-Side EV Operating &amp; Tax Cost Comparator</h2><p class="muted">Compare up to 3 scenario-verified EVs on 5-year operating + statutory tax costs only (energy, motor tax, maintenance, insurance, tyres, inspection). Purchase price, depreciation, and financing are excluded — not a complete ownership TCO figure. Mileage presets scale energy and tyres; any mileage other than 15,000 km/yr or a custom electricity tariff is flagged USER_ASSUMPTION.</p><div class="km-buttons no-print" id="tco-mileage" role="group" aria-label="Annual mileage presets">${renderMileageButtons(15000)}</div><div class="tariff-controls no-print" id="tco-tariff" role="group" aria-label="Electricity tariff adjustment">${renderTariffControls(null)}</div><div class="no-print"><button type="button" id="tco-clear-selection" class="clear-selection" disabled>Clear selection</button></div><div id="tco-comparator-body">${renderComparatorHtml(null)}</div></section><script type="application/json" id="tco-scenario-data">${json}</script><script type="module">${comparatorClientScript}</script>`;
 }
 
 function sanitizeRowForPublic(row, ownerInternal = false) {
@@ -754,6 +770,14 @@ if (isMain) {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
+    if (url.pathname === "/api/compare" && req.method === "GET") {
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      try {
+        const data = await loadInventory(ROOT, { allowOwnerInternal: false });
+        res.end(JSON.stringify(await engineComparison(ENGINE_BASE, data.tcoScenarios, url.searchParams)));
+      } catch (error) { console.error("Comparison failed:", error.message); res.statusCode = 503; res.end(JSON.stringify({ error: "comparison unavailable" })); }
+      return;
+    }
     if (url.pathname.startsWith("/engine/")) {
       if (!["GET", "HEAD", "POST"].includes(req.method)) { res.writeHead(405, { Allow: "GET, HEAD, POST" }); res.end(); return; }
       proxyEngine(req, res, url);

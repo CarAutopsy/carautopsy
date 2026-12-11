@@ -598,8 +598,10 @@ const calculateEstimate = async state => {
   const values = {};
   for(const key of estimateKeys) values[key] = key==="registration_date" ? el("fw-est-"+key).value : num("fw-est-"+key);
   if(estimateKeys.some(k=>k==="registration_date"?!values[k]:!(values[k]>0))) {status("Enter all vehicle estimate inputs.",true);return;}
-  const item={variant_id:ledgerEstimate.id,offers:[{country:state.market,list_price_minor:Math.round(values.gross_price_eur*100),purchase_price_excl_vat_eur:Math.round(values.gross_price_eur/(state.market==="AT"?1.2:1.19)*100)/100}]};
-  const fin=buildFinancePayload(state,item);
+  const item={variant_id:ledgerEstimate.id,offers:[{country:state.market,list_price_minor:Math.round(values.gross_price_eur*100)}]};
+  // The engine derives any net price; the browser only states the chosen basis.
+  const fin=buildFinancePayload({...state,acquisitionBasis:"gross"},item);
+  if(fin.payload)fin.payload.acquisition_basis=state.acquisitionBasis;
   if(fin.error){status(fin.error,true);return;}
   pending?.abort();
   const controller=new AbortController();pending=controller;

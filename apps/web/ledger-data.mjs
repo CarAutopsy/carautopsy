@@ -5,7 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { projectLedger } from "./src/lib/ledger-browse.mjs";
 
-export { SUPPORTED_TCO_MARKETS, requireMarket, scaleTcoScenarioByMileage, buildTcoComparison, parseFilterHash, parseTcoMarketHash, serializeFilterHash, scenarioKey, filterTcoScenariosByMarket } from "./tco-compare.mjs";
+export { SUPPORTED_TCO_MARKETS, requireMarket, selectScenarios, parseFilterHash, parseTcoMarketHash, serializeFilterHash, scenarioKey, filterTcoScenariosByMarket } from "./tco-compare.mjs";
 
 export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = async (relative, root = ROOT) => JSON.parse(await readFile(path.join(root, relative), "utf8"));

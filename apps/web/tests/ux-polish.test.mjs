@@ -1,8 +1,9 @@
+import { buildTcoComparison } from "./engine-comparison.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { loadInventory, sortRows, filterRows, CATALOGUE_SORT_KEYS, ROOT } from "../ledger-data.mjs";
-import { renderComparatorHtml, renderMileageButtons, buildTcoComparison } from "../tco-compare.mjs";
+import { renderComparatorHtml, renderMileageButtons } from "../tco-compare.mjs";
 import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 
 const data = await loadInventory(ROOT, { allowOwnerInternal: true });

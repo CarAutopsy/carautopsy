@@ -1,3 +1,4 @@
+import { scaleTcoScenario, scaleTcoScenarioByMileage, buildTcoComparison } from "./engine-comparison.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
@@ -6,8 +7,6 @@ import { test } from "node:test";
 import {
   SUPPORTED_TCO_MARKETS,
   requireMarket,
-  scaleTcoScenarioByMileage,
-  buildTcoComparison,
   parseFilterHash,
   parseTcoMarketHash,
   serializeFilterHash,
@@ -17,7 +16,7 @@ import {
   filterRows,
   ROOT,
 } from "../ledger-data.mjs";
-import { renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, renderCostBreakdownBar, scaleTcoScenario, resolveTariffEurPerKwh, parseTcoTariffHash, TCO_MARKET_DEFAULT_TARIFF_EUR_KWH } from "../tco-compare.mjs";
+import { renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, renderCostBreakdownBar, resolveTariffEurPerKwh, parseTcoTariffHash, TCO_MARKET_DEFAULT_TARIFF_EUR_KWH } from "../tco-compare.mjs";
 import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
@@ -564,7 +563,10 @@ test("clear-selection button and tariff controls are wired in the page and clien
   assert.ok(html.includes('document.getElementById("tco-clear-selection")'));
   assert.ok(html.includes('document.getElementById("tco-tariff")'));
   assert.ok(html.includes("parseTcoTariffHash(location.hash)"));
-  assert.ok(html.includes("buildTcoComparison(scenarios, selected, km, tariff)"));
+  assert.ok(html.includes('new URLSearchParams({ ids: selected.join(","), km: String(km) })'));
+  assert.ok(html.includes('query.set("tariff", String(tariff))'));
+  assert.ok(html.includes('fetch("/api/compare?" + query)'));
+  assert.ok(!html.includes("buildTcoComparison"));
   // Clear handler empties the selection, unchecks every toggle and rewrites the hash
   const clearBlock = html.split('clearBtn.addEventListener("click"')[1].split("});")[0];
   assert.ok(clearBlock.includes("selected = []"));

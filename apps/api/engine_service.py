@@ -39,6 +39,7 @@ from engine.report import validate as report_validate  # noqa: E402
 from engine.finance import cash_purchase, lease, loan, vehicle_from_finance  # noqa: E402
 from engine.market_offer import eligible_offer_index, market_orderability, offer_evidence  # noqa: E402
 from engine import registration  # noqa: E402
+from engine.comparison import compare as compare_scenarios  # noqa: E402
 from engine.assumptions import apply_assumptions, display_costs, resale_from_percent  # noqa: E402
 from engine.temporal import year_applicability, year_group, year_groups  # noqa: E402
 
@@ -664,7 +665,7 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
     operating = payload.get("operating_cents")
     years = int(payload.get("years") or max(1, horizon // 12))
     display = display_costs(None if operating is None else int(operating) / 100, result,
-                            payload.get("annual_km") or 15000, years)
+                            payload.get("annual_km") or int(payload.get("horizon_km") or 15000 * years) // years, years)
     vehicle = vehicle_from_finance(result, vehicle_id=str(payload.get("vehicle_id") or kind), identity=identity, mode="SYNTHETIC_SCENARIO", horizon_km=int(payload.get("horizon_km") or 15000 * horizon // 12))
     evidence = None
     if payload.get("variant_id"):
@@ -742,7 +743,7 @@ def _estimate_bev(payload: dict[str, Any]) -> dict[str, Any]:
     basis = finance.get("acquisition_basis", "gross")
     if basis not in ("gross", "net"):
         raise ValueError("Unsupported acquisition basis")
-    finance.update(identity=identity, country=country, horizon_months=years * 12, horizon_km=km * years,
+    finance.update(identity=identity, country=country, horizon_months=years * 12, horizon_km=km * years, annual_km=km, years=years,
                    operating_cents=round(tco["total_5y_eur"] * 100),
                    cash_price_cents=offer["list_price_minor"] if basis == "gross" else round(offer["purchase_price_excl_vat_eur"] * 100))
     result = _finance(finance)
@@ -1085,6 +1086,11 @@ class Handler(BaseHTTPRequestHandler):
             payload = _read_body(self)
             if parsed.path == "/scenario":
                 _json(self, 200, _calculate_scenario(payload))
+            elif parsed.path == "/compare-scenarios":
+                rows = payload.get("rows")
+                if not isinstance(rows, list) or len(rows) > 3 or not all(isinstance(r, dict) for r in rows):
+                    raise ValueError("rows must be a list of at most three scenarios")
+                _json(self, 200, compare_scenarios(rows, payload.get("annual_km"), payload.get("tariff_eur_kwh")))
             elif parsed.path == "/year-projection":
                 _json(self, 200, _year_projection(payload))
             elif parsed.path == "/estimate-bev":

@@ -1,3 +1,4 @@
+import { buildTcoComparison } from "./engine-comparison.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -7,7 +8,6 @@ import test from "node:test";
 import {
   PUBLIC_EXPORT_RIGHTS_ALLOWLIST,
   ROOT,
-  buildTcoComparison,
   exportPublicScenarios,
   filterRows,
   filterVisibleScenarios,
