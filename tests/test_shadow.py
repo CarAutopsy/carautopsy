@@ -28,20 +28,55 @@ class _Engine(BaseHTTPRequestHandler):
 
     def do_POST(self):
         p = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        mode = STUB["mode"]
         reg, start = p["registration_date"], p.get("ownership_start") or p["registration_date"]
         years, km, cons = p["years"], p["annual_km"], p["consumption_kwh_100km"]
-        tariff = p.get("electricity_tariff", 0.30)
-        energy = km * years * cons / 100 * tariff
+        energy = km * years * cons / 100 * p.get("electricity_tariff", 0.30)
         total = round(energy + 1000 * years, 2)
-        if STUB["mode"] == "wrong_reg":
+        fin = p["finance"]
+        price_c = round(p["gross_price_eur"] * 100)
+        res_pct = fin["residual_pct"] + (10 if mode == "bad_residual" else 0)
+        residual_c = round(price_c * res_pct / 100)
+        dep_c, op_c = price_c - residual_c, round(total * 100)
+        flows, schedule, interest_c = [], [], 0
+        if fin["type"] == "cash":
+            flows = [{"kind": "cash_price", "month": 0, "amount_cents": price_c}]
+        else:
+            down_c, term = fin["down_payment_cents"], fin["term_months"]
+            principal = (price_c - down_c) / 100
+            r = fin["nominal_rate_bp"] / 10000 / 12
+            pmt = principal / term if r == 0 else principal * r / (1 - (1 + r) ** -term)
+            interest_c = round((term * pmt - principal) * 100)
+            n = term - (1 if mode == "bad_term" else 0)
+            flows = [{"kind": "down_payment", "month": 0, "amount_cents": down_c}] + [{"kind": "instalment", "month": i + 1, "amount_cents": round(pmt * 100)} for i in range(n)]
+            schedule = [{"month": i + 1} for i in range(n)]
+        econ_c = op_c + dep_c + interest_c + (777 if mode == "bad_totals" else 0)
+        complete = econ_c / 100
+        months = years * 12
+        if mode == "wrong_reg":
             reg = "2000-01-01"
-        disp_total = total + 5 if STUB["mode"] == "wrong_total" else total
-        self._send(200, {"assumptions": {k: p[k] for k in ("gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km")},
-                         "tco": {"total_5y_eur": total, "monthly_eur": round(total / (years * 12), 2), "energy_5y_eur": energy, "insurance_5y_eur": 1, "maintenance_5y_eur": 1,
-                                 "tyres_5y_eur": 1, "inspection_5y_eur": 1, "motor_tax_horizon_eur": 0, "nova_eur": 0, "list_price_eur": p["gross_price_eur"],
-                                 "first_registration_date": reg, "scenario_registration_date": reg, "ownership_start": start, "country_pack": "stub", "contains_unsourced": True},
-                         "finance": {"display": {"horizonMonths": years * 12, "horizonKm": km * years, "operatingTotalEur": disp_total, "completeTotalEur": disp_total + 1,
-                                                 "monthlyEur": 1, "eurPerKm": 0.5, "operatingMonthlyEur": 1, "operatingEurPerKm": 0.1, "depreciationEur": 1}}})
+        display = {"horizonMonths": months, "horizonKm": km * years, "operatingTotalEur": total + (5 if mode == "wrong_total" else 0), "completeTotalEur": complete,
+                   "monthlyEur": round(complete / months, 2), "eurPerKm": round(complete / (km * years), 2), "operatingMonthlyEur": 1, "operatingEurPerKm": 0.1,
+                   "depreciationEur": dep_c / 100, "interestEur": interest_c / 100 if interest_c else None, "feesEur": None}
+        if mode == "nan":
+            display["monthlyEur"] = float("nan")
+        assumptions = {k: p[k] for k in ("gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km")}
+        assumptions["registration_date"] = p["registration_date"]
+        if mode == "drop_assumptions":
+            assumptions = {}
+        body = {"assumptions": assumptions,
+                "tco": {"total_5y_eur": total, "monthly_eur": round(total / months, 2), "energy_5y_eur": energy, "insurance_5y_eur": 1, "maintenance_5y_eur": 1,
+                        "tyres_5y_eur": 1, "inspection_5y_eur": 1, "motor_tax_horizon_eur": 0, "nova_eur": 0, "list_price_eur": p["gross_price_eur"],
+                        "first_registration_date": reg, "scenario_registration_date": reg, "ownership_start": start,
+                        "country_pack": ("DE" if p["country"] == "AT" else "AT") + "@stub" if mode == "wrong_market" else f"{p['country']}@stub", "contains_unsourced": True},
+                "finance": {"display": display, "flows": flows, "schedule": schedule, "residual": {"value_cents": residual_c},
+                            "components": {"operating": op_c, "depreciation": dep_c, **({"interest": interest_c} if interest_c else {})},
+                            "totals": {"economic_cost_cents": econ_c}}}
+        if mode == "malformed":
+            del body["finance"]["components"]
+        data = json.dumps(body).encode()  # NaN is emitted as the JSON token NaN, as a broken engine might
+        self.send_response(200); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(data)))
+        self.end_headers(); self.wfile.write(data)
 
 
 def _serve(handler):
@@ -89,8 +124,8 @@ class Base(unittest.TestCase):
         self.start_gateway()
         self.cfg = next(i for i in http(self.base, "/configs")[1]["items"] if i["in_master"] and i["markets"]["AT"]["price"]["prefill"])
 
-    def start_gateway(self, engine_url=None):
-        gw = shadow_gateway.Gateway(self.ws, engine_url or f"http://127.0.0.1:{self.engine.server_port}")
+    def start_gateway(self, engine_url=None, commit="stub"):
+        gw = shadow_gateway.Gateway(self.ws, engine_url or f"http://127.0.0.1:{self.engine.server_port}", expected_commit=commit)
         self.gw_server = gw.serve(0)
         threading.Thread(target=self.gw_server.serve_forever, daemon=True).start()
         self.base = f"http://127.0.0.1:{self.gw_server.server_port}"
@@ -164,11 +199,37 @@ class GatewayTests(Base):
         p.write_text(json.dumps(side))
         self.assertEqual(http(self.base, "/estimate", self.request())[0], 409)
 
-    def test_altered_scenario_answers_are_refused(self):
-        for mode in ("wrong_reg", "wrong_total"):
+    def test_altered_or_incomplete_engine_answers_are_refused(self):
+        loan = {"type": "loan", "residual_pct": 50, "down_payment_eur": 5000, "rate_pct": 4.5, "term_months": 48}
+        cases = [("wrong_reg", None), ("wrong_total", None), ("drop_assumptions", None), ("wrong_market", None), ("bad_residual", None),
+                 ("bad_totals", None), ("malformed", None), ("nan", None), ("bad_term", loan)]
+        for mode, finance in cases:
             STUB["mode"] = mode
-            code, b = http(self.base, "/estimate", self.request())
-            self.assertEqual(code, 502, mode); self.assertNotIn("tco", b); self.assertIn("disagrees", b["error"])
+            body = self.request(**({"finance": finance} if finance else {}))
+            code, b = http(self.base, "/estimate", body)
+            self.assertEqual(code, 502, mode); self.assertNotIn("tco", b); self.assertNotIn("finance", b); self.assertIn("disagrees", b["error"], mode)
+
+    def test_loan_and_cash_reconcile_in_cents(self):
+        loan = {"type": "loan", "residual_pct": 40, "down_payment_eur": 5000, "rate_pct": 4.5, "term_months": 48}
+        for finance in (None, loan):
+            code, b = http(self.base, "/estimate", self.request(**({"finance": finance} if finance else {})))
+            self.assertEqual(code, 200, b); self.assertGreaterEqual(len(b["consistency"]), 8)
+        self.assertGreater(b["finance"]["interestEur"], 0)
+
+    def test_wrong_engine_commit_is_refused(self):
+        self.gw_server.shutdown()
+        self.start_gateway(commit="not-the-pin")
+        code, b = http(self.base, "/estimate", self.request())
+        self.assertEqual(code, 502); self.assertIn("declared pin", b["error"]); self.assertNotIn("tco", b)
+
+    def test_boundaries(self):
+        self.assertEqual(http(self.base, "/estimate", {"junk": "x" * 70000})[0], 413)
+        with self.assertRaises(SystemExit):
+            shadow_gateway.Gateway(self.ws, "http://127.0.0.1:1").serve(0, host="0.0.0.0")
+        gw = shadow_gateway.Gateway(self.ws, f"http://127.0.0.1:{self.engine.server_port}", expected_commit="stub")
+        for n in range(shadow_gateway.MAX_REPORTS + 5):
+            gw.estimate(self.request(scenario={"registration_date": "2026-12-15", "annual_km": 1000 + n, "years": 4}))
+        self.assertLessEqual(len(gw.reports), shadow_gateway.MAX_REPORTS)
 
     def test_engine_down_and_bad_requests(self):
         self.gw_server.shutdown()

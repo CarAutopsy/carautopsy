@@ -27,7 +27,7 @@ def main(argv=None):
     web = None
     try:
         with trident_trial.engine(a.chronos_root, [], work) as port:
-            gw = shadow_gateway.Gateway(a.workspace, f"http://127.0.0.1:{port}", a.chronos_root)
+            gw = shadow_gateway.Gateway(a.workspace, f"http://127.0.0.1:{port}", a.chronos_root, trident_trial.evidence.CHRONOS_HEAD)
             server = gw.serve(a.gateway_port)
             threading.Thread(target=server.serve_forever, daemon=True).start()
             print(f"engine http://127.0.0.1:{port}  gateway http://127.0.0.1:{a.gateway_port}/health")
@@ -35,10 +35,10 @@ def main(argv=None):
                 npm = shutil.which("npm") or shutil.which("npm.cmd")
                 if not npm:
                     raise SystemExit("npm not found: install Node.js 22 first")
-                env = {**os.environ, "SHADOW_GATEWAY_URL": f"http://127.0.0.1:{a.gateway_port}"}
+                env = {**os.environ, "SHADOW_GATEWAY_URL": f"http://127.0.0.1:{a.gateway_port}", "CARAUTOPSY_SHADOW": "1"}
                 web_dir = REPO / "apps" / "web"
                 subprocess.run([npm, "run", "shadow:build"], cwd=web_dir, env=env, check=True)
-                web = subprocess.Popen([npm, "run", "shadow:start", "--", "-p", str(a.web_port)], cwd=web_dir, env=env)
+                web = subprocess.Popen([npm, "run", "shadow:start", "--", "-H", "127.0.0.1", "-p", str(a.web_port)], cwd=web_dir, env=env)
                 print(f"website http://127.0.0.1:{a.web_port}/")
             print("running; press Ctrl-C to stop")
             while True:

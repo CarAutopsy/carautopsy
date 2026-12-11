@@ -5,7 +5,7 @@ Every estimate is a USER_ASSUMPTION. Nothing here sets or implies verified statu
 Fail closed: any change to the master, selector or sidecar since the build (409), a selector row that is not current
 (409), an engine that is down (503) or an engine answer that disagrees with the request (502) yields no figures.
 """
-import argparse, hashlib, html, json, sqlite3, sys, threading, urllib.request, urllib.error
+import argparse, collections, hashlib, html, json, math, sqlite3, sys, threading, urllib.request, urllib.error
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -16,6 +16,12 @@ import shadow_pack as pack  # noqa: E402
 
 GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}
 NUMERIC = ("gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km")
+MAX_BODY = 64 * 1024
+MAX_REPORTS = 200
+LOOPBACK = ("127.0.0.1", "::1", "localhost")
+TCO_KEYS = ("total_5y_eur", "monthly_eur", "energy_5y_eur", "insurance_5y_eur", "maintenance_5y_eur", "tyres_5y_eur", "inspection_5y_eur",
+            "motor_tax_horizon_eur", "nova_eur", "list_price_eur")
+DISPLAY_KEYS = ("horizonMonths", "horizonKm", "operatingTotalEur", "completeTotalEur", "monthlyEur", "eurPerKm", "depreciationEur")
 
 
 class Refused(Exception):
@@ -24,13 +30,14 @@ class Refused(Exception):
 
 
 class Gateway:
-    def __init__(self, work: Path, engine_url: str, chronos_root: Path | None = None):
+    def __init__(self, work: Path, engine_url: str, chronos_root: Path | None = None, expected_commit: str | None = None):
         self.work, self.engine_url, self.chronos_root = Path(work), engine_url.rstrip("/"), chronos_root
+        self.expected_commit = expected_commit  # the engine that answers must report exactly this commit
         self.master, self.selector = self.work / "shadow_master.sqlite3", self.work / "selector.sqlite3"
         self.manifest = json.loads((self.work / "manifest.json").read_text())
         self.side = json.loads((self.work / "sidecar.json").read_text())
         self.as_of = date.fromisoformat(self.side["as_of"])
-        self.reports, self.lock = {}, threading.Lock()
+        self.reports, self.lock = collections.OrderedDict(), threading.Lock()
 
     # -- integrity: nothing may be served from a pack that no longer matches its build manifest
     def integrity(self):
@@ -155,29 +162,77 @@ class Gateway:
                               "country_pack_status": health.get("country_pack_status")}, "as_of": self.as_of.isoformat()}
         if status != 200:
             raise Refused(422 if status < 500 else 502, resp.get("error", "engine refused"), receipt=receipt, engine_status=status)
-        tco, f = resp["tco"], resp["finance"]["display"]
-        checks = [("registration date identical in engine tco", tco["first_registration_date"] == reg and tco["scenario_registration_date"] == reg),
-                  ("ownership start identical in engine tco", tco["ownership_start"] == start),
-                  ("price identical in engine tco", float(tco["list_price_eur"]) == nums["gross_price_eur"]),
-                  ("horizon months = years*12 in finance", f["horizonMonths"] == scenario["years"] * 12),
-                  ("horizon km = annual km * years in finance", f["horizonKm"] == scenario["annual_km"] * scenario["years"]),
-                  ("finance operating total = tco total", abs(f["operatingTotalEur"] - tco["total_5y_eur"]) < 0.01),
-                  ("assumptions echoed unchanged", all(float(resp["assumptions"][k]) == nums[k] for k in NUMERIC if k in resp["assumptions"]))]
-        if "electricity_tariff" in scenario:
-            kwh = scenario["annual_km"] * scenario["years"] * nums["consumption_kwh_100km"] / 100
-            checks.append(("tariff applied: energy = km x consumption x requested tariff", abs(tco["energy_5y_eur"] - kwh * scenario["electricity_tariff"]) < 1.0))
-        failed = [c for c, ok in checks if not ok]
+        failed = self.contract_failures(resp, health, market, nums, scenario, fin, reg, start)
         if failed:  # the engine did not calculate what was asked: show nothing rather than numbers that disagree
             raise Refused(502, "engine answer disagrees with the request; no figures shown: " + "; ".join(failed), receipt=receipt)
+        tco, f = resp["tco"], resp["finance"]["display"]
+        checks = [c for i, c in enumerate(self.CHECK_NAMES) if i != 6 or "electricity_tariff" in scenario]
         body = {"receipt": receipt,
                 "tco": {k: tco[k] for k in ("total_5y_eur", "monthly_eur", "energy_5y_eur", "insurance_5y_eur", "maintenance_5y_eur", "tyres_5y_eur",
                                             "inspection_5y_eur", "motor_tax_horizon_eur", "nova_eur", "list_price_eur", "first_registration_date",
                                             "ownership_start", "country_pack", "contains_unsourced")},
                 "finance": {k: f.get(k) for k in ("completeTotalEur", "monthlyEur", "eurPerKm", "operatingTotalEur", "operatingMonthlyEur", "operatingEurPerKm",
                                                   "depreciationEur", "horizonMonths", "horizonKm", "interestEur", "feesEur", "effectiveAprPct")},
-                "consistency": [{"check": c, "ok": True} for c, _ in checks]}
+                "consistency": [{"check": c, "ok": True} for c in checks]}
         body["report_sha256"] = self.render_report(body)
         return body
+
+    CHECK_NAMES = ("engine commit is the declared pin", "response complete, finite and for the requested market", "all assumptions echoed unchanged",
+                   "registration date, ownership start and price identical in engine tco", "horizon months and km match years and annual km",
+                   "finance operating total = tco total", "tariff applied (energy = km x consumption x tariff)",
+                   "residual, depreciation and financing flows reconcile in cents with the request", "total = operating + depreciation + interest + fees; monthly and per-km totals follow")
+
+    def contract_failures(self, resp, health, market, nums, scenario, fin, reg, start):
+        """Every statement the engine could silently get wrong. Returns the failed check names; empty means the answer may be shown.
+
+        Limit: the engine does not echo annual km, years, tariff or loan terms, so those are verified through their effects (horizon,
+        energy cost, instalments, annuity interest) rather than through an echo."""
+        bad = []
+        fin_ok = lambda cond, name: bad.append(name) if not cond else None
+        finite = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+        fin_ok(self.expected_commit is None or health.get("engine_commit") == self.expected_commit, self.CHECK_NAMES[0])
+        try:
+            tco, f_all = resp["tco"], resp["finance"]
+            f = f_all["display"]
+            complete = (all(finite(tco.get(k)) for k in TCO_KEYS) and all(finite(f.get(k)) for k in DISPLAY_KEYS)
+                        and str(tco.get("country_pack", "")).split("@")[0] == market and isinstance(f_all.get("flows"), list)
+                        and isinstance(f_all.get("residual"), dict) and isinstance(f_all.get("components"), dict) and isinstance(f_all.get("totals"), dict))
+            fin_ok(complete, self.CHECK_NAMES[1])
+            if not complete:
+                return bad
+            echo = resp.get("assumptions") or {}
+            fin_ok(all(finite(echo.get(k)) and float(echo[k]) == nums[k] for k in NUMERIC) and echo.get("registration_date") == reg, self.CHECK_NAMES[2])
+            fin_ok(tco["first_registration_date"] == reg and tco["scenario_registration_date"] == reg and tco["ownership_start"] == start
+                   and float(tco["list_price_eur"]) == nums["gross_price_eur"], self.CHECK_NAMES[3])
+            years, km = scenario["years"], scenario["annual_km"]
+            fin_ok(f["horizonMonths"] == years * 12 and f["horizonKm"] == km * years, self.CHECK_NAMES[4])
+            fin_ok(abs(f["operatingTotalEur"] - tco["total_5y_eur"]) < 0.01, self.CHECK_NAMES[5])
+            if "electricity_tariff" in scenario:
+                kwh = km * years * nums["consumption_kwh_100km"] / 100
+                fin_ok(abs(tco["energy_5y_eur"] - kwh * scenario["electricity_tariff"]) < 1.0, self.CHECK_NAMES[6])
+            price_c = round(nums["gross_price_eur"] * 100)
+            residual_c = round(price_c * fin["residual_pct"] / 100)
+            comp, flows, tot = f_all["components"], f_all["flows"], f_all["totals"]
+            ok = abs((f_all["residual"].get("value_cents") or -1) - residual_c) <= 1 and abs(comp.get("depreciation", -1) - (price_c - residual_c)) <= 1
+            if fin["type"] == "cash":
+                ok = ok and any(x.get("kind") == "cash_price" and x.get("amount_cents") == price_c for x in flows)
+            else:
+                down_c, term = fin["down_payment_cents"], fin["term_months"]
+                inst = [x for x in flows if x.get("kind") == "instalment"]
+                principal = (price_c - down_c) / 100
+                r = fin["nominal_rate_bp"] / 10000 / 12
+                pmt = principal / term if r == 0 else principal * r / (1 - (1 + r) ** -term)
+                interest = term * pmt - principal
+                ok = (ok and any(x.get("kind") == "down_payment" and x.get("amount_cents") == down_c for x in flows) and len(inst) == term
+                      and len(f_all.get("schedule") or []) == term and abs(comp.get("interest", -10**9) / 100 - interest) < 1.0)
+            fin_ok(ok, self.CHECK_NAMES[7])
+            parts = comp.get("operating", 0) + comp.get("depreciation", 0) + comp.get("interest", 0) + comp.get("fees", 0)
+            months = f["horizonMonths"]
+            fin_ok(abs(tot.get("economic_cost_cents", -1) - parts) <= 1 and abs(f["completeTotalEur"] * 100 - parts) <= 1
+                   and abs(f["monthlyEur"] - f["completeTotalEur"] / months) < 0.011 and abs(f["eurPerKm"] - f["completeTotalEur"] / f["horizonKm"]) < 0.006, self.CHECK_NAMES[8])
+        except (KeyError, TypeError, ValueError, ZeroDivisionError):
+            bad.append("response is malformed")
+        return bad
 
     @staticmethod
     def finance(raw):
@@ -221,6 +276,8 @@ class Gateway:
         doc = doc.replace("</body>", f"<p>Content SHA-256 (of this document before this line): {sha}</p></body>")
         with self.lock:
             self.reports[sha] = doc
+            while len(self.reports) > MAX_REPORTS:
+                self.reports.popitem(last=False)
         return sha
 
     def handler(self):
@@ -261,6 +318,8 @@ class Gateway:
             def do_POST(self):
                 if self.path.split("?")[0] != "/estimate":
                     return self._send(404, {"error": "not found"})
+                if int(self.headers.get("Content-Length", 0)) > MAX_BODY:
+                    return self._send(413, {"error": "request too large"})
                 try:
                     req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
                 except ValueError:
@@ -271,7 +330,9 @@ class Gateway:
                 pass
         return H
 
-    def serve(self, port: int, host: str = "127.0.0.1"):
+    def serve(self, port: int, host: str = "127.0.0.1", allow_non_local: bool = False):
+        if host not in LOOPBACK and not allow_non_local:
+            raise SystemExit(f"refusing to bind the shadow gateway to {host}: it serves unaccepted research data and is loopback-only")
         return ThreadingHTTPServer((host, port), self.handler())
 
 
@@ -279,8 +340,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("workspace", type=Path); ap.add_argument("engine_url"); ap.add_argument("port", type=int)
     ap.add_argument("--chronos-root", type=Path, default=None)
+    ap.add_argument("--expected-commit", default=None, help="the engine commit the responding service must report")
     a = ap.parse_args(argv)
-    Gateway(a.workspace, a.engine_url, a.chronos_root).serve(a.port).serve_forever()
+    Gateway(a.workspace, a.engine_url, a.chronos_root, a.expected_commit).serve(a.port).serve_forever()
 
 
 if __name__ == "__main__":

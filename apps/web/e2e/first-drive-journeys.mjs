@@ -1,4 +1,4 @@
-// 20 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
+// 24 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
 // usage: BASE=http://127.0.0.1:3199 OUT=<dir> CHROME=<path to chrome/edge, optional> node e2e/first-drive-journeys.mjs
 import { chromium } from "playwright";
 import fs from "fs";
@@ -53,7 +53,7 @@ async function step(name, expect, fn) {
   results.push({ name, ok, note, api: [...api], ...r });
   console.log(ok ? "PASS" : "FAIL", name, note, JSON.stringify(r).slice(0, 200));
 }
-const figures = (r) => r.checks === 8 && /\d/.test(r.monthly) && /\d/.test(r.operating) && /\d/.test(r.economic);
+const figures = (r) => r.checks === 9 && /\d/.test(r.monthly) && /\d/.test(r.operating) && /\d/.test(r.economic);
 const blocked = (r) => typeof r.blocked === "string";
 const num = (s) => Number(s.replace(/[^0-9,.-]/g, "").replace(/\./g, "").replace(",", "."));
 let baseline = null;
@@ -92,6 +92,34 @@ await step("19-report-a4-matches-page", (r) => r.pages >= 1 && r.match.every(Boo
 });
 await step("20-tesla-model3-missing-inputs-visible", (r) => (/Missing inputs/.test(r.list) && blocked(r)) || "no missing list or not blocked", async () => {
   await choose("tesla.model-3.highland.long-range-rwd.bev"); const list = await page.locator("[data-testid=missing-list]").innerText(); return { list, ...(await calculate()) };
+});
+
+// F02: a figure may only be shown while it still matches the inputs that produced it.
+await step("21-edit-after-result-hides-figures", (r) => r.hidden && r.stale && r.back, async () => {
+  await choose(MY); const first = await calculate(); await set("annual_km", 20000);
+  const hidden = (await page.locator("[data-testid=result]").count()) === 0; const stale = (await page.locator("[data-testid=stale]").count()) === 1;
+  await set("annual_km", 15000); const back = (await page.locator("[data-testid=result]").count()) === 1 && first.operating !== undefined;
+  return { hidden, stale, back };
+});
+await step("22-switch-vehicle-while-request-in-flight", (r) => r.none, async () => {
+  await choose(MY);
+  await page.route("**/api/shadow/estimate", async (route) => { await new Promise((res) => setTimeout(res, 1500)); await route.continue(); });
+  await page.click("button:has-text('Calculate')"); await page.selectOption("select[name=variant]", "tesla.model-y.juniper.long-range-rwd.bev"); await page.waitForTimeout(2500);
+  await page.unroute("**/api/shadow/estimate");
+  return { none: (await page.locator("[data-testid=result]").count()) === 0 && (await page.locator("[data-testid=blocked]").count()) === 0 };
+});
+await step("23-out-of-order-replies-do-not-overwrite", (r) => r.operating && r.kept, async () => {
+  await choose(MY); let n = 0;
+  await page.route("**/api/shadow/estimate", async (route) => { const mine = ++n; if (mine === 1) await new Promise((res) => setTimeout(res, 2500)); await route.continue(); });
+  await page.click("button:has-text('Calculate')"); await set("annual_km", 25000); await page.click("button:has-text('Calculate')");
+  await page.waitForSelector("[data-testid=result]"); const operating = await page.locator("[data-testid=operating]").innerText(); await page.waitForTimeout(3200);
+  await page.unroute("**/api/shadow/estimate");
+  return { operating, kept: (await page.locator("[data-testid=operating]").innerText()) === operating && num(operating) > num(baseline.operating) };
+});
+await step("24-network-failure-shows-no-figures", (r) => r.msg && r.none, async () => {
+  await choose(MY); await page.route("**/api/shadow/estimate", (route) => route.abort());
+  await page.click("button:has-text('Calculate')"); await page.waitForSelector("[data-testid=blocked]"); await page.unroute("**/api/shadow/estimate");
+  return { msg: /Network failure/.test(await page.locator("[data-testid=blocked]").innerText()), none: (await page.locator("[data-testid=result]").count()) === 0 };
 });
 fs.writeFileSync(path.join(out, "journeys.json"), JSON.stringify(results, null, 1));
 await browser.close();
