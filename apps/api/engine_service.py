@@ -39,6 +39,7 @@ from engine.report import validate as report_validate  # noqa: E402
 from engine.finance import cash_purchase, lease, loan, vehicle_from_finance  # noqa: E402
 from engine.market_offer import eligible_offer_index, market_orderability, offer_evidence  # noqa: E402
 from engine import registration  # noqa: E402
+from engine.assumptions import apply_assumptions, display_costs, resale_from_percent  # noqa: E402
 from engine.temporal import year_applicability, year_group, year_groups  # noqa: E402
 
 VARIANT_DIR = ROOT / "catalog" / "variants"
@@ -424,6 +425,7 @@ def _bind_registration(record: dict[str, Any], tco_input: dict[str, Any], payloa
 
 
 def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
+    payload = apply_assumptions(payload)
     _validate_scenario_bounds(payload)
     country = str(payload.get("country") or COUNTRY_DEFAULT).upper()
     taxes, defaults0, inspections = country_config(country)
@@ -490,6 +492,8 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
             "provenance": adapted["provenance"],
         },
         "tco": result,
+        "display": display_costs(result.get("total_5y_eur"), None, payload.get("annual_km") or 15000,
+                                 payload.get("years") or 5),
         "offer_evidence": offer_evidence(record, country),
         "engine_version": ENGINE_VERSION,
         "country_pack": result.get("country_pack"),
@@ -498,6 +502,7 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def _finance(payload: dict[str, Any]) -> dict[str, Any]:
+    payload = apply_assumptions(payload)
     kind = str(payload.get("type") or "cash").lower()
     horizon = 48 if payload.get("horizon_months") is None else int(payload["horizon_months"])
     discount = int(payload.get("discount_rate_bp") or 0)
@@ -616,6 +621,8 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
         }
     if payload.get("cash_price_cents") is None:
         raise ValueError("cash_price_cents is required")
+    if payload.get("residual_pct") is not None:
+        payload = dict(payload, resale_cents=resale_from_percent(int(payload["cash_price_cents"]), payload["residual_pct"]))
     if kind == "cash":
         result = cash_purchase(
             cash_price_cents=int(payload["cash_price_cents"]),
@@ -654,12 +661,16 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
         )
     else:
         raise ValueError(f"unknown finance type: {kind}")
+    operating = payload.get("operating_cents")
+    years = int(payload.get("years") or max(1, horizon // 12))
+    display = display_costs(None if operating is None else int(operating) / 100, result,
+                            payload.get("annual_km") or 15000, years)
     vehicle = vehicle_from_finance(result, vehicle_id=str(payload.get("vehicle_id") or kind), identity=identity, mode="SYNTHETIC_SCENARIO", horizon_km=int(payload.get("horizon_km") or 15000 * horizon // 12))
     evidence = None
     if payload.get("variant_id"):
         evidence = offer_evidence(_variant_by_id(payload["variant_id"]),
                                   str(payload.get("country") or COUNTRY_DEFAULT).upper())
-    return {"finance": result, "vehicle": vehicle, "engine_version": ENGINE_VERSION, "offer_evidence": evidence}
+    return {"finance": {**result, "display": display}, "vehicle": vehicle, "engine_version": ENGINE_VERSION, "offer_evidence": evidence}
 
 
 def _estimate_bev(payload: dict[str, Any]) -> dict[str, Any]:

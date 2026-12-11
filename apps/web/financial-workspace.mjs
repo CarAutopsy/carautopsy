@@ -112,31 +112,24 @@ const finiteOrNull = value => {
   return typeof num === "number" && Number.isFinite(num) ? num : null;
 };
 
-// Weighted home/workplace/public charging tariff. Shares must sum to 100 and
-// every rate must be a finite positive number; anything else fails closed
-// with an explicit error instead of a silently coerced rate.
-export function weightedTariff(charging) {
-  if (!charging || charging.mode !== "custom") return { tariff: null, error: null };
-  const shares = charging.shares ?? {};
-  const rates = charging.rates ?? {};
+// Input check only; the engine computes the weighted tariff.
+export function chargingError(charging) {
+  if (!charging || charging.mode !== "custom") return null;
   let shareSum = 0;
-  let tariff = 0;
   for (const loc of FW_CHARGING_LOCATIONS) {
-    const share = finiteOrNull(shares[loc]);
-    const rate = finiteOrNull(rates[loc]);
-    if (share === null || share < 0 || share > 100) {
-      return { tariff: null, error: `Charging share for ${FW_CHARGING_LABELS[loc]} must be between 0 and 100 percent.` };
-    }
-    if (rate === null || rate <= 0) {
-      return { tariff: null, error: `Charging rate for ${FW_CHARGING_LABELS[loc]} must be a positive EUR/kWh value.` };
-    }
+    const share = finiteOrNull(charging.shares?.[loc]);
+    const rate = finiteOrNull(charging.rates?.[loc]);
+    if (share === null || share < 0 || share > 100) return `Charging share for ${FW_CHARGING_LABELS[loc]} must be between 0 and 100 percent.`;
+    if (rate === null || rate <= 0) return `Charging rate for ${FW_CHARGING_LABELS[loc]} must be a positive EUR/kWh value.`;
     shareSum += share;
-    tariff += share / 100 * rate;
   }
-  if (Math.abs(shareSum - 100) > 0.01) {
-    return { tariff: null, error: `Charging shares must sum to 100 percent (currently ${round2(shareSum)}).` };
-  }
-  return { tariff: Math.round(tariff * 1e6) / 1e6, error: null };
+  return Math.abs(shareSum - 100) > 0.01 ? "Charging shares must sum to 100 percent." : null;
+}
+
+// The customer's charging assumption as stated; no arithmetic here.
+function addCharging(payload, state) {
+  if (state.charging?.mode === "custom") payload.charging = { shares: state.charging.shares, rates: state.charging.rates };
+  else if (state.electricityTariff != null) payload.electricity_tariff = state.electricityTariff;
 }
 
 export function isTariffOverride(tariff, baseline) {
@@ -153,7 +146,7 @@ export function buildScenarioPayload(state, variantId) {
     annual_km: state.annualKm,
     years: state.years,
   };
-  if (state.electricityTariff != null) payload.electricity_tariff = state.electricityTariff;
+  addCharging(payload, state);
   if (state.phevShare != null) payload.phev_electric_share = state.phevShare;
   addRegistrationContext(payload, state);
   return payload;
@@ -200,14 +193,14 @@ export function buildFinancePayload(state, item) {
     horizon_months: horizon,
     acquisition_basis: basis,
   };
-  if (state.electricityTariff != null) payload.electricity_tariff = state.electricityTariff;
+  addCharging(payload, state);
   if (state.phevShare != null) payload.phev_electric_share = state.phevShare;
   addRegistrationContext(payload, state);
   if (kind === "cash" || kind === "loan") {
     if (residualPct === null || residualPct < 0 || residualPct > 100) {
       return { error: "Residual value must be an explicit percentage between 0 and 100 of the acquisition price." };
     }
-    payload.resale_cents = Math.round(priceCents * residualPct / 100);
+    payload.residual_pct = residualPct;
   }
   if (kind === "cash") {
     payload.fees_cents = eurToCents(feesEur);
@@ -223,7 +216,7 @@ export function buildFinancePayload(state, item) {
     const term = finiteOrNull(state.termMonths);
     if (term === null || !Number.isInteger(term) || term < 1) return { error: "Loan term must be a whole number of months (at least 1)." };
     payload.down_payment_cents = downCents;
-    payload.nominal_rate_bp = Math.round(aprPct * 100);
+    payload.apr_pct = aprPct;
     payload.term_months = term;
     payload.upfront_fees_cents = eurToCents(feesEur);
     return { payload };
@@ -240,46 +233,14 @@ export function buildFinancePayload(state, item) {
   payload.monthly_rental_cents = eurToCents(rentalEur);
   payload.term_months = horizon;
   payload.nonrefundable_fees_cents = eurToCents(feesEur);
-  payload.km_allowance = allowanceAnnual * years;
-  payload.km_driven = state.annualKm * years;
+  payload.km_allowance_annual = allowanceAnnual;
   payload.excess_km_charge_per_km_cents = eurToCents(excessEur);
   return { payload };
 }
 
-// Unit conversions of authoritative engine results only. Null stays null.
-export function deriveDisplayCosts(tco, finance, annualKm, years) {
-  const months = years * 12;
-  const horizonKm = annualKm * years;
-  const operatingTotalEur = typeof tco?.total_5y_eur === "number" && Number.isFinite(tco.total_5y_eur) ? tco.total_5y_eur : null;
-  const completeCents = finance?.totals?.economic_cost_cents;
-  const completeTotalEur = typeof completeCents === "number" && Number.isFinite(completeCents) ? completeCents / 100 : null;
-  const cashFlowCents = finance?.totals?.cash_flow_cents;
-  const cashFlowTotalEur = typeof cashFlowCents === "number" && Number.isFinite(cashFlowCents) ? cashFlowCents / 100 : null;
-  const comp = finance?.components ?? {};
-  const compEur = key => typeof comp[key] === "number" && Number.isFinite(comp[key]) ? comp[key] / 100 : null;
-  const depreciationEur = compEur("depreciation");
-  const financingEur = completeTotalEur !== null && operatingTotalEur !== null
-    ? round2(completeTotalEur - operatingTotalEur - (depreciationEur ?? 0))
-    : null;
-  return {
-    operatingTotalEur,
-    completeTotalEur,
-    cashFlowTotalEur,
-    depreciationEur,
-    interestEur: compEur("interest"),
-    feesEur: compEur("fees"),
-    financingEur,
-    opportunityCostEur: compEur("opportunity_cost"),
-    monthlyEur: completeTotalEur === null ? null : round2(completeTotalEur / months),
-    annualEur: completeTotalEur === null ? null : round2(completeTotalEur / years),
-    eurPerKm: completeTotalEur === null || horizonKm <= 0 ? null : round2(completeTotalEur / horizonKm),
-    operatingMonthlyEur: operatingTotalEur === null ? null : round2(operatingTotalEur / months),
-    operatingEurPerKm: operatingTotalEur === null || horizonKm <= 0 ? null : round2(operatingTotalEur / horizonKm),
-    horizonMonths: months,
-    horizonKm,
-    acquisition: finance?.acquisition ?? null,
-    effectiveAprPct: typeof finance?.effective_rate_bp === "number" ? finance.effective_rate_bp / 100 : null,
-  };
+// The engine's display block, shown as received. Absent figures stay null.
+export function engineCosts(finance, scenarioDisplay) {
+  return finance?.display ?? scenarioDisplay ?? {};
 }
 
 function provenanceBadge(column, state, baselineTariff) {
@@ -415,7 +376,7 @@ const FW_CSS = `${THEME_CSS}*{box-sizing:border-box}html,body{margin:0;backgroun
 // Inline browser module: no backticks or ${} inside so it embeds safely in the
 // page template. All engine traffic goes through the same-origin /engine proxy.
 const FW_CLIENT_SCRIPT = `
-import { FW_MAX_COMPARE, FW_MARKETS, FW_MARKET_LABELS, FW_MIN_YEARS, FW_MAX_YEARS, FW_CHARGING_LOCATIONS, FW_NOT_AVAILABLE, escapeHtml, requireFwMarket, fwKey, parseFwKey, normalizeSelection, offerForMarket, offerPriceCents, isEligible, weightedTariff, isTariffOverride, buildScenarioPayload, buildFinancePayload, deriveDisplayCosts, renderFwComparisonTable, renderOwnershipReport, renderFwDisclosures, buildSelectorIndex, getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, YEAR_UNSPECIFIED, TYPE_ALL, THEME_STORAGE_KEY, resolveTheme } from "/financial-workspace.mjs";
+import { FW_MAX_COMPARE, FW_MARKETS, FW_MARKET_LABELS, FW_MIN_YEARS, FW_MAX_YEARS, FW_CHARGING_LOCATIONS, FW_NOT_AVAILABLE, escapeHtml, requireFwMarket, fwKey, parseFwKey, normalizeSelection, offerForMarket, offerPriceCents, isEligible, chargingError, isTariffOverride, buildScenarioPayload, buildFinancePayload, engineCosts, renderFwComparisonTable, renderOwnershipReport, renderFwDisclosures, buildSelectorIndex, getMakeOptions, getModelOptions, getYearOptions, getTypeOptions, getEngineOptions, YEAR_UNSPECIFIED, TYPE_ALL, THEME_STORAGE_KEY, resolveTheme } from "/financial-workspace.mjs";
 const el = id => document.getElementById(id);
 const status = (msg, isError) => { const s = el("fw-status"); s.textContent = msg; s.classList.toggle("error", Boolean(isError)); };
 const cache = new Map();
@@ -453,7 +414,7 @@ const readState = () => {
     leaseKmAllowanceAnnual: num("fw-lease-allowance"),
     leaseExcessEurPerKm: num("fw-lease-excess"),
     phevShare: singleMode && (ledgerEstimate || ownershipVehicle?.powertrain !== "phev") ? null : num("fw-phev-share"),
-    electricityTariff: null,
+    electricityTariff: el("fw-charge-mode").value === "custom" ? appliedTariff : null,
     baselineTariff: defaults ? defaults.electricity_tariff_eur_kwh : null,
     packLabel: defaults ? defaults.country_pack : null,
     packStatus: defaults ? defaults.country_pack_status : null,
@@ -461,12 +422,13 @@ const readState = () => {
     engineCommit: defaults ? defaults.engine_commit : null
   };
 };
+// Weighted tariff the engine used for the last calculation.
+let appliedTariff = null;
 const validateState = state => {
   if (state.annualKm === null || !Number.isInteger(state.annualKm) || state.annualKm < 1000 || state.annualKm > 100000) return "Annual mileage must be a whole number between 1,000 and 100,000 km.";
   if (state.years === null || !Number.isInteger(state.years) || state.years < FW_MIN_YEARS || state.years > FW_MAX_YEARS) return "Ownership duration must be between " + FW_MIN_YEARS + " and " + FW_MAX_YEARS + " years.";
-  const w = weightedTariff(state.charging);
-  if (w.error) return w.error;
-  state.electricityTariff = w.tariff;
+  const invalidCharging = chargingError(state.charging);
+  if (invalidCharging) return invalidCharging;
   if (state.phevShare !== null && (state.phevShare <= 0 || state.phevShare >= 1)) return "PHEV electric share must be strictly between 0 and 1.";
   return null;
 };
@@ -487,12 +449,9 @@ const syncChargingVisibility = () => {
 };
 const syncTariffNote = () => {
   const state = readState();
-  const w = weightedTariff(state.charging);
   const note = el("fw-tariff-note");
   if (state.charging.mode !== "custom") { note.textContent = defaults ? "Using scenario default: EUR " + Number(defaults.electricity_tariff_eur_kwh).toFixed(4) + "/kWh (" + defaults.electricity_tariff_provenance + ")." : "Using the scenario default tariff."; return; }
-  if (w.error) { note.textContent = w.error; return; }
-  const override = isTariffOverride(w.tariff, state.baselineTariff);
-  note.textContent = "Weighted tariff: EUR " + w.tariff.toFixed(4) + "/kWh" + (override ? " — USER_ASSUMPTION (overrides the scenario default)" : " — equals the scenario default");
+  note.textContent = chargingError(state.charging) || "USER_ASSUMPTION: the engine weights these shares and rates when you calculate.";
 };
 const priceText = (item, market) => {
   const offer = offerForMarket(item.offers, market);
@@ -546,6 +505,9 @@ const renderOutput = () => {
     out.innerHTML = (columns[0].estimate ? "<p><strong>Estimated ownership cost — not a verified statutory quotation.</strong> Uses the editable vehicle assumptions shown above. Confirm registration values and the actual purchase offer.</p>" : "") + renderOwnershipReport(columns[0], state) + renderFwDisclosures(state, columns);
   } else {
     out.innerHTML = renderFwComparisonTable(columns, state, state.baselineTariff) + renderFwDisclosures(state, columns);
+  }
+  for (const column of columns) {
+    if (column.offerEvidence?.indicative) out.insertAdjacentHTML("afterbegin", "<p role='note'>" + escapeHtml(column.label + ": " + column.offerEvidence.limitation + " Price observed: " + (column.offerEvidence.price_observed_on || "not recorded") + ".") + "</p>");
   }
 };
 const search = async () => {
@@ -645,11 +607,11 @@ const calculateEstimate = async state => {
   columns=[];renderOutput();el("fw-calc").disabled=true;el("fw-print").disabled=true;
   status("Calculating ownership estimate...");
   try {
-    const response=await fetch("/engine/estimate-bev",{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({...values,country:state.market,annual_km:state.annualKm,years:state.years,electricity_tariff:state.electricityTariff,identity:{make:ledgerEstimate.make,model:ledgerEstimate.model,variant_name:ledgerEstimate.version},finance:fin.payload})});
+    const response=await fetch("/engine/estimate-bev",{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({...values,country:state.market,annual_km:state.annualKm,years:state.years,charging:fin.payload.charging,identity:{make:ledgerEstimate.make,model:ledgerEstimate.model,variant_name:ledgerEstimate.version},finance:fin.payload})});
     const result=await response.json();
     if(!response.ok||result.estimate!==true)throw Error(result.error||"Estimate failed");
     if(revision!==inputRevision||controller.signal.aborted)return;
-    columns=[{id:ledgerEstimate.id,label:[ledgerEstimate.make,ledgerEstimate.model,ledgerEstimate.version].join(" "),market:state.market,powertrain:"bev",estimate:true,tco:result.tco,finance:result.finance,costs:deriveDisplayCosts(result.tco,result.finance,state.annualKm,state.years),priceCents:item.offers[0].list_price_minor,basis:state.acquisitionBasis,packLabel:result.country_pack,packStatus:result.country_pack_status}];
+    columns=[{id:ledgerEstimate.id,label:[ledgerEstimate.make,ledgerEstimate.model,ledgerEstimate.version].join(" "),market:state.market,powertrain:"bev",estimate:true,tco:result.tco,finance:result.finance,costs:engineCosts(result.finance),priceCents:item.offers[0].list_price_minor,basis:state.acquisitionBasis,packLabel:result.country_pack,packStatus:result.country_pack_status}];
     renderOutput();status("Ownership estimate calculated. Vehicle-specific statutory inputs remain unverified.");
     // Do not export an unverified scenario as a regular ownership report.
     el("fw-print").disabled=true;
@@ -688,6 +650,8 @@ const calculate = async () => {
       const sData = await sRes.json();
       if (!sRes.ok) throw new Error(sData.error || "scenario failed");
       column.tco = sData.tco;
+      column.offerEvidence = sData.offer_evidence;
+      appliedTariff = sData.electricity_tariff;
       column.packLabel = sData.country_pack;
       column.packStatus = sData.country_pack_status;
       const fin = buildFinancePayload(state, item);
@@ -696,10 +660,11 @@ const calculate = async () => {
       const fData = await fRes.json();
       if (!fRes.ok) throw new Error(fData.error || "finance failed");
       column.finance = fData.finance;
-      column.costs = deriveDisplayCosts(column.tco, column.finance, state.annualKm, state.years);
+      column.costs = engineCosts(column.finance, sData.display);
+      column.scenarioDisplay = sData.display;
     } catch (err) {
       column.error = String(err && err.message ? err.message : err);
-      if (column.tco) column.costs = deriveDisplayCosts(column.tco, null, state.annualKm, state.years);
+      if (column.tco) column.costs = engineCosts(null, column.scenarioDisplay);
     }
     if (revision !== inputRevision || controller.signal.aborted) return;
     nextColumns.push(column);

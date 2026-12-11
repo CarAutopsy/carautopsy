@@ -62,7 +62,8 @@ test("catalogue-backed handoff keeps the exact variant and market in engine payl
   assert.equal(finance.error, undefined);
   assert.equal(finance.payload.variant_id, item.variant_id);
   assert.equal(finance.payload.country, "AT");
-  assert.equal(finance.payload.resale_cents, Math.round(offer.list_price_minor * 0.4));
+  assert.equal(finance.payload.residual_pct, 40);
+  assert.equal(finance.payload.resale_cents, undefined);
 });
 
 test("a missing market offer is a blocked configuration, never a foreign-market substitution", () => {
