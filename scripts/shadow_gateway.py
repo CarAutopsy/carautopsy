@@ -130,6 +130,10 @@ class Gateway:
         if not row or not row.get("assumption_calculable"):
             raise Refused(422, "selector does not offer this configuration for a manual estimate")
         inputs = req.get("inputs") or {}
+        if req.get("acknowledged_uncertain_inputs") is not True:
+            raise Refused(422, "the operator must acknowledge that own weight, power and the other vehicle inputs are unverified assumptions",
+                          label="USER_ASSUMPTION — no estimate was calculated")
+        confirmed = {k for k in (req.get("confirmed_fields") or []) if k in NUMERIC}
         missing = [k for k in NUMERIC if inputs.get(k) in (None, "")]
         if missing:
             raise Refused(422, "missing estimate inputs", missing=missing, label="USER_ASSUMPTION — no estimate was calculated")
@@ -153,11 +157,17 @@ class Gateway:
         pf = {"gross_price_eur": self.price_refs(side, market)["prefill"], "own_weight_kg": side["values"]["at_own_weight_kg"],
               "maximum_mass_kg": side["values"]["gross_vehicle_weight_kg"], "continuous_power_kw": side["values"]["electric_continuous_power_kw"],
               "consumption_kwh_100km": side["values"]["wltp_consumption_kwh_100km"]}
-        origins = {k: ("inventory observation, unaccepted (not statutory evidence)" if pf[k] is not None and float(pf[k]) == nums[k]
-                       else "operator-supplied") for k in NUMERIC}
+        def origin(k):  # never inferred from numeric equality alone: only a field the operator confirmed or typed counts as operator-entered
+            if k in confirmed:
+                return "operator-entered or operator-confirmed test assumption"
+            if pf[k] is not None and float(pf[k]) == nums[k]:
+                return "research inventory reference value, not operator-confirmed, unaccepted"
+            return "operator-supplied, not marked as confirmed"
+        origins = {k: origin(k) for k in NUMERIC}
         receipt = {"label": "USER_ASSUMPTION — NOT VERIFIED — ILLUSTRATIVE, NOT A BINDING QUOTATION", "ca_id": ca,
                    "inventory_config_id": side["inventory_config_id"], "market": market, "request": payload,
                    "request_sha256": hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest(), "input_origins": origins,
+                   "operator_acknowledged_uncertain_inputs": True, "statutory_evidence_accepted": [],
                    "selector_at_consumption": {k: row[k] for k in ("discovered", "inventory_mapped", "exact_identity", "commercial",
                                                                   "statutory_complete", "assumption_calculable", "verified_eligible")},
                    "engine": {"commit": health.get("engine_commit"), "version": health.get("engine_version"),
@@ -176,7 +186,14 @@ class Gateway:
                 "finance": {k: f.get(k) for k in ("completeTotalEur", "monthlyEur", "eurPerKm", "operatingTotalEur", "operatingMonthlyEur", "operatingEurPerKm",
                                                   "depreciationEur", "horizonMonths", "horizonKm", "interestEur", "feesEur", "effectiveAprPct")},
                 "consistency": [{"check": c, "ok": True} for c in checks]}
-        body["report_sha256"] = self.render_report(body)
+        fl = resp["finance"]["flows"]
+        inst = [x["amount_cents"] for x in fl if x.get("kind") == "instalment"]
+        down = [x["amount_cents"] for x in fl if x.get("kind") == "down_payment"]
+        body["finance"].update({"acquisitionEur": tco["list_price_eur"], "residualEur": resp["finance"]["residual"]["value_cents"] / 100,
+                                "residualPct": fin["residual_pct"], "financing": fin["type"], "instalmentEur": inst[0] / 100 if inst else None,
+                                "downPaymentEur": down[0] / 100 if down else None, "instalmentCount": len(inst)})
+        body["period"] = {"years": scenario["years"], "months": f["horizonMonths"], "km_total": f["horizonKm"], "annual_km": scenario["annual_km"]}
+        body["report_sha256"], body["receipt_sha256"] = self.render_report(body)
         return body
 
     CHECK_NAMES = ("engine commit is the declared pin", "response complete, finite and for the requested market", "all assumptions echoed unchanged",
@@ -264,7 +281,56 @@ class Gateway:
             raise Refused(422, "residual value must be 0-100 % of the price")
         return out
 
+    def store(self, doc):
+        sha = hashlib.sha256(doc.encode()).hexdigest()
+        with self.lock:
+            self.reports[sha] = doc
+            while len(self.reports) > MAX_REPORTS:
+                self.reports.popitem(last=False)
+        return sha
+
     def render_report(self, b):
+        """Returns (customer summary sha, technical receipt sha). Both come from the same engine response."""
+        return self.render_summary(b), self.render_receipt(b)
+
+    def render_summary(self, b):
+        r, t, f, per = b["receipt"], b["tco"], b["finance"], b["period"]
+        q, esc = r["request"], html.escape
+        eur = lambda v: "n/a" if v is None else f"EUR {v:,.2f}"
+        km = lambda v: "n/a" if v is None else f"EUR {v:.2f}"
+        yrs, mo = per["years"], per["months"]
+        ident = q["identity"]["model"].rsplit(" [", 1)[0]
+        rows = lambda items: "".join(f"<tr><td>{esc(k)}</td><td class='n'>{esc(v)}</td></tr>" for k, v in items)
+        loan = f["financing"] == "loan"
+        rp = f["residualPct"]
+        fin_rows = [("Financing", "Loan" if loan else "Cash purchase (no financing)")]
+        if loan:
+            fin_rows += [("Down payment", eur(f["downPaymentEur"])), (f"Monthly loan instalment ({f['instalmentCount']} payments)", eur(f["instalmentEur"])),
+                         ("Interest over the loan", eur(f["interestEur"])), ("Fees", eur(f["feesEur"] or 0))]
+        ops = [(f"Electricity ({per['annual_km']:,} km a year)", eur(t["energy_5y_eur"])), ("Insurance", eur(t["insurance_5y_eur"])), ("Maintenance", eur(t["maintenance_5y_eur"])),
+               ("Tyres", eur(t["tyres_5y_eur"])), ("Inspection", eur(t["inspection_5y_eur"])), ("Motor-related tax", eur(t["motor_tax_horizon_eur"]))]
+        specs = [("Purchase price assumed", eur(q["gross_price_eur"])), ("Unladen weight assumed", f"{q['own_weight_kg']:g} kg"), ("Maximum permissible mass assumed", f"{q['maximum_mass_kg']:g} kg"),
+                 ("Continuous motor power assumed", f"{q['continuous_power_kw']:g} kW"), ("WLTP consumption assumed", f"{q['consumption_kwh_100km']:g} kWh/100 km")]
+        css = ("@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font:9.5pt/1.3 system-ui,Segoe UI,sans-serif;color:#111;margin:0}h1{font-size:16pt;margin:0}h2{font-size:10.5pt;margin:8px 0 3px;border-bottom:1px solid #999}"
+               "table{border-collapse:collapse;width:100%}td{padding:2px 4px;border-bottom:1px solid #ddd}td.n{text-align:right;white-space:nowrap}.sub{color:#444;margin:2px 0 6px}"
+               ".kpi{display:flex;gap:8px;margin:6px 0}.kpi div{flex:1;border:1.5px solid #222;padding:5px 8px}.kpi b{display:block;font-size:14pt}.warn{border:2px solid #b00;padding:5px 8px;font-weight:600;margin:6px 0}"
+               ".cols{display:flex;gap:12px}.cols>div{flex:1}small{color:#444}.noprint{margin:0 0 6px}@media print{.noprint{display:none}}")
+        body = (f"<p class='noprint'><button onclick='window.print()'>Print / save as PDF</button></p><h1>Ownership cost summary</h1>"
+                f"<div class='sub'><b>{esc(q['identity']['make'])} {esc(ident)}</b> &middot; {esc(r['market'])} &middot; ownership from {esc(q['ownership_start'])} for {yrs} years ({mo} months) &middot; first registration {esc(q['registration_date'])} &middot; {per['annual_km']:,} km a year ({per['km_total']:,} km in total)</div>"
+                f"<div class='warn'>ILLUSTRATIVE ESTIMATE, NOT A QUOTATION. Vehicle data are the operator's unverified assumptions; no statutory value or availability is confirmed.</div>"
+                f"<div class='kpi'><div>Total economic cost over {yrs} years<b>{eur(f['completeTotalEur'])}</b></div><div>Economic cost per month ({mo} months)<b>{eur(f['monthlyEur'])}</b></div><div>Cost per kilometre<b>{km(f['eurPerKm'])}</b></div></div>"
+                f"<div class='cols'><div><h2>Acquisition and value</h2><table>{rows([('Purchase price', eur(f['acquisitionEur'])), (f'Residual value after {yrs} years ({rp:g}% of price)', eur(f['residualEur'])), ('Depreciation (price minus residual)', eur(f['depreciationEur']))])}</table>"
+                f"<h2>Financing</h2><table>{rows(fin_rows)}</table></div>"
+                f"<div><h2>Operating costs over {yrs} years</h2><table>{rows(ops)}<tr><td><b>Total operating costs</b></td><td class='n'><b>{eur(f['operatingTotalEur'])}</b></td></tr></table>"
+                f"<p class='sub'>Operating cost per month {eur(f['operatingMonthlyEur'])}; per km {km(f['operatingEurPerKm'])}.</p></div></div>"
+                f"<h2>How the totals are built</h2><p class='sub'>Total economic cost = depreciation + operating costs + interest and fees. The monthly economic cost is that total spread over {mo} months. "
+                f"{'It is not the loan instalment: the instalment repays the financed price, while depreciation is the loss of value.' if loan else 'It is an economic average, not a payment schedule: a cash purchase has no monthly payment.'}</p>"
+                f"<h2>Vehicle assumptions entered (unverified)</h2><table>{rows(specs)}</table>"
+                f"<p class='sub'><small>Insurance, maintenance, tyres, inspection and tax are the calculation engine's draft {esc(t['country_pack'])} policy assumptions and are not sourced values. "
+                f"Technical receipt (request hash {esc(r['request_sha256'][:16])}, engine {esc(str(r['engine']['version']))}) is issued separately.</small></p>")
+        return self.store(f"<!doctype html><html><head><meta charset='utf-8'><title>Ownership cost summary</title><style>{css}</style></head><body>{body}</body></html>")
+
+    def render_receipt(self, b):
         r, t, f = b["receipt"], b["tco"], b["finance"]
         rows = lambda d: "".join(f"<tr><td>{html.escape(str(k))}</td><td>{html.escape(str(v))}</td></tr>" for k, v in d.items())
         q = r["request"]
@@ -276,14 +342,14 @@ class Gateway:
         origin_rows = {k: f"{q[k]} - {r['input_origins'][k]}" for k in NUMERIC}
         result_rows = {**t, **{"finance." + k: v for k, v in f.items()}}
         css = "@page{size:A4;margin:16mm}body{font:11pt/1.4 system-ui,sans-serif;color:#111}h1{font-size:18pt}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #999;padding:4px 6px;text-align:left;font-size:10pt}.noprint{display:block}@media print{.noprint{display:none}}.warn{border:2px solid #b00;padding:8px;font-weight:600}"
-        body = (f"<p class='noprint'><button onclick='window.print()'>Print / save as PDF</button></p><h1>Ownership cost estimate — {html.escape(q['identity']['make'])} / {html.escape(q['identity']['model'])}</h1>"
+        body = (f"<p class='noprint'><button onclick='window.print()'>Print / save as PDF</button></p><h1>Technical audit receipt — {html.escape(q['identity']['make'])} / {html.escape(q['identity']['model'])}</h1>"
                 f"<p class='warn'>{html.escape(r['label'])}. Every input is an assumption. No statutory value, availability or identity is verified.</p>"
                 f"<h2>Identity and scenario receipt</h2><table>{rows(receipt_rows)}</table>"
                 f"<h2>Inputs and origin</h2><table>{rows(origin_rows)}</table>"
                 f"<h2>Selector state at calculation</h2><table>{rows(r['selector_at_consumption'])}</table>"
                 f"<h2>Result (engine)</h2><table>{rows(result_rows)}</table>"
                 f"<h2>Consistency checks</h2><table>{rows({c['check']: 'OK' for c in b['consistency']})}</table>")
-        doc = f"<!doctype html><html><head><meta charset='utf-8'><title>Estimate report</title><style>{css}</style></head><body>{body}</body></html>"
+        doc = f"<!doctype html><html><head><meta charset='utf-8'><title>Technical audit receipt</title><style>{css}</style></head><body>{body}</body></html>"
         sha = hashlib.sha256(doc.encode()).hexdigest()
         doc = doc.replace("</body>", f"<p>Content SHA-256 (of this document before this line): {sha}</p></body>")
         with self.lock:

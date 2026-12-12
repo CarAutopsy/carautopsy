@@ -18,3 +18,6 @@ td, th { border-bottom: 1px solid #8884; padding: 5px 8px; text-align: left; }
 .metric b { display: block; font-size: 22px; }
 .seg button { border-radius: 0; border: 1px solid #8886; }
 .seg button[aria-pressed="true"] { background: #0f766e; color: #fff; }
+label.ack { display:block; margin:12px 0; padding:8px 10px; border:1px solid #b00; font-weight:600 }
+label.ack input { margin-right:6px }
+details { margin-top:10px }

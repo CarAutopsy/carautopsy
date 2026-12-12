@@ -1,4 +1,4 @@
-// 24 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
+// 27 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
 // usage: BASE=http://127.0.0.1:3199 OUT=<dir> CHROME=<path to chrome/edge, optional> node e2e/first-drive-journeys.mjs
 import { chromium } from "playwright";
 import fs from "fs";
@@ -34,6 +34,7 @@ async function choose(id, market = "AT") {
   await page.selectOption("select[name=variant]", id);
   await page.getByRole("button", { name: market === "AT" ? "Austria" : "Germany" }).click();
   await page.waitForTimeout(150);
+  if (await page.locator("input[name=ack_uncertain]").count()) await page.check("input[name=ack_uncertain]");
 }
 const set = async (name, v) => page.fill(`[name=${name}]`, String(v));
 async function calculate() {
@@ -72,7 +73,7 @@ await step("05-modely-AT-25000km", (r) => figures(r) && num(r.operating) > num(b
 await step("06-modely-AT-8y-tariff040", (r) => figures(r) && num(r.operating) > num(baseline.operating), async () => { await choose(MY); await set("years", 8); await set("electricity_tariff", 0.4); return calculate(); });
 await step("07-modely-AT-residual30", (r) => figures(r) && num(r.economic) > num(baseline.economic), async () => { await choose(MY); await set("residual_pct", 30); return calculate(); });
 await step("08-modely-AT-loan", (r) => figures(r) && num(r.economic) > num(baseline.economic), async () => { await choose(MY); await page.getByRole("button", { name: "Loan" }).click(); await set("down_payment_eur", 5000); await set("rate_pct", 4.5); await set("term_months", 48); return calculate(); });
-await step("09-modely-missing-own-weight-blocked", blocked, async () => { await choose(MY); await set("own_weight_kg", ""); if (!/own weight|Own weight/.test(await page.locator("[data-testid=missing-list]").innerText())) throw new Error("missing list does not name own weight"); return calculate(); });
+await step("09-modely-missing-own-weight-blocked", blocked, async () => { await choose(MY); await set("own_weight_kg", ""); if (!/unladen weight/i.test(await page.locator("[data-testid=missing-list]").innerText())) throw new Error("missing list does not name own weight"); return calculate(); });
 await step("10-modely-longrange-incomplete", blocked, async () => { await choose("tesla.model-y.juniper.long-range-rwd.bev"); return calculate(); });
 await step("11-byd-dolphin-DE-blocked", blocked, async () => { await choose(DOLPHIN, "DE"); return calculate(); });
 await step("12-byd-dolphin-DE-operator-values", figures, async () => { await choose(DOLPHIN, "DE"); await set("own_weight_kg", 1700); await set("maximum_mass_kg", 2100); await set("continuous_power_kw", 90); await set("consumption_kwh_100km", 15); return calculate(); });
@@ -82,13 +83,13 @@ await step("15-xpeng-p7-DE-operator-values", figures, async () => { await choose
 await step("16-omoda5-DE-blocked", blocked, async () => { await choose(OMODA, "DE"); return calculate(); });
 await step("17-omoda5-DE-operator-values", figures, async () => { await choose(OMODA, "DE"); await set("own_weight_kg", 1785); await set("continuous_power_kw", 67); return calculate(); });
 await step("18-jaecoo5-blocker-visible", (r) => /drivetrain/.test(r.blocker) && r.noForm, async () => { await choose(JAECOO, "DE"); return { blocker: await page.locator("[data-testid=blocker]").innerText(), noForm: (await page.locator("[data-testid=inputs]").count()) === 0 }; });
-await step("19-report-a4-matches-page", (r) => r.pages >= 1 && r.match.every(Boolean) && r.a4, async () => {
+await step("19-report-a4-matches-page", (r) => r.pages === 1 && r.match.every(Boolean) && r.a4, async () => {
   await choose(MY); const r = await calculate(); const rp = await ctx.newPage(); await rp.goto(base + r.report);
   const text = await rp.innerText("body"); const file = path.join(out, "report-modely-AT.pdf");
   await rp.pdf({ path: file, format: "A4", printBackground: true }); await rp.close();
   const nums = [r.operating, r.economic].map((s) => String(num(s)));
   const raw = fs.readFileSync(file, "latin1");
-  return { pages: (raw.match(/\/Type\s*\/Page[^s]/g) ?? []).length, a4: /MediaBox\s*\[\s*0\s+0\s+59[0-9.]+\s+84[0-9.]+/.test(raw), match: nums.map((n) => text.includes(n) || text.includes(Number(n).toFixed(2).replace(/\.00$/, ""))), operating: r.operating };
+  return { pages: (raw.match(/\/Type\s*\/Page[^s]/g) ?? []).length, a4: /MediaBox\s*\[\s*0\s+0\s+59[0-9.]+\s+84[0-9.]+/.test(raw), match: nums.map((n) => text.includes(Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))), operating: r.operating };
 });
 await step("20-tesla-model3-missing-inputs-visible", (r) => (/Missing inputs/.test(r.list) && blocked(r)) || "no missing list or not blocked", async () => {
   await choose("tesla.model-3.highland.long-range-rwd.bev"); const list = await page.locator("[data-testid=missing-list]").innerText(); return { list, ...(await calculate()) };
@@ -120,6 +121,28 @@ await step("24-network-failure-shows-no-figures", (r) => r.msg && r.none, async 
   await choose(MY); await page.route("**/api/shadow/estimate", (route) => route.abort());
   await page.click("button:has-text('Calculate')"); await page.waitForSelector("[data-testid=blocked]"); await page.unroute("**/api/shadow/estimate");
   return { msg: /Network failure/.test(await page.locator("[data-testid=blocked]").innerText()), none: (await page.locator("[data-testid=result]").count()) === 0 };
+});
+
+// Tesla One: all 34 Tesla configurations are reachable through the page's own selectors, and the acknowledgement is enforced.
+await step("25-tesla-34-discoverable-with-blocker", (r) => r.options === 34 && r.blocked === 1 && /34 Tesla/.test(r.count), async () => {
+  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.selectOption("select[name=make]", "Tesla");
+  const models = await page.locator("select[name=model] option").allInnerTexts();
+  let options = 0, blockedCount = 0;
+  for (const m of models) { await page.selectOption("select[name=model]", m); const o = await page.locator("select[name=variant] option").allInnerTexts(); options += o.length; blockedCount += o.filter((t) => /blocked/.test(t)).length; }
+  return { options, blocked: blockedCount, models: models.length, count: await page.locator("[data-testid=catalogue-count]").innerText() };
+});
+await step("26-acknowledgement-required-no-request-sent", (r) => r.noResult && r.askedToAck && r.noPost, async () => {
+  await choose(MY); await page.uncheck("input[name=ack_uncertain]"); api.length = 0;
+  await page.click("button:has-text('Calculate')"); await page.waitForSelector("[data-testid=blocked]");
+  return { noResult: (await page.locator("[data-testid=result]").count()) === 0, askedToAck: /acknowledg/i.test(await page.locator("[data-testid=blocked]").innerText()), noPost: !api.some((l) => l.startsWith("POST")) };
+});
+await step("27-customer-result-labels-and-separate-receipt", (r) => r.clean && r.receiptSeparate, async () => {
+  await choose(MY); const r = await calculate(); const body = await page.locator("[data-testid=result]").innerText();
+  const rp = await ctx.newPage(); await rp.goto(base + r.report); const sum = await rp.innerText("body"); await rp.close();
+  const rc = await ctx.newPage(); await rc.goto(base + (await page.locator("[data-testid=receipt-link]").getAttribute("href"))); const rec = await rc.innerText("body"); await rc.close();
+  const internal = /total_5y|_eur\b|motor_tax_horizon|assumption_calculable|5y/.test(body + sum);
+  return { clean: !internal && /Residual value/.test(body) && /Economic cost per month/.test(body) && /Total economic cost/.test(sum), receiptSeparate: /Technical audit receipt/.test(rec) && !/Technical audit receipt/.test(sum) };
 });
 fs.writeFileSync(path.join(out, "journeys.json"), JSON.stringify(results, null, 1));
 await browser.close();

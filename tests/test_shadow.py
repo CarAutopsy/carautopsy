@@ -1,3 +1,4 @@
+import urllib.request
 """First-drive shadow stack: builder, gateway (fail-closed), census.
 
 The calculation engine is replaced by a stub that mimics the pinned engine's /estimate-bev answer shape, so these tests need no
@@ -152,7 +153,7 @@ class Base(unittest.TestCase):
         v = self.cfg["values"]
         inputs = {"gross_price_eur": self.cfg["markets"]["AT"]["price"]["prefill"], "own_weight_kg": v["at_own_weight_kg"] or 1800, "maximum_mass_kg": v["gross_vehicle_weight_kg"] or 2400,
                   "continuous_power_kw": v["electric_continuous_power_kw"] or 100, "consumption_kwh_100km": v["wltp_consumption_kwh_100km"] or 15}
-        body = {"ca_id": self.cfg["ca_id"], "market": "AT", "inputs": inputs,
+        body = {"ca_id": self.cfg["ca_id"], "market": "AT", "inputs": inputs, "acknowledged_uncertain_inputs": True,
                 "scenario": {"registration_date": "2026-12-15", "ownership_start": "2026-12-15", "annual_km": 15000, "years": 4, "electricity_tariff": 0.30},
                 "finance": {"type": "cash", "residual_pct": 50}}
         body.update(over)
@@ -190,7 +191,9 @@ class GatewayTests(Base):
         self.assertIn("NOT VERIFIED", b["receipt"]["label"])
         self.assertEqual(b["receipt"]["selector_at_consumption"]["verified_eligible"], 0)
         code, html = http(self.base, f"/report/{b['report_sha256']}")
-        self.assertEqual(code, 200); self.assertIn("NOT VERIFIED", html); self.assertIn(str(b["finance"]["operatingTotalEur"]), html)
+        self.assertEqual(code, 200); self.assertIn("NOT A QUOTATION", html); self.assertIn(f"{b['finance']['operatingTotalEur']:,.2f}", html)
+        code, rec = http(self.base, f"/report/{b['receipt_sha256']}")
+        self.assertEqual(code, 200); self.assertIn("NOT VERIFIED", rec)
 
     def test_changed_underlying_record_fails_closed(self):
         c = sqlite3.connect(self.ws / "shadow_master.sqlite3")
@@ -243,6 +246,33 @@ class GatewayTests(Base):
         self.assertEqual(code, 200)
         self.assertNotIn("observations", json.dumps(b))
         self.assertEqual(len(b["items"]), sum(1 for _ in b["items"]))
+
+    def test_acknowledgement_is_mandatory_and_origin_is_not_inferred(self):
+        body = self.request(); body.pop("acknowledged_uncertain_inputs")
+        code, b = http(self.base, "/estimate", body)
+        self.assertEqual(code, 422); self.assertNotIn("tco", b)
+        body = self.request(); body["acknowledged_uncertain_inputs"] = "yes"
+        self.assertEqual(http(self.base, "/estimate", body)[0], 422)
+        code, b = http(self.base, "/estimate", self.request(confirmed_fields=["own_weight_kg"]))
+        self.assertEqual(code, 200)
+        o = b["receipt"]["input_origins"]
+        self.assertIn("operator-entered", o["own_weight_kg"])
+        self.assertNotIn("operator-entered", o["maximum_mass_kg"])
+        self.assertTrue(b["receipt"]["operator_acknowledged_uncertain_inputs"]); self.assertEqual(b["receipt"]["statutory_evidence_accepted"], [])
+
+    def test_customer_summary_and_receipt_are_separate(self):
+        code, b = http(self.base, "/estimate", self.request())
+        self.assertEqual(code, 200); self.assertNotEqual(b["report_sha256"], b["receipt_sha256"])
+        for key, must in (("report_sha256", "Ownership cost summary"), ("receipt_sha256", "Technical audit receipt")):
+            with urllib.request.urlopen(f"{self.base}/report/{b[key]}") as r:
+                doc = r.read().decode()
+            self.assertIn(must, doc); self.assertIn("NOT", doc)
+        with urllib.request.urlopen(f"{self.base}/report/{b['report_sha256']}") as r:
+            doc = r.read().decode()
+        for label in ("Total economic cost", "Economic cost per month", "Cost per kilometre", "Residual value", "Depreciation", "Electricity", "Motor-related tax"):
+            self.assertIn(label, doc)
+        for internal in ("total_5y", "_eur", "motor_tax_horizon", "assumption_calculable"):
+            self.assertNotIn(internal, doc)
 
     def test_zero_residual_is_honoured_and_pin_is_mandatory(self):
         STUB["mode"] = "ok"

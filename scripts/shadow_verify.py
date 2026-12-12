@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Verify a running shadow demo from the owner's machine (Windows, Linux, macOS): exact engine pin, inventory digest, Tesla catalogue,
+and one live calculation that must reproduce the recorded FIRST FOUR figure. Exit code 0 only if every check passes. Standard library only."""
+import argparse, json, sys, urllib.error, urllib.request
+
+PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
+INVENTORY = "e8847e1f9f84186b12075c4ce002b18943617686dbb87ca54c9c2c1ce1dfdebc"
+
+
+def get(url):
+    with urllib.request.urlopen(url, timeout=30) as r:
+        return json.load(r)
+
+
+def post(url, body):
+    req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--gateway", default="http://127.0.0.1:8800")
+    ap.add_argument("--web", default="http://127.0.0.1:3199")
+    a = ap.parse_args(argv)
+    ok = True
+
+    def check(name, cond, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(("PASS " if cond else "FAIL ") + name + (f"  {detail}" if detail else ""))
+
+    h = get(a.gateway + "/health")
+    check("gateway is a shadow gateway", h.get("kind") == "SHADOW GATEWAY" and h.get("status") == "ok")
+    check("engine commit is the pin", h["engine"]["engine_commit"] == PIN, h["engine"]["engine_commit"])
+    check("inventory digest matches", h["inventory_sha256"] == INVENTORY, h["inventory_sha256"][:16])
+    print("INFO  engine version", h["engine"].get("engine_version"), "| ledger/catalog revision", h["engine"].get("catalog_revision"),
+          "| country packs", h["engine"].get("country_pack_status"))
+    items = get(a.web + "/api/shadow/configs")["items"]
+    tesla = [i for i in items if i["make"] == "Tesla"]
+    check("34 Tesla configurations discoverable", len(tesla) == 34, str(len(tesla)))
+    check("33 estimable, 1 visible blocker", sum(i["in_master"] for i in tesla) == 33 and sum(not i["in_master"] for i in tesla) == 1)
+    cfg = next(i for i in tesla if i["inventory_config_id"] == "tesla.model-y.juniper.standard-rwd.my2025.bev")
+    body = {"ca_id": cfg["ca_id"], "market": "AT", "acknowledged_uncertain_inputs": True,
+            "confirmed_fields": ["gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km"],
+            "inputs": {"gross_price_eur": 39990, "own_weight_kg": 1906, "maximum_mass_kg": 2416, "continuous_power_kw": 114, "consumption_kwh_100km": 13.1},
+            "scenario": {"registration_date": "2025-11-15", "ownership_start": "2026-12-15", "annual_km": 15000, "years": 4, "electricity_tariff": 0.30},
+            "finance": {"type": "cash", "residual_pct": 50}}
+    r = post(a.web + "/api/shadow/estimate", body)
+    f = r["finance"]
+    check("FIRST-03 Austria reproduces the recorded total 30,464.04", abs(f["completeTotalEur"] - 30464.04) < 0.005, str(f["completeTotalEur"]))
+    check("monthly 634.67 and 0.51 per km", abs(f["monthlyEur"] - 634.67) < 0.005 and abs(f["eurPerKm"] - 0.51) < 0.005)
+    check("all gateway consistency checks passed", len(r["consistency"]) == 9 and all(c["ok"] for c in r["consistency"]))
+    check("answer is labelled unverified", "NOT VERIFIED" in r["receipt"]["label"])
+    body["acknowledged_uncertain_inputs"] = False
+    try:
+        post(a.web + "/api/shadow/estimate", body)
+        check("calculation without acknowledgement is refused", False)
+    except urllib.error.HTTPError as e:
+        check("calculation without acknowledgement is refused", e.code == 422, str(e.code))
+    print("RESULT", "ALL CHECKS PASSED" if ok else "FAILED")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
