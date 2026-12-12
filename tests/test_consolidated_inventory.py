@@ -10,6 +10,7 @@ without touching data/inventory/*.
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import subprocess
 import sys
@@ -98,25 +99,48 @@ class ConsolidatedInventoryTests(unittest.TestCase):
         ids = [r[0] for r in self.conn.execute("SELECT config_id FROM configurations").fetchall()]
         self.assertEqual(len(ids), len(set(ids)))
         # Ensure Model 3 Highland and Pre-Highland remain distinct and unresolved observation is classified properly
-        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.my2023.bev'").fetchone())
-        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev'").fetchone())
-        unres = self.conn.execute("SELECT identity_status FROM configurations WHERE config_id='tesla.model-3.standard-rwd.bev'").fetchone()
-        self.assertIsNotNone(unres)
-        self.assertEqual(unres["identity_status"], "UNRESOLVED_OBSERVATION")
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.bev'").fetchone())
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-3.pre-highland.standard-range-plus.rwd.bev'").fetchone())
+        # One car, one ID: the yearless generationless observation folds into the Highland car it does not contradict
+        row = self.conn.execute("SELECT identity_status, model_year, model_year_from, model_year_to, merged_from_json FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.bev'").fetchone()
+        self.assertEqual(row["identity_status"], "RESOLVED_CONFIGURATION")
+        self.assertIsNone(row["model_year"])
+        self.assertEqual((row["model_year_from"], row["model_year_to"]), (2023, None))
+        self.assertIn("tesla.model-3.standard-rwd.bev", json.loads(row["merged_from_json"]))
+        self.assertIsNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id LIKE 'tesla.%.my20%'").fetchone())
+        # Hardware revisions stay separate cars with adjacent spans (pre-Juniper 82 vs 79 kWh)
+        spans = dict(((r[0]), (r[1], r[2])) for r in self.conn.execute("SELECT config_id, model_year_from, model_year_to FROM configurations WHERE config_id LIKE 'tesla.model-y.pre-juniper.long-range-awd%'"))
+        self.assertEqual(spans, {'tesla.model-y.pre-juniper.long-range-awd.2021-2023.bev': (2021, 2023), 'tesla.model-y.pre-juniper.long-range-awd.bev': (2024, 2025)})
         # R01: Model Y Pre-Juniper 2021 and 2024 do not collide
-        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-y.pre-juniper.standard-rwd.my2021.bev'").fetchone())
-        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-y.pre-juniper.standard-rwd.my2024.bev'").fetchone())
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-y.pre-juniper.standard-rwd.2021-2023.bev'").fetchone())
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-y.pre-juniper.standard-rwd.bev'").fetchone())
+
+    def test_f01b_one_car_one_id_for_merged_makes(self) -> None:
+        # BYD, XPeng, OMODA and JAECOO: per-year ids are gone, nothing folds across makes, and a car's span
+        # comes only from years its own rows state (undated cars keep NULL, never a guessed span).
+        for mk in ("BYD", "XPENG", "OMODA", "JAECOO"):
+            rows = self.conn.execute("SELECT config_id, model_year, model_year_from, merged_from_json FROM configurations WHERE upper(make)=?", (mk,)).fetchall()
+            self.assertTrue(rows, mk)
+            for r in rows:
+                self.assertNotRegex(r["config_id"], r"\.my20\d\d\.", r["config_id"])
+                self.assertIsNone(r["model_year"], r["config_id"])
+                for old in json.loads(r["merged_from_json"] or "[]"):
+                    self.assertTrue(old.startswith(r["config_id"].split(".")[0] + "."), (old, r["config_id"]))
+                    self.assertRegex(old, r"\.my(\d{4})\.")
+                    self.assertEqual(int(re.search(r"\.my(\d{4})\.", old).group(1)), r["model_year_from"], old)
+        # JAECOO 5 BEV still states no drivetrain, so the selector keeps its visible blocker
+        self.assertIsNone(self.conn.execute("SELECT drivetrain FROM configurations WHERE config_id='jaecoo.5.bev.bev'").fetchone()["drivetrain"])
 
     def test_f02_tesla_model3_eigengewicht_not_conflated_with_adac_curb(self) -> None:
         row = self.conn.execute(
-            "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.my2023.bev'"
+            "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.bev'"
         ).fetchone()
         self.assertIsNotNone(row)
         self.assertIsNone(row["at_own_weight_kg"])
         self.assertEqual(row["curb_weight_kg"], 1847.0)
 
     def test_f03_model_y_standard_rwd_does_not_inherit_max_range_consumption(self) -> None:
-        for cid in ("tesla.model-y.juniper.standard-rwd.my2025.bev", "tesla.model-y.juniper.standard-rwd.bev"):
+        for cid in ("tesla.model-y.juniper.standard-rwd.bev",):
             row = self.conn.execute(
                 "SELECT measured_consumption_kwh_100km FROM configurations WHERE config_id=?", (cid,)
             ).fetchone()
@@ -730,6 +754,33 @@ class PublicOnlySanitizedBranchTests(ConsolidatedInventoryTests):
     def tearDownClass(cls) -> None:
         cls.conn.close()
         cls._tmp.cleanup()
+
+    @unittest.skip("the frozen snapshot predates model_year_from/merged_from; f01/f02 below still check its identities")
+    def test_f01b_one_car_one_id_for_merged_makes(self) -> None: ...
+
+    # The frozen audit/rosetta-public-only snapshot predates one-car-one-ID, so f01/f02 assert identity
+    # isolation against that snapshot's own per-year ids instead of the merged ones.
+    # Generation isolation of the merged ledger is covered by ConsolidatedInventoryTests itself.
+    def test_f01_unique_identities_and_generation_isolation(self) -> None:
+        ids = [r[0] for r in self.conn.execute("SELECT config_id FROM configurations").fetchall()]
+        self.assertEqual(len(ids), len(set(ids)))
+        # Ensure Model 3 Highland and Pre-Highland remain distinct and unresolved observation is classified properly
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.my2023.bev'").fetchone())
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev'").fetchone())
+        unres = self.conn.execute("SELECT identity_status FROM configurations WHERE config_id='tesla.model-3.standard-rwd.bev'").fetchone()
+        self.assertIsNotNone(unres)
+        self.assertEqual(unres["identity_status"], "UNRESOLVED_OBSERVATION")
+        # R01: Model Y Pre-Juniper 2021 and 2024 do not collide
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-y.pre-juniper.standard-rwd.my2021.bev'").fetchone())
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-y.pre-juniper.standard-rwd.my2024.bev'").fetchone())
+
+    def test_f02_tesla_model3_eigengewicht_not_conflated_with_adac_curb(self) -> None:
+        row = self.conn.execute(
+            "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.my2023.bev'"
+        ).fetchone()
+        self.assertIsNotNone(row)
+        self.assertIsNone(row["at_own_weight_kg"])
+        self.assertEqual(row["curb_weight_kg"], 1847.0)
 
 
 if __name__ == "__main__":

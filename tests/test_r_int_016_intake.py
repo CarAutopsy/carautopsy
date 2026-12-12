@@ -37,7 +37,7 @@ class RInt016IntakeTests(unittest.TestCase):
     def test_p1_austrian_hard_boundary_fields_remain_null(self) -> None:
         for cid in (
             "volkswagen.id-3.id-3-neo-trend.rwd.bev",
-            "tesla.model-3.highland.standard-rwd.my2023.bev",
+            "tesla.model-3.highland.standard-rwd.bev",
             "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
         ):
             cfg = self.by_id.get(cid)
@@ -52,7 +52,19 @@ class RInt016IntakeTests(unittest.TestCase):
         ):
             cfg = self.by_id.get(cid)
             self.assertIsNotNone(cfg, f"Missing P1 AT GVW target {cid}")
-            self.assertIsNone(cfg["specs"].get("gross_vehicle_weight_kg"), f"AT GVW must stay NULL for {cid}")
+            # The AT hard boundary: the research packet itself never writes a GVW.
+            self.assertFalse([a for a in cfg["spec_assertions"] if a["field"] == "gross_vehicle_weight_kg" and a["source_kind"] == "RESEARCH PACKET PUBLIC_ONLY"], f"AT GVW must not come from the research packet for {cid}")
+            pinned = {  # one car, one ID: the merged Juniper cars keep exactly the GVW their earlier sources evidenced
+                "tesla.model-y.juniper.long-range-rwd.bev": (2445.0, [("NEXUS PUBLIC_ONLY", "281:tesla.model-y.juniper.long-range-rwd")]),
+                "tesla.model-y.juniper.standard-rwd.bev": (2416.0, [("Canonical catalogue", "catalog:tesla.model-y.hinterradantrieb.rwd.json"),
+                                                             ("NEXUS PUBLIC_ONLY", "281:tesla.model-y.juniper.standard-rwd")]),
+            }
+            if cid in pinned:
+                value, sources = pinned[cid]
+                self.assertEqual(cfg["specs"]["gross_vehicle_weight_kg"], value, cid)
+                self.assertEqual(sorted((a["source_kind"], a["source_id"]) for a in cfg["spec_assertions"] if a["field"] == "gross_vehicle_weight_kg"), sources, cid)
+            else:
+                self.assertIsNone(cfg["specs"].get("gross_vehicle_weight_kg"), cid)
 
     def test_p2_de_gvw_promotions_and_p3_de_uvp_promotions(self) -> None:
         expected_gvw = {
@@ -80,9 +92,9 @@ class RInt016IntakeTests(unittest.TestCase):
             "volkswagen.id-3.id-3-neo-trend.rwd.bev": 33995.0,
             "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev": 26490.0,
             "renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev": 35250.0,
-            "tesla.model-3.highland.long-range-rwd.my2024.bev": 44990.0,
-            "tesla.model-3.highland.long-range-awd.my2023.bev": 49990.0,
-            "tesla.model-3.highland.performance.awd.my2024.bev": 58490.0,
+            "tesla.model-3.highland.long-range-rwd.bev": 44990.0,
+            "tesla.model-3.highland.long-range-awd.bev": 49990.0,
+            "tesla.model-3.highland.performance.bev": 58490.0,
             "skoda.enyaq.60-suv.bev": 43490.0,
             "skoda.enyaq.rs-suv.bev": 59440.0,
             "skoda.enyaq.coup-85-selection.bev": 53690.0,

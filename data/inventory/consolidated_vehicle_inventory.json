@@ -43,15 +43,15 @@
     "motor_atlas_batches": 15,
     "motor_atlas_correction_files": 18,
     "motor_atlas_correction_applications": 250,
-    "unique_configurations": 1305,
+    "unique_configurations": 1297,
     "distinct_manufacturers": 51,
-    "configs_with_price": 712,
-    "configs_with_battery": 382,
-    "configs_with_power": 955,
-    "configs_with_at_own_weight": 39,
+    "configs_with_price": 708,
+    "configs_with_battery": 381,
+    "configs_with_power": 948,
+    "configs_with_at_own_weight": 38,
     "configs_with_conflicts": 21,
-    "configs_with_quarantine_notices": 257,
-    "average_completeness_score": 48.7,
+    "configs_with_quarantine_notices": 256,
+    "average_completeness_score": 48.6,
     "first100_families_total": 152,
     "first100_families_with_configs": 151,
     "first100_families_without_configs": 1,
@@ -310,10 +310,10 @@
       "Fiat": 44,
       "Dacia": 37,
       "Citroen": 34,
-      "Tesla": 34,
       "SEAT": 28,
       "XPeng": 28,
       "Kia": 27,
+      "Tesla": 26,
       "Toyota": 25,
       "Honda": 24,
       "Hyundai": 22,
@@ -353,11 +353,11 @@
     "sqlite_table_counts": {
       "manufacturers": 51,
       "models": 286,
-      "configurations": 1305,
+      "configurations": 1297,
       "spec_assertions": 3967,
       "market_observations": 870,
       "quarantine_notices": 626,
-      "conflicts": 73,
+      "conflicts": 77,
       "family_gaps": 1,
       "identifier_observations": 0,
       "configuration_identifier_links": 0,
@@ -10189,6 +10189,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 75,
       "identifiers": []
     },
@@ -10249,6 +10252,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
@@ -10309,6 +10315,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
@@ -10386,11 +10395,14 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 35,
       "identifiers": []
     },
     {
-      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -10399,7 +10411,7 @@
       "generation": "EU-2026",
       "variant": "Comfort (60.4 kWh)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -10492,11 +10504,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev"
+      ],
       "completeness_score": 70,
       "identifiers": []
     },
     {
-      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -10505,7 +10522,7 @@
       "generation": "EU-2026",
       "variant": "Design (60.4 kWh)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -10586,11 +10603,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev"
+      ],
       "completeness_score": 70,
       "identifiers": []
     },
     {
-      "config_id": "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.my2026.phev",
+      "config_id": "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.phev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -10599,7 +10621,7 @@
       "generation": "DM-i-2026",
       "variant": "Active (DM Super Hybrid)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "PHEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -10680,6 +10702,11 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.my2026.phev"
+      ],
       "completeness_score": 45,
       "identifiers": []
     },
@@ -10744,6 +10771,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 50,
       "identifiers": []
     },
@@ -10813,11 +10843,14 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 45,
       "identifiers": []
     },
     {
-      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -10826,7 +10859,7 @@
       "generation": "EU-2026",
       "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -10920,11 +10953,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev"
+      ],
       "completeness_score": 85,
       "identifiers": []
     },
     {
-      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -10933,7 +10971,7 @@
       "generation": "EU-2026",
       "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -11016,11 +11054,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev"
+      ],
       "completeness_score": 85,
       "identifiers": []
     },
     {
-      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -11029,7 +11072,7 @@
       "generation": "EU-2026",
       "variant": "Comfort (RWD 82.5 kWh LFP)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -11109,6 +11152,11 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev"
+      ],
       "completeness_score": 45,
       "identifiers": []
     },
@@ -11169,6 +11217,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
@@ -11229,6 +11280,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
@@ -11244,7 +11298,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "PHEV",
-      "drivetrain": null,
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -11289,11 +11343,14 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -11302,7 +11359,7 @@
       "generation": "EU-2026",
       "variant": "Comfort (RWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -11388,11 +11445,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev"
+      ],
       "completeness_score": 35,
       "identifiers": []
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -11401,7 +11463,7 @@
       "generation": "EU-2026",
       "variant": "Design (AWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -11470,11 +11532,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.sealion-7.eu-2026.design-awd.my2026.bev"
+      ],
       "completeness_score": 35,
       "identifiers": []
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -11483,7 +11550,7 @@
       "generation": "EU-2026",
       "variant": "Excellence (AWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -11552,6 +11619,11 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.sealion-7.eu-2026.excellence-awd.my2026.bev"
+      ],
       "completeness_score": 35,
       "identifiers": []
     },
@@ -11612,6 +11684,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
@@ -11669,6 +11744,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 25,
       "identifiers": []
     },
@@ -36724,6 +36802,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 85,
       "identifiers": []
     },
@@ -36863,6 +36944,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 70,
       "identifiers": []
     },
@@ -37013,6 +37097,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 85,
       "identifiers": []
     },
@@ -37085,6 +37172,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 10,
       "identifiers": []
     },
@@ -37157,6 +37247,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 10,
       "identifiers": []
     },
@@ -37229,6 +37322,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 10,
       "identifiers": []
     },
@@ -54668,7 +54764,7 @@
       "identifiers": []
     },
     {
-      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "OMODA",
       "make_slug": "omoda",
@@ -54677,7 +54773,7 @@
       "generation": "B005-DE-2026",
       "variant": "Exclusive 61 kWh",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -54785,6 +54881,11 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
@@ -54913,6 +55014,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 70,
       "identifiers": []
     },
@@ -54985,6 +55089,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 10,
       "identifiers": []
     },
@@ -55095,6 +55202,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 10,
       "identifiers": []
     },
@@ -89404,7 +89514,7 @@
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
+      "config_id": "tesla.model-3.highland.long-range-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -89413,12 +89523,12 @@
       "generation": "Highland",
       "variant": "Long Range AWD",
       "trim": null,
-      "model_year": 2023,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 153.0,
         "electric_peak_power_kw": 366.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -89441,7 +89551,8 @@
         "wltp_consumption_kwh_100km": "281:tesla.model-3.highland.long-range-awd",
         "wltp_range_km": "281:tesla.model-3.highland.long-range-awd",
         "curb_weight_kg": "281:tesla.model-3.highland.long-range-awd",
-        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.long-range-awd"
+        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.long-range-awd",
+        "electric_continuous_power_kw": "curated:169:Model 3 LR AWD"
       },
       "spec_assertions": [
         {
@@ -89491,6 +89602,12 @@
           "value": 980.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334:tesla.model-3.highland.long-range-awd.my2023.bev:de_uvp"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 153.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "curated:169:Model 3 LR AWD"
         }
       ],
       "conflicts": [],
@@ -89524,7 +89641,8 @@
       ],
       "provenance": [
         "281:tesla.model-3.highland.long-range-awd",
-        "NEXUS-334:tesla.model-3.highland.long-range-awd.my2023.bev:de_uvp"
+        "NEXUS-334:tesla.model-3.highland.long-range-awd.my2023.bev:de_uvp",
+        "curated:169:Model 3 LR AWD"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -89544,11 +89662,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2023,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-3.highland.long-range-awd.my2023.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-3.pre-highland.long-range-awd.my2021.bev",
+      "config_id": "tesla.model-3.pre-highland.long-range-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -89557,7 +89680,7 @@
       "generation": "Pre-Highland",
       "variant": "Long Range AWD",
       "trim": null,
-      "model_year": 2021,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "sedan",
@@ -89655,11 +89778,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2021,
+      "model_year_to": 2023,
+      "merged_from": [
+        "tesla.model-3.pre-highland.long-range-awd.my2021.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
+      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -89668,12 +89796,12 @@
       "generation": "Highland",
       "variant": "Long Range RWD",
       "trim": null,
-      "model_year": 2024,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": "sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 88.0,
         "electric_peak_power_kw": 208.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -89696,7 +89824,8 @@
         "wltp_consumption_kwh_100km": "281:tesla.model-3.highland.long-range-rwd",
         "wltp_range_km": "281:tesla.model-3.highland.long-range-rwd",
         "curb_weight_kg": "281:tesla.model-3.highland.long-range-rwd",
-        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.long-range-rwd"
+        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.long-range-rwd",
+        "electric_continuous_power_kw": "curated:169:Model 3 LR RWD"
       },
       "spec_assertions": [
         {
@@ -89746,6 +89875,12 @@
           "value": 980.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334:tesla.model-3.highland.long-range-rwd.my2024.bev:de_uvp"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 88.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "curated:169:Model 3 LR RWD"
         }
       ],
       "conflicts": [],
@@ -89779,7 +89914,8 @@
       ],
       "provenance": [
         "281:tesla.model-3.highland.long-range-rwd",
-        "NEXUS-334:tesla.model-3.highland.long-range-rwd.my2024.bev:de_uvp"
+        "NEXUS-334:tesla.model-3.highland.long-range-rwd.my2024.bev:de_uvp",
+        "curated:169:Model 3 LR RWD"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -89799,11 +89935,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2024,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-3.highland.long-range-rwd.my2024.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
+      "config_id": "tesla.model-3.highland.performance.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -89812,12 +89953,12 @@
       "generation": "Highland",
       "variant": "Performance",
       "trim": null,
-      "model_year": 2024,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 190.0,
         "electric_peak_power_kw": 338.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -89842,7 +89983,8 @@
         "wltp_range_km": "281:tesla.model-3.highland.performance",
         "measured_range_km": "281:tesla.model-3.highland.performance",
         "curb_weight_kg": "281:tesla.model-3.highland.performance",
-        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.performance"
+        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.performance",
+        "electric_continuous_power_kw": "curated:169:Model 3 Performance"
       },
       "spec_assertions": [
         {
@@ -89904,6 +90046,12 @@
           "value": 980.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334:tesla.model-3.highland.performance.awd.my2024.bev:de_uvp"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 190.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "curated:169:Model 3 Performance"
         }
       ],
       "conflicts": [],
@@ -89937,7 +90085,8 @@
       ],
       "provenance": [
         "281:tesla.model-3.highland.performance",
-        "NEXUS-334:tesla.model-3.highland.performance.awd.my2024.bev:de_uvp"
+        "NEXUS-334:tesla.model-3.highland.performance.awd.my2024.bev:de_uvp",
+        "curated:169:Model 3 Performance"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -89957,11 +90106,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2024,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-3.highland.performance.awd.my2024.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-3.pre-highland.performance.awd.my2021.bev",
+      "config_id": "tesla.model-3.pre-highland.performance.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -89970,7 +90124,7 @@
       "generation": "Pre-Highland",
       "variant": "Performance",
       "trim": null,
-      "model_year": 2021,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "sedan",
@@ -90068,11 +90222,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2021,
+      "model_year_to": 2023,
+      "merged_from": [
+        "tesla.model-3.pre-highland.performance.awd.my2021.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev",
+      "config_id": "tesla.model-3.pre-highland.standard-range-plus.rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -90081,7 +90240,7 @@
       "generation": "Pre-Highland",
       "variant": "Standard Range Plus",
       "trim": null,
-      "model_year": 2021,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": "sedan",
@@ -90179,11 +90338,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2021,
+      "model_year_to": 2023,
+      "merged_from": [
+        "tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -90192,12 +90356,12 @@
       "generation": "Highland",
       "variant": "Standard Range RWD",
       "trim": null,
-      "model_year": 2023,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": "sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 88.0,
         "electric_peak_power_kw": 208.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -90222,7 +90386,8 @@
         "wltp_range_km": "281:tesla.model-3.highland.standard-rwd",
         "measured_range_km": "281:tesla.model-3.highland.standard-rwd",
         "curb_weight_kg": "281:tesla.model-3.highland.standard-rwd",
-        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.standard-rwd"
+        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.standard-rwd",
+        "electric_continuous_power_kw": "curated:169:Model 3 Highland SR"
       },
       "spec_assertions": [
         {
@@ -90290,98 +90455,7 @@
           "value": 88.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:tesla.m3.std.at"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [
-        {
-          "market": "AT",
-          "price_value": 36990.0,
-          "currency": "EUR",
-          "price_basis": "uvp_gross",
-          "price_date": "2026-12",
-          "source_id": "NEXUS #281",
-          "source_ids": [
-            "NEXUS #281"
-          ]
         },
-        {
-          "market": "DE",
-          "price_value": 36990.0,
-          "currency": "EUR",
-          "price_basis": "uvp_gross",
-          "price_date": "2026-12",
-          "source_id": "NEXUS #281",
-          "source_ids": [
-            "NEXUS #281"
-          ]
-        }
-      ],
-      "provenance": [
-        "281:tesla.model-3.highland.standard-rwd",
-        "281:tesla.model-3.highland.standard-rwd:m1",
-        "NEXUS-334+335:tesla.m3.std.at"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY",
-        "RESEARCH PACKET PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [
-        {
-          "source_id": "NEXUS-334+335:tesla.m3.std.at",
-          "reason": "missing_reason=statutory_document_not_public: Tesla AT support routes Feld G Eigengewicht to ZB1/CoC; MRO 1,847 kg held."
-        }
-      ],
-      "evidence_flags": [
-        "ROSETTA_R_INT_016",
-        "PUBLIC_ONLY_CORROBORATED",
-        "P1_AT_EIGENGEWICHT_NOT_PUBLIC"
-      ],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 100,
-      "identifiers": []
-    },
-    {
-      "config_id": "tesla.model-3.highland.standard-rwd.bev",
-      "identity_status": "RESOLVED_CONFIGURATION",
-      "make": "Tesla",
-      "make_slug": "tesla",
-      "model": "Model 3",
-      "model_slug": "model-3",
-      "generation": "Highland",
-      "variant": "Standard Range RWD",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": 88.0,
-        "electric_peak_power_kw": null,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": 60.0,
-        "battery_gross_kwh": 64.5,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 12.2,
-        "measured_consumption_kwh_100km": 15.8,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": 446.0,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "battery_usable_kwh": "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
-        "battery_gross_kwh": "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
-        "wltp_consumption_kwh_100km": "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
-        "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
-        "measured_range_km": "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
-        "electric_continuous_power_kw": "curated:169:Model 3 Highland SR"
-      },
-      "spec_assertions": [
         {
           "field": "battery_usable_kwh",
           "value": 60.0,
@@ -90429,76 +90503,7 @@
           "value": 15.8,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [
-        {
-          "market": "AT",
-          "price_value": 37970.0,
-          "currency": "EUR",
-          "price_basis": "observed_gross",
-          "price_date": null,
-          "source_id": "NEXUS #142",
-          "source_ids": [
-            "NEXUS #142"
-          ]
-        }
-      ],
-      "provenance": [
-        "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
-        "curated:142:4",
-        "curated:169:Model 3 Highland SR",
-        "136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
-        "142:NX-142-6"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
-      "identifiers": []
-    },
-    {
-      "config_id": "tesla.model-3.standard-rwd.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "Tesla",
-      "make_slug": "tesla",
-      "model": "Model 3",
-      "model_slug": "model-3",
-      "generation": null,
-      "variant": "Standard Range RWD",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 208.0,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 12.2,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": 1847.0,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "electric_peak_power_kw": "165:TESLA-AT-003",
-        "wltp_consumption_kwh_100km": "165:TESLA-AT-003",
-        "curb_weight_kg": "165:TESLA-AT-003"
-      },
-      "spec_assertions": [
+        },
         {
           "field": "electric_peak_power_kw",
           "value": 208.0,
@@ -90524,6 +90529,39 @@
           "market": "AT",
           "price_value": 36990.0,
           "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #281",
+          "source_ids": [
+            "NEXUS #281"
+          ]
+        },
+        {
+          "market": "DE",
+          "price_value": 36990.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #281",
+          "source_ids": [
+            "NEXUS #281"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 37970.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #142",
+          "source_ids": [
+            "NEXUS #142"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 36990.0,
+          "currency": "EUR",
           "price_basis": "observed_gross",
           "price_date": null,
           "source_id": "NEXUS #165",
@@ -90533,244 +90571,51 @@
         }
       ],
       "provenance": [
+        "catalog:tesla.model-3.highland.rwd-60.json",
+        "281:tesla.model-3.highland.standard-rwd",
+        "281:tesla.model-3.highland.standard-rwd:m1",
+        "NEXUS-334+335:tesla.m3.std.at",
+        "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
+        "curated:142:4",
+        "curated:169:Model 3 Highland SR",
+        "136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
+        "142:NX-142-6",
         "165:TESLA-AT-003"
       ],
       "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
-      "identifiers": []
-    },
-    {
-      "config_id": "tesla.model-3.highland.long-range-awd.bev",
-      "identity_status": "RESOLVED_CONFIGURATION",
-      "make": "Tesla",
-      "make_slug": "tesla",
-      "model": "Model 3",
-      "model_slug": "model-3",
-      "generation": "Highland",
-      "variant": "Long Range AWD",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": 153.0,
-        "electric_peak_power_kw": null,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "electric_continuous_power_kw": "curated:169:Model 3 LR AWD"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 153.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "curated:169:Model 3 LR AWD"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "curated:169:Model 3 LR AWD"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
-      "identifiers": []
-    },
-    {
-      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
-      "identity_status": "RESOLVED_CONFIGURATION",
-      "make": "Tesla",
-      "make_slug": "tesla",
-      "model": "Model 3",
-      "model_slug": "model-3",
-      "generation": "Highland",
-      "variant": "Long Range RWD",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": 88.0,
-        "electric_peak_power_kw": null,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "electric_continuous_power_kw": "curated:169:Model 3 LR RWD"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 88.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "curated:169:Model 3 LR RWD"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "curated:169:Model 3 LR RWD"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
-      "identifiers": []
-    },
-    {
-      "config_id": "tesla.model-3.highland.performance.bev",
-      "identity_status": "RESOLVED_CONFIGURATION",
-      "make": "Tesla",
-      "make_slug": "tesla",
-      "model": "Model 3",
-      "model_slug": "model-3",
-      "generation": "Highland",
-      "variant": "Performance",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": 190.0,
-        "electric_peak_power_kw": null,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "electric_continuous_power_kw": "curated:169:Model 3 Performance"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 190.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "curated:169:Model 3 Performance"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "curated:169:Model 3 Performance"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
-      "identifiers": []
-    },
-    {
-      "config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
-      "identity_status": "RESOLVED_CONFIGURATION",
-      "make": "Tesla",
-      "make_slug": "tesla",
-      "model": "Model 3",
-      "model_slug": "model-3",
-      "generation": "Highland",
-      "variant": "Standard Range RWD",
-      "trim": null,
-      "model_year": 2026,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": "sedan",
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {},
-      "spec_assertions": [],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "catalog:tesla.model-3.highland.rwd-60.json"
-      ],
-      "source_kinds": [
-        "Canonical catalogue"
+        "Canonical catalogue",
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
       "quarantine_notices": [
         {
           "source_id": "catalog:tesla.model-3.highland.rwd-60.json",
           "reason": "Quarantined 1000x battery_usable_wh unit defect (60000000 Wh) and unsupported ev-database.org reference-only values pending primary Tesla/CoC/ASTRA evidence; no guessed replacement values inserted."
+        },
+        {
+          "source_id": "NEXUS-334+335:tesla.m3.std.at",
+          "reason": "missing_reason=statutory_document_not_public: Tesla AT support routes Feld G Eigengewicht to ZB1/CoC; MRO 1,847 kg held."
         }
       ],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_016",
+        "PUBLIC_ONLY_CORROBORATED",
+        "P1_AT_EIGENGEWICHT_NOT_PUBLIC"
+      ],
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 10,
+      "model_year_from": 2023,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-3.highland.standard-rwd.my2023.bev",
+        "tesla.model-3.highland.standard-rwd.my2026.bev",
+        "tesla.model-3.standard-rwd.bev"
+      ],
+      "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-s.facelift-2016.100d.awd.my2017.bev",
+      "config_id": "tesla.model-s.facelift-2016.100d.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -90779,7 +90624,7 @@
       "generation": "Facelift 2016",
       "variant": "100D",
       "trim": null,
-      "model_year": 2017,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "liftback",
@@ -90877,11 +90722,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2017,
+      "model_year_to": 2021,
+      "merged_from": [
+        "tesla.model-s.facelift-2016.100d.awd.my2017.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-s.facelift-2016.75d.awd.my2016.bev",
+      "config_id": "tesla.model-s.facelift-2016.75d.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -90890,7 +90740,7 @@
       "generation": "Facelift 2016",
       "variant": "75D",
       "trim": null,
-      "model_year": 2016,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "liftback",
@@ -90988,11 +90838,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2016,
+      "model_year_to": 2021,
+      "merged_from": [
+        "tesla.model-s.facelift-2016.75d.awd.my2016.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-s.palladium.dual-motor-awd.my2021.bev",
+      "config_id": "tesla.model-s.palladium.dual-motor-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -91001,7 +90856,7 @@
       "generation": "Palladium",
       "variant": "Dual Motor AWD",
       "trim": null,
-      "model_year": 2021,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "liftback",
@@ -91111,11 +90966,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2021,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-s.palladium.dual-motor-awd.my2021.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-s.facelift-2016.p100d.awd.my2016.bev",
+      "config_id": "tesla.model-s.facelift-2016.p100d.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -91124,7 +90984,7 @@
       "generation": "Facelift 2016",
       "variant": "P100D",
       "trim": null,
-      "model_year": 2016,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "liftback",
@@ -91222,11 +91082,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2016,
+      "model_year_to": 2021,
+      "merged_from": [
+        "tesla.model-s.facelift-2016.p100d.awd.my2016.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-s.palladium.plaid.awd.my2021.bev",
+      "config_id": "tesla.model-s.palladium.plaid.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -91235,7 +91100,7 @@
       "generation": "Palladium",
       "variant": "Plaid",
       "trim": null,
-      "model_year": 2021,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "liftback",
@@ -91333,11 +91198,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2021,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-s.palladium.plaid.awd.my2021.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-x.original-2016.100d.awd.my2017.bev",
+      "config_id": "tesla.model-x.original-2016.100d.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -91346,7 +91216,7 @@
       "generation": "Original 2016",
       "variant": "100D",
       "trim": null,
-      "model_year": 2017,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "suv",
@@ -91444,11 +91314,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2017,
+      "model_year_to": 2021,
+      "merged_from": [
+        "tesla.model-x.original-2016.100d.awd.my2017.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-x.original-2016.75d.awd.my2016.bev",
+      "config_id": "tesla.model-x.original-2016.75d.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -91457,7 +91332,7 @@
       "generation": "Original 2016",
       "variant": "75D",
       "trim": null,
-      "model_year": 2016,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "suv",
@@ -91555,11 +91430,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2016,
+      "model_year_to": 2021,
+      "merged_from": [
+        "tesla.model-x.original-2016.75d.awd.my2016.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-x.palladium.dual-motor-awd.my2021.bev",
+      "config_id": "tesla.model-x.palladium.dual-motor-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -91568,7 +91448,7 @@
       "generation": "Palladium",
       "variant": "Dual Motor AWD",
       "trim": null,
-      "model_year": 2021,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "suv",
@@ -91666,11 +91546,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2021,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-x.palladium.dual-motor-awd.my2021.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-x.original-2016.p100d.awd.my2017.bev",
+      "config_id": "tesla.model-x.original-2016.p100d.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -91679,7 +91564,7 @@
       "generation": "Original 2016",
       "variant": "P100D",
       "trim": null,
-      "model_year": 2017,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "suv",
@@ -91777,11 +91662,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2017,
+      "model_year_to": 2021,
+      "merged_from": [
+        "tesla.model-x.original-2016.p100d.awd.my2017.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-x.palladium.plaid.awd.my2021.bev",
+      "config_id": "tesla.model-x.palladium.plaid.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -91790,7 +91680,7 @@
       "generation": "Palladium",
       "variant": "Plaid",
       "trim": null,
-      "model_year": 2021,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "suv",
@@ -91888,11 +91778,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2021,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-x.palladium.plaid.awd.my2021.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.long-range-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -91901,7 +91796,7 @@
       "generation": "Juniper",
       "variant": "Long Range AWD",
       "trim": null,
-      "model_year": 2025,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "suv",
@@ -91999,11 +91894,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2025,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-y.juniper.long-range-awd.my2025.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
+      "config_id": "tesla.model-y.pre-juniper.long-range-awd.2021-2023.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -92012,7 +91912,7 @@
       "generation": "Pre-Juniper",
       "variant": "Long Range AWD",
       "trim": null,
-      "model_year": 2021,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "suv",
@@ -92110,6 +92010,11 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2021,
+      "model_year_to": 2023,
+      "merged_from": [
+        "tesla.model-y.pre-juniper.long-range-awd.my2021.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
@@ -92125,33 +92030,79 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
+      "drivetrain": "RWD",
+      "body_style": "suv",
       "specs": {
         "electric_continuous_power_kw": 114.0,
         "electric_peak_power_kw": 220.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 79.0,
+        "battery_gross_kwh": 83.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 14.2,
+        "wltp_consumption_kwh_100km": 14.5,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": 609.0,
+        "wltp_range_km": 603.0,
         "measured_range_km": null,
         "at_own_weight_kg": 1953.0,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "curb_weight_kg": 2010.0,
+        "gross_vehicle_weight_kg": 2445.0
       },
       "spec_provenance": {
+        "electric_peak_power_kw": "281:tesla.model-y.juniper.long-range-rwd",
+        "battery_usable_kwh": "281:tesla.model-y.juniper.long-range-rwd",
+        "battery_gross_kwh": "281:tesla.model-y.juniper.long-range-rwd",
+        "wltp_consumption_kwh_100km": "281:tesla.model-y.juniper.long-range-rwd",
+        "wltp_range_km": "281:tesla.model-y.juniper.long-range-rwd",
+        "curb_weight_kg": "281:tesla.model-y.juniper.long-range-rwd",
+        "gross_vehicle_weight_kg": "281:tesla.model-y.juniper.long-range-rwd",
         "electric_continuous_power_kw": "143:NX-143-1",
-        "at_own_weight_kg": "143:NX-143-1",
-        "wltp_consumption_kwh_100km": "147:NX-147-1",
-        "wltp_range_km": "147:NX-147-1",
-        "electric_peak_power_kw": "165:TESLA-AT-002"
+        "at_own_weight_kg": "143:NX-143-1"
       },
       "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 220.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 79.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 83.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 14.5,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 603.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2010.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2445.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
+        },
         {
           "field": "electric_continuous_power_kw",
           "value": 114.0,
@@ -92225,8 +92176,34 @@
           "source_id": "NEXUS-334+335:tesla.my.lr.at"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "kept_value": 14.5,
+          "kept_source": "281:tesla.model-y.juniper.long-range-rwd",
+          "conflicting_value": 14.2,
+          "conflicting_source": "147:NX-147-1"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 603.0,
+          "kept_source": "281:tesla.model-y.juniper.long-range-rwd",
+          "conflicting_value": 609.0,
+          "conflicting_source": "147:NX-147-1"
+        }
+      ],
       "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 49990.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #281",
+          "source_ids": [
+            "NEXUS #281"
+          ]
+        },
         {
           "market": "AT",
           "price_value": 50990.0,
@@ -92242,6 +92219,7 @@
         }
       ],
       "provenance": [
+        "281:tesla.model-y.juniper.long-range-rwd",
         "curated:137:3",
         "curated:143:1",
         "143:NX-143-1",
@@ -92266,122 +92244,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2025,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-y.juniper.long-range-rwd.my2025.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
-      "identity_status": "RESOLVED_CONFIGURATION",
-      "make": "Tesla",
-      "make_slug": "tesla",
-      "model": "Model Y",
-      "model_slug": "model-y",
-      "generation": "Juniper",
-      "variant": "Long Range RWD (Maximum Range)",
-      "trim": null,
-      "model_year": 2025,
-      "powertrain": "BEV",
-      "drivetrain": "RWD",
-      "body_style": "suv",
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 220.0,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": 79.0,
-        "battery_gross_kwh": 83.0,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 14.5,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": 603.0,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": 2010.0,
-        "gross_vehicle_weight_kg": 2445.0
-      },
-      "spec_provenance": {
-        "electric_peak_power_kw": "281:tesla.model-y.juniper.long-range-rwd",
-        "battery_usable_kwh": "281:tesla.model-y.juniper.long-range-rwd",
-        "battery_gross_kwh": "281:tesla.model-y.juniper.long-range-rwd",
-        "wltp_consumption_kwh_100km": "281:tesla.model-y.juniper.long-range-rwd",
-        "wltp_range_km": "281:tesla.model-y.juniper.long-range-rwd",
-        "curb_weight_kg": "281:tesla.model-y.juniper.long-range-rwd",
-        "gross_vehicle_weight_kg": "281:tesla.model-y.juniper.long-range-rwd"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 220.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
-        },
-        {
-          "field": "battery_usable_kwh",
-          "value": 79.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
-        },
-        {
-          "field": "battery_gross_kwh",
-          "value": 83.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 14.5,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
-        },
-        {
-          "field": "wltp_range_km",
-          "value": 603.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
-        },
-        {
-          "field": "curb_weight_kg",
-          "value": 2010.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2445.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "281:tesla.model-y.juniper.long-range-rwd"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [
-        {
-          "market": "AT",
-          "price_value": 49990.0,
-          "currency": "EUR",
-          "price_basis": "uvp_gross",
-          "price_date": "2026-12",
-          "source_id": "NEXUS #281",
-          "source_ids": [
-            "NEXUS #281"
-          ]
-        }
-      ],
-      "provenance": [
-        "281:tesla.model-y.juniper.long-range-rwd"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 100,
-      "identifiers": []
-    },
-    {
-      "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.performance.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -92390,7 +92262,7 @@
       "generation": "Juniper",
       "variant": "Performance",
       "trim": null,
-      "model_year": 2025,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "suv",
@@ -92502,11 +92374,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2025,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-y.juniper.performance.awd.my2025.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
+      "config_id": "tesla.model-y.pre-juniper.performance.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -92515,7 +92392,7 @@
       "generation": "Pre-Juniper",
       "variant": "Performance",
       "trim": null,
-      "model_year": 2021,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "suv",
@@ -92613,6 +92490,11 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2021,
+      "model_year_to": 2025,
+      "merged_from": [
+        "tesla.model-y.pre-juniper.performance.awd.my2021.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
@@ -92625,203 +92507,8 @@
       "model_slug": "model-y",
       "generation": "Juniper",
       "variant": "Standard Range RWD",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": 114.0,
-        "electric_peak_power_kw": 220.0,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 13.1,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": 534.0,
-        "measured_range_km": null,
-        "at_own_weight_kg": 1981.0,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "electric_continuous_power_kw": "143:NX-143-0",
-        "at_own_weight_kg": "143:NX-143-0",
-        "wltp_consumption_kwh_100km": "147:NX-147-0",
-        "wltp_range_km": "147:NX-147-0",
-        "electric_peak_power_kw": "165:TESLA-AT-001"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 114.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "143:NX-143-0"
-        },
-        {
-          "field": "at_own_weight_kg",
-          "value": 1981.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "143:NX-143-0"
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 114.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "147:NX-147-0"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 13.1,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "147:NX-147-0"
-        },
-        {
-          "field": "wltp_range_km",
-          "value": 534.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "147:NX-147-0"
-        },
-        {
-          "field": "at_own_weight_kg",
-          "value": 1981.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "147:NX-147-0"
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 114.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "165:TESLA-AT-001"
-        },
-        {
-          "field": "electric_peak_power_kw",
-          "value": 220.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "165:TESLA-AT-001"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 13.1,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "165:TESLA-AT-001"
-        },
-        {
-          "field": "at_own_weight_kg",
-          "value": 1981.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "165:TESLA-AT-001"
-        },
-        {
-          "field": "at_own_weight_kg",
-          "value": 1979.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "190:VEH-07"
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 114.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "229:NX-229-0"
-        },
-        {
-          "field": "at_own_weight_kg",
-          "value": 1981.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "229:NX-229-0"
-        },
-        {
-          "field": "eu_mro_incl_driver_kg",
-          "value": 1981.0,
-          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
-          "source_id": "NEXUS-334+335:tesla.my.std.at"
-        },
-        {
-          "field": "electric_30min_power_kw_at_table",
-          "value": 110.0,
-          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
-          "source_id": "NEXUS-334+335:tesla.my.std.at"
-        }
-      ],
-      "conflicts": [
-        {
-          "field": "at_own_weight_kg",
-          "kept_value": 1981.0,
-          "kept_source": "143:NX-143-0",
-          "conflicting_value": 1979.0,
-          "conflicting_source": "190:VEH-07"
-        }
-      ],
-      "market_observations": [
-        {
-          "market": "AT",
-          "price_value": 40990.0,
-          "currency": "EUR",
-          "price_basis": "observed_gross",
-          "price_date": "2026-10-30",
-          "source_id": "NEXUS #143",
-          "source_ids": [
-            "NEXUS #143",
-            "NEXUS #147",
-            "NEXUS #165"
-          ]
-        },
-        {
-          "market": "AT",
-          "price_value": 40990.0,
-          "currency": "EUR",
-          "price_basis": "uvp_gross",
-          "price_date": "2026-12-05",
-          "source_id": "NEXUS #204",
-          "source_ids": [
-            "NEXUS #204"
-          ]
-        }
-      ],
-      "provenance": [
-        "curated:143:0",
-        "143:NX-143-0",
-        "147:NX-147-0",
-        "165:TESLA-AT-001",
-        "190:VEH-07",
-        "204:G16-VI-P0-02",
-        "229:NX-229-0",
-        "NEXUS-334+335:tesla.my.std.at"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY",
-        "RESEARCH PACKET PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [
-        {
-          "source_id": "NEXUS-334+335:tesla.my.std.at",
-          "reason": "missing_reason=statutory_document_not_public: Tesla AT omits GVW publicly; ZB1 F.1/F.2 required."
-        }
-      ],
-      "evidence_flags": [
-        "ROSETTA_R_INT_016",
-        "PUBLIC_ONLY_CORROBORATED",
-        "P1_AT_GVW_NOT_PUBLIC"
-      ],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 100,
-      "identifiers": []
-    },
-    {
-      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
-      "identity_status": "RESOLVED_CONFIGURATION",
-      "make": "Tesla",
-      "make_slug": "tesla",
-      "model": "Model Y",
-      "model_slug": "model-y",
-      "generation": "Juniper",
-      "variant": "Standard Range RWD",
       "trim": "Hinterradantrieb",
-      "model_year": 2025,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": "SUV",
@@ -92938,6 +92625,96 @@
           "value": 2416.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "281:tesla.model-y.juniper.standard-rwd"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 114.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "143:NX-143-0"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1981.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "143:NX-143-0"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 114.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "147:NX-147-0"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 13.1,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "147:NX-147-0"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 534.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "147:NX-147-0"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1981.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "147:NX-147-0"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 114.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "165:TESLA-AT-001"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 220.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "165:TESLA-AT-001"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 13.1,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "165:TESLA-AT-001"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1981.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "165:TESLA-AT-001"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1979.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "190:VEH-07"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 114.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "229:NX-229-0"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1981.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "229:NX-229-0"
+        },
+        {
+          "field": "eu_mro_incl_driver_kg",
+          "value": 1981.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "NEXUS-334+335:tesla.my.std.at"
+        },
+        {
+          "field": "electric_30min_power_kw_at_table",
+          "value": 110.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "NEXUS-334+335:tesla.my.std.at"
         }
       ],
       "conflicts": [
@@ -92947,6 +92724,27 @@
           "kept_source": "catalog:tesla.model-y.hinterradantrieb.rwd.json",
           "conflicting_value": 13.4,
           "conflicting_source": "281:tesla.model-y.juniper.standard-rwd"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "kept_value": 1981.0,
+          "kept_source": "143:NX-143-0",
+          "conflicting_value": 1979.0,
+          "conflicting_source": "190:VEH-07"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 525.0,
+          "kept_source": "281:tesla.model-y.juniper.standard-rwd",
+          "conflicting_value": 534.0,
+          "conflicting_source": "147:NX-147-0"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "kept_value": 1906.0,
+          "kept_source": "catalog:tesla.model-y.hinterradantrieb.rwd.json",
+          "conflicting_value": 1981.0,
+          "conflicting_source": "143:NX-143-0"
         }
       ],
       "market_observations": [
@@ -92982,26 +92780,73 @@
           "source_ids": [
             "NEXUS #281"
           ]
+        },
+        {
+          "market": "AT",
+          "price_value": 40990.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": "2026-10-30",
+          "source_id": "NEXUS #143",
+          "source_ids": [
+            "NEXUS #143",
+            "NEXUS #147",
+            "NEXUS #165"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 40990.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #204",
+          "source_ids": [
+            "NEXUS #204"
+          ]
         }
       ],
       "provenance": [
         "catalog:tesla.model-y.hinterradantrieb.rwd.json",
         "281:tesla.model-y.juniper.standard-rwd",
-        "281:tesla.model-y.juniper.standard-rwd:m1"
+        "281:tesla.model-y.juniper.standard-rwd:m1",
+        "curated:143:0",
+        "143:NX-143-0",
+        "147:NX-147-0",
+        "165:TESLA-AT-001",
+        "190:VEH-07",
+        "204:G16-VI-P0-02",
+        "229:NX-229-0",
+        "NEXUS-334+335:tesla.my.std.at"
       ],
       "source_kinds": [
         "Canonical catalogue",
-        "NEXUS PUBLIC_ONLY"
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "NEXUS-334+335:tesla.my.std.at",
+          "reason": "missing_reason=statutory_document_not_public: Tesla AT omits GVW publicly; ZB1 F.1/F.2 required."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_016",
+        "PUBLIC_ONLY_CORROBORATED",
+        "P1_AT_GVW_NOT_PUBLIC"
+      ],
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2025,
+      "model_year_to": null,
+      "merged_from": [
+        "tesla.model-y.juniper.standard-rwd.my2025.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
+      "config_id": "tesla.model-y.pre-juniper.standard-rwd.2021-2023.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -93010,7 +92855,7 @@
       "generation": "Pre-Juniper",
       "variant": "Standard Range RWD",
       "trim": null,
-      "model_year": 2021,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": "suv",
@@ -93108,11 +92953,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2021,
+      "model_year_to": 2023,
+      "merged_from": [
+        "tesla.model-y.pre-juniper.standard-rwd.my2021.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
+      "config_id": "tesla.model-y.pre-juniper.long-range-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -93121,7 +92971,7 @@
       "generation": "Pre-Juniper",
       "variant": "Long Range AWD",
       "trim": "Long Range AWD",
-      "model_year": 2024,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "SUV",
@@ -93186,11 +93036,16 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2024,
+      "model_year_to": 2025,
+      "merged_from": [
+        "tesla.model-y.pre-juniper.long-range-awd.my2024.bev"
+      ],
       "completeness_score": 75,
       "identifiers": []
     },
     {
-      "config_id": "tesla.model-y.pre-juniper.standard-rwd.my2024.bev",
+      "config_id": "tesla.model-y.pre-juniper.standard-rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Tesla",
       "make_slug": "tesla",
@@ -93199,7 +93054,7 @@
       "generation": "Pre-Juniper",
       "variant": "Standard Range RWD",
       "trim": "Rear-Wheel Drive",
-      "model_year": 2024,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": "SUV",
@@ -93264,6 +93119,11 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2024,
+      "model_year_to": 2025,
+      "merged_from": [
+        "tesla.model-y.pre-juniper.standard-rwd.my2024.bev"
+      ],
       "completeness_score": 75,
       "identifiers": []
     },
@@ -103087,7 +102947,7 @@
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103096,7 +102956,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "AWD Performance",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -103247,11 +103107,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103260,7 +103125,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "RWD Long Range",
       "trim": "Long Range",
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -103440,11 +103305,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103453,7 +103323,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "RWD Standard Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -103659,11 +103529,16 @@
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.awd-performance.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103672,7 +103547,7 @@
       "generation": "Oct 2025 Historical",
       "variant": "AWD Performance",
       "trim": null,
-      "model_year": 2025,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -103786,11 +103661,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2025,
+      "model_year_to": 2026,
+      "merged_from": [
+        "xpeng.g9.oct-2025-historical.awd-performance.my2025.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103799,7 +103679,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "AWD Performance",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -103952,11 +103832,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103965,7 +103850,7 @@
       "generation": "Oct 2025 Historical",
       "variant": "RWD Long Range",
       "trim": null,
-      "model_year": 2025,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -104079,11 +103964,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2025,
+      "model_year_to": 2026,
+      "merged_from": [
+        "xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104092,7 +103982,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "RWD Long Range",
       "trim": "Long Range",
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -104253,11 +104143,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104266,7 +104161,7 @@
       "generation": "Oct 2025 Historical",
       "variant": "RWD Standard Range",
       "trim": null,
-      "model_year": 2025,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -104380,11 +104275,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2025,
+      "model_year_to": 2026,
+      "merged_from": [
+        "xpeng.g9.oct-2025-historical.rwd-standard-range.my2025.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104393,7 +104293,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "RWD Standard Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -104585,11 +104485,16 @@
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104598,7 +104503,7 @@
       "generation": "2026 Launch",
       "variant": "AWD Performance Ultra (6-seater)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -104711,11 +104616,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev"
+      ],
       "completeness_score": 85,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104724,7 +104634,7 @@
       "generation": "2026 Launch",
       "variant": "AWD Performance Ultra (7-seater)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -104843,11 +104753,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev"
+      ],
       "completeness_score": 85,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104856,7 +104771,7 @@
       "generation": "2026 Launch",
       "variant": "RWD Long Range Ultra (7-seater)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -104987,11 +104902,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev"
+      ],
       "completeness_score": 85,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "config_id": "xpeng.g9l.standard.rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -105000,7 +104920,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -105063,6 +104983,11 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9l.standard.rwd.my2026.bev"
+      ],
       "completeness_score": 60,
       "identifiers": []
     },
@@ -105123,11 +105048,14 @@
       "evidence_flags": [],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.long-range.rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -105136,7 +105064,7 @@
       "generation": "D03V",
       "variant": "Long Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -105266,11 +105194,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.l03.d03v.long-range.rwd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03.d03v.performance.awd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.performance.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -105279,7 +105212,7 @@
       "generation": "D03V",
       "variant": "Performance",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -105409,11 +105342,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.l03.d03v.performance.awd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03.d03v.performance-ultra.awd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.performance-ultra.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -105422,7 +105360,7 @@
       "generation": "D03V",
       "variant": "Performance Ultra",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -105552,11 +105490,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.l03.d03v.performance-ultra.awd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.my2026.erev",
+      "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.erev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -105565,7 +105508,7 @@
       "generation": "D03V",
       "variant": "PowerX Long Range (EREV)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "EREV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -105703,11 +105646,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.l03.d03v.powerx-long-range.rwd.my2026.erev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -105716,7 +105664,7 @@
       "generation": "D03V",
       "variant": "Standard Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -105883,6 +105831,11 @@
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.l03.d03v.standard-range.rwd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
@@ -106051,6 +106004,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 100,
       "identifiers": []
     },
@@ -106231,6 +106187,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 100,
       "identifiers": []
     },
@@ -106314,11 +106273,14 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 35,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -106327,7 +106289,7 @@
       "generation": "Oct 2026",
       "variant": "AWD Performance",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -106603,11 +106565,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -106616,7 +106583,7 @@
       "generation": "Oct 2026",
       "variant": "RWD Long Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -106898,11 +106865,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -106911,7 +106883,7 @@
       "generation": "Oct 2026",
       "variant": "RWD Standard Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -107170,11 +107142,16 @@
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -107183,7 +107160,7 @@
       "generation": "H93aEVR",
       "variant": "Long Range (FWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -107435,11 +107412,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.x9.h93aevr.long-range-fwd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.performance-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -107448,7 +107430,7 @@
       "generation": "H93aEVR",
       "variant": "Performance (AWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -107694,11 +107676,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.x9.h93aevr.performance-awd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -107707,7 +107694,7 @@
       "generation": "H93aEVR",
       "variant": "Standard Range (FWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -107948,6 +107935,11 @@
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },

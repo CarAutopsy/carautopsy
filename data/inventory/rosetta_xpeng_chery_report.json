@@ -863,7 +863,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
       "make": "OMODA",
       "model": "5 EV",
       "generation": "B005-DE-2026",
@@ -990,7 +990,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.bev",
       "make": "XPeng",
       "model": "G6",
       "generation": "Oct 2026 Facelift",
@@ -1030,7 +1030,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.bev",
       "make": "XPeng",
       "model": "G6",
       "generation": "Oct 2026 Facelift",
@@ -1070,7 +1070,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G6",
       "generation": "Oct 2026 Facelift",
@@ -1141,7 +1141,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.awd-performance.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
       "make": "XPeng",
       "model": "G9",
       "generation": "Oct 2025 Historical",
@@ -1178,7 +1178,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.bev",
       "make": "XPeng",
       "model": "G9",
       "generation": "Oct 2026 Facelift",
@@ -1218,7 +1218,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.bev",
       "make": "XPeng",
       "model": "G9",
       "generation": "Oct 2025 Historical",
@@ -1255,7 +1255,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
       "make": "XPeng",
       "model": "G9",
       "generation": "Oct 2026 Facelift",
@@ -1296,7 +1296,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G9",
       "generation": "Oct 2025 Historical",
@@ -1333,7 +1333,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G9",
       "generation": "Oct 2026 Facelift",
@@ -1396,7 +1396,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "generation": "2026 Launch",
@@ -1430,7 +1430,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "generation": "2026 Launch",
@@ -1464,7 +1464,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "generation": "2026 Launch",
@@ -1510,7 +1510,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "config_id": "xpeng.g9l.standard.rwd.bev",
       "make": "XPeng",
       "model": "G9L",
       "generation": null,
@@ -1565,7 +1565,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.long-range.rwd.bev",
       "make": "XPeng",
       "model": "L03",
       "generation": "D03V",
@@ -1604,7 +1604,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.l03.d03v.performance.awd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.performance.awd.bev",
       "make": "XPeng",
       "model": "L03",
       "generation": "D03V",
@@ -1643,7 +1643,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.l03.d03v.performance-ultra.awd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.performance-ultra.awd.bev",
       "make": "XPeng",
       "model": "L03",
       "generation": "D03V",
@@ -1682,7 +1682,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.my2026.erev",
+      "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.erev",
       "make": "XPeng",
       "model": "L03",
       "generation": "D03V",
@@ -1723,7 +1723,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.bev",
       "make": "XPeng",
       "model": "L03",
       "generation": "D03V",
@@ -1909,7 +1909,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.bev",
       "make": "XPeng",
       "model": "P7+",
       "generation": "Oct 2026",
@@ -1985,7 +1985,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.bev",
       "make": "XPeng",
       "model": "P7+",
       "generation": "Oct 2026",
@@ -2061,7 +2061,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "P7+",
       "generation": "Oct 2026",
@@ -2148,7 +2148,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.bev",
       "make": "XPeng",
       "model": "X9",
       "generation": "H93aEVR",
@@ -2206,7 +2206,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.performance-awd.bev",
       "make": "XPeng",
       "model": "X9",
       "generation": "H93aEVR",
@@ -2256,7 +2256,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.bev",
       "make": "XPeng",
       "model": "X9",
       "generation": "H93aEVR",

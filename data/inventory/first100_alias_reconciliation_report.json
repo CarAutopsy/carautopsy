@@ -22,7 +22,7 @@
   "resolved_families_count": 12,
   "unpopulated_families_count": 0,
   "total_reconciled_configs": 45,
-  "input_configurations_count": 1305,
+  "input_configurations_count": 1297,
   "input_family_gaps_count": 1,
   "resolved_family_gaps_count": 0,
   "remaining_family_gaps_count": 1,
@@ -77,7 +77,7 @@
           "variant": "Standard",
           "trim": null,
           "powertrain": "PHEV",
-          "drivetrain": null,
+          "drivetrain": "AWD",
           "completeness_score": 20,
           "has_market_observation": true,
           "at_prices_eur": [
@@ -1201,12 +1201,12 @@
       ],
       "reconciled_configs_count": 2,
       "reconciled_configs": [
-        "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+        "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
         "omoda.5-hybrid-shs-comfort-premium.standard.hev"
       ],
       "reconciled_config_details": [
         {
-          "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+          "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
           "make": "OMODA",
           "make_slug": "omoda",
           "model": "5 EV",
@@ -1390,7 +1390,7 @@
           "variant": "Standard",
           "trim": null,
           "powertrain": "PHEV",
-          "drivetrain": null,
+          "drivetrain": "AWD",
           "completeness_score": 20,
           "has_market_observation": true,
           "at_prices_eur": [
@@ -2514,12 +2514,12 @@
       ],
       "reconciled_configs_count": 2,
       "reconciled_configs": [
-        "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+        "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
         "omoda.5-hybrid-shs-comfort-premium.standard.hev"
       ],
       "reconciled_config_details": [
         {
-          "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+          "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
           "make": "OMODA",
           "make_slug": "omoda",
           "model": "5 EV",
@@ -2709,7 +2709,7 @@
     "mg.mgs5-ev.comfort-standard-range.bev": "MGS5 EV",
     "mg.mgs5-ev.luxury-long-range.bev": "MGS5 EV",
     "mg.zs-hybrid-select-comfort-luxury.standard.hev": "MG ZS",
-    "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev": "OMODA 5",
+    "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev": "OMODA 5",
     "omoda.5-hybrid-shs-comfort-premium.standard.hev": "OMODA 5",
     "omoda.7.phev-4x2.fwd.phev": "OMODA 7",
     "omoda.9.phev.awd.phev": "OMODA 9"

@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1305,
+  "total_configurations": 1297,
   "counts_by_segment": {
-    "European commercial": 1108,
-    "Historical research": 186,
+    "European commercial": 1107,
+    "Historical research": 179,
     "Non-European research": 11
   },
   "counts_by_tier": {
-    "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1033,
-    "TCO_READY_AT": 3,
+    "NON_EU_OR_HISTORICAL_RESEARCH": 190,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1027,
+    "TCO_READY_AT": 4,
     "TCO_READY_AT_AND_DE": 4,
-    "TCO_READY_DE": 68
+    "TCO_READY_DE": 72
   },
   "tco_ready_by_powertrain": {
-    "BEV": 70,
+    "BEV": 75,
     "HEV": 4,
     "ICE": 1
   },
@@ -3341,7 +3341,7 @@
       ]
     },
     {
-      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin",
       "variant": "Comfort (60.4 kWh)",
@@ -3364,7 +3364,7 @@
       ]
     },
     {
-      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin",
       "variant": "Design (60.4 kWh)",
@@ -3387,7 +3387,7 @@
       ]
     },
     {
-      "config_id": "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.my2026.phev",
+      "config_id": "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.phev",
       "make": "BYD",
       "model": "Dolphin G DM-i",
       "variant": "Active (DM Super Hybrid)",
@@ -3458,7 +3458,7 @@
       ]
     },
     {
-      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
@@ -3481,7 +3481,7 @@
       ]
     },
     {
-      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
@@ -3504,7 +3504,7 @@
       ]
     },
     {
-      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Comfort (RWD 82.5 kWh LFP)",
@@ -3599,7 +3599,7 @@
       ]
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Comfort (RWD)",
@@ -3622,7 +3622,7 @@
       ]
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Design (AWD)",
@@ -3645,7 +3645,7 @@
       ]
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Excellence (AWD)",
@@ -13771,7 +13771,7 @@
       ]
     },
     {
-      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
       "make": "OMODA",
       "model": "5 EV",
       "variant": "Exclusive 61 kWh",
@@ -23274,7 +23274,7 @@
       ]
     },
     {
-      "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
+      "config_id": "tesla.model-3.highland.long-range-awd.bev",
       "make": "Tesla",
       "model": "Model 3",
       "variant": "Long Range AWD",
@@ -23285,13 +23285,12 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-3.pre-highland.long-range-awd.my2021.bev",
+      "config_id": "tesla.model-3.pre-highland.long-range-awd.bev",
       "make": "Tesla",
       "model": "Model 3",
       "variant": "Long Range AWD",
@@ -23309,7 +23308,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
+      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
       "make": "Tesla",
       "model": "Model 3",
       "variant": "Long Range RWD",
@@ -23320,13 +23319,12 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
+      "config_id": "tesla.model-3.highland.performance.bev",
       "make": "Tesla",
       "model": "Model 3",
       "variant": "Performance",
@@ -23337,13 +23335,12 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-3.pre-highland.performance.awd.my2021.bev",
+      "config_id": "tesla.model-3.pre-highland.performance.awd.bev",
       "make": "Tesla",
       "model": "Model 3",
       "variant": "Performance",
@@ -23361,7 +23358,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev",
+      "config_id": "tesla.model-3.pre-highland.standard-range-plus.rwd.bev",
       "make": "Tesla",
       "model": "Model 3",
       "variant": "Standard Range Plus",
@@ -23379,7 +23376,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
       "make": "Tesla",
       "model": "Model 3",
       "variant": "Standard Range RWD",
@@ -23390,155 +23387,20 @@
       "de_ready": true,
       "scenario_verified": true,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-3.highland.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "tesla.model-3.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "tesla.model-3.highland.long-range-awd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range AWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range RWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "tesla.model-3.highland.performance.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Performance",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "tesla.model-s.facelift-2016.100d.awd.my2017.bev",
+      "config_id": "tesla.model-s.facelift-2016.100d.awd.bev",
       "make": "Tesla",
       "model": "Model S",
       "variant": "100D",
       "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
@@ -23548,15 +23410,15 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-s.facelift-2016.75d.awd.my2016.bev",
+      "config_id": "tesla.model-s.facelift-2016.75d.awd.bev",
       "make": "Tesla",
       "model": "Model S",
       "variant": "75D",
       "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
@@ -23566,15 +23428,15 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-s.palladium.dual-motor-awd.my2021.bev",
+      "config_id": "tesla.model-s.palladium.dual-motor-awd.bev",
       "make": "Tesla",
       "model": "Model S",
       "variant": "Dual Motor AWD",
       "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw",
@@ -23583,15 +23445,15 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-s.facelift-2016.p100d.awd.my2016.bev",
+      "config_id": "tesla.model-s.facelift-2016.p100d.awd.bev",
       "make": "Tesla",
       "model": "Model S",
       "variant": "P100D",
       "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
@@ -23601,13 +23463,13 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-s.palladium.plaid.awd.my2021.bev",
+      "config_id": "tesla.model-s.palladium.plaid.awd.bev",
       "make": "Tesla",
       "model": "Model S",
       "variant": "Plaid",
       "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -23620,7 +23482,7 @@
       ]
     },
     {
-      "config_id": "tesla.model-x.original-2016.100d.awd.my2017.bev",
+      "config_id": "tesla.model-x.original-2016.100d.awd.bev",
       "make": "Tesla",
       "model": "Model X",
       "variant": "100D",
@@ -23638,7 +23500,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-x.original-2016.75d.awd.my2016.bev",
+      "config_id": "tesla.model-x.original-2016.75d.awd.bev",
       "make": "Tesla",
       "model": "Model X",
       "variant": "75D",
@@ -23656,13 +23518,13 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-x.palladium.dual-motor-awd.my2021.bev",
+      "config_id": "tesla.model-x.palladium.dual-motor-awd.bev",
       "make": "Tesla",
       "model": "Model X",
       "variant": "Dual Motor AWD",
       "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -23675,7 +23537,7 @@
       ]
     },
     {
-      "config_id": "tesla.model-x.original-2016.p100d.awd.my2017.bev",
+      "config_id": "tesla.model-x.original-2016.p100d.awd.bev",
       "make": "Tesla",
       "model": "Model X",
       "variant": "P100D",
@@ -23693,13 +23555,13 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-x.palladium.plaid.awd.my2021.bev",
+      "config_id": "tesla.model-x.palladium.plaid.awd.bev",
       "make": "Tesla",
       "model": "Model X",
       "variant": "Plaid",
       "powertrain": "BEV",
-      "segment": "Historical research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -23712,7 +23574,7 @@
       ]
     },
     {
-      "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.long-range-awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Long Range AWD",
@@ -23731,7 +23593,7 @@
       ]
     },
     {
-      "config_id": "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
+      "config_id": "tesla.model-y.pre-juniper.long-range-awd.2021-2023.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Long Range AWD",
@@ -23755,39 +23617,17 @@
       "variant": "Long Range RWD (Maximum Range)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
-      "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Long Range RWD (Maximum Range)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
         "de_eur_price"
       ]
     },
     {
-      "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.performance.awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Performance",
@@ -23806,7 +23646,7 @@
       ]
     },
     {
-      "config_id": "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
+      "config_id": "tesla.model-y.pre-juniper.performance.awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Performance",
@@ -23830,25 +23670,6 @@
       "variant": "Standard Range RWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
-      "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
       "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
       "de_ready": true,
@@ -23857,7 +23678,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-y.pre-juniper.standard-rwd.my2021.bev",
+      "config_id": "tesla.model-y.pre-juniper.standard-rwd.2021-2023.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Standard Range RWD",
@@ -23875,7 +23696,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
+      "config_id": "tesla.model-y.pre-juniper.long-range-awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Long Range AWD",
@@ -23899,7 +23720,7 @@
       ]
     },
     {
-      "config_id": "tesla.model-y.pre-juniper.standard-rwd.my2024.bev",
+      "config_id": "tesla.model-y.pre-juniper.standard-rwd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Standard Range RWD",
@@ -27165,7 +26986,7 @@
       ]
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.bev",
       "make": "XPeng",
       "model": "G6",
       "variant": "AWD Performance",
@@ -27183,7 +27004,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.bev",
       "make": "XPeng",
       "model": "G6",
       "variant": "RWD Long Range",
@@ -27201,7 +27022,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G6",
       "variant": "RWD Standard Range",
@@ -27218,7 +27039,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.awd-performance.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "AWD Performance",
@@ -27236,7 +27057,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "AWD Performance",
@@ -27254,7 +27075,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "RWD Long Range",
@@ -27272,7 +27093,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "RWD Long Range",
@@ -27290,7 +27111,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "RWD Standard Range",
@@ -27308,7 +27129,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "RWD Standard Range",
@@ -27325,7 +27146,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "AWD Performance Ultra (6-seater)",
@@ -27348,7 +27169,7 @@
       ]
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "AWD Performance Ultra (7-seater)",
@@ -27371,7 +27192,7 @@
       ]
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "RWD Long Range Ultra (7-seater)",
@@ -27393,7 +27214,7 @@
       ]
     },
     {
-      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "config_id": "xpeng.g9l.standard.rwd.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "Standard",
@@ -27437,7 +27258,7 @@
       ]
     },
     {
-      "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.long-range.rwd.bev",
       "make": "XPeng",
       "model": "L03",
       "variant": "Long Range",
@@ -27455,7 +27276,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.l03.d03v.performance.awd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.performance.awd.bev",
       "make": "XPeng",
       "model": "L03",
       "variant": "Performance",
@@ -27473,7 +27294,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.l03.d03v.performance-ultra.awd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.performance-ultra.awd.bev",
       "make": "XPeng",
       "model": "L03",
       "variant": "Performance Ultra",
@@ -27491,7 +27312,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.my2026.erev",
+      "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.erev",
       "make": "XPeng",
       "model": "L03",
       "variant": "PowerX Long Range (EREV)",
@@ -27510,7 +27331,7 @@
       ]
     },
     {
-      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.bev",
       "make": "XPeng",
       "model": "L03",
       "variant": "Standard Range",
@@ -27589,7 +27410,7 @@
       ]
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "AWD Performance",
@@ -27606,7 +27427,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "RWD Long Range",
@@ -27623,7 +27444,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "RWD Standard Range",
@@ -27640,7 +27461,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Long Range (FWD)",
@@ -27657,7 +27478,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.performance-awd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Performance (AWD)",
@@ -27674,7 +27495,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Standard Range (FWD)",

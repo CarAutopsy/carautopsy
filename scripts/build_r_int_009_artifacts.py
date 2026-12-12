@@ -92,15 +92,15 @@ EV_TCO_SCENARIO_TARGETS: list[tuple[str, str, str]] = [
     ("volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev", "AT", "VW ID.3 Style 79 kWh (AT)"),
     ("renault.scenic.i.iconic-220-long-range.suv.my2026.bev", "AT", "Renault Scenic E-Tech Iconic 220 (AT)"),
     ("skoda.elroq.85.bev", "AT", "Skoda Elroq 85 (AT)"),
-    ("tesla.model-y.juniper.long-range-awd.my2025.bev", "AT", "Tesla Model Y Juniper LR AWD (AT)"),
-    ("tesla.model-y.juniper.standard-rwd.my2025.bev", "AT", "Tesla Model Y Juniper SR RWD (AT)"),
+    ("tesla.model-y.juniper.long-range-awd.bev", "AT", "Tesla Model Y Juniper LR AWD (AT)"),
+    ("tesla.model-y.juniper.standard-rwd.bev", "AT", "Tesla Model Y Juniper SR RWD (AT)"),
     ("skoda.elroq.60.bev", "AT", "Skoda Elroq 60 (AT)"),
-    ("tesla.model-3.highland.standard-rwd.my2023.bev", "DE", "Tesla Model 3 Highland SR RWD (DE)"),
-    ("xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev", "DE", "XPeng G6 Oct 2026 Facelift LR RWD (DE)"),
+    ("tesla.model-3.highland.standard-rwd.bev", "DE", "Tesla Model 3 Highland SR RWD (DE)"),
+    ("xpeng.g6.oct-2026-facelift.rwd-long-range.bev", "DE", "XPeng G6 Oct 2026 Facelift LR RWD (DE)"),
 ]
 PUBLIC_ONLY_FALLBACK_SCENARIO = (
-    "tesla.model-y.juniper.long-range-awd.my2025.bev",
-    ("xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev", "DE", "XPeng P7+ Oct 2026 LR RWD (DE)"),
+    "tesla.model-y.juniper.long-range-awd.bev",
+    ("xpeng.p7-plus.oct-2026.rwd-long-range.bev", "DE", "XPeng P7+ Oct 2026 LR RWD (DE)"),
 )
 
 

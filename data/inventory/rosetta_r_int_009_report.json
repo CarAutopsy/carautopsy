@@ -20,21 +20,21 @@
     "OpenCode": 12
   },
   "tco_readiness_summary": {
-    "total": 1305,
+    "total": 1297,
     "counts_by_segment": {
-      "European commercial": 1108,
-      "Historical research": 186,
+      "European commercial": 1107,
+      "Historical research": 179,
       "Non-European research": 11
     },
     "counts_by_tier": {
-      "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-      "PARTIAL_MISSING_STATUTORY_FIELDS": 1033,
-      "TCO_READY_AT": 3,
+      "NON_EU_OR_HISTORICAL_RESEARCH": 190,
+      "PARTIAL_MISSING_STATUTORY_FIELDS": 1027,
+      "TCO_READY_AT": 4,
       "TCO_READY_AT_AND_DE": 4,
-      "TCO_READY_DE": 68
+      "TCO_READY_DE": 72
     },
     "tco_ready_by_powertrain": {
-      "BEV": 70,
+      "BEV": 75,
       "HEV": 4,
       "ICE": 1
     }
@@ -51,11 +51,11 @@
       "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
       "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
       "skoda.elroq.85.bev",
-      "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
-      "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "xpeng.p7-plus.oct-2026.rwd-long-range.bev",
+      "tesla.model-y.juniper.standard-rwd.bev",
       "skoda.elroq.60.bev",
-      "tesla.model-3.highland.standard-rwd.my2023.bev",
-      "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev"
+      "tesla.model-3.highland.standard-rwd.bev",
+      "xpeng.g6.oct-2026-facelift.rwd-long-range.bev"
     ]
   }
 }

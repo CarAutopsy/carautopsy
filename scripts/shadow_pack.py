@@ -18,6 +18,8 @@ MARKER = ".commissioning-shadow-workspace"
 INDEXED_TABLES = ("vehicle_config", "source_assertions", "market_offer", "snapshot_refs", "vehicle_identifiers", "production_interval")
 AS_OF = date(2026, 12, 11)
 MAKES = ("TESLA", "BYD", "XPENG", "OMODA", "JAECOO")
+# One car, one ID is applied to a copy of the inventory inside the workspace; the committed ledger and its
+# JSON/artifact parity stay untouched (the consolidator regenerates them). Makes listed here are merged.
 GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}
 FIELDS = (("at_own_weight_kg", "dimensions.own_weight_kg", 1, "kg"),
           ("gross_vehicle_weight_kg", "dimensions.max_permissible_mass_kg", 1, "kg"),
@@ -83,8 +85,13 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
         shutil.rmtree(work)
     work.mkdir(parents=True)
     (work / MARKER).write_text("disposable shadow workspace; contains no production data\n")
-    inv_sha = hashlib.sha256(INV.read_bytes()).hexdigest()
-    src = sqlite3.connect(f"file:{INV}?mode=ro", uri=True); src.row_factory = sqlite3.Row
+    inv_sha = hashlib.sha256(INV.read_bytes()).hexdigest()  # digest of the committed ledger (what shadow_verify pins)
+    inv = work / "inventory_one_car_one_id.sqlite3"
+    shutil.copyfile(INV, inv)
+    # The ledger already holds one config_id per car: scripts/consolidate_vehicle_inventory.py folds model years
+    # (merge_model_identity.merge_configs) before it writes carautopsy.db, so the copy is read as-is.
+    snap_sha = hashlib.sha256(inv.read_bytes()).hexdigest()
+    src = sqlite3.connect(f"file:{inv.as_posix()}?mode=ro", uri=True); src.row_factory = sqlite3.Row
     allrows = src.execute("SELECT * FROM configurations").fetchall()
     bev = [r for r in allrows if r["make"].upper() in MAKES and r["powertrain"] == "BEV"]
     scope = [r for r in bev if drive(r)]
@@ -103,8 +110,8 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
                       r["variant"] or r["trim"] or cid, "bev", drive(r), r["body_style"], "M1"))
     conn.close()
     # NOTHING is accepted: the whole snapshot is recorded as unresolved operator-unreviewed.
-    index_reconcile.record_manifest(master, INV, {
-        "snapshot_sha256": inv_sha, "label": "COMMISSIONING II shadow: no mapping accepted (operator hypothesis only)",
+    index_reconcile.record_manifest(master, inv, {
+        "snapshot_sha256": snap_sha, "label": "COMMISSIONING II shadow: no mapping accepted (operator hypothesis only)",
         "reviewed_by": "claude-shadow-operator",
         "entries": {r["config_id"]: {"status": "unresolved"} for r in allrows}})
     conn = index_db.connect(master)
@@ -137,20 +144,23 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
     def sidecar(r, ca_id):
         cid = r["config_id"]
         vals = {c: r[c] for c in ESTIMATE_INPUTS + ("measured_consumption_kwh_100km", "battery_usable_kwh", "curb_weight_kg")}
-        obs = [dict(o) for o in src.execute("SELECT id, market, price_value, currency, price_basis, price_date, vat_status FROM market_observations WHERE config_id = ?", (cid,))]
+        obs = [dict(o) for o in src.execute("SELECT id, market, price_value, currency, price_basis, price_date, vat_status, source_ids_json FROM market_observations WHERE config_id = ?", (cid,))]
         conflicts = [dict(c) for c in src.execute("SELECT * FROM conflicts WHERE config_id = ?", (cid,))] if True else []
         return {"ca_id": ca_id, "inventory_config_id": cid, "make": r["make"], "model": r["model"], "variant": r["variant"] or r["trim"],
-                "model_year": r["model_year"], "drivetrain": drive(r), "generation": r["generation"], "values": vals,
+                "model_year": r["model_year"],
+                # evidenced span written by the consolidator (one config_id per car); absent on makes not yet merged
+                "model_year_from": r["model_year_from"] if "model_year_from" in r.keys() else None,
+                "model_year_to": r["model_year_to"] if "model_year_to" in r.keys() else None, "drivetrain": drive(r), "generation": r["generation"], "values": vals,
                 "absent": [LABEL[c] for c in ESTIMATE_INPUTS if r[c] is None],
                 "unaccepted_present": [LABEL[c] for c in ESTIMATE_INPUTS if r[c] is not None],
                 "strict_absent": ["real-world consumption"] * (r["measured_consumption_kwh_100km"] is None) + ["CO2"],
                 "conflict_count": r["conflict_count"], "quarantine_count": r["quarantine_count"],
                 "conflicts": conflicts[:5], "observations": obs}
-    side = {"inventory_sha256": inv_sha, "as_of": AS_OF.isoformat(),
+    side = {"inventory_sha256": inv_sha, "identity_snapshot_sha256": snap_sha, "as_of": AS_OF.isoformat(),
             "configs": {ca[r["config_id"]]: sidecar(r, ca[r["config_id"]]) for r in scope},
             "omitted_no_drivetrain": [sidecar(r, None) for r in omitted]}
     (work / "sidecar.json").write_text(json.dumps(side, indent=1, sort_keys=True, default=str))
-    rec = index_reconcile.report(master, INV)
+    rec = index_reconcile.report(master, inv)
     s = sqlite3.connect(selector)
     summary = {"inventory_sha256": inv_sha, "reconcile": {k: rec[k] for k in ("counts", "reconciled")},
                "in_master": len(scope), "omitted_no_drivetrain": [r["config_id"] for r in omitted],

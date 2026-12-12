@@ -41,13 +41,13 @@ import index_evidence as evidence  # noqa: E402
 
 AS_OF = date(2026, 12, 11)
 SEVEN = (
-    ("tesla.model-y.juniper.standard-rwd.my2025.bev", "AT", "verified attempt + USER_ASSUMPTION"),
-    ("tesla.model-3.highland.long-range-rwd.my2024.bev", "DE", "USER_ASSUMPTION"),
-    ("tesla.model-3.highland.standard-rwd.my2023.bev", "DE", "negative"),
-    ("xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev", "DE", "control"),
-    ("xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev", "DE", "control"),
-    ("byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev", "DE", "negative control"),
-    ("byd.sealion-7.eu-2026.comfort-rwd.my2026.bev", "DE", "negative control"),
+    ("tesla.model-y.juniper.standard-rwd.bev", "AT", "verified attempt + USER_ASSUMPTION"),
+    ("tesla.model-3.highland.long-range-rwd.bev", "DE", "USER_ASSUMPTION"),
+    ("tesla.model-3.highland.standard-rwd.bev", "DE", "negative"),
+    ("xpeng.g6.oct-2026-facelift.rwd-long-range.bev", "DE", "control"),
+    ("xpeng.p7-plus.oct-2026.rwd-long-range.bev", "DE", "control"),
+    ("byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev", "DE", "negative control"),
+    ("byd.sealion-7.eu-2026.comfort-rwd.bev", "DE", "negative control"),
 )
 STATUTORY = ("at_own_weight_kg", "gross_vehicle_weight_kg", "electric_continuous_power_kw", "wltp_consumption_kwh_100km")
 BINDINGS = {"dimensions.own_weight_kg": ("1800", "at_statutory_eigengewicht_kg"),

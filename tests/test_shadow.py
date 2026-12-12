@@ -4,7 +4,7 @@ The calculation engine is replaced by a stub that mimics the pinned engine's /es
 CHRONOS checkout. The real pinned engine is exercised by apps/web/e2e/journeys.mjs (see docs/shadow/FIRST_DRIVE.md).
 """
 from fractions import Fraction
-import copy, json, shutil, sqlite3, sys, tempfile, threading, unittest, urllib.error, urllib.request
+import copy, hashlib, json, re, shutil, sqlite3, sys, tempfile, threading, unittest, urllib.error, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -177,7 +177,8 @@ def tearDownModule():
 
 
 def inventory_bev():
-    c = sqlite3.connect(f"file:{(ROOT / 'data/inventory/carautopsy.db').as_posix()}?mode=ro", uri=True)
+    """BEV configurations in the inventory the pack built from: the one-car-one-ID copy in the workspace."""
+    c = sqlite3.connect(f"file:{(BASE_WS / 'inventory_one_car_one_id.sqlite3').as_posix()}?mode=ro", uri=True)
     try:
         return c.execute(f"SELECT COUNT(*) FROM configurations WHERE powertrain='BEV' AND upper(make) IN ({','.join('?' * len(MAKES))})", MAKES).fetchone()[0]
     finally:
@@ -211,6 +212,44 @@ class PriceTierTests(unittest.TestCase):
     def test_competing_values_in_the_best_tier_are_not_guessed(self):
         r = self.refs(self.obs(49990, "uvp_gross"), self.obs(48990, "uvp_gross"), self.obs(30000, "observed_gross"))
         self.assertIsNone(r["prefill"]); self.assertTrue(r["ambiguous"]); self.assertEqual(r["candidates"], [48990, 49990])
+
+    def test_competing_values_resolve_to_the_newest_source(self):
+        new = dict(self.obs(39990, "uvp_gross", "2026-12"), source_ids_json='["NEXUS #281"]')
+        old = dict(self.obs(40990, "uvp_gross", "2026-12-05"), source_ids_json='["NEXUS #204"]')
+        cat = dict(self.obs(41990, "canonical_list_price", "2026-02-19"), source_ids_json='["catalog:x.json"]')
+        r = self.refs(old, new, cat)
+        self.assertEqual((r["prefill"], r["ambiguous"], r["source"]), (39990, False, "NEXUS #281"))
+        self.assertEqual(r["candidates"], [39990, 40990, 41990])
+        self.assertIn("newest source", r["note"]); self.assertIn("40990", r["note"]); self.assertIn("41990", r["note"])
+
+    def test_newest_source_with_two_values_stays_the_operators_choice(self):
+        a = dict(self.obs(39990, "uvp_gross"), source_ids_json='["NEXUS #281"]')
+        b = dict(self.obs(40990, "uvp_gross"), source_ids_json='["NEXUS #281"]')
+        r = self.refs(a, b)
+        self.assertIsNone(r["prefill"]); self.assertTrue(r["ambiguous"])
+
+    def test_missing_own_weight_is_derived_from_curb_weight_and_labelled(self):
+        side = {"values": {"at_own_weight_kg": None, "curb_weight_kg": 1847.0}, "absent": ["own weight (statutory)", "continuous power"]}
+        values, derived, absent = self.G.derived_inputs(side)
+        self.assertEqual(values["at_own_weight_kg"], 1772)
+        self.assertIn("derived", derived["at_own_weight_kg"]); self.assertIn("1847", derived["at_own_weight_kg"]); self.assertIn("unverified", derived["at_own_weight_kg"])
+        self.assertEqual(absent, ["continuous power"])
+        self.assertIsNone(side["values"]["at_own_weight_kg"])  # the sidecar (ledger view) is not changed
+
+    def test_stated_own_weight_and_missing_curb_weight_are_left_alone(self):
+        stated = {"values": {"at_own_weight_kg": 1906.0, "curb_weight_kg": 1981.0}, "absent": []}
+        self.assertEqual(self.G.derived_inputs(stated), ({"at_own_weight_kg": 1906.0, "curb_weight_kg": 1981.0}, {}, []))
+        none = {"values": {"at_own_weight_kg": None, "curb_weight_kg": None}, "absent": ["own weight (statutory)"]}
+        self.assertEqual(self.G.derived_inputs(none)[1:], ({}, ["own weight (statutory)"]))
+
+    def test_malformed_source_ids_do_not_crash_and_rank_lowest(self):
+        bad = dict(self.obs(48990, "uvp_gross"), source_ids_json="{invalid")
+        good = dict(self.obs(49990, "uvp_gross"), source_ids_json='["NEXUS #12"]')
+        odd = dict(self.obs(47990, "uvp_gross"), source_ids_json='{"id": "NEXUS #99"}')  # valid JSON, not a list
+        r = self.refs(bad, good, odd)
+        self.assertEqual((r["prefill"], r["source"]), (47990, "NEXUS #99"))
+        r = self.refs(bad, dict(self.obs(49990, "uvp_gross"), source_ids_json="{invalid"))
+        self.assertIsNone(r["prefill"]); self.assertTrue(r["ambiguous"])
 
     def test_other_market_other_currency_and_empty_ledger_give_no_price(self):
         r = self.refs(self.obs(40000, "uvp_gross", market="DE"), self.obs(40000, "uvp_gross", cur="CHF"))
@@ -270,6 +309,16 @@ class PackTests(unittest.TestCase):
         self.assertEqual(SUMMARY["in_master"] + len(SUMMARY["omitted_no_drivetrain"]), inventory_bev())
         self.assertEqual(SUMMARY["reconcile"]["counts"]["accepted"], 0)
         self.assertEqual((SUMMARY["selector_exact_identity"], SUMMARY["selector_mapped"], SUMMARY["selector_verified"]), (0, 0, 0))
+
+    def test_ledger_already_holds_one_id_per_car_and_is_read_unchanged(self):
+        ledger = ROOT / "data/inventory/carautopsy.db"
+        self.assertEqual(SUMMARY["inventory_sha256"], hashlib.sha256(ledger.read_bytes()).hexdigest())
+        side = json.loads((BASE_WS / "sidecar.json").read_text())
+        self.assertEqual(side["identity_snapshot_sha256"], side["inventory_sha256"])  # the consolidator merged; the copy is not edited
+        ids = {c["inventory_config_id"] for c in side["configs"].values()}
+        self.assertFalse(any(re.search(r"\.my\d{4}\.", i) for i in ids if i.startswith("tesla.")), "per-year Tesla ids left")
+        m3 = [c for c in side["configs"].values() if c["model"] == "Model 3"]
+        self.assertTrue(all(c["model_year_from"] for c in m3))
 
     def test_only_dated_gross_list_prices_are_promoted(self):
         side = json.loads((BASE_WS / "sidecar.json").read_text())

@@ -15,8 +15,8 @@
     "DE": 14
   },
   "visibility_counts": {
-    "INTERNAL": 9,
-    "PUBLIC_ONLY": 11
+    "INTERNAL": 8,
+    "PUBLIC_ONLY": 12
   },
   "distinct_make_model_families": 20,
   "distinct_make_model_family_list": [
@@ -29,7 +29,6 @@
     "Mercedes-Benz CLA 200 elektrisch (MMA, 800V)",
     "Mercedes-Benz CLA 250 elektrisch (MMA, 800V)",
     "Mercedes-Benz CLA 350 4MATIC elektrisch (MMA, 800V)",
-    "Nissan Leaf",
     "Peugeot 2008 / E-2008",
     "Renault Megane E-Tech",
     "Renault Renault 4 E-Tech",
@@ -38,6 +37,7 @@
     "Skoda Elroq",
     "Skoda Enyaq",
     "Tesla Model 3",
+    "Tesla Model S",
     "Tesla Model Y",
     "Volkswagen ID.3"
   ],
@@ -84,30 +84,30 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
     {
-      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
       "market": "AT",
-      "label": "Tesla Model Y Standard Range RWD (AT)",
+      "label": "Tesla Model Y Long Range RWD (Maximum Range) (AT)",
       "make": "Tesla",
       "model": "Model Y",
-      "variant": "Standard Range RWD",
+      "variant": "Long Range RWD (Maximum Range)",
       "powertrain": "BEV",
       "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_AT_AND_DE",
-      "consumption_kwh_100km": 13.1,
+      "readiness_tier": "TCO_READY_AT",
+      "consumption_kwh_100km": 14.5,
       "consumption_basis": "wltp_combined",
-      "list_price_eur": 39990.0,
+      "list_price_eur": 49990.0,
       "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 44.23,
-      "motor_tax_horizon_eur": 2653.8,
-      "energy_5y_eur": 3438.75,
+      "motor_tax_monthly_eur": 45.64,
+      "motor_tax_horizon_eur": 2738.4,
+      "energy_5y_eur": 3806.25,
       "maintenance_5y_eur": 750,
       "insurance_5y_eur": 4500,
       "tyres_5y_eur": 2000.0,
       "inspection_5y_eur": 94.0,
-      "total_5y_eur": 13436.55,
+      "total_5y_eur": 13888.65,
       "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 223.94,
-      "operating_5y_excl_list_eur": 13436.55,
+      "monthly_eur": 231.48,
+      "operating_5y_excl_list_eur": 13888.65,
       "country_pack": "AT@1.2.0-draft",
       "country_pack_status": "draft",
       "cost_provenance": {
@@ -120,9 +120,11 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "catalog:tesla.model-y.hinterradantrieb.rwd.json",
-        "281:tesla.model-y.juniper.standard-rwd",
-        "281:tesla.model-y.juniper.standard-rwd:m1"
+        "281:tesla.model-y.juniper.long-range-rwd",
+        "curated:137:3",
+        "curated:143:1",
+        "143:NX-143-1",
+        "147:NX-147-1"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -294,7 +296,7 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
     {
-      "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
+      "config_id": "tesla.model-3.highland.long-range-awd.bev",
       "market": "DE",
       "label": "Tesla Model 3 Long Range AWD (DE)",
       "make": "Tesla",
@@ -331,7 +333,49 @@
       },
       "source_ids": [
         "281:tesla.model-3.highland.long-range-awd",
-        "NEXUS-334:tesla.model-3.highland.long-range-awd.my2023.bev:de_uvp"
+        "NEXUS-334:tesla.model-3.highland.long-range-awd.my2023.bev:de_uvp",
+        "curated:169:Model 3 LR AWD"
+      ],
+      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
+    },
+    {
+      "config_id": "tesla.model-s.facelift-2016.100d.awd.bev",
+      "market": "DE",
+      "label": "Tesla Model S 100D (DE)",
+      "make": "Tesla",
+      "model": "Model S",
+      "variant": "100D",
+      "powertrain": "BEV",
+      "visibility": "PUBLIC_ONLY",
+      "readiness_tier": "TCO_READY_DE",
+      "consumption_kwh_100km": 17.0,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 108420.0,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 6.67,
+      "motor_tax_horizon_eur": 0.0,
+      "energy_5y_eur": 4612.95,
+      "maintenance_5y_eur": 750,
+      "insurance_5y_eur": 4500,
+      "tyres_5y_eur": 2000.0,
+      "inspection_5y_eur": 166.9,
+      "total_5y_eur": 12029.85,
+      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
+      "monthly_eur": 200.5,
+      "operating_5y_excl_list_eur": 12029.85,
+      "country_pack": "DE@0.1.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": {
+        "nova": "UNSOURCED_DEFAULT",
+        "motor_tax": "STATUTORY",
+        "energy": "MARKET_ESTIMATE",
+        "maintenance": "UNSOURCED_DEFAULT",
+        "insurance": "UNSOURCED_DEFAULT",
+        "tyres": "UNSOURCED_DEFAULT",
+        "inspection": "MARKET_ESTIMATE"
+      },
+      "source_ids": [
+        "281:tesla.model-s.facelift-2016.100d"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -838,48 +882,6 @@
       "source_ids": [
         "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR",
         "R17:citroen.e-c5.de.pdf:210"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
-    },
-    {
-      "config_id": "nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
-      "market": "DE",
-      "label": "Nissan Leaf Advance 75 kWh (DE)",
-      "make": "Nissan",
-      "model": "Leaf",
-      "variant": "Advance 75 kWh",
-      "powertrain": "BEV",
-      "visibility": "INTERNAL",
-      "readiness_tier": "TCO_READY_DE",
-      "consumption_kwh_100km": 14.4,
-      "consumption_basis": "wltp_combined",
-      "list_price_eur": 45500.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 5.67,
-      "motor_tax_horizon_eur": 0.0,
-      "energy_5y_eur": 3907.44,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 166.9,
-      "total_5y_eur": 11324.34,
-      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 188.74,
-      "operating_5y_excl_list_eur": 11324.34,
-      "country_pack": "DE@0.1.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "UNSOURCED_DEFAULT",
-        "motor_tax": "STATUTORY",
-        "energy": "MARKET_ESTIMATE",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "MARKET_ESTIMATE"
-      },
-      "source_ids": [
-        "NEXUS-320:Nissan:Leaf:gen3-2026:Advance 75 kWh",
-        "NEXUS-334:nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     }
