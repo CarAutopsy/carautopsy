@@ -238,7 +238,7 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
     {
-      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
       "label": "Tesla Model Y Juniper SR RWD (AT)",
       "market": "AT",
       "make": "Tesla",
@@ -272,7 +272,9 @@
       "source_ids": [
         "catalog:tesla.model-y.hinterradantrieb.rwd.json",
         "281:tesla.model-y.juniper.standard-rwd",
-        "281:tesla.model-y.juniper.standard-rwd:m1"
+        "281:tesla.model-y.juniper.standard-rwd:m1",
+        "curated:143:0",
+        "143:NX-143-0"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -316,7 +318,7 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
     {
-      "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
       "label": "Tesla Model 3 Highland SR RWD (DE)",
       "market": "DE",
       "make": "Tesla",
@@ -348,9 +350,11 @@
         "inspection": "MARKET_ESTIMATE"
       },
       "source_ids": [
+        "catalog:tesla.model-3.highland.rwd-60.json",
         "281:tesla.model-3.highland.standard-rwd",
         "281:tesla.model-3.highland.standard-rwd:m1",
-        "NEXUS-334+335:tesla.m3.std.at"
+        "NEXUS-334+335:tesla.m3.std.at",
+        "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },

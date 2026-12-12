@@ -34,6 +34,10 @@ if str(SCRIPTS) not in sys.path:
 import catalog_quality  # noqa: E402
 import first100_alias_reconciler  # noqa: E402
 import ingest_rosetta_bulk_corpora as irbc  # noqa: E402
+import merge_model_identity  # noqa: E402
+
+# Makes whose per-model-year configurations are folded into one config_id per car (merge_model_identity).
+IDENTITY_MERGE_MAKES = ("tesla",)
 
 FIRST100_PATH = ROOT / "data/research/first100/first100_family_ledger_20261205_v3.json"
 DIGEST_PATH = ROOT / "data/research/first100/intake_digest_209_219_20261205.json"
@@ -3093,6 +3097,9 @@ def write_sqlite_db(
                 variant TEXT NOT NULL,
                 trim TEXT,
                 model_year INTEGER,
+                model_year_from INTEGER,
+                model_year_to INTEGER,
+                merged_from_json TEXT,
                 powertrain TEXT,
                 drivetrain TEXT,
                 body_style TEXT,
@@ -3237,17 +3244,20 @@ def write_sqlite_db(
                 """
                 INSERT INTO configurations (
                     config_id, model_id, make, model, generation, variant, trim, model_year,
+                    model_year_from, model_year_to, merged_from_json,
                     powertrain, drivetrain, body_style,
                     electric_continuous_power_kw, electric_peak_power_kw, system_power_kw, combustion_power_kw,
                     battery_usable_kwh, battery_gross_kwh, battery_unspecified_kwh,
                     wltp_consumption_kwh_100km, measured_consumption_kwh_100km, wltp_consumption_l_100km,
                     wltp_range_km, measured_range_km, at_own_weight_kg, curb_weight_kg, gross_vehicle_weight_kg,
                     completeness_score, source_count, conflict_count, quarantine_count, confidence, identity_status
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     cfg["config_id"], mod_id, cfg["make"], cfg["model"], cfg.get("generation"),
                     cfg["variant"], cfg.get("trim"), cfg.get("model_year"),
+                    cfg.get("model_year_from"), cfg.get("model_year_to"),
+                    json.dumps(cfg["merged_from"], ensure_ascii=False) if cfg.get("merged_from") is not None else None,
                     cfg.get("powertrain"), cfg.get("drivetrain"), cfg.get("body_style"),
                     s["electric_continuous_power_kw"], s["electric_peak_power_kw"], s["system_power_kw"], s["combustion_power_kw"],
                     s["battery_usable_kwh"], s["battery_gross_kwh"], s["battery_unspecified_kwh"],
@@ -3640,6 +3650,12 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     extra_code_obs.extend(r16_extra_obs)
     r17_extra_obs, r_int_017_stats = integrate_r_int_017(store, manifest_aliases, raw_counts)
     extra_code_obs.extend(r17_extra_obs)
+
+    # 4b. One car, one ID: fold per-model-year configs into one config per car with a model-year span.
+    merged_list = list(store.values())
+    for mk in IDENTITY_MERGE_MAKES:
+        merged_list, _ = merge_model_identity.merge_configs(merged_list, mk)
+    store = {c["config_id"]: c for c in merged_list}
 
     # 5. Map FIRST100 families & identify P1 gaps (0 concrete configurations)
     f100 = json.loads(FIRST100_PATH.read_text(encoding="utf-8"))

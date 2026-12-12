@@ -296,11 +296,11 @@ class PackTests(unittest.TestCase):
         self.assertEqual(SUMMARY["reconcile"]["counts"]["accepted"], 0)
         self.assertEqual((SUMMARY["selector_exact_identity"], SUMMARY["selector_mapped"], SUMMARY["selector_verified"]), (0, 0, 0))
 
-    def test_identity_merge_runs_on_a_copy_and_leaves_the_ledger_alone(self):
+    def test_ledger_already_holds_one_id_per_car_and_is_read_unchanged(self):
         ledger = ROOT / "data/inventory/carautopsy.db"
         self.assertEqual(SUMMARY["inventory_sha256"], hashlib.sha256(ledger.read_bytes()).hexdigest())
         side = json.loads((BASE_WS / "sidecar.json").read_text())
-        self.assertNotEqual(side["identity_snapshot_sha256"], side["inventory_sha256"])
+        self.assertEqual(side["identity_snapshot_sha256"], side["inventory_sha256"])  # the consolidator merged; the copy is not edited
         ids = {c["inventory_config_id"] for c in side["configs"].values()}
         self.assertFalse(any(re.search(r"\.my\d{4}\.", i) for i in ids if i.startswith("tesla.")), "per-year Tesla ids left")
         m3 = [c for c in side["configs"].values() if c["model"] == "Model 3"]

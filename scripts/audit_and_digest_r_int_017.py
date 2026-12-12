@@ -546,7 +546,7 @@ def build_digest() -> tuple[dict[str, Any], dict[str, Any], str]:
                 "missing_reason": "statutory_document_not_public",
                 "affected_config_ids": [
                     "volkswagen.id-3.id-3-neo-trend.rwd.bev",
-                    "tesla.model-3.highland.standard-rwd.my2023.bev",
+                    "tesla.model-3.highland.standard-rwd.bev",
                     "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
                     "tesla.model-y.juniper.long-range-rwd.bev",
                     "tesla.model-y.juniper.standard-rwd.bev",

@@ -156,7 +156,7 @@ class RInt017IntakeTests(unittest.TestCase):
         # R-INT-016 AT P1 boundary unchanged
         for cid in (
             "volkswagen.id-3.id-3-neo-trend.rwd.bev",
-            "tesla.model-3.highland.standard-rwd.my2023.bev",
+            "tesla.model-3.highland.standard-rwd.bev",
             "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
         ):
             self.assertIsNone(self.by_id[cid]["specs"].get("at_own_weight_kg"), cid)
@@ -164,7 +164,11 @@ class RInt017IntakeTests(unittest.TestCase):
             "tesla.model-y.juniper.long-range-rwd.bev",
             "tesla.model-y.juniper.standard-rwd.bev",
         ):
-            self.assertIsNone(self.by_id[cid]["specs"].get("gross_vehicle_weight_kg"), cid)
+            # One car, one ID: the Juniper car may carry a GVW an earlier NEXUS source evidenced for it; the
+            # AT hard boundary is that the research packet itself never writes one.
+            self.assertFalse([a for a in self.by_id[cid]["spec_assertions"] if a["field"] == "gross_vehicle_weight_kg" and a["source_kind"] == "RESEARCH PACKET PUBLIC_ONLY"], f"AT GVW must not come from the research packet for {cid}")
+            if not cid.startswith("tesla."):
+                self.assertIsNone(self.by_id[cid]["specs"].get("gross_vehicle_weight_kg"), cid)
 
     def test_tco_ready_floor_and_sqlite_integrity(self) -> None:
         tiers = self.matrix.get("counts_by_tier") or {}

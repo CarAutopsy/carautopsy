@@ -162,7 +162,7 @@ def build_digest() -> tuple[dict[str, Any], dict[str, Any], str]:
     )
     _patch(
         enrichments,
-        target_config_id="tesla.model-3.highland.standard-rwd.my2023.bev",
+        target_config_id="tesla.model-3.highland.standard-rwd.bev",
         source_id="NEXUS-334+335:tesla.m3.std.at",
         assertions={"eu_mro_incl_driver_kg": 1847.0, "electric_30min_power_kw_at_table": 88.0},
         flags=["P1_AT_EIGENGEWICHT_NOT_PUBLIC"],
@@ -341,9 +341,9 @@ def build_digest() -> tuple[dict[str, Any], dict[str, Any], str]:
 
     tesla_m3_url = "https://www.tesla.com/de_DE/model3/design"
     for cid, price in (
-        ("tesla.model-3.highland.long-range-rwd.my2024.bev", 44990.0),
-        ("tesla.model-3.highland.long-range-awd.my2023.bev", 49990.0),
-        ("tesla.model-3.highland.performance.awd.my2024.bev", 58490.0),
+        ("tesla.model-3.highland.long-range-rwd.bev", 44990.0),
+        ("tesla.model-3.highland.long-range-awd.bev", 49990.0),
+        ("tesla.model-3.highland.performance.bev", 58490.0),
     ):
         _patch(
             enrichments,

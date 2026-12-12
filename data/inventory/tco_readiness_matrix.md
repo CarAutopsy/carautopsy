@@ -1,9 +1,9 @@
 # Configuration-Level TCO Readiness Matrix (R-INT-009)
 
-Total configurations evaluated: **1305**
-- **By segment:** `{'European commercial': 1108, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1033, 'TCO_READY_AT': 3, 'TCO_READY_AT_AND_DE': 4, 'TCO_READY_DE': 68}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 70, 'HEV': 4, 'ICE': 1}`
+Total configurations evaluated: **1297**
+- **By segment:** `{'European commercial': 1107, 'Historical research': 179, 'Non-European research': 11}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 190, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1027, 'TCO_READY_AT': 4, 'TCO_READY_AT_AND_DE': 4, 'TCO_READY_DE': 72}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 75, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -14,8 +14,8 @@ Total configurations evaluated: **1305**
 | `renault.scenic.i.iconic-220-long-range.suv.my2026.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `skoda.elroq.60.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `skoda.elroq.85.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `tesla.model-3.highland.standard-rwd.my2023.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `tesla.model-y.juniper.standard-rwd.my2025.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `tesla.model-3.highland.standard-rwd.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `tesla.model-y.juniper.standard-rwd.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |

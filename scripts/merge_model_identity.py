@@ -184,6 +184,124 @@ def fold(conn, g, keep, gen, var, y_from, y_to):
             "merged": [o for o in olds if o != keep], "prices": n("market_observations"), "conflicts": n("conflicts")}
 
 
+# --- In-memory variant used by the consolidator (scripts/consolidate_vehicle_inventory.py) ---------
+# Same rules as merge(), applied to the consolidator's configuration dicts before anything is written,
+# so carautopsy.db and consolidated_vehicle_inventory.json both hold one ID per car.
+TEXT_KEYS = ("generation", "trim", "drivetrain", "body_style")
+LIST_KEYS = ("spec_assertions", "conflicts", "market_observations", "quarantine_notices", "evidence_flags",
+             "provenance", "source_kinds")
+
+
+class _View:
+    """Read a consolidator config dict with the column names the SQL merge uses."""
+    __slots__ = ("cfg",)
+
+    def __init__(self, cfg):
+        self.cfg = cfg
+
+    def __getitem__(self, k):
+        c = self.cfg
+        if k in SPEC_COLS:
+            return c["specs"].get(k)
+        if k == "merged_from_json":
+            return json.dumps(c.get("merged_from") or [])
+        return c.get(k)
+
+
+def merge_configs(configs: list[dict], make_slug: str) -> tuple[list[dict], list[dict]]:
+    """Fold per-year configs of every model of `make_slug` into one config per car. Returns (configs, report)."""
+    keep_out = [c for c in configs if c["make_slug"] != make_slug]
+    by_model: dict[str, list] = {}
+    for c in configs:
+        if c["make_slug"] == make_slug:
+            by_model.setdefault(c["model_slug"], []).append(_View(c))
+    report = []
+    for _model, rows in sorted(by_model.items()):
+        gens_by_variant = {}
+        for r in rows:
+            if r["generation"]:
+                gens_by_variant.setdefault(norm(r["variant"]), set()).add(norm(r["generation"]))
+        groups = {}
+        for r in rows:
+            gen = norm(r["generation"])
+            if not gen:
+                cands = gens_by_variant.get(norm(r["variant"]), set())
+                if len(cands) == 1:
+                    cand = next(iter(cands))
+                    target = [x for x in rows if norm(x["generation"]) == cand and norm(x["variant"]) == norm(r["variant"])]
+                    if not any(differs(r, x, IDENTITY_CHECK_COLS) for x in target):
+                        gen = cand
+            groups.setdefault((gen, norm(r["variant"])), []).append(r)
+        gen_first = {}
+        for (gen, _v), g in groups.items():
+            for r in g:
+                if gen and year_of(r):
+                    gen_first[gen] = min(year_of(r), gen_first.get(gen, 9999))
+        for (gen, var), g in sorted(groups.items()):
+            cl = clusters_of(g)
+            nxt = [y for y in gen_first.values() if gen and gen in gen_first and y > gen_first[gen]]
+            gen_close = min(nxt) if nxt else None
+            for i, rows_c in enumerate(cl):
+                years = [y for r in rows_c for y in (r["model_year"], r["model_year_from"]) if y]
+                y_from = min(years) if years else None
+                later = [min(y for r in c for y in (r["model_year"], r["model_year_from"]) if y) for c in cl[i + 1:]
+                         if any(year_of(r) for r in c)]
+                y_to = (min(later) - 1) if later else gen_close
+                if y_from and y_to and y_to < y_from:
+                    y_to = y_from
+                keep = cluster_id(rows_c, newest=(i == len(cl) - 1), span=(y_from, y_to))
+                cfg, rep = _fold_dicts([r.cfg for r in rows_c], keep, gen, var, y_from, y_to)
+                keep_out.append(cfg)
+                report.append(rep)
+    ids = [c["config_id"] for c in keep_out]
+    dup = {i for i in ids if ids.count(i) > 1}
+    if dup:
+        raise ValueError(f"one-car-one-ID merge produced duplicate config_ids: {sorted(dup)}")
+    return keep_out, report
+
+
+def _fold_dicts(g, keep, gen, var, y_from, y_to):
+    year = lambda c: c.get("model_year") or c.get("model_year_to") or c.get("model_year_from") or 0
+    rec = sorted(g, key=lambda c: (-year(c), c["config_id"]))
+    out = json.loads(json.dumps(rec[0]))
+    out.pop("_spec_ranks", None)
+    out["config_id"] = keep
+    for k in LIST_KEYS:
+        acc = []
+        for c in rec:
+            for x in c.get(k) or []:
+                if x not in acc:
+                    acc.append(x)
+        out[k] = acc
+    prov = {}
+    for c in rec:
+        for f, src in (c.get("spec_provenance") or {}).items():
+            prov.setdefault(f, src)
+    for col in SPEC_COLS:
+        vals = [(c["specs"][col], (c.get("spec_provenance") or {}).get(col) or c["config_id"]) for c in rec if c["specs"].get(col) is not None]
+        out["specs"][col] = vals[0][0] if vals else None
+        if vals:
+            prov[col] = vals[0][1]
+        for v, src in vals[1:]:
+            if abs(float(v) - float(vals[0][0])) > 1e-9:
+                cf = {"field": col, "kept_value": vals[0][0], "kept_source": vals[0][1], "conflicting_value": v, "conflicting_source": src}
+                if cf not in out["conflicts"]:
+                    out["conflicts"].append(cf)
+    out["spec_provenance"] = prov
+    for col in TEXT_KEYS:
+        vals = [c.get(col) for c in rec if c.get(col)]
+        if col == "drivetrain" and not vals:
+            d = next((drive_of(_View(c)) for c in rec if drive_of(_View(c))), None)
+            vals = [d] if d else []
+        out[col] = vals[0] if vals else None
+    lineage = sorted(({c["config_id"] for c in g} | {x for c in g for x in c.get("merged_from") or []}) - {keep})
+    out.update({"model_year": None, "model_year_from": y_from, "model_year_to": y_to, "merged_from": lineage})
+    if gen:
+        out["identity_status"] = "RESOLVED_CONFIGURATION"
+    return out, {"config_id": keep, "generation": gen, "variant": var, "years": f"{y_from or '?'}-{y_to or 'open'}",
+                 "merged": lineage, "prices": len(out["market_observations"]), "conflicts": len(out["conflicts"])}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=str(REPO / "data/inventory/carautopsy.db"))
