@@ -10189,6 +10189,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 75,
       "identifiers": []
     },
@@ -10249,6 +10252,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
@@ -10309,6 +10315,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
@@ -10386,11 +10395,14 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 35,
       "identifiers": []
     },
     {
-      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -10399,7 +10411,7 @@
       "generation": "EU-2026",
       "variant": "Comfort (60.4 kWh)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -10492,11 +10504,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev"
+      ],
       "completeness_score": 70,
       "identifiers": []
     },
     {
-      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -10505,7 +10522,7 @@
       "generation": "EU-2026",
       "variant": "Design (60.4 kWh)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -10586,11 +10603,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev"
+      ],
       "completeness_score": 70,
       "identifiers": []
     },
     {
-      "config_id": "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.my2026.phev",
+      "config_id": "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.phev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -10599,7 +10621,7 @@
       "generation": "DM-i-2026",
       "variant": "Active (DM Super Hybrid)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "PHEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -10680,6 +10702,11 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.my2026.phev"
+      ],
       "completeness_score": 45,
       "identifiers": []
     },
@@ -10744,6 +10771,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 50,
       "identifiers": []
     },
@@ -10813,11 +10843,14 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 45,
       "identifiers": []
     },
     {
-      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -10826,7 +10859,7 @@
       "generation": "EU-2026",
       "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -10920,11 +10953,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev"
+      ],
       "completeness_score": 85,
       "identifiers": []
     },
     {
-      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -10933,7 +10971,7 @@
       "generation": "EU-2026",
       "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -11016,11 +11054,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev"
+      ],
       "completeness_score": 85,
       "identifiers": []
     },
     {
-      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -11029,7 +11072,7 @@
       "generation": "EU-2026",
       "variant": "Comfort (RWD 82.5 kWh LFP)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -11109,6 +11152,11 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev"
+      ],
       "completeness_score": 45,
       "identifiers": []
     },
@@ -11169,6 +11217,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
@@ -11229,6 +11280,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
@@ -11244,7 +11298,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "PHEV",
-      "drivetrain": null,
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -11289,11 +11343,14 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -11302,7 +11359,7 @@
       "generation": "EU-2026",
       "variant": "Comfort (RWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -11388,11 +11445,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev"
+      ],
       "completeness_score": 35,
       "identifiers": []
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -11401,7 +11463,7 @@
       "generation": "EU-2026",
       "variant": "Design (AWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -11470,11 +11532,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.sealion-7.eu-2026.design-awd.my2026.bev"
+      ],
       "completeness_score": 35,
       "identifiers": []
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
       "make_slug": "byd",
@@ -11483,7 +11550,7 @@
       "generation": "EU-2026",
       "variant": "Excellence (AWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -11552,6 +11619,11 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.sealion-7.eu-2026.excellence-awd.my2026.bev"
+      ],
       "completeness_score": 35,
       "identifiers": []
     },
@@ -11612,6 +11684,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
@@ -11669,6 +11744,9 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 25,
       "identifiers": []
     },
@@ -36724,6 +36802,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 85,
       "identifiers": []
     },
@@ -36863,6 +36944,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 70,
       "identifiers": []
     },
@@ -37013,6 +37097,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 85,
       "identifiers": []
     },
@@ -37085,6 +37172,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 10,
       "identifiers": []
     },
@@ -37157,6 +37247,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 10,
       "identifiers": []
     },
@@ -37229,6 +37322,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 10,
       "identifiers": []
     },
@@ -54668,7 +54764,7 @@
       "identifiers": []
     },
     {
-      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "OMODA",
       "make_slug": "omoda",
@@ -54677,7 +54773,7 @@
       "generation": "B005-DE-2026",
       "variant": "Exclusive 61 kWh",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -54785,6 +54881,11 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
@@ -54913,6 +55014,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 70,
       "identifiers": []
     },
@@ -54985,6 +55089,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 10,
       "identifiers": []
     },
@@ -55095,6 +55202,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 10,
       "identifiers": []
     },
@@ -102837,7 +102947,7 @@
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -102846,7 +102956,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "AWD Performance",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -102997,11 +103107,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103010,7 +103125,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "RWD Long Range",
       "trim": "Long Range",
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -103190,11 +103305,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103203,7 +103323,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "RWD Standard Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -103409,11 +103529,16 @@
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.awd-performance.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103422,7 +103547,7 @@
       "generation": "Oct 2025 Historical",
       "variant": "AWD Performance",
       "trim": null,
-      "model_year": 2025,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -103536,11 +103661,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2025,
+      "model_year_to": 2026,
+      "merged_from": [
+        "xpeng.g9.oct-2025-historical.awd-performance.my2025.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103549,7 +103679,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "AWD Performance",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -103702,11 +103832,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103715,7 +103850,7 @@
       "generation": "Oct 2025 Historical",
       "variant": "RWD Long Range",
       "trim": null,
-      "model_year": 2025,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -103829,11 +103964,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2025,
+      "model_year_to": 2026,
+      "merged_from": [
+        "xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -103842,7 +103982,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "RWD Long Range",
       "trim": "Long Range",
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -104003,11 +104143,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104016,7 +104161,7 @@
       "generation": "Oct 2025 Historical",
       "variant": "RWD Standard Range",
       "trim": null,
-      "model_year": 2025,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -104130,11 +104275,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2025,
+      "model_year_to": 2026,
+      "merged_from": [
+        "xpeng.g9.oct-2025-historical.rwd-standard-range.my2025.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104143,7 +104293,7 @@
       "generation": "Oct 2026 Facelift",
       "variant": "RWD Standard Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -104335,11 +104485,16 @@
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104348,7 +104503,7 @@
       "generation": "2026 Launch",
       "variant": "AWD Performance Ultra (6-seater)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -104461,11 +104616,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev"
+      ],
       "completeness_score": 85,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104474,7 +104634,7 @@
       "generation": "2026 Launch",
       "variant": "AWD Performance Ultra (7-seater)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -104593,11 +104753,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev"
+      ],
       "completeness_score": 85,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104606,7 +104771,7 @@
       "generation": "2026 Launch",
       "variant": "RWD Long Range Ultra (7-seater)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -104737,11 +104902,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev"
+      ],
       "completeness_score": 85,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "config_id": "xpeng.g9l.standard.rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104750,7 +104920,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -104813,6 +104983,11 @@
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.g9l.standard.rwd.my2026.bev"
+      ],
       "completeness_score": 60,
       "identifiers": []
     },
@@ -104873,11 +105048,14 @@
       "evidence_flags": [],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 20,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.long-range.rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -104886,7 +105064,7 @@
       "generation": "D03V",
       "variant": "Long Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -105016,11 +105194,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.l03.d03v.long-range.rwd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03.d03v.performance.awd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.performance.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -105029,7 +105212,7 @@
       "generation": "D03V",
       "variant": "Performance",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -105159,11 +105342,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.l03.d03v.performance.awd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03.d03v.performance-ultra.awd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.performance-ultra.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -105172,7 +105360,7 @@
       "generation": "D03V",
       "variant": "Performance Ultra",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -105302,11 +105490,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.l03.d03v.performance-ultra.awd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.my2026.erev",
+      "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.erev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -105315,7 +105508,7 @@
       "generation": "D03V",
       "variant": "PowerX Long Range (EREV)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "EREV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -105453,11 +105646,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.l03.d03v.powerx-long-range.rwd.my2026.erev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -105466,7 +105664,7 @@
       "generation": "D03V",
       "variant": "Standard Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -105633,6 +105831,11 @@
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.l03.d03v.standard-range.rwd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
@@ -105801,6 +106004,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 100,
       "identifiers": []
     },
@@ -105981,6 +106187,9 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 100,
       "identifiers": []
     },
@@ -106064,11 +106273,14 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
       "completeness_score": 35,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -106077,7 +106289,7 @@
       "generation": "Oct 2026",
       "variant": "AWD Performance",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -106353,11 +106565,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -106366,7 +106583,7 @@
       "generation": "Oct 2026",
       "variant": "RWD Long Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -106648,11 +106865,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -106661,7 +106883,7 @@
       "generation": "Oct 2026",
       "variant": "RWD Standard Range",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -106920,11 +107142,16 @@
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -106933,7 +107160,7 @@
       "generation": "H93aEVR",
       "variant": "Long Range (FWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -107185,11 +107412,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.x9.h93aevr.long-range-fwd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.performance-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -107198,7 +107430,7 @@
       "generation": "H93aEVR",
       "variant": "Performance (AWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -107444,11 +107676,16 @@
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.x9.h93aevr.performance-awd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -107457,7 +107694,7 @@
       "generation": "H93aEVR",
       "variant": "Standard Range (FWD)",
       "trim": null,
-      "model_year": 2026,
+      "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -107698,6 +107935,11 @@
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev"
+      ],
       "completeness_score": 100,
       "identifiers": []
     },

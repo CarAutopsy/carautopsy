@@ -37,7 +37,7 @@ import ingest_rosetta_bulk_corpora as irbc  # noqa: E402
 import merge_model_identity  # noqa: E402
 
 # Makes whose per-model-year configurations are folded into one config_id per car (merge_model_identity).
-IDENTITY_MERGE_MAKES = ("tesla",)
+IDENTITY_MERGE_MAKES = ("tesla", "byd", "xpeng", "omoda", "jaecoo")
 
 FIRST100_PATH = ROOT / "data/research/first100/first100_family_ledger_20261205_v3.json"
 DIGEST_PATH = ROOT / "data/research/first100/intake_digest_209_219_20261205.json"

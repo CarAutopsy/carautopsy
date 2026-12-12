@@ -3341,7 +3341,7 @@
       ]
     },
     {
-      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin",
       "variant": "Comfort (60.4 kWh)",
@@ -3364,7 +3364,7 @@
       ]
     },
     {
-      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin",
       "variant": "Design (60.4 kWh)",
@@ -3387,7 +3387,7 @@
       ]
     },
     {
-      "config_id": "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.my2026.phev",
+      "config_id": "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.phev",
       "make": "BYD",
       "model": "Dolphin G DM-i",
       "variant": "Active (DM Super Hybrid)",
@@ -3458,7 +3458,7 @@
       ]
     },
     {
-      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
@@ -3481,7 +3481,7 @@
       ]
     },
     {
-      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
@@ -3504,7 +3504,7 @@
       ]
     },
     {
-      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Comfort (RWD 82.5 kWh LFP)",
@@ -3599,7 +3599,7 @@
       ]
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Comfort (RWD)",
@@ -3622,7 +3622,7 @@
       ]
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Design (AWD)",
@@ -3645,7 +3645,7 @@
       ]
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Excellence (AWD)",
@@ -13771,7 +13771,7 @@
       ]
     },
     {
-      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
       "make": "OMODA",
       "model": "5 EV",
       "variant": "Exclusive 61 kWh",
@@ -26986,7 +26986,7 @@
       ]
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.bev",
       "make": "XPeng",
       "model": "G6",
       "variant": "AWD Performance",
@@ -27004,7 +27004,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.bev",
       "make": "XPeng",
       "model": "G6",
       "variant": "RWD Long Range",
@@ -27022,7 +27022,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G6",
       "variant": "RWD Standard Range",
@@ -27039,7 +27039,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.awd-performance.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "AWD Performance",
@@ -27057,7 +27057,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "AWD Performance",
@@ -27075,7 +27075,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "RWD Long Range",
@@ -27093,7 +27093,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "RWD Long Range",
@@ -27111,7 +27111,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.my2025.bev",
+      "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "RWD Standard Range",
@@ -27129,7 +27129,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "RWD Standard Range",
@@ -27146,7 +27146,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "AWD Performance Ultra (6-seater)",
@@ -27169,7 +27169,7 @@
       ]
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "AWD Performance Ultra (7-seater)",
@@ -27192,7 +27192,7 @@
       ]
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "RWD Long Range Ultra (7-seater)",
@@ -27214,7 +27214,7 @@
       ]
     },
     {
-      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "config_id": "xpeng.g9l.standard.rwd.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "Standard",
@@ -27258,7 +27258,7 @@
       ]
     },
     {
-      "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.long-range.rwd.bev",
       "make": "XPeng",
       "model": "L03",
       "variant": "Long Range",
@@ -27276,7 +27276,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.l03.d03v.performance.awd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.performance.awd.bev",
       "make": "XPeng",
       "model": "L03",
       "variant": "Performance",
@@ -27294,7 +27294,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.l03.d03v.performance-ultra.awd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.performance-ultra.awd.bev",
       "make": "XPeng",
       "model": "L03",
       "variant": "Performance Ultra",
@@ -27312,7 +27312,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.my2026.erev",
+      "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.erev",
       "make": "XPeng",
       "model": "L03",
       "variant": "PowerX Long Range (EREV)",
@@ -27331,7 +27331,7 @@
       ]
     },
     {
-      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.bev",
       "make": "XPeng",
       "model": "L03",
       "variant": "Standard Range",
@@ -27410,7 +27410,7 @@
       ]
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "AWD Performance",
@@ -27427,7 +27427,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "RWD Long Range",
@@ -27444,7 +27444,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "RWD Standard Range",
@@ -27461,7 +27461,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Long Range (FWD)",
@@ -27478,7 +27478,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.performance-awd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Performance (AWD)",
@@ -27495,7 +27495,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Standard Range (FWD)",

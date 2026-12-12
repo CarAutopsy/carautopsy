@@ -17,8 +17,8 @@ Total configurations evaluated: **1297**
 | `tesla.model-3.highland.standard-rwd.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `tesla.model-y.juniper.standard-rwd.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
+| `xpeng.g6.oct-2026-facelift.rwd-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
+| `xpeng.p7-plus.oct-2026.rwd-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |
 | `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |
 | `citroen.c3-aircross.elektro-113ps-extended-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |

@@ -10,6 +10,7 @@ without touching data/inventory/*.
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import subprocess
 import sys
@@ -113,6 +114,22 @@ class ConsolidatedInventoryTests(unittest.TestCase):
         # R01: Model Y Pre-Juniper 2021 and 2024 do not collide
         self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-y.pre-juniper.standard-rwd.2021-2023.bev'").fetchone())
         self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-y.pre-juniper.standard-rwd.bev'").fetchone())
+
+    def test_f01b_one_car_one_id_for_merged_makes(self) -> None:
+        # BYD, XPeng, OMODA and JAECOO: per-year ids are gone, nothing folds across makes, and a car's span
+        # comes only from years its own rows state (undated cars keep NULL, never a guessed span).
+        for mk in ("BYD", "XPENG", "OMODA", "JAECOO"):
+            rows = self.conn.execute("SELECT config_id, model_year, model_year_from, merged_from_json FROM configurations WHERE upper(make)=?", (mk,)).fetchall()
+            self.assertTrue(rows, mk)
+            for r in rows:
+                self.assertNotRegex(r["config_id"], r"\.my20\d\d\.", r["config_id"])
+                self.assertIsNone(r["model_year"], r["config_id"])
+                for old in json.loads(r["merged_from_json"] or "[]"):
+                    self.assertTrue(old.startswith(r["config_id"].split(".")[0] + "."), (old, r["config_id"]))
+                    self.assertRegex(old, r"\.my(\d{4})\.")
+                    self.assertEqual(int(re.search(r"\.my(\d{4})\.", old).group(1)), r["model_year_from"], old)
+        # JAECOO 5 BEV still states no drivetrain, so the selector keeps its visible blocker
+        self.assertIsNone(self.conn.execute("SELECT drivetrain FROM configurations WHERE config_id='jaecoo.5.bev.bev'").fetchone()["drivetrain"])
 
     def test_f02_tesla_model3_eigengewicht_not_conflated_with_adac_curb(self) -> None:
         row = self.conn.execute(
@@ -737,6 +754,9 @@ class PublicOnlySanitizedBranchTests(ConsolidatedInventoryTests):
     def tearDownClass(cls) -> None:
         cls.conn.close()
         cls._tmp.cleanup()
+
+    @unittest.skip("the frozen snapshot predates model_year_from/merged_from; f01/f02 below still check its identities")
+    def test_f01b_one_car_one_id_for_merged_makes(self) -> None: ...
 
     # The frozen audit/rosetta-public-only snapshot predates one-car-one-ID, so f01/f02 assert identity
     # isolation against that snapshot's own per-year ids instead of the merged ones.

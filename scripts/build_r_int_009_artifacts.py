@@ -96,11 +96,11 @@ EV_TCO_SCENARIO_TARGETS: list[tuple[str, str, str]] = [
     ("tesla.model-y.juniper.standard-rwd.bev", "AT", "Tesla Model Y Juniper SR RWD (AT)"),
     ("skoda.elroq.60.bev", "AT", "Skoda Elroq 60 (AT)"),
     ("tesla.model-3.highland.standard-rwd.bev", "DE", "Tesla Model 3 Highland SR RWD (DE)"),
-    ("xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev", "DE", "XPeng G6 Oct 2026 Facelift LR RWD (DE)"),
+    ("xpeng.g6.oct-2026-facelift.rwd-long-range.bev", "DE", "XPeng G6 Oct 2026 Facelift LR RWD (DE)"),
 ]
 PUBLIC_ONLY_FALLBACK_SCENARIO = (
     "tesla.model-y.juniper.long-range-awd.bev",
-    ("xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev", "DE", "XPeng P7+ Oct 2026 LR RWD (DE)"),
+    ("xpeng.p7-plus.oct-2026.rwd-long-range.bev", "DE", "XPeng P7+ Oct 2026 LR RWD (DE)"),
 )
 
 

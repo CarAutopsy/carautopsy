@@ -4,7 +4,8 @@ and one live calculation that must reproduce the recorded FIRST FOUR figure. Exi
 import argparse, json, sys, urllib.error, urllib.request
 
 PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
-INVENTORY = "37cfefe8cd412a1f6990e59558f032800c8775cde347105669fe89a178d10368"
+# carautopsy.db with one config_id per car for Tesla, BYD, XPeng, OMODA and JAECOO (consolidator IDENTITY_MERGE_MAKES)
+INVENTORY = "19faea5052470a551876ad3c288ef06503a7c6124cd18533cfd1aba7a0643724"
 
 
 def get(url):

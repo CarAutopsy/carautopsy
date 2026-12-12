@@ -66,15 +66,15 @@ Queue entries: **198** · By market: `{'AT': 67, 'DE': 131}` · 1 field away: **
 | 56 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Advance 75 kWh | `nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev` | yes | P2 |
 | 57 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Evolve 75 kWh | `nissan.leaf.gen3-2026.evolve-75-kwh.fwd.my2026.bev` | yes | P2 |
 | 58 | 2 | `electric_continuous_power_kw`, `gross_vehicle_weight_kg` | BYD Atto 2 Active | `byd.atto-2.active.bev` | no | P2 |
-| 59 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G6 RWD Standard Range | `xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev` | yes | P2 |
-| 60 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G9 RWD Standard Range | `xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev` | yes | P2 |
-| 61 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng L03 Standard Range | `xpeng.l03.d03v.standard-range.rwd.my2026.bev` | yes | P2 |
-| 62 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ AWD Performance | `xpeng.p7-plus.oct-2026.awd-performance.my2026.bev` | yes | P2 |
-| 63 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Long Range | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | yes | P2 |
-| 64 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Standard Range | `xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev` | yes | P2 |
-| 65 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Long Range (FWD) | `xpeng.x9.h93aevr.long-range-fwd.my2026.bev` | yes | P2 |
-| 66 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Performance (AWD) | `xpeng.x9.h93aevr.performance-awd.my2026.bev` | yes | P2 |
-| 67 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Standard Range (FWD) | `xpeng.x9.h93aevr.standard-range-fwd.my2026.bev` | yes | P2 |
+| 59 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G6 RWD Standard Range | `xpeng.g6.oct-2026-facelift.rwd-standard-range.bev` | yes | P2 |
+| 60 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G9 RWD Standard Range | `xpeng.g9.oct-2026-facelift.rwd-standard-range.bev` | yes | P2 |
+| 61 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng L03 Standard Range | `xpeng.l03.d03v.standard-range.rwd.bev` | yes | P2 |
+| 62 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ AWD Performance | `xpeng.p7-plus.oct-2026.awd-performance.bev` | yes | P2 |
+| 63 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Long Range | `xpeng.p7-plus.oct-2026.rwd-long-range.bev` | yes | P2 |
+| 64 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Standard Range | `xpeng.p7-plus.oct-2026.rwd-standard-range.bev` | yes | P2 |
+| 65 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Long Range (FWD) | `xpeng.x9.h93aevr.long-range-fwd.bev` | yes | P2 |
+| 66 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Performance (AWD) | `xpeng.x9.h93aevr.performance-awd.bev` | yes | P2 |
+| 67 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Standard Range (FWD) | `xpeng.x9.h93aevr.standard-range-fwd.bev` | yes | P2 |
 
 ## DE near-ready (Germany) — acquiring these exact fields closes the DE gap
 
@@ -189,23 +189,23 @@ Queue entries: **198** · By market: `{'AT': 67, 'DE': 131}` · 1 field away: **
 | 107 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Suzuki Vitara / e Vitara e Vitara 61 kWh ALLGRIP-e shine (135 kW / 183 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev` | no | P2 |
 | 108 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | BYD Atto 2 Active | `byd.atto-2.active.bev` | no | P2 |
 | 109 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | BYD Atto 3 EV Design | `byd.atto-3.ev-design.bev` | no | P2 |
-| 110 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Dolphin Comfort (60.4 kWh) | `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | no | P2 |
-| 111 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Dolphin Design (60.4 kWh) | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | no | P2 |
-| 112 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Comfort (RWD 82.5 kWh LFP) | `byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev` | no | P2 |
-| 113 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
-| 114 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
-| 115 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Comfort (RWD) | `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | no | P2 |
-| 116 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Design (AWD) | `byd.sealion-7.eu-2026.design-awd.my2026.bev` | no | P2 |
-| 117 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Excellence (AWD) | `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | no | P2 |
+| 110 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Dolphin Comfort (60.4 kWh) | `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev` | no | P2 |
+| 111 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Dolphin Design (60.4 kWh) | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev` | no | P2 |
+| 112 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Comfort (RWD 82.5 kWh LFP) | `byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev` | no | P2 |
+| 113 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev` | no | P2 |
+| 114 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.bev` | no | P2 |
+| 115 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Comfort (RWD) | `byd.sealion-7.eu-2026.comfort-rwd.bev` | no | P2 |
+| 116 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Design (AWD) | `byd.sealion-7.eu-2026.design-awd.bev` | no | P2 |
+| 117 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Excellence (AWD) | `byd.sealion-7.eu-2026.excellence-awd.bev` | no | P2 |
 | 118 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B05 Life | `leapmotor.b05.life.rwd.my2026.bev` | no | P2 |
 | 119 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 Design / Long Range 67.1 kWh | `leapmotor.b10.design-long-range-67-1-kwh.bev` | no | P2 |
 | 120 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 Life 56.2 kWh | `leapmotor.b10.life-56-2-kwh.bev` | no | P2 |
 | 121 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-DESIGN | `leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev` | no | P2 |
 | 122 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-LOOK | `leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev` | no | P2 |
-| 123 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L AWD Performance Ultra (6-seater) | `xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev` | no | P2 |
-| 124 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L AWD Performance Ultra (7-seater) | `xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev` | no | P2 |
-| 125 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L RWD Long Range Ultra (7-seater) | `xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev` | no | P2 |
-| 126 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | XPeng G9L Standard | `xpeng.g9l.standard.rwd.my2026.bev` | no | P2 |
+| 123 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L AWD Performance Ultra (6-seater) | `xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.bev` | no | P2 |
+| 124 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L AWD Performance Ultra (7-seater) | `xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.bev` | no | P2 |
+| 125 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L RWD Long Range Ultra (7-seater) | `xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.bev` | no | P2 |
+| 126 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | XPeng G9L Standard | `xpeng.g9l.standard.rwd.bev` | no | P2 |
 | 127 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Lotus Emeya 600 / Emeya 900 (MY2025-2026) Emeya 600 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev` | no | P2 |
 | 128 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Lotus Emeya 600 / Emeya 900 (MY2025-2026) Emeya 900 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev` | no | P2 |
 | 129 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Rimac Nevera & Nevera R Nevera (150 units) | `rimac.nevera-nevera-r.nevera-150-units.bev` | no | P2 |

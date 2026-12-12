@@ -74,7 +74,7 @@ Then open http://127.0.0.1:3199/ in the Windows browser. The demo never listens 
 ```
 VM: `bash scripts/shadow_demo.sh verify` and `bash scripts/shadow_demo.sh finance`.
 
-`verify` checks that the engine commit reported by the service equals the pin and that the reported inventory digest equals `37cfefe8cd412a1f6990e59558f032800c8775cde347105669fe89a178d10368`; 26 Tesla cars (one config_id per car) are served, all of which can be estimated once the required inputs are supplied ( only part of them carry a ledger price, see Limits); one live calculation (Tesla Model Y Standard RWD, Austria, the recorded FIRST FOUR inputs) returns 30,464.04 EUR total, 634.67 per month, 0.51 per km with all 9 gateway checks; a request without the acknowledgement is refused.
+`verify` checks that the engine commit reported by the service equals the pin and that the reported inventory digest equals `19faea5052470a551876ad3c288ef06503a7c6124cd18533cfd1aba7a0643724`; 26 Tesla cars (one config_id per car) are served, all of which can be estimated once the required inputs are supplied ( only part of them carry a ledger price, see Limits); one live calculation (Tesla Model Y Standard RWD, Austria, the recorded FIRST FOUR inputs) returns 30,464.04 EUR total, 634.67 per month, 0.51 per km with all 9 gateway checks; a request without the acknowledgement is refused.
 
 `finance` proves: cash and loan scenarios (zero and 100 % residual, zero down payment, zero rate, terms from 1 to 600 months including loans longer than the ownership period, 1/4/10 years, Austria and Germany) are all accepted by the gateway's contract checks and reconcile to the cent against closed-form annuity identities.
 

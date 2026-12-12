@@ -48,11 +48,11 @@ class RosettaRInt009Tests(unittest.TestCase):
         # Historical research isolation (Tesla Pre-Highland, XPeng Original P7, XPeng G9 Oct 2025 Historical)
         self.assertEqual(by_id["tesla.model-3.pre-highland.standard-range-plus.rwd.bev"]["segment"], "Historical research")
         self.assertEqual(by_id["xpeng.p7.original-2023-2024.rwd-long-range.bev"]["segment"], "Historical research")
-        self.assertEqual(by_id["xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev"]["segment"], "Historical research")
+        self.assertEqual(by_id["xpeng.g9.oct-2025-historical.rwd-long-range.bev"]["segment"], "Historical research")
 
         # Active European commercial models
         self.assertEqual(by_id["tesla.model-y.juniper.long-range-awd.bev"]["segment"], "European commercial")
-        self.assertEqual(by_id["xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev"]["segment"], "European commercial")
+        self.assertEqual(by_id["xpeng.g6.oct-2026-facelift.rwd-long-range.bev"]["segment"], "European commercial")
         self.assertEqual(by_id["renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev"]["segment"], "European commercial")
 
         # Ready checks never pass with missing statutory inputs
