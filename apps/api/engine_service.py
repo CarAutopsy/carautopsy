@@ -24,10 +24,10 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-if str(SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS))
+DATA_CONNECTORS = ROOT / "data-connectors"
+for _p in (str(ROOT), str(SCRIPTS), str(DATA_CONNECTORS)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 from tco_adapter import adapt_record  # noqa: E402
 from tco_engine import calculate_tco, load_country_config, publication_metadata  # noqa: E402
@@ -36,6 +36,15 @@ from engine.report.assemble import finalize, vehicle_from_tco  # noqa: E402
 from engine.report.render_html import render_html  # noqa: E402
 from engine.report import validate as report_validate  # noqa: E402
 from engine.finance import cash_purchase, lease, loan, vehicle_from_finance  # noqa: E402
+from data_connectors.flight_providers import (  # noqa: E402
+    search_ignav, search_serpapi, search_duffel,
+    dedup_results, build_round_trip, ConvergedFlightSearch,
+    load_rates, to_eur,
+    IGNAV_PROVIDER_ID, SERPAPI_PROVIDER_ID, DUFFEL_PROVIDER_ID,
+)
+
+FLIGHT_RATES = load_rates()
+FLIGHT_PROVIDER_PRIORITY = [IGNAV_PROVIDER_ID, SERPAPI_PROVIDER_ID]
 
 VARIANT_DIR = ROOT / "catalog" / "variants"
 ALLOWED_ORIGINS = {"http://localhost:3000", "http://127.0.0.1:3000"}
@@ -717,6 +726,71 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
     return {"report": report, "html": html, "mode": mode, "mode_reasons": reasons}
 
 
+def _converged_flight_search(origin: str, destination: str, departure_date: str,
+                             return_date: str | None = None) -> dict[str, Any]:
+    """Converged flight search across Ignav (primary) and SerpApi (secondary).
+
+    Queries Ignav first.  If Ignav returns AUTH_DENIED, MISSING_SECRET or
+    RETRYABLE_FAILURE with zero offers, falls back to SerpApi.  Results are
+    deduplicated provider-independently and normalized to the common
+    FlightOffer contract.  Duffel is never queried (disabled).
+    """
+    ignav_result = search_ignav(
+        origin=origin, destination=destination, departure_date=departure_date,
+        return_date=return_date, rates=FLIGHT_RATES,
+    )
+
+    results = [ignav_result]
+    ignav_offers = ignav_result.offers
+
+    # Fall back to SerpApi when Ignav cannot provide offers.
+    ignav_unusable = (
+        ignav_result.status in {"AUTH_DENIED", "MISSING_SECRET", "RETRYABLE_FAILURE", "TRANSPORT_FAILURE"}
+        and len(ignav_offers) == 0
+    )
+    if ignav_unusable:
+        serpapi_result = search_serpapi(
+            origin=origin, destination=destination, departure_date=departure_date,
+            return_date=return_date, rates=FLIGHT_RATES,
+        )
+        results.append(serpapi_result)
+
+    # Duffel is intentionally disabled — never queried.
+
+    merged = dedup_results(results, provider_priority=FLIGHT_PROVIDER_PRIORITY)
+
+    # Round-trip accounting when both outbound and return dates are present.
+    round_trips = None
+    if return_date and len(merged) >= 2:
+        rt_quotes = []
+        for i, outbound in enumerate(merged):
+            for ret in merged[i + 1:]:
+                if outbound.origin_airport == ret.destination_airport and \
+                   outbound.destination_airport == ret.origin_airport:
+                    quote = build_round_trip(outbound, ret, rates=FLIGHT_RATES)
+                    if quote.is_valid:
+                        rt_quotes.append(quote.to_dict())
+        if rt_quotes:
+            round_trips = sorted(rt_quotes, key=lambda q: q["total_price_eur"] or float("inf"))
+
+    return {
+        "origin_airport": origin,
+        "destination_airport": destination,
+        "departure_date": departure_date,
+        "return_date": return_date,
+        "offers": [o.to_dict() for o in merged],
+        "total_offers": len(merged),
+        "providers_queried": [r.provider for r in results],
+        "providers_successful": [r.provider for r in results if r.status == "OK" and len(r.offers) > 0],
+        "deduplicated": True,
+        "network_calls_total": sum(r.network_calls for r in results),
+        "retry_count_total": sum(r.retry_count for r in results),
+        "round_trips": round_trips,
+        "classification": "RESEARCH_ONLY",
+        "evidence_class": "SYNTHETIC_FIXTURE_UNVERIFIED",
+    }
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -772,6 +846,24 @@ class Handler(BaseHTTPRequestHandler):
                     return
                 adapted = _adapted(record)
                 _json(self, 200, {"record": _customer_record(record), "adapter": adapted})
+            elif parsed.path == "/flights/search":
+                qs = parse_qs(parsed.query)
+                origin = qs.get("origin", [""])[0].strip().upper()
+                destination = qs.get("destination", [""])[0].strip().upper()
+                departure_date = qs.get("departure_date", [""])[0].strip()
+                return_date = qs.get("return_date", [""])[0].strip() or None
+                if not origin or not destination or not departure_date:
+                    _json(self, 422, {"error": "origin, destination and departure_date are required"})
+                    return
+                result = _converged_flight_search(origin, destination, departure_date, return_date)
+                _json(self, 200, result)
+            elif parsed.path == "/flights/health":
+                _json(self, 200, {
+                    "ignav_configured": ignav_key_present(),
+                    "serpapi_configured": serpapi_key_present(),
+                    "duffel_disabled": DUFFEL_DISABLED,
+                    "classification": "RESEARCH_ONLY",
+                })
             else:
                 _json(self, 404, {"error": "not found"})
         except Exception as exc:

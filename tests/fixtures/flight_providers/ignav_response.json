@@ -1,0 +1,95 @@
+{
+  "offers": [
+    {
+      "offer_id": "IGN-001",
+      "origin_airport": "TPE",
+      "destination_airport": "MNL",
+      "departure_date": "2027-01-15",
+      "return_date": "2027-01-17",
+      "price_native": 8500,
+      "price_currency": "TWD",
+      "legs": [
+        {
+          "carrier": "IG",
+          "flight_number": "IG123",
+          "origin_airport": "TPE",
+          "destination_airport": "MNL",
+          "departure_utc": "2027-01-15T01:30:00Z",
+          "arrival_utc": "2027-01-15T04:30:00Z",
+          "duration_minutes": 180,
+          "cabin": "economy"
+        },
+        {
+          "carrier": "IG",
+          "flight_number": "IG124",
+          "origin_airport": "MNL",
+          "destination_airport": "TPE",
+          "departure_utc": "2027-01-17T08:00:00Z",
+          "arrival_utc": "2027-01-17T11:00:00Z",
+          "duration_minutes": 180,
+          "cabin": "economy"
+        }
+      ],
+      "baggage": {
+        "carry_on_included": true,
+        "carry_on_max_kg": 7,
+        "checked_included": false,
+        "checked_max_kg": 20,
+        "checked_fee_native": 1200,
+        "checked_fee_currency": "TWD"
+      },
+      "mandatory_charges": [
+        {
+          "name": "fuel_surcharge",
+          "amount_native": 300,
+          "currency": "TWD",
+          "description": "Fuel surcharge per passenger"
+        }
+      ],
+      "expiry_utc": "2027-01-10T23:59:59Z",
+      "freshness_checked_utc": "2026-12-12T09:00:00Z"
+    },
+    {
+      "offer_id": "IGN-002",
+      "origin_airport": "TPE",
+      "destination_airport": "MNL",
+      "departure_date": "2027-01-15",
+      "return_date": "2027-01-17",
+      "price_native": 9200,
+      "price_currency": "TWD",
+      "legs": [
+        {
+          "carrier": "CI",
+          "flight_number": "CI801",
+          "origin_airport": "TPE",
+          "destination_airport": "MNL",
+          "departure_utc": "2027-01-15T06:00:00Z",
+          "arrival_utc": "2027-01-15T09:00:00Z",
+          "duration_minutes": 180,
+          "cabin": "economy"
+        },
+        {
+          "carrier": "CI",
+          "flight_number": "CI802",
+          "origin_airport": "MNL",
+          "destination_airport": "TPE",
+          "departure_utc": "2027-01-17T14:00:00Z",
+          "arrival_utc": "2027-01-17T17:00:00Z",
+          "duration_minutes": 180,
+          "cabin": "economy"
+        }
+      ],
+      "baggage": {
+        "carry_on_included": true,
+        "carry_on_max_kg": 7,
+        "checked_included": true,
+        "checked_max_kg": 30,
+        "checked_fee_native": null,
+        "checked_fee_currency": null
+      },
+      "mandatory_charges": [],
+      "expiry_utc": "2027-01-10T23:59:59Z",
+      "freshness_checked_utc": "2026-12-12T09:00:00Z"
+    }
+  ]
+}
