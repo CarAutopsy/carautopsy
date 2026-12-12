@@ -103,7 +103,8 @@ await step("19-report-a4-matches-page", (r) => r.pages === 1 && r.match.every(Bo
   return { pages: (raw.match(/\/Type\s*\/Page[^s]/g) ?? []).length, a4: /MediaBox\s*\[\s*0\s+0\s+59[0-9.]+\s+84[0-9.]+/.test(raw), match: nums.map((n) => text.includes(Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))), operating: r.operating };
 });
 await step("20-tesla-model3-missing-inputs-visible", (r) => (/Missing inputs/.test(r.list) && blocked(r)) || "no missing list or not blocked", async () => {
-  await choose("tesla.model-3.highland.long-range-rwd.bev"); const list = await page.locator("[data-testid=missing-list]").innerText(); return { list, ...(await calculate()) };
+  // Model 3 now gets a derived own weight (curb - 75 kg); this car has no weight data at all, so inputs stay missing.
+  await choose("tesla.model-y.pre-juniper.long-range-awd.bev"); const list = await page.locator("[data-testid=missing-list]").innerText(); return { list, ...(await calculate()) };
 });
 
 // F02: a figure may only be shown while it still matches the inputs that produced it.
