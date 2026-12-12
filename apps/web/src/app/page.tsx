@@ -110,7 +110,7 @@ export default function Calculator() {
     setProfileUsed(profile.case); setPrice(String(profile.gross_price_eur));
     setVals(Object.fromEntries(INPUTS.map((f) => [f.key, String(profile[f.key])])));
   };
-  const useLedger = () => {
+  const restoreLedgerInputs = () => {
     if (!cfg) return;
     seq.current += 1; setOutcome(null); setAck(false); setTouched([]); setProfileUsed(""); setPriceReference("");
     const pf = cfg.markets[market].price.prefill;
@@ -171,7 +171,7 @@ export default function Calculator() {
             <label>Variant<select name="variant" value={id} disabled={!modelYear || !variants.length} onChange={(e) => { clearVehicle(); setId(e.target.value); }}><option value="" disabled>Select variant</option>{variants.map((v) => <option key={v.inventory_config_id} value={v.inventory_config_id}>{variantLabel(v, variants)}</option>)}</select></label>
           </div>
           {modelYear === "unknown" && <p className="tag">Undated research records: these are not presumed to be a particular model year.</p>}
-          {cfg?.reference_profile && <p data-testid="reference-profile" className="tag">{profileUsed ? `Reference scenario ${profileUsed} loaded. Values are documented hypothetical inputs, not verified ledger values or market quotations. ` : "A complete, previously exercised reference scenario is available for this exact research record. "}<button type="button" onClick={profileUsed ? useLedger : loadProfile}>{profileUsed ? "Use ledger inputs instead" : "Load complete reference inputs"}</button></p>}
+          {cfg?.reference_profile && <p data-testid="reference-profile" className="tag">{profileUsed ? `Reference scenario ${profileUsed} loaded. Values are documented hypothetical inputs, not verified ledger values or market quotations. ` : "A complete, previously exercised reference scenario is available for this exact research record. "}<button type="button" onClick={profileUsed ? restoreLedgerInputs : loadProfile}>{profileUsed ? "Use ledger inputs instead" : "Load complete reference inputs"}</button></p>}
           {cfg && <p className="tag" data-testid="identity">Inventory ID {cfg.inventory_config_id} · MASTER ID {cfg.ca_id ?? "none"} · research identity, not accepted · price reference: {m?.selector?.commercial ?? "none"} (not an availability statement) · verified: {m?.selector?.verified_eligible ? "yes" : "no"}</p>}
           {cfg && !cfg.in_master && <p role="alert" className="missing" data-testid="blocker">{cfg.blocker}</p>}
         </fieldset>

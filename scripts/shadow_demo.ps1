@@ -19,8 +19,10 @@ function Assert-Prerequisites {
   & $Py -c "import zoneinfo; zoneinfo.ZoneInfo('Europe/Vienna')" 2>$null
   if ($LASTEXITCODE -ne 0) { throw "Python time-zone data is missing: run   $Py -m pip install tzdata" }
   $node = Get-Command node -ErrorAction SilentlyContinue
-  if (-not $node) { throw "Node.js 22 was not found on PATH." }
-  if ((& node -p "process.versions.node.split('.')[0]") -ne "22") { throw "Node.js 22 is required (found $(& node -v))." }
+  if (-not $node) { throw "Node.js was not found on PATH." }
+  # --version requires no embedded JavaScript quotes, which PowerShell 5.1 can strip.
+  $nodeVersion = (& node --version)
+  if ($LASTEXITCODE -ne 0 -or $nodeVersion -notmatch '^v(22|26)\.\d+\.\d+') { throw "Node.js 22 or 26 is required (found $nodeVersion)." }
   if (-not (Test-Path (Join-Path $Repo "apps\web\node_modules"))) { throw "Run once:  cd apps\web ; npm ci" }
 }
 switch ($Action) {
@@ -33,7 +35,7 @@ switch ($Action) {
     foreach ($port in $GatewayPort, $WebPort) { if (Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue) { throw "Port $port is already in use" } }
     New-Item -ItemType Directory -Force (Split-Path $PidFile) | Out-Null
     $p = Start-Process -PassThru -WindowStyle Hidden -FilePath $Py -WorkingDirectory $Repo -RedirectStandardOutput (Join-Path $Repo ".shadow\demo.log") -RedirectStandardError (Join-Path $Repo ".shadow\demo.err.log") `
-         -ArgumentList @("scripts\shadow_up.py", "--chronos-root", $ChronosRoot, "--web", "--gateway-port", $GatewayPort, "--web-port", $WebPort)
+         -ArgumentList @("scripts\shadow_up.py", "--chronos-root", ('"{0}"' -f $ChronosRoot), "--web", "--gateway-port", $GatewayPort, "--web-port", $WebPort)
     $p.Id | Set-Content $PidFile
     Write-Host "Starting (first start builds the site, about 1-2 minutes). Process $($p.Id)."
     for ($i = 0; $i -lt 120; $i++) { Start-Sleep 3; try { Invoke-WebRequest "http://127.0.0.1:$WebPort/" -UseBasicParsing -TimeoutSec 3 | Out-Null; break } catch { if ($p.HasExited) { throw "The launcher exited; see .shadow\demo.err.log" } } }
