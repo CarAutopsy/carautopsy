@@ -1,0 +1,132 @@
+{
+ "schema_version": "dragon-xpeng-b004a-source-manifest-1",
+ "packet": "DRAGON-XPENG-EUROPE-B004-A",
+ "generated_at_utc": "2026-12-08T00:28:00Z",
+ "basis": "B002 sources.json pinned 13 sha256-verified XPENG PDFs; the binaries were never committed, so B004-A restores the corpus byte-exactly from the pinned official s-cdn.xpeng.com URLs and verifies every sha256 before extraction",
+ "retrieval_method": "urllib GET, research User-Agent; UTC timestamp recorded per file",
+ "verification": {
+  "expected": 13,
+  "verified": 13,
+  "all_match": true
+ },
+ "sources": [
+  {
+   "id": "g6-de-2026-10",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf",
+   "sha256_expected": "b2115ea19d2ece771144d727410531f8a7af931a73dcad44933a85d98f5619bc",
+   "sha256_observed": "b2115ea19d2ece771144d727410531f8a7af931a73dcad44933a85d98f5619bc",
+   "bytes": 1069701,
+   "retrieved_at_utc": "2026-12-08T00:12:17Z",
+   "match": true
+  },
+  {
+   "id": "g9-de-2026-10",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf",
+   "sha256_expected": "45389a213089f43c8752b57959060248f88b3d02524811cbef81887e05f8c369",
+   "sha256_observed": "45389a213089f43c8752b57959060248f88b3d02524811cbef81887e05f8c369",
+   "bytes": 779815,
+   "retrieved_at_utc": "2026-12-08T00:12:18Z",
+   "match": true
+  },
+  {
+   "id": "g9-de-2025-10",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-02-17/29c223a7813c40d5976fd1717282436a.pdf",
+   "sha256_expected": "46a451f823d83dd0b88fb960c292476548fa26933ce84965aab94836404ee0b5",
+   "sha256_observed": "46a451f823d83dd0b88fb960c292476548fa26933ce84965aab94836404ee0b5",
+   "bytes": 1687188,
+   "retrieved_at_utc": "2026-12-08T00:12:18Z",
+   "match": true
+  },
+  {
+   "id": "p7plus-de-2026-11",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/48fbcb09ca414e8aa700f91dba452733.pdf",
+   "sha256_expected": "c1f08b88d5ead73163f01b92a93700a6f02c753ae29790f3c7725f96dbe4605d",
+   "sha256_observed": "c1f08b88d5ead73163f01b92a93700a6f02c753ae29790f3c7725f96dbe4605d",
+   "bytes": 538953,
+   "retrieved_at_utc": "2026-12-08T00:12:18Z",
+   "match": true
+  },
+  {
+   "id": "p7plus-at-2026-11",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/103da1d9faea4257ba5bb6e6647b5f4f.pdf",
+   "sha256_expected": "9bb98335f5735fdfc755329adc53ddb25a2e8a0a18ac2072c98dea81d70b0e44",
+   "sha256_observed": "9bb98335f5735fdfc755329adc53ddb25a2e8a0a18ac2072c98dea81d70b0e44",
+   "bytes": 538703,
+   "retrieved_at_utc": "2026-12-08T00:12:18Z",
+   "match": true
+  },
+  {
+   "id": "p7plus-at-2026-07",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-07-31/f93d0791710145e3869099694fe97ea6.pdf",
+   "sha256_expected": "4980ab580e2a7a0ba3449d0b9a4936ed35008d0ddb400bceeddfcc7d00aacb72",
+   "sha256_observed": "4980ab580e2a7a0ba3449d0b9a4936ed35008d0ddb400bceeddfcc7d00aacb72",
+   "bytes": 770774,
+   "retrieved_at_utc": "2026-12-08T00:12:18Z",
+   "match": true
+  },
+  {
+   "id": "p7plus-de-2026-02",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-03-03/479f3b1635e94ef292061e6c8dadcd7d.pdf",
+   "sha256_expected": "6f50f57014b18a6a8d2448cedf25113245d3c9db923c8de4937c4f52d35d7658",
+   "sha256_observed": "6f50f57014b18a6a8d2448cedf25113245d3c9db923c8de4937c4f52d35d7658",
+   "bytes": 730415,
+   "retrieved_at_utc": "2026-12-08T00:12:19Z",
+   "match": true
+  },
+  {
+   "id": "p7plus-nl-2026-02",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-02-26/4a40b9e539e54452834b653671dd9475.pdf",
+   "sha256_expected": "dc6988d62617973b149d40aea4bb8262adf2300fec8acde6206ab91144cfca6c",
+   "sha256_observed": "dc6988d62617973b149d40aea4bb8262adf2300fec8acde6206ab91144cfca6c",
+   "bytes": 2057312,
+   "retrieved_at_utc": "2026-12-08T00:12:19Z",
+   "match": true
+  },
+  {
+   "id": "l03-de-2026-10",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-10-08/065b977dab264145b5a928143fae2f97.pdf",
+   "sha256_expected": "262147a7587b39e4be2866825ec7ea4810832245717d9b730e02c7eb593f3be6",
+   "sha256_observed": "262147a7587b39e4be2866825ec7ea4810832245717d9b730e02c7eb593f3be6",
+   "bytes": 243140,
+   "retrieved_at_utc": "2026-12-08T00:12:19Z",
+   "match": true
+  },
+  {
+   "id": "x9-de-2026-11",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/862978fe309a4f8992a54160720278b9.pdf",
+   "sha256_expected": "c0a496d6e3761e2ac7d7d2cd2fe83e3b06c66beb9b3de141f186b88311f073b4",
+   "sha256_observed": "c0a496d6e3761e2ac7d7d2cd2fe83e3b06c66beb9b3de141f186b88311f073b4",
+   "bytes": 364688,
+   "retrieved_at_utc": "2026-12-08T00:12:20Z",
+   "match": true
+  },
+  {
+   "id": "x9-at-2026-05",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-05-13/7559d7aa0dd245f0938dc87140c5f225.pdf",
+   "sha256_expected": "3fa5dbfbb2c2ea41a75be9205f6bc83c11154b2d895348bc0960df14111f5c24",
+   "sha256_observed": "3fa5dbfbb2c2ea41a75be9205f6bc83c11154b2d895348bc0960df14111f5c24",
+   "bytes": 294115,
+   "retrieved_at_utc": "2026-12-08T00:12:20Z",
+   "match": true
+  },
+  {
+   "id": "p7-no-2024-01",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2025-01-30/d248818b82974991ade029b6284921d1.pdf",
+   "sha256_expected": "9f99d8c6dfd2351eadd26ff67365cbe34c4f814a7ea5f02706c958b318f2a2d2",
+   "sha256_observed": "9f99d8c6dfd2351eadd26ff67365cbe34c4f814a7ea5f02706c958b318f2a2d2",
+   "bytes": 356263,
+   "retrieved_at_utc": "2026-12-08T00:12:20Z",
+   "match": true
+  },
+  {
+   "id": "p7-se-2023-05",
+   "url": "https://a-cdn.xpeng.com/www/public/static/pdf/SW-P7-Specsheet-min.b299212f.pdf",
+   "sha256_expected": "ee36c0cf0b45930447aa072ef283e0caae483969b031c1116b01cf165ddc02a2",
+   "sha256_observed": "ee36c0cf0b45930447aa072ef283e0caae483969b031c1116b01cf165ddc02a2",
+   "bytes": 7910752,
+   "retrieved_at_utc": "2026-12-08T00:12:20Z",
+   "match": true
+  }
+ ],
+ "storage_note": "PDF binaries kept local under data/research/captures/red-dragon-b004/ (uncommitted, same convention as B002/B003); sha256 pins make them reproducible"
+}

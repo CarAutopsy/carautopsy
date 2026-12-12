@@ -1,0 +1,50 @@
+{
+  "schema_version": "red-dragon-sources-1",
+  "packet": "RED-DRAGON-OMODA-JAECOO-EU-B002",
+  "sources": [
+    {
+      "source_id": "astra-tas-personenwagen",
+      "publisher": "ASTRA/FEDRO IVZ Open Data",
+      "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+      "release": "TAS-PW-2026-12-04",
+      "retrieved_at": "2026-12-08",
+      "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+      "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED"
+    },
+    {
+      "source_id": "omoda-de",
+      "url": "https://www.omoda.de/",
+      "publisher": "OMODA Germany official site",
+      "retrieved_at": "2026-12-08",
+      "status": "reachable (HTTP 200, 493 KB SPA)",
+      "finding": "JS-rendered; prices/models not server-side extractable"
+    }
+  ],
+  "connectivity": {
+    "reachable": [
+      "omoda.de",
+      "chery.cn",
+      "fulwin.chery.cn",
+      "exeedcars.com",
+      "miit.gov.cn"
+    ],
+    "unreachable_or_failed": [
+      "omoda.eu",
+      "jaecoo.eu",
+      "omoda.es",
+      "jaecoo.es",
+      "omoda.it",
+      "jaecoo.it",
+      "omoda.co.uk",
+      "jaecoo.co.uk",
+      "omoda.fr",
+      "omoda.nl",
+      "omoda.at",
+      "jaecoo.at",
+      "jaecoo.de",
+      "icar.cn",
+      "jettour.com.cn",
+      "exeed.cn"
+    ]
+  }
+}

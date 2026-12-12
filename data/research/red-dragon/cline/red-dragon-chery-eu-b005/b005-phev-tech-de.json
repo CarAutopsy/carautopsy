@@ -1,0 +1,53 @@
+{
+ "schema_version": "red-dragon-chery-eu-b005-observations-3",
+ "packet": "RED-DRAGON-CHERY-EU-B005",
+ "batch": 3,
+ "evidence_status": "UNVERIFIED / RESEARCH_ONLY",
+ "retrieved_at_utc": "2026-12-08",
+ "source_base": "https://www.omodajaecoo-auto.de (official; PHEV tech pages live under /modelle/<model>/phev-technische-daten - the model landing slugs are jaecoo-7 and omoda-9 without the -phev suffix)",
+ "JAECOO_7_PHEV": {
+  "page": "/modelle/jaecoo-7/phev-technische-daten",
+  "variant_lineup": {"Select": 36900, "Exclusive": 39490},
+  "engine": {"power_kw": 105, "torque_nm": 215, "displacement_cc": 1499, "tank_l": 60},
+  "e_motor": {"power_kw": 150, "continuous_power_kw": 70, "torque_nm": 310},
+  "system": {"power_kw": 205, "torque_nm": 365, "gearbox": "DHT-Hybridgetriebe", "drive": "Vorderradantrieb (FWD)"},
+  "battery": {"type": "LFP", "kwh": 18.3, "ac_kw": 6.6, "ac_time_0_100_min": 200, "dc_kw": 40, "dc_time_30_80_min": 20, "port": "Typ 2 + CCS Combo 2", "v2l_kw": 3.3},
+  "performance": {"vmax_kmh": 180, "accel_0_100_s": 8.5, "eaer_km": 90, "total_range_wltp_km": 1200,
+                  "weighted": "2,4 l/100 km plus 15,1 kWh/100 km", "discharged_l_100km": 6.0,
+                  "co2_g_km": 54, "co2_classes": "gewichtet B / entladen E", "euro_class": "Euro 6E-b"},
+  "safety": {"airbags": 8, "euro_ncap": "5 Sterne (2025)"},
+  "warranty": "same DE terms as batch 1-2 (7y/150.000 km, 8y/160.000 km battery+E-drivetrain, 3y paint, 12y perforation, 3y assistance, mobility service, 10y parts)"
+ },
+ "OMODA_9_PHEV": {
+  "page": "/modelle/omoda-9/phev-technische-daten",
+  "variant_lineup": {"Exclusive": 52900},
+  "engine": {"power_kw": 105, "torque_nm": 215, "displacement_cc": 1499, "tank_l": 70},
+  "e_motor": {"power_kw": 340, "continuous_power_kw": 164, "torque_nm": 700},
+  "system": {"power_kw": 395, "torque_nm": 650, "gearbox": "3DHT-Hybridgetriebe", "drive": "Allradantrieb (AWD)"},
+  "battery": {"type": "LMFP", "kwh": 34.5, "ac_kw": 6.6, "ac_time_0_100_min": 330, "dc_kw": 65, "dc_time_30_80_min": 25, "port": "Typ 2 + CCS Combo 2", "v2l_kw": 6.6,
+              "note": "LMFP (lithium manganese iron phosphate) - first LMFP pack documented in this lane; distinct from LFP and NCM"},
+  "performance": {"vmax_kmh": 180, "accel_0_100_s": 4.9, "eaer_km": 145, "total_range_wltp_km": 1100,
+                  "weighted": "1,6 l/100 km plus 19,5 kWh/100 km", "discharged_l_100km": 6.9,
+                  "co2_g_km": 38, "co2_classes": "gewichtet B / entladen F", "euro_class": "Euro 6e-b"},
+  "dimensions": {"length_mm": 4775, "width_mm": 1920, "height_mm": 1671, "wheelbase_mm": 2800},
+  "weights": {"kerb_kg": 2270, "gvw_kg": 2717, "towing_unbraked_braked_kg": "750/1.500", "boot_l": "471 / 1.783", "roof_kg": 70},
+  "chassis": {"wheels": "20 Zoll", "dampers": "adaptives Daempfersystem", "drive_modes": ["Eco", "Normal", "Sport", "Schnee", "Sand", "Off-Road"]},
+  "warranty_note": "identical DE terms plus footnote: 'Die Garantiebedingungen unterliegen den Bestimmungen des offiziellen Service- und Garantiehandbuchs. Es gilt das zuerst eintretende Ereignis.'"
+ },
+ "de_lineup_status_after_batch_3": {
+  "complete": ["OMODA 5 HEV", "OMODA 5 EV", "OMODA 9 PHEV", "JAECOO 5 HEV", "JAECOO 5 EV", "JAECOO 7 PHEV"],
+  "not_offered_in_de": ["OMODA 7", "JAECOO 8", "EXLANTIX ES", "EXLANTIX ET"],
+  "ledger_targets_addressed": ["OMODA 5 (2 public -> now 3 DE configs evidenced)", "OMODA 9 (1 public -> tech data now evidenced)"],
+  "first100_fields_gained": ["electric_continuous_power_kw (Dauernennleistung): OMODA 5 EV 67, JAECOO 5 EV 67, JAECOO 5 HEV e-motor 70, JAECOO 7 PHEV e-motor 70, OMODA 9 PHEV e-motor 164",
+                            "battery_chemistry: LFP (EVs), NCM 1.83 (HEV), LFP 18.3 (JAECOO 7 PHEV), LMFP 34.5 (OMODA 9 PHEV)",
+                            "tyre_size: JAECOO 5 235/55 R18; OMODA 5 EV 18 Zoll; OMODA 9 20 Zoll",
+                            "dc charging protocols per model (10-80% 34 min @130 kW EVs; 30-80% 20 min @40 kW / 25 min @65 kW PHEVs)"]
+ },
+ "next_batches": [
+  "batch 4: BYD (Dolphin, Seal, Sealion 7, Seal U, Shark) - bydauto.at & byd.com/de official price/tech PDFs per dispatch #303 suggested sources",
+  "batch 5: MG (MG3 Hybrid+, HS, ZS, MG4 EV, MGS5 EV) - mgmotor.de / mgmotor.at official sources",
+  "batch 6: Dongfeng Mage + Forthing 4/5/7/9 - EU availability check first (dispatch notes them as zero-config gaps)",
+  "AT pricing pass for all researched models (Austrian official sites to be located; omoda.at is not the car brand)"
+ ]
+}
+

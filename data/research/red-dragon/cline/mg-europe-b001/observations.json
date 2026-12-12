@@ -1,0 +1,70 @@
+{
+  "schema_version": "dragon-mg-observations-1",
+  "packet": "DRAGON-MG-EUROPE-B001 (lane kickoff)",
+  "status": "INITIAL - core tables extracted; remaining variants to be completed in B002 of this lane",
+  "observations": [
+    {
+      "observation_id": "DRAGON_MG_MG4URBAN_STD",
+      "model": "MG4 Urban (Comfort) Standard Range",
+      "source": "mg4-urban-at-12.26 (tech-data table)",
+      "fields": {
+        "battery_gross_kwh": 42.8, "battery_net_kwh": 41.9, "battery_chemistry": "LFP", "battery_max_operating_voltage_v": 364.8, "battery_nominal_voltage_v": 302.4,
+        "peak_power_ps": 149, "peak_power_kw": 110, "torque_nm": 250, "accel_0_100_s": 9.6, "vmax_kmh": 160,
+        "charge_port": "Type 2 + CCS", "ac_onboard_kw": 11, "dc_peak_kw": 82,
+        "charge_time_2p2kw_10_100_h": 22.5, "charge_time_7kw_10_100_h": 7.5, "charge_time_50kw_10_80_min": 40, "charge_time_150kw_10_80_min": 28,
+        "consumption_wltp_combined_kwh_100km": 15.5, "consumption_wltp_city_kwh_100km": 9.9,
+        "range_wltp_combined_km": 325, "range_wltp_city_km": 478, "co2_g_km": 0,
+        "kerb_weight_kg": 1460, "brake_disc_front_mm": 280, "brake_disc_rear_mm": 272,
+        "suspension": "MacPherson front / torsion beam rear",
+        "service_interval": "1 Jahr / 24.000 km", "vehicle_warranty": "7 Jahre / 150.000 km (AT)",
+        "price_eur": null, "price_gap_reason": "brochure carries no price table (site promotes AKTIONSPREISE via configurator); ledger has AT 19.990 EUR from another source"
+      }
+    },
+    {
+      "observation_id": "DRAGON_MG_MG4URBAN_LONG",
+      "model": "MG4 Urban (Comfort) Long Range",
+      "fields": { "battery_gross_kwh": 53.9, "battery_net_kwh": 52.8, "battery_chemistry": "LFP", "battery_max_operating_voltage_v": 387.6, "battery_nominal_voltage_v": 321.3, "peak_power_ps": 160, "peak_power_kw": 118, "torque_nm": 250, "accel_0_100_s": 9.5, "vmax_kmh": 160, "ac_onboard_kw": 11, "dc_peak_kw": 87, "charge_time_2p2kw_10_100_h": 28, "charge_time_7kw_10_100_h": 9, "charge_time_50kw_10_80_min": 50, "charge_time_150kw_10_80_min": 30, "consumption_wltp_combined_kwh_100km": 15.3, "consumption_wltp_city_kwh_100km": 10.0, "range_wltp_combined_km": 416, "range_wltp_city_km": 601, "kerb_weight_kg": 1520, "brake_disc_front_mm": 300, "brake_disc_rear_mm": 300, "service_interval": "1 Jahr / 24.000 km", "vehicle_warranty": "7 Jahre / 150.000 km (AT)" }
+    },
+    {
+      "observation_id": "DRAGON_MG_MG4URBAN_LUX",
+      "model": "MG4 Urban Luxury / Design Edition",
+      "fields": { "battery_gross_kwh": 53.9, "battery_net_kwh": 52.8, "battery_chemistry": "LFP", "peak_power_ps": 160, "peak_power_kw": 118, "torque_nm": 250, "accel_0_100_s": 9.5, "vmax_kmh": 160, "ac_onboard_kw": 11, "dc_peak_kw": 87, "consumption_wltp_combined_kwh_100km": 15.5, "consumption_wltp_city_kwh_100km": 10.0, "range_wltp_combined_km": 405, "range_wltp_city_km": 602, "kerb_weight_kg": 1520, "battery_preconditioning": "Batterie-Vorkonditionierung (Luxury feature per brochure)" }
+    },
+    {
+      "observation_id": "DRAGON_MG_MGS5EV_CORE",
+      "model": "MGS5 EV (partial extraction)",
+      "source": "mgs5ev-at-7.26",
+      "fields": { "battery_gross_kwh_by_variant": { "Comfort Standard": 49, "Comfort Long": 64, "Luxury Long": 64 }, "battery_net_kwh_by_variant": { "Comfort Standard": 47.1, "Comfort Long": 62.1, "Luxury Long": 62.1 }, "accel_0_100_s_by_variant": { "Comfort Standard": 8.0, "Comfort Long": 6.3, "Luxury Long": 6.3 }, "kerb_weight_kg_by_variant": { "Comfort Standard": 1635, "Comfort Long": 1680, "Luxury Long": 1725 }, "range_wltp_km_max": 480, "vehicle_warranty": "7 Jahre / 150.000 km", "status": "power/charging/consumption rows not yet extracted - B002 of this lane" }
+    },
+    {
+      "observation_id": "DRAGON_MG_HS_PHEV",
+      "model": "MG HS PHEV",
+      "source": "mg-hs-range-at-7.26",
+      "fields": { "battery_gross_kwh": 21.4, "battery_net_kwh": 20.1, "electric_range_wltp_km": 100, "status": "system power, engine specs, fuel consumption not yet extracted - B002 of this lane" }
+    },
+    {
+      "observation_id": "DRAGON_MG_IM5_DE_PRICES",
+      "model": "MG IM5 (new DE market entry, IM brand line)",
+      "source": "mg-im5-preise-de-2026-08-19",
+      "fields": {
+        "variants": ["100 kWh Premium", "100 kWh Premium AWD"],
+        "price_eur": { "Premium": 53990, "Premium AWD": 58990 },
+        "options_eur": { "metallic_lackierung": 790, "innenausstattung_hell": 650 },
+        "power": { "Premium": "300 kW (407 PS) RWD", "Premium AWD": "553 kW (751 PS)" },
+        "battery_gross_kwh": 100, "battery_net_kwh": 96.5,
+        "consumption_wltp_kwh_100km": { "Premium": 16.0, "Premium AWD": 19.7 },
+        "dc_fast_charge_note": "10-80% time applies to a 400-kW fast charger",
+        "service_interval": "1 Jahr/24.000 km", "vehicle_warranty": "7 Jahre/150.000 km"
+      }
+    },
+    {
+      "cross_brand_finding": "MG4 Urban WLTP arithmetic shows the same pattern as XPENG: consumption x range exceeds usable capacity by ~1.20x (Std 325x15.5=50.4 vs 41.9 net; Long 416x15.3=63.6 vs 52.8). Independent cross-brand corroboration for the wall-to-wall consumption hypothesis recorded in the XPENG B003 addendum. MG does not state the measurement basis either."
+    }
+  ],
+  "gaps_initial": [
+    "MG4/MGS5/HS/ZS AT prices (brochures carry no price tables; configurator JS-gated)",
+    "MGS5 EV power/charging/consumption rows", "HS PHEV system power/engine specs", "ZS Hybrid+ battery and system power rows",
+    "MG4 MCE (10.26 brochure) extraction pending", "DE IM6 price list extraction pending (staged)", "tyre sizes per variant",
+    "DE-market MG4/S5 warranty basis (XPENG DE news cited 160.000 km; MG DE terms to be located)"
+  ]
+}

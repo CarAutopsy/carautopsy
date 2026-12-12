@@ -1,0 +1,21 @@
+{
+  "schema_version": "dragon-xpeng-crossref-1",
+  "packet": "DRAGON-XPENG-EUROPE-B002-PRIMARY-SOURCES",
+  "corpus_cross_reference": {
+    "astra_tas_ch_corpus": { "location": "data/research/rosetta/cline/observations (frozen commit 645bcb1, 39 shards, 128,608 CH_TG rows)", "query": "substring XPENG|XPeng|xpeng across all shard files", "hits": 0, "finding": "NEGATIVE - no XPENG type-approvals in the Swiss TAS Personenwagen release TAS-PW-2026-12-04; XPENG does not appear in the Swiss passenger-car type-approval register under that make name" },
+    "kba_atde_corpus": { "location": "data/research/rosetta/cline-at-de/observations (frozen commit 97c20ad, 18,422 unique Hersteller/Handelsname/TSN triples)", "query": "substring XPENG|XPeng|xpeng across all shard files", "hits": 0, "finding": "NEGATIVE - no XPENG manufacturer/handelsname in the KBA FZ Hersteller Handelsnamen Pkw release; consistent with importer-level registration naming or absence from this release" }
+  },
+  "market_price_observations": [
+    { "model": "P7+", "observation": "AT UVP is exactly +1000 EUR vs DE for every variant (Oct 2026 editions and Feb 2026 editions alike)", "values": { "DE": [46600, 49600, 53600], "AT": [47600, 50600, 54600] } },
+    { "model": "X9", "observation": "AT UVP is exactly +1000 EUR vs DE for every variant", "values": { "DE": [77600, 81600, 86600], "AT": [78600, 82600, 87600] } },
+    { "model": "P7+", "observation": "NL all-in pricing (incl. BPM) is not directly comparable to DE/AT UVP; fiscal value incl. BPM+BTW stated as 47,677 / 52,577 EUR for Long Range / AWD" },
+    { "model": "G6", "observation": "DE-only document; no AT edition located" },
+    { "model": "P7 original", "observation": "NO prices from 2024-01 edition (475,903 / 477,471 NOK incl. vrakpant+frakt Oslo); SE prices from 2023-05 edition (599,900 / 669,900 / 799,900 SEK)" }
+  ],
+  "gaps": [
+    { "id": "RDX-M01", "area": "G9L configurator", "detail": "store.xpeng.com/at/configurator/G9L is a Next.js mall SPA; initial RSC flight data contains no vehicle config/price data (18 market locales enumerated: no,se,dk,nl,de,fr,be,th,is,lu,at,mx,nz,au,ph,gb,kw); data loads via client-side API calls - requires headless browser. Recorded as gap, not fabricated.", "severity": "medium" },
+    { "id": "RDX-M02", "area": "user manuals", "detail": "www.xpeng.com/no/user-manual is a Next.js page; manual PDF links are client-side loaded (no PDF hrefs in server HTML or RSC flight data; only a banner jpg reference found). Requires headless browser.", "severity": "medium" },
+    { "id": "RDX-M03", "area": "G3/G3i brochures", "detail": "No official G3/G3i brochure PDFs found on the XPENG CDN via search; the original G3 predates the commoncms/prod CDN structure. Historical P7 (2024-01 NO edition, 2023-05 SE edition) recovered instead.", "severity": "medium" },
+    { "id": "RDX-M04", "area": "merged-cell visual confirmation", "detail": "L03 frunk distribution (89 vs 44 L), AC-time and DC-time column assignments derived from coordinate centers; a visual PDF render would confirm - flagged as method note, values recorded with x-positions.", "severity": "low" }
+  ]
+}

@@ -1,0 +1,1176 @@
+{
+ "schema_version": "dragon-xpeng-b004b-extractions-1",
+ "packet": "DRAGON-XPENG-EUROPE-B004-B",
+ "batch": 2,
+ "generated_at_utc": "2026-12-08T01:03:59Z",
+ "mission": "extract the newly recovered official documents; resolve G6 Std 480 km provenance; distinguish gross/usable battery, continuous/peak power, 10-80%/20-80% DC times, historical/current configurations, national prices/currency",
+ "g6_std_480km_provenance_resolution": {
+  "resolution": "RESOLVED - the 'G6 Std 480 km' value IS printed in g6-de-2026-10 p.3: the Reichweite row's Standard Range cell is a TWO-LINE cell with '480 (18-Zoll Raeder)' at top 250.3 (x 300-379, Std column) and '470 (20-Zoll Raeder)' at top 260.3; the single-line row at top 255.3 carries only the Long (525) and Perf (510) values. B002's '480 on 18-inch wheels' condition was correct and is hereby confirmed.",
+  "same_pattern": "Energieverbrauch row: '16,6 (18-Zoll Raeder)' / '16,9 (20-Zoll Raeder)' two-line Std cell; main line 17,5 (Long) / 18,4 (Perf)",
+  "retraction": "B004A-G06 ('Reichweite row prints no Standard Range value') is RETRACTED - it was an artifact of single-line row grouping in the batch-3 binder; the two-line cell was missed by the keyword filter. Lesson: the binder must merge multi-line cells.",
+  "wltp_arithmetic": "Std 480 x 16,6 = 79,68 vs 67,8 kWh net (factor 1.175) - the standing B003 wall-to-wall interpretation question is unchanged but now rests on a confirmed printed pair"
+ },
+ "g6_de_2025_05_pre_facelift": {
+  "source": {
+   "id": "g6-de-2025-05",
+   "sha256_head": "211cd4d65a7de625",
+   "pages": 13,
+   "language": "de",
+   "market": "DE",
+   "era": "pre-facelift"
+  },
+  "values": {
+   "Antriebsstrang": {
+    "Std+Long_merged": "Heckantrieb",
+    "AWD": "Allrad"
+   },
+   "Leistung_kW_peak": {
+    "Std": 190,
+    "Long": 210,
+    "AWD": "350 (V140+H210)"
+   },
+   "Drehmoment_Nm": {
+    "Std": 440,
+    "Long": 440,
+    "AWD": "660 (V220+H440)"
+   },
+   "Zellentyp": {
+    "Std": "LFP",
+    "Long": "NCM",
+    "AWD": "NCM",
+    "note": "THREE separate cells - pre-facelift chemistry printed per variant explicitly"
+   },
+   "Batterie_Nettokapazitaet_kWh": {
+    "Std": "66,0",
+    "Long": "87,5",
+    "AWD": "87,5",
+    "note": "no brutto row in this edition; NO Jan-2024 prints brutto 66/87,5 with netto 65,34/84"
+   },
+   "Energieverbrauch_kWh_100km": {
+    "Std": "17,5",
+    "Long": "17,5",
+    "AWD": "17,9"
+   },
+   "WLTP_Reichweite_km": {
+    "Std": 435,
+    "Long": 570,
+    "AWD": 550
+   },
+   "AC_Ladeleistung": "11 (3-phasig) row-wide",
+   "AC_Ladezeit_5_100": {
+    "Std": ">=7,5h",
+    "Long+AWD_merged": ">=9,5h"
+   },
+   "DC_Schnellladeleistung_kW": {
+    "Std": 215,
+    "Long+AWD_merged": 280
+   },
+   "DC_Ladezeit": "20min = 10-80% SOC (row-wide; 10-80% only - no 20-80% value)",
+   "Ladetechnik": "800 Volt",
+   "Ladeanschluss": "CCS2",
+   "cd": "0,248",
+   "Bremsweg_100_0_m": "33,4",
+   "no_Nennleistung_row": "continuous power NOT printed in the pre-facelift DE edition"
+  },
+  "page3_rows_bound": {
+   "Antriebsstrang": {
+    "page": 3,
+    "row_band_pt": [
+     74.5,
+     88.8
+    ],
+    "internal_v": [
+     226.3,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "Heckantrieb",
+      "center": 420.9,
+      "cell_span": [
+       26.4,
+       615.5
+      ],
+      "cell_center": 320.9,
+      "off_center": 100.0,
+      "x0": 396.5,
+      "x1": 445.4
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "Allrad",
+      "center": 715.6,
+      "cell_span": [
+       615.5,
+       814.5
+      ],
+      "cell_center": 715.0,
+      "off_center": 0.6,
+      "x0": 703.9,
+      "x1": 727.2
+     }
+    ]
+   },
+   "Motor": {
+    "page": 3,
+    "row_band_pt": [
+     88.8,
+     113.0
+    ],
+    "internal_v": [
+     226.3,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 1,
+      "text": "Permanent Magnet Synchronous",
+      "center": 417.8,
+      "cell_span": [
+       26.4,
+       615.5
+      ],
+      "cell_center": 320.9,
+      "off_center": 96.8,
+      "x0": 354.2,
+      "x1": 487.6
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "Vorne: Induction",
+      "center": 712.3,
+      "cell_span": [
+       615.5,
+       814.5
+      ],
+      "cell_center": 715.0,
+      "off_center": -2.7,
+      "x0": 682.4,
+      "x1": 748.7
+     },
+     {
+      "cell": 1,
+      "line": 1,
+      "text": "Hinten: Permanent Magnet Synchronous",
+      "center": 707.7,
+      "cell_span": [
+       615.5,
+       814.5
+      ],
+      "cell_center": 715.0,
+      "off_center": -7.3,
+      "x0": 633.5,
+      "x1": 797.6
+     }
+    ]
+   },
+   "Leistung (kW)": {
+    "page": 3,
+    "row_band_pt": [
+     113.0,
+     127.2
+    ],
+    "internal_v": [
+     226.3,
+     432.8,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "190",
+      "center": 329.5,
+      "cell_span": [
+       26.4,
+       432.8
+      ],
+      "cell_center": 229.6,
+      "off_center": 99.9,
+      "x0": 321.9,
+      "x1": 337.1
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "210",
+      "center": 524.1,
+      "cell_span": [
+       432.8,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": -0.0,
+      "x0": 516.7,
+      "x1": 531.6
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "350 (V140+H 210)",
+      "center": 715.3,
+      "cell_span": [
+       615.5,
+       814.5
+      ],
+      "cell_center": 715.0,
+      "off_center": 0.3,
+      "x0": 678.2,
+      "x1": 752.9
+     }
+    ]
+   },
+   "Drehmoment (Nm)": {
+    "page": 3,
+    "row_band_pt": [
+     127.2,
+     141.5
+    ],
+    "internal_v": [
+     226.3,
+     432.8,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "440",
+      "center": 329.5,
+      "cell_span": [
+       26.4,
+       432.8
+      ],
+      "cell_center": 229.6,
+      "off_center": 99.9,
+      "x0": 320.9,
+      "x1": 338.2
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "440",
+      "center": 524.1,
+      "cell_span": [
+       432.8,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": -0.0,
+      "x0": 515.5,
+      "x1": 532.8
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "660 (V220+H440)",
+      "center": 705.8,
+      "cell_span": [
+       615.5,
+       814.5
+      ],
+      "cell_center": 715.0,
+      "off_center": -9.2,
+      "x0": 677.4,
+      "x1": 753.7
+     }
+    ]
+   },
+   "Höchstgeschwindigkeit (km/h)": {
+    "page": 3,
+    "row_band_pt": [
+     141.5,
+     155.7
+    ],
+    "internal_v": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "200",
+      "center": 524.7,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 104.2,
+      "x0": 515.8,
+      "x1": 533.6
+     }
+    ]
+   },
+   "Beschleunigung 0-100km/h (s)": {
+    "page": 3,
+    "row_band_pt": [
+     155.7,
+     170.0
+    ],
+    "internal_v": [
+     226.3,
+     432.8,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "6,9",
+      "center": 329.5,
+      "cell_span": [
+       26.4,
+       432.8
+      ],
+      "cell_center": 229.6,
+      "off_center": 99.9,
+      "x0": 323.5,
+      "x1": 335.6
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "6,7",
+      "center": 524.1,
+      "cell_span": [
+       432.8,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": -0.0,
+      "x0": 518.5,
+      "x1": 529.8
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "4,1",
+      "center": 715.6,
+      "cell_span": [
+       615.5,
+       814.5
+      ],
+      "cell_center": 715.0,
+      "off_center": 0.6,
+      "x0": 710.7,
+      "x1": 720.4
+     }
+    ]
+   },
+   "Bremsweg 100-0km/h (m)": {
+    "page": 3,
+    "row_band_pt": [
+     170.0,
+     184.2
+    ],
+    "internal_v": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "33,4",
+      "center": 524.7,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 104.2,
+      "x0": 516.0,
+      "x1": 533.4
+     }
+    ]
+   },
+   "Zellentyp": {
+    "page": 3,
+    "row_band_pt": [
+     184.2,
+     198.4
+    ],
+    "internal_v": [
+     226.3,
+     432.8,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "LFP",
+      "center": 329.5,
+      "cell_span": [
+       26.4,
+       432.8
+      ],
+      "cell_center": 229.6,
+      "off_center": 99.9,
+      "x0": 321.4,
+      "x1": 337.6
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "NCM",
+      "center": 524.1,
+      "cell_span": [
+       432.8,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": -0.0,
+      "x0": 513.9,
+      "x1": 534.4
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "NCM",
+      "center": 715.6,
+      "cell_span": [
+       615.5,
+       814.5
+      ],
+      "cell_center": 715.0,
+      "off_center": 0.6,
+      "x0": 705.3,
+      "x1": 725.8
+     }
+    ]
+   },
+   "Batterie-Nettokapazität (kWh)": {
+    "page": 3,
+    "row_band_pt": [
+     198.4,
+     212.7
+    ],
+    "internal_v": [
+     226.3,
+     432.8,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "66,0",
+      "center": 329.5,
+      "cell_span": [
+       26.4,
+       432.8
+      ],
+      "cell_center": 229.6,
+      "off_center": 99.9,
+      "x0": 320.2,
+      "x1": 338.9
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "87,5",
+      "center": 524.1,
+      "cell_span": [
+       432.8,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": -0.0,
+      "x0": 516.2,
+      "x1": 532.1
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "87,5",
+      "center": 715.6,
+      "cell_span": [
+       615.5,
+       814.5
+      ],
+      "cell_center": 715.0,
+      "off_center": 0.6,
+      "x0": 707.6,
+      "x1": 723.5
+     }
+    ]
+   },
+   "Energieverbrauch kombiniert (kWh/100km)": {
+    "page": 3,
+    "row_band_pt": [
+     212.7,
+     226.9
+    ],
+    "internal_v": [
+     226.3,
+     432.8,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "17,5",
+      "center": 329.5,
+      "cell_span": [
+       26.4,
+       432.8
+      ],
+      "cell_center": 229.6,
+      "off_center": 99.9,
+      "x0": 322.4,
+      "x1": 336.7
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "17,5",
+      "center": 524.1,
+      "cell_span": [
+       432.8,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": -0.0,
+      "x0": 517.0,
+      "x1": 531.3
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "17,9",
+      "center": 715.6,
+      "cell_span": [
+       615.5,
+       814.5
+      ],
+      "cell_center": 715.0,
+      "off_center": 0.6,
+      "x0": 708.5,
+      "x1": 722.6
+     }
+    ]
+   },
+   "WLTP-Reichweite kombiniert (km)": {
+    "page": 3,
+    "row_band_pt": [
+     226.9,
+     241.1
+    ],
+    "internal_v": [
+     226.3,
+     432.8,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "435",
+      "center": 329.5,
+      "cell_span": [
+       26.4,
+       432.8
+      ],
+      "cell_center": 229.6,
+      "off_center": 99.9,
+      "x0": 321.5,
+      "x1": 337.5
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "570",
+      "center": 524.2,
+      "cell_span": [
+       432.8,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": 0.0,
+      "x0": 516.1,
+      "x1": 532.2
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "550",
+      "center": 715.6,
+      "cell_span": [
+       615.5,
+       814.5
+      ],
+      "cell_center": 715.0,
+      "off_center": 0.6,
+      "x0": 707.0,
+      "x1": 724.2
+     }
+    ]
+   },
+   "AC-Ladeleistung (kW)": {
+    "page": 3,
+    "row_band_pt": [
+     241.1,
+     255.4
+    ],
+    "internal_v": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "11 (3-phasig)",
+      "center": 515.6,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 95.2,
+      "x0": 498.7,
+      "x1": 550.6
+     }
+    ]
+   },
+   "AC-Ladezeit (5-100%)": {
+    "page": 3,
+    "row_band_pt": [
+     255.4,
+     269.6
+    ],
+    "internal_v": [
+     226.3,
+     432.8
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "≥7,5h",
+      "center": 329.5,
+      "cell_span": [
+       26.4,
+       432.8
+      ],
+      "cell_center": 229.6,
+      "off_center": 99.9,
+      "x0": 319.2,
+      "x1": 339.9
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "≥9,5h",
+      "center": 624.2,
+      "cell_span": [
+       432.8,
+       814.5
+      ],
+      "cell_center": 623.6,
+      "off_center": 0.5,
+      "x0": 613.3,
+      "x1": 635.1
+     }
+    ]
+   },
+   "DC-Schnellladeleistung (kW)": {
+    "page": 3,
+    "row_band_pt": [
+     269.6,
+     283.9
+    ],
+    "internal_v": [
+     226.3,
+     432.8
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "215",
+      "center": 329.5,
+      "cell_span": [
+       26.4,
+       432.8
+      ],
+      "cell_center": 229.6,
+      "off_center": 99.9,
+      "x0": 322.7,
+      "x1": 336.4
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "280",
+      "center": 624.2,
+      "cell_span": [
+       432.8,
+       814.5
+      ],
+      "cell_center": 623.6,
+      "off_center": 0.5,
+      "x0": 615.8,
+      "x1": 632.5
+     }
+    ]
+   },
+   "DC-Ladezeit (10-80%)": {
+    "page": 3,
+    "row_band_pt": [
+     283.9,
+     298.1
+    ],
+    "internal_v": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "20min = 10-80% SOC",
+      "center": 523.5,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 103.1,
+      "x0": 479.3,
+      "x1": 570.1
+     }
+    ]
+   },
+   "Ladetechnik": {
+    "page": 3,
+    "row_band_pt": [
+     298.1,
+     312.3
+    ],
+    "internal_v": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "800 Volt",
+      "center": 525.3,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 104.9,
+      "x0": 506.7,
+      "x1": 542.7
+     }
+    ]
+   },
+   "Ladeanschluss": {
+    "page": 3,
+    "row_band_pt": [
+     312.3,
+     326.6
+    ],
+    "internal_v": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "CCS2",
+      "center": 523.4,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 103.0,
+      "x0": 511.3,
+      "x1": 535.6
+     }
+    ]
+   },
+   "Federung": {
+    "page": 3,
+    "row_band_pt": [
+     326.6,
+     340.8
+    ],
+    "internal_v": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "Vorne Doppelquerlenker-Einzelradaufhängung / Hinten Mehrlenker-Einzelradaufhängung",
+      "center": 503.6,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 83.2,
+      "x0": 339.7,
+      "x1": 702.2
+     }
+    ]
+   },
+   "SACHS Multi-Valve-Stoßdämpfer": {
+    "page": 3,
+    "row_band_pt": [
+     340.8,
+     359.4
+    ],
+    "internal_v": [
+     226.3,
+     432.8,
+     615.5
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "•",
+      "center": 329.5,
+      "cell_span": [
+       26.4,
+       432.8
+      ],
+      "cell_center": 229.6,
+      "off_center": 99.9,
+      "x0": 326.8,
+      "x1": 332.2
+     },
+     {
+      "cell": 1,
+      "line": 0,
+      "text": "•",
+      "center": 524.1,
+      "cell_span": [
+       432.8,
+       615.5
+      ],
+      "cell_center": 524.1,
+      "off_center": -0.0,
+      "x0": 521.4,
+      "x1": 526.9
+     },
+     {
+      "cell": 2,
+      "line": 0,
+      "text": "•",
+      "center": 715.6,
+      "cell_span": [
+       615.5,
+       814.5
+      ],
+      "cell_center": 715.0,
+      "off_center": 0.6,
+      "x0": 712.9,
+      "x1": 718.3
+     }
+    ]
+   },
+   "Bremssystem": {
+    "page": 3,
+    "row_band_pt": [
+     359.4,
+     373.7
+    ],
+    "internal_v": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "Belüftete Bremsscheiben vorne und hinten",
+      "center": 535.0,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 114.5,
+      "x0": 434.1,
+      "x1": 607.8
+     }
+    ]
+   },
+   "Luftwiderstandskoeffizient": {
+    "page": 3,
+    "row_band_pt": [
+     373.7,
+     387.9
+    ],
+    "internal_v": [
+     226.3
+    ],
+    "values_raw": [
+     {
+      "cell": 0,
+      "line": 0,
+      "text": "0,248",
+      "center": 524.7,
+      "cell_span": [
+       26.4,
+       814.5
+      ],
+      "cell_center": 420.4,
+      "off_center": 104.2,
+      "x0": 513.0,
+      "x1": 536.3
+     }
+    ]
+   }
+  }
+ },
+ "g9_no_2025_10": {
+  "source": {
+   "id": "g9-no-2025-10",
+   "sha256_head": "100732ca9c14b813",
+   "pages": 2,
+   "language": "no",
+   "market": "NO",
+   "era": "current"
+  },
+  "values": {
+   "variants": [
+    "RWD Standard Range",
+    "RWD Long Range",
+    "AWD Performance"
+   ],
+   "frapriser_nok": [
+    499900,
+    579900,
+    629900
+   ],
+   "range_wltp_km": [
+    502,
+    585,
+    540
+   ],
+   "dc_peak_kw": [
+    445,
+    525,
+    525
+   ],
+   "ac_time_5_100_h": [
+    "9",
+    "10,5",
+    "10,5"
+   ],
+   "dc_time_10_80": "12 min (Std cell prints the fragment 'min = 10%-80%'; Long/AWD '12 min = 10%-80%')",
+   "peak_power_kw": [
+    258,
+    258,
+    423
+   ],
+   "peak_power_hk": [
+    351,
+    351,
+    575
+   ],
+   "accel_0_100_s": [
+    6.6,
+    6.4,
+    4.2
+   ],
+   "battery_type": [
+    "LFP",
+    "LFP",
+    "LFP"
+   ],
+   "battery_gross_kwh": [
+    79,
+    93.1,
+    93.1
+   ],
+   "consumption_kwh_100km": [
+    18.4,
+    18.6,
+    20.1
+   ],
+   "towing_kg": 1500,
+   "warranty_years_km": "7 / 160.000 (Fabriksgaranti row, ALL THREE variants) - the FIRST explicit in-corpus warranty documentation; matches the B003 DE warranty source terms",
+   "label_quirk": "the row labelled 'AC/DC ladeeffekt (kW)' prints only the DC values (445/525/525); AC values live in the separate 'Opladningstid hjemme AC' row",
+   "norway_tax_datapoint": "Halvaarlig groen ejerafgift 420 kr."
+  }
+ },
+ "g9_no_2026_02_specsheet": {
+  "source": {
+   "id": "g9-no-2026-02-specsheet",
+   "sha256_head": "ace1447b5c5529dd",
+   "pages": 2,
+   "language": "no",
+   "market": "NO",
+   "printed_version": "Versjon 10. feb 2026",
+   "era": "current"
+  },
+  "lineup": [
+   "RWD Standard Range",
+   "AWD Performance"
+  ],
+  "lineup_note": "RWD Long Range ABSENT from the Feb-2026 specsheet - lineup consolidated 3 -> 2 vs Oct-2025",
+  "prices_nok": {
+   "RWD Standard Range": 609900,
+   "AWD Performance": 719900,
+   "note": "+110.000/+90.000 NOK vs Oct-2025 Frapriser - market evolution, recorded"
+  },
+  "values_p2": {
+   "peak_power_kw": {
+    "RWD Std": 258,
+    "AWD": "423 (F165+R258)"
+   },
+   "torque_nm": {
+    "RWD Std": 465,
+    "AWD": "695 (F287+R430)"
+   },
+   "accel_0_100_s": {
+    "RWD Std": 6.6,
+    "AWD": 4.2
+   },
+   "battery_gross_kwh": {
+    "RWD Std": 79,
+    "AWD": 93.1
+   },
+   "consumption_kwh_100km": {
+    "RWD Std": 18.4,
+    "AWD": 20.1
+   },
+   "range_wltp_km": {
+    "RWD Std": 502,
+    "AWD": 540
+   },
+   "ac_time_5_100_h": {
+    "RWD Std": ">=9",
+    "AWD": ">=10.5"
+   },
+   "dc_peak_kw": {
+    "RWD Std": 445,
+    "AWD": 525
+   }
+  }
+ },
+ "distinctions_requested": {
+  "battery_gross_vs_usable": [
+   "g6-no-2024-01: brutto 66/87,5 vs netto 65,34/84 (NO Jan-2024, pre-facelift)",
+   "g6-de-2025-05: netto only 66,0/87,5/87,5 (DE May-2025, pre-facelift)",
+   "g6-de-2026-10: brutto 68,5/80,8/80,8 + netto 67,8/80/80 (DE Oct-2026, facelift)",
+   "g9-fr-2024-11: brutto 78,4 (FR) vs g9-no-2024-01 brutto 78,2 (edition delta, B003); netto 75,8",
+   "g9-no-2025-10: brutto only 79/93,1/93,1; g9-de-2026-10: brutto 79/93,1 + netto 78,2/92,2"
+  ],
+  "continuous_vs_peak_power": [
+   "facelift editions print BOTH: Nennleistung (continuous) 110 merged Std+Long / 160 Perf; peak 185/218/358 kW (G6)",
+   "pre-facelift DE 2025-05 G6 prints NO Nennleistung row - peak only (190/210/350 kW)",
+   "NO editions print peak as kW/HK pairs (258/351, 423/575)"
+  ],
+  "dc_times_10_80_vs_20_80": [
+   "g6-de-2025-05 and g9-no-2025-10: 10-80% only (20min / 12 min)",
+   "g9-de-2026-10 and g6-de-2026-10: '12 Min. / 10 Min.' for 10-80% / 20-80%"
+  ],
+  "historical_vs_current": {
+   "g6_pre_facelift": {
+    "battery": "66 LFP / 87,5 NCM",
+    "peak_kw": [
+     190,
+     210,
+     350
+    ],
+    "dc_kw": [
+     215,
+     280
+    ],
+    "range_km": [
+     435,
+     570,
+     550
+    ]
+   },
+   "g6_facelift": {
+    "battery": "68,5 LFP / 80,8 LFP",
+    "peak_kw": [
+     185,
+     218,
+     358
+    ],
+    "dc_kw": [
+     382,
+     451
+    ],
+    "range_km": [
+     "480 (18in) / 470 (20in)",
+     525,
+     510
+    ]
+   },
+   "generation_changes": "chemistry all-LFP; DC power more than doubled; Std range 435 -> 480 - GENERATION changes, not edition corrections (as B003 concluded)",
+   "g9_first_gen": {
+    "battery": "78,4 brutto / 75,8 netto Std (FR 2024-11)",
+    "peak_kw": 230,
+    "dc_kw": "up to 260",
+    "range_km": 460
+   },
+   "g9_current": {
+    "battery": "79/93,1 LFP brutto",
+    "peak_kw": [
+     258,
+     258,
+     423
+    ],
+    "dc_kw": [
+     445,
+     525
+    ],
+    "range_km": [
+     502,
+     585,
+     540
+    ]
+   }
+  },
+  "national_prices_currency": {
+   "g6_no_2024": {
+    "currency": "NOK",
+    "basis": "Pris veil. inkl. vrakpant, frakt og levering Oslo",
+    "values": [
+     423049,
+     513083
+    ],
+    "lineup": 2
+   },
+   "g6_fr_2024": {
+    "currency": "EUR (TTC)",
+    "note": "B003 already extracted - not repeated"
+   },
+   "g9_no_2025_10": {
+    "currency": "NOK",
+    "values": [
+     499900,
+     579900,
+     629900
+    ],
+    "lineup": 3
+   },
+   "g9_no_2026_02": {
+    "currency": "NOK",
+    "values": [
+     609900,
+     719900
+    ],
+    "lineup": 2
+   }
+  }
+ },
+ "b003_coverage_note": "g6-fr-2024-08 and g9-fr-2024-11 were already extracted in B003 (b003-variant-observations.json) - not repeated per work order; the recovered binaries are now sha256-pinned in b004b-source-recovery.json, closing the B003 provenance gap for those sources"
+}

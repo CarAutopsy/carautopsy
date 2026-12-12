@@ -1,0 +1,62 @@
+{
+  "schema_version": "red-dragon-conflicts-1",
+  "packet": "RED-DRAGON-CHERY-CORE-B001-20261207",
+  "conflicts": [
+    {
+      "id": "RD-B001-C01",
+      "area": "TIGGO 8 naming",
+      "detail": "Inventory config claims PHEV 7-seater; Swiss register commercial name is just TIGGO 8 with unmapped Swiss fuel code C. PHEV identity not confirmed by register evidence.",
+      "severity": "medium"
+    },
+    {
+      "id": "RD-B001-C02",
+      "area": "TIGGO 9 naming",
+      "detail": "Inventory configs claim PHEV AWD (CSH/Unique); Swiss register names TIGGO 9 without qualifiers (T431/FHL4GL, 105 kW). AWD/PHEV not confirmed by register.",
+      "severity": "medium"
+    },
+    {
+      "id": "RD-B001-C03",
+      "area": "Swiss fuel code C",
+      "detail": "Swiss fuel-code enum (15 codes) contains code C used by all 13 hybrid rows; the Swiss code-translation table was not obtained, so C is preserved raw and NOT mapped to a canonical powertrain.",
+      "severity": "low"
+    }
+  ],
+  "missing_information": [
+    {
+      "id": "RD-B001-M01",
+      "area": "CN tech specs",
+      "detail": "chery.cn model pages embed configuration data via JS (jsData detected); server-side extraction yields prices only for TIGGO 7 (6.99 wan) and FULWIN T11 (17.99-24.99 wan). Deep specs (engine code, battery capacity, CLTC/WLTC range split) require headless extraction - deferred to B001 follow-up or B002.",
+      "severity": "high"
+    },
+    {
+      "id": "RD-B001-M02",
+      "area": "MIIT homologation designations",
+      "detail": "miit.gov.cn reachable; specific SQR model-designation announcements for the covered configs not yet extracted.",
+      "severity": "high"
+    },
+    {
+      "id": "RD-B001-M03",
+      "area": "EU type-approval registry cross-check",
+      "detail": "EEA/registry sources were unreachable in the ROSETTA workstream; EU TA numbers here come from the Swiss register (authoritative but secondary).",
+      "severity": "medium"
+    },
+    {
+      "id": "RD-B001-M04",
+      "area": "DE HSN/TSN",
+      "detail": "Zero Chery-family rows in the staged KBA bestand release (2023-2026). No DE identifiers collected.",
+      "severity": "medium"
+    },
+    {
+      "id": "RD-B001-M05",
+      "area": "European prices",
+      "detail": "omoda.de reachable but EU TIGGO/JAECOO pricing belongs to the OMODA/JAECOO batch (B002); core-Chery EU pricing not collected in B001.",
+      "severity": "low"
+    },
+    {
+      "id": "RD-B001-M06",
+      "area": "Historical families 2016-2023",
+      "detail": "Historical roster deferred to a dedicated historical batch.",
+      "severity": "medium"
+    }
+  ]
+}

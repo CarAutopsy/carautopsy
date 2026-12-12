@@ -1,0 +1,19 @@
+{
+  "schema_version": "dragon-xpeng-coverage-matrix-2",
+  "packet": "DRAGON-XPENG-EUROPE-B003",
+  "legend": { "coverage": "FULL = variant-level specs + price from primary source | PARTIAL = price or partial specs | PRICE_ONLY = prices only | SPEC_ONLY = specs without market price | NONE = no primary source located" },
+  "matrix": [
+    { "model": "G6 (facelift, current)", "DE": "FULL (B002 g6-de-2026-10, Stand Okt 2026)", "AT": "NONE (no AT G6 edition located)", "NO": "NONE (facelift NO edition not located; pre-facelift NO covered)", "SE": "PRICE_ONLY (B003 g6-se-2024-10-01 pre-facelift prices; facelift SE not located)", "FR": "PRICE+PARTIAL (B003 g6-fr-2024-08-21 pre-facelift)", "production": "Magna Graz (per G9L newsroom)" },
+    { "model": "G6 (pre-facelift generation)", "DE": "NONE (no DE pre-facelift edition located)", "NO": "SPEC_ONLY (2-variant lineup, Jan-2024)", "FR": "FULL (3-variant, TTC au 08.07.2024)", "EU-preorder": "SPEC_ONLY (Apr-2024, prices TBA)", "SE": "PRICE_ONLY (Oct-2024)" },
+    { "model": "G9 (facelift 'Neuer G9', current)", "DE": "FULL (B002 g9-de-2026-10 + historical g9-de-2025-10)", "AT": "NONE", "SE": "PRICE_ONLY (B003 2025-05-22 pricelist: 719.900/769.900/849.900 SEK)", "FR": "NONE (facelift FR not located)", "production": "Magna Graz" },
+    { "model": "G9 (first generation)", "DE": "FULL (B003 g9-de-2024-12, Stand 12.2024)", "FR": "FULL (B003 g9-fr-2024-11-08, TTC au 01.07.2024, explicit chemistry)", "NO": "SPEC_ONLY (Jan-2024, prices incl.)", "production_status": "superseded by facelift between Dec 2024 and Oct 2025 editions" },
+    { "model": "G9L", "DE": "PARTIAL-FULL (B003 newsroom 2026-10-12: 3 variants, prices, battery/power/range/charging; kerb weight, gross/net split, AC specs not in source)", "AT": "PARTIAL (AT price from 75.600 EUR)", "configurator": "JS-gated; daytona authorized-browser connection was pending owner authorization during this session", "production": "Magna Graz, deliveries from Dec 2026" },
+    { "model": "P7 (original)", "NO": "FULL (B002 p7-no-2024-01)", "SE": "SPEC_ONLY (B002 p7-se-2023-05 incl. Wing Edition)", "DE": "sold in DE per warranty article (P7 consumption 16,8-19,2 cited 2024-11-14) but no DE P7 brochure located" },
+    { "model": "P7+", "DE": "FULL (B002, 3 editions)", "AT": "FULL (B002, 2 editions)", "NL": "PARTIAL (B002: 2-variant Feb-2026, no per-variant gross split)", "FR/BE/NO/SE/DK": "NONE" },
+    { "model": "X9", "DE": "FULL (B002 x9-de-2026-11; Long Range values corrected by B003 addendum)", "AT": "FULL (B002 x9-at-2026-05, provisional)" },
+    { "model": "L03", "DE": "FULL (B002 l03-de-2026-10 incl. PowerX EREV; visual confirmation in B003)" },
+    { "model": "G3 / G3i", "ALL": "NONE - no official spec sheet or price list located on XPENG CDNs or via search; the only CDN candidate was a 74-page corporate ESG report (byte-identical under two paths); G3 was sold in NO from ~2020-2021 (outside current CDN structure); no European coverage established" },
+    { "model": "L05", "note": "listed as 'Demnaechst' (upcoming) on xpeng.com/de; no specs available - excluded from coverage" }
+  ],
+  "markets_priority_check": { "AT": "G6/G9/G9L/P7+/X9 covered or partial", "DE": "strongest coverage (6 models)", "NL": "P7+ partial", "NO": "legacy G6/G9/P7 spec-only", "SE": "G6/G9 price-only", "DK": "NONE - no Danish source located", "FR": "G9 first-gen FULL, G6 pre-facelift FULL", "BE": "NONE - no Belgian source located" }
+}

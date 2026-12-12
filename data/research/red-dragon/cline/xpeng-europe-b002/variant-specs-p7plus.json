@@ -1,0 +1,50 @@
+{
+  "schema_version": "dragon-xpeng-variant-specs-1",
+  "models": [
+    {
+      "model": "XPENG P7+ (new generation)",
+      "editions": [
+        {
+          "source": "p7plus-de-2026-11",
+          "provisional_warning": "Dies sind die voraussichtlichen technischen Daten. Alle Angaben gelten vorbehaltlich der abschliessenden Homologation. (p.2, p.3)",
+          "variants": [
+            { "variant": "RWD Standard Range", "page_refs": ["p.2", "p.3"], "price_eur": 46600, "dimensions_mm": { "L": 5071, "W": 1937, "H": 1512 }, "wheelbase_mm": 3000, "track_mm": [1642, 1681], "turning_circle_m": 11.70, "seats": 5, "kerb_weight_kg": { "without_towbar": 1999, "with_towbar": 2024 }, "gvw_kg": 2485, "payload_kg": { "without_towbar": 486, "with_towbar": 461 }, "boot_l_vda": "573 / 1931 folded", "roof_load_kg": 75, "towing_kg": { "braked": 1500, "unbraked": 750 }, "drive": "RWD (Heckantrieb)", "motor": "PMSM", "peak_power_kw": 180, "peak_power_ps": 245, "rated_power_kw": 100, "torque_nm": 450, "vmax_kmh": 200, "accel_0_100_s": 6.9, "cell_type": "LFP", "battery_gross_kwh": 61.7, "battery_net_kwh": 61.1, "range_wltp_km": "455 (R19 wheels)", "consumption_wltp_kwh_100km": "15.2 (R19)", "charge_port": "CCS2", "platform_voltage": "800V", "ac_power_kw": "11 (3-phase)", "ac_time_5_100_h": ">=7.5", "dc_peak_kw": 350, "dc_peak_label": "5C DC-Schnellladeleistung", "dc_time": "10-80% 12 min / 20-80% 10 min", "v2l": "3.3 kW 230V AC, adapter accessory", "cd": 0.211, "suspension": "double wishbone front / multi-link rear", "dampers": "adaptive DCC", "adas": { "chip": "1x XP5 AI Turing", "sensors": 26 } },
+            { "variant": "RWD Long Range", "page_refs": ["p.2", "p.3"], "price_eur": 49600, "kerb_weight_kg": { "without_towbar": 2100, "with_towbar": 2125 }, "gvw_kg": 2585, "payload_kg": { "without_towbar": 485, "with_towbar": 460 }, "drive": "RWD", "peak_power_kw": 230, "peak_power_ps": 313, "rated_power_kw": 110, "torque_nm": 450, "accel_0_100_s": 6.2, "cell_type": "LFP", "battery_gross_kwh": 74.9, "battery_net_kwh": 74.2, "range_wltp_km": "530 (R20)", "consumption_wltp_kwh_100km": "16.4 (R20)", "ac_time_5_100_h": ">=8.5", "dc_peak_kw": 446, "v2l": "3.3 kW" },
+            { "variant": "AWD Performance", "page_refs": ["p.2", "p.3"], "price_eur": 53600, "kerb_weight_kg": { "without_towbar": 2200, "with_towbar": 2225 }, "gvw_kg": 2685, "drive": "AWD (front induction + rear PMSM)", "peak_power_kw": { "total": 370, "front": 140, "rear": 230 }, "peak_power_ps": 503, "rated_power_kw": { "total": 160, "front": 50, "rear": 110 }, "torque_nm": { "total": 670, "front": 220, "rear": 450 }, "accel_0_100_s": 4.3, "cell_type": "LFP", "battery_gross_kwh": 74.9, "battery_net_kwh": 74.2, "range_wltp_km": "500 (R20)", "consumption_wltp_kwh_100km": "17.4 (R20)", "ac_time_5_100_h": ">=8.5", "dc_peak_kw": 446, "vmax_note": "p.3 shows single 200 km/h with trailing period - per-variant Vmax not separately printed" }
+          ]
+        },
+        {
+          "source": "p7plus-at-2026-11",
+          "variants": [
+            { "variant": "RWD Standard Range", "price_eur": 47600, "price_delta_vs_de": 1000, "technical_note": "all technical specifications identical to p7plus-de-2026-11 (p.2-p.3 rows byte-comparable in text layer); prices carry +1000 EUR vs DE for every variant" },
+            { "variant": "RWD Long Range", "price_eur": 50600 },
+            { "variant": "AWD Performance", "price_eur": 54600 }
+          ]
+        },
+        {
+          "source": "p7plus-at-2026-07",
+          "provisional_warning": "present, Stand 24.02.2026",
+          "variants": [
+            { "variant": "RWD Standard Range", "price_eur": 47600, "peak_power_kw": 180, "peak_power_ps": 245, "torque_nm": 450, "dc_peak_kw": 350, "dc_time": "20-80% 10 min only", "rated_power_row": "ABSENT in this edition" },
+            { "variant": "RWD Long Range", "price_eur": 50600, "peak_power_kw": 230, "peak_power_ps": 313, "torque_nm": 450, "dc_peak_kw": 446 },
+            { "variant": "AWD Performance", "price_eur": 54600, "peak_power_kw": 370, "peak_power_ps": 503, "torque_nm": { "total": 670, "front": 220, "rear": 450 }, "dc_peak_kw": 446, "disambiguation_note": "this edition prints torque as THREE values (450/450/670) explicitly resolving the merged 2-value torque cell of the 2026-11 editions" }
+          ]
+        },
+        {
+          "source": "p7plus-de-2026-02",
+          "provisional_warning": "present, Stand 24.02.2026",
+          "variants_note": "identical structure to p7plus-at-2026-07 with DE prices 46600/49600/53600; confirms Feb 2026 spec state (no rated-power row, DC time 20-80% only)"
+        },
+        {
+          "source": "p7plus-nl-2026-02",
+          "currency_note": "NL all-in pricing convention",
+          "variants": [
+            { "variant": "RWD Long Range", "page_ref": "price table + spec table", "price_eur_total_incl_bpm_btw_fees": 48990, "fiscal_value_incl_bpm_btw_eur": 47677, "drive": "RWD", "peak_power_kw": 230, "peak_power_ps": 313, "torque_nm": 450, "battery_gross_kwh": 74.9, "range_wltp_km": 530, "consumption_wltp_kwh_100km": 16.4, "ac_time_5_100_h": 8.5, "dc_peak_kw": 446 },
+            { "variant": "AWD Performance", "price_eur_total_incl_bpm_btw_fees": 53990, "fiscal_value_incl_bpm_btw_eur": 52577, "drive": "AWD", "peak_power_kw": { "front": 140, "rear": 230 }, "peak_power_ps": 503, "torque_nm": { "front": 220, "rear": 450 }, "battery_gross_kwh": 74.9, "range_wltp_km": 500, "consumption_wltp_kwh_100km": 17.4, "ac_time_5_100_h": 8.5, "dc_peak_kw": 446, "marketing_fragments": ["800V-ultrasnellaadplatform", "5C-ultrasellaadbatterij", "Pieklaadvermogen 446 kW", "2000 MPa ultra-hogesterkte kooivormige veiligheidsstructuur"] },
+            { "edition_differences_note": "NL February edition launches with TWO variants only (no RWD Standard Range); Standard Range appears in the DE/AT October editions - lineup expanded between editions; NL price basis (all-in incl. BPM) is NOT comparable to DE/AT UVP" }
+          ]
+        }
+      ]
+    }
+  ]
+}
