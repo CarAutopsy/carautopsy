@@ -1,12 +1,15 @@
 "use client";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { modelYearKey, modelYearOptions, variantLabel, variantsForYear } from "./vehicle-selection";
 
-type Price = { prefill: number | null; ambiguous: boolean; candidates: number[]; note: string; tier: string | null; basis: string | null; date: string | null };
+type PriceReference = { id: number | null; value: number; basis: string | null; date: string | null; vat_status: string | null };
+type Price = { prefill: number | null; ambiguous: boolean; candidates: number[]; note: string; tier: string | null; basis: string | null; date: string | null; references?: PriceReference[] };
+type ReferenceProfile = { case: string; gross_price_eur: number; own_weight_kg: number; maximum_mass_kg: number; continuous_power_kw: number; consumption_kwh_100km: number };
 type Selector = { commercial: string; verified_eligible: number };
 type MarketView = { price: Price; selector: Selector | null };
 type Cfg = {
   ca_id: string | null; inventory_config_id: string; make: string; model: string; variant: string | null; model_year: number | null;
-  in_master: boolean; blocker?: string; values: Record<string, number | null>; markets: Record<"AT" | "DE", MarketView>;
+  in_master: boolean; blocker?: string; generation?: string | null; drivetrain?: string | null; reference_profile?: ReferenceProfile | null; values: Record<string, number | null>; markets: Record<"AT" | "DE", MarketView>;
 };
 type Check = { check: string; ok: boolean };
 type Money = number | null | undefined;
@@ -28,8 +31,8 @@ const INPUTS = [
   { key: "continuous_power_kw", label: "Continuous motor power (kW)", source: "electric_continuous_power_kw" },
   { key: "consumption_kwh_100km", label: "WLTP consumption (kWh/100 km)", source: "wltp_consumption_kwh_100km" },
 ] as const;
-const yk = (i: Cfg) => (i.model_year == null ? "none" : String(i.model_year));
-const yearLabel = (k: string) => (k === "none" ? "Year not stated in the ledger" : k);
+const yk = modelYearKey;
+const yearLabel = (k: string) => (k === "unknown" ? "Year not stated in the ledger" : k);
 const eur = (v: unknown) => (typeof v === "number" ? v.toLocaleString("de-AT", { style: "currency", currency: "EUR" }) : "–");
 
 export default function Calculator() {
@@ -37,8 +40,9 @@ export default function Calculator() {
   const [loadError, setLoadError] = useState("");
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
-  const [year, setYear] = useState("");  // "2025", or "none" for records that state no model year
+  const [year, setYear] = useState("");  // "2025", or "unknown" for records that state no model year
   const [id, setId] = useState("");
+  const [profileUsed, setProfileUsed] = useState("");  // reference scenario loaded by the operator, e.g. FIRST-03
   const [market, setMarket] = useState<"AT" | "DE">("AT");
   const [mode, setMode] = useState<"new" | "used">("new");
   const [start, setStart] = useState("2026-12-15");
@@ -72,12 +76,9 @@ export default function Calculator() {
 
   const makes = useMemo(() => Array.from(new Set(items.map((i) => i.make))), [items]);
   const models = useMemo(() => Array.from(new Set(items.filter((i) => i.make === make).map((i) => i.model))), [items, make]);
-  const yearOptions = useMemo(() => Array.from(new Set(items.filter((i) => i.make === make && i.model === model).map(yk))).sort((x, y) => (x === "none" ? 1 : y === "none" ? -1 : Number(y) - Number(x))), [items, make, model]);
-  const variants = useMemo(() => items.filter((i) => i.make === make && i.model === model && yk(i) === year).sort((x, y) => (x.variant ?? "").localeCompare(y.variant ?? "")), [items, make, model, year]);
-  const variantLabel = (v: Cfg) => {  // two records of one year with the same name are told apart by their inventory ID rather than merged
-    const dup = variants.filter((o) => o.variant === v.variant).length > 1;
-    return `${v.variant || v.inventory_config_id}${dup ? ` · ${v.inventory_config_id}` : ""}${v.in_master ? "" : " — blocked"}`;
-  };
+  const modelItems = useMemo(() => items.filter((i) => i.make === make && i.model === model), [items, make, model]);
+  const yearOptions = useMemo(() => modelYearOptions(modelItems), [modelItems]);
+  const variants = useMemo(() => variantsForYear(modelItems, year), [modelItems, year]);
   const cfg = items.find((i) => i.inventory_config_id === id);
   const m = cfg?.markets[market];
 
@@ -86,12 +87,12 @@ export default function Calculator() {
     const next: Record<string, string> = {};
     for (const f of INPUTS) { const v = cfg.values[f.source]; next[f.key] = v == null ? "" : String(v); }
     const pf = cfg.markets[market].price.prefill;
-    setVals(next); setPrice(pf == null ? "" : String(pf)); setTouched([]);
+    setVals(next); setPrice(pf == null ? "" : String(pf)); setTouched([]); setProfileUsed("");
   }, [cfg, market]);
 
   const regDate = mode === "new" ? start : firstReg;
   // Every input that can change a figure is part of the fingerprint: a result is shown only while it still matches.
-  const fp = JSON.stringify({ id, market, mode, start, regDate, km, years, tariff, price, residual, fin, ack, touched, down: fin === "loan" ? down : "", rate: fin === "loan" ? rate : "", term: fin === "loan" ? term : "", vals });
+  const fp = JSON.stringify({ id, market, mode, start, regDate, km, years, tariff, price, residual, fin, ack, touched, profileUsed, down: fin === "loan" ? down : "", rate: fin === "loan" ? rate : "", term: fin === "loan" ? term : "", vals });
   const fpRef = useRef(fp);
   fpRef.current = fp;
   const seq = useRef(0);
@@ -103,7 +104,14 @@ export default function Calculator() {
     const cur = key === "price" ? price : vals[key];
     if (cur === "" || cur == null) return "missing";
     if (touched.includes(key) || ack) return "entered or adopted by you";
+    if (profileUsed) return `reference scenario ${profileUsed}, unverified assumption`;
     return inv != null && Number(inv) === Number(cur) ? "research reference value, unverified" : "entered by you";
+  };
+  const loadProfile = () => {  // a documented, previously exercised hypothetical scenario: not ledger data, not a quotation
+    const pr = cfg?.reference_profile;
+    if (!pr) return;
+    setPrice(String(pr.gross_price_eur)); setVals(Object.fromEntries(INPUTS.map((f) => [f.key, String(pr[f.key])])));
+    setProfileUsed(pr.case); setTouched([]); setAck(false); setOutcome(null);
   };
   const touch = (key: string) => setTouched((t) => (t.includes(key) ? t : [...t, key]));
   const missingNow = [...INPUTS.filter((f) => !vals[f.key]).map((f) => f.label), ...(price ? [] : ["Gross purchase price (EUR)"])];
@@ -141,11 +149,12 @@ export default function Calculator() {
         <fieldset><legend>Vehicle</legend>
           <div className="grid">
             <label>Manufacturer<select name="make" value={make} onChange={(e) => { const mk = e.target.value; const first = items.find((i) => i.make === mk); if (!first) return; setMake(mk); setModel(first.model); setYear(yk(first)); setId(first.inventory_config_id); }}>{makes.map((x) => <option key={x}>{x}</option>)}</select></label>
-            <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = items.filter((i) => i.make === make && i.model === md); const ys = Array.from(new Set(mine.map(yk))).sort((x, y) => (x === "none" ? 1 : y === "none" ? -1 : Number(y) - Number(x))); const first = mine.find((i) => yk(i) === ys[0]); if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
-            <label>Model year<select name="model_year" value={year} onChange={(e) => { const y = e.target.value; const first = items.filter((i) => i.make === make && i.model === model && yk(i) === y).sort((a, b) => (a.variant ?? "").localeCompare(b.variant ?? ""))[0]; if (!first) return; setYear(y); setId(first.inventory_config_id); }}>{yearOptions.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}</select></label>
-            <label>Variant<select name="variant" value={id} onChange={(e) => setId(e.target.value)}>{variants.map((v) => <option key={v.inventory_config_id} value={v.inventory_config_id}>{variantLabel(v)}</option>)}</select></label>
+            <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = items.filter((i) => i.make === make && i.model === md); const ys = modelYearOptions(mine); const first = mine.find((i) => yk(i) === ys[0]); if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
+            <label>Model year<select name="model_year" value={year} onChange={(e) => { const y = e.target.value; const first = variantsForYear(modelItems, y)[0]; if (!first) return; setYear(y); setId(first.inventory_config_id); }}>{yearOptions.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}</select></label>
+            <label>Variant<select name="variant" value={id} onChange={(e) => setId(e.target.value)}>{variants.map((v) => <option key={v.inventory_config_id} value={v.inventory_config_id}>{variantLabel(v, variants)}</option>)}</select></label>
           </div>
           {cfg && <p className="tag" data-testid="identity">Inventory ID {cfg.inventory_config_id} · MASTER ID {cfg.ca_id ?? "none"} · research identity, not accepted · verified: {m?.selector?.verified_eligible ? "yes" : "no"}</p>}
+          {cfg?.reference_profile && <p className="tag" data-testid="reference-profile">A documented reference scenario ({cfg.reference_profile.case}) exists for this vehicle: hypothetical inputs, not ledger values or a quotation. <button type="button" name="load_reference" onClick={loadProfile}>Load {cfg.reference_profile.case}</button>{profileUsed ? " Loaded." : ""}</p>}
           {cfg && !cfg.in_master && <p role="alert" className="missing" data-testid="blocker">{cfg.blocker}</p>}
         </fieldset>
         <fieldset><legend>Scenario</legend>

@@ -140,7 +140,7 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
         obs = [dict(o) for o in src.execute("SELECT id, market, price_value, currency, price_basis, price_date, vat_status FROM market_observations WHERE config_id = ?", (cid,))]
         conflicts = [dict(c) for c in src.execute("SELECT * FROM conflicts WHERE config_id = ?", (cid,))] if True else []
         return {"ca_id": ca_id, "inventory_config_id": cid, "make": r["make"], "model": r["model"], "variant": r["variant"] or r["trim"],
-                "model_year": r["model_year"], "drivetrain": drive(r), "values": vals,
+                "model_year": r["model_year"], "drivetrain": drive(r), "generation": r["generation"], "values": vals,
                 "absent": [LABEL[c] for c in ESTIMATE_INPUTS if r[c] is None],
                 "unaccepted_present": [LABEL[c] for c in ESTIMATE_INPUTS if r[c] is not None],
                 "strict_absent": ["real-world consumption"] * (r["measured_consumption_kwh_100km"] is None) + ["CO2"],

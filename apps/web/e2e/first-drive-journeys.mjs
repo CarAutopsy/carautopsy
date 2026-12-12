@@ -1,4 +1,4 @@
-// 33 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
+// 34 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
 // usage: BASE=http://127.0.0.1:3199 OUT=<dir> CHROME=<path to chrome/edge, optional> node e2e/first-drive-journeys.mjs
 import { chromium } from "playwright";
 import fs from "fs";
@@ -31,7 +31,7 @@ async function choose(id, market = "AT") {
   await page.goto(base + "/", { waitUntil: "networkidle" });
   await page.selectOption("select[name=make]", c.make);
   await page.selectOption("select[name=model]", c.model);
-  await page.selectOption("select[name=model_year]", c.model_year == null ? "none" : String(c.model_year));
+  await page.selectOption("select[name=model_year]", c.model_year == null ? "unknown" : String(c.model_year));
   await page.selectOption("select[name=variant]", id);
   await page.getByRole("button", { name: market === "AT" ? "Austria" : "Germany" }).click();
   await page.waitForTimeout(150);
@@ -107,7 +107,7 @@ await step("21-edit-after-result-hides-figures", (r) => r.hidden && r.stale && r
 await step("22-switch-vehicle-while-request-in-flight", (r) => r.none, async () => {
   await choose(MY);
   await page.route("**/api/shadow/estimate", async (route) => { await new Promise((res) => setTimeout(res, 1500)); await route.continue(); });
-  await page.click("button:has-text('Calculate')"); await page.selectOption("select[name=model_year]", "none"); await page.selectOption("select[name=variant]", "tesla.model-y.juniper.long-range-rwd.bev"); await page.waitForTimeout(2500);
+  await page.click("button:has-text('Calculate')"); await page.selectOption("select[name=model_year]", "unknown"); await page.selectOption("select[name=variant]", "tesla.model-y.juniper.long-range-rwd.bev"); await page.waitForTimeout(2500);
   await page.unroute("**/api/shadow/estimate");
   return { none: (await page.locator("[data-testid=result]").count()) === 0 && (await page.locator("[data-testid=blocked]").count()) === 0 };
 });
@@ -148,7 +148,7 @@ await step("32-all-tesla-via-four-selectors-prefill-matches-ledger", (r) => r.pr
     await page.goto(base + "/", { waitUntil: "networkidle" });
     await page.selectOption("select[name=make]", "Tesla"); await page.selectOption("select[name=model]", c.model);
     const years = await page.locator("select[name=model_year] option").evaluateAll((os) => os.map((o) => o.value));
-    const wantYear = c.model_year == null ? "none" : String(c.model_year);
+    const wantYear = c.model_year == null ? "unknown" : String(c.model_year);
     if (!years.includes(wantYear)) { problems.push(`${c.inventory_config_id}: year ${wantYear} not offered`); continue; }
     await page.selectOption("select[name=model_year]", wantYear);
     const offered = await page.locator("select[name=variant] option").evaluateAll((os) => os.map((o) => o.value));
@@ -180,8 +180,22 @@ await step("33-year-selector-offers-only-that-years-variants", (r) => r.ok, asyn
     sets[y] = await page.locator("select[name=variant] option").evaluateAll((os) => os.map((o) => o.value));
   }
   const ids = Object.values(sets).flat();
-  const right = Object.entries(sets).every(([y, list]) => list.every((id) => { const c = byId[id]; return (c.model_year == null ? "none" : String(c.model_year)) === y; }));
+  const right = Object.entries(sets).every(([y, list]) => list.every((id) => { const c = byId[id]; return (c.model_year == null ? "unknown" : String(c.model_year)) === y; }));
   return { ok: right && new Set(ids).size === ids.length && ids.length === catalogue.filter((i) => i.make === "Tesla" && i.model === "Model 3").length };
+});
+await step("34-reference-scenario-loads-and-reproduces-first-01", (r) => r.loaded && r.origin && r.noAck && r.total, async () => {
+  const id = "tesla.model-3.highland.standard-rwd.my2026.bev", pr = byId[id].reference_profile;
+  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.selectOption("select[name=make]", "Tesla"); await page.selectOption("select[name=model]", "Model 3");
+  await page.selectOption("select[name=model_year]", "2026"); await page.selectOption("select[name=variant]", id);
+  await page.click("button[name=load_reference]");
+  const vals = { gross_price_eur: pr.gross_price_eur, own_weight_kg: pr.own_weight_kg, maximum_mass_kg: pr.maximum_mass_kg, continuous_power_kw: pr.continuous_power_kw, consumption_kwh_100km: pr.consumption_kwh_100km };
+  let loaded = true; for (const [k, v] of Object.entries(vals)) if (Number(await page.inputValue(`input[name=${k}]`)) !== v) loaded = false;
+  const origin = /reference scenario FIRST-01, unverified assumption/.test(await page.locator("[data-testid=inputs]").innerText());
+  const noAck = !(await page.isChecked("input[name=ack_uncertain]"));
+  await page.check("input[name=ack_uncertain]"); await page.click("button:has-text('Calculate')"); await page.waitForSelector("[data-testid=result]");
+  const text = await page.locator("[data-testid=result]").innerText();
+  return { loaded, origin, noAck, total: /28\.525,08/.test(text) };
 });
 await step("26-acknowledgement-required-no-request-sent", (r) => r.noResult && r.askedToAck && r.noPost, async () => {
   await choose(MY); await page.uncheck("input[name=ack_uncertain]"); api.length = 0;
