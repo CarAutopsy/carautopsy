@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 // Set the theme before first paint so the page never flashes the wrong colours.
-const THEME_BOOT = `try{var t=localStorage.getItem("ca-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}`;
+const THEME_BOOT = `try{var t=localStorage.getItem("ca-theme");if(["dark","light","mint","office"].indexOf(t)<0)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

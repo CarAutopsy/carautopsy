@@ -12,19 +12,29 @@ export function Desktop({ children }: { children: ReactNode }) {
   return <Wins.Provider value={{ min, max, setMin, setMax }}><div className="desktop">{children}</div></Wins.Provider>;
 }
 
-export function ThemeToggle() {
+export const THEMES = [
+  { id: "dark", label: "Classic Dark" },
+  { id: "light", label: "Light" },
+  { id: "mint", label: "Dark Mint" },
+  { id: "office", label: "Office Blue" },
+] as const;
+
+export function ThemePicker() {
   const [theme, setTheme] = useState<string>("dark");
   useEffect(() => setTheme(document.documentElement.dataset.theme ?? "dark"), []);
-  const flip = () => {
-    const next = theme === "dark" ? "light" : "dark";
+  const pick = (next: string) => {
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("ca-theme", next); } catch { /* private mode: theme just isn't remembered */ }
     setTheme(next);
   };
   return (
-    <button type="button" className="theme-toggle" onClick={flip} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title="Switch theme">
-      <span className="knob" data-on={theme === "light"}>{theme === "dark" ? "☾" : "☀"}</span>
-    </button>
+    <fieldset className="theme-picker" aria-label="Theme">
+      {THEMES.map((t) => (
+        <button key={t.id} type="button" aria-pressed={theme === t.id} onClick={() => pick(t.id)} title={t.label}>
+          <span className={`sw sw-${t.id}`} aria-hidden /><span className="label">{t.label}</span>
+        </button>
+      ))}
+    </fieldset>
   );
 }
 
@@ -47,7 +57,7 @@ export function MenuBar() {
       <span className="menu-item">Ownership cost</span>
       <span className="pill warn">shadow test</span>
       <span className="spacer" />
-      <ThemeToggle />
+      <ThemePicker />
       <Clock />
     </header>
   );
