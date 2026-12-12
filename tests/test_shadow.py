@@ -174,6 +174,39 @@ def inventory_bev():
         c.close()
 
 
+class PriceTierTests(unittest.TestCase):
+    """Every EUR price in the ledger reaches the customer, labelled; a weaker basis is used only when no stronger one exists."""
+    G = shadow_gateway.Gateway
+
+    @staticmethod
+    def obs(value, basis, date="2025-11-01", market="AT", cur="EUR"):
+        return {"market": market, "currency": cur, "price_value": value, "price_basis": basis, "price_date": date}
+
+    def refs(self, *obs, market="AT"):
+        return self.G.price_refs({"observations": list(obs)}, market)
+
+    def test_list_price_beats_observed_and_historical(self):
+        r = self.refs(self.obs(50000, "observed_gross"), self.obs(49990, "uvp_gross"), self.obs(45000, "historical_list_price"))
+        self.assertEqual((r["prefill"], r["tier"]), (49990, "list"))
+
+    def test_observed_gross_is_offered_and_labelled_when_no_list_price(self):
+        r = self.refs(self.obs(40990, "observed_gross", "2026-02-28"))
+        self.assertEqual((r["prefill"], r["tier"], r["date"]), (40990, "observed", "2026-02-28"))
+        self.assertIn("not a list price", r["note"]); self.assertIn("unverified", r["note"]); self.assertIn("2026-02-28", r["note"])
+
+    def test_historical_price_is_offered_as_possibly_outdated(self):
+        r = self.refs(self.obs(58990, "historical_list_price", market="DE"), market="DE")
+        self.assertEqual((r["prefill"], r["tier"]), (58990, "historical")); self.assertIn("possibly outdated", r["note"])
+
+    def test_competing_values_in_the_best_tier_are_not_guessed(self):
+        r = self.refs(self.obs(49990, "uvp_gross"), self.obs(48990, "uvp_gross"), self.obs(30000, "observed_gross"))
+        self.assertIsNone(r["prefill"]); self.assertTrue(r["ambiguous"]); self.assertEqual(r["candidates"], [48990, 49990])
+
+    def test_other_market_other_currency_and_empty_ledger_give_no_price(self):
+        r = self.refs(self.obs(40000, "uvp_gross", market="DE"), self.obs(40000, "uvp_gross", cur="CHF"))
+        self.assertIsNone(r["prefill"]); self.assertFalse(r["ambiguous"]); self.assertIn("enter the price yourself", r["note"])
+
+
 class LauncherTests(unittest.TestCase):
     def test_piped_engine_log_is_drained_so_the_engine_never_blocks(self):
         """Regression: an engine writing more than the pipe buffer to a piped stderr hung the whole stack after a few hundred calculations."""

@@ -76,15 +76,27 @@ class Gateway:
         finally:
             c.close()
 
+    # Price tiers, best first. Every EUR observation in the ledger is offered to the customer, labelled with its basis and date, as an
+    # unverified research reference; a weaker tier is used only when no stronger one exists. Nothing here is a quotation or availability.
+    PRICE_TIERS = (("list", GROSS_LIST, "gross list price"), ("observed", {"observed_gross"}, "observed gross price, not a list price"),
+                   ("historical", {"historical_list_price"}, "historical list price, possibly outdated"))
+
     @staticmethod
     def price_refs(side, market):
-        obs = [o for o in side["observations"] if o["market"] == market and o["currency"] == "EUR"]
-        values = sorted({o["price_value"] for o in obs if o["price_basis"] in GROSS_LIST})
-        return {"prefill": values[0] if len(values) == 1 else None, "ambiguous": len(values) > 1,
-                "candidates": values,
-                "note": ("one recognised gross list value (inventory observation, unaccepted)" if len(values) == 1 else
-                         "competing gross list values: the operator must choose one" if values else
-                         "no recognised gross EUR list price observation for this market")}
+        obs = [o for o in side["observations"] if o["market"] == market and o["currency"] == "EUR" and o["price_value"]]
+        for tier, bases, label in Gateway.PRICE_TIERS:
+            picked = [o for o in obs if o["price_basis"] in bases]
+            values = sorted({o["price_value"] for o in picked})
+            if not values:
+                continue
+            when = sorted({o["price_date"] for o in picked if o["price_value"] == values[0] and o["price_date"]})
+            one = len(values) == 1
+            return {"prefill": values[0] if one else None, "ambiguous": not one, "candidates": values, "tier": tier,
+                    "basis": sorted({o["price_basis"] for o in picked})[0], "date": when[-1] if when else None,
+                    "note": (f"{label}, from the research ledger" + (f", dated {when[-1]}" if when else ", undated") + "; unverified, not a quotation or availability" if one
+                             else f"competing {label} values: the operator must choose one")}
+        return {"prefill": None, "ambiguous": False, "candidates": [], "tier": None, "basis": None, "date": None,
+                "note": "the ledger holds no EUR price observation for this vehicle in this market: enter the price yourself"}
 
     def view(self, side, rows):
         in_master = side["ca_id"] is not None
