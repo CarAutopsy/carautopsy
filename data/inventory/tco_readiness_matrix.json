@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1352,
+  "total_configurations": 1351,
   "counts_by_segment": {
-    "European commercial": 1162,
+    "European commercial": 1161,
     "Historical research": 179,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 190,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1080,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1079,
     "TCO_READY_AT": 6,
     "TCO_READY_AT_AND_DE": 4,
     "TCO_READY_DE": 72
@@ -576,7 +576,7 @@
       ]
     },
     {
-      "config_id": "audi.a3-sportback.benzin-mild-hybrid-118-kw-160-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.benzin-mild-hybrid-118-kw-160-ps-automatik.fwd.ice-petrol",
       "make": "Audi",
       "model": "A3 Sportback",
       "variant": "Benzin (mild) Hybrid 118 kW (160 PS) Automatik",
@@ -599,7 +599,7 @@
       ]
     },
     {
-      "config_id": "audi.a3-sportback.benzin-mild-hybrid-85-kw-116-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.benzin-mild-hybrid-85-kw-116-ps-automatik.fwd.ice-petrol",
       "make": "Audi",
       "model": "A3 Sportback",
       "variant": "Benzin (mild) Hybrid 85 kW (116 PS) Automatik",
@@ -622,7 +622,7 @@
       ]
     },
     {
-      "config_id": "audi.a3-sportback.benzin-110-kw-150-ps-schaltgetriebe.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.benzin-110-kw-150-ps-schaltgetriebe.fwd.ice-petrol",
       "make": "Audi",
       "model": "A3 Sportback",
       "variant": "Benzin 110 kW (150 PS) Schaltgetriebe",
@@ -645,7 +645,7 @@
       ]
     },
     {
-      "config_id": "audi.a3-sportback.benzin-245-kw-333-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.a3-sportback.benzin-245-kw-333-ps-automatik-quattro.awd.ice-petrol",
       "make": "Audi",
       "model": "A3 Sportback",
       "variant": "Benzin 245 kW (333 PS) Automatik quattro",
@@ -668,7 +668,7 @@
       ]
     },
     {
-      "config_id": "audi.a3-sportback.benzin-85-kw-116-ps-schaltgetriebe.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.benzin-85-kw-116-ps-schaltgetriebe.fwd.ice-petrol",
       "make": "Audi",
       "model": "A3 Sportback",
       "variant": "Benzin 85 kW (116 PS) Schaltgetriebe",
@@ -691,7 +691,7 @@
       ]
     },
     {
-      "config_id": "audi.a3-sportback.diesel-110-kw-150-ps-automatik.frontantrieb.ice-diesel",
+      "config_id": "audi.a3-sportback.diesel-110-kw-150-ps-automatik.fwd.ice-diesel",
       "make": "Audi",
       "model": "A3 Sportback",
       "variant": "Diesel 110 kW (150 PS) Automatik",
@@ -714,7 +714,7 @@
       ]
     },
     {
-      "config_id": "audi.a3-sportback.diesel-85-kw-116-ps-schaltgetriebe.frontantrieb.ice-diesel",
+      "config_id": "audi.a3-sportback.diesel-85-kw-116-ps-schaltgetriebe.fwd.ice-diesel",
       "make": "Audi",
       "model": "A3 Sportback",
       "variant": "Diesel 85 kW (116 PS) Schaltgetriebe",
@@ -737,7 +737,7 @@
       ]
     },
     {
-      "config_id": "audi.a3-sportback.plug-in-hybrid-benzin-110-kw-150-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.plug-in-hybrid-benzin-110-kw-150-ps-automatik.fwd.ice-petrol",
       "make": "Audi",
       "model": "A3 Sportback",
       "variant": "Plug-In-Hybrid Benzin 110 kW (150 PS) Automatik",
@@ -760,7 +760,7 @@
       ]
     },
     {
-      "config_id": "audi.a3-sportback.plug-in-hybrid-benzin-130-kw-177-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.plug-in-hybrid-benzin-130-kw-177-ps-automatik.fwd.ice-petrol",
       "make": "Audi",
       "model": "A3 Sportback",
       "variant": "Plug-In-Hybrid Benzin 130 kW (177 PS) Automatik",
@@ -843,7 +843,7 @@
       ]
     },
     {
-      "config_id": "audi.a4.b9-8w-facelift-40-tdi-12v-mhev-historical.40-tdi-fwd-quattro-150-kw-s-tronic.fwd-awd.my2024.mhev",
+      "config_id": "audi.a4.b9-8w-facelift-40-tdi-12v-mhev-historical.40-tdi-fwd-quattro-150-kw-s-tronic.my2024.mhev",
       "make": "Audi",
       "model": "A4",
       "variant": "40 TDI FWD/quattro (150 kW, S tronic)",
@@ -903,7 +903,7 @@
       ]
     },
     {
-      "config_id": "audi.a4.b9-type-8w-kba-type-b8-pre-facelift-ice-g-tron-cng-discontinued-historical.1-4-tfsi-150-ps-2-0-tfsi-190-252-ps-2-0-tdi-122-150-190-ps-3-0-tdi-218-272-ps-2-0-tfsi-g-tron-cng-170-ps.fwd-awd.my2024.ice",
+      "config_id": "audi.a4.b9-type-8w-kba-type-b8-pre-facelift-ice-g-tron-cng-discontinued-historical.1-4-tfsi-150-ps-2-0-tfsi-190-252-ps-2-0-tdi-122-150-190-ps-3-0-tdi-218-272-ps-2-0-tfsi-g-tron-cng-170-ps.my2024.ice",
       "make": "Audi",
       "model": "A4",
       "variant": "1.4 TFSI (150 PS), 2.0 TFSI (190/252 PS), 2.0 TDI (122/150/190 PS), 3.0 TDI (218/272 PS) & 2.0 TFSI g-tron CNG (170 PS)",
@@ -947,7 +947,7 @@
       ]
     },
     {
-      "config_id": "audi.a4.b8-type-8k-facelift-discontinued-historical.b8-1-8-2-0-3-0-3-2-tfsi-120-272-ps-2-0-2-7-3-0-tdi-120-245-ps-s4-3-0-tfsi-333-ps-rs-4-avant-4-2-fsi-450-ps.fwd-awd.my2024.ice",
+      "config_id": "audi.a4.b8-type-8k-facelift-discontinued-historical.b8-1-8-2-0-3-0-3-2-tfsi-120-272-ps-2-0-2-7-3-0-tdi-120-245-ps-s4-3-0-tfsi-333-ps-rs-4-avant-4-2-fsi-450-ps.my2024.ice",
       "make": "Audi",
       "model": "A4",
       "variant": "B8 1.8/2.0/3.0/3.2 TFSI (120–272 PS), 2.0/2.7/3.0 TDI (120–245 PS), S4 3.0 TFSI (333 PS) & RS 4 Avant 4.2 FSI (450 PS)",
@@ -1060,7 +1060,7 @@
       ]
     },
     {
-      "config_id": "audi.a5-avant.benzin-110-kw-150-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a5-avant.benzin-110-kw-150-ps-automatik.fwd.ice-petrol",
       "make": "Audi",
       "model": "A5 Avant",
       "variant": "Benzin 110 kW (150 PS) Automatik",
@@ -1083,7 +1083,7 @@
       ]
     },
     {
-      "config_id": "audi.a5-avant.benzin-150-kw-204-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a5-avant.benzin-150-kw-204-ps-automatik.fwd.ice-petrol",
       "make": "Audi",
       "model": "A5 Avant",
       "variant": "Benzin 150 kW (204 PS) Automatik",
@@ -1106,7 +1106,7 @@
       ]
     },
     {
-      "config_id": "audi.a5-avant.benzin-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.a5-avant.benzin-150-kw-204-ps-automatik-quattro.awd.ice-petrol",
       "make": "Audi",
       "model": "A5 Avant",
       "variant": "Benzin 150 kW (204 PS) Automatik quattro",
@@ -1129,7 +1129,7 @@
       ]
     },
     {
-      "config_id": "audi.a5-avant.diesel-mild-hybrid-150-kw-204-ps-automatik.frontantrieb.ice-diesel",
+      "config_id": "audi.a5-avant.diesel-mild-hybrid-150-kw-204-ps-automatik.fwd.ice-diesel",
       "make": "Audi",
       "model": "A5 Avant",
       "variant": "Diesel (mild) Hybrid 150 kW (204 PS) Automatik",
@@ -1152,7 +1152,7 @@
       ]
     },
     {
-      "config_id": "audi.a5-avant.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.a5-avant.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.awd.ice-diesel",
       "make": "Audi",
       "model": "A5 Avant",
       "variant": "Diesel (mild) Hybrid 150 kW (204 PS) Automatik quattro",
@@ -1197,7 +1197,7 @@
       ]
     },
     {
-      "config_id": "audi.a6-avant.benzin-mild-hybrid-270-kw-367-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.a6-avant.benzin-mild-hybrid-270-kw-367-ps-automatik-quattro.awd.ice-petrol",
       "make": "Audi",
       "model": "A6 Avant",
       "variant": "Benzin (mild) Hybrid 270 kW (367 PS) Automatik quattro",
@@ -1220,7 +1220,7 @@
       ]
     },
     {
-      "config_id": "audi.a6-avant.benzin-150-kw-204-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a6-avant.benzin-150-kw-204-ps-automatik.fwd.ice-petrol",
       "make": "Audi",
       "model": "A6 Avant",
       "variant": "Benzin 150 kW (204 PS) Automatik",
@@ -1243,7 +1243,7 @@
       ]
     },
     {
-      "config_id": "audi.a6-avant.diesel-mild-hybrid-150-kw-204-ps-automatik.frontantrieb.ice-diesel",
+      "config_id": "audi.a6-avant.diesel-mild-hybrid-150-kw-204-ps-automatik.fwd.ice-diesel",
       "make": "Audi",
       "model": "A6 Avant",
       "variant": "Diesel (mild) Hybrid 150 kW (204 PS) Automatik",
@@ -1266,7 +1266,7 @@
       ]
     },
     {
-      "config_id": "audi.a6-avant.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.a6-avant.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.awd.ice-diesel",
       "make": "Audi",
       "model": "A6 Avant",
       "variant": "Diesel (mild) Hybrid 150 kW (204 PS) Automatik quattro",
@@ -1289,7 +1289,7 @@
       ]
     },
     {
-      "config_id": "audi.a6-avant.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.a6-avant.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.awd.ice-diesel",
       "make": "Audi",
       "model": "A6 Avant",
       "variant": "Diesel (mild) Hybrid 220 kW (299 PS) Automatik quattro",
@@ -1312,7 +1312,7 @@
       ]
     },
     {
-      "config_id": "audi.q3.benzin-mild-hybrid-118-kw-160-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.q3.benzin-mild-hybrid-118-kw-160-ps-automatik.fwd.ice-petrol",
       "make": "Audi",
       "model": "Q3",
       "variant": "Benzin (mild) Hybrid 118 kW (160 PS) Automatik",
@@ -1335,7 +1335,7 @@
       ]
     },
     {
-      "config_id": "audi.q3.benzin-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.q3.benzin-mild-hybrid-150-kw-204-ps-automatik-quattro.awd.ice-petrol",
       "make": "Audi",
       "model": "Q3",
       "variant": "Benzin (mild) Hybrid 150 kW (204 PS) Automatik quattro",
@@ -1358,7 +1358,7 @@
       ]
     },
     {
-      "config_id": "audi.q3.benzin-mild-hybrid-200-kw-272-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.q3.benzin-mild-hybrid-200-kw-272-ps-automatik-quattro.awd.ice-petrol",
       "make": "Audi",
       "model": "Q3",
       "variant": "Benzin (mild) Hybrid 200 kW (272 PS) Automatik quattro",
@@ -1381,7 +1381,7 @@
       ]
     },
     {
-      "config_id": "audi.q3.diesel-110-kw-150-ps-automatik.frontantrieb.ice-diesel",
+      "config_id": "audi.q3.diesel-110-kw-150-ps-automatik.fwd.ice-diesel",
       "make": "Audi",
       "model": "Q3",
       "variant": "Diesel 110 kW (150 PS) Automatik",
@@ -1404,7 +1404,7 @@
       ]
     },
     {
-      "config_id": "audi.q3.diesel-142-kw-193-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.q3.diesel-142-kw-193-ps-automatik-quattro.awd.ice-diesel",
       "make": "Audi",
       "model": "Q3",
       "variant": "Diesel 142 kW (193 PS) Automatik quattro",
@@ -1427,7 +1427,7 @@
       ]
     },
     {
-      "config_id": "audi.q3.plug-in-hybrid-benzin-200-kw-272-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.q3.plug-in-hybrid-benzin-200-kw-272-ps-automatik.fwd.ice-petrol",
       "make": "Audi",
       "model": "Q3",
       "variant": "Plug-In-Hybrid Benzin 200 kW (272 PS) Automatik",
@@ -1496,7 +1496,7 @@
       ]
     },
     {
-      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev",
+      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.rwd.bev",
       "make": "Audi",
       "model": "Q4 e-tron",
       "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
@@ -1520,7 +1520,7 @@
       ]
     },
     {
-      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev",
+      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.rwd.bev",
       "make": "Audi",
       "model": "Q4 e-tron",
       "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
@@ -1544,7 +1544,7 @@
       ]
     },
     {
-      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
+      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.awd.bev",
       "make": "Audi",
       "model": "Q4 e-tron",
       "variant": "Elektro 220 kW (299 PS) Automatik quattro",
@@ -1568,7 +1568,7 @@
       ]
     },
     {
-      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev",
+      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.awd.bev",
       "make": "Audi",
       "model": "Q4 e-tron",
       "variant": "Elektro 250 kW (340 PS) Automatik quattro",
@@ -1592,7 +1592,7 @@
       ]
     },
     {
-      "config_id": "audi.q5.benzin-mild-hybrid-150-kw-204-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.q5.benzin-mild-hybrid-150-kw-204-ps-automatik.fwd.ice-petrol",
       "make": "Audi",
       "model": "Q5",
       "variant": "Benzin (mild) Hybrid 150 kW (204 PS) Automatik",
@@ -1615,7 +1615,7 @@
       ]
     },
     {
-      "config_id": "audi.q5.benzin-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.q5.benzin-mild-hybrid-150-kw-204-ps-automatik-quattro.awd.ice-petrol",
       "make": "Audi",
       "model": "Q5",
       "variant": "Benzin (mild) Hybrid 150 kW (204 PS) Automatik quattro",
@@ -1638,7 +1638,7 @@
       ]
     },
     {
-      "config_id": "audi.q5.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.q5.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.awd.ice-diesel",
       "make": "Audi",
       "model": "Q5",
       "variant": "Diesel (mild) Hybrid 150 kW (204 PS) Automatik quattro",
@@ -1661,7 +1661,7 @@
       ]
     },
     {
-      "config_id": "audi.q5.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.q5.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.awd.ice-diesel",
       "make": "Audi",
       "model": "Q5",
       "variant": "Diesel (mild) Hybrid 220 kW (299 PS) Automatik quattro",
@@ -1684,7 +1684,7 @@
       ]
     },
     {
-      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev",
+      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.rwd.bev",
       "make": "Audi",
       "model": "Q6 e-tron",
       "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
@@ -1708,7 +1708,7 @@
       ]
     },
     {
-      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev",
+      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.rwd.bev",
       "make": "Audi",
       "model": "Q6 e-tron",
       "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
@@ -1732,7 +1732,7 @@
       ]
     },
     {
-      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev",
+      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.awd.bev",
       "make": "Audi",
       "model": "Q6 e-tron",
       "variant": "Elektro 315 kW (428 PS) Automatik quattro",
@@ -1756,7 +1756,7 @@
       ]
     },
     {
-      "config_id": "audi.q7.diesel-mild-hybrid-180-kw-245-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.q7.diesel-mild-hybrid-180-kw-245-ps-automatik-quattro.awd.ice-diesel",
       "make": "Audi",
       "model": "Q7",
       "variant": "Diesel (mild) Hybrid 180 kW (245 PS) Automatik quattro",
@@ -1779,7 +1779,7 @@
       ]
     },
     {
-      "config_id": "audi.q7.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.q7.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.awd.ice-diesel",
       "make": "Audi",
       "model": "Q7",
       "variant": "Diesel (mild) Hybrid 220 kW (299 PS) Automatik quattro",
@@ -1802,7 +1802,7 @@
       ]
     },
     {
-      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev",
+      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.awd.bev",
       "make": "Audi",
       "model": "e-tron GT",
       "variant": "Elektro 370 kW (503 PS) Automatik quattro",
@@ -1918,7 +1918,7 @@
       ]
     },
     {
-      "config_id": "bmw.1er.123-xdrive-160-kw-218-ps-7-gang-steptronic.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.1er.123-xdrive-160-kw-218-ps-7-gang-steptronic.awd.ice-petrol",
       "make": "BMW",
       "model": "1er",
       "variant": "123 xDrive 160 kW (218 PS) 7-Gang Steptronic",
@@ -1941,7 +1941,7 @@
       ]
     },
     {
-      "config_id": "bmw.1er.m135-xdrive-221-kw-300-ps-7-gang-steptronic.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.1er.m135-xdrive-221-kw-300-ps-7-gang-steptronic.awd.ice-petrol",
       "make": "BMW",
       "model": "1er",
       "variant": "M135 xDrive 221 kW (300 PS) 7-Gang Steptronic",
@@ -2056,7 +2056,7 @@
       ]
     },
     {
-      "config_id": "bmw.3-series.m350-xdrive-326-kw-443-ps-8-gang-steptronic.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.3-series.m350-xdrive-326-kw-443-ps-8-gang-steptronic.awd.ice-petrol",
       "make": "BMW",
       "model": "3 Series",
       "variant": "M350 xDrive 326 kW (443 PS) 8-Gang Steptronic",
@@ -2122,7 +2122,7 @@
       ]
     },
     {
-      "config_id": "bmw.5-series.530e-xdrive-220-kw-299-ps-steptronic.allrad-xdrive.phev",
+      "config_id": "bmw.5-series.530e-xdrive-220-kw-299-ps-steptronic.awd.phev",
       "make": "BMW",
       "model": "5 Series",
       "variant": "530e xDrive 220 kW (299 PS) Steptronic",
@@ -2146,7 +2146,7 @@
       ]
     },
     {
-      "config_id": "bmw.5-series.550e-xdrive-360-kw-489-ps-steptronic.allrad-xdrive.phev",
+      "config_id": "bmw.5-series.550e-xdrive-360-kw-489-ps-steptronic.awd.phev",
       "make": "BMW",
       "model": "5 Series",
       "variant": "550e xDrive 360 kW (489 PS) Steptronic",
@@ -2217,7 +2217,7 @@
       ]
     },
     {
-      "config_id": "bmw.5-series.520d-xdrive-145-kw-197-ps-8-gang-steptronic.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.5-series.520d-xdrive-145-kw-197-ps-8-gang-steptronic.awd.ice-diesel",
       "make": "BMW",
       "model": "5 Series",
       "variant": "520d xDrive 145 kW (197 PS) 8-Gang Steptronic",
@@ -2263,7 +2263,7 @@
       ]
     },
     {
-      "config_id": "bmw.5-series.540d-xdrive-223-kw-303-ps-8-gang-steptronic.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.5-series.540d-xdrive-223-kw-303-ps-8-gang-steptronic.awd.ice-diesel",
       "make": "BMW",
       "model": "5 Series",
       "variant": "540d xDrive 223 kW (303 PS) 8-Gang Steptronic",
@@ -2286,7 +2286,7 @@
       ]
     },
     {
-      "config_id": "bmw.7-series.750e-xdrive-360-kw-489-ps-8-gang-automatisch.allrad-xdrive.phev",
+      "config_id": "bmw.7-series.750e-xdrive-360-kw-489-ps-8-gang-automatisch.awd.phev",
       "make": "BMW",
       "model": "7 Series",
       "variant": "750e xDrive 360 kW (489 PS) 8-Gang automatisch",
@@ -2310,7 +2310,7 @@
       ]
     },
     {
-      "config_id": "bmw.7-series.m760e-xdrive-450-kw-612-ps-8-gang-automatisch.allrad-xdrive.phev",
+      "config_id": "bmw.7-series.m760e-xdrive-450-kw-612-ps-8-gang-automatisch.awd.phev",
       "make": "BMW",
       "model": "7 Series",
       "variant": "M760e xDrive 450 kW (612 PS) 8-Gang automatisch",
@@ -2334,7 +2334,7 @@
       ]
     },
     {
-      "config_id": "bmw.7-series.740-xdrive-294-kw-400-ps-8-gang-automatisch.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.7-series.740-xdrive-294-kw-400-ps-8-gang-automatisch.awd.ice-petrol",
       "make": "BMW",
       "model": "7 Series",
       "variant": "740 xDrive 294 kW (400 PS) 8-Gang automatisch",
@@ -2357,7 +2357,7 @@
       ]
     },
     {
-      "config_id": "bmw.7-series.740d-xdrive-230-kw-313-ps-8-gang-automatisch.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.7-series.740d-xdrive-230-kw-313-ps-8-gang-automatisch.awd.ice-diesel",
       "make": "BMW",
       "model": "7 Series",
       "variant": "740d xDrive 230 kW (313 PS) 8-Gang automatisch",
@@ -2380,7 +2380,7 @@
       ]
     },
     {
-      "config_id": "bmw.x1.xdrive25e-180-kw-245-ps-7-gang-steptronic-dkg.allrad-xdrive.phev",
+      "config_id": "bmw.x1.xdrive25e-180-kw-245-ps-7-gang-steptronic-dkg.awd.phev",
       "make": "BMW",
       "model": "X1",
       "variant": "xDrive25e 180 kW (245 PS) 7-Gang Steptronic DKG",
@@ -2404,7 +2404,7 @@
       ]
     },
     {
-      "config_id": "bmw.x1.xdrive30e-240-kw-326-ps-7-gang-steptronic-dkg.allrad-xdrive.phev",
+      "config_id": "bmw.x1.xdrive30e-240-kw-326-ps-7-gang-steptronic-dkg.awd.phev",
       "make": "BMW",
       "model": "X1",
       "variant": "xDrive30e 240 kW (326 PS) 7-Gang Steptronic DKG",
@@ -2428,7 +2428,7 @@
       ]
     },
     {
-      "config_id": "bmw.x1.m35i-xdrive-221-kw-300-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.x1.m35i-xdrive-221-kw-300-ps-7-gang-steptronic-dkg.awd.ice-petrol",
       "make": "BMW",
       "model": "X1",
       "variant": "M35i xDrive 221 kW (300 PS) 7-Gang Steptronic DKG",
@@ -2474,7 +2474,7 @@
       ]
     },
     {
-      "config_id": "bmw.x1.sdrive18d-110-kw-150-ps-7-gang-steptronic-dkg.ice-diesel",
+      "config_id": "bmw.x1.sdrive18d-110-kw-150-ps-7-gang-steptronic-dkg.rwd.ice-diesel",
       "make": "BMW",
       "model": "X1",
       "variant": "sDrive18d 110 kW (150 PS) 7-Gang Steptronic DKG",
@@ -2520,7 +2520,7 @@
       ]
     },
     {
-      "config_id": "bmw.x1.sdrive18i-100-kw-136-ps-7-gang-steptronic-dkg.ice-petrol",
+      "config_id": "bmw.x1.sdrive18i-100-kw-136-ps-7-gang-steptronic-dkg.rwd.ice-petrol",
       "make": "BMW",
       "model": "X1",
       "variant": "sDrive18i 100 kW (136 PS) 7-Gang Steptronic DKG",
@@ -2566,7 +2566,7 @@
       ]
     },
     {
-      "config_id": "bmw.x1.sdrive20d-120-kw-163-ps-7-gang-steptronic-dkg.ice-diesel",
+      "config_id": "bmw.x1.sdrive20d-120-kw-163-ps-7-gang-steptronic-dkg.rwd.ice-diesel",
       "make": "BMW",
       "model": "X1",
       "variant": "sDrive20d 120 kW (163 PS) 7-Gang Steptronic DKG",
@@ -2612,7 +2612,7 @@
       ]
     },
     {
-      "config_id": "bmw.x1.sdrive20i-125-kw-170-ps-7-gang-steptronic-dkg.ice-petrol",
+      "config_id": "bmw.x1.sdrive20i-125-kw-170-ps-7-gang-steptronic-dkg.rwd.ice-petrol",
       "make": "BMW",
       "model": "X1",
       "variant": "sDrive20i 125 kW (170 PS) 7-Gang Steptronic DKG",
@@ -2658,7 +2658,7 @@
       ]
     },
     {
-      "config_id": "bmw.x1.xdrive20d-120-kw-163-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.x1.xdrive20d-120-kw-163-ps-7-gang-steptronic-dkg.awd.ice-diesel",
       "make": "BMW",
       "model": "X1",
       "variant": "xDrive20d 120 kW (163 PS) 7-Gang Steptronic DKG",
@@ -2704,7 +2704,7 @@
       ]
     },
     {
-      "config_id": "bmw.x1.xdrive23d-155-kw-211-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.x1.xdrive23d-155-kw-211-ps-7-gang-steptronic-dkg.awd.ice-diesel",
       "make": "BMW",
       "model": "X1",
       "variant": "xDrive23d 155 kW (211 PS) 7-Gang Steptronic DKG",
@@ -2750,7 +2750,7 @@
       ]
     },
     {
-      "config_id": "bmw.x1.xdrive23i-160-kw-218-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.x1.xdrive23i-160-kw-218-ps-7-gang-steptronic-dkg.awd.ice-petrol",
       "make": "BMW",
       "model": "X1",
       "variant": "xDrive23i 160 kW (218 PS) 7-Gang Steptronic DKG",
@@ -2845,7 +2845,7 @@
       ]
     },
     {
-      "config_id": "bmw.x3.30e-xdrive-220-kw-299-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.phev",
+      "config_id": "bmw.x3.30e-xdrive-220-kw-299-ps-8-gang-steptronic-mit-schaltwippen.awd.phev",
       "make": "BMW",
       "model": "X3",
       "variant": "30e xDrive 220 kW (299 PS) 8-Gang Steptronic mit Schaltwippen",
@@ -2869,7 +2869,7 @@
       ]
     },
     {
-      "config_id": "bmw.x3.20-xdrive-155-kw-211-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.x3.20-xdrive-155-kw-211-ps-8-gang-steptronic-mit-schaltwippen.awd.ice-petrol",
       "make": "BMW",
       "model": "X3",
       "variant": "20 xDrive 155 kW (211 PS) 8-Gang Steptronic mit Schaltwippen",
@@ -2892,7 +2892,7 @@
       ]
     },
     {
-      "config_id": "bmw.x3.20d-xdrive-145-kw-197-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.x3.20d-xdrive-145-kw-197-ps-8-gang-steptronic-mit-schaltwippen.awd.ice-diesel",
       "make": "BMW",
       "model": "X3",
       "variant": "20d xDrive 145 kW (197 PS) 8-Gang Steptronic mit Schaltwippen",
@@ -2915,7 +2915,7 @@
       ]
     },
     {
-      "config_id": "bmw.x3.40d-xdrive-223-kw-303-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.x3.40d-xdrive-223-kw-303-ps-8-gang-steptronic-mit-schaltwippen.awd.ice-diesel",
       "make": "BMW",
       "model": "X3",
       "variant": "40d xDrive 223 kW (303 PS) 8-Gang Steptronic mit Schaltwippen",
@@ -2938,7 +2938,7 @@
       ]
     },
     {
-      "config_id": "bmw.x3.m50-xdrive-326-kw-443-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.x3.m50-xdrive-326-kw-443-ps-8-gang-steptronic-mit-schaltwippen.awd.ice-petrol",
       "make": "BMW",
       "model": "X3",
       "variant": "M50 xDrive 326 kW (443 PS) 8-Gang Steptronic mit Schaltwippen",
@@ -2961,7 +2961,7 @@
       ]
     },
     {
-      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.awd.bev",
       "make": "BMW",
       "model": "i5",
       "variant": "M60 xDrive 442 kW (601 PS) AT",
@@ -3009,7 +3009,7 @@
       ]
     },
     {
-      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.awd.bev",
       "make": "BMW",
       "model": "i5",
       "variant": "xDrive40 290 kW (394 PS) AT",
@@ -3033,7 +3033,7 @@
       ]
     },
     {
-      "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.awd.bev",
       "make": "BMW",
       "model": "i7",
       "variant": "50 xDrive 335 kW (455 PS) AT",
@@ -3057,7 +3057,7 @@
       ]
     },
     {
-      "config_id": "bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.60-xdrive-400-kw-544-ps-at.awd.bev",
       "make": "BMW",
       "model": "i7",
       "variant": "60 xDrive 400 kW (544 PS) AT",
@@ -3081,7 +3081,7 @@
       ]
     },
     {
-      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.awd.bev",
       "make": "BMW",
       "model": "i7",
       "variant": "M70 xDrive 500 kW (680 PS) AT",
@@ -3163,7 +3163,7 @@
       ]
     },
     {
-      "config_id": "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.allrad-xdrive.bev",
+      "config_id": "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev",
       "make": "BMW",
       "model": "iX1",
       "variant": "xDrive30 225 kW (306 PS) 1-Stufen Getriebe",
@@ -3283,7 +3283,8 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price"
@@ -3940,24 +3941,6 @@
       ]
     },
     {
-      "config_id": "byd.tang.flagship.awd.bev",
-      "make": "BYD",
-      "model": "Tang",
-      "variant": "Flagship",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
       "config_id": "byd.tang.standard.bev",
       "make": "BYD",
       "model": "Tang",
@@ -3969,16 +3952,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -4850,7 +4827,7 @@
       ]
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.heckantrieb.strom",
+      "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.strom",
       "make": "Cupra",
       "model": "Born",
       "variant": "Elektromotor (PSM) 140 kW (190 PS), 58/61 kWh",
@@ -4870,7 +4847,7 @@
       ]
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.heckantrieb.strom",
+      "config_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.strom",
       "make": "Cupra",
       "model": "Born",
       "variant": "Elektromotor (PSM) 170 kW (231 PS), 79/84 kWh",
@@ -4890,7 +4867,7 @@
       ]
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.heckantrieb.strom",
+      "config_id": "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.rwd.strom",
       "make": "Cupra",
       "model": "Born",
       "variant": "Elektromotor (PSM) 240 kW (326 PS), 79/84 kWh",
@@ -5122,7 +5099,7 @@
       ]
     },
     {
-      "config_id": "cupra.formentor.2-0-l-tsi-4drive-150-kw-204-ps-7-gang-dsg.allrad-4drive.ice-petrol",
+      "config_id": "cupra.formentor.2-0-l-tsi-4drive-150-kw-204-ps-7-gang-dsg.awd.ice-petrol",
       "make": "Cupra",
       "model": "Formentor",
       "variant": "2,0 l TSI 4Drive 150 kW (204 PS) 7-Gang-DSG",
@@ -5145,7 +5122,7 @@
       ]
     },
     {
-      "config_id": "cupra.formentor.2-0-l-tsi-4drive-245-kw-333-ps-7-gang-dsg.allrad-4drive.ice-petrol",
+      "config_id": "cupra.formentor.2-0-l-tsi-4drive-245-kw-333-ps-7-gang-dsg.awd.ice-petrol",
       "make": "Cupra",
       "model": "Formentor",
       "variant": "2,0 l TSI 4Drive 245 kW (333 PS) 7-Gang-DSG",
@@ -5216,7 +5193,7 @@
       ]
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.allrad-4drive.strom",
+      "config_id": "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.awd.strom",
       "make": "Cupra",
       "model": "Tavascan",
       "variant": "Elektromotor 4Drive 250 kW (340 PS), 77/82 kWh",
@@ -5236,7 +5213,7 @@
       ]
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.strom",
+      "config_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.strom",
       "make": "Cupra",
       "model": "Tavascan",
       "variant": "Elektromotor Heckantrieb 140 kW (190 PS), 58/61 kWh",
@@ -5256,7 +5233,7 @@
       ]
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.strom",
+      "config_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.strom",
       "make": "Cupra",
       "model": "Tavascan",
       "variant": "Elektromotor Heckantrieb 210 kW (286 PS), 77/82 kWh",
@@ -7470,7 +7447,7 @@
       ]
     },
     {
-      "config_id": "fiat.tipo.1-6-turbodiesel-130.vorderraeder.ice-diesel",
+      "config_id": "fiat.tipo.1-6-turbodiesel-130.fwd.ice-diesel",
       "make": "Fiat",
       "model": "Tipo",
       "variant": "1.6 Turbodiesel 130",
@@ -7493,7 +7470,7 @@
       ]
     },
     {
-      "config_id": "fiat.tipo.city-1-6-turbodiesel-130.vorderraeder.ice-diesel",
+      "config_id": "fiat.tipo.city-1-6-turbodiesel-130.fwd.ice-diesel",
       "make": "Fiat",
       "model": "Tipo",
       "variant": "CITY 1.6 Turbodiesel 130",
@@ -7516,7 +7493,7 @@
       ]
     },
     {
-      "config_id": "fiat.ulysse.basis-l2-2-2-diesel-180-s-s-8-stufen-automatik.frontantrieb.ice-diesel",
+      "config_id": "fiat.ulysse.basis-l2-2-2-diesel-180-s-s-8-stufen-automatik.fwd.ice-diesel",
       "make": "Fiat",
       "model": "Ulysse",
       "variant": "Basis L2 2.2 Diesel 180 S&S (8-Stufen-Automatik)",
@@ -7538,7 +7515,7 @@
       ]
     },
     {
-      "config_id": "fiat.ulysse.basis-l3-2-2-diesel-180-s-s-8-stufen-automatik.frontantrieb.ice-diesel",
+      "config_id": "fiat.ulysse.basis-l3-2-2-diesel-180-s-s-8-stufen-automatik.fwd.ice-diesel",
       "make": "Fiat",
       "model": "Ulysse",
       "variant": "Basis L3 2.2 Diesel 180 S&S (8-Stufen-Automatik)",
@@ -7560,7 +7537,7 @@
       ]
     },
     {
-      "config_id": "fiat.ulysse.top-l2-2-2-diesel-180-s-s-8-stufen-automatik.frontantrieb.ice-diesel",
+      "config_id": "fiat.ulysse.top-l2-2-2-diesel-180-s-s-8-stufen-automatik.fwd.ice-diesel",
       "make": "Fiat",
       "model": "Ulysse",
       "variant": "TOP L2 2.2 Diesel 180 S&S (8-Stufen-Automatik)",
@@ -7582,7 +7559,7 @@
       ]
     },
     {
-      "config_id": "fiat.ulysse.top-l3-2-2-diesel-180-s-s-8-stufen-automatik.frontantrieb.ice-diesel",
+      "config_id": "fiat.ulysse.top-l3-2-2-diesel-180-s-s-8-stufen-automatik.fwd.ice-diesel",
       "make": "Fiat",
       "model": "Ulysse",
       "variant": "TOP L3 2.2 Diesel 180 S&S (8-Stufen-Automatik)",
@@ -8057,7 +8034,7 @@
       ]
     },
     {
-      "config_id": "ford.focus.dyb-3rd-gen-facelift-discontinued-historical.mk3-1-0-1-5-1-6-2-0-ecoboost-85-250-ps-1-5-1-6-2-0-tdci-95-185-ps-2-3-ecoboost-rs-awd-350-ps.fwd-awd.my2024.ice",
+      "config_id": "ford.focus.dyb-3rd-gen-facelift-discontinued-historical.mk3-1-0-1-5-1-6-2-0-ecoboost-85-250-ps-1-5-1-6-2-0-tdci-95-185-ps-2-3-ecoboost-rs-awd-350-ps.my2024.ice",
       "make": "Ford",
       "model": "Focus",
       "variant": "Mk3 1.0/1.5/1.6/2.0 EcoBoost (85–250 PS), 1.5/1.6/2.0 TDCi (95–185 PS) & 2.3 EcoBoost RS AWD (350 PS)",
@@ -9262,7 +9239,7 @@
       ]
     },
     {
-      "config_id": "honda.cr-v.rt5-rt6-5th-gen-hybrid-discontinued-historical.cr-v-2-0-i-mmd-hybrid-2wd-awd.fwd-awd.my2024.hev",
+      "config_id": "honda.cr-v.rt5-rt6-5th-gen-hybrid-discontinued-historical.cr-v-2-0-i-mmd-hybrid-2wd-awd.my2024.hev",
       "make": "Honda",
       "model": "CR-V",
       "variant": "CR-V 2.0 i-MMD Hybrid (2WD & AWD)",
@@ -9326,7 +9303,7 @@
       ]
     },
     {
-      "config_id": "honda.cr-v.rw1-rw2-5th-gen-petrol-turbo-discontinued-historical.cr-v-1-5-vtec-turbo-173-ps-6mt-2wd-awd-193-ps-cvt-awd.fwd-awd.my2024.ice",
+      "config_id": "honda.cr-v.rw1-rw2-5th-gen-petrol-turbo-discontinued-historical.cr-v-1-5-vtec-turbo-173-ps-6mt-2wd-awd-193-ps-cvt-awd.my2024.ice",
       "make": "Honda",
       "model": "CR-V",
       "variant": "CR-V 1.5 VTEC Turbo (173 PS 6MT 2WD/AWD & 193 PS CVT AWD)",
@@ -9349,7 +9326,7 @@
       ]
     },
     {
-      "config_id": "honda.cr-v.rm-4th-gen-discontinued-historical.cr-v-1-6-i-dtec-120-160-ps-2-2-i-dtec-150-ps-2-0-i-vtec-155-ps.fwd-awd.my2024.ice",
+      "config_id": "honda.cr-v.rm-4th-gen-discontinued-historical.cr-v-1-6-i-dtec-120-160-ps-2-2-i-dtec-150-ps-2-0-i-vtec-155-ps.my2024.ice",
       "make": "Honda",
       "model": "CR-V",
       "variant": "CR-V 1.6 i-DTEC (120/160 PS), 2.2 i-DTEC (150 PS) & 2.0 i-VTEC (155 PS)",
@@ -9649,7 +9626,7 @@
       ]
     },
     {
-      "config_id": "honda.hr-v.gh1-gh2-gh3-gh4-1st-gen-discontinued-historical.hr-v-1-6-1-6-vtec-2wd-real-time-4wd-3-door-5-door.fwd-awd.my2024.ice",
+      "config_id": "honda.hr-v.gh1-gh2-gh3-gh4-1st-gen-discontinued-historical.hr-v-1-6-1-6-vtec-2wd-real-time-4wd-3-door-5-door.my2024.ice",
       "make": "Honda",
       "model": "HR-V",
       "variant": "HR-V 1.6 & 1.6 VTEC (2WD & Real Time 4WD, 3-Door & 5-Door)",
@@ -11385,7 +11362,7 @@
       ]
     },
     {
-      "config_id": "kia.ev6.cv-pre-fl-2021-2024.pre-facelift-58-77-4-kwh-historical.rwd-awd.crossover-suv.my2024.bev",
+      "config_id": "kia.ev6.cv-pre-fl-2021-2024.pre-facelift-58-77-4-kwh-historical.crossover-suv.my2024.bev",
       "make": "Kia",
       "model": "EV6",
       "variant": "Pre-Facelift 58/77.4 kWh (Historical)",
@@ -12258,7 +12235,7 @@
       ]
     },
     {
-      "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.fwd-e-awd-se-all4.bev",
+      "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.bev",
       "make": "MINI",
       "model": "Countryman Electric (U25): Countryman E / Countryman SE ALL4",
       "variant": "Standard",
@@ -12447,7 +12424,7 @@
       ]
     },
     {
-      "config_id": "mazda.3.bp-4th-gen-early-diesel-spcci-discontinued-historical.mazda3-1-8-skyactiv-d-116-2-0-skyactiv-x-180-m-hybrid.fwd-awd.my2024.mhev",
+      "config_id": "mazda.3.bp-4th-gen-early-diesel-spcci-discontinued-historical.mazda3-1-8-skyactiv-d-116-2-0-skyactiv-x-180-m-hybrid.my2024.mhev",
       "make": "Mazda",
       "model": "3",
       "variant": "Mazda3 1.8 Skyactiv-D 116 & 2.0 Skyactiv-X 180 M Hybrid",
@@ -12543,7 +12520,7 @@
       ]
     },
     {
-      "config_id": "mazda.cx-5.kf-facelift-2nd-gen-discontinued-historical.cx-5-2-0-e-skyactiv-g-165-2wd-awd-6mt-6at.fwd-awd.my2024.mhev",
+      "config_id": "mazda.cx-5.kf-facelift-2nd-gen-discontinued-historical.cx-5-2-0-e-skyactiv-g-165-2wd-awd-6mt-6at.my2024.mhev",
       "make": "Mazda",
       "model": "CX-5",
       "variant": "CX-5 2.0 e-Skyactiv G 165 (2WD & AWD, 6MT & 6AT)",
@@ -12563,7 +12540,7 @@
       ]
     },
     {
-      "config_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-5-e-skyactiv-g-194-2wd-awd-6at.fwd-awd.my2024.mhev",
+      "config_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-5-e-skyactiv-g-194-2wd-awd-6at.my2024.mhev",
       "make": "Mazda",
       "model": "CX-5",
       "variant": "CX-5 2.5 e-Skyactiv G 194 (2WD & AWD, 6AT)",
@@ -12603,7 +12580,7 @@
       ]
     },
     {
-      "config_id": "mazda.cx-5.ke-1st-gen-discontinued-historical.cx-5-2-0-skyactiv-g-160-165-ps-2-2-skyactiv-d-150-175-ps.fwd-awd.my2024.ice",
+      "config_id": "mazda.cx-5.ke-1st-gen-discontinued-historical.cx-5-2-0-skyactiv-g-160-165-ps-2-2-skyactiv-d-150-175-ps.my2024.ice",
       "make": "Mazda",
       "model": "CX-5",
       "variant": "CX-5 2.0 Skyactiv-G (160/165 PS) & 2.2 Skyactiv-D (150/175 PS)",
@@ -12627,7 +12604,7 @@
       ]
     },
     {
-      "config_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-2-skyactiv-d-150-skyactiv-d-184.fwd-awd.my2024.ice",
+      "config_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-2-skyactiv-d-150-skyactiv-d-184.my2024.ice",
       "make": "Mazda",
       "model": "CX-5",
       "variant": "CX-5 2.2 Skyactiv-D 150 & Skyactiv-D 184",
@@ -12650,7 +12627,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-250-e-plug-in-hybrid.vorderradantrieb.super-strom",
+      "config_id": "mercedes-benz.a-klasse.a-250-e-plug-in-hybrid.fwd.super-strom",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 250 e (Plug-In Hybrid)",
@@ -12670,7 +12647,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-180-mild-hybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.a-klasse.a-180-mild-hybrid.fwd.super",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 180 (Mild Hybrid)",
@@ -12690,7 +12667,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-180-d.vorderradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.a-klasse.a-180-d.fwd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 180 d",
@@ -12711,7 +12688,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-200-mild-hybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.a-klasse.a-200-mild-hybrid.fwd.super",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 200 (Mild Hybrid)",
@@ -12731,7 +12708,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-200-d.vorderradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.a-klasse.a-200-d.fwd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 200 d",
@@ -12752,7 +12729,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-220-4matic-mild-hybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.a-klasse.a-220-4matic-mild-hybrid.awd.super",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 220 4MATIC (Mild Hybrid)",
@@ -12772,7 +12749,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-220-d.vorderradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.a-klasse.a-220-d.fwd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 220 d",
@@ -12793,7 +12770,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-250-4matic-mild-hybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.a-klasse.a-250-4matic-mild-hybrid.awd.super",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 250 4MATIC (Mild Hybrid)",
@@ -12813,7 +12790,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-plug-in-hybrid.hinterradantrieb.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-plug-in-hybrid.rwd.super-strom",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 300 e (Plug-In Hybrid)",
@@ -12833,7 +12810,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-4matic-plug-in-hybrid.allradantrieb.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-4matic-plug-in-hybrid.awd.super-strom",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 300 e 4MATIC (Plug-In Hybrid)",
@@ -12853,7 +12830,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-400-e-4matic-plug-in-hybrid.allradantrieb.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-400-e-4matic-plug-in-hybrid.awd.super-strom",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 400 e 4MATIC (Plug-In Hybrid)",
@@ -12873,7 +12850,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-200-mild-hybrid.hinterradantrieb.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-200-mild-hybrid.rwd.super",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 200 (Mild Hybrid)",
@@ -12893,7 +12870,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-200-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-200-d-mild-hybrid.rwd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 200 d (Mild Hybrid)",
@@ -12914,7 +12891,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-mild-hybrid.hinterradantrieb.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-mild-hybrid.rwd.super",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 250 (Mild Hybrid)",
@@ -12934,7 +12911,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-4matic-mild-hybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-4matic-mild-hybrid.awd.super",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 250 4MATIC (Mild Hybrid)",
@@ -12954,7 +12931,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-d-mild-hybrid.rwd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 250 d (Mild Hybrid)",
@@ -12975,7 +12952,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-d-4matic-mild-hybrid.allradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-d-4matic-mild-hybrid.awd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 250 d 4MATIC (Mild Hybrid)",
@@ -12996,7 +12973,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-mild-hybrid.hinterradantrieb.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-mild-hybrid.rwd.super",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 300 (Mild Hybrid)",
@@ -13070,7 +13047,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-180-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-180-vollhybrid.fwd.super",
       "make": "Mercedes-Benz",
       "model": "CLA Limousine",
       "variant": "CLA 180 (Vollhybrid)",
@@ -13090,7 +13067,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-200-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-200-vollhybrid.fwd.super",
       "make": "Mercedes-Benz",
       "model": "CLA Limousine",
       "variant": "CLA 200 (Vollhybrid)",
@@ -13110,7 +13087,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-200-4matic-vollhybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-200-4matic-vollhybrid.awd.super",
       "make": "Mercedes-Benz",
       "model": "CLA Limousine",
       "variant": "CLA 200 4MATIC (Vollhybrid)",
@@ -13130,7 +13107,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-220-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-220-vollhybrid.fwd.super",
       "make": "Mercedes-Benz",
       "model": "CLA Limousine",
       "variant": "CLA 220 (Vollhybrid)",
@@ -13150,7 +13127,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-220-4matic-vollhybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-220-4matic-vollhybrid.awd.super",
       "make": "Mercedes-Benz",
       "model": "CLA Limousine",
       "variant": "CLA 220 4MATIC (Vollhybrid)",
@@ -13170,7 +13147,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.strom",
       "make": "Mercedes-Benz",
       "model": "CLA elektrisch",
       "variant": "CLA 200 elektrisch",
@@ -13190,7 +13167,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.strom",
       "make": "Mercedes-Benz",
       "model": "CLA elektrisch",
       "variant": "CLA 250 elektrisch",
@@ -13210,7 +13187,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.allradantrieb.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.strom",
       "make": "Mercedes-Benz",
       "model": "CLA elektrisch",
       "variant": "CLA 350 4MATIC elektrisch",
@@ -13230,7 +13207,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-de-plug-in-hybrid.hinterradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-de-plug-in-hybrid.rwd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 300 de (Plug-In Hybrid)",
@@ -13251,7 +13228,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-de-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.allradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-de-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 300 de 4MATIC mit EQ Hybrid Technologie (Plug-In Hybrid)",
@@ -13272,7 +13249,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-plug-in-hybrid.hinterradantrieb.super-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-plug-in-hybrid.rwd.super-strom",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 300 e (Plug-In Hybrid)",
@@ -13292,7 +13269,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.allradantrieb.super-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.super-strom",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 300 e 4MATIC mit EQ Hybrid Technologie (Plug-In Hybrid)",
@@ -13312,7 +13289,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-400-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.allradantrieb.super-plus-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-400-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.super-plus-strom",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 400 e 4MATIC mit EQ Hybrid Technologie (Plug-In Hybrid)",
@@ -13332,7 +13309,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-200-4matic-mild-hybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-200-4matic-mild-hybrid.awd.super",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 200 4MATIC (Mild Hybrid)",
@@ -13352,7 +13329,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-200-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-200-d-mild-hybrid.rwd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 200 d (Mild Hybrid)",
@@ -13373,7 +13350,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-220-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-220-d-mild-hybrid.rwd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 220 d (Mild Hybrid)",
@@ -13394,7 +13371,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-220-d-4matic-mild-hybrid.allradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-220-d-4matic-mild-hybrid.awd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 220 d 4MATIC (Mild Hybrid)",
@@ -13415,7 +13392,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-450-4matic-mild-hybrid.allradantrieb.super-plus",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-450-4matic-mild-hybrid.awd.super-plus",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 450 4MATIC (Mild Hybrid)",
@@ -13435,7 +13412,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-450-d-4matic-mild-hybrid.allradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-450-d-4matic-mild-hybrid.awd.ice-diesel",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 450 d 4MATIC (Mild Hybrid)",
@@ -13456,7 +13433,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-450.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.strom",
       "make": "Mercedes-Benz",
       "model": "EQS Limousine",
       "variant": "EQS 450+",
@@ -13476,7 +13453,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.allradantrieb.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.strom",
       "make": "Mercedes-Benz",
       "model": "EQS Limousine",
       "variant": "EQS 500 4MATIC",
@@ -13496,7 +13473,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.allradantrieb.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.strom",
       "make": "Mercedes-Benz",
       "model": "EQS Limousine",
       "variant": "EQS 580 4MATIC",
@@ -13516,7 +13493,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.gla.180-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.gla.180-vollhybrid.fwd.super",
       "make": "Mercedes-Benz",
       "model": "GLA",
       "variant": "180 (Vollhybrid)",
@@ -13536,7 +13513,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.gla.200-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.gla.200-vollhybrid.fwd.super",
       "make": "Mercedes-Benz",
       "model": "GLA",
       "variant": "200 (Vollhybrid)",
@@ -13556,7 +13533,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.gla.200-4matic-vollhybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.gla.200-4matic-vollhybrid.awd.super",
       "make": "Mercedes-Benz",
       "model": "GLA",
       "variant": "200 4MATIC (Vollhybrid)",
@@ -13576,7 +13553,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.gla.220-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.gla.220-vollhybrid.fwd.super",
       "make": "Mercedes-Benz",
       "model": "GLA",
       "variant": "220 (Vollhybrid)",
@@ -13596,7 +13573,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.gla.220-4matic-vollhybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.gla.220-4matic-vollhybrid.awd.super",
       "make": "Mercedes-Benz",
       "model": "GLA",
       "variant": "220 4MATIC (Vollhybrid)",
@@ -13616,7 +13593,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.strom",
       "make": "Mercedes-Benz",
       "model": "GLA elektrisch",
       "variant": "GLA 200 elektrisch",
@@ -13636,7 +13613,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.strom",
       "make": "Mercedes-Benz",
       "model": "GLA elektrisch",
       "variant": "GLA 250 elektrisch",
@@ -13656,7 +13633,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.allradantrieb.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.strom",
       "make": "Mercedes-Benz",
       "model": "GLA elektrisch",
       "variant": "GLA 350 4MATIC elektrisch",
@@ -13764,7 +13741,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.strom",
       "make": "Mercedes-Benz",
       "model": "GLC elektrisch",
       "variant": "GLC 250 elektrisch (mit EQ Technologie)",
@@ -13784,7 +13761,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.allradantrieb.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.strom",
       "make": "Mercedes-Benz",
       "model": "GLC elektrisch",
       "variant": "GLC 300 4MATIC elektrisch",
@@ -13804,7 +13781,7 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.allradantrieb.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.strom",
       "make": "Mercedes-Benz",
       "model": "GLC elektrisch",
       "variant": "GLC 400 4MATIC elektrisch mit EQ Technologie",
@@ -13972,7 +13949,7 @@
       ]
     },
     {
-      "config_id": "mitsubishi.asx.ga0-ga-w-1st-gen-original-mitsubishi-platform-discontinued-historical.1-6-mivec-116-117-ps-2-0-mivec-150-ps-2wd-4wd.fwd-awd.my2024.ice",
+      "config_id": "mitsubishi.asx.ga0-ga-w-1st-gen-original-mitsubishi-platform-discontinued-historical.1-6-mivec-116-117-ps-2-0-mivec-150-ps-2wd-4wd.my2024.ice",
       "make": "Mitsubishi",
       "model": "ASX",
       "variant": "1.6 MIVEC (116/117 PS) & 2.0 MIVEC (150 PS, 2WD & 4WD)",
@@ -13996,7 +13973,7 @@
       ]
     },
     {
-      "config_id": "mitsubishi.asx.ga0-ga-w-1st-gen-diesel-discontinued-historical.1-8-di-d-116-150-ps-1-6-di-d-114-ps-2-2-di-d-4wd-150-ps.fwd-awd.my2024.ice",
+      "config_id": "mitsubishi.asx.ga0-ga-w-1st-gen-diesel-discontinued-historical.1-8-di-d-116-150-ps-1-6-di-d-114-ps-2-2-di-d-4wd-150-ps.my2024.ice",
       "make": "Mitsubishi",
       "model": "ASX",
       "variant": "1.8 DI-D (116/150 PS), 1.6 DI-D (114 PS) & 2.2 DI-D 4WD (150 PS)",
@@ -17961,7 +17938,7 @@
       ]
     },
     {
-      "config_id": "seat.arona.1-0-l-tsi-70-kw-95-ps-5-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.arona.1-0-l-tsi-70-kw-95-ps-5-gang.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Arona",
       "variant": "1,0 l TSI 70 kW (95 PS) 5-Gang",
@@ -17984,7 +17961,7 @@
       ]
     },
     {
-      "config_id": "seat.arona.1-0-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.arona.1-0-l-tsi-85-kw-116-ps-6-gang.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Arona",
       "variant": "1,0 l TSI 85 kW (116 PS) 6-Gang",
@@ -18007,7 +17984,7 @@
       ]
     },
     {
-      "config_id": "seat.arona.1-0-l-tsi-85-kw-116-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.arona.1-0-l-tsi-85-kw-116-ps-7-gang-dsg.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Arona",
       "variant": "1,0 l TSI 85 kW (116 PS) 7-Gang-DSG",
@@ -18030,7 +18007,7 @@
       ]
     },
     {
-      "config_id": "seat.arona.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.arona.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Arona",
       "variant": "1,5 l TSI 110 kW (150 PS) 7-Gang-DSG",
@@ -18053,7 +18030,7 @@
       ]
     },
     {
-      "config_id": "seat.ibiza.1-0-l-ecotsi-70-kw-95-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-ecotsi-70-kw-95-ps-6-gang.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Ibiza",
       "variant": "1,0 l EcoTSI 70 kW (95 PS) 6-Gang",
@@ -18076,7 +18053,7 @@
       ]
     },
     {
-      "config_id": "seat.ibiza.1-0-l-ecotsi-85-kw-115-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-ecotsi-85-kw-115-ps-6-gang.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Ibiza",
       "variant": "1,0 l EcoTSI 85 kW (115 PS) 6-Gang",
@@ -18099,7 +18076,7 @@
       ]
     },
     {
-      "config_id": "seat.ibiza.1-0-l-ecotsi-85-kw-115-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-ecotsi-85-kw-115-ps-7-gang-dsg.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Ibiza",
       "variant": "1,0 l EcoTSI 85 kW (115 PS) 7-Gang-DSG",
@@ -18122,7 +18099,7 @@
       ]
     },
     {
-      "config_id": "seat.ibiza.1-0-l-mpi-59-kw-80-ps-5-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-mpi-59-kw-80-ps-5-gang.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Ibiza",
       "variant": "1,0 l MPI 59 kW (80 PS) 5-Gang",
@@ -18145,7 +18122,7 @@
       ]
     },
     {
-      "config_id": "seat.ibiza.1-0-l-tsi-70-kw-95-ps-5-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-tsi-70-kw-95-ps-5-gang.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Ibiza",
       "variant": "1,0 l TSI 70 kW (95 PS) 5-Gang",
@@ -18168,7 +18145,7 @@
       ]
     },
     {
-      "config_id": "seat.ibiza.1-0-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-tsi-85-kw-116-ps-6-gang.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Ibiza",
       "variant": "1,0 l TSI 85 kW (116 PS) 6-Gang",
@@ -18191,7 +18168,7 @@
       ]
     },
     {
-      "config_id": "seat.ibiza.1-0-l-tsi-85-kw-116-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-tsi-85-kw-116-ps-7-gang-dsg.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Ibiza",
       "variant": "1,0 l TSI 85 kW (116 PS) 7-Gang-DSG",
@@ -18214,7 +18191,7 @@
       ]
     },
     {
-      "config_id": "seat.ibiza.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Ibiza",
       "variant": "1,5 l TSI 110 kW (150 PS) 7-Gang-DSG",
@@ -18237,7 +18214,7 @@
       ]
     },
     {
-      "config_id": "seat.ibiza.1-5-l-tsi-act-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-5-l-tsi-act-110-kw-150-ps-7-gang-dsg.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Ibiza",
       "variant": "1,5 l TSI ACT 110 kW (150 PS) 7-Gang-DSG",
@@ -18284,7 +18261,7 @@
       ]
     },
     {
-      "config_id": "seat.leon.1-5-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.leon.1-5-l-tsi-85-kw-116-ps-6-gang.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Leon",
       "variant": "1,5 l TSI 85 kW (116 PS) 6-Gang",
@@ -18307,7 +18284,7 @@
       ]
     },
     {
-      "config_id": "seat.leon.1-5-l-tsi-act-110-kw-150-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.leon.1-5-l-tsi-act-110-kw-150-ps-6-gang.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Leon",
       "variant": "1,5 l TSI ACT 110 kW (150 PS) 6-Gang",
@@ -18330,7 +18307,7 @@
       ]
     },
     {
-      "config_id": "seat.leon.1-5-l-etsi-85-kw-116-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "config_id": "seat.leon.1-5-l-etsi-85-kw-116-ps-7-gang-dsg-mhev.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Leon",
       "variant": "1,5 l eTSI 85 kW (116 PS) 7-Gang-DSG (mHEV)",
@@ -18353,7 +18330,7 @@
       ]
     },
     {
-      "config_id": "seat.leon.1-5-l-etsi-act-110-kw-150-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "config_id": "seat.leon.1-5-l-etsi-act-110-kw-150-ps-7-gang-dsg-mhev.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Leon",
       "variant": "1,5 l eTSI ACT 110 kW (150 PS) 7-Gang-DSG (mHEV)",
@@ -18376,7 +18353,7 @@
       ]
     },
     {
-      "config_id": "seat.leon.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-diesel",
+      "config_id": "seat.leon.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.fwd.ice-diesel",
       "make": "SEAT",
       "model": "Leon",
       "variant": "2,0 l TDI 110 kW (150 PS) 7-Gang-DSG",
@@ -18399,7 +18376,7 @@
       ]
     },
     {
-      "config_id": "seat.leon.2-0-l-tdi-85-kw-116-ps-6-gang.frontantrieb.ice-diesel",
+      "config_id": "seat.leon.2-0-l-tdi-85-kw-116-ps-6-gang.fwd.ice-diesel",
       "make": "SEAT",
       "model": "Leon",
       "variant": "2,0 l TDI 85 kW (116 PS) 6-Gang",
@@ -18422,7 +18399,7 @@
       ]
     },
     {
-      "config_id": "seat.leon.1-5-l-e-hybrid-150-kw-204-ps-6-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.leon.1-5-l-e-hybrid-150-kw-204-ps-6-gang-dsg.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Leon",
       "variant": "1,5 l e-HYBRID 150 kW (204 PS) 6-Gang-DSG",
@@ -18446,7 +18423,7 @@
       ]
     },
     {
-      "config_id": "seat.leon-sportstourer.1-5-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.leon-sportstourer.1-5-l-tsi-85-kw-116-ps-6-gang.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Leon Sportstourer",
       "variant": "1,5 l TSI 85 kW (116 PS) 6-Gang",
@@ -18469,7 +18446,7 @@
       ]
     },
     {
-      "config_id": "seat.leon-sportstourer.1-5-l-tsi-act-110-kw-150-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.leon-sportstourer.1-5-l-tsi-act-110-kw-150-ps-6-gang.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Leon Sportstourer",
       "variant": "1,5 l TSI ACT 110 kW (150 PS) 6-Gang",
@@ -18492,7 +18469,7 @@
       ]
     },
     {
-      "config_id": "seat.leon-sportstourer.1-5-l-etsi-85-kw-116-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "config_id": "seat.leon-sportstourer.1-5-l-etsi-85-kw-116-ps-7-gang-dsg-mhev.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Leon Sportstourer",
       "variant": "1,5 l eTSI 85 kW (116 PS) 7-Gang-DSG (mHEV)",
@@ -18515,7 +18492,7 @@
       ]
     },
     {
-      "config_id": "seat.leon-sportstourer.1-5-l-etsi-act-110-kw-150-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "config_id": "seat.leon-sportstourer.1-5-l-etsi-act-110-kw-150-ps-7-gang-dsg-mhev.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Leon Sportstourer",
       "variant": "1,5 l eTSI ACT 110 kW (150 PS) 7-Gang-DSG (mHEV)",
@@ -18538,7 +18515,7 @@
       ]
     },
     {
-      "config_id": "seat.leon-sportstourer.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-diesel",
+      "config_id": "seat.leon-sportstourer.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.fwd.ice-diesel",
       "make": "SEAT",
       "model": "Leon Sportstourer",
       "variant": "2,0 l TDI 110 kW (150 PS) 7-Gang-DSG",
@@ -18561,7 +18538,7 @@
       ]
     },
     {
-      "config_id": "seat.leon-sportstourer.2-0-l-tdi-85-kw-116-ps-6-gang.frontantrieb.ice-diesel",
+      "config_id": "seat.leon-sportstourer.2-0-l-tdi-85-kw-116-ps-6-gang.fwd.ice-diesel",
       "make": "SEAT",
       "model": "Leon Sportstourer",
       "variant": "2,0 l TDI 85 kW (116 PS) 6-Gang",
@@ -18584,7 +18561,7 @@
       ]
     },
     {
-      "config_id": "seat.leon-sportstourer.1-5-l-e-hybrid-150-kw-204-ps-6-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.leon-sportstourer.1-5-l-e-hybrid-150-kw-204-ps-6-gang-dsg.fwd.ice-petrol",
       "make": "SEAT",
       "model": "Leon Sportstourer",
       "variant": "1,5 l e-HYBRID 150 kW (204 PS) 6-Gang-DSG",
@@ -18964,7 +18941,7 @@
       ]
     },
     {
-      "config_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.heckantrieb.strom",
+      "config_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.rwd.strom",
       "make": "Skoda",
       "model": "Elroq",
       "variant": "BEV 140 kW (190 PS) Heck ( 60)",
@@ -18984,7 +18961,7 @@
       ]
     },
     {
-      "config_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.heckantrieb.strom",
+      "config_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.rwd.strom",
       "make": "Skoda",
       "model": "Elroq",
       "variant": "BEV 210 kW (286 PS) Heck ( 85)",
@@ -19004,7 +18981,7 @@
       ]
     },
     {
-      "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.allrad-4x4.strom",
+      "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.strom",
       "make": "Skoda",
       "model": "Elroq",
       "variant": "BEV 220 kW (299 PS) Allrad ( 85x)",
@@ -19024,7 +19001,7 @@
       ]
     },
     {
-      "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.allrad-4x4.strom",
+      "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.strom",
       "make": "Skoda",
       "model": "Elroq",
       "variant": "BEV 250 kW (340 PS) Allrad ( RS)",
@@ -20185,7 +20162,7 @@
       ]
     },
     {
-      "config_id": "skoda.fabia.1-0-l-mpi-59-kw-80-ps-5-gang-schaltgetriebe.frontantrieb.ice-petrol",
+      "config_id": "skoda.fabia.1-0-l-mpi-59-kw-80-ps-5-gang-schaltgetriebe.fwd.ice-petrol",
       "make": "Skoda",
       "model": "Fabia",
       "variant": "1,0 l MPI 59 kW (80 PS) 5-Gang-Schaltgetriebe",
@@ -20208,7 +20185,7 @@
       ]
     },
     {
-      "config_id": "skoda.fabia.1-0-l-tsi-70-kw-95-ps-5-gang-schaltgetriebe.frontantrieb.ice-petrol",
+      "config_id": "skoda.fabia.1-0-l-tsi-70-kw-95-ps-5-gang-schaltgetriebe.fwd.ice-petrol",
       "make": "Skoda",
       "model": "Fabia",
       "variant": "1,0 l TSI 70 kW (95 PS) 5-Gang-Schaltgetriebe",
@@ -20231,7 +20208,7 @@
       ]
     },
     {
-      "config_id": "skoda.fabia.1-0-l-tsi-85-kw-115-ps-6-gang-schaltgetriebe-7-gang-dsg-optional.frontantrieb.ice-petrol",
+      "config_id": "skoda.fabia.1-0-l-tsi-85-kw-115-ps-6-gang-schaltgetriebe-7-gang-dsg-optional.fwd.ice-petrol",
       "make": "Skoda",
       "model": "Fabia",
       "variant": "1,0 l TSI 85 kW (115 PS) 6-Gang-Schaltgetriebe (7-Gang-DSG optional)",
@@ -20254,7 +20231,7 @@
       ]
     },
     {
-      "config_id": "skoda.fabia.1-5-l-tsi-evo2-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "skoda.fabia.1-5-l-tsi-evo2-110-kw-150-ps-7-gang-dsg.fwd.ice-petrol",
       "make": "Skoda",
       "model": "Fabia",
       "variant": "1,5 l TSI evo2 110 kW (150 PS) 7-Gang-DSG",
@@ -21075,7 +21052,7 @@
       ]
     },
     {
-      "config_id": "skoda.karoq.2-0-l-tdi-4x4-110-kw-150-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "config_id": "skoda.karoq.2-0-l-tdi-4x4-110-kw-150-ps-7-gang-dsg.awd.ice-diesel",
       "make": "Skoda",
       "model": "Karoq",
       "variant": "2,0 l TDI 4x4 110 kW (150 PS) 7-Gang-DSG",
@@ -21121,7 +21098,7 @@
       ]
     },
     {
-      "config_id": "skoda.karoq.2-0-l-tsi-4x4-140-kw-190-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.karoq.2-0-l-tsi-4x4-140-kw-190-ps-7-gang-dsg.awd.ice-petrol",
       "make": "Skoda",
       "model": "Karoq",
       "variant": "2,0 l TSI 4x4 140 kW (190 PS) 7-Gang-DSG",
@@ -21523,7 +21500,7 @@
       ]
     },
     {
-      "config_id": "skoda.kodiaq.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "config_id": "skoda.kodiaq.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.awd.ice-diesel",
       "make": "Skoda",
       "model": "Kodiaq",
       "variant": "2,0 l TDI 4x4 142 kW (193 PS) 7-Gang-DSG",
@@ -21546,7 +21523,7 @@
       ]
     },
     {
-      "config_id": "skoda.kodiaq.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.kodiaq.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.awd.ice-petrol",
       "make": "Skoda",
       "model": "Kodiaq",
       "variant": "2,0 l TSI 4x4 150 kW (204 PS) 7-Gang-DSG",
@@ -21569,7 +21546,7 @@
       ]
     },
     {
-      "config_id": "skoda.kodiaq.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg-rs.allrad-4x4.ice-petrol",
+      "config_id": "skoda.kodiaq.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg-rs.awd.ice-petrol",
       "make": "Skoda",
       "model": "Kodiaq",
       "variant": "2,0 l TSI 4x4 195 kW (265 PS) 7-Gang-DSG (RS)",
@@ -22243,7 +22220,7 @@
       ]
     },
     {
-      "config_id": "skoda.octavia.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.octavia.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.awd.ice-petrol",
       "make": "Skoda",
       "model": "Octavia",
       "variant": "2,0 l TSI 4x4 150 kW (204 PS) 7-Gang-DSG",
@@ -22679,7 +22656,7 @@
       ]
     },
     {
-      "config_id": "skoda.octavia-combi.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.octavia-combi.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.awd.ice-petrol",
       "make": "Skoda",
       "model": "Octavia Combi",
       "variant": "2,0 l TSI 4x4 150 kW (204 PS) 7-Gang-DSG",
@@ -23513,7 +23490,7 @@
       ]
     },
     {
-      "config_id": "skoda.superb.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "config_id": "skoda.superb.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.awd.ice-diesel",
       "make": "Skoda",
       "model": "Superb",
       "variant": "2,0 l TDI 4x4 142 kW (193 PS) 7-Gang-DSG",
@@ -23559,7 +23536,7 @@
       ]
     },
     {
-      "config_id": "skoda.superb.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.superb.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg.awd.ice-petrol",
       "make": "Skoda",
       "model": "Superb",
       "variant": "2,0 l TSI 4x4 195 kW (265 PS) 7-Gang-DSG",
@@ -23788,7 +23765,7 @@
       ]
     },
     {
-      "config_id": "skoda.superb-combi.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "config_id": "skoda.superb-combi.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.awd.ice-diesel",
       "make": "Skoda",
       "model": "Superb Combi",
       "variant": "2,0 l TDI 4x4 142 kW (193 PS) 7-Gang-DSG",
@@ -23834,7 +23811,7 @@
       ]
     },
     {
-      "config_id": "skoda.superb-combi.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.superb-combi.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg.awd.ice-petrol",
       "make": "Skoda",
       "model": "Superb Combi",
       "variant": "2,0 l TSI 4x4 195 kW (265 PS) 7-Gang-DSG",
@@ -24576,7 +24553,7 @@
       ]
     },
     {
-      "config_id": "toyota.c-hr.ax10-1st-gen-discontinued-historical.c-hr-1-2-turbo-2wd-6mt-4wd-cvt.fwd-awd.my2024.ice",
+      "config_id": "toyota.c-hr.ax10-1st-gen-discontinued-historical.c-hr-1-2-turbo-2wd-6mt-4wd-cvt.my2024.ice",
       "make": "Toyota",
       "model": "C-HR",
       "variant": "C-HR 1.2 Turbo (2WD 6MT & 4WD CVT)",
@@ -27832,7 +27809,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g6-facelift.awd-performance.awd-allrad-front-induction-rear-pmsm.bev",
+      "config_id": "xpeng.g6-facelift.awd-performance.bev",
       "make": "XPeng",
       "model": "G6 (facelift)",
       "variant": "AWD Performance",
@@ -27855,7 +27832,7 @@
       ]
     },
     {
-      "config_id": "xpeng.g6-facelift.rwd-long-range.rwd-heck.bev",
+      "config_id": "xpeng.g6-facelift.rwd-long-range.bev",
       "make": "XPeng",
       "model": "G6 (facelift)",
       "variant": "RWD Long Range",
@@ -27878,7 +27855,7 @@
       ]
     },
     {
-      "config_id": "xpeng.g6-facelift.rwd-standard-range.rwd-heck.bev",
+      "config_id": "xpeng.g6-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G6 (facelift)",
       "variant": "RWD Standard Range",
@@ -28008,7 +27985,7 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g9-new-generation.awd-performance.awd-front-induction-rear-pmsm.bev",
+      "config_id": "xpeng.g9-new-generation.awd-performance.bev",
       "make": "XPeng",
       "model": "G9 (new generation)",
       "variant": "AWD Performance",
@@ -28054,7 +28031,7 @@
       ]
     },
     {
-      "config_id": "xpeng.g9-new-generation.rwd-standard-range.rwd-heckantrieb.bev",
+      "config_id": "xpeng.g9-new-generation.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G9 (new generation)",
       "variant": "RWD Standard Range",
@@ -28419,7 +28396,7 @@
       ]
     },
     {
-      "config_id": "xpeng.l03-d03v.performance.awd-allrad-value-centered-at-424-between-perf-378-and-ultra-454-merged-perf-ultra-cell-covering-both.bev",
+      "config_id": "xpeng.l03-d03v.performance.awd.bev",
       "make": "XPeng",
       "model": "L03 (D03V)",
       "variant": "Performance",
@@ -28465,7 +28442,7 @@
       ]
     },
     {
-      "config_id": "xpeng.l03-d03v.powerx-long-range-erev.rwd-erev.bev",
+      "config_id": "xpeng.l03-d03v.powerx-long-range-erev.rwd.bev",
       "make": "XPeng",
       "model": "L03 (D03V)",
       "variant": "PowerX Long Range (EREV)",
@@ -28488,7 +28465,7 @@
       ]
     },
     {
-      "config_id": "xpeng.l03-d03v.standard-range.rwd-heckantrieb-merged-std-long.bev",
+      "config_id": "xpeng.l03-d03v.standard-range.rwd.bev",
       "make": "XPeng",
       "model": "L03 (D03V)",
       "variant": "Standard Range",

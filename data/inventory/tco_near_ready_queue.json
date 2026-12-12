@@ -42,11 +42,11 @@
       "DE": 138
     },
     "by_missing_count": {
-      "1": 46,
-      "2": 163
+      "1": 45,
+      "2": 164
     },
-    "one_field_away": 46,
-    "two_fields_away": 163
+    "one_field_away": 45,
+    "two_fields_away": 164
   },
   "at_near_ready": [
     {
@@ -225,31 +225,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.atto-2.active.bev",
-      "make": "BYD",
-      "model": "Atto 2",
-      "variant": "Active",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "byd.dolphin-surf.active-30-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin Surf",
@@ -325,10 +300,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.tang.flagship.awd.bev",
+      "config_id": "byd.tang.standard.bev",
       "make": "BYD",
       "model": "Tang",
-      "variant": "Flagship",
+      "variant": "Standard",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -1950,6 +1925,38 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "byd.atto-2.active.bev",
+      "make": "BYD",
+      "model": "Atto 2",
+      "variant": "Active",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G6",
@@ -3015,10 +3022,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.tang.flagship.awd.bev",
+      "config_id": "byd.tang.standard.bev",
       "make": "BYD",
       "model": "Tang",
-      "variant": "Flagship",
+      "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -6595,31 +6602,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.atto-2.active.bev",
-      "make": "BYD",
-      "model": "Atto 2",
-      "variant": "Active",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "byd.dolphin-surf.active-30-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin Surf",
@@ -6695,10 +6677,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.tang.flagship.awd.bev",
+      "config_id": "byd.tang.standard.bev",
       "make": "BYD",
       "model": "Tang",
-      "variant": "Flagship",
+      "variant": "Standard",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -7495,10 +7477,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.tang.flagship.awd.bev",
+      "config_id": "byd.tang.standard.bev",
       "make": "BYD",
       "model": "Tang",
-      "variant": "Flagship",
+      "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -9167,6 +9149,38 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 17,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "byd.atto-2.active.bev",
+      "make": "BYD",
+      "model": "Atto 2",
+      "variant": "Active",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
       "research_priority": "P2"
     },
     {

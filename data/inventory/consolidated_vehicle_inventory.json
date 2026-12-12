@@ -43,12 +43,12 @@
     "motor_atlas_batches": 15,
     "motor_atlas_correction_files": 18,
     "motor_atlas_correction_applications": 250,
-    "unique_configurations": 1352,
+    "unique_configurations": 1351,
     "distinct_manufacturers": 52,
     "configs_with_price": 727,
     "configs_with_battery": 405,
     "configs_with_power": 981,
-    "configs_with_at_own_weight": 40,
+    "configs_with_at_own_weight": 39,
     "configs_with_conflicts": 31,
     "configs_with_quarantine_notices": 256,
     "average_completeness_score": 48.5,
@@ -311,7 +311,7 @@
       "XPeng": 44,
       "Dacia": 37,
       "Citroen": 34,
-      "BYD": 33,
+      "BYD": 32,
       "Kia": 29,
       "Honda": 28,
       "SEAT": 28,
@@ -354,7 +354,7 @@
     "sqlite_table_counts": {
       "manufacturers": 52,
       "models": 295,
-      "configurations": 1352,
+      "configurations": 1351,
       "spec_assertions": 4156,
       "market_observations": 890,
       "quarantine_notices": 626,
@@ -2574,7 +2574,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a3-sportback.benzin-mild-hybrid-118-kw-160-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.benzin-mild-hybrid-118-kw-160-ps-automatik.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -2585,7 +2585,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -2633,7 +2633,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a3-sportback.benzin-mild-hybrid-85-kw-116-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.benzin-mild-hybrid-85-kw-116-ps-automatik.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -2644,7 +2644,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -2692,7 +2692,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a3-sportback.benzin-110-kw-150-ps-schaltgetriebe.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.benzin-110-kw-150-ps-schaltgetriebe.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -2703,7 +2703,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -2751,7 +2751,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a3-sportback.benzin-245-kw-333-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.a3-sportback.benzin-245-kw-333-ps-automatik-quattro.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -2762,7 +2762,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -2810,7 +2810,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a3-sportback.benzin-85-kw-116-ps-schaltgetriebe.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.benzin-85-kw-116-ps-schaltgetriebe.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -2821,7 +2821,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -2869,7 +2869,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a3-sportback.diesel-110-kw-150-ps-automatik.frontantrieb.ice-diesel",
+      "config_id": "audi.a3-sportback.diesel-110-kw-150-ps-automatik.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -2880,7 +2880,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -2928,7 +2928,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a3-sportback.diesel-85-kw-116-ps-schaltgetriebe.frontantrieb.ice-diesel",
+      "config_id": "audi.a3-sportback.diesel-85-kw-116-ps-schaltgetriebe.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -2939,7 +2939,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -2987,7 +2987,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a3-sportback.plug-in-hybrid-benzin-110-kw-150-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.plug-in-hybrid-benzin-110-kw-150-ps-automatik.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -2998,7 +2998,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -3046,7 +3046,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a3-sportback.plug-in-hybrid-benzin-130-kw-177-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a3-sportback.plug-in-hybrid-benzin-130-kw-177-ps-automatik.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -3057,7 +3057,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -3348,7 +3348,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a4.b9-8w-facelift-40-tdi-12v-mhev-historical.40-tdi-fwd-quattro-150-kw-s-tronic.fwd-awd.my2024.mhev",
+      "config_id": "audi.a4.b9-8w-facelift-40-tdi-12v-mhev-historical.40-tdi-fwd-quattro-150-kw-s-tronic.my2024.mhev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -3359,7 +3359,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "MHEV",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -3591,7 +3591,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a4.b9-type-8w-kba-type-b8-pre-facelift-ice-g-tron-cng-discontinued-historical.1-4-tfsi-150-ps-2-0-tfsi-190-252-ps-2-0-tdi-122-150-190-ps-3-0-tdi-218-272-ps-2-0-tfsi-g-tron-cng-170-ps.fwd-awd.my2024.ice",
+      "config_id": "audi.a4.b9-type-8w-kba-type-b8-pre-facelift-ice-g-tron-cng-discontinued-historical.1-4-tfsi-150-ps-2-0-tfsi-190-252-ps-2-0-tdi-122-150-190-ps-3-0-tdi-218-272-ps-2-0-tfsi-g-tron-cng-170-ps.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -3602,7 +3602,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "ICE",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -3734,7 +3734,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a4.b8-type-8k-facelift-discontinued-historical.b8-1-8-2-0-3-0-3-2-tfsi-120-272-ps-2-0-2-7-3-0-tdi-120-245-ps-s4-3-0-tfsi-333-ps-rs-4-avant-4-2-fsi-450-ps.fwd-awd.my2024.ice",
+      "config_id": "audi.a4.b8-type-8k-facelift-discontinued-historical.b8-1-8-2-0-3-0-3-2-tfsi-120-272-ps-2-0-2-7-3-0-tdi-120-245-ps-s4-3-0-tfsi-333-ps-rs-4-avant-4-2-fsi-450-ps.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -3745,7 +3745,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "ICE",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4048,7 +4048,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a5-avant.benzin-110-kw-150-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a5-avant.benzin-110-kw-150-ps-automatik.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4059,7 +4059,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4107,7 +4107,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a5-avant.benzin-150-kw-204-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a5-avant.benzin-150-kw-204-ps-automatik.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4118,7 +4118,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4166,7 +4166,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a5-avant.benzin-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.a5-avant.benzin-150-kw-204-ps-automatik-quattro.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4177,7 +4177,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4225,7 +4225,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a5-avant.diesel-mild-hybrid-150-kw-204-ps-automatik.frontantrieb.ice-diesel",
+      "config_id": "audi.a5-avant.diesel-mild-hybrid-150-kw-204-ps-automatik.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4236,7 +4236,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4284,7 +4284,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a5-avant.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.a5-avant.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4295,7 +4295,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4407,7 +4407,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a6-avant.benzin-mild-hybrid-270-kw-367-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.a6-avant.benzin-mild-hybrid-270-kw-367-ps-automatik-quattro.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4418,7 +4418,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4466,7 +4466,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a6-avant.benzin-150-kw-204-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.a6-avant.benzin-150-kw-204-ps-automatik.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4477,7 +4477,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4525,7 +4525,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a6-avant.diesel-mild-hybrid-150-kw-204-ps-automatik.frontantrieb.ice-diesel",
+      "config_id": "audi.a6-avant.diesel-mild-hybrid-150-kw-204-ps-automatik.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4536,7 +4536,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4584,7 +4584,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a6-avant.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.a6-avant.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4595,7 +4595,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4643,7 +4643,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.a6-avant.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.a6-avant.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4654,7 +4654,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4702,7 +4702,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q3.benzin-mild-hybrid-118-kw-160-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.q3.benzin-mild-hybrid-118-kw-160-ps-automatik.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4713,7 +4713,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4761,7 +4761,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q3.benzin-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.q3.benzin-mild-hybrid-150-kw-204-ps-automatik-quattro.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4772,7 +4772,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4820,7 +4820,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q3.benzin-mild-hybrid-200-kw-272-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.q3.benzin-mild-hybrid-200-kw-272-ps-automatik-quattro.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4831,7 +4831,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4879,7 +4879,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q3.diesel-110-kw-150-ps-automatik.frontantrieb.ice-diesel",
+      "config_id": "audi.q3.diesel-110-kw-150-ps-automatik.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4890,7 +4890,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4938,7 +4938,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q3.diesel-142-kw-193-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.q3.diesel-142-kw-193-ps-automatik-quattro.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -4949,7 +4949,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -4997,7 +4997,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q3.plug-in-hybrid-benzin-200-kw-272-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.q3.plug-in-hybrid-benzin-200-kw-272-ps-automatik.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5008,7 +5008,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5170,7 +5170,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev",
+      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5181,7 +5181,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Heckantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5236,7 +5236,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev",
+      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5247,7 +5247,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Heckantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5302,7 +5302,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
+      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5313,7 +5313,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5368,7 +5368,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev",
+      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5379,7 +5379,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5434,7 +5434,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q5.benzin-mild-hybrid-150-kw-204-ps-automatik.frontantrieb.ice-petrol",
+      "config_id": "audi.q5.benzin-mild-hybrid-150-kw-204-ps-automatik.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5445,7 +5445,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5493,7 +5493,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q5.benzin-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "config_id": "audi.q5.benzin-mild-hybrid-150-kw-204-ps-automatik-quattro.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5504,7 +5504,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5552,7 +5552,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q5.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.q5.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5563,7 +5563,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5611,7 +5611,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q5.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.q5.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5622,7 +5622,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5670,7 +5670,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev",
+      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5681,7 +5681,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Heckantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5736,7 +5736,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev",
+      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5747,7 +5747,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Heckantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5802,7 +5802,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev",
+      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5813,7 +5813,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5868,7 +5868,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q7.diesel-mild-hybrid-180-kw-245-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.q7.diesel-mild-hybrid-180-kw-245-ps-automatik-quattro.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5879,7 +5879,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5927,7 +5927,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.q7.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "config_id": "audi.q7.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5938,7 +5938,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -5986,7 +5986,7 @@
       "identifiers": []
     },
     {
-      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev",
+      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Audi",
       "make_slug": "audi",
@@ -5997,7 +5997,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Allrad (quattro)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -6288,7 +6288,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.1er.123-xdrive-160-kw-218-ps-7-gang-steptronic.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.1er.123-xdrive-160-kw-218-ps-7-gang-steptronic.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -6299,7 +6299,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -6347,7 +6347,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.1er.m135-xdrive-221-kw-300-ps-7-gang-steptronic.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.1er.m135-xdrive-221-kw-300-ps-7-gang-steptronic.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -6358,7 +6358,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -6652,7 +6652,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.3-series.m350-xdrive-326-kw-443-ps-8-gang-steptronic.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.3-series.m350-xdrive-326-kw-443-ps-8-gang-steptronic.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -6663,7 +6663,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -6846,7 +6846,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.5-series.530e-xdrive-220-kw-299-ps-steptronic.allrad-xdrive.phev",
+      "config_id": "bmw.5-series.530e-xdrive-220-kw-299-ps-steptronic.awd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -6857,7 +6857,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "PHEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -6912,7 +6912,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.5-series.550e-xdrive-360-kw-489-ps-steptronic.allrad-xdrive.phev",
+      "config_id": "bmw.5-series.550e-xdrive-360-kw-489-ps-steptronic.awd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -6923,7 +6923,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "PHEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -7103,7 +7103,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.5-series.520d-xdrive-145-kw-197-ps-8-gang-steptronic.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.5-series.520d-xdrive-145-kw-197-ps-8-gang-steptronic.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -7114,7 +7114,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -7221,7 +7221,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.5-series.540d-xdrive-223-kw-303-ps-8-gang-steptronic.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.5-series.540d-xdrive-223-kw-303-ps-8-gang-steptronic.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -7232,7 +7232,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -7280,7 +7280,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.7-series.750e-xdrive-360-kw-489-ps-8-gang-automatisch.allrad-xdrive.phev",
+      "config_id": "bmw.7-series.750e-xdrive-360-kw-489-ps-8-gang-automatisch.awd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -7291,7 +7291,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "PHEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -7346,7 +7346,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.7-series.m760e-xdrive-450-kw-612-ps-8-gang-automatisch.allrad-xdrive.phev",
+      "config_id": "bmw.7-series.m760e-xdrive-450-kw-612-ps-8-gang-automatisch.awd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -7357,7 +7357,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "PHEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -7412,7 +7412,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.7-series.740-xdrive-294-kw-400-ps-8-gang-automatisch.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.7-series.740-xdrive-294-kw-400-ps-8-gang-automatisch.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -7423,7 +7423,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -7471,7 +7471,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.7-series.740d-xdrive-230-kw-313-ps-8-gang-automatisch.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.7-series.740d-xdrive-230-kw-313-ps-8-gang-automatisch.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -7482,7 +7482,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -7530,7 +7530,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x1.xdrive25e-180-kw-245-ps-7-gang-steptronic-dkg.allrad-xdrive.phev",
+      "config_id": "bmw.x1.xdrive25e-180-kw-245-ps-7-gang-steptronic-dkg.awd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -7541,7 +7541,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "PHEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -7596,7 +7596,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x1.xdrive30e-240-kw-326-ps-7-gang-steptronic-dkg.allrad-xdrive.phev",
+      "config_id": "bmw.x1.xdrive30e-240-kw-326-ps-7-gang-steptronic-dkg.awd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -7607,7 +7607,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "PHEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -7662,7 +7662,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x1.m35i-xdrive-221-kw-300-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.x1.m35i-xdrive-221-kw-300-ps-7-gang-steptronic-dkg.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -7673,7 +7673,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -7785,7 +7785,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x1.sdrive18d-110-kw-150-ps-7-gang-steptronic-dkg.ice-diesel",
+      "config_id": "bmw.x1.sdrive18d-110-kw-150-ps-7-gang-steptronic-dkg.rwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -7796,7 +7796,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "sDrive",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -7908,7 +7908,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x1.sdrive18i-100-kw-136-ps-7-gang-steptronic-dkg.ice-petrol",
+      "config_id": "bmw.x1.sdrive18i-100-kw-136-ps-7-gang-steptronic-dkg.rwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -7919,7 +7919,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "sDrive",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -8031,7 +8031,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x1.sdrive20d-120-kw-163-ps-7-gang-steptronic-dkg.ice-diesel",
+      "config_id": "bmw.x1.sdrive20d-120-kw-163-ps-7-gang-steptronic-dkg.rwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -8042,7 +8042,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "sDrive",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -8154,7 +8154,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x1.sdrive20i-125-kw-170-ps-7-gang-steptronic-dkg.ice-petrol",
+      "config_id": "bmw.x1.sdrive20i-125-kw-170-ps-7-gang-steptronic-dkg.rwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -8165,7 +8165,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "sDrive",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -8277,7 +8277,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x1.xdrive20d-120-kw-163-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.x1.xdrive20d-120-kw-163-ps-7-gang-steptronic-dkg.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -8288,7 +8288,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -8393,7 +8393,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x1.xdrive23d-155-kw-211-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.x1.xdrive23d-155-kw-211-ps-7-gang-steptronic-dkg.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -8404,7 +8404,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -8516,7 +8516,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x1.xdrive23i-160-kw-218-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.x1.xdrive23i-160-kw-218-ps-7-gang-steptronic-dkg.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -8527,7 +8527,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -8751,7 +8751,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x3.30e-xdrive-220-kw-299-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.phev",
+      "config_id": "bmw.x3.30e-xdrive-220-kw-299-ps-8-gang-steptronic-mit-schaltwippen.awd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -8762,7 +8762,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "PHEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -8817,7 +8817,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x3.20-xdrive-155-kw-211-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.x3.20-xdrive-155-kw-211-ps-8-gang-steptronic-mit-schaltwippen.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -8828,7 +8828,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -8876,7 +8876,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x3.20d-xdrive-145-kw-197-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.x3.20d-xdrive-145-kw-197-ps-8-gang-steptronic-mit-schaltwippen.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -8887,7 +8887,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -8935,7 +8935,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x3.40d-xdrive-223-kw-303-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-diesel",
+      "config_id": "bmw.x3.40d-xdrive-223-kw-303-ps-8-gang-steptronic-mit-schaltwippen.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -8946,7 +8946,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -8994,7 +8994,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.x3.m50-xdrive-326-kw-443-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-petrol",
+      "config_id": "bmw.x3.m50-xdrive-326-kw-443-ps-8-gang-steptronic-mit-schaltwippen.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -9005,7 +9005,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -9053,7 +9053,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -9064,7 +9064,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -9199,7 +9199,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -9210,7 +9210,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -9272,7 +9272,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -9283,7 +9283,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -9345,7 +9345,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.60-xdrive-400-kw-544-ps-at.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -9356,7 +9356,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -9418,7 +9418,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -9429,7 +9429,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -9810,7 +9810,7 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.allrad-xdrive.bev",
+      "config_id": "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
       "make_slug": "bmw",
@@ -9821,7 +9821,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "Allrad (xDrive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -10232,17 +10232,16 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 312.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 1570.0,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 1570.0,
         "gross_vehicle_weight_kg": 1980.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "148:NX-148-9",
         "wltp_range_km": "148:NX-148-9",
-        "at_own_weight_kg": "148:NX-148-9",
+        "curb_weight_kg": "148:NX-148-9",
         "electric_peak_power_kw": "336:QWC-20261212-ATTO2-ACTIVE",
         "battery_unspecified_kwh": "336:QWC-20261212-ATTO2-ACTIVE",
-        "curb_weight_kg": "336:QWC-20261212-ATTO2-ACTIVE",
         "gross_vehicle_weight_kg": "336:QWC-20261212-ATTO2-ACTIVE"
       },
       "spec_assertions": [
@@ -10259,7 +10258,7 @@
           "source_id": "148:NX-148-9"
         },
         {
-          "field": "at_own_weight_kg",
+          "field": "curb_weight_kg",
           "value": 1570.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "148:NX-148-9"
@@ -10388,7 +10387,9 @@
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "no primary source for a Standard trim (AT/DE lineup: Active, Boost, Comfort; NEXUS #336, accessed 2026-12-12); left blocked"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "model_year_from": null,
@@ -12777,15 +12778,15 @@
       "identifiers": []
     },
     {
-      "config_id": "byd.tang.flagship.awd.bev",
+      "config_id": "byd.tang.standard.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BYD",
       "make_slug": "byd",
       "model": "Tang",
       "model_slug": "tang",
       "generation": null,
-      "variant": "Flagship",
-      "trim": null,
+      "variant": "Standard",
+      "trim": "Flagship",
       "model_year": null,
       "powertrain": "BEV",
       "drivetrain": "AWD",
@@ -12858,6 +12859,12 @@
           "value": 3205.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "336:QWC-20261212-TANG-FLAGSHIP"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 530.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "193:G10-BYD-012"
         }
       ],
       "conflicts": [],
@@ -12875,79 +12882,24 @@
         }
       ],
       "provenance": [
-        "336:QWC-20261212-TANG-FLAGSHIP"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "model_year_from": null,
-      "model_year_to": null,
-      "merged_from": [],
-      "completeness_score": 100,
-      "identifiers": []
-    },
-    {
-      "config_id": "byd.tang.standard.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "BYD",
-      "make_slug": "byd",
-      "model": "Tang",
-      "model_slug": "tang",
-      "generation": null,
-      "variant": "Standard",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": 530.0,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "wltp_range_km": "193:G10-BYD-012"
-      },
-      "spec_assertions": [
-        {
-          "field": "wltp_range_km",
-          "value": 530.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "193:G10-BYD-012"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
+        "336:QWC-20261212-TANG-FLAGSHIP",
         "193:G10-BYD-012"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "AT trim name: Flagship (BYD AT Broschüre TANG, Stand 1.7.2026, single AT trim); variant key 'Standard' retained per owner decision 2026-12-12"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "model_year_from": null,
       "model_year_to": null,
-      "merged_from": [],
-      "completeness_score": 25,
+      "merged_from": [
+        "byd.tang.standard.awd.bev"
+      ],
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -17212,7 +17164,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.heckantrieb.strom",
+      "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -17223,7 +17175,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Heckantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -17297,7 +17249,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.heckantrieb.strom",
+      "config_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -17308,7 +17260,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Heckantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -17382,7 +17334,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.heckantrieb.strom",
+      "config_id": "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -17393,7 +17345,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Heckantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -18127,7 +18079,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.formentor.2-0-l-tsi-4drive-150-kw-204-ps-7-gang-dsg.allrad-4drive.ice-petrol",
+      "config_id": "cupra.formentor.2-0-l-tsi-4drive-150-kw-204-ps-7-gang-dsg.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -18138,7 +18090,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (4Drive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -18184,7 +18136,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.formentor.2-0-l-tsi-4drive-245-kw-333-ps-7-gang-dsg.allrad-4drive.ice-petrol",
+      "config_id": "cupra.formentor.2-0-l-tsi-4drive-245-kw-333-ps-7-gang-dsg.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -18195,7 +18147,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (4Drive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -18337,7 +18289,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.allrad-4drive.strom",
+      "config_id": "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.awd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -18348,7 +18300,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Allrad (4Drive)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -18422,7 +18374,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.strom",
+      "config_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -18433,7 +18385,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Heckantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -18507,7 +18459,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.strom",
+      "config_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -18518,7 +18470,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Heckantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -19937,7 +19889,7 @@
       "trim": "Extreme",
       "model_year": 2026,
       "powertrain": "ICE Petrol",
-      "drivetrain": "4x4",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -20320,7 +20272,7 @@
       "trim": "Expression",
       "model_year": 2026,
       "powertrain": "ICE Petrol",
-      "drivetrain": "4x4",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -27256,7 +27208,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.tipo.1-6-turbodiesel-130.vorderraeder.ice-diesel",
+      "config_id": "fiat.tipo.1-6-turbodiesel-130.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -27267,7 +27219,7 @@
       "trim": "Tipo",
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Vorderraeder",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -27340,7 +27292,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.tipo.city-1-6-turbodiesel-130.vorderraeder.ice-diesel",
+      "config_id": "fiat.tipo.city-1-6-turbodiesel-130.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -27351,7 +27303,7 @@
       "trim": "CITY",
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Vorderraeder",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -27424,7 +27376,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.ulysse.basis-l2-2-2-diesel-180-s-s-8-stufen-automatik.frontantrieb.ice-diesel",
+      "config_id": "fiat.ulysse.basis-l2-2-2-diesel-180-s-s-8-stufen-automatik.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -27435,7 +27387,7 @@
       "trim": "Basis L2",
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -27508,7 +27460,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.ulysse.basis-l3-2-2-diesel-180-s-s-8-stufen-automatik.frontantrieb.ice-diesel",
+      "config_id": "fiat.ulysse.basis-l3-2-2-diesel-180-s-s-8-stufen-automatik.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -27519,7 +27471,7 @@
       "trim": "Basis L3",
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -27592,7 +27544,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.ulysse.top-l2-2-2-diesel-180-s-s-8-stufen-automatik.frontantrieb.ice-diesel",
+      "config_id": "fiat.ulysse.top-l2-2-2-diesel-180-s-s-8-stufen-automatik.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -27603,7 +27555,7 @@
       "trim": "TOP L2",
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -27669,7 +27621,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.ulysse.top-l3-2-2-diesel-180-s-s-8-stufen-automatik.frontantrieb.ice-diesel",
+      "config_id": "fiat.ulysse.top-l3-2-2-diesel-180-s-s-8-stufen-automatik.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -27680,7 +27632,7 @@
       "trim": "TOP L3",
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -29917,7 +29869,7 @@
       "identifiers": []
     },
     {
-      "config_id": "ford.focus.dyb-3rd-gen-facelift-discontinued-historical.mk3-1-0-1-5-1-6-2-0-ecoboost-85-250-ps-1-5-1-6-2-0-tdci-95-185-ps-2-3-ecoboost-rs-awd-350-ps.fwd-awd.my2024.ice",
+      "config_id": "ford.focus.dyb-3rd-gen-facelift-discontinued-historical.mk3-1-0-1-5-1-6-2-0-ecoboost-85-250-ps-1-5-1-6-2-0-tdci-95-185-ps-2-3-ecoboost-rs-awd-350-ps.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Ford",
       "make_slug": "ford",
@@ -29928,7 +29880,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "ICE",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -34929,7 +34881,7 @@
       "identifiers": []
     },
     {
-      "config_id": "honda.cr-v.rt5-rt6-5th-gen-hybrid-discontinued-historical.cr-v-2-0-i-mmd-hybrid-2wd-awd.fwd-awd.my2024.hev",
+      "config_id": "honda.cr-v.rt5-rt6-5th-gen-hybrid-discontinued-historical.cr-v-2-0-i-mmd-hybrid-2wd-awd.my2024.hev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Honda",
       "make_slug": "honda",
@@ -34940,7 +34892,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "HEV",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -35173,7 +35125,7 @@
       "identifiers": []
     },
     {
-      "config_id": "honda.cr-v.rw1-rw2-5th-gen-petrol-turbo-discontinued-historical.cr-v-1-5-vtec-turbo-173-ps-6mt-2wd-awd-193-ps-cvt-awd.fwd-awd.my2024.ice",
+      "config_id": "honda.cr-v.rw1-rw2-5th-gen-petrol-turbo-discontinued-historical.cr-v-1-5-vtec-turbo-173-ps-6mt-2wd-awd-193-ps-cvt-awd.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Honda",
       "make_slug": "honda",
@@ -35184,7 +35136,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "ICE",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -35249,7 +35201,7 @@
       "identifiers": []
     },
     {
-      "config_id": "honda.cr-v.rm-4th-gen-discontinued-historical.cr-v-1-6-i-dtec-120-160-ps-2-2-i-dtec-150-ps-2-0-i-vtec-155-ps.fwd-awd.my2024.ice",
+      "config_id": "honda.cr-v.rm-4th-gen-discontinued-historical.cr-v-1-6-i-dtec-120-160-ps-2-2-i-dtec-150-ps-2-0-i-vtec-155-ps.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Honda",
       "make_slug": "honda",
@@ -35260,7 +35212,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "ICE",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -36542,7 +36494,7 @@
       "identifiers": []
     },
     {
-      "config_id": "honda.hr-v.gh1-gh2-gh3-gh4-1st-gen-discontinued-historical.hr-v-1-6-1-6-vtec-2wd-real-time-4wd-3-door-5-door.fwd-awd.my2024.ice",
+      "config_id": "honda.hr-v.gh1-gh2-gh3-gh4-1st-gen-discontinued-historical.hr-v-1-6-1-6-vtec-2wd-real-time-4wd-3-door-5-door.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Honda",
       "make_slug": "honda",
@@ -36553,7 +36505,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "ICE",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -43871,7 +43823,7 @@
       "identifiers": []
     },
     {
-      "config_id": "kia.ev6.cv-pre-fl-2021-2024.pre-facelift-58-77-4-kwh-historical.rwd-awd.crossover-suv.my2024.bev",
+      "config_id": "kia.ev6.cv-pre-fl-2021-2024.pre-facelift-58-77-4-kwh-historical.crossover-suv.my2024.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Kia",
       "make_slug": "kia",
@@ -43882,7 +43834,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "BEV",
-      "drivetrain": "RWD / AWD",
+      "drivetrain": null,
       "body_style": "Crossover SUV",
       "specs": {
         "electric_continuous_power_kw": null,
@@ -47706,7 +47658,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.fwd-e-awd-se-all4.bev",
+      "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "MINI",
       "make_slug": "mini",
@@ -47717,7 +47669,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "FWD (E) / AWD (SE ALL4)",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -48248,7 +48200,7 @@
       "trim": null,
       "model_year": 2026,
       "powertrain": "MHEV",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -48464,7 +48416,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mazda.3.bp-4th-gen-early-diesel-spcci-discontinued-historical.mazda3-1-8-skyactiv-d-116-2-0-skyactiv-x-180-m-hybrid.fwd-awd.my2024.mhev",
+      "config_id": "mazda.3.bp-4th-gen-early-diesel-spcci-discontinued-historical.mazda3-1-8-skyactiv-d-116-2-0-skyactiv-x-180-m-hybrid.my2024.mhev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Mazda",
       "make_slug": "mazda",
@@ -48475,7 +48427,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "MHEV",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -48548,7 +48500,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "MHEV",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -49152,7 +49104,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mazda.cx-5.kf-facelift-2nd-gen-discontinued-historical.cx-5-2-0-e-skyactiv-g-165-2wd-awd-6mt-6at.fwd-awd.my2024.mhev",
+      "config_id": "mazda.cx-5.kf-facelift-2nd-gen-discontinued-historical.cx-5-2-0-e-skyactiv-g-165-2wd-awd-6mt-6at.my2024.mhev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Mazda",
       "make_slug": "mazda",
@@ -49163,7 +49115,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "MHEV",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -49239,7 +49191,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-5-e-skyactiv-g-194-2wd-awd-6at.fwd-awd.my2024.mhev",
+      "config_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-5-e-skyactiv-g-194-2wd-awd-6at.my2024.mhev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Mazda",
       "make_slug": "mazda",
@@ -49250,7 +49202,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "MHEV",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -49425,7 +49377,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mazda.cx-5.ke-1st-gen-discontinued-historical.cx-5-2-0-skyactiv-g-160-165-ps-2-2-skyactiv-d-150-175-ps.fwd-awd.my2024.ice",
+      "config_id": "mazda.cx-5.ke-1st-gen-discontinued-historical.cx-5-2-0-skyactiv-g-160-165-ps-2-2-skyactiv-d-150-175-ps.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Mazda",
       "make_slug": "mazda",
@@ -49436,7 +49388,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "ICE",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -49486,7 +49438,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-2-skyactiv-d-150-skyactiv-d-184.fwd-awd.my2024.ice",
+      "config_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-2-skyactiv-d-150-skyactiv-d-184.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Mazda",
       "make_slug": "mazda",
@@ -49497,7 +49449,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "ICE",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -49562,7 +49514,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-250-e-plug-in-hybrid.vorderradantrieb.super-strom",
+      "config_id": "mercedes-benz.a-klasse.a-250-e-plug-in-hybrid.fwd.super-strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -49573,7 +49525,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super/Strom",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -49675,7 +49627,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-180-mild-hybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.a-klasse.a-180-mild-hybrid.fwd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -49686,7 +49638,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -49760,7 +49712,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-180-d.vorderradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.a-klasse.a-180-d.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -49771,7 +49723,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -49838,7 +49790,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-200-mild-hybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.a-klasse.a-200-mild-hybrid.fwd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -49849,7 +49801,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -49923,7 +49875,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-200-d.vorderradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.a-klasse.a-200-d.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -49934,7 +49886,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50001,7 +49953,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-220-4matic-mild-hybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.a-klasse.a-220-4matic-mild-hybrid.awd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50012,7 +49964,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50086,7 +50038,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-220-d.vorderradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.a-klasse.a-220-d.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50097,7 +50049,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50164,7 +50116,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-250-4matic-mild-hybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.a-klasse.a-250-4matic-mild-hybrid.awd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50175,7 +50127,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50249,7 +50201,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-plug-in-hybrid.hinterradantrieb.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-plug-in-hybrid.rwd.super-strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50260,7 +50212,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super/Strom",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50362,7 +50314,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-4matic-plug-in-hybrid.allradantrieb.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-4matic-plug-in-hybrid.awd.super-strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50373,7 +50325,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super/Strom",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50475,7 +50427,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-400-e-4matic-plug-in-hybrid.allradantrieb.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-400-e-4matic-plug-in-hybrid.awd.super-strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50486,7 +50438,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super/Strom",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50588,7 +50540,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-200-mild-hybrid.hinterradantrieb.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-200-mild-hybrid.rwd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50599,7 +50551,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50673,7 +50625,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-200-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-200-d-mild-hybrid.rwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50684,7 +50636,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50751,7 +50703,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-mild-hybrid.hinterradantrieb.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-mild-hybrid.rwd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50762,7 +50714,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50836,7 +50788,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-4matic-mild-hybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-4matic-mild-hybrid.awd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50847,7 +50799,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50921,7 +50873,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-d-mild-hybrid.rwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50932,7 +50884,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -50999,7 +50951,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-d-4matic-mild-hybrid.allradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-d-4matic-mild-hybrid.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -51010,7 +50962,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -51077,7 +51029,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-mild-hybrid.hinterradantrieb.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-mild-hybrid.rwd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -51088,7 +51040,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -51579,7 +51531,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-180-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-180-vollhybrid.fwd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -51590,7 +51542,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -51664,7 +51616,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-200-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-200-vollhybrid.fwd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -51675,7 +51627,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -51749,7 +51701,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-200-4matic-vollhybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-200-4matic-vollhybrid.awd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -51760,7 +51712,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -51834,7 +51786,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-220-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-220-vollhybrid.fwd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -51845,7 +51797,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -51919,7 +51871,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-220-4matic-vollhybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-220-4matic-vollhybrid.awd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -51930,7 +51882,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -52004,7 +51956,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52015,7 +51967,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -52103,7 +52055,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52114,7 +52066,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -52267,7 +52219,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.allradantrieb.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52278,7 +52230,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -52366,7 +52318,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-de-plug-in-hybrid.hinterradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-de-plug-in-hybrid.rwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52377,7 +52329,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -52472,7 +52424,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-de-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.allradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-de-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52483,7 +52435,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -52578,7 +52530,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-plug-in-hybrid.hinterradantrieb.super-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-plug-in-hybrid.rwd.super-strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52589,7 +52541,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super/Strom",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -52691,7 +52643,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.allradantrieb.super-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.super-strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52702,7 +52654,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super/Strom",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -52804,7 +52756,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-400-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.allradantrieb.super-plus-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-400-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.super-plus-strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52815,7 +52767,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super Plus/Strom",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -52917,7 +52869,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-200-4matic-mild-hybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-200-4matic-mild-hybrid.awd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52928,7 +52880,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53002,7 +52954,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-200-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-200-d-mild-hybrid.rwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53013,7 +52965,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53080,7 +53032,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-220-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-220-d-mild-hybrid.rwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53091,7 +53043,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53158,7 +53110,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-220-d-4matic-mild-hybrid.allradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-220-d-4matic-mild-hybrid.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53169,7 +53121,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53236,7 +53188,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-450-4matic-mild-hybrid.allradantrieb.super-plus",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-450-4matic-mild-hybrid.awd.super-plus",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53247,7 +53199,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super Plus",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53321,7 +53273,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-450-d-4matic-mild-hybrid.allradantrieb.ice-diesel",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-450-d-4matic-mild-hybrid.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53332,7 +53284,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53399,7 +53351,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-450.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53410,7 +53362,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53498,7 +53450,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.allradantrieb.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53509,7 +53461,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53597,7 +53549,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.allradantrieb.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53608,7 +53560,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53696,7 +53648,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla.180-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.gla.180-vollhybrid.fwd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53707,7 +53659,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53781,7 +53733,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla.200-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.gla.200-vollhybrid.fwd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53792,7 +53744,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53866,7 +53818,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla.200-4matic-vollhybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.gla.200-4matic-vollhybrid.awd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53877,7 +53829,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -53951,7 +53903,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla.220-vollhybrid.vorderradantrieb.super",
+      "config_id": "mercedes-benz.gla.220-vollhybrid.fwd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53962,7 +53914,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Vorderradantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -54036,7 +53988,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla.220-4matic-vollhybrid.allradantrieb.super",
+      "config_id": "mercedes-benz.gla.220-4matic-vollhybrid.awd.super",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54047,7 +53999,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Super",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -54121,7 +54073,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54132,7 +54084,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -54220,7 +54172,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54231,7 +54183,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -54384,7 +54336,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.allradantrieb.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54395,7 +54347,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -54739,7 +54691,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.hinterradantrieb.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54750,7 +54702,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Hinterradantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -54838,7 +54790,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.allradantrieb.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54849,7 +54801,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -54937,7 +54889,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.allradantrieb.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54948,7 +54900,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Allradantrieb",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -55666,7 +55618,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mitsubishi.asx.ga0-ga-w-1st-gen-original-mitsubishi-platform-discontinued-historical.1-6-mivec-116-117-ps-2-0-mivec-150-ps-2wd-4wd.fwd-awd.my2024.ice",
+      "config_id": "mitsubishi.asx.ga0-ga-w-1st-gen-original-mitsubishi-platform-discontinued-historical.1-6-mivec-116-117-ps-2-0-mivec-150-ps-2wd-4wd.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Mitsubishi",
       "make_slug": "mitsubishi",
@@ -55677,7 +55629,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "ICE",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -55735,7 +55687,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mitsubishi.asx.ga0-ga-w-1st-gen-diesel-discontinued-historical.1-8-di-d-116-150-ps-1-6-di-d-114-ps-2-2-di-d-4wd-150-ps.fwd-awd.my2024.ice",
+      "config_id": "mitsubishi.asx.ga0-ga-w-1st-gen-diesel-discontinued-historical.1-8-di-d-116-150-ps-1-6-di-d-114-ps-2-2-di-d-4wd-150-ps.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Mitsubishi",
       "make_slug": "mitsubishi",
@@ -55746,7 +55698,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "ICE",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -72656,7 +72608,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.arona.1-0-l-tsi-70-kw-95-ps-5-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.arona.1-0-l-tsi-70-kw-95-ps-5-gang.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -72667,7 +72619,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -72713,7 +72665,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.arona.1-0-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.arona.1-0-l-tsi-85-kw-116-ps-6-gang.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -72724,7 +72676,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -72770,7 +72722,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.arona.1-0-l-tsi-85-kw-116-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.arona.1-0-l-tsi-85-kw-116-ps-7-gang-dsg.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -72781,7 +72733,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -72827,7 +72779,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.arona.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.arona.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -72838,7 +72790,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -72884,7 +72836,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.ibiza.1-0-l-ecotsi-70-kw-95-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-ecotsi-70-kw-95-ps-6-gang.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -72895,7 +72847,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -72941,7 +72893,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.ibiza.1-0-l-ecotsi-85-kw-115-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-ecotsi-85-kw-115-ps-6-gang.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -72952,7 +72904,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -72998,7 +72950,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.ibiza.1-0-l-ecotsi-85-kw-115-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-ecotsi-85-kw-115-ps-7-gang-dsg.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73009,7 +72961,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73055,7 +73007,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.ibiza.1-0-l-mpi-59-kw-80-ps-5-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-mpi-59-kw-80-ps-5-gang.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73066,7 +73018,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73119,7 +73071,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.ibiza.1-0-l-tsi-70-kw-95-ps-5-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-tsi-70-kw-95-ps-5-gang.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73130,7 +73082,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73176,7 +73128,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.ibiza.1-0-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-tsi-85-kw-116-ps-6-gang.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73187,7 +73139,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73233,7 +73185,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.ibiza.1-0-l-tsi-85-kw-116-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-0-l-tsi-85-kw-116-ps-7-gang-dsg.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73244,7 +73196,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73290,7 +73242,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.ibiza.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73301,7 +73253,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73347,7 +73299,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.ibiza.1-5-l-tsi-act-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.ibiza.1-5-l-tsi-act-110-kw-150-ps-7-gang-dsg.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73358,7 +73310,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73452,7 +73404,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon.1-5-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.leon.1-5-l-tsi-85-kw-116-ps-6-gang.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73463,7 +73415,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73509,7 +73461,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon.1-5-l-tsi-act-110-kw-150-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.leon.1-5-l-tsi-act-110-kw-150-ps-6-gang.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73520,7 +73472,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73566,7 +73518,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon.1-5-l-etsi-85-kw-116-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "config_id": "seat.leon.1-5-l-etsi-85-kw-116-ps-7-gang-dsg-mhev.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73577,7 +73529,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73623,7 +73575,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon.1-5-l-etsi-act-110-kw-150-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "config_id": "seat.leon.1-5-l-etsi-act-110-kw-150-ps-7-gang-dsg-mhev.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73634,7 +73586,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73680,7 +73632,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-diesel",
+      "config_id": "seat.leon.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73691,7 +73643,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73737,7 +73689,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon.2-0-l-tdi-85-kw-116-ps-6-gang.frontantrieb.ice-diesel",
+      "config_id": "seat.leon.2-0-l-tdi-85-kw-116-ps-6-gang.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73748,7 +73700,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73794,7 +73746,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon.1-5-l-e-hybrid-150-kw-204-ps-6-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.leon.1-5-l-e-hybrid-150-kw-204-ps-6-gang-dsg.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73805,7 +73757,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73842,7 +73794,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon-sportstourer.1-5-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.leon-sportstourer.1-5-l-tsi-85-kw-116-ps-6-gang.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73853,7 +73805,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73899,7 +73851,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon-sportstourer.1-5-l-tsi-act-110-kw-150-ps-6-gang.frontantrieb.ice-petrol",
+      "config_id": "seat.leon-sportstourer.1-5-l-tsi-act-110-kw-150-ps-6-gang.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73910,7 +73862,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -73956,7 +73908,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon-sportstourer.1-5-l-etsi-85-kw-116-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "config_id": "seat.leon-sportstourer.1-5-l-etsi-85-kw-116-ps-7-gang-dsg-mhev.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -73967,7 +73919,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -74013,7 +73965,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon-sportstourer.1-5-l-etsi-act-110-kw-150-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "config_id": "seat.leon-sportstourer.1-5-l-etsi-act-110-kw-150-ps-7-gang-dsg-mhev.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -74024,7 +73976,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -74070,7 +74022,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon-sportstourer.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-diesel",
+      "config_id": "seat.leon-sportstourer.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -74081,7 +74033,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -74127,7 +74079,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon-sportstourer.2-0-l-tdi-85-kw-116-ps-6-gang.frontantrieb.ice-diesel",
+      "config_id": "seat.leon-sportstourer.2-0-l-tdi-85-kw-116-ps-6-gang.fwd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -74138,7 +74090,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -74184,7 +74136,7 @@
       "identifiers": []
     },
     {
-      "config_id": "seat.leon-sportstourer.1-5-l-e-hybrid-150-kw-204-ps-6-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "seat.leon-sportstourer.1-5-l-e-hybrid-150-kw-204-ps-6-gang-dsg.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "SEAT",
       "make_slug": "seat",
@@ -74195,7 +74147,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -76003,7 +75955,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.heckantrieb.strom",
+      "config_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -76014,7 +75966,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Heckantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -76067,7 +76019,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.heckantrieb.strom",
+      "config_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.rwd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -76078,7 +76030,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Heckantrieb",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -76131,7 +76083,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.allrad-4x4.strom",
+      "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -76142,7 +76094,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -76200,7 +76152,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.allrad-4x4.strom",
+      "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.strom",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -76211,7 +76163,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "Strom",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -80882,7 +80834,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.fabia.1-0-l-mpi-59-kw-80-ps-5-gang-schaltgetriebe.frontantrieb.ice-petrol",
+      "config_id": "skoda.fabia.1-0-l-mpi-59-kw-80-ps-5-gang-schaltgetriebe.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -80893,7 +80845,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -80939,7 +80891,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.fabia.1-0-l-tsi-70-kw-95-ps-5-gang-schaltgetriebe.frontantrieb.ice-petrol",
+      "config_id": "skoda.fabia.1-0-l-tsi-70-kw-95-ps-5-gang-schaltgetriebe.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -80950,7 +80902,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -80996,7 +80948,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.fabia.1-0-l-tsi-85-kw-115-ps-6-gang-schaltgetriebe-7-gang-dsg-optional.frontantrieb.ice-petrol",
+      "config_id": "skoda.fabia.1-0-l-tsi-85-kw-115-ps-6-gang-schaltgetriebe-7-gang-dsg-optional.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -81007,7 +80959,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -81053,7 +81005,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.fabia.1-5-l-tsi-evo2-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "config_id": "skoda.fabia.1-5-l-tsi-evo2-110-kw-150-ps-7-gang-dsg.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -81064,7 +81016,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Frontantrieb",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -83484,7 +83436,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.karoq.2-0-l-tdi-4x4-110-kw-150-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "config_id": "skoda.karoq.2-0-l-tdi-4x4-110-kw-150-ps-7-gang-dsg.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -83495,7 +83447,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -83598,7 +83550,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.karoq.2-0-l-tsi-4x4-140-kw-190-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.karoq.2-0-l-tsi-4x4-140-kw-190-ps-7-gang-dsg.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -83609,7 +83561,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -84694,7 +84646,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.kodiaq.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "config_id": "skoda.kodiaq.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -84705,7 +84657,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -84751,7 +84703,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.kodiaq.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.kodiaq.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -84762,7 +84714,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -84808,7 +84760,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.kodiaq.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg-rs.allrad-4x4.ice-petrol",
+      "config_id": "skoda.kodiaq.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg-rs.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -84819,7 +84771,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -86842,7 +86794,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.octavia.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.octavia.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -86853,7 +86805,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -88540,7 +88492,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.octavia-combi.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.octavia-combi.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -88551,7 +88503,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -91215,7 +91167,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.superb.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "config_id": "skoda.superb.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -91226,7 +91178,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -91329,7 +91281,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.superb.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.superb.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -91340,7 +91292,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -92203,7 +92155,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.superb-combi.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "config_id": "skoda.superb-combi.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.awd.ice-diesel",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -92214,7 +92166,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Diesel",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -92317,7 +92269,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.superb-combi.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "config_id": "skoda.superb-combi.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -92328,7 +92280,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "ICE Petrol",
-      "drivetrain": "Allrad (4x4)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -97030,7 +96982,7 @@
       "identifiers": []
     },
     {
-      "config_id": "toyota.c-hr.ax10-1st-gen-discontinued-historical.c-hr-1-2-turbo-2wd-6mt-4wd-cvt.fwd-awd.my2024.ice",
+      "config_id": "toyota.c-hr.ax10-1st-gen-discontinued-historical.c-hr-1-2-turbo-2wd-6mt-4wd-cvt.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Toyota",
       "make_slug": "toyota",
@@ -97041,7 +96993,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "ICE",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -97295,7 +97247,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "HEV",
-      "drivetrain": "FWD / AWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -107104,7 +107056,7 @@
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g6-facelift.awd-performance.awd-allrad-front-induction-rear-pmsm.bev",
+      "config_id": "xpeng.g6-facelift.awd-performance.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -107115,7 +107067,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "AWD (Allrad; front induction + rear PMSM)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -107176,7 +107128,7 @@
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g6-facelift.rwd-long-range.rwd-heck.bev",
+      "config_id": "xpeng.g6-facelift.rwd-long-range.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -107187,7 +107139,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "RWD (Heck)",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -107248,7 +107200,7 @@
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g6-facelift.rwd-standard-range.rwd-heck.bev",
+      "config_id": "xpeng.g6-facelift.rwd-standard-range.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -107259,7 +107211,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "RWD (Heck)",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -108276,7 +108228,7 @@
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9-new-generation.awd-performance.awd-front-induction-rear-pmsm.bev",
+      "config_id": "xpeng.g9-new-generation.awd-performance.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -108287,7 +108239,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "AWD (front induction + rear PMSM)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -108420,7 +108372,7 @@
       "identifiers": []
     },
     {
-      "config_id": "xpeng.g9-new-generation.rwd-standard-range.rwd-heckantrieb.bev",
+      "config_id": "xpeng.g9-new-generation.rwd-standard-range.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -108431,7 +108383,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "RWD (Heckantrieb)",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -110246,7 +110198,7 @@
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03-d03v.performance.awd-allrad-value-centered-at-424-between-perf-378-and-ultra-454-merged-perf-ultra-cell-covering-both.bev",
+      "config_id": "xpeng.l03-d03v.performance.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -110257,7 +110209,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "AWD (Allrad value centered at 424 between Perf(378) and Ultra(454) = merged Perf+Ultra cell covering both)",
+      "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -110390,7 +110342,7 @@
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03-d03v.powerx-long-range-erev.rwd-erev.bev",
+      "config_id": "xpeng.l03-d03v.powerx-long-range-erev.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -110401,7 +110353,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "RWD (EREV)",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -110462,7 +110414,7 @@
       "identifiers": []
     },
     {
-      "config_id": "xpeng.l03-d03v.standard-range.rwd-heckantrieb-merged-std-long.bev",
+      "config_id": "xpeng.l03-d03v.standard-range.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "XPeng",
       "make_slug": "xpeng",
@@ -110473,7 +110425,7 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": "RWD (Heckantrieb, merged Std+Long)",
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,

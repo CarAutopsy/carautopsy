@@ -1211,7 +1211,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g6-facelift.awd-performance.awd-allrad-front-induction-rear-pmsm.bev",
+      "config_id": "xpeng.g6-facelift.awd-performance.bev",
       "make": "XPeng",
       "model": "G6 (facelift)",
       "generation": null,
@@ -1239,7 +1239,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g6-facelift.rwd-long-range.rwd-heck.bev",
+      "config_id": "xpeng.g6-facelift.rwd-long-range.bev",
       "make": "XPeng",
       "model": "G6 (facelift)",
       "generation": null,
@@ -1267,7 +1267,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g6-facelift.rwd-standard-range.rwd-heck.bev",
+      "config_id": "xpeng.g6-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G6 (facelift)",
       "generation": null,
@@ -1550,7 +1550,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9-new-generation.awd-performance.awd-front-induction-rear-pmsm.bev",
+      "config_id": "xpeng.g9-new-generation.awd-performance.bev",
       "make": "XPeng",
       "model": "G9 (new generation)",
       "generation": null,
@@ -1606,7 +1606,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.g9-new-generation.rwd-standard-range.rwd-heckantrieb.bev",
+      "config_id": "xpeng.g9-new-generation.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G9 (new generation)",
       "generation": null,
@@ -2166,7 +2166,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.l03-d03v.performance.awd-allrad-value-centered-at-424-between-perf-378-and-ultra-454-merged-perf-ultra-cell-covering-both.bev",
+      "config_id": "xpeng.l03-d03v.performance.awd.bev",
       "make": "XPeng",
       "model": "L03 (D03V)",
       "generation": null,
@@ -2222,7 +2222,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.l03-d03v.powerx-long-range-erev.rwd-erev.bev",
+      "config_id": "xpeng.l03-d03v.powerx-long-range-erev.rwd.bev",
       "make": "XPeng",
       "model": "L03 (D03V)",
       "generation": null,
@@ -2250,7 +2250,7 @@
       "identifiers_count": 0
     },
     {
-      "config_id": "xpeng.l03-d03v.standard-range.rwd-heckantrieb-merged-std-long.bev",
+      "config_id": "xpeng.l03-d03v.standard-range.rwd.bev",
       "make": "XPeng",
       "model": "L03 (D03V)",
       "generation": null,

@@ -5762,8 +5762,8 @@
         "measured_consumption_kwh_100km": null,
         "wltp_range_km": 312.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 1570.0,
-        "curb_weight_kg": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 1570.0,
         "gross_vehicle_weight_kg": null
       },
       "market_observation": {

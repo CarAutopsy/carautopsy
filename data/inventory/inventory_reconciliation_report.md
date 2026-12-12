@@ -11,16 +11,16 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | Canonical catalogue records ingested (excl. 2 incomplete identity) | 122 |
 | Owner-approved approximate candidates ingested | 10 |
 | Eligible NEXUS observations ingested (PUBLIC_ONLY; 61 contributing / 201 eligible issues) | 706 |
-| **Unique consolidated vehicle configurations** | **1352** |
+| **Unique consolidated vehicle configurations** | **1351** |
 | Distinct manufacturers | 52 |
 | Configurations with market price observation(s) | 727 |
 | Configurations with power data | 981 |
 | Configurations with battery data | 405 |
-| Configurations with AT statutory Eigengewicht | 40 |
+| Configurations with AT statutory Eigengewicht | 39 |
 | Configurations with cross-source field conflicts flagged | 31 |
 | Configurations carrying quarantine/retraction notices | 256 |
 | Average configuration completeness score | 48.5 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 1352 configs · 4156 assertions · 890 prices |
+| SQLite database (`data/inventory/carautopsy.db`) | 1351 configs · 4156 assertions · 890 prices |
 
 ## 2. Safeguards Preserved
 
@@ -80,7 +80,7 @@ Total consolidated Tesla configurations: **26**
 | XPeng | 44 |
 | Dacia | 37 |
 | Citroen | 34 |
-| BYD | 33 |
+| BYD | 32 |
 | Kia | 29 |
 | Honda | 28 |
 | SEAT | 28 |
