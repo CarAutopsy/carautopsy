@@ -135,6 +135,16 @@ def engine_answer(p, mode):
     elif mode == "opportunity_cost": comp["opportunity_cost"] = 100; totals["economic_cost_cents"] += 100
     elif mode == "component_sum_off": T["tyres_5y_eur"] += 1
     elif mode == "depreciation_omitted_but_due": comp.pop("depreciation")
+    elif mode == "wrong_scenario_reg": T["scenario_registration_date"] = "2000-01-01"
+    elif mode == "wrong_ownership_start": T["ownership_start"] = "2000-01-01"
+    elif mode == "echo_power_plus_1": body["assumptions"]["continuous_power_kw"] += 1
+    elif mode == "horizon_zero": D["horizonMonths"] = 0
+    elif mode == "tariff_misapplied": T["energy_5y_eur"] += 2; T["insurance_5y_eur"] -= 2
+    elif mode == "duplicate_instalment": F["flows"].append(dict(first("instalment")))
+    elif mode == "instalment_after_horizon": first("instalment")["month"] = months + 1
+    elif mode == "schedule_split_off": F["schedule"][0]["interest_cents"] += 1; F["schedule"][0]["principal_cents"] -= 1
+    elif mode == "boolean_month": first("instalment")["month"] = True
+    elif mode == "negative_tax": T["motor_tax_horizon_eur"] = -1.0; T["insurance_5y_eur"] += 1.0
     elif mode not in ("ok", "bad_residual"): raise AssertionError(f"unknown stub mode {mode}")
     return body
 
@@ -323,7 +333,11 @@ class GatewayTests(Base):
                  ("insurance_plus_1000", None), ("tco_monthly_1", None), ("operating_monthly_1", None), ("resale_flow_minus_1c", None),
                  ("first_instalment_1c", loan), ("unrequested_fee", loan), ("unrequested_fee", None), ("missing_unsourced", None),
                  ("schedule_balance_wrong", loan), ("settlement_missing", long_loan), ("settlement_wrong", long_loan), ("cash_flow_total_off", loan),
-                 ("opportunity_cost", loan), ("component_sum_off", None), ("depreciation_omitted_but_due", None)]
+                 ("opportunity_cost", loan), ("component_sum_off", None), ("depreciation_omitted_but_due", None),
+                 # proposed by the independent audit (GPT, PR #362) and the two gaps it found
+                 ("wrong_scenario_reg", None), ("wrong_ownership_start", None), ("echo_power_plus_1", None), ("horizon_zero", None),
+                 ("tariff_misapplied", None), ("duplicate_instalment", loan), ("instalment_after_horizon", loan), ("schedule_split_off", loan),
+                 ("boolean_month", loan), ("negative_tax", None)]
         for mode, finance in cases:
             STUB["mode"] = mode
             body = self.request(**({"finance": finance} if finance else {}))

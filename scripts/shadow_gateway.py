@@ -318,7 +318,10 @@ class Gateway:
             exp_comp = {"operating": round(tco["total_5y_eur"] * 100), "depreciation": price_c - res, "interest": exp_interest}
             exp_comp = {k: v for k, v in exp_comp.items() if v}
             got_comp = {k: v for k, v in comp.items() if v}
-            ok = (all(cents(v) for v in comp.values()) and set(got_comp) == set(exp_comp)
+            typed = (all(cents(x.get("amount_cents")) and cents(x.get("month")) for x in flows if isinstance(x, dict))
+                     and all(isinstance(x, dict) and all(cents(x.get(k)) for k in ("month", "payment_cents", "interest_cents", "principal_cents", "balance_cents"))
+                             for x in (f_all.get("schedule") or [])))  # a boolean or float must never stand in for an exact integer
+            ok = (typed and all(cents(v) for v in comp.values()) and set(got_comp) == set(exp_comp)
                   and all(abs(got_comp[k] - exp_comp[k]) <= (1 if k == "operating" else 0) for k in exp_comp)  # operating is rounded once from euros
                   and got_flows == exp_flows and got_sched == exp_sched  # dated flows, instalments and schedule exact; no fee flow
                   and shown_c("depreciationEur") == comp.get("depreciation", 0) and shown_c("interestEur") == comp.get("interest", 0) and shown_c("feesEur") == 0)
@@ -327,7 +330,9 @@ class Gateway:
             economic = sum(got_comp.values())
             net = sum(x[2] for x in got_flows) + operating
             seven = sum(tco[k] for k in ("nova_eur", "motor_tax_horizon_eur", "energy_5y_eur", "maintenance_5y_eur", "insurance_5y_eur", "tyres_5y_eur", "inspection_5y_eur"))
-            fin_ok(cents(tot.get("economic_cost_cents")) and cents(tot.get("cash_flow_cents")) and tot["economic_cost_cents"] == economic
+            nonneg = (all(tco[k] >= 0 for k in ("nova_eur", "motor_tax_horizon_eur", "energy_5y_eur", "maintenance_5y_eur", "insurance_5y_eur", "tyres_5y_eur", "inspection_5y_eur"))
+                      and all(v >= 0 for v in comp.values()))  # a negative cost is never a valid answer, even when the sums still agree
+            fin_ok(nonneg and cents(tot.get("economic_cost_cents")) and cents(tot.get("cash_flow_cents")) and tot["economic_cost_cents"] == economic
                    and tot["cash_flow_cents"] == net == economic  # no opportunity cost was requested, so cash-flow and economic totals coincide
                    and abs(f["completeTotalEur"] * 100 - economic) <= 0.5 and abs(seven - tco["total_5y_eur"]) <= 0.04  # seven cost components, each rounded
                    and abs(f["monthlyEur"] - f["completeTotalEur"] / months) < 0.006 and abs(f["eurPerKm"] - f["completeTotalEur"] / f["horizonKm"]) < 0.006
