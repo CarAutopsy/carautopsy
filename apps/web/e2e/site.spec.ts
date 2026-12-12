@@ -14,7 +14,7 @@ test("one page displays consolidated inventory, segment isolation, and comparato
   await expect(page.getByRole("heading", { name: /^Model 3\b/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /^Model Y\b/ })).toBeVisible();
   await expect(
-    page.locator('details[data-entry-id="tesla.model-y.juniper.standard-rwd.my2025.bev"]'),
+    page.locator('details[data-entry-id="tesla.model-y.juniper.standard-rwd.bev"]'),
   ).toContainText("60 kWh");
 
   await page.locator('select[name="make"]').selectOption("BYD");

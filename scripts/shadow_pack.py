@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import build_canonical_index as exporter  # noqa: E402
-import index_db, index_reconcile, merge_model_identity  # noqa: E402
+import index_db, index_reconcile  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 INV = REPO / "data/inventory/carautopsy.db"
@@ -20,7 +20,6 @@ AS_OF = date(2026, 12, 11)
 MAKES = ("TESLA", "BYD", "XPENG", "OMODA", "JAECOO")
 # One car, one ID is applied to a copy of the inventory inside the workspace; the committed ledger and its
 # JSON/artifact parity stay untouched (the consolidator regenerates them). Makes listed here are merged.
-IDENTITY_MERGE_MAKES = ("Tesla",)
 GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}
 FIELDS = (("at_own_weight_kg", "dimensions.own_weight_kg", 1, "kg"),
           ("gross_vehicle_weight_kg", "dimensions.max_permissible_mass_kg", 1, "kg"),
@@ -89,11 +88,8 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
     inv_sha = hashlib.sha256(INV.read_bytes()).hexdigest()  # digest of the committed ledger (what shadow_verify pins)
     inv = work / "inventory_one_car_one_id.sqlite3"
     shutil.copyfile(INV, inv)
-    for make in IDENTITY_MERGE_MAKES:
-        with sqlite3.connect(inv) as c:
-            models = [m for (m,) in c.execute("SELECT DISTINCT model FROM configurations WHERE lower(make)=lower(?) ORDER BY model", (make,))]
-        for model in models:
-            merge_model_identity.merge(inv, make, model)
+    # The ledger already holds one config_id per car: scripts/consolidate_vehicle_inventory.py folds model years
+    # (merge_model_identity.merge_configs) before it writes carautopsy.db, so the copy is read as-is.
     snap_sha = hashlib.sha256(inv.read_bytes()).hexdigest()
     src = sqlite3.connect(f"file:{inv.as_posix()}?mode=ro", uri=True); src.row_factory = sqlite3.Row
     allrows = src.execute("SELECT * FROM configurations").fetchall()
@@ -152,7 +148,7 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
         conflicts = [dict(c) for c in src.execute("SELECT * FROM conflicts WHERE config_id = ?", (cid,))] if True else []
         return {"ca_id": ca_id, "inventory_config_id": cid, "make": r["make"], "model": r["model"], "variant": r["variant"] or r["trim"],
                 "model_year": r["model_year"],
-                # evidenced span after the one-car-one-ID merge (scripts/merge_model_identity.py); absent on unmerged rows
+                # evidenced span written by the consolidator (one config_id per car); absent on makes not yet merged
                 "model_year_from": r["model_year_from"] if "model_year_from" in r.keys() else None,
                 "model_year_to": r["model_year_to"] if "model_year_to" in r.keys() else None, "drivetrain": drive(r), "generation": r["generation"], "values": vals,
                 "absent": [LABEL[c] for c in ESTIMATE_INPUTS if r[c] is None],

@@ -156,7 +156,7 @@ class RInt017IntakeTests(unittest.TestCase):
         # R-INT-016 AT P1 boundary unchanged
         for cid in (
             "volkswagen.id-3.id-3-neo-trend.rwd.bev",
-            "tesla.model-3.highland.standard-rwd.my2023.bev",
+            "tesla.model-3.highland.standard-rwd.bev",
             "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
         ):
             self.assertIsNone(self.by_id[cid]["specs"].get("at_own_weight_kg"), cid)
@@ -164,7 +164,19 @@ class RInt017IntakeTests(unittest.TestCase):
             "tesla.model-y.juniper.long-range-rwd.bev",
             "tesla.model-y.juniper.standard-rwd.bev",
         ):
-            self.assertIsNone(self.by_id[cid]["specs"].get("gross_vehicle_weight_kg"), cid)
+            # The AT hard boundary: the research packet itself never writes a GVW.
+            self.assertFalse([a for a in self.by_id[cid]["spec_assertions"] if a["field"] == "gross_vehicle_weight_kg" and a["source_kind"] == "RESEARCH PACKET PUBLIC_ONLY"], f"AT GVW must not come from the research packet for {cid}")
+            pinned = {  # one car, one ID: the merged Juniper cars keep exactly the GVW their earlier sources evidenced
+                "tesla.model-y.juniper.long-range-rwd.bev": (2445.0, [("NEXUS PUBLIC_ONLY", "281:tesla.model-y.juniper.long-range-rwd")]),
+                "tesla.model-y.juniper.standard-rwd.bev": (2416.0, [("Canonical catalogue", "catalog:tesla.model-y.hinterradantrieb.rwd.json"),
+                                                             ("NEXUS PUBLIC_ONLY", "281:tesla.model-y.juniper.standard-rwd")]),
+            }
+            if cid in pinned:
+                value, sources = pinned[cid]
+                self.assertEqual(self.by_id[cid]["specs"]["gross_vehicle_weight_kg"], value, cid)
+                self.assertEqual(sorted((a["source_kind"], a["source_id"]) for a in self.by_id[cid]["spec_assertions"] if a["field"] == "gross_vehicle_weight_kg"), sources, cid)
+            else:
+                self.assertIsNone(self.by_id[cid]["specs"].get("gross_vehicle_weight_kg"), cid)
 
     def test_tco_ready_floor_and_sqlite_integrity(self) -> None:
         tiers = self.matrix.get("counts_by_tier") or {}

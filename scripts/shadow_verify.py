@@ -4,7 +4,8 @@ and one live calculation that must reproduce the recorded FIRST FOUR figure. Exi
 import argparse, json, sys, urllib.error, urllib.request
 
 PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
-INVENTORY = "e8847e1f9f84186b12075c4ce002b18943617686dbb87ca54c9c2c1ce1dfdebc"
+# carautopsy.db with one config_id per car for Tesla, BYD, XPeng, OMODA and JAECOO (consolidator IDENTITY_MERGE_MAKES)
+INVENTORY = "19faea5052470a551876ad3c288ef06503a7c6124cd18533cfd1aba7a0643724"
 
 
 def get(url):
@@ -38,8 +39,8 @@ def main(argv=None):
           "| country packs", h["engine"].get("country_pack_status"))
     items = get(a.web + "/api/shadow/configs")["items"]
     tesla = [i for i in items if i["make"] == "Tesla"]
-    check("34 Tesla configurations discoverable", len(tesla) == 34, str(len(tesla)))
-    check("33 estimable, 1 visible blocker", sum(i["in_master"] for i in tesla) == 33 and sum(not i["in_master"] for i in tesla) == 1)
+    check("26 Tesla cars discoverable (one config_id per car)", len(tesla) == 26, str(len(tesla)))
+    check("all 26 estimable, no blocker (the yearless Model 3 row folded into its car)", all(i["in_master"] for i in tesla))
     cfg = next(i for i in tesla if i["inventory_config_id"] == "tesla.model-y.juniper.standard-rwd.bev")
     body = {"ca_id": cfg["ca_id"], "market": "AT", "acknowledged_uncertain_inputs": True,
             "confirmed_fields": ["gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km"],

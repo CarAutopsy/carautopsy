@@ -36,66 +36,116 @@
     }
   ],
   "counts": {
-    "total_entries": 199,
+    "total_entries": 198,
     "by_market": {
       "AT": 67,
-      "DE": 132
+      "DE": 131
     },
     "by_missing_count": {
-      "1": 28,
-      "2": 171
+      "1": 33,
+      "2": 165
     },
-    "one_field_away": 28,
-    "two_fields_away": 171
+    "one_field_away": 33,
+    "two_fields_away": 165
   },
   "at_near_ready": [
     {
-      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
+      "config_id": "tesla.model-3.highland.long-range-awd.bev",
       "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Long Range RWD (Maximum Range)",
+      "model": "Model 3",
+      "variant": "Long Range AWD",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
+      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
       "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Standard Range RWD",
+      "model": "Model 3",
+      "variant": "Long Range RWD",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-3.highland.performance.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P1"
     },
@@ -175,10 +225,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
+      "config_id": "tesla.model-s.palladium.dual-motor-awd.bev",
       "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range AWD",
+      "model": "Model S",
+      "variant": "Dual Motor AWD",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -207,95 +257,31 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
+      "config_id": "tesla.model-s.palladium.plaid.awd.bev",
       "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range RWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Performance",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-3.highland.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
+      "model": "Model S",
+      "variant": "Plaid",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
         {
           "field": "at_own_weight_kg",
           "blocks_market": "AT",
           "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -303,13 +289,13 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "config_id": "tesla.model-x.palladium.dual-motor-awd.bev",
       "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
+      "model": "Model X",
+      "variant": "Dual Motor AWD",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "TCO_READY_DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -330,12 +316,44 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": true,
+      "other_market_ready": false,
       "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
     {
-      "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "config_id": "tesla.model-x.palladium.plaid.awd.bev",
+      "make": "Tesla",
+      "model": "Model X",
+      "variant": "Plaid",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Long Range AWD",
@@ -367,39 +385,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
-      "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Long Range RWD (Maximum Range)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.performance.awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Performance",
@@ -1871,7 +1857,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G6",
       "variant": "RWD Standard Range",
@@ -1903,7 +1889,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "RWD Standard Range",
@@ -1935,7 +1921,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.bev",
       "make": "XPeng",
       "model": "L03",
       "variant": "Standard Range",
@@ -1967,7 +1953,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "AWD Performance",
@@ -1999,7 +1985,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "RWD Long Range",
@@ -2031,7 +2017,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "RWD Standard Range",
@@ -2063,7 +2049,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Long Range (FWD)",
@@ -2095,7 +2081,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.performance-awd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Performance (AWD)",
@@ -2127,7 +2113,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Standard Range (FWD)",
@@ -2211,7 +2197,82 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "config_id": "tesla.model-s.palladium.plaid.awd.bev",
+      "make": "Tesla",
+      "model": "Model S",
+      "variant": "Plaid",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-x.palladium.dual-motor-awd.bev",
+      "make": "Tesla",
+      "model": "Model X",
+      "variant": "Dual Motor AWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-x.palladium.plaid.awd.bev",
+      "make": "Tesla",
+      "model": "Model X",
+      "variant": "Plaid",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Long Range AWD",
@@ -2236,13 +2297,13 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Long Range RWD (Maximum Range)",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_AT",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -2256,12 +2317,12 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.performance.awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Performance",
@@ -3085,134 +3146,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-3.highland.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-3.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
-      "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Long Range RWD (Maximum Range)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
     {
@@ -5520,7 +5453,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin",
       "variant": "Comfort (60.4 kWh)",
@@ -5552,7 +5485,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin",
       "variant": "Design (60.4 kWh)",
@@ -5584,7 +5517,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Comfort (RWD 82.5 kWh LFP)",
@@ -5616,7 +5549,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
@@ -5648,7 +5581,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
@@ -5680,7 +5613,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Comfort (RWD)",
@@ -5712,7 +5645,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Design (AWD)",
@@ -5744,7 +5677,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Excellence (AWD)",
@@ -5936,7 +5869,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "AWD Performance Ultra (6-seater)",
@@ -5968,7 +5901,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "AWD Performance Ultra (7-seater)",
@@ -6000,7 +5933,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "RWD Long Range Ultra (7-seater)",
@@ -6032,7 +5965,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "config_id": "xpeng.g9l.standard.rwd.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "Standard",
@@ -6226,52 +6159,102 @@
   ],
   "entries": [
     {
-      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
+      "config_id": "tesla.model-3.highland.long-range-awd.bev",
       "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Long Range RWD (Maximum Range)",
+      "model": "Model 3",
+      "variant": "Long Range AWD",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
+      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
       "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Standard Range RWD",
+      "model": "Model 3",
+      "variant": "Long Range RWD",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-3.highland.performance.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P1"
     },
@@ -6401,7 +6384,82 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "config_id": "tesla.model-s.palladium.plaid.awd.bev",
+      "make": "Tesla",
+      "model": "Model S",
+      "variant": "Plaid",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-x.palladium.dual-motor-awd.bev",
+      "make": "Tesla",
+      "model": "Model X",
+      "variant": "Dual Motor AWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-x.palladium.plaid.awd.bev",
+      "make": "Tesla",
+      "model": "Model X",
+      "variant": "Plaid",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Long Range AWD",
@@ -6426,13 +6484,13 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Long Range RWD (Maximum Range)",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_AT",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -6446,12 +6504,12 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 2,
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.performance.awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Performance",
@@ -6926,10 +6984,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
+      "config_id": "tesla.model-s.palladium.dual-motor-awd.bev",
       "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range AWD",
+      "model": "Model S",
+      "variant": "Dual Motor AWD",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -6958,95 +7016,31 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
+      "config_id": "tesla.model-s.palladium.plaid.awd.bev",
       "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range RWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Performance",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-3.highland.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
+      "model": "Model S",
+      "variant": "Plaid",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
         {
           "field": "at_own_weight_kg",
           "blocks_market": "AT",
           "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -7054,13 +7048,13 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "config_id": "tesla.model-x.palladium.dual-motor-awd.bev",
       "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
+      "model": "Model X",
+      "variant": "Dual Motor AWD",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "TCO_READY_DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "electric_continuous_power_kw",
@@ -7081,12 +7075,44 @@
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
-      "other_market_ready": true,
+      "other_market_ready": false,
       "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
     {
-      "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "config_id": "tesla.model-x.palladium.plaid.awd.bev",
+      "make": "Tesla",
+      "model": "Model X",
+      "variant": "Plaid",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 2,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Long Range AWD",
@@ -7118,39 +7144,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
-      "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Long Range RWD (Maximum Range)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.performance.awd.bev",
       "make": "Tesla",
       "model": "Model Y",
       "variant": "Performance",
@@ -8622,7 +8616,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G6",
       "variant": "RWD Standard Range",
@@ -8654,7 +8648,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "G9",
       "variant": "RWD Standard Range",
@@ -8686,7 +8680,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.bev",
       "make": "XPeng",
       "model": "L03",
       "variant": "Standard Range",
@@ -8718,7 +8712,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "AWD Performance",
@@ -8750,7 +8744,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "RWD Long Range",
@@ -8782,7 +8776,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.bev",
       "make": "XPeng",
       "model": "P7+",
       "variant": "RWD Standard Range",
@@ -8814,7 +8808,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Long Range (FWD)",
@@ -8846,7 +8840,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.performance-awd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Performance (AWD)",
@@ -8878,7 +8872,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.bev",
       "make": "XPeng",
       "model": "X9",
       "variant": "Standard Range (FWD)",
@@ -9259,134 +9253,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-3.highland.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-3.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
-      "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Long Range RWD (Maximum Range)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model Y",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 2,
       "research_priority": "P2"
     },
     {
@@ -11694,7 +11560,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin",
       "variant": "Comfort (60.4 kWh)",
@@ -11726,7 +11592,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev",
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin",
       "variant": "Design (60.4 kWh)",
@@ -11758,7 +11624,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Comfort (RWD 82.5 kWh LFP)",
@@ -11790,7 +11656,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
@@ -11822,7 +11688,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
@@ -11854,7 +11720,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Comfort (RWD)",
@@ -11886,7 +11752,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Design (AWD)",
@@ -11918,7 +11784,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
       "make": "BYD",
       "model": "Sealion 7",
       "variant": "Excellence (AWD)",
@@ -12110,7 +11976,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "AWD Performance Ultra (6-seater)",
@@ -12142,7 +12008,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "AWD Performance Ultra (7-seater)",
@@ -12174,7 +12040,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "RWD Long Range Ultra (7-seater)",
@@ -12206,7 +12072,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "config_id": "xpeng.g9l.standard.rwd.bev",
       "make": "XPeng",
       "model": "G9L",
       "variant": "Standard",

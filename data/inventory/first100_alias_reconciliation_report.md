@@ -20,7 +20,7 @@
 | **MG ZS** | `MG` -> `MG` (`mg`) | `zs` -> `zs-hybrid-select-comfort-luxury` | `RESOLVED_VIA_ALIAS` | 1 | `mg.zs-hybrid-select-comfort-luxury.standard.hev` |
 | **MG4 EV** | `MG4` -> `MG` (`mg`) | `ev` -> `mg4-ev-urban` | `RESOLVED_VIA_ALIAS` | 3 | `mg.mg4-ev-urban.comfort-long-range.unknown`, `mg.mg4-ev-urban.comfort-standard-range.unknown`, `mg.mg4-ev-urban.luxury-design-edition.bev` |
 | **MGS5 EV** | `MGS5` -> `MG` (`mg`) | `ev` -> `mgs5-ev` | `RESOLVED_VIA_ALIAS` | 3 | `mg.mgs5-ev.comfort-long-range.bev`, `mg.mgs5-ev.comfort-standard-range.bev`, `mg.mgs5-ev.luxury-long-range.bev` |
-| **OMODA 5** | `OMODA` -> `OMODA` (`omoda`) | `5` -> `5-hybrid-shs` | `RESOLVED_VIA_ALIAS` | 2 | `omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev`, `omoda.5-hybrid-shs-comfort-premium.standard.hev` |
+| **OMODA 5** | `OMODA` -> `OMODA` (`omoda`) | `5` -> `5-hybrid-shs` | `RESOLVED_VIA_ALIAS` | 2 | `omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev`, `omoda.5-hybrid-shs-comfort-premium.standard.hev` |
 | **OMODA 7** | `OMODA` -> `OMODA` (`omoda`) | `7` -> `7-plug-in-hybrid-shs` | `RESOLVED_VIA_ALIAS` | 1 | `omoda.7.phev-4x2.fwd.phev` |
 | **OMODA 9** | `OMODA` -> `OMODA` (`omoda`) | `9` -> `9-plug-in-hybrid-shs-awd` | `RESOLVED_VIA_ALIAS` | 1 | `omoda.9.phev.awd.phev` |
 
@@ -69,7 +69,7 @@
 | MGS5 EV | `mg.mgs5-ev.comfort-long-range.bev` | MG | MGS5 EV | Comfort Long Range | BEV | 65 | — | 0 | `195:NX-195-6`, `R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE` |
 | MGS5 EV | `mg.mgs5-ev.comfort-standard-range.bev` | MG | MGS5 EV | Comfort Standard Range | BEV | 75 | 28990.00 | 0 | `195:NX-195-5`, `R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE` |
 | MGS5 EV | `mg.mgs5-ev.luxury-long-range.bev` | MG | MGS5 EV | Luxury Long Range | BEV | 65 | — | 0 | `195:NX-195-7`, `R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE` |
-| OMODA 5 | `omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev` | OMODA | 5 EV | Exclusive 61 kWh | BEV | 100 | — | 0 | `CARAUTOPSY-PR322:b005:omoda-5-ev` |
+| OMODA 5 | `omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev` | OMODA | 5 EV | Exclusive 61 kWh | BEV | 100 | — | 0 | `CARAUTOPSY-PR322:b005:omoda-5-ev` |
 | OMODA 5 | `omoda.5-hybrid-shs-comfort-premium.standard.hev` | OMODA | 5 Hybrid SHS (Comfort / Premium) | Standard | HEV | 70 | — | 0 | `195:G12-HYB-07`, `CARAUTOPSY-PR322:b005:omoda-5-hev` |
 | OMODA 7 | `omoda.7.phev-4x2.fwd.phev` | OMODA | 7 | PHEV 4x2 | PHEV | 10 | — | 0 | `NEXUS-299:RED_DRAGON_CH_TG_1OG102` |
 | OMODA 9 | `omoda.9.phev.awd.phev` | OMODA | 9 | PHEV | PHEV | 10 | — | 0 | `NEXUS-299:RED_DRAGON_CH_TG_1OG101`, `NEXUS-299:RED_DRAGON_CH_TG_AXB782`, `NEXUS-299:RED_DRAGON_CH_TG_AXB789` |

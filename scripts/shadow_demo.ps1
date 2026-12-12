@@ -1,7 +1,7 @@
 <#
 Owner-local demonstration of the CarAutopsy first-drive shadow calculator (Windows PowerShell 5.1 or 7).
 Usage:  .\scripts\shadow_demo.ps1 start -ChronosRoot C:\path\to\chronos-pin-checkout
-        .\scripts\shadow_demo.ps1 verify     (pin, inventory, 34 Tesla configurations, one live calculation, acknowledgement refusal)
+        .\scripts\shadow_demo.ps1 verify     (pin, inventory, 26 Tesla cars, one live calculation, acknowledgement refusal)
         .\scripts\shadow_demo.ps1 finance    (live financial matrix against the running engine, about 30 seconds)
         .\scripts\shadow_demo.ps1 stop
 Loopback only (127.0.0.1). Shadow data, unverified. Nothing is published or imported.
