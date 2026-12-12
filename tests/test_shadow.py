@@ -212,6 +212,21 @@ class PriceTierTests(unittest.TestCase):
         r = self.refs(self.obs(49990, "uvp_gross"), self.obs(48990, "uvp_gross"), self.obs(30000, "observed_gross"))
         self.assertIsNone(r["prefill"]); self.assertTrue(r["ambiguous"]); self.assertEqual(r["candidates"], [48990, 49990])
 
+    def test_competing_values_resolve_to_the_newest_source(self):
+        new = dict(self.obs(39990, "uvp_gross", "2026-12"), source_ids_json='["NEXUS #281"]')
+        old = dict(self.obs(40990, "uvp_gross", "2026-12-05"), source_ids_json='["NEXUS #204"]')
+        cat = dict(self.obs(41990, "canonical_list_price", "2026-02-19"), source_ids_json='["catalog:x.json"]')
+        r = self.refs(old, new, cat)
+        self.assertEqual((r["prefill"], r["ambiguous"], r["source"]), (39990, False, "NEXUS #281"))
+        self.assertEqual(r["candidates"], [39990, 40990, 41990])
+        self.assertIn("newest source", r["note"]); self.assertIn("40990", r["note"]); self.assertIn("41990", r["note"])
+
+    def test_newest_source_with_two_values_stays_the_operators_choice(self):
+        a = dict(self.obs(39990, "uvp_gross"), source_ids_json='["NEXUS #281"]')
+        b = dict(self.obs(40990, "uvp_gross"), source_ids_json='["NEXUS #281"]')
+        r = self.refs(a, b)
+        self.assertIsNone(r["prefill"]); self.assertTrue(r["ambiguous"])
+
     def test_other_market_other_currency_and_empty_ledger_give_no_price(self):
         r = self.refs(self.obs(40000, "uvp_gross", market="DE"), self.obs(40000, "uvp_gross", cur="CHF"))
         self.assertIsNone(r["prefill"]); self.assertFalse(r["ambiguous"]); self.assertIn("enter the price yourself", r["note"])

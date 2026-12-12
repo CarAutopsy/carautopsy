@@ -137,7 +137,7 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
     def sidecar(r, ca_id):
         cid = r["config_id"]
         vals = {c: r[c] for c in ESTIMATE_INPUTS + ("measured_consumption_kwh_100km", "battery_usable_kwh", "curb_weight_kg")}
-        obs = [dict(o) for o in src.execute("SELECT id, market, price_value, currency, price_basis, price_date, vat_status FROM market_observations WHERE config_id = ?", (cid,))]
+        obs = [dict(o) for o in src.execute("SELECT id, market, price_value, currency, price_basis, price_date, vat_status, source_ids_json FROM market_observations WHERE config_id = ?", (cid,))]
         conflicts = [dict(c) for c in src.execute("SELECT * FROM conflicts WHERE config_id = ?", (cid,))] if True else []
         return {"ca_id": ca_id, "inventory_config_id": cid, "make": r["make"], "model": r["model"], "variant": r["variant"] or r["trim"],
                 "model_year": r["model_year"],
