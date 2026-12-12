@@ -140,20 +140,39 @@ class Gateway:
         return {"prefill": None, "ambiguous": False, "candidates": [], "tier": None, "basis": None, "date": None, "references": references,
                 "note": "the ledger holds no EUR price observation for this vehicle in this market: enter the price yourself"}
 
+    # Owner decision 2026-12-12: when the ledger has no Austrian statutory own weight but has a curb weight, prefill
+    # own weight = curb weight - 75 kg (driver allowance), clearly labelled as derived and unverified; the user edits it if
+    # wrong. Only the prefill is derived here: the ledger keeps at_own_weight_kg empty (test_f02 safeguard).
+    DRIVER_ALLOWANCE_KG = 75
+    OWN_WEIGHT_LABEL = "own weight (statutory)"
+
+    @staticmethod
+    def derived_inputs(side):
+        values, derived, absent = dict(side["values"]), {}, list(side["absent"])
+        curb = values.get("curb_weight_kg")
+        if values.get("at_own_weight_kg") is None and isinstance(curb, (int, float)) and curb > Gateway.DRIVER_ALLOWANCE_KG:
+            values["at_own_weight_kg"] = round(curb - Gateway.DRIVER_ALLOWANCE_KG)
+            derived["at_own_weight_kg"] = (f"derived: curb weight {curb:g} kg minus {Gateway.DRIVER_ALLOWANCE_KG} kg; "
+                                           "not the statutory value, unverified: edit it if wrong")
+            absent = [a for a in absent if a != Gateway.OWN_WEIGHT_LABEL]
+        return values, derived, absent
+
     def view(self, side, rows):
         in_master = side["ca_id"] is not None
+        values, derived, absent = self.derived_inputs(side)
         out = {"ca_id": side["ca_id"], "inventory_config_id": side["inventory_config_id"], "make": side["make"], "model": side["model"],
                "variant": side["variant"], "model_year": side["model_year"],
-               "model_year_from": side.get("model_year_from"), "model_year_to": side.get("model_year_to"), "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": side["values"],
+               "model_year_from": side.get("model_year_from"), "model_year_to": side.get("model_year_to"), "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": values,
+               "derived": derived,
                "reference_profile": REFERENCE_PROFILES.get(side["inventory_config_id"]),
-               "absent": side["absent"], "unaccepted_present": side["unaccepted_present"], "strict_absent": side["strict_absent"],
+               "absent": absent, "unaccepted_present": side["unaccepted_present"], "strict_absent": side["strict_absent"],
                "conflict_count": side["conflict_count"], "quarantine_count": side["quarantine_count"], "in_master": in_master, "markets": {}}
         if not in_master:
             out["blocker"] = "not in the shadow MASTER: the inventory states no drivetrain and MASTER requires one; none was invented"
         for m in ("AT", "DE"):
             p = self.price_refs(side, m)
             out["markets"][m] = {"selector": rows.get(m), "price": p,
-                                 "estimate_inputs_missing": (side["absent"] + ([] if p["prefill"] else ["gross price: " + p["note"]])) if in_master else []}
+                                 "estimate_inputs_missing": (absent +([] if p["prefill"] else ["gross price: " + p["note"]])) if in_master else []}
         return out
 
     def listing(self):
